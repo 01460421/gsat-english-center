@@ -27,7 +27,7 @@ import { z } from 'zod';
 import { loadConfig } from '../config';
 import type { AppEnv } from '../env';
 import { ApiError } from '../errors';
-import { assistantPreview, exemplarsPreview } from '../features';
+import { assistantPreview, chatPreview, exemplarsPreview } from '../features';
 import { nowSeconds, taiwanDay } from '../time';
 import {
   clearSessionCookie,
@@ -101,7 +101,7 @@ function profileUpdate(
   return db.prepare(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`).bind(...params, userId);
 }
 
-/** 已登入者的 /api/me 本體：學習助手與作文範文的管理員預覽只在有的時候才加欄位（其他人的回應一個字都不變）。 */
+/** 已登入者的 /api/me 本體：學習助手、作文範文與學習聊天的管理員預覽只在有的時候才加欄位（其他人的回應一個字都不變）。 */
 function meBody(c: Context<AppEnv>, user: SessionUser): MeResponseSignedIn {
   const config = loadConfig(c.env);
   const body = buildMeResponse(user, config.consentVersions);
@@ -110,6 +110,7 @@ function meBody(c: Context<AppEnv>, user: SessionUser): MeResponseSignedIn {
     ...body,
     ...(preview ? { assistant_preview: preview } : {}),
     ...(exemplarsPreview(config, user.role) ? { exemplars_preview: true as const } : {}),
+    ...(chatPreview(config, user.role) ? { chat_preview: true as const } : {}),
   };
 }
 

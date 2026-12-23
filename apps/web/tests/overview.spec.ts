@@ -148,6 +148,23 @@ function progressRegion(page: Page) {
   return page.getByRole('region', { name: '學習進度' });
 }
 
+test('首頁提問框：送出與範例問題都帶到 /chat，不打聊天的 API', async ({ page }) => {
+  const chatCalls: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname.startsWith('/api/chat') && req.method() !== 'GET') chatCalls.push(req.url());
+  });
+  await mockBackend(page);
+  await page.goto('/');
+  await page.getByRole('textbox', { name: /查單字/ }).fill('abandon 是什麼意思？');
+  await page.getByRole('button', { name: '送出問題' }).click();
+  await expect(page).toHaveURL(/\/chat$/);
+  await expect(page.locator('main')).toContainText('abandon 是什麼意思？');
+  await page.goto('/');
+  await page.getByRole('button', { name: '哪裡可以練閱讀測驗？' }).click();
+  await expect(page).toHaveURL(/\/chat$/);
+  expect(chatCalls).toEqual([]);
+});
+
 test.describe('首頁學習進度', () => {
   test('沒有紀錄：提示從哪裡開始，沒有「開發中」，也不下載任何資料檔', async ({ page }, testInfo) => {
     const errors = collectErrors(page);
@@ -163,8 +180,13 @@ test.describe('首頁學習進度', () => {
     await expect(region.getByRole('link', { name: '題庫練習' })).toHaveAttribute('href', '/practice');
     await expect(page.getByText('開發中', { exact: true })).toHaveCount(0);
     await expect(page.getByText(/登入與作答紀錄完成後/)).toHaveCount(0);
+    // 今天練什麼：沒有紀錄時從每日單字開始，另外兩個選擇。
+    await expect(page.getByTestId('primary-step').getByRole('link')).toHaveAttribute('href', '/words?tab=study');
+    await expect(page.getByTestId('secondary-step')).toHaveCount(2);
     await page.waitForLoadState('networkidle');
     expect(dataRequests).toEqual([]);
+    // 手機的新訪客首頁不超過 1,500px。
+    if (testInfo.project.name === 'mobile') expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1500);
     await expectFitsWidth(page, testInfo);
     expect(errors).toEqual([]);
   });
@@ -206,6 +228,9 @@ test.describe('首頁學習進度', () => {
     await page.waitForLoadState('networkidle');
     expect(dataRequests, '首頁只讀 localStorage，不下載資料檔').toEqual([]);
     await expectFitsWidth(page, testInfo);
+
+    // 有到期的單字：主要的下一步就是複習。
+    await expect(page.getByTestId('primary-step')).toContainText('複習 2 個單字');
 
     await practice.click();
     await expect(page).toHaveURL(/\/practice$/);

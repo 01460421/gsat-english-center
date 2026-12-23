@@ -8,14 +8,17 @@
  * assist.reports 是每一版報告（facts、逐週計畫與內容）。照片不匯出；租約、重試次數、op_id、快取鍵、去重鍵、注入旗標、
  * 提示版本與 meta 不匯出。沒有任何學習助手資料時不帶 assist（回應和學習助手上線前相同）。國寫範文的 turn 在資料庫是 followup，
  * 匯出時 kind 寫成 zh_exemplar（和詳情相同；output_json 照常匯出；國寫範文設計 §9.2）。
+ * 學習聊天（docs/design/chat.md §0 第 4 點）：和學習助手同兩張表（source＝'chat'），匯出時分開放在 chats：每段對話的科目、標題、時間與
+ * 每一則提問、回答方式、回覆；不混進 assist.cases。沒有對話時不帶 chats。
  * 作文範文（docs/design/model-essays.md §6.2）：exemplars 是每一組的 id、來源、題組 id、自訂題的題目、標題、狀態、output、評分、
  * 建立與更新時間；題目、標題（自訂題是題目開頭）與 output 顯示時重查 D8（exemplars/visible.ts、repo.ts 的 visibleTitle，和列表、
  * 詳情同一支）。快取鍵與代、去重鍵、op_id、租約、內容失敗次數、meta、
  * 提示版本、注入旗標不匯出。沒有任何範文時不帶 exemplars。
  * MVP 還沒有作答、複習、偏好等資料，Phase 2 加上對應的表時在這裡補。
  */
-import { assistSubjectFromRef, type ConsentKind, type ConsentRecord, type ExemplarSource, type MeExport } from '@gsat/shared';
+import { assistSubjectFromRef, CHAT_SOURCE, type ConsentKind, type ConsentRecord, type ExemplarSource, type MeExport } from '@gsat/shared';
 import { USER_COLUMNS, type UserRow } from '../auth/session';
+import { chatModeOf, chatSubjectOf } from '../chat/repo';
 import { visibleTitle } from '../exemplars/repo';
 import { visibleExemplarPrompt, visibleExemplarView } from '../exemplars/visible';
 import { visibleCustomPrompt, type CustomPromptRow } from '../submissions/custom';
@@ -135,7 +138,7 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
     }
     return out;
   };
-  const turnsByCase = new Map<string, unknown[]>();
+  const turnsByCase = new Map<string, Array<Record<string, unknown>>>();
   for (const t of (assistTurns?.results ?? []) as Array<Record<string, unknown>>) {
     const { case_id: caseId, ...turn } = t;
     const list = turnsByCase.get(String(caseId)) ?? [];
@@ -143,11 +146,35 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
     turnsByCase.set(String(caseId), list);
   }
   // 每個案例多一個 subject（由 ref_json 算出；沒有就是英文，docs/design/assistant-subjects.md §7.6）。ref_json 本來就會匯出。
-  const cases = ((assistCases?.results ?? []) as Array<Record<string, unknown>>).map((c) => ({
+  const caseRows = (assistCases?.results ?? []) as Array<Record<string, unknown>>;
+  const cases = caseRows.filter((c) => c['source'] !== CHAT_SOURCE).map((c) => ({
     ...jsonColumns(c),
     subject: assistSubjectFromRef(c['ref_json']),
     turns: turnsByCase.get(String(c['id'])) ?? [],
   }));
+  // 學習聊天：只留對話看得懂的欄位（mode 在資料庫是 hint／explain，換回 guide／explain）。
+  const chats = caseRows
+    .filter((c) => c['source'] === CHAT_SOURCE)
+    .map((c) => ({
+      id: c['id'],
+      subject: chatSubjectOf(c['ref_json']),
+      title: c['title'],
+      safety_flag: c['safety_flag'],
+      created_at: c['created_at'],
+      updated_at: c['updated_at'],
+      expires_at: c['expires_at'],
+      messages: (turnsByCase.get(String(c['id'])) ?? []).map((t) => ({
+        id: t['id'],
+        seq: t['seq'],
+        text: t['input_text'],
+        mode: chatModeOf(t['mode']),
+        status: t['status'],
+        reply: t['output'],
+        failure: t['failure'],
+        created_at: t['created_at'],
+        updated_at: t['updated_at'],
+      })),
+    }));
   const reports = ((assistReports?.results ?? []) as Array<Record<string, unknown>>).map(jsonColumns);
 
   // 作文範文：題目、標題與範文都重查 D8（meta_json 只用來判斷要不要重查，不匯出）。
@@ -200,6 +227,7 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
     ),
     submissions: exportedSubmissions,
     ...(cases.length > 0 || reports.length > 0 ? { assist: { cases, reports } } : {}),
+    ...(chats.length > 0 ? { chats } : {}),
     ...(exemplars.length > 0 ? { exemplars } : {}),
   };
 }

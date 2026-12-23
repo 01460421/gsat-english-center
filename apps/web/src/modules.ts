@@ -12,6 +12,7 @@ export const APP_NAME = '學測英文中心';
 /** 圖示代號；對應的元件在 components/icons.tsx（這裡只放字串，理由見檔頭）。 */
 export type IconKey =
   | 'home'
+  | 'chat'
   | 'words'
   | 'practice'
   | 'vocabulary'
@@ -89,6 +90,18 @@ export const PAGES = [
     summary: '學測英文備考：單字、各題型練習、歷屆試題與模擬考。',
     group: 'start',
     icon: 'home',
+    status: 'ready',
+    isStudyModule: false,
+  },
+  {
+    // 學習聊天（docs/design/chat.md）：緊接首頁、沒有分組標題。第一層不用 AI，所以不看開關、一律出現。首頁最上面就是它的輸入框，
+    // 不另外放卡片（isStudyModule: false）。子頁 /chat/:id 的路由在 App.tsx。
+    path: '/chat',
+    title: '學習聊天',
+    navLabel: '學習聊天',
+    summary: '直接打字查單字、找想練的題型。',
+    group: 'start',
+    icon: 'chat',
     status: 'ready',
     isStudyModule: false,
   },
@@ -319,9 +332,6 @@ export function getPage(path: PagePath): PageMeta {
   if (!page) throw new Error(`未知的頁面路徑：${path}`);
   return page;
 }
-
-/** 手機底部導覽固定顯示的頁面；其餘頁面收在「更多」選單。 */
-export const BOTTOM_NAV_PATHS = ['/', '/words', '/exams', '/mock'] as const satisfies readonly PagePath[];
 
 /** 瀏覽器分頁標題：「頁面｜App 名稱」；首頁只顯示 App 名稱與一句定位。 */
 export function documentTitle(page: Pick<PageMeta, 'path' | 'title'>): string {

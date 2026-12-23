@@ -12,7 +12,7 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
 export type ScrollBlock = 'nearest' | 'center' | 'start';
-export type StickyHeightVar = '--session-bar-h' | '--sticky-bar-h' | '--table-head-h' | '--ws-head-h';
+export type StickyHeightVar = '--session-bar-h' | '--sticky-bar-h' | '--table-head-h' | '--ws-head-h' | '--composer-h';
 
 /** 和 index.css 的 scroll-padding-top 一樣，在 sticky 列下方多留的空間。 */
 const GAP_PX = 16;

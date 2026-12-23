@@ -91,8 +91,8 @@ export function chipCls(selected?: boolean): string {
   return `${CHIP_BASE} ${selected ? CHIP_ON : CHIP_OFF}`;
 }
 
-/** 一列篩選膠囊：手機放不下時橫向捲動（不折成兩三行），桌機折行。 */
-export const chipRowCls = 'flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible lg:pb-0';
+/** 一列篩選膠囊：手機放不下時橫向捲動（不折成兩三行；膠囊不壓縮、字不折行），桌機折行。 */
+export const chipRowCls = 'flex gap-2 overflow-x-auto pb-0.5 *:shrink-0 *:whitespace-nowrap [scrollbar-width:none] lg:flex-wrap lg:overflow-visible lg:pb-0';
 
 export interface ChoiceChipProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'className'> {
   type?: 'radio' | 'checkbox';

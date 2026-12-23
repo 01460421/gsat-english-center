@@ -6,14 +6,14 @@
  *   - assistantAccess：學習助手的端點、/api/ai/quota 的 assist 共用的開關判斷；值不認得一律當成關。
  *   - /api/ai/quota 只在學習助手對這位使用者開放時多 assist（報告與拍照轉錄的今日次數與上限）。
  * 作文範文的開關（docs/design/model-essays.md §7.5）同樣三態：/api/features 只在 on 時多 essayExemplars；/api/me 只對管理員回
- * exemplars_preview（admin 模式）；exemplarsAccess 是共用的判斷。
+ * exemplars_preview（admin 模式）；exemplarsAccess 是共用的判斷。學習聊天（docs/design/chat.md §1）規則相同，欄位是 chat 與 chat_preview。
  */
 import type { AiQuotaResponse, FeaturesResponse, MeResponseSignedIn } from '@gsat/shared';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config';
 import type { AiQueueMessage, Env } from '../src/env';
 import { UNLIMITED } from '../src/ai/guard';
-import { assistantAccess, assistantPreview, exemplarsAccess, exemplarsPreview } from '../src/features';
+import { assistantAccess, assistantPreview, chatAccess, exemplarsAccess, exemplarsPreview } from '../src/features';
 import { seedAssistOp } from './helpers/assist';
 import { authEnv, call, cookieFor, insertUser, type TestEnv } from './helpers/auth';
 
@@ -368,5 +368,41 @@ describe('國寫範文的開關（AI_ZH_EXEMPLAR；國寫範文設計 §7）', (
     const off = aiEnv(ON);
     const s2 = insertUser(off.DB, { aiStatus: 'approved' });
     expect((await quota(off, s2)).assist).toEqual({ reports: { day_used: 0, day_limit: 2 }, ocr: { day_used: 0, day_limit: 6 } });
+  });
+});
+
+describe('學習聊天的開關（AI_CHAT；docs/design/chat.md §1、§6）', () => {
+  it('/api/features：只有 on 時多 chat: true；off 與 admin 的回應和沒有這個功能時逐字相同；AI 沒設定時沒有；和學習助手互不影響', async () => {
+    const off = await features(aiEnv());
+    expect(off.body).not.toHaveProperty('chat');
+    const admin = aiEnv({ AI_CHAT: 'admin' });
+    const user = insertUser(admin.DB, { role: 'admin', aiStatus: 'approved' });
+    expect((await features(admin)).text).toBe(off.text);
+    expect((await features(admin, await cookieFor(user))).text).toBe(off.text);
+    expect((await features(aiEnv({ AI_CHAT: 'on' }))).body).toEqual({ ...off.body, chat: true });
+    expect((await features(aiEnv({ AI_ASSISTANT: 'on' }))).body).not.toHaveProperty('chat');
+    const { ANTHROPIC_API_KEY: _k, ...noKey } = aiEnv({ AI_CHAT: 'on' });
+    expect((await features(noKey as TestEnv)).body).not.toHaveProperty('chat');
+  });
+
+  it('/api/me：admin 模式只有管理員有 chat_preview: true；學生、off、on、AI 沒設定時都沒有', async () => {
+    const env = aiEnv({ AI_CHAT: 'admin' });
+    const admin = insertUser(env.DB, { role: 'admin', aiStatus: 'approved' });
+    expect((await me(env, admin)).chat_preview).toBe(true);
+    expect(await me(env, admin)).not.toHaveProperty('assistant_preview');
+    expect(await me(env, insertUser(env.DB, { aiStatus: 'approved' }))).not.toHaveProperty('chat_preview');
+    const { ANTHROPIC_API_KEY: _k, ...noKey } = aiEnv({ AI_CHAT: 'admin' });
+    for (const e of [aiEnv(), aiEnv({ AI_CHAT: 'on' }), noKey as TestEnv]) {
+      expect(await me(e, insertUser(e.DB, { role: 'admin', aiStatus: 'approved' }))).not.toHaveProperty('chat_preview');
+    }
+  });
+
+  it('chatAccess：off 都不能用；admin 只有管理員；on 都能用', () => {
+    const can = (v: string, role: 'student' | 'admin') => chatAccess(loadConfig(aiEnv({ AI_CHAT: v })), role).enabled;
+    expect(['off', 'admin', 'on'].map((v) => [can(v, 'student'), can(v, 'admin')])).toEqual([
+      [false, false],
+      [false, true],
+      [true, true],
+    ]);
   });
 });

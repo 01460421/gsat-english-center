@@ -44,16 +44,17 @@ export interface PracticeEmbed {
   onDefaultTier: (tier: Tier) => void;
 }
 
+/** 載入中先佔一個畫面高，題組出來時下面的內容與頁尾不會被推動。 */
 function Loading({ text, embedded }: { text: string; embedded: boolean }) {
   if (embedded) {
     return (
-      <p role="status" className="rounded-card border border-line bg-surface py-10 text-center text-muted">
+      <p role="status" className="min-h-dvh rounded-card border border-line bg-surface py-10 text-center text-muted">
         {text}
       </p>
     );
   }
   return (
-    <div className="py-10 text-center">
+    <div className="min-h-dvh py-10 text-center">
       <title>{`題庫練習｜${APP_NAME}`}</title>
       <h1 className="sr-only">題庫練習</h1>
       <p role="status" className="text-muted">

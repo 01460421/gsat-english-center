@@ -109,6 +109,7 @@ import {
   toDetail,
   toSummary,
   CASE_PAGE_SIZE,
+  NOT_CHAT_SQL,
   type CaseRow,
 } from './repo';
 import { analyzeCallInput, requestCaseOf } from './requests';
@@ -136,7 +137,7 @@ function log(event: string, fields: Record<string, unknown>): void {
 
 
 /** 學生文字的規則不合 → 400 assist_input_invalid（只回第一個問題，附位置）。 */
-function textProblem(problem: { code: AssistInputProblem; start?: number; end?: number }, field: string): ApiError {
+export function textProblem(problem: { code: AssistInputProblem; start?: number; end?: number }, field: string): ApiError {
   return new ApiError(400, 'assist_input_invalid', problemMessage(problem.code), {
     reason: problem.code,
     field,
@@ -331,7 +332,7 @@ const CASE_CREATED_MARK = 'assist_case_created';
  * 解析與追問次數），所以取「還在的案例數」與「建立紀錄數」（ops_events，學生刪不掉；只有假名）較大的那個。參數是佔位符的名字。
  */
 function casesTodaySql(userParam: string, dayStartParam: string, refParam: string): string {
-  return `MAX((SELECT COUNT(*) FROM assist_cases WHERE user_id = ${userParam} AND created_at >= ${dayStartParam}),
+  return `MAX((SELECT COUNT(*) FROM assist_cases WHERE user_id = ${userParam} AND created_at >= ${dayStartParam} AND ${NOT_CHAT_SQL}),
               (SELECT COUNT(*) FROM ops_events WHERE kind = '${CASE_CREATED_MARK}' AND created_at >= ${dayStartParam}
                   AND json_extract(detail_json, '$.user_ref') = ${refParam}))`;
 }
@@ -411,7 +412,7 @@ assistRoutes.post('/cases', async (c) => {
                                  created_at, updated_at, expires_at)
        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?22, ?23
         WHERE ${casesTodaySql('?2', '?24', '?27')} < ?25
-          AND (SELECT COUNT(*) FROM assist_cases WHERE user_id = ?2) < ?26`,
+          AND (SELECT COUNT(*) FROM assist_cases WHERE user_id = ?2 AND ${NOT_CHAT_SQL}) < ?26`,
     )
     .bind(
       id,
@@ -547,11 +548,11 @@ assistRoutes.delete('/cases/:id', async (c) => {
   const db = c.env.DB;
   const id = c.req.param('id');
   const res = await db
-    .prepare(`DELETE FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND NOT EXISTS (SELECT 1 FROM assist_turns WHERE case_id = ?1 AND status IN ('queued', 'running'))`)
+    .prepare(`DELETE FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND ${NOT_CHAT_SQL} AND NOT EXISTS (SELECT 1 FROM assist_turns WHERE case_id = ?1 AND status IN ('queued', 'running'))`)
     .bind(id, user.id)
     .run();
   if ((res.meta.changes ?? 0) === 1) return c.body(null, 204);
-  const exists = await db.prepare('SELECT 1 AS x FROM assist_cases WHERE id = ?1 AND user_id = ?2').bind(id, user.id).first<{ x: number }>();
+  const exists = await db.prepare(`SELECT 1 AS x FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND ${NOT_CHAT_SQL}`).bind(id, user.id).first<{ x: number }>();
   if (!exists) throw new ApiError(404, 'not_found', '找不到這一題');
   throw new ApiError(409, 'conflict', '解析進行中，完成後再刪');
 });
@@ -646,13 +647,13 @@ assistRoutes.put('/cases/:id/question', async (c) => {
 
 // ───────────────────────── 解析與追問 ─────────────────────────
 
-/** 預扣、寫 turn、排入 Queue 共用的部分（解析與追問）。 */
-async function enqueueTurn(
+/** 預扣、寫 turn、排入 Queue（解析、追問、轉錄、國寫範文與學習聊天共用）；失敗時已經退還並丟出 ApiError。 */
+export async function queueTurn(
   c: Context<AppEnv>,
   args: {
     user: SessionUser;
     config: AppConfig;
-    row: CaseRow;
+    row: Pick<CaseRow, 'id'>;
     tc: TaskConfig;
     kind: AssistTurnKind;
     turnId: string;
@@ -663,7 +664,7 @@ async function enqueueTurn(
     /** 怎樣算寫進去了（預設第一句改了 1 列；獨立頁同時建立案例與 turn，要兩句都改了 1 列）。 */
     inserted?: (results: D1Result[]) => boolean;
   },
-): Promise<Response> {
+): Promise<AssistTaskAccepted> {
   const { user, config, row, tc, turnId } = args;
   const db = c.env.DB;
   const queue = c.env.AI_QUEUE!;
@@ -713,8 +714,11 @@ async function enqueueTurn(
     await refundWithAssistRef(db, op, 'internal', Date.now()).catch((e) => console.error('退還失敗，交給 housekeeping 回收', opId, e));
     throw new ApiError(503, 'not_configured', '送出失敗，點數已退還，請稍後再試');
   }
-  const body: AssistTaskAccepted = { op_id: opId, case_id: row.id, turn_id: turnId, status: 'queued', points: tc.points };
-  return c.json(body, 202);
+  return { op_id: opId, case_id: row.id, turn_id: turnId, status: 'queued', points: tc.points };
+}
+
+async function enqueueTurn(c: Context<AppEnv>, args: Parameters<typeof queueTurn>[1]): Promise<Response> {
+  return c.json(await queueTurn(c, args), 202);
 }
 
 /** 解析插不進 turn 的原因：有進行中的任務 409；已經解析過 2 次 429。 */
@@ -1055,7 +1059,7 @@ async function createZhExemplarCase(
                                      created_at, updated_at, expires_at)
            SELECT ?1, ?2, 'typed', 'zh_writing', ?3, ?4, 'student', ?5, ?6, 1, 0, ?7, '[]', NULL, NULL, 0, '{}', 'ready', 'unknown', '[]', ?8, ?9, ?9, ?10
             WHERE ${casesTodaySql('?2', '?11', '?13')} < ?12
-              AND (SELECT COUNT(*) FROM assist_cases WHERE user_id = ?2) < ?14`,
+              AND (SELECT COUNT(*) FROM assist_cases WHERE user_id = ?2 AND ${NOT_CHAT_SQL}) < ?14`,
         )
         .bind(
           caseId,

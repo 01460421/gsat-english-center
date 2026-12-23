@@ -353,7 +353,9 @@ describe('列表與找不到考卷', () => {
     const gsat = await screen.findByRole('link', { name: /115 學測/ });
     expect(gsat).toHaveTextContent('新制');
     expect(gsat).toHaveTextContent('作答中・1／53');
-    expect(gsat).toHaveTextContent('詞彙題 10 題');
+    // 手機的卡片只有名稱、題數與進度；大題結構在考卷頁。
+    expect(gsat).toHaveTextContent('53 題');
+    expect(gsat).not.toHaveTextContent('詞彙題');
     expect(gsat).toHaveAttribute('href', '/exams/gsat-115');
     expect(screen.getByRole('link', { name: /111 參考試卷（學測）/ })).toHaveTextContent('新制');
     expect(screen.getByRole('link', { name: /109 指考補考/ })).not.toHaveTextContent('新制');

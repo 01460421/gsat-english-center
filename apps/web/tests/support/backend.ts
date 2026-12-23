@@ -33,6 +33,11 @@ import type {
   AssistTaskAccepted,
   AssistTurnView,
   AssistVerdict,
+  ChatAccepted,
+  ChatMessage,
+  ChatReplyView,
+  ChatThreadDetail,
+  ChatThreadListResponse,
   CreateAssistCaseBody,
   CreateAssistFollowupBody,
   CreateAssistReportBody,
@@ -45,6 +50,7 @@ import type {
   MeResponseSignedIn,
   PatchAssistCaseBody,
   PublicUser,
+  SendChatMessageBody,
   UpdateAssistQuestionBody,
   ZhAnalysisView,
   ZhExemplarAccepted,
@@ -114,6 +120,9 @@ export const FEATURES_SUBJECTS_PHOTO_ON: FeaturesResponse = { ...FEATURES_ASSIST
 /** 作文範文打開（AI_ESSAY_EXEMPLARS=on；docs/design/model-essays.md §7.5）。 */
 export const FEATURES_EXEMPLARS_ON: FeaturesResponse = { ...FEATURES_ON, essayExemplars: true };
 
+/** 學習聊天的 AI 對學生開放（AI_CHAT=on；docs/design/chat.md §0）。 */
+export const FEATURES_CHAT_ON: FeaturesResponse = { ...FEATURES_ON, chat: true };
+
 /** 已登入的 /api/me（預設：完成首次設定、尚未申請 AI 的學生）。 */
 export function signedInMe(
   user: Partial<PublicUser> = {},
@@ -158,7 +167,7 @@ export const QUOTA: AiQuotaResponse = {
   site: { paused: false, budget_available: true },
   approval: { cap: 49, approved: 12, full: false },
   resets_at: { day: '2026-10-09T16:00:00Z', month: '2026-10-31T16:00:00Z' },
-  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10 },
+  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10, assist_chat: 2 },
 };
 
 export const ADMIN_HEALTH: AdminHealthResponse = {
@@ -1497,4 +1506,86 @@ function siteTitleOf(groupId: string): string {
 
 export function fakeExemplars(backend: FakeBackend, options: FakeExemplarsOptions = {}): FakeExemplars {
   return new FakeExemplars(backend, options);
+}
+
+// ───────────────────────── 學習聊天（/api/chat/*） ─────────────────────────
+
+export const FAKE_CHAT_REPLY: ChatReplyView = {
+  reply: '先看先行詞：**逗號後面**不能用 that。\n\n- 限定用法：that 和 which 都可以\n- 非限定用法：只能用 which\n\n記成 $a \\ne b$ 就好。<img src=x onerror=alert(1)>',
+  chips: ['可以再給我一個例句嗎'],
+  links: ['cloze', 'vocabulary'],
+  off_topic: false,
+};
+
+/** 有狀態的聊天假後端：送出 → 第一次讀到進行中、之後完成（或 failNext 時失敗並退還）；刪除、列表。 */
+export class FakeChat {
+  readonly threads: ChatThreadDetail[] = [];
+  readonly bodies: SendChatMessageBody[] = [];
+  reply: ChatReplyView = FAKE_CHAT_REPLY;
+  /** 下一則失敗（點數退還）。 */
+  failNext = false;
+  private pendingReads = 0;
+  private seq = 0;
+
+  constructor(backend: FakeBackend) {
+    const summary = ({ messages: _m, pending: _p, ...rest }: ChatThreadDetail) => rest;
+    backend.on('GET /api/chat/threads', () => ok({ threads: [...this.threads].reverse().map(summary), next_cursor: null } satisfies ChatThreadListResponse));
+    backend.on('POST /api/chat/threads', (call) => {
+      const body = call.json as SendChatMessageBody;
+      const thread: ChatThreadDetail = { id: `chat-${this.threads.length + 1}`, title: body.text.slice(0, 40), subject: body.subject, rounds: 0, updated_at: 1_798_000_000, messages: [], pending: null };
+      this.threads.push(thread);
+      return this.accept(thread, body);
+    });
+    backend.on('POST /api/chat/threads/:id/messages', (call) => {
+      const thread = this.find(call.params['id']);
+      return thread ? this.accept(thread, call.json as SendChatMessageBody) : apiError(404, 'not_found');
+    });
+    backend.on('GET /api/chat/threads/:id', (call) => {
+      const thread = this.find(call.params['id']);
+      if (!thread) return apiError(404, 'not_found');
+      if (thread.pending !== null && this.pendingReads-- <= 0) this.settle(thread);
+      return ok(thread);
+    });
+    backend.on('DELETE /api/chat/threads/:id', (call) => {
+      const thread = this.find(call.params['id']);
+      if (!thread) return apiError(404, 'not_found');
+      if (thread.pending !== null) return apiError(409, 'conflict');
+      this.threads.splice(this.threads.indexOf(thread), 1);
+      return { status: 204 };
+    });
+  }
+
+  private find(id: string | undefined) {
+    return this.threads.find((t) => t.id === id);
+  }
+
+  private accept(thread: ChatThreadDetail, body: SendChatMessageBody): Reply {
+    if (thread.pending !== null) return apiError(409, 'conflict');
+    this.bodies.push(body);
+    this.seq += 1;
+    const message: ChatMessage = { id: `m${this.seq}`, seq: thread.messages.length + 1, text: body.text, mode: body.mode, status: 'running', reply: null, failure: null, created_at: 1_798_000_000 };
+    thread.messages.push(message);
+    thread.pending = message.id;
+    this.pendingReads = 1;
+    return ok({ thread_id: thread.id, message_id: message.id, op_id: `op-${message.id}`, points: 2 } satisfies ChatAccepted, 202);
+  }
+
+  private settle(thread: ChatThreadDetail) {
+    const message = thread.messages.at(-1);
+    thread.pending = null;
+    if (!message) return;
+    if (this.failNext) {
+      this.failNext = false;
+      message.status = 'failed';
+      message.failure = 'timeout';
+      return;
+    }
+    message.status = 'done';
+    message.reply = this.reply;
+    thread.rounds += 1;
+  }
+}
+
+export function fakeChat(backend: FakeBackend): FakeChat {
+  return new FakeChat(backend);
 }

@@ -285,7 +285,7 @@ export default function PracticeHome() {
     <DataErrorBoundary key={retry} onRetry={handleRetry}>
       <Suspense
         fallback={
-          <p role="status" className="py-6 text-center text-muted">
+          <p role="status" className="min-h-dvh py-6 text-center text-muted">
             題庫載入中…
           </p>
         }

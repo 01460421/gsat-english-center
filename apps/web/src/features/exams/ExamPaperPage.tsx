@@ -281,7 +281,7 @@ function ExamNotFound() {
 
 function Loading() {
   return (
-    <div className="py-10 text-center">
+    <div className="min-h-dvh py-10 text-center">
       <title>{`歷屆試題｜${APP_NAME}`}</title>
       <h1 className="sr-only">歷屆試題</h1>
       <p role="status" className="text-muted">

@@ -453,7 +453,7 @@ test('回到頂端：捲過兩個視窗高才出現，按下後回到頂端、�
 // ───────────────────────── 頁面（PR A2，設計文件 §5、§11.3） ─────────────────────────
 
 test.describe('首頁與列表頁（桌機）', () => {
-  test('首頁儀表板（1366×640）：問候、全部功能在第一個畫面、右欄的學習進度、AI 點數與後端狀態；不下載 /data/', async ({ page }) => {
+  test('首頁儀表板（1366×640）：問候、全部功能在第一個畫面、右欄的學習進度、AI 點數與連得上後端時不顯示後端狀態；不下載 /data/', async ({ page }) => {
     onlyDesktopUi();
     const errors = collectErrors(page);
     const dataRequests: string[] = [];
@@ -462,16 +462,17 @@ test.describe('首頁與列表頁（桌機）', () => {
     });
     await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
     await page.goto('/');
-    await expect(page.getByText('小明，今天練什麼？')).toBeVisible();
+    await expect(page.getByText('小明，歡迎回來')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: '學測英文中心' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '全部功能' })).toBeInViewport();
+    await expect(page.getByTestId('primary-step')).toBeInViewport();
     const rail = page.getByRole('complementary', { name: '我的學習' });
     await expect(rail.getByRole('region', { name: '學習進度' })).toBeVisible();
     await expect(rail.getByTestId('quota-meters')).toContainText('今日剩 20／30 點');
-    await expect(rail.getByText('後端已連線')).toBeVisible();
     // 右欄在主要內容後面（DOM 順序），不 sticky。
     expect(await rail.evaluate((el) => getComputedStyle(el).position)).toBe('static');
     await page.waitForLoadState('networkidle');
+    await expect(page.getByText('後端')).toHaveCount(0);
     expect(dataRequests).toEqual([]);
     expect(errors).toEqual([]);
   });
@@ -873,6 +874,19 @@ test.describe('審查修正：鍵盤、焦點與高對比', () => {
     await expect(page.getByRole('complementary', { name: '我的學習' })).toBeVisible();
     await expect(page.locator('main li a[href="/practice"]')).toBeFocused();
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+  });
+
+  test('1100×640：首頁提問框打到一半，收合側邊欄換成儀表板之後字還在', async ({ page }) => {
+    onlyDesktopUi();
+    await fakeBackend(page);
+    await page.setViewportSize({ width: 1100, height: 640 });
+    await page.goto('/');
+    const ask = page.getByRole('textbox', { name: /查單字/ });
+    await ask.fill('abandon');
+    await expect(page.getByRole('complementary', { name: '我的學習' })).toHaveCount(0);
+    await page.getByRole('button', { name: '收合側邊欄' }).click();
+    await expect(page.getByRole('complementary', { name: '我的學習' })).toBeVisible();
+    await expect(ask).toHaveValue('abandon');
   });
 
   test('說明的程式載入失敗（網站剛更新）：按 ? 頁面內容還在，只顯示請重新整理的對話框', async ({ page }) => {

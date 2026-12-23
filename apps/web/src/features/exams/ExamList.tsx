@@ -1,5 +1,6 @@
 /**
- * 考卷列表：依考試（學測／指考／補考／參考試卷）與學年度篩選，每張卡片列出大題結構與題數。
+ * 考卷列表：依考試（學測／指考／補考／參考試卷）與學年度篩選。手機的卡片只列名稱、題數與進度（大題結構在考卷頁）；
+ * 桌機選了卡片時另列全名、時間與大題結構。
  *
  * 篩選條件放在網址（?kind=gsat&year=112）：重新整理、分享連結、從作答頁回來時都還在。
  * 「補考」獨立成一類（不混在學測、指考裡），因為補考多半沒有公布答對率，練習時要知道自己在寫哪一種。
@@ -11,6 +12,7 @@ import { ChevronRight } from 'lucide-react';
 import { use, useId, useMemo } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { SECTION_TYPE_LABELS, examShortName, type ExamIndex, type ExamSummary } from '../../data/exams';
+import { useIsDesktop } from '../../lib/media';
 import { attemptProgress } from './attempt';
 import { ExamTable } from './ExamTable';
 import { isNewSystem } from './labels';
@@ -61,6 +63,25 @@ function ProgressBadge({ exam }: { exam: ExamSummary }) {
     <span className={badgeCls('primary')}>
       作答中・{progress.answered}／{exam.question_count}
     </span>
+  );
+}
+
+/** 手機的精簡卡片：兩行（名稱與標章、題數與進度），約 74px 高。 */
+function CompactExamCard({ exam, listSearch }: { exam: ExamSummary; listSearch: string }) {
+  return (
+    <Link to={`/exams/${exam.id}`} state={{ listSearch }} className={`${cardFrameCls} group flex h-full items-center gap-2 px-4 py-2.5 hover:border-primary`}>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2">
+          <span className="font-semibold">{examShortName(exam)}</span>
+          {isNewSystem(exam) && <span className={badgeCls('primary')}>新制</span>}
+        </span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted tabular-nums">
+          {exam.question_count} 題
+          <ProgressBadge exam={exam} />
+        </span>
+      </span>
+      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted group-hover:text-primary" />
+    </Link>
   );
 }
 
@@ -121,6 +142,7 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const yearId = useId();
+  const Card = useIsDesktop() ? ExamCard : CompactExamCard;
   const kind = parseKindFilter(params.get('kind'));
   const byKind = useMemo(() => index.exams.filter((e) => matchesKind(e, kind)), [index, kind]);
   const years = useMemo(() => [...new Set(byKind.map((e) => e.year))].sort((a, b) => b - a), [byKind]);
@@ -262,10 +284,10 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
       {shown.length === 0 ? (
         <p className="rounded-card border border-dashed border-line p-6 text-center text-muted">沒有符合條件的考卷。</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3">
           {shown.map((exam) => (
             <li key={exam.id} className="min-w-0">
-              <ExamCard exam={exam} listSearch={location.search} />
+              <Card exam={exam} listSearch={location.search} />
             </li>
           ))}
         </ul>

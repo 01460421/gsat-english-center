@@ -8,6 +8,7 @@ import { NAV_GROUPS, PAGES, getPage, isDevPage, isPageEnabled, navPages, type Pa
 
 const READY: readonly PagePath[] = [
   '/',
+  '/chat',
   '/words',
   '/practice',
   '/vocabulary',
@@ -49,6 +50,14 @@ describe('modules.ts 的完成狀態', () => {
         if (other.path !== page.path) expect(page.summary, `${page.path} 的說明含「${other.title}」`).not.toContain(other.title);
       }
     }
+  });
+});
+
+describe('學習聊天（docs/design/chat.md）', () => {
+  it('緊接在首頁後面，不看功能開關', () => {
+    expect(navPages({ assistant: false }).slice(0, 2).map((p) => p.path)).toEqual(['/', '/chat']);
+    expect(getPage('/chat')).toMatchObject({ title: '學習聊天', group: 'start', icon: 'chat' });
+    expect(getPage('/chat').feature).toBeUndefined();
   });
 });
 

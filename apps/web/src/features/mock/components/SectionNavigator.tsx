@@ -129,7 +129,7 @@ export function QuestionPalette({ index, onGoQuestion }: { index: PaperIndex; on
                           done ? 'bg-primary text-on-primary' : 'border border-line bg-bg'
                         } ${s.id === active ? 'outline-2 outline-offset-1 outline-primary' : ''}`}
                       >
-                        <span className={label.length > 3 ? 'text-[0.65rem] leading-tight' : ''}>{label.replace('中譯英', '譯')}</span>
+                        <span className={label.length > 3 ? 'max-w-[2em] text-xs leading-tight' : ''}>{label.replace('中譯英', '譯')}</span>
                         {flag && (
                           <Flag aria-hidden="true" className="absolute -top-1 -right-1 size-4 rounded-full bg-badge-bg fill-badge-fg p-0.5 text-badge-fg" />
                         )}

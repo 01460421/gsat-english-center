@@ -39,6 +39,13 @@ describe('isFeaturesResponse', () => {
     expect('assistant' in FEATURES_OFF).toBe(false);
   });
 
+  it('chat 選填（學習聊天沒開、或只有管理員預覽時沒有這個欄位）；有的話必須是布林（docs/design/chat.md §1）', () => {
+    const base = { auth: true, ai: true, ocr: true, aiPaused: false, customEssay: true };
+    expect(isFeaturesResponse({ ...base, chat: true })).toBe(true);
+    for (const v of ['on', 'admin', null, 1]) expect(isFeaturesResponse({ ...base, chat: v }), String(v)).toBe(false);
+    expect('chat' in FEATURES_OFF).toBe(false);
+  });
+
   it('essayExemplars 選填（開關沒開、或只有管理員預覽時沒有這個欄位）；有的話必須是布林（docs/design/model-essays.md §7.5）', () => {
     const base = { auth: true, ai: true, ocr: true, aiPaused: false };
     expect(isFeaturesResponse({ ...base, essayExemplars: true })).toBe(true);

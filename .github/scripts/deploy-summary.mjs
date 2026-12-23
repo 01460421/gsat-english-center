@@ -119,15 +119,30 @@ export function zhExemplarMode(value) {
   return v === 'on' || v === 'admin' ? v : 'off';
 }
 
+/** apps/api/src/config.ts 的 CONFIG_DEFAULTS.AI_CHAT（off；test/deploy-summary.test.ts 比對兩邊）。 */
+export const CHAT_DEFAULT = 'off';
+
+/** wrangler.toml 的 AI_CHAT：回傳設定的字串；沒有這一行回 null（Worker 用預設值 off）。寫法的規則同 customEssayVarFrom。 */
+export function chatVarFrom(wranglerToml) {
+  const m = /^[ \t]*AI_CHAT[ \t]*=[ \t]*"([^"]*)"/m.exec(wranglerToml);
+  return m ? m[1] : null;
+}
+
+/** 和 apps/api/src/config.ts 的 featureModeSwitch 同一條規則（同 assistantMode）；沒設定或空白用預設值（off）。 */
+export function chatMode(value) {
+  const v = value === null || value === undefined || value.trim() === '' ? CHAT_DEFAULT : value.trim().toLowerCase();
+  return v === 'on' || v === 'admin' ? v : 'off';
+}
+
 const MODE_LABELS = { on: '對所有人開放', admin: '只有管理員能用', off: '關閉' };
 
 /**
  * @param {{
- *   features: { auth?: boolean, ai?: boolean, ocr?: boolean, aiPaused?: boolean, customEssay?: boolean, assistant?: boolean, assistantPhoto?: boolean, essayExemplars?: boolean,
+ *   features: { auth?: boolean, ai?: boolean, ocr?: boolean, aiPaused?: boolean, customEssay?: boolean, assistant?: boolean, assistantPhoto?: boolean, essayExemplars?: boolean, chat?: boolean,
  *     assistantSubjects?: Array<{ subject: string, photo: boolean, exemplar?: boolean }> },
  *   secretNames: string[], proxy: string, vercelTarget: string, appUrl: string, workerUrl: string, workerName: string,
  *   subdomain: string, customEssayVar: string | null, assistantVar?: string | null, assistantPhotoVar?: string | null,
- *   exemplarsVar?: string | null, subjectsVar?: string | null, subjectsPhotoVar?: string | null, zhExemplarVar?: string | null,
+ *   exemplarsVar?: string | null, subjectsVar?: string | null, subjectsPhotoVar?: string | null, zhExemplarVar?: string | null, chatVar?: string | null,
  * }} input
  */
 export function buildDeploySummary(input) {
@@ -186,6 +201,13 @@ export function buildDeploySummary(input) {
   const expZhExemplarOn = expZhOn && modeZhE === 'on';
   const zhExemplarVarLabel = `AI_ZH_EXEMPLAR：${zhExemplarVar === null ? `沒有設定，預設 ${ZH_EXEMPLAR_DEFAULT}` : JSON.stringify(zhExemplarVar)}`;
 
+  // 學習聊天：wrangler.toml 的值 → 模式（只有 on 會出現在 /api/features；和學習助手的開關互不影響）。
+  const chatVar = input.chatVar ?? null;
+  const modeC = chatMode(chatVar);
+  const chatOn = f.chat === true;
+  const expChatOn = f.ai === true && modeC === 'on';
+  const chatVarLabel = `AI_CHAT：${chatVar === null ? `沒有設定，預設 ${CHAT_DEFAULT}` : JSON.stringify(chatVar)}`;
+
   const rows = [
     ['Worker 網址', input.workerUrl],
     ['workers.dev 子網域', `${input.subdomain}.workers.dev`],
@@ -199,6 +221,7 @@ export function buildDeploySummary(input) {
     ['學習助手國文（assistantSubjects）', `${MODE_LABELS[modeZh]}（wrangler.toml 的 ${subjectsVarLabel('AI_ASSISTANT_SUBJECTS', subjectsVar)}）`],
     ['學習助手國文拍照（assistantSubjects.photo）', `${MODE_LABELS[modeZhP]}（wrangler.toml 的 ${subjectsVarLabel('AI_ASSISTANT_SUBJECTS_PHOTO', subjectsPhotoVar)}）`],
     ['學習助手國寫範文（assistantSubjects.exemplar）', `${MODE_LABELS[modeZhE]}（wrangler.toml 的 ${zhExemplarVarLabel}）`],
+    ['學習聊天（chat）', `${MODE_LABELS[modeC]}（wrangler.toml 的 ${chatVarLabel}）`],
     ['AI 全站暫停（aiPaused）', f.aiPaused ? '是' : '否'],
     ['Worker 上的機密（只列名稱）', [...names].join('、') || '（沒有）'],
     [`經 Vercel 代理的 ${input.appUrl}/api/health`, proxyOk ? '已接上' : '還沒接上'],
@@ -238,6 +261,11 @@ export function buildDeploySummary(input) {
       `學習助手國寫範文（assistantSubjects.exemplar）是「${onOff(zhExemplarOn)}」，和 wrangler.toml 的 ${zhExemplarVarLabel} 對不起來：新版本可能還沒傳到所有節點，幾分鐘後再打開 ${input.workerUrl}/api/features 確認（只有國文與範文都是 "on" 才會出現）；確認之前不要解除全站暫停。`,
     );
   }
+  if (f.ai && chatOn !== expChatOn) {
+    warnings.push(
+      `學習聊天（chat）是「${onOff(chatOn)}」，和 wrangler.toml 的 ${chatVarLabel} 對不起來：新版本可能還沒傳到所有節點，幾分鐘後再打開 ${input.workerUrl}/api/features 確認（只有 "on" 會出現在 /api/features）；確認之前不要解除全站暫停。`,
+    );
+  }
   const notices = [];
   if (f.ai && !customOn) {
     notices.push(
@@ -271,6 +299,13 @@ export function buildDeploySummary(input) {
     notices.push(
       '學習助手國寫範文是「只有管理員能用」：admin 模式只有管理員登入後看得到（/api/me 的 assistant_preview.subjects 的 exemplar），/api/features 不會出現；學生暫時用不到。' +
         `用 ADMIN_EMAIL 的帳號登入後打開 ${input.appUrl}/api/me 確認；要對所有學生開放，把 apps/api/wrangler.toml 的 AI_ZH_EXEMPLAR 改成 "on"；要完全關閉就改成 "off"。`,
+    );
+  }
+
+  if (f.ai && modeC === 'admin') {
+    notices.push(
+      '學習聊天是「只有管理員能用」：admin 模式只有管理員登入後看得到（/api/me 的 chat_preview），/api/features 不會出現；學生只有網站自己的 0 點回答。' +
+        `用 ADMIN_EMAIL 的帳號登入後打開 ${input.appUrl}/api/me 確認；要對所有學生開放，先完成 docs/design/chat.md §6 的步驟，再把 apps/api/wrangler.toml 的 AI_CHAT 改成 "on"；要完全關閉就改成 "off"。`,
     );
   }
 
@@ -311,6 +346,7 @@ function main() {
     subjectsVar: subjectsVars.subjects,
     subjectsPhotoVar: subjectsVars.photo,
     zhExemplarVar: zhExemplarVarFrom(toml),
+    chatVar: chatVarFrom(toml),
   });
   for (const [k, v] of s.rows) console.log(`${k}：${v}`);
   for (const w of s.warnings) console.log(`::warning::${w}`);

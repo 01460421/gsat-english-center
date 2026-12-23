@@ -15,6 +15,8 @@
  *   assistantPhoto assistant 有值而且拍照開關 AI_ASSISTANT_PHOTO 也是 on；同樣只在 on 時出現、值一定是 true。
  *   essayExemplars ai 為 true 且作文範文的總開關 AI_ESSAY_EXEMPLARS 是 on（docs/design/model-essays.md §7.5）；規則同 assistant：
  *            只在 on 時出現、值一定是 true；admin 模式不回任何欄位（管理員的預覽在 /api/me 的 exemplars_preview）。
+ *   chat     ai 為 true 且學習聊天的總開關 AI_CHAT 是 on（docs/design/chat.md §0 第 6 點）；規則同 assistant：只在 on 時出現、值一定是
+ *            true；admin 模式不回任何欄位（管理員的預覽在 /api/me 的 chat_preview）。和 AI_ASSISTANT 互不影響。
  *   assistantSubjects 英文以外的科目（docs/design/assistant-subjects.md §7.2、§7.5）：AI_ASSISTANT 與 AI_ASSISTANT_SUBJECTS
  *            都是 on 時才出現；每一科的 photo 由 Worker 依 AI_ASSISTANT_PHOTO 與 AI_ASSISTANT_SUBJECTS_PHOTO 算，前端只看這裡，
  *            不看 shared 的常數（Worker 與前端分開部署時，不會出現「前端顯示拍照、Worker 拒收」）。admin 模式不回
@@ -37,6 +39,8 @@ export interface FeaturesResponse {
   assistantPhoto?: boolean;
   /** 作文範文對所有已核准的學生開放（沒有這個欄位＝沒開放，或只有管理員預覽）。 */
   essayExemplars?: boolean;
+  /** 學習聊天（沒有這個欄位＝沒開放）。 */
+  chat?: boolean;
   /** 學習助手開放的英文以外科目與各科的拍照（沒有這個欄位＝只有英文）。前端用 assistSubjectAvailability 取認得的科目。 */
   assistantSubjects?: AssistSubjectAvailabilityRaw[];
 }
@@ -93,7 +97,7 @@ export function assistSubjectAvailability(list: readonly AssistSubjectAvailabili
 export const FEATURES_OFF: FeaturesResponse = Object.freeze({ auth: false, ai: false, ocr: false, aiPaused: false });
 
 /**
- * 型別守衛：四個欄位都必須是布林（代理回的 HTML 不算）；customEssay、assistant、assistantPhoto、essayExemplars 可以不存在
+ * 型別守衛：四個欄位都必須是布林（代理回的 HTML 不算）；customEssay、assistant、assistantPhoto、essayExemplars、chat 可以不存在
  * （舊版 Worker、開關沒開），存在時必須是布林；assistantSubjects 可以不存在，存在時是科目清單的形狀。
  */
 export function isFeaturesResponse(value: unknown): value is FeaturesResponse {
@@ -108,6 +112,7 @@ export function isFeaturesResponse(value: unknown): value is FeaturesResponse {
     (v['assistant'] === undefined || typeof v['assistant'] === 'boolean') &&
     (v['assistantPhoto'] === undefined || typeof v['assistantPhoto'] === 'boolean') &&
     (v['essayExemplars'] === undefined || typeof v['essayExemplars'] === 'boolean') &&
+    (v['chat'] === undefined || typeof v['chat'] === 'boolean') &&
     (v['assistantSubjects'] === undefined || isAssistSubjectAvailabilityList(v['assistantSubjects']))
   );
 }

@@ -590,6 +590,7 @@ export interface EssayGradingResult {
  * 網站題目已經有共用的範文時 0 點（不建立操作，不經這張表）。
  * assist_zh_exemplar 是學習助手國寫案例的整篇 AI 示範（國寫範文設計 §6；assist.ts 的 ASSIST_TASKS）：10 點（2026-10-31 由 8 點改來：
  * 範文改用 high effort，估計的每點成本才在 WORST_USD_PER_POINT 之內；試用帳號每天 10 點仍然看得了一篇）。
+ * assist_chat 是學習聊天的一輪（docs/design/chat.md §1；同樣登記在 ASSIST_TASKS）：2 點。
  */
 export const AI_TASKS = [
   'translation_grade',
@@ -601,6 +602,7 @@ export const AI_TASKS = [
   'assist_report',
   'essay_exemplars',
   'assist_zh_exemplar',
+  'assist_chat',
 ] as const;
 export type AiTask = (typeof AI_TASKS)[number];
 
@@ -614,6 +616,7 @@ export const AI_TASK_POINTS = {
   assist_report: 10,
   essay_exemplars: 8,
   assist_zh_exemplar: 10,
+  assist_chat: 2,
 } as const satisfies Record<AiTask, number>;
 
 /** 計入「作文每天篇數」的任務家族（AI_ESSAY_USER_DAY，預設 3 篇）。OCR 不算篇數。 */

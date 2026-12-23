@@ -10,6 +10,7 @@ import { PRACTICE_HISTORY_KEY, resetPracticeHistoryForTests } from '../features/
 import { MISTAKES_STORAGE_KEY, MISTAKES_SCHEMA, MISTAKES_VERSION } from '../features/vocab/lib/mistakes';
 import { SRS_SCHEMA, SRS_STORAGE_KEY, SRS_VERSION, dayKey } from '../features/vocab/lib/srs';
 import { resetVocabStoresForTests } from '../features/vocab/state';
+import { featureLine } from '../features/home/featureLines';
 import HomePage from './HomePage';
 
 const DAY = 86_400_000;
@@ -157,7 +158,7 @@ describe('首頁模組卡片', () => {
     // 學習助手的開關關著（沒有 Provider）：沒有它的卡片。
     expect(screen.getAllByRole('link').some((a) => a.getAttribute('href') === '/assistant')).toBe(false);
     for (const page of PAGES.filter((p) => p.isStudyModule && isPageEnabled(p, { assistant: false }))) {
-      const link = screen.getAllByRole('link').find((a) => a.getAttribute('href') === page.path && a.textContent?.includes(page.summary));
+      const link = screen.getAllByRole('link').find((a) => a.getAttribute('href') === page.path && a.textContent?.includes(`${page.title}${isDevPage(page) ? '開發中' : ''}${featureLine(page)}`));
       if (!link) throw new Error(`找不到 ${page.path} 的卡片`);
       if (isDevPage(page)) expect(within(link).getByText('開發中')).toBeInTheDocument();
       else expect(within(link).queryByText('開發中')).not.toBeInTheDocument();

@@ -25,17 +25,17 @@ function PromptCard({ prompt }: { prompt: EssayPrompt }) {
   const requirement = essayRequirement(prompt);
   const origin = useListOriginState();
   return (
-    <Link to={`/writing/essay/${encodeURIComponent(prompt.exam_id)}`} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-2`}>
+    <Link to={`/writing/essay/${encodeURIComponent(prompt.exam_id)}`} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
       <span className="flex items-start gap-2">
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <span className="text-lg font-semibold">{examRefLabel(prompt)}</span>
+          <span className="font-semibold lg:text-lg">{examRefLabel(prompt)}</span>
           {prompt.essay_type && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">{ESSAY_TYPE_LABELS[prompt.essay_type] ?? '其他'}</span>}
           {prompt.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
         </span>
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
+        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
       </span>
-      {prompt.stem && <span className="line-clamp-3 break-words text-[0.95rem]">{prompt.stem.replace(/^提示[︰:：]\s*/, '')}</span>}
-      <span className="text-sm text-muted">
+      {prompt.stem && <span className="line-clamp-2 break-words text-[0.95rem] max-lg:text-sm lg:line-clamp-3">{prompt.stem.replace(/^提示[︰:：]\s*/, '')}</span>}
+      <span className="text-sm text-muted max-lg:hidden">
         {[requirement, prompt.figures.length > 0 ? `附 ${prompt.figures.length} 張圖（文字描述）` : null].filter(Boolean).join('・')}
       </span>
     </Link>
@@ -99,7 +99,7 @@ export function EssayPromptList({
   };
   return (
     <div className={`space-y-6 ${className}`}>
-      {data.status === 'loading' && <Loading>題目載入中…</Loading>}
+      {data.status === 'loading' && <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>}
       {data.status === 'error' && <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />}
       {data.status === 'ready' && <EssayLists prompts={data.value.prompts} kind={kind} onKind={setKind} headingLevel={headingLevel} legend={filterLegend} />}
       <footer className={`${calloutCls} text-sm text-muted`}>
@@ -144,7 +144,7 @@ function EssayLists({
               {EXAM_KIND_LABELS[k]}
               <span className="ml-2 text-sm font-normal text-muted">{list.length} 題</span>
             </Heading>
-            <ul className="grid gap-3 md:grid-cols-2 lg:@wide/main:grid-cols-3">
+            <ul className="grid gap-2 md:grid-cols-2 lg:gap-3 lg:@wide/main:grid-cols-3">
               {list.map((p) => (
                 <li key={p.exam_id} className="min-w-0">
                   <PromptCard prompt={p} />

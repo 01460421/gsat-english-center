@@ -13,8 +13,12 @@ import { Layout } from './components/Layout';
 import { PAGES, type PagePath } from './modules';
 import HomePage from './pages/HomePage';
 
+/** 學習聊天（docs/design/chat.md §3）：/chat（新對話）與 /chat/:id 是同一頁。 */
+const ChatPage = lazy(() => import('./features/chat/ChatPage'));
+
 const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/': HomePage,
+  '/chat': ChatPage,
   '/words': lazy(() => import('./pages/WordsPage')),
   '/practice': lazy(() => import('./features/practice/PracticeHome')),
   '/vocabulary': lazy(() => import('./pages/VocabularyPage')),
@@ -118,6 +122,7 @@ export function App() {
             <Route key={path} path={path.slice(1)} element={<Page />} />
           );
         })}
+        <Route path="chat/:id" element={<ChatPage />} />
         <Route path="exams/:examId" element={<ExamPaperPage />} />
         <Route path="mock/report/:attemptId" element={<MockReportPage />} />
         <Route path="mock/:paperId" element={<MockSessionPage />} />

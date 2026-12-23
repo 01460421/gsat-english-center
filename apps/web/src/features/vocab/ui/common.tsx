@@ -12,9 +12,10 @@ import { INTERNAL_NAV_STATE, useVocabLocation, vocabSearch } from '../navigation
 import { btnSecondary, cardCls, iconBtn, NEW_TAB_HINT } from './styles';
 import { badgeShapeCls } from '../../../components/ui/Badge';
 
+/** 先佔一個畫面高，資料到了下面的出處說明不會被推動。 */
 export function LoadingBlock({ label = '載入中…' }: { label?: string }) {
   return (
-    <p role="status" className="py-10 text-center text-muted">
+    <p role="status" className="min-h-dvh py-10 text-center text-muted">
       {label}
     </p>
   );

@@ -96,7 +96,12 @@ export interface Env {
   AI_ZH_EXEMPLAR?: string;
   /** 學習助手解析與報告的 effort（預設 medium）。 */
   AI_EFFORT_ASSIST?: string;
-  /** 學習助手追問的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
+  /**
+   * 學習聊天的總開關（docs/design/chat.md §0 第 6 點）：同樣只認 on、admin，其他一律關；沒設定時用 config.ts 的預設值 off。
+   * 和 AI_ASSISTANT 互不影響。
+   */
+  AI_CHAT?: string;
+  /** 學習助手追問與學習聊天的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
   AI_EFFORT_CHAT?: string;
   /**
    * 作文範文的總開關（docs/design/model-essays.md §7.5）：規則同 AI_ASSISTANT（只認 on、admin，其他任何值都當成關；沒設定時

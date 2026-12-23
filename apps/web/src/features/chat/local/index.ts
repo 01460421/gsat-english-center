@@ -1,0 +1,26 @@
+/**
+ * 第一層（docs/design/chat.md §0）：在瀏覽器裡用本站資料回答，不呼叫 AI、不用登入、0 點。
+ * planLocal 是同步的，按鈕在送出之前就能寫明「0 點」還是要花點數；字表只有真的要查單字時才下載。
+ */
+import type { ChatLinkCode, ChatSubject } from '@gsat/shared';
+import type { VocabIndexEntry } from '../../../data/vocab';
+import { findFeature } from './feature';
+import { lookupWord, parseWordQuery, type WordHit } from './word';
+
+export type LocalPlan = { kind: 'word'; word: string } | { kind: 'links'; links: ChatLinkCode[] };
+export type LocalAnswer = { kind: 'word'; word: string; hits: WordHit[] } | { kind: 'links'; links: ChatLinkCode[] };
+
+/** 這一句由第一層處理嗎（查單字還不知道字表有沒有）；null＝第一層不處理。 */
+export function planLocal(text: string, subject: ChatSubject = 'english', inThread = false): LocalPlan | null {
+  const word = parseWordQuery(text, inThread);
+  if (word !== null) return { kind: 'word', word };
+  const links = findFeature(text, subject);
+  return links ? { kind: 'links', links } : null;
+}
+
+/** 第一層的回答；字表沒有這個字、或不屬於第一層時回 null。字表下載失敗會丟出 DataLoadError。 */
+export async function answerLocally(plan: LocalPlan | null, loadEntries: () => Promise<readonly VocabIndexEntry[]>): Promise<LocalAnswer | null> {
+  if (plan === null || plan.kind === 'links') return plan;
+  const hits = lookupWord(plan.word, await loadEntries());
+  return hits.length > 0 ? { kind: 'word', word: plan.word, hits } : null;
+}

@@ -10,12 +10,15 @@
  * （國文和英文同名的 careless、time、knowledge_gap 不會進英文的弱點與加強卷）。
  * 國寫範文（國寫範文設計 §1、§9.1）：turn 在資料庫是 followup（assist_turns 的 CHECK 只允許 ocr／analyze／followup），
  * meta_json.task＝'zh_exemplar'；畫面形狀的 kind 是 'zh_exemplar'（toTurnView、toDetail 的 pending 都用 turnKindOf）。
+ * 學習聊天（docs/design/chat.md §1）：對話也放在這兩張表（source＝'chat'），學習助手的每一條讀寫都排除（NOT_CHAT_SQL）；
+ * 對話只從 src/chat/ 讀寫。
  */
 import {
   AI_REFUND_REASONS,
   ASSIST_DETECTED_SUBJECTS,
   ASSIST_DOUBT_KINDS,
   assistSubjectFromRef,
+  CHAT_SOURCE,
   isSubjectErrorCode,
   type AiRefundReason,
   type AssistDetectedSubject,
@@ -111,7 +114,10 @@ const CASE_COLUMNS = `id, user_id, source, kind, ref_json, trust, section, title
   torn_with, doubt_text, hint_first, status, verdict, skills_json, errors_json, understood, rating, note_text, cache_key, analyses, followups,
   d8_hidden, injection_flag, safety_flag, created_at, updated_at, expires_at`;
 
-const SELECT_CASE = `SELECT ${CASE_COLUMNS} FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND expires_at > ?3`;
+/** 排除學習聊天的對話（SQL 條件；接在沒有表別名的 assist_cases 查詢後面）。 */
+export const NOT_CHAT_SQL = `source <> '${CHAT_SOURCE}'`;
+
+const SELECT_CASE = `SELECT ${CASE_COLUMNS} FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND expires_at > ?3 AND ${NOT_CHAT_SQL}`;
 
 /** 案例的科目（SQL 式子）：ref_json.subject，沒有就是英文。列表篩選、同科計數、報告彙整、匯出都用它。 */
 export const CASE_SUBJECT_SQL = `COALESCE(json_extract(ref_json, '$.subject'), 'english')`;
@@ -120,7 +126,7 @@ const C_SUBJECT_SQL = `COALESCE(json_extract(c.ref_json, '$.subject'), 'english'
 
 /** 列表（新到舊，更新時間＋id 的游標；section、subject 可為 NULL＝不篩選）。 */
 const LIST_CASES = `SELECT ${CASE_COLUMNS} FROM assist_cases
-  WHERE user_id = ?1 AND expires_at > ?2 AND (?3 IS NULL OR section = ?3)
+  WHERE user_id = ?1 AND expires_at > ?2 AND ${NOT_CHAT_SQL} AND (?3 IS NULL OR section = ?3)
     AND (?4 IS NULL OR updated_at < ?4 OR (updated_at = ?4 AND id < ?5))
     AND (?7 IS NULL OR ${CASE_SUBJECT_SQL} = ?7)
   ORDER BY updated_at DESC, id DESC
@@ -193,7 +199,7 @@ export function toSummary(row: CaseRow): AssistCaseSummary {
   };
 }
 
-function failureOf(value: string | null): AiRefundReason | null {
+export function failureOf(value: string | null): AiRefundReason | null {
   if (value === null) return null;
   return (AI_REFUND_REASONS as readonly string[]).includes(value) ? (value as AiRefundReason) : 'internal';
 }
@@ -257,7 +263,7 @@ export async function historyLine(db: D1Database, row: CaseRow, now: number): Pr
   const res = await db
     .prepare(
       `SELECT c.id FROM assist_cases c, json_each(c.errors_json) j
-        WHERE c.user_id = ?1 AND c.expires_at > ?2 AND j.value = ?3 AND ${C_SUBJECT_SQL} = ?4
+        WHERE c.user_id = ?1 AND c.expires_at > ?2 AND c.${NOT_CHAT_SQL} AND j.value = ?3 AND ${C_SUBJECT_SQL} = ?4
         ORDER BY c.updated_at DESC, c.id DESC LIMIT 200`,
     )
     .bind(row.user_id, now, code, subject)
@@ -275,7 +281,7 @@ export async function errorCounts(db: D1Database, userId: number, now: number, s
   const res = await db
     .prepare(
       `SELECT j.value AS code, COUNT(DISTINCT c.id) AS n FROM assist_cases c, json_each(c.errors_json) j
-        WHERE c.user_id = ?1 AND c.expires_at > ?2 AND ${C_SUBJECT_SQL} = ?3 GROUP BY j.value ORDER BY n DESC, j.value`,
+        WHERE c.user_id = ?1 AND c.expires_at > ?2 AND c.${NOT_CHAT_SQL} AND ${C_SUBJECT_SQL} = ?3 GROUP BY j.value ORDER BY n DESC, j.value`,
     )
     .bind(userId, now, subject)
     .all<{ code: unknown; n: number }>();

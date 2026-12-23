@@ -17,8 +17,11 @@ import { useIsDesktop } from '../lib/media';
 import { getPage } from '../modules';
 import { calloutCls } from '../components/ui/Card';
 
+/** 頁首的說明：年度範圍與兩種作答模式合成一段（取代原本的摘要＋一段說明）。 */
+const SUMMARY = '學測 83–115、指考 91–110 學年度英文考科整份作答。練習模式每題寫完就能看答案；考試模式計時，交卷後計分。進度存在這台裝置。';
+
 export default function ExamsPage() {
-  const page = getPage('/exams');
+  const page = { ...getPage('/exams'), summary: SUMMARY };
   const [retry, setRetry] = useState(0);
   const isDesktop = useIsDesktop();
   const [listView] = useDesktopPref<ListViewPref>('list-view:exams', 'table');
@@ -33,7 +36,7 @@ export default function ExamsPage() {
     <DataErrorBoundary key={retry} onRetry={handleRetry}>
       <Suspense
         fallback={
-          <p role="status" className="py-10 text-center text-muted">
+          <p role="status" className="min-h-dvh py-10 text-center text-muted">
             考卷清單載入中…
           </p>
         }
@@ -47,9 +50,6 @@ export default function ExamsPage() {
       <article className="bleed">
         <PageHeader page={page} className="[&>p]:max-w-3xl" />
         <div className="grid grid-cols-1 gap-4">
-          <p className="max-w-3xl text-[0.95rem]">
-            點選考卷開始作答：<strong>練習模式</strong>每題寫完就能看答案（有公布統計的試卷另附全國答對率）；<strong>考試模式</strong>依考卷時間倒數計時，交卷後計分。進度會自動存在這台裝置。
-          </p>
           {list}
           <footer className={`${calloutCls} max-w-3xl text-sm text-muted`}>
             試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。
@@ -64,9 +64,6 @@ export default function ExamsPage() {
     <article className="lg:bleed lg:[&>*]:max-w-[59rem]">
       <PageHeader page={page} />
       <div className="grid grid-cols-1 gap-4">
-        <p className="text-[0.95rem]">
-          點選考卷開始作答：<strong>練習模式</strong>每題寫完就能看答案（有公布統計的試卷另附全國答對率）；<strong>考試模式</strong>依考卷時間倒數計時，交卷後計分。進度會自動存在這台裝置。
-        </p>
         {list}
         <footer className={`${calloutCls} text-sm text-muted`}>
           試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。

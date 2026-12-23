@@ -50,6 +50,8 @@ import { fileURLToPath } from 'node:url';
 import {
   assistantMode,
   assistantVarsFrom,
+  chatMode,
+  chatVarFrom,
   customEssayExpected,
   customEssayVarFrom,
   exemplarsMode,
@@ -1381,6 +1383,7 @@ async function main() {
           ...(assistantPhotoOn ? { assistantPhoto: true } : {}),
           ...(exemplarsOn ? { essayExemplars: true } : {}),
           ...(zhOn ? { assistantSubjects: [{ subject: 'chinese', photo: zhPhotoOn, ...(zhExemplarToml === 'on' ? { exemplar: true } : {}) }] } : {}),
+          ...(chatMode(chatVarFrom(wranglerToml)) === 'on' ? { chat: true } : {}),
         };
         same(r.json, expected, 'features');
       },
@@ -1645,7 +1648,7 @@ async function main() {
       same([q.json.essays.day_used, q.json.concurrent.active], [2, 0], '今日作文篇數（退還的不算）與進行中任務');
       check(q.json.points.day_limit >= 100_000_000, '管理員的上限應該是「不限」');
       // task_points 列出全部任務（含學習助手的四種與作文範文；AI_TASK_POINTS）。
-      same(q.json.task_points, { ...POINTS, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: EXEMPLAR_POINTS, assist_zh_exemplar: ZH_EXEMPLAR_POINTS }, 'task_points');
+      same(q.json.task_points, { ...POINTS, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: EXEMPLAR_POINTS, assist_zh_exemplar: ZH_EXEMPLAR_POINTS, assist_chat: 2 }, 'task_points');
       return `day_used=${q.json.points.day_used}、essays=${q.json.essays.day_used}、上限 ${q.json.points.day_limit}（不限）`;
     });
 

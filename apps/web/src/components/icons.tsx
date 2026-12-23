@@ -13,6 +13,7 @@ import {
   Info,
   Languages,
   MessageCircleQuestionMark,
+  MessagesSquare,
   Newspaper,
   NotebookPen,
   PenLine,
@@ -29,6 +30,7 @@ import type { IconKey } from '../modules';
 
 const ICONS: Record<IconKey, LucideIcon> = {
   home: House,
+  chat: MessagesSquare,
   words: BookA,
   practice: Dumbbell,
   vocabulary: SpellCheck,

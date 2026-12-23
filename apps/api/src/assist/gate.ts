@@ -18,11 +18,14 @@ export async function sessionUser(c: Context<AppEnv>): Promise<SessionUser> {
   return user;
 }
 
-/** 寫入類端點的開關、核准、設定與 D8 檢查（順序見檔頭）。 */
-export async function writeGate(c: Context<AppEnv>): Promise<{ user: SessionUser; config: AppConfig; fp: D8Fingerprints }> {
+/** 寫入類端點的開關、核准、設定與 D8 檢查（順序見檔頭）。access：開關的判斷，預設是學習助手的；學習聊天傳 chatAccess。 */
+export async function writeGate(
+  c: Context<AppEnv>,
+  access: (config: AppConfig, role: SessionUser['role']) => { enabled: boolean } = assistantAccess,
+): Promise<{ user: SessionUser; config: AppConfig; fp: D8Fingerprints }> {
   const user = await sessionUser(c);
   const config = loadConfig(c.env);
-  if (!assistantAccess(config, user.role).enabled) throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
+  if (!access(config, user.role).enabled) throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
   assertAiApproved(user);
   if (!config.ai.configured || !c.env.AI_QUEUE) throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
   const fp = await requireD8Fingerprints(c.env.DB);

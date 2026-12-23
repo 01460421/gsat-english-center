@@ -134,10 +134,18 @@ AI_ZH_EXEMPLAR = "on"
 #   系統提示命中 1 小時快取時約 0.023–0.024）、max_tokens 20,000（tasks.ts 的 ZH_TASK_SIZES）。
 #   第 14 天依 ai_calls（task＝assist_zh_exemplar）的冷快取平均重算；超過門檻時先改回 "medium"（不必改程式，點數照舊也在門檻內）。
 AI_EFFORT_ZH_EXEMPLAR = "high"
-# 學習助手的 effort：解析與報告、追問（模型一律用 AI_MODEL_DEFAULT）。
+# 學習助手的 effort：解析與報告、追問與學習聊天（模型一律用 AI_MODEL_DEFAULT）。
 AI_EFFORT_ASSIST = "medium"
 AI_EFFORT_CHAT = "low"
 # 學習助手讀網站公開題目檔的來源（SITE_DATA_ORIGIN）：不設＝APP_ORIGIN（正式站不用設；只有 local-e2e 指到假的靜態檔伺服器）。
+
+# 學習聊天（docs/design/chat.md；自由提問，每輪 2 點）：只認 "on"、"admin"，其他任何值都當成關（fail closed）。
+#   和 AI_ASSISTANT 互不影響。關閉或 admin 時，網站自己的 0 點回答（查單字、找功能）照常。
+# 目前是 "admin"：沒有用真模型測過，站主先用管理員帳號試用。改成 "on" 之前要先把聊天補進隱私權說明、服務條款與 AI 同意書，
+#   三個版本日期一起升版（docs/design/chat.md §6）。
+# 緊急關閉：先在 /admin 按「AI 全站暫停」止血，再把這一行改成 "off" 推到 main。已經排隊的照常完成；學生仍然可以看與刪除之前的對話。
+# 這一行是例外：src/config.ts 的程式預設固定是 off（[vars] 漏設時偏向關），不用跟著改（test/skeleton.test.ts）。
+AI_CHAT = "admin"
 
 # 作文範文（docs/design/model-essays.md §7.5；輸入或選一個作文題目，AI 寫出基礎版、穩健版、頂標版三篇範文）。
 # 只認 "on"、"admin"，其他任何值都當成關（fail closed）：

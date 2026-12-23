@@ -90,7 +90,7 @@ export interface TaskConfig {
 }
 
 /**
- * 逾時（毫秒）：OCR 90 秒、中譯英 120 秒、作文 240 秒（§6.2 第 16 條）；學習助手的轉錄與追問 90 秒、解析 180 秒
+ * 逾時（毫秒）：OCR 90 秒、中譯英 120 秒、作文 240 秒（§6.2 第 16 條）；學習助手的轉錄與追問、學習聊天 90 秒、解析 180 秒
  * （題組 2 題以上 240 秒，見 taskConfig）、報告 240 秒（docs/design/learning-assistant.md §4.7.1）；作文範文與國寫範文 240 秒
  * （docs/design/model-essays.md §3.1；國寫範文設計 §6）。
  */
@@ -104,6 +104,7 @@ export const TASK_TIMEOUT_MS = {
   assist_report: 240_000,
   essay_exemplars: 240_000,
   assist_zh_exemplar: 240_000,
+  assist_chat: 90_000,
 } as const satisfies Record<AiTask, number>;
 /** 學習助手的題組解析（2 題以上）的逾時。 */
 export const ASSIST_ANALYZE_GROUP_TIMEOUT_MS = 240_000;
@@ -301,6 +302,19 @@ export function taskConfig(task: AiTask, config: AppConfig, size?: AssistTaskSiz
         // 系統提示＋上下文 block（題目、解析摘要）＋對話（≤ 3,000 字元）＋這一輪的問題。
         inputTokensEstimate: 14_000,
         calls: [{ role: 'tutor', model: models.default, effort: effort.chat, maxTokens: 5_000, framework: 'assist', systemCacheTtl: '1h' }],
+        family: null,
+      };
+    case 'assist_chat':
+      // 學習聊天的一輪（docs/design/chat.md §1）：預扣依最壞情況，實際估計見 §5。
+      return {
+        task,
+        points: AI_TASK_POINTS[task],
+        target: { kind: 'assist_turn' },
+        timeoutMs: TASK_TIMEOUT_MS[task],
+        maxRetries: SDK_MAX_RETRIES,
+        // 系統提示＋先前對話（≤ CHAT_LIMITS.contextChars 字元）＋這一則提問。
+        inputTokensEstimate: 9_000,
+        calls: [{ role: 'tutor', model: models.default, effort: effort.chat, maxTokens: 4_000, framework: 'assist', systemCacheTtl: '1h' }],
         family: null,
       };
     case 'assist_report':

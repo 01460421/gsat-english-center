@@ -10,7 +10,7 @@
  * 清單（名稱＋配分一行、內容下一行）。這一小塊沒有輸入元件，換樹沒有焦點問題（R4）。
  *
  * 本站自組模擬考（docs/design/bank-mock.md §2.1）：bankMockVisible() 為真時，在 <MockPaperList /> 之後 lazy 載入
- * 「本站自組模擬考」區塊（手機、桌機兩棵樹都在「考前節奏建議」之前），Intro 加一句「級分與五標只適用於歷屆卷。」與跳到 #bank-mock 的連結，
+ * 「本站自組模擬考」區塊（手機、桌機兩棵樹都在「考前節奏建議」之前），BankIntro 加一句「級分與五標只適用於歷屆卷。」與跳到 #bank-mock 的連結，
  * 頁尾聲明加一行。為假時這一頁和原本完全相同。
  */
 import { Suspense, lazy, useState, type ReactNode } from 'react';
@@ -30,19 +30,17 @@ const PARTS = [
 /** 本站自組模擬考的區塊（組卷程式只在這個區塊用到，lazy 載入）。 */
 const BankMockSection = lazy(() => import('../features/mock/bank/BankMockSection'));
 
-function Intro({ className, bank = false }: { className?: string; bank?: boolean }) {
+/** 頁首的說明：卷別、計時與成績單合成一段（取代原本的摘要＋一段說明）。 */
+const SUMMARY = '111–115 學測與 115 參考試卷整份計時作答，100 分鐘。考試中不顯示答案與提示；交卷後看原得總分、各大題得分、級分（非官方）與五標位置。成績只存在這台裝置。';
+
+/** 有本站自組模擬考時才有的一句說明與跳到那一區的連結。 */
+function BankIntro({ className = '' }: { className?: string }) {
   return (
-    <p className={className ? `text-[0.95rem] ${className}` : 'text-[0.95rem]'}>
-      用大考中心公布的真題整份計時作答：100 分鐘倒數、一次一個大題、不確定的題目可以標記；交卷後看原得總分、各大題得分與用時、
-      <strong>級分（非官方）</strong>與五標位置。考試中不提供答案與提示。作答與成績只存在這台裝置的瀏覽器。
-      {bank && (
-        <>
-          級分與五標只適用於歷屆卷。
-          <a href="#bank-mock" className="mt-1 flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
-            也可以從本站題庫依難度組一份新卷 ↓
-          </a>
-        </>
-      )}
+    <p className={`text-[0.95rem] ${className}`}>
+      級分與五標只適用於歷屆卷。
+      <a href="#bank-mock" className="flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+        也可以從本站題庫依難度組一份新卷 ↓
+      </a>
     </p>
   );
 }
@@ -59,16 +57,17 @@ export default function MockExamPage() {
   const [pdfVisible] = useState(pdfDownloadVisible);
   const [bankVisible] = useState(bankMockVisible);
   const isDesktop = useIsDesktop();
+  const page = { ...getPage('/mock'), summary: SUMMARY };
   const { wide } = useMainTier();
   if (isDesktop) {
     const rhythm = <Rhythm pdfVisible={pdfVisible} partsAsList={wide} />;
     return (
       // text-pretty：列式卡片與右欄的欄寬窄，段落最後一行不要只剩一兩個字。
       <article className="bleed text-pretty">
-        <PageHeader page={getPage('/mock')} className="[&>p]:max-w-3xl" />
+        <PageHeader page={page} className="[&>p]:max-w-3xl" />
         <div className="grid grid-cols-1 gap-4 @wide/main:grid-cols-[minmax(0,1fr)_20rem] @wide/main:items-start @wide/main:gap-8">
           <div className="grid min-w-0 grid-cols-1 gap-4">
-            <Intro className="max-w-3xl" bank={bankVisible} />
+            {bankVisible && <BankIntro className="max-w-3xl" />}
             <MockPaperList />
             {bankVisible && <BankSection />}
             <Disclaimer className="max-w-3xl" bank={bankVisible} />
@@ -81,8 +80,8 @@ export default function MockExamPage() {
     );
   }
   return (
-    <ModulePage page={getPage('/mock')}>
-      <Intro bank={bankVisible} />
+    <ModulePage page={page}>
+      {bankVisible && <BankIntro />}
       <MockPaperList />
       {bankVisible && <BankSection />}
       <Rhythm pdfVisible={pdfVisible} />

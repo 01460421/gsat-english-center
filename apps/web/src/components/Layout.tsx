@@ -1,13 +1,12 @@
 /**
  * 全站版面（手機優先）。
  *
- *   手機（< lg）：頂端列（站名＋主題切換）＋內容＋底部導覽（4 個常用頁＋「更多」）。
- *                 頁面一共 15 個，全部塞進底部會擠到點不準，所以其他頁收進「更多」面板。
+ *   手機（< lg）：頂端列（站名＋主題切換）＋內容＋底部導覽（首頁、聊天、單字、歷屆試題＋「更多」），其他頁收進「更多」面板。
  *   桌機（≥ lg）：左側固定側邊欄，沒有底部導覽（docs/design/desktop-ui.md §3）。側邊欄分三段：
  *                 品牌列（＋收合鈕）｜可捲動的導覽清單（依 modules.ts 的 NAV_GROUPS 分組，「其他」群組除外）｜
  *                 底部工具列（帳號或登入、主題、快捷鍵、設定、關於）。
  *
- * 手機與平板（< 1024px）的畫面逐像素不變（設計文件 §2.1）：桌機的改動只放在 lg: 起的 class、只在 ≥ lg 才掛載的元件，
+ * 手機與平板（< 1024px）：桌機的改動只放在 lg: 起的 class、只在 ≥ lg 才掛載的元件，
  * 或 useIsDesktop() 為真才作用的行為；改版前後用 tests/visual 的截圖逐像素比對。
  *
  * 頁面元件是按需載入的，Suspense 與錯誤邊界只包住內容區：載入中或載入失敗時導覽列仍可操作。
@@ -48,7 +47,7 @@ import {
   type SidebarState,
 } from '../lib/media';
 import { usePageFeatureFlags } from '../features/assistant/lib/useAssistantEnabled';
-import { APP_NAME, BOTTOM_NAV_PATHS, NAV_GROUPS, PAGES, isPageEnabled, type PageMeta } from '../modules';
+import { APP_NAME, NAV_GROUPS, PAGES, getPage, isPageEnabled, type PageMeta, type PagePath } from '../modules';
 import { LeaveSessionDialog, type LeavePrompt } from './desktop/LeaveSessionDialog';
 import { OpenShortcutHelpContext } from './desktop/shortcutHelpContext';
 import { Tooltip, useTooltipTarget } from './desktop/Tooltip';
@@ -74,7 +73,7 @@ function Brand() {
 // ───────────────────────── 桌機側邊欄（只在 ≥ lg 顯示） ─────────────────────────
 
 /**
- * 導覽清單的一項：26px 高（視窗內高 ≥ 800px 時 32px；收合時 24px，都 ≥ 24px，WCAG 2.5.8）。高度預算見 docs/design/desktop-polish.md
+ * 導覽清單的一項：24px 高（視窗內高 ≥ 800px 時 32px；都 ≥ 24px，WCAG 2.5.8）。高度預算見 docs/design/desktop-polish.md
  * §8.2：1366×640 放得下 6 個清單群組（加上「數學」）而不用捲。目前頁除了底色，左側另有 3px 的色條（框線，§4.11）。
  * 高對比模式（forced-colors）會拿掉底色，而且把透明的框線換成系統色，每一項都會出現同樣的色條：所以非目前頁的色條
  * 指定成 Canvas（和背景同色、看不見），目前頁指定成 Highlight（作者指定的系統色不會被換掉），收合時也看得出目前頁。
@@ -88,7 +87,7 @@ function SidebarLink({ page, active, collapsed }: { page: PageMeta; active: bool
       aria-current={active ? 'page' : undefined}
       data-tip={collapsed ? page.navLabel : undefined}
       className={`flex items-center gap-3 rounded-nav border-l-[3px] text-[0.95rem] leading-6 ${
-        collapsed ? 'justify-center px-0 py-0.5' : 'py-px pr-3 pl-[0.5625rem] tall:py-1'
+        collapsed ? 'justify-center px-0' : 'pr-3 pl-[0.5625rem] tall:py-1'
       } ${
         active
           ? 'border-primary bg-primary-soft font-semibold text-primary forced-colors:border-[color:Highlight]'
@@ -368,8 +367,11 @@ function TopBar() {
   );
 }
 
+/** 底部導覽的四個常用頁（第五項是「更多」）；label 沒給時用 navLabel。 */
+const BOTTOM_ITEMS: readonly { path: PagePath; label?: string }[] = [{ path: '/' }, { path: '/chat', label: '聊天' }, { path: '/words' }, { path: '/exams' }];
+
 const bottomItemClass = (active: boolean) =>
-  `flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[0.7rem] leading-tight ${
+  `flex min-w-0 flex-1 min-h-14 flex-col items-center justify-center gap-0.5 py-1.5 text-xs leading-tight ${
     active ? 'font-semibold text-primary' : 'text-muted'
   }`;
 
@@ -383,13 +385,14 @@ function BottomNav({
   moreButtonRef: RefObject<HTMLButtonElement | null>;
 }) {
   const location = useLocation();
-  const bottomPages = BOTTOM_NAV_PATHS.map((path) => PAGES.find((p) => p.path === path)).filter(
-    (p): p is (typeof PAGES)[number] => p !== undefined,
-  );
+  const bottomPages = BOTTOM_ITEMS.map(({ path, label }) => {
+    const page = getPage(path);
+    return { ...page, navLabel: label ?? page.navLabel };
+  });
   // 目前所在頁不在底部的 4 個常用頁裡時，「更多」要亮起來，使用者才知道自己在哪一區。
   // 用前綴比對而不是完全相同：子頁（/exams/gsat-115）屬於「歷屆試題」，NavLink 已經把它標成目前頁，
   // 完全比對的話「更多」也會一起亮，畫面上同時有兩個「目前位置」。首頁 '/' 是所有路徑的前綴，要另外判斷。
-  const inMore = !BOTTOM_NAV_PATHS.some((p) =>
+  const inMore = !BOTTOM_ITEMS.some(({ path: p }) =>
     p === '/' ? location.pathname === '/' : location.pathname === p || location.pathname.startsWith(`${p}/`),
   );
   return (
@@ -401,7 +404,7 @@ function BottomNav({
         {bottomPages.map((page) => (
           <li key={page.path} className="flex min-w-0 flex-1">
             <NavLink to={page.path} end={page.path === '/'} className={({ isActive }) => bottomItemClass(isActive)}>
-              <PageIcon icon={page.icon} className="size-6" />
+              <PageIcon icon={page.icon} className="size-5.5" />
               <span className="max-w-full truncate">{page.navLabel}</span>
             </NavLink>
           </li>
@@ -415,7 +418,7 @@ function BottomNav({
             aria-expanded={menuOpen}
             className={bottomItemClass(inMore || menuOpen)}
           >
-            <Ellipsis aria-hidden="true" className="size-6" />
+            <Ellipsis aria-hidden="true" className="size-5.5" />
             <span>更多</span>
           </button>
         </li>
@@ -516,7 +519,7 @@ function SiteFooter({ mode, onOpenHelp, onLinkClickCapture }: { mode: WidthMode;
   return (
     <footer
       onClickCapture={onLinkClickCapture}
-      className={`mx-auto max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:w-full lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${FOOTER_MODE_CLASSES[mode]}`}
+      className={`mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${FOOTER_MODE_CLASSES[mode]}`}
     >
       <nav aria-label="網站資訊" className={`flex flex-wrap gap-x-5 lg:border-t lg:border-line ${mode === 'list' ? 'lg:bleed' : ''}`}>
         <NavLink to="/privacy" className={linkCls}>
@@ -620,11 +623,19 @@ function ShortcutHelpUnavailable({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** 頁面載入中：標題與兩張卡片的骨架，先佔住高度（docs/design/css-overhaul.md §7.2）。 */
 function PageLoading() {
   return (
-    <p role="status" className="py-10 text-center text-muted">
-      載入中…
-    </p>
+    <div className="min-h-dvh">
+      <p role="status" className="sr-only">
+        載入中…
+      </p>
+      <div aria-hidden="true" className="space-y-4">
+        <div className="h-11 w-1/2 max-w-sm rounded-control bg-surface-2" />
+        <div className="h-36 rounded-card bg-surface-2" />
+        <div className="h-36 rounded-card bg-surface-2" />
+      </div>
+    </div>
   );
 }
 
@@ -724,16 +735,16 @@ export function Layout() {
         />
         <TopBar />
         {/*
-          ≥ lg：main 是 container（@container/main，分欄看它的內容寬，§2.2）、直排 flex 讓頁尾貼底；
-          內容容器一定要 lg:w-full：flex 直排容器裡左右 margin: auto 的子元素不會被拉伸，會縮成內容寬度。
+          main 撐滿視窗高、直排 flex：頁尾在頁面載入前後都在底部，不會跳（docs/design/css-overhaul.md §7.2）。
+          ≥ lg 另外是 container（@container/main，分欄看它的內容寬，§2.2）。內容容器一定要 w-full：flex 直排容器裡左右 margin: auto 的子元素不會被拉伸，會縮成內容寬度。
         */}
         <main
           id="main"
           ref={mainRef}
-          className={`pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${sidebar.state === 'collapsed' ? 'lg:pl-16' : 'lg:pl-64'} lg:flex lg:min-h-dvh lg:flex-col lg:@container/main`}
+          className={`flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${sidebar.state === 'collapsed' ? 'lg:pl-16' : 'lg:pl-64'} lg:@container/main`}
         >
           <MainWidthProvider mainRef={mainRef} sidebar={sidebar.state}>
-            <div className={`mx-auto max-w-5xl px-4 py-6 lg:w-full lg:flex-1 lg:px-(--page-px) ${MODE_CLASSES[mode]}`}>
+            <div className={`mx-auto w-full max-w-5xl flex-1 px-4 py-6 lg:px-(--page-px) ${MODE_CLASSES[mode]}`}>
               {/* key：換頁時重設錯誤邊界，上一頁的錯誤不會卡在下一頁。 */}
               <RouteErrorBoundary key={location.pathname}>
                 <Suspense fallback={<PageLoading />}>
