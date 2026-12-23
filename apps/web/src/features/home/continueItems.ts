@@ -1,5 +1,5 @@
 /**
- * 首頁「今天練什麼」用的（nextSteps.ts）：這台裝置上做到一半的東西，依最後更新時間新到舊、最多 4 張。
+ * 首頁的下一步用的（nextSteps.ts）：這台裝置上做到一半的東西，依最後更新時間新到舊、最多 4 張。
  *
  *   - 作答中的歷屆試題（features/exams/attempt.ts；標題用 examIdLabel，不必下載考卷索引）；
  *   - 進行中的模擬考（features/mock/storage.ts 的 active 鍵；剩餘時間）；
@@ -21,16 +21,19 @@ import { getPracticeHistory } from '../practice/history';
 import { PRACTICE_SECTION_LABELS, TIER_LABELS, TIERS, practicePath } from '../practice/labels';
 import { practiceAttemptIdForKey } from '../practice/practiceExam';
 import { KIND_LABELS, attemptPathOf, groupLabel } from '../writing/lib/format';
+import { examTotal } from './examTotals';
 
 export type ContinueKind = 'exam' | 'mock' | 'practice' | 'writing';
 
 export interface ContinueItem {
   key: string;
   kind: ContinueKind;
-  /** 卡片標題：「115 學測」「115 學測模擬考」「詞彙題・穩定基礎」「本站仿真 中譯英」。 */
+  /** 標題：「115 學測」「115 學測模擬考」「詞彙題・穩定基礎」「本站仿真 中譯英」。 */
   title: string;
-  /** 一行狀態：「考試模式・已答 12 題」「剩 42:10」「寫作草稿」。 */
+  /** 一行狀態：「已答 12／53 題」「剩 42:10」「寫作草稿」。 */
   detail: string;
+  /** 進度條的數字；只有知道總題數的考卷有。 */
+  progress?: { answered: number; total: number };
   to: string;
   /** 最後更新時間（毫秒）；排序用。 */
   at: number;
@@ -40,13 +43,6 @@ export const CONTINUE_LIMIT = 4;
 
 const EXAM_ATTEMPT_PREFIX = 'gsat-exam-attempt:v1:';
 const WRITING_DRAFT_PREFIX = 'gsat-writing-draft:v1:';
-
-const KIND_TAGS: Record<ContinueKind, string> = { exam: '歷屆試題', mock: '模擬考', practice: '題庫練習', writing: '寫作' };
-
-/** 卡片上方的小標（「歷屆試題」「模擬考」…）。 */
-export function continueKindLabel(kind: ContinueKind): string {
-  return KIND_TAGS[kind];
-}
 
 function storageKeys(prefix: string): string[] {
   const keys: string[] = [];
@@ -75,11 +71,14 @@ function examItems(): ContinueItem[] {
     if (!EXAM_ID_PATTERN.test(examId)) continue;
     const progress = attemptProgress(examId);
     if (progress?.status !== 'in_progress') continue;
+    const total = examTotal(examId);
+    const { answered } = progress;
     items.push({
       key: `exam:${examId}`,
       kind: 'exam',
       title: examIdLabel(examId),
-      detail: `${progress.mode === 'exam' ? '考試模式' : '練習模式'}・已答 ${progress.answered} 題`,
+      detail: `${progress.mode === 'exam' ? '考試模式・' : ''}已答 ${total === null ? answered : `${answered}／${total}`} 題`,
+      ...(total === null ? {} : { progress: { answered, total } }),
       to: `/exams/${examId}`,
       at: timeOf(loadAttempt(examId)?.updatedAt),
     });

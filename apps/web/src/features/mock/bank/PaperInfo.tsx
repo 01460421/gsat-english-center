@@ -15,7 +15,6 @@
  * 出版社授權已經結束的題組（題目已遮住）列出題號並說明不計分；「組一份新的加強卷」連到組卷頁。
  */
 import { TIER_LABELS, TIERS } from '@gsat/shared';
-import { Bot, CircleAlert, Link2, RefreshCw } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DataLoadError } from '../../../data/client';
@@ -43,6 +42,7 @@ import type { WeakPaperEntry } from './weakPapers';
 import { labelsText, rangeText } from './rangeText';
 import { ensureSnapshot } from './snapshots';
 import { btn } from '../../../components/ui/buttons';
+import { alertCls } from '../../../components/ui/Alert';
 import { cardCls } from '../../../components/ui/Card';
 import { chipCls } from '../../../components/ui/Tabs';
 
@@ -127,7 +127,6 @@ function PaperActions({ paper }: { paper: BankPaper }) {
           aria-describedby={hintId}
           className={btn('secondary', 'sm')}
         >
-          <Link2 aria-hidden="true" className="size-4" />
           複製這份卷子的連結
         </button>
         <button
@@ -139,10 +138,10 @@ function PaperActions({ paper }: { paper: BankPaper }) {
           {done ? '已標記紙本做過（按一下取消）' : '我已經在紙本做過這份'}
         </button>
       </div>
-      <p id={hintId} className="mt-1 text-xs text-muted">
+      <p id={hintId} className="mt-1 text-meta text-muted">
         同學打開同一個網址，就是同一份卷子。卷號只供核對，要用網址或 QR code 才能打開卷子。
       </p>
-      <p role="status" className="mt-1 min-h-5 text-sm break-all text-primary">
+      <p role="status" className="mt-1 min-h-5 text-meta break-all">
         {status}
       </p>
     </div>
@@ -158,7 +157,7 @@ function ActiveRow({ attempt, onAbandon }: { attempt: ActiveBankAttempt; onAband
     <li className="flex flex-wrap items-center justify-between gap-2 py-2">
       <span className="min-w-0">
         <span className="font-medium">{label}</span>
-        <span className="ml-2 text-sm text-muted">
+        <span className="ml-2 text-meta text-muted">
           {left > 0 ? (
             <>
               剩 <span className="tabular-nums">{formatClock(left)}</span>
@@ -169,12 +168,12 @@ function ActiveRow({ attempt, onAbandon }: { attempt: ActiveBankAttempt; onAband
         </span>
       </span>
       <span className="flex flex-wrap items-center gap-2">
-        <Link to={`/mock/${attempt.paperId}`} className={btn('primary', 'sm')}>
+        <Link to={`/mock/${attempt.paperId}`} className={btn('secondary', 'sm')}>
           接著作答
           <span className="sr-only">：{label}</span>
         </Link>
         {confirming ? (
-          <span role="group" aria-label={`確認放棄${label}`} className="inline-flex flex-wrap items-center gap-2 text-sm">
+          <span role="group" aria-label={`確認放棄${label}`} className="inline-flex flex-wrap items-center gap-2 text-meta">
             <span>確定放棄？這次的作答會刪除。</span>
             <button type="button" onClick={onAbandon} className={btn('danger', 'sm')}>
               確定放棄
@@ -184,7 +183,7 @@ function ActiveRow({ attempt, onAbandon }: { attempt: ActiveBankAttempt; onAband
             </button>
           </span>
         ) : (
-          <button type="button" onClick={() => setConfirming(true)} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2 hover:text-primary">
+          <button type="button" onClick={() => setConfirming(true)} className={btn('link', 'sm', 'text-muted!')}>
             放棄這次作答
             <span className="sr-only">：{label}</span>
           </button>
@@ -217,15 +216,14 @@ function ActiveLimitNotice({ paperId }: { paperId: string }) {
   if (check.ok) {
     if (!cleared) return null;
     return (
-      <p ref={clearedRef} tabIndex={-1} className="rounded-xl border border-line bg-surface-2 px-4 py-2 text-sm">
+      <p ref={clearedRef} tabIndex={-1} className={alertCls('info')}>
         已放棄那次作答，現在可以開始這一份。
       </p>
     );
   }
   return (
-    <section ref={sectionRef} id={ACTIVE_LIMIT_ID} tabIndex={-1} aria-label={`作答中的${kindName}`} className="rounded-card border border-bad-line bg-bad-soft p-4 text-sm">
-      <p className="flex gap-2 font-semibold text-bad">
-        <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+    <section ref={sectionRef} id={ACTIVE_LIMIT_ID} tabIndex={-1} aria-label={`作答中的${kindName}`} className={alertCls('error')}>
+      <p className="text-base font-bold text-bad">
         你有 {check.active.length} 份{kindName}還在作答中。
       </p>
       <p className="mt-1">接著作答其中一份，或放棄其中一份之後，才能開始這一份。</p>
@@ -271,12 +269,9 @@ function ChangeNotices({ paper, redirectedFrom, printed }: { paper: BankPaper; r
   if (textChanged.length > 0) items.push(`${rangeText(textChanged)}的文章文字有修改，答案不變；紙本作答照常計分。`);
   if (items.length === 0) return null;
   return (
-    <ul className="space-y-1 rounded-xl border border-badge-line bg-badge-bg px-4 py-3 text-sm text-badge-fg" aria-label="本卷提醒">
+    <ul className={alertCls('info', 'space-y-1')} aria-label="本卷提醒">
       {items.map((t) => (
-        <li key={t} className="flex gap-2">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{t}</span>
-        </li>
+        <li key={t}>{t}</li>
       ))}
     </ul>
   );
@@ -290,8 +285,8 @@ function PaperSources({ paper }: { paper: BankPaper }) {
   const ranges = paperSourceRanges(paper.groups);
   if (!ranges) return null;
   return (
-    <div className="space-y-1 text-sm" data-testid="paper-sources">
-      <p className="font-medium">題目來源</p>
+    <div className="space-y-1 text-meta" data-testid="paper-sources">
+      <p className="font-semibold">題目來源</p>
       <ul className="space-y-0.5">
         {ranges.map((r) => (
           <li key={`${r.range}${r.text}`} className="break-words">
@@ -404,11 +399,10 @@ function ReplaceButton({ paper, entry }: { paper: BankPaper; entry: WeakPaperEnt
         aria-disabled={busy || undefined}
         className={btn('secondary', 'sm')}
       >
-        <RefreshCw aria-hidden="true" className="size-4" />
         {busy ? '組卷中…' : '換一份（同設定）'}
       </button>
       {error && (
-        <p role="alert" className="text-sm font-medium text-bad">
+        <p role="alert" className="text-meta font-medium text-bad">
           {error}
         </p>
       )}
@@ -428,18 +422,15 @@ export function PaperInfo({ paper, redirectedFrom = null }: { paper: BankPaper; 
   const canReplace = weakEntry !== null && weakEntry.request !== null && !hasPaperUse(weakEntry) && paperListFor(paper.id).activeAttempts().every((a) => a.paperId !== paper.id);
   return (
     <section aria-labelledby={`${id}-title`} className={`${cardCls} space-y-4`} data-testid="paper-info">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`${id}-title`} className="text-lg font-semibold">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id={`${id}-title`} className="text-section font-bold">
           本卷資訊
         </h2>
         {hasAiGroups && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-badge-bg px-2.5 py-0.5 text-xs font-semibold text-badge-fg">
-            <Bot aria-hidden="true" className="size-3.5" />
-            {AI_GROUP_LABEL}
-          </span>
+          <span className="text-meta text-muted">{AI_GROUP_LABEL}</span>
         )}
       </div>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
         <dt className="text-muted">卷號</dt>
         <dd className="font-semibold tabular-nums">{paper.code}</dd>
         <dt className="text-muted">難度</dt>
@@ -459,26 +450,23 @@ export function PaperInfo({ paper, redirectedFrom = null }: { paper: BankPaper; 
         <dt className="text-muted">資料版本</dt>
         <dd className="break-all tabular-nums">{paper.dataVersion}</dd>
       </dl>
-      <p className="text-sm text-muted">{weak ? weakPaperNote(paper, weakEntry) : '題型與配分同學測；難度依你選的等級，不是正式考卷的難易混合，所以不換算級分。'}</p>
+      <p className="text-meta text-muted">{weak ? weakPaperNote(paper, weakEntry) : '題型與配分同學測；難度依你選的等級，不是正式考卷的難易混合，所以不換算級分。'}</p>
       {weakEntry?.request && (weakEntry.request.kind === 'w' || weakEntry.request.kind === 'f') && <PaperTargets paper={paper} entry={weakEntry} />}
-      {weak && !weakEntry?.request && <p className="text-xs text-muted">這份卷子不是在這台裝置組的：題目、題號與答案位置都相同，但「本卷針對」只在組卷的裝置顯示。</p>}
+      {weak && !weakEntry?.request && <p className="text-meta text-muted">這份卷子不是在這台裝置組的：題目、題號與答案位置都相同，但「本卷針對」只在組卷的裝置顯示。</p>}
       <PaperSources paper={paper} />
       {ended.length > 0 && (
-        <p className="flex gap-2 rounded-xl border border-badge-line bg-badge-bg px-4 py-3 text-sm text-badge-fg">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{rangeText(ended)}的出版社授權已經結束，題目不再顯示，這幾題不計分。</span>
-        </p>
+        <p className={alertCls('info')}>{rangeText(ended)}的出版社授權已經結束，題目不再顯示，這幾題不計分。</p>
       )}
       <ChangeNotices paper={paper} redirectedFrom={redirectedFrom} printed={printed} />
       <ActiveLimitNotice paperId={paper.id} />
       <PaperActions paper={paper} />
       {canReplace && weakEntry && <ReplaceButton paper={paper} entry={weakEntry} />}
       {weak ? (
-        <Link to="/assistant/papers" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-2">
+        <Link to="/assistant/papers" className={btn('link', 'sm', '-mt-4')}>
           組一份新的加強卷
         </Link>
       ) : (
-        <Link to={newPaperPath(paper.tier)} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-2">
+        <Link to={newPaperPath(paper.tier)} className={btn('link', 'sm', '-mt-4')}>
           組一份新卷（{TIER_LABELS[paper.tier]}）
         </Link>
       )}

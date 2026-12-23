@@ -16,7 +16,7 @@ export function TargetPicker({ value, onChange }: { value: ReportTarget; onChang
   const mode = 'standard' in value ? value.standard : 'level';
   return (
     <fieldset className="space-y-2">
-      <legend className="font-medium">目標</legend>
+      <legend className="font-bold">目標</legend>
       <div className="flex flex-wrap gap-2">
         {ASSIST_STANDARDS.map((s) => (
           <label key={s} className={chipCls()}>
@@ -30,7 +30,7 @@ export function TargetPicker({ value, onChange }: { value: ReportTarget; onChang
         </label>
       </div>
       {'level' in value && (
-        <label className="flex flex-wrap items-center gap-2 text-sm">
+        <label className="flex flex-wrap items-center gap-2 text-meta">
           目標級分
           <Select value={value.level} onChange={(e) => onChange({ level: Number(e.target.value) })} wrapperClassName="w-28">
             {LEVELS.map((l) => (
@@ -41,7 +41,7 @@ export function TargetPicker({ value, onChange }: { value: ReportTarget; onChang
           </Select>
         </label>
       )}
-      <p className="text-sm text-muted">
+      <p className="text-meta text-muted">
         依 {ASSIST_STANDARD_LEVELS.year} 學測：頂標 {ASSIST_STANDARD_LEVELS.top}、前標 {ASSIST_STANDARD_LEVELS.front}、均標 {ASSIST_STANDARD_LEVELS.mean} 級分。各大題的目標答對率由本站依歷年統計估計，不是官方資料。
       </p>
     </fieldset>

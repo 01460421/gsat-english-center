@@ -3,11 +3,10 @@
  * 本站題不使用 SourceNote（那是「題目來源：大學入學考試中心」）。
  */
 import { BANK_SOURCE_NOTE } from '../labels';
-import { calloutCls } from '../../../../components/ui/Card';
 
 export function BankSourceNote() {
   return (
-    <footer className={`${calloutCls} text-sm text-muted`}>
+    <footer className="border-t border-line pt-4 text-meta text-muted">
       <p>{BANK_SOURCE_NOTE}</p>
     </footer>
   );

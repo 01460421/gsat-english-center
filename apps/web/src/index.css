@@ -7,7 +7,7 @@
 @custom-variant tall (@media (min-height: 50rem));
 
 /*
- * 設計 token（docs/design/css-overhaul.md §3）：所有顏色都是 CSS 變數，元件只用語意化的 Tailwind 類別（bg-surface、text-muted…），
+ * 設計 token（docs/design/highlighter-redesign.md §2；角色分工沿用 css-overhaul.md §3）：所有顏色都是 CSS 變數，元件只用語意化的 Tailwind 類別（bg-surface、text-muted…），
  * 不直接寫 bg-white／text-gray-500／bg-black/40。這樣切換主題只要換變數，不必在每個元件加 dark: 變體
  * （也不能用 dark:：它只看系統設定，不看本站手動切換的 data-theme）。
  *
@@ -26,7 +26,9 @@
  *   line                        裝飾性的分隔與卡片框線（不要求 3:1）
  *   line-subtle                 密集表格的列分隔（深色維持改版前較淡的 --line，表格不會太重）
  *   line-strong                 互動元件的邊界：輸入框、選單、未選中的膠囊（對 bg、surface、surface-2 ≥ 3:1，WCAG 1.4.11）
- *   primary／primary-hover／primary-soft／on-primary   主要動作、連結、選中；hover；選中的淡底；主色上的字
+ *   primary／primary-hover／primary-soft／on-primary   主要按鈕、連結字（墨色）；hover；選中與次要按鈕的淡底；墨色上的字
+ *   mark                        螢光筆（components/ui/Mark.tsx；一個畫面最多一處，導覽、按鈕、標章不用）
+ *   progress                    進度條的填色與圖表主色（不當文字底色，也不當按鈕）
  *   ok／bad（＋-soft 淡底、-line 框線）                 答對、完成／答錯、錯誤
  *   badge-bg／badge-fg（＋badge-line 框線）             提醒、AI 標示
  *   scrim／scrim-strong         對話框與抽屜的遮罩（兩種主題都是黑色半透明）
@@ -36,25 +38,29 @@
  */
 :root {
   color-scheme: light;
-  --bg: #f6f7f9;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --fg: #1a1f26;
-  --muted: #566170;
-  --line: #dde2e8;
-  --line-subtle: #dde2e8;
-  --line-strong: #7d8794;
-  --primary: #3149a8;
-  --primary-hover: #283d8f;
-  --primary-soft: #e6ebfb;
+  --surface-2: #eff1f2;
+  --fg: #121315;
+  --muted: #5a5e64;
+  --line: #dcdee1;
+  --line-subtle: #e7e9eb;
+  --line-strong: #7b8087;
+  --primary: #121315;
+  --primary-hover: #33363b;
+  --primary-soft: #e6e9eb;
   --on-primary: #ffffff;
+  --mark: #8ae3fb;
+  --progress: #0b6f91;
   --badge-bg: #fdf0c8;
   --badge-fg: #7a4508;
-  --ok: #1b7a3d;
-  --bad: #b42318;
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.04);
-  --shadow-card-hover: 0 4px 12px rgb(16 24 40 / 0.08);
-  --shadow-pop: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --ok: #176c39;
+  --ok-soft: #e2f3e8;
+  --bad: #b0261d;
+  --bad-soft: #fbe8e6;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-pop: 0 12px 32px rgb(18 19 21 / 0.14);
   /*
    * 圖表的類別色（練習頁的 SVG 圖表，依數列順序固定取用，不循環到第 9 色）。
    * 淺色、深色各自對應背景挑過明度，用 dataviz 的 validate_palette.js 檢查過（相鄰兩色色盲模擬 ΔE ≥ 8.4、
@@ -71,45 +77,43 @@
 
   /*
    * 由上面的值推出來的 token：兩種主題共用同一個寫法，跟著 --bad、--ok… 自動換色（同一個元素上定義，var() 拿到的是當下主題的值）。
-   * 淡底與框線的濃度和原本的 bg-bad/10、border-bad/40… 相同（Tailwind 的透明度修飾也是 oklab 的 color-mix），換成 token 後畫面不變。
    */
-  --ok-soft: color-mix(in oklab, var(--ok) 10%, transparent);
   --ok-line: color-mix(in oklab, var(--ok) 40%, transparent);
-  --bad-soft: color-mix(in oklab, var(--bad) 10%, transparent);
   --bad-line: color-mix(in oklab, var(--bad) 40%, transparent);
   --badge-line: color-mix(in oklab, var(--badge-fg) 30%, transparent);
-  --focus-ring: var(--primary);
+  --focus-ring: var(--progress);
   --scrim: rgb(0 0 0 / 0.4);
   --scrim-strong: rgb(0 0 0 / 0.5);
   --paper: #ffffff;
 }
 
-/*
- * 深色主題。和改版前不同的兩個值（設計文件 §3.1 的「深色修正」）：--line #2b3440 → #343e4b（卡片邊界對 surface 1.36 → 1.58）、
- * --surface-2 #202731 → #232b36（說明框、表頭對 surface 1.14 → 1.20）：深色時卡片和底色幾乎分不出來。
- */
+/* 深色主題：bg 最深、surface 浮層略亮、surface-2 淡底再亮一點；頁面內容直接放在 bg 上，不靠卡片分層。 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0f1318;
-    --surface: #171c23;
-    --surface-2: #232b36;
-    --fg: #e5e9ef;
-    --muted: #9ba6b4;
-    --line: #343e4b;
-    --line-subtle: #2b3440;
-    --line-strong: #6b7686;
-    --primary: #9db0ff;
-    --primary-hover: #b8c6ff;
-    --primary-soft: #232c4a;
-    --on-primary: #0f1318;
+    --bg: #121315;
+    --surface: #1a1c1f;
+    --surface-2: #24272b;
+    --fg: #f0f1f2;
+    --muted: #a4a9b0;
+    --line: #34383d;
+    --line-subtle: #2a2d31;
+    --line-strong: #7d838b;
+    --primary: #f0f1f2;
+    --primary-hover: #cfd2d6;
+    --primary-soft: #2b2f34;
+    --on-primary: #121315;
+    --mark: #186f8c;
+    --progress: #5cc3e4;
     --badge-bg: #3a2c0c;
     --badge-fg: #f6d270;
-    --ok: #5ad48a;
-    --bad: #ff8a80;
+    --ok: #76d79a;
+    --ok-soft: #183324;
+    --bad: #ff9c92;
+    --bad-soft: #40201d;
     --shadow-card: none;
     --shadow-card-hover: none;
-    --shadow-pop: 0 10px 30px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55);
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
@@ -123,25 +127,29 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1318;
-  --surface: #171c23;
-  --surface-2: #232b36;
-  --fg: #e5e9ef;
-  --muted: #9ba6b4;
-  --line: #343e4b;
-  --line-subtle: #2b3440;
-  --line-strong: #6b7686;
-  --primary: #9db0ff;
-  --primary-hover: #b8c6ff;
-  --primary-soft: #232c4a;
-  --on-primary: #0f1318;
+  --bg: #121315;
+  --surface: #1a1c1f;
+  --surface-2: #24272b;
+  --fg: #f0f1f2;
+  --muted: #a4a9b0;
+  --line: #34383d;
+  --line-subtle: #2a2d31;
+  --line-strong: #7d838b;
+  --primary: #f0f1f2;
+  --primary-hover: #cfd2d6;
+  --primary-soft: #2b2f34;
+  --on-primary: #121315;
+  --mark: #186f8c;
+  --progress: #5cc3e4;
   --badge-bg: #3a2c0c;
   --badge-fg: #f6d270;
-  --ok: #5ad48a;
-  --bad: #ff8a80;
+  --ok: #76d79a;
+  --ok-soft: #183324;
+  --bad: #ff9c92;
+  --bad-soft: #40201d;
   --shadow-card: none;
   --shadow-card-hover: none;
-  --shadow-pop: 0 10px 30px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55);
   --chart-1: #3987e5;
   --chart-2: #d95926;
   --chart-3: #199e70;
@@ -163,6 +171,8 @@
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
+  --color-mark: var(--mark);
+  --color-progress: var(--progress);
   --color-badge-bg: var(--badge-bg);
   --color-badge-fg: var(--badge-fg);
   --color-ok: var(--ok);
@@ -190,6 +200,8 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC',
     'Microsoft JhengHei', 'Heiti TC', sans-serif;
+  /* 英文試題（題幹、選項、選文）：系統襯線字，像考卷。中文與介面、數學、社會維持 font-sans。 */
+  --font-exam: Georgia, 'Times New Roman', 'Noto Serif', serif;
 
   /*
    * 桌機版面的 container 尺寸（docs/design/desktop-ui.md §2.2）：Layout 的 main 在 ≥ lg 是 @container/main，
@@ -208,6 +220,17 @@
   --text-title: 1.75rem;
   --text-title--line-height: 1.3;
   --text-title--font-weight: 700;
+  /* 頁首標題在桌機是 30px（手機 28px 用 text-title）。 */
+  --text-title-lg: 1.875rem;
+  --text-title-lg--line-height: 1.3;
+  --text-title-lg--font-weight: 700;
+  /* 首頁那一句大標題：手機 34px、桌機 44px（text-hero lg:text-hero-lg）。 */
+  --text-hero: 2.125rem;
+  --text-hero--line-height: 1.3;
+  --text-hero--font-weight: 800;
+  --text-hero-lg: 2.75rem;
+  --text-hero-lg--line-height: 1.25;
+  --text-hero-lg--font-weight: 800;
   --text-title-ws: 1.5rem;
   --text-title-ws--line-height: 1.35;
   --text-title-ws--font-weight: 700;
@@ -225,24 +248,35 @@
   --text-control: 0.9375rem;
   --text-control--line-height: 1.5;
 
-  /* 圓角的角色：卡片 16、控制項與選項卡 10、側邊欄項目 8；按鈕與膠囊沿用 rounded-full。 */
-  --radius-card: 1rem;
+  /* 圓角的角色：對話框與淡底區塊 12、按鈕與輸入框 10、側邊欄項目與篩選 8。rounded-full 只給選項字母、頭像、題號與進度條。 */
+  --radius-card: 0.75rem;
   --radius-control: 0.625rem;
   --radius-nav: 0.5rem;
 }
 
 /*
  * 放寬改版過的區塊（§2.3）：內容預設維持 max-w-5xl（944px），只有加了 lg:bleed 的區塊放寬到 main 的內容寬
- * （扣掉左右的 --page-px），上限 --bleed-max（預設 82rem；作答與寫作的工作面設成 100cqw，不設上限），並置中在內容區。
+ * （扣掉左右的 --page-px），上限 --bleed-max（預設 82rem），和內容同一條左緣。
  * 100cqw 是 main（container）的內容寬，所以不會碰到側邊欄。條件：bleed 元素到內容容器之間的祖先不能有左右 padding
- * 或 margin（置中會偏），也不能隔著另一個 container。
+ * 或 margin（左緣會偏），也不能隔著另一個 container。
  */
 @utility bleed {
   width: min(100cqw - 2 * var(--page-px, 0px), var(--bleed-max, 82rem));
-  margin-inline: calc((100% - min(100cqw - 2 * var(--page-px, 0px), var(--bleed-max, 82rem))) / 2);
+}
+
+/* 黏在頂端的工具列與篩選列：撐滿 main 的寬度，內容對齊頁面的左右緣。條件同 bleed。 */
+@utility page-bar {
+  width: 100cqw;
+  margin-inline: calc(-1 * var(--page-px, 0px));
+  padding-inline: var(--page-px, 0px);
 }
 
 @layer base {
+  /* 原生勾選框與單選鈕跟著墨色，不用瀏覽器預設的藍。 */
+  :root {
+    accent-color: var(--primary);
+  }
+
   html {
     /* 手機旋轉時不要自動放大字級；中文行高比英文需要的大一點。 */
     -webkit-text-size-adjust: 100%;
@@ -260,6 +294,46 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  /* 連結的底線：比字淡一點、離字遠一點（底線一律要有，墨色的字分不出是不是連結）。 */
+  a,
+  summary,
+  button {
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.28em;
+  }
+
+  /*
+   * 改版前靠靛藍色認出來的文字連結（text-primary）：主色變成墨色之後在這裡補底線。長得像按鈕、分頁、膠囊的
+   * （有底色、框線或圓角外形）不補；共用元件自己有寫的以元件為準（工具類別在 utilities 層，會蓋過這裡）。
+   */
+  :where(a, summary, button):where(.text-primary):where(:not([class*='bg-'], [class*='border'], [class*='rounded-full'])) {
+    text-decoration-line: underline;
+  }
+
+  /*
+   * 手機底部導覽的高度：黏在底部的東西（聊天輸入區、通知）都用這個變數，不要自己寫 4rem。
+   * 沒有底部導覽的頁（對話 /chat/:id）與桌機是 0。
+   */
+  :root {
+    --bottom-nav-h: 0px;
+    --top-bar-h: 0px;
+  }
+
+  @media (width < 64rem) {
+    :root {
+      --top-bar-h: 56px;
+    }
+
+    /* 作答頁：捲到某一題或 Tab 移動時，讓出黏在頂端列下面的工具列（題目自己的 scroll-margin 讓出頂端列）。 */
+    html:has([data-attempt-bar]) {
+      scroll-padding-top: var(--session-bar-h, 0px);
+    }
+
+    :root:has([data-bottom-nav]) {
+      --bottom-nav-h: calc(4rem + env(safe-area-inset-bottom));
+    }
   }
 
   /* 聊天的輸入區黏在底部（features/chat/components/Composer.tsx 寫入高度，含手機的底部導覽）：Tab 的焦點不會停在它底下。
@@ -291,6 +365,57 @@
 
     html:has(dialog[data-backdrop-dim='50']:modal) {
       background-color: color-mix(in srgb, black 50%, var(--bg));
+    }
+  }
+}
+
+/*
+ * 螢光筆（components/ui/Mark.tsx；highlighter-redesign.md §1、§2）。
+ *   - .mark       不換行的短字（數量、名稱）：微斜邊的色塊蓋住字的下半部，像真的螢光筆。
+ *   - .mark-run   會換行的英文（選文裡被問到的詞、答案句）：平的底色，每一行各自完整（box-decoration-break）。
+ * 高對比模式與列印會拿掉底色，改用底線。
+ */
+@layer components {
+  .mark {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    max-width: 100%;
+    color: inherit;
+    background: none;
+  }
+
+  .mark::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 50% -0.16em 0.1em -0.14em;
+    background: var(--mark);
+    clip-path: polygon(0% 9%, 99.2% 0, 100% 90%, 0.6% 100%);
+  }
+
+  .mark-run {
+    margin-inline: -0.12em;
+    padding-inline: 0.12em;
+    color: inherit;
+    background: linear-gradient(var(--mark), var(--mark)) 0 100% / 100% 58% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (forced-colors: active) {
+    .mark,
+    .mark-run {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media print {
+    .mark,
+    .mark-run {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.2em;
     }
   }
 }
@@ -348,11 +473,15 @@
     --fg: #000000;
     --muted: #3d4651;
     --line: #a3abb6;
-    --primary: #1f327f;
-    --primary-soft: #eef1fb;
+    --primary: #000000;
+    --primary-soft: #eceef0;
     --on-primary: #ffffff;
-    --ok: #1b7a3d;
-    --bad: #b42318;
+    --ok: #176c39;
+    --ok-soft: #e2f3e8;
+    --bad: #b0261d;
+    --bad-soft: #fbe8e6;
+    --mark: #8ae3fb;
+    --progress: #0b6f91;
   }
 
   :root:has([data-report-print]) :is(header, nav, aside, footer):not(main *),
@@ -398,11 +527,15 @@
     --fg: #000000;
     --muted: #3d4651;
     --line: #a3abb6;
-    --primary: #1f327f;
-    --primary-soft: #eef1fb;
+    --primary: #000000;
+    --primary-soft: #eceef0;
     --on-primary: #ffffff;
-    --ok: #1b7a3d;
-    --bad: #b42318;
+    --ok: #176c39;
+    --ok-soft: #e2f3e8;
+    --bad: #b0261d;
+    --bad-soft: #fbe8e6;
+    --mark: #8ae3fb;
+    --progress: #0b6f91;
   }
 
   :root:has([data-exemplar-print]) :is(header, nav, aside, footer):not(main *),

@@ -3,12 +3,12 @@
  */
 import { safePath, type AiStatus } from '@gsat/shared';
 import { LogIn } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { Alert } from '../../components/ui/Alert';
 import { Badge } from '../../components/ui/Badge';
 import { loginHref } from '../../lib/api';
 import { AI_STATUS_BADGE, AI_STATUS_LABELS } from './labels';
-import { btnPrimary, cardCls, sectionTitleCls } from './styles';
+import { btnPrimary, sectionTitleCls } from './styles';
 
 /** 學校的 Google Workspace 常限制第三方 App（ARCHITECTURE §5）。 */
 export const GMAIL_HINT = '學校帳號不能用時請改用個人 Gmail';
@@ -19,10 +19,10 @@ export const AI_NOTICE = 'AI 批改，僅供參考';
 type Tone = 'info' | 'warn' | 'error' | 'success';
 
 /** 提示框：共用的 Alert（components/ui/Alert.tsx）。error 用 role="alert"（立即唸出），success 用 role="status"。 */
-export function Notice({ tone = 'info', title, children }: { tone?: Tone; title?: string; children?: ReactNode }) {
+export function Notice({ tone = 'info', title, className, children }: { tone?: Tone; title?: string; className?: string; children?: ReactNode }) {
   const role = tone === 'error' ? 'alert' : tone === 'success' ? 'status' : undefined;
   return (
-    <Alert tone={tone} role={role} title={title} className="break-words">
+    <Alert tone={tone} role={role} title={title} className={`break-words${className ? ` ${className}` : ''}`}>
       {children}
     </Alert>
   );
@@ -36,19 +36,14 @@ export function AiStatusBadge({ status }: { status: AiStatus }) {
 
 export function SoonBadge() {
   return (
-    <Badge tone="warn">即將開放</Badge>
+    <Badge>即將開放</Badge>
   );
 }
 
-export function AiNoticeBadge() {
-  return (
-    <Badge tone="ai">{AI_NOTICE}</Badge>
-  );
-}
-
+/** 先佔住一個畫面的高度：載入完不會把下面的區塊與頁尾往下推。 */
 export function LoadingBlock({ label = '載入中…' }: { label?: string }) {
   return (
-    <p role="status" className="py-10 text-center text-muted">
+    <p role="status" className="min-h-[85vh] py-6 text-muted">
       {label}
     </p>
   );
@@ -67,13 +62,13 @@ export function GoogleLoginLink({ next, label = '使用 Google 帳號登入' }: 
 /** 需要登入的頁面在未登入時顯示（也是 /account 的登入頁）。 */
 export function LoginPrompt({ next, title = '請先登入', children }: { next: string; title?: string; children?: ReactNode }) {
   return (
-    <section className={cardCls}>
+    <section className="pb-6">
       <h2 className={sectionTitleCls}>{title}</h2>
-      <div className="mt-2 space-y-2 text-[0.95rem]">{children}</div>
-      <div className="mt-4">
+      <div className="mt-2 space-y-2">{children}</div>
+      <div className="mt-5">
         <GoogleLoginLink next={next} />
       </div>
-      <p className="mt-3 text-sm text-muted">{GMAIL_HINT}。</p>
+      <p className="mt-3 text-meta text-muted">{GMAIL_HINT}。</p>
     </section>
   );
 }
@@ -81,12 +76,12 @@ export function LoginPrompt({ next, title = '請先登入', children }: { next: 
 /** 後端還沒部署或登入／AI 機密沒設定：不是錯誤，只是「即將開放」。 */
 export function ComingSoon({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <section className="rounded-card border border-dashed border-line bg-surface-2 p-5">
+    <section className="pb-6">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className={sectionTitleCls}>{title}</h2>
         <SoonBadge />
       </div>
-      {children && <div className="mt-2 space-y-2 text-[0.95rem] text-muted">{children}</div>}
+      {children && <div className="mt-2 space-y-2 text-muted">{children}</div>}
     </section>
   );
 }
@@ -97,7 +92,7 @@ export function ReauthPrompt({ next, children }: { next: string; children?: Reac
     <Notice tone="warn" title="需要重新登入">
       {children ?? <p>為了保護你的帳號，這個操作需要在最近登入過。請重新登入後再操作一次。</p>}
       <p className="pt-1">
-        <a href={loginHref(next)} className="font-semibold underline underline-offset-2">
+        <a href={loginHref(next)} className="font-semibold underline">
           重新登入
         </a>
       </p>

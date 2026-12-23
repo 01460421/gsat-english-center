@@ -34,6 +34,7 @@ import {
   type FakeBackend,
   type Reply,
 } from './support/backend';
+import { chooseOption } from './support/options';
 
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'bank-public');
 const APPROVED = signedInMe({ ai_status: 'approved' });
@@ -257,7 +258,7 @@ test('歷屆試題答對的題「這題有疑問？」→ 在兩個選項之間�
   await page.goto('/exams/gsat-115');
   await page.getByRole('button', { name: '開始作答' }).click();
   const q = page.locator('#q-35');
-  await q.getByRole('radio', { name: /^\(C\)/ }).check();
+  await chooseOption(q.getByRole('radio', { name: /^C/ }));
   await q.getByRole('button', { name: '看答案' }).click();
   await expect(q.getByTestId('question-feedback')).toContainText('答對');
   await q.getByRole('link', { name: '這題有疑問？：第 35 題' }).click();

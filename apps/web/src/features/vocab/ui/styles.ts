@@ -5,13 +5,12 @@
 
 import { btn, iconBtnCls } from '../../../components/ui/buttons';
 
-/** 卡片：共用元件（components/ui/Card.tsx）。 */
-export { cardCls } from '../../../components/ui/Card';
-
 /** 按鈕：共用元件（components/ui/buttons.ts，設計文件 css-overhaul §4.1）。 */
 export const btnPrimary = btn('primary', 'md');
 export const btnSecondary = btn('secondary', 'md');
 export const btnText = btn('ghost', 'md');
+/** 單獨一行的底線文字動作（返回、查看單字卡）。 */
+export const btnLink = btn('link', 'sm');
 export const iconBtn = iconBtnCls;
 
 /**
@@ -20,7 +19,12 @@ export const iconBtn = iconBtnCls;
  */
 export { fieldBaseCls, fieldCls, labelCls } from '../../../components/ui/fields';
 
-export const sectionTitleCls = 'text-lg font-semibold';
+export const sectionTitleCls = 'text-section font-bold';
+
+/** 英文單字：和試題一樣用襯線字。 */
+export const wordCls = 'font-exam font-bold';
+/** 單字卡、翻卡與測驗裡最大的那個英文字。 */
+export const bigWordCls = `${wordCls} max-w-full text-5xl leading-tight break-words lg:text-6xl`;
 
 /** 新分頁連結旁的補充說明（螢幕閱讀器才唸）。 */
 export const NEW_TAB_HINT = '（另開新分頁）';

@@ -1,37 +1,27 @@
 /**
- * 全站版面（手機優先）。
+ * 全站版面（手機優先；docs/design/highlighter-redesign.md §3）。
  *
- *   手機（< lg）：頂端列（站名＋主題切換）＋內容＋底部導覽（首頁、聊天、單字、歷屆試題＋「更多」），其他頁收進「更多」面板。
- *   桌機（≥ lg）：左側固定側邊欄，沒有底部導覽（docs/design/desktop-ui.md §3）。側邊欄分三段：
- *                 品牌列（＋收合鈕）｜可捲動的導覽清單（依 modules.ts 的 NAV_GROUPS 分組，「其他」群組除外）｜
- *                 底部工具列（帳號或登入、主題、快捷鍵、設定、關於）。
- *
- * 手機與平板（< 1024px）：桌機的改動只放在 lg: 起的 class、只在 ≥ lg 才掛載的元件，
- * 或 useIsDesktop() 為真才作用的行為；改版前後用 tests/visual 的截圖逐像素比對。
+ *   手機（< lg）：頂端列（品牌＋登入或頭像選單）＋內容＋底部導覽 5 項；對話 /chat/:id 沒有底部導覽（nav/PhoneNav.tsx）。
+ *   桌機（≥ lg）：左側固定側邊欄 6 項，可收合成圖示欄（nav/Sidebar.tsx），沒有底部導覽。
  *
  * 頁面元件是按需載入的，Suspense 與錯誤邊界只包住內容區：載入中或載入失敗時導覽列仍可操作。
  */
-import { ArrowUp, Ellipsis, Info, Keyboard, PanelLeftClose, PanelLeftOpen, Settings, X } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import {
   Component,
   lazy,
   Suspense,
   useCallback,
   useEffect,
-  useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ErrorInfo,
   type MouseEvent,
   type ReactNode,
-  type RefObject,
 } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import { LoginButton } from '../features/account/LoginButton';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { OnboardingRedirect } from '../features/account/RequireAccount';
-import { signedIn, useFeatures, useMe } from '../lib/api';
 import { FOOTER_MODE_CLASSES, MODE_CLASSES, desktopWidthMode, resolveSidebarState, sidebarActivePath, type WidthMode } from '../lib/desktopLayout';
 import { useDesktopPref, type SidebarPref } from '../lib/desktopPrefs';
 import { useHotkeys, type HotkeyDef } from '../lib/hotkeys';
@@ -44,296 +34,18 @@ import {
   useIsDesktop,
   useMediaQuery,
   useViewportNarrowerThan,
-  type SidebarState,
 } from '../lib/media';
-import { usePageFeatureFlags } from '../features/assistant/lib/useAssistantEnabled';
-import { APP_NAME, NAV_GROUPS, PAGES, getPage, isPageEnabled, type PageMeta, type PagePath } from '../modules';
 import { LeaveSessionDialog, type LeavePrompt } from './desktop/LeaveSessionDialog';
 import { OpenShortcutHelpContext } from './desktop/shortcutHelpContext';
-import { Tooltip, useTooltipTarget } from './desktop/Tooltip';
-import { PageIcon } from './icons';
+import { BottomNav, TopBar } from './nav/PhoneNav';
+import { TopBarSlotContext } from './nav/topBarSlot';
+import { Sidebar } from './nav/Sidebar';
 import { RouteErrorBoundary } from './RouteErrorBoundary';
-import { ThemeToggle } from './ThemeToggle';
 import { Dialog } from './ui/Dialog';
 import { ToastProvider } from './ui/Toast';
-import { iconBtnCls } from './ui/buttons';
 
 /** 鍵盤快捷鍵說明：第一次打開才下載（只在 ≥ lg 用得到）。 */
 const ShortcutHelp = lazy(() => import('./desktop/ShortcutHelp'));
-
-function Brand() {
-  return (
-    <NavLink to="/" className="flex items-center gap-2 font-bold tracking-tight">
-      <img src="/icon.svg" alt="" width={28} height={28} className="size-7" />
-      <span>{APP_NAME}</span>
-    </NavLink>
-  );
-}
-
-// ───────────────────────── 桌機側邊欄（只在 ≥ lg 顯示） ─────────────────────────
-
-/**
- * 導覽清單的一項：24px 高（視窗內高 ≥ 800px 時 28px；都 ≥ 24px，WCAG 2.5.8）。高度預算見 docs/design/desktop-polish.md
- * §8.2：1366×640 放得下 6 個清單群組（加上「學習聊天」「社會」兩列）而不用捲
- * （省的是品牌列、工具列與清單的內距，不是行高）；內高 800 也放得下全部項目。目前頁除了底色，左側另有 3px 的色條（框線，§4.11）。
- * 高對比模式（forced-colors）會拿掉底色，而且把透明的框線換成系統色，每一項都會出現同樣的色條：所以非目前頁的色條
- * 指定成 Canvas（和背景同色、看不見），目前頁指定成 Highlight（作者指定的系統色不會被換掉），收合時也看得出目前頁。
- * 收合時文字改成 sr-only（可存取名稱不變），滑鼠移入或鍵盤聚焦時由提示泡泡顯示（data-tip）。
- * 不用 NavLink 的 isActive：/writing/translation/… 要亮「中譯英」而不是「寫作」，由 sidebarActivePath 決定。
- */
-function SidebarLink({ page, active, collapsed }: { page: PageMeta; active: boolean; collapsed: boolean }) {
-  return (
-    <Link
-      to={page.path}
-      aria-current={active ? 'page' : undefined}
-      data-tip={collapsed ? page.navLabel : undefined}
-      className={`flex items-center gap-3 rounded-nav border-l-[3px] text-[0.95rem] leading-6 ${
-        collapsed ? 'justify-center px-0 tall:min-h-7' : 'pr-3 pl-[0.5625rem] tall:py-0.5'
-      } ${
-        active
-          ? 'border-primary bg-primary-soft font-semibold text-primary forced-colors:border-[color:Highlight]'
-          : 'border-transparent text-fg hover:bg-surface-2 forced-colors:border-[color:Canvas]'
-      }`}
-    >
-      <PageIcon icon={page.icon} className="size-5 shrink-0" />
-      <span className={collapsed ? 'sr-only' : 'truncate'}>{page.navLabel}</span>
-    </Link>
-  );
-}
-
-/** 清單底部淡出遮罩的高度（mask-image 的 2rem）。 */
-const LIST_FADE_PX = 32;
-
-/**
- * 導覽清單（可捲動）。放不下時底部加淡出遮罩當捲動提示：清單最後放一個 1px 的哨兵，IntersectionObserver
- * （root 是清單本身）看不到它時設 data-overflow；捲到底、哨兵出現時拿掉。不掛 scroll 事件。
- * 換頁（或收合、展開）時，目前頁在清單的可見範圍外、或壓在淡出遮罩底下（600 高的視窗、未登入時的「歷屆試題」「模擬考」），
- * 就把清單捲到它完整出現在遮罩上方（§3.2 的目前位置提示）。
- */
-function SidebarList({ collapsed, activePath, onScroll }: { collapsed: boolean; activePath: string | null; onScroll: () => void }) {
-  const listRef = useRef<HTMLDivElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState(false);
-  const isDesktop = useIsDesktop();
-  // 由功能開關控制的頁面（學習助手）：開關關著時不出現（docs/design/learning-assistant.md §5.1）。
-  const flags = usePageFeatureFlags();
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!isDesktop || !list) return;
-    const reveal = () => {
-      const item = list.querySelector<HTMLElement>('[aria-current="page"]');
-      if (!item) return;
-      const view = list.getBoundingClientRect();
-      const box = item.getBoundingClientRect();
-      if (box.bottom > view.bottom - LIST_FADE_PX) list.scrollTop += box.bottom - (view.bottom - LIST_FADE_PX);
-      else if (box.top < view.top) list.scrollTop -= view.top - box.top;
-    };
-    reveal();
-    // 清單的高度之後還會變：未登入的「使用 Google 登入」在 /api/me 回來之後才出現，底部工具列變高、清單變矮。
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(reveal);
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, [isDesktop, activePath, collapsed]);
-
-  useEffect(() => {
-    const list = listRef.current;
-    const end = endRef.current;
-    if (!isDesktop || !list || !end || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (entry) setOverflow(!entry.isIntersecting);
-      },
-      { root: list },
-    );
-    observer.observe(end);
-    return () => observer.disconnect();
-  }, [isDesktop]);
-
-  return (
-    <div
-      ref={listRef}
-      data-sidebar-list=""
-      data-overflow={overflow ? '' : undefined}
-      onScroll={onScroll}
-      className="min-h-0 flex-1 overflow-y-auto px-1.5 tall:py-0.5 lg:data-overflow:[mask-image:linear-gradient(to_bottom,black_calc(100%-2rem),transparent)]"
-    >
-      {NAV_GROUPS.filter((group) => group.id !== 'system').map((group) => {
-        const pages = PAGES.filter((p) => p.group === group.id && isPageEnabled(p, flags));
-        // 每個清單都有名稱（讀屏聽到「清單，選擇題型，7 項」；docs/design/desktop-polish.md §3.1）：有分組標題的指向標題，
-        // 第一組（只有首頁）沒有標題，給「開始」。側邊欄只在 ≥ lg 顯示，這些屬性不影響手機。
-        const labelId = `nav-group-${group.id}`;
-        return (
-          <div key={group.id}>
-            {group.label &&
-              (collapsed ? (
-                <>
-                  <p id={labelId} className="sr-only">
-                    {group.label}
-                  </p>
-                  <div aria-hidden="true" className="mx-3 my-0.5 border-t border-line tall:my-1" />
-                </>
-              ) : (
-                <p id={labelId} className="px-3 pt-1 text-xs leading-3.5 font-semibold tracking-wide text-muted tall:pt-2.5 tall:pb-0.5 tall:leading-4">
-                  {group.label}
-                </p>
-              ))}
-            <ul {...(group.label ? { 'aria-labelledby': labelId } : { 'aria-label': '開始' })}>
-              {pages.map((page) => (
-                <li key={page.path}>
-                  <SidebarLink page={page} active={activePath === page.path} collapsed={collapsed} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
-      <div ref={endRef} aria-hidden="true" className="h-px" />
-    </div>
-  );
-}
-
-/**
- * 底部工具列的圖示鈕：展開時 32px、收合時 28px（直排五顆也放得進 1366×640，仍 ≥ 24px，WCAG 2.5.8）。
- * 目前頁（設定、關於）平常靠底色與主色；高對比模式會拿掉這兩個，另外在底部畫一條 Highlight 的框線。
- */
-const toolCls = (collapsed: boolean) =>
-  `inline-flex ${collapsed ? 'size-7' : 'size-8'} shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary forced-colors:aria-[current=page]:border-b-2 forced-colors:aria-[current=page]:border-[color:Highlight]`;
-
-/**
- * 底部工具列：帳號或登入、主題、快捷鍵、設定、關於。「其他」群組（設定、關於）不在清單裡，改成這裡的圖示連結，
- * 仍在同一個 <nav aria-label="主要導覽"> 裡（tests/smoke.spec.ts 要求只有一個，而且看得到「關於」）。
- *   已登入：一列＝帳號按鈕（flex-1）＋四顆圖示；未登入：外框的「使用 Google 登入」＋提示，下一列四顆圖示；
- *   收合：全部直排。
- */
-function SidebarTools({
-  collapsed,
-  activePath,
-  onOpenHelp,
-}: {
-  collapsed: boolean;
-  activePath: string | null;
-  onOpenHelp: () => void;
-}) {
-  const features = useFeatures();
-  const { me, loading } = useMe();
-  const account = !features.auth || loading ? 'none' : signedIn(me) ? 'signed-in' : 'signed-out';
-  const side = collapsed ? 'right' : 'top';
-  const icons = (
-    <>
-      <ThemeToggle className={toolCls(collapsed)} tipSide={side} />
-      <button
-        type="button"
-        onClick={onOpenHelp}
-        aria-label="鍵盤快捷鍵"
-        aria-haspopup="dialog"
-        aria-keyshortcuts="?"
-        data-tip="鍵盤快捷鍵（?）"
-        data-tip-side={side}
-        className={toolCls(collapsed)}
-      >
-        <Keyboard aria-hidden="true" className="size-5" />
-      </button>
-      <Link to="/settings" aria-label="設定" aria-current={activePath === '/settings' ? 'page' : undefined} data-tip="設定" data-tip-side={side} className={toolCls(collapsed)}>
-        <Settings aria-hidden="true" className="size-5" />
-      </Link>
-      <Link to="/about" aria-label="關於" aria-current={activePath === '/about' ? 'page' : undefined} data-tip="關於" data-tip-side={side} className={toolCls(collapsed)}>
-        <Info aria-hidden="true" className="size-5" />
-      </Link>
-    </>
-  );
-
-  if (collapsed) {
-    return (
-      <div className="flex shrink-0 flex-col items-center gap-0.5 border-t border-line py-1">
-        <LoginButton placement="sidebar" collapsed />
-        {icons}
-      </div>
-    );
-  }
-  return (
-    <div className="shrink-0 border-t border-line px-1.5 py-1 tall:pt-1.5">
-      {account === 'signed-in' ? (
-        <div className="flex items-center gap-0.5">
-          <div className="min-w-0 flex-1">
-            <LoginButton placement="sidebar" />
-          </div>
-          {icons}
-        </div>
-      ) : (
-        <>
-          {account === 'signed-out' && (
-            <div className="px-1 pb-0.5">
-              <LoginButton placement="sidebar" />
-            </div>
-          )}
-          <div className="flex items-center justify-around">{icons}</div>
-        </>
-      )}
-    </div>
-  );
-}
-
-function Sidebar({
-  sidebar,
-  canCollapse,
-  onToggle,
-  activePath,
-  onOpenHelp,
-  onLinkClickCapture,
-}: {
-  sidebar: SidebarState;
-  canCollapse: boolean;
-  onToggle: () => void;
-  activePath: string | null;
-  onOpenHelp: () => void;
-  /** 計時中離開確認（≥ lg）：側邊欄與帳號選單裡的站內連結先經過這裡。 */
-  onLinkClickCapture: (e: MouseEvent) => void;
-}) {
-  const isDesktop = useIsDesktop();
-  const collapsed = sidebar === 'collapsed';
-  // 提示泡泡：收合時的每一項、以及只有圖示的按鈕（任何時候）。整個側邊欄共用一個泡泡元素。
-  const tip = useTooltipTarget(isDesktop);
-  // 收合或展開之後（按鈕、[ 鍵），正在顯示的提示要重讀文字與位置：用鍵盤按下收合鈕時焦點還在同一顆按鈕上，
-  // 它已經改名「展開側邊欄」、移到左邊，舊的提示不能留在原處。
-  const { refresh: refreshTip } = tip;
-  useLayoutEffect(() => {
-    refreshTip();
-  }, [sidebar, refreshTip]);
-  return (
-    <aside
-      data-sidebar={sidebar}
-      className={`fixed inset-y-0 left-0 z-20 hidden ${collapsed ? 'w-16' : 'w-64'} flex-col border-r border-line bg-surface lg:flex`}
-      onClickCapture={onLinkClickCapture}
-      {...tip.handlers}
-    >
-      <div className={`flex h-10 shrink-0 items-center tall:h-11 ${collapsed ? 'justify-center' : 'justify-between gap-2 pr-1.5 pl-4'}`}>
-        {/* 收合時品牌只剩收合鈕的位置；首頁仍是清單的第一項。 */}
-        {!collapsed && <Brand />}
-        {canCollapse && (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-label={collapsed ? '展開側邊欄' : '收合側邊欄'}
-            aria-expanded={!collapsed}
-            aria-keyshortcuts="["
-            data-tip={collapsed ? '展開側邊欄（[）' : '收合側邊欄（[）'}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg"
-          >
-            {collapsed ? <PanelLeftOpen aria-hidden="true" className="size-5" /> : <PanelLeftClose aria-hidden="true" className="size-5" />}
-          </button>
-        )}
-      </div>
-      <nav aria-label="主要導覽" className="flex min-h-0 flex-1 flex-col">
-        <SidebarList collapsed={collapsed} activePath={activePath} onScroll={tip.hide} />
-        <SidebarTools collapsed={collapsed} activePath={activePath} onOpenHelp={onOpenHelp} />
-      </nav>
-      {isDesktop && <Tooltip target={tip.target} />}
-    </aside>
-  );
-}
 
 /**
  * 側邊欄展開或收合（§3.2）：使用者的設定（localStorage）優先；沒設定過時，工作區路由在寬度不夠時自動收合（不寫進設定），
@@ -353,162 +65,6 @@ function useSidebarState(pathname: string, isDesktop: boolean, pointerFine: bool
   return { state, toggle };
 }
 
-// ───────────────────────── 手機的頂端列、底部導覽、「更多」面板（只在 < lg 顯示） ─────────────────────────
-
-function TopBar() {
-  return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur lg:hidden">
-      <Brand />
-      <div className="flex items-center gap-2">
-        {/* 登入按鈕：features.auth 為 false 時不顯示（features/account/LoginButton.tsx） */}
-        <LoginButton />
-        <ThemeToggle />
-      </div>
-    </header>
-  );
-}
-
-/** 底部導覽的四個常用頁（第五項是「更多」）；label 沒給時用 navLabel。 */
-const BOTTOM_ITEMS: readonly { path: PagePath; label?: string }[] = [{ path: '/' }, { path: '/chat', label: '聊天' }, { path: '/words' }, { path: '/exams' }];
-
-const bottomItemClass = (active: boolean) =>
-  `flex min-w-0 flex-1 min-h-14 flex-col items-center justify-center gap-0.5 py-1.5 text-xs leading-tight ${
-    active ? 'font-semibold text-primary' : 'text-muted'
-  }`;
-
-function BottomNav({
-  menuOpen,
-  onOpenMenu,
-  moreButtonRef,
-}: {
-  menuOpen: boolean;
-  onOpenMenu: () => void;
-  moreButtonRef: RefObject<HTMLButtonElement | null>;
-}) {
-  const location = useLocation();
-  const bottomPages = BOTTOM_ITEMS.map(({ path, label }) => {
-    const page = getPage(path);
-    return { ...page, navLabel: label ?? page.navLabel };
-  });
-  // 目前所在頁不在底部的 4 個常用頁裡時，「更多」要亮起來，使用者才知道自己在哪一區。
-  // 用前綴比對而不是完全相同：子頁（/exams/gsat-115）屬於「歷屆試題」，NavLink 已經把它標成目前頁，
-  // 完全比對的話「更多」也會一起亮，畫面上同時有兩個「目前位置」。首頁 '/' 是所有路徑的前綴，要另外判斷。
-  const inMore = !BOTTOM_ITEMS.some(({ path: p }) =>
-    p === '/' ? location.pathname === '/' : location.pathname === p || location.pathname.startsWith(`${p}/`),
-  );
-  return (
-    <nav
-      aria-label="主要導覽"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-    >
-      <ul className="mx-auto flex max-w-lg">
-        {bottomPages.map((page) => (
-          <li key={page.path} className="flex min-w-0 flex-1">
-            <NavLink to={page.path} end={page.path === '/'} className={({ isActive }) => bottomItemClass(isActive)}>
-              <PageIcon icon={page.icon} className="size-5.5" />
-              <span className="max-w-full truncate">{page.navLabel}</span>
-            </NavLink>
-          </li>
-        ))}
-        <li className="flex min-w-0 flex-1">
-          <button
-            ref={moreButtonRef}
-            type="button"
-            onClick={onOpenMenu}
-            aria-haspopup="dialog"
-            aria-expanded={menuOpen}
-            className={bottomItemClass(inMore || menuOpen)}
-          >
-            <Ellipsis aria-hidden="true" className="size-5.5" />
-            <span>更多</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
-  );
-}
-
-/**
- * 手機的「更多」面板：列出全部頁面。
- * onDismiss：按 Esc、點背景或關閉鈕（焦點要回到「更多」按鈕，鍵盤使用者才不會迷路）。
- * onNavigate：選了某一頁（焦點交給新頁面，不拉回按鈕）。
- */
-function MoreMenu({ onDismiss, onNavigate }: { onDismiss: () => void; onNavigate: () => void }) {
-  const titleId = useId();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const flags = usePageFeatureFlags();
-
-  useEffect(() => {
-    // 開啟時把焦點移進面板，讀螢幕軟體才會從面板開始唸；背景不能捲動，避免手指滑動時底下的頁面跟著動。
-    closeRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onDismiss();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [onDismiss]);
-
-  return (
-    <div className="fixed inset-0 z-30 lg:hidden">
-      <div aria-hidden="true" className="absolute inset-0 bg-scrim" onClick={onDismiss} />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t border-line bg-surface px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
-      >
-        <div className="flex items-center justify-between">
-          <h2 id={titleId} className="text-lg font-semibold">
-            全部功能
-          </h2>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onDismiss}
-            aria-label="關閉選單"
-            className={iconBtnCls}
-          >
-            <X aria-hidden="true" className="size-5" />
-          </button>
-        </div>
-        {NAV_GROUPS.map((group) => {
-          const pages = PAGES.filter((p) => p.group === group.id && isPageEnabled(p, flags));
-          return (
-            <section key={group.id} className="mt-3">
-              {group.label && <h3 className="pb-1 text-xs font-semibold tracking-wide text-muted">{group.label}</h3>}
-              <ul className="grid grid-cols-2 gap-2">
-                {pages.map((page) => (
-                  // 只有一項的分組（單字）放滿整列，右邊不留空格。
-                  <li key={page.path} className={pages.length === 1 ? 'col-span-2 min-w-0' : 'min-w-0'}>
-                    <NavLink
-                      to={page.path}
-                      end={page.path === '/'}
-                      onClick={onNavigate}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2 rounded-xl border px-3 py-2.5 ${
-                          isActive ? 'border-primary bg-primary-soft font-semibold text-primary' : 'border-line hover:bg-surface-2'
-                        }`
-                      }
-                    >
-                      <PageIcon icon={page.icon} className="size-5 shrink-0" />
-                      <span className="truncate">{page.navLabel}</span>
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 // ───────────────────────── 頁尾與桌機的浮動元件 ─────────────────────────
 
 /**
@@ -517,24 +73,24 @@ function MoreMenu({ onDismiss, onNavigate }: { onDismiss: () => void; onNavigate
  * 放寬的列表頁（mode 'list'）：nav 用 bleed，和頁面放寬的區塊同寬、同一條左緣。
  */
 function SiteFooter({ mode, onOpenHelp, onLinkClickCapture }: { mode: WidthMode; onOpenHelp: () => void; onLinkClickCapture: (e: MouseEvent) => void }) {
-  const linkCls = 'inline-flex min-h-11 items-center underline-offset-2 hover:text-fg hover:underline';
+  const linkCls = 'inline-flex min-h-11 items-center underline hover:text-fg';
   return (
     <footer
       onClickCapture={onLinkClickCapture}
       className={`mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${FOOTER_MODE_CLASSES[mode]}`}
     >
       <nav aria-label="網站資訊" className={`flex flex-wrap gap-x-5 lg:border-t lg:border-line ${mode === 'list' ? 'lg:bleed' : ''}`}>
-        <NavLink to="/privacy" className={linkCls}>
+        <Link to="/privacy" className={linkCls}>
           隱私權說明
-        </NavLink>
-        <NavLink to="/terms" className={linkCls}>
+        </Link>
+        <Link to="/terms" className={linkCls}>
           服務條款
-        </NavLink>
+        </Link>
         <button
           type="button"
           onClick={onOpenHelp}
           aria-haspopup="dialog"
-          className="hidden min-h-11 items-center underline-offset-2 lg:inline-flex lg:hover:text-fg lg:hover:underline"
+          className="hidden min-h-11 items-center underline lg:inline-flex lg:hover:text-fg"
         >
           鍵盤快捷鍵
         </button>
@@ -583,7 +139,7 @@ function BackToTop() {
         <button
           type="button"
           onClick={toTop}
-          className="fixed right-6 bottom-6 z-20 inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-lg hover:text-fg"
+          className="fixed right-6 bottom-6 z-20 inline-flex size-11 items-center justify-center rounded-control border border-line bg-surface text-muted shadow-(--shadow-pop) hover:text-fg"
         >
           <ArrowUp aria-hidden="true" className="size-5" />
           <span className="sr-only">回到頂端</span>
@@ -625,7 +181,7 @@ function ShortcutHelpUnavailable({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** 頁面載入中：標題與兩張卡片的骨架，先佔住高度（docs/design/css-overhaul.md §7.2）。 */
+/** 頁面載入中：標題與幾行內容的骨架，先佔住高度（docs/design/css-overhaul.md §7.2）。 */
 function PageLoading() {
   return (
     <div className="min-h-dvh">
@@ -633,9 +189,12 @@ function PageLoading() {
         載入中…
       </p>
       <div aria-hidden="true" className="space-y-4">
-        <div className="h-11 w-1/2 max-w-sm rounded-control bg-surface-2" />
-        <div className="h-36 rounded-card bg-surface-2" />
-        <div className="h-36 rounded-card bg-surface-2" />
+        <div className="h-9 w-2/5 max-w-xs rounded-control bg-surface-2" />
+        <div className="space-y-5 pt-4">
+          {['w-3/4', 'w-1/2', 'w-2/3', 'w-2/5'].map((w) => (
+            <div key={w} className={`h-5 rounded-nav bg-surface-2 ${w}`} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -643,9 +202,9 @@ function PageLoading() {
 
 export function Layout() {
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const activePath = sidebarActivePath(location.pathname);
   const mainRef = useRef<HTMLElement>(null);
+  const [topBarSlot, setTopBarSlot] = useState<HTMLElement | null>(null);
   const isDesktop = useIsDesktop();
   const pointerFine = useMediaQuery(MQ.pointerFine);
   const mode = desktopWidthMode(location.pathname);
@@ -699,7 +258,12 @@ export function Layout() {
   }, [location.pathname]);
 
   // 全站快捷鍵（§8）：? 開說明、[ 收合／展開側邊欄。只在 ≥ lg 登記（R7）。
-  const toggleSidebar = sidebar.toggle;
+  const focusWasInSidebar = useRef(false);
+  const toggle = sidebar.toggle;
+  const toggleSidebar = useCallback(() => {
+    focusWasInSidebar.current = document.activeElement?.closest('[data-sidebar]') != null;
+    toggle();
+  }, [toggle]);
   const hotkeys = useMemo<HotkeyDef[]>(
     () => [
       { keys: ['?'], description: '開啟快捷鍵說明', group: '全站', run: openHelp },
@@ -709,19 +273,12 @@ export function Layout() {
   );
   useHotkeys(hotkeys, { enabled: isDesktop });
 
-  // useCallback：MoreMenu 的 effect 依賴這兩個函式，每次重繪都換新函式會讓 effect 反覆重跑、焦點亂跳。
-  const dismissMenu = useCallback(() => {
-    setMenuOpen(false);
-    moreButtonRef.current?.focus();
-  }, []);
-  const closeMenuAfterNavigate = useCallback(() => setMenuOpen(false), []);
-
   return (
     <ToastProvider>
       <div className="min-h-dvh bg-bg text-fg">
         <a
           href="#main"
-          className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          className="sr-only z-50 rounded-control bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
         >
           跳到主要內容
         </a>
@@ -731,11 +288,12 @@ export function Layout() {
           sidebar={sidebar.state}
           canCollapse={canCollapse}
           onToggle={toggleSidebar}
-          activePath={sidebarActivePath(location.pathname)}
+          focusWasInside={focusWasInSidebar}
+          activePath={activePath}
           onOpenHelp={openHelp}
           onLinkClickCapture={interceptLeave}
         />
-        <TopBar />
+        <TopBar pathname={location.pathname} slotRef={setTopBarSlot} />
         {/*
           main 撐滿視窗高、直排 flex：頁尾在頁面載入前後都在底部，不會跳（docs/design/css-overhaul.md §7.2）。
           ≥ lg 另外是 container（@container/main，分欄看它的內容寬，§2.2）。內容容器一定要 w-full：flex 直排容器裡左右 margin: auto 的子元素不會被拉伸，會縮成內容寬度。
@@ -743,16 +301,18 @@ export function Layout() {
         <main
           id="main"
           ref={mainRef}
-          className={`flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${sidebar.state === 'collapsed' ? 'lg:pl-16' : 'lg:pl-64'} lg:@container/main`}
+          className={`flex min-h-dvh flex-col pb-(--bottom-nav-h) lg:pb-0 ${sidebar.state === 'collapsed' ? 'lg:pl-16' : 'lg:pl-64'} lg:@container/main`}
         >
           <MainWidthProvider mainRef={mainRef} sidebar={sidebar.state}>
-            <div className={`mx-auto w-full max-w-5xl flex-1 px-4 py-6 lg:px-(--page-px) ${MODE_CLASSES[mode]}`}>
+            <div className={`mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-8 lg:px-(--page-px) ${MODE_CLASSES[mode]}`}>
               {/* key：換頁時重設錯誤邊界，上一頁的錯誤不會卡在下一頁。 */}
               <RouteErrorBoundary key={location.pathname}>
                 <Suspense fallback={<PageLoading />}>
                   <OpenShortcutHelpContext.Provider value={openHelp}>
                     <TimedSessionContext value={timedSessions}>
-                      <Outlet />
+                      <TopBarSlotContext value={topBarSlot}>
+                        <Outlet />
+                      </TopBarSlotContext>
                     </TimedSessionContext>
                   </OpenShortcutHelpContext.Provider>
                 </Suspense>
@@ -761,8 +321,7 @@ export function Layout() {
             <SiteFooter mode={mode} onOpenHelp={openHelp} onLinkClickCapture={interceptLeave} />
           </MainWidthProvider>
         </main>
-        <BottomNav menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} moreButtonRef={moreButtonRef} />
-        {menuOpen && <MoreMenu onDismiss={dismissMenu} onNavigate={closeMenuAfterNavigate} />}
+        <BottomNav pathname={location.pathname} activePath={activePath} />
         {isDesktop && <BackToTop />}
         {isDesktop && leavePrompt && <LeaveSessionDialog prompt={leavePrompt} onStay={stay} onLeave={leave} />}
         {isDesktop && helpOpen && (

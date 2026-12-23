@@ -227,7 +227,7 @@ describe('每日學習', () => {
     expect(readJson(SRS_STORAGE_KEY)).toMatchObject({ today: { new_count: 2 } });
 
     await user.click(screen.getByRole('button', { name: /先停在這裡/ }));
-    expect(await screen.findByText('1 天')).toBeInTheDocument();
+    expect(await screen.findByText(/連續 1 天/)).toBeInTheDocument();
     expect(screen.getByText('今天已學 2 個')).toBeInTheDocument();
   });
 

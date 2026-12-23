@@ -21,7 +21,6 @@
  * 打開時先處理加強卷清單的逾期作答（weakPaperList），再處理自組卷的（兩份清單各自只處理自己的代號格式）。
  */
 import { TIER_LABELS, TIERS, type BankSectionType, type Tier } from '@gsat/shared';
-import { ChevronRight, CircleAlert, Crosshair, FileText, Shuffle } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { DataLoadError } from '../../../data/client';
@@ -48,8 +47,9 @@ import { assembleNewPaper } from './resolve';
 import { getSnapshotStore } from './snapshots';
 import { loadUsedGroups } from './used';
 import { btn } from '../../../components/ui/buttons';
-import { optionCardTopCls } from '../../../components/ui/Check';
-import { cardCls } from '../../../components/ui/Card';
+import { choiceDotCls, choiceListCls, optionCardTopCls } from '../../../components/ui/Check';
+import { alertCls } from '../../../components/ui/Alert';
+import { rowsCls } from '../../../components/ui/Card';
 
 export const TIER_KEY = 'gsat-bankmock:v1:tier';
 /** 「我組過的卷子」先列幾份，其他收進「更多」。 */
@@ -145,13 +145,13 @@ function PaperRow({ row }: { row: MyPaperRow }) {
   const reused = useMemo(() => reusedOf(row), [row]);
   const tags = [entry.paperDoneAt ? '紙本做過' : null, entry.pdfAt ? '下載過 PDF' : null].filter((t): t is string => t !== null);
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2.5">
       <span className="min-w-0">
-        <span className="font-medium">{name}</span>
-        <span className="ml-2 text-sm text-muted">{shortDate(entry.createdAt)} 組卷</span>
-        <span className="block text-sm">
+        <span className="font-semibold">{name}</span>
+        <span className="ml-2 text-meta text-muted">{shortDate(entry.createdAt)} 組卷</span>
+        <span className="block text-meta">
           {active ? (
-            <span className="font-semibold text-primary">
+            <span className="font-semibold">
               <Remaining record={active} />
             </span>
           ) : latest ? (
@@ -169,17 +169,15 @@ function PaperRow({ row }: { row: MyPaperRow }) {
             </span>
           )}
         </span>
-        {reused.length > 0 && <span className="block text-xs text-muted">用到你做過的題組：{rangeText(reused)}</span>}
+        {reused.length > 0 && <span className="block text-meta text-muted">用到你做過的題組：{rangeText(reused)}</span>}
       </span>
-      <span className="flex flex-wrap items-center gap-2">
-        <Link to={`/mock/${entry.id}`} className={btn('secondary', 'sm')}>
+      <span className="flex flex-wrap items-center gap-x-5">
+        <Link to={`/mock/${entry.id}`} className={btn('link', 'sm')}>
           {active ? '繼續作答' : '打開'}
           <span className="sr-only">：{name}</span>
-          <ChevronRight aria-hidden="true" className="size-4" />
         </Link>
         {latest && (
-          <Link to={`/mock/report/${latest.id}`} className={btn('secondary', 'sm')}>
-            <FileText aria-hidden="true" className="size-4" />
+          <Link to={`/mock/report/${latest.id}`} className={btn('link', 'sm')}>
             成績單
             <span className="sr-only">：{name}</span>
           </Link>
@@ -193,18 +191,18 @@ function MyPapers({ rows, persistent, storageOk }: { rows: readonly MyPaperRow[]
   const id = useId();
   const [showAll, setShowAll] = useState(false);
   if (!storageOk) {
-    return <p className="text-sm text-muted">這個瀏覽器無法儲存資料（可能是無痕模式或停用了網站資料）：「我組過的卷子」不會保存，組卷時也不會避開做過的題組。</p>;
+    return <p className="text-meta text-muted">這個瀏覽器無法儲存資料（可能是無痕模式或停用了網站資料）：「我組過的卷子」不會保存，組卷時也不會避開做過的題組。</p>;
   }
   if (rows.length === 0) return null;
   const shown = showAll ? rows : rows.slice(0, MY_PAPERS_SHOWN);
   const more = rows.length - MY_PAPERS_SHOWN;
   return (
-    <section aria-labelledby={`${id}-title`} className="border-t border-line pt-4">
-      <h3 id={`${id}-title`} className="font-semibold">
+    <section aria-labelledby={`${id}-title`} className="pt-3">
+      <h3 id={`${id}-title`} className="text-card font-bold">
         我組過的卷子（這台裝置）
       </h3>
-      {!persistent && <p className="mt-1 text-sm text-bad">這個瀏覽器不能保存卷子內容，題庫更新後舊卷子可能無法接著作答或檢討。</p>}
-      <ol id={`${id}-list`} className="mt-2 divide-y divide-line">
+      {!persistent && <p className="mt-1 text-meta text-bad">這個瀏覽器不能保存卷子內容，題庫更新後舊卷子可能無法接著作答或檢討。</p>}
+      <ol id={`${id}-list`} className={`mt-1 ${rowsCls}`}>
         {shown.map((row) => (
           <PaperRow key={row.entry.id} row={row} />
         ))}
@@ -229,10 +227,9 @@ function WeakPapersLink() {
   const [visible] = useState(weakPaperVisible);
   if (!visible) return null;
   return (
-    <p className="border-t border-line pt-4 text-sm">
-      <Link to="/assistant/papers" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline underline-offset-2">
-        <Crosshair aria-hidden="true" className="size-4" />
-        依弱點組卷、隨機抽題 →
+    <p>
+      <Link to="/assistant/papers" className={btn('link', 'md')}>
+        依弱點組卷、隨機抽題
       </Link>
     </p>
   );
@@ -373,27 +370,27 @@ export default function BankMockSection() {
       ref={sectionRef}
       id="bank-mock"
       aria-labelledby={`${id}-title`}
-      className={`${cardCls} scroll-mt-20 space-y-4 lg:max-w-[60rem]`}
+      className="scroll-mt-20 space-y-5 border-t border-line pt-6 pb-2 lg:max-w-[60rem]"
     >
       <div className="space-y-1">
-        <h2 ref={headingRef} id={`${id}-title`} tabIndex={-1} className="text-lg font-semibold">
+        <h2 ref={headingRef} id={`${id}-title`} tabIndex={-1} className="text-section font-bold">
           本站自組模擬考
         </h2>
-        <p className="text-[0.95rem]">
+        <p className="max-w-3xl">
           從本站題庫依現行學測英文的題型與配分組成一整份試卷：選擇題 46 題、混合題 4 題、中譯英 2 題、英文作文 1 題，100 分鐘、滿分 100 分。
           {pdfVisible ? '可以線上計時作答，也可以下載 PDF 印出來寫。' : '線上計時作答，交卷後看本站的答案與解析。'}
         </p>
-        <p className="text-sm text-muted">題型與配分同學測；難度依你選的等級，不是正式考卷的難易混合，所以不換算級分。</p>
-        <p className="inline-flex rounded-full bg-badge-bg px-2.5 py-0.5 text-xs font-semibold text-badge-fg">{AI_GROUP_LABEL}</p>
+        <p className="max-w-3xl text-meta text-muted">題型與配分同學測；難度依你選的等級，不是正式考卷的難易混合，所以不換算級分。</p>
+        <p className="text-meta text-muted">{AI_GROUP_LABEL}</p>
       </div>
 
       <fieldset className="min-w-0">
-        <legend className="mb-2 font-medium">難度</legend>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <legend className="mb-2 font-semibold">難度</legend>
+        <div className={`${choiceListCls} max-w-xl`}>
           {tiers.map(({ tier: t, unavailable, estimate }) => (
             <label
               key={t}
-              className={`${optionCardTopCls} ${unavailable ? 'border-dashed' : ''}`}
+              className={optionCardTopCls}
             >
               <input
                 type="radio"
@@ -402,15 +399,15 @@ export default function BankMockSection() {
                 checked={tier === t}
                 disabled={unavailable || busy}
                 onChange={() => choose(t)}
-                className="mt-1 size-5 shrink-0 accent-primary"
+                className={`${choiceDotCls} mt-0.5`}
               />
               <span className="min-w-0">
                 <span className="block font-semibold">{TIER_LABELS[t]}</span>
-                <span className="block text-sm text-muted">{TIER_AUDIENCE[t].who}</span>
+                <span className="block text-meta text-muted">{TIER_AUDIENCE[t].who}</span>
                 {unavailable ? (
-                  <span className="block text-sm font-medium text-bad">出題中</span>
+                  <span className="block text-meta font-medium text-bad">出題中</span>
                 ) : estimate ? (
-                  <span className="block text-sm">
+                  <span className="block text-meta">
                     {estimate.papers > 0 ? (
                       <>
                         還可以組約 <strong className="tabular-nums">{estimate.papers}</strong> 份全新的卷子
@@ -427,10 +424,7 @@ export default function BankMockSection() {
       </fieldset>
 
       {short && (
-        <p className="flex gap-2 rounded-xl bg-badge-bg px-3 py-2 text-sm text-badge-fg">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{short}，這份卷子會用到你做過的題組（開考前會標出是哪幾題，成績單會另外算扣掉這幾題的得分）。也可以改組其他難度。</span>
-        </p>
+        <p className={alertCls('info')}>{short}，這份卷子會用到你做過的題組（開考前會標出是哪幾題，成績單會另外算扣掉這幾題的得分）。也可以改組其他難度。</p>
       )}
 
       <div className="space-y-1">
@@ -441,16 +435,15 @@ export default function BankMockSection() {
           disabled={Boolean(current?.unavailable)}
           aria-disabled={busy || undefined}
           aria-describedby={`${id}-hint`}
-          className={btn('primary', 'md')}
+          className={btn('secondary', 'lg')}
         >
-          <Shuffle aria-hidden="true" className="size-4" />
           {busy ? '組卷中…' : `組一份新卷：${TIER_LABELS[tier]}`}
         </button>
-        <p id={`${id}-hint`} className="text-sm text-muted">
+        <p id={`${id}-hint`} className="text-meta text-muted">
           避開你在這台裝置做過的題組；同一份卷子可以把網址傳給同學一起做。
         </p>
         {error && (
-          <p role="alert" className="text-sm font-medium text-bad">
+          <p role="alert" className="text-meta font-medium text-bad">
             {error}
           </p>
         )}

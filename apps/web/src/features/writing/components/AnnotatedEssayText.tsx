@@ -79,7 +79,7 @@ export function NoteKindToggles({
 }) {
   return (
     <fieldset>
-      <legend className="text-sm text-muted">{legend}</legend>
+      <legend className="text-meta text-muted">{legend}</legend>
       <div className="mt-1 flex flex-wrap gap-2">
         {MODEL_TEXT_NOTE_KINDS.map((k) => (
           <label
@@ -107,7 +107,7 @@ export function toggleKind(prev: ReadonlySet<ModelTextNoteKind>, k: ModelTextNot
 export function NoteList({ spans, label }: { spans: readonly NoteSpan[]; label: string }) {
   if (spans.length === 0) return null;
   return (
-    <ul className="space-y-0.5 text-sm text-muted" aria-label={label}>
+    <ul className="max-w-3xl space-y-0.5 text-meta text-muted" aria-label={label}>
       {[...spans]
         .sort((a, b) => a.start - b.start)
         .map((s) => (
@@ -142,7 +142,7 @@ export function AnnotatedParagraph({
   return (
     <div className="space-y-1.5">
       {heading}
-      <p lang="en" className="break-words leading-relaxed">
+      <p lang="en" className="max-w-3xl font-exam text-lg leading-8 break-words">
         {markedText(paragraph, shown)}
       </p>
       <NoteList spans={shown} label={listLabel} />

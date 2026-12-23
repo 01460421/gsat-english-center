@@ -10,6 +10,7 @@
  */
 import { expect, test } from '@playwright/test';
 import { collectErrors, fakeBackend, ok, signedInMe } from './support/backend';
+import { chooseOption } from './support/options';
 
 test.beforeEach(() => {
   test.skip(test.info().project.name !== 'mobile', '只在手機 project 跑');
@@ -51,7 +52,7 @@ test('作答頁：按字母鍵不改變答案', async ({ page }) => {
   await page.getByRole('button', { name: '開始作答' }).click();
   const q1 = page.locator('#q-1');
   const first = q1.getByRole('radio').first();
-  await first.check();
+  await chooseOption(first);
   for (const key of ['b', 'c', 'n', 'p', '2']) await page.keyboard.press(key);
   await expect(first).toBeChecked();
   await expect(q1.getByRole('radio', { checked: true })).toHaveCount(1);
@@ -82,11 +83,17 @@ test('PR A2 的頁面在手機上是原本的樣子：沒有儀表板、矩陣�
   const errors = collectErrors(page);
   await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
   await page.goto('/');
-  await expect(page.getByRole('region', { name: '學習進度' })).toBeVisible();
-  await expect(page.getByRole('complementary', { name: '我的學習' })).toHaveCount(0);
+  // 首頁是一欄；學習進度的累計數字在題庫練習與單字頁（docs/design/highlighter-redesign.md §4）。
+  const [next, review] = await Promise.all([
+    page.getByRole('region', { name: '接著做' }).boundingBox(),
+    page.getByRole('region', { name: /^寫作批改/ }).boundingBox(),
+  ]);
+  expect(review?.x).toBe(next?.x);
+  expect((review?.y ?? 0) >= (next?.y ?? 0) + (next?.height ?? 0)).toBe(true);
 
   await page.goto('/practice');
   await expect(page.getByRole('link', { name: /^詞彙題・穩定基礎：/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: '學習進度' })).toBeVisible();
   await expect(page.getByRole('table')).toHaveCount(0);
 
   for (const path of ['/translation', '/writing/essay', '/writing/translation/ai']) {
@@ -114,7 +121,7 @@ test.describe('PR 1 防誤觸：手機', () => {
     await page.goto('/exams/gsat-115');
     await page.locator('label').filter({ hasText: '考試模式' }).click();
     await page.getByRole('button', { name: '開始作答' }).click();
-    await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+    await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
     await page.getByRole('button', { name: '交卷', exact: true }).click();
     const confirm = page.getByRole('group', { name: '確認交卷' });
     await expect(confirm.getByRole('button', { name: '繼續作答' })).toBeFocused();

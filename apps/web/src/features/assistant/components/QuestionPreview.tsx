@@ -16,7 +16,7 @@ import type { PreviewItem, PreviewModel } from '../sources/types';
 import { ZhText, type ZhMark } from '../subjects/chinese/components/ZhText';
 import { AnswerText, VerdictBadge } from './parts';
 import { btn } from '../../../components/ui/buttons';
-import { insetBoxCls } from '../../../components/ui/Card';
+import { rowsCls } from '../../../components/ui/Card';
 
 const BLOCK_KIND_LABELS: Record<string, string> = {
   instructions: '說明',
@@ -39,12 +39,12 @@ function textLangOf(model: Pick<PreviewModel, 'subject'>): 'en' | undefined {
 
 function OptionsList({ options, rich, lang = 'en' }: { options: Record<string, string>; rich: boolean; lang?: 'en' | undefined }) {
   return (
-    <ul className="grid grid-cols-1 gap-1 text-[0.95rem]">
+    <ul className={`grid grid-cols-1 gap-x-8 gap-y-1 ${lang === 'en' ? 'font-exam text-lg' : ''} ${Object.keys(options).length > 5 ? 'sm:grid-cols-2' : ''}`}>
       {Object.keys(options)
         .sort()
         .map((letter) => (
           <li key={letter} className="flex gap-1.5">
-            <span className="shrink-0 font-semibold">({letter})</span>
+            <span className="shrink-0 font-sans text-base font-semibold">({letter})</span>
             <span lang={lang} className="min-w-0 break-words">
               {rich ? <RichText text={options[letter] ?? ''} variant="inline" className="inline" /> : options[letter]}
             </span>
@@ -60,13 +60,13 @@ function ItemCard({ item, model, headingLevel }: { item: PreviewItem; model: Pre
   const lang = textLangOf(model);
   const reasons = [item.marked ? '作答時標記過' : null, item.hints ? `用了 ${item.hints} 層提示` : null, item.revealed ? '先看了答案' : null].filter(Boolean);
   return (
-    <li className={insetBoxCls}>
+    <li className="py-3 first:pt-0">
       <div className="flex flex-wrap items-center gap-2">
-        <H className="font-semibold">{itemTitle(item, model)}</H>
+        <H className="font-bold">{itemTitle(item, model)}</H>
         {item.status !== 'unknown' && <VerdictBadge status={item.status} basis={item.clientJudged ? 'client' : undefined} />}
       </div>
       {item.stem && (
-        <p lang={model.section === 'vocab_word' ? undefined : lang} className="mt-1 break-words">
+        <p lang={model.section === 'vocab_word' ? undefined : lang} className={`mt-1 break-words ${lang === 'en' && model.section !== 'vocab_word' ? 'font-exam text-lg' : ''}`}>
           {rich ? <RichText text={item.stem} variant="inline" className="inline" /> : item.stem}
         </p>
       )}
@@ -76,7 +76,7 @@ function ItemCard({ item, model, headingLevel }: { item: PreviewItem; model: Pre
         </div>
       )}
       {(item.studentAnswer !== null || item.correct) && (
-        <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm">
+        <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-meta">
           <dt className="text-muted">你的答案</dt>
           <dd>
             <AnswerText value={item.studentAnswer} lang={lang ?? null} />
@@ -131,14 +131,17 @@ export function QuestionPreview({
     if (expand) setOpen(true);
   }, [expand]);
   const bodyId = useId();
-  const items = itemsFilter ? model.items.filter((i) => itemsFilter.includes(i.label)) : model.items;
+  // 國寫沒有題號、也沒有作答時不留一格空的。
+  const items = (itemsFilter ? model.items.filter((i) => itemsFilter.includes(i.label)) : model.items).filter((i) =>
+    Boolean(itemTitle(i, model) || i.stem || i.options || i.studentAnswer !== null || i.correct),
+  );
   const meta = [model.section ? ASSIST_SECTION_LABELS[model.section] : null, model.tier ? TIER_LABELS[model.tier] : null].filter(Boolean).join('・');
   const zh = model.subject === 'chinese';
   const lang = textLangOf(model);
   const hasBody = Boolean(model.passage || model.figureText || model.sharedOptions || model.instructions || (model.blocks && model.blocks.length > 0));
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted">
+      <p className="text-meta text-muted">
         {model.originLabel}
         {meta ? `・${meta}` : ''}
       </p>
@@ -155,38 +158,38 @@ export function QuestionPreview({
       )}
       {hasBody && (
         <div id={bodyId} hidden={!open} className="space-y-3">
-          {model.instructions && <p className="text-sm text-muted">{model.instructions}</p>}
+          {model.instructions && <p className="text-meta text-muted">{model.instructions}</p>}
           {model.passage &&
             (model.trust === 'site' ? (
-              <div lang="en" className={`${insetBoxCls} space-y-2 leading-relaxed break-words`} data-assist-passage="">
+              <div lang="en" className="max-w-3xl space-y-3 font-exam text-lg leading-8 break-words" data-assist-passage="">
                 <RichText text={model.passage} highlights={highlights ?? []} />
               </div>
             ) : (
-              <p lang={lang} className={`${insetBoxCls} whitespace-pre-wrap break-words`}>
+              <p lang={lang} className={`max-w-3xl whitespace-pre-wrap break-words ${zh ? '' : 'font-exam text-lg leading-8'}`}>
                 {model.passage}
               </p>
             ))}
           {model.figureText && (
-            <div className="rounded-xl border border-dashed border-line bg-surface-2 p-3 text-sm">
+            <div className="rounded-control bg-surface-2 p-4 text-meta">
               <p className="font-semibold">圖表的文字描述</p>
               <p className="mt-1 whitespace-pre-wrap break-words">{model.figureText}</p>
             </div>
           )}
           {model.sharedOptions && (
-            <div className={insetBoxCls}>
-              <p className="mb-1 text-sm font-semibold">選項</p>
+            <div className="border-t border-line pt-3">
+              <p className="mb-1 text-meta font-semibold">選項</p>
               <OptionsList options={model.sharedOptions} rich={model.trust === 'site'} lang={lang} />
             </div>
           )}
           {model.blocks && model.blocks.length > 0 && !zh && (
-            <ol className="space-y-2">
+            <ol className={rowsCls}>
               {model.blocks.map((b, i) => (
-                <li key={i} className={insetBoxCls} data-block-index={i}>
+                <li key={i} className="py-3 first:pt-0" data-block-index={i}>
                   <p className="text-xs font-semibold text-muted">
                     {BLOCK_KIND_LABELS[b.kind] ?? b.kind}
                     {b.label ? `・${b.label}` : ''}
                   </p>
-                  <p lang="en" className="mt-1 whitespace-pre-wrap break-words">
+                  <p lang="en" className="mt-1 font-exam text-lg whitespace-pre-wrap break-words">
                     {b.text}
                   </p>
                 </li>
@@ -194,12 +197,12 @@ export function QuestionPreview({
             </ol>
           )}
           {model.blocks && model.blocks.length > 0 && zh && (
-            <ol className="space-y-2">
+            <ol className={rowsCls}>
               {model.blocks.map((b, i) => {
                 // 注釋、框注（轉錄時放在 passage，label 寫「注釋」「右框」「乙注」）：小字、底色不同。
                 const note = b.kind === 'passage' && b.label !== null && /注|框/.test(b.label);
                 return (
-                  <li key={i} className={`rounded-xl border border-line p-3 ${note ? 'bg-surface-2 text-sm' : 'bg-surface'}`} data-block-index={i}>
+                  <li key={i} className={note ? 'my-3 rounded-control bg-surface-2 px-4 py-3 text-meta' : 'py-3 first:pt-0'} data-block-index={i}>
                     <p className="text-xs font-semibold text-muted">
                       {note ? '注釋' : (BLOCK_KIND_LABELS[b.kind] ?? b.kind)}
                       {b.label && !(note && b.label === '注釋') ? `・${b.label}` : ''}
@@ -215,7 +218,7 @@ export function QuestionPreview({
         </div>
       )}
       {items.length > 0 && (
-        <ul className="space-y-2" aria-label="題目與作答">
+        <ul className={`${rowsCls}${hasBody && open ? ' border-t border-line pt-3' : ''}`} aria-label="題目與作答">
           {items.map((item) => (
             <ItemCard key={item.label} item={item} model={model} headingLevel={headingLevel} />
           ))}

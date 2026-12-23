@@ -46,7 +46,7 @@ export function OptionText({ letter, options }: { letter: string; options: Optio
       {text !== undefined && (
         <>
           {' '}
-          <RichText text={text} variant="inline" className="inline" />
+          <RichText text={text} variant="inline" className="inline" lang="en" />
         </>
       )}
     </span>
@@ -107,9 +107,9 @@ export function OptionRateBars({
         return (
           <li key={letter} className="grid grid-cols-[2.25rem_minmax(0,1fr)_3rem] items-center gap-2 text-sm">
             <span className={`font-semibold ${isCorrect ? 'text-ok' : ''}`}>({letter})</span>
-            <span aria-hidden="true" className="relative h-3 overflow-hidden rounded-full bg-surface-2">
+            <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-surface-2">
               <span
-                className={`absolute inset-y-0 left-0 rounded-full ${isCorrect ? 'bg-ok' : 'bg-muted/50'}`}
+                className={`absolute inset-y-0 left-0 rounded-full ${isCorrect ? 'bg-ok' : 'bg-line-strong'}`}
                 style={{ width: `${Math.min(100, Math.max(0, rate * 100))}%` }}
               />
             </span>
@@ -143,11 +143,11 @@ function StatsSummary({ stats, multi }: { stats: QuestionStats; multi: boolean }
   if (stats.omit_rate != null) cells.push(['未作答', formatPercent(stats.omit_rate)]);
   if (cells.length === 0) return null;
   return (
-    <dl className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+    <dl className="flex flex-wrap gap-x-8 gap-y-2">
       {cells.map(([term, value]) => (
-        <div key={term} className="rounded-lg bg-surface-2 px-3 py-2">
+        <div key={term}>
           <dt className="text-xs text-muted">{term}</dt>
-          <dd className="text-lg font-semibold tabular-nums">{value}</dd>
+          <dd className="text-card font-bold tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>
@@ -159,7 +159,7 @@ function ScoringExceptionNote({ q }: { q: Question }) {
   if (!ex) return null;
   const title = { all_credit: '送分：本題所有考生都給分', multiple_correct: '官方公告多個答案皆給分', other: '計分例外' }[ex.type];
   return (
-    <p className="rounded-lg border border-badge-line bg-badge-bg px-3 py-2 text-sm text-badge-fg">
+    <p className="rounded-nav bg-surface-2 px-3 py-2 text-meta">
       <strong>{title}</strong>
       {ex.note ? `：${ex.note}` : ''}
     </p>
@@ -182,11 +182,14 @@ export function ChoiceFeedback({
   answer,
   options,
   compact = false,
+  inOptions = false,
 }: {
   q: AutoScoredQuestion;
   answer: AnswerValue | undefined;
   options: OptionMap | null;
   compact?: boolean;
+  /** 上面的選項列已經標出你選的與答案：這裡不再重複。 */
+  inOptions?: boolean;
 }) {
   const extras = useQuestionExtras();
   const outcome = scoreQuestion(q, answer);
@@ -243,19 +246,22 @@ export function ChoiceFeedback({
   ) : null;
 
   return (
-    <div className="mt-3 space-y-3 border-t border-line pt-3" data-testid="question-feedback">
+    <div className="mt-4 space-y-3" data-testid="question-feedback">
       <div className="flex flex-wrap items-center gap-2">{badge}</div>
+      {inOptions && extra.length > 0 && <p className="text-meta text-muted">官方也接受 {extra.map((l) => `(${l})`).join('、')}。</p>}
+      {!inOptions && (
       <dl className="grid gap-1 text-[0.95rem] sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-3">
-        <dt className="text-muted">你的答案</dt>
+        <dt className="text-muted">你選的</dt>
         <dd className="min-w-0 break-words">
           {chosen.length === 0 ? '未作答' : joinNodes(chosen.map((l) => <OptionText key={l} letter={l} options={options} />))}
         </dd>
-        <dt className="text-muted">正確答案</dt>
+        <dt className="text-muted">答案</dt>
         <dd className="min-w-0 break-words">
           {joinNodes(officialList.map((l) => <OptionText key={l} letter={l} options={options} />))}
           {extra.length > 0 && <span className="text-muted">（官方也接受 {extra.map((l) => `(${l})`).join('、')}）</span>}
         </dd>
       </dl>
+      )}
       <ScoringExceptionNote q={q} />
       {stats ? (
         <div className="space-y-2">
@@ -263,7 +269,7 @@ export function ChoiceFeedback({
           {bars &&
             (compact ? (
               <details>
-                <summary className="cursor-pointer text-sm text-primary">各選項選答比例</summary>
+                <summary className="inline-flex min-h-11 cursor-pointer items-center text-meta underline lg:min-h-9">各選項選答比例</summary>
                 <div className="mt-2">{bars}</div>
               </details>
             ) : (
@@ -318,7 +324,7 @@ function AnswerTable({ rows, caption }: { rows: readonly (readonly string[])[]; 
   const [head, ...body] = rows;
   if (!head) return null;
   return (
-    <div className="overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={caption}>
+    <div className="overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr>
@@ -393,7 +399,7 @@ export function OpenFeedback({ q, answer }: { q: Question; answer: AnswerValue |
     candidates.some((c) => normalizeAnswer(c) === normalizeAnswer(mine));
 
   return (
-    <div className="mt-3 space-y-3 border-t border-line pt-3" data-testid="question-feedback">
+    <div className="mt-4 space-y-3" data-testid="question-feedback">
       <p className="text-sm text-muted">
         非選擇題不自動計分（配分 {formatPoints(q.points ?? 0)} 分），
         {q.mode === 'translation' ? '請對照官方評分原則自行評估' : '請對照參考答案自行評估'}

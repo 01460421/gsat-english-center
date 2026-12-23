@@ -56,15 +56,15 @@ export function DoubtPicker({
   };
   return (
     <fieldset className="space-y-3">
-      <legend className="font-semibold">你卡在哪裡？（選填）</legend>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <legend className="font-bold">你卡在哪裡？（選填）</legend>
+      <ul className="grid gap-x-8 gap-y-0.5 sm:grid-cols-2">
         {shown.map((kind) => {
           const checked = value.kinds.includes(kind);
           const label =
             kind === 'torn_between' && mine ? `我在 (${mine}) 和另一個選項之間猶豫${tornQuestion ? `（${tornQuestion}）` : ''}` : labels[kind];
           return (
             <li key={kind} className="min-w-0">
-              <label className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 ${checked ? 'border-primary bg-primary-soft' : 'border-line'}`}>
+              <label className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 py-2 -mx-3 ${checked ? 'bg-primary-soft font-medium' : 'hover:bg-surface-2'}`}>
                 <input type="checkbox" checked={checked} onChange={(e) => toggle(kind, e.currentTarget.checked)} className="size-5 shrink-0 accent-primary" />
                 <span className="min-w-0 break-words">{label}</span>
               </label>
@@ -72,10 +72,10 @@ export function DoubtPicker({
           );
         })}
       </ul>
-      {tornNote && shown.includes('torn_between') && <div className="text-sm text-muted">{tornNote}</div>}
+      {tornNote && shown.includes('torn_between') && <div className="text-meta text-muted">{tornNote}</div>}
       {value.kinds.includes('torn_between') && tornOptions.length > 0 && (
         <div>
-          <label htmlFor={`${id}-torn`} className="text-sm font-medium">
+          <label htmlFor={`${id}-torn`} className="text-meta font-medium">
             另一個讓你猶豫的選項
           </label>
           <Select
@@ -94,7 +94,7 @@ export function DoubtPicker({
         </div>
       )}
       <div>
-        <label htmlFor={`${id}-text`} className="text-sm font-medium">
+        <label htmlFor={`${id}-text`} className="text-meta font-medium">
           想問的話（選填）
         </label>
         <textarea

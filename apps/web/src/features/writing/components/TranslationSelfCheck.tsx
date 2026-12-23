@@ -10,6 +10,7 @@ import { formatScore } from '../lib/format';
 import { checkTranslationSentence, mechanicsMessages } from '../lib/text';
 import { card } from './ui';
 import { btn } from '../../../components/ui/buttons';
+import { rowsCls } from '../../../components/ui/Card';
 
 /** 自評分：每句 max 分（現制 4 分）、每個錯誤扣 0.5，最低 0。 */
 export function selfScoreOf(errorCount: number, max: number = TRANSLATION_SENTENCE_MAX): number {
@@ -37,19 +38,19 @@ export function TranslationSelfCheck({
   const total = texts.reduce((n, _, i) => n + selfScoreOf(errorCounts[i] ?? 0, maxOf(i)), 0);
   const maxTotal = texts.reduce((n, _, i) => n + maxOf(i), 0);
   return (
-    <section aria-labelledby={`${baseId}-h`} className={`space-y-4 ${card}`}>
+    <section aria-labelledby={`${baseId}-h`} className={`space-y-6 ${card}`}>
       <div>
-        <h2 id={`${baseId}-h`} className="text-lg font-semibold">
+        <h2 id={`${baseId}-h`} className="text-section font-bold">
           自我檢核
         </h2>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-meta text-muted">
           對照下面的清單逐項檢查自己的譯文，勾選已檢查過的項目；找到錯誤就修正，或記下錯誤數，系統依「每個錯誤扣 0.5 分」算出自評分。
         </p>
       </div>
 
       <div className="space-y-2">
-        <h3 className="font-semibold">程式幫你找到的</h3>
-        <ul className="space-y-1 text-[0.95rem]">
+        <h3 className="font-bold">程式幫你找到的</h3>
+        <ul className="space-y-1 text-base">
           {texts.map((t, i) => {
             const c = checkTranslationSentence(t);
             const msgs = c.empty ? ['還沒有作答'] : mechanicsMessages(c.mechanics);
@@ -64,19 +65,19 @@ export function TranslationSelfCheck({
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="font-semibold">檢核清單（{checked.length}／{TRANSLATION_CHECKLIST.length}）</legend>
-        <ul className="space-y-2">
+        <legend className="font-bold">檢核清單（{checked.length}／{TRANSLATION_CHECKLIST.length}）</legend>
+        <ul className={rowsCls}>
           {TRANSLATION_CHECKLIST.map((item) => {
             const id = `${baseId}-${item.id}`;
             return (
-              <li key={item.id} className="rounded-xl border border-line p-3">
-                <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
+              <li key={item.id}>
+                <label htmlFor={id} className="flex cursor-pointer items-start gap-3 py-3">
                   <input id={id} type="checkbox" checked={checked.includes(item.id)} onChange={() => onToggle(item.id)} className="mt-1 size-5 shrink-0 accent-primary" />
                   <span className="min-w-0">
-                    <span className="font-medium">{item.title}</span>
-                    <span className="block text-[0.95rem]">{item.detail}</span>
+                    <span className="font-bold">{item.title}</span>
+                    <span className="block max-w-3xl">{item.detail}</span>
                     {item.example && (
-                      <span lang="en" className="mt-1 block break-words text-sm text-muted">
+                      <span lang="en" className="mt-1 block font-exam break-words text-muted">
                         例：{item.example}
                       </span>
                     )}
@@ -89,7 +90,7 @@ export function TranslationSelfCheck({
       </fieldset>
 
       <div className="space-y-2">
-        <h3 className="font-semibold">自評分數</h3>
+        <h3 className="font-bold">自評分數</h3>
         <ul className="space-y-2">
           {texts.map((_, i) => {
             const count = errorCounts[i] ?? 0;
@@ -129,7 +130,7 @@ export function TranslationSelfCheck({
         <p className="font-semibold tabular-nums">
           自評總分：{formatScore(total)}／{maxTotal}
         </p>
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           實際閱卷每句切成 4 個部分各自扣分、相同的錯誤只扣一次、大小寫與標點整句只扣一次，所以這只是粗估。
         </p>
       </div>

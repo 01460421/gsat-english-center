@@ -18,12 +18,12 @@ export function ModelTextView({ model }: { model: ModelText }) {
   // 每個註解只歸到第一個找得到它的段落。
   const spansByParagraph = placeNotes(paragraphs, model.notes);
   return (
-    <section aria-labelledby={`${baseId}-h`} className="space-y-3 rounded-xl border border-line p-3 lg:p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h4 id={`${baseId}-h`} className="text-lg font-semibold">
+    <section aria-labelledby={`${baseId}-h`} className="space-y-4 border-t border-line pt-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h4 id={`${baseId}-h`} className="text-section font-bold">
           {MODEL_TEXT_LABELS[model.label]}
         </h4>
-        <span className="rounded-full bg-badge-bg px-2.5 py-0.5 text-xs font-semibold text-badge-fg">{MODEL_TEXT_NOTICE}</span>
+        <span className="text-meta text-muted">{MODEL_TEXT_NOTICE}</span>
       </div>
       <NoteKindToggles kinds={kinds} onToggle={(k) => setKinds((prev) => toggleKind(prev, k))} />
       {paragraphs.map((p, i) => {
@@ -36,14 +36,14 @@ export function ModelTextView({ model }: { model: ModelText }) {
             kinds={kinds}
             listLabel={`第 ${i + 1} 段的標示說明`}
             heading={
-              <p className="text-sm font-semibold text-primary">
+              <p className="font-bold">
                 第 {i + 1} 段{fn ? `：${fn.function_zh}` : ''}
               </p>
             }
           />
         );
       })}
-      <div className="rounded-xl bg-surface-2 p-3 text-sm">
+      <div className="max-w-3xl rounded-control bg-surface-2 p-4 text-meta">
         <p className="font-semibold tabular-nums">本站標的分數：{total}／20</p>
         <p className="mt-0.5 tabular-nums text-muted">{ESSAY_CRITERIA.map((c) => `${ESSAY_CRITERION_LABELS[c]} ${model.self_assessment.scores[c]}`).join('・')}</p>
         <p className="mt-1">{model.self_assessment.explanation_zh}</p>

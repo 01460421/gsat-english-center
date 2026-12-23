@@ -39,6 +39,7 @@ import { emptyBankTranslationDraft, loadRawDraft, toBankTranslationDraft, type B
 import { bankErrorView } from './errors';
 import { selfScoresOf } from './selfScore';
 import { nextEntry, useBankItem } from './useBankItem';
+import { btn } from '../../../components/ui/buttons';
 
 export default function BankTranslationAttemptPage() {
   const { code } = useParams();
@@ -56,19 +57,19 @@ function BankTranslationLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article>
+    <article className="max-w-4xl">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
           <title>{`本站仿真中譯英｜${APP_NAME}`}</title>
           <h1 className="sr-only">本站仿真中譯英</h1>
-          <Loading>題目載入中…</Loading>
+          <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>
         </>
       )}
       {data.status === 'error' && (
         <>
           <title>{`本站仿真中譯英｜${APP_NAME}`}</title>
-          <h1 className="mb-4 text-2xl font-bold">本站仿真中譯英</h1>
+          <h1 className="mb-4 text-title">本站仿真中譯英</h1>
           <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />
         </>
       )}
@@ -170,15 +171,13 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <header>
         <title>{`本站仿真${title}｜寫作練習｜${APP_NAME}`}</title>
-        <p className="text-sm text-muted">本站仿真・{TIER_LABELS[entry.tier]}</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
-        <div className="mt-2">
-          <AiGroupBadge />
-        </div>
-        <p className="mt-2 text-[0.95rem]">{prompt.instructions}</p>
+        <h1 className="text-title lg:text-title-lg">{title}</h1>
+        <p className="mt-1 text-meta text-muted">本站仿真・{TIER_LABELS[entry.tier]}</p>
+        <AiGroupBadge />
+        <p className="mt-3 max-w-3xl">{prompt.instructions}</p>
       </header>
 
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
@@ -191,11 +190,11 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
         const hints = !revealed && check && !check.empty ? mechanicsMessages(check.mechanics) : [];
         return (
           <section key={item.label} aria-labelledby={`${id}-label`} className={card}>
-            <h2 id={`${id}-label`} className="flex flex-wrap items-baseline gap-2 font-semibold">
-              第 {i + 1} 句<span className="text-sm font-normal text-muted">（{item.points} 分）</span>
+            <h2 id={`${id}-label`} className="flex flex-wrap items-baseline gap-2 text-section font-bold">
+              第 {i + 1} 句<span className="text-meta font-normal text-muted">（{item.points} 分）</span>
             </h2>
-            <p className="mt-1 text-lg">{item.stem}</p>
-            <label htmlFor={id} className="mt-3 block text-sm text-muted">
+            <p className="mt-1 max-w-3xl text-lg">{item.stem}</p>
+            <label htmlFor={id} className="mt-3 block text-meta text-muted">
               <span className="sr-only">第 {i + 1} 句</span>英文譯文
               {revealed && <span>（已對照，作答已鎖定）</span>}
             </label>
@@ -210,7 +209,7 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
               className={`mt-1 ${textInput} ${revealed ? 'bg-surface-2' : ''}`}
               {...englishInputProps}
             />
-            <p id={`${id}-count`} className="mt-1 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
+            <p id={`${id}-count`} className="mt-1 flex flex-wrap justify-between gap-x-3 text-meta text-muted">
               <span className={hints.length > 0 ? 'text-bad' : ''}>{hints.length > 0 ? `提醒：${hints.join('；')}` : ''}</span>
               <span className={`tabular-nums ${text.length >= TRANSLATION_SENTENCE_MAX_CHARS ? 'text-bad' : ''}`}>
                 {text.length}／{TRANSLATION_SENTENCE_MAX_CHARS} 字元
@@ -226,7 +225,7 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
         );
       })}
 
-      <p className="text-sm text-muted" role="status">
+      <p className="text-meta text-muted" role="status">
         {saved ? '草稿會自動存在這台裝置。' : '這個瀏覽器無法儲存草稿（可能是無痕模式），離開頁面後內容會遺失。'}
       </p>
 
@@ -256,18 +255,18 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
             </button>
           )}
         </div>
-        {!revealed && !allFilled && <p id="bank-reveal-reason" className="text-sm text-muted">兩句都寫完才能對照參考譯文（對照後作答會鎖定，不能再修改）。</p>}
+        {!revealed && !allFilled && <p id="bank-reveal-reason" className="text-meta text-muted">兩句都寫完才能對照參考譯文（對照後作答會鎖定，不能再修改）。</p>}
         {access.state === 'ready' && aiSupported ? (
           <>
-            <AiNotice />
             <QuotaSummary quota={quota} />
+            <AiNotice />
           </>
         ) : (
           access.state !== 'ready' && <AiAccessNotice access={access} compact />
         )}
         {draft.lastSubmissionId && (
           <p>
-            <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">
+            <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className={btn('link', 'sm', 'gap-1')}>
               看上次的批改結果
               <ChevronRight aria-hidden="true" className="size-4" />
             </Link>
@@ -276,7 +275,8 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
         {error && <ErrorMessage view={error} />}
         <div className="flex justify-end">
           <ConfirmButton
-            label="清除重寫"
+            triggerClassName={btn('danger-ghost', 'sm')}
+              label="清除重寫"
             question="確定要清除這組的作答、對照與自評嗎？"
             confirmLabel="確定清除"
             onConfirm={clearAll}
@@ -288,7 +288,7 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
 
       {revealed && (
         <section id="bank-reveal" ref={panel} aria-labelledby="bank-reveal-h" tabIndex={-1} className="scroll-mt-20 space-y-3 focus:outline-none">
-          <h2 id="bank-reveal-h" className="text-xl font-bold">
+          <h2 id="bank-reveal-h" className="text-section font-bold">
             對照與自評
           </h2>
           <TranslationAnswers

@@ -11,7 +11,8 @@ import { useId } from 'react';
 import { useIsDesktop } from '../../../../../lib/media';
 import { ZH_COPY } from '../copy';
 import { LocateQuote } from './LocateQuote';
-import { insetBoxCls } from '../../../../../components/ui/Card';
+import { badgeCls } from '../../../../../components/ui/Badge';
+import { rowsCls } from '../../../../../components/ui/Card';
 
 /** 這一題（或小題）下面放哪幾張卡：for_label 和題號相同，或卡片寫的是題號、題目是它的小題。 */
 export function cardsFor(cards: readonly ZhCardView[], label: string): ZhCardView[] {
@@ -80,21 +81,21 @@ export function CardTable({
   const has = (k: 'a' | 'b' | 'note') => card.rows.some((r) => r[k].trim() !== '');
 
   const heading = (
-    <p id={`${id}-h`} className="flex flex-wrap items-center gap-2 font-semibold">
+    <p id={`${id}-h`} className="flex flex-wrap items-center gap-2 font-bold">
       <span>{title}</span>
-      {showCap && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-medium text-badge-fg">{ZH_COPY.capCardNote}</span>}
+      {showCap && <span className={badgeCls('neutral')}>{ZH_COPY.capCardNote}</span>}
     </p>
   );
 
   if (isDesktop && card.kind === 'translation') {
     // 文言對照卡：左原文（襯線）、右白話；關鍵字詞與句式在下方小字。
     return (
-      <section aria-labelledby={`${id}-h`} className={`${insetBoxCls} space-y-2`} data-card-kind={card.kind}>
+      <section aria-labelledby={`${id}-h`} className="space-y-2" data-card-kind={card.kind}>
         {heading}
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">{title}</caption>
           <thead>
-            <tr className="border-b border-line text-sm text-muted">
+            <tr className="border-b border-line text-meta text-muted">
               <th scope="col" className="w-1/2 py-1.5 pr-3 font-medium">
                 {cols.head}
               </th>
@@ -112,7 +113,7 @@ export function CardTable({
                 <td className="space-y-1 py-2 break-words">
                   <p>{row.a}</p>
                   {(row.b || row.note) && (
-                    <p className="text-sm text-muted">
+                    <p className="text-meta text-muted">
                       {row.b && (
                         <span>
                           {cols.b}：{row.b}
@@ -138,9 +139,9 @@ export function CardTable({
 
   if (isDesktop) {
     return (
-      <section aria-labelledby={`${id}-h`} className={`${insetBoxCls} space-y-2`} data-card-kind={card.kind}>
+      <section aria-labelledby={`${id}-h`} className="space-y-2" data-card-kind={card.kind}>
         {heading}
-        <table className="w-full table-fixed border-collapse text-left text-sm">
+        <table className="w-full table-fixed border-collapse text-left text-meta">
           <caption className="sr-only">{title}</caption>
           <thead>
             <tr className="border-b border-line text-muted">
@@ -187,16 +188,16 @@ export function CardTable({
   }
 
   return (
-    <section aria-labelledby={`${id}-h`} className={`${insetBoxCls} space-y-2`} data-card-kind={card.kind}>
+    <section aria-labelledby={`${id}-h`} className="space-y-2" data-card-kind={card.kind}>
       {heading}
-      <ul role="list" aria-label={title} className="space-y-2">
+      <ul role="list" aria-label={title} className={`${rowsCls} border-y border-line`}>
         {card.rows.map((row, i) => (
-          <li key={i} className="rounded-lg bg-surface-2 px-3 py-2">
+          <li key={i} className="py-3">
             <p className="font-medium">
               <span className="sr-only">{cols.head}：</span>
               <HeadCell card={card} row={row} rowIndex={i} onLocate={onLocate} />
             </p>
-            <dl className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-0.5 text-sm">
+            <dl className="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-0.5 text-meta">
               {(['a', 'b', 'note'] as const)
                 .filter((k) => row[k].trim() !== '')
                 .map((k) => (

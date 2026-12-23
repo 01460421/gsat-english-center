@@ -17,7 +17,8 @@ import { errorLabel } from '../lib/view';
 import { AnalysisSection, AnswerText, En, ProcessingNotices, VerdictBadge } from './parts';
 import { StepEvidence } from './StepEvidence';
 import { btn } from '../../../components/ui/buttons';
-import { cardFrameCls } from '../../../components/ui/Card';
+import { cardFrameCls, rowsCls } from '../../../components/ui/Card';
+import { badgeCls } from '../../../components/ui/Badge';
 
 const KNOWLEDGE_KIND_LABELS: Record<string, string> = {
   grammar: '文法',
@@ -49,7 +50,7 @@ export function StatsLine({ item, mode }: { item: Pick<AssistItemAnalysis, 'stat
   const answer = item.student_answer;
   const picked = !multi && stats.option_rates && typeof answer === 'string' && stats.option_rates[answer] !== undefined ? stats.option_rates[answer] : undefined;
   return (
-    <p className="text-sm text-muted">
+    <p className="text-meta text-muted">
       {multi ? `全國得分率 ${pct(stats.correct_rate)}（含部分給分）` : `全國答對率 ${pct(stats.correct_rate)}`}
       {multi && stats.full_correct_rate != null ? `；全對比例 ${pct(stats.full_correct_rate)}` : ''}
       {picked !== undefined ? `；全國 ${pct(picked)} 選了 (${String(answer)})` : ''}
@@ -64,7 +65,7 @@ export function SkillTags({ codes }: { codes: readonly string[] }) {
   return (
     <ul aria-label="這題考的技能" className="flex flex-wrap gap-1.5">
       {labels.map((l) => (
-        <li key={l} className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
+        <li key={l} className={badgeCls('neutral', 'sm')}>
           {l}
         </li>
       ))}
@@ -82,15 +83,15 @@ export function HintSteps({ hints }: { hints: readonly string[] }) {
   const id = useId();
   if (hints.length === 0) return null;
   return (
-    <div role="group" aria-labelledby={id} className="rounded-xl border border-dashed border-line bg-surface-2/60 p-3">
-      <p id={id} className="flex items-center gap-1.5 text-sm font-semibold">
-        <Lightbulb aria-hidden="true" className="size-4 text-badge-fg" />
+    <div role="group" aria-labelledby={id} className="rounded-control bg-surface-2 px-4 py-3">
+      <p id={id} className="flex items-center gap-1.5 text-meta font-semibold">
+        <Lightbulb aria-hidden="true" className="size-4 text-muted" />
         提示
         <span className="font-normal text-muted tabular-nums">
           {Math.min(shown, hints.length)}／{hints.length} 層
         </span>
       </p>
-      <ol aria-live="polite" className="mt-2 space-y-1 text-[0.95rem]">
+      <ol aria-live="polite" className="mt-2 space-y-1 text-base">
         {hints.slice(0, shown).map((h, i) => (
           <li key={i} className="flex gap-2">
             <span className="shrink-0 font-semibold text-muted tabular-nums">{i + 1}.</span>
@@ -123,7 +124,7 @@ function AnswerKey({ item }: { item: AssistItemAnalysis }) {
   return (
     <p>
       <AnswerText value={key.text} />
-      <span className="ml-2 text-sm text-muted">AI 判斷，確定程度：{CERTAINTY_LABELS[key.certainty]}</span>
+      <span className="ml-2 text-meta text-muted">AI 判斷，確定程度：{CERTAINTY_LABELS[key.certainty]}</span>
     </p>
   );
 }
@@ -151,14 +152,14 @@ function ItemBlock({
   const headline =
     item.verdict === 'correct' ? '為什麼對、哪裡容易猶豫' : item.verdict === 'unanswered' ? '這題卡住的地方' : item.verdict === 'unknown' ? '這題的重點' : '你的答案錯在哪';
   return (
-    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} p-4 space-y-3`}>
+    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} space-y-4 py-5 first:border-t-0 first:pt-0`}>
       <div className="flex flex-wrap items-center gap-2">
-        <h3 id={`${bodyId}-h`} className="text-base font-semibold">
+        <h3 id={`${bodyId}-h`} className={single ? 'sr-only' : 'text-card font-bold'}>
           {single ? '解析' : title}
         </h3>
         <VerdictBadge status={item.verdict} basis={item.verdict_basis} />
       </div>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-meta">
         <dt className="text-muted">你的答案</dt>
         <dd>
           <AnswerText value={item.student_answer} />
@@ -166,14 +167,14 @@ function ItemBlock({
       </dl>
       <StatsLine item={item} mode={mode} />
       <div className="space-y-1">
-        <h4 className="font-semibold">{headline}</h4>
-        {codes.length > 0 && <p className="text-sm text-muted">錯因：{codes.join('、')}</p>}
+        <h4 className="font-bold">{headline}</h4>
+        {codes.length > 0 && <p className="text-meta text-muted">錯因：{codes.join('、')}</p>}
         {item.diagnosis.summary_zh && <p className="font-medium break-words">{item.diagnosis.summary_zh}</p>}
         {item.diagnosis.detail_zh && <p className="break-words">{item.diagnosis.detail_zh}</p>}
       </div>
       {item.option_contrast_zh && (
         <div className="space-y-1">
-          <h4 className="font-semibold">兩個選項差在哪</h4>
+          <h4 className="font-bold">兩個選項差在哪</h4>
           <p className="break-words">{item.option_contrast_zh}</p>
         </div>
       )}
@@ -189,9 +190,9 @@ function ItemBlock({
           {open ? '收起完整解析' : '看完整解析'}
         </button>
       )}
-      <div id={`${bodyId}-full`} hidden={!open} className="space-y-3">
+      <div id={`${bodyId}-full`} hidden={!open} className="space-y-5">
         <div className="space-y-1">
-          <h4 className="font-semibold">正確解法</h4>
+          <h4 className="font-bold">正確解法</h4>
           <StepEvidence
             steps={item.solution_steps}
             onLocate={onLocate ? (i) => onLocate(item.label, i) : undefined}
@@ -199,21 +200,21 @@ function ItemBlock({
           />
         </div>
         <div className="space-y-1">
-          <h4 className="font-semibold">正確答案</h4>
+          <h4 className="font-bold">正確答案</h4>
           <AnswerKey item={item} />
         </div>
         {item.traps.length > 0 && (
           <div className="space-y-1">
-            <h4 className="font-semibold">陷阱怎麼認</h4>
-            <ul className="space-y-2">
+            <h4 className="font-bold">陷阱怎麼認</h4>
+            <ul className={rowsCls}>
               {item.traps.map((t, i) => (
-                <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
-                  <p className="text-sm font-semibold">
+                <li key={i} className="py-3 first:pt-0">
+                  <p className="text-meta font-semibold">
                     {t.option ? `(${t.option}) ` : ''}
                     {trapLabel(t.trap_code) ?? ''}
                   </p>
                   <p className="break-words">{t.explain_zh}</p>
-                  {t.spot_zh && <p className="text-sm text-muted break-words">怎麼認：{t.spot_zh}</p>}
+                  {t.spot_zh && <p className="text-meta text-muted break-words">怎麼認：{t.spot_zh}</p>}
                 </li>
               ))}
             </ul>
@@ -244,15 +245,15 @@ export function AnalysisView({
   recommendations?: ReactNode;
 }) {
   if (analysis.off_topic) {
-    return <p className="rounded-xl border border-line bg-surface-2 px-4 py-3">學習助手只回答英文學習與學測相關的問題。</p>;
+    return <p className="rounded-control bg-surface-2 px-4 py-3">學習助手只回答英文學習與學測相關的問題。</p>;
   }
   const single = analysis.items.length === 1;
   return (
     <div className="space-y-6">
-      {analysis.cache_hit && <p className="rounded-xl bg-ok-soft px-4 py-2 text-sm">這份解析之前已經有同學問過，免費提供（0 點）。</p>}
-      {sourceNote && <p className="text-sm text-muted">{sourceNote}</p>}
+      {analysis.cache_hit && <p className="rounded-control bg-ok-soft px-4 py-3 text-meta">這份解析之前已經有同學問過，免費提供（0 點）。</p>}
+      {sourceNote && <p className="text-meta text-muted">{sourceNote}</p>}
       {analysis.key_concern_zh && (
-        <p role="note" className="rounded-xl border border-badge-line bg-badge-bg px-4 py-2 text-sm text-badge-fg">
+        <p role="note" className="rounded-control bg-badge-bg px-4 py-3 text-meta text-badge-fg">
           AI 對這題的答案有疑問，已通知站主確認；答案以題目頁為準。
         </p>
       )}
@@ -268,10 +269,10 @@ export function AnalysisView({
       )}
       {analysis.doubt_replies.length > 0 && (
         <AnalysisSection title="你的疑問">
-          <ul className="space-y-2">
+          <ul className={rowsCls}>
             {analysis.doubt_replies.map((d, i) => (
-              <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
-                <p className="text-sm font-semibold break-words">{d.doubt_zh}</p>
+              <li key={i} className="py-3 first:pt-0">
+                <p className="text-meta font-semibold break-words">{d.doubt_zh}</p>
                 <p className="break-words">{d.reply_zh}</p>
               </li>
             ))}
@@ -279,7 +280,7 @@ export function AnalysisView({
         </AnalysisSection>
       )}
       <AnalysisSection title={single ? '解析' : '逐題解析'}>
-        <div className="space-y-3">
+        <div className="space-y-2">
           {analysis.items.map((item) => (
             <ItemBlock key={item.label} item={item} hintFirst={hintFirst} onLocate={onLocate} locatable={locatable} single={single} mode={modes?.[item.label]} />
           ))}
@@ -287,20 +288,20 @@ export function AnalysisView({
       </AnalysisSection>
       {analysis.knowledge.length > 0 && (
         <AnalysisSection title="相關觀念">
-          <ul className="space-y-3">
+          <ul className={rowsCls}>
             {analysis.knowledge.map((k, i) => (
-              <li key={i} className="space-y-1">
-                <p className="font-semibold">
-                  <span className="mr-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted">{KNOWLEDGE_KIND_LABELS[k.kind] ?? k.kind}</span>
+              <li key={i} className="space-y-1.5 py-4 first:pt-0">
+                <p className="font-bold">
+                  <span className={badgeCls('neutral', 'xs', 'mr-2')}>{KNOWLEDGE_KIND_LABELS[k.kind] ?? k.kind}</span>
                   {k.title_zh}
                 </p>
                 <p className="break-words">{k.explain_zh}</p>
                 {k.examples.length > 0 && (
-                  <ul className="space-y-1 border-l-2 border-line pl-3 text-[0.95rem]">
+                  <ul className="space-y-1 pl-4">
                     {k.examples.map((ex, j) => (
                       <li key={j}>
                         <En>{ex.en}</En>
-                        {ex.zh && <span className="block text-sm text-muted">{ex.zh}</span>}
+                        {ex.zh && <span className="block text-meta text-muted">{ex.zh}</span>}
                       </li>
                     ))}
                   </ul>

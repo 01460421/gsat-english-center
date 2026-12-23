@@ -30,6 +30,7 @@ import { charLimitText } from './ZhShortView';
 import { btn } from '../../../../components/ui/buttons';
 import { fieldCls } from '../../../../components/ui/fields';
 import { chipCls } from '../../../../components/ui/Tabs';
+import { Disclosure } from '../../../../components/ui/Disclosure';
 
 /** 選擇題的字母格式不對（空白不算錯）。 */
 export function lettersInvalid(value: string): boolean {
@@ -113,10 +114,10 @@ export function ZhQuestionFields({
           )}
         </p>
         {open && (
-          <div className="space-y-3 rounded-xl border border-line p-3">
-            {needConfirm && value.format === null && <p className="text-sm text-muted">看不太出這題的格式，請確認：</p>}
+          <div className="space-y-3 rounded-control bg-surface-2 p-4">
+            {needConfirm && value.format === null && <p className="text-meta text-muted">看不太出這題的格式，請確認：</p>}
             <fieldset>
-              <legend className="text-sm font-medium">格式</legend>
+              <legend className="text-meta font-medium">格式</legend>
               <div className="mt-1 flex flex-wrap gap-2">
                 {ZH_FORMATS.map((f) => (
                   <label key={f} className={chipCls(format === f)}>
@@ -128,7 +129,7 @@ export function ZhQuestionFields({
             </fieldset>
             {format === 'choice' && (
               <fieldset>
-                <legend className="text-sm font-medium">選擇題的種類</legend>
+                <legend className="text-meta font-medium">選擇題的種類</legend>
                 <div className="mt-1 flex flex-wrap gap-2">
                   {ZH_CHOICE_MODES.map((m) => (
                     <label key={m} className={chipCls(mode === m)}>
@@ -151,7 +152,7 @@ export function ZhQuestionFields({
             const inputId = `${id}-ans-${k}`;
             return (
               <div key={`a-${k}`}>
-                <label htmlFor={inputId} className="font-semibold">
+                <label htmlFor={inputId} className="block font-bold">
                   {many ? `${zhItemTitle(k)}你的答案（選填）` : '你的答案（選填）'}
                 </label>
                 <input
@@ -183,7 +184,7 @@ export function ZhQuestionFields({
             const limitText = charLimitText(limit);
             return (
               <div key={`s-${k}`}>
-                <label htmlFor={inputId} className="font-semibold">
+                <label htmlFor={inputId} className="block font-bold">
                   {k === '' ? '你的答案' : `${zhItemTitle(k)}你的答案`}
                 </label>
                 <textarea
@@ -209,7 +210,7 @@ export function ZhQuestionFields({
 
       {format === 'writing' && (
         <div className="space-y-2">
-          <label htmlFor={`${id}-draft`} className="font-semibold">
+          <label htmlFor={`${id}-draft`} className="block font-bold">
             你寫的一段（選填）
           </label>
           <textarea
@@ -236,17 +237,16 @@ export function ZhQuestionFields({
       )}
 
       {format === 'choice' && (
-        <details className="rounded-xl border border-line px-3 py-1" open={answerKeys.some((k) => (value.knownKey[k] ?? '') !== '') || undefined}>
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{ZH_COPY.knownKeySummary}</summary>
-          <div className="space-y-3 pb-3">
-            <p className="text-sm text-muted">{ZH_COPY.knownKeyHint}</p>
+        <Disclosure summary={ZH_COPY.knownKeySummary} open={answerKeys.some((k) => (value.knownKey[k] ?? '') !== '') || undefined}>
+          <div className="space-y-3">
+            <p className="text-meta text-muted">{ZH_COPY.knownKeyHint}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {answerKeys.map((k) => {
                 const bad = lettersInvalid(value.knownKey[k] ?? '');
                 const inputId = `${id}-key-${k}`;
                 return (
                   <div key={`k-${k}`}>
-                    <label htmlFor={inputId} className="text-sm font-medium">
+                    <label htmlFor={inputId} className="block text-meta font-medium">
                       {many ? `${zhItemTitle(k)}的答案` : '講義或考卷的答案'}
                     </label>
                     <input
@@ -269,7 +269,7 @@ export function ZhQuestionFields({
               })}
             </div>
           </div>
-        </details>
+        </Disclosure>
       )}
     </div>
   );

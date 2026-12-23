@@ -10,7 +10,8 @@ import { letterOptions, partOptions, type HandoutSource } from '../handout/selec
 import type { LibraryFilters } from '../lib/search';
 import { formatCount } from '../lib/text';
 import { LevelPicker } from './LevelPicker';
-import { labelCls } from './styles';
+import { labelCls, sectionTitleCls } from './styles';
+import { Check } from '../../../components/ui/Check';
 import { Select as UiSelect } from '../../../components/ui/Field';
 
 export type SourceKind = HandoutSource['kind'];
@@ -118,24 +119,25 @@ export function HandoutSourcePicker(props: HandoutSourcePickerProps) {
 
   return (
     <fieldset className="min-w-0 space-y-3" disabled={props.disabled}>
-      <legend className="text-lg font-semibold">選字</legend>
+      <legend className={sectionTitleCls}>選字</legend>
       <div className="grid gap-1">
         {sources.map((s) => (
-          <label
+          <Check
             key={s.value}
-            className={`flex min-h-11 items-start gap-3 rounded-xl px-2 py-2 ${s.disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:bg-surface-2'}`}
-          >
-            <input type="radio" className="mt-1 size-4 shrink-0" name={name} value={s.value} checked={kind === s.value} disabled={s.disabled} onChange={() => props.onKind(s.value)} />
-            <span className="min-w-0 break-words">
-              <span className="font-medium">{s.label}</span>
-              {s.hint && <span className="block text-sm text-muted">{s.hint}</span>}
-            </span>
-          </label>
+            type="radio"
+            name={name}
+            value={s.value}
+            checked={kind === s.value}
+            disabled={s.disabled}
+            onChange={() => props.onKind(s.value)}
+            label={<span className="font-semibold">{s.label}</span>}
+            description={s.hint}
+          />
         ))}
       </div>
 
       {kind === 'levels' && (
-        <div className="space-y-3 rounded-xl bg-surface-2 p-3">
+        <div className="space-y-3 rounded-control bg-surface-2 p-4">
           <LevelPicker legend="級別" value={props.levels} onChange={props.onLevels} />
           <div className="grid gap-3 sm:grid-cols-2">
             <Select label="範圍" value={mode} options={RANGE_MODES} onChange={setMode} />
@@ -157,12 +159,12 @@ export function HandoutSourcePicker(props: HandoutSourcePickerProps) {
         </div>
       )}
       {kind === 'mistakes' && (
-        <div className="rounded-xl bg-surface-2 p-3 sm:max-w-xs">
+        <div className="rounded-control bg-surface-2 p-4 sm:max-w-xs">
           <Select label="錯題本的順序" value={props.mistakeOrder} options={MISTAKE_ORDERS} onChange={props.onMistakeOrder} />
         </div>
       )}
       {kind === 'study' && (
-        <div className="rounded-xl bg-surface-2 p-3 sm:max-w-xs">
+        <div className="rounded-control bg-surface-2 p-4 sm:max-w-xs">
           <Select label="每日學習的範圍" value={props.studyWhich} options={studyOptions} onChange={props.onStudyWhich} />
         </div>
       )}

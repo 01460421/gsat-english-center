@@ -40,10 +40,10 @@ export function HintLadder({
   if (hints.length === 0) return null;
   const shown = hints.slice(0, used);
   return (
-    <div role="group" aria-labelledby={titleId} className={`${className} rounded-xl border border-dashed border-line bg-surface-2/60 p-3`}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p id={titleId} className="flex items-center gap-1.5 text-sm font-semibold">
-          <Lightbulb aria-hidden="true" className="size-4 text-badge-fg" />
+    <div role="group" aria-labelledby={titleId} className={`${className} ${used > 0 ? 'rounded-control bg-surface-2 px-3 pt-1 pb-3' : ''}`}>
+      <div className="flex flex-wrap items-center gap-x-3">
+        <p id={titleId} className="flex min-h-11 items-center gap-1.5 text-meta font-semibold">
+          <Lightbulb aria-hidden="true" className="size-4 text-muted" />
           {title}
           <span className="font-normal text-muted tabular-nums">
             {used}／{hints.length} 層
@@ -56,14 +56,14 @@ export function HintLadder({
               focusLastHint.current = used + 1 >= hints.length;
               updatePracticeHistory((h) => revealHint(h, groupKey, label, hints.length));
             }}
-            className={btn('ghost', 'sm')}
+            className={btn('link', 'sm')}
           >
             {used === 0 ? '看第 1 層提示' : `看第 ${used + 1} 層提示`}
           </button>
         )}
       </div>
       {/* aria-live：按下按鈕後，螢幕閱讀器會唸出新打開的那一層。 */}
-      <ol aria-live="polite" className={shown.length > 0 ? 'mt-2 space-y-1 text-[0.95rem]' : 'sr-only'}>
+      <ol aria-live="polite" className={shown.length > 0 ? 'space-y-1' : 'sr-only'}>
         {shown.map((hint, i) => (
           <li
             key={i}

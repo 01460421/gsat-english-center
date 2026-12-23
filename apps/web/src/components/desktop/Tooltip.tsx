@@ -50,7 +50,7 @@ export function Tooltip({ target }: { target: TooltipTarget | null }) {
       aria-hidden="true"
       data-testid="sidebar-tooltip"
       data-tooltip-bubble=""
-      className={`fixed z-40 rounded-lg border border-line bg-surface px-2.5 py-1 text-sm whitespace-nowrap text-fg shadow-lg ${bridge}`}
+      className={`fixed z-40 rounded-nav bg-fg px-2.5 py-1 text-meta whitespace-nowrap text-bg shadow-(--shadow-pop) ${bridge}`}
       style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: 'hidden' }}
     >
       {target.text}

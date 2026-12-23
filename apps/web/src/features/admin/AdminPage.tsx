@@ -10,7 +10,7 @@
 import { useCallback, useState } from 'react';
 import { APP_NAME } from '../../modules';
 import { RequireAccount } from '../account/RequireAccount';
-import { cardCls, pageTitleCls, sectionTitleCls } from '../account/styles';
+import { pageTitleCls, sectionTitleCls } from '../account/styles';
 import { ReauthPrompt } from '../account/ui';
 import { useApiData } from '../account/useApiData';
 import { isAdminHealthResponse } from './guards';
@@ -24,7 +24,7 @@ export default function AdminPage() {
     <article>
       <title>{`管理後台｜${APP_NAME}`}</title>
       <h1 className={pageTitleCls}>管理後台</h1>
-      <div className="mt-6 grid grid-cols-1 gap-4">
+      <div className="mt-6 grid grid-cols-1">
         <RequireAccount
           soonTitle="管理後台即將開放"
           soonMessage={<p>後端部署並設定登入後，站主就能在這裡審核 AI 申請與查看用量。</p>}
@@ -39,9 +39,9 @@ export default function AdminPage() {
 
 function NoPermission() {
   return (
-    <section className={cardCls}>
+    <section>
       <h2 className={sectionTitleCls}>沒有權限</h2>
-      <p className="mt-2 text-[0.95rem]">你沒有管理後台的權限。管理後台只有站主（管理員）可以使用。</p>
+      <p className="mt-2">你沒有管理後台的權限。管理後台只有站主（管理員）可以使用。</p>
     </section>
   );
 }
@@ -60,17 +60,19 @@ function AdminDashboard({ selfId }: { selfId: string }) {
 
   return (
     <>
-      <nav aria-label="後台區塊" className="flex flex-wrap gap-2">
+      <nav aria-label="後台區塊" className="mb-4 flex flex-wrap gap-x-5">
         {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className={btn('secondary', 'sm')}>
+          <a key={s.id} href={`#${s.id}`} className={btn('link', 'sm', 'min-w-11')}>
             {s.label}
           </a>
         ))}
       </nav>
       {needReauth && (
-        <ReauthPrompt next="/admin">
-          <p>後台的寫入操作需要在 12 小時內登入過。請重新登入後再操作一次。</p>
-        </ReauthPrompt>
+        <div className="mb-6">
+          <ReauthPrompt next="/admin">
+            <p>後台的寫入操作需要在 12 小時內登入過。請重新登入後再操作一次。</p>
+          </ReauthPrompt>
+        </div>
       )}
       <HealthSection health={health} />
       <PauseSection health={health} onReauth={onReauth} />

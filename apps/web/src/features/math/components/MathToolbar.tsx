@@ -4,6 +4,7 @@ import { useCallback } from 'react';
 import type { MathPaper } from '../../../data/math';
 import { useAttemptSelector, useAttemptStore } from '../../exams/AttemptContext';
 import type { AttemptStore } from '../../exams/attempt';
+import { goToMathItem, useMathSections } from './PaperParts';
 import { PaperToolbar } from './PaperToolbar';
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */
@@ -15,6 +16,7 @@ export function submitMathAttempt(store: AttemptStore, paper: MathPaper, reason:
 export function MathToolbar({ paper, onSubmitted }: { paper: MathPaper; onSubmitted: () => void }) {
   const store = useAttemptStore();
   const answers = useAttemptSelector((s) => s.answers);
+  const { sections, currentId } = useMathSections(paper);
   const items = mathItems(paper).filter((i) => i.type !== 'constructed');
   const answered = items.filter((i) => isMathAnswered(i, answers[i.label])).length;
   const onSubmit = useCallback(
@@ -24,5 +26,5 @@ export function MathToolbar({ paper, onSubmitted }: { paper: MathPaper; onSubmit
     },
     [store, paper, onSubmitted],
   );
-  return <PaperToolbar answered={answered} total={items.length} itemsLabel="選擇（填）題" onSubmit={onSubmit} />;
+  return <PaperToolbar answered={answered} total={items.length} itemsLabel="選擇（填）題" sections={sections} currentId={currentId} onJump={goToMathItem} onSubmit={onSubmit} />;
 }

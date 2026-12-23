@@ -13,6 +13,7 @@ import { bankSlotMappings } from '../assistant/outcomeBuilders';
 import { MINI_EXAM } from '../exams/testFixtures';
 import { fakeBankPaper } from '../mock/bank/uiTestFixtures';
 import { clearLocalWritingData } from '../writing/lib/drafts';
+import { SettingsButton } from './components/ChatSettings';
 import { aboutFromState, loadAttachment } from './lib/attachment';
 import { claimSession, resetChatSession } from './lib/session';
 import { followUpOf } from './lib/followUp';
@@ -259,31 +260,41 @@ describe('參考我的錯題', () => {
     const api = mockApi({ ...base, 'GET /api/chat/threads': { threads: [], next_cursor: null }, 'POST /api/chat/threads': () => apiError('busy', 429) });
     const first = renderApp('/chat');
     const box = await findBox();
-    const toggle = await screen.findByRole('checkbox', { name: /參考我的錯題/ });
-    expect(toggle).not.toBeChecked();
+    // 開關收在設定面板裡，輸入框上面那一行寫出現在的設定。
+    const openSettings = async (line: string) => user.click(await screen.findByRole('button', { name: `聊天設定：${line}` }, { timeout: 5000 }));
+    const done = () => user.click(screen.getByRole('button', { name: '完成' }));
+    await openSettings('英文・引導・不參考錯題');
+    expect(screen.getByRole('checkbox', { name: /參考我的錯題/ })).not.toBeChecked();
+    await done();
     await user.type(box, '假設語氣怎麼用');
     await user.click(screen.getByRole('button', { name: '送出' }));
     await screen.findByText(/請等前一個/);
     expect(api.callsTo('POST', '/api/chat')[0]?.body).not.toHaveProperty('weak');
 
-    await user.click(toggle);
+    await openSettings('英文・引導・不參考錯題');
+    await user.click(screen.getByRole('checkbox', { name: /參考我的錯題/ }));
     expect(screen.getByText(/詞彙題作答 2 題、答錯 1 題/)).toBeInTheDocument();
+    await done();
     await user.click(screen.getByRole('button', { name: '送出' }));
     await waitFor(() => expect(api.callsTo('POST', '/api/chat')).toHaveLength(2));
     expect(api.callsTo('POST', '/api/chat')[1]?.body).toMatchObject({ weak: [{ section: 'vocabulary', total: 2, wrong: 1 }] });
 
+    await openSettings('英文・引導・參考錯題');
     await user.click(screen.getByRole('radio', { name: '數學' }));
     expect(screen.queryByRole('checkbox', { name: /參考我的錯題/ })).not.toBeInTheDocument();
+    await done();
     await waitFor(() => expect(screen.getByRole('button', { name: '送出' })).toBeEnabled());
     await user.click(screen.getByRole('button', { name: '送出' }));
     await waitFor(() => expect(api.callsTo('POST', '/api/chat')).toHaveLength(3));
     expect(api.callsTo('POST', '/api/chat')[2]?.body).not.toHaveProperty('weak');
+    await openSettings('數學・引導');
     await user.click(screen.getByRole('radio', { name: '英文' }));
+    await done();
     first.unmount();
 
     renderApp('/chat');
-    const again = await screen.findByRole('checkbox', { name: /參考我的錯題/ }, { timeout: 5000 });
-    await waitFor(() => expect(again).toBeChecked());
+    await openSettings('英文・引導・參考錯題');
+    expect(screen.getByRole('checkbox', { name: /參考我的錯題/ })).toBeChecked();
     clearLocalWritingData();
     expect(loadWeakOn('u-self')).toBe(false);
   });
@@ -308,7 +319,7 @@ it.each([
   });
   renderApp('/chat');
   const box = await findBox();
-  await screen.findByRole('checkbox', { name: /參考我的錯題/ });
+  await screen.findByRole('button', { name: '聊天設定：英文・引導・不參考錯題' });
   await user.type(box, '假設語氣怎麼用');
   await user.click(screen.getByRole('button', { name: '送出' }));
   expect(await screen.findByText(text)).toBeInTheDocument();
@@ -324,7 +335,7 @@ it('同時太多人在用：請稍等再送，不說今天用完，也不說是�
   });
   renderApp('/chat');
   const box = await findBox();
-  await screen.findByRole('checkbox', { name: /參考我的錯題/ });
+  await screen.findByRole('button', { name: '聊天設定：英文・引導・不參考錯題' });
   await user.type(box, '假設語氣怎麼用');
   await user.click(screen.getByRole('button', { name: '送出' }));
   expect(await screen.findByText('現在很多人在用聊天，請等一下再送出；查單字和找練習照常。')).toBeInTheDocument();
@@ -388,11 +399,11 @@ it('刪除對話與登出都會清掉作答', async () => {
   expect(window.localStorage.getItem(TEACH_ANSWERS_KEY)).toContain('t1');
   if (!screen.queryByRole('button', { name: '刪除「詞彙」' })) await user.click(screen.getByRole('button', { name: '對話列表' }));
   await user.click(screen.getByRole('button', { name: '刪除「詞彙」' }));
-  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: '刪除對話' }));
+  await user.click(within(screen.getByRole('dialog', { name: '刪除這段對話？' })).getByRole('button', { name: '刪除對話' }));
   await waitFor(() => expect(window.localStorage.getItem(TEACH_ANSWERS_KEY) ?? '').not.toContain('t1'));
   // 刪掉正在看的對話：回到新對話，焦點在標題、唸出結果。
   expect(await screen.findByRole('heading', { level: 1, name: '學習聊天' })).toHaveFocus();
-  expect(screen.getAllByRole('status').some((s) => s.textContent === '已刪除對話。')).toBe(true);
+  await waitFor(() => expect(screen.getAllByRole('status').some((s) => s.textContent === '已刪除對話。')).toBe(true));
 
   window.localStorage.setItem(TEACH_ANSWERS_KEY, 'x');
   act(() => clearLocalWritingData());
@@ -431,4 +442,13 @@ it('自組卷：卷面題號與對調過的選項換回題庫原本的那一題'
 
   const masked = { ...paper, source: { ...paper.source, files: Object.fromEntries(Object.entries(paper.source.files).map(([k, f]) => [k, 'group' in f ? { ...f, masked: true as const } : f])) } };
   expect(bankPaperAbouts(masked).size).toBe(0);
+});
+
+describe('手機的聊天設定鈕（SettingsButton compact）', () => {
+  it('參考我的錯題打開時，旁邊一直寫著「參考錯題」；關閉時只有圖示', () => {
+    const { rerender } = render(<SettingsButton compact weak text="英文・引導・參考錯題" onOpen={() => {}} />);
+    expect(screen.getByText('參考錯題')).toHaveClass('lg:hidden');
+    rerender(<SettingsButton compact weak={false} text="英文・引導・不參考錯題" onOpen={() => {}} />);
+    expect(screen.queryByText('參考錯題')).not.toBeInTheDocument();
+  });
 });

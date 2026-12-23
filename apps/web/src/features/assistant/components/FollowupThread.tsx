@@ -9,6 +9,7 @@ import { assistRefundMessage } from '../lib/errors';
 import { ZH_COPY } from '../subjects/chinese/copy';
 import { AssistSafetyCare, En, ProcessingNotices } from './parts';
 import { cardFrameCls } from '../../../components/ui/Card';
+import { badgeCls } from '../../../components/ui/Badge';
 
 /** 每一輪的標題 id（回覆出來時案例頁把焦點移過去）。 */
 export function followupHeadingId(turnId: string): string {
@@ -18,33 +19,33 @@ export function followupHeadingId(turnId: string): string {
 export function FollowupThread({ turns, displayOf }: { turns: readonly AssistTurnView[]; displayOf: (label: string) => string }) {
   if (turns.length === 0) return null;
   return (
-    <ol className="space-y-4">
+    <ol className="space-y-2">
       {turns.map((t, i) => {
         const reply = t.reply;
         const zh = reply !== undefined && 'kind' in reply && reply.kind === 'zh_followup';
         return (
-          <li key={t.id} className={`${cardFrameCls} p-4 space-y-2`}>
-            <h3 id={followupHeadingId(t.id)} tabIndex={-1} className="flex flex-wrap items-center gap-2 font-semibold">
+          <li key={t.id} className={`${cardFrameCls} space-y-2.5 py-5`}>
+            <h3 id={followupHeadingId(t.id)} tabIndex={-1} className="flex flex-wrap items-center gap-2 font-bold">
               第 {i + 1} 輪追問
-              {t.label ? <span className="text-sm font-normal text-muted">（問第 {displayOf(t.label)} 題）</span> : null}
-              {t.mode && <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-normal text-muted">{t.mode === 'hint' ? '提示模式' : '詳解模式'}</span>}
+              {t.label ? <span className="text-meta font-normal text-muted">（問第 {displayOf(t.label)} 題）</span> : null}
+              {t.mode && <span className={badgeCls('neutral', 'xs')}>{t.mode === 'hint' ? '提示模式' : '詳解模式'}</span>}
             </h3>
-            <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <p className="flex flex-wrap items-center gap-x-2 text-meta text-muted">
               <AiBadge compact variant="assistant" />
               {ASSISTANT_AI_NOTICE}
             </p>
             {t.question && (
-              <p className="rounded-xl bg-primary-soft px-3 py-2 break-words whitespace-pre-wrap">
+              <p className="rounded-control bg-surface-2 px-4 py-3 break-words whitespace-pre-wrap">
                 <span className="sr-only">你問：</span>
                 {t.question}
               </p>
             )}
             {t.status === 'failed' && (
-              <p role="alert" className="text-sm text-bad">
+              <p role="alert" className="text-meta text-bad">
                 {assistRefundMessage(t.failure)}，這一輪的點數已經退還。可以再問一次。
               </p>
             )}
-            {(t.status === 'queued' || t.status === 'running') && <p className="text-sm text-muted">AI 回答中…</p>}
+            {(t.status === 'queued' || t.status === 'running') && <p className="text-meta text-muted">AI 回答中…</p>}
             {reply && (
               <div className="space-y-2">
                 {reply.safety_flag !== 'none' && <AssistSafetyCare />}
@@ -60,16 +61,16 @@ export function FollowupThread({ turns, displayOf }: { turns: readonly AssistTur
                             {p.text_zh}
                             {'example_en' in p
                               ? p.example_en && (
-                                  <span className="block text-[0.95rem]">
+                                  <span className="block text-base">
                                     <En>{p.example_en}</En>
                                   </span>
                                 )
-                              : p.example && <span className="block text-[0.95rem] break-words">{p.example}</span>}
+                              : p.example && <span className="block text-base break-words">{p.example}</span>}
                           </li>
                         ))}
                       </ul>
                     )}
-                    {reply.understood_check_zh && <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm">自我檢查：{reply.understood_check_zh}</p>}
+                    {reply.understood_check_zh && <p className="rounded-control bg-surface-2 px-3 py-2 text-meta">自我檢查：{reply.understood_check_zh}</p>}
                   </>
                 )}
                 <ProcessingNotices notices={reply.notices} />

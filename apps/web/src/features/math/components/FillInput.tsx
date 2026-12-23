@@ -7,11 +7,12 @@
  *   - 每一列有「清除」按鈕（radio 選了就不能用點的取消）。
  * 上方用 KaTeX 排出作答格式（每一格標格號），下方即時預覽「你的答案」，讓學生確認帶分數、根號位置這類格式。
  * 格號：108 課綱寫「13-1」；舊課綱（fill.official_cells）用題本與答案卡的列號圈號「⑭」（fillCellLabel）。
- * 手機：12 個劃記排成兩排各 6 個（36 px 見方），320 px 寬也放得下；sm 以上排成一排。
+ * 手機：12 個劃記排成兩排各 6 個（可以點的範圍 44 px 高），320 px 寬也放得下；lg 以上排成一排。
  */
 import { fillCellDisplay, fillCellLabel, fillCellLatex, fillTemplateLatex, FILL_CELL_VALUES, type MathFill } from '@gsat/shared';
 import { useId, useRef, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
+import { btn } from '../../../components/ui/buttons';
 import { Tex } from './MathText';
 
 /** 作答格式：每一格是標了格號的小方框。 */
@@ -89,8 +90,8 @@ export function FillInput({
   };
 
   return (
-    <div className="mt-3 space-y-3">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+    <div className="mt-4 space-y-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta">
         <span className="text-muted">作答格式</span>
         <span className="min-w-0 text-base" aria-hidden="true">
           <Tex tex={fillFormatLatex(fill)} />
@@ -109,21 +110,19 @@ export function FillInput({
               <legend className="sr-only">
                 第 {label} 題{fill.official_cells ? cellSpoken(fill, cell) : `第 ${cell} 格`}，{value === '' ? '尚未劃記' : `目前 ${fillCellDisplay(value)}`}
               </legend>
-              <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
-                <span aria-hidden="true" className={`w-12 shrink-0 font-semibold tabular-nums text-muted ${fill.official_cells ? 'pt-1 text-xl leading-7' : 'pt-2 text-sm'}`}>
+              <div className="grid grid-cols-[3rem_minmax(0,18rem)] items-start gap-x-1 lg:flex lg:gap-x-2">
+                <span aria-hidden="true" className={`w-12 shrink-0 font-semibold tabular-nums text-muted ${fill.official_cells ? 'pt-2 text-xl leading-7 lg:pt-1' : 'pt-2.5 text-meta lg:pt-1.5'}`}>
                   {fillCellLabel(fill, cell)}
                 </span>
-                <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
+                <div className="row-span-2 grid min-w-0 grid-cols-6 lg:w-108 lg:grid-cols-12">
                   {FILL_CELL_VALUES.map((v) => {
                     const checked = value === v;
-                    let tone = 'border-line has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-on-primary';
-                    if (showFeedback && v === expected) tone = 'border-ok bg-ok/15 text-ok has-[:checked]:bg-ok has-[:checked]:text-on-primary';
-                    else if (showFeedback && checked) tone = 'border-bad bg-bad text-on-primary';
+                    let tone = checked ? 'border-primary bg-primary text-on-primary' : 'border-line-strong group-hover/cell:bg-surface-2';
+                    if (showFeedback && v === expected) tone = checked ? 'border-ok bg-ok text-bg' : 'border-ok text-ok outline-2 outline-offset-1 outline-ok';
+                    else if (showFeedback && checked) tone = 'border-bad bg-bad text-bg';
+                    else if (showFeedback) tone = 'border-line text-muted';
                     return (
-                      <label
-                        key={v}
-                        className={`relative flex size-9 items-center justify-center rounded-full border text-sm font-semibold tabular-nums select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${tone} ${disabled ? 'cursor-default' : 'cursor-pointer hover:border-primary'}`}
-                      >
+                      <label key={v} className={`group/cell relative flex h-11 items-center justify-center select-none lg:h-9 ${disabled ? 'cursor-default' : 'cursor-pointer'}`}>
                         <input
                           type="radio"
                           name={`${base}-${cell}`}
@@ -131,10 +130,15 @@ export function FillInput({
                           checked={checked}
                           onChange={() => set(i, v)}
                           // 透明地蓋滿整顆劃記（不用 sr-only 的 1px）：點擊、觸控與輔助工具看到的位置就是這顆圓圈。
-                          className="absolute inset-0 size-full cursor-[inherit] appearance-none opacity-0"
+                          className="peer absolute inset-0 size-full cursor-[inherit] appearance-none opacity-0"
                           aria-label={v === '-' ? '負號' : v === '±' ? '正負號' : v}
                         />
-                        <span aria-hidden="true">{fillCellDisplay(v)}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex size-8 items-center justify-center rounded-full border-[1.5px] text-meta font-semibold tabular-nums peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--focus-ring) forced-colors:peer-checked:bg-[color:Highlight] ${tone}`}
+                        >
+                          {fillCellDisplay(v)}
+                        </span>
                       </label>
                     );
                   })}
@@ -143,14 +147,14 @@ export function FillInput({
                   <button
                     type="button"
                     onClick={() => set(i, '')}
-                    className="min-h-9 rounded-full px-2 text-xs text-primary underline underline-offset-2"
+                    className={btn('link', 'sm', 'col-start-1 row-start-2 lg:ml-2')}
                     aria-label={`清除${fill.official_cells ? cellSpoken(fill, cell) : `第 ${cell} 格`}`}
                   >
                     清除
                   </button>
                 )}
                 {showFeedback && (
-                  <span className={`self-center text-xs font-semibold ${ok ? 'text-ok' : 'text-bad'}`}>
+                  <span className={`self-center text-meta font-semibold max-lg:col-start-2 lg:ml-2 ${ok ? 'text-ok' : 'text-bad'}`}>
                     {ok ? '✓' : `✗ 正確：${fillCellDisplay(expected)}`}
                   </span>
                 )}
@@ -159,14 +163,14 @@ export function FillInput({
           );
         })}
       </div>
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm" aria-live="polite">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta" aria-live="polite">
         <span className="text-muted">你的答案</span>
-        <span className="text-base">
+        <span className="text-lg">
           <Tex tex={`\\displaystyle ${fillAnswerLatex(fill, values)}`} />
         </span>
       </p>
       {!disabled && (
-        <p className="text-xs text-muted">點選每一格的數字或符號；焦點在某一格時也可以直接按鍵盤的數字或減號，會自動跳到下一格。</p>
+        <p className="text-meta text-muted">點選每一格的數字或符號；焦點在某一格時也可以直接按鍵盤的數字或減號，會自動跳到下一格。</p>
       )}
     </div>
   );

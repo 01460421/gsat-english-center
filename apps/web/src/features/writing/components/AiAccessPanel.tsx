@@ -7,9 +7,10 @@ import { loginHref } from '../../../lib/api';
 import { welcomeHref } from '../../account/ui';
 import type { AiAccess } from '../lib/access';
 import { AI_PAUSED_MESSAGE, formatResetTime } from '../lib/errors';
+import { ProgressBar } from '../../../components/ui/ProgressBar';
 import { Notice } from './ui';
 
-const linkClass = 'font-medium text-primary underline underline-offset-2';
+const linkClass = 'font-medium text-primary underline';
 
 /** 依目前狀態告訴學生 AI 批改怎麼開通。ready 時回 null（由呼叫端顯示送出按鈕）。 */
 export function AiAccessNotice({ access, compact = false }: { access: AiAccess; compact?: boolean }) {
@@ -145,7 +146,7 @@ export function QuotaSummary({ quota }: { quota: AiQuotaResponse | null }) {
   const reset = formatResetTime(quota.resets_at.day);
   if (isUnlimited(points.day_limit) && isUnlimited(points.month_limit)) {
     return (
-      <p className="text-sm text-muted" data-testid="quota-summary">
+      <p className="text-meta text-muted" data-testid="quota-summary">
         AI 點數：不限（今天已用 <span className="tabular-nums">{points.day_used}</span> 點・今天已批改作文 {essays.day_used} 篇）
       </p>
     );
@@ -153,7 +154,7 @@ export function QuotaSummary({ quota }: { quota: AiQuotaResponse | null }) {
   const dayLeft = Math.max(0, points.day_limit - points.day_used);
   const monthLeft = Math.max(0, points.month_limit - points.month_used);
   return (
-    <p className="text-sm text-muted" data-testid="quota-summary">
+    <p className="text-meta text-muted" data-testid="quota-summary">
       AI 點數：今天剩 <strong className="text-fg tabular-nums">{dayLeft}</strong>／{points.day_limit} 點・本月剩{' '}
       <span className="tabular-nums">{monthLeft}</span>／{points.month_limit} 點・今天已批改作文 {essays.day_used}
       {isUnlimited(essays.day_limit) ? ' 篇' : `／${essays.day_limit} 篇`}
@@ -181,10 +182,9 @@ export function QuotaMeters({ quota }: { quota: AiQuotaResponse }) {
       {rows.map((r) => {
         const unlimited = isUnlimited(r.limit);
         const left = Math.max(0, r.limit - r.used);
-        const ratio = r.limit > 0 ? left / r.limit : 0;
         return (
           <li key={r.key}>
-            <p className="flex items-baseline justify-between gap-2 text-sm">
+            <p className="flex items-baseline justify-between gap-2 text-meta">
               <span className="font-medium">{r.label}</span>
               {unlimited ? (
                 <span className="text-muted">
@@ -200,9 +200,7 @@ export function QuotaMeters({ quota }: { quota: AiQuotaResponse }) {
               )}
             </p>
             {!unlimited && (
-              <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-surface-2">
-                <span className={`block h-full rounded-full ${left === 0 ? 'bg-bad' : 'bg-primary'}`} style={{ width: `${Math.round(ratio * 100)}%` }} />
-              </span>
+              <ProgressBar value={left} max={r.limit} tone={left === 0 ? 'bad' : 'progress'} className="mt-1.5 w-full" />
             )}
             {r.key !== 'essays' && r.reset && <span className="mt-0.5 block text-xs text-muted">{r.reset} 重置</span>}
           </li>

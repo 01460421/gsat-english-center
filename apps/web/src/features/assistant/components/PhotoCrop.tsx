@@ -92,10 +92,10 @@ export function PhotoCrop({
   const keep = { left: insets.left, top: insets.top, width: 100 - insets.left - insets.right, height: 100 - insets.top - insets.bottom };
   return (
     <section aria-labelledby={`${id}-h`} className={`${cardCompactCls} space-y-3`}>
-      <h2 id={`${id}-h`} className="text-lg font-semibold">
+      <h2 id={`${id}-h`} className="text-section font-bold">
         框選第 {index} 張照片
       </h2>
-      <p className="text-[0.95rem]">
+      <p className="text-base">
         只框<strong>要問的題目</strong>（題目、選項、你的作答與它的文章）。不要框到解答、詳解、評分說明、範文，也不要框到姓名、學號或學校。
       </p>
       {broken ? (
@@ -113,7 +113,7 @@ export function PhotoCrop({
             onPointerCancel={endDrag}
             data-testid="photo-crop-box"
           >
-            {url && <img src={url} alt={`第 ${index} 張照片（框選中）`} draggable={false} onError={() => setBroken(true)} className="block max-h-[60vh] max-w-full rounded-lg bg-surface-2" />}
+            {url && <img src={url} alt={`第 ${index} 張照片（框選中）`} draggable={false} onError={() => setBroken(true)} className="block max-h-[60vh] max-w-full rounded-control bg-surface-2" />}
             {/* 框外變暗：四塊半透明的遮罩；框本身一圈實線。 */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 bg-black/45" style={{ height: `${keep.top}%` }} />
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/45" style={{ height: `${insets.bottom}%` }} />
@@ -121,17 +121,17 @@ export function PhotoCrop({
             <div aria-hidden="true" className="pointer-events-none absolute right-0 bg-black/45" style={{ top: `${keep.top}%`, height: `${keep.height}%`, width: `${insets.right}%` }} />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute border-2 border-primary shadow-[0_0_0_1px_white]"
+              className="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_black]"
               style={{ left: `${keep.left}%`, top: `${keep.top}%`, width: `${keep.width}%`, height: `${keep.height}%` }}
             />
           </div>
         </div>
       )}
-      <p className="text-sm text-muted">在照片上拖曳框出題目，或用下面的滑桿調整。</p>
+      <p className="text-meta text-muted">在照片上拖曳框出題目，或用下面的滑桿調整。</p>
       <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
         {SIDES.map(({ key, label }) => (
           <div key={key}>
-            <label htmlFor={`${id}-${key}`} className="flex items-center justify-between text-sm font-medium">
+            <label htmlFor={`${id}-${key}`} className="flex items-center justify-between text-meta font-medium">
               <span>
                 {label} {insets[key]}%
               </span>
@@ -155,7 +155,7 @@ export function PhotoCrop({
         ))}
       </div>
       {error && (
-        <p role="alert" className="text-sm font-medium text-bad">
+        <p role="alert" className="text-meta font-medium text-bad">
           {error}
         </p>
       )}

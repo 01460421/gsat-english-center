@@ -27,7 +27,7 @@ function DesktopSummary({ id, unanswered, marked }: { id: string; unanswered: nu
   const left = remainingSec({ deadlineAt, durationSec }, now);
   const counts = [unanswered > 0 ? `還有 ${unanswered} 題沒有作答` : '每一題都作答了', marked > 0 ? `標記 ${marked} 題` : null].filter(Boolean).join('、');
   return (
-    <p id={id} className="text-sm text-pretty">
+    <p id={id} className="text-pretty">
       {counts}；剩餘時間 <span className="font-semibold tabular-nums">{formatClock(left)}</span>。交卷後就不能再修改答案，會直接看到成績單。
     </p>
   );
@@ -64,7 +64,7 @@ export function SubmitDialog({
   const unansweredCount = unanswered.reduce((a, x) => a + x.labels.length, 0);
   const marks = open ? orderedMarks(index, marked) : [];
 
-  const desktopChipCls = 'inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-line px-2 text-sm tabular-nums hover:border-primary';
+  const desktopChipCls = 'inline-flex min-h-9 min-w-9 items-center justify-center rounded-nav bg-primary-soft px-2 text-meta font-semibold tabular-nums hover:bg-line';
 
   const jump = (label: string) => {
     close(false);
@@ -76,7 +76,7 @@ export function SubmitDialog({
       <button
         type="button"
         onClick={() => jump(label)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line px-2 text-sm tabular-nums hover:border-primary lg:min-h-9 lg:min-w-9"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-nav bg-primary-soft px-2 text-meta font-semibold tabular-nums hover:bg-line lg:min-h-9 lg:min-w-9"
         aria-label={`回到${questionTitle(label)}`}
       >
         {label}
@@ -111,7 +111,7 @@ export function SubmitDialog({
           {isDesktop ? (
             <DesktopSummary id={`${id}-desc`} unanswered={unansweredCount} marked={marks.length} />
           ) : (
-            <p id={`${id}-desc`} className="text-sm">
+            <p id={`${id}-desc`}>
               {unansweredCount > 0 ? `還有 ${unansweredCount} 題沒有作答。` : '每一題都作答了。'}交卷後就不能再修改答案，會直接看到成績單。
             </p>
           )}
@@ -120,11 +120,11 @@ export function SubmitDialog({
           ) : (
             unanswered.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold">未作答（點題號回去作答）</h3>
+                <h3 className="font-semibold">未作答（點題號回去作答）</h3>
                 <div className="mt-1 space-y-2">
                   {unanswered.map(({ section, labels }) => (
                     <div key={section.id}>
-                      <p className="text-xs text-muted">{section.label}</p>
+                      <p className="text-meta text-muted">{section.label}</p>
                       <ul className="mt-1 flex flex-wrap gap-1.5">{labels.map(chip)}</ul>
                     </div>
                   ))}
@@ -134,7 +134,7 @@ export function SubmitDialog({
           )}
           {marks.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold">已標記（{marks.length} 題）</h3>
+              <h3 className="font-semibold">已標記（{marks.length} 題）</h3>
               <ul className="mt-1 flex flex-wrap gap-1.5">{marks.map(chip)}</ul>
             </div>
           )}

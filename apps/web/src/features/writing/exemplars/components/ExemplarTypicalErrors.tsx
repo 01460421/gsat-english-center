@@ -10,33 +10,34 @@ import type { ExemplarSetView } from '@gsat/shared';
 import { useId } from 'react';
 import { RIGHT_LABEL, RULE_LABEL, TYPICAL_ERRORS_TITLE, WRONG_LABEL, WRONG_SR } from '../labels';
 import { badgeCls } from '../../../../components/ui/Badge';
+import { rowsCls } from '../../../../components/ui/Card';
 
 export function ExemplarTypicalErrors({ errors, headingLevel = 4 }: { errors: ExemplarSetView['typical_errors']; headingLevel?: 3 | 4 }) {
   const id = useId();
   if (errors.length === 0) return null;
   const Heading = headingLevel === 3 ? 'h3' : 'h4';
   return (
-    <section aria-labelledby={id} className="space-y-2 rounded-xl border border-line p-3 lg:p-4" data-typical-errors="">
-      <Heading id={id} className="font-semibold">
+    <section aria-labelledby={id} className="space-y-2" data-typical-errors="">
+      <Heading id={id} className="font-bold">
         {TYPICAL_ERRORS_TITLE}
       </Heading>
-      <ol className="space-y-3">
+      <ol className={rowsCls}>
         {errors.map((t, i) => (
-          <li key={i} className="space-y-1 rounded-xl border border-line p-3 text-[0.95rem]">
+          <li key={i} className="space-y-1.5 py-3">
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className={badgeCls('bad', 'sm')}>{WRONG_LABEL}</span>
               <span className="sr-only">{WRONG_SR}</span>
-              <del lang="en" className="rounded-sm bg-bad-soft px-1 break-words decoration-bad/60">
+              <del lang="en" className="rounded-sm bg-bad-soft px-1 font-exam break-words decoration-bad/60">
                 {t.wrong}
               </del>
             </p>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className={badgeCls('ok', 'sm')}>{RIGHT_LABEL}</span>
-              <span lang="en" className="rounded-sm bg-ok-soft px-1 break-words">
+              <span lang="en" className="rounded-sm bg-ok-soft px-1 font-exam break-words">
                 {t.right}
               </span>
             </p>
-            <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+            <p className="flex flex-wrap items-baseline gap-x-2 text-meta">
               <span className="shrink-0 font-semibold">{RULE_LABEL}</span>
               <span className="min-w-0 break-words">{t.zh}</span>
             </p>

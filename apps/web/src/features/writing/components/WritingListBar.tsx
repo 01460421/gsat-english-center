@@ -24,7 +24,7 @@ export function WritingListBar({
     <StickyBar collapseFirstLine className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <div data-bar-head="" className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
         <BackLink to="/writing">寫作練習</BackLink>
-        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+        <h1 className="text-title">{title}</h1>
         <SourceTabs kind={kind} current={current} className="" />
       </div>
       <div ref={slotRef} className="ml-auto min-w-0" />

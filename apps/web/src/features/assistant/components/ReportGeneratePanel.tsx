@@ -41,6 +41,7 @@ import { WeeklyTimeField } from './WeeklyTimeField';
 import { Select } from '../../../components/ui/Field';
 import { fieldCls } from '../../../components/ui/fields';
 import { tableFrameCls, thCls } from '../../../components/ui/Table';
+import { Disclosure } from '../../../components/ui/Disclosure';
 
 const POINTS = AI_TASK_POINTS.assist_report;
 const SRC_TEXT: Record<string, string> = {
@@ -78,7 +79,7 @@ function initialForm(previous: AssistReportDetail | null): FormState {
 /** 「看看會送出什麼」的表格。 */
 function SummaryPreview({ summary }: { summary: AssistHistorySummary }) {
   return (
-    <div className="space-y-3 text-sm">
+    <div className="space-y-3 text-meta">
       <p className="text-muted">
         統計期間：最近 {summary.range_days} 天、{summary.coverage.outcomes} 題作答。不送題目文字、逐題作答、草稿與自評文字。
       </p>
@@ -222,13 +223,13 @@ export function ReportGeneratePanel({
       aria-labelledby={headingId}
       // 必填的檢查自己做（每週時間沒選時在欄位下面說明），不用瀏覽器的原生提示。
       noValidate
-      className="space-y-5"
+      className="max-w-3xl space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
       }}
     >
-      <div className="space-y-1 rounded-xl bg-surface-2 px-4 py-3 text-sm">
+      <div className="space-y-1 text-meta">
         <p>
           這台裝置有 {overview.outcomes} 題作答紀錄（歷屆與模考 {overview.official} 題、題庫 {overview.bank} 題）、模考 {overview.mocks} 份、單字錯題 {overview.vocabMistakes} 個。
         </p>
@@ -242,7 +243,7 @@ export function ReportGeneratePanel({
 
       {previous?.report && previous.report.questions_zh.length > 0 && (
         <div className="space-y-1">
-          <p className="font-medium">上一版想問你的問題（可以寫在下面的回饋）</p>
+          <p className="font-bold">上一版想問你的問題（可以寫在下面的回饋）</p>
           <ul className="list-disc space-y-1 pl-5">
             {previous.report.questions_zh.map((q) => (
               <li key={q}>{q}</li>
@@ -256,7 +257,7 @@ export function ReportGeneratePanel({
       <SchoolExamDates value={form.schoolDates} onChange={(d) => set('schoolDates', d)} min={todayTw} max={form.examDate} />
 
       <label className="block space-y-1">
-        <span className="font-medium">練習難度（選填）</span>
+        <span className="block font-bold">練習難度（選填）</span>
         <Select value={form.tier ?? ''} onChange={(e) => set('tier', e.target.value === '' ? null : (e.target.value as Tier))} wrapperClassName="w-full sm:w-64">
           <option value="">依目標（{TIER_LABELS[assistDefaultTier(level)]}）</option>
           {TIERS.map((t) => (
@@ -265,18 +266,18 @@ export function ReportGeneratePanel({
             </option>
           ))}
         </Select>
-        <span className="block text-sm text-muted">只影響推薦練習的難度。</span>
+        <span className="block text-meta text-muted">只影響推薦練習的難度。</span>
       </label>
 
       <label className="block space-y-1">
-        <span className="font-medium">考試日</span>
+        <span className="block font-bold">考試日</span>
         <input type="date" value={form.examDate} min={addDays(todayTw, 1)} onChange={(e) => set('examDate', e.target.value)} className={`${fieldCls} lg:w-auto`} required />
-        {!examOk && <span className="block text-sm text-bad">考試日要在今天之後。</span>}
+        {!examOk && <span className="block text-meta text-bad">考試日要在今天之後。</span>}
       </label>
 
       <label htmlFor={feedbackId} className="block space-y-1">
-        <span className="font-medium">回饋（選填）</span>
-        <span className="block text-sm text-muted">上一版哪裡不準、時間夠不夠、哪一題型覺得最難……學習助手會參考。不要寫姓名、學號、電話。</span>
+        <span className="block font-bold">回饋（選填）</span>
+        <span className="block text-meta text-muted">上一版哪裡不準、時間夠不夠、哪一題型覺得最難……學習助手會參考。不要寫姓名、學號、電話。</span>
         <textarea
           id={feedbackId}
           value={form.feedback}
@@ -285,22 +286,21 @@ export function ReportGeneratePanel({
           className={inputCls}
           aria-describedby={`${feedbackId}-count`}
         />
-        <span id={`${feedbackId}-count`} className={`block text-right text-sm tabular-nums ${feedbackLen > ASSIST_LIMITS.feedbackMaxChars ? 'text-bad' : 'text-muted'}`}>
+        <span id={`${feedbackId}-count`} className={`block text-right text-meta tabular-nums ${feedbackLen > ASSIST_LIMITS.feedbackMaxChars ? 'text-bad' : 'text-muted'}`}>
           {feedbackLen}／{ASSIST_LIMITS.feedbackMaxChars} 字
         </span>
       </label>
 
-      <details
+      <Disclosure
+        summary="看看會送出什麼"
         onToggle={(e) => {
           if ((e.currentTarget as HTMLDetailsElement).open) void loadPreview();
         }}
-        className="rounded-xl border border-line px-4"
       >
-        <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">看看會送出什麼</summary>
-        <div className="pb-4">{preview ? <SummaryPreview summary={preview} /> : <p className="text-sm text-muted">整理中…</p>}</div>
-      </details>
+        {preview ? <SummaryPreview summary={preview} /> : <p className="text-meta text-muted">整理中…</p>}
+      </Disclosure>
 
-      <div className="space-y-1 rounded-xl bg-surface-2 px-4 py-3 text-sm">
+      <div className="space-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta">
         <p>
           產生報告會用 <strong className="tabular-nums">{POINTS}</strong> 點{remaining !== null && <>；今天還剩 {remaining} 點</>}。每天最多 2 份，通常 1–2 分鐘完成。
         </p>

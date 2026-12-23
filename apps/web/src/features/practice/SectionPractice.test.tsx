@@ -9,7 +9,7 @@
  *   - 學測怎麼考在練習區下面；「題庫練習有什麼」收合，只列出該題型真的有的功能
  *     （排除法表只有選項庫題型、錯題本只有詞彙題、圖表與誘答類型只有閱讀、自動判分只有混合題）。
  */
-import { act, render, screen, waitFor, within, type RenderResult } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within, type RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
@@ -24,6 +24,7 @@ import StructurePage from '../../pages/StructurePage';
 import VocabularyPage from '../../pages/VocabularyPage';
 import WordBankPage from '../../pages/WordBankPage';
 import { jsonResponse } from '../exams/testFixtures';
+import { setDesktopViewport } from '../../test/viewport';
 import { resetVocabStoresForTests } from '../vocab/state';
 import { PRACTICE_HISTORY_KEY, resetPracticeHistoryForTests } from './history';
 import { AI_GROUP_LABEL, TIER_AUDIENCE, TIER_LABELS, TIERS } from './labels';
@@ -92,8 +93,11 @@ async function renderAt(path: string): Promise<RenderResult> {
 
 const location = () => screen.getByTestId('location').textContent;
 
+/** 難度切換：手機收在頁首的按鈕後面（面板），桌機是直接看得到的三個方塊。 */
 function tierNav(title: string) {
-  return screen.getByRole('navigation', { name: `${title}的難度` });
+  const name = `${title}的難度`;
+  if (!screen.queryByRole('navigation', { name })) fireEvent.click(screen.getByRole('button', { name: /^難度：/ }));
+  return screen.getByRole('navigation', { name });
 }
 
 async function submit(user: ReturnType<typeof userEvent.setup>) {
@@ -202,6 +206,15 @@ describe.each(CASES)('%s 題型頁', (section, _Page, title, path, fixtureTier) 
     }
     await screen.findByRole('heading', { level: 2, name: `${title}・${TIER_LABELS[fixtureTier]}` });
   });
+});
+
+it('桌機：難度是頁首右邊直接看得到的三個方塊，不用先打開面板', async () => {
+  setDesktopViewport(1366, 768);
+  await renderAt('/word-bank?tier=advanced');
+  const nav = await screen.findByRole('navigation', { name: '文意選填的難度' });
+  expect(within(nav).getAllByRole('link')).toHaveLength(3);
+  expect(nav).toHaveTextContent(`適合${TIER_AUDIENCE.advanced.who}`);
+  expect(screen.queryByRole('button', { name: /^難度：/ })).not.toBeInTheDocument();
 });
 
 function storedHistory(): { done: Record<string, { correct: number; total: number; tier: string }>; current: Record<string, string> } {

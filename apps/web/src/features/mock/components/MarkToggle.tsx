@@ -24,12 +24,16 @@ export function MarkToggle({ labels }: { labels: readonly string[] }) {
         e.stopPropagation();
         session.toggleMarks(labels);
       }}
-      className={`-my-1.5 inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 text-xs font-medium ${
-        pressed ? 'border-badge-line bg-badge-bg text-badge-fg' : 'border-line text-muted hover:border-primary hover:text-primary'
-      }`}
+      className="group -my-2.5 inline-flex min-h-11 items-center lg:-my-1.5 lg:min-h-9"
     >
-      <Flag aria-hidden="true" className={`size-3.5 ${pressed ? 'fill-current' : ''}`} />
-      {pressed ? '已標記' : '標記'}
+      <span
+        className={`inline-flex items-center gap-1 rounded-nav px-2 py-0.5 text-meta transition-colors duration-150 motion-reduce:transition-none ${
+          pressed ? 'bg-primary-soft font-semibold text-fg forced-colors:border' : 'text-muted group-hover:bg-surface-2 group-hover:text-fg'
+        }`}
+      >
+        <Flag aria-hidden="true" className={`size-4 ${pressed ? 'fill-current' : ''}`} />
+        {pressed ? '已標記' : '標記'}
+      </span>
     </button>
   );
 }
@@ -37,7 +41,7 @@ export function MarkToggle({ labels }: { labels: readonly string[] }) {
 export function MarkedBadge({ labels, marked }: { labels: readonly string[]; marked: ReadonlySet<string> }) {
   if (!labels.some((l) => marked.has(l))) return null;
   return (
-    <span className={badgeCls('warn')}>
+    <span className={badgeCls('neutral')}>
       <Flag aria-hidden="true" className="size-3 fill-current" />
       作答時標記過
     </span>

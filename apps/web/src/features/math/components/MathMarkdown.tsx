@@ -147,7 +147,7 @@ export function MathMarkdown({ md, className }: { md: string; className?: string
           }
           case 'quote':
             return (
-              <p key={i} className="rounded-lg border-l-4 border-primary bg-primary-soft px-3 py-2 whitespace-pre-line">
+              <p key={i} className="rounded-nav bg-bg px-3 py-2 whitespace-pre-line">
                 <Inline text={b.text} />
               </p>
             );

@@ -36,7 +36,7 @@ import { SectionTargetsTable } from './SectionTargetsTable';
 import { DisclosureChevron, disclosureInlineSummaryCls } from '../../../components/ui/Disclosure';
 
 const GAIN_LEVEL_TEXT = { high: '高', medium: '中', low: '低' } as const;
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium underline';
 
 interface TocItem {
   id: string;
@@ -56,7 +56,7 @@ export function recommendationHref(rec: AssistReportRecommendation): string | nu
 function BackToToc() {
   return (
     <p className="report-screen-only lg:@ws/main:hidden">
-      <a href="#report-toc" className="text-sm text-muted underline underline-offset-2">
+      <a href="#report-toc" className="text-meta text-muted underline">
         回到目錄
       </a>
     </p>
@@ -76,7 +76,7 @@ function Evidence({ facts }: { facts: { label: string; n: number | null; rate: n
   if (!facts) return null;
   const parts = [facts.n !== null ? `作答 ${facts.n} 題` : null, facts.rate !== null ? `答對率 ${pct(facts.rate)}` : null, facts.gain !== null ? `可爭取 ${gainText(facts.gain)}` : null].filter(Boolean);
   if (parts.length === 0) return null;
-  return <p className="text-sm text-muted">本站的數字：{parts.join('・')}</p>;
+  return <p className="text-meta text-muted">本站的數字：{parts.join('・')}</p>;
 }
 
 function tocOf(r: AssistReportBody): TocItem[] {
@@ -132,11 +132,11 @@ export function ReportView({
   return (
     <div className="lg:@ws/main:grid lg:@ws/main:grid-cols-[14rem_minmax(0,1fr)] lg:@ws/main:gap-8">
       <nav id="report-toc" aria-label="報告目錄" className="report-screen-only mb-6 lg:@ws/main:sticky lg:@ws/main:top-20 lg:@ws/main:mb-0 lg:@ws/main:self-start">
-        <p className="text-sm font-semibold">目錄</p>
-        <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2 lg:@ws/main:grid-cols-1">
+        <p className="text-meta font-semibold">目錄</p>
+        <ol className="mt-2 grid gap-1 text-meta sm:grid-cols-2 lg:@ws/main:grid-cols-1">
           {toc.map((t) => (
             <li key={t.id}>
-              <a href={`#${t.id}`} className="inline-flex min-h-9 items-center text-primary underline-offset-2 lg:hover:underline">
+              <a href={`#${t.id}`} className="inline-flex min-h-9 items-center underline-offset-2 lg:hover:underline">
                 {t.title}
               </a>
             </li>
@@ -176,10 +176,10 @@ export function ReportView({
                 <li key={w.area} className="space-y-1">
                   <p className="font-medium">
                     {w.priority}. {areaLabel(w.area) ?? '這一項'}
-                    {w.error_codes.length > 0 && <span className="ml-2 text-sm font-normal text-muted">{w.error_codes.map((c) => ASSIST_ERROR_LABELS[c]).join('、')}</span>}
+                    {w.error_codes.length > 0 && <span className="ml-2 text-meta font-normal text-muted">{w.error_codes.map((c) => ASSIST_ERROR_LABELS[c]).join('、')}</span>}
                   </p>
                   <p className="break-words">{w.evidence_zh}</p>
-                  {w.explain_zh && <p className="break-words text-[0.95rem]">{w.explain_zh}</p>}
+                  {w.explain_zh && <p className="break-words text-base">{w.explain_zh}</p>}
                   <Evidence facts={w.facts} />
                 </li>
               ))}
@@ -196,15 +196,15 @@ export function ReportView({
                 <li key={p.code} className="space-y-1">
                   <p className="font-medium">
                     {ASSIST_ERROR_LABELS[p.code]}
-                    {p.count ? <span className="ml-2 text-sm font-normal text-muted">（你問過的題目裡有 {p.count} 題）</span> : null}
+                    {p.count ? <span className="ml-2 text-meta font-normal text-muted">（你問過的題目裡有 {p.count} 題）</span> : null}
                   </p>
                   <p className="break-words">{p.explain_zh}</p>
                   {p.fix_zh && <p className="break-words">怎麼改：{p.fix_zh}</p>}
-                  <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm">
+                  <p className="rounded-control bg-surface-2 px-3 py-2 text-meta">
                     本站的說明：{ASSIST_ERROR_METHODS[p.code].explain} 自我檢查：{ASSIST_ERROR_METHODS[p.code].self_check}
                   </p>
                   {p.cases.length > 0 && (
-                    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-meta">
                       {p.cases.map((c) => (
                         <li key={c.id}>
                           <Link to={`/assistant/case/${encodeURIComponent(c.id)}`} className={linkCls}>
@@ -238,14 +238,14 @@ export function ReportView({
         )}
 
         <Block id="report-methods" title="各題型解題法" ai={false}>
-          <p className="text-sm text-muted">步驟是本站整理的方法；「對你來說要特別注意」是 AI 依你的資料寫的。</p>
+          <p className="text-meta text-muted">步驟是本站整理的方法；「對你來說要特別注意」是 AI 依你的資料寫的。</p>
           <div className="space-y-3">
             {methodSections.map((s) => (
               <MethodCard key={s} method={ASSIST_SECTION_METHODS[s]} note={notes.get(s) ?? null} />
             ))}
           </div>
           <details className="group report-expand">
-            <summary className={`${disclosureInlineSummaryCls} text-sm font-medium`}>
+            <summary className={`${disclosureInlineSummaryCls} text-meta font-medium`}>
               <DisclosureChevron inline />
               其他大題的方法
             </summary>
@@ -264,12 +264,12 @@ export function ReportView({
                 <li key={`${p.priority}-${p.section}`} className="space-y-1">
                   <p className="font-medium">
                     {p.priority}. {ASSIST_SECTION_LABELS[p.section]}
-                    <span className="ml-2 text-sm font-normal text-muted">
+                    <span className="ml-2 text-meta font-normal text-muted">
                       可爭取 {gainText(p.gain)}（本站估計）・優先度{GAIN_LEVEL_TEXT[p.gain_level]}
                     </span>
                   </p>
                   <p className="break-words">{p.action_zh}</p>
-                  {p.why_zh && <p className="break-words text-sm text-muted">{p.why_zh}</p>}
+                  {p.why_zh && <p className="break-words text-meta text-muted">{p.why_zh}</p>}
                 </li>
               ))}
             </ol>
@@ -292,7 +292,7 @@ export function ReportView({
 
         {report.recommendations.length > 0 && (
           <Block id="report-recs" title="推薦練習">
-            <p className="text-sm text-muted">練習難度：{TIER_LABELS[tier]}。題目由本站的程式從題庫挑出候選，AI 從候選裡選。</p>
+            <p className="text-meta text-muted">練習難度：{TIER_LABELS[tier]}。題目由本站的程式從題庫挑出候選，AI 從候選裡選。</p>
             <ul className="space-y-2">
               {report.recommendations.map((rec) => {
                 const href = recommendationHref(rec);
@@ -327,7 +327,7 @@ export function ReportView({
 
         {report.questions_zh.length > 0 && (
           <Block id="report-questions" title="想讓下一版更準">
-            <p className="text-sm text-muted">回答這幾個問題（寫在產生新版本的回饋框），下一版會更貼近你的情況：</p>
+            <p className="text-meta text-muted">回答這幾個問題（寫在產生新版本的回饋框），下一版會更貼近你的情況：</p>
             <ul className="list-disc space-y-1 pl-5">
               {report.questions_zh.map((q) => (
                 <li key={q} className="break-words">
@@ -349,13 +349,13 @@ export function ReportView({
               <span>{report.data_notes_zh}</span>
             </p>
           )}
-          <p className="text-sm text-muted">
+          <p className="text-meta text-muted">
             數字只依這台裝置的作答紀錄（{facts.coverage.outcomes} 題，最近 {facts.coverage.range_days} 天）與你在本站的 AI 解析、批改，由本站的程式計算；
             目標與可爭取分數是估計，不是官方資料。目標：{targetLabel(facts)}。
           </p>
         </Block>
 
-        <p className="report-print-footer text-sm text-muted">
+        <p className="report-print-footer text-meta text-muted">
           學習報告第 {detail.version} 版・{reportDate(detail.created_at)} 產生・{REPORT_AI_DISCLAIMER}
         </p>
       </div>

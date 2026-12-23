@@ -5,6 +5,7 @@
  * 桌機與手機（playwright.config.ts 的兩個 project）各跑一次；手機另外在 320px 檢查沒有水平捲動。
  */
 import { expect, test, type Page } from '@playwright/test';
+import { chooseOption } from './support/options';
 
 async function mockBackend(page: Page) {
   await page.route(/\/(api|auth)\//, (route) => route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'e2e' } } }));
@@ -69,7 +70,7 @@ test('115 學測模擬考：作答、重新整理後接續、交卷看級分與�
   await expect(page.getByRole('button', { name: '看答案' })).toHaveCount(0);
 
   // 詞彙題第 1 題（正解 B）＋標記。
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   const mark = page.locator('#q-1').getByRole('button', { name: '標記第 1 題，稍後檢查' });
   await mark.click();
   await expect(mark).toHaveAttribute('aria-pressed', 'true');
@@ -97,7 +98,7 @@ test('115 學測模擬考：作答、重新整理後接續、交卷看級分與�
   await expect(page.getByRole('button', { name: /^第 21 題空格，已填 \(E\)/ })).toBeVisible();
   await expect(nav.getByRole('button', { name: /^1\. 詞彙題/ })).toHaveAccessibleName(/已答 1／10 題，標記 1 題/);
   await nav.getByRole('button', { name: /^1\. 詞彙題/ }).click();
-  await expect(page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ })).toBeChecked();
+  await expect(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ })).toBeChecked();
   await expect(page.locator('#q-1').getByRole('button', { name: '標記第 1 題，稍後檢查' })).toHaveAttribute('aria-pressed', 'true');
 
   // 交卷（一般模式隨時可以交）。
@@ -179,7 +180,7 @@ test('瀏覽器存不進 localStorage（無痕模式、空間滿）：開考前�
   await expect(page.getByText(/這個瀏覽器無法儲存資料/)).toBeVisible();
   await page.getByRole('button', { name: '不預估，直接開始' }).click();
   await expect(page.getByText(/這個瀏覽器無法儲存作答進度/)).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('dialog', { name: '確定要交卷嗎？' }).getByRole('button', { name: '確定交卷' }).click();
   await expect(page.getByRole('heading', { level: 1, name: '115 學測模擬考成績單' })).toBeVisible();

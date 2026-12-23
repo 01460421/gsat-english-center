@@ -8,7 +8,7 @@ import { Link } from 'react-router';
 import { weakPaperVisible } from './flags';
 import { papersHref } from './params';
 
-const linkCls = 'inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline underline-offset-2';
+const linkCls = 'inline-flex min-h-11 items-center gap-1.5 font-medium underline';
 
 /** 成績單的入口要錯幾題以上才出現。 */
 export const FOCUS_ENTRY_MIN_WRONG = 3;
@@ -21,7 +21,7 @@ export function FocusPaperEntry({ from, wrong }: { from: `attempt:${string}` | `
   const [visible] = useState(weakPaperVisible);
   if (!visible || wrong < FOCUS_ENTRY_MIN_WRONG) return null;
   return (
-    <p className="text-sm">
+    <p className="text-meta">
       <Link to={papersHref({ kind: 'w', from })} className={linkCls}>
         <Crosshair aria-hidden="true" className="size-4" />
         針對這份的錯題組一份加強卷
@@ -35,7 +35,7 @@ export function ReportWeakPaperEntry({ reportId }: { reportId: string }) {
   const [visible] = useState(weakPaperVisible);
   if (!visible) return null;
   return (
-    <p className="report-screen-only text-sm">
+    <p className="report-screen-only text-meta">
       <Link to={papersHref({ kind: 'w', from: 'report', report: reportId })} className={linkCls}>
         <Crosshair aria-hidden="true" className="size-4" />
         依這些弱點組一份加強卷

@@ -8,6 +8,7 @@
  * 桌機與手機（playwright.config.ts 的兩個 project）各跑一次，順便檢查作答頁在手機上沒有水平捲動。
  */
 import { expect, test, type Page } from '@playwright/test';
+import { chooseOption } from './support/options';
 
 async function mockBackend(page: Page) {
   await page.route(/\/(api|auth)\//, (route) => route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'e2e' } } }));
@@ -80,7 +81,7 @@ test('考試模式：作答、重新整理後續作、交卷計分', async ({ pa
   await expect(page.getByRole('timer')).toHaveAccessibleName(/剩餘時間/);
 
   // 詞彙題（正解 B）
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   // 綜合測驗：點空格、在空格下方的面板選（正解 B）
   await page.getByRole('button', { name: '第 11 題空格，未作答' }).click();
   await page.getByRole('group', { name: '第 11 題的選項' }).getByRole('button', { name: /it turns out/ }).click();
@@ -98,7 +99,7 @@ test('考試模式：作答、重新整理後續作、交卷計分', async ({ pa
 
   await page.reload();
   await expect(page.getByText(/已接續上次的作答進度（考試模式，已答 3 題）/)).toBeVisible();
-  await expect(page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ })).toBeChecked();
+  await expect(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ })).toBeChecked();
   await expect(page.getByRole('button', { name: /^第 21 題空格，已填 \(E\)/ })).toBeVisible();
 
   await page.getByRole('button', { name: '交卷', exact: true }).click();
@@ -116,7 +117,7 @@ test('練習模式：看答案顯示全國答對率與選項分布', async ({ pa
   await page.goto('/exams/gsat-115');
   await page.getByRole('button', { name: '開始作答' }).click();
   const q = page.locator('#q-35');
-  await q.getByRole('radio', { name: /^\(C\)/ }).check();
+  await chooseOption(q.getByRole('radio', { name: /^C/ }));
   await q.getByRole('button', { name: '看答案' }).click();
   const feedback = q.getByTestId('question-feedback');
   await expect(feedback).toContainText('答對 +2 分');

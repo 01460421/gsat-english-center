@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
+import { chooseOption } from './support/options';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const PAPER_ID = 'gsat-matha-115';
@@ -77,10 +78,10 @@ test('入口：數A／數B 分頁與卷子列表；不載入 KaTeX', async ({ pa
     if (/katex/i.test(req.url())) katexRequests.push(req.url());
   });
   await page.goto('/math');
-  await expect(page.getByRole('heading', { level: 1, name: '學測數學' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /^歷屆試題\s*：學測數學$/ })).toBeVisible();
   await expect(page.getByRole('radio', { name: /數學A/ })).toBeChecked();
   await expect(page.locator('main a[href^="/math/gsat-matha-"]')).toHaveCount(5);
-  await expect(page.getByRole('link', { name: /115 學年度/ }).getByText('108課綱')).toBeVisible();
+  await expect(page.getByText(/^108課綱・共 5 份卷子/)).toBeVisible();
   await page.getByText(/^數學B/).click();
   await expect(page).toHaveURL(/\?subject=b$/);
   await expect(page.locator('main a[href^="/math/gsat-mathb-"]')).toHaveCount(5);
@@ -109,7 +110,7 @@ test('練習模式：看答案與詳解（Markdown＋公式），非選擇題的
   await expect(card(page, '1').locator('.katex').first()).toBeVisible();
 
   const q1 = card(page, '1');
-  await q1.getByRole('radio', { name: /^\(2\)/ }).check();
+  await chooseOption(q1.getByRole('radio', { name: /^2/ }));
   await q1.getByRole('button', { name: '看答案與詳解' }).click();
   await expect(q1.getByText('答對', { exact: true })).toBeVisible();
   await expect(q1.getByText('期望值', { exact: true })).toBeVisible();
@@ -153,13 +154,13 @@ test('考試模式：整份作答、交卷、成績頁的分數與逐題結果',
     if (item.type === 'constructed') continue;
     autoMax += item.points;
     if (item.type === 'single') {
-      await c.getByRole('radio', { name: new RegExp(`^\\(${String(item.answer)}\\)`) }).check();
+      await chooseOption(c.getByRole('radio', { name: new RegExp(`^${String(item.answer)}`) }));
       expected += item.points;
     } else if (item.type === 'multi') {
       const answer = item.answer as string[];
       // 第 7 題多勾一個錯的選項（錯 1 個得 3/5），其餘全對。
       const chosen = item.label === '7' ? [...answer, ['1', '2', '5'].find((o) => !answer.includes(o)) ?? '5'] : answer;
-      for (const o of chosen) await c.getByRole('checkbox', { name: new RegExp(`^\\(${o}\\)`) }).check();
+      for (const o of chosen) await chooseOption(c.getByRole('checkbox', { name: new RegExp(`^${o}`) }));
       expected += item.label === '7' ? (item.points * 3) / 5 : item.points;
     } else if (item.fill) {
       const cells = item.fill.cells;
@@ -202,7 +203,7 @@ test('考試模式：整份作答、交卷、成績頁的分數與逐題結果',
 
   // 回到列表：卡片顯示已交卷與分數。
   await page.getByRole('link', { name: '回到卷子列表' }).click();
-  await expect(page.getByRole('link', { name: /115 學年度/ }).getByText(`已交卷・${expected}／${autoMax}`)).toBeVisible();
+  await expect(page.getByRole('link', { name: /^115 數A/ }).getByText(`已交卷・${expected}／${autoMax}`)).toBeVisible();
   await page.goBack();
 
   await page.waitForLoadState('networkidle');
@@ -221,16 +222,40 @@ const OLD_ID = 'gsat-math-110';
 const oldPaper = JSON.parse(readFileSync(path.join(ROOT, 'data', 'exams', 'parsed-math', `${OLD_ID}.json`), 'utf8')) as RawPaper;
 const oldItems = oldPaper.sections.flatMap((s) => s.groups.flatMap((g) => g.items));
 
+test('公式看不見的撐高元素不會蓋住隔壁的選項：每一列選項點下去都是自己', async ({ page }) => {
+  await page.goto('/math/gsat-matha-113');
+  await page.getByRole('button', { name: '開始作答' }).click();
+  await expect(card(page, '1').locator('label .katex').first()).toBeVisible();
+  // 選項有分數與根號、修正前量得到重疊的兩題（整份考卷逐點掃太慢）。
+  const covered = await page.evaluate(() => {
+    const bad: string[] = [];
+    for (const label of document.querySelectorAll<HTMLElement>('#mq-1 ul[role="presentation"] label, #mq-10 ul[role="presentation"] label')) {
+      label.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = label.getBoundingClientRect();
+      let hits = 0;
+      for (let y = r.top + 2; y < r.bottom - 1; y += 4)
+        for (let x = r.left + 4; x < r.right - 3; x += 12) {
+          const el = document.elementFromPoint(x, y);
+          if (el && !label.contains(el) && el.closest('.katex')) hits += 1;
+        }
+      if (hits > 0) bad.push(`${label.closest('article')?.id ?? ''} ${label.querySelector('input')?.value ?? ''}（${hits} 點）`);
+    }
+    return bad;
+  });
+  await expect(page.locator('#mq-1 ul label, #mq-10 ul label')).toHaveCount(10);
+  expect(covered).toEqual([]);
+});
+
 test('舊課綱：分頁、選填格標題本列號、整份作答交卷滿分、詳解準備中', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   const errors = collectErrors(page);
   await page.goto('/math?subject=old');
   await expect(page.getByRole('radio', { name: /舊課綱/ })).toBeChecked();
   await expect(page.locator('main a[href^="/math/gsat-math-1"]')).toHaveCount(11);
-  await expect(page.getByRole('link', { name: /110 學年度/ }).getByText('詳解準備中')).toBeVisible();
-  await expect(page.getByRole('link', { name: /110 學年度/ })).not.toContainText('非選擇題');
+  await expect(page.getByRole('link', { name: /^110 / }).getByText('詳解準備中')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^110 / })).not.toContainText('非選擇題');
 
-  await page.getByRole('link', { name: /110 學年度/ }).click();
+  await page.getByRole('link', { name: /^110 / }).click();
   await expect(page.getByRole('heading', { level: 1, name: oldPaper.title })).toBeVisible();
   await page.getByRole('radio', { name: /考試模式/ }).check();
   await page.getByRole('button', { name: '開始作答' }).click();
@@ -243,8 +268,8 @@ test('舊課綱：分頁、選填格標題本列號、整份作答交卷滿分�
 
   for (const item of oldItems) {
     const c = card(page, item.label);
-    if (item.type === 'single') await c.getByRole('radio', { name: new RegExp(`^\\(${String(item.answer)}\\)`) }).check();
-    else if (item.type === 'multi') for (const o of item.answer as string[]) await c.getByRole('checkbox', { name: new RegExp(`^\\(${o}\\)`) }).check();
+    if (item.type === 'single') await chooseOption(c.getByRole('radio', { name: new RegExp(`^${String(item.answer)}`) }));
+    else if (item.type === 'multi') for (const o of item.answer as string[]) await chooseOption(c.getByRole('checkbox', { name: new RegExp(`^${o}`) }));
     else if (item.fill) {
       const rows = item.fill.official_cells ?? [];
       for (const [i, cell] of item.fill.cells.entries()) {

@@ -10,6 +10,7 @@
  *   開著但不能送出（沒登入、AI 沒核准、待同意、全站暫停）：選題與貼上都不顯示，只說明怎麼開通（ZhWritingAccessNotice）。
  * 文案寫「AI 示範」：國寫範文不打分數。
  */
+import { IntroHeader } from '../../../../components/ui/IntroHeader';
 import { AI_ERROR_MESSAGES } from '@gsat/shared';
 import { createContext, useContext, type ReactNode, type Ref } from 'react';
 import { Link, useLocation } from 'react-router';
@@ -22,7 +23,7 @@ import { AI_PAUSED_MESSAGE } from '../../../writing/lib/errors';
 import { useZhExemplarEnabled } from '../../lib/useAssistantEnabled';
 import { ZH_WRITING_COPY, ZH_WRITING_TITLE } from '../labels';
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium underline';
 
 /** 能不能送出新的範文：AiAccess 再加一種 closed（開關關著、頁面是唯讀模式）。 */
 export type ZhWritingAccess = AiAccess | { state: 'closed' };
@@ -44,22 +45,23 @@ export function ZhWritingHeader({
   title,
   docTitle,
   headingRef,
+  intro,
   children,
 }: {
   title: string;
   docTitle?: string;
   headingRef?: Ref<HTMLHeadingElement>;
+  /** 長說明：手機收進「說明」。 */
+  intro?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="space-y-2">
+    <>
       <title>{`${docTitle ?? title}｜${APP_NAME}`}</title>
-      <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="text-2xl font-bold tracking-tight break-words focus:outline-none lg:text-3xl">
-        {title}
-      </h1>
-      {children}
-      <AiNotice variant="assistant" />
-    </header>
+      <IntroHeader title={title} headingRef={headingRef} intro={intro} note={<AiNotice variant="assistant" />}>
+        {children}
+      </IntroHeader>
+    </>
   );
 }
 
@@ -68,8 +70,8 @@ export function ZhWritingClosed() {
   return (
     <section className="space-y-3 py-2">
       <title>{`${ZH_WRITING_TITLE}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{ZH_WRITING_TITLE}</h1>
-      <p className="rounded-card border border-dashed border-line bg-surface-2 p-5">{ZH_WRITING_COPY.closedSignedOut}</p>
+      <h1 className="text-title lg:text-title-lg">{ZH_WRITING_TITLE}</h1>
+      <p className="max-w-3xl">{ZH_WRITING_COPY.closedSignedOut}</p>
       <Link to="/" className={linkCls}>
         回到首頁
       </Link>

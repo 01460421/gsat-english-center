@@ -3,18 +3,20 @@
  * 這台裝置的作答紀錄、考前節奏建議、現行配分與聲明。
  * 作答頁在 features/mock/MockSessionPage.tsx（/mock/:paperId），成績單在 features/mock/MockReportPage.tsx。
  *
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.8）：整頁放寬（bleed），卷別是列式卡片（MockPaperList.tsx）；
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.8）：整頁放寬（bleed），卷別是一份一列（MockPaperList.tsx）；
  * main ≥ 80rem（wide）時考前節奏建議與配分表移到右欄（不 sticky），不到時排在下面、限寬 48rem。
- * 桌機只有一棵樹、靠 container query 換排法（卷別卡片裡有「下載 PDF」的展開狀態，寬度改變時不能重新掛載，R4）。
+ * 桌機只有一棵樹、靠 container query 換排法（卷別的列裡有「下載 PDF」的展開狀態，寬度改變時不能重新掛載，R4）。
  * 例外是右欄裡的配分：20rem 放不下三欄的表格（「第壹部分 選擇題」會斷成三行），wide 時依 useMainTier 換成一部分一段的
  * 清單（名稱＋配分一行、內容下一行）。這一小塊沒有輸入元件，換樹沒有焦點問題（R4）。
  *
  * 本站自組模擬考（docs/design/bank-mock.md §2.1）：bankMockVisible() 為真時，在 <MockPaperList /> 之後 lazy 載入
- * 「本站自組模擬考」區塊（手機、桌機兩棵樹都在「考前節奏建議」之前），BankIntro 加一句「級分與五標只適用於歷屆卷。」與跳到 #bank-mock 的連結，
+ * 「本站自組模擬考」區塊（手機、桌機兩棵樹都在「考前節奏建議」之前），卷別標題下（BankIntro）加一句「級分與五標只適用於歷屆卷。」與跳到 #bank-mock 的連結，
  * 頁尾聲明加一行。為假時這一頁和原本完全相同。
  */
 import { Suspense, lazy, useState, type ReactNode } from 'react';
 import { InfoSection, ModulePage, PageHeader } from '../components/ModulePage';
+import { cardCls } from '../components/ui/Card';
+import { ScrollRegion, tableCls, tdCls, thCls } from '../components/ui/Table';
 import { MockPaperList } from '../features/mock/MockPaperList';
 import { bankMockVisible } from '../features/mock/bank/flags';
 import { pdfDownloadVisible } from '../features/pdf/index';
@@ -34,12 +36,12 @@ const BankMockSection = lazy(() => import('../features/mock/bank/BankMockSection
 const SUMMARY = '111–115 學測與 115 參考試卷整份計時作答，100 分鐘。考試中不顯示答案與提示；交卷後看原得總分、各大題得分、級分（非官方）與五標位置。成績只存在這台裝置。';
 
 /** 有本站自組模擬考時才有的一句說明與跳到那一區的連結。 */
-function BankIntro({ className = '' }: { className?: string }) {
+function BankIntro() {
   return (
-    <p className={`text-[0.95rem] ${className}`}>
+    <p className="text-meta text-muted">
       級分與五標只適用於歷屆卷。
-      <a href="#bank-mock" className="flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
-        也可以從本站題庫依難度組一份新卷 ↓
+      <a href="#bank-mock" className="inline-flex min-h-11 items-center text-fg underline lg:min-h-6">
+        也可以從本站題庫依難度組一份新卷
       </a>
     </p>
   );
@@ -62,17 +64,16 @@ export default function MockExamPage() {
   if (isDesktop) {
     const rhythm = <Rhythm pdfVisible={pdfVisible} partsAsList={wide} />;
     return (
-      // text-pretty：列式卡片與右欄的欄寬窄，段落最後一行不要只剩一兩個字。
+      // text-pretty：清單與右欄的欄寬窄，段落最後一行不要只剩一兩個字。
       <article className="bleed text-pretty">
-        <PageHeader page={page} className="[&>p]:max-w-3xl" />
-        <div className="grid grid-cols-1 gap-4 @wide/main:grid-cols-[minmax(0,1fr)_20rem] @wide/main:items-start @wide/main:gap-8">
-          <div className="grid min-w-0 grid-cols-1 gap-4">
-            {bankVisible && <BankIntro className="max-w-3xl" />}
-            <MockPaperList />
+        <PageHeader page={page} />
+        <div className="grid grid-cols-1 gap-6 @wide/main:grid-cols-[minmax(0,1fr)_20rem] @wide/main:items-start @wide/main:gap-16">
+          <div className="grid min-w-0 grid-cols-1 gap-6">
+            <MockPaperList note={bankVisible && <BankIntro />} />
             {bankVisible && <BankSection />}
             <Disclaimer className="max-w-3xl" bank={bankVisible} />
           </div>
-          <aside aria-label="考前準備" className="grid max-w-3xl grid-cols-1 gap-4 @wide/main:max-w-none @wide/main:[&_section]:p-4 @wide/main:[&_section_h2]:text-base">
+          <aside aria-label="考前準備" className="grid max-w-3xl grid-cols-1 gap-6 @wide/main:max-w-none @wide/main:[&>section]:text-meta @wide/main:[&>section]:pb-0 @wide/main:[&>section:first-child]:border-t-0 @wide/main:[&>section:first-child]:pt-0">
             {rhythm}
           </aside>
         </div>
@@ -81,8 +82,7 @@ export default function MockExamPage() {
   }
   return (
     <ModulePage page={page}>
-      {bankVisible && <BankIntro />}
-      <MockPaperList />
+      <MockPaperList note={bankVisible && <BankIntro />} />
       {bankVisible && <BankSection />}
       <Rhythm pdfVisible={pdfVisible} />
       <Disclaimer bank={bankVisible} />
@@ -92,7 +92,7 @@ export default function MockExamPage() {
 
 function Disclaimer({ className, bank = false }: { className?: string; bank?: boolean }) {
   return (
-    <footer className={className ? `space-y-1 rounded-card border border-line bg-surface-2 p-4 text-sm text-muted ${className}` : 'space-y-1 rounded-card border border-line bg-surface-2 p-4 text-sm text-muted'}>
+    <footer className={`${cardCls} space-y-1 text-meta text-muted${className ? ` ${className}` : ''}`}>
       <p className="font-semibold text-fg">模擬分數與級分僅供參考，不是官方級分；AI 批改分數不等於正式閱卷結果。</p>
       <p>目前非選擇題（中譯英、英文作文）為自評分數；級分依各學年度大考中心公布的原得總分與級分對照表換算。</p>
       <p>試題來源：大學入學考試中心 111–115 學年度學科能力測驗英文考科、學科能力測驗參考試卷（115 學年度起適用）英文考科。</p>
@@ -116,7 +116,7 @@ function Rhythm({ pdfVisible, partsAsList = false }: { pdfVisible: boolean; part
       <InfoSection title="現行學測英文的配分">
         <p>考試時間 100 分鐘，滿分 100 分。</p>
         {partsAsList ? (
-          <dl className="mt-2 divide-y divide-line text-sm">
+          <dl className="mt-2 divide-y divide-line text-meta">
             {PARTS.map(([part, points, detail]) => (
               <div key={part} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2">
                 <dt className="font-medium">{part}</dt>
@@ -126,34 +126,34 @@ function Rhythm({ pdfVisible, partsAsList = false }: { pdfVisible: boolean; part
             ))}
           </dl>
         ) : (
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="現行學測英文的配分">
-            <table className="mt-2 w-full min-w-[18rem] border-collapse text-sm">
+          <ScrollRegion label="現行學測英文的配分">
+            <table className={`${tableCls} min-w-[18rem]`}>
               <thead>
-                <tr className="border-b border-line text-left">
-                  <th scope="col" className="py-2 pr-3 font-semibold">
+                <tr>
+                  <th scope="col" className={thCls}>
                     部分
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-semibold whitespace-nowrap">
+                  <th scope="col" className={thCls}>
                     配分
                   </th>
-                  <th scope="col" className="py-2 font-semibold">
+                  <th scope="col" className={thCls}>
                     內容
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {PARTS.map(([part, points, detail]) => (
-                  <tr key={part} className="border-b border-line align-top last:border-b-0">
-                    <th scope="row" className="py-2 pr-3 text-left font-medium">
+                  <tr key={part}>
+                    <th scope="row" className={`${tdCls} font-semibold`}>
                       {part}
                     </th>
-                    <td className="py-2 pr-3 whitespace-nowrap">{points}</td>
-                    <td className="py-2 text-muted">{detail}</td>
+                    <td className={`${tdCls} whitespace-nowrap`}>{points}</td>
+                    <td className={`${tdCls} text-muted`}>{detail}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         )}
       </InfoSection>
     </>

@@ -175,7 +175,7 @@ describe('歡迎頁', () => {
     renderApp('/account/welcome');
     await findH1('歡迎使用學測英文中心');
     await user.click(screen.getByRole('button', { name: '暫不同意，登出' }));
-    await findH1('學測英文中心');
+    await findH1('先學 幾個新單字');
     expect(api.callsTo('POST', '/auth/logout')).toHaveLength(1);
   });
 

@@ -27,9 +27,9 @@ export const AI_STATUS_DESCRIPTIONS: Record<AiStatus, string> = {
 /** 狀態徽章的配色（只用語意化顏色；文字本身就說明狀態，顏色不是唯一的資訊來源）。 */
 export const AI_STATUS_BADGE: Record<AiStatus, BadgeTone> = {
   none: 'neutral',
-  pending: 'warn',
-  waitlist: 'warn',
-  approved: 'primary',
+  pending: 'neutral',
+  waitlist: 'neutral',
+  approved: 'ok',
   rejected: 'bad',
   suspended: 'bad',
 };

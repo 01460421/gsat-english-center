@@ -354,8 +354,3 @@ export function useMainTier(): MainTier {
   if (context) return context;
   return isDesktop ? tierOf(estimateMainWidth('expanded')) : MOBILE_TIER;
 }
-
-/** 只在 ≥ lg render（有狀態、id 或量大的桌機元件，R3）。 */
-export function DesktopOnly({ children }: { children: ReactNode }): ReactNode {
-  return useIsDesktop() ? children : null;
-}

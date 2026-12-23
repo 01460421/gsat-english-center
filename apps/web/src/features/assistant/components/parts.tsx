@@ -36,8 +36,8 @@ export function AnalysisSection({
   const auto = useId();
   const headingId = `${id ?? auto}-h`;
   return (
-    <section id={id} aria-labelledby={headingId} className={`scroll-mt-20 space-y-2 ${className}`}>
-      <h2 id={headingId} tabIndex={-1} className="flex flex-wrap items-center gap-2 text-lg font-semibold outline-none">
+    <section id={id} aria-labelledby={headingId} className={`scroll-mt-20 space-y-3 border-t border-line pt-6 ${className}`}>
+      <h2 id={headingId} tabIndex={-1} className="flex flex-wrap items-center gap-2 text-section font-bold outline-none">
         <span>{title}</span>
         {ai && <AiBadge compact variant="assistant" />}
       </h2>
@@ -63,7 +63,7 @@ export function VerdictBadge({ status, basis }: { status: ItemStatus | AssistVer
       : status === 'wrong'
         ? 'bg-bad-soft text-bad'
         : status === 'partial'
-          ? 'bg-primary-soft text-primary'
+          ? 'bg-surface-2 text-fg'
           : 'bg-surface-2 text-muted';
   const Icon = status === 'correct' || status === 'doubt' ? CircleCheck : status === 'wrong' ? CircleX : status === 'unknown' ? CircleHelp : CircleMinus;
   return (
@@ -109,7 +109,7 @@ export function ProcessingNotices({ notices }: { notices: readonly (AssistNotice
   const kinds = [...new Set(notices.map((n) => n.kind))].filter((k) => k !== 'off_topic' && ALL_NOTICE_TEXT[k] !== undefined);
   if (kinds.length === 0) return null;
   return (
-    <ul className="space-y-1 rounded-xl border border-line bg-surface-2 px-4 py-2 text-sm text-muted">
+    <ul className="space-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta text-muted">
       {kinds.map((k) => (
         <li key={k}>{ALL_NOTICE_TEXT[k]}</li>
       ))}
@@ -125,28 +125,28 @@ export function ProcessingNotices({ notices }: { notices: readonly (AssistNotice
 export function AssistSafetyCare({ note = '下面的解析照常提供。' }: { note?: string | null } = {}) {
   const id = useId();
   return (
-    <section role="note" aria-labelledby={id} className="rounded-card border border-primary/40 bg-primary-soft p-4 lg:p-5">
-      <h2 id={id} className="text-lg font-semibold">
+    <section role="note" aria-labelledby={id} className="rounded-control bg-surface-2 p-4 lg:p-5">
+      <h2 id={id} className="text-section font-bold">
         想找人聊聊嗎？
       </h2>
-      <p className="mt-2 text-[0.95rem]">
+      <p className="mt-2 text-base">
         你寫的內容提到了一些可能讓你很辛苦的事。如果你正覺得難過、害怕，或有人傷害你，你不必一個人承受，可以找信任的家人、老師或輔導老師，也可以撥打免付費專線：
       </p>
-      <ul className="mt-2 grid gap-1 text-[0.95rem] sm:grid-cols-2">
+      <ul className="mt-2 grid gap-1 text-base sm:grid-cols-2">
         <li>
-          衛福部安心專線 <a href="tel:1925" className="font-semibold text-primary underline">1925</a>（24 小時）
+          衛福部安心專線 <a href="tel:1925" className="font-semibold underline">1925</a>（24 小時）
         </li>
         <li>
-          生命線 <a href="tel:1995" className="font-semibold text-primary underline">1995</a>
+          生命線 <a href="tel:1995" className="font-semibold underline">1995</a>
         </li>
         <li>
-          張老師專線 <a href="tel:1980" className="font-semibold text-primary underline">1980</a>
+          張老師專線 <a href="tel:1980" className="font-semibold underline">1980</a>
         </li>
         <li>
-          保護專線 <a href="tel:113" className="font-semibold text-primary underline">113</a>
+          保護專線 <a href="tel:113" className="font-semibold underline">113</a>
         </li>
       </ul>
-      {note !== null && <p className="mt-2 text-sm text-muted">{note}</p>}
+      {note !== null && <p className="mt-2 text-meta text-muted">{note}</p>}
     </section>
   );
 }
@@ -154,7 +154,7 @@ export function AssistSafetyCare({ note = '下面的解析照常提供。' }: { 
 /** 英文內容（例句、證據句、選項）：lang="en" 讓讀屏用英文唸。 */
 export function En({ children }: { children: ReactNode }) {
   return (
-    <span lang="en" className="break-words">
+    <span lang="en" className="font-exam break-words">
       {children}
     </span>
   );

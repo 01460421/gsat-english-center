@@ -11,6 +11,7 @@ import { completeEssayScores, type PartialEssayScores } from '../lib/drafts';
 import { bandLabel } from '../lib/format';
 import { card } from './ui';
 import { btn } from '../../../components/ui/buttons';
+import { rowsCls } from '../../../components/ui/Card';
 
 /** 官方四項的白話說明（本站整理，不是評分原則原文）。 */
 const CRITERION_HINTS: Record<(typeof ESSAY_CRITERIA)[number], string> = {
@@ -46,12 +47,12 @@ export function EssaySelfAssess({
   const missing = ESSAY_CRITERIA.filter((c) => typeof scores?.[c] !== 'number').length;
   const setScore = (criterion: (typeof ESSAY_CRITERIA)[number], value: number) => onScores({ ...(scores ?? {}), [criterion]: value });
   return (
-    <section aria-labelledby={`${baseId}-h`} className={`space-y-4 ${card}`}>
+    <section aria-labelledby={`${baseId}-h`} className={`space-y-6 ${card}`}>
       <div>
-        <Title id={`${baseId}-h`} className="text-lg font-semibold">
+        <Title id={`${baseId}-h`} className="text-section font-bold">
           {onToggle ? '自我檢核與自評' : '自評四項'}
         </Title>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-meta text-muted">
           {criteria
             ? '對照本題的評分重點，依四項評分面向給自己打分數（不用 AI、不花點數）。送 AI 批改時會一起附上，結果頁可以對照。'
             : '送出前先自己檢查一遍，再依四項評分面向給自己打分數（不用 AI、不花點數）。送 AI 批改時會一起附上，結果頁可以對照。'}
@@ -60,17 +61,17 @@ export function EssaySelfAssess({
 
       {onToggle && (
         <fieldset className="space-y-2">
-          <legend className="font-semibold">檢核清單（{checked.length}／{ESSAY_CHECKLIST.length}）</legend>
-          <ul className="space-y-2">
+          <legend className="font-bold">檢核清單（{checked.length}／{ESSAY_CHECKLIST.length}）</legend>
+          <ul className={rowsCls}>
             {ESSAY_CHECKLIST.map((item) => {
               const id = `${baseId}-${item.id}`;
               return (
-                <li key={item.id} className="rounded-xl border border-line p-3">
-                  <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
+                <li key={item.id}>
+                  <label htmlFor={id} className="flex cursor-pointer items-start gap-3 py-3">
                     <input id={id} type="checkbox" checked={checked.includes(item.id)} onChange={() => onToggle(item.id)} className="mt-1 size-5 shrink-0 accent-primary" />
                     <span className="min-w-0">
-                      <span className="font-medium">{item.title}</span>
-                      <span className="block text-[0.95rem]">{item.detail}</span>
+                      <span className="font-bold">{item.title}</span>
+                      <span className="block max-w-3xl">{item.detail}</span>
                     </span>
                   </label>
                 </li>
@@ -81,18 +82,18 @@ export function EssaySelfAssess({
       )}
 
       <div className="space-y-3">
-        <Sub className="font-semibold">自評分數（各 0–5 分）</Sub>
+        <Sub className="font-bold">自評分數（各 0–5 分）</Sub>
         {ESSAY_CRITERIA.map((c) => (
-          <fieldset key={c}>
-            <legend className="text-[0.95rem]">
+          <fieldset key={c} className="pt-1">
+            <legend className="text-base">
               <span className="font-medium">{ESSAY_CRITERION_LABELS[c]}</span>
-              <span className="ml-2 text-sm text-muted">{criteria?.[c] ? `本題重點：${criteria[c].focus_zh}` : CRITERION_HINTS[c]}</span>
+              <span className="ml-2 text-meta text-muted">{criteria?.[c] ? `本題重點：${criteria[c].focus_zh}` : CRITERION_HINTS[c]}</span>
             </legend>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {Array.from({ length: ESSAY_CRITERION_MAX[c] + 1 }, (_, v) => (
                 <label
                   key={v}
-                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line-strong tabular-nums has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:font-semibold has-[:checked]:text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-nav border border-line-strong tabular-nums has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:font-semibold has-[:checked]:text-primary forced-colors:has-[:checked]:bg-[color:Highlight] forced-colors:has-[:checked]:text-[color:HighlightText] forced-colors:has-[:checked]:forced-color-adjust-none lg:size-10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
                 >
                   <input type="radio" name={`${baseId}-${c}`} value={v} checked={scores?.[c] === v} onChange={() => setScore(c, v)} className="sr-only" />
                   {v}

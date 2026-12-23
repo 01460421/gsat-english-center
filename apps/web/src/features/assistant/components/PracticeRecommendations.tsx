@@ -15,6 +15,7 @@ import { bankAttemptPath, loadWritingBankIndex } from '../../writing/bank/data';
 import { practiceTierFrom, rankPracticeCandidates, type CandidateEntry } from '../candidates';
 import { readPrefs } from '../lib/prefs';
 import { AnalysisSection } from './parts';
+import { rowsCls, rowLinkCls, CardChevron } from '../../../components/ui/Card';
 
 interface Rec {
   key: string;
@@ -83,12 +84,13 @@ export function PracticeRecommendations({
   if (!recs || recs.length === 0) return null;
   return (
     <AnalysisSection title="推薦練習" ai={false}>
-      <p className="text-sm text-muted">本站依這題的題型與技能挑的練習（不經過 AI、不用點數）。</p>
-      <ul className="space-y-2">
+      <p className="text-meta text-muted">本站依這題的題型與技能挑的練習（不經過 AI、不用點數）。</p>
+      <ul className={rowsCls}>
         {recs.map((r) => (
           <li key={r.key}>
-            <Link to={r.to} className="flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 py-2 font-medium lg:hover:border-primary">
+            <Link to={r.to} className={`${rowLinkCls} justify-between font-bold`}>
               {r.title}
+              <CardChevron />
             </Link>
           </li>
         ))}

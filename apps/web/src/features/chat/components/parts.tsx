@@ -2,13 +2,13 @@
 import type { AiRefundReason, ChatMessage } from '@gsat/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { badgeCls } from '../../../components/ui/Badge';
+import { AiNote } from '../../../components/ui/AiNote';
 import { btn } from '../../../components/ui/buttons';
+import { CardChevron } from '../../../components/ui/Card';
 import { AssistSafetyCare } from '../../assistant/components/parts';
 import { useAssistantEnabled } from '../../assistant/lib/useAssistantEnabled';
 import { posText } from '../../vocab/lib/text';
 import { vocabSearch } from '../../vocab/navigation';
-import { AiBadge } from '../../writing/components/ui';
 import type { LocalTurn } from '../lib/session';
 import { LOCAL_LINKS, type LocalLinkCode } from '../local/links';
 import { RichText } from './RichText';
@@ -16,7 +16,7 @@ import { RichText } from './RichText';
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-end">
-      <p className="max-w-[85%] rounded-card bg-primary-soft px-4 py-2.5 text-body break-words whitespace-pre-wrap">
+      <p className="max-w-[86%] rounded-[14px] rounded-br-sm bg-primary-soft px-4 py-2 text-body break-words whitespace-pre-wrap">
         <span className="sr-only">你問：</span>
         {children}
       </p>
@@ -24,17 +24,22 @@ export function UserBubble({ children }: { children: ReactNode }) {
   );
 }
 
+/** 對話裡往站內頁面的一列：粗體字＋箭頭。 */
+export const moreRowCls =
+  'group -mx-3 flex min-h-13 items-center justify-between gap-3 rounded-nav px-3 py-2 font-semibold transition-colors duration-150 hover:bg-surface-2 motion-reduce:transition-none';
+
 /** 站內連結（文字與路徑來自 local/links.ts）；學習助手沒有開放時不列「貼上整題問解析」。 */
 export function LinkButtons({ links }: { links: readonly LocalLinkCode[] }) {
   const assistant = useAssistantEnabled();
   const shown = links.filter((code) => Object.hasOwn(LOCAL_LINKS, code) && (code !== 'assistant_new' || assistant));
   if (shown.length === 0) return null;
   return (
-    <ul aria-label="站內練習" className="flex flex-wrap gap-2">
+    <ul aria-label="站內練習" className="divide-y divide-line border-y border-line">
       {shown.map((code) => (
         <li key={code}>
-          <Link to={LOCAL_LINKS[code].path} className={btn('secondary', 'sm')}>
+          <Link to={LOCAL_LINKS[code].path} className={moreRowCls}>
             {LOCAL_LINKS[code].label}
+            <CardChevron />
           </Link>
         </li>
       ))}
@@ -64,7 +69,7 @@ function LocalBody({ turn }: { turn: LocalTurn }) {
       return <p>單字表讀不到：{answer.message}</p>;
     case 'word':
       return (
-        <ul className="space-y-3">
+        <ul className="space-y-4">
           {answer.hits.map(({ entry, via }) => (
             <li key={entry.id}>
               {VIA_TEXT[via] && (
@@ -73,7 +78,7 @@ function LocalBody({ turn }: { turn: LocalTurn }) {
                 </p>
               )}
               <p className="flex flex-wrap items-baseline gap-x-2">
-                <span lang="en" className="text-section">
+                <span lang="en" className="font-exam text-2xl leading-snug font-bold">
                   {entry.word}
                 </span>
                 <span className="text-meta text-muted">
@@ -84,7 +89,7 @@ function LocalBody({ turn }: { turn: LocalTurn }) {
               <Link
                 to={`/words${vocabSearch('library', entry.id)}`}
                 aria-label={`看 ${entry.word}（${posText(entry.pos)}）的例句與用法`}
-                className="inline-flex min-h-11 items-center text-meta font-medium text-primary underline underline-offset-2"
+                className={btn('link', 'sm')}
               >
                 看例句與用法
               </Link>
@@ -101,10 +106,10 @@ export function LocalExchange({ turn, onAskAi, disabled }: { turn: LocalTurn; on
     <li className="space-y-3">
       <UserBubble>{turn.text}</UserBubble>
       <div data-testid="chat-local" className="space-y-2">
-        <span className={badgeCls('neutral', 'xs')}>本站資料</span>
         <LocalBody turn={turn} />
+        <p className="text-meta text-muted">本站資料</p>
         {onAskAi && (
-          <button type="button" onClick={onAskAi} disabled={disabled} className={btn('ghost', 'sm', '-ml-4 lg:-ml-3.5')}>
+          <button type="button" onClick={onAskAi} disabled={disabled} className={btn('secondary', 'sm')}>
             請 AI 講解
           </button>
         )}
@@ -128,10 +133,10 @@ const FAILURE_TEXT: Record<AiRefundReason, string> = {
 function ReportReply() {
   return (
     <details className="min-w-0 text-meta">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-muted underline-offset-2 hover:text-primary hover:underline [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center rounded-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-fg [&::-webkit-details-marker]:hidden">
         回報不當內容
       </summary>
-      <p className="rounded-control border border-line bg-surface-2 px-3 py-2">
+      <p className="rounded-control bg-surface-2 px-4 py-3">
         線上回報即將開放。在那之前，如果回答不恰當或明顯有錯，請不要照著做，也可以從對話列表刪除這段對話；需要的話，告訴你信任的老師或家人。
       </p>
     </details>
@@ -148,7 +153,7 @@ function Waiting({ since, queued, slow, trouble }: { since: number; queued: bool
   }, []);
   return (
     <p className="flex flex-wrap items-center gap-x-2 text-muted">
-      <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
+      <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-fg motion-reduce:animate-none" />
       {queued ? '排隊中' : 'AI 正在想怎麼回答'}，已等 {Math.max(0, Math.round((now - start) / 1000))} 秒
       {slow && <span>比平常久；可以先離開，完成後回來看。</span>}
       {trouble && <span className="text-bad">連線不穩，正在重試。</span>}
@@ -206,17 +211,15 @@ export function AiExchange({
             <ul aria-label="接著可以問（按了填進輸入框）" className="flex flex-wrap gap-2">
               {reply.chips.map((chip) => (
                 <li key={chip} className="max-w-full">
-                  <button type="button" onClick={() => onChip(chip)} className={btn('ghost', 'sm', 'bg-surface-2 text-left')}>
+                  <button type="button" onClick={() => onChip(chip)} className={btn('secondary', 'sm', 'text-left')}>
                     {chip}
                   </button>
                 </li>
               ))}
             </ul>
           )}
-          <div className="flex flex-wrap items-start gap-x-3">
-            <span className="inline-flex min-h-11 items-center">
-              <AiBadge variant="assistant" />
-            </span>
+          <div className="flex flex-wrap items-start gap-x-4">
+            <AiNote className="flex min-h-11 items-center" />
             <ReportReply />
           </div>
         </div>

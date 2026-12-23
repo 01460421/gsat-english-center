@@ -104,7 +104,7 @@ export function ZhText({ text, marks = [], className }: { text: string; marks?: 
             <mark
               data-active={s.mark.active ? 'true' : undefined}
               tabIndex={s.mark.active ? -1 : undefined}
-              className={s.mark.active ? 'rounded-sm bg-badge-bg text-fg ring-2 ring-badge-fg/60' : 'rounded-sm bg-badge-bg/60 text-fg'}
+              className={s.mark.active ? 'rounded-sm bg-mark text-fg ring-2 ring-primary/60' : 'rounded-sm bg-mark/45 text-fg'}
             >
               {node}
             </mark>

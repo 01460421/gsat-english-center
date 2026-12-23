@@ -15,6 +15,7 @@ import { patchAssistCase } from '../lib/assistApi';
 import { useAssistErrorView } from '../lib/pollers';
 import { cardFrameCls } from '../../../components/ui/Card';
 import { chipCls } from '../../../components/ui/Tabs';
+import { btn } from '../../../components/ui/buttons';
 
 const OPTIONS: Array<{ value: AssistUnderstood; label: string }> = [
   { value: 'yes', label: '懂了' },
@@ -64,9 +65,9 @@ export function UnderstoodBar({ detail, onUpdated }: { detail: AssistCaseDetail;
   const rating = optimistic && optimistic.rating !== undefined ? optimistic.rating : detail.rating;
   const flagged = rating === 'wrong';
   return (
-    <div aria-busy={saving || undefined} className={`${cardFrameCls} p-4 space-y-3`}>
+    <div aria-busy={saving || undefined} className={`${cardFrameCls} space-y-4 py-5`}>
       <fieldset>
-        <legend className="font-semibold">看完解析，懂了嗎？</legend>
+        <legend className="text-section font-bold">看完解析，懂了嗎？</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {OPTIONS.map((o) => (
             <label
@@ -85,19 +86,19 @@ export function UnderstoodBar({ detail, onUpdated }: { detail: AssistCaseDetail;
             </label>
           ))}
         </div>
-        {understood === 'no' && <p className="mt-2 text-sm text-muted">這題會列進學習報告的「還沒弄懂的疑點」；也可以直接在下面追問。</p>}
+        {understood === 'no' && <p className="mt-2 text-meta text-muted">這題會列進學習報告的「還沒弄懂的疑點」；也可以直接在下面追問。</p>}
       </fieldset>
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
           aria-pressed={flagged}
           onClick={() => void save({ rating: flagged ? null : 'wrong' }, flagged ? '已取消「這則解析有錯」' : '已記下「這則解析有錯」，謝謝你')}
-          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm ${flagged ? 'border-bad bg-bad-soft font-semibold text-bad' : 'border-line text-muted lg:hover:border-primary'}`}
+          className={`${btn('secondary', 'sm')} ${flagged ? 'bg-bad-soft text-bad' : ''}`}
         >
           <Flag aria-hidden="true" className="size-4" />
           {flagged ? '已標記：這則解析有錯' : '這則解析有錯'}
         </button>
-        <span role="status" className="text-sm text-muted">
+        <span role="status" className="text-meta text-muted">
           {saved}
         </span>
       </div>

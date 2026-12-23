@@ -11,7 +11,6 @@ import type { OptionLetter, OptionMap, Question } from '../../../data/exams';
 import { sortedLetters } from '../../exams/components/QuestionFeedback';
 import { RichText } from '../../exams/components/RichText';
 import type { AnswerValue } from '../../exams/scoring';
-import { cardCompactCls } from '../../../components/ui/Card';
 
 type Cell = 'answer' | 'feasible' | 'out';
 
@@ -75,26 +74,26 @@ export function EliminationTable({
   const extraNote = structure ? extraSentenceNote(elimination, questions, letters) : null;
 
   return (
-    <section aria-labelledby={titleId} className={cardCompactCls}>
-      <h2 id={titleId} className="text-lg font-semibold">
+    <section aria-labelledby={titleId} className="border-t border-line pt-5">
+      <h2 id={titleId} className="text-section font-bold">
         排除法表
       </h2>
-      <p className="mt-1 text-sm text-muted">
+      <p className="mt-1 max-w-3xl text-meta text-muted">
         兩位 AI 盲解者分別列出每一格「放得進去」的選項，這裡是兩人的聯集：
         <span className="whitespace-nowrap">● 正解</span>、<span className="whitespace-nowrap">○ 也放得進去（要靠上下文刪掉）</span>
         、空白＝詞性、文法或語意明顯不通。框起來的是你的答案。
         {extraNote}
       </p>
-      <p className="mt-1 text-sm">{decidedSummary(rows.length, decidedByForm)}</p>
+      <p className="mt-1 text-meta font-semibold">{decidedSummary(rows.length, decidedByForm)}</p>
       {/*
         relative：格子裡給螢幕閱讀器的文字是 sr-only（position: absolute），捲動容器本身沒有定位的話，
         它們的定位基準會跑到容器外面，十欄的文意選填在手機上會把整頁撐寬（375px 寬時多出 8px）。
       */}
-      <div className="relative mt-3 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="排除法表（可左右捲動）">
-        <table className="w-full border-collapse text-center text-sm tabular-nums">
+      <div className="relative mt-3 overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-label="排除法表（可左右捲動）">
+        <table className="w-full border-collapse text-center text-meta tabular-nums">
           <caption className="sr-only">每一格（列）放得進去的選項（欄）</caption>
           <thead>
-            <tr className="border-b border-line bg-surface-2">
+            <tr className="border-b border-line-strong text-muted">
               <th scope="col" className="px-2 py-1.5 text-left font-semibold whitespace-nowrap">
                 空格
               </th>
@@ -141,10 +140,10 @@ export function EliminationTable({
           </tbody>
         </table>
       </div>
-      <ul className={`mt-3 text-sm ${long ? 'space-y-1' : 'grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:grid-cols-5'}`} aria-label="選項">
+      <ul className={`mt-3 text-body ${long ? 'space-y-1' : 'grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:grid-cols-5'}`} aria-label="選項">
         {letters.map((l) => (
           <li key={l} className="min-w-0 break-words">
-            <span className="font-semibold">({l})</span> <RichText text={bank[l as OptionLetter] ?? ''} variant="inline" className="inline" />
+            <span className="font-semibold">({l})</span> <RichText text={bank[l as OptionLetter] ?? ''} variant="inline" className="inline" lang="en" />
           </li>
         ))}
       </ul>

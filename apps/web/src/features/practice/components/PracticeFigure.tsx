@@ -23,7 +23,7 @@ import { LicenseLink } from './LicenseLink';
 function FigureHeading({ figure, kind }: { figure: PracticeFigure; kind: string }) {
   return (
     <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
-      <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-muted">{kind}</span>
+      <span className="text-meta font-semibold text-muted">{kind}</span>
       {figure.label && (
         <span lang="en" className="font-medium">
           {figure.label}
@@ -43,12 +43,12 @@ export function ChartDataTable({ chart, highlight }: { chart: ChartSpec; highlig
   const showShare = pie && chart.y.unit !== '%' && total > 0;
   return (
     <details className="text-sm" data-testid="chart-data-table">
-      <summary className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-medium text-primary">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-medium text-fg underline">
         <ArrowLeftRight aria-hidden="true" className="size-4" />
         資料表
         <span className="text-xs font-normal text-muted">（{body.length} 列，可給螢幕閱讀器讀）</span>
       </summary>
-      <div className="mt-2 overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} role="region" aria-label="資料表內容">
+      <div className="mt-2 overflow-x-auto rounded-nav bg-bg" tabIndex={0} role="region" aria-label="資料表內容">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">
             {CHART_TYPE_LABELS[chart.type]}「{chart.title}」的資料
@@ -104,7 +104,7 @@ export function ChartFigure({ figure, chart, evidence }: { figure: PracticeFigur
   const caption = figure.caption && figure.caption.trim() !== chart.title.trim() ? figure.caption : null;
   const src = chart.source;
   return (
-    <figure aria-labelledby={titleId} className="space-y-2 rounded-xl border border-line bg-surface-2 p-3 text-[0.95rem]" data-testid="chart-figure">
+    <figure aria-labelledby={titleId} className="space-y-2 rounded-control bg-surface-2 p-4 text-[0.95rem]" data-testid="chart-figure">
       <figcaption className="space-y-1">
         <FigureHeading figure={figure} kind={`圖表・${CHART_TYPE_LABELS[chart.type]}`} />
         <span id={titleId} lang="en" className="block font-semibold break-words">
@@ -125,7 +125,7 @@ export function ChartFigure({ figure, chart, evidence }: { figure: PracticeFigur
       )}
       <p className="text-xs text-muted break-words" data-testid="chart-source">
         資料來源：
-        <a href={src.url} target="_blank" rel="noopener noreferrer" title={src.title} className="inline-flex items-center gap-0.5 text-primary underline">
+        <a href={src.url} target="_blank" rel="noopener noreferrer" title={src.title} className="inline-flex items-center gap-0.5 text-fg underline">
           <span lang="en">{src.publisher}</span>
           <ExternalLink aria-hidden="true" className="size-3" />
           <span className="sr-only">（另開新分頁）</span>
@@ -152,7 +152,7 @@ export function TableFigure({ figure, rows, evidence }: { figure: PracticeFigure
   const hits = useMemo(() => evidenceRows(rows, evidence), [rows, evidence]);
   const kind = figureKindLabel(figure.kind);
   return (
-    <figure className="space-y-2 rounded-xl border border-line bg-surface-2 p-3 text-[0.95rem]" data-testid="table-figure">
+    <figure className="space-y-2 rounded-control bg-surface-2 p-4 text-[0.95rem]" data-testid="table-figure">
       <figcaption className="space-y-1">
         <FigureHeading figure={figure} kind={kind} />
         {figure.caption && (
@@ -161,7 +161,7 @@ export function TableFigure({ figure, rows, evidence }: { figure: PracticeFigure
           </span>
         )}
       </figcaption>
-      <div className="hidden overflow-x-auto rounded-lg border border-line bg-surface sm:block" tabIndex={0} role="region" aria-label={`${kind}內容`}>
+      <div className="hidden overflow-x-auto rounded-nav bg-bg sm:block" tabIndex={0} role="region" aria-label={`${kind}內容`}>
         <table className="w-full border-collapse text-sm" lang="en">
           <thead>
             <tr>
@@ -196,9 +196,9 @@ export function TableFigure({ figure, rows, evidence }: { figure: PracticeFigure
           </tbody>
         </table>
       </div>
-      <ul className="space-y-2 sm:hidden" aria-label={`${kind}內容（每一列一張卡片）`}>
+      <ul className="border-t border-line sm:hidden" aria-label={`${kind}內容（每一列一張卡片）`}>
         {body.map((row, r) => (
-          <li key={r} className={`rounded-lg border border-line p-2.5 ${hits.has(r) ? 'bg-badge-bg text-badge-fg' : 'bg-surface'}`}>
+          <li key={r} className={`border-b border-line py-2.5 ${hits.has(r) ? '-mx-2 bg-badge-bg px-2 text-badge-fg' : ''}`}>
             <p lang="en" className="font-semibold break-words">
               {head[0] && <span className="mr-1.5 text-xs font-normal text-muted">{head[0]}</span>}
               {row[0]}
@@ -226,7 +226,7 @@ export function TableFigure({ figure, rows, evidence }: { figure: PracticeFigure
       </ul>
       {figure.description && (
         <details className="text-sm text-muted">
-          <summary className="cursor-pointer">表格說明</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center underline">表格說明</summary>
           <p className="mt-1">{figure.description}</p>
         </details>
       )}

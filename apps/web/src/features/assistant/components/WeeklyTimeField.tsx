@@ -11,7 +11,7 @@ export function WeeklyTimeField({ value, onChange, showError = false }: { value:
   const errorId = `${id}-error`;
   return (
     <fieldset className="space-y-2" aria-describedby={showError && value === null ? errorId : undefined}>
-      <legend className="font-medium">
+      <legend className="font-bold">
         每週可以用在英文的時間<span className="text-bad">（必填）</span>
       </legend>
       <div className="flex flex-wrap gap-2">
@@ -23,12 +23,12 @@ export function WeeklyTimeField({ value, onChange, showError = false }: { value:
         ))}
       </div>
       {value !== null ? (
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           本站會依每週約 {ASSIST_WEEKLY_MINUTES[value]} 分鐘排逐週份量（段考週減半，考前最後 {ASSIST_FINAL_TAPER_DAYS} 天減半）。
         </p>
       ) : (
         showError && (
-          <p id={errorId} className="text-sm text-bad">
+          <p id={errorId} className="text-meta text-bad">
             請先選每週可以用在英文的時間。
           </p>
         )

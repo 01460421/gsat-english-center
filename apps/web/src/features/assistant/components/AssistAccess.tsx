@@ -19,19 +19,20 @@ import { AiNotice, Notice } from '../../writing/components/ui';
 import { useAiAccess, useSignedIn, type AiAccess } from '../../writing/lib/access';
 import { AI_PAUSED_MESSAGE } from '../../writing/lib/errors';
 import { useAssistantEnabled } from '../lib/useAssistantEnabled';
+import { IntroHeader } from '../../../components/ui/IntroHeader';
 import { weakPaperVisible } from '../papers/flags';
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium underline';
 
-/** 頁首：h1＋說明＋AI 聲明（每個學習助手頁面頂端固定）。 */
-export function AssistHeader({ title, docTitle, children, aiNotice = true }: { title: string; docTitle?: string; children?: ReactNode; aiNotice?: boolean }) {
+/** 頁首：h1＋說明（intro，手機收進「說明」）＋AI 聲明（每個學習助手頁面頂端固定）。children 是一直要看到的提醒。 */
+export function AssistHeader({ title, docTitle, intro, children }: { title: string; docTitle?: string; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="space-y-2">
+    <>
       <title>{`${docTitle ?? title}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
-      {children}
-      {aiNotice && <AiNotice variant="assistant" />}
-    </header>
+      <IntroHeader title={title} intro={intro} note={<AiNotice variant="assistant" />}>
+        {children}
+      </IntroHeader>
+    </>
   );
 }
 
@@ -59,7 +60,7 @@ function PapersStillOpen() {
   const [visible] = useState(weakPaperVisible);
   if (!visible) return null;
   return (
-    <p className="text-sm text-muted">
+    <p className="text-meta text-muted">
       加強卷不用 AI，照常可以組卷：
       <Link to="/assistant/papers" className={`ml-1 ${linkCls}`}>
         加強卷
@@ -74,8 +75,8 @@ export function AssistantClosed({ title = '學習助手' }: { title?: string }) 
   return (
     <section className="space-y-3 py-2">
       <title>{`${title}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
-      <p className="rounded-card border border-dashed border-line bg-surface-2 p-5">
+      <h1 className="text-title lg:text-title-lg">{title}</h1>
+      <p className="max-w-3xl">
         學習助手暫停使用中，暫時不能送出新的題目、追問或產生學習報告。
         {signedIn && '你之前問過的題目與學習報告仍然可以看與刪除。'}
       </p>
@@ -104,7 +105,7 @@ export function AssistGate({ children, readOnly = false }: { children: ReactNode
   const { loading } = useMe();
   if (loading) {
     return (
-      <section className="py-10 text-center">
+      <section className="min-h-dvh py-10 text-center">
         <title>{`學習助手｜${APP_NAME}`}</title>
         <h1 className="sr-only">學習助手</h1>
         <p role="status" className="text-muted">

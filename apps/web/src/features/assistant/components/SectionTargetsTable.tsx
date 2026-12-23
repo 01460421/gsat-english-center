@@ -10,7 +10,7 @@ import { tableCls, tableFrameCls, thCls } from '../../../components/ui/Table';
 export function SectionTargetsTable({ facts }: { facts: AssistReportFacts }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted">
+      <p className="text-meta text-muted">
         目標：{targetLabel(facts)}，約是到考考生的前 {Math.round(facts.target.top_pct)}%。目標與可爭取分數是本站依 111–115 學測統計的估計，不是官方資料。
       </p>
       <div className={`overflow-x-auto ${tableFrameCls}`} tabIndex={0} role="region" aria-label="各大題的目前表現與目標">
@@ -63,8 +63,8 @@ export function SectionTargetsTable({ facts }: { facts: AssistReportFacts }) {
       </ul>
       {facts.mocks.length > 0 && (
         <div>
-          <p className="text-sm font-medium">最近的模擬考</p>
-          <ul className="mt-1 space-y-1 text-sm">
+          <p className="text-meta font-medium">最近的模擬考</p>
+          <ul className="mt-1 space-y-1 text-meta">
             {facts.mocks.map((m) => (
               <li key={`${m.paper}-${m.at}`}>
                 {m.at.slice(0, 10)}：{m.kind === 'exam' ? m.paper.replace(/^gsat-(\d+)$/, '$1 學測') : '本站自組卷'} {m.raw}／{m.max} 分
@@ -76,7 +76,7 @@ export function SectionTargetsTable({ facts }: { facts: AssistReportFacts }) {
         </div>
       )}
       {(facts.writing.translation || facts.writing.essay) && (
-        <p className="text-sm">
+        <p className="text-meta">
           AI 批改：
           {facts.writing.translation && `中譯英最近 ${facts.writing.translation.n} 份平均 ${facts.writing.translation.avg}／8 分`}
           {facts.writing.translation && facts.writing.essay && '；'}
@@ -84,7 +84,7 @@ export function SectionTargetsTable({ facts }: { facts: AssistReportFacts }) {
         </p>
       )}
       {facts.vocab.mistakes > 0 && (
-        <p className="text-sm">
+        <p className="text-meta">
           單字錯題本 {facts.vocab.mistakes} 個字{facts.vocab.srs ? `；複習卡片 ${facts.vocab.srs.cards} 張，今天到期 ${facts.vocab.srs.due} 張` : ''}。
         </p>
       )}

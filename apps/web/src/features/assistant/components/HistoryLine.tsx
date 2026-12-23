@@ -15,7 +15,7 @@ export function HistoryLine({ line, currentId, subject = 'english' }: { line: As
   if (!label) return null;
   const others = line.case_ids.filter((id) => id !== currentId).slice(0, 3);
   return (
-    <p className="text-sm">
+    <p className="text-meta">
       這是你第 {line.count} 題標成「{label}」的{subject === 'chinese' ? '國文' : ''}錯題
       <span className="text-muted">（本站計算）</span>
       {others.length > 0 && (
@@ -24,7 +24,7 @@ export function HistoryLine({ line, currentId, subject = 'english' }: { line: As
           {others.map((id, i) => (
             <span key={id}>
               {i > 0 ? '、' : ''}
-              <Link to={`/assistant/case/${encodeURIComponent(id)}`} className="inline-flex min-h-8 items-center text-primary underline underline-offset-2">
+              <Link to={`/assistant/case/${encodeURIComponent(id)}`} className="inline-flex min-h-8 items-center underline">
                 之前的第 {i + 1} 題
               </Link>
             </span>
@@ -44,7 +44,7 @@ export function ErrorCountsLine({ counts }: { counts: Readonly<Record<string, nu
     .slice(0, 3);
   if (top.length === 0) return null;
   return (
-    <p className="text-sm">
+    <p className="text-meta">
       你之前問過的題目裡，最常見的錯因：{top.map(([code, n]) => `「${errorLabel(code)}」${n} 題`).join('、')}
       <span className="text-muted">（本站計算）</span>
     </p>

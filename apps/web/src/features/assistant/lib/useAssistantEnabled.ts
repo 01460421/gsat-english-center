@@ -75,7 +75,7 @@ export function useZhExemplarEnabled(): boolean {
 }
 
 /**
- * 導覽與首頁過濾頁面用的開關集合（modules.ts 的 navPages）；assistantSubjects 只換學習助手卡片的說明。
+ * 導覽與入口頁過濾頁面用的開關集合（modules.ts 的 enabledItems）；assistantSubjects 只換學習助手卡片的說明。
  * zhExemplar 只在打開時才帶（關著時物件和原本一模一樣）。
  */
 export function usePageFeatureFlags(): PageFeatureFlags {

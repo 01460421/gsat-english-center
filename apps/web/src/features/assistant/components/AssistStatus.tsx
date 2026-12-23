@@ -60,14 +60,14 @@ export function AssistStatus({
   const liveProps = live ? ({ role: 'status', 'aria-live': 'polite' } as const) : {};
   if (stopped) {
     return (
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta">
         <span className="font-medium">{stepText(pending, elapsed)}</span>
         <span className="text-muted">自動更新已停止（原因見上方）。按「再試一次」或重新整理頁面，就能看到最新進度。</span>
       </div>
     );
   }
   return (
-    <div {...liveProps} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm">
+    <div {...liveProps} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta">
       <span aria-hidden="true" className="size-3 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
       <span className="font-medium">{stepText(pending, elapsed)}</span>
       <span className="text-muted">{typical}，完成後會自動顯示。</span>

@@ -69,7 +69,7 @@ describe('EssayResult', () => {
     expect(total).toHaveTextContent('你的自評：16 分');
     expect(total).toHaveTextContent('字數明顯不足（少於 100 個單詞） 扣 1 分');
     for (const label of ['內容', '組織', '文法句構', '字彙拼字']) expect(within(total).getByText(label)).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: /先改這三個就好/ })).toHaveTextContent('注意感官動詞。');
+    expect(screen.getByRole('region', { name: /先改這\s*三個\s*就好/ })).toHaveTextContent('注意感官動詞。');
   });
 
   it('兩位評分者各自的分數、平均與評語', () => {
@@ -87,11 +87,11 @@ describe('EssayResult', () => {
     const { container } = render(<EssayResult grading={ESSAY_GRADING} text={ESSAY_TEXT} selfAssess={null} />);
     const details = screen.getByText('標出的錯誤（2）').closest('details');
     expect(details).not.toHaveAttribute('open');
-    expect([...container.querySelectorAll('mark')].map((m) => m.textContent)).toEqual(['carry', 'reason']);
+    expect([...container.querySelectorAll('mark:not(.mark)')].map((m) => m.textContent)).toEqual(['carry', 'reason']);
     await user.click(screen.getByText('標出的錯誤（2）'));
     await user.click(screen.getByRole('button', { name: '拼字' }));
     expect(screen.getByRole('button', { name: '拼字' })).toHaveAttribute('aria-pressed', 'true');
-    expect([...container.querySelectorAll('mark')].map((m) => m.textContent)).toEqual(['reason']);
+    expect([...container.querySelectorAll('mark:not(.mark)')].map((m) => m.textContent)).toEqual(['reason']);
     expect(screen.queryByText('see + 受詞 + V-ing。')).not.toBeInTheDocument();
   });
 

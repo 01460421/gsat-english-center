@@ -39,6 +39,7 @@ import type { BankPaper, BankPaperGroup } from './buildExam';
 import { OBJECTIVE_SECTION_TYPES } from './deduction';
 import { groupSourceRenderer, useAskAllowed } from './GroupSourceLine';
 import { btn } from '../../../components/ui/buttons';
+import { cardCls } from '../../../components/ui/Card';
 
 interface Located {
   group: QuestionGroup;
@@ -61,7 +62,7 @@ function bylineOf(at: Located | undefined): string | null {
 function NoPublisherExplanation({ at, item }: { at: Located | undefined; item: ExplanationItem | undefined }) {
   if (at?.source === undefined || (item?.explanation_zh ?? '').trim() !== '') return null;
   return (
-    <p className="text-sm text-muted" data-testid="no-explanations">
+    <p className="text-meta text-muted" data-testid="no-explanations">
       {PUBLISHER_NO_EXPLANATION}
     </p>
   );
@@ -195,7 +196,7 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
         // 授權結束、已經遮住的出版社題組：答案文字（題目內容的一部分）不再顯示，分數照舊（§7.6）。
         if (at.masked) {
           return (
-            <p className="text-sm text-muted" data-testid="masked-answer">
+            <p className="text-meta text-muted" data-testid="masked-answer">
               {MASKED_ANSWER_TEXT}
             </p>
           );
@@ -234,9 +235,9 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
   );
 
   return (
-    <section aria-labelledby={`${id}-title`} className="space-y-4">
+    <section aria-labelledby={`${id}-title`} className={`${cardCls} space-y-4`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`${id}-title`} className="text-lg font-semibold">
+        <h2 id={`${id}-title`} className="text-section font-bold">
           檢討試卷
         </h2>
         <button
@@ -244,12 +245,12 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
           aria-expanded={open}
           aria-controls={`${id}-paper`}
           onClick={() => setOpen((v) => !v)}
-          className={btn('ghost', 'sm')}
+          className={btn('secondary', 'sm')}
         >
           {open ? '收起檢討試卷' : '展開檢討試卷（本站答案與解析）'}
         </button>
       </div>
-      <p className="text-sm text-muted">選擇題與混合題的答案、解析與判分理由。中譯英與作文的參考譯文、評分重點與範文在上面的自評區。</p>
+      <p className="text-meta text-muted">選擇題與混合題的答案、解析與判分理由。中譯英與作文的參考譯文、評分重點與範文在上面的自評區。</p>
       {open && (
         <div id={`${id}-paper`} className="space-y-6">
           <ExamContext value={exam}>

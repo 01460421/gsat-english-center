@@ -106,7 +106,7 @@ test('每日學習：翻卡、評分，重新整理後進度還在', async ({ pa
   await expect(page.getByRole('button', { name: '顯示答案' })).toBeVisible();
   await page.reload();
   await expect(page.getByText('今天已學 1 個')).toBeVisible();
-  await expect(page.getByText('1 天', { exact: true })).toBeVisible();
+  await expect(page.getByText(/連續 1 天/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 

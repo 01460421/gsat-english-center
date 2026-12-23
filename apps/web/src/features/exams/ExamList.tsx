@@ -1,6 +1,6 @@
 /**
- * 考卷列表：依考試（學測／指考／補考／參考試卷）與學年度篩選。手機的卡片只列名稱、題數與進度（大題結構在考卷頁）；
- * 桌機選了卡片時另列全名、時間與大題結構。
+ * 考卷列表：依考試（學測／指考／補考／參考試卷）與學年度篩選。最上面是最近作答中的一份，下面一份一列、
+ * 依年代分段（ExamTable.tsx 的 examGroups）。手機一行只列名稱、題數與進度（大題結構在考卷頁）；桌機選了卡片時另列全名、時間與大題結構。
  *
  * 篩選條件放在網址（?kind=gsat&year=112）：重新整理、分享連結、從作答頁回來時都還在。
  * 「補考」獨立成一類（不混在學測、指考裡），因為補考多半沒有公布答對率，練習時要知道自己在寫哪一種。
@@ -8,19 +8,19 @@
  * 桌機（view="table"，docs/design/desktop-ui.md §5.7）：篩選放進 sticky 篩選列、列表改成資料表（ExamTable.tsx），
  * 另有「只看作答中」（?progress=active；只有桌機有這個切換，手機的卡片不看這個參數，免得沒有地方取消）。
  */
-import { ChevronRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { use, useId, useMemo } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import { SECTION_TYPE_LABELS, examShortName, type ExamIndex, type ExamSummary } from '../../data/exams';
 import { useIsDesktop } from '../../lib/media';
-import { attemptProgress } from './attempt';
-import { ExamTable } from './ExamTable';
+import { attemptProgress, loadAttempt } from './attempt';
+import { ExamTable, examGroups } from './ExamTable';
 import { isNewSystem } from './labels';
 import { formatPoints } from './scoring';
 import { Select } from '../../components/ui/Field';
-import { cardFrameCls, cardLinkCls } from '../../components/ui/Card';
-import { badgeCls } from '../../components/ui/Badge';
+import { Rows, rowsGroupCls } from '../../components/ui/Card';
 import { chipCls, chipRowCls } from '../../components/ui/Tabs';
+import { PaperRow, ResumePaper } from '../math/components/PaperList';
 
 export const KIND_FILTERS = [
   { value: 'all', label: '全部' },
@@ -49,100 +49,95 @@ export function matchesKind(e: Pick<ExamSummary, 'exam' | 'session'>, kind: Kind
   }
 }
 
-function ProgressBadge({ exam }: { exam: ExamSummary }) {
+/** 進度的文字；沒做過是 null。 */
+function ProgressText({ exam }: { exam: ExamSummary }) {
   const progress = attemptProgress(exam.id);
   if (!progress) return null;
   if (progress.status === 'submitted') {
     return (
-      <span className={badgeCls('ok')}>
+      <span className="inline-flex items-center gap-1 text-meta font-semibold text-ok tabular-nums">
+        <Check aria-hidden="true" className="size-4 shrink-0" strokeWidth={2.5} />
         已交卷{progress.result ? `・${formatPoints(progress.result.earned)}／${formatPoints(progress.result.autoMax)}` : ''}
       </span>
     );
   }
   return (
-    <span className={badgeCls('primary')}>
+    <span className="text-meta font-semibold text-fg tabular-nums">
       作答中・{progress.answered}／{exam.question_count}
     </span>
   );
 }
 
-/** 手機的精簡卡片：兩行（名稱與標章、題數與進度），約 74px 高。 */
-function CompactExamCard({ exam, listSearch }: { exam: ExamSummary; listSearch: string }) {
+/** 一份考卷一列（和數學、社會同一種）。手機一行：年度、名稱、題數、進度；桌機選了卡片時另列全名與大題結構。 */
+function ExamRow({ exam, listSearch, detailed }: { exam: ExamSummary; listSearch: string; detailed: boolean }) {
   return (
-    <Link to={`/exams/${exam.id}`} state={{ listSearch }} className={`${cardFrameCls} group flex h-full items-center gap-2 px-4 py-2.5 hover:border-primary`}>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2">
-          <span className="font-semibold">{examShortName(exam)}</span>
-          {isNewSystem(exam) && <span className={badgeCls('primary')}>新制</span>}
-        </span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted tabular-nums">
-          {exam.question_count} 題
-          <ProgressBadge exam={exam} />
-        </span>
-      </span>
-      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted group-hover:text-primary" />
-    </Link>
-  );
-}
-
-function ExamCard({ exam, listSearch }: { exam: ExamSummary; listSearch: string }) {
-  const isNew = isNewSystem(exam);
-  return (
-    <Link
+    <PaperRow
       to={`/exams/${exam.id}`}
       state={{ listSearch }}
-      className={`${cardLinkCls} group flex h-full flex-col gap-3`}
-    >
-      <span className="flex items-start gap-2">
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="text-lg font-semibold">{examShortName(exam)}</span>
-            {isNew && <span className={badgeCls('primary')}>新制</span>}
-            {exam.session === 'makeup' && (
-              <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>
-            )}
-            <ProgressBadge exam={exam} />
-          </span>
-          <span className="mt-0.5 block text-sm text-muted">{exam.title}</span>
-        </span>
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
-      </span>
-      <span className="text-sm">
-        {exam.time_minutes !== null ? `${exam.time_minutes} 分鐘・` : ''}
-        {exam.question_count} 題・滿分 {exam.full_score}
-        {exam.has_stats ? '・附全國答對率' : ''}
-      </span>
-      <span className="sr-only">大題結構：</span>
-      <span className="flex flex-wrap gap-1.5">
-        {exam.sections.map((s) => (
-          <span key={s.id} className="rounded-md bg-surface-2 px-2 py-0.5 text-xs">
-            {SECTION_TYPE_LABELS[s.type]} <span className="tabular-nums">{s.question_count}</span> 題
-          </span>
-        ))}
-      </span>
-    </Link>
+      year={exam.year}
+      label={examShortName(exam).replace(/^\d+ /, '')}
+      inline={`${isNewSystem(exam) ? '新制・' : ''}${exam.question_count} 題`}
+      note={
+        detailed && (
+          <>
+            <span className="block">
+              {exam.title}
+              {exam.time_minutes !== null ? `・${exam.time_minutes} 分鐘` : ''}・滿分 {exam.full_score}
+              {exam.has_stats ? '・附全國答對率' : ''}
+            </span>
+            <span className="block tabular-nums">
+              <span className="sr-only">大題結構：</span>
+              {exam.sections.map((s) => `${SECTION_TYPE_LABELS[s.type]} ${s.question_count}`).join('、')}
+            </span>
+          </>
+        )
+      }
+      end={<ProgressText exam={exam} />}
+    />
   );
 }
 
-/** indexPromise 由頁面在 Suspense 外建立並保持同一個物件（理由見 ExamPaperPage 的 examPromise）。 */
+/** 最近作答、還沒交卷的一份。 */
+function latestInProgress(exams: readonly ExamSummary[]): { exam: ExamSummary; answered: number } | null {
+  let best: { exam: ExamSummary; answered: number; at: string } | null = null;
+  for (const exam of exams) {
+    const progress = attemptProgress(exam.id);
+    if (progress?.status !== 'in_progress' || progress.answered === 0) continue;
+    const at = loadAttempt(exam.id)?.updatedAt ?? '';
+    if (!best || at > best.at) best = { exam, answered: progress.answered, at };
+  }
+  return best;
+}
+
+/** 「上次寫到這裡」：只在沒有篩選時顯示。 */
+function ResumeExam({ exams, listSearch }: { exams: readonly ExamSummary[]; listSearch: string }) {
+  const found = latestInProgress(exams);
+  if (!found) return null;
+  const { exam, answered } = found;
+  return <ResumePaper name={examShortName(exam)} to={`/exams/${exam.id}`} state={{ listSearch }} answered={answered} total={exam.question_count} />;
+}
+
 /** 只看作答中（?progress=active，桌機的資料表才有）。 */
 export function onlyInProgress(exams: readonly ExamSummary[]): ExamSummary[] {
   return exams.filter((e) => attemptProgress(e.id)?.status === 'in_progress');
 }
 
-/**
- * 考試膠囊（radio 藏在 label 裡）：共用的篩選膠囊（components/ui/Tabs.tsx 的 chipCls）。選中是 primary-soft 底＋主色字與框
- * （不再是實心主色）；焦點框離開膠囊 2px；高對比模式選中的改用系統的 Highlight／HighlightText 並設 forced-color-adjust: none
- * （不設的話字後面會墊一塊 Canvas 色的底；設計文件 desktop-ui §16.7）。
- */
+/** 考試篩選（radio 藏在 label 裡）：共用的 chipCls（components/ui/Tabs.tsx）；高對比模式與焦點框都在那裡處理。 */
 const pillCls = chipCls();
 
+/** 手機的篩選列可以左右滑：打開時選中的那一個要看得到（參考試卷在最右邊）。 */
+function showChecked(row: HTMLElement | null) {
+  const chip = row?.querySelector<HTMLElement>('input:checked')?.parentElement;
+  if (row && chip) row.scrollLeft = chip.offsetLeft - row.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+}
+
+/** indexPromise 由頁面在 Suspense 外建立並保持同一個物件（理由見 ExamPaperPage 的 examPromise）。 */
 export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promise<ExamIndex>; view?: 'cards' | 'table' }) {
   const index = use(indexPromise);
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const yearId = useId();
-  const Card = useIsDesktop() ? ExamCard : CompactExamCard;
+  const detailed = useIsDesktop();
   const kind = parseKindFilter(params.get('kind'));
   const byKind = useMemo(() => index.exams.filter((e) => matchesKind(e, kind)), [index, kind]);
   const years = useMemo(() => [...new Set(byKind.map((e) => e.year))].sort((a, b) => b - a), [byKind]);
@@ -168,10 +163,13 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
     setParams(p, { replace: true });
   };
 
+  const resume = kind === 'all' && year === null && !activeOnly ? <ResumeExam exams={index.exams} listSearch={location.search} /> : null;
+
   if (view === 'table') {
-    return (
+    const table = (
       <ExamTable
         exams={shown}
+        all={index.exams}
         listSearch={location.search}
         filters={
           <>
@@ -199,7 +197,7 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
               })}
             </fieldset>
             <span className="flex items-center gap-2">
-              <label htmlFor={yearId} className="text-sm font-semibold">
+              <label htmlFor={yearId} className="text-meta font-semibold">
                 學年度
               </label>
               <Select
@@ -217,7 +215,7 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
                 ))}
               </Select>
             </span>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold">
+            <label className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-meta font-semibold">
               <input type="checkbox" checked={activeOnly} onChange={(e) => update({ activeOnly: e.currentTarget.checked })} className="size-5 shrink-0 accent-primary" />
               只看作答中
             </label>
@@ -225,20 +223,27 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
         }
         count={
           // main 不到 ws（1024 寬）時篩選列要維持一行：筆數只給讀屏（仍是 live region），畫面上不顯示。
-          <span role="status" className="text-sm text-muted @max-ws/main:sr-only">
+          <span role="status" className="text-meta text-muted @max-ws/main:sr-only">
             共 {shown.length} 份考卷・{shown.reduce((acc, e) => acc + e.question_count, 0).toLocaleString('zh-TW')} 題
           </span>
         }
       />
     );
+    return (
+      <div className="space-y-6">
+        {resume}
+        {table}
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-4">
-      <div className={`${cardFrameCls} p-4 space-y-3`}>
+    <div className="space-y-5">
+      {resume}
+      <div className="space-y-3">
         <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-semibold">考試</legend>
-          <div className={chipRowCls}>
+          <legend className="sr-only">考試</legend>
+          <div ref={showChecked} className={chipRowCls}>
             {KIND_FILTERS.map((k) => {
               const count = index.exams.filter((e) => matchesKind(e, k.value)).length;
               return (
@@ -258,8 +263,8 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
             })}
           </div>
         </fieldset>
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor={yearId} className="text-sm font-semibold">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <label htmlFor={yearId} className="sr-only">
             學年度
           </label>
           <Select
@@ -275,22 +280,25 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
               </option>
             ))}
           </Select>
+          <p role="status" className="ml-auto text-meta text-muted tabular-nums">
+            共 {shown.length} 份考卷・{shown.reduce((acc, e) => acc + e.question_count, 0).toLocaleString('zh-TW')} 題
+          </p>
         </div>
       </div>
 
-      <p role="status" className="text-sm text-muted">
-        共 {shown.length} 份考卷・{shown.reduce((acc, e) => acc + e.question_count, 0).toLocaleString('zh-TW')} 題
-      </p>
       {shown.length === 0 ? (
-        <p className="rounded-card border border-dashed border-line p-6 text-center text-muted">沒有符合條件的考卷。</p>
+        <p className="rounded-card bg-surface-2 p-6 text-center text-muted">沒有符合條件的考卷。</p>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3">
-          {shown.map((exam) => (
-            <li key={exam.id} className="min-w-0">
-              <Card exam={exam} listSearch={location.search} />
-            </li>
-          ))}
-        </ul>
+        examGroups(shown, index.exams).map((group) => (
+          <section key={group.key} aria-label={group.label}>
+            <h2 className={rowsGroupCls}>{group.label}</h2>
+            <Rows>
+              {group.exams.map((exam) => (
+                <ExamRow key={exam.id} exam={exam} listSearch={location.search} detailed={detailed} />
+              ))}
+            </Rows>
+          </section>
+        ))
       )}
     </div>
   );

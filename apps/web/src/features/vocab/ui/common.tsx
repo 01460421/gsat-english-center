@@ -9,8 +9,11 @@ import { vocabTierOf, type VocabLevel } from '../../../data/vocab';
 import { speak, speechSupported } from '../lib/speech';
 import type { StoreMode } from '../lib/storage';
 import { INTERNAL_NAV_STATE, useVocabLocation, vocabSearch } from '../navigation';
-import { btnSecondary, cardCls, iconBtn, NEW_TAB_HINT } from './styles';
-import { badgeShapeCls } from '../../../components/ui/Badge';
+import { iconBtn, NEW_TAB_HINT } from './styles';
+import { Alert } from '../../../components/ui/Alert';
+import { Badge } from '../../../components/ui/Badge';
+import { btn } from '../../../components/ui/buttons';
+import { calloutCls } from '../../../components/ui/Card';
 
 /** 先佔一個畫面高，資料到了下面的出處說明不會被推動。 */
 export function LoadingBlock({ label = '載入中…' }: { label?: string }) {
@@ -23,10 +26,10 @@ export function LoadingBlock({ label = '載入中…' }: { label?: string }) {
 
 export function ErrorBlock({ error, onRetry, title = '資料載入失敗' }: { error: unknown; onRetry: () => void; title?: string }) {
   return (
-    <div role="alert" className={cardCls}>
-      <p className="font-semibold">{title}</p>
+    <div role="alert" className={calloutCls}>
+      <p className="font-bold">{title}</p>
       <p className="mt-1 text-muted">{dataErrorMessage(error)}</p>
-      <button type="button" onClick={onRetry} className={`${btnSecondary} mt-3`}>
+      <button type="button" onClick={onRetry} className={btn('secondary', 'md', 'mt-3')}>
         <RotateCcw aria-hidden="true" className="size-4" />
         再試一次
       </button>
@@ -37,24 +40,18 @@ export function ErrorBlock({ error, onRetry, title = '資料載入失敗' }: { e
 /** 空狀態：沒有結果、沒有錯題、今天沒有要學的字。 */
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-card border border-dashed border-line bg-surface-2 px-5 py-8 text-center">
-      <p className="font-semibold">{title}</p>
-      {children && <div className="mt-2 space-y-3 text-sm text-muted">{children}</div>}
+    <div className="rounded-control bg-surface-2 px-5 py-6">
+      <p className="text-card font-bold">{title}</p>
+      {children && <div className="mt-1 space-y-3 text-muted">{children}</div>}
     </div>
   );
 }
 
-const TIER_BADGE: Record<'basic' | 'core' | 'challenge', string> = {
-  basic: 'bg-surface-2 text-muted',
-  core: 'bg-primary-soft text-primary',
-  challenge: 'bg-badge-bg text-badge-fg',
-};
-
-/** 級別標籤「L4」；顏色依分層（基礎／主力／挑戰），螢幕閱讀器唸「Level 4」。 */
+/** 級別標籤「L4」（withTier 時加上分層：基礎／主力／挑戰），螢幕閱讀器唸「Level 4」。 */
 export function LevelBadge({ level, withTier = false }: { level: VocabLevel; withTier?: boolean }) {
   const tier = vocabTierOf(level);
   return (
-    <span className={`${badgeShapeCls('xs')} ${TIER_BADGE[tier.id]}`}>
+    <Badge size={withTier ? 'sm' : 'xs'}>
       <span aria-hidden="true">
         L{level}
         {withTier && ` · ${tier.label}`}
@@ -63,7 +60,7 @@ export function LevelBadge({ level, withTier = false }: { level: VocabLevel; wit
         Level {level}
         {withTier && `，${tier.label}`}
       </span>
-    </span>
+    </Badge>
   );
 }
 
@@ -108,5 +105,5 @@ export function StorageNotice({ mode, saveFailed }: { mode: StoreMode; saveFaile
   else if (mode === 'readonly') message = '你的學習紀錄是用較新版的網站存的，請重新整理頁面；在那之前，這裡的變更不會儲存。';
   else if (saveFailed) message = '學習紀錄儲存失敗（瀏覽器的儲存空間可能已滿），最近的變更在關閉頁面後會遺失。';
   if (!message) return null;
-  return <p className="rounded-xl border border-dashed border-line bg-surface-2 px-4 py-3 text-sm">{message}</p>;
+  return <Alert>{message}</Alert>;
 }

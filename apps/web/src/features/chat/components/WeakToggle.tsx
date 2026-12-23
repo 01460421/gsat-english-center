@@ -8,7 +8,7 @@ export function WeakToggle({ on, spots, onChange }: { on: boolean; spots: readon
     <Check
       checked={on}
       onChange={(e) => onChange(e.currentTarget.checked)}
-      label={<span className="text-meta font-semibold">參考我的錯題</span>}
+      label={<span className="font-semibold">參考我的錯題</span>}
       description={
         !on
           ? `打開後，每次請 AI 講解都會附上這台裝置最近 ${WEAK_DAYS} 天各大題的作答數與答錯數；不含題目、分數與姓名。`

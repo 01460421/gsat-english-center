@@ -24,7 +24,7 @@ export const ERROR_CATEGORY_LABELS: Record<ErrorCategory, string> = {
 const CATEGORY_CLASS: Record<ErrorCategory, string> = {
   spelling: 'bg-bad/15 decoration-bad',
   grammar: 'bg-primary-soft decoration-primary',
-  word_choice: 'bg-badge-bg decoration-badge-fg',
+  word_choice: 'bg-progress/15 decoration-progress',
   omission: 'bg-bad-soft decoration-bad',
   meaning: 'bg-bad-soft decoration-bad',
   capitalization: 'bg-surface-2 decoration-muted',
@@ -67,7 +67,7 @@ export function HighlightedText({
 }) {
   const segments = segmentText(text, placeErrors(text, errors));
   return (
-    <p lang="en" className={`whitespace-pre-wrap break-words leading-8 ${className}`}>
+    <p lang="en" className={`max-w-3xl font-exam text-lg whitespace-pre-wrap break-words leading-9 ${className}`}>
       {segments.map((seg) => {
         if (seg.marks.length === 0) return <Fragment key={seg.start}>{seg.text}</Fragment>;
         const first = seg.marks[0];
@@ -87,7 +87,7 @@ export function HighlightedText({
               <a
                 key={m.n}
                 href={`#${idPrefix}-${m.n}`}
-                className="relative ml-0.5 inline-block px-0.5 align-super text-[0.7rem] font-semibold text-muted no-underline before:absolute before:-inset-x-1.5 before:-inset-y-2 before:content-['']"
+                className="relative ml-0.5 inline-block px-0.5 align-super text-xs font-semibold text-muted no-underline before:absolute before:-inset-x-2 before:-inset-y-2 before:content-['']"
               >
                 {m.n}
                 <span className="sr-only">（錯誤 {m.n}：{ERROR_CATEGORY_LABELS[m.category]}）</span>

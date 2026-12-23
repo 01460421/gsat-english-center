@@ -121,7 +121,7 @@ describe('防誤觸（docs/design/desktop-polish.md §3.7、§4.7）', () => {
     await screen.findByRole('heading', { level: 1, name: '115 學測模擬考' });
     await user.type(screen.getByRole('spinbutton', { name: /你覺得這次會考幾分/ }), '30');
     await user.click(screen.getByRole('button', { name: '開始作答' }));
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ }));
     await user.click(within(questionCard('1')).getByRole('button', { name: '標記第 1 題，稍後檢查' }));
     return user;
   }
@@ -179,7 +179,7 @@ describe('開考 → 作答 → 重新整理接續 → 交卷 → 成績單', ()
     expect(screen.queryByRole('button', { name: '看答案' })).not.toBeInTheDocument();
     expect(screen.queryByText('全國答對率')).not.toBeInTheDocument();
     expect(document.getElementById('q-11')).toBeNull();
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ }));
     const mark = within(questionCard('1')).getByRole('button', { name: '標記第 1 題，稍後檢查' });
     await user.click(mark);
     expect(mark).toHaveAttribute('aria-pressed', 'true');
@@ -199,14 +199,14 @@ describe('開考 → 作答 → 重新整理接續 → 交卷 → 成績單', ()
     expect(screen.getByRole('timer')).toHaveAccessibleName(/^剩餘時間 90 分/);
     expect(sectionButton(/^2\. 綜合測驗/)).toHaveAttribute('aria-current', 'step');
     await user.click(sectionButton(/^1\. 詞彙題/));
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ })).toBeChecked();
+    expect(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ })).toBeChecked();
     expect(within(questionCard('1')).getByRole('button', { name: '標記第 1 題，稍後檢查' })).toHaveAttribute('aria-pressed', 'true');
 
     // 再答幾題：閱讀第 40 題、混合題多選 49（全對）、英文作文。
     await user.click(sectionButton(/^4\. 閱讀測驗/));
-    await user.click(within(questionCard('40')).getByRole('radio', { name: /\(A\) Stairs/ }));
+    await user.click(within(questionCard('40')).getByRole('radio', { name: /^A ?Stairs/ }));
     await user.click(sectionButton(/^5\. 混合題/));
-    for (const name of [/\(A\) Oh Eco/, /\(D\) Something Different/, /\(E\) Beyond World/]) {
+    for (const name of [/^A ?Oh Eco/, /^D ?Something Different/, /^E ?Beyond World/]) {
       await user.click(within(questionCard('49')).getByRole('checkbox', { name }));
     }
     await user.click(sectionButton(/^7\. 英文作文/));
@@ -267,7 +267,7 @@ describe('實考模式與自動交卷', () => {
     const submit = screen.getByRole('button', { name: '交卷' });
     expect(submit).toBeDisabled();
     expect(submit).toHaveAccessibleDescription(/還要 1:00:00 才能交卷/);
-    expect(screen.getByText('實考')).toBeInTheDocument();
+    expect(screen.getByText('實考模式')).toBeInTheDocument();
 
     // 最後一個大題的「寫完了，準備交卷」也一樣鎖住（不能從這裡繞過交卷鎖）。
     await user.click(sectionButton(/^7\. 英文作文/));
@@ -351,7 +351,7 @@ describe('自動存檔', () => {
     const id = loadActiveRecord('gsat-115')?.id ?? '';
     const stored = () => loadRecord(id) as MockAttemptRecord;
 
-    await user.click(within(questionCard('2')).getByRole('radio', { name: /\(C\) amateur/ }));
+    await user.click(within(questionCard('2')).getByRole('radio', { name: /^C ?amateur/ }));
     expect(stored().attempt.answers).toEqual({ '2': 'C' });
 
     await act(async () => {
@@ -381,9 +381,9 @@ describe('ref-115：沿用歷屆試題的題目', () => {
     expect(notice).toHaveTextContent('本卷有 3 題你在這台裝置做過：111 學測 3 題。');
 
     await user.click(screen.getByRole('button', { name: '不預估，直接開始' }));
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ }));
     await user.click(sectionButton(/^4\. 閱讀測驗/));
-    await user.click(within(questionCard('40')).getByRole('radio', { name: /\(A\) Stairs/ }));
+    await user.click(within(questionCard('40')).getByRole('radio', { name: /^A ?Stairs/ }));
     await user.click(screen.getByRole('button', { name: '交卷' }));
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: '確定交卷' }));
 
@@ -408,7 +408,7 @@ describe('多分頁', () => {
       window.dispatchEvent(new StorageEvent('storage', { key: claimKey(record.id), newValue: 'tab-b:1:1' }));
     });
     expect(screen.getByRole('alert')).toHaveTextContent('這份模擬考正在另一個分頁作答。');
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ })).toBeDisabled();
+    expect(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ })).toBeDisabled();
     first.unmount();
 
     // 重新打開（接續作答）：寫接手鍵，讓其他開著的分頁改成唯讀。
@@ -430,19 +430,19 @@ describe('多分頁', () => {
     });
 
     expect(screen.getByRole('alert')).toHaveTextContent('這份模擬考正在另一個分頁作答。');
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ })).toBeDisabled();
+    expect(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: '交卷' })).toBeDisabled();
 
     await user.click(screen.getByRole('button', { name: '改在這個分頁作答' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     // 接手時讀回另一個分頁的最新作答。
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(C\) diligent/ })).toBeChecked();
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    expect(within(questionCard('1')).getByRole('radio', { name: /^C ?diligent/ })).toBeChecked();
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ }));
     expect(loadRecord(record.id)?.attempt.answers).toEqual({ '1': 'B' });
   });
 });
 
-describe('題號面板與工具列', () => {
+describe('題號與工具列', () => {
   it('「前往那一題」把焦點放在作答元件上，不是題號旁的「標記」；工具列的標記數報讀得到', async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     await renderAt('/mock/gsat-115');
@@ -450,13 +450,12 @@ describe('題號面板與工具列', () => {
     await user.click(within(questionCard('1')).getByRole('button', { name: '標記第 1 題，稍後檢查' }));
     expect(screen.getByText('已標記 1 題')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /^題號面板/ }));
-    await user.click(screen.getByRole('button', { name: '第 40 題，未作答' }));
+    await user.click(screen.getByRole('button', { name: /^已答 .*打開題號$/ }));
+    await user.click(within(screen.getByRole('dialog', { name: '題號' })).getByRole('button', { name: /^第 40 題，還沒答/ }));
     expect(within(questionCard('40')).getAllByRole('radio')[0]).toHaveFocus();
 
-    await user.click(screen.getByRole('button', { name: /^題號面板/ }));
-    await user.click(screen.getByRole('button', { name: /^題號面板/ }));
-    await user.click(screen.getByRole('button', { name: '第 49 題，未作答' }));
+    await user.click(screen.getByRole('button', { name: /^已答 .*打開題號$/ }));
+    await user.click(within(screen.getByRole('dialog', { name: '題號' })).getByRole('button', { name: /^第 49 題，還沒答/ }));
     expect(within(questionCard('49')).getAllByRole('checkbox')[0]).toHaveFocus();
     // 按空白鍵是作答，不是切換標記。
     await user.keyboard(' ');
@@ -493,10 +492,10 @@ describe('模擬考列表', () => {
     upsertHistory({ id: 'older', paperId: 'gsat-115', submittedAt: new Date(T0 - 9 * 86_400_000).toISOString(), raw: 50.5, level: 9, scaleYear: 115, predictedScore: null, pendingMax: 20 });
 
     await renderAt('/mock');
-    expect(screen.getByRole('heading', { level: 1, name: '模擬考' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /^歷屆試題\s*：模擬考$/ })).toBeInTheDocument();
     expect(screen.queryByText('開發中')).not.toBeInTheDocument();
 
-    const cards = within(screen.getByRole('region', { name: '卷別' })).getAllByRole('article');
+    const cards = within(screen.getByRole('region', { name: /^卷別/ })).getAllByRole('article');
     expect(cards.map((c) => within(c).getByRole('heading', { level: 3 }).textContent)).toEqual(['115 學測', '114 學測', '113 學測', '112 學測', '115 參考試卷', '111 學測']);
     const [c115, c114, c113, , cRef] = cards as HTMLElement[];
     if (!c115 || !c114 || !c113 || !cRef) throw new Error('卡片數量不對');
@@ -554,7 +553,7 @@ describe('瀏覽器存不進 localStorage（無痕模式、空間滿）', () => 
     expect(await screen.findByText(/這個瀏覽器無法儲存資料/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '不預估，直接開始' }));
     expect(screen.getByText(/這個瀏覽器無法儲存作答進度/)).toBeInTheDocument();
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B ?tight/ }));
     await user.click(screen.getByRole('button', { name: '交卷' }));
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: '確定交卷' }));
 

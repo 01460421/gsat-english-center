@@ -59,7 +59,7 @@ export function Workspace({
   const gridCls = splitOn ? `${SPLIT_COLUMNS[layout]} ${rail ? RAIL_COLUMNS[layout] : ''} ${SPLIT_HEIGHT}` : '';
   return (
     <WorkspaceSplitContext value={splitOn}>
-      <div data-workspace={layout} data-split={split} className="lg:bleed lg:[--bleed-max:100cqw]">
+      <div data-workspace={layout} data-split={split} className="lg:bleed">
         <div ref={headRef} className="pb-3">
           {header}
         </div>

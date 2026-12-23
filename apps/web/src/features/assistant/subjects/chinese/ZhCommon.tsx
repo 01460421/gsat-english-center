@@ -6,6 +6,8 @@ import { ZH_CERTAINTY_LABELS, ZH_NOTICE_TEXT, ZH_SECTION_LABELS, type AssistDoub
 import type { ReactNode } from 'react';
 import { AnalysisSection, ProcessingNotices } from '../../components/parts';
 import { ZH_COPY } from './copy';
+import { badgeCls } from '../../../../components/ui/Badge';
+import { rowsCls } from '../../../../components/ui/Card';
 
 /** 國文解析畫面的共同參數（由科目登記表從案例頁傳進來）。 */
 export interface ZhViewCommonProps {
@@ -25,24 +27,24 @@ export function zhItemTitle(label: string): string {
 }
 
 export function SectionTag({ section }: { section: ZhSection }) {
-  return <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{ZH_SECTION_LABELS[section]}</span>;
+  return <span className={badgeCls('neutral', 'xs')}>{ZH_SECTION_LABELS[section]}</span>;
 }
 
 export function CertaintyNote({ certainty }: { certainty: ZhCertainty }) {
-  return <span className="text-sm text-muted">AI 判斷・{ZH_CERTAINTY_LABELS[certainty]}</span>;
+  return <span className="text-meta text-muted">AI 判斷・{ZH_CERTAINTY_LABELS[certainty]}</span>;
 }
 
 export function ZhOffTopic() {
-  return <p className="rounded-xl border border-line bg-surface-2 px-4 py-3">{ZH_COPY.offTopic}</p>;
+  return <p className="rounded-control bg-surface-2 px-4 py-3">{ZH_COPY.offTopic}</p>;
 }
 
 /** 頂端的固定說明：學生題目的提醒、AI 對答案的疑問、程式的說明。 */
 export function ZhHeadNotes({ sourceNote, keyConcern, notices }: { sourceNote: string | null; keyConcern?: string; notices: readonly ZhNotice[] }) {
   return (
     <>
-      {sourceNote && <p className="text-sm text-muted">{sourceNote}</p>}
+      {sourceNote && <p className="text-meta text-muted">{sourceNote}</p>}
       {keyConcern && (
-        <p role="note" className="rounded-xl border border-badge-line bg-badge-bg px-4 py-2 text-sm break-words text-badge-fg">
+        <p role="note" className="rounded-control bg-badge-bg px-4 py-3 text-meta break-words text-badge-fg">
           AI 對答案有疑問：{keyConcern}
         </p>
       )}
@@ -65,10 +67,10 @@ export function DoubtReplies({ replies }: { replies: readonly AssistDoubtReply[]
   if (replies.length === 0) return null;
   return (
     <AnalysisSection title="你的疑問">
-      <ul className="space-y-2">
+      <ul className={rowsCls}>
         {replies.map((d, i) => (
-          <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
-            <p className="text-sm font-semibold break-words">{d.doubt_zh}</p>
+          <li key={i} className="space-y-1 py-3 first:pt-0">
+            <p className="text-meta font-semibold break-words">{d.doubt_zh}</p>
             <p className="break-words">{d.reply_zh}</p>
           </li>
         ))}
@@ -86,10 +88,10 @@ export function TypeStepsSection({ method, typeSteps, single }: { method: { titl
   if (!hasMethod && typeSteps.length === 0) return null;
   return (
     <AnalysisSection title="這類題的解法">
-      <div className="space-y-3">
+      <div className="space-y-5">
         {hasMethod && (
           <div className="space-y-1">
-            {method.title_zh && <p className="font-semibold">{method.title_zh}</p>}
+            {method.title_zh && <p className="font-bold">{method.title_zh}</p>}
             <ol className="list-decimal space-y-1 pl-5">
               {method.steps_zh.map((s, i) => (
                 <li key={i} className="break-words">
@@ -100,12 +102,12 @@ export function TypeStepsSection({ method, typeSteps, single }: { method: { titl
           </div>
         )}
         {typeSteps.map((t) => (
-          <div key={t.key} className="space-y-1 rounded-xl bg-surface-2 px-3 py-2" data-type-steps={t.key}>
-            <p className="font-semibold">
+          <div key={t.key} className="space-y-1" data-type-steps={t.key}>
+            <p className="font-bold">
               {t.title_zh}
-              {!single && t.labels.length > 0 && <span className="ml-2 text-sm font-normal text-muted">（{t.labels.map(zhItemTitle).join('、')}）</span>}
+              {!single && t.labels.length > 0 && <span className="ml-2 text-meta font-normal text-muted">（{t.labels.map(zhItemTitle).join('、')}）</span>}
             </p>
-            <ol className="list-decimal space-y-1 pl-5 text-[0.95rem]">
+            <ol className="list-decimal space-y-1 pl-5">
               {t.steps_zh.map((s, i) => (
                 <li key={i} className="break-words">
                   {s}

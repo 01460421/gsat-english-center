@@ -6,7 +6,6 @@
  * 只在畫面上說明「本卷針對」只在組卷的裝置顯示。純顯示，不下載資料。
  */
 import { TIER_LABELS } from '@gsat/shared';
-import { Crosshair } from 'lucide-react';
 import { useId } from 'react';
 import { SECTION_SHORT, targetLabel, trapLabel } from '../../assistant/papers/reasons';
 import type { SlotFlag } from './assemblePaper';
@@ -79,9 +78,8 @@ export function PaperTargets({ paper, entry }: { paper: BankPaper; entry: WeakPa
   const balanced = entry.request?.balanced === true;
   const rows = paperTargetRows(paper, entry);
   return (
-    <div className="space-y-1 text-sm" data-testid="paper-targets">
-      <p id={`${id}-title`} className="flex items-center gap-1.5 font-medium">
-        <Crosshair aria-hidden="true" className="size-4 shrink-0" />
+    <div className="space-y-1 text-meta" data-testid="paper-targets">
+      <p id={`${id}-title`} className="font-semibold">
         本卷針對
       </p>
       {balanced && <p>這次不是針對弱點，各大題各練一組保持手感。</p>}
@@ -97,7 +95,7 @@ export function PaperTargets({ paper, entry }: { paper: BankPaper; entry: WeakPa
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted">這份卷子是依你這台裝置的作答紀錄挑的；把連結傳給別人時題目相同，但「本卷針對」只在你的裝置顯示。</p>
+      <p className="text-muted">這份卷子是依你這台裝置的作答紀錄挑的；把連結傳給別人時題目相同，但「本卷針對」只在你的裝置顯示。</p>
     </div>
   );
 }

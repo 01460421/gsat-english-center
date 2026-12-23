@@ -17,6 +17,8 @@ import { zhQuoteId } from './quotes';
 import { DoubtReplies, SectionTag, TestedSection, TipsSection, TypeStepsSection, ZhHeadNotes, ZhOffTopic, fieldNotice, zhItemTitle, type ZhViewCommonProps } from './ZhCommon';
 import { btn } from '../../../../components/ui/buttons';
 import { cardFrameCls } from '../../../../components/ui/Card';
+import { badgeCls } from '../../../../components/ui/Badge';
+import { Disclosure } from '../../../../components/ui/Disclosure';
 
 /** 語譯題（題幹有「語譯」「翻譯」「譯成白話」）：翻譯寫在文言對照卡，示範留空（同 Worker 的判斷）。 */
 const TRANSLATION_TASK_RE = /語譯|翻譯|譯成白話|譯為白話/u;
@@ -59,18 +61,18 @@ function PartBlock({
   const translation = TRANSLATION_TASK_RE.test(common.targets?.[part.label]?.stem ?? '');
   const max = part.char_limit?.max ?? null;
   return (
-    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} p-4 space-y-3`} data-zh-part={part.label}>
+    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} space-y-4 py-5 first:border-t-0 first:pt-0`} data-zh-part={part.label}>
       <div className="flex flex-wrap items-center gap-2">
-        <h3 id={`${bodyId}-h`} className="text-base font-semibold">
+        <h3 id={`${bodyId}-h`} className={single ? 'sr-only' : 'text-card font-bold'}>
           {single ? '解析' : zhItemTitle(part.display_label)}
         </h3>
         <SectionTag section={part.item_type} />
-        {limitText && <span className="text-sm text-muted">{limitText}</span>}
+        {limitText && <span className="text-meta text-muted">{limitText}</span>}
       </div>
       <div className="space-y-1">
-        <h4 className="font-semibold">審題</h4>
+        <h4 className="font-bold">審題</h4>
         {part.task_zh && <p className="break-words">{part.task_zh}</p>}
-        <p className="text-sm text-muted">{copyRuleText(part.char_limit)}</p>
+        <p className="text-meta text-muted">{copyRuleText(part.char_limit)}</p>
       </div>
       {common.hintFirst && <HintSteps hints={part.hints_zh} />}
       {common.hintFirst && (
@@ -87,7 +89,7 @@ function PartBlock({
       <div id={`${bodyId}-full`} hidden={!open} className="space-y-4">
         {part.key_points.length > 0 && (
           <div className="space-y-1">
-            <h4 className="font-semibold">要點與原文依據</h4>
+            <h4 className="font-bold">要點與原文依據</h4>
             <ol className="space-y-2">
               {part.key_points.map((k, i) => (
                 <li key={i} className="flex gap-2">
@@ -117,36 +119,35 @@ function PartBlock({
         ))}
         {part.frame_zh && (
           <div className="space-y-1">
-            <h4 className="font-semibold">句型</h4>
-            <p className="rounded-xl bg-surface-2 px-3 py-2 break-words">{part.frame_zh}</p>
+            <h4 className="font-bold">句型</h4>
+            <p className="break-words">{part.frame_zh}</p>
           </div>
         )}
         <div className="space-y-1">
-          <h4 className="flex flex-wrap items-center gap-2 font-semibold">
+          <h4 className="flex flex-wrap items-center gap-2 font-bold">
             <span>你的答案</span>
-            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-sm font-medium">{ZH_COVERAGE_TEXT[part.check.coverage]}</span>
+            <span className={badgeCls('neutral', 'xs')}>{ZH_COVERAGE_TEXT[part.check.coverage]}</span>
             {part.verdict !== 'unknown' && <VerdictBadge status={part.verdict} />}
           </h4>
           {part.student_answer ? (
             <>
-              <p className="rounded-xl border border-line px-3 py-2 break-words whitespace-pre-wrap">{part.student_answer}</p>
+              <p className="rounded-control bg-surface-2 px-4 py-3 break-words whitespace-pre-wrap">{part.student_answer}</p>
               {part.student_count && (
                 <p>
                   <CharCount count={part.student_count} max={max} />
                 </p>
               )}
-              {part.over_limit && <p className="text-sm font-medium text-bad">你的答案超過題目的字數限制。</p>}
-              {part.copy_check?.rule === 'must' && part.copy_check.verbatim === false && <p className="text-sm font-medium text-bad">{ZH_COPY.notVerbatim}</p>}
-              {part.copy_check?.rule === 'must_not' && part.copy_check.copied_run >= 8 && <p className="text-sm font-medium text-bad">{ZH_COPY.copiedRun}</p>}
+              {part.over_limit && <p className="text-meta font-medium text-bad">你的答案超過題目的字數限制。</p>}
+              {part.copy_check?.rule === 'must' && part.copy_check.verbatim === false && <p className="text-meta font-medium text-bad">{ZH_COPY.notVerbatim}</p>}
+              {part.copy_check?.rule === 'must_not' && part.copy_check.copied_run >= 8 && <p className="text-meta font-medium text-bad">{ZH_COPY.copiedRun}</p>}
             </>
           ) : (
-            <p className="text-sm text-muted">你沒有寫答案；先照上面的要點與句型自己寫一次。</p>
+            <p className="text-meta text-muted">你沒有寫答案；先照上面的要點與句型自己寫一次。</p>
           )}
           {part.check.missing_zh && <p className="break-words">缺的要件：{part.check.missing_zh}</p>}
           {part.check.wording_zh && <p className="break-words">用詞：{part.check.wording_zh}</p>}
         </div>
-        <details className="rounded-xl border border-line px-3 py-2">
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{ZH_COPY.demoSummary}</summary>
+        <Disclosure summary={ZH_COPY.demoSummary}>
           {part.demo_zh ? (
             <div className="space-y-1 pb-1">
               <p className="break-words">「{part.demo_zh}」</p>
@@ -156,9 +157,9 @@ function PartBlock({
               </p>
             </div>
           ) : (
-            <p className="pb-1 text-sm text-muted">{demoNotice ?? (translation ? '語譯題的翻譯在上面的文言對照卡逐句寫。' : '這個小題沒有示範答案。')}</p>
+            <p className="pb-1 text-meta text-muted">{demoNotice ?? (translation ? '語譯題的翻譯在上面的文言對照卡逐句寫。' : '這個小題沒有示範答案。')}</p>
           )}
-        </details>
+        </Disclosure>
       </div>
     </section>
   );
@@ -181,7 +182,7 @@ export function ZhShortView({ analysis, common }: { analysis: ZhShortAnalysis; c
       <TestedSection title={single ? '這題在考什麼' : '這組在考什麼'} text={analysis.tested_zh}>
         <p className="flex flex-wrap gap-1.5">
           <SectionTag section={analysis.section} />
-          {analysis.section !== 'zh_short_answer' && <span className="text-sm text-muted">{ZH_SECTION_LABELS.zh_short_answer}</span>}
+          {analysis.section !== 'zh_short_answer' && <span className="text-meta text-muted">{ZH_SECTION_LABELS.zh_short_answer}</span>}
         </p>
       </TestedSection>
       {analysis.passage_zh && (
@@ -192,10 +193,9 @@ export function ZhShortView({ analysis, common }: { analysis: ZhShortAnalysis; c
       <DoubtReplies replies={analysis.doubt_replies} />
       {shared.length > 0 && !common.hintFirst && <div className="space-y-3">{sharedTables}</div>}
       {shared.length > 0 && common.hintFirst && (
-        <details className="rounded-card border border-line bg-surface px-4 py-2" data-zh-shared-cards>
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">看完整解析：整組共用的題型卡</summary>
-          <div className="space-y-3 pb-2">{sharedTables}</div>
-        </details>
+        <Disclosure summary="看完整解析：整組共用的題型卡" data-zh-shared-cards>
+          <div className="space-y-3">{sharedTables}</div>
+        </Disclosure>
       )}
       <AnalysisSection title={single ? '解析' : '逐題解析'}>
         <div className="space-y-3">

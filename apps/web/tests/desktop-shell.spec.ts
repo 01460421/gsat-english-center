@@ -2,8 +2,8 @@
  * 桌機殼層（docs/design/desktop-ui.md §3、§11.3）：在建置後的產物上跑，project 是 desktop-ui（1366×640）與 desktop-lg（1024×600）。
  * 頁面各自的桌機版面（首頁儀表板、/exams 表格、/practice 矩陣…）的斷言跟著 PR A2 加。
  *
- *   1. 側邊欄的高度：1366×640 已登入與未登入都不用捲（含「學習聊天」與「社會」兩列，desktop-polish.md §8.2）；1280×600 已登入不用捲；
- *      溢出的視窗可以捲但一定有淡出遮罩、捲到底後遮罩消失。
+ *   1. 側邊欄（highlighter-redesign.md §3）：6 項、展開最長的一組，在 1366×640 與 1280×600 都不用捲；更矮的視窗可以捲但一定有淡出遮罩、
+ *      捲到底後遮罩消失；底部的帳號列與選單。
  *   2. 頁尾貼底（短頁）；工作區路由的內距與寬度模式。
  *   3. 收合：[ 鍵與按鈕、重新整理後仍是收合、收合時鍵盤聚焦看得到提示泡泡；觸控為主的裝置沒有收合。
  *   4. 工作區路由的自動收合（寬度不夠、沒設定過）；自己按過展開之後不再自動收合。
@@ -78,31 +78,21 @@ async function inkPixels(page: Page, el: Locator): Promise<number> {
 
 test.describe('側邊欄', () => {
   /**
-   * 加入「學習聊天」與「社會」兩列之後實測（內容／可用，desktop-polish.md §8.2）：
-   * 1366×640 未登入 499／507、已登入 499／551、功能全開（學習助手、國寫範文）547／551，都不用捲；
-   * 1280×600 已登入 499／511 不用捲，未登入 499／467、功能全開 547／511 溢出，出現淡出遮罩；1280×520（瀏覽器放大）一定溢出；
-   * 1440×800（≥ 800 高，每項 28px）未登入 619／661、功能全開 675／705，都不用捲。
-   * 溢出時捲到底，最後一項（社會）看得到、遮罩消失。
+   * 6 項，一次只展開一組；最長的是題型練習（7 個子項），所以量 /cloze（那一組自動展開）。
+   * 1366×640 與 1280×600 都不用捲；瀏覽器放大（1280×460）一定溢出，出現淡出遮罩，捲到底後最後一項（歷屆試題）看得到、遮罩消失。
    */
-  async function expectLastItemReachable(page: Page, masked: boolean) {
-    if (masked) {
-      await expect.poll(async () => (await listOverflow(page)).overflowing).toBe(true);
-      await expect(sidebarList(page)).toHaveAttribute('data-overflow', '');
-    }
-    await sidebarList(page).evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
-    await expect(sidebarList(page)).not.toHaveAttribute('data-overflow');
-    await expect(sidebarList(page).getByRole('link', { name: '社會' })).toBeInViewport();
-  }
+  const lastItem = (page: Page) => sidebarList(page).getByRole('button', { name: '歷屆試題' });
 
-  test('1366×640：未登入、已登入、學習助手與國寫範文都開，清單都不用捲，最後一項（社會）看得到', async ({ page }) => {
+  test('1366×640：未登入、已登入、學習助手與國寫範文都開，展開最長的一組也不用捲，最後一項（歷屆試題）看得到', async ({ page }) => {
     onlyDesktopUi();
     const errors = collectErrors(page);
     await page.setViewportSize({ width: 1366, height: 640 });
     const backend = await fakeBackend(page, { me: { user: null } });
-    await page.goto('/');
+    await page.goto('/cloze');
     await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
+    await expect(sidebarList(page).getByRole('button', { name: '題型練習' })).toHaveAttribute('aria-expanded', 'true');
     expect(await listOverflow(page), '未登入').toEqual({ overflowing: false, masked: false });
-    await expect(sidebarList(page).getByRole('link', { name: '社會' })).toBeInViewport();
+    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
 
     backend.me = signedInMe({ ai_status: 'approved' });
     backend.features = FEATURES_ZH_EXEMPLAR_ON;
@@ -110,15 +100,15 @@ test.describe('側邊欄', () => {
     await expect(page.getByRole('button', { name: '小明（帳號選單）' })).toBeVisible();
     await expect(sidebarList(page).getByRole('link', { name: '學習助手' })).toBeVisible();
     expect(await listOverflow(page), '已登入、功能全開').toEqual({ overflowing: false, masked: false });
-    await expect(sidebarList(page).getByRole('link', { name: '社會' })).toBeInViewport();
+    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
     expect(errors).toEqual([]);
   });
 
-  test('1440×800：未登入與功能全開都不用捲；展開時每一項至少 24px 高', async ({ page }) => {
+  test('1440×800：未登入與功能全開都不用捲；每一項至少 24px 高', async ({ page }) => {
     onlyDesktopUi();
     await page.setViewportSize({ width: 1440, height: 800 });
     const backend = await fakeBackend(page, { me: { user: null } });
-    await page.goto('/');
+    await page.goto('/cloze');
     await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
     expect(await listOverflow(page), '未登入').toEqual({ overflowing: false, masked: false });
 
@@ -129,39 +119,44 @@ test.describe('側邊欄', () => {
     expect(await listOverflow(page), '已登入、功能全開').toEqual({ overflowing: false, masked: false });
     for (const height of [800, 640]) {
       await page.setViewportSize({ width: 1440, height });
-      const heights = await sidebarList(page).getByRole('link').evaluateAll((links) => links.map((a) => a.getBoundingClientRect().height));
+      const heights = await sidebarList(page).locator('a, button').evaluateAll((els) => els.map((a) => a.getBoundingClientRect().height));
+      expect(heights.length).toBeGreaterThan(12);
       expect(Math.min(...heights), `內高 ${height}`).toBeGreaterThanOrEqual(24);
     }
   });
 
-  test('1280×600：已登入不用捲；未登入有淡出遮罩，捲到底後社會看得到、遮罩消失；更矮的 1280×520 一定有遮罩', async ({ page }) => {
+  test('1280×600：未登入、已登入都不用捲；更矮的 1280×460 有淡出遮罩，捲到底後歷屆試題看得到、遮罩消失', async ({ page }) => {
     onlyDesktopUi();
     await page.setViewportSize({ width: 1280, height: 600 });
     const backend = await fakeBackend(page, { me: signedInMe() });
-    await page.goto('/');
+    await page.goto('/cloze');
     await expect(page.getByRole('button', { name: '小明（帳號選單）' })).toBeVisible();
     expect(await listOverflow(page)).toEqual({ overflowing: false, masked: false });
 
     backend.me = { user: null };
     await page.reload();
     await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
-    await expectLastItemReachable(page, true);
+    expect(await listOverflow(page)).toEqual({ overflowing: false, masked: false });
 
-    // 可用 381px 一定溢出：不溢出表示版面或量法變了，遮罩的檢查就沒有意義，要先修這個測試。
-    await page.setViewportSize({ width: 1280, height: 520 });
+    await page.setViewportSize({ width: 1280, height: 460 });
     await sidebarList(page).evaluate((el) => el.scrollTo({ top: 0 }));
-    await expectLastItemReachable(page, true);
+    // 一定溢出：不溢出表示版面或量法變了，遮罩的檢查就沒有意義，要先修這個測試。
+    await expect.poll(async () => (await listOverflow(page)).overflowing).toBe(true);
+    await expect(sidebarList(page)).toHaveAttribute('data-overflow', '');
+    await sidebarList(page).evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+    await expect(sidebarList(page)).not.toHaveAttribute('data-overflow');
+    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
   });
 
-  test('600 高、未登入：換到清單下面的頁（模擬考、歷屆試題），目前頁自動捲進清單的可見範圍、不壓在淡出遮罩底下', async ({ page }) => {
+  test('矮視窗、未登入：換到清單下面的頁（模擬考、混合題），目前頁自動捲進清單的可見範圍、不壓在淡出遮罩底下', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page, { me: { user: null } });
-    for (const [width, path, name] of [
-      [1280, '/mock', '模擬考'],
-      [1024, '/exams', '歷屆試題'],
-      [1024, '/mock', '模擬考'],
+    for (const [width, height, path, name] of [
+      [1280, 600, '/mock', '模擬考'],
+      [1280, 460, '/mixed', '混合題'],
+      [1024, 420, '/mock', '模擬考'],
     ] as const) {
-      await page.setViewportSize({ width, height: 600 });
+      await page.setViewportSize({ width, height });
       await page.goto(path);
       await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
       const current = sidebarList(page).getByRole('link', { name });
@@ -173,31 +168,52 @@ test.describe('側邊欄', () => {
             const fade = list.hasAttribute('data-overflow') ? 32 : 0;
             return item.getBoundingClientRect().bottom <= list.getBoundingClientRect().bottom - fade + 0.5;
           }),
-          { message: `${width}×600 ${path}` },
+          { message: `${width}×${height} ${path}` },
         )
         .toBe(true);
     }
   });
 
-  test('三段：目前頁、設定與關於在底部工具列（仍在「主要導覽」裡）、未登入是外框的登入按鈕', async ({ page }) => {
-    await fakeBackend(page, { me: { user: null } });
+  test('底部的帳號列：設定、關於、主題在選單裡（往上開、完整在視窗內），Esc 關閉；未登入是淡底的登入按鈕', async ({ page }) => {
+    const backend = await fakeBackend(page, { me: { user: null } });
     await page.goto('/settings');
     const nav = page.getByRole('navigation', { name: '主要導覽' });
     await expect(nav).toHaveCount(1);
-    await expect(nav.getByRole('link', { name: '設定' })).toHaveAttribute('aria-current', 'page');
-    await expect(nav.getByRole('link', { name: '關於' })).toBeVisible();
-    await expect(nav.getByRole('button', { name: /^切換為深色主題（目前跟隨系統：淺色）$/ })).toBeVisible();
     const login = page.getByRole('link', { name: '使用 Google 登入', exact: true });
     await expect(login).toBeVisible();
-    // 外框樣式，不是實心主色。
-    expect(await login.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    // 每頁只有一個實心主色按鈕，登入不是它。
+    const primary = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
+    expect(await login.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(primary);
     await expect(page.getByText('學校帳號不能用時請改用個人 Gmail')).toBeVisible();
+
+    const menu = nav.getByRole('button', { name: '選單' });
+    await menu.click();
+    await expect(nav.getByRole('link', { name: '設定' })).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('link', { name: '關於' })).toBeInViewport({ ratio: 1 });
+    await expect(nav.getByRole('button', { name: /^切換為深色主題（目前跟隨系統：淺色）$/ })).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Escape');
+    await expect(nav.getByRole('link', { name: '設定' })).toHaveCount(0);
+    await expect(menu).toBeFocused();
+
+    backend.me = signedInMe({ ai_status: 'approved' });
+    await page.reload();
+    const account = nav.getByRole('button', { name: '小明（帳號選單）' });
+    await expect(account).toContainText('AI 點數剩 20／30');
+    await account.click();
+    for (const name of [/^我的帳號$/, /^AI 申請狀態/, /^設定$/, /^關於$/]) await expect(nav.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
+    await expect(nav.getByRole('button', { name: '登出' })).toBeInViewport({ ratio: 1 });
   });
 
   test('從 /writing/translation/gsat-115 進來，目前位置是「中譯英」，而且只有一項', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/writing/translation/gsat-115');
     const nav = page.getByRole('navigation', { name: '主要導覽' });
+    if (test.info().project.name === 'desktop-lg') {
+      // 1024 寬的作答頁自動收合成圖示欄：只有 6 個組別圖示，亮的是所在的「寫作」。
+      await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
+      await expect(nav.getByRole('link', { name: '寫作' })).toHaveAttribute('aria-current', 'true');
+      await page.keyboard.press('[');
+    }
     await expect(nav.getByRole('link', { name: '中譯英' })).toHaveAttribute('aria-current', 'page');
     await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
   });
@@ -238,7 +254,7 @@ test.describe('側邊欄', () => {
     await expect(page.getByRole('heading', { level: 1, name: '115 學測 英文作文' })).toBeVisible();
     await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
     await sidebar(page).getByRole('link', { name: '首頁' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: '學測英文中心' })).toBeVisible();
+    await expect(page.getByTestId('primary-step').getByRole('heading', { level: 1 })).toBeVisible();
     await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'expanded');
 
     await page.goBack();
@@ -318,7 +334,7 @@ test.describe('頁尾與版面寬度', () => {
     await fakeBackend(page);
     // 側邊欄的頁面，加上沒有在側邊欄的列表頁與靜態頁。
     const routes = [
-      ...PAGES.map((meta) => ({ path: meta.path, title: meta.title })),
+      ...PAGES.map((meta) => ({ path: meta.path, title: meta.path === '/' ? '先學 幾個新單字' : meta.title })),
       { path: '/writing/translation', title: '中譯英題目' },
       { path: '/writing/essay', title: '英文作文題目' },
       { path: '/writing/translation/ai', title: '本站仿真中譯英' },
@@ -339,7 +355,21 @@ test.describe('頁尾與版面寬度', () => {
         const { scrollWidth, clientWidth, widest } = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           clientWidth: document.body.clientWidth,
-          widest: Math.max(0, ...Array.from(document.querySelectorAll('main p, main li'), (el) => el.getBoundingClientRect().width)),
+          // 整列是一個連結的 li（Rows 的一列，像表格的列）和頁面同寬，量列裡每一行字的寬度；其他的 p、li 量元素本身。
+          widest: Math.max(
+            0,
+            ...Array.from(document.querySelectorAll('main p, main li'), (el) => {
+              if (!el.matches('li:has(> a:only-child)')) return el.getBoundingClientRect().width;
+              const range = document.createRange();
+              const lines: number[] = [];
+              const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              while (walker.nextNode()) {
+                range.selectNode(walker.currentNode);
+                lines.push(...Array.from(range.getClientRects(), (r) => r.width));
+              }
+              return Math.max(0, ...lines);
+            }),
+          ),
         }));
         expect(scrollWidth, `${route.path} 在 ${width} 寬有水平捲動`).toBeLessThanOrEqual(clientWidth);
         const workspace = ['/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed'].includes(route.path);
@@ -397,10 +427,10 @@ test.describe('鍵盤快捷鍵說明', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('開啟快捷鍵說明')).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
-    // 保留的捲軸槽不在 ::backdrop 的範圍裡：html 的底色調成和遮罩一樣暗，右緣沒有亮條（--bg 是 #f6f7f9）。
+    // 保留的捲軸槽不在 ::backdrop 的範圍裡：html 的底色調成和遮罩一樣暗，右緣沒有亮條（--bg 是白色）。
     const gutter = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
     expect(gutter).not.toBe('rgba(0, 0, 0, 0)');
-    expect(gutter).not.toBe('rgb(246, 247, 249)');
+    expect(gutter).not.toBe('rgb(255, 255, 255)');
     const before = await sidebar(page).getAttribute('data-sidebar');
     await page.keyboard.press('[');
     await expect(sidebar(page)).toHaveAttribute('data-sidebar', before ?? '');
@@ -410,9 +440,10 @@ test.describe('鍵盤快捷鍵說明', () => {
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
   });
 
-  test('側邊欄的快捷鍵按鈕與頁尾的「鍵盤快捷鍵」都能打開；可以關掉單鍵快捷鍵', async ({ page }) => {
+  test('帳號選單與頁尾的「鍵盤快捷鍵」都能打開；可以關掉單鍵快捷鍵', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/');
+    await sidebar(page).getByRole('button', { name: /選單/ }).click();
     await sidebar(page).getByRole('button', { name: '鍵盤快捷鍵' }).click();
     const dialog = page.getByRole('dialog', { name: '鍵盤快捷鍵' });
     await expect(dialog).toBeVisible();
@@ -474,7 +505,7 @@ test('回到頂端：捲過兩個視窗高才出現，按下後回到頂端、�
 // ───────────────────────── 頁面（PR A2，設計文件 §5、§11.3） ─────────────────────────
 
 test.describe('首頁與列表頁（桌機）', () => {
-  test('首頁儀表板（1366×640）：問候、全部功能在第一個畫面、右欄的學習進度、AI 點數與連得上後端時不顯示後端狀態；不下載 /data/', async ({ page }) => {
+  test('首頁（1366×640）：先做的事、提問框、接著做都在第一個畫面，寫作批改在右欄；AI 點數在帳號列；連得上後端時不顯示後端狀態；不下載 /data/', async ({ page }) => {
     onlyDesktopUi();
     const errors = collectErrors(page);
     const dataRequests: string[] = [];
@@ -483,15 +514,18 @@ test.describe('首頁與列表頁（桌機）', () => {
     });
     await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
     await page.goto('/');
-    await expect(page.getByText('小明，歡迎回來')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1, name: '學測英文中心' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: '全部功能' })).toBeInViewport();
-    await expect(page.getByTestId('primary-step')).toBeInViewport();
-    const rail = page.getByRole('complementary', { name: '我的學習' });
-    await expect(rail.getByRole('region', { name: '學習進度' })).toBeVisible();
-    await expect(rail.getByTestId('quota-meters')).toContainText('今日剩 20／30 點');
-    // 右欄在主要內容後面（DOM 順序），不 sticky。
-    expect(await rail.evaluate((el) => getComputedStyle(el).position)).toBe('static');
+    await expect(page.getByText('小明，今天先做這件事')).toBeVisible();
+    await expect(page.getByTestId('primary-step').getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('primary-step').getByRole('link')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('textbox', { name: /查單字/ })).toBeInViewport({ ratio: 1 });
+    const next = page.getByRole('region', { name: '接著做' });
+    await expect(next.getByTestId('secondary-step')).toHaveCount(3);
+    await expect(next.getByTestId('secondary-step').first()).toBeInViewport({ ratio: 1 });
+    const review = page.getByRole('region', { name: /^寫作批改/ });
+    const [nextBox, reviewBox] = await Promise.all([next.boundingBox(), review.boundingBox()]);
+    expect(reviewBox?.y).toBe(nextBox?.y);
+    expect((reviewBox?.x ?? 0) > (nextBox?.x ?? 0) + (nextBox?.width ?? 0)).toBe(true);
+    await expect(sidebar(page).getByText('AI 點數剩 20／30')).toBeVisible();
     await page.waitForLoadState('networkidle');
     await expect(page.getByText('後端')).toHaveCount(0);
     expect(dataRequests).toEqual([]);
@@ -749,7 +783,10 @@ test.describe('審查修正：版面', () => {
     }
     // 1366 寬：內容放得下一行時每列一行（不在有空間時換行）。放不放得下看字型：本機的 Liberation Sans 約剩 45px，
     // 部分 CI 機器的拉丁字型較寬就放不下，這時只要求每格最多兩行（上面的迴圈已檢查）。
-    const fit = await page.getByRole('table', { name: '我的中譯英紀錄' }).evaluate((t) => {
+    const translations = page.getByRole('table', { name: '我的中譯英紀錄' });
+    // 切換後先等資料換成中譯英，否則量到的是英文作文的兩行列。
+    await expect(translations.getByRole('link')).toHaveCount(5);
+    const fit = await translations.evaluate((t) => {
       const avail = t.getBoundingClientRect().width;
       t.style.width = 'max-content';
       const need = t.getBoundingClientRect().width;
@@ -773,8 +810,8 @@ test.describe('審查修正：版面', () => {
     await page.goto('/practice');
     const table = page.getByRole('table', { name: '題型 × 難度' });
     const done = table.getByRole('link', { name: /^詞彙題・穩定基礎：\d+ 組，已做 1 組$/ });
-    // 畫面上是「已做 1・70%」（「答對」是 sr-only，讀屏從 aria-describedby 聽到）。
-    await expect(done).toContainText('已做 1・答對 70%');
+    // 畫面上是「已做 1／21・70%」（「答對」是 sr-only，讀屏從 aria-describedby 聽到）。
+    await expect(done).toContainText(/已做 1／\d+・答對 70%/);
     await expect(done).toHaveAccessibleDescription('答對 70%');
     const m = await table.evaluate((t) => ({
       heights: [...new Set(Array.from(t.querySelectorAll('tbody td > *'), (el) => Math.round(el.getBoundingClientRect().height)))],
@@ -818,7 +855,8 @@ test.describe('審查修正：版面', () => {
     await page.setViewportSize({ width: 1920, height: 960 });
     for (const path of ['/', '/practice', '/translation', '/composition', '/writing', '/exams', '/mock']) {
       await page.goto(path);
-      const header = page.locator('main header').first();
+      // 首頁沒有頁首，量大標題。
+      const header = page.locator(path === '/' ? 'main h1' : 'main header').first();
       await expect(header).toBeVisible();
       const [headerBox, footerBox] = await Promise.all([header.boundingBox(), page.getByRole('navigation', { name: '網站資訊' }).boundingBox()]);
       expect(Math.round(footerBox?.x ?? 0), path).toBe(Math.round(headerBox?.x ?? -1));
@@ -858,7 +896,7 @@ test.describe('審查修正：版面', () => {
     expect((await phrase.boundingBox())?.height).toBeLessThanOrEqual(24);
   });
 
-  test('desktop-lg（1024）：側邊欄收合時 main 943–945px 也到 ws（58.5rem），首頁是儀表板', async ({ page }) => {
+  test('desktop-lg（1024）：側邊欄收合時 main 943–945px 也到 ws（58.5rem），首頁是兩欄', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop-lg', '只在 1024 寬');
     await fakeBackend(page);
     await page.addInitScript(() => window.localStorage.setItem('gsat-ui:v1:sidebar', 'collapsed'));
@@ -866,7 +904,11 @@ test.describe('審查修正：版面', () => {
     await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
     const mainWidth = await page.locator('main').evaluate((el) => el.clientWidth - 64);
     expect(mainWidth).toBeLessThan(960);
-    await expect(page.getByRole('complementary', { name: '我的學習' })).toBeVisible();
+    const [next, review] = await Promise.all([
+      page.getByRole('region', { name: '接著做' }).boundingBox(),
+      page.getByRole('region', { name: /^寫作批改/ }).boundingBox(),
+    ]);
+    expect(review?.y).toBe(next?.y);
   });
 });
 
@@ -887,26 +929,25 @@ test.describe('審查修正：鍵盤、焦點與高對比', () => {
     await expect(page.getByRole('link', { name: /^綜合測驗・進階練習：/ })).toBeFocused();
 
     await page.goto('/');
-    // 首頁的卡片（li 裡；學習進度的空白狀態另有一個同網址的按鈕）。
-    const card = page.locator('main li a[href="/practice"]');
-    await card.focus();
+    // 首頁「接著做」的一列：收合後變成兩欄，焦點留在同一個連結。
+    const row = page.getByTestId('secondary-step').nth(1);
+    const href = await row.getAttribute('href');
+    await row.focus();
     await page.keyboard.press('[');
-    // 儀表板是按需載入的：等它出來之後焦點回到「全部功能」裡同一個連結（網址與名稱相同）。
-    await expect(page.getByRole('complementary', { name: '我的學習' })).toBeVisible();
-    await expect(page.locator('main li a[href="/practice"]')).toBeFocused();
+    await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
+    await expect(page.locator(`main li a[href="${href}"]`)).toBeFocused();
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
   });
 
-  test('1100×640：首頁提問框打到一半，收合側邊欄換成儀表板之後字還在', async ({ page }) => {
+  test('1100×640：首頁提問框打到一半，收合側邊欄之後字還在', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.setViewportSize({ width: 1100, height: 640 });
     await page.goto('/');
     const ask = page.getByRole('textbox', { name: /查單字/ });
     await ask.fill('abandon');
-    await expect(page.getByRole('complementary', { name: '我的學習' })).toHaveCount(0);
     await page.getByRole('button', { name: '收合側邊欄' }).click();
-    await expect(page.getByRole('complementary', { name: '我的學習' })).toBeVisible();
+    await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
     await expect(ask).toHaveValue('abandon');
   });
 
@@ -1004,21 +1045,22 @@ test.describe('審查修正：鍵盤、焦點與高對比', () => {
     await expect(tip).toHaveText('歷屆試題');
   });
 
-  test('高對比（forced-colors）：側邊欄目前頁的色條和其他項不同（展開與收合）；設定頁的圖示有底線', async ({ page }) => {
+  test('高對比（forced-colors）：側邊欄目前頁的色條和其他項不同（展開與收合）；選單裡的目前頁有底線', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.emulateMedia({ forcedColors: 'active' });
     await page.goto('/exams');
-    const border = (name: string) => sidebar(page).getByRole('link', { name }).evaluate((el) => getComputedStyle(el).borderLeftColor);
-    expect(await border('歷屆試題')).not.toBe(await border('模擬考'));
+    const border = (name: string) => sidebar(page).getByRole('link', { name, exact: true }).evaluate((el) => getComputedStyle(el).borderLeftColor);
+    expect(await border('英文')).not.toBe(await border('模擬考'));
     await page.keyboard.press('[');
     await expect(sidebar(page)).toHaveAttribute('data-sidebar', 'collapsed');
-    expect(await border('歷屆試題')).not.toBe(await border('模擬考'));
+    expect(await border('歷屆試題')).not.toBe(await border('單字'));
 
     await page.goto('/settings');
-    const tool = (name: string) => sidebar(page).getByRole('link', { name }).evaluate((el) => getComputedStyle(el).borderBottomWidth);
-    expect(await tool('設定')).toBe('2px');
-    expect(await tool('關於')).toBe('0px');
+    await sidebar(page).getByRole('button', { name: /選單/ }).click();
+    const line = (name: string) => sidebar(page).getByRole('link', { name }).evaluate((el) => getComputedStyle(el).textDecorationLine);
+    expect(await line('設定')).toBe('underline');
+    expect(await line('關於')).toBe('none');
   });
 
   test('高對比（forced-colors）：sticky 篩選列裡選中的膠囊（考試、難度）和沒選中的看得出差別，字也看得到', async ({ page }) => {

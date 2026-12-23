@@ -90,7 +90,7 @@ export function UnansweredList({
   onJump,
   heading = '未作答（點題號回去作答）',
   collapseOver = 10,
-  chipClassName = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-lg border border-line bg-surface px-1.5 text-sm tabular-nums hover:border-primary',
+  chipClassName = 'inline-flex min-h-9 min-w-9 items-center justify-center rounded-nav border border-line-strong bg-surface px-1.5 text-meta tabular-nums hover:border-primary hover:bg-surface-2',
 }: {
   groups: readonly { section: SectionEntry; labels: readonly string[] }[];
   onJump: (label: string) => void;

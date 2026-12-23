@@ -38,6 +38,7 @@ import { zhExemplarHeadingId } from '../subjects/chinese/ZhExemplarView';
 import { ZhWritingAccessNotice, ZhWritingGate, ZhWritingHeader, useZhWritingAccess } from './components/ZhWritingAccess';
 import { ZH_WRITING_COPY, ZH_WRITING_PATH, ZH_WRITING_SECTION_SHORT, ZH_WRITING_TITLE } from './labels';
 import { zhWritingDisplayTitle } from './lib';
+import { btn } from '../../../components/ui/buttons';
 
 /** 錯誤 → 畫面訊息（useAssistErrorView 是 async）。 */
 function useErrorViewOf(error: unknown): ErrorView | null {
@@ -57,7 +58,7 @@ function NotFound() {
   return (
     <section className="space-y-3 py-2">
       <title>{`${ZH_WRITING_COPY.notFoundTitle}｜${ZH_WRITING_TITLE}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">{ZH_WRITING_COPY.notFoundTitle}</h1>
+      <h1 className="text-title">{ZH_WRITING_COPY.notFoundTitle}</h1>
       <p className="text-muted">{ZH_WRITING_COPY.notFound}</p>
       <BackLink to={ZH_WRITING_PATH}>{ZH_WRITING_COPY.backHome}</BackLink>
     </section>
@@ -69,7 +70,7 @@ function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) 
   return (
     <section className="space-y-3 py-2">
       <title>{`${ZH_WRITING_TITLE}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">讀不到這一篇</h1>
+      <h1 className="text-title">讀不到這一篇</h1>
       {view && <ErrorMessage view={view} />}
       <button type="button" onClick={onRetry} className={primaryBtn}>
         再試一次
@@ -190,11 +191,11 @@ function ResultView({ detail, poller }: { detail: AssistCaseDetail; poller: Retu
   };
 
   return (
-    <article className="space-y-5">
+    <article className="space-y-7">
       <div>
         <BackLink to={ZH_WRITING_PATH}>{ZH_WRITING_TITLE}</BackLink>
         <ZhWritingHeader title={title} docTitle={`${title}｜${ZH_WRITING_TITLE}`}>
-          {subtitle !== '' && <p className="text-sm text-muted">{subtitle}</p>}
+          {subtitle !== '' && <p className="text-meta text-muted">{subtitle}</p>}
         </ZhWritingHeader>
       </div>
       <AssistLiveRegion text={announcement} />
@@ -202,7 +203,7 @@ function ResultView({ detail, poller }: { detail: AssistCaseDetail; poller: Retu
       {stopped && <PollStopped error={poller.snapshot.error} onRetry={() => poller.restart()} />}
 
       <section aria-labelledby="zh-writing-question-h" className={card}>
-        <h2 id="zh-writing-question-h" className="mb-2 text-lg font-semibold">
+        <h2 id="zh-writing-question-h" className="mb-2 text-section font-bold">
           {ZH_WRITING_COPY.resultQuestion}
         </h2>
         {preview ? (
@@ -213,7 +214,7 @@ function ResultView({ detail, poller }: { detail: AssistCaseDetail; poller: Retu
       </section>
 
       {isWriting ? (
-        <AnalysisSection id={ZH_EXEMPLAR_SECTION_ID} title={ZH_EXEMPLAR_COPY.title} className="rounded-card border border-line p-4 lg:p-5">
+        <AnalysisSection id={ZH_EXEMPLAR_SECTION_ID} title={ZH_EXEMPLAR_COPY.title}>
           {zhExemplarBlockVisible(detail, offer) ? (
             <ZhExemplarBlock
               detail={detail}
@@ -228,7 +229,7 @@ function ResultView({ detail, poller }: { detail: AssistCaseDetail; poller: Retu
               describe={describe}
             />
           ) : (
-            <p className="text-sm text-muted">{ZH_WRITING_COPY.resultEmpty}</p>
+            <p className="text-meta text-muted">{ZH_WRITING_COPY.resultEmpty}</p>
           )}
         </AnalysisSection>
       ) : (
@@ -237,14 +238,14 @@ function ResultView({ detail, poller }: { detail: AssistCaseDetail; poller: Retu
         </Notice>
       )}
 
-      <footer className="space-y-2 border-t border-line pt-4 text-sm" data-testid="zh-writing-result-footer">
+      <footer className="space-y-2 border-t border-line pt-4 text-meta" data-testid="zh-writing-result-footer">
         <p className="text-muted">{ZH_EXEMPLAR_RECORDS_NOTE}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">
+          <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className={btn('link', 'md')}>
             {ZH_WRITING_COPY.resultOpenAssistant}
           </Link>
           <ConfirmButton
-            label={ZH_WRITING_COPY.resultDelete}
+            label={ZH_WRITING_COPY.resultDelete} triggerClassName={btn('danger-ghost', 'sm')}
             question={ZH_WRITING_COPY.resultDeleteQuestion}
             confirmLabel={ZH_WRITING_COPY.resultDeleteConfirm}
             onConfirm={() => void remove()}

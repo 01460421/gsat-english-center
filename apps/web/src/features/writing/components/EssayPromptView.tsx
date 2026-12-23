@@ -5,20 +5,21 @@
 import { RichText } from '../../exams/components/RichText';
 import type { EssayFigure, EssayPrompt } from '../data';
 import { essayRequirement } from '../lib/format';
-import { ExternalA, card } from './ui';
+import { ExternalA } from './ui';
+import { calloutCls } from '../../../components/ui/Card';
 
 function FigureView({ figure, index }: { figure: EssayFigure; index: number }) {
   const [head, ...body] = figure.rows ?? [];
   return (
-    <figure className="rounded-xl bg-surface-2 p-3">
-      <figcaption className="text-sm font-semibold">{figure.caption ?? figure.label ?? `圖 ${index + 1}`}</figcaption>
-      <p className="mt-1 text-[0.95rem]">
+    <figure className={calloutCls}>
+      <figcaption className="text-meta font-semibold">{figure.caption ?? figure.label ?? `圖 ${index + 1}`}</figcaption>
+      <p className="mt-1 text-base">
         <span className="sr-only">圖片的文字描述：</span>
         {figure.description}
       </p>
       {head && (
-        <div className="mt-2 overflow-x-auto rounded-lg border border-line bg-surface" role="region" aria-label={`${figure.caption ?? '圖表'}的資料`} tabIndex={0}>
-          <table className="w-full border-collapse text-sm">
+        <div className="mt-2 overflow-x-auto rounded-control bg-surface" role="region" aria-label={`${figure.caption ?? '圖表'}的資料`} tabIndex={0}>
+          <table className="w-full border-collapse text-meta">
             <thead>
               <tr>
                 {head.map((cell, i) => (
@@ -49,21 +50,21 @@ function FigureView({ figure, index }: { figure: EssayFigure; index: number }) {
 export function EssayPromptView({ prompt }: { prompt: EssayPrompt }) {
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-label="題目" className={`space-y-3 ${card}`}>
-      {prompt.instructions && <p className="whitespace-pre-line text-[0.95rem]">{prompt.instructions}</p>}
+    <section aria-label="題目" className="max-w-3xl space-y-3">
+      {prompt.instructions && <p className="whitespace-pre-line text-base">{prompt.instructions}</p>}
       {prompt.passage && (
-        <div className="text-[0.95rem]">
+        <div className="text-base">
           <RichText text={prompt.passage} />
         </div>
       )}
       {prompt.stem && (
-        <div className="text-[1.02rem]">
+        <div className="text-lg">
           <RichText text={prompt.stem} />
         </div>
       )}
       {prompt.figures.length > 0 && (
         <div className="space-y-2">
-          <p className="text-sm text-muted">
+          <p className="text-meta text-muted">
             圖片已改寫成文字描述
             {prompt.paper_url ? (
               <>
@@ -77,7 +78,7 @@ export function EssayPromptView({ prompt }: { prompt: EssayPrompt }) {
           ))}
         </div>
       )}
-      {requirement && <p className="text-sm font-medium">要求：{requirement}</p>}
+      {requirement && <p className="font-bold">要求：{requirement}</p>}
     </section>
   );
 }

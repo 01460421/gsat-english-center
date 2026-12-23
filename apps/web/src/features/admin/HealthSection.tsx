@@ -9,7 +9,7 @@ import { apiPost, useMe } from '../../lib/api';
 import { errorCode, errorMessage } from '../../lib/apiErrors';
 import { isNum, isObject, type ApiData } from '../account/useApiData';
 import { STARTUP_CHECK_LABELS } from '../account/labels';
-import { btnPrimary, btnSecondary } from '../account/styles';
+import { btnPrimary, btnSecondary, calloutCls } from '../account/styles';
 import { LoadingBlock, Notice } from '../account/ui';
 import { AdminSection, ReloadButton, SectionError, StatusLight, type LightState } from './adminUi';
 import { HEALTH_CONFIG_KEYS } from './guards';
@@ -41,9 +41,7 @@ export function HealthSection({ health }: { health: ApiData<AdminHealthResponse>
     <AdminSection id="admin-health" title="設定與啟動檢查" actions={<ReloadButton onClick={reload} busy={loading} label="重新檢查" />}>
       {data ? <HealthBody data={data} /> : error ? <SectionError error={error} onRetry={reload} /> : <LoadingBlock />}
       {data && error !== null && (
-        <div className="mt-3">
-          <Notice tone="error">重新檢查失敗：{errorMessage(error)}</Notice>
-        </div>
+        <Notice tone="error" className="mt-3">重新檢查失敗：{errorMessage(error)}</Notice>
       )}
     </AdminSection>
   );
@@ -59,7 +57,7 @@ function HealthBody({ data }: { data: AdminHealthResponse }) {
   const missing = data.migrations.expected.filter((m) => !data.migrations.applied.includes(m));
   const opsEvents = opsEventsOf(data);
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       <Notice tone={data.approvals_allowed ? 'success' : 'error'}>
         {data.approvals_allowed
           ? '啟動檢查全部通過，可以核准新的 AI 申請。'
@@ -67,11 +65,11 @@ function HealthBody({ data }: { data: AdminHealthResponse }) {
       </Notice>
 
       <div>
-        <h3 className="font-semibold">機密與綁定</h3>
-        <ul className="mt-2 divide-y divide-line">
+        <h3 className="text-card font-bold">機密與綁定</h3>
+        <ul className="mt-1 divide-y divide-line">
           {HEALTH_CONFIG_KEYS.map((key) => (
-            <li key={key} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
-              <span className="min-w-0 break-words text-[0.95rem]">{CONFIG_LABELS[key]}</span>
+            <li key={key} className="flex items-baseline justify-between gap-4 py-2.5">
+              <span className="min-w-0 break-words">{CONFIG_LABELS[key]}</span>
               <StatusLight state={data.config[key] ? 'ok' : 'error'} text={data.config[key] ? '已設定' : '未設定'} />
             </li>
           ))}
@@ -79,33 +77,33 @@ function HealthBody({ data }: { data: AdminHealthResponse }) {
       </div>
 
       <div>
-        <h3 className="font-semibold">資料庫遷移</h3>
+        <h3 className="text-card font-bold">資料庫遷移</h3>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <span className="text-[0.95rem]">
+          <span>
             已套用 {data.migrations.applied.length}／應有 {data.migrations.expected.length} 個
           </span>
           <StatusLight state={data.migrations.ok ? 'ok' : 'error'} text={data.migrations.ok ? '正常' : '尚未套用完'} />
         </div>
         {missing.length > 0 && (
-          <p className="mt-1 text-sm break-all text-muted">尚未套用：{missing.join('、')}</p>
+          <p className="mt-1 text-meta break-all text-muted">尚未套用：{missing.join('、')}</p>
         )}
       </div>
 
       <div>
-        <h3 className="font-semibold">額度與預算的啟動檢查</h3>
+        <h3 className="text-card font-bold">額度與預算的啟動檢查</h3>
         {data.startup_checks.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">沒有檢查項目。</p>
+          <p className="mt-2 text-meta text-muted">沒有檢查項目。</p>
         ) : (
           <ul className="mt-2 divide-y divide-line">
             {data.startup_checks.map((check) => {
               const state = checkState(check);
               return (
-                <li key={check.id} className="py-2">
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span className="min-w-0 text-[0.95rem] font-medium">{checkLabel(check.id)}</span>
+                <li key={check.id} className="py-3">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="min-w-0 font-medium">{checkLabel(check.id)}</span>
                     <StatusLight state={state} text={CHECK_TEXT[state]} />
                   </div>
-                  <p className="mt-0.5 text-sm break-words text-muted">{check.detail}</p>
+                  <p className="mt-0.5 text-meta break-words text-muted">{check.detail}</p>
                 </li>
               );
             })}
@@ -114,8 +112,8 @@ function HealthBody({ data }: { data: AdminHealthResponse }) {
       </div>
 
       <div>
-        <h3 className="font-semibold">AI 狀態</h3>
-        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.95rem]">
+        <h3 className="text-card font-bold">AI 狀態</h3>
+        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           <dt className="text-muted">全站 AI</dt>
           <dd>
             <StatusLight state={data.ai.paused ? 'warn' : 'ok'} text={data.ai.paused ? '暫停中' : '運作中'} />
@@ -174,14 +172,14 @@ export function PauseSection({ health, onReauth }: { health: ApiData<AdminHealth
   return (
     <AdminSection id="admin-pause" title="全站 AI 開關">
       {paused === null ? (
-        <p className="text-[0.95rem] text-muted">讀到設定檢查的結果後才能切換。</p>
+        <p className="text-muted">讀到設定檢查的結果後才能切換。</p>
       ) : (
         <>
-          <p className="flex flex-wrap items-center gap-2 text-[0.95rem]">
+          <p className="flex flex-wrap items-center gap-2">
             目前：
             <StatusLight state={paused ? 'warn' : 'ok'} text={paused ? '暫停中' : '運作中'} />
           </p>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             暫停後不接受新的 AI 批改，已在處理中的會完成；已排隊但還沒開始的會退還點數。
           </p>
           {!confirming ? (
@@ -190,8 +188,8 @@ export function PauseSection({ health, onReauth }: { health: ApiData<AdminHealth
               {paused ? '恢復 AI 批改' : '暫停全站 AI 批改'}
             </button>
           ) : (
-            <div className="mt-3 rounded-xl border border-line bg-surface-2 p-3">
-              <p className="text-[0.95rem]">{paused ? '確定要恢復全站 AI 批改嗎？' : '確定要暫停全站 AI 批改嗎？'}</p>
+            <div className={`mt-3 max-w-xl ${calloutCls}`}>
+              <p>{paused ? '確定要恢復全站 AI 批改嗎？' : '確定要暫停全站 AI 批改嗎？'}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" onClick={toggle} disabled={busy} className={btnPrimary}>
                   {busy ? '處理中…' : paused ? '確定恢復' : '確定暫停'}
@@ -205,9 +203,7 @@ export function PauseSection({ health, onReauth }: { health: ApiData<AdminHealth
         </>
       )}
       {result && (
-        <div className="mt-3">
-          <Notice tone={result.ok ? 'success' : 'error'}>{result.message}</Notice>
-        </div>
+        <Notice tone={result.ok ? 'success' : 'error'} className="mt-3">{result.message}</Notice>
       )}
     </AdminSection>
   );

@@ -25,12 +25,12 @@ describe('btn()', () => {
     expect(tokens(btn('primary', 'icon'))).toContain('lg:size-10');
   });
 
-  it('樣式：只用語意 token；primary 實心、secondary 外框用 line-strong、danger 紅底、文字型沒有底色', () => {
+  it('樣式：只用語意 token；primary 實心、secondary 淡底、沒有框線、danger 紅底、文字型沒有底色', () => {
     expect(tokens(btn('primary'))).toEqual(expect.arrayContaining(['bg-primary', 'text-on-primary', 'hover:bg-primary-hover']));
-    expect(tokens(btn('secondary'))).toEqual(expect.arrayContaining(['border-line-strong', 'bg-surface', 'text-fg']));
+    expect(tokens(btn('secondary'))).toEqual(expect.arrayContaining(['border-transparent', 'bg-primary-soft', 'text-fg']));
     expect(tokens(btn('danger'))).toEqual(expect.arrayContaining(['bg-bad', 'text-on-primary']));
     expect(tokens(btn('danger-ghost'))).toEqual(expect.arrayContaining(['text-bad', 'hover:bg-bad-soft']));
-    expect(tokens(btn('ghost'))).toEqual(expect.arrayContaining(['text-primary', 'hover:bg-primary-soft']));
+    expect(tokens(btn('ghost'))).toEqual(expect.arrayContaining(['text-primary', 'underline', 'hover:bg-primary-soft']));
     expect(tokens(btn('link'))).toEqual(expect.arrayContaining(['text-primary', 'underline']));
     for (const v of ['primary', 'secondary', 'ghost', 'danger', 'danger-ghost', 'link'] as ButtonVariant[]) {
       const cls = btn(v);
@@ -39,7 +39,7 @@ describe('btn()', () => {
     }
   });
 
-  it('停用不是半透明：實心與外框按鈕換成 surface-2 底＋muted 字；disabled 與 aria-disabled 同一組', () => {
+  it('停用不是半透明：實心與淡底按鈕換成 surface-2 底＋muted 字；disabled 與 aria-disabled 同一組', () => {
     for (const v of ['primary', 'secondary', 'danger'] as ButtonVariant[]) {
       expect(tokens(btn(v)), v).toEqual(
         expect.arrayContaining([
@@ -54,6 +54,14 @@ describe('btn()', () => {
     }
     expect(tokens(btn('ghost'))).toEqual(expect.arrayContaining(['disabled:text-muted', 'aria-disabled:text-muted']));
     expect(btn('primary')).not.toMatch(/disabled:opacity/);
+  });
+
+  it('不是膠囊：圓角用 rounded-control', () => {
+    for (const v of ['primary', 'secondary', 'ghost', 'danger', 'danger-ghost'] as ButtonVariant[]) {
+      expect(tokens(btn(v)), v).toContain('rounded-control');
+      expect(btn(v), v).not.toMatch(/rounded-full/);
+    }
+    expect(iconBtnCls).not.toMatch(/rounded-full/);
   });
 
   it('extra 接在最後；link 不撐左右內距', () => {

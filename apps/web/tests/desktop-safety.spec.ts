@@ -10,6 +10,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, fakeBackend, ok, signedInMe } from './support/backend';
+import { chooseOption } from './support/options';
 
 const ATTEMPT_KEY = 'gsat-exam-attempt:v1:gsat-115';
 
@@ -26,7 +27,7 @@ async function startExamMode(page: Page) {
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await expect(page.getByText(/已答 1／53/)).toBeVisible();
 }
 
@@ -117,14 +118,16 @@ test.describe('交卷與清除', () => {
     const q7 = page.locator('#q-7');
     await expect(q7.getByRole('radio').first()).toBeFocused();
     // 平滑捲動：等捲完（toBeInViewport 會重試）。
-    await expect(q7.getByRole('radio').first()).toBeInViewport({ ratio: 1 });
-    // 也沒有被 sticky 工具列蓋住：選項正中央那一點就是這個選項（或包著它的 label）。
+    // 選項是看得到的那一列（原生 radio 只有 1px，見 components/ui/OptionRow.tsx）。
+    const firstRow = q7.locator('label').first();
+    await expect(firstRow).toBeInViewport({ ratio: 1 });
+    // 也沒有被 sticky 工具列蓋住：選項正中央那一點就是這一列。
     await expect
       .poll(() =>
-        q7.getByRole('radio').first().evaluate((el) => {
+        firstRow.evaluate((el) => {
           const r = el.getBoundingClientRect();
           const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return !!hit && (hit === el || el.contains(hit) || !!hit.closest('label')?.contains(el));
+          return !!hit && el.contains(hit);
         }),
       )
       .toBe(true);
@@ -134,7 +137,7 @@ test.describe('交卷與清除', () => {
   test('題庫練習：按「交卷」焦點在「繼續作答」；確認列列出未作答題號（不限時，沒有剩餘時間）', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/practice/reading/basic');
-    await page.locator('[id^="q-"]').filter({ has: page.getByRole('radio') }).first().getByRole('radio').first().check();
+    await chooseOption(page.locator('[id^="q-"]').filter({ has: page.getByRole('radio') }).first().getByRole('radio').first());
     await expect(page.getByText(/已答 1／\d+/)).toBeVisible();
     await page.getByRole('button', { name: '交卷', exact: true }).click();
     const confirm = page.getByRole('group', { name: '確認交卷' });
@@ -149,7 +152,7 @@ test.describe('交卷與清除', () => {
     await page.goto('/mock/gsat-115');
     await page.getByRole('button', { name: '不預估，直接開始' }).click();
     await expect(page.getByRole('timer')).toBeVisible();
-    await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+    await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
     await page.locator('#q-1').getByRole('button', { name: '標記第 1 題，稍後檢查' }).click();
     await page.getByRole('button', { name: '交卷', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: '確定要交卷嗎？' });
@@ -259,7 +262,7 @@ test.describe('計時中離開確認', () => {
     await home.click();
     await dialog.getByRole('button', { name: '離開' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole('heading', { level: 1, name: '學測英文中心' })).toBeVisible();
+    await expect(page.getByTestId('primary-step').getByRole('heading', { level: 1 })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -276,7 +279,7 @@ test.describe('計時中離開確認', () => {
     // 換一份、練習模式：不問。
     await page.goto('/exams/gsat-114');
     await page.getByRole('button', { name: '開始作答' }).click();
-    await page.locator('#q-1').getByRole('radio').first().check();
+    await chooseOption(page.locator('#q-1').getByRole('radio').first());
     await sidebar.getByRole('link', { name: '模擬考', exact: true }).click();
     await expect(page).toHaveURL(/\/mock$/);
     await expect(dialog).toHaveCount(0);
@@ -292,7 +295,7 @@ test.describe('語言標記與清單名稱', () => {
     // 區域本身（名稱「選文」）不標 en，裡面的英文文字才標。
     await expect(passage).not.toHaveAttribute('lang', 'en');
     const firstCard = page.locator('[id^="q-"]').filter({ has: page.getByRole('radio') }).first();
-    await expect(firstCard.locator('legend [lang="en"]').first()).toBeVisible();
+    await expect(firstCard.locator('[id$="-stem"] [lang="en"]').first()).toBeVisible();
     await expect(firstCard.locator('label [lang="en"]')).not.toHaveCount(0);
 
     await page.goto('/exams/gsat-115');
@@ -303,11 +306,15 @@ test.describe('語言標記與清單名稱', () => {
 
     await expect(page.locator('aside[data-sidebar]').getByRole('navigation', { name: '主要導覽' })).toMatchAriaSnapshot(`
       - navigation "主要導覽":
-        - list "開始"
-        - list "單字"
-        - list "選擇題型"
-        - list "混合題與非選擇題"
-        - list "實戰"
+        - list "全站":
+          - listitem
+          - listitem
+          - listitem
+          - listitem
+          - listitem
+          - listitem:
+            - button "歷屆試題" [expanded]
+            - list "歷屆試題"
     `);
   });
 });

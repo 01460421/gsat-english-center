@@ -25,7 +25,7 @@ function Notice({ title, text, again }: { title: string; text: string; again: st
   return (
     <section className="space-y-3 py-2">
       <title>{`${title}｜題庫練習｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+      <h1 className="text-title">{title}</h1>
       <p className="text-muted">{text}</p>
       <Link to={again} className={btn('primary', 'md')}>
         做這一組

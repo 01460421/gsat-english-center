@@ -68,7 +68,7 @@ export function FollowupComposer({
 
   if (rounds >= ASSIST_LIMITS.followupsPerCase) {
     return (
-      <p className="rounded-xl border border-line bg-surface-2 px-4 py-3">
+      <p className="rounded-control bg-surface-2 px-4 py-3">
         這題已經追問 {ASSIST_LIMITS.followupsPerCase} 次，建議開新的一題，或把疑問寫進學習報告的回饋。
       </p>
     );
@@ -92,17 +92,17 @@ export function FollowupComposer({
 
   return (
     <form
-      className={`${cardFrameCls} p-4 space-y-3`}
+      className={`${cardFrameCls} space-y-4 py-5`}
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
       }}
     >
-      <label htmlFor={`${id}-text`} className="font-semibold">
+      <label htmlFor={`${id}-text`} className="block text-card font-bold">
         還有問題？繼續追問
       </label>
       {chips.length > 0 && (
-        <ul aria-label="建議問題" className="flex flex-wrap gap-2">
+        <ul aria-label="建議問題" className="mt-2 flex flex-wrap gap-2">
           {chips.map((c) => (
             <li key={c}>
               <button
@@ -136,7 +136,7 @@ export function FollowupComposer({
       </p>
       <div className="flex flex-wrap items-end gap-4">
         <fieldset>
-          <legend className="text-sm font-medium">回答方式</legend>
+          <legend className="text-meta font-medium">回答方式</legend>
           <div className="mt-1 flex gap-2">
             {(
               [
@@ -153,7 +153,7 @@ export function FollowupComposer({
         </fieldset>
         {labels.length > 1 && (
           <div>
-            <label htmlFor={`${id}-label`} className="text-sm font-medium">
+            <label htmlFor={`${id}-label`} className="text-meta font-medium">
               問的是第幾題
             </label>
             <Select id={`${id}-label`} value={label} onChange={(e) => setLabel(e.currentTarget.value)} wrapperClassName="w-full mt-1">
@@ -172,7 +172,7 @@ export function FollowupComposer({
           <Send aria-hidden="true" className="size-4" />
           {sending ? '送出中…' : `送出追問（用 ${points} 點）`}
         </button>
-        {disabledReason && <p className="text-sm text-muted">{disabledReason}</p>}
+        {disabledReason && <p className="text-meta text-muted">{disabledReason}</p>}
       </div>
       {error && <ErrorMessage view={error} />}
     </form>

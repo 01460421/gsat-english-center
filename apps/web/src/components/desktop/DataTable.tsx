@@ -169,7 +169,7 @@ export function DataTable<T>({
                   <button
                     type="button"
                     onClick={() => toggleSort(c.id)}
-                    className={`inline-flex items-center gap-1 rounded hover:text-fg ${c.srOnlyHeader ? 'sr-only' : ''}`}
+                    className={`inline-flex min-h-8 items-center gap-1 rounded hover:text-fg ${c.srOnlyHeader ? 'sr-only' : ''}`}
                   >
                     {c.header}
                     <SortIcon aria-hidden="true" className={`size-3.5 ${sorting ? 'text-fg' : 'text-muted'}`} />
@@ -213,7 +213,7 @@ export function DataTable<T>({
                             state={link.state}
                             title={link.title}
                             data-row-link=""
-                            className="font-semibold text-primary underline-offset-2 hover:underline"
+                            className="inline-block py-0.5 font-semibold text-primary underline"
                           >
                             {link.label}
                           </Link>

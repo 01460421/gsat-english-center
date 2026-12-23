@@ -61,6 +61,22 @@ describe('Dialog', () => {
     });
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  it('對話框裡再開確認框：Esc 只關最上面那一個', () => {
+    const onOuter = vi.fn();
+    const onInner = vi.fn();
+    render(
+      <Dialog open title="對話列表" onClose={onOuter}>
+        <Dialog open title="刪除這段對話？" onClose={onInner} />
+      </Dialog>,
+    );
+    // React 會把 cancel 事件沿著元件樹往上傳，外層不能跟著關。
+    act(() => {
+      screen.getByRole('dialog', { name: '刪除這段對話？' }).dispatchEvent(new Event('cancel', { cancelable: true }));
+    });
+    expect(onInner).toHaveBeenCalledTimes(1);
+    expect(onOuter).not.toHaveBeenCalled();
+  });
 });
 
 function ToastHarness({ withAction = false }: { withAction?: boolean }) {

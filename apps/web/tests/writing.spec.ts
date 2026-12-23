@@ -122,7 +122,8 @@ test('後端沒部署：首頁與寫作頁照常、沒有登入按鈕，中譯�
   };
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: '學測英文中心' })).toBeVisible();
+  // 首頁的 h1 是下一件事（highlighter-redesign.md §3）。
+  await expect(page.getByTestId('primary-step').getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByText('後端未連線')).toBeVisible();
   await noLogin();
 

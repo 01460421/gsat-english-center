@@ -8,6 +8,7 @@
 import type { SocialFigure, SocialTable } from '@gsat/shared';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { btn } from '../../../components/ui/buttons';
 import { isRemovedFigure, socialFigureUrl } from '../data';
 import { InlineText } from './InlineText';
 
@@ -18,13 +19,13 @@ export function FigureFrame({ figure, zoomed, id }: { figure: SocialFigure; zoom
   const inline = Math.max(Math.round(figure.width / 1.6), Math.min(figure.width, 240));
   if (isRemovedFigure(figure)) {
     return (
-      <span className="block rounded-lg border border-dashed border-line p-3 text-sm text-muted">
+      <span className="block rounded-nav border border-dashed border-line-strong p-3 text-meta text-muted">
         {figure.label && `${figure.label}：`}圖片已移除，請看官方試題。圖的說明：{figure.alt}
       </span>
     );
   }
   if (failed) {
-    return <span className="block rounded-lg border border-dashed border-line p-3 text-sm text-muted">圖片已移除或暫時讀不到，請看官方試題。圖的說明：{figure.alt}</span>;
+    return <span className="block rounded-nav border border-dashed border-line-strong p-3 text-meta text-muted">圖片已移除或暫時讀不到，請看官方試題。圖的說明：{figure.alt}</span>;
   }
   return (
     <span
@@ -32,7 +33,7 @@ export function FigureFrame({ figure, zoomed, id }: { figure: SocialFigure; zoom
       tabIndex={zoomed ? 0 : undefined}
       role={zoomed ? 'group' : undefined}
       aria-label={zoomed ? `${figure.label ?? '圖片'}（放大，可以捲動）` : undefined}
-      className={`block w-fit max-w-full rounded-lg bg-paper p-1 ring-1 ring-line ${zoomed ? 'max-h-[85dvh] overflow-auto' : ''}`}
+      className={`block w-fit max-w-full rounded-nav bg-paper p-1 ring-1 ring-line ${zoomed ? 'max-h-[85dvh] overflow-auto' : ''}`}
     >
       <img
         src={socialFigureUrl(figure.file)}
@@ -57,7 +58,7 @@ export function ZoomButton({ name, zoomed, onToggle, controls }: { name: string;
       onClick={onToggle}
       aria-pressed={zoomed}
       aria-controls={controls}
-      className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline-offset-2 hover:underline"
+      className={btn('link', 'sm', 'min-h-11!')}
     >
       <Icon aria-hidden="true" className="size-4" />
       {zoomed ? '縮回' : '放大'}
@@ -118,13 +119,13 @@ export function SocialTableView({ table }: { table: SocialTable }) {
   return (
     <div className="space-y-1">
       {(table.caption || form) && (
-        <p className="text-sm font-semibold">
+        <p className="text-meta font-semibold">
           {table.caption}
           {form && <span className={table.caption ? 'ml-2 font-normal text-muted' : ''}>作答表格（請照樣畫在紙上作答）</span>}
         </p>
       )}
-      <div ref={frameRef} className="max-w-full overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={name}>
-        <table className="w-full border-collapse text-sm">
+      <div ref={frameRef} className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={name}>
+        <table className="w-full border-collapse text-meta">
           <caption className="sr-only">{name}</caption>
           {table.header_rows > 0 && (
             <thead className="bg-surface-2">
@@ -159,8 +160,8 @@ export function SocialTableView({ table }: { table: SocialTable }) {
           </tbody>
         </table>
       </div>
-      {overflow && <p className="text-xs text-muted">表格比畫面寬，可以左右捲動。</p>}
-      {table.note && <p className="text-xs text-muted">註：{table.note}</p>}
+      {overflow && <p className="text-meta text-muted">表格比畫面寬，可以左右捲動。</p>}
+      {table.note && <p className="text-meta text-muted">註：{table.note}</p>}
     </div>
   );
 }

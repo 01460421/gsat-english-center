@@ -27,7 +27,6 @@
  * 有 3 題以上錯時，另有「針對這份的錯題組一份加強卷」（from=paper:{代號}）。
  */
 import { TIER_LABELS, TIERS, type Tier } from '@gsat/shared';
-import { CircleAlert } from 'lucide-react';
 import { Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { DataLoadError, forgetFailedLoads } from '../../../data/client';
@@ -77,7 +76,9 @@ import { recordOutcomesOnce } from '../../assistant/entries';
 import { bankPaperOutcomes } from '../../assistant/outcomeBuilders';
 import { bankAttemptPath } from '../../writing/bank/data';
 import { btn } from '../../../components/ui/buttons';
-import { cardCls, resultCardCls, resultCardHeadCls } from '../../../components/ui/Card';
+import { alertCls } from '../../../components/ui/Alert';
+import { calloutCls, cardCls } from '../../../components/ui/Card';
+import { ScrollRegion, tableCls, tdCls, thCls } from '../../../components/ui/Table';
 
 /** 交卷原因（同 MockReportPage 的 REASON_TEXT）。 */
 const REASON_TEXT: Record<NonNullable<MockAttemptRecord['submitReason']>, string> = {
@@ -156,12 +157,9 @@ function StatusNotes({ statuses, slots }: { statuses: readonly SlotStatus[]; slo
   const items = statusNoteItems(statuses, slots);
   if (items.length === 0) return null;
   return (
-    <ul aria-label="題組狀態" className="space-y-1 rounded-xl border border-badge-line bg-badge-bg px-4 py-3 text-sm text-badge-fg">
+    <ul aria-label="題組狀態" className={alertCls('info', 'space-y-1')}>
       {items.map((t) => (
-        <li key={t} className="flex gap-2">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{t}</span>
-        </li>
+        <li key={t}>{t}</li>
       ))}
     </ul>
   );
@@ -193,18 +191,18 @@ function TierSectionTable({ paper, outcomes }: { paper: BankPaper; outcomes: rea
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby={`${id}-title`} className={cardCls}>
-      <h2 id={`${id}-title`} className="mb-3 text-lg font-semibold">
+      <h2 id={`${id}-title`} className="mb-3 text-section font-bold">
         各難度、各大題得分率
       </h2>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="各難度、各大題得分率">
-        <table className="w-full min-w-[16rem] border-collapse text-sm">
+        <ScrollRegion label="各難度、各大題得分率">
+        <table className={`${tableCls} min-w-[16rem]`}>
           <thead>
-            <tr className="border-b border-line text-left text-muted">
-              <th scope="col" className="py-2 pr-3 font-medium">
+            <tr>
+              <th scope="col" className={thCls}>
                 大題
               </th>
               {tiers.map((t) => (
-                <th key={t} scope="col" className="py-2 pr-3 font-medium whitespace-nowrap">
+                <th key={t} scope="col" className={thCls}>
                   {TIER_LABELS[t]}
                 </th>
               ))}
@@ -212,12 +210,12 @@ function TierSectionTable({ paper, outcomes }: { paper: BankPaper; outcomes: rea
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.section} className="border-b border-line last:border-0">
-                <th scope="row" className="py-2 pr-3 text-left font-normal">
+              <tr key={r.section}>
+                <th scope="row" className={`${tdCls} font-semibold`}>
                   {SECTION_NAMES[r.section]}
                 </th>
                 {r.cells.map((c, i) => (
-                  <td key={tiers[i]} className="py-2 pr-3 tabular-nums">
+                  <td key={tiers[i]} className={`${tdCls} tabular-nums`}>
                     {c && c.max > 0 ? `${formatPoints(c.earned)}／${formatPoints(c.max)}（${percent(c.earned, c.max)}%）` : '—'}
                   </td>
                 ))}
@@ -225,7 +223,7 @@ function TierSectionTable({ paper, outcomes }: { paper: BankPaper; outcomes: rea
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </section>
   );
 }
@@ -261,7 +259,7 @@ function RandomAgainButton({ entry }: { entry: WeakPaperEntry }) {
         {busy ? '組卷中…' : '再抽一份（同設定）'}
       </button>
       {error && (
-        <p role="alert" className="w-full text-sm font-medium text-bad">
+        <p role="alert" className="w-full text-meta font-medium text-bad">
           {error}
         </p>
       )}
@@ -369,36 +367,36 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
     <div className="space-y-6">
       <header>
         <title>{`${label}${kind ? '' : '模擬考'}成績單｜${APP_NAME}`}</title>
-        <p className="text-sm text-muted">{kind ? `學習助手加強卷・卷號 ${paper.code}` : `模擬考成績單・${paper.exam.title}`}</p>
-        <h1 id={titleId} className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">
+        <p className="text-meta text-muted">{kind ? `學習助手加強卷・卷號 ${paper.code}` : `模擬考成績單・${paper.exam.title}`}</p>
+        <h1 id={titleId} className="mt-1 text-title lg:text-title-lg">
           {label}
           {kind ? '' : '模擬考'}成績單
         </h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-meta text-muted">
           卷號 {paper.code}・{record.submittedAt ? formatDateTime(record.submittedAt) : ''}・{record.strict ? '實考模式' : '考試模式'}・用時 {formatDuration(report.usedSec)}
           {report.awaySec > 0 ? `（含離開頁面 ${formatDuration(report.awaySec)}）` : ''}・{record.submitReason ? REASON_TEXT[record.submitReason] : ''}
         </p>
         {record.submitReason === 'expired' && (
-          <p className="mt-2 rounded-xl bg-badge-bg px-4 py-2 text-sm text-badge-fg">已超過作答時間，以最後存檔的作答計分。</p>
+          <p className={alertCls('info', 'mt-3')}>已超過作答時間，以最後存檔的作答計分。</p>
         )}
       </header>
 
       {report.pendingMax > 0 && (
-        <p role="status" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm">
+        <p role="status" className={alertCls('info')}>
           中譯英與作文尚未自評，總分暫不含 {formatPoints(report.pendingMax)} 分{showAdvice ? '（不影響下面的難度建議）' : ''}。
-          <a href="#self-assessment" className="ml-1 font-semibold text-primary underline">
+          <a href="#self-assessment" className="inline-flex min-h-11 items-center font-semibold underline lg:min-h-0">
             前往自評
           </a>
         </p>
       )}
 
-      <section aria-label="原得總分" className={resultCardCls}>
-        <p className={`${resultCardHeadCls} text-sm text-muted`}>原得總分</p>
-        <p className="text-5xl font-bold tabular-nums">
+      <section aria-label="原得總分" className={cardCls}>
+        <h2 className="text-meta text-muted">原得總分</h2>
+        <p className="text-hero-lg tabular-nums">
           {formatPoints(report.raw)}
-          <span className="text-xl font-normal text-muted">／{formatPoints(report.fullScore)}</span>
+          <span className="text-section font-normal text-muted">／{formatPoints(report.fullScore)}</span>
         </p>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-meta text-muted">
           選擇題與混合題（自動計分）{formatPoints(objective.earned)}／{formatPoints(objective.max)}
           {hasWriting || !kind ? (
             <>
@@ -409,11 +407,11 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
         {predicted !== null && (
           <p className="mt-2">
             你預估 {predicted} 分，實得 {formatPoints(report.raw)} 分（{signedPoints(report.raw - predicted)}）
-            {report.pendingMax > 0 && <span className="text-sm text-muted">；中譯英與作文自評完成後再比較一次</span>}。
+            {report.pendingMax > 0 && <span className="text-meta text-muted">；中譯英與作文自評完成後再比較一次</span>}。
           </p>
         )}
         {deduction && (
-          <p className="mt-2 text-sm">
+          <p className="mt-2 text-meta">
             扣掉做過、已下架或不計分的 {deduction.count} 題（{rangeText(deduction.ranges)}）：
             <strong className="tabular-nums">
               得分 {formatPoints(deduction.earned)}／滿分 {formatPoints(deduction.max)}
@@ -422,11 +420,11 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
           </p>
         )}
         {printed && printed.keyChanged.length > 0 && (
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             紙本卷號 {paperNumber(printed.from)}：{labelsText(printed.keyChanged)}的答案已更正，以線上為準計分。
           </p>
         )}
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-meta text-muted">
           {kind === 'w' && weakEntry?.request?.balanced
             ? '加強卷只記原始分數、不換算級分：這次不是針對弱點，各選擇題大題各練一組，題型與配分同學測。'
             : kind === 'w'
@@ -435,9 +433,11 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
               ? '加強卷只記原始分數、不換算級分：題型與配分同學測，題目依你的設定挑選，沒有和正式考試等化。'
               : '本站自組卷只記原始分數，不換算級分：題型與配分同學測，難度依你選的等級，沒有和正式考試等化。'}
         </p>
+        <div className="mt-3 empty:hidden">
+          <UpdateReportLink />
+          <FocusPaperEntry from={`paper:${paper.id}`} wrong={wrong} />
+        </div>
       </section>
-      <UpdateReportLink />
-      <FocusPaperEntry from={`paper:${paper.id}`} wrong={wrong} />
 
       {(kind === 'w' || kind === 'f') && !weakEntry?.request?.balanced && (
         <DrillTargetsTable paper={paper} entry={weakEntry} outcomes={outcomes} attemptId={record.id} ready={recorded} />
@@ -445,20 +445,20 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
 
       {showAdvice && (
         <section aria-labelledby={`${titleId}-advice`} className={cardCls}>
-          <h2 id={`${titleId}-advice`} className="text-lg font-semibold">
+          <h2 id={`${titleId}-advice`} className="text-section font-bold">
             下一步建議
           </h2>
           {kind === 'f' ? (
-            <p className="mt-2 font-medium">這份卷子偏重你的弱點，得分率會比一般自組卷低；要判斷換不換難度，請做一份一般的自組模擬考。</p>
+            <p className="mt-2 max-w-3xl font-semibold">這份卷子偏重你的弱點，得分率會比一般自組卷低；要判斷換不換難度，請做一份一般的自組模擬考。</p>
           ) : (
             <>
               {ratePct !== null && (
-                <p className="mt-1 text-sm text-muted">
+                <p className="mt-1 text-meta text-muted">
                   選擇題與混合題{deduction ? '（扣掉做過、已下架或不計分的題組）' : ''}的得分率 {ratePct}%（
                   {formatPoints(deduction?.objectiveEarned ?? objective.earned)}／{formatPoints(deduction?.objectiveMax ?? objective.max)}）
                 </p>
               )}
-              <p className="mt-2 font-medium">{advice.text}</p>
+              <p className="mt-2 max-w-3xl font-semibold">{advice.text}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {advice.nextTiers.map((t) => (
                   <Link key={t} to={newPaperPath(t)} className={t === advice.nextTiers[0] ? primaryLink : secondaryLink}>
@@ -472,12 +472,12 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
                     </Link>
                   ))}
               </div>
-              <ul className="mt-3 ml-5 list-disc space-y-1 text-xs text-muted">
+              <ul className="mt-3 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
                 <li>建議只看選擇題與混合題（自動計分）的得分率：70% 以上建議往上一級、未滿 40% 建議往下一級。門檻依出題設計（每一級的目標族群上緣約答對七成），尚未用作答資料校正。</li>
                 <li>中譯英與作文的自評分數另外列，不影響這個建議。</li>
                 <li>
                   想知道級分：做 111–115 學測模擬考，那些卷子有官方對照表可以換算。
-                  <Link to="/mock" className="ml-1 text-primary underline underline-offset-2">
+                  <Link to="/mock" className="ml-1 text-fg underline">
                     看卷別
                   </Link>
                 </li>
@@ -492,12 +492,12 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
       {kind === 'r' && <TierSectionTable paper={paper} outcomes={outcomes} />}
 
       <section aria-labelledby={`${titleId}-sections`} className={cardCls}>
-        <h2 id={`${titleId}-sections`} className="mb-3 text-lg font-semibold">
+        <h2 id={`${titleId}-sections`} className="mb-3 text-section font-bold">
           各大題得分與用時
         </h2>
         {/* 自組卷沒有全國答題統計：整欄省略（混合題的填充、簡答已自動判分，不算「沒有逐題統計」）。 */}
         <SectionTable report={{ ...report, noNationalStats: true }} />
-        <ul className="mt-2 ml-5 list-disc space-y-1 text-xs text-muted">
+        <ul className="mt-2 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
           <li>建議時間是本站依題量估計的參考值（合計 {suggestedTotal} 分鐘）；用時只算頁面開著、停在該大題的時間，離開頁面的時間另計。</li>
           <li>本站自組卷沒有全國答題統計，所以沒有全國期望得分。混合題的填充、簡答依本站的可接受答案自動判分。</li>
         </ul>
@@ -519,7 +519,7 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
       <ExamPdfDownload exam={paper.exam} mockMeta={pdfMeta} defaultSiteVersion="full" onDownloaded={() => recordBankPdfDownload(paper)} />
 
       <nav aria-label="接下來" className="flex flex-wrap gap-2">
-        <Link to={`/mock/${paper.id}`} className={kind === 'w' || kind === 'f' || kind === 'r' ? secondaryLink : primaryLink}>
+        <Link to={`/mock/${paper.id}`} className={kind === 'w' || kind === 'f' || kind === 'r' || (showAdvice && advice.nextTiers.length > 0) ? secondaryLink : primaryLink}>
           再做一次
         </Link>
         {(kind === 'w' || kind === 'f') && (
@@ -552,7 +552,7 @@ function Message({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="py-6">
       <title>{`${title}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">{title}</h1>
+      <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>
     </section>
   );
@@ -573,13 +573,13 @@ function HistoryOnly({ record, tier }: { record: MockAttemptRecord; tier: Tier |
         這裡只顯示交卷時記下的原始分數。
       </p>
       {entry && (
-        <section aria-label="原得總分" className={`${resultCardCls} text-fg`}>
-          <p className={`${resultCardHeadCls} text-sm text-muted`}>原得總分（卷號 {paperNumber(record.paperId)}・{formatDateTime(entry.submittedAt)}）</p>
-          <p className="text-5xl font-bold tabular-nums">
+        <section aria-label="原得總分" className={`${calloutCls} text-fg`}>
+          <p className="text-meta text-muted">原得總分（卷號 {paperNumber(record.paperId)}・{formatDateTime(entry.submittedAt)}）</p>
+          <p className="text-hero-lg tabular-nums">
             {formatPoints(entry.raw)}
-            <span className="text-xl font-normal text-muted">／{formatPoints(fullScore)}</span>
+            <span className="text-section font-normal text-muted">／{formatPoints(fullScore)}</span>
           </p>
-          {entry.pendingMax > 0 && <p className="mt-1 text-sm text-muted">中譯英與作文有 {formatPoints(entry.pendingMax)} 分沒有自評，不含在總分裡。</p>}
+          {entry.pendingMax > 0 && <p className="mt-1 text-meta text-muted">中譯英與作文有 {formatPoints(entry.pendingMax)} 分沒有自評，不含在總分裡。</p>}
         </section>
       )}
       <div className="flex flex-wrap gap-2">

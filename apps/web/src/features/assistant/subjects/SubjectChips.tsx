@@ -15,7 +15,7 @@ export function SubjectChips({ open, value, onChange }: { open: readonly AssistS
     <fieldset className="space-y-1" aria-describedby={`${id}-note`}>
       <legend className="sr-only">科目</legend>
       <div className="flex flex-wrap items-center gap-2">
-        <span aria-hidden="true" className="text-sm font-semibold">
+        <span aria-hidden="true" className="text-meta font-semibold">
           科目：
         </span>
         {open.map((s) => {

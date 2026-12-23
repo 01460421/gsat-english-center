@@ -16,6 +16,16 @@
 .math-long {
   padding-block: 0.15em;
 }
+/*
+ * KaTeX 用看不見的撐高元素（.pstrut）排分數與根號，會往上下蓋到隔壁：點某個選項的右半邊，可能點到下一個選項的分數。
+ * 撐高的部分不接收點擊，看得到的字照常可以點、可以選取。
+ */
+.katex .vlist > span {
+  pointer-events: none;
+}
+.katex .vlist > span > :not(.pstrut) {
+  pointer-events: auto;
+}
 /* 列印時不要截斷長公式。 */
 @media print {
   .math-long,

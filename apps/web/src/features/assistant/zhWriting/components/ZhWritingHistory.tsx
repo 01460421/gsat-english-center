@@ -18,6 +18,7 @@ import { secondaryBtn } from '../../components/parts';
 import { listZhExemplars } from '../../lib/assistApi';
 import { ZH_WRITING_COPY, ZH_WRITING_ORIGIN_LABELS, ZH_WRITING_SECTION_SHORT, zhWritingHref } from '../labels';
 import { zhHistoryStatus, zhWritingDisplayTitle } from '../lib';
+import { rowsCls, rowLinkCls } from '../../../../components/ui/Card';
 
 export interface ZhWritingHistoryState {
   items: ZhExemplarListItem[];
@@ -82,26 +83,26 @@ export function ZhWritingHistory({ history, canStart }: { history: ZhWritingHist
   if (status === 'hidden' || status === 'idle') return null;
   return (
     <section aria-labelledby={id} className={`space-y-3 ${card}`} data-testid="zh-writing-history">
-      <h2 id={id} className="text-lg font-semibold">
+      <h2 id={id} className="text-section font-bold">
         {ZH_WRITING_COPY.historyTitle}
       </h2>
-      {status === 'error' && <p className="text-sm text-muted">{ZH_WRITING_COPY.historyFailed}</p>}
+      {status === 'error' && <p className="text-meta text-muted">{ZH_WRITING_COPY.historyFailed}</p>}
       {status === 'loading' && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           讀取中…
         </p>
       )}
-      {status === 'ready' && items.length === 0 && <p className="text-sm text-muted">{canStart ? ZH_WRITING_COPY.historyEmpty : ZH_WRITING_COPY.historyEmptyReadOnly}</p>}
+      {status === 'ready' && items.length === 0 && <p className="text-meta text-muted">{canStart ? ZH_WRITING_COPY.historyEmpty : ZH_WRITING_COPY.historyEmptyReadOnly}</p>}
       {items.length > 0 && (
-        <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+        <ul className={rowsCls}>
           {items.map((item) => {
             const st = zhHistoryStatus(item);
             return (
               <li key={item.case_id}>
-                <Link to={zhWritingHref(item.case_id)} className="flex min-h-14 items-center gap-3 px-4 py-3 lg:hover:bg-surface-2">
+                <Link to={zhWritingHref(item.case_id)} className={rowLinkCls}>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium break-words">{zhWritingDisplayTitle(item.title)}</span>
-                    <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+                    <span className="block text-card font-bold break-words">{zhWritingDisplayTitle(item.title)}</span>
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-muted">
                       <span>{ZH_WRITING_ORIGIN_LABELS[item.origin]}</span>
                       {item.section && <span>{ZH_WRITING_SECTION_SHORT[item.section]}</span>}
                       <span className={st.tone === 'failed' ? 'text-bad' : st.tone === 'pending' ? 'font-medium text-fg' : undefined}>{st.text}</span>

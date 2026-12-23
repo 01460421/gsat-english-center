@@ -7,7 +7,7 @@ import { btn } from '../../components/ui/buttons';
 import { checkInputCls } from '../../components/ui/Check';
 import { fieldCls as baseFieldCls } from '../../components/ui/fields';
 
-export { cardCls } from '../../components/ui/Card';
+export { calloutCls } from '../../components/ui/Card';
 
 /** 按鈕：共用元件（components/ui/buttons.ts，設計文件 css-overhaul §4.1）。btnDanger 是觸發破壞性動作的紅字按鈕（danger-ghost）。 */
 export const btnPrimary = btn('primary', 'md');
@@ -20,9 +20,12 @@ export const fieldCls = `${baseFieldCls} lg:max-w-md`;
 /** 標籤：共用元件（components/ui/fields.ts）。 */
 export { labelCls } from '../../components/ui/fields';
 
-export const sectionTitleCls = 'text-lg font-semibold';
+export const sectionTitleCls = 'text-section font-bold';
 
 /** 文字旁的 checkbox（同意條款）：共用的 20px 原生元件，和第一行字對齊。 */
 export const checkboxCls = `mt-0.5 ${checkInputCls}`;
 
-export const pageTitleCls = 'text-2xl font-bold tracking-tight lg:text-3xl';
+export const pageTitleCls = 'text-title lg:text-title-lg';
+
+/** 標題下面的內容：一段接一段，第一段不畫上緣線（標題已經分開了）。 */
+export const pageBodyCls = 'mt-6 grid grid-cols-1 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0 [&>section+section]:border-t [&>section+section]:border-line [&>section+section]:pt-6 lg:[&>section+section]:pt-8';

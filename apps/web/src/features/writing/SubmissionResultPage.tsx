@@ -81,7 +81,9 @@ import { countEnglishWords, countParagraphs } from './lib/text';
 import { useDescribeContext, useErrorView, useRefreshMeOnConsentError } from './lib/useErrorView';
 import { deleteSubmission, getAiOp, updateSubmission, type AiTaskPath } from './lib/writingApi';
 import { ExemplarsButton } from './exemplars/components/ExemplarsButton';
-import { DisclosureChevron, disclosureSummaryCls } from '../../components/ui/Disclosure';
+import { DisclosureChevron, disclosureSummaryCls, Disclosure } from '../../components/ui/Disclosure';
+import { calloutCls } from '../../components/ui/Card';
+import { btn } from '../../components/ui/buttons';
 
 export default function SubmissionResultPage() {
   const { id = '' } = useParams();
@@ -89,7 +91,7 @@ export default function SubmissionResultPage() {
   const { me, loading } = useMe();
   const location = useLocation();
   return (
-    <article>
+    <article className="max-w-4xl">
       <title>{`批改結果｜${APP_NAME}`}</title>
       <BackLink to="/writing">寫作練習</BackLink>
       {loading ? (
@@ -99,19 +101,19 @@ export default function SubmissionResultPage() {
         </>
       ) : !features.auth ? (
         <>
-          <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">批改結果</h1>
+          <h1 className="text-title lg:text-title-lg">批改結果</h1>
           <div className="mt-4">
             <AiAccessNotice access={{ state: 'off' }} />
           </div>
         </>
       ) : !me.user ? (
         <>
-          <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">批改結果</h1>
+          <h1 className="text-title lg:text-title-lg">批改結果</h1>
           <div className="mt-4">
             <Notice>
               <p>
                 批改紀錄只有本人看得到，請先
-                <a href={loginHref(location.pathname)} className="mx-1 font-medium text-primary underline underline-offset-2">
+                <a href={loginHref(location.pathname)} className="mx-1 font-medium text-primary underline">
                   用 Google 登入
                 </a>
                 。
@@ -235,21 +237,21 @@ function Pending({ label, slow, stopped }: { label: string; slow: boolean; stopp
   if (stopped) {
     return (
       <section className={`space-y-2 ${card}`}>
-        <p className="flex items-center gap-2 text-lg font-semibold">
+        <p className="flex items-center gap-2 text-section font-bold">
           <CirclePause aria-hidden="true" className="size-5 text-muted" />
           {label}
         </p>
-        <p className="text-sm text-muted">自動更新已停止（原因見上方）。按「再試一次」或重新整理頁面，就能看到最新進度。</p>
+        <p className="text-meta text-muted">自動更新已停止（原因見上方）。按「再試一次」或重新整理頁面，就能看到最新進度。</p>
       </section>
     );
   }
   return (
-    <section className={`space-y-2 ${card}`} aria-live="polite">
-      <p className="flex items-center gap-2 text-lg font-semibold">
+    <section className={calloutCls} aria-live="polite">
+      <p className="flex items-center gap-2 text-section font-bold">
         <Loader2 aria-hidden="true" className="size-5 animate-spin text-primary motion-reduce:animate-none" />
         {label}
       </p>
-      <p className="text-sm text-muted">通常 20–60 秒完成，這一頁會自動更新。</p>
+      <p className="text-meta text-muted">通常 20–60 秒完成，這一頁會自動更新。</p>
       {slow && (
         <Notice>
           <p>
@@ -322,15 +324,15 @@ function CustomPromptSection({
     );
   }
   return (
-    <details className={`group ${card}`} open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
+    <details className="group border-t border-line pt-2" open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
       <summary className={disclosureSummaryCls}>
         你提供的題目
         <DisclosureChevron />
       </summary>
-      <div className="mt-2 space-y-3">
+      <div className="space-y-3 pt-1 pb-2">
         {editing ? (
           <CustomPromptForm value={draft} onChange={onDraft} check={check} serverError={serverError} confirmed={null} idPrefix="custom">
-            {prompt.hidden && <p className="text-sm text-muted">原本的題目已隱藏，請重新輸入整份題目（只貼題目本身）。</p>}
+            {prompt.hidden && <p className="text-meta text-muted">原本的題目已隱藏，請重新輸入整份題目（只貼題目本身）。</p>}
             <div className="flex flex-wrap gap-2">
               <button type="button" className={primaryButton} disabled={saving || !check.ok} onClick={onSave}>
                 {saving ? '儲存中…' : '儲存題目'}
@@ -435,7 +437,7 @@ function SubmissionView({ id }: { id: string }) {
   if (!detail) {
     return (
       <>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">批改結果</h1>
+        <h1 className="text-title lg:text-title-lg">批改結果</h1>
         <div className="mt-4 space-y-3">
           <ErrorMessage view={describeError(error, errorContext)} />
           <button type="button" className={secondaryButton} onClick={() => restart()}>
@@ -603,37 +605,10 @@ function SubmissionView({ id }: { id: string }) {
   const gradePoints = taskPoints(quota, detail.kind === 'translation' ? 'translation_grade' : 'essay_grade');
   const ocrFailed = detail.status === 'failed' && detail.kind === 'essay' && detail.input_mode === 'photo' && essayText.trim() === '';
 
-  return (
-    <div className="space-y-4">
-      <header>
-        <title>{`${heading}｜批改結果｜${APP_NAME}`}</title>
-        <p className="text-sm text-muted">
-          {formatUnixTime(detail.created_at)}・{detail.input_mode === 'photo' ? '手寫拍照' : '打字'}・{STATUS_LABELS[detail.status]}
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{heading}</h1>
-        {isBank && (
-          <div className="mt-2">
-            <AiGroupBadge />
-          </div>
-        )}
-      </header>
-
-      {isAiPage && <AiNotice generic={isCustom} />}
-      {bankPrompt?.status === 'outdated' && (
-        <Notice>
-          <p>這題已更新成新版本，參考內容改看新版。</p>
-          {attemptPath && (
-            <Link to={attemptPath} className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
-              看新版題目
-            </Link>
-          )}
-        </Notice>
-      )}
-      {bankPrompt?.status === 'removed' && (
-        <Notice>
-          <p>這題已下架，本站參考內容不再提供。</p>
-        </Notice>
-      )}
+  // 批改完成：先看分數，題目收在結果後面；其他狀態題目放在上面（修改題目的說明寫「請在上方…」）。
+  const graded = detail.status === 'graded' && detail.grading !== null;
+  const promptSections = (
+    <>
       {isCustom && (
         <CustomPromptSection
           prompt={customPrompt}
@@ -657,19 +632,47 @@ function SubmissionView({ id }: { id: string }) {
           }}
         />
       )}
+      {essayStem && (
+        <Disclosure summary="題目" className="border-t border-line pt-2">
+          <p className="max-w-3xl pt-1 pb-2 whitespace-pre-line">{essayStem}</p>
+        </Disclosure>
+      )}
+    </>
+  );
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <title>{`${heading}｜批改結果｜${APP_NAME}`}</title>
+        <h1 className="text-title lg:text-title-lg">{heading}</h1>
+        <p className="mt-1 text-meta text-muted">
+          {formatUnixTime(detail.created_at)}・{detail.input_mode === 'photo' ? '手寫拍照' : '打字'}・{STATUS_LABELS[detail.status]}
+        </p>
+        {isBank && <AiGroupBadge />}
+      </header>
+
+      {/* 批改完成後，這一行放在總分底下（同一塊只有一行 AI 標示）。 */}
+      {isAiPage && !graded && <AiNotice generic={isCustom} />}
+      {bankPrompt?.status === 'outdated' && (
+        <Notice>
+          <p>這題已更新成新版本，參考內容改看新版。</p>
+          {attemptPath && (
+            <Link to={attemptPath} className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline">
+              看新版題目
+            </Link>
+          )}
+        </Notice>
+      )}
+      {bankPrompt?.status === 'removed' && (
+        <Notice>
+          <p>這題已下架，本站參考內容不再提供。</p>
+        </Notice>
+      )}
+      {!graded && promptSections}
       {promptNote && (
         <Notice role="status">
           <p>{promptNote}</p>
         </Notice>
-      )}
-      {essayStem && (
-        <details className={`group ${card}`}>
-          <summary className={disclosureSummaryCls}>
-            題目
-            <DisclosureChevron />
-          </summary>
-          <p className="mt-2 whitespace-pre-line text-[0.95rem]">{essayStem}</p>
-        </details>
       )}
       {error !== null && phase === 'polling' && (
         <Notice tone="warn" role="status">
@@ -694,7 +697,7 @@ function SubmissionView({ id }: { id: string }) {
               <button type="button" className={primaryButton} disabled={busy || promptBlocksGrade !== null} onClick={() => void runTask('essay-ocr')}>
                 送出辨識（{taskPoints(quota, 'essay_ocr')} 點）
               </button>
-              {promptBlocksGrade && <p className="text-sm text-muted">{promptBlocksGrade}</p>}
+              {promptBlocksGrade && <p className="text-meta text-muted">{promptBlocksGrade}</p>}
             </>
           ) : (
             attemptPath && (
@@ -730,13 +733,13 @@ function SubmissionView({ id }: { id: string }) {
       {detail.status === 'confirmed' && (
         <>
           <section aria-labelledby="confirmed-h" className={`space-y-2 ${card}`}>
-            <h2 id="confirmed-h" className="text-lg font-semibold">
+            <h2 id="confirmed-h" className="text-section font-bold">
               已確認的作文
             </h2>
-            <p lang="en" className="whitespace-pre-wrap break-words">
+            <p lang="en" className="max-w-3xl font-exam text-lg leading-8 whitespace-pre-wrap break-words">
               {essayText}
             </p>
-            <p className="text-sm tabular-nums text-muted">
+            <p className="text-meta tabular-nums text-muted">
               {detail.word_count ?? countEnglishWords(essayText)} 個單詞・{detail.paragraphs ?? countParagraphs(essayText, detail.input_mode === 'photo')} 段
             </p>
           </section>
@@ -757,8 +760,8 @@ function SubmissionView({ id }: { id: string }) {
                 >
                   {busy ? '送出中…' : `送出 AI 批改（${gradePoints} 點）`}
                 </button>
-                {promptBlocksGrade && <p className="text-sm text-muted">{promptBlocksGrade}</p>}
-                {confirmedProblem && <p className="text-sm text-muted">{confirmedProblem}</p>}
+                {promptBlocksGrade && <p className="text-meta text-muted">{promptBlocksGrade}</p>}
+                {confirmedProblem && <p className="text-meta text-muted">{confirmedProblem}</p>}
                 <QuotaSummary quota={quota} />
               </>
             ) : (
@@ -775,7 +778,7 @@ function SubmissionView({ id }: { id: string }) {
           </p>
           {ocrFailed ? (
             <>
-              <p className="text-sm text-muted">照片已刪除，請回到作答頁重新拍照上傳（光線充足、字跡清楚會比較好辨識）。</p>
+              <p className="text-meta text-muted">照片已刪除，請回到作答頁重新拍照上傳（光線充足、字跡清楚會比較好辨識）。</p>
               {attemptPath && (
                 <Link to={attemptPath} className={primaryButton}>
                   回到作答頁
@@ -804,7 +807,7 @@ function SubmissionView({ id }: { id: string }) {
                   </Link>
                 )}
               </div>
-              {promptBlocksGrade && <p className="text-sm text-muted">{promptBlocksGrade}</p>}
+              {promptBlocksGrade && <p className="text-meta text-muted">{promptBlocksGrade}</p>}
             </div>
           ) : (
             <AiAccessNotice access={access} compact />
@@ -814,19 +817,6 @@ function SubmissionView({ id }: { id: string }) {
 
       {detail.status === 'graded' && detail.grading && (
         <>
-          <section className={`space-y-1 ${card}`}>
-            <p className="text-sm">
-              {charged !== null ? (
-                <>
-                  這次批改扣 <strong className="tabular-nums">{charged}</strong> 點
-                  {detail.input_mode === 'photo' ? `（照片辨識另計 ${taskPoints(quota, 'essay_ocr')} 點）` : ''}。
-                </>
-              ) : (
-                <>這次批改依點數規則扣點（中譯英 {taskPoints(quota, 'translation_grade')} 點、作文 {taskPoints(quota, 'essay_grade')} 點）。</>
-              )}
-            </p>
-            <QuotaSummary quota={quota} />
-          </section>
           {detail.grading.kind === 'translation' ? (
             <TranslationResult
               grading={detail.grading}
@@ -836,24 +826,20 @@ function SubmissionView({ id }: { id: string }) {
             />
           ) : (
             <>
-              {isCustom && (
-                <Notice>
-                  <p>{CUSTOM_RESULT_NOTICE}</p>
-                </Notice>
-              )}
               {isCustom && detail.grading.off_topic && (
                 <Notice tone="warn">
                   <p>
                     {CUSTOM_OFF_TOPIC_NOTICE}（{gradePoints} 點）。
                   </p>
                   {attemptPath && (
-                    <Link to={`${attemptPath}&reuse=essay`} className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+                    <Link to={`${attemptPath}&reuse=essay`} className="mt-1 inline-flex min-h-11 items-center font-medium text-primary underline">
                       修改題目後重新批改這篇
                     </Link>
                   )}
                 </Notice>
               )}
-              <EssayResult grading={detail.grading} text={essayText} selfAssess={detail.self_assess} />
+              <EssayResult grading={detail.grading} text={essayText} selfAssess={detail.self_assess} generic={isCustom} />
+              {isCustom && <p className="max-w-3xl text-meta text-muted">{CUSTOM_RESULT_NOTICE}</p>}
               {isCustom && detail.grading.rewrite_omitted && (
                 <Notice>
                   <p>{detail.grading.rewrite_omitted === 'too_different' ? CUSTOM_REWRITE_TOO_DIFFERENT : CUSTOM_REWRITE_OMITTED}</p>
@@ -861,30 +847,44 @@ function SubmissionView({ id }: { id: string }) {
               )}
             </>
           )}
-          <ReportAiContent />
-          {/* 學習助手（開關關著時 render null；docs/design/learning-assistant.md §1.4）：錯誤依類別歸納、逐句拆解、下次怎麼寫。 */}
-          <AskAssistantButton ask={{ src: 'writing', sub: detail.id }} variant="primary" label="請學習助手解析這份批改" className="self-start" />
-          {/* 作文範文（docs/design/model-essays.md §1.4）：次要樣式（主要按鈕是上面的學習助手）；帶 ?sub= 給「你的作文」欄。
-              網站題目帶題組 id；自訂題的題目經 sessionStorage 交接（題目被隱藏時不出現）。開關關著時 render null。 */}
-          {detail.kind === 'essay' &&
-            (isCustom ? (
-              customPrompt && !customPrompt.hidden ? <ExemplarsButton target={heading} customPrompt={customPrompt} sub={detail.id} /> : null
-            ) : (
-              <ExemplarsButton target={heading} group={detail.group_id} sub={detail.id} />
-            ))}
-          {bankCurrent && <BankAnswersPanel uid={bankCurrent.uid} version={bankCurrent.version} kind={detail.kind} />}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-start gap-3 border-t border-line pt-6">
+            {/* 學習助手（開關關著時 render null；docs/design/learning-assistant.md §1.4）：錯誤依類別歸納、逐句拆解、下次怎麼寫。 */}
+            <AskAssistantButton ask={{ src: 'writing', sub: detail.id }} variant="primary" label="請學習助手解析這份批改" className="self-start" />
+            {/* 作文範文（docs/design/model-essays.md §1.4）：次要樣式（主要按鈕是上面的學習助手）；帶 ?sub= 給「你的作文」欄。
+                網站題目帶題組 id；自訂題的題目經 sessionStorage 交接（題目被隱藏時不出現）。開關關著時 render null。 */}
+            {detail.kind === 'essay' &&
+              (isCustom ? (
+                customPrompt && !customPrompt.hidden ? <ExemplarsButton target={heading} customPrompt={customPrompt} sub={detail.id} /> : null
+              ) : (
+                <ExemplarsButton target={heading} group={detail.group_id} sub={detail.id} />
+              ))}
             {attemptPath && (
-              <Link to={attemptPath} className={secondaryButton}>
+              <Link to={attemptPath} className={btn('secondary', 'sm')}>
                 {isCustom ? '用同一個題目再寫一次' : '回到題目再練一次'}
               </Link>
             )}
             {isCustom && attemptPath && (
-              <Link to={`${attemptPath}&reuse=essay`} className={secondaryButton}>
+              <Link to={`${attemptPath}&reuse=essay`} className={btn('secondary', 'sm')}>
                 修改題目後重新批改這篇（{gradePoints} 點）
               </Link>
             )}
           </div>
+          {bankCurrent && <BankAnswersPanel uid={bankCurrent.uid} version={bankCurrent.version} kind={detail.kind} />}
+          {promptSections}
+          <section aria-label="這次扣的點數" className="space-y-1 border-t border-line pt-4 text-muted">
+            <p className="text-meta">
+              {charged !== null ? (
+                <>
+                  這次批改扣 <strong className="text-fg tabular-nums">{charged}</strong> 點
+                  {detail.input_mode === 'photo' ? `（照片辨識另計 ${taskPoints(quota, 'essay_ocr')} 點）` : ''}。
+                </>
+              ) : (
+                <>這次批改依點數規則扣點（中譯英 {taskPoints(quota, 'translation_grade')} 點、作文 {taskPoints(quota, 'essay_grade')} 點）。</>
+              )}
+            </p>
+            <QuotaSummary quota={quota} />
+          </section>
+          <ReportAiContent />
         </>
       )}
 
@@ -895,7 +895,7 @@ function SubmissionView({ id }: { id: string }) {
       )}
 
       {detail.status === 'self_graded' && (
-        <section className={card}>
+        <section>
           <p>這份作答是自評，沒有使用 AI 批改。</p>
         </section>
       )}
@@ -904,7 +904,7 @@ function SubmissionView({ id }: { id: string }) {
 
       {canDelete && (
         <div className="flex justify-end">
-          <ConfirmButton label="刪除這份紀錄" question="確定要刪除這份作答與批改結果嗎？刪除後無法復原。" confirmLabel="確定刪除" onConfirm={() => void remove()} disabled={busy} />
+          <ConfirmButton triggerClassName={btn('danger-ghost', 'sm')} label="刪除這份紀錄" question="確定要刪除這份作答與批改結果嗎？刪除後無法復原。" confirmLabel="確定刪除" onConfirm={() => void remove()} disabled={busy} />
         </div>
       )}
     </div>

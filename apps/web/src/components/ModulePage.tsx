@@ -2,11 +2,12 @@
  * 學習模組頁的共用外殼：標題、「開發中」標記、一句話說明，以及各頁自己的說明內容。
  * 模組實作完成後，頁面可以繼續用這個外殼，只把 children 換成實際功能，並把 modules.ts 的 status 改成 'ready'。
  */
-import { useId, type ReactNode } from 'react';
-import { documentTitle, isDevPage, type PageMeta } from '../modules';
-import { PageIcon } from './icons';
+import { ChevronDown } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
+import { EXAM_TABS, documentTitle, getPage, isDevPage, type PageMeta } from '../modules';
 import { cardCls } from './ui/Card';
 import { badgeCls } from './ui/Badge';
+import { ExamTabs } from './ui/ExamTabs';
 
 export function DevBadge() {
   return (
@@ -16,63 +17,73 @@ export function DevBadge() {
   );
 }
 
+/** 說明在這個字數以內就直接顯示成一行；更長的收進標題旁的「說明」。 */
+const SUMMARY_LINE_MAX = 30;
+
 /**
- * 頁面標題列。<title> 由 React 19 自動移到 <head>，每頁各自宣告，不需要額外的套件。
+ * 頁首（docs/design/highlighter-redesign.md §1 第 4 點）：標題（手機 28px、桌機 30px）與必要的分頁，沒有圖示方塊。
+ * 說明短的顯示一行；長的收進標題旁的「說明」，按了在標題下面展開。<title> 由 React 19 自動移到 <head>。
+ * 歷屆試題的四頁（/exams、/math、/social、/mock）自動帶科目分頁（ExamTabs）。
  *
- * actions：桌機（≥ lg）壓成兩列式頁首時放在右邊的控制項（例如題型頁的難度分頁，docs/design/desktop-ui.md §5.3）：
- * 左邊 H1＋一行說明（全文放 title）、右邊 actions，底部對齊。只在 ≥ lg 傳入；手機的控制項維持在各頁原本的位置，
- * 沒傳 actions 時輸出和原本一模一樣（手機像素不變）。
+ *   actions  標題右邊的控制項（桌機放不下時折到下一行）
+ *   tabs     標題下面的分頁（SubNav）；歷屆試題的四頁不用給
+ *   summary  覆寫 page.summary；給 null 就沒有說明
+ *   tight    手機頁首下面只留 8px（題型頁打開就是題目）
+ *   className 加在 <header>（只能是 lg: 起的 class）
  */
 export function PageHeader({
   page,
   actions,
+  tabs,
+  summary = page.summary,
+  tight = false,
   className,
-  clampSummary = false,
 }: {
   page: PageMeta;
   actions?: ReactNode;
-  /** 加在 <header> 上的桌機樣式（只能是 lg: 起的 class，手機像素不變）。 */
+  tabs?: ReactNode;
+  summary?: string | null;
+  tight?: boolean;
   className?: string;
-  /** 桌機（≥ lg）說明只顯示一行，全文放 title（題型頁的兩列式頁首，§5.3）。 */
-  clampSummary?: boolean;
 }) {
-  if (actions) {
-    return (
-      <header className="mb-6 lg:flex lg:items-end lg:justify-between lg:gap-6">
-        <title>{documentTitle(page)}</title>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-              <PageIcon icon={page.icon} className="size-6" />
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{page.title}</h1>
-            {isDevPage(page) && <DevBadge />}
-          </div>
-          <p className="mt-3 text-muted lg:mt-2 lg:line-clamp-1" title={page.summary}>
-            {page.summary}
-          </p>
-        </div>
-        <div className="lg:shrink-0">{actions}</div>
-      </header>
-    );
-  }
+  const [open, setOpen] = useState(false);
+  const summaryId = useId();
+  const long = summary !== null && Array.from(summary).length > SUMMARY_LINE_MAX;
+  /** 題型頁打開就是題目：手機連短的說明也收起來。 */
+  const folded = !long && tight;
+  const examPath = EXAM_TABS.find((t) => t.path === page.path)?.path;
   return (
-    <header className={className ? `mb-6 ${className}` : 'mb-6'}>
+    <header className={`${tight ? 'mb-2 lg:mb-6' : 'mb-6'}${className ? ` ${className}` : ''}`}>
       <title>{documentTitle(page)}</title>
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-          <PageIcon icon={page.icon} className="size-6" />
-        </span>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{page.title}</h1>
-        {isDevPage(page) && <DevBadge />}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3">
+          <h1 className="text-title lg:text-title-lg">
+            {/* 歷屆試題的四頁同一個標題，科目看分頁；讀屏仍聽得到是哪一頁。 */}
+            {examPath && examPath !== '/exams' ? (
+              <>
+                {getPage('/exams').title}
+                <span className="sr-only">：{page.title}</span>
+              </>
+            ) : (
+              page.title
+            )}
+          </h1>
+          {isDevPage(page) && <DevBadge />}
+          {(long || folded) && (
+            <button type="button" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen((v) => !v)} className={`inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg ${folded ? 'lg:hidden' : ''}`}>
+              說明
+              <ChevronDown aria-hidden="true" className={`size-3.5 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`} />
+            </button>
+          )}
+        </div>
+        {actions && <div className="min-w-0 lg:shrink-0">{actions}</div>}
       </div>
-      {clampSummary ? (
-        <p className="mt-3 text-muted lg:mt-2 lg:line-clamp-1" title={page.summary}>
-          {page.summary}
+      {summary !== null && (
+        <p id={summaryId} hidden={long && !open} className={`mt-1 max-w-3xl text-muted ${folded && !open ? 'max-lg:hidden' : ''}`}>
+          {summary}
         </p>
-      ) : (
-        <p className="mt-3 text-muted">{page.summary}</p>
       )}
+      {examPath ? <ExamTabs current={examPath} className="mt-3" /> : tabs && <div className="mt-3">{tabs}</div>}
     </header>
   );
 }
@@ -85,16 +96,16 @@ export function InfoSection({ title, children }: { title: string; children: Reac
   const titleId = useId();
   return (
     <section aria-labelledby={titleId} className={cardCls}>
-      <h2 id={titleId} className="text-lg font-semibold">
+      <h2 id={titleId} className="text-section font-bold">
         {title}
       </h2>
-      <div className="mt-2 space-y-2 text-[0.95rem] [&_ol]:space-y-1 [&_ol>li]:ml-5 [&_ol>li]:list-decimal [&_ul]:space-y-1 [&_ul>li]:ml-5 [&_ul>li]:list-disc">{children}</div>
+      <div className="mt-2 max-w-3xl space-y-2 [&_ol]:space-y-1 [&_ol>li]:ml-5 [&_ol>li]:list-decimal [&_ul]:space-y-1 [&_ul>li]:ml-5 [&_ul>li]:list-disc">{children}</div>
     </section>
   );
 }
 
 /**
- * className、headerClassName、clampSummary：桌機版面用的選項（只能放 lg: 起的 class，手機像素不變）；
+ * className、headerClassName：桌機版面用的選項（只能放 lg: 起的 class，手機像素不變）；
  * 題型頁（features/practice/SectionPractice.tsx 的 SectionModulePage）把難度切換放到頁首右邊時用。
  */
 export function ModulePage({
@@ -102,19 +113,21 @@ export function ModulePage({
   children,
   className,
   headerClassName,
-  clampSummary,
+  actions,
+  tight,
 }: {
   page: PageMeta;
   children: ReactNode;
+  actions?: ReactNode;
+  tight?: boolean;
   className?: string;
   headerClassName?: string;
-  clampSummary?: boolean;
 }) {
   return (
     <article className={className}>
-      <PageHeader page={page} className={headerClassName} clampSummary={clampSummary} />
+      <PageHeader page={page} actions={actions} tight={tight} className={headerClassName} />
       {isDevPage(page) && (
-        <p className="mb-6 rounded-xl border border-dashed border-line bg-surface-2 px-4 py-3 text-sm text-muted">
+        <p className="mb-6 rounded-control bg-surface-2 px-4 py-3 text-meta text-muted">
           這個模組還在開發中，目前只有功能說明，練習功能會陸續上線。
         </p>
       )}
@@ -122,7 +135,7 @@ export function ModulePage({
         grid-cols-1 是 minmax(0, 1fr)：預設的隱含欄寬是 auto，會被內容的最小寬度撐開（例如模擬考頁的配分表），
         區塊裡的 overflow-x-auto 就失效，整頁在 320px 寬（WCAG 1.4.10 重排的基準）出現水平捲動。
       */}
-      <div className="grid grid-cols-1 gap-4">{children}</div>
+      <div className="grid grid-cols-1 gap-6 [&>:first-child]:border-t-0 [&>:first-child]:pt-0">{children}</div>
     </article>
   );
 }

@@ -2,15 +2,15 @@
  * /exams 的桌機資料表（docs/design/desktop-ui.md §5.7）：分組與分組標題的時間、題型結構的精簡寫法、每列只有一個連結、
  * 篩選條件帶進作答頁（state.listSearch）、「只看作答中」、依進度排序。
  */
-import { act, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import type { ExamIndex, ExamSummary } from '../../data/exams';
 import { setDesktopViewport } from '../../test/viewport';
-import { attemptStorageKey, createAttempt } from './attempt';
+import { AttemptStore, attemptStorageKey, createAttempt } from './attempt';
 import { ExamList } from './ExamList';
-import { examGroupKey, groupedExams, progressSortValue, sectionStructure } from './ExamTable';
+import { examGroupKey, examGroups, groupedExams, progressSortValue, sectionStructure } from './ExamTable';
 import { MINI_INDEX } from './testFixtures';
 
 const gsat115 = MINI_INDEX.exams[0] as ExamSummary;
@@ -86,13 +86,40 @@ async function renderList(path: string) {
   return screen.findByRole('table', { name: '歷屆試題' });
 }
 
+describe('分段（docs/design/highlighter-redesign.md §4）', () => {
+  it('學測依 111 起、94–110、93 以前分三段，新的在前；補考與參考試卷不分；標題的年度範圍不隨篩選改變', () => {
+    const all = [115, 111, 110, 94, 93, 83].map((year) => exam({ id: `gsat-${year}`, year }));
+    const makeup = exam({ id: 'gsat-92-makeup', year: 92, session: 'makeup' });
+    const groups = examGroups([...all, makeup]);
+    expect(groups.map((g) => g.label)).toEqual(['學測 111–115・100 分鐘', '學測 94–110・100 分鐘', '學測 83–93・100 分鐘', '補考・100 分鐘']);
+    expect(groups.map((g) => g.exams.map((e) => e.year))).toEqual([[115, 111], [110, 94], [93, 83], [92]]);
+    expect(examGroups(all.slice(0, 1), all).map((g) => g.label)).toEqual(['學測 111–115・100 分鐘']);
+  });
+});
+
+describe('上次寫到這裡', () => {
+  it('最近作答中的一份放最上面，「繼續寫」連到那一份；有篩選時不顯示', async () => {
+    const store = new AttemptStore(createAttempt('gsat-114', 'practice', null));
+    store.setAnswer('1', 'A');
+    const first = await renderList('/exams');
+    expect(screen.getByText('上次寫到這裡')).toBeInTheDocument();
+    expect(screen.getByText('已答 1／53 題')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /^繼續寫\s*：114 學測$/ });
+    expect(link).toHaveAttribute('href', '/exams/gsat-114');
+    expect(first.contains(link)).toBe(false);
+    cleanup();
+    await renderList('/exams?kind=ast');
+    expect(screen.queryByText('上次寫到這裡')).not.toBeInTheDocument();
+  });
+});
+
 describe('ExamList view="table"', () => {
   it('分組標題寫考試與時間；欄位沒有滿分、時間、動作；每列只有一個連結，名稱以考卷名稱開頭、帶新制標章', async () => {
     const table = await renderList('/exams');
     expect(within(table).getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['考卷', '題數', '全國答對率', '題型結構', '我的進度']);
     expect(within(table).getAllByRole('rowheader').map((th) => th.textContent)).toEqual([
-      '學測・100 分鐘',
-      '指考・80 分鐘',
+      '學測 114–115・100 分鐘',
+      '指考 110・80 分鐘',
       '補考・80 分鐘',
       '參考試卷・100 分鐘',
       '參考試卷・80 分鐘',

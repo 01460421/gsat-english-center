@@ -22,6 +22,7 @@ import {
 import { LogOut } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { SideSection } from '../../components/ui/SideSection';
 import { apiPatch, apiPost, useFeatures, useMe } from '../../lib/api';
 import { errorMessage } from '../../lib/apiErrors';
 import { clearLocalWritingData } from '../writing/lib/drafts';
@@ -29,10 +30,10 @@ import { APP_NAME } from '../../modules';
 import { DeleteSection, ExportSection } from './DataSections';
 import { AGE_BAND_LABELS, AI_STATUS_DESCRIPTIONS, AI_TIER_LABELS, AUTH_ERROR_MESSAGES, ROLE_LABELS } from './labels';
 import { RequireAccount } from './RequireAccount';
-import { btnPrimary, btnSecondary, cardCls, fieldCls, labelCls, pageTitleCls, sectionTitleCls } from './styles';
+import { btnPrimary, btnSecondary, calloutCls, fieldCls, labelCls, pageBodyCls, pageTitleCls } from './styles';
 import { AiStatusBadge, GMAIL_HINT, Notice, SoonBadge } from './ui';
 import { Button } from '../../components/ui/Button';
-import { optionCardCls } from '../../components/ui/Check';
+import { choiceDotCls, choiceListCls, optionCardCls } from '../../components/ui/Check';
 
 function formatUnixDate(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return '—';
@@ -51,14 +52,14 @@ export default function AccountPage() {
     <article>
       <title>{`我的帳號｜${APP_NAME}`}</title>
       <h1 className={pageTitleCls}>我的帳號</h1>
-      <div className="mt-6 grid grid-cols-1 gap-4">
+      <div className={pageBodyCls}>
         {authError !== null && (
-          <Notice tone="error" title="登入沒有成功">
+          <Notice tone="error" title="登入沒有成功" className="mb-6">
             <p>{isAuthErrorCode(authError) ? AUTH_ERROR_MESSAGES[authError] : '登入時發生問題，請再試一次。'}</p>
-            {authError !== 'not_configured' && authError !== 'suspended' && <p className="text-sm">{GMAIL_HINT}。</p>}
+            {authError !== 'not_configured' && authError !== 'suspended' && <p className="text-meta">{GMAIL_HINT}。</p>}
           </Notice>
         )}
-        {flash && <Notice tone="success">{flash}</Notice>}
+        {flash && <Notice tone="success" className="mb-6">{flash}</Notice>}
         <RequireAccount
           loginTitle="登入學測英文中心"
           loginMessage={
@@ -83,62 +84,54 @@ function AccountContent({ me, onSessionEnded }: { me: MeResponseSignedIn; onSess
   const isAdmin = me.user.role === 'admin';
   return (
     <>
-      <section className={cardCls}>
-        <h2 className={sectionTitleCls}>帳號資料</h2>
-        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.95rem]">
+      <SideSection title="帳號資料">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           <dt className="text-muted">身分</dt>
           <dd>{ROLE_LABELS[me.user.role]}</dd>
           <dt className="text-muted">加入日期</dt>
           <dd>{formatUnixDate(me.user.created_at)}</dd>
         </dl>
         <ProfileForm me={me} />
-      </section>
+      </SideSection>
 
-      <section className={cardCls}>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className={sectionTitleCls}>AI 批改</h2>
-          {features.ai ? <AiStatusBadge status={me.user.ai_status} /> : <SoonBadge />}
-        </div>
+      <SideSection title="AI 批改" aside={features.ai ? <AiStatusBadge status={me.user.ai_status} /> : <SoonBadge />}>
         {features.ai ? (
           <>
-            <p className="mt-2 text-[0.95rem]">{AI_STATUS_DESCRIPTIONS[me.user.ai_status]}</p>
+            <p>{AI_STATUS_DESCRIPTIONS[me.user.ai_status]}</p>
             {(me.pending_ai_consents ?? []).length > 0 && AI_CONSENT_STATUSES.includes(me.user.ai_status) && (
-              <div className="mt-2">
-                <Notice tone="warn">需要重新同意 AI 處理說明（說明已更新，或你撤回了同意），完成後才能使用 AI 批改、作文範文、學習助手等 AI 功能。</Notice>
-              </div>
+              <Notice tone="warn" className="mt-3">需要重新同意 AI 處理說明（說明已更新，或你撤回了同意），完成後才能使用 AI 批改、作文範文、學習助手等 AI 功能。</Notice>
             )}
             {me.user.ai_status === 'approved' && (
-              <p className="mt-1 text-sm text-muted">額度等級：{AI_TIER_LABELS[me.user.ai_tier]}</p>
+              <p className="mt-1 text-meta text-muted">額度等級：{AI_TIER_LABELS[me.user.ai_tier]}</p>
             )}
             <Link to="/ai/apply" className={`${btnSecondary} mt-3`}>
               {me.user.ai_status === 'none' ? '申請 AI 批改' : '查看申請狀態與點數'}
             </Link>
             <AiConsentControl me={me} />
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-4 text-meta text-muted">
               你在學習助手問過的題目、解析與學習報告，可以到
-              <Link to="/assistant" className="mx-1 font-medium text-primary underline underline-offset-2">
+              <Link to="/assistant" className="mx-1 font-medium text-primary underline">
                 學習助手
               </Link>
               查看與刪除（學習助手暫停使用時也可以）；學習聊天的對話到
-              <Link to="/chat" className="mx-1 font-medium text-primary underline underline-offset-2">
+              <Link to="/chat" className="mx-1 font-medium text-primary underline">
                 學習聊天
               </Link>
               查看與刪除。
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[0.95rem] text-muted">AI 批改中譯英與英文作文的功能即將開放。</p>
+          <p className="text-muted">AI 批改中譯英與英文作文的功能即將開放。</p>
         )}
-      </section>
+      </SideSection>
 
       {isAdmin && (
-        <section className={cardCls}>
-          <h2 className={sectionTitleCls}>管理後台</h2>
-          <p className="mt-2 text-[0.95rem]">審核 AI 申請、查看設定檢查與用量。</p>
+        <SideSection title="管理後台">
+          <p>審核 AI 申請、查看設定檢查與用量。</p>
           <Link to="/admin" className={`${btnSecondary} mt-3`}>
             前往管理後台
           </Link>
-        </section>
+        </SideSection>
       )}
 
       <SessionSection onSessionEnded={onSessionEnded} />
@@ -187,9 +180,9 @@ function AiConsentControl({ me }: { me: MeResponseSignedIn }) {
   return (
     <>
       {canWithdraw && (
-        <div className="mt-4 border-t border-line pt-4">
+        <div className="mt-6">
           <h3 className="font-semibold">撤回 AI 處理同意</h3>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             撤回後就不能使用 AI 批改、作文範文、學習助手等 AI 功能；已有的批改紀錄、作文範文、學習助手的題目與報告會保留，仍然可以看與刪除（學習聊天的對話也一樣）；核准狀態不變，想再使用時重新同意即可。
           </p>
           {!confirming ? (
@@ -197,8 +190,8 @@ function AiConsentControl({ me }: { me: MeResponseSignedIn }) {
               撤回同意
             </button>
           ) : (
-            <div className="mt-3 rounded-xl border border-line bg-surface-2 p-3">
-              <p className="text-[0.95rem]">確定要撤回 AI 處理同意嗎？</p>
+            <div className={`mt-3 ${calloutCls}`}>
+              <p>確定要撤回 AI 處理同意嗎？</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" onClick={withdraw} disabled={busy} className={btnPrimary}>
                   {busy ? '處理中…' : '確定撤回'}
@@ -212,9 +205,7 @@ function AiConsentControl({ me }: { me: MeResponseSignedIn }) {
         </div>
       )}
       {result && (
-        <div className="mt-3">
-          <Notice tone={result.ok ? 'success' : 'error'}>{result.message}</Notice>
-        </div>
+        <Notice tone={result.ok ? 'success' : 'error'} className="mt-3">{result.message}</Notice>
       )}
     </>
   );
@@ -255,7 +246,7 @@ function ProfileForm({ me }: { me: MeResponseSignedIn }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-4 space-y-4 border-t border-line pt-4">
+    <form onSubmit={onSubmit} className="mt-5 space-y-5">
       <div>
         <label htmlFor={nicknameId} className={labelCls}>
           暱稱
@@ -269,11 +260,11 @@ function ProfileForm({ me }: { me: MeResponseSignedIn }) {
           autoComplete="nickname"
           className={fieldCls}
         />
-        <p className="mt-1 text-sm text-muted">可以用不是真名的暱稱（最多 {DISPLAY_NAME_MAX} 字）。</p>
+        <p className="mt-1 text-meta text-muted">可以用不是真名的暱稱（最多 {DISPLAY_NAME_MAX} 字）。</p>
       </div>
       <fieldset>
         <legend className={labelCls}>年齡區間</legend>
-        <div className="grid gap-2 sm:grid-cols-2 lg:max-w-md">
+        <div className={`${choiceListCls} max-w-md`}>
           {AGE_BANDS.map((band) => (
             <label
               key={band}
@@ -285,7 +276,7 @@ function ProfileForm({ me }: { me: MeResponseSignedIn }) {
                 value={band}
                 checked={ageBand === band}
                 onChange={() => setAgeBand(band)}
-                className="size-5 shrink-0 accent-primary"
+                className={choiceDotCls}
               />
               <span>{AGE_BAND_LABELS[band]}</span>
             </label>
@@ -326,9 +317,8 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
   }
 
   return (
-    <section className={cardCls}>
-      <h2 className={sectionTitleCls}>登入裝置</h2>
-      <p className="mt-2 text-[0.95rem]">
+    <SideSection title="登入裝置">
+      <p>
         登入狀態會保留 30 天。在公用電腦用完請登出（登出時也會清除這台裝置上的寫作草稿）；手機或電腦遺失時，可以一次登出所有裝置。
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -343,8 +333,8 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
         )}
       </div>
       {confirmAll && (
-        <div className="mt-3 rounded-xl border border-line bg-surface-2 p-3">
-          <p className="text-[0.95rem]">確定要登出所有裝置嗎？包括這台在內，所有裝置都要重新登入。</p>
+        <div className={`mt-3 ${calloutCls}`}>
+          <p>確定要登出所有裝置嗎？包括這台在內，所有裝置都要重新登入。</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
@@ -361,10 +351,8 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
         </div>
       )}
       {error && (
-        <div className="mt-3">
-          <Notice tone="error">{error}</Notice>
-        </div>
+        <Notice tone="error" className="mt-3">{error}</Notice>
       )}
-    </section>
+    </SideSection>
   );
 }

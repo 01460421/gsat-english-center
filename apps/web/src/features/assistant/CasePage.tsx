@@ -57,6 +57,7 @@ import { zhExemplarHeadingId } from './subjects/chinese/ZhExemplarView';
 import { useAssistSubjects } from './subjects/useAssistSubjects';
 import { ZH_WRITING_COPY, zhWritingHref } from './zhWriting/labels';
 import { APP_NAME } from '../../modules';
+import { btn } from '../../components/ui/buttons';
 
 function sourceNote(detail: AssistCaseDetail): string | null {
   if (detail.source === 'exam') return '這份解析由 AI 即時產生，沒有經過人工審核；答案以官方公布為準。';
@@ -116,7 +117,7 @@ function NotFound() {
   return (
     <section className="space-y-3 py-2">
       <title>{`找不到這一題｜學習助手｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這一題</h1>
+      <h1 className="text-title">找不到這一題</h1>
       <p className="text-muted">這一題可能已經刪除，或超過保存期限（最後一次更新後 180 天）。</p>
       <BackLink to="/assistant">回到學習助手</BackLink>
     </section>
@@ -266,7 +267,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
   const mismatch = mismatchOf(lastAnalyze);
 
   const analysisBlock = (
-    <div className="space-y-5">
+    <div className="space-y-7">
       <h2 ref={analysisHeadingRef} tabIndex={-1} className="sr-only">
         解析
       </h2>
@@ -281,7 +282,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
             {!closed && (
               <Link
                 to={`/assistant/new?${subject !== 'english' ? `subject=${subject}&` : ''}mode=photo&case=${encodeURIComponent(detail.id)}`}
-                className="ml-1 font-medium text-primary underline underline-offset-2"
+                className="ml-1 font-medium underline"
               >
                 繼續拍照與確認
               </Link>
@@ -294,24 +295,24 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
         <Notice>
           <p data-testid="zh-writing-case-notice">
             {ZH_WRITING_COPY.caseNotice}
-            <Link to={zhWritingHref(detail.id)} className="ml-1 font-medium text-primary underline underline-offset-2">
+            <Link to={zhWritingHref(detail.id)} className="ml-1 font-medium underline">
               {ZH_WRITING_COPY.caseNoticeLink}
             </Link>
           </p>
         </Notice>
       )}
       {!analysis && !pending && lastAnalyze?.status === 'failed' && mismatch === null && (
-        <div role="alert" className="space-y-2 rounded-xl border border-bad-line bg-bad-soft px-4 py-3">
+        <div role="alert" className="space-y-2 rounded-control bg-bad-soft px-4 py-3">
           <p className="text-bad">{assistRefundMessage(lastAnalyze.failure)}，這次的點數已經退還。</p>
         </div>
       )}
       {!analysis && !pending && lastAnalyze?.status === 'failed' && mismatch !== null && (
-        <div role="alert" className="space-y-2 rounded-xl border border-bad-line bg-bad-soft px-4 py-3" data-testid="assist-subject-mismatch">
+        <div role="alert" className="space-y-2 rounded-control bg-bad-soft px-4 py-3" data-testid="assist-subject-mismatch">
           <p className="text-bad">{assistSubjectMismatchText(mismatch, 'analyze', subjects.open)}</p>
           {mismatch === 'english' && subjects.isOpen('english') && (
             <Link
               to={`/assistant/new?subject=english&mode=paste&from=${encodeURIComponent(detail.id)}`}
-              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2"
+              className={btn('link', 'md')}
             >
               {ZH_COPY.analyzeSubjectRetry}
             </Link>
@@ -353,8 +354,8 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
   );
 
   const followupBlock = (
-    <section aria-labelledby="assist-followups" className="space-y-4">
-      <h2 id="assist-followups" className="text-lg font-semibold">
+    <section aria-labelledby="assist-followups" className="space-y-4 max-lg:border-t max-lg:border-line max-lg:pt-6">
+      <h2 id="assist-followups" className="text-section font-bold">
         追問
       </h2>
       {carriedDoubt && (
@@ -389,7 +390,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
           <AssistAccessNotice access={access} />
         )
       ) : closed ? null : (
-        <p className="text-sm text-muted">解析完成後就可以追問。</p>
+        <p className="text-meta text-muted">解析完成後就可以追問。</p>
       )}
     </section>
   );
@@ -399,11 +400,11 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
       <title>{`${detail.title}｜學習助手｜${APP_NAME}`}</title>
       <BackLink to="/assistant">學習助手</BackLink>
       {subject === 'chinese' && (
-        <p className="text-sm font-semibold text-primary" data-testid="zh-case-tag">
+        <p className="text-meta font-semibold text-muted" data-testid="zh-case-tag">
           {zhCaseTag(detail, analysis)}
         </p>
       )}
-      <h1 className="text-xl font-bold tracking-tight break-words lg:text-2xl">{detail.title}</h1>
+      <h1 className="text-title break-words lg:text-title-lg">{detail.title}</h1>
       <AiNotice variant="assistant" />
       {ended && (
         <Notice>
@@ -427,7 +428,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
     subject === 'chinese' && !closed && detail.question?.blocks && detail.question.blocks.length > 0 ? (
       <Link
         to={`/assistant/new?subject=chinese&mode=paste&from=${encodeURIComponent(detail.id)}`}
-        className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
+        className={btn('link', 'sm')}
       >
         {ZH_COPY.relatedCase}
       </Link>
@@ -438,7 +439,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
       {actionError && <ErrorMessage view={actionError} />}
       <div className="flex justify-end">
         <ConfirmButton
-          label="刪除這一題"
+          label="刪除這一題" triggerClassName={btn('danger-ghost', 'sm')}
           question="確定要刪除這一題、它的解析與追問嗎？刪除後無法復原。"
           confirmLabel="確定刪除"
           onConfirm={() => void remove()}
@@ -457,7 +458,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
         left={
           <Pane id="assist-question" label="題目">
             <section aria-labelledby="assist-question-h" className="space-y-3">
-              <h2 id="assist-question-h" className="text-lg font-semibold">
+              <h2 id="assist-question-h" className="text-section font-bold">
                 題目
               </h2>
               {safety && <AssistSafetyCare />}
@@ -490,12 +491,12 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
   }
 
   return (
-    <article className="space-y-5">
+    <article className="space-y-7">
       {header}
       {safety && <AssistSafetyCare />}
       {preview && (
-        <section aria-labelledby="assist-question-h" className="space-y-2 rounded-card border border-line bg-surface-2 p-4">
-          <h2 id="assist-question-h" className="text-lg font-semibold">
+        <section aria-labelledby="assist-question-h" className="space-y-3 border-t border-line pt-6">
+          <h2 id="assist-question-h" className="text-section font-bold">
             題目
           </h2>
           <QuestionPreview
@@ -544,7 +545,7 @@ function CaseLoadError({ error, onRetry }: { error: unknown; onRetry: () => void
   return (
     <section className="space-y-3 py-2">
       <title>{`學習助手｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">讀不到這一題</h1>
+      <h1 className="text-title">讀不到這一題</h1>
       {view && <ErrorMessage view={view} />}
       <button type="button" onClick={onRetry} className={primaryBtn}>
         再試一次

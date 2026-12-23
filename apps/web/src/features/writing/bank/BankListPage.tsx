@@ -12,7 +12,7 @@
  * （這台裝置還沒完成的排前面），按「顯示全部」才在原地展開其餘的。
  */
 import { TIER_LABELS, TIERS, type Tier } from '@gsat/shared';
-import { ChevronRight, CircleCheck } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type Ref } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { InSlot, SlotProvider, useInSlot, useSlotTarget } from '../../../components/desktop/Slot';
@@ -22,6 +22,7 @@ import { useIsDesktop } from '../../../lib/media';
 import { APP_NAME } from '../../../modules';
 import { AiGroupBadge } from '../../practice/components/AiGroupBadge';
 import { displayTopic } from '../../practice/labels';
+import { PromptRow, StemLines, listHeadingCls } from '../components/PromptRow';
 import { SourceTabs } from '../components/SourceTabs';
 import { WritingListBar } from '../components/WritingListBar';
 import { BackLink, DataError, Loading, secondaryButton } from '../components/ui';
@@ -41,8 +42,8 @@ import {
 } from './data';
 import { BANK_SECTION_TITLES, WRITING_TIER_HINTS } from './labels';
 import { progressOf } from './useBankItem';
-import { cardLinkCls } from '../../../components/ui/Card';
-import { badgeCls } from '../../../components/ui/Badge';
+import { Rows, calloutCls } from '../../../components/ui/Card';
+import { Badge } from '../../../components/ui/Badge';
 import { chipCls, tierTileCls } from '../../../components/ui/Tabs';
 
 function tierFromParam(value: string | null): Tier | null {
@@ -61,57 +62,43 @@ function doneCountsOf(index: WritingBankIndex, section: BankWritingSection): Rec
 }
 
 function ProgressBadge({ progress }: { progress: BankProgress }) {
-  // 字用本文色（綠字在淺綠底上只有約 4.4:1，不到 AA 的 4.5:1）；綠色留給底色與勾勾圖示。
+  // 字用本文色，綠色只在勾勾圖示。
   if (progress === 'done')
     return (
-      <span className={badgeCls('ok')}>
-        <CircleCheck aria-hidden="true" className="size-3.5 text-ok" />
+      <span className="inline-flex shrink-0 items-center gap-1 text-meta">
+        <CircleCheck aria-hidden="true" className="size-4 text-ok" />
         已完成
       </span>
     );
-  if (progress === 'draft') return <span className={badgeCls('neutral')}>草稿</span>;
+  if (progress === 'draft') return <Badge>草稿</Badge>;
   return null;
 }
 
-function TranslationCard({ card, linkRef }: { card: BankTranslationCard; linkRef?: Ref<HTMLAnchorElement> }) {
-  const topic = displayTopic(card.topic) ?? '中譯英';
+function TranslationRow({ card, linkRef }: { card: BankTranslationCard; linkRef?: Ref<HTMLAnchorElement> }) {
   const progress = progressOf({ uid: card.uid, version: card.version, section_type: 'translation' });
   const origin = useListOriginState();
   return (
-    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
-      <span className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 font-semibold lg:text-lg">{topic}</span>
-        <ProgressBadge progress={progress} />
-        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
-      </span>
-      <ol className="list-decimal pl-5 text-[0.95rem] max-lg:text-sm lg:space-y-1">
-        {card.stems.map((s) => (
-          <li key={s} className="break-words">
-            <span className="max-lg:line-clamp-1">{s}</span>
-          </li>
-        ))}
-      </ol>
-    </Link>
+    <PromptRow linkRef={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} title={displayTopic(card.topic) ?? '中譯英'} end={<ProgressBadge progress={progress} />}>
+      <StemLines stems={card.stems} />
+    </PromptRow>
   );
 }
 
-function EssayCard({ card, linkRef }: { card: BankEssayCard; linkRef?: Ref<HTMLAnchorElement> }) {
-  const topic = displayTopic(card.topic) ?? '英文作文';
+function EssayRow({ card, linkRef }: { card: BankEssayCard; linkRef?: Ref<HTMLAnchorElement> }) {
   const progress = progressOf({ uid: card.uid, version: card.version, section_type: 'composition' });
   const origin = useListOriginState();
   return (
-    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
-      <span className="flex items-start gap-2">
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <span className="font-semibold lg:text-lg">{topic}</span>
-          {card.essay_type && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">{ESSAY_TYPE_LABELS[card.essay_type] ?? '其他'}</span>}
-        </span>
-        <ProgressBadge progress={progress} />
-        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
-      </span>
-      <span className="break-words text-[0.95rem] max-lg:line-clamp-2 max-lg:text-sm">{card.prompt_excerpt}</span>
-      {card.figure_count > 0 && <span className="text-sm text-muted">附圖 {card.figure_count} 張</span>}
-    </Link>
+    <PromptRow
+      linkRef={linkRef}
+      to={bankAttemptPath(card.uid) ?? '#'}
+      state={origin}
+      title={displayTopic(card.topic) ?? '英文作文'}
+      badges={card.essay_type && <Badge>{ESSAY_TYPE_LABELS[card.essay_type] ?? '其他'}</Badge>}
+      end={<ProgressBadge progress={progress} />}
+    >
+      <span className="line-clamp-2 break-words">{card.prompt_excerpt}</span>
+      {card.figure_count > 0 && <span className="block text-meta">附圖 {card.figure_count} 張</span>}
+    </PromptRow>
   );
 }
 
@@ -142,19 +129,11 @@ function TierCards({ section, tier, limit }: { section: BankWritingSection; tier
   const refAt = (i: number) => (limit !== undefined && i === limit ? firstNewRef : undefined);
   return (
     <>
-      <ul className="grid gap-2 md:grid-cols-2 lg:gap-3 lg:@wide/main:grid-cols-3">
+      <Rows>
         {list.section_type === 'translation'
-          ? shownCards(list.groups, section, limit, expanded).map((c, i) => (
-              <li key={c.uid} className="min-w-0">
-                <TranslationCard card={c} linkRef={refAt(i)} />
-              </li>
-            ))
-          : shownCards(list.groups, section, limit, expanded).map((c, i) => (
-              <li key={c.uid} className="min-w-0">
-                <EssayCard card={c} linkRef={refAt(i)} />
-              </li>
-            ))}
-      </ul>
+          ? shownCards(list.groups, section, limit, expanded).map((c, i) => <TranslationRow key={c.uid} card={c} linkRef={refAt(i)} />)
+          : shownCards(list.groups, section, limit, expanded).map((c, i) => <EssayRow key={c.uid} card={c} linkRef={refAt(i)} />)}
+      </Rows>
       {hidden && (
         <p className="mt-3">
           <button type="button" onClick={() => setExpanded(true)} className={secondaryButton}>
@@ -211,7 +190,7 @@ function TierPicker({
             </div>
           </fieldset>
         </InSlot>
-        <p className="text-sm text-muted">{WRITING_TIER_HINTS[section][value]}</p>
+        <p className="text-meta text-muted">{WRITING_TIER_HINTS[section][value]}</p>
       </>
     );
   }
@@ -228,7 +207,7 @@ function TierPicker({
               className={`${tierTileCls(undefined, counts[t] > 0 ? 'ready' : 'pending')} min-h-14`}
             >
               <input type="radio" name={`bank-tier-${section}`} value={t} checked={value === t} onChange={() => onChange(t)} className="sr-only" />
-              <span className="text-sm font-semibold">{TIER_LABELS[t]}</span>
+              <span className="text-meta font-semibold">{TIER_LABELS[t]}</span>
               <span className="text-xs tabular-nums">
                 {counts[t] > 0 ? (
                   <>
@@ -245,7 +224,7 @@ function TierPicker({
           );
         })}
       </div>
-      <p className="mt-2 text-sm text-muted">{WRITING_TIER_HINTS[section][value]}</p>
+      <p className="mt-2 text-meta text-muted">{WRITING_TIER_HINTS[section][value]}</p>
     </fieldset>
   );
 }
@@ -274,16 +253,16 @@ function BankLists({ section, index, headingLevel, limit }: { section: BankWriti
     <>
       <TierPicker section={section} value={tier} counts={counts} done={done} onChange={setTier} />
       <section aria-labelledby={headingId}>
-        <Heading id={headingId} className="mb-3 text-lg font-semibold">
+        <Heading id={headingId} className={`mb-1 ${listHeadingCls}`}>
           {TIER_LABELS[tier]}
-          <span className="ml-2 text-sm font-normal text-muted">
+          <span className="ml-2 text-meta font-normal text-muted">
             {counts[tier]} {section === 'translation' ? '組' : '題'}
           </span>
         </Heading>
         {counts[tier] > 0 ? (
           <TierCards key={tier} section={section} tier={tier} limit={limit} />
         ) : (
-          <div role="status" className="rounded-xl border border-dashed border-line bg-surface-2 px-4 py-3 text-sm">
+          <div role="status" className={`mt-2 text-meta ${calloutCls}`}>
             <p>這個難度還在出題中：題目要通過自動驗證才會上架。</p>
             {others.length > 0 && (
               <p className="mt-1">
@@ -291,7 +270,7 @@ function BankLists({ section, index, headingLevel, limit }: { section: BankWriti
                 {others.map((t, i) => (
                   <span key={t}>
                     {i > 0 && '、'}
-                    <Link to={tierHref(t)} className="font-medium text-primary underline underline-offset-2">
+                    <Link to={tierHref(t)} className="font-medium text-primary underline">
                       {TIER_LABELS[t]}（{counts[t]}）
                     </Link>
                   </span>
@@ -341,8 +320,8 @@ function BankListPage({ section }: { section: BankWritingSection }) {
   const [slot, slotRef] = useSlotTarget();
   const description =
     section === 'translation'
-      ? `AI 依學測題型出的中譯英，不是大考中心的試題。兩句都寫完，可以對照本站撰寫的參考譯文與 4 部分評分規準自我檢核${aiOpen ? '；登入並通過申請後，也能送 AI 批改' : ''}。`
-      : `AI 依學測題型出的看圖、圖表寫作，不是大考中心的試題。寫完可以對照本站的評分重點與兩篇範文自我檢核${aiOpen ? `；登入並通過申請後，也能送 AI 批改${features.ocr ? '或拍照上傳手寫稿' : ''}` : ''}。`;
+      ? `兩句都寫完，就能對照參考譯文與評分規準${aiOpen ? '；登入並通過申請後，也能送 AI 批改' : ''}。`
+      : `寫完可以對照評分重點與兩篇範文${aiOpen ? `；登入並通過申請後，也能送 AI 批改${features.ocr ? '或拍照上傳手寫稿' : ''}` : ''}。`;
   if (isDesktop) {
     // 桌機（docs/design/desktop-ui.md §5.6）：返回連結、標題、來源分頁與難度切換收成一列 sticky 篩選列，
     // AI 標章和說明併成一行；整頁放寬，段落限寬。
@@ -350,12 +329,8 @@ function BankListPage({ section }: { section: BankWritingSection }) {
       <article className="bleed [&_footer]:max-w-3xl [&_p]:max-w-3xl">
         <title>{`${title}｜${APP_NAME}`}</title>
         <WritingListBar title={title} kind={section === 'translation' ? 'translation' : 'essay'} current="bank" slotRef={slotRef} />
-        <div className="mt-3 flex items-start gap-3">
-          <div className="shrink-0">
-            <AiGroupBadge />
-          </div>
-          <p className="text-muted">{description}</p>
-        </div>
+        <p className="mt-4 text-muted">{description}</p>
+        <AiGroupBadge />
         <SlotProvider name="tier-picker" target={slot}>
           <BankPromptList section={section} className="mt-6" />
         </SlotProvider>
@@ -366,12 +341,10 @@ function BankListPage({ section }: { section: BankWritingSection }) {
     <article>
       <title>{`${title}｜${APP_NAME}`}</title>
       <BackLink to="/writing">寫作練習</BackLink>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
+      <h1 className="text-title">{title}</h1>
       <SourceTabs kind={section === 'translation' ? 'translation' : 'essay'} current="bank" />
-      <div className="mt-3">
-        <AiGroupBadge />
-      </div>
-      <p className="mt-3 text-muted">{description}</p>
+      <p className="mt-4 text-muted">{description}</p>
+      <AiGroupBadge />
       <BankPromptList section={section} className="mt-6" />
     </article>
   );

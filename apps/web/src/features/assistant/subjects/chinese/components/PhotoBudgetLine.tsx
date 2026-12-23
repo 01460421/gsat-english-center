@@ -14,7 +14,7 @@ export function PhotoBudgetLine({ photos, remaining }: { photos: 1 | 2; remainin
   const b = photoBudget(photos);
   const short = remaining !== null && remaining < b.total;
   return (
-    <div className="space-y-1 rounded-xl bg-surface-2 px-4 py-3 text-sm" data-testid="zh-photo-budget">
+    <div className="space-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta" data-testid="zh-photo-budget">
       <p>
         轉錄 <strong className="tabular-nums">{b.ocr}</strong> 點＋解析約 <strong className="tabular-nums">{b.analyze}</strong> 點＝
         <strong className="tabular-nums">{b.total}</strong> 點{remaining !== null && <>；你今天還有 {remaining} 點</>}。

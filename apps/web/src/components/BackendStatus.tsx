@@ -50,7 +50,7 @@ export function BackendStatus() {
     // 外層一直在：螢幕閱讀器才會唸出之後放進來的訊息。
     <div role="status" aria-live="polite">
       {offline && (
-        <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-3 rounded-control border border-line bg-surface-2 px-3 py-1 text-meta">
+        <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-3 rounded-control bg-surface-2 px-3 py-1 text-meta">
           <p className="min-w-0 py-1">
             <span className="font-semibold">後端未連線</span>
             ，登入與 AI 功能暫時不能用；單字、題庫和歷屆試題照常。

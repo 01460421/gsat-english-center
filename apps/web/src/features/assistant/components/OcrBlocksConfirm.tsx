@@ -60,6 +60,8 @@ import { btn } from '../../../components/ui/buttons';
 import { fieldCls } from '../../../components/ui/fields';
 import { alertCls } from '../../../components/ui/Alert';
 import { chipCls } from '../../../components/ui/Tabs';
+import { badgeCls } from '../../../components/ui/Badge';
+import { disclosureInlineSummaryCls, DisclosureChevron } from '../../../components/ui/Disclosure';
 
 export const BLOCK_KIND_LABELS: Record<AssistBlockKind, string> = {
   instructions: '說明',
@@ -122,7 +124,7 @@ export function zhQuotedMarks(text: string): ZhMark[] {
 function Marked({ text, numbered, lang = 'en' }: { text: string; numbered: boolean; lang?: 'en' | undefined }) {
   const parts = text.split(OCR_UNCERTAIN_MARK);
   return (
-    <p lang={lang} className="whitespace-pre-wrap break-words text-sm text-muted">
+    <p lang={lang} className="whitespace-pre-wrap break-words text-meta text-muted">
       <span className="sr-only">看不清的位置：</span>
       {parts.map((t, i) => (
         <Fragment key={i}>
@@ -131,7 +133,7 @@ function Marked({ text, numbered, lang = 'en' }: { text: string; numbered: boole
             <>
               <mark className="rounded-sm bg-badge-bg px-0.5 font-semibold text-badge-fg ring-1 ring-badge-fg/40">{OCR_UNCERTAIN_MARK}</mark>
               {numbered && (
-                <span className="ml-0.5 align-super text-[0.7rem] font-semibold text-badge-fg" lang="zh-Hant">
+                <span className="ml-0.5 align-super text-xs font-semibold text-badge-fg" lang="zh-Hant">
                   {i + 1}
                   <span className="sr-only">（第 {i + 1} 處）</span>
                 </span>
@@ -244,12 +246,12 @@ export function OcrBlocksConfirm({
   return (
     <section aria-labelledby={`${id}-h`} className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id={`${id}-h`} className="text-lg font-semibold">
+        <h2 id={`${id}-h`} className="text-section font-bold">
           確認轉錄的題目
         </h2>
         <AiBadge compact variant="assistant" />
       </div>
-      <ul className="list-disc space-y-1 pl-5 text-[0.95rem]">
+      <ul className="max-w-3xl list-disc space-y-1 pl-5">
         <li>AI 轉錄可能有錯，請對照照片確認。照片已經在轉錄完成後刪除。</li>
         <li>
           <mark className="rounded-sm bg-badge-bg px-0.5 text-badge-fg">黃色</mark>是看不清的字（{OCR_UNCERTAIN_MARK}）：<strong>要問的題</strong>裡的要選候選字或改成正確的字；其他段落可以不管，送出時會標成看不清。
@@ -268,7 +270,7 @@ export function OcrBlocksConfirm({
 
       {zh && zhSection?.section === 'zh_form' && (
         <div role="note" className={alertCls('warn', 'space-y-2')} data-testid="zh-ocr-form-reminder">
-          <p className="text-sm font-medium">{ZH_COPY.ocrFormReminder}</p>
+          <p className="text-meta font-medium">{ZH_COPY.ocrFormReminder}</p>
           {zhTargetText(confirmed.question.blocks, targets).trim() !== '' && (
             <p className="text-lg leading-loose whitespace-pre-wrap break-words">
               <ZhText text={zhTargetText(confirmed.question.blocks, targets)} marks={zhQuotedMarks(zhTargetText(confirmed.question.blocks, targets))} />
@@ -279,7 +281,7 @@ export function OcrBlocksConfirm({
 
       {labels.length >= 2 && (
         <fieldset className="space-y-2">
-          <legend className="font-semibold">要問哪一題？（必選，最多 {maxTargets} 題）</legend>
+          <legend className="font-bold">要問哪一題？（必選，最多 {maxTargets} 題）</legend>
           <div className="flex flex-wrap gap-2">
             {labels.map((label) => {
               const checked = targets.includes(label);
@@ -300,14 +302,14 @@ export function OcrBlocksConfirm({
         </fieldset>
       )}
 
-      <ol className="space-y-3">
+      <ol className="space-y-2">
         {blocks.map((b, i) => {
           const target = isTargetBlock(b, targets);
           const marks = markPositions(b.text);
           const head = `${BLOCK_KIND_LABELS[b.kind]}${b.label ? ` ${b.label}` : ''}`;
           if (b.hidden) {
             return (
-              <li key={i} className="rounded-xl border border-dashed border-line bg-surface-2 p-3 text-sm">
+              <li key={i} className="rounded-control bg-surface-2 p-4 text-meta">
                 <p className="font-medium">{head}</p>
                 <p className="mt-1 text-muted">{b.text}</p>
               </li>
@@ -327,7 +329,7 @@ export function OcrBlocksConfirm({
                   const candidates = candidatesOf(k);
                   if (candidates.length === 0) return null;
                   return (
-                    <div key={k} role="group" aria-label={`${head} 第 ${k + 1} 處看不清的字的候選`} className="flex flex-wrap items-center gap-2 text-sm">
+                    <div key={k} role="group" aria-label={`${head} 第 ${k + 1} 處看不清的字的候選`} className="flex flex-wrap items-center gap-2 text-meta">
                       <span className="text-muted">{marks.length > 1 ? `第 ${k + 1} 處：` : '可能是：'}</span>
                       {candidates.map((c) => (
                         <button
@@ -374,10 +376,10 @@ export function OcrBlocksConfirm({
           const status = marks.length > 0 ? (target ? `要處理 ${marks.length} 處看不清的字` : `${marks.length} 處看不清（送出時標成看不清）`) : null;
           if (target) {
             return (
-              <li key={i} className={`rounded-xl border p-3 ${marks.length > 0 ? 'border-badge-fg/50 bg-badge-bg/30' : 'border-primary/50'}`}>
-                <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+              <li key={i} className="rounded-control bg-surface-2 p-4">
+                <p className="flex flex-wrap items-center gap-2 text-meta font-medium">
                   <span>{head}</span>
-                  <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs text-primary">要問的題</span>
+                  <span className={badgeCls('ok')}>要問的題</span>
                   {status && <span className="text-xs text-badge-fg">{status}</span>}
                 </p>
                 {body}
@@ -385,9 +387,10 @@ export function OcrBlocksConfirm({
             );
           }
           return (
-            <li key={i} className="rounded-xl border border-line p-3">
-              <details open={isDesktop || undefined}>
-                <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-2 text-sm font-medium">
+            <li key={i} className="border-t border-line py-2">
+              <details open={isDesktop || undefined} className="group">
+                <summary className={`${disclosureInlineSummaryCls} flex-wrap gap-2 text-meta no-underline`}>
+                  <DisclosureChevron inline />
                   <span>{head}</span>
                   {status && <span className="text-xs text-muted">{status}</span>}
                   <span className="text-xs text-muted">（點開修改）</span>
@@ -416,7 +419,7 @@ export function OcrBlocksConfirm({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor={`${id}-answer`} className="font-semibold">
+            <label htmlFor={`${id}-answer`} className="font-bold">
               你的答案（選填）
             </label>
             <input id={`${id}-answer`} value={answer} onChange={(e) => setAnswer(e.currentTarget.value)} className={`mt-1 ${fieldCls}`} lang="en" autoComplete="off" />
@@ -455,12 +458,12 @@ export function OcrBlocksConfirm({
           ))}
         </ul>
       )}
-      <p className="rounded-xl bg-surface-2 px-4 py-3 text-sm">
+      <p className="rounded-control bg-surface-2 px-4 py-3 text-meta">
         解析{targets.length >= 2 ? `這 ${targets.length} 題` : '這一題'}會用 <strong className="tabular-nums">{points}</strong> 點{remaining !== null && <>；今天還剩 {remaining} 點</>}。
         你拍的題目只用來解析這一題，不會給其他同學看。
       </p>
       {blocker && (
-        <p role={touched ? 'alert' : undefined} className={`text-sm font-medium ${touched ? 'text-bad' : 'text-muted'}`}>
+        <p role={touched ? 'alert' : undefined} className={`text-meta font-medium ${touched ? 'text-bad' : 'text-muted'}`}>
           {blocker}
         </p>
       )}

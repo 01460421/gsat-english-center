@@ -4,7 +4,6 @@
  * 經由 QuestionExtras.renderGroupSource 接到題組元件；鍵是卷子裡的題組 id（paperSources.ts 的 groupSourceLines）。
  */
 import type { ItemGroupSource, SourceRegistry } from '@gsat/shared';
-import { BookOpen } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { QuestionGroup } from '../../../data/exams';
 import { groupSourceStatus, loadSourceRegistry } from '../../../data/sources';
@@ -13,9 +12,8 @@ import { groupSourceLines, hasPublisherGroups } from './paperSources';
 
 export function GroupSourceLine({ text }: { text: string }) {
   return (
-    <p className="flex items-start gap-1.5 text-sm text-muted" data-testid="group-source">
-      <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-      <span className="min-w-0 break-words">出處：{text}</span>
+    <p className="text-meta break-words text-muted" data-testid="group-source">
+      出處：{text}
     </p>
   );
 }

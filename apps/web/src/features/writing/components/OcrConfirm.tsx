@@ -44,7 +44,7 @@ interface LineMark {
 function MarkedLine({ value, numbered }: { value: string; numbered: boolean }) {
   const parts = value.split(OCR_UNCERTAIN_MARK);
   return (
-    <p lang="en" className="break-words text-sm text-muted">
+    <p lang="en" className="break-words text-meta text-muted">
       <span className="sr-only">看不清楚的位置：</span>
       {parts.map((text, i) => (
         <Fragment key={i}>
@@ -53,7 +53,7 @@ function MarkedLine({ value, numbered }: { value: string; numbered: boolean }) {
             <>
               <mark className="rounded-sm bg-badge-bg px-0.5 font-semibold text-badge-fg ring-1 ring-badge-fg/40">{OCR_UNCERTAIN_MARK}</mark>
               {numbered && (
-                <span className="ml-0.5 align-super text-[0.7rem] font-semibold text-badge-fg" lang="zh-Hant">
+                <span className="ml-0.5 align-super text-xs font-semibold text-badge-fg" lang="zh-Hant">
                   {i + 1}
                   <span className="sr-only">（第 {i + 1} 處）</span>
                 </span>
@@ -151,13 +151,13 @@ export function OcrConfirm({
 
   return (
     <section aria-labelledby={`${baseId}-h`} className={`space-y-4 ${card}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 id={`${baseId}-h`} className="text-lg font-semibold">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 id={`${baseId}-h`} className="text-section font-bold">
           確認辨識文字
         </h2>
         <AiBadge />
       </div>
-      <ul className="list-disc space-y-1 pl-5 text-[0.95rem]">
+      <ul className="max-w-3xl list-disc space-y-1 pl-5">
         <li>逐行對照你的手寫稿，只修正 AI 辨識錯的地方。</li>
         <li>
           <strong>你自己寫錯的拼字與文法請保留</strong>：改掉的話，批改結果會比你實際寫的好。
@@ -183,7 +183,7 @@ export function OcrConfirm({
       </div>
 
       {edits.mode === 'lines' ? (
-        <ol className="space-y-2">
+        <ol className="space-y-1">
           {edits.lines.map((value, i) => {
             const marks = lineMarks[i] ?? [];
             const hasUncertain = marks.length > 0;
@@ -191,7 +191,7 @@ export function OcrConfirm({
             const withCandidates = marks.filter((m) => m.candidates.length > 0);
             const inputId = `${baseId}-l${i}`;
             return (
-              <li key={i} className={`rounded-xl border p-2 ${hasUncertain ? 'border-badge-fg/50 bg-badge-bg/40' : 'border-line'}`}>
+              <li key={i} className={`rounded-control py-2 ${hasUncertain ? '-mx-3 bg-surface-2 px-3' : ''}`}>
                 <label htmlFor={inputId} className="text-xs text-muted">
                   第 {i + 1} 行{value.trim() === '' ? '（空行：段落分隔）' : ''}
                   {hasUncertain ? `・有 ${marks.length} 處看不清楚` : ''}
@@ -211,7 +211,7 @@ export function OcrConfirm({
                     key={m.k}
                     role="group"
                     aria-label={numbered ? `第 ${m.k + 1} 處的候選字` : '候選字'}
-                    className="mt-1 flex flex-wrap items-center gap-1.5 text-sm"
+                    className="mt-1 flex flex-wrap items-center gap-1.5 text-meta"
                   >
                     <span className="text-muted">{numbered ? `第 ${m.k + 1} 處：` : '候選字：'}</span>
                     {m.candidates.map((c) => (
@@ -233,7 +233,7 @@ export function OcrConfirm({
         </ol>
       ) : (
         <div>
-          <label htmlFor={`${baseId}-full`} className="text-sm text-muted">
+          <label htmlFor={`${baseId}-full`} className="text-meta text-muted">
             整篇作文（段落之間空一行）
           </label>
           <textarea
@@ -247,11 +247,11 @@ export function OcrConfirm({
             className={`mt-1 ${textInput}`}
             {...englishInputProps}
           />
-          {unresolved > 0 && <p className="mt-1 text-sm text-muted">候選字在「逐行確認」裡；也可以直接把 {OCR_UNCERTAIN_MARK} 改成你寫的字。</p>}
+          {unresolved > 0 && <p className="mt-1 text-meta text-muted">候選字在「逐行確認」裡；也可以直接把 {OCR_UNCERTAIN_MARK} 改成你寫的字。</p>}
         </div>
       )}
 
-      <p className="text-sm text-muted tabular-nums" aria-live="polite">
+      <p className="text-meta text-muted tabular-nums" aria-live="polite">
         {length.words} 個單詞・{length.paragraphs} 段
         {unresolved > 0 ? (
           <span className="ml-2 font-semibold text-bad">還有 {unresolved} 個看不清楚的地方沒處理</span>
@@ -259,16 +259,16 @@ export function OcrConfirm({
         {!saved ? <span className="ml-2">（這個瀏覽器無法暫存修改）</span> : null}
       </p>
       {hint && (
-        <p className="text-sm text-bad" aria-live="polite">
+        <p className="text-meta text-bad" aria-live="polite">
           {hint}
         </p>
       )}
       {length.paragraphDeduction && (
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           目前只算到 1 段：手寫稿的段落之間要有一個空行才會分段（題目要求文分 {requiredParagraphs} 段，未分段會扣 1 分）。原稿有分段的話，請到「整篇一起編輯」在段落之間空一行。
         </p>
       )}
-      {length.tooLong && <p className="text-sm text-bad">超過 600 個單詞或 4,000 字元，請刪減後再確認。</p>}
+      {length.tooLong && <p className="text-meta text-bad">超過 600 個單詞或 4,000 字元，請刪減後再確認。</p>}
       {errorView && <ErrorMessage view={errorView} />}
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={primaryButton} disabled={busy || unresolved > 0 || length.empty || length.tooLong} onClick={submit}>

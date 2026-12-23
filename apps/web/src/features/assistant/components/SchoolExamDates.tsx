@@ -11,8 +11,8 @@ export function SchoolExamDates({ value, onChange, min, max }: { value: string[]
   const set = (i: number, d: string) => onChange(value.map((x, j) => (j === i ? d : x)));
   return (
     <fieldset className="space-y-2">
-      <legend className="font-medium">段考日期（選填）</legend>
-      <p className="text-sm text-muted">最多 {limit} 個。那一週的份量減半，模擬考會排在前後週。</p>
+      <legend className="font-bold">段考日期（選填）</legend>
+      <p className="text-meta text-muted">最多 {limit} 個。那一週的份量減半，模擬考會排在前後週。</p>
       <ul className="space-y-2">
         {value.map((d, i) => (
           <li key={i} className="flex items-center gap-2">

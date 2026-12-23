@@ -12,8 +12,10 @@ import { figureKindLabel } from '../labels';
 import { useQuestionExtras } from '../QuestionExtras';
 import { groupTextOffsets, type TextHighlight } from '../richText';
 import { RichText } from './RichText';
-import { insetBoxCls } from '../../../components/ui/Card';
 import { chipCls } from '../../../components/ui/Tabs';
+
+/** 選文：手機 17px、桌機 18px 襯線，行距寬。 */
+const passageCls = 'text-[1.0625rem] leading-[1.85] lg:text-lg lg:leading-[1.8]';
 
 export function FigureView({ figure }: { figure: Figure }) {
   const rows = figure.rows ?? null;
@@ -21,16 +23,16 @@ export function FigureView({ figure }: { figure: Figure }) {
   const kind = figureKindLabel(figure.kind);
   const titleParts = [figure.caption, figure.label].filter((t): t is string => Boolean(t));
   return (
-    <figure className="rounded-xl border border-line bg-surface-2 p-3 text-[0.95rem]">
+    <figure className="rounded-control bg-surface-2 p-4 text-[0.95rem]">
       <figcaption className="mb-2 flex flex-wrap items-baseline gap-x-2 text-sm">
-        <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-muted">{kind}</span>
+        <span className="text-meta font-semibold text-muted">{kind}</span>
         {figure.question_no != null && <span className="text-xs text-muted">第 {figure.question_no} 題用</span>}
         {titleParts.length > 0 && <span className="font-medium">{titleParts.join('｜')}</span>}
       </figcaption>
       {head ? (
         <>
           {/* 寬表格在手機上橫向捲動，不能把整頁撐寬；可捲動的區域要能用鍵盤聚焦（WCAG 2.1.1）。 */}
-          <div className="overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} role="region" aria-label={`${kind}內容`}>
+          <div className="overflow-x-auto rounded-nav bg-bg" tabIndex={0} role="region" aria-label={`${kind}內容`}>
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
@@ -55,7 +57,7 @@ export function FigureView({ figure }: { figure: Figure }) {
             </table>
           </div>
           <details className="mt-2 text-sm text-muted">
-            <summary className="cursor-pointer">表格說明</summary>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center underline lg:min-h-9">表格說明</summary>
             <p className="mt-1">{figure.description}</p>
           </details>
         </>
@@ -149,10 +151,11 @@ function PassageParts({
   };
 
   const renderPart = (part: PassagePart, i: number) => (
-    <section key={i} aria-label={partHeading(part, i)} className={insetBoxCls}>
-      <h4 className="mb-1 text-sm font-semibold text-primary">{partHeading(part, i)}</h4>
+    <section key={i} aria-label={partHeading(part, i)} className="border-t border-line pt-4 first:border-t-0 first:pt-1">
+      <h4 className="mb-1 text-meta font-bold">{partHeading(part, i)}</h4>
       <RichText
         text={part.text}
+        className={passageCls}
         offset={offsets[i] ?? 0}
         highlights={highlights}
         variant={poem ? 'poem' : 'prose'}
@@ -180,7 +183,7 @@ function PassageParts({
               aria-controls={`${baseId}-panel`}
               tabIndex={active ? 0 : -1}
               onClick={() => setSelected(tab.key)}
-              className={`${chipCls(active)} min-w-10`}
+              className={`${chipCls(active)} min-w-11 lg:min-w-10`}
             >
               {tab.label}
             </button>
@@ -191,7 +194,7 @@ function PassageParts({
         role="tabpanel"
         id={`${baseId}-panel`}
         aria-labelledby={`${baseId}-tab-${tabs.findIndex((t) => t.key === selected)}`}
-        className="space-y-3"
+        className="space-y-5"
       >
         {selected === -1 ? parts.map(renderPart) : parts[selected] ? renderPart(parts[selected], selected) : null}
       </div>
@@ -219,11 +222,12 @@ export function PassageView({
   const extras = useQuestionExtras();
   const footer = extras?.passageFooter;
   return (
-    <div className="space-y-3 leading-relaxed">
+    <div className="space-y-4 leading-relaxed">
       {group.group_label && <p className="text-sm text-muted">{group.group_label}</p>}
       {group.passage && (
         <RichText
           text={group.passage}
+          className={passageCls}
           offset={offsets.passage ?? 0}
           highlights={highlights}
           variant={poem ? 'poem' : 'prose'}

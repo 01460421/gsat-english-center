@@ -149,10 +149,15 @@ describe('聊天頁', () => {
     }
     expect(spoken[0]).not.toBe(spoken[1]);
 
-    await user.click(screen.getByRole('radio', { name: '數學' }));
+    // 科目收在設定面板裡；AI 沒開放時那一行只寫科目，面板裡也不提 AI。
+    await user.click(screen.getByRole('button', { name: '聊天設定：英文' }));
+    const sheet = screen.getByRole('dialog', { name: '聊天設定' });
+    expect(sheet).not.toHaveTextContent('AI');
+    await user.click(within(sheet).getByRole('radio', { name: '數學' }));
     first.unmount();
     renderApp('/chat');
-    expect(await screen.findByRole('radio', { name: '數學' }, { timeout: 5000 })).toBeChecked();
+    await user.click(await screen.findByRole('button', { name: '聊天設定：數學' }, { timeout: 5000 }));
+    expect(screen.getByRole('radio', { name: '數學' })).toBeChecked();
   });
 
   it('桌機的 Enter 送出；選字中的 Enter 與 Shift＋Enter 不送', async () => {

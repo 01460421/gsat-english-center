@@ -99,8 +99,8 @@ describe('TeachCard：歷屆試題', () => {
     expect(onAnswer).toHaveBeenCalledWith('A');
     expect(wrong).toHaveFocus();
     expect(wrong).toBeChecked();
-    expect(wrong).toHaveAccessibleName(/你的答案/);
-    expect(within(group).getByRole('radio', { name: /tight.*正確答案/ })).not.toBeChecked();
+    expect(wrong).toHaveAccessibleName(/你選的/);
+    expect(within(group).getByRole('radio', { name: /tight.*答案/ })).not.toBeChecked();
     expect(screen.getByTestId('teach-result')).toBe(status);
     expect(status).toHaveAttribute('role', 'status');
     expect(status).toHaveTextContent('答錯了，正確答案是 (B) tight全國答對率 57%');

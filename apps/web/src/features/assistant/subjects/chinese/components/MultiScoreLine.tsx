@@ -7,7 +7,7 @@ import type { ZhMultiScore } from '@gsat/shared';
 export function MultiScoreLine({ score }: { score: ZhMultiScore }) {
   const tone = score.unanswered ? 'text-muted' : score.k === 0 ? 'text-ok' : 'text-bad';
   return (
-    <p className={`text-sm font-medium break-words ${tone}`} data-testid="zh-multi-score">
+    <p className={`text-meta font-medium break-words ${tone}`} data-testid="zh-multi-score">
       {score.text_zh}
     </p>
   );

@@ -13,10 +13,18 @@
  */
 import { useId, useState } from 'react';
 import type { BankFigure as BankFigureData } from '../data';
+import { calloutCls } from '../../../../components/ui/Card';
+import { btn } from '../../../../components/ui/buttons';
 
 /** SVG → data: URL（UTF-8 文字要先編碼；在 <img> 裡顯示）。 */
 export function svgDataUrl(svg: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+/** 從 viewBox 取長寬比，圖載入前先佔好高度，下面的文字不會往下跳。 */
+function svgRatio(svg: string): string | undefined {
+  const m = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(svg);
+  return m ? `${m[1]} / ${m[2]}` : undefined;
 }
 
 export function BankFigure({ figure, index }: { figure: BankFigureData; index: number }) {
@@ -25,15 +33,16 @@ export function BankFigure({ figure, index }: { figure: BankFigureData; index: n
   const [head, ...body] = figure.rows ?? [];
   const caption = figure.caption ?? figure.label;
   return (
-    <figure className="space-y-2 rounded-xl bg-surface-2 p-3">
+    <figure className={`space-y-2 ${calloutCls}`}>
       {figure.svg && (
         <div className="space-y-1">
-          <div id={frameId} className="max-w-[32rem] overflow-x-auto rounded-xl border border-line bg-paper p-2" tabIndex={zoomed ? 0 : undefined}>
+          <div id={frameId} className="max-w-[32rem] overflow-x-auto rounded-control bg-paper p-2" tabIndex={zoomed ? 0 : undefined}>
             <img
               src={svgDataUrl(figure.svg)}
               alt=""
               loading="lazy"
               decoding="async"
+              style={{ aspectRatio: svgRatio(figure.svg) }}
               className={`block h-auto ${zoomed ? 'w-[200%] max-w-none' : 'w-full'}`}
             />
           </div>
@@ -42,21 +51,21 @@ export function BankFigure({ figure, index }: { figure: BankFigureData; index: n
             onClick={() => setZoomed((z) => !z)}
             aria-pressed={zoomed}
             aria-controls={frameId}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-primary underline-offset-2 hover:underline"
+            className={btn('link', 'sm')}
           >
             {zoomed ? `縮回第 ${index + 1} 張圖` : `放大檢視第 ${index + 1} 張圖`}
           </button>
         </div>
       )}
       <figcaption className="space-y-1">
-        {caption && <p className="text-sm font-semibold">{caption}</p>}
-        <p className="text-[0.95rem]">
+        {caption && <p className="text-meta font-semibold">{caption}</p>}
+        <p className="text-base">
           <span className="sr-only">圖的文字描述：</span>
           {figure.description}
         </p>
         {head && (
-          <div className="mt-2 overflow-x-auto rounded-lg border border-line bg-surface" role="region" aria-label={`${caption ?? '圖表'}的資料`} tabIndex={0}>
-            <table className="w-full border-collapse text-sm">
+          <div className="mt-2 overflow-x-auto rounded-control bg-surface" role="region" aria-label={`${caption ?? '圖表'}的資料`} tabIndex={0}>
+            <table className="w-full border-collapse text-meta">
               <thead>
                 <tr>
                   {head.map((cell, i) => (

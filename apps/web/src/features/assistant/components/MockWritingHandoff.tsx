@@ -36,7 +36,7 @@ export function MockWritingHandoff({
     navigate(attemptPath);
   };
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-primary-soft px-3 py-2 text-sm">
+    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-control bg-surface-2 px-4 py-3 text-meta">
       <button
         type="button"
         onClick={go}
@@ -54,7 +54,7 @@ export function MockWritingHandoff({
 export function HandoffOffer({ offer, onAccept, onDismiss }: { offer: WritingHandoff | null; onAccept: () => void; onDismiss: () => void }) {
   if (!offer) return null;
   return (
-    <div role="alert" className="space-y-2 rounded-xl border border-primary/40 bg-primary-soft px-4 py-3 text-sm">
+    <div role="alert" className="space-y-2 rounded-control bg-surface-2 px-4 py-3 text-meta">
       <p>這一題已經有草稿，和模考的答案不同。要換成模考的答案嗎？（目前的草稿會被取代）</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={onAccept} className={btn('primary', 'md')}>
@@ -72,7 +72,7 @@ export function HandoffOffer({ offer, onAccept, onDismiss }: { offer: WritingHan
 export function HandoffApplied({ applied }: { applied: boolean }) {
   if (!applied) return null;
   return (
-    <p role="status" className="rounded-xl bg-primary-soft px-4 py-2 text-sm">
+    <p role="status" className="rounded-control bg-surface-2 px-4 py-3 text-meta">
       已帶入模考的答案；送出 AI 批改後，結果頁可以請學習助手解析這份批改。
     </p>
   );

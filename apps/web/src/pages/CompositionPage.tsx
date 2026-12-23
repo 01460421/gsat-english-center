@@ -4,7 +4,7 @@
  *      （features/writing/bank/BankListPage.tsx 的 BankPromptList），標示「AI 出題・已通過自動驗證・人工審核中」，
  *      還沒有題目的難度顯示「出題中」；只先列 BANK_PREVIEW 題，其餘按「顯示全部」展開；
  *   2. 自訂題目（docs/design/custom-essay.md §6.1）：一段說明＋「輸入題目開始寫」→ /writing/essay/custom。放在兩份列表中間：
- *      作文範文的開關打開時，下面多一張「作文範文」卡片（docs/design/model-essays.md §1.4；關著時 render null）。
+ *      作文範文的開關打開時，下面多一列「作文範文」（docs/design/model-essays.md §1.4；關著時 render null）。
  *      本站題列表只先列 6 張，手機上滑幾下就看得到；放到歷屆試題（66 題）後面就太遠了；
  *   3. 歷屆試題：和 /writing/essay 同一份列表（features/writing/EssayListPage.tsx 的 EssayPromptList，網址 ?kind=）；
  *      那裡加了新的題目，這裡也會跟著出現。
@@ -35,8 +35,9 @@ import { useFeatures } from '../lib/api';
 import { useIsDesktop } from '../lib/media';
 import { getPage } from '../modules';
 import { btn } from '../components/ui/buttons';
+import { Rows } from '../components/ui/Card';
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium text-primary underline';
 
 /** 桌機的歷屆試題篩選（在整頁共用的 sticky 篩選列裡，只篩「歷屆試題」區）。 */
 const EXAM_FILTER_DESKTOP = { filterLegend: '歷屆試題的考試', onKindChange: () => revealListSection('exam-questions') };
@@ -49,7 +50,7 @@ function CustomPromptEntry({ aiOpen }: { aiOpen: boolean }) {
   const origin = useListOriginState();
   return (
     <>
-      <p className="text-[0.95rem] text-muted">
+      <p className="text-muted">
         手上有老師、補習班或其他考卷的作文題目？把題目貼上來，寫完可以用檢核清單自我檢核
         {aiOpen ? '；登入並通過申請後，也能送 AI 批改，評分規準和本站題目相同' : ''}。
       </p>
@@ -88,10 +89,8 @@ export default function CompositionPage() {
           )
         }
       >
-        <div>
-          <AiGroupBadge />
-        </div>
-        <p className="text-[0.95rem] text-muted">
+        <AiGroupBadge />
+        <p className="text-muted">
           AI 依學測題型出的看圖、圖表寫作，不是大考中心的試題；寫完可以對照本站的評分重點與兩篇範文（穩健版、頂標版）自我檢核
           {aiOpen ? `，登入並通過申請後，也能送 AI 批改${photoOpen ? '或拍照上傳手寫稿' : ''}` : ''}。
         </p>
@@ -99,10 +98,12 @@ export default function CompositionPage() {
       </ListSection>
       <ListSection id="custom-prompt" title="自訂題目">
         <CustomPromptEntry aiOpen={customOpen} />
-        <ExemplarsEntryCard />
+        <Rows>
+          <ExemplarsEntryCard />
+        </Rows>
       </ListSection>
       <ListSection id="exam-questions" title="歷屆試題">
-        <p className="text-[0.95rem] text-muted">歷屆學測、指考與參考試卷的作文題，依考試分開、新到舊排列。</p>
+        <p className="text-muted">歷屆學測、指考與參考試卷的作文題，依考試分開、新到舊排列。</p>
         {/* 桌機：篩選在整頁共用的篩選列，legend 寫清楚只篩歷屆試題；改了篩選就把這一區捲進畫面。 */}
         <EssayPromptList headingLevel={3} {...(isDesktop ? EXAM_FILTER_DESKTOP : {})} />
       </ListSection>
@@ -168,7 +169,7 @@ function CompositionInfo({ aiOpen, photoOpen, customOpen }: { aiOpen: boolean; p
           </li>
         </ul>
         {aiOpen && (
-          <p className="text-sm text-muted">
+          <p className="text-meta text-muted">
             AI 批改每篇扣 {AI_TASK_POINTS.essay_grade} 點{photoOpen ? `，手寫稿辨識另扣 ${AI_TASK_POINTS.essay_ocr} 點` : ''}，失敗全額退還。AI 的分數與改寫僅供參考，不是大考中心的正式評分。
           </p>
         )}
@@ -205,7 +206,7 @@ function CompositionInfo({ aiOpen, photoOpen, customOpen }: { aiOpen: boolean; p
           <li>字跡盡量清楚，塗改處畫線劃掉即可。</li>
           <li>拍照前遮住姓名、學校等個人資料，不要入鏡。</li>
         </ul>
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           隱私：照片只用來辨識文字。辨識完成、你確認文字或自己刪除照片時，照片會立即刪除；就算流程中斷，最長也只保留 24 小時。照片不會出現在匯出資料裡，管理員也看不到；作文與批改結果可以自己刪除。詳見
           <Link to="/privacy" className={`mx-0.5 ${linkCls}`}>
             隱私權說明

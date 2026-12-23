@@ -34,11 +34,12 @@ import { reportDate } from './reportFormat';
 import { ZH_COPY } from './subjects/chinese/copy';
 import { useAssistSubjects } from './subjects/useAssistSubjects';
 import { Select } from '../../components/ui/Field';
+import { btn } from '../../components/ui/buttons';
 
 /** 進度列（不是 live region：頁面常駐的 AssistLiveRegion 負責唸）。stopped：輪詢因錯誤停了，原因與「再試一次」在上方。 */
 function ReportPending({ detail, stopped }: { detail: AssistReportDetail; stopped: boolean }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface-2 px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-control bg-surface-2 px-4 py-3 text-meta">
       {!stopped && <span aria-hidden="true" className="size-3 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />}
       <span className="font-medium">{detail.status === 'queued' ? '排隊中…' : 'AI 正在整理你的學習報告…'}</span>
       <span className="text-muted">
@@ -144,11 +145,11 @@ function Toolbar({
           </button>
         )}
       </div>
-      <p role="status" className="text-sm text-muted">
+      <p role="status" className="text-meta text-muted">
         {copyState === 'done' ? '已複製報告的文字（開頭與結尾附 AI 聲明）。' : copyState === 'failed' ? '這個瀏覽器不能複製，請改用列印。' : ''}
       </p>
       {detail.status !== 'queued' && detail.status !== 'running' && (
-        <ConfirmButton label="刪除這一版" question="確定刪除這一版報告？刪除後無法復原。" confirmLabel="刪除" onConfirm={() => void remove()} />
+        <ConfirmButton label="刪除這一版" triggerClassName={btn('danger-ghost', 'sm')} question="確定刪除這一版報告？刪除後無法復原。" confirmLabel="刪除" onConfirm={() => void remove()} />
       )}
       {error && <ErrorMessage view={error} />}
     </div>
@@ -238,22 +239,28 @@ function Body() {
   };
 
   const header = (
-    <AssistHeader title="學習報告" docTitle={wanted ? `學習報告第 ${wanted} 版｜學習助手` : '學習報告｜學習助手'}>
-      <p className="text-muted">
-        整理你的強項、弱點與常見錯誤，排出提分計畫與到考試日的逐週讀書計畫。數字由本站的程式依這台裝置的作答紀錄計算（估計、非官方）；分析與建議由 AI 產生。
-      </p>
-      {/* 學習報告第一版只涵蓋英文（docs/design/assistant-subjects.md §7.4）；國文開放時才說明。 */}
-      {zhOpen && <p className="text-sm text-muted">{ZH_COPY.reportEnglishOnly}</p>}
-    </AssistHeader>
+    <AssistHeader title="學習報告" docTitle={wanted ? `學習報告第 ${wanted} 版｜學習助手` : '學習報告｜學習助手'}
+      intro={
+        <>
+          <p className="text-muted">
+            整理你的強項、弱點與常見錯誤，排出提分計畫與到考試日的逐週讀書計畫。數字由本站的程式依這台裝置的作答紀錄計算（估計、非官方）；分析與建議由 AI 產生。
+          </p>
+          {/* 學習報告第一版只涵蓋英文（docs/design/assistant-subjects.md §7.4）；國文開放時才說明。 */}
+          {zhOpen && <p className="text-meta text-muted">{ZH_COPY.reportEnglishOnly}</p>}
+        </>
+      }
+    />
   );
 
   if (!signedIn) {
     return (
       <div className="space-y-5">
-        <BackLink to="/assistant">學習助手</BackLink>
-        {header}
+        <div>
+          <BackLink to="/assistant">學習助手</BackLink>
+          {header}
+        </div>
         <AssistAccessNotice access={access} />
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           目標的參考：依 {ASSIST_STANDARD_LEVELS.year} 學測，頂標 {ASSIST_STANDARD_LEVELS.top}、前標 {ASSIST_STANDARD_LEVELS.front}、均標 {ASSIST_STANDARD_LEVELS.mean} 級分。
         </p>
       </div>
@@ -262,7 +269,7 @@ function Body() {
 
   const panel = (previous: AssistReportDetail | null) => (
     <section id="report-generate" aria-labelledby={panelHeading} className={`${cardCls} report-screen-only space-y-4`}>
-      <h2 id={panelHeading} className="text-lg font-semibold">
+      <h2 id={panelHeading} className="text-section font-bold">
         {previous ? `依第 ${previous.version} 版產生新版本` : '產生第一份報告'}
       </h2>
       <ReportGeneratePanel previous={previous} access={access} todayTw={todayTw} onCreated={onCreated} headingId={panelHeading} />
@@ -271,10 +278,12 @@ function Body() {
 
   return (
     <div data-report-print className="space-y-5">
-      <div className="report-screen-only">
-        <BackLink to="/assistant">學習助手</BackLink>
+      <div>
+        <div className="report-screen-only">
+          <BackLink to="/assistant">學習助手</BackLink>
+        </div>
+        {header}
       </div>
-      {header}
       {closed && <AssistAccessNotice access={access} />}
       <AssistLiveRegion text={announcement} />
       {listFailed && (
@@ -286,7 +295,7 @@ function Body() {
         </div>
       )}
       {!listFailed && list === null && (
-        <p role="status" className="text-muted">
+        <p role="status" className="min-h-dvh text-muted">
           讀取中…
         </p>
       )}
@@ -301,7 +310,7 @@ function Body() {
       )}
       {selected && !detail && snapshot.phase === 'error' && <ErrorMessage view={{ message: '暫時讀不到這一版報告，請稍後再試。' }} />}
       {selected && !detail && snapshot.phase !== 'error' && (
-        <p role="status" className="text-muted">
+        <p role="status" className="min-h-dvh text-muted">
           讀取中…
         </p>
       )}
