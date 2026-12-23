@@ -47,3 +47,5 @@ export * from './math-exam';
 export * from './chat';
 // 聊天教學：站內題目的代號與候選索引（docs/design/chat-teaching.md）。
 export * from './chat-teach';
+// 學測社會科歷屆試題：型別、題文標記、單選批改（gsat-social-exam/v1）。
+export * from './social-exam';

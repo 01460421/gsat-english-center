@@ -11,6 +11,7 @@
  */
 import { fillCellDisplay, fillCellLabel, fillCellLatex, fillTemplateLatex, FILL_CELL_VALUES, type MathFill } from '@gsat/shared';
 import { useId, useRef, type KeyboardEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { Tex } from './MathText';
 
 /** 作答格式：每一格是標了格號的小方框。 */
@@ -76,9 +77,9 @@ export function FillInput({
     const v = /^[0-9]$/.test(e.key) ? e.key : KEY_TO_VALUE[e.key];
     if (v !== undefined) {
       e.preventDefault();
-      set(i, v);
-      // 等 React 畫好新的勾選狀態再移焦點，下一列的「選中的那一顆」才會是對的。
-      requestAnimationFrame(() => focusRow(Math.min(i + 1, fill.cells.length - 1)));
+      // 先畫好新的勾選狀態再移焦點，「選中的那一顆」才會是對的；要在這次按鍵裡做完，連續快打時下一個數字才不會落在同一列。
+      flushSync(() => set(i, v));
+      focusRow(Math.min(i + 1, fill.cells.length - 1));
       return;
     }
     if (e.key === 'Backspace' || e.key === 'Delete') {

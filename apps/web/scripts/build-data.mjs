@@ -21,6 +21,7 @@
  *   data/exams/parsed-math/*.json          學測數學A／數學B 歷屆試題（gsat-math-exam/v1，docs/math-exam-json-schema.md）；圖在 data/exams/figures-math/
  *   data/exams/math-solutions/{id}.json    數學本站詳解（另一條流程產生；可以不存在＝該卷顯示「詳解準備中」）
  *   data/exams/math-manifest.json          數學官方檔案清單（試題、答案、答題卷的官方網址）
+ *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
  *   （新增輸入路徑時，根目錄 vercel.json 的 ignoreCommand 要一起加，否則只改那個路徑的提交不會重新建置；
  *    Vercel 限制 ignoreCommand 最多 256 字，超過時部署一建立就失敗，路徑太多就改列上層目錄）
  *
@@ -52,6 +53,8 @@
  *   math/index.json、math/{id}.json、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        學測數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
+ *   social/index.json、social/{id}.json、social/figures/{id}/*
+ *                        學測社會科歷屆試題：卷子摘要、卷子內容與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *
@@ -104,6 +107,7 @@ import { BANK_MOCK_LETTERS_SCRIPT } from './lib/bank-mock-letters.mjs';
 import { BANK_MOCK_POOL_SCRIPT, BankMockPoolError, MOCK_POOL_PATH, buildMockPool, mockPoolLogLines, readTopicPlans } from './lib/bank-mock-pool.mjs';
 import { BANK_MOCK_THEMES_SCRIPT } from './lib/bank-mock-themes.mjs';
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
+import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
 import { BANK_PAPER_SKILLS_SCRIPT, PAPER_SKILLS_PATH, buildPaperSkills } from './lib/bank-paper-skills.mjs';
 import { TEACH_INDEX_MAX_BYTES, TEACH_INDEX_PATH, TEACH_INDEX_SCRIPT, buildTeachIndex } from './lib/teach-index.mjs';
 import { SCORE_SCALES_SCRIPT, ScoreScalesError, buildScoreScales } from './lib/score-scales.mjs';
@@ -161,6 +165,8 @@ const ZH_WRITING_PROMPTS_FORMAT = 'gsat-zh-writing-prompts/v1';
 const MATH_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-math');
 const MATH_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'math-solutions');
 const MATH_MANIFEST_FILE = path.join(DATA_DIR, 'exams', 'math-manifest.json');
+/** 學測社會科歷屆試題（docs/social-exam-json-schema.md）。 */
+const SOCIAL_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-social');
 /** 寫作題庫的 SVG 清理（版本雜湊用：清理規則改了，輸出就可能改變）。 */
 const SVG_SANITIZE_SCRIPT = path.join(REPO_ROOT, 'packages', 'shared', 'scripts', 'svg-sanitize.mjs');
 /** PDF 字型的缺字檢查（版本雜湊用：自組模擬考的組卷池依它判斷題本缺字的題組）。 */
@@ -1099,6 +1105,8 @@ function main() {
     relative,
   });
   check(math.papers.length > 0, `${relative(MATH_PARSED_DIR)} 裡沒有任何數學試題檔`);
+  const social = buildSocialData({ parsedDir: SOCIAL_PARSED_DIR, repoRoot: REPO_ROOT, relative });
+  check(social.papers.length > 0, `${relative(SOCIAL_PARSED_DIR)} 裡沒有任何社會科試題檔`);
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
     ...(registry.exists ? [SOURCES_FILE] : []),
@@ -1117,6 +1125,8 @@ function main() {
     FONT_COVERAGE_SCRIPT,
     MATH_DATA_SCRIPT,
     ...math.inputs,
+    SOCIAL_DATA_SCRIPT,
+    ...social.inputs,
     // 字型子集改變會改變哪些題組因為題本缺字不能組新卷（docs/design/bank-mock.md §7.6），資料版本要跟著變。
     ...fontVersionInputs(),
     INPUTS.lexicon,
@@ -1175,6 +1185,10 @@ function main() {
   for (const s of math.solutions) emit(`math/solutions/${s.id}.json`, { version, id: s.id, count: s.count, items: s.items });
   for (const [rel, source] of math.assets) assetOutputs.set(rel, source);
   for (const w of math.warnings) console.warn(`[build-data] 注意：${w}`);
+  // 學測社會科歷屆試題（scripts/lib/social-data.mjs）：摘要、每卷內容、圖檔。
+  emit('social/index.json', { version, count: social.summaries.length, papers: social.summaries });
+  for (const d of social.papers) emit(`social/${d.id}.json`, d);
+  for (const [rel, source] of social.assets) assetOutputs.set(rel, source);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
   assertWritingBankOutputs(outputs, writingBank.corpus);
@@ -1211,6 +1225,8 @@ function main() {
       writing_bank_groups: writingBank.index.length,
       math_papers: math.summaries.length,
       math_items: math.summaries.reduce((n, s) => n + s.question_count, 0),
+      social_papers: social.summaries.length,
+      social_items: social.summaries.reduce((n, s) => n + s.question_count, 0),
     },
     files: fileSizes,
   });
@@ -1269,6 +1285,11 @@ function main() {
   console.log(
     `[build-data] 數學：${math.summaries.length} 份卷子（${math.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${solved} 題、圖 ${math.assets.size} 張；math/{id}.json 合計 ${formatBytes(mathFiles.bytes)}（gzip ${formatBytes(mathFiles.gzip)}）`,
+  );
+  const socialFiles = sum((rel) => rel.startsWith('social/') && rel !== 'social/index.json');
+  console.log(
+    `[build-data] 社會：${social.summaries.length} 份卷子（${social.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
+      `圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,
   );
   console.log(`[build-data] 完成，用時 ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }
@@ -1378,7 +1399,8 @@ try {
     err instanceof WritingBankError ||
     err instanceof BankMockPoolError ||
     err instanceof ItemSourcesError ||
-    err instanceof MathDataError
+    err instanceof MathDataError ||
+    err instanceof SocialDataError
   ) {
     console.error(`[build-data] 錯誤：${err.message}`);
     process.exit(1);

@@ -25,6 +25,7 @@ const READY: readonly PagePath[] = [
   '/mock',
   '/assistant',
   '/math',
+  '/social',
   '/settings',
   '/about',
 ];

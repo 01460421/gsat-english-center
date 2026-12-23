@@ -7,7 +7,7 @@
  * KaTeX 在進頁面時就開始下載（和卷子 JSON 同時），第一次畫公式時不必再等。
  */
 import { ChevronLeft } from 'lucide-react';
-import { Suspense, use, useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { Suspense, use, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathShortName, type MathPaper } from '../../data/math';
@@ -18,79 +18,12 @@ import type { AttemptMode, AttemptStore } from '../exams/attempt';
 import { clearMathAttempt, loadMathAttempt, resumeMathAttempt, startMathAttempt } from './attempt';
 import { loadKatex } from './katex';
 import { MathToolbar } from './components/MathToolbar';
-import { ClearControl, MathSourceNote, PaperHeader, PaperSections, QuestionNav, ReferenceFormulas } from './components/PaperParts';
+import { ClearControl } from './components/ClearControl';
+import { MathSourceNote, PaperHeader, PaperSections, QuestionNav, ReferenceFormulas } from './components/PaperParts';
+import { SetupPanel } from './components/SetupPanel';
 import { listSearchFrom } from './nav';
 import { SolutionsProvider } from './solutions';
 import './math.css';
-
-function SetupPanel({ paper, onStart }: { paper: MathPaper; onStart: (mode: AttemptMode, limit: number | null) => void }) {
-  const name = useId();
-  const minutesId = useId();
-  const [mode, setMode] = useState<AttemptMode>('practice');
-  const [minutes, setMinutes] = useState(String(paper.time_minutes));
-  const parsed = Number(minutes);
-  const valid = Number.isInteger(parsed) && parsed >= 1 && parsed <= 300;
-  const options: { value: AttemptMode; label: string; hint: string }[] = [
-    { value: 'practice', label: '練習模式', hint: '不限時間；每題作答後可以看答案與本站詳解（看了就不能改），也可以整份交卷看成績。' },
-    { value: 'exam', label: '考試模式', hint: `倒數計時（預設 ${paper.time_minutes} 分鐘，與當年考試相同），交卷後才顯示答案、分數與詳解；時間到自動交卷。` },
-  ];
-  return (
-    <section aria-labelledby={`${name}-t`} className="rounded-2xl border border-line bg-surface p-5 lg:p-6">
-      <h2 id={`${name}-t`} className="text-lg font-semibold">
-        選擇作答方式
-      </h2>
-      <form
-        className="mt-3 space-y-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (mode === 'exam' && !valid) return;
-          onStart(mode, mode === 'exam' ? parsed * 60 : null);
-        }}
-      >
-        <fieldset>
-          <legend className="sr-only">作答方式</legend>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {options.map((opt) => (
-              <label key={opt.value} className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3 has-[:checked]:border-primary has-[:checked]:bg-primary-soft">
-                <input type="radio" name={name} value={opt.value} checked={mode === opt.value} onChange={() => setMode(opt.value)} className="mt-1.5 accent-[var(--primary)]" />
-                <span>
-                  <span className="block font-medium">{opt.label}</span>
-                  <span className="block text-sm text-muted">{opt.hint}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        {mode === 'exam' && (
-          <div>
-            <label htmlFor={minutesId} className="block text-sm font-medium">
-              作答時間（分鐘）
-            </label>
-            <input
-              id={minutesId}
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={300}
-              value={minutes}
-              onChange={(e) => setMinutes(e.currentTarget.value)}
-              aria-invalid={!valid}
-              aria-describedby={`${minutesId}-h`}
-              className="mt-1 w-28 rounded-lg border border-line bg-bg px-3 py-2"
-            />
-            <p id={`${minutesId}-h`} className={`mt-1 text-xs ${valid ? 'text-muted' : 'text-bad'}`}>
-              {valid ? `題本規定 ${paper.time_minutes} 分鐘。` : '請輸入 1 到 300 之間的整數。'}
-            </p>
-          </div>
-        )}
-        <button type="submit" className="rounded-full bg-primary px-5 py-2 font-semibold text-on-primary">
-          開始作答
-        </button>
-        <p className="text-sm text-muted">作答進度自動存在這台裝置的瀏覽器：關掉頁面再回來可以接著寫（計時在離開頁面時暫停），也可以隨時清除重來。</p>
-      </form>
-    </section>
-  );
-}
 
 /** 卷子結構與計分方式（開始畫面）。 */
 function Structure({ paper }: { paper: MathPaper }) {
@@ -231,7 +164,14 @@ function PaperSession({ paper }: { paper: MathPaper }) {
       <div className="space-y-6">
         {title}
         <PaperHeader paper={paper} />
-        <SetupPanel paper={paper} onStart={start} />
+        <SetupPanel
+          timeMinutes={paper.time_minutes}
+          hints={{
+            practice: '不限時間；每題作答後可以看答案與本站詳解（看了就不能改），也可以整份交卷看成績。',
+            exam: `倒數計時（預設 ${paper.time_minutes} 分鐘，與當年考試相同），交卷後才顯示答案、分數與詳解；時間到自動交卷。`,
+          }}
+          onStart={start}
+        />
         <Structure paper={paper} />
         <MathSourceNote paper={paper} />
       </div>

@@ -39,7 +39,7 @@ export const NAV_GROUPS = [
   { id: 'choice', label: '選擇題型' },
   { id: 'open', label: '混合題與非選擇題' },
   { id: 'exam', label: '實戰' },
-  { id: 'math', label: '數學' },
+  { id: 'math', label: '數學與社會' },
   { id: 'system', label: '其他' },
 ] as const;
 export type NavGroupId = (typeof NAV_GROUPS)[number]['id'];
@@ -276,6 +276,18 @@ export const PAGES = [
     summary: '數學A、數學B 111–115 與舊課綱 100–110 學年度學測整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，交卷後看逐題對錯與本站詳解。',
     group: 'math',
     icon: 'math',
+    status: 'ready',
+    isStudyModule: true,
+  },
+  {
+    // 社會歷屆試題：次要入口，排在英文與數學之後，和數學同一組。子頁 /social/:paperId 的路由在 App.tsx。
+    // navLabel 不寫「歷屆試題」：和英文的那一項分得開。
+    path: '/social',
+    title: '社會歷屆試題',
+    navLabel: '社會',
+    summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依歷史、地理、公民與難度挑題；單選自動批改，目前還沒有詳解。',
+    group: 'math',
+    icon: 'exams',
     status: 'ready',
     isStudyModule: true,
   },
