@@ -45,3 +45,5 @@ export * from './item-source';
 export * from './math-exam';
 // 學習聊天：上限、站內連結代碼與 API 型別（docs/design/chat.md）。
 export * from './chat';
+// 聊天教學：站內題目的代號與候選索引（docs/design/chat-teaching.md）。
+export * from './chat-teach';
