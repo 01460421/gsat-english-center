@@ -1,15 +1,13 @@
 /**
- * 首頁的提問框（帶文字到 /chat、不打 API）、後端狀態（連得上時不顯示）、全部功能的短說明。
+ * 首頁的提問框（帶文字到 /chat、不打 API；手機停在底部導覽上方）、後端狀態（連得上時不顯示）。
  */
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackendStatus } from '../../components/BackendStatus';
-import { PAGES, isPageEnabled } from '../../modules';
-import HomePage from '../../pages/HomePage';
 import { ASK_EXAMPLES, AskBox } from './AskBox';
-import { featureLine } from './featureLines';
 
 const HEALTH = { ok: true, service: 'gsat-english-api', version: '0.1.0', time: '2026-10-07T00:00:00.000Z' };
 const online = () => new Response(JSON.stringify(HEALTH), { headers: { 'Content-Type': 'application/json' } });
@@ -18,11 +16,16 @@ function Probe() {
   const { pathname, state } = useLocation();
   return <p data-testid="probe">{JSON.stringify({ pathname, state })}</p>;
 }
-function renderAsk() {
-  render(
+/** 打到一半的字由頁面保管（HomePage）。 */
+function Ask({ docked }: { docked: boolean }) {
+  const [text, setText] = useState('');
+  return <AskBox text={text} onText={setText} docked={docked} />;
+}
+function renderAsk(docked = false) {
+  return render(
     <MemoryRouter>
       <Routes>
-        <Route path="/" element={<AskBox />} />
+        <Route path="/" element={<Ask docked={docked} />} />
         <Route path="*" element={<Probe />} />
       </Routes>
     </MemoryRouter>,
@@ -42,6 +45,18 @@ describe('提問框', () => {
     await userEvent.type(screen.getByRole('textbox'), '  affect 和 effect{Enter}');
     arrived('affect 和 effect');
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('手機：停在底部導覽上方，把高度讓給頁面的底部留白；離開首頁還原', async () => {
+    const { unmount } = renderAsk(true);
+    const root = document.documentElement.style;
+    expect(screen.getByTestId('ask-dock').parentElement).toBe(document.body);
+    expect(root.getPropertyValue('--bottom-nav-h')).toMatch(/^calc\(4rem \+ /);
+    await userEvent.type(screen.getByRole('textbox'), 'affect{Enter}');
+    arrived('affect');
+    unmount();
+    expect(root.getPropertyValue('--bottom-nav-h')).toBe('');
+    expect(root.getPropertyValue('--composer-h')).toBe('');
   });
 
   it('空白不送出，焦點回到輸入框', async () => {
@@ -82,32 +97,5 @@ describe('後端狀態', () => {
     await userEvent.click(screen.getByRole('button', { name: '重新檢查' }));
     await waitFor(() => expect(screen.getByRole('status')).toBeEmptyDOMElement());
     expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('全部功能', () => {
-  const modules = PAGES.filter((p) => p.isStudyModule);
-
-  it('每一項是標題＋短說明，不重複頁首的長說明', () => {
-    render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>,
-    );
-    const all = screen.getByRole('region', { name: '全部功能' });
-    const enabled = modules.filter((p) => isPageEnabled(p, { assistant: false }));
-    expect(within(all).getAllByRole('link').map((a) => a.getAttribute('href')).sort()).toEqual(enabled.map((p) => p.path).sort());
-    for (const page of enabled) {
-      expect(within(all).getByRole('link', { name: new RegExp(`^${page.title}`) })).toHaveTextContent(`${page.title}${featureLine(page)}`);
-    }
-  });
-
-  it('每個學習模組都有短說明（10 字以內），不含其他模組的標題', () => {
-    for (const page of modules) {
-      const line = featureLine(page);
-      expect(line, page.path).not.toBe(page.summary);
-      expect(line.length, page.path).toBeLessThanOrEqual(10);
-      for (const other of modules) if (other.path !== page.path) expect(line).not.toContain(other.title);
-    }
   });
 });

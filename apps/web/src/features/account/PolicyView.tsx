@@ -2,37 +2,44 @@
  * 條款內文的顯示元件（歡迎頁、AI 申請頁與公開的 /privacy、/terms 用）。和 ui.tsx 分開：policy.ts 的全文只該打包進這兩頁的 chunk，
  * 不要因為 Layout 用到 ui.tsx 就跟著進主程式。
  */
-import { useId } from 'react';
+import { SideSection } from '../../components/ui/SideSection';
+import { Disclosure } from '../../components/ui/Disclosure';
 import { formatVersionDate, type PolicyDoc } from './policy';
-import { cardCls, sectionTitleCls } from './styles';
+
+/** 「版本 2026-…（…起適用）」。 */
+export function VersionLine({ doc }: { doc: PolicyDoc }) {
+  return (
+    <p className="text-meta text-muted">
+      版本 {doc.version}
+      <span className="inline-block">（{formatVersionDate(doc.version)}起適用）</span>
+    </p>
+  );
+}
+
+/** 白話重點的條列。 */
+export function PolicySummary({ doc }: { doc: PolicyDoc }) {
+  return (
+    <ul className="space-y-2">
+      {doc.summary.map((line) => (
+        <li key={line} className="ml-5 list-disc">
+          {line}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** 條款：白話重點直接顯示，全文收合在 <details>。 */
 export function PolicyView({ doc }: { doc: PolicyDoc }) {
-  const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={cardCls}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 id={headingId} className={sectionTitleCls}>
-          {doc.title}
-        </h2>
-        <p className="text-sm text-muted">
-          版本 {doc.version}（{formatVersionDate(doc.version)}起適用）
-        </p>
-      </div>
-      <ul className="mt-3 space-y-1.5 text-[0.95rem]">
-        {doc.summary.map((line) => (
-          <li key={line} className="ml-5 list-disc">
-            {line}
-          </li>
-        ))}
-      </ul>
+    <SideSection title={doc.title} aside={<VersionLine doc={doc} />}>
+      <PolicySummary doc={doc} />
       {doc.sections.length > 0 && (
-        <details className="mt-3 rounded-xl border border-line bg-surface-2 px-4 py-2">
-          <summary className="min-h-11 cursor-pointer content-center font-medium text-primary">閱讀{doc.title}全文</summary>
-          <PolicyFullText doc={doc} className="pt-2 pb-2" />
-        </details>
+        <Disclosure variant="inline" summary={`閱讀${doc.title}全文`} className="mt-3">
+          <PolicyFullText doc={doc} className="pt-2" />
+        </Disclosure>
       )}
-    </section>
+    </SideSection>
   );
 }
 
@@ -43,7 +50,7 @@ export function PolicyView({ doc }: { doc: PolicyDoc }) {
  */
 export function PolicyFullText({ doc, className = '', anchors = false }: { doc: PolicyDoc; className?: string; anchors?: boolean }) {
   return (
-    <div className={`space-y-4 text-[0.95rem] ${className}`}>
+    <div className={`space-y-5 ${className}`}>
       {doc.sections.map((s, i) => (
         <div key={s.heading}>
           <h3 id={anchors ? `s-${i + 1}` : undefined} className="font-semibold">

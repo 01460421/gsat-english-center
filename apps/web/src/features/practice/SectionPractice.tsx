@@ -22,20 +22,22 @@
  *   - 做過哪些題組記在這台裝置（history.ts），抽題規則見 pick.ts。
  * 功能改了這裡要一起改。
  */
-import { Component, lazy, Suspense, useId, useMemo, type ErrorInfo, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Component, lazy, Suspense, useId, useMemo, useState, type ErrorInfo, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ModulePage } from '../../components/ModulePage';
 import type { PracticeSectionType } from '../../data/bank';
 import type { PageMeta } from '../../modules';
 import type { PracticeEmbed } from './BankPractice';
+import { TierSlotContext } from './tierSlot';
 import { AI_GROUP_LABEL, PRACTICE_SECTION_LABELS, tierFromParam } from './labels';
 import { btn } from '../../components/ui/buttons';
-import { cardCls } from '../../components/ui/Card';
+import { calloutCls } from '../../components/ui/Card';
 
 /** 練習程式（作答、圖表、解析卡）按需載入：題型頁的外殼（標題、考試說明）先出來，不必等這一大包。 */
 const SectionBankPractice = lazy(() => import('./BankPractice').then((m) => ({ default: m.SectionBankPractice })));
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium underline underline-offset-2';
 
 /** 每組頂端的 AI 標示＋這個題型的內容由誰寫、有沒有參考資料。 */
 function aiNote(section: PracticeSectionType): ReactNode {
@@ -120,7 +122,7 @@ class PracticeChunkBoundary extends Component<{ children: ReactNode }, { failed:
   override render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div role="alert" className={cardCls}>
+      <div role="alert" className={calloutCls}>
         <p className="font-semibold">題庫練習載入失敗</p>
         <p className="mt-1 text-muted">可能是網站剛更新或網路不穩。請重新整理頁面再試一次。</p>
         <button type="button" onClick={() => window.location.reload()} className={btn('primary', 'sm', 'mt-3')}>
@@ -159,7 +161,7 @@ export function SectionPractice({ section }: { section: PracticeSectionType }) {
       <PracticeChunkBoundary>
         <Suspense
           fallback={
-            <p role="status" className="min-h-dvh rounded-card border border-line bg-surface py-10 text-center text-muted">
+            <p role="status" className="min-h-dvh py-10 text-center text-muted">
               題庫練習載入中…
             </p>
           }
@@ -167,7 +169,7 @@ export function SectionPractice({ section }: { section: PracticeSectionType }) {
           <SectionBankPractice section={section} tier={tier} embed={embed} />
         </Suspense>
       </PracticeChunkBoundary>
-      <p className="border-t border-line pt-4 text-[0.95rem]">
+      <p className="border-t border-line pt-4 text-meta text-muted [&_a]:text-fg">
         六種題型、三種難度一覽：
         <Link to="/practice" className={`mx-0.5 ${linkCls}`}>
           題庫練習
@@ -186,11 +188,12 @@ export function SectionPractice({ section }: { section: PracticeSectionType }) {
 export function PracticeOffers({ section }: { section: PracticeSectionType }) {
   const summaryId = useId();
   return (
-    <details className="rounded-card border border-line bg-surface">
-      <summary id={summaryId} className="cursor-pointer px-5 py-4 text-lg font-semibold lg:px-6">
+    <details className="group border-t border-line pt-3">
+      <summary id={summaryId} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-card font-bold">
         題庫練習有什麼
+        <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-muted motion-safe:transition-transform group-open:rotate-180" />
       </summary>
-      <ul aria-labelledby={summaryId} className="space-y-1 px-5 pb-5 text-[0.95rem] lg:px-6 lg:pb-6">
+      <ul aria-labelledby={summaryId} className="max-w-3xl space-y-1.5 pt-1 pb-3">
         {practiceOffers(section).map((item, i) => (
           <li key={i} className="ml-5 list-disc">
             {item}
@@ -202,15 +205,17 @@ export function PracticeOffers({ section }: { section: PracticeSectionType }) {
 }
 
 /**
- * 六個題型頁的外殼（ModulePage）。桌機（≥ lg，docs/design/desktop-ui.md §5.3）頁首壓成兩列：左邊 H1＋一行說明（全文放 title），
+ * 六個題型頁的外殼（ModulePage）。手機的難度切換是標題右邊的一顆按鈕（打開面板；BankPractice.tsx 用 portal 放進 TierSlotContext 的位置），
+ * 標題與難度排成一行，第一屏就看得到題目。桌機（≥ lg，docs/design/desktop-ui.md §5.3）頁首壓成兩列：左邊 H1＋一行說明（全文放 title），
  * 右邊是難度切換（BankPractice.tsx 的 TierSwitcher）；第二列是練習區裡的題組標題・主題・題數・AI 標章。
  * 難度切換仍在「…題庫練習」區塊裡（DOM 與手機相同，讀屏與 Tab 順序也是頁首 → 難度 → 題組），桌機只用 CSS 把它定位到頁首右邊：
  * article 是 lg:relative、頁首右邊留出 lg:pr-[27.5rem]，TierSwitcher 是 lg:absolute lg:top-0 lg:right-0（中間的元素都不是定位元素）。
  */
 export function SectionModulePage({ page, children }: { page: PageMeta; children: ReactNode }) {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   return (
-    <ModulePage page={page} className="lg:relative" headerClassName="lg:min-h-20 lg:pr-[27.5rem]" clampSummary>
-      {children}
+    <ModulePage page={page} tight actions={<div ref={setSlot} className="lg:hidden" />} className="lg:relative" headerClassName="lg:min-h-20 lg:pr-[27.5rem]">
+      <TierSlotContext value={slot}>{children}</TierSlotContext>
     </ModulePage>
   );
 }

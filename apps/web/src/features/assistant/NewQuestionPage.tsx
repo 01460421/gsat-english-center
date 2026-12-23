@@ -179,14 +179,14 @@ function PasteForm({ prefill = null }: { prefill?: string | null }) {
   return (
     <form
       noValidate
-      className="space-y-5"
+      className="max-w-3xl space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
       }}
     >
       <div>
-        <label htmlFor={`${id}-text`} className="font-semibold">
+        <label htmlFor={`${id}-text`} className="font-bold">
           題目全文（必填）
         </label>
         <textarea
@@ -207,25 +207,25 @@ function PasteForm({ prefill = null }: { prefill?: string | null }) {
         <p id={`${id}-text-count`} className={`text-xs tabular-nums ${length > ASSIST_LIMITS.questionMaxChars ? 'font-semibold text-bad' : 'text-muted'}`}>
           {length}／{ASSIST_LIMITS.questionMaxChars.toLocaleString('en-US')} 字元
         </p>
-        <p id={`${id}-text-problem`} role={touched && problemText ? 'alert' : undefined} className={touched && problemText ? 'text-sm font-medium text-bad' : 'sr-only'}>
+        <p id={`${id}-text-problem`} role={touched && problemText ? 'alert' : undefined} className={touched && problemText ? 'text-meta font-medium text-bad' : 'sr-only'}>
           {touched && problemText ? problemText : ''}
         </p>
         {hitRanges && hitRanges.length > 0 && (
           <div className="mt-2 space-y-1">
-            <p className="text-sm">命中的位置（刪掉這一段再送出）：</p>
+            <p className="text-meta">命中的位置（刪掉這一段再送出）：</p>
             <Highlighted text={normalized} ranges={hitRanges} />
           </div>
         )}
       </div>
       <div>
-        <label htmlFor={`${id}-figure`} className="font-semibold">
+        <label htmlFor={`${id}-figure`} className="font-bold">
           圖表或圖片的文字描述（選填）
         </label>
         <textarea id={`${id}-figure`} rows={3} value={figure} onChange={(e) => setFigure(e.currentTarget.value)} className={`mt-1 ${inputCls}`} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-label`} className="font-semibold">
+          <label htmlFor={`${id}-label`} className="font-bold">
             要問的題號（選填）
           </label>
           <input
@@ -243,7 +243,7 @@ function PasteForm({ prefill = null }: { prefill?: string | null }) {
           </p>
         </div>
         <div>
-          <label htmlFor={`${id}-answer`} className="font-semibold">
+          <label htmlFor={`${id}-answer`} className="font-bold">
             你的答案（選填）
           </label>
           <input id={`${id}-answer`} value={answer} onChange={(e) => setAnswer(e.currentTarget.value)} className={`mt-1 ${fieldCls}`} lang="en" autoComplete="off" />
@@ -261,7 +261,7 @@ function PasteForm({ prefill = null }: { prefill?: string | null }) {
           ))}
         </ul>
       )}
-      <p className="rounded-xl bg-surface-2 px-4 py-3 text-sm">
+      <p className="rounded-control bg-surface-2 px-4 py-3 text-meta">
         解析這一題會用 <strong className="tabular-nums">{points}</strong> 點{remaining !== null && <>；今天還剩 {remaining} 點</>}。
         你貼的題目只用來解析這一題，不會給其他同學看。
       </p>
@@ -340,9 +340,9 @@ function PhotoPicker({ photos, onChange, disabled }: { photos: PickedPhoto[]; on
           )}
         </div>
       )}
-      <p className="text-sm text-muted">最多 {PHOTO_MAX_COUNT} 張（題目跨頁時拍第 2 張），依順序轉錄。光線充足、紙張平放，避免陰影與反光。</p>
+      <p className="text-meta text-muted">最多 {PHOTO_MAX_COUNT} 張（題目跨頁時拍第 2 張），依順序轉錄。光線充足、紙張平放，避免陰影與反光。</p>
       {note && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           {note}
         </p>
       )}
@@ -360,11 +360,11 @@ function PhotoPicker({ photos, onChange, disabled }: { photos: PickedPhoto[]; on
         />
       )}
       {photos.length > 0 && (
-        <ol className="grid gap-3 sm:grid-cols-2">
+        <ol className="grid gap-5 sm:grid-cols-2">
           {photos.map((p, i) => (
-            <li key={p.key} className="min-w-0 rounded-xl border border-line p-2">
-              <img src={p.previewUrl} alt={`第 ${i + 1} 張題目照片（框選後）`} className="max-h-72 w-full rounded-lg bg-surface-2 object-contain" />
-              <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <li key={p.key} className="min-w-0">
+              <img src={p.previewUrl} alt={`第 ${i + 1} 張題目照片（框選後）`} className="max-h-72 w-full rounded-control bg-surface-2 object-contain" />
+              <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-meta">
                 <span className="tabular-nums text-muted">
                   第 {i + 1} 張・{p.width}×{p.height}・{formatBytes(p.blob.size)}
                 </span>
@@ -508,7 +508,7 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
       <Notice>
         <p>
           這一題不是拍照的題目。
-          <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className="ml-1 font-medium text-primary underline underline-offset-2">
+          <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className="ml-1 font-medium underline">
             到題目頁
           </Link>
         </p>
@@ -520,7 +520,7 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
     return (
       <section className="space-y-3" aria-label="轉錄中">
         <AssistStatus pending={detail.pending} speed={snapshot.speed} connectionError={snapshot.error !== null} />
-        <p className="text-sm text-muted">轉錄完成後，照片會立即刪除。</p>
+        <p className="text-meta text-muted">轉錄完成後，照片會立即刪除。</p>
       </section>
     );
   }
@@ -562,7 +562,7 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
         <Notice>
           <p>
             這一題的轉錄已經確認了。
-            <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className="ml-1 font-medium text-primary underline underline-offset-2">
+            <Link to={`/assistant/case/${encodeURIComponent(detail.id)}`} className="ml-1 font-medium underline">
               到題目頁看解析
             </Link>
           </p>
@@ -578,9 +578,9 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
   // 國文轉錄判定是別科（other_subject）：照英文的規則退點、刪照片，請學生換科目再拍（第一版不做跨科重轉；§6.5）。
   const otherSubject = zh && failure !== null && lastOcr?.detected_subject !== undefined && lastOcr.detected_subject !== 'chinese' ? lastOcr.detected_subject : null;
   return (
-    <section className="space-y-4" aria-label="拍照">
+    <section className="max-w-3xl space-y-5" aria-label="拍照">
       {failure !== null && (
-        <div role="alert" className="space-y-2 rounded-xl border border-bad-line bg-bad-soft px-4 py-3 text-sm">
+        <div role="alert" className="space-y-2 rounded-control bg-bad-soft px-4 py-3 text-meta">
           <p className="text-bad">
             {otherSubject !== null
               ? `${assistSubjectMismatchText(otherSubject, 'ocr', open)}點數已經退還，照片也已經刪除。`
@@ -601,7 +601,7 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
       {zh ? (
         <PhotoBudgetLine photos={photos.length === 2 ? 2 : 1} remaining={remaining} />
       ) : (
-        <p className="rounded-xl bg-surface-2 px-4 py-3 text-sm">
+        <p className="rounded-control bg-surface-2 px-4 py-3 text-meta">
           轉錄會用 <strong className="tabular-nums">{ocrPoints}</strong> 點{remaining !== null && <>；今天還剩 {remaining} 點</>}；確認轉錄的文字之後，解析一題 {assistAnalyzePoints('item', 1)} 點起。
           照片在轉錄完成後立即刪除；沒確認的轉錄文字最多保留 24 小時。
         </p>
@@ -678,24 +678,28 @@ function Body() {
       <BackLink to="/assistant">學習助手</BackLink>
       {mode === 'photo' ? (
         zh ? (
-          <AssistHeader title={ZH_COPY.photoTitle} docTitle={`${ZH_COPY.photoTitle}｜學習助手`}>
-            <p className="text-muted">{ZH_COPY.photoIntro}AI 先轉錄，你確認轉錄的文字之後再解析。</p>
-            <p className="text-sm text-muted">{ZH_COPY.photoNote}</p>
+          <AssistHeader title={ZH_COPY.photoTitle} docTitle={`${ZH_COPY.photoTitle}｜學習助手`} intro={<p className="text-muted">{ZH_COPY.photoIntro}AI 先轉錄，你確認轉錄的文字之後再解析。</p>}>
+            <p className="text-meta text-muted">{ZH_COPY.photoNote}</p>
           </AssistHeader>
         ) : (
-          <AssistHeader title="拍照問題目" docTitle="拍照問題目｜學習助手">
-            <p className="text-muted">拍下講義、段考的英文題目：AI 先轉錄（{AI_TASK_POINTS.assist_ocr} 點），你確認轉錄的文字之後再解析。</p>
-            <p className="text-sm text-muted">只框要問的題目與它的文章，不要拍到解答、詳解、評分說明、範文，也不要拍到姓名、學號或學校。</p>
+          <AssistHeader title="拍照問題目" docTitle="拍照問題目｜學習助手"
+            intro={<p className="text-muted">拍下講義、段考的英文題目：AI 先轉錄（{AI_TASK_POINTS.assist_ocr} 點），你確認轉錄的文字之後再解析。</p>}
+          >
+            <p className="text-meta text-muted">只框要問的題目與它的文章，不要拍到解答、詳解、評分說明、範文，也不要拍到姓名、學號或學校。</p>
           </AssistHeader>
         )
       ) : zh ? (
-        <AssistHeader title={ZH_COPY.pasteTitle} docTitle={`${ZH_COPY.pasteTitle}｜學習助手`}>
-          <p className="text-muted">{ZH_COPY.pasteIntro}</p>
-        </AssistHeader>
+        <AssistHeader title={ZH_COPY.pasteTitle} docTitle={`${ZH_COPY.pasteTitle}｜學習助手`} intro={<p className="text-muted">{ZH_COPY.pasteIntro}</p>} />
       ) : (
-        <AssistHeader title="貼上題目" docTitle="貼上題目｜學習助手">
-          <p className="text-muted">把講義、段考的英文題目貼上來（不用轉錄點數）。只貼要問的題目與它的文章，不要貼整份講義、詳解、評分說明或範文。</p>
-          <p className="text-sm text-muted">iPhone 可以在照片上長按文字複製（原況文字），Android 用 Google 智慧鏡頭。</p>
+        <AssistHeader title="貼上題目" docTitle="貼上題目｜學習助手"
+          intro={
+            <>
+              <p className="text-muted">把講義、段考的英文題目貼上來（不用轉錄點數）。</p>
+              <p className="text-meta text-muted">iPhone 可以在照片上長按文字複製（原況文字），Android 用 Google 智慧鏡頭。</p>
+            </>
+          }
+        >
+          <p className="text-meta text-muted">只貼要問的題目與它的文章，不要貼整份講義、詳解、評分說明或範文。</p>
         </AssistHeader>
       )}
       <SubjectChips open={subjects.open} value={subject} onChange={switchSubject} />

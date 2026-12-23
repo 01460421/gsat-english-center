@@ -12,7 +12,9 @@ import { canShareFile } from '../../pdf/usePdfDownload';
 import { MISTAKE_ORDERS } from '../handout/labels';
 import type { HandoutSource } from '../handout/selection';
 import { formatCount } from '../lib/text';
-import { btnPrimary, btnSecondary, btnText } from './styles';
+import { btnLink, btnSecondary, btnText, sectionTitleCls } from './styles';
+import { alertCls } from '../../../components/ui/Alert';
+import { btn } from '../../../components/ui/buttons';
 
 export interface HandoutSummaryInfo {
   title: string;
@@ -94,17 +96,17 @@ export function HandoutSummary({
   const truncation = truncationLine(info);
   return (
     <section aria-labelledby={`${id}-title`} aria-busy={busy} className="space-y-3">
-      <h3 id={`${id}-title`} className="text-lg font-semibold">
+      <h3 id={`${id}-title`} className={sectionTitleCls}>
         下載講義
       </h3>
-      <div role="status" aria-live="polite" aria-label="講義摘要" className="space-y-1 text-sm break-words">
+      <div role="status" aria-live="polite" aria-label="講義摘要" className="space-y-1.5 break-words">
         {lines.map((line, i) => (
-          <p key={i} className={i === 0 ? '' : 'text-muted'}>
+          <p key={i} className={i === 0 ? '' : 'text-meta text-muted'}>
             {line}
           </p>
         ))}
-        {code && <p className="text-muted">講義代號 {code}（印在每頁頁尾與答案頁，核對題目和答案用）</p>}
-        {truncation && <p className="rounded-xl bg-badge-bg px-3 py-2 text-badge-fg">{truncation}</p>}
+        {code && <p className="text-meta text-muted">講義代號 {code}（印在每頁頁尾與答案頁，核對題目和答案用）</p>}
+        {truncation && <p className={alertCls('warn')}>{truncation}</p>}
       </div>
       {truncation && onSplitByLevels && (
         <button type="button" onClick={onSplitByLevels} disabled={busy} className={btnSecondary}>
@@ -112,12 +114,12 @@ export function HandoutSummary({
         </button>
       )}
       {download.inApp && (
-        <p className="rounded-xl bg-badge-bg px-3 py-2 text-sm text-badge-fg">
+        <p className={alertCls('warn')}>
           App 內建的瀏覽器（LINE、Instagram、Facebook 等）常常無法下載檔案：請點右上角的選單，選「用 Safari／Chrome 開啟」後再下載。
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <button type="button" onClick={onDownload} disabled={busy || !ready || info.words === 0} className={btnPrimary}>
+        <button type="button" onClick={onDownload} disabled={busy || !ready || info.words === 0} className={btn('primary', 'lg', 'w-full sm:w-auto')}>
           <Download aria-hidden="true" className="size-4" />
           {busy ? '產生中…' : '下載 PDF'}
         </button>
@@ -132,30 +134,30 @@ export function HandoutSummary({
           </button>
         )}
       </div>
-      {firstTimeNote && <p className="text-sm text-muted">第一次需要下載約 2 MB 的字型與產生器。</p>}
-      <p role="status" aria-live="polite" aria-label="下載進度" className={`min-h-5 text-sm break-words ${status.kind === 'error' ? 'text-bad' : 'text-muted'}`}>
+      {firstTimeNote && <p className="text-meta text-muted">第一次需要下載約 2 MB 的字型與產生器。</p>}
+      <p role="status" aria-live="polite" aria-label="下載進度" className={`min-h-5 text-meta break-words ${status.kind === 'error' ? 'text-bad' : 'text-muted'}`}>
         {download.statusText}
       </p>
       {status.kind === 'done' && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {download.ios && canShareFile(status.file) && (
             <button type="button" onClick={() => void download.share(status.file, status.info)} className={btnSecondary}>
               <Share2 aria-hidden="true" className="size-4" />
               分享／儲存到檔案
             </button>
           )}
-          <a href={status.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 text-primary underline">
+          <a href={status.url} target="_blank" rel="noopener" className={btnLink}>
             <ExternalLink aria-hidden="true" className="size-4" />
             沒看到檔案？在新分頁開啟 PDF
           </a>
         </div>
       )}
       <div className="border-t border-line pt-3">
-        <button type="button" onClick={onReroll} disabled={busy || !ready || info.words === 0} className={btnText}>
+        <button type="button" onClick={onReroll} disabled={busy || !ready || info.words === 0} className={btnLink}>
           <RefreshCw aria-hidden="true" className="size-4" />
           重新出題
         </button>
-        <p className="text-sm text-muted">換一組句意填空的句子與題目順序，講義代號跟著換。</p>
+        <p className="text-meta text-muted">換一組句意填空的句子與題目順序，講義代號跟著換。</p>
       </div>
     </section>
   );

@@ -22,12 +22,14 @@ import { AttemptStore, clearAttempt, loadAttempt, type AttemptMode } from './att
 import { ExamContext } from './ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from './QuestionExtras';
 import { isNewSystem } from './labels';
+import { compactTitleCls } from './components/AttemptBar';
 import { DataErrorBoundary } from './components/DataErrorBoundary';
 import { ExamToolbar } from './components/ExamToolbar';
 import { ExamPaper, SectionNav } from './components/Paper';
 import { ExamSourceNote, ResultSummary, SectionStructure, SetupPanel } from './components/SessionPanels';
 import { btn } from '../../components/ui/buttons';
-import { cardCls } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Section } from '../../components/ui/Card';
 
 /** 列表頁把篩選條件（?kind=…&year=…）放在 location.state，「回到列表」時帶回去。 */
 function listSearchFrom(state: unknown): string {
@@ -40,20 +42,20 @@ function documentTitleFor(exam: Pick<Exam, 'exam' | 'year' | 'session' | 'target
   return `${examShortName(exam)}｜歷屆試題｜${APP_NAME}`;
 }
 
-function ExamHeader({ exam }: { exam: Exam }) {
+/** compact：作答中只留考卷名稱一行，第一題才看得到。 */
+function ExamHeader({ exam, compact = false }: { exam: Exam; compact?: boolean }) {
   const count = exam.sections.reduce((acc, s) => acc + s.groups.reduce((n, g) => n + g.questions.length, 0), 0);
   const isNew = isNewSystem(exam);
   return (
-    <header className="mb-4">
+    <header className={compact ? 'mb-2' : 'mb-6'}>
       <title>{documentTitleFor(exam)}</title>
-      <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-        <span>{examShortName(exam)}</span>
-        {isNew && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">新制</span>}
-        {exam.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
-      </p>
-      <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{exam.title}</h1>
-      <p className="mt-1 text-sm text-muted">
-        {exam.time_minutes !== null ? `${exam.time_minutes} 分鐘・` : ''}滿分 {exam.full_score} 分・{count} 題
+      <h1 className={compact ? compactTitleCls : 'text-title lg:text-title-lg'}>{exam.title}</h1>
+      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-meta text-muted">
+        <span>
+          {examShortName(exam)}・{exam.time_minutes !== null ? `${exam.time_minutes} 分鐘・` : ''}滿分 {exam.full_score} 分・{count} 題
+        </span>
+        {isNew && <Badge>新制</Badge>}
+        {exam.session === 'makeup' && <Badge>補考</Badge>}
       </p>
     </header>
   );
@@ -195,9 +197,9 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
   }, [submittedAt]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {resumed && submittedAt === null && (
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-primary-soft px-4 py-2 text-sm">
+        <p className="flex flex-wrap items-center gap-x-3 rounded-control bg-surface-2 px-4 py-1 text-meta">
           <span>
             已接續上次的作答進度（{mode === 'exam' ? '考試模式' : '練習模式'}，已答 {answeredCount} 題）。
           </span>
@@ -205,7 +207,7 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
         </p>
       )}
       {!persisted && (
-        <p role="status" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm text-bad">
+        <p role="status" className="rounded-control bg-bad-soft px-4 py-2 text-meta text-bad">
           這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
         </p>
       )}
@@ -242,10 +244,9 @@ function ExamSession({ exam }: { exam: Exam }) {
       <div className="space-y-6">
         <ExamHeader exam={exam} />
         <SetupPanel exam={exam} onStart={start} />
-        <section aria-label="大題結構" className={cardCls}>
-          <h2 className="mb-3 font-semibold">大題結構</h2>
+        <Section title="大題結構">
           <SectionStructure exam={exam} />
-        </section>
+        </Section>
         {/* 考試格式 PDF（docs/design/mock-exam-pdf.md）；PDF_DOWNLOAD_ENABLED 為 false 時不顯示。 */}
         <ExamPdfDownload exam={exam} />
         <ExamSourceNote exam={exam} />
@@ -254,7 +255,7 @@ function ExamSession({ exam }: { exam: Exam }) {
   }
   return (
     <AttemptContext value={session.store}>
-      <ExamHeader exam={exam} />
+      <ExamHeader exam={exam} compact />
       <ActiveSession exam={exam} store={session.store} resumed={session.resumed} onClear={clear} />
     </AttemptContext>
   );
@@ -274,7 +275,7 @@ function ExamNotFound() {
   return (
     <section className="py-6">
       <title>{`找不到這份考卷｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這份考卷</h1>
+      <h1 className="text-title">找不到這份考卷</h1>
       <p className="mt-2 text-muted">網址裡的考卷代號可能打錯了，或是這份考卷已經改名。</p>
       <Link to="/exams" className={btn('primary', 'md', 'mt-4')}>
         回到歷屆試題列表
@@ -310,7 +311,7 @@ export default function ExamPaperPage() {
     <article>
       <Link
         to={`/exams${listSearchFrom(location.state)}`}
-        className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary"
+        className={btn('link', 'sm', 'mb-1 gap-1')}
       >
         <ChevronLeft aria-hidden="true" className="size-4" />
         歷屆試題列表

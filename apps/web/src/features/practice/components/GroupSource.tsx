@@ -17,8 +17,8 @@ import { AiSourceNote } from './AiNotice';
 export function GroupSourceBadge({ file }: { file: Pick<PracticeGroupFile, 'source'> }) {
   if (!file.source) return <AiGroupBadge />;
   return (
-    <p className="inline-flex max-w-full items-start gap-1.5 rounded-xl bg-badge-bg px-3 py-1 text-sm font-semibold text-badge-fg" data-testid="group-source">
-      <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+    <p className="flex max-w-full items-start gap-1.5 text-meta text-muted" data-testid="group-source">
+      <BookOpen aria-hidden="true" className="mt-[0.2em] size-4 shrink-0" />
       <span className="min-w-0 break-words">{sourceLabelOf(file)}</span>
     </p>
   );
@@ -28,7 +28,7 @@ export function GroupSourceBadge({ file }: { file: Pick<PracticeGroupFile, 'sour
 export function GroupSourceNote({ file, items = false }: { file: PracticeGroupFile; items?: boolean }) {
   if (!file.source) return <AiSourceNote file={file} items={items} />;
   return (
-    <div className="space-y-1 border-t border-line pt-2 text-sm text-muted" data-testid="publisher-source-note">
+    <div className="space-y-1 border-t border-line pt-3 text-meta text-muted" data-testid="publisher-source-note">
       <p className="flex items-start gap-1.5">
         <BookOpen aria-hidden="true" className="mt-1 size-4 shrink-0" />
         <span className="min-w-0 break-words">{file.source.attribution_zh}</span>
@@ -75,7 +75,7 @@ export function SourceGate({ file, action, children }: { file: Pick<PracticeGrou
   }
   if (status !== 'ended') return <>{children}</>;
   return (
-    <div className="space-y-3 rounded-card border border-line bg-surface-2 p-5" data-testid="source-ended">
+    <div className="space-y-3 rounded-card bg-surface-2 p-5" data-testid="source-ended">
       <p>{PUBLISHER_SOURCE_ENDED}</p>
       {action}
     </div>

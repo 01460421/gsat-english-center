@@ -14,7 +14,7 @@ export function HighlightedSentence({ parts }: { parts: readonly SentencePart[] 
     <>
       {parts.map((p, i) =>
         p.target ? (
-          <strong key={i} className="font-semibold text-primary">
+          <strong key={i} className="font-bold">
             {p.text}
           </strong>
         ) : (
@@ -27,7 +27,7 @@ export function HighlightedSentence({ parts }: { parts: readonly SentencePart[] 
 
 export function ExampleAttribution({ example }: { example: TatoebaExample }) {
   const attr = exampleAttribution(example);
-  const link = 'underline decoration-line underline-offset-2 hover:text-primary';
+  const link = 'inline-block py-1 underline decoration-1 hover:text-fg';
   return (
     <p className="mt-1 text-xs break-words text-muted">
       <ExternalLink href={attr.en.url} className={link}>
@@ -55,7 +55,7 @@ export function ExampleSentence({ example, forms, hideZh = false }: { example: T
   return (
     <div className="min-w-0">
       <div className="flex items-start gap-1">
-        <p lang="en" className="min-w-0 flex-1 pt-2 text-[1.05rem] break-words">
+        <p lang="en" className="min-w-0 flex-1 pt-2 font-exam text-lg leading-relaxed break-words">
           <HighlightedSentence parts={parts} />
         </p>
         <SpeakButton text={example.en} label="朗讀例句" />

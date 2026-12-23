@@ -2,16 +2,16 @@
  * /assistant：學習助手首頁（docs/design/learning-assistant.md §1.9、§5.1）。
  *
  *   - 開關關著（或 admin 而目前不是管理員）：沒登入時只顯示「學習助手暫停使用中」，不打學習助手的 API；已登入時是唯讀模式
- *     （AssistGate readOnly）：暫停的說明、之前的解析清單與「之前的學習報告」，沒有貼上題目與錯題清單的動作卡、沒有點數說明。
- *   - 介紹＋「你正在和 AI 互動」聲明；三張動作卡：貼上題目（拍照開關打開時另有拍照，WP-A3）、錯題與疑點、學習報告（WP-C，10 點）。
+ *     （AssistGate readOnly）：暫停的說明、之前的解析清單與「之前的學習報告」，沒有貼上題目與錯題清單、沒有點數說明。
+ *   - 介紹＋「你正在和 AI 互動」聲明；兩段清單：貼上題目（拍照開關打開時另有拍照，WP-A3）、錯題與疑點、學習報告（WP-C，10 點）。
  *   - 最近的解析（GET /api/assist/cases；登入才有）：標題、大題、對錯（題組「錯 2／2」）、懂了嗎、日期；先列 10 筆，
  *     「顯示更多」接著列（next_cursor），超過 10 筆的舊案例也找得到、刪得到。
  *   - 第一次開啟時把已經交卷的歷屆試題與模考補登進本機作答紀錄（backfill.ts），錯題清單才看得到它們。
- *   - 第四張動作卡「加強卷」（docs/design/weak-paper.md §3.1）：weakPaperVisible() 時出現；不用 AI，唯讀模式也顯示。
- *   - 多科目（docs/design/assistant-subjects.md §1.2、§1.6、§7.3、§8.2）：國文對這位使用者開放時，第一張卡換成「問英文題」「問國文題」
- *     兩張（各連到 /assistant/new?subject=…），點數說明多一行國文。最近的解析裡有國文時，每列前面有科目標籤，上方多「全部／英文／國文」
+ *   - 「加強卷」那一列（docs/design/weak-paper.md §3.1）：weakPaperVisible() 時出現；不用 AI，唯讀模式也顯示。
+ *   - 多科目（docs/design/assistant-subjects.md §1.2、§1.6、§7.3、§8.2）：國文對這位使用者開放時，第一列換成「問英文題」「問國文題」
+ *     兩列（各連到 /assistant/new?subject=…），點數說明多一行國文。最近的解析裡有國文時，每列前面有科目標籤，上方多「全部／英文／國文」
  *     篩選（GET /api/assist/cases?subject=）；選國文時上方是國文錯因統計（程式算，0 點）。只有英文時畫面和原本相同。
- *   - 國寫範文（docs/design/assistant-subjects.md「國寫範文」的「獨立頁」）：國寫範文開放時，「問國文題」後面多一張「國寫範文」卡
+ *   - 國寫範文（docs/design/assistant-subjects.md「國寫範文」的「獨立頁」）：國寫範文開放時，「問國文題」後面多一列「國寫範文」
  *     （/zh-writing），國文的點數那一行多國寫範文的點數；沒開時畫面和原本相同。
  */
 import {
@@ -24,8 +24,8 @@ import {
   type AssistCaseSummary,
   type AssistSubject,
 } from '@gsat/shared';
-import { BookOpenText, ChevronRight, ClipboardPaste, Crosshair, Feather, FileText, ListChecks } from 'lucide-react';
-import { useEffect, useId, useState, type ReactNode } from 'react';
+
+import { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router';
 import { useSignedIn } from '../writing/lib/access';
 import { backfillOutcomes } from './backfill';
@@ -41,8 +41,9 @@ import { ZH_COPY } from './subjects/chinese/copy';
 import { ZhErrorStats } from './subjects/chinese/components/ZhErrorStats';
 import { useAssistSubjects } from './subjects/useAssistSubjects';
 import { ZH_WRITING_COPY, ZH_WRITING_PATH, ZH_WRITING_TITLE } from './zhWriting/labels';
-import { cardLinkCls } from '../../components/ui/Card';
 import { chipCls } from '../../components/ui/Tabs';
+import { rowsCls, rowLinkCls, CardChevron, Row, Rows, Section } from '../../components/ui/Card';
+import { badgeCls } from '../../components/ui/Badge';
 
 const DATE = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
 const UNDERSTOOD_TEXT = { yes: '懂了', partly: '還有點不懂', no: '不懂' } as const;
@@ -150,20 +151,20 @@ function RecentCases({ readOnly }: { readOnly: boolean }) {
     }
   };
   return (
-    <section aria-labelledby={id} className="space-y-3">
-      <h2 id={id} className="text-lg font-semibold">
+    <section aria-labelledby={id} className="space-y-3 border-t border-line pt-6">
+      <h2 id={id} className="text-section font-bold">
         最近的解析
       </h2>
       {multi && <SubjectFilterBar value={filter} onChange={setFilter} />}
       {filter === 'chinese' && list && <ZhErrorStats counts={list.counts} />}
-      {failed && <p className="text-sm text-muted">暫時讀不到你的解析紀錄，請稍後再試。</p>}
+      {failed && <p className="text-meta text-muted">暫時讀不到你的解析紀錄，請稍後再試。</p>}
       {!failed && cases === null && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           讀取中…
         </p>
       )}
       {cases && cases.length === 0 && (
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           {filter === 'chinese'
             ? '還沒有問過國文題目。'
             : filter === 'english'
@@ -174,16 +175,16 @@ function RecentCases({ readOnly }: { readOnly: boolean }) {
         </p>
       )}
       {cases && cases.length > 0 && (
-        <ul className="divide-y divide-line rounded-card border border-line bg-surface">
+        <ul className={rowsCls}>
           {cases.map((c) => (
             <li key={c.id}>
-              <Link to={`/assistant/case/${encodeURIComponent(c.id)}`} className="flex min-h-14 items-center gap-3 px-4 py-3 lg:hover:bg-surface-2">
+              <Link to={`/assistant/case/${encodeURIComponent(c.id)}`} className={rowLinkCls}>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium break-words">
+                  <span className="block text-card font-bold break-words">
                     {multi && <SubjectTag subject={caseSubject(c)} />}
                     {c.title}
                   </span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-muted">
                     {c.section && <span>{sectionLabel(c.section)}</span>}
                     <CaseVerdict c={c} />
                     {c.understood && <span>{UNDERSTOOD_TEXT[c.understood]}</span>}
@@ -192,7 +193,7 @@ function RecentCases({ readOnly }: { readOnly: boolean }) {
                     <span>{DATE.format(new Date(c.updated_at * 1000))}</span>
                   </span>
                 </span>
-                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted" />
+                <CardChevron />
               </Link>
             </li>
           ))}
@@ -210,35 +211,17 @@ function RecentCases({ readOnly }: { readOnly: boolean }) {
 /** 列表每一列前面的科目標籤（有國文案例時才顯示）。 */
 function SubjectTag({ subject }: { subject: AssistSubject }) {
   return (
-    <span className={`mr-2 inline-block rounded-full px-2 py-0.5 align-middle text-xs font-semibold ${subject === 'chinese' ? 'bg-primary-soft text-primary' : 'bg-surface-2 text-muted'}`}>
+    <span className={badgeCls('neutral', 'xs', 'mr-2 align-middle')}>
       {ASSIST_SUBJECT_LABELS[subject]}
     </span>
   );
 }
 
-function ActionCard({ to, icon, title, children }: { to: string; icon: ReactNode; title: string; children: ReactNode }) {
-  return (
-    <Link to={to} className={`${cardLinkCls} flex h-full items-start gap-3`}>
-      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2 font-semibold">{title}</span>
-        <span className="mt-1 block text-sm text-muted">{children}</span>
-      </span>
-    </Link>
-  );
-}
-
-/** 第四張動作卡：加強卷（不用 AI，開關關著或唯讀模式也顯示；功能開關關著時不出現）。 */
-function PapersCard() {
+/** 加強卷（不用 AI，開關關著或唯讀模式也顯示；功能開關關著時不出現）。 */
+function PapersRow() {
   const [visible] = useState(weakPaperVisible);
   if (!visible) return null;
-  return (
-    <li className="min-w-0">
-      <ActionCard to="/assistant/papers" icon={<Crosshair aria-hidden="true" className="size-5" />} title="加強卷">
-        依你的作答紀錄挑出需要加強的題型與技能，組成一份計時卷子；也可以隨機抽題。不用點數。
-      </ActionCard>
-    </li>
-  );
+  return <Row to="/assistant/papers" title="加強卷" note="依作答紀錄挑出需要加強的題型，組成一份計時卷子。不用點數。" />;
 }
 
 /** 國文的點數（shared 的 assistPoints；國文開放時列在英文那一行下面）。國寫範文開放時多「國寫範文一篇 10 點」。 */
@@ -246,7 +229,7 @@ function ChinesePointsLine({ photo, exemplar }: { photo: boolean; exemplar: bool
   const choice = (n: number) => assistPoints('chinese', 'assist_analyze', { kind: 'zh_choice', items: n });
   const short = (n: number) => assistPoints('chinese', 'assist_analyze', { kind: 'zh_short', items: n });
   return (
-    <p className="text-sm text-muted" data-testid="zh-points-line">
+    <p data-testid="zh-points-line">
       國文：選擇題 {choice(1)} 點起（每多一題加 {choice(2) - choice(1)} 點，最多 {choice(Number.MAX_SAFE_INTEGER)} 點）、簡答 {short(1)} 點起（每多一個小題加{' '}
       {short(2) - short(1)} 點，最多 {short(Number.MAX_SAFE_INTEGER)} 點）、國寫指導 {assistPoints('chinese', 'assist_analyze', { kind: 'zh_writing' })} 點、追問一次{' '}
       {assistPoints('chinese', 'assist_followup')} 點
@@ -271,75 +254,62 @@ function HomeBody() {
       <div className="space-y-6">
         <AssistHeader title="學習助手" />
         <AssistAccessNotice access={access} />
-        <ul className="grid gap-3 sm:grid-cols-3">
-          <li className="min-w-0">
-            <ActionCard to="/assistant/report" icon={<FileText aria-hidden="true" className="size-5" />} title="之前的學習報告">
-              看、列印或刪除之前產生的學習報告。
-            </ActionCard>
-          </li>
-          <PapersCard />
-        </ul>
+        <Rows className="border-t border-line">
+          <Row to="/assistant/report" title="之前的學習報告" note="看、列印或刪除之前產生的學習報告。" />
+          <PapersRow />
+        </Rows>
         <RecentCases readOnly />
       </div>
     );
   }
   return (
     <div className="space-y-6">
-      <AssistHeader title="學習助手">
-        <p className="text-muted">
-          {zhOpen ? '英文、國文的題目都能問：' : ''}從錯題送出一題（或貼上一題），AI 說明這題考什麼、你錯在哪、正確解法與證據、相關觀念與提分方法；看不懂可以追問。
-        </p>
-      </AssistHeader>
+      <AssistHeader
+        title="學習助手"
+        intro={
+          <p className="max-w-3xl text-muted">
+            {zhOpen ? '英文、國文的題目都能問。' : ''}送出一題，AI 說明考什麼、你錯在哪、怎麼解；看不懂可以追問。
+          </p>
+        }
+      />
       <AssistAccessNotice access={access} />
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {zhOpen ? (
-          <>
-            <li className="min-w-0">
-              <ActionCard to="/assistant/new?subject=english" icon={<ClipboardPaste aria-hidden="true" className="size-5" />} title={ZH_COPY.askEnglish}>
-                講義、段考的英文題目，{photo ? '拍照或貼上文字' : '貼上文字（不用轉錄點數）'}就能問。
-              </ActionCard>
-            </li>
-            <li className="min-w-0">
-              <ActionCard to="/assistant/new?subject=chinese" icon={<BookOpenText aria-hidden="true" className="size-5" />} title={ZH_COPY.askChinese}>
-                {ZH_COPY.homeChineseCard}
-              </ActionCard>
-            </li>
-            {/* 國寫範文的獨立頁（assistant-subjects.md「國寫範文」的「獨立頁」）：國寫範文開放時才有這張卡。 */}
-            {subjects.exemplar('chinese') && (
-              <li className="min-w-0">
-                <ActionCard to={ZH_WRITING_PATH} icon={<Feather aria-hidden="true" className="size-5" />} title={ZH_WRITING_TITLE}>
-                  {ZH_WRITING_COPY.assistantCard}
-                </ActionCard>
-              </li>
-            )}
-          </>
-        ) : (
-          <li className="min-w-0">
-            <ActionCard to="/assistant/new" icon={<ClipboardPaste aria-hidden="true" className="size-5" />} title={photo ? '拍照或貼上題目' : '貼上題目'}>
-              講義、段考的英文題目，貼上文字（不用轉錄點數）就能問。
-            </ActionCard>
-          </li>
-        )}
-        <li className="min-w-0">
-          <ActionCard to="/assistant/mistakes" icon={<ListChecks aria-hidden="true" className="size-5" />} title="錯題與疑點">
-            這台裝置上答錯、沒把握的題目，依「建議先問」排好。
-          </ActionCard>
-        </li>
-        <li className="min-w-0">
-          <ActionCard to="/assistant/report" icon={<FileText aria-hidden="true" className="size-5" />} title="學習報告">
-            彙整你的弱點與錯誤樣態，排出提分計畫與逐週讀書計畫。
-          </ActionCard>
-        </li>
-        <PapersCard />
-      </ul>
+      <Section title="問一題" divided={false}>
+        <Rows>
+          {zhOpen ? (
+            <>
+              <Row
+                to="/assistant/new?subject=english"
+                title={ZH_COPY.askEnglish}
+                note={`講義、段考的英文題目，${photo ? '拍照或貼上文字' : '貼上文字（不用轉錄點數）'}就能問。`}
+              />
+              <Row to="/assistant/new?subject=chinese" title={ZH_COPY.askChinese} note={ZH_COPY.homeChineseCard} />
+              {/* 國寫範文的獨立頁（assistant-subjects.md「國寫範文」的「獨立頁」）：國寫範文開放時才有這一列。 */}
+              {subjects.exemplar('chinese') && <Row to={ZH_WRITING_PATH} title={ZH_WRITING_TITLE} note={ZH_WRITING_COPY.assistantCard} />}
+            </>
+          ) : (
+            <Row to="/assistant/new" title={photo ? '拍照或貼上題目' : '貼上題目'} note="講義、段考的英文題目，貼上文字（不用轉錄點數）就能問。" />
+          )}
+          <Row to="/assistant/mistakes" title="錯題與疑點" note="這台裝置上答錯、沒把握的題目，依「建議先問」排好。" />
+        </Rows>
+      </Section>
+      <Section title="找出弱點">
+        <Rows>
+          <Row to="/assistant/report" title="學習報告" note="彙整你的弱點與錯誤樣態，排出提分計畫與逐週讀書計畫。" />
+          <PapersRow />
+        </Rows>
+      </Section>
       <RecentCases readOnly={false} />
-      <p className="text-sm text-muted">
-        點數：解析一題用 {assistAnalyzePoints('item', 1)} 點（同一組每多一題加 {assistAnalyzePoints('item', 2) - assistAnalyzePoints('item', 1)} 點，最多{' '}
-        {assistAnalyzePoints('item', Number.MAX_SAFE_INTEGER)} 點；已經有同學問過同一題同樣的答案、有共用的解析時 0 點）、追問一次用 3 點、學習報告一版用 10 點
-        {photo ? '、拍照轉錄一次用 2 點' : ''}。
-        作答紀錄只存在這台裝置；你選擇送出的題目、作答與疑問才會傳到本站伺服器。
-      </p>
-      {zhOpen && <ChinesePointsLine photo={subjects.photo('chinese')} exemplar={subjects.exemplar('chinese')} />}
+      <Section title="點數">
+        <div className="max-w-3xl space-y-2 text-meta text-muted">
+          <p>
+            {zhOpen ? '英文：' : ''}解析一題 {assistAnalyzePoints('item', 1)} 點（同一組每多一題加 {assistAnalyzePoints('item', 2) - assistAnalyzePoints('item', 1)} 點，最多{' '}
+            {assistAnalyzePoints('item', Number.MAX_SAFE_INTEGER)} 點；已經有同學問過同一題同樣的答案、有共用的解析時 0 點）、追問一次 3 點、學習報告一版 10 點
+            {photo ? '、拍照轉錄一次 2 點' : ''}。
+          </p>
+          {zhOpen && <ChinesePointsLine photo={subjects.photo('chinese')} exemplar={subjects.exemplar('chinese')} />}
+          <p>作答紀錄只存在這台裝置；你選擇送出的題目、作答與疑問才會傳到本站伺服器。</p>
+        </div>
+      </Section>
     </div>
   );
 }

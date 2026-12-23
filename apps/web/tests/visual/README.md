@@ -169,10 +169,10 @@ node apps/web/tests/visual/compare.mjs <基準資料夾> <對照資料夾> [--vi
 
 | 圖名 | 網址 | 狀態 |
 | --- | --- | --- |
-| `01-home__anon` / `__student` / `__anon-dark` | `/` | 沒登入（學習進度沒有紀錄）／已核准學生／深色 |
-| `01-home__records` | `/` | 學習進度有紀錄（每日學習 1 張、題庫練習 1 組；`records__flow`） |
+| `01-home__anon` / `__student` / `__anon-dark` | `/` | 沒登入（全新的瀏覽器）／已核准學生／深色 |
+| `01-home__records` | `/` | 有學習紀錄（每日學習 1 張、題庫練習 1 組；`records__flow`） |
 | `01-home__theme-toggled` | `/` | 按了主題切換（淺色 → 深色） |
-| `01-home__more-sheet` | `/` | 手機「更多」面板打開（只有窄視窗；視窗截圖） |
+| `01-home__phone-menu` | `/` | 手機頂端列的選單打開（只有窄視窗；視窗截圖） |
 | `01-home__account-menu` | `/` | 帳號選單打開（手機在頂端列、桌機在側邊欄；視窗截圖） |
 | `02-words__library` / `__study` / `__quiz` / `__mistakes` | `/words?tab=…` | 單字四個分頁 |
 | `02-words__word-card` | `/words?word=abandon\|v.\|4` | 單字卡 |

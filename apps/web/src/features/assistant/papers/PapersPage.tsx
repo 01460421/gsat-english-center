@@ -14,6 +14,7 @@
  * 桌機（≥ lg）：同一棵樹用 CSS grid 排成兩欄：左欄卷別與設定，右欄預覽與組卷按鈕（sticky）；「我的加強卷」在下方跨兩欄。
  * 新加的 class 只用既有的設計 token 與共用的樣式寫法，桌機差異都帶 lg: 前綴。
  */
+import { IntroHeader } from '../../../components/ui/IntroHeader';
 import { TIER_LABELS, TIERS, taiwanToday, usablePaperSources, type BankSectionType, type Tier } from '@gsat/shared';
 import { ChevronRight, CircleAlert, FileText, Minus, Plus, Shuffle } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -56,9 +57,10 @@ import {
 } from './reasons';
 import { MC_SECTIONS, computeWeakness, wrongGroupsFrom, type WeakTarget, type WeaknessProfile } from './weakness';
 import { btn } from '../../../components/ui/buttons';
-import { optionCardTopCls } from '../../../components/ui/Check';
+import { choiceDotCls, choiceListCls, optionCardTopCls } from '../../../components/ui/Check';
 import { cardCls } from '../../../components/ui/Card';
 import { chipCls } from '../../../components/ui/Tabs';
+import { Disclosure } from '../../../components/ui/Disclosure';
 
 /** 「我的加強卷」先列幾份，其他收進「更多」。 */
 export const WEAK_PAPERS_SHOWN = 5;
@@ -201,8 +203,8 @@ function WeakPaperItem({ row }: { row: WeakPaperRow }) {
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
       <span className="min-w-0">
         <span className="font-medium">{name}</span>
-        <span className="ml-2 text-sm text-muted">{shortDate(entry.createdAt)}</span>
-        <span className="block text-sm">
+        <span className="ml-2 text-meta text-muted">{shortDate(entry.createdAt)}</span>
+        <span className="block text-meta">
           {active ? (
             <span className="font-semibold text-primary">
               <Remaining record={active} />
@@ -240,13 +242,13 @@ function MyWeakPapers({ rows, storageOk }: { rows: readonly WeakPaperRow[]; stor
   const [showAll, setShowAll] = useState(false);
   return (
     <section aria-labelledby={`${id}-title`} className={`${cardCls} lg:col-span-2`}>
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
+      <h2 id={`${id}-title`} className="text-section font-bold">
         我的加強卷（這台裝置）
       </h2>
       {!storageOk ? (
-        <p className="mt-1 text-sm text-muted">這個瀏覽器無法儲存資料（可能是無痕模式或停用了網站資料）：「我的加強卷」不會保存，組卷時也不會避開做過的題組。</p>
+        <p className="mt-1 text-meta text-muted">這個瀏覽器無法儲存資料（可能是無痕模式或停用了網站資料）：「我的加強卷」不會保存，組卷時也不會避開做過的題組。</p>
       ) : rows.length === 0 ? (
-        <p className="mt-1 text-sm text-muted">還沒有組過加強卷。組好的卷子會列在這裡，可以接著作答或看成績單。</p>
+        <p className="mt-1 text-meta text-muted">還沒有組過加強卷。組好的卷子會列在這裡，可以接著作答或看成績單。</p>
       ) : (
         <>
           <ol id={`${id}-list`} className="mt-2 divide-y divide-line">
@@ -278,9 +280,9 @@ function MyWeakPapers({ rows, storageOk }: { rows: readonly WeakPaperRow[]; stor
 function Field({ legend, children, hint }: { legend: string; children: ReactNode; hint?: ReactNode }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 font-medium">{legend}</legend>
+      <legend className="mb-2 font-bold">{legend}</legend>
       {children}
-      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-meta text-muted">{hint}</p>}
     </fieldset>
   );
 }
@@ -306,11 +308,11 @@ function TierField({ name, value, onChange, profile }: { name: string; value: Ti
 
 function SourcesField({ name, sources, selected, onChange }: { name: string; sources: readonly { id: string; label: string }[]; selected: readonly string[]; onChange: (ids: string[]) => void }) {
   if (sources.length <= 1) return null;
-  return (
-    <Field legend="題目來源">
-      <div className="flex flex-col gap-2">
-        {sources.map((s) => (
-          <label key={s.id} className={pillCls}>
+  const list = (
+    <ul className={sources.length > 4 ? 'grid gap-x-8 sm:grid-cols-2' : undefined}>
+      {sources.map((s) => (
+        <li key={s.id}>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 py-2">
             <input
               type="checkbox"
               name={name}
@@ -321,8 +323,20 @@ function SourcesField({ name, sources, selected, onChange }: { name: string; sou
             />
             <span className="min-w-0 break-words">{s.label}</span>
           </label>
-        ))}
-      </div>
+        </li>
+      ))}
+    </ul>
+  );
+  // 來源多時先收合，只寫選了幾個；4 個以內直接列出。
+  return (
+    <Field legend="題目來源">
+      {sources.length > 4 ? (
+        <Disclosure variant="inline" summary={selected.length === sources.length ? `全部 ${sources.length} 個來源` : `選了 ${selected.length}／${sources.length} 個來源`}>
+          {list}
+        </Disclosure>
+      ) : (
+        list
+      )}
     </Field>
   );
 }
@@ -355,9 +369,9 @@ function Closed() {
   return (
     <section className="space-y-3 py-2">
       <title>{`加強卷｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">加強卷</h1>
-      <p className="rounded-card border border-dashed border-line bg-surface-2 p-5">這個功能還沒開放。</p>
-      <Link to="/assistant" className="font-medium text-primary underline underline-offset-2">
+      <h1 className="text-title lg:text-title-lg">加強卷</h1>
+      <p>這個功能還沒開放。</p>
+      <Link to="/assistant" className="font-medium underline">
         回學習助手
       </Link>
     </section>
@@ -575,34 +589,34 @@ function Body() {
   return (
     <div className="space-y-6">
       <BackLink to="/assistant">學習助手</BackLink>
-      <header className="space-y-2">
-        <title>{`加強卷｜學習助手｜${APP_NAME}`}</title>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">加強卷</h1>
-        <p className="text-muted">依你這台裝置的作答紀錄挑題，組成一份可以線上計時作答、也可以下載 PDF 的卷子。選題由本站的程式完成，不用點數、不用登入。</p>
-      </header>
+      <title>{`加強卷｜學習助手｜${APP_NAME}`}</title>
+      <IntroHeader
+        title="加強卷"
+        intro={<p className="text-muted">依你這台裝置的作答紀錄挑題，組成一份可以線上計時作答、也可以下載 PDF 的卷子。選題由本站的程式完成，不用點數、不用登入。</p>}
+      />
 
       <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6 lg:space-y-0">
         <div className="space-y-6">
           <section aria-labelledby={`${id}-kind`} className={`${cardCls} space-y-4`}>
-            <h2 id={`${id}-kind`} className="text-lg font-semibold">
+            <h2 id={`${id}-kind`} className="text-section font-bold">
               卷別
             </h2>
             <fieldset className="min-w-0">
               <legend className="sr-only">卷別</legend>
-              <div className="grid grid-cols-1 gap-2">
+              <div className={choiceListCls}>
                 <label className={optionCls}>
-                  <input type="radio" name={`${id}-kind`} value="w" checked={kind === 'w'} disabled={!wAvailable || busy} onChange={() => set('kind', 'w')} className="mt-1 size-5 shrink-0 accent-primary" />
+                  <input type="radio" name={`${id}-kind`} value="w" checked={kind === 'w'} disabled={!wAvailable || busy} onChange={() => set('kind', 'w')} className={`${choiceDotCls} mt-0.5`} />
                   <span className="min-w-0">
                     <span className="block font-semibold">弱點加強卷</span>
-                    <span className="block text-sm text-muted">只放你最需要加強的題型與技能，約 20／40／60 分鐘。</span>
-                    {!wAvailable && <span className="block text-sm font-medium text-bad">還沒有足夠的作答紀錄可以判斷弱點（目前 {firstAttempts} 題，至少 30 題）。</span>}
+                    <span className="block text-meta text-muted">只放你最需要加強的題型與技能，約 20／40／60 分鐘。</span>
+                    {!wAvailable && <span className="block text-meta font-medium text-bad">還沒有足夠的作答紀錄可以判斷弱點（目前 {firstAttempts} 題，至少 30 題）。</span>}
                   </span>
                 </label>
                 <label className={optionCls}>
-                  <input type="radio" name={`${id}-kind`} value="f" checked={kind === 'f'} disabled={busy} onChange={() => set('kind', 'f')} className="mt-1 size-5 shrink-0 accent-primary" />
+                  <input type="radio" name={`${id}-kind`} value="f" checked={kind === 'f'} disabled={busy} onChange={() => set('kind', 'f')} className={`${choiceDotCls} mt-0.5`} />
                   <span className="min-w-0">
                     <span className="block font-semibold">模考格式卷</span>
-                    <span className="block text-sm text-muted">
+                    <span className="block text-meta text-muted">
                       {wAvailable
                         ? `整份學測格式（100 分鐘），每個大題優先挑考到你弱點的題組，格式和模擬考頁的「本站自組模擬考」相同${sourceOptions.length > 1 ? '，也可以選出版社模考的題目' : ''}。`
                         : '還沒有弱點資料，這次會組一份診斷卷：整份學測格式，各大題的技能盡量分散。'}
@@ -610,24 +624,24 @@ function Body() {
                   </span>
                 </label>
                 <label className={optionCls}>
-                  <input type="radio" name={`${id}-kind`} value="r" checked={kind === 'r'} disabled={busy} onChange={() => set('kind', 'r')} className="mt-1 size-5 shrink-0 accent-primary" />
+                  <input type="radio" name={`${id}-kind`} value="r" checked={kind === 'r'} disabled={busy} onChange={() => set('kind', 'r')} className={`${choiceDotCls} mt-0.5`} />
                   <span className="min-w-0">
                     <span className="block font-semibold">隨機抽題卷</span>
-                    <span className="block text-sm text-muted">自己選大題、每個大題幾組、難度與題目來源，隨機抽。</span>
+                    <span className="block text-meta text-muted">自己選大題、每個大題幾組、難度與題目來源，隨機抽。</span>
                   </span>
                 </label>
               </div>
             </fieldset>
             {!wAvailable && (
-              <div className="space-y-2 rounded-xl border border-line bg-surface-2 p-4" data-testid="cold-start">
-                <p className="text-sm">
+              <div className="space-y-3 rounded-control bg-surface-2 p-4" data-testid="cold-start">
+                <p className="text-meta">
                   還沒有足夠的作答紀錄可以判斷弱點。先做一份診斷卷：各大題的題型與技能盡量分散，交卷後就能看出哪個大題比較需要加強；技能層級的弱點通常要再累積一兩份練習。
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={diagnostic} aria-disabled={busy || undefined} className={primaryBtn}>
+                  <button type="button" onClick={diagnostic} aria-disabled={busy || undefined} className={btn('secondary')}>
                     先做一份診斷卷
                   </button>
-                  <Link to="/practice" className={secondaryBtn}>
+                  <Link to="/practice" className={btn('link')}>
                     去題型練習
                   </Link>
                 </div>
@@ -636,7 +650,7 @@ function Body() {
           </section>
 
           <section aria-labelledby={`${id}-settings`} className={`${cardCls} space-y-5`}>
-            <h2 id={`${id}-settings`} className="text-lg font-semibold">
+            <h2 id={`${id}-settings`} className="text-section font-bold">
               設定（{KIND_TITLES[kind]}）
             </h2>
             {kind === 'w' && (
@@ -680,7 +694,7 @@ function Body() {
                         ))}
                       </div>
                       {settings.minutes < COMPOSITION_MIN_MINUTES && (
-                        <p id={`${id}-composition-hint`} className="mt-1 text-sm text-muted">
+                        <p id={`${id}-composition-hint`} className="mt-1 text-meta text-muted">
                           {COMPOSITION_TOO_SHORT}
                         </p>
                       )}
@@ -706,7 +720,7 @@ function Body() {
               <>
                 <TierField name={`${id}-ftier`} value={settings.tier} onChange={(v) => set('tier', v)} profile={profile} />
                 <SourcesField name={`${id}-fsrc`} sources={sourceOptions} selected={sources} onChange={(v) => set('sources', v)} />
-                <p className="text-sm text-muted">11 組、53 題、100 分鐘、滿分 100 分；沒做過的題組優先。</p>
+                <p className="text-meta text-muted">11 組、53 題、100 分鐘、滿分 100 分；沒做過的題組優先。</p>
               </>
             )}
             {kind === 'r' && (
@@ -760,16 +774,16 @@ function Body() {
         </div>
 
         <aside aria-labelledby={`${id}-preview`} className={`${cardCls} space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto`} data-testid="paper-preview">
-          <h2 id={`${id}-preview`} className="text-lg font-semibold">
+          <h2 id={`${id}-preview`} className="text-section font-bold">
             {kind === 'r' ? '這份卷子的範圍' : diagnosticF ? '診斷卷' : '這份卷子會加強'}
           </h2>
 
           {kind !== 'r' && (
-            <div className="space-y-3 text-sm">
+            <div className="space-y-3 text-meta">
               {focusInfo && <p className="font-medium">{focusText(focusInfo.count, focusLabels)}</p>}
               <p className="text-muted">{coverage}</p>
               {tooHard && (
-                <div className="space-y-2 rounded-xl border border-badge-line bg-badge-bg px-4 py-3 text-badge-fg">
+                <div className="space-y-2 rounded-control bg-badge-bg px-4 py-3 text-badge-fg">
                   <p className="flex gap-2">
                     <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                     <span>{tooHard}</span>
@@ -852,7 +866,7 @@ function Body() {
           )}
 
           {kind === 'r' && (
-            <div className="space-y-1 text-sm">
+            <div className="space-y-1 text-meta">
               {rSections.length === 0 ? (
                 <p className="text-muted">還沒有選大題。</p>
               ) : (
@@ -877,11 +891,11 @@ function Body() {
                 <Shuffle aria-hidden="true" className="size-4" />
                 {busy ? '組卷中…' : buttonText}
               </button>
-              <p className="text-sm text-muted">組好之後可以先看題目範圍、換一份，或直接開始作答。</p>
+              <p className="text-meta text-muted">組好之後可以先看題目範圍、換一份，或直接開始作答。</p>
             </div>
           )}
           {error && (
-            <p ref={errorRef} tabIndex={-1} role="alert" className="text-sm font-medium text-bad">
+            <p ref={errorRef} tabIndex={-1} role="alert" className="text-meta font-medium text-bad">
               {error}
             </p>
           )}

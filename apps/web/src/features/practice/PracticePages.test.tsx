@@ -20,6 +20,8 @@ import { resetVocabStoresForTests } from '../vocab/state';
 import { setDesktopViewport } from '../../test/viewport';
 import { PRACTICE_HISTORY_KEY, resetPracticeHistoryForTests } from './history';
 import { AI_GROUP_LABEL, AI_ITEMS_NOTICE, AI_PASSAGE_NOTICE, AI_REFERENCES_NOTICE } from './labels';
+import { practiceHubGroups } from '../../modules';
+import * as assistantFlags from '../assistant/lib/useAssistantEnabled';
 import PracticeHome from './PracticeHome';
 import PracticeSessionPage from './PracticeSessionPage';
 import { BANK_INDEX, EMPTY_BANK_INDEX, GROUPS, MINI_VOCAB_INDEX, group } from './testFixtures';
@@ -127,6 +129,39 @@ describe('選單（/practice）', () => {
   });
 });
 
+describe('題型練習入口的連結（modules.ts 的 practiceHubGroups；手機到這些頁只有這一條路）', () => {
+  it.each([
+    ['手機、國寫範文關', false, false],
+    ['手機、國寫範文開', false, true],
+    ['桌機、國寫範文開', true, true],
+  ])('%s：每一頁都真的畫出連結', async (_name, desktop, zh) => {
+    if (desktop) setDesktopViewport(1366, 640);
+    vi.spyOn(assistantFlags, 'usePageFeatureFlags').mockReturnValue({ assistant: zh, ...(zh ? { zhExemplar: true } : {}) });
+    await renderAt('/practice');
+    await screen.findByRole('link', { name: '文意選填・進階練習：1 組，已做 0 組' });
+    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+    const items = practiceHubGroups({ assistant: zh, ...(zh ? { zhExemplar: true } : {}) }).flatMap((g) => g.items);
+    expect(items.length).toBe(zh ? 10 : 9);
+    for (const item of items) expect(hrefs, item.path).toContain(item.path);
+    expect(hrefs.includes('/zh-writing')).toBe(zh);
+  });
+
+  it('學習進度：還沒有紀錄時是一句話', async () => {
+    await renderAt('/practice');
+    expect(within(await screen.findByRole('region', { name: '學習進度' })).getByText(/還沒有完成的題組/)).toBeInTheDocument();
+  });
+
+  it('做到一半的題組在最上面，「接著做」回到那一格', async () => {
+    const user = userEvent.setup();
+    const page = await renderAt('/practice/vocabulary/basic');
+    await user.click((await screen.findAllByRole('radio'))[0] as HTMLElement);
+    page.unmount();
+    await renderAt('/practice');
+    expect(await screen.findByText('上次做到一半')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^接著做\s*：詞彙題・穩定基礎$/ })).toHaveAttribute('href', '/practice/vocabulary/basic');
+  });
+});
+
 describe('選單（/practice，桌機：題型 × 難度矩陣）', () => {
   it('lg 但不到 ws（1024 寬）：矩陣表格，連結與「出題中」的名稱和卡片一樣；三種難度的說明留在上面', async () => {
     setDesktopViewport(1024, 768);
@@ -141,7 +176,7 @@ describe('選單（/practice，桌機：題型 × 難度矩陣）', () => {
     expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
   });
 
-  it('做過的格子：固定兩行「1 組」「已做 1・80%」（第二行不換行），答對率用 aria-describedby 讀出「答對 80%」，名稱格式不變', async () => {
+  it('做過的格子：固定兩行：難度、「已做 1・80%」（第二行不換行），答對率用 aria-describedby 讀出「答對 80%」，名稱格式不變', async () => {
     setDesktopViewport(1024, 768);
     window.localStorage.setItem(
       PRACTICE_HISTORY_KEY,
@@ -149,16 +184,16 @@ describe('選單（/practice，桌機：題型 × 難度矩陣）', () => {
     );
     await renderAt('/practice');
     const cell = await screen.findByRole('link', { name: '文意選填・進階練習：1 組，已做 1 組' });
-    // 第 1 行是組數（＋箭頭），第 2 行是做過的進度；每一格的第 2 行都在（沒做過寫「還沒做」），所有格一樣高。
-    const [count, progress] = Array.from(cell.children) as HTMLElement[];
-    expect(count).toHaveTextContent(/^1 組$/);
-    expect(progress).toHaveTextContent(/^已做 1・答對 80%$/);
+    // 第 1 行是難度，第 2 行是做過的進度；沒做過的第 2 行寫幾組，所有格一樣高。
+    const [tierName, progress] = Array.from(cell.children) as HTMLElement[];
+    expect(tierName).toHaveTextContent(/^進階練習$/);
+    expect(progress).toHaveTextContent(/^已做 1／1・答對 80%$/);
     expect(progress).toHaveClass('whitespace-nowrap');
     expect(cell).toHaveAccessibleDescription('答對 80%');
     const untouched = screen.getByRole('link', { name: '詞彙題・穩定基礎：1 組，已做 0 組' });
     expect(untouched).not.toHaveAttribute('aria-describedby');
     expect(untouched.children).toHaveLength(2);
-    expect(untouched.children[1]).toHaveTextContent(/^還沒做$/);
+    expect(untouched.children[1]).toHaveTextContent(/^1 組$/);
   });
 
   it('ws 寬度（1366）：兩欄，右欄是精簡的三種難度說明、AI 題目怎麼來的與寫作仿真題的連結', async () => {
@@ -467,16 +502,16 @@ describe('詞彙題（/practice/vocabulary/basic）', () => {
     if (!q1) throw new Error('找不到第 1 題');
     await user.click(within(q1).getByRole('button', { name: '看第 1 層提示' }));
     expect(within(q1).getByText('空格要一個形容詞，描述 Tom 的感覺。')).toBeInTheDocument();
-    await user.click(within(q1).getByRole('radio', { name: /\(B\) honest/ }));
+    await user.click(within(q1).getByRole('radio', { name: /^B\s*honest/ }));
     const q2 = document.getElementById('q-2');
     if (!q2) throw new Error('找不到第 2 題');
-    await user.click(within(q2).getByRole('radio', { name: /\(C\) quiet/ }));
+    await user.click(within(q2).getByRole('radio', { name: /^C\s*quiet/ }));
     // 第 4、5 題答錯：正解是變化形 postponed、ingredients。
     const q4 = document.getElementById('q-4');
     const q5 = document.getElementById('q-5');
     if (!q4 || !q5) throw new Error('找不到第 4、5 題');
-    await user.click(within(q4).getByRole('radio', { name: /\(B\) celebrated/ }));
-    await user.click(within(q5).getByRole('radio', { name: /\(A\) customers/ }));
+    await user.click(within(q4).getByRole('radio', { name: /^B\s*celebrated/ }));
+    await user.click(within(q5).getByRole('radio', { name: /^A\s*customers/ }));
 
     const result = await submit(user);
     const panel = result.closest('section');
@@ -769,5 +804,24 @@ describe('其他題型與邊界情況', () => {
     await renderAt('/practice/word-bank/expert');
     expect(screen.getAllByRole('heading', { level: 1, name: '找不到這個練習' })).toHaveLength(2);
     expect(fetchMock).not.toHaveBeenCalledWith(expect.stringContaining('/bank/groups/'), expect.anything());
+  });
+});
+
+describe('桌機工具列上的題號（QuestionJump）', () => {
+  it('沒答、已答、目前一題寫在名稱裡，點了跳到那一題；交卷後每一題標出對錯，沒寫的標未作答', async () => {
+    setDesktopViewport(1366, 768);
+    const user = userEvent.setup();
+    await renderAt('/practice/vocabulary/basic');
+    const strip = await screen.findByRole('navigation', { name: '題號' });
+    expect(within(strip).getByRole('button', { name: '第 1 題，還沒答，目前這一題' })).toBeInTheDocument();
+    await user.click(screen.getAllByRole('radio')[0] as HTMLElement);
+    expect(within(strip).getByRole('button', { name: /^第 1 題，已答/ })).toBeInTheDocument();
+    await user.click(within(strip).getAllByRole('button')[1] as HTMLElement);
+    expect(document.activeElement?.closest('[data-question]')).toHaveAttribute('data-question', '2');
+    expect(within(strip).getByRole('button', { name: '第 2 題，還沒答，目前這一題' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '交卷' }));
+    await user.click(screen.getByRole('button', { name: '確定交卷' }));
+    for (const b of within(screen.getByRole('navigation', { name: '題號' })).getAllByRole('button')) expect(b).toHaveAccessibleName(/答對|答錯|未作答/);
+    expect(within(screen.getByRole('navigation', { name: '題號' })).getByRole('button', { name: /^第 2 題，未作答/ })).toBeInTheDocument();
   });
 });

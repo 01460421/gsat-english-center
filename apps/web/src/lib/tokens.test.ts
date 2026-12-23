@@ -1,10 +1,10 @@
 /**
- * 設計 token（index.css；docs/design/css-overhaul.md §3）的守門測試：
+ * 設計 token（index.css；docs/design/highlighter-redesign.md §2）的守門測試：
  *   - 深色值寫了兩次（prefers-color-scheme 與 data-theme="dark"），兩個區塊必須一模一樣；
  *   - 淺色主題有值的每個主題 token，深色主題也要有（漏寫的話深色會沿用淺色值）；
  *   - @theme inline 把每個顏色 token 映射成 Tailwind 顏色（bg-surface、border-line-strong…）；
  *   - 兩種主題的文字對比 ≥ 4.5:1（WCAG 1.4.3）、控制項邊界 ≥ 3:1（1.4.11）；
- *   - index.html 的 theme-color 與 lib/theme.ts 的網址列顏色等於 --surface。
+ *   - index.html 的 theme-color 與 lib/theme.ts 的網址列顏色等於 --bg（頂端列就是頁面底色）。
  * 頁面上實際的對比由 tests/visual/theme（axe）檢查；這裡只看 token 本身，改配色時第一時間就會發現。
  */
 import { describe, expect, it } from 'vitest';
@@ -103,6 +103,15 @@ describe('設計 token', () => {
       ['--badge-fg', '--badge-bg'],
       ['--ok', '--surface'],
       ['--bad', '--surface'],
+      ['--ok', '--ok-soft'],
+      ['--bad', '--bad-soft'],
+      ['--fg', '--ok-soft'],
+      ['--fg', '--bad-soft'],
+      ['--fg', '--primary-soft'],
+      ['--muted', '--primary-soft'],
+      ['--on-primary', '--bad'],
+      // 螢光筆蓋在字的下半部：字仍是 --fg。
+      ['--fg', '--mark'],
     ])('文字 %s 在 %s 上 ≥ 4.5:1', (fg, bg) => {
       expect(contrast(get(fg), get(bg))).toBeGreaterThanOrEqual(4.5);
     });
@@ -110,10 +119,19 @@ describe('設計 token', () => {
     it.each([['--bg'], ['--surface'], ['--surface-2']])('控制項邊界 --line-strong 在 %s 上 ≥ 3:1', (bg) => {
       expect(contrast(get('--line-strong'), get(bg))).toBeGreaterThanOrEqual(3);
     });
+
+    it.each([['--bg'], ['--surface'], ['--surface-2']])('進度條與焦點框 --progress 在 %s 上 ≥ 3:1', (bg) => {
+      expect(contrast(get('--progress'), get(bg))).toBeGreaterThanOrEqual(3);
+      expect(get('--focus-ring')).toBe('var(--progress)');
+    });
+
+    it('螢光筆和頁面底色分得出來', () => {
+      expect(contrast(get('--mark'), get('--bg'))).toBeGreaterThanOrEqual(1.4);
+    });
   });
 
-  it('網址列顏色（index.html 的 theme-color、lib/theme.ts）等於兩種主題的 --surface', () => {
-    expect(THEME_COLORS).toEqual({ light: themes.light.get('--surface'), dark: themes.dark.get('--surface') });
+  it('網址列顏色（index.html 的 theme-color、lib/theme.ts）等於兩種主題的 --bg', () => {
+    expect(THEME_COLORS).toEqual({ light: themes.light.get('--bg'), dark: themes.dark.get('--bg') });
     expect(indexHtml).toContain(`content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)"`);
     expect(indexHtml).toContain(`content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)"`);
   });

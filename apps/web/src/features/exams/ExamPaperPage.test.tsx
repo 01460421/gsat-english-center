@@ -72,7 +72,7 @@ describe('練習模式', () => {
   it('作答後看答案：顯示對錯、正確答案、全國答對率與選項分布', async () => {
     const user = await startPractice();
     const card = questionCard('1');
-    await user.click(within(card).getByRole('radio', { name: /\(A\) hasty/ }));
+    await user.click(within(card).getByRole('radio', { name: /^A\s*hasty/ }));
     await user.click(within(card).getByRole('button', { name: '看答案' }));
 
     const feedback = within(card).getByTestId('question-feedback');
@@ -81,7 +81,7 @@ describe('練習模式', () => {
     expect(within(feedback).getByText('0.54')).toBeInTheDocument();
     expect(within(feedback).getByRole('list', { name: '全國考生各選項選答比例' })).toHaveTextContent('57%');
     // 看過答案就鎖住，不能再改。
-    expect(within(card).getByRole('radio', { name: /\(B\) tight/ })).toBeDisabled();
+    expect(within(card).getByRole('radio', { name: /^B\s*tight/ })).toBeDisabled();
   });
 
   it('送分題看答案時顯示送分', async () => {
@@ -100,7 +100,7 @@ describe('練習模式', () => {
     expect(screen.queryByRole('group', { name: '第 11 題的選項' })).not.toBeInTheDocument();
     const slot = screen.getByRole('button', { name: /第 11 題空格，已填 \(B\) it turns out/ });
     expect(slot).toHaveFocus();
-    expect(within(questionCard('11')).getByRole('radio', { name: /\(B\) it turns out/ })).toBeChecked();
+    expect(within(questionCard('11')).getByRole('radio', { name: /^B\s*it turns out/ })).toBeChecked();
   });
 
   it('文意選填：點空格再點晶片填入；用過的晶片再點會搬到目前的空格', async () => {
@@ -170,13 +170,13 @@ describe('續作與清除', () => {
     const first = await renderAt('/exams/gsat-115');
     await user.click(await screen.findByRole('radio', { name: /考試模式/ }));
     await user.click(screen.getByRole('button', { name: '開始作答' }));
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B\s*tight/ }));
     await user.type(screen.getByRole('textbox', { name: /你的作文/ }), 'Pets are family.');
     first.unmount();
 
     await renderAt('/exams/gsat-115');
     expect(await screen.findByText(/已接續上次的作答進度（考試模式，已答 2 題）/)).toBeInTheDocument();
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ })).toBeChecked();
+    expect(within(questionCard('1')).getByRole('radio', { name: /^B\s*tight/ })).toBeChecked();
     expect(screen.getByRole('textbox', { name: /你的作文/ })).toHaveValue('Pets are family.');
     expect(screen.getByRole('textbox', { name: /你的作文/ })).toHaveAccessibleDescription(/3 個單詞\s*・1 段/);
 
@@ -198,10 +198,10 @@ describe('考試模式', () => {
     expect(screen.queryByRole('button', { name: '看答案' })).not.toBeInTheDocument();
     expect(screen.getByRole('timer')).toHaveAccessibleName(/剩餘時間 100 分鐘/);
 
-    await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+    await user.click(within(questionCard('1')).getByRole('radio', { name: /^B\s*tight/ }));
     const multi = questionCard('49');
-    await user.click(within(multi).getByRole('checkbox', { name: /\(A\) Oh Eco/ }));
-    await user.click(within(multi).getByRole('checkbox', { name: /\(D\) Something Different/ }));
+    await user.click(within(multi).getByRole('checkbox', { name: /^A\s*Oh Eco/ }));
+    await user.click(within(multi).getByRole('checkbox', { name: /^D\s*Something Different/ }));
 
     await user.click(screen.getByRole('button', { name: '交卷' }));
     expect(screen.getByText(/還有 11 題沒有作答/)).toBeInTheDocument();
@@ -217,7 +217,7 @@ describe('考試模式', () => {
     expect(within(table).getByRole('row', { name: /英文作文.*不自動計分/ })).toBeInTheDocument();
 
     expect(within(multi).getByText(/部分給分 2.67／4 分（錯 1 個選項）/)).toBeInTheDocument();
-    expect(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ })).toBeDisabled();
+    expect(within(questionCard('1')).getByRole('radio', { name: /^B\s*tight/ })).toBeDisabled();
     expect(loadAttempt('gsat-115')?.result).toEqual({ earned: 2 + (4 * 4) / 6, autoMax: 13 });
   });
 });
@@ -228,7 +228,7 @@ async function startExamMode(wrap?: (ui: ReactNode) => ReactNode) {
   await renderAt('/exams/gsat-115', wrap);
   await user.click(await screen.findByRole('radio', { name: /考試模式/ }));
   await user.click(screen.getByRole('button', { name: '開始作答' }));
-  await user.click(within(questionCard('1')).getByRole('radio', { name: /\(B\) tight/ }));
+  await user.click(within(questionCard('1')).getByRole('radio', { name: /^B\s*tight/ }));
   return user;
 }
 
@@ -350,7 +350,7 @@ describe('列表與找不到考卷', () => {
     const user = userEvent.setup();
     new AttemptStore(createAttempt('gsat-115', 'practice', null)).setAnswer('1', 'B');
     await renderAt('/exams');
-    const gsat = await screen.findByRole('link', { name: /115 學測/ });
+    const gsat = await screen.findByRole('link', { name: /^115 學測/ });
     expect(gsat).toHaveTextContent('新制');
     expect(gsat).toHaveTextContent('作答中・1／53');
     // 手機的卡片只有名稱、題數與進度；大題結構在考卷頁。
@@ -401,7 +401,7 @@ describe('學習助手的開關', () => {
     await user.click(await screen.findByRole('button', { name: '開始作答' }));
     const card = questionCard('1');
     card.setAttribute('data-test-marker', 'same-node');
-    const radio = within(card).getByRole('radio', { name: /\(A\) hasty/ });
+    const radio = within(card).getByRole('radio', { name: /^A\s*hasty/ });
     radio.focus();
     expect(document.activeElement).toBe(radio);
 
@@ -416,5 +416,17 @@ describe('學習助手的開關', () => {
     expect(within(questionCard('1')).getByRole('link', { name: /第 1 題/ })).toBeInTheDocument();
     expect(questionCard('1')).toBe(card);
     expect(card).toHaveAttribute('data-test-marker', 'same-node');
+  });
+});
+
+describe('題號（QuestionJump）', () => {
+  it('手機：「已答 n／m」打開題號面板，選一題後面板關掉、焦點到那一題', async () => {
+    const user = userEvent.setup();
+    await startPractice();
+    await user.click(screen.getByRole('button', { name: /^已答 0／\d+/ }));
+    const sheet = screen.getByRole('dialog', { name: '題號' });
+    await user.click(within(sheet).getByRole('button', { name: /^第 2 題/ }));
+    expect(screen.queryByRole('dialog', { name: '題號' })).not.toBeInTheDocument();
+    expect(document.activeElement?.closest('[data-question]')).toHaveAttribute('data-question', '2');
   });
 });

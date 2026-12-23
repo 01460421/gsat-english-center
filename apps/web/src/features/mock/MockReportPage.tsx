@@ -39,7 +39,8 @@ import { findMockPaper, mockPdfMeta, SCALE_YEARS, type MockPaper } from './paper
 import { computeReport, historyEntryFor, levelInfo } from './report';
 import { doneExamIds, loadRecord, parseRecord, saveRecord, upsertHistory, type MockAttemptRecord } from './storage';
 import { btn } from '../../components/ui/buttons';
-import { calloutCls, cardCls, resultCardCls, resultCardHeadCls } from '../../components/ui/Card';
+import { alertCls } from '../../components/ui/Alert';
+import { calloutCls, cardCls } from '../../components/ui/Card';
 
 /** 本站自組卷的成績單（原始分數、依難度的建議，不換算級分；docs/design/bank-mock.md §6.5）。 */
 const BankReport = lazy(() => import('./bank/BankReport'));
@@ -93,9 +94,9 @@ function ReviewPaper({ record }: { record: MockAttemptRecord }) {
     [marked, assistant, record.id, record.selfScores, chatRefs],
   );
   return (
-    <section aria-labelledby={`${id}-title`} className="space-y-4">
+    <section aria-labelledby={`${id}-title`} className={`${cardCls} space-y-4`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`${id}-title`} className="text-lg font-semibold">
+        <h2 id={`${id}-title`} className="text-section font-bold">
           檢討試卷
         </h2>
         <button
@@ -103,7 +104,7 @@ function ReviewPaper({ record }: { record: MockAttemptRecord }) {
           aria-expanded={open}
           aria-controls={`${id}-paper`}
           onClick={() => setOpen((v) => !v)}
-          className={btn('ghost', 'sm')}
+          className={btn('secondary', 'sm')}
         >
           {open ? '收起檢討試卷' : '展開檢討試卷（答案、全國答對率與選項分布）'}
         </button>
@@ -189,87 +190,92 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
     <div className="space-y-6">
       <header>
         <title>{`${paper.label}模擬考成績單｜${APP_NAME}`}</title>
-        <p className="text-sm text-muted">模擬考成績單・{exam.title}</p>
-        <h1 id={titleId} className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">
+        <p className="text-meta text-muted">模擬考成績單・{exam.title}</p>
+        <h1 id={titleId} className="mt-1 text-title lg:text-title-lg">
           {paper.label}模擬考成績單
         </h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-meta text-muted">
           {record.submittedAt ? formatDateTime(record.submittedAt) : ''}・{strictText}・用時 {formatDuration(report.usedSec)}
           {report.awaySec > 0 ? `（含離開頁面 ${formatDuration(report.awaySec)}）` : ''}・{record.submitReason ? REASON_TEXT[record.submitReason] : ''}
         </p>
         {record.submitReason === 'expired' && (
-          <p className="mt-2 rounded-xl bg-badge-bg px-4 py-2 text-sm text-badge-fg">已超過作答時間，以最後存檔的作答計分。</p>
+          <p className={alertCls('info', 'mt-3')}>已超過作答時間，以最後存檔的作答計分。</p>
         )}
       </header>
 
       {report.pendingMax > 0 && (
-        <p role="status" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm">
+        <p role="status" className={alertCls('info')}>
           非選擇題尚未自評，總分與級分暫不含 {formatPoints(report.pendingMax)} 分。
-          <a href="#self-assessment" className="ml-1 font-semibold text-primary underline">
+          <a href="#self-assessment" className="inline-flex min-h-11 items-center font-semibold underline lg:min-h-0">
             前往自評
           </a>
         </p>
       )}
 
-      <section aria-label="原得總分" className={resultCardCls}>
-        <p className={`${resultCardHeadCls} text-sm text-muted`}>原得總分</p>
-        <p className="text-5xl font-bold tabular-nums">
-          {formatPoints(report.raw)}
-          <span className="text-xl font-normal text-muted">／{formatPoints(report.fullScore)}</span>
-        </p>
-        <p className="mt-1 text-sm text-muted">
-          選擇題（自動計分）{formatPoints(report.autoEarned)}／{formatPoints(report.autoMax)}＋非選擇題（自動與自評）{formatPoints(report.openEarned)}／
-          {formatPoints(report.openMax)}
-        </p>
-        {predicted !== null && (
-          <p className="mt-2">
-            你預估 {predicted} 分，實得 {formatPoints(report.raw)} 分（{signedPoints(report.raw - predicted)}）
-            {report.pendingMax > 0 && <span className="text-sm text-muted">；非選擇題自評完成後再比較一次</span>}。
-          </p>
-        )}
-        {report.reuse && (
-          <p className="mt-2 text-sm">
-            扣掉做過的 {report.reuse.count} 題（原題來自 {report.reuse.exams.map(examIdLabel).join('、')}，你在開考前做過）：
-            <strong className="tabular-nums">
-              {formatPoints(report.reuse.earned)}／{formatPoints(report.reuse.max)} 分
-            </strong>
-            {report.reuse.max > 0 && <span className="text-muted">（得分率 {Math.round((report.reuse.earned / report.reuse.max) * 100)}%）</span>}
-          </p>
-        )}
-      </section>
-      <UpdateReportLink />
-      {/* 加強卷的入口（docs/design/weak-paper.md §3.1）：這份有 3 題以上錯時；焦點由這份作答的錯題算（作答紀錄的 p 是 attemptId）。 */}
-      <FocusPaperEntry from={`attempt:${record.id}`} wrong={report.sections.reduce((n, s) => n + Math.max(0, s.autoCount - s.correctCount), 0)} />
-
-      {info && scale ? (
-        <LevelCard
-          info={info}
-          scale={scale}
-          year={record.scaleYear}
-          years={SCALE_YEARS.filter((y) => scales && scaleForYear(scales, y))}
-          onYearChange={(year) => update({ ...record, scaleYear: year })}
-          raw={report.raw}
-          pendingMax={report.pendingMax}
-        />
-      ) : (
-        <section aria-label="級分（非官方換算）" className={cardCls}>
-          {failed ? (
-            <div role="alert">
-              <p className="font-semibold">級分對照資料載入失敗</p>
-              <button type="button" onClick={retry} className={btn('secondary', 'sm', 'mt-2')}>
-                再試一次
-              </button>
-            </div>
-          ) : (
-            <p role="status" className="text-muted">
-              {scales ? `沒有 ${record.scaleYear} 學年度的級分對照。` : '級分對照載入中…'}
+      {/* 桌機：左邊總分與接下來的入口，右邊級分與五標；手機由上往下。 */}
+      <div className="grid grid-cols-1 gap-6 border-t border-line pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+        <div className="space-y-4">
+          <section aria-label="原得總分">
+            <h2 className="text-meta text-muted">原得總分</h2>
+            <p className="text-hero-lg tabular-nums">
+              {formatPoints(report.raw)}
+              <span className="text-section font-normal text-muted">／{formatPoints(report.fullScore)}</span>
             </p>
-          )}
-        </section>
-      )}
+            <p className="mt-1 text-meta text-muted">
+              選擇題（自動計分）{formatPoints(report.autoEarned)}／{formatPoints(report.autoMax)}＋非選擇題（自動與自評）{formatPoints(report.openEarned)}／
+              {formatPoints(report.openMax)}
+            </p>
+            {predicted !== null && (
+              <p className="mt-2">
+                你預估 {predicted} 分，實得 {formatPoints(report.raw)} 分（{signedPoints(report.raw - predicted)}）
+                {report.pendingMax > 0 && <span className="text-meta text-muted">；非選擇題自評完成後再比較一次</span>}。
+              </p>
+            )}
+            {report.reuse && (
+              <p className="mt-2 text-meta">
+                扣掉做過的 {report.reuse.count} 題（原題來自 {report.reuse.exams.map(examIdLabel).join('、')}，你在開考前做過）：
+                <strong className="tabular-nums">
+                  {formatPoints(report.reuse.earned)}／{formatPoints(report.reuse.max)} 分
+                </strong>
+                {report.reuse.max > 0 && <span className="text-muted">（得分率 {Math.round((report.reuse.earned / report.reuse.max) * 100)}%）</span>}
+              </p>
+            )}
+          </section>
+          <UpdateReportLink />
+          {/* 加強卷的入口（docs/design/weak-paper.md §3.1）：這份有 3 題以上錯時；焦點由這份作答的錯題算（作答紀錄的 p 是 attemptId）。 */}
+          <FocusPaperEntry from={`attempt:${record.id}`} wrong={report.sections.reduce((n, s) => n + Math.max(0, s.autoCount - s.correctCount), 0)} />
+        </div>
+
+        {info && scale ? (
+          <LevelCard
+            info={info}
+            scale={scale}
+            year={record.scaleYear}
+            years={SCALE_YEARS.filter((y) => scales && scaleForYear(scales, y))}
+            onYearChange={(year) => update({ ...record, scaleYear: year })}
+            raw={report.raw}
+            pendingMax={report.pendingMax}
+          />
+        ) : (
+          <section aria-label="級分（非官方換算）">
+            {failed ? (
+              <div role="alert">
+                <p className="font-semibold">級分對照資料載入失敗</p>
+                <button type="button" onClick={retry} className={btn('secondary', 'sm', 'mt-2')}>
+                  再試一次
+                </button>
+              </div>
+            ) : (
+              <p role="status" className="text-muted">
+                {scales ? `沒有 ${record.scaleYear} 學年度的級分對照。` : '級分對照載入中…'}
+              </p>
+            )}
+          </section>
+        )}
+      </div>
 
       <section aria-labelledby={`${titleId}-sections`} className={cardCls}>
-        <h2 id={`${titleId}-sections`} className="mb-3 text-lg font-semibold">
+        <h2 id={`${titleId}-sections`} className="mb-3 text-section font-bold">
           各大題得分與用時
         </h2>
         <SectionTable report={report} />
@@ -285,7 +291,7 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
         writingHandoff={writingHandoff}
       />
 
-      <section aria-label="聲明" className="rounded-card border border-line bg-surface-2 p-4 text-sm">
+      <section aria-label="聲明" className={`${calloutCls} text-meta`}>
         <p className="font-semibold">模擬分數與級分僅供參考，不是官方級分；AI 批改分數不等於正式閱卷結果。</p>
         <p className="mt-1 text-muted">
           目前非選擇題為自評分數。級分依 {record.scaleYear} 學年度大考中心公布的原得總分與級分對照表換算，每年的級距不同，不代表今年的級分。
@@ -305,14 +311,14 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
         </Link>
       </nav>
 
-      <footer className={`${calloutCls} space-y-2 text-sm text-muted`}>
+      <footer className={`${cardCls} space-y-2 text-meta text-muted`}>
         <p className="font-medium text-fg">級分資料來源</p>
         {scales && <p>{scales.note}</p>}
         {scale && scale.sources.length > 0 && (
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {scale.sources.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-primary lg:min-h-8 underline-offset-2 hover:underline">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-fg underline lg:min-h-8">
                   {s.label}
                   <ExternalLink aria-hidden="true" className="size-3" />
                   <span className="sr-only">（另開新分頁）</span>
@@ -340,7 +346,7 @@ function ReportMessage({ title, children }: { title: string; children: React.Rea
   return (
     <section className="py-6">
       <title>{`${title}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">{title}</h1>
+      <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>
     </section>
   );
@@ -377,7 +383,7 @@ function ReportForRecord({ record }: { record: MockAttemptRecord }) {
     >
       <Suspense
         fallback={
-          <div className="py-10 text-center">
+          <div className="min-h-dvh py-10 text-center">
             <title>{`模擬考成績單｜${APP_NAME}`}</title>
             <h1 className="sr-only">模擬考成績單</h1>
             <p role="status" className="text-muted">
@@ -413,12 +419,12 @@ export default function MockReportPage() {
   const bank = record !== null && isBankPaperId(record.paperId);
   return (
     <article>
-      <Link to="/mock" className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+      <Link to="/mock" className={btn('link', 'sm', 'mb-1 gap-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         模擬考列表
       </Link>
       {unsaved && (
-        <p role="status" className="mb-4 rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm text-bad">
+        <p role="status" className={alertCls('error', 'mb-4')}>
           這個瀏覽器無法儲存成績單（可能是無痕模式、停用了網站資料或空間已滿），離開這一頁之後就找不到了。可以先下載含答案的 PDF，或把這一頁截圖保存。
         </p>
       )}

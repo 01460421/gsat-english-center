@@ -4,17 +4,17 @@
  * Record<IconKey, …> 讓新增代號時 tsc 會要求補上對應的圖示。
  */
 import {
-  Archive,
   BookA,
   Blocks,
-  Dumbbell,
   Feather,
+  FileText,
   House,
   Info,
   Landmark,
   Languages,
   MessageCircleQuestionMark,
-  MessagesSquare,
+  ListChecks,
+  MessageSquare,
   Newspaper,
   NotebookPen,
   PenLine,
@@ -31,9 +31,9 @@ import type { IconKey } from '../modules';
 
 const ICONS: Record<IconKey, LucideIcon> = {
   home: House,
-  chat: MessagesSquare,
+  chat: MessageSquare,
   words: BookA,
-  practice: Dumbbell,
+  practice: ListChecks,
   vocabulary: SpellCheck,
   cloze: TextCursorInput,
   'word-bank': Blocks,
@@ -43,7 +43,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   translation: Languages,
   composition: NotebookPen,
   writing: PenLine,
-  exams: Archive,
+  exams: FileText,
   mock: Timer,
   assistant: MessageCircleQuestionMark,
   'zh-writing': Feather,
@@ -54,7 +54,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
 };
 
 /** 裝飾用圖示：旁邊一定有文字標籤，所以對輔助科技隱藏。 */
-export function PageIcon({ icon, className }: { icon: IconKey; className?: string }) {
+export function PageIcon({ icon, className, strokeWidth = 1.75 }: { icon: IconKey; className?: string; strokeWidth?: number }) {
   const Icon = ICONS[icon];
-  return <Icon aria-hidden="true" focusable="false" className={className} strokeWidth={1.75} />;
+  return <Icon aria-hidden="true" focusable="false" className={className} strokeWidth={strokeWidth} />;
 }

@@ -26,7 +26,7 @@ import { useFeatures } from '../lib/api';
 import { useIsDesktop } from '../lib/media';
 import { getPage } from '../modules';
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium text-primary underline';
 
 /** 桌機的歷屆試題篩選（在整頁共用的 sticky 篩選列裡，只篩「歷屆試題」區）。 */
 const EXAM_FILTER_DESKTOP = { filterLegend: '歷屆試題的考試', onKindChange: () => revealListSection('exam-questions') };
@@ -45,16 +45,14 @@ export default function TranslationPage() {
   const lists = (
     <>
       <ListSection id="bank-questions" title="本站仿真題" aside={isDesktop ? undefined : <JumpLink href="#exam-questions">跳到歷屆試題</JumpLink>}>
-        <div>
-          <AiGroupBadge />
-        </div>
-        <p className="text-[0.95rem] text-muted">
+        <AiGroupBadge />
+        <p className="text-muted">
           AI 依學測題型出題，不是大考中心的試題；寫完可以對照本站撰寫的參考譯文自我檢核{aiOpen ? '，登入並通過申請後，也能送 AI 批改' : ''}。
         </p>
         <BankPromptList section="translation" headingLevel={3} limit={BANK_PREVIEW} />
       </ListSection>
       <ListSection id="exam-questions" title="歷屆試題">
-        <p className="text-[0.95rem] text-muted">歷屆學測、指考與參考試卷的中譯英，依考試分開、新到舊排列。</p>
+        <p className="text-muted">歷屆學測、指考與參考試卷的中譯英，依考試分開、新到舊排列。</p>
         {/* 桌機：篩選在整頁共用的篩選列，legend 寫清楚只篩歷屆試題；改了篩選就把這一區捲進畫面。 */}
         <TranslationPromptList headingLevel={3} {...(isDesktop ? EXAM_FILTER_DESKTOP : {})} />
       </ListSection>
@@ -117,7 +115,7 @@ function TranslationInfo({ aiOpen }: { aiOpen: boolean }) {
           </li>
         </ul>
         {aiOpen && (
-          <p className="text-sm text-muted">
+          <p className="text-meta text-muted">
             AI 批改每組扣 {AI_TASK_POINTS.translation_grade} 點，失敗全額退還；少數舊制計分的歷屆題組只能自我檢核。AI 的分數僅供參考，不是大考中心的正式評分；大考中心的官方參考譯文受著作權保護，本站不提供（本站仿真題附的參考譯文是本站撰寫的）。
           </p>
         )}

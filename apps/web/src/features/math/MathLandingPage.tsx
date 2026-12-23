@@ -4,16 +4,18 @@
  * 分頁放在網址（?subject=b、?subject=old；數A 是預設）：重新整理、分享連結、從卷子頁回來時都還在。
  * 這一頁只下載卷子清單（/data/math/index.json，幾 KB），不載 KaTeX；公式在卷子頁才排版。
  */
-import { ChevronRight } from 'lucide-react';
 import { Suspense, use, useMemo, useState } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import { PageHeader } from '../../components/ModulePage';
+import { Rows, Section, calloutCls, rowsGroupCls } from '../../components/ui/Card';
+import { segmentCls, segmentedTrackCls } from '../../components/ui/Tabs';
 import { forgetFailedLoads } from '../../data/client';
-import { loadMathIndex, type MathIndex, type MathPaperSummary } from '../../data/math';
+import { loadMathIndex, mathShortName, type MathIndex, type MathPaperSummary } from '../../data/math';
 import { getPage } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
-import { mathProgress } from './attempt';
-import { EraBadge, ProgressBadge } from './components/Badges';
+import { loadMathAttempt, mathProgress } from './attempt';
+import { ProgressBadge } from './components/Badges';
+import { PaperRow, ResumePaper } from './components/PaperList';
 
 export const SUBJECT_TABS = [
   { value: 'a', label: '數學A', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.subject === 'math_a' && p.era === '108課綱' },
@@ -32,53 +34,43 @@ const SUBJECT_NOTES: Record<SubjectTab, string> = {
   old: '舊課綱學測數學（100–110 學年度）：只有單選、多選與選填題（滿分 100 全部自動批改），選填格照題本標列號（⑭⑮…）。部分內容（例如複數平面、轉移矩陣）不在現行課綱，詳解陸續補上。',
 };
 
-/** 大題名稱的短寫：「一、單選題（占30分）」→「單選題」；舊課綱「第貳部分：選填題（占35分）」→「選填題」。 */
-export function sectionChipLabel(title: string): string {
-  return title
-    .replace(/^.*?、/, '')
-    .replace(/^第.部分：/, '')
-    .replace(/（.*?）/, '');
+function solutionLabel(paper: MathPaperSummary): string {
+  if (paper.solution_count >= paper.question_count) return '本站詳解';
+  return paper.solution_count > 0 ? `本站詳解 ${paper.solution_count}／${paper.question_count} 題` : '詳解準備中';
 }
 
-function PaperCard({ paper, listSearch }: { paper: MathPaperSummary; listSearch: string }) {
-  const progress = mathProgress(paper.id);
+function PaperItem({ paper, listSearch }: { paper: MathPaperSummary; listSearch: string }) {
   return (
-    <Link
+    <PaperRow
       to={`/math/${paper.id}`}
       state={{ listSearch }}
-      className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-primary"
-    >
-      <span className="flex items-start gap-2">
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="text-lg font-semibold">{paper.year} 學年度</span>
-            <EraBadge era={paper.era} />
-            <ProgressBadge progress={progress} total={paper.question_count - paper.constructed_count} />
+      year={paper.year}
+      label={mathShortName(paper).replace(/^\d+ /, '')}
+      note={
+        <>
+          {paper.question_count} 題・<span>{solutionLabel(paper)}</span>
+          {paper.has_stats && '・附全國答對率'}
+          <span className="hidden sm:inline">
+            ・自動批改 {paper.auto_max} 分{paper.manual_max > 0 ? `＋非選擇題 ${paper.manual_max} 分` : ''}
           </span>
-          <span className="mt-0.5 block text-sm text-muted">{paper.title}</span>
-        </span>
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
-      </span>
-      <span className="text-sm">
-        {paper.time_minutes} 分鐘・{paper.question_count} 題・自動批改 {paper.auto_max} 分{paper.manual_max > 0 ? `＋非選擇題 ${paper.manual_max} 分` : ''}
-        {paper.has_stats ? '・附全國答對率' : ''}
-      </span>
-      <span className="flex flex-wrap gap-1.5 text-xs">
-        {paper.sections.map((s) => (
-          <span key={s.id} className="rounded-md bg-surface-2 px-2 py-0.5">
-            {sectionChipLabel(s.title)} <span className="tabular-nums">{s.question_count}</span> 題
-          </span>
-        ))}
-        <span className={`rounded-md px-2 py-0.5 ${paper.solution_count > 0 ? 'bg-ok/10 text-ok' : 'bg-badge-bg text-badge-fg'}`}>
-          {paper.solution_count >= paper.question_count ? '本站詳解' : paper.solution_count > 0 ? `本站詳解 ${paper.solution_count}／${paper.question_count} 題` : '詳解準備中'}
-        </span>
-      </span>
-    </Link>
+        </>
+      }
+      end={<ProgressBadge progress={mathProgress(paper.id)} total={paper.question_count - paper.constructed_count} />}
+    />
   );
 }
 
-const pillCls =
-  'cursor-pointer rounded-full border border-line px-4 py-1.5 text-sm font-medium has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary [&:not(:has(:checked))]:hover:border-primary';
+/** 作答中的卷子裡最近寫過的那一份（不分考科）。 */
+function latestInProgress(papers: readonly MathPaperSummary[]) {
+  let best: { paper: MathPaperSummary; updatedAt: string; answered: number } | null = null;
+  for (const paper of papers) {
+    const progress = mathProgress(paper.id);
+    if (progress?.status !== 'in_progress') continue;
+    const updatedAt = loadMathAttempt(paper.id)?.updatedAt ?? '';
+    if (!best || updatedAt > best.updatedAt) best = { paper, updatedAt, answered: progress.answered };
+  }
+  return best;
+}
 
 function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
   const index = use(indexPromise);
@@ -88,6 +80,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
   const requested = parseSubjectTab(params.get('subject'));
   const tab = tabs.find((t) => t.value === requested) ?? tabs[0];
   const papers = tab ? index.papers.filter(tab.match).sort((a, b) => b.year - a.year) : [];
+  const resume = latestInProgress(index.papers);
 
   const select = (value: SubjectTab) => {
     const p = new URLSearchParams(params);
@@ -97,33 +90,44 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
   };
 
   return (
-    <div className="space-y-4">
-      <fieldset>
-        <legend className="sr-only">考科</legend>
-        <div className="flex flex-wrap gap-2">
-          {tabs.map((t) => (
-            <label key={t.value} className={pillCls}>
-              <input type="radio" name="math-subject" value={t.value} checked={tab?.value === t.value} onChange={() => select(t.value)} className="sr-only" />
-              {t.label}
-              <span className="ml-1 tabular-nums opacity-80">{index.papers.filter(t.match).length}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {tab && <p className="max-w-3xl text-sm text-muted">{SUBJECT_NOTES[tab.value]}</p>}
-      <p role="status" className="text-sm text-muted">
-        共 {papers.length} 份卷子・{papers.reduce((n, p) => n + p.question_count, 0)} 題
-      </p>
+    <div className="space-y-5">
+      {resume && (
+        <ResumePaper
+          name={mathShortName(resume.paper)}
+          to={`/math/${resume.paper.id}`}
+          state={{ listSearch: location.search }}
+          answered={resume.answered}
+          total={resume.paper.question_count - resume.paper.constructed_count}
+        />
+      )}
+      <div>
+        <fieldset>
+          <legend className="sr-only">考科</legend>
+          <div className={segmentedTrackCls}>
+            {tabs.map((t) => (
+              <label key={t.value} className={segmentCls(tab?.value === t.value)}>
+                <input type="radio" name="math-subject" value={t.value} checked={tab?.value === t.value} onChange={() => select(t.value)} className="sr-only" />
+                {t.label}
+                <span className="font-normal text-muted tabular-nums">{index.papers.filter(t.match).length}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {tab && <p className="mt-3 text-meta text-muted">{SUBJECT_NOTES[tab.value]}</p>}
+      </div>
       {papers.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-line p-6 text-center text-muted">這個考科還沒有卷子。</p>
+        <p className={calloutCls}>這個考科還沒有卷子。</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {papers.map((p) => (
-            <li key={p.id} className="min-w-0">
-              <PaperCard paper={p} listSearch={location.search} />
-            </li>
-          ))}
-        </ul>
+        <div>
+          <p role="status" className={rowsGroupCls}>
+            {[...new Set(papers.map((p) => p.era))].join('／')}・共 {papers.length} 份卷子・{papers.reduce((n, p) => n + p.question_count, 0)} 題・{[...new Set(papers.map((p) => p.time_minutes))].join('／')} 分鐘
+          </p>
+          <Rows>
+            {papers.map((p) => (
+              <PaperItem key={p.id} paper={p} listSearch={location.search} />
+            ))}
+          </Rows>
+        </div>
       )}
     </div>
   );
@@ -134,33 +138,41 @@ export default function MathLandingPage() {
   const [retry, setRetry] = useState(0);
   const indexPromise = useMemo(() => loadMathIndex(), [retry]);
   return (
-    <article className="lg:bleed lg:[&>*]:max-w-[72rem] lg:[&_p]:max-w-3xl">
+    <article>
       <PageHeader page={page} />
-      <div className="grid grid-cols-1 gap-4">
-        <p className="max-w-3xl text-[0.95rem]">
-          點選卷子開始作答：<strong>練習模式</strong>每題寫完就能看答案與本站詳解；<strong>考試模式</strong>依題本時間倒數計時，交卷後看成績、逐題對錯與詳解。選填題仿答題卷的劃記格作答（每格 0–9、−、±），依官方計分方式自動批改；非選擇題請在紙上寫，交卷後對照詳解自評（拍照 AI 批改即將推出）。進度會自動存在這台裝置。
-        </p>
-        <DataErrorBoundary
-          key={retry}
-          onRetry={() => {
-            forgetFailedLoads();
-            setRetry((n) => n + 1);
-          }}
+      <DataErrorBoundary
+        key={retry}
+        onRetry={() => {
+          forgetFailedLoads();
+          setRetry((n) => n + 1);
+        }}
+      >
+        <Suspense
+          fallback={
+            <p role="status" className="min-h-dvh py-10 text-center text-muted">
+              卷子清單載入中…
+            </p>
+          }
         >
-          <Suspense
-            fallback={
-              <p role="status" className="py-10 text-center text-muted">
-                卷子清單載入中…
-              </p>
-            }
-          >
-            <PaperList indexPromise={indexPromise} />
-          </Suspense>
-        </DataErrorBoundary>
-        <footer className="rounded-2xl border border-line bg-surface p-4 text-sm text-muted lg:max-w-3xl">
-          試題來源：大學入學考試中心 111–115 學年度學科能力測驗數學A、數學B考科，100–110 學年度學科能力測驗數學考科（舊課綱）。題目、選項與選擇（填）題答案依官方公告的試題與答案整理，圖從官方題本裁切並附文字描述；每份卷子頁都附有官方檔案連結，內容如有出入以官方檔案為準。詳解為本站撰寫，不是官方解答。
-        </footer>
-      </div>
+          <PaperList indexPromise={indexPromise} />
+        </Suspense>
+      </DataErrorBoundary>
+      <Section title="怎麼作答" className="mt-8">
+        <ul className="ml-5 list-disc space-y-1.5">
+          <li>
+            <strong>練習模式</strong>：每題寫完就能看答案與本站詳解。
+          </li>
+          <li>
+            <strong>考試模式</strong>：依題本時間倒數，交卷後看成績、逐題對錯與詳解。
+          </li>
+          <li>選填題仿答題卷的劃記格作答（每格 0–9、−、±），依官方計分方式自動批改。</li>
+          <li>非選擇題請在紙上寫，交卷後對照詳解自評（拍照 AI 批改即將推出）。</li>
+          <li>進度會自動存在這台裝置。</li>
+        </ul>
+      </Section>
+      <footer className="mt-6 border-t border-line pt-4 text-meta text-muted">
+        試題來源：大學入學考試中心 111–115 學年度學科能力測驗數學A、數學B考科，100–110 學年度學科能力測驗數學考科（舊課綱）。題目、選項與選擇（填）題答案依官方公告的試題與答案整理，圖從官方題本裁切並附文字描述；每份卷子頁都附有官方檔案連結，內容如有出入以官方檔案為準。詳解為本站撰寫，不是官方解答。
+      </footer>
     </article>
   );
 }

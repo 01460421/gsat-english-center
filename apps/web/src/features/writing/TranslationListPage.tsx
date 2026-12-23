@@ -4,14 +4,13 @@
  * 題目來自 /data/writing/translation.json（build-data.mjs 從 /data/exams 同一份資料整理，只有中文題目，
  * 沒有也不能有官方譯文，D8）。學測／指考／參考試卷分開，各自依學年度新到舊。
  */
-import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router';
 import { InSlot, SlotProvider, useSlotTarget } from '../../components/desktop/Slot';
 import { dataErrorMessage } from '../../data/client';
 import { EXAM_KIND_LABELS } from '../../data/exams';
 import { useIsDesktop } from '../../lib/media';
 import { APP_NAME } from '../../modules';
 import { KindFilter, WRITING_KINDS, useKindFilter, type WritingKindFilter } from './components/KindFilter';
+import { PromptRow, StemLines, listHeadingCls } from './components/PromptRow';
 import { SourceTabs } from './components/SourceTabs';
 import { WritingListBar } from './components/WritingListBar';
 import { BackLink, DataError, Loading } from './components/ui';
@@ -19,35 +18,31 @@ import { isAiGradableTranslation, loadTranslationIndex, type TranslationSet } fr
 import { examRefLabel } from './lib/format';
 import { useStaticData } from './lib/hooks';
 import { useListOriginState } from './lib/listOrigin';
-import { calloutCls, cardLinkCls } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Rows } from '../../components/ui/Card';
 
-function SetCard({ set }: { set: TranslationSet }) {
+function SetRow({ set }: { set: TranslationSet }) {
   const aiReady = isAiGradableTranslation(set);
   const origin = useListOriginState();
   return (
-    <Link to={`/writing/translation/${encodeURIComponent(set.exam_id)}`} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
-      <span className="flex items-start gap-2">
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <span className="font-semibold lg:text-lg">{examRefLabel(set)}</span>
-          {set.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
-          {!aiReady && (
-            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs">
-              {set.items.length !== 2 ? `${set.items.length} 句` : '舊制計分'}・自我檢核
-            </span>
-          )}
-        </span>
-        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
-      </span>
-      <ol className="list-decimal pl-5 text-[0.95rem] max-lg:text-sm lg:space-y-1">
-        {set.items.map((item) => (
-          <li key={item.label} className="break-words">
-            <span className="max-lg:line-clamp-1">{item.stem}</span>
-          </li>
-        ))}
-      </ol>
-    </Link>
+    <PromptRow
+      to={`/writing/translation/${encodeURIComponent(set.exam_id)}`}
+      state={origin}
+      title={examRefLabel(set)}
+      badges={
+        <>
+          {set.session === 'makeup' && <Badge>補考</Badge>}
+          {!aiReady && <Badge>{set.items.length !== 2 ? `${set.items.length} 句` : '舊制計分'}・自我檢核</Badge>}
+        </>
+      }
+    >
+      <StemLines stems={set.items.map((item) => item.stem)} />
+    </PromptRow>
   );
 }
+
+/** 列表上方一行說明。 */
+const INTRO = '寫完可以自我檢核；登入並通過申請後，也能請 AI 批改。';
 
 export default function TranslationListPage() {
   const isDesktop = useIsDesktop();
@@ -58,9 +53,7 @@ export default function TranslationListPage() {
       <article className="bleed [&_footer]:max-w-3xl [&_p]:max-w-3xl">
         <title>{`中譯英題目｜${APP_NAME}`}</title>
         <WritingListBar title="中譯英題目" kind="translation" current="exam" slotRef={slotRef} />
-        <p className="mt-3 text-muted">
-          歷屆學測、指考與參考試卷的中譯英。點選一組開始作答：可以用自我檢核清單自己檢查，或（登入並通過申請後）請 AI 批改。
-        </p>
+        <p className="mt-4 text-muted">{INTRO}</p>
         <SlotProvider name="kind-filter" target={slot}>
           <TranslationPromptList className="mt-6" />
         </SlotProvider>
@@ -71,18 +64,16 @@ export default function TranslationListPage() {
     <article>
       <title>{`中譯英題目｜${APP_NAME}`}</title>
       <BackLink to="/writing">寫作練習</BackLink>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">中譯英題目</h1>
+      <h1 className="text-title">中譯英題目</h1>
       <SourceTabs kind="translation" current="exam" />
-      <p className="mt-3 text-muted">
-        歷屆學測、指考與參考試卷的中譯英。點選一組開始作答：可以用自我檢核清單自己檢查，或（登入並通過申請後）請 AI 批改。
-      </p>
+      <p className="mt-4 text-muted">{INTRO}</p>
       <TranslationPromptList className="mt-6" />
     </article>
   );
 }
 
 /**
- * 題目列表本體（篩選、各考試的題組卡片、題目來源）：這一頁與中譯英題型頁（pages/TranslationPage.tsx）共用。
+ * 題目列表本體（篩選、各考試的題組（一列一組）、題目來源）：這一頁與中譯英題型頁（pages/TranslationPage.tsx）共用。
  * 各考試的標題預設是 <h2>；題型頁把列表放在「歷屆試題」<h2> 底下，傳 headingLevel={3}。
  */
 export function TranslationPromptList({
@@ -105,11 +96,11 @@ export function TranslationPromptList({
     onKindChange?.(k);
   };
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`space-y-8 ${className}`}>
       {data.status === 'loading' && <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>}
       {data.status === 'error' && <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />}
       {data.status === 'ready' && <TranslationLists sets={data.value.sets} kind={kind} onKind={setKind} headingLevel={headingLevel} legend={filterLegend} />}
-      <footer className={`${calloutCls} text-sm text-muted`}>
+      <footer className="border-t border-line pt-4 text-meta text-muted">
         題目來源：大學入學考試中心歷屆試題。本站只整理中文題目，不轉載官方參考譯文；各題作答頁附有官方題本與評分原則的連結。
       </footer>
     </div>
@@ -147,17 +138,15 @@ function TranslationLists({
         if (list.length === 0) return null;
         return (
           <section key={k} aria-labelledby={`tl-${k}`}>
-            <Heading id={`tl-${k}`} className="mb-3 text-lg font-semibold">
+            <Heading id={`tl-${k}`} className={`mb-1 ${listHeadingCls}`}>
               {EXAM_KIND_LABELS[k]}
-              <span className="ml-2 text-sm font-normal text-muted">{list.length} 組</span>
+              <span className="ml-2 text-meta font-normal text-muted">{list.length} 組</span>
             </Heading>
-            <ul className="grid gap-2 md:grid-cols-2 lg:gap-3 lg:@wide/main:grid-cols-3">
+            <Rows>
               {list.map((s) => (
-                <li key={s.exam_id} className="min-w-0">
-                  <SetCard set={s} />
-                </li>
+                <SetRow key={s.exam_id} set={s} />
               ))}
-            </ul>
+            </Rows>
           </section>
         );
       })}

@@ -23,6 +23,7 @@ import {
 } from '@gsat/shared';
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
+import { SideSection } from '../../components/ui/SideSection';
 import { apiPatch, apiPost, signedIn, useFeatures, useMe, needsOnboarding } from '../../lib/api';
 import { errorMessage } from '../../lib/apiErrors';
 import { APP_NAME } from '../../modules';
@@ -30,9 +31,10 @@ import { DeleteSection, ExportSection } from './DataSections';
 import { AGE_BAND_LABELS } from './labels';
 import { PolicyView } from './PolicyView';
 import { AI_PROCESSING_NOTICE, PRIVACY_POLICY, TERMS_OF_SERVICE, type PolicyDoc } from './policy';
-import { btnPrimary, btnSecondary, cardCls, checkboxCls, fieldCls, labelCls, pageTitleCls, sectionTitleCls } from './styles';
+import { btnPrimary, btnSecondary, checkboxCls, fieldCls, labelCls, pageBodyCls, pageTitleCls } from './styles';
 import { ComingSoon, LoadingBlock, LoginPrompt, Notice, safeNext } from './ui';
-import { optionCardCls } from '../../components/ui/Check';
+import { choiceDotCls, choiceListCls, optionCardCls } from '../../components/ui/Check';
+import { Disclosure } from '../../components/ui/Disclosure';
 
 /** 本頁處理的同意種類與它們的勾選文字。improve_grading 是選填。 */
 const CONSENT_ORDER: readonly ConsentKind[] = ['privacy', 'terms', 'ai_processing', 'guardian_ack', 'improve_grading'];
@@ -90,8 +92,8 @@ export default function WelcomePage() {
     <article>
       <title>{`歡迎使用｜${APP_NAME}`}</title>
       <h1 className={pageTitleCls}>歡迎使用{APP_NAME}</h1>
-      <div className="mt-6 grid grid-cols-1 gap-4">
-        {flash && <Notice tone="success">{flash}</Notice>}
+      <div className={pageBodyCls}>
+        {flash && <Notice tone="success" className="mb-6">{flash}</Notice>}
         {body}
       </div>
     </article>
@@ -100,7 +102,7 @@ export default function WelcomePage() {
 
 function AlreadyDone({ next }: { next: string }) {
   return (
-    <section className={cardCls}>
+    <section>
       <Notice tone="success" title="你已完成首次設定">
         <p>隱私權說明與服務條款都已同意最新版本。</p>
       </Notice>
@@ -195,9 +197,9 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
 
   return (
     <>
-      <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4">
+      <form onSubmit={onSubmit} className="grid grid-cols-1">
         {returning ? (
-          <Notice tone="warn" title="隱私權說明或服務條款已更新">
+          <Notice tone="warn" title="隱私權說明或服務條款已更新" className="mb-8">
             <p>請閱讀更新後的內容並重新同意，才能繼續使用需要登入的功能。</p>
             {changes.length > 0 && (
               <ul className="space-y-1 pt-1">
@@ -210,7 +212,7 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
             )}
           </Notice>
         ) : (
-          <p className="text-[0.95rem]">
+          <p className="mb-8 max-w-prose">
             {kinds.length > 0
               ? '開始使用前，請花一分鐘看看我們怎麼處理你的資料。本站非營利、不收費，也不放廣告。'
               : '再一步就完成了：請選擇你的年齡區間。'}
@@ -218,7 +220,7 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
         )}
 
         {staleDocs.length > 0 && (
-          <Notice tone="error" title="條款剛剛更新了">
+          <Notice tone="error" title="條款剛剛更新了" className="mb-8">
             <p>本頁顯示的不是最新版本。請重新整理頁面後再同意；若重新整理後仍看到這則提示，代表網站還在更新，請稍後再試。</p>
           </Notice>
         )}
@@ -228,12 +230,11 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
         ))}
 
         {firstTime && (
-          <section className={cardCls}>
-            <h2 className={sectionTitleCls}>基本設定</h2>
-            <fieldset className="mt-3">
+          <SideSection title="基本設定">
+            <fieldset>
               <legend className={labelCls}>年齡區間（必填）</legend>
-              <p className="mb-2 text-sm text-muted">只問區間，不問生日。未滿 18 歲的同學申請 AI 批改時，需要先告知父母或監護人。</p>
-              <div className="grid gap-2 sm:grid-cols-2 lg:max-w-md">
+              <p className="mb-2 text-meta text-muted">只問區間，不問生日。未滿 18 歲的同學申請 AI 批改時，需要先告知父母或監護人。</p>
+              <div className={`${choiceListCls} max-w-md`}>
                 {AGE_BANDS.map((band) => (
                   <label
                     key={band}
@@ -245,7 +246,7 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
                       value={band}
                       checked={ageBand === band}
                       onChange={() => setAgeBand(band)}
-                      className="size-5 shrink-0 accent-primary"
+                      className={choiceDotCls}
                     />
                     <span>{AGE_BAND_LABELS[band]}</span>
                   </label>
@@ -266,15 +267,15 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
                 autoComplete="nickname"
                 className={fieldCls}
               />
-              <p id={nicknameHintId} className="mt-1 text-sm text-muted">
+              <p id={nicknameHintId} className="mt-1 text-meta text-muted">
                 預設是你的 Google 名稱，可以改成不是真名的暱稱（最多 {DISPLAY_NAME_MAX} 字）。之後也能在「我的帳號」修改。
               </p>
             </div>
-          </section>
+          </SideSection>
         )}
 
         {kinds.length > 0 && (
-          <fieldset className={cardCls}>
+          <fieldset className="border-t border-line py-6 lg:py-8 lg:pl-[14.5rem]">
             <legend className="sr-only">同意事項</legend>
             <div className="space-y-3">
               {kinds.map((kind) => (
@@ -292,9 +293,9 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
           </fieldset>
         )}
 
-        {error && <Notice tone="error">{error}</Notice>}
+        {error && <Notice tone="error" className="mb-4">{error}</Notice>}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 lg:pl-[14.5rem]">
           <button type="submit" disabled={!canSubmit} className={btnPrimary}>
             {busy ? '送出中…' : kinds.length > 0 ? '同意並繼續' : '完成設定'}
           </button>
@@ -303,7 +304,7 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
           </button>
         </div>
         {!canSubmit && !busy && staleDocs.length === 0 && (
-          <p className="text-sm text-muted">
+          <p className="mt-2 text-meta text-muted lg:pl-[14.5rem]">
             {kinds.length > 0 ? '勾選上面的同意事項' : ''}
             {kinds.length > 0 && ageBand === null ? '並' : ''}
             {ageBand === null ? '選擇年齡區間' : ''}
@@ -312,16 +313,15 @@ function WelcomeForm({ me, next, onDeleted }: { me: MeResponseSignedIn; next: st
         )}
       </form>
       {returning && (
-        <details className="rounded-card border border-line bg-surface-2 px-4 py-2">
-          <summary className="min-h-11 cursor-pointer content-center font-medium">不同意新版的內容？</summary>
-          <div className="space-y-4 pt-1 pb-3">
-            <p className="text-[0.95rem]">
+        <Disclosure summary="不同意新版的內容？" className="mt-8 border-t border-line pt-2">
+          <div className="pt-1 pb-3">
+            <p className="mb-6 max-w-prose">
               不同意也沒關係：可以按「暫不同意，登出」，不登入也能繼續練習單字與歷屆試題。需要的話，也可以先匯出資料或刪除帳號。
             </p>
             <ExportSection reauthNext={`/account/welcome?next=${encodeURIComponent(next)}`} />
             <DeleteSection onDeleted={onDeleted} reauthNext={`/account/welcome?next=${encodeURIComponent(next)}`} />
           </div>
-        </details>
+        </Disclosure>
       )}
     </>
   );

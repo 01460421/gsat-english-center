@@ -1,5 +1,5 @@
 /** 寫作頁共用的小元件：AI 標示、提示框、錯誤訊息、返回連結與按鈕樣式。 */
-import { ChevronLeft, ExternalLink, Sparkles } from 'lucide-react';
+import { ChevronLeft, ExternalLink } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { ErrorView } from '../lib/errors';
@@ -7,8 +7,8 @@ import { alertCls, type AlertTone } from '../../../components/ui/Alert';
 import { badgeCls } from '../../../components/ui/Badge';
 import { btn } from '../../../components/ui/buttons';
 import { textareaCls } from '../../../components/ui/fields';
-import { cardCompactCls } from '../../../components/ui/Card';
-import { DisclosureChevron } from '../../../components/ui/Disclosure';
+import { calloutCls, cardCompactCls } from '../../../components/ui/Card';
+import { Disclosure } from '../../../components/ui/Disclosure';
 
 /** 按鈕：共用元件（components/ui/buttons.ts，設計文件 css-overhaul §4.1）。 */
 export const primaryButton = btn('primary', 'md');
@@ -35,25 +35,21 @@ export const EXEMPLAR_AI_BADGE = 'AI 範文，僅供參考';
 /**
  * 「AI 批改，僅供參考」：每一則 AI 產生的內容旁邊都要有（SPEC §8.4、ARCHITECTURE §8.5）。
  * variant="assistant"：學習助手不打分數，改寫「AI 產生，僅供參考」（docs/design/learning-assistant.md §1.11）；
- * variant="exemplar"：作文範文，「AI 範文，僅供參考」。沒有 variant 時輸出不變。
+ * variant="exemplar"：作文範文，「AI 範文，僅供參考」。外觀和共用的 AiNote 一樣：一行灰色小字，沒有膠囊、沒有圖示。
  */
 export function AiBadge({ compact = false, variant }: { compact?: boolean; variant?: AiVariant }) {
   const text = variant === 'assistant' ? 'AI 產生，僅供參考' : variant === 'exemplar' ? EXEMPLAR_AI_BADGE : 'AI 批改，僅供參考';
   if (compact) {
     // 列表裡空間小：只顯示「AI」，完整說明給讀屏與滑鼠提示。
     return (
-      <span title={text} className={badgeCls('ai', 'xs', 'gap-0.5 px-1.5')}>
-        <Sparkles aria-hidden="true" className="size-3" />
+      <span title={text} className={badgeCls('ai', 'xs')}>
         <span aria-hidden="true">AI</span>
         <span className="sr-only">{text}</span>
       </span>
     );
   }
   return (
-    <span className={badgeCls('ai', 'xs', 'px-2.5')}>
-      <Sparkles aria-hidden="true" className="size-3.5" />
-      {text}
-    </span>
+    <span className="text-meta font-normal text-muted">{text}</span>
   );
 }
 
@@ -67,13 +63,16 @@ export function ReportAiContent({ variant }: { variant?: AiVariant }) {
   const assistant = variant === 'assistant';
   const exemplar = variant === 'exemplar';
   return (
-    <details className="group text-sm">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-muted hover:text-primary [&::-webkit-details-marker]:hidden">
-        <DisclosureChevron inline />
-        回報不當內容
-        <span className="ml-2 rounded-full bg-surface-2 px-2 py-0.5 text-xs">即將開放</span>
-      </summary>
-      <div className="mt-1 space-y-1 rounded-xl border border-line bg-surface-2 px-4 py-3">
+    <Disclosure
+      variant="inline"
+      className="text-meta"
+      summary={
+        <>
+          回報不當內容<span className="font-normal text-muted">（即將開放）</span>
+        </>
+      }
+    >
+      <div className={`mt-1 space-y-1 ${calloutCls}`}>
         <p>
           {assistant
             ? '線上回報即將開放。在那之前，如果 AI 的解析內容不恰當、讓你不舒服，或明顯有錯：'
@@ -93,7 +92,7 @@ export function ReportAiContent({ variant }: { variant?: AiVariant }) {
           <li>需要的話，告訴你信任的老師或家人。</li>
         </ul>
       </div>
-    </details>
+    </Disclosure>
   );
 }
 
@@ -105,7 +104,7 @@ export const EXEMPLAR_AI_NOTICE =
   '你正在和 AI 互動：範文由 AI 產生，僅供學習參考，可能有錯；分數帶是本站設定的目標，不是評分結果。請不要把範文當成自己的作品繳交。';
 
 /**
- * AI 頁面頂端固定的告知：正在和 AI 互動、分數不是大考中心的正式評分。
+ * AI 頁面固定的告知（一行灰字，不包框）：正在和 AI 互動、分數不是大考中心的正式評分。
  * generic：不提考試機構名稱的版本（自訂題目的作答頁與結果頁用；docs/design/custom-essay.md §6.10）。預設輸出不變。
  * variant="assistant"：學習助手（不打分數，docs/design/learning-assistant.md §1.11），優先於 generic。
  * variant="exemplar"：作文範文（docs/design/model-essays.md §1.11），優先於 generic。
@@ -113,8 +112,8 @@ export const EXEMPLAR_AI_NOTICE =
 export function AiNotice({ children, generic = false, variant }: { children?: ReactNode; generic?: boolean; variant?: AiVariant }) {
   const assistant = variant === 'assistant';
   return (
-    <p className={alertCls('ai', 'flex flex-wrap items-center gap-2 py-2')}>
-      {assistant ? <AiBadge variant="assistant" /> : variant === 'exemplar' ? <AiBadge variant="exemplar" /> : <AiBadge />}
+    <p className="max-w-3xl text-meta text-muted">
+      {assistant ? <AiBadge variant="assistant" /> : variant === 'exemplar' ? <AiBadge variant="exemplar" /> : <AiBadge />}。
       <span>
         {assistant
           ? ASSISTANT_AI_NOTICE
@@ -148,12 +147,12 @@ export function ErrorMessage({ view }: { view: ErrorView }) {
     <div role="alert" className={alertCls('error')}>
       <p className="text-bad">{view.message}</p>
       {view.action?.to && (
-        <Link to={view.action.to} className="mt-2 inline-flex min-h-9 items-center font-medium text-primary underline underline-offset-2">
+        <Link to={view.action.to} className={btn('link', 'sm', 'mt-1')}>
           {view.action.label}
         </Link>
       )}
       {view.action?.href && (
-        <a href={view.action.href} className="mt-2 inline-flex min-h-9 items-center font-medium text-primary underline underline-offset-2">
+        <a href={view.action.href} className={btn('link', 'sm', 'mt-1')}>
           {view.action.label}
         </a>
       )}
@@ -163,7 +162,7 @@ export function ErrorMessage({ view }: { view: ErrorView }) {
 
 export function BackLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+    <Link to={to} className={btn('link', 'sm', 'mb-1 gap-1')}>
       <ChevronLeft aria-hidden="true" className="size-4" />
       {children}
     </Link>
@@ -173,7 +172,7 @@ export function BackLink({ to, children }: { to: string; children: ReactNode }) 
 /** 另開新分頁的連結：行內（句子裡的連結不撐高，WCAG 2.5.8 的行內例外；放在清單裡時由清單的 li 給高度）。 */
 export function ExternalA({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-2 hover:underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline">
       {children}
       <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3 align-baseline" />
       <span className="sr-only">（另開新分頁）</span>
@@ -242,7 +241,7 @@ export function ConfirmButton({
           {label}
         </button>
         {doneMessage && (
-          <span role="status" className="text-sm text-muted">
+          <span role="status" className="text-meta text-muted">
             {done ? doneMessage : ''}
           </span>
         )}
@@ -250,7 +249,7 @@ export function ConfirmButton({
     );
   }
   return (
-    <span role="group" aria-label={question} className="inline-flex flex-wrap items-center gap-2 text-sm">
+    <span role="group" aria-label={question} className="inline-flex flex-wrap items-center gap-2 text-meta">
       <span>{question}</span>
       <button
         type="button"
@@ -274,7 +273,7 @@ export function ConfirmButton({
 /** 靜態資料載入失敗（離線、網站剛更新）。 */
 export function DataError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div role="alert" className={card}>
+    <div role="alert" className={calloutCls}>
       <p className="font-semibold">資料載入失敗</p>
       <p className="mt-1 text-muted">{message}</p>
       <button type="button" onClick={onRetry} className={`mt-3 ${primaryButton}`}>

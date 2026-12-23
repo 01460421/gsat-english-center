@@ -31,22 +31,22 @@ export function ZhErrorStats({ counts }: { counts: Readonly<Record<string, numbe
   if (!counts) return null;
   const summary = zhErrorSummary(counts);
   return (
-    <section aria-labelledby={id} className={`${cardFrameCls} p-4 space-y-2`} data-testid="zh-error-stats">
-      <h3 id={id} className="font-semibold">
-        國文錯因統計<span className="ml-1 text-sm font-normal text-muted">（本站計算）</span>
+    <section aria-labelledby={id} className={`${cardFrameCls} space-y-2.5 py-5`} data-testid="zh-error-stats">
+      <h3 id={id} className="font-bold">
+        國文錯因統計<span className="ml-1 text-meta font-normal text-muted">（本站計算）</span>
       </h3>
       {summary.families.length === 0 ? (
-        <p className="text-sm text-muted">還沒有標出錯因的國文題目。</p>
+        <p className="text-meta text-muted">還沒有標出錯因的國文題目。</p>
       ) : (
         <>
-          <ul className="flex flex-wrap gap-2 text-sm">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {summary.families.map((f) => (
-              <li key={f.family} className="rounded-full bg-surface-2 px-3 py-1">
+              <li key={f.family}>
                 {f.label} <span className="font-semibold tabular-nums">{f.count}</span> 次
               </li>
             ))}
           </ul>
-          <p className="text-sm">最常見的錯因：{summary.top.map((t) => `「${t.label}」${t.count} 次`).join('、')}</p>
+          <p className="text-meta">最常見的錯因：{summary.top.map((t) => `「${t.label}」${t.count} 次`).join('、')}</p>
         </>
       )}
     </section>

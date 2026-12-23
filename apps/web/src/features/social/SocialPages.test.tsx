@@ -58,10 +58,10 @@ afterEach(() => clearDataCache());
 describe('/social 列表', () => {
   it('列出卷子與進度，照實寫沒有詳解', async () => {
     const { user, view } = await start('practice');
-    await user.click(within(card('1')).getByRole('radio', { name: /\(B\)/ }));
+    await user.click(within(card('1')).getByRole('radio', { name: /^B/ }));
     view.unmount();
     await renderAt('/social');
-    const link = await screen.findByRole('link', { name: /115 學年度/ });
+    const link = await screen.findByRole('link', { name: /^115 社會/ });
     expect(link).toHaveAttribute('href', `/social/${ID}`);
     expect(link).toHaveTextContent('作答中・單選 1／4 題');
     expect(screen.getByText('目前還沒有詳解。')).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('練習模式', () => {
     const { user } = await start('practice');
     const q2 = card('2');
     expect(q2).not.toHaveTextContent('答對率');
-    await user.click(within(q2).getByRole('radio', { name: /\(A\)/ }));
+    await user.click(within(q2).getByRole('radio', { name: /^A/ }));
     await user.click(within(q2).getByRole('button', { name: '看答案' }));
     expect(within(q2).getByText('答錯')).toBeInTheDocument();
     expect(within(q2).getByText(/正確答案/).parentElement).toHaveTextContent('正確答案：(B)');
@@ -85,14 +85,20 @@ describe('練習模式', () => {
 
   it('依分科與難度篩選，題組題文保留；沒有符合的題目時可以清掉', async () => {
     const { user } = await start('practice');
+    await user.click(screen.getByRole('button', { name: '篩選' }));
     await user.click(screen.getByRole('radio', { name: '公民' }));
+    await user.click(screen.getByRole('button', { name: '看 1 題' }));
+    // 收起來之後按鈕寫著選了什麼。
+    expect(screen.getByRole('button', { name: '篩選：公民' })).toBeInTheDocument();
     expect(screen.getByText('列出 5 題中的 1 題')).toBeInTheDocument();
     expect(document.getElementById('sq-2')).toBeNull();
     expect(card('3')).toBeInTheDocument();
     const group = screen.getByRole('region', { name: '2-3為題組' });
     expect(group).toHaveTextContent('共用題文，見圖1。');
     expect(group).toHaveTextContent('篩選後列出 2 題中的 1 題');
+    await user.click(screen.getByRole('button', { name: '篩選：公民' }));
     await user.click(screen.getByRole('radio', { name: '難' }));
+    await user.click(screen.getByRole('button', { name: '看 0 題' }));
     expect(screen.getByText('這份卷子沒有符合條件的題目。')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '列出全部題目' }));
     expect(card('5')).toBeInTheDocument();
@@ -129,7 +135,7 @@ describe('練習模式', () => {
     expect(within(q4).queryByRole('button', { name: '放大選項 C 的圖' })).not.toBeInTheDocument();
     expect(within(q4).getByRole('button', { name: '放大選項 D 的圖' })).toBeInTheDocument();
     // 選項照樣選得到，名稱讀得到圖的說明。
-    const option = within(q4).getByRole('radio', { name: /\(C\).*圖片已移除，請看官方試題。圖的說明：f4c 的完整文字描述/ });
+    const option = within(q4).getByRole('radio', { name: /^C.*圖片已移除，請看官方試題。圖的說明：f4c 的完整文字描述/ });
     await user.click(option);
     expect(option).toBeChecked();
   });
@@ -144,7 +150,7 @@ describe('練習模式', () => {
   it('選項是圖：放大按鈕不會選到選項', async () => {
     const { user } = await start('practice');
     await user.click(within(card('4')).getByRole('button', { name: '放大選項 C 的圖' }));
-    expect(within(card('4')).getByRole('radio', { name: /\(C\)/ })).not.toBeChecked();
+    expect(within(card('4')).getByRole('radio', { name: /^C/ })).not.toBeChecked();
   });
 
   it('非選擇題：紙上作答、附作答表格，沒有看答案的按鈕也沒有參考答案', async () => {
@@ -164,8 +170,8 @@ describe('考試模式', () => {
     expect(screen.getByRole('timer')).toHaveAccessibleName(/剩餘時間/);
     expect(screen.queryByRole('region', { name: '篩選題目' })).toBeNull();
     expect(screen.queryByRole('button', { name: '看答案' })).toBeNull();
-    await user.click(within(card('1')).getByRole('radio', { name: /\(B\)/ }));
-    await user.click(within(card('2')).getByRole('radio', { name: /\(C\)/ }));
+    await user.click(within(card('1')).getByRole('radio', { name: /^B/ }));
+    await user.click(within(card('2')).getByRole('radio', { name: /^C/ }));
     await user.click(screen.getByRole('button', { name: '交卷' }));
     expect(screen.getByText(/還有 2 題選擇題沒有作答/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '確定交卷' }));
@@ -178,18 +184,19 @@ describe('考試模式', () => {
     expect(loadSocialAttempt(ID)?.result).toEqual({ earned: 2, autoMax: 8 });
     // 交卷後網址帶的篩選生效，可以拿來檢討。
     expect(card('1')).toHaveTextContent('答對');
+    await user.click(screen.getByRole('button', { name: /^篩選：/ }));
     await user.click(within(screen.getByRole('group', { name: '分科' })).getByRole('radio', { name: '全部' }));
     expect(card('4')).toHaveTextContent('未作答');
-    expect(screen.getAllByRole('button', { name: '第 2 題（答錯）' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: /^第 2 題，答錯/ }).length).toBeGreaterThan(0);
   });
 
   it('重新打開可以接著寫', async () => {
     const { user, view } = await start('exam');
-    await user.click(within(card('3')).getByRole('radio', { name: /\(D\)/ }));
+    await user.click(within(card('3')).getByRole('radio', { name: /^D/ }));
     view.unmount();
     await renderAt(`/social/${ID}`);
     expect(await screen.findByText(/已接續上次的作答進度（考試模式，已答 1 題）/)).toBeInTheDocument();
-    expect(within(card('3')).getByRole('radio', { name: /\(D\)/ })).toBeChecked();
+    expect(within(card('3')).getByRole('radio', { name: /^D/ })).toBeChecked();
   });
 });
 

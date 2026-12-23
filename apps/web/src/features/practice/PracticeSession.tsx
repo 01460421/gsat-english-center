@@ -6,7 +6,8 @@
  * 練習才有的東西（提示、解析卡、AI 標示、證據句、自己畫的圖表、填充與簡答的自動判分）用 QuestionExtrasContext 插進題目元件。
  * 計分在 scoring.ts：選擇題沿用歷屆試題的規則，混合題的填充、簡答依 SPEC §4.6 自動判分。
  */
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { groupKey, hasExplanationText, type PracticeFigure, type PracticeGroupFile } from '../../data/bank';
 import type { Question } from '../../data/exams';
@@ -43,7 +44,7 @@ import { okFromRatio } from '../assistant/outcomes';
 import { formatPoints, isAnswered } from '../exams/scoring';
 import { formatDateTime } from '../mock/format';
 import { btn } from '../../components/ui/buttons';
-import { cardFrameCls, resultCardCls, resultCardHeadCls } from '../../components/ui/Card';
+import type { QuestionStripState } from '../../components/ui/QuestionStrip';
 
 /**
  * 學習助手的入口（交卷後每題解析卡下方；docs/design/learning-assistant.md §1.4）：開關關著時 render null。
@@ -173,12 +174,12 @@ function BankHints({ file }: { file: PracticeGroupFile }) {
   const questions = file.group.questions.filter((q) => (items[q.label]?.hints?.length ?? 0) > 0);
   if (questions.length === 0) return null;
   return (
-    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className={`${cardFrameCls} p-4`}>
-      <summary className="cursor-pointer font-semibold">
-        需要提示嗎？
-        <span className="ml-2 text-sm font-normal text-muted">每一題最多 3 層，由淺到深</span>
+    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="border-t border-line pt-3">
+      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 font-semibold">
+        <span className="underline decoration-1 underline-offset-4">需要提示嗎？</span>
+        <span className="text-meta font-normal text-muted">每一題最多 3 層，由淺到深</span>
       </summary>
-      <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+      <ul className="mt-1 grid grid-cols-1 gap-x-10 md:grid-cols-2">
         {questions.map((q) => (
           <li key={q.label} className="min-w-0">
             <HintLadder groupKey={key} label={q.label} hints={items[q.label]?.hints ?? []} title={`第 ${q.label} 題提示`} className="" />
@@ -215,8 +216,8 @@ function reviewState(file: PracticeGroupFile, review: PracticeReviewInput): Atte
 function ReviewPanel({ review, score, headingRef }: { review: PracticeReviewInput; score: PracticeScore; headingRef: RefObject<HTMLHeadingElement | null> }) {
   const partial = Object.values(score.outcomes).filter((o) => o.earned > 0 && o.earned < o.max).length;
   return (
-    <section aria-labelledby="practice-review-title" className={resultCardCls}>
-      <h2 id="practice-review-title" ref={headingRef} tabIndex={-1} className={`${resultCardHeadCls} text-xl font-bold`}>
+    <section aria-labelledby="practice-review-title" className="rounded-card bg-surface-2 px-4 py-5 lg:px-6">
+      <h2 id="practice-review-title" ref={headingRef} tabIndex={-1} className="text-section font-bold">
         你之前的作答
       </h2>
       <p className="mt-2">
@@ -228,6 +229,13 @@ function ReviewPanel({ review, score, headingRef }: { review: PracticeReviewInpu
       </Link>
     </section>
   );
+}
+
+/** 題號列的對錯：滿分是對，拿到一部分是部分給分，沒寫是未作答，其他是錯。 */
+export function outcomeState(o: { max: number; earned: number }, answer: AnswerValue | undefined): QuestionStripState {
+  if (o.max > 0 && o.earned >= o.max) return 'correct';
+  if (!isAnswered(answer)) return 'unanswered';
+  return o.earned > 0 ? 'partial' : 'wrong';
 }
 
 export function GroupSession({
@@ -298,6 +306,8 @@ export function GroupSession({
     () => file.group.questions.filter((q) => (hintsForGroup?.[q.label] ?? 0) > 0).map((q) => q.label),
     [file, hintsForGroup],
   );
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutId = useId();
   const [mistakes, setMistakes] = useState<PracticeMistakeResult>(NO_PRACTICE_MISTAKES);
   const [locate, setLocate] = useState<{ label: string; n: number } | null>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -418,6 +428,15 @@ export function GroupSession({
     [key, items, file, onLocate, submitted, translation, activeEvidence, score, figureEvidence, locate, askAllowed],
   );
 
+  // 工具列題號的對錯：填充、簡答也用這一組的自動判分；部分給分與沒作答各有自己的樣子。
+  const results = useMemo(
+    () =>
+      score
+        ? Object.fromEntries(Object.entries(score.outcomes).map(([label, o]) => [label, outcomeState(o, submittedAnswers?.[label])]))
+        : undefined,
+    [score, submittedAnswers],
+  );
+
   const section = exam.sections[0];
   if (!section) return null;
   // 主題只顯示中文的（舊題組的英文主題是給出題工具用的短語）；SDG 編號用文字標示（SPEC §6.6）。
@@ -430,35 +449,52 @@ export function GroupSession({
     <ExamContext value={exam}>
       <AttemptContext value={store}>
         <QuestionExtrasContext value={extras}>
-          <div className="space-y-5">
-            <header className="space-y-2">
+          <div className="space-y-2 lg:space-y-5">
+            <header>
               {embedded ? (
-                <h2 className="text-xl font-bold tracking-tight">
+                // 頁首已經寫了題型與難度，這裡只留給讀屏。
+                <h2 className="sr-only">
                   {PRACTICE_SECTION_LABELS[file.section_type]}・{TIER_LABELS[file.tier]}
                 </h2>
               ) : (
                 <>
                   <title>{`${PRACTICE_SECTION_LABELS[file.section_type]}・${TIER_LABELS[file.tier]}｜題庫練習｜學測英文中心`}</title>
-                  <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">
+                  <h1 className="text-section font-bold lg:text-title-lg">
                     {PRACTICE_SECTION_LABELS[file.section_type]}・{TIER_LABELS[file.tier]}
                   </h1>
                 </>
               )}
-              <p className="text-sm text-muted">
-                {topic ? <>主題：{topic}・</> : null}
-                {file.group.questions.length} 題
-                {sdgs.length > 0 ? `・SDG ${sdgs.join('、')}` : ''}
-              </p>
-              <GroupSourceBadge file={file} />
-              {notice && <p className="rounded-xl bg-primary-soft px-4 py-2 text-sm">{notice}</p>}
+              <div className="flex flex-wrap items-center gap-x-3">
+                <GroupSourceBadge file={file} />
+                <button
+                  type="button"
+                  aria-expanded={aboutOpen}
+                  aria-controls={aboutId}
+                  onClick={() => setAboutOpen((v) => !v)}
+                  className="-my-2 inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg lg:hidden"
+                >
+                  題組說明
+                  <ChevronDown aria-hidden="true" className={`size-3.5 motion-safe:transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
+                </button>
+              </div>
+              {/* 主題與作答說明：手機收在「說明」裡，桌機直接顯示。 */}
+              <div id={aboutId} className={`text-meta text-muted lg:block ${aboutOpen ? '' : 'hidden'}`}>
+                <p>
+                  {topic ? <>主題：{topic}・</> : null}
+                  {file.group.questions.length} 題
+                  {sdgs.length > 0 ? `・SDG ${sdgs.join('、')}` : ''}
+                </p>
+                <p className="mt-1 max-w-3xl lg:hidden">{section.instructions}</p>
+              </div>
+              {notice && <p className="mt-2 rounded-control bg-surface-2 px-3 py-2 text-meta">{notice}</p>}
             </header>
             {!persisted && (
-              <p role="status" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm text-bad">
+              <p role="status" className="rounded-control bg-bad-soft px-4 py-2 text-meta text-bad">
                 這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
               </p>
             )}
             {/* 題型頁打開就抽好一組：只是來看說明、或分頁開著沒動，不能算進用時，第一次作答才開始計時。 */}
-            {!review && <ExamToolbar exam={exam} modeLabel="題庫練習" waitForFirstAnswer={embedded} />}
+            {!review && <ExamToolbar exam={exam} modeLabel="題庫練習" waitForFirstAnswer={embedded} results={results} />}
             {submitted && !score && <GradingPanel headingRef={resultHeadingRef} />}
             {review && score && <ReviewPanel review={review} score={score} headingRef={resultHeadingRef} />}
             {!review && submitted && score && (
@@ -474,7 +510,7 @@ export function GroupSession({
               />
             )}
             {submitted && noExplanations && (
-              <p className="text-sm text-muted" data-testid="no-explanations">
+              <p className="text-meta text-muted" data-testid="no-explanations">
                 {PUBLISHER_NO_EXPLANATION}
                 {askAllowed ? '；有疑問可以問學習助手。' : '。'}
               </p>
@@ -489,23 +525,23 @@ export function GroupSession({
                 structure={file.section_type === 'structure'}
               />
             )}
-            <section aria-label="題目" className="space-y-3">
-              <p className="text-sm text-muted">{section.instructions}</p>
+            <section aria-label="題目" className="space-y-4">
+              <p className="max-w-3xl text-meta text-muted max-lg:hidden">{section.instructions}</p>
               <GroupView group={file.group} section={section} />
             </section>
             {!submitted && isBank && <BankHints file={file} />}
             {!hasPassage && (
-              <div className={`${cardFrameCls} p-4 space-y-3`}>
+              <div className="space-y-3">
                 <GroupSourceNote file={file} items />
                 {submitted && translation && <TranslationDetails text={translation} />}
               </div>
             )}
             {submitted && !review && (
               <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                <button type="button" onClick={onNext} className={btn('primary', 'md')}>
+                <button type="button" onClick={onNext} className={btn('secondary', 'md')}>
                   再一組
                 </button>
-                {repeatNotice && <p className="text-sm text-muted">{repeatNotice}</p>}
+                {repeatNotice && <p className="text-meta text-muted">{repeatNotice}</p>}
               </div>
             )}
           </div>

@@ -6,22 +6,23 @@ import type { AssistVocabView } from '@gsat/shared';
 import { Link } from 'react-router';
 import { vocabSearch } from '../../vocab/navigation';
 import { AnalysisSection, En, ProcessingNotices } from './parts';
-import { cardFrameCls } from '../../../components/ui/Card';
+import { cardFrameCls, rowsCls } from '../../../components/ui/Card';
+import { btn } from '../../../components/ui/buttons';
 
 export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
   if (analysis.off_topic) {
-    return <p className="rounded-xl border border-line bg-surface-2 px-4 py-3">學習助手只回答英文學習與學測相關的問題。</p>;
+    return <p className="rounded-control bg-surface-2 px-4 py-3">學習助手只回答英文學習與學測相關的問題。</p>;
   }
   const wordOf = (id: string) => analysis.entries.find((e) => e.entry_id === id)?.word ?? id.split('|')[0] ?? id;
   return (
     <div className="space-y-6">
-      {analysis.cache_hit && <p className="rounded-xl bg-ok-soft px-4 py-2 text-sm">這份解析之前已經有同學問過，免費提供（0 點）。</p>}
+      {analysis.cache_hit && <p className="rounded-control bg-ok-soft px-4 py-3 text-meta">這份解析之前已經有同學問過，免費提供（0 點）。</p>}
       <ProcessingNotices notices={analysis.notices} />
       {analysis.groups.length > 0 && (
         <AnalysisSection title="怎麼分辨">
-          <ul className="space-y-2">
+          <ul className={rowsCls}>
             {analysis.groups.map((g, i) => (
-              <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
+              <li key={i} className="space-y-1 py-4 first:pt-0">
                 <p className="font-semibold break-words">
                   {g.theme_zh}：<En>{g.entry_ids.map(wordOf).join('／')}</En>
                 </p>
@@ -32,11 +33,11 @@ export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
         </AnalysisSection>
       )}
       <AnalysisSection title="逐字解析">
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid gap-x-10 lg:grid-cols-2">
           {analysis.entries.map((e) => (
-            <section key={e.entry_id} aria-labelledby={`w-${e.entry_id}`} className={`${cardFrameCls} p-4 space-y-2`}>
-              <h3 id={`w-${e.entry_id}`} className="text-lg font-semibold">
-                <Link to={`/words${vocabSearch('library', e.entry_id)}`} className="text-primary underline-offset-2 lg:hover:underline">
+            <section key={e.entry_id} aria-labelledby={`w-${e.entry_id}`} className={`${cardFrameCls} space-y-2.5 py-5`}>
+              <h3 id={`w-${e.entry_id}`} className="text-section font-bold">
+                <Link to={`/words${vocabSearch('library', e.entry_id)}`} className="underline">
                   <En>{e.word}</En>
                 </Link>
               </h3>
@@ -44,19 +45,19 @@ export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
                 <ul className="space-y-0.5">
                   {e.senses.map((s, i) => (
                     <li key={i}>
-                      <span className="mr-1 text-sm text-muted">
+                      <span className="mr-1 text-meta text-muted">
                         <En>{s.pos}</En>
                       </span>
                       {s.zh}
-                      {s.note_zh && <span className="block text-sm text-muted">{s.note_zh}</span>}
+                      {s.note_zh && <span className="block text-meta text-muted">{s.note_zh}</span>}
                     </li>
                   ))}
                 </ul>
               )}
               {e.collocations.length > 0 && (
                 <div>
-                  <p className="text-sm font-semibold">常見搭配</p>
-                  <ul className="text-[0.95rem]">
+                  <p className="text-meta font-semibold">常見搭配</p>
+                  <ul className="text-base">
                     {e.collocations.map((c, i) => (
                       <li key={i}>
                         <En>{c.en}</En> {c.zh}
@@ -67,8 +68,8 @@ export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
               )}
               {e.confusables.length > 0 && (
                 <div>
-                  <p className="text-sm font-semibold">易混字</p>
-                  <ul className="text-[0.95rem]">
+                  <p className="text-meta font-semibold">易混字</p>
+                  <ul className="text-base">
                     {e.confusables.map((c, i) => (
                       <li key={i}>
                         <En>{c.word}</En>：{c.diff_zh}
@@ -78,16 +79,16 @@ export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
                 </div>
               )}
               {e.word_family.length > 0 && (
-                <p className="text-[0.95rem]">
-                  <span className="text-sm font-semibold">詞類變化：</span>
+                <p className="text-base">
+                  <span className="text-meta font-semibold">詞類變化：</span>
                   <En>{e.word_family.map((w) => `${w.word} (${w.pos})`).join('、')}</En>
                 </p>
               )}
-              {e.memory_tip_zh && <p className="text-[0.95rem]">記法：{e.memory_tip_zh}</p>}
+              {e.memory_tip_zh && <p className="text-base">記法：{e.memory_tip_zh}</p>}
               {e.example.en && (
-                <p className="border-l-2 border-line pl-3 text-[0.95rem]">
+                <p className="pl-4">
                   <En>{e.example.en}</En>
-                  {e.example.zh && <span className="block text-sm text-muted">{e.example.zh}</span>}
+                  {e.example.zh && <span className="block text-meta text-muted">{e.example.zh}</span>}
                 </p>
               )}
             </section>
@@ -97,7 +98,7 @@ export function VocabAnalysisView({ analysis }: { analysis: AssistVocabView }) {
       {analysis.review_plan_zh && (
         <AnalysisSection title="怎麼複習">
           <p className="break-words">{analysis.review_plan_zh}</p>
-          <Link to="/words?tab=study" className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2">
+          <Link to="/words?tab=study" className={btn('link', 'sm')}>
             到單字的每日學習
           </Link>
         </AnalysisSection>

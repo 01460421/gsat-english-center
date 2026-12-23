@@ -10,31 +10,34 @@ import { PAGES } from '../modules';
 import type { SidebarState } from './media';
 
 /**
- * narrow、default、workspace 見 §2.3。list（§16.7）：內容容器和 default 一樣，但頁面本身是放寬的（整頁 bleed 的列表頁），
- * 頁尾也放寬到同樣的寬度，左緣才會和內容對齊（default 的頁尾是 944px 置中，1920 寬時和放寬的內容差 184px）。
+ * 每一頁的左緣都一樣（docs/design/highlighter-redesign.md §3）：內容靠左排，模式只決定最寬到哪裡，換頁時標題與分頁不會左右跳。
+ *   narrow 51rem（條款、設定、帳號）；default 59rem；list 和 default 一樣，但頁面自己放寬（bleed，到 82rem），頁尾也放寬；
+ *   workspace 59rem、上下留白較小，左右對照的選文與題目、寫作工作區自己放寬。
  */
 export type WidthMode = 'narrow' | 'default' | 'list' | 'workspace';
 
-/**
- * 內容容器在 ≥ lg 的寬度與內距（基底仍是 max-w-5xl px-4 py-6）。--page-px 是內容的左右內距，
- * 工具列與 StickyBar 用 lg:-mx-(--page-px) lg:px-(--page-px) 撐滿內容區；bleed 工具類也用它算寬度。
- */
-export const MODE_CLASSES: Record<WidthMode, string> = {
-  narrow: 'lg:max-w-4xl lg:[--page-px:2.5rem] lg:py-10',
-  default: 'lg:[--page-px:2.5rem] lg:py-10',
-  list: 'lg:[--page-px:2.5rem] lg:py-10',
-  workspace: 'lg:[--page-px:2rem] lg:py-4',
-};
+/** 左右內距：一般 2.5rem（main 不到 62rem 時 2rem，把寬度留給內容）；main 比 82rem 寬很多時兩邊平均留白，內容不會全擠在左邊。 */
+const PAGE_PX = 'lg:mx-0 lg:[--page-px:2rem] lg:@min-[62rem]/main:[--page-px:max(2.5rem,calc((100cqw-82rem)/2))]';
+const MAX_NARROW = 'lg:max-w-[calc(51rem+2*var(--page-px))]';
+const MAX_DEFAULT = 'lg:max-w-[calc(59rem+2*var(--page-px))]';
 
 /**
- * 頁尾：寬度與左右內距和內容容器相同，框線才會和內容卡片對齊（§3.1）。list 的頁尾撐滿 main，裡面的 nav 用 bleed
- * （Layout 的 SiteFooter），和頁面放寬的區塊同寬、同一條左緣。
+ * 內容容器在 ≥ lg 的寬度與內距（基底是 max-w-5xl px-4 pt-4 pb-8）。--page-px 是內容的左右內距，
+ * 工具列與 StickyBar 用 lg:page-bar 撐滿 main；bleed 工具類也用它算寬度。
  */
+export const MODE_CLASSES: Record<WidthMode, string> = {
+  narrow: `${PAGE_PX} ${MAX_NARROW} lg:pt-8 lg:pb-10`,
+  default: `${PAGE_PX} ${MAX_DEFAULT} lg:pt-8 lg:pb-10`,
+  list: `${PAGE_PX} ${MAX_DEFAULT} lg:pt-8 lg:pb-10`,
+  workspace: `${PAGE_PX} ${MAX_DEFAULT} lg:pt-4 lg:pb-4`,
+};
+
+/** 頁尾：左右內距和內容相同，框線才會和內容對齊（§3.1）；list 的 nav 用 bleed（Layout 的 SiteFooter）。 */
 export const FOOTER_MODE_CLASSES: Record<WidthMode, string> = {
-  narrow: 'lg:max-w-4xl lg:[--page-px:2.5rem]',
-  default: 'lg:[--page-px:2.5rem]',
-  list: 'lg:max-w-none lg:[--page-px:2.5rem]',
-  workspace: 'lg:[--page-px:2rem]',
+  narrow: `${PAGE_PX} ${MAX_NARROW}`,
+  default: `${PAGE_PX} ${MAX_DEFAULT}`,
+  list: `${PAGE_PX} ${MAX_DEFAULT}`,
+  workspace: `${PAGE_PX} ${MAX_DEFAULT}`,
 };
 
 /** 路由樣式 → 模式（§2.3 的對照表）。依序比對，第一個符合的算數。 */

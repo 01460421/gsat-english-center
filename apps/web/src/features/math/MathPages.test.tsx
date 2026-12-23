@@ -67,15 +67,16 @@ describe('/math 入口', () => {
   it('預設數學A；切到數學B 寫進網址；沒有舊課綱卷子時不出現「舊課綱」分頁', async () => {
     const user = userEvent.setup();
     await renderAt('/math');
-    expect(await screen.findByRole('heading', { level: 1, name: '學測數學' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^歷屆試題\s*：學測數學$/ })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /數學A/ })).toBeChecked();
     expect(screen.queryByRole('radio', { name: /舊課綱/ })).toBeNull();
-    const link = screen.getByRole('link', { name: /115 學年度/ });
+    const link = screen.getByRole('link', { name: /^115 數A/ });
     expect(link).toHaveAttribute('href', '/math/gsat-matha-115');
-    expect(within(link).getByText('108課綱')).toBeInTheDocument();
+    // 課綱寫在清單上面那一條，每一列不重複。
+    expect(screen.getByText(/^108課綱・共 1 份卷子/)).toBeInTheDocument();
     expect(within(link).getByText('本站詳解 1／5 題')).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: /數學B/ }));
-    expect(screen.getByRole('link', { name: /115 學年度/ })).toHaveAttribute('href', '/math/gsat-mathb-115');
+    expect(screen.getByRole('link', { name: /^115 數B/ })).toHaveAttribute('href', '/math/gsat-mathb-115');
     expect(screen.getByText('詳解準備中')).toBeInTheDocument();
   });
 });
@@ -93,7 +94,7 @@ describe('作答頁', () => {
     const user = await startPractice();
     expect(solutionsRequested).toBe(0);
     const q1 = card('1');
-    await user.click(within(q1).getByRole('radio', { name: /\(1\)/ }));
+    await user.click(within(q1).getByRole('radio', { name: /^1/ }));
     await user.click(within(q1).getByRole('button', { name: '看答案與詳解' }));
     expect(within(q1).getByText('答錯')).toBeInTheDocument();
     expect(within(q1).getByText('全國答對率 81%（官方統計）')).toBeInTheDocument();
@@ -106,8 +107,8 @@ describe('作答頁', () => {
   it('多選部分得分、選填逐格作答；非選擇題有紙上作答說明與拍照批改預告（不是可按的按鈕）', async () => {
     const user = await startPractice();
     const q2 = card('2');
-    await user.click(within(q2).getByRole('checkbox', { name: /\(2\)/ }));
-    await user.click(within(q2).getByRole('checkbox', { name: /\(3\)/ }));
+    await user.click(within(q2).getByRole('checkbox', { name: /^2/ }));
+    await user.click(within(q2).getByRole('checkbox', { name: /^3/ }));
     await user.click(within(q2).getByRole('button', { name: '看答案與詳解' }));
     expect(within(q2).getByText('部分得分')).toBeInTheDocument();
     expect(within(q2).getByText('得分 3／5')).toBeInTheDocument();
@@ -127,8 +128,8 @@ describe('作答頁', () => {
 
   it('交卷後到成績頁：自動批改分數、逐題結果、詳解、非選擇題自評', async () => {
     const user = await startPractice();
-    await user.click(within(card('1')).getByRole('radio', { name: /\(2\)/ }));
-    await user.click(within(card('4')).getByRole('radio', { name: /\(2\)/ }));
+    await user.click(within(card('1')).getByRole('radio', { name: /^2/ }));
+    await user.click(within(card('4')).getByRole('radio', { name: /^2/ }));
     await user.click(screen.getByRole('button', { name: '交卷' }));
     const confirm = screen.getByRole('group', { name: '確認交卷' });
     expect(within(confirm).getByText(/還有 2 題選擇（填）題沒有作答/)).toBeInTheDocument();
@@ -156,7 +157,7 @@ describe('作答頁', () => {
     store.setAnswer('2', ['1']);
     await renderAt('/math/gsat-matha-115');
     expect(await screen.findByText(/已接續上次的作答進度（考試模式，已答 1 題）/)).toBeInTheDocument();
-    expect(within(card('2')).getByRole('checkbox', { name: /\(1\)/ })).toBeChecked();
+    expect(within(card('2')).getByRole('checkbox', { name: /^1/ })).toBeChecked();
     expect(screen.queryByRole('button', { name: '看答案與詳解' })).toBeNull();
     expect(screen.getByRole('timer')).toHaveAccessibleName(/剩餘時間/);
   });

@@ -65,7 +65,7 @@ function ToastRegion({ toast, onDismiss }: { toast: ToastItem | null; onDismiss:
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 flex justify-center lg:inset-x-auto lg:right-6 lg:bottom-6"
+      className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--bottom-nav-h)+0.5rem)] z-40 flex justify-center lg:inset-x-auto lg:right-6 lg:bottom-6"
     >
       {toast && (
         <div
@@ -85,12 +85,12 @@ function ToastRegion({ toast, onDismiss }: { toast: ToastItem | null; onDismiss:
                 toast.action?.onAction();
                 onDismiss();
               }}
-              className="min-h-11 shrink-0 rounded-full px-3 font-semibold underline underline-offset-2 lg:min-h-9"
+              className="min-h-11 shrink-0 rounded-nav px-3 font-semibold underline underline-offset-2 lg:min-h-9"
             >
               {toast.action.label}
             </button>
           )}
-          <button type="button" onClick={onDismiss} aria-label="關閉通知" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full lg:size-9">
+          <button type="button" onClick={onDismiss} aria-label="關閉通知" className="inline-flex size-11 shrink-0 items-center justify-center rounded-nav lg:size-9">
             <X aria-hidden="true" className="size-4" />
           </button>
         </div>

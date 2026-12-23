@@ -9,14 +9,14 @@
  * 卷子裡有出版社題組時（加強卷，docs/design/weak-paper.md §8.7）另外依題號範圍列出出版社的出處句與授權聲明；
  * 全部是出版社題組時不標 AI 聲明。只用本站題的卷子畫面不變。
  */
-import { Bot, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useId } from 'react';
 import { LicenseLink } from '../../practice/components/LicenseLink';
 import { AI_GROUP_LABEL } from '../../practice/labels';
 import type { BankPaperGroup } from './buildExam';
 import { PUBLISHER_LICENSE_NOTICE, paperSourceRanges } from './paperSources';
 import { rangeText } from './rangeText';
-import { calloutCls } from '../../../components/ui/Card';
+import { cardCls } from '../../../components/ui/Card';
 
 export const BANK_SOURCE_NOTICE = '本卷文章由 AI 參考下列資料撰寫，非原文轉載；AI 撰寫的事實陳述可能有誤。';
 
@@ -36,11 +36,10 @@ export function BankSourceNote({ groups, extra }: { groups: readonly BankPaperGr
   const publisher = (paperSourceRanges(groups) ?? []).filter((r) => r.sourceId !== null);
   const hasAi = groups.some((g) => g.source === undefined);
   return (
-    <footer aria-labelledby={`${id}-title`} className={`${calloutCls} space-y-2 text-sm text-muted`} data-testid="bank-source-note">
+    <footer aria-labelledby={`${id}-title`} className={`${cardCls} space-y-2 text-meta text-muted`} data-testid="bank-source-note">
       {hasAi ? (
         <>
-          <p id={`${id}-title`} className="flex items-start gap-1.5 font-medium text-fg">
-            <Bot aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <p id={`${id}-title`} className="font-semibold text-fg">
             {AI_GROUP_LABEL}
           </p>
           <p>{BANK_SOURCE_NOTICE}</p>
@@ -64,8 +63,8 @@ export function BankSourceNote({ groups, extra }: { groups: readonly BankPaperGr
       )}
       {extra && <p>{extra}</p>}
       {cited.length > 0 && (
-        <div className="rounded-lg bg-surface-2 px-3 py-2" data-testid="references">
-          <p className="font-medium text-fg">參考資料</p>
+        <div data-testid="references">
+          <p className="font-semibold text-fg">參考資料</p>
           <ul className="mt-1 space-y-2">
             {cited.map((g) => (
               <li key={g.key} className="break-words">
@@ -75,7 +74,7 @@ export function BankSourceNote({ groups, extra }: { groups: readonly BankPaperGr
                   <ol className="mt-1 ml-5 list-decimal space-y-1">
                     {g.references.map((r) => (
                       <li key={r.url}>
-                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-primary underline" lang="en">
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-fg underline" lang="en">
                           {r.publisher}: {r.title}
                           <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3 align-baseline" />
                           <span lang="zh-Hant" className="sr-only">

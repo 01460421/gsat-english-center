@@ -1,9 +1,10 @@
 /**
  * 把試題文字（richText.ts 解析後的節點）畫成 React 元素：
  *   - [[題號]] 交給呼叫端決定（綜合測驗是按鈕、混合題是輸入框）；沒有提供就顯示成「(11)＿＿」；
- *   - <u>／<b> 畫成底線／粗體，並加上底色：題目問「畫底線的字」時要一眼找得到；
- *   - refers_to 指到的字串用 <mark> 高亮。
+ *   - <u>／<b> 畫成底線／粗體；底線的字是題目要問的，另外畫螢光筆，一眼找得到；
+ *   - refers_to 指到的字串用 <mark>（螢光筆）標出。
  * 底色只靠顏色不夠（色弱、單色列印），所以底線與粗體本身的樣式保留，<mark> 另有 title 說明是哪一題指的字。
+ * lang="en" 的文字一律是襯線字（font-exam，像考卷）；中文行維持介面字體。
  *
  * lang="en"（選文、題幹、選項；docs/design/desktop-polish.md §3.5、§8.1）：每一行依內容判斷（richText.ts 的 isEnglishText），
  * 全部是英文時整段的根元素標 lang="en"，有中文行時只標英文的那幾行。只加屬性、不拆文字：英文行裡夾的中文
@@ -29,6 +30,8 @@ export interface RichTextProps {
    * 'en'：這是英文教材（選文、題幹、選項），依內容標 lang（見檔頭）。不給時不加任何 lang（輸出和原本一樣）。
    */
   lang?: 'en';
+  /** 中英夾雜時中文行的樣式（variant="prose"）：英文放大、行距加寬時，中文的作答說明不必跟著放大。 */
+  zhClassName?: string;
 }
 
 function DefaultBlank({ label, inEnglish }: { label: string; inEnglish: boolean }) {
@@ -76,7 +79,7 @@ function renderNodes(
                 <mark
                   key={j}
                   title={`第 ${piece.highlight.label} 題所指的字詞`}
-                  className="rounded-sm bg-badge-bg px-0.5 text-fg ring-1 ring-badge-fg/40"
+                  className="mark-run"
                 >
                   {piece.text}
                 </mark>
@@ -93,11 +96,11 @@ function renderNodes(
       case 'mark': {
         const children = renderNodes(node.children, highlights, renderBlank, inEnglish);
         return node.tag === 'u' ? (
-          <u key={i} className="rounded-sm bg-badge-bg/70 px-0.5 decoration-2 underline-offset-4">
+          <u key={i} className="mark-run decoration-2 underline-offset-4">
             {children}
           </u>
         ) : (
-          <strong key={i} className="rounded-sm bg-badge-bg/70 px-0.5 font-bold">
+          <strong key={i} className="font-bold">
             {children}
           </strong>
         );
@@ -128,25 +131,28 @@ export function RichText({
   variant = 'prose',
   className,
   lang,
+  zhClassName,
 }: RichTextProps) {
   const paragraphs = useMemo(() => parseRichText(text, offset), [text, offset]);
   const langs = useMemo(() => (lang === 'en' ? paragraphs.map((p) => (p.empty ? 'neutral' : lineLang(p))) : null), [lang, paragraphs]);
   // 整段都是英文（或沒有字的行）：根元素標 en；有中文行時根元素不標，只標英文的那幾行。
   const allEnglish = langs !== null && langs.includes('en') && !langs.includes('zh');
   const rootLang = allEnglish ? 'en' : undefined;
+  const rootCls = [className, allEnglish ? 'font-exam' : ''].filter(Boolean).join(' ') || undefined;
   /** 第 i 行自己要不要標 en（根元素已經標了就不用）；inLine：這一行在 lang="en" 的範圍裡。 */
   const lineAttr = (p: RichParagraph) => (!allEnglish && langs?.[p.index] === 'en' ? 'en' : undefined);
+  const lineCls = (p: RichParagraph) => (lineAttr(p) ? 'font-exam' : undefined);
   const inLine = (p: RichParagraph) => allEnglish || langs?.[p.index] === 'en';
 
   if (variant === 'poem') {
     return (
-      <div className={className} lang={rootLang}>
+      <div className={rootCls} lang={rootLang}>
         {paragraphs.map((p) => (
           <Fragment key={p.index}>
             {p.empty ? (
               <span aria-hidden="true" className="block h-3" />
             ) : (
-              <span className="block" lang={lineAttr(p)}>
+              <span className={`block ${lineCls(p) ?? ''}`} lang={lineAttr(p)}>
                 {renderNodes(p.nodes, highlights, renderBlank, inLine(p))}
               </span>
             )}
@@ -162,15 +168,15 @@ export function RichText({
     const [only] = visible;
     if (visible.length === 1 && only) {
       return (
-        <span className={className ?? 'block'} lang={rootLang}>
+        <span className={`${className ?? 'block'}${allEnglish ? ' font-exam' : ''}`} lang={rootLang}>
           {renderNodes(only.nodes, highlights, renderBlank, inLine(only))}
         </span>
       );
     }
     return (
-      <span className={className ?? 'block'} lang={rootLang}>
+      <span className={`${className ?? 'block'}${allEnglish ? ' font-exam' : ''}`} lang={rootLang}>
         {visible.map((p) => (
-          <span key={p.index} className="block" lang={lineAttr(p)}>
+          <span key={p.index} className={`block ${lineCls(p) ?? ''}`} lang={lineAttr(p)}>
             {renderNodes(p.nodes, highlights, renderBlank, inLine(p))}
           </span>
         ))}
@@ -178,9 +184,9 @@ export function RichText({
     );
   }
   return (
-    <div className={`space-y-3 ${className ?? ''}`} lang={rootLang}>
+    <div className={`space-y-3 ${rootCls ?? ''}`} lang={rootLang}>
       {visible.map((p) => (
-        <p key={p.index} lang={lineAttr(p)}>
+        <p key={p.index} className={lineCls(p) ?? (langs?.[p.index] === 'zh' ? zhClassName : undefined)} lang={lineAttr(p)}>
           {renderNodes(p.nodes, highlights, renderBlank, inLine(p))}
         </p>
       ))}

@@ -8,9 +8,10 @@ import { QUIZ_LENGTH, QUIZ_MODES, type QuizMode } from '../lib/quiz';
 import { DEFAULT_LEVELS } from '../lib/search';
 import { SPELLING_MAX_LEVEL } from '../lib/spelling';
 import { LevelPicker } from '../ui/LevelPicker';
-import { btnPrimary, cardCls, labelCls, sectionTitleCls } from '../ui/styles';
+import { labelCls, sectionTitleCls } from '../ui/styles';
 import { LaunchStatus, QuizSession, useQuizLauncher, type QuizConfig } from './QuizSession';
-import { optionCardTopCls } from '../../../components/ui/Check';
+import { btn } from '../../../components/ui/buttons';
+import { Check, choiceListCls } from '../../../components/ui/Check';
 
 const SPELLING_DISABLED: readonly VocabLevel[] = VOCAB_LEVELS.filter((l) => l > SPELLING_MAX_LEVEL);
 
@@ -36,34 +37,29 @@ export function QuizView({ active }: { active: boolean }) {
   }
 
   return (
-    <section className={`${cardCls} space-y-5`} aria-labelledby={`${name}-title`}>
+    <section className="max-w-3xl space-y-5 lg:space-y-6" aria-labelledby={`${name}-title`}>
       <div>
-        <h2 id={`${name}-title`} className={sectionTitleCls}>
+        <h2 id={`${name}-title`} className={`${sectionTitleCls} max-lg:sr-only`}>
           單字測驗
         </h2>
         <p className="mt-1 text-muted">每次 {QUIZ_LENGTH} 題，作答後馬上看到正解與例句；答錯的字會自動加入錯題本。</p>
       </div>
       <fieldset>
         <legend className={labelCls}>題型</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className={`${choiceListCls} max-w-xl`}>
           {QUIZ_MODES.map((m) => (
-            <label
+            <Check
               key={m.id}
-              className={optionCardTopCls}
-            >
-              <input
-                type="radio"
-                name={name}
-                value={m.id}
-                checked={mode === m.id}
-                onChange={() => setMode(m.id)}
-                className="mt-1 size-5 shrink-0 accent-primary"
-              />
-              <span className="min-w-0">
-                <span className="block font-medium">{m.label}</span>
-                <span className="block text-sm text-muted">{m.description}</span>
-              </span>
-            </label>
+              type="radio"
+              card
+              name={name}
+              value={m.id}
+              checked={mode === m.id}
+              onChange={() => setMode(m.id)}
+              label={<span className="font-bold">{m.label}</span>}
+              // 手機只留選中那一種的說明，「開始測驗」不用捲就看得到。
+              description={<span className={mode === m.id ? undefined : 'max-lg:hidden'}>{m.description}</span>}
+            />
           ))}
         </div>
       </fieldset>
@@ -79,7 +75,7 @@ export function QuizView({ active }: { active: boolean }) {
           type="button"
           onClick={() => void launch(setup)}
           disabled={state.phase === 'loading'}
-          className={`${btnPrimary} w-full sm:w-auto`}
+          className={btn('primary', 'lg', 'w-full sm:w-auto')}
         >
           開始測驗（{QUIZ_LENGTH} 題）
         </button>

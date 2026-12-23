@@ -37,6 +37,9 @@ import { checkTranslationSentence, mechanicsMessages } from './lib/text';
 import { useErrorView } from './lib/useErrorView';
 import { HandoffApplied, HandoffOffer } from '../assistant/components/MockWritingHandoff';
 import { useWritingHandoff } from '../assistant/lib/handoff';
+import { Badge } from '../../components/ui/Badge';
+import { Disclosure } from '../../components/ui/Disclosure';
+import { btn } from '../../components/ui/buttons';
 
 export default function TranslationAttemptPage() {
   const { examId = '' } = useParams();
@@ -45,19 +48,19 @@ export default function TranslationAttemptPage() {
   // 從中譯英題型頁（/translation）的列表點進來的，返回那一頁。
   const back = listOriginBack(useLocation().state, { to: '/writing/translation', label: '中譯英題目' });
   return (
-    <article>
+    <article className="max-w-4xl">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
           <title>{`中譯英作答｜${APP_NAME}`}</title>
           <h1 className="sr-only">中譯英作答</h1>
-          <Loading>題目載入中…</Loading>
+          <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>
         </>
       )}
       {data.status === 'error' && (
         <>
           <title>{`中譯英作答｜${APP_NAME}`}</title>
-          <h1 className="mb-4 text-2xl font-bold">中譯英作答</h1>
+          <h1 className="mb-4 text-title">中譯英作答</h1>
           <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />
         </>
       )}
@@ -125,6 +128,8 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
   const allFilled = checks.every((c) => !c.empty);
   const anyTooLong = checks.some((c) => c.tooLong);
   const aiSupported = isAiGradableTranslation(set);
+  /** 可以送 AI 批改；不行時自我檢核是這一頁的主要動作。 */
+  const aiReady = access.state === 'ready' && aiSupported;
   const title = `${examRefLabel(set)} 中譯英`;
 
   const update = (patch: Partial<TranslationDraft>) => setDraft((d) => ({ ...d, ...patch, updatedAt: Date.now() }));
@@ -168,22 +173,22 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <header>
         <title>{`${title}｜寫作練習｜${APP_NAME}`}</title>
-        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <h1 className="text-title lg:text-title-lg">{title}</h1>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-meta text-muted">
           <span>{set.title}</span>
-          {set.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
+          {set.session === 'makeup' && <Badge>補考</Badge>}
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
-        {set.instructions && <p className="mt-2 whitespace-pre-line text-[0.95rem]">{set.instructions}</p>}
+        {set.instructions && <p className="mt-3 max-w-3xl whitespace-pre-line">{set.instructions}</p>}
       </header>
 
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
       <HandoffApplied applied={handoff.applied} />
 
       {set.passage && (
-        <section aria-label="題組短文" className={`${card} text-[0.95rem]`}>
+        <section aria-label="題組短文" className={`${card} text-base`}>
           <RichText text={set.passage} />
         </section>
       )}
@@ -195,11 +200,11 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
         const hints = check && !check.empty ? mechanicsMessages(check.mechanics) : [];
         return (
           <section key={item.label} aria-labelledby={`${id}-label`} className={card}>
-            <h2 id={`${id}-label`} className="flex flex-wrap items-baseline gap-2 font-semibold">
-              第 {i + 1} 句{item.points !== null && <span className="text-sm font-normal text-muted">（{item.points} 分）</span>}
+            <h2 id={`${id}-label`} className="flex flex-wrap items-baseline gap-2 text-section font-bold">
+              第 {i + 1} 句{item.points !== null && <span className="text-meta font-normal text-muted">（{item.points} 分）</span>}
             </h2>
-            <p className="mt-1 text-lg">{item.stem}</p>
-            <label htmlFor={id} className="mt-3 block text-sm text-muted">
+            <p className="mt-1 max-w-3xl text-lg">{item.stem}</p>
+            <label htmlFor={id} className="mt-3 block text-meta text-muted">
               {/* 讀屏在作答框之間移動時要聽得出是第幾句 */}
               <span className="sr-only">第 {i + 1} 句</span>英文譯文
             </label>
@@ -213,46 +218,45 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
               className={`mt-1 ${textInput}`}
               {...englishInputProps}
             />
-            <p id={`${id}-count`} className="mt-1 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
+            <p id={`${id}-count`} className="mt-1 flex flex-wrap justify-between gap-x-3 text-meta text-muted">
               <span className={hints.length > 0 ? 'text-bad' : ''}>{hints.length > 0 ? `提醒：${hints.join('；')}` : ''}</span>
               <span className={`tabular-nums ${text.length >= TRANSLATION_SENTENCE_MAX_CHARS ? 'text-bad' : ''}`}>
                 {text.length}／{TRANSLATION_SENTENCE_MAX_CHARS} 字元
               </span>
             </p>
             {item.patterns.length > 0 && (
-              <details className="mt-2 text-sm">
-                <summary className="cursor-pointer py-3 text-primary">提示：這句可能用到的句型（本站標註）</summary>
-                <ul className="mt-1 list-disc pl-5 text-muted">
+              <Disclosure variant="inline" summary="句型提示（本站標註）" className="text-meta">
+                <ul className="list-disc pb-2 pl-5 text-muted">
                   {item.patterns.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-              </details>
+              </Disclosure>
             )}
           </section>
         );
       })}
 
-      <p className="text-sm text-muted" role="status">
+      <p className="text-meta text-muted" role="status">
         {saved ? '草稿會自動存在這台裝置。' : '這個瀏覽器無法儲存草稿（可能是無痕模式），離開頁面後內容會遺失。'}
       </p>
 
       <section aria-label="送出" className={`space-y-3 ${card}`}>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={secondaryButton} aria-expanded={selfOpen} aria-controls="t-self-check" onClick={() => setSelfOpen((v) => !v)}>
-            {selfOpen ? '收起自我檢核' : '自我檢核（不用 AI）'}
-          </button>
-          {access.state === 'ready' && aiSupported && (
+          {aiReady && (
             <button type="button" className={primaryButton} disabled={submitting || !allFilled || anyTooLong} onClick={submitAi}>
               {submitting ? '送出中…' : `送出 AI 批改（${taskPoints(quota, 'translation_grade')} 點）`}
             </button>
           )}
+          <button type="button" className={aiReady ? secondaryButton : primaryButton} aria-expanded={selfOpen} aria-controls="t-self-check" onClick={() => setSelfOpen((v) => !v)}>
+            {selfOpen ? '收起自我檢核' : '自我檢核（不用 AI）'}
+          </button>
         </div>
-        {access.state === 'ready' && aiSupported && (
+        {aiReady && (
           <>
-            <AiNotice />
+            {!allFilled && <p className="text-meta text-muted">每一句都寫完才能送出 AI 批改。</p>}
             <QuotaSummary quota={quota} />
-            {!allFilled && <p className="text-sm text-muted">每一句都寫完才能送出 AI 批改。</p>}
+            <AiNotice />
           </>
         )}
         {access.state === 'ready' && !aiSupported && (
@@ -266,7 +270,8 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
         {error && <ErrorMessage view={error} />}
         <div className="flex justify-end">
           <ConfirmButton
-            label="清除重寫"
+            triggerClassName={btn('danger-ghost', 'sm')}
+              label="清除重寫"
             question="確定要清除這組的作答與自評嗎？"
             confirmLabel="確定清除"
             onConfirm={clearAll}

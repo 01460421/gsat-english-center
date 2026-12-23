@@ -116,10 +116,10 @@ export function ZhExemplarConfirm({
       ref={panelRef}
       role="group"
       aria-labelledby={headingId}
-      className="scroll-mb-24 space-y-3 rounded-card border border-line bg-surface-2 p-4 lg:scroll-mb-4"
+      className="scroll-mb-24 space-y-3 rounded-control bg-surface-2 p-4 lg:scroll-mb-4 lg:p-5"
       data-zh-exemplar-confirm
     >
-      <h3 id={headingId} ref={headingRef} tabIndex={-1} className="font-semibold outline-none">
+      <h3 id={headingId} ref={headingRef} tabIndex={-1} className="font-bold outline-none">
         {ZH_EXEMPLAR_COPY.confirmTitle}
       </h3>
       <ul className="space-y-1" data-testid="zh-exemplar-points">
@@ -131,13 +131,13 @@ export function ZhExemplarConfirm({
       </ul>
       {standalone && (
         <p>
-          <span className="inline-flex rounded-full border border-badge-line bg-badge-bg px-3 py-1 text-sm font-semibold text-badge-fg" data-testid="zh-exemplar-confirm-label">
+          <span className="text-meta text-muted" data-testid="zh-exemplar-confirm-label">
             {ZH_EXEMPLAR_LABEL}
           </span>
         </p>
       )}
       <p>{ZH_EXEMPLAR_COPY.confirmWhat}</p>
-      <p className="text-sm text-muted">{ZH_EXEMPLAR_COPY.confirmNotWork}</p>
+      <p className="text-meta text-muted">{ZH_EXEMPLAR_COPY.confirmNotWork}</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => void send()} disabled={busy || info.blocked} className={primaryBtn} data-zh-exemplar-submit>
           {busy ? '送出中…' : ZH_EXEMPLAR_COPY.confirmOk(points)}
@@ -167,7 +167,7 @@ function ZhExemplarSection({
   const offer = subjects.exemplar('chinese') && ready && !closed && !ended && !analysis.off_topic && detail.status === 'analyzed';
   if (!zhExemplarBlockVisible(detail, offer)) return null;
   return (
-    <AnalysisSection id={ZH_EXEMPLAR_SECTION_ID} title={ZH_EXEMPLAR_COPY.title} className="rounded-card border border-line p-4 lg:p-5">
+    <AnalysisSection id={ZH_EXEMPLAR_SECTION_ID} title={ZH_EXEMPLAR_COPY.title}>
       <ZhExemplarBlock
         detail={detail}
         offer={offer}
@@ -283,7 +283,7 @@ export function ZhExemplarBlock({
         />
       )}
       {state.lastFailed && (
-        <div role="alert" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-3" data-testid="zh-exemplar-failed">
+        <div role="alert" className="rounded-control bg-bad-soft px-4 py-3" data-testid="zh-exemplar-failed">
           <p className="text-bad">
             {assistRefundMessage(state.lastFailed.failure)}，{ZH_EXEMPLAR_COPY.failed}
           </p>
@@ -291,14 +291,14 @@ export function ZhExemplarBlock({
       )}
       {offer && !state.pending && (
         full ? (
-          <p className="text-sm text-muted" data-testid="zh-exemplar-full">
+          <p className="text-meta text-muted" data-testid="zh-exemplar-full">
             {ZH_EXEMPLAR_COPY.perCaseFull(ASSIST_LIMITS.zhExemplarsPerCase)}
           </p>
         ) : confirming ? (
           <ZhExemplarConfirm submit={submit} onCancel={cancel} onStarted={started} standalone={standalone} {...(describe ? { describe } : {})} />
         ) : (
           <div className="space-y-2">
-            {intro !== null && doneCount === 0 && !state.lastFailed && <p className="text-sm">{intro}</p>}
+            {intro !== null && doneCount === 0 && !state.lastFailed && <p className="text-meta">{intro}</p>}
             <button ref={triggerRef} type="button" onClick={open} disabled={otherPending} className={secondaryBtn}>
               {triggerLabel}
             </button>

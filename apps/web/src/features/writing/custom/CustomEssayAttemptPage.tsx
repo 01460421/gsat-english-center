@@ -23,7 +23,6 @@ import {
   CUSTOM_ESSAY_MIN_WORDS_FOR_AI,
   CUSTOM_PROMPT_PROBLEM_MESSAGES,
   CUSTOM_PROMPT_UNAVAILABLE_TEXT,
-  PHOTO_MAX_COUNT,
   checkCustomPrompt,
   essayGradableProblem,
   isCustomEssayGroupId,
@@ -43,7 +42,7 @@ import { EssaySelfAssess } from '../components/EssaySelfAssess';
 import { PhotoPicker, type PickedPhoto } from '../components/PhotoPicker';
 import { SourceTabs } from '../components/SourceTabs';
 import { SubmitConfirm, customSubmitWarnings, useSubmitGuard } from '../components/SubmitGuard';
-import { AiNotice, BackLink, ConfirmButton, ErrorMessage, Notice, card, englishInputProps, primaryButton, secondaryButton, textInput } from '../components/ui';
+import { AiNotice, BackLink, ConfirmButton, ErrorMessage, Notice, englishInputProps, primaryButton, secondaryButton, textInput } from '../components/ui';
 import { useAiAccess } from '../lib/access';
 import { completeEssayScores, saveDraft } from '../lib/drafts';
 import { describeError, isQuotaError, type ErrorView } from '../lib/errors';
@@ -81,6 +80,9 @@ import { ExemplarsButton } from '../exemplars/components/ExemplarsButton';
 import { hasPending, pendingRequirements, type PendingRequirements, type WordsSuggestion } from './requirements';
 import { alertCls } from '../../../components/ui/Alert';
 import { segmentCls, segmentedTrackCls } from '../../../components/ui/Tabs';
+import { Disclosure } from '../../../components/ui/Disclosure';
+import { btn } from '../../../components/ui/buttons';
+import { PhotoPrivacy } from '../components/PhotoPrivacy';
 
 export const CUSTOM_INTRO = '把作文題目貼在下面（老師、補習班或其他考卷的題目都可以），寫完可以自我檢核，或送 AI 依本站的學測作文評分規準批改。';
 /** 自訂題目的 AI 批改沒開（features.customEssay 不是 true）時的開頭說明：不提送 AI。 */
@@ -195,9 +197,8 @@ function RequirementsConfirm({
 
 function RubricSummary() {
   return (
-    <details className={card}>
-      <summary className="min-h-11 cursor-pointer py-2 font-semibold">評分規準摘要（本站撰寫）</summary>
-      <div className="mt-2 space-y-3 text-[0.95rem]">
+    <Disclosure summary="評分規準摘要（本站撰寫）" className="border-t border-line pt-2">
+      <div className="mt-2 space-y-3 text-base">
         <p>AI 依同樣的四個面向評分，每項 0–5 分，用的是更細的分數描述。</p>
         {COMPOSITION_CRITERIA.map((c) => (
           <section key={c.key} aria-labelledby={`custom-rubric-${c.key}`}>
@@ -214,9 +215,9 @@ function RubricSummary() {
             </dl>
           </section>
         ))}
-        <p className="text-sm text-muted">程式另外扣分：少於 100 個單詞扣總分 1 分；題目要求 2 段以上卻只寫 1 段扣 1 分（兩者同時發生只扣 1 分）。</p>
+        <p className="text-meta text-muted">程式另外扣分：少於 100 個單詞扣總分 1 分；題目要求 2 段以上卻只寫 1 段扣 1 分（兩者同時發生只扣 1 分）。</p>
       </div>
-    </details>
+    </Disclosure>
   );
 }
 
@@ -673,12 +674,12 @@ function CustomEssayAttempt() {
         : null;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <header>
         <title>{`自訂題目作文｜寫作練習｜${APP_NAME}`}</title>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">自訂題目作文</h1>
+        <h1 className="text-title lg:text-title-lg">自訂題目作文</h1>
         <SourceTabs kind="essay" current="custom" />
-        <p className="mt-3 text-[0.95rem]">{customOpen ? CUSTOM_INTRO : CUSTOM_INTRO_SELF_ONLY}</p>
+        <p className="mt-4 max-w-3xl text-muted">{customOpen ? CUSTOM_INTRO : CUSTOM_INTRO_SELF_ONLY}</p>
       </header>
 
       {oldDraftDays > OLD_DRAFT_DAYS && (
@@ -686,6 +687,7 @@ function CustomEssayAttempt() {
           <p>這是 {oldDraftDays} 天前的草稿。</p>
           <div className="mt-1">
             <ConfirmButton
+              triggerClassName={btn('danger-ghost', 'sm')}
               label="清除題目與作文"
               question="確定要清除這份草稿的題目、作文與自評嗎？"
               confirmLabel="確定清除"
@@ -698,7 +700,7 @@ function CustomEssayAttempt() {
       )}
 
       {fromState.status === 'loading' && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           正在帶回之前作答的題目…
         </p>
       )}
@@ -758,8 +760,8 @@ function CustomEssayAttempt() {
         </div>
       )}
 
-      <section aria-labelledby="custom-prompt-h" className={`space-y-3 ${card}`}>
-        <h2 id="custom-prompt-h" tabIndex={-1} className="text-lg font-semibold focus:outline-none">
+      <section aria-labelledby="custom-prompt-h" className="space-y-3">
+        <h2 id="custom-prompt-h" tabIndex={-1} className="text-section font-bold focus:outline-none">
           題目
         </h2>
         {collapsed ? (
@@ -781,7 +783,8 @@ function CustomEssayAttempt() {
                 題目設定好了
               </button>
               <ConfirmButton
-                label="清除題目"
+                triggerClassName={btn('danger-ghost', 'sm')}
+              label="清除題目"
                 question="確定要清除題目、圖片描述與要求嗎？"
                 confirmLabel="確定清除"
                 onConfirm={clearPrompt}
@@ -789,7 +792,7 @@ function CustomEssayAttempt() {
                 doneMessage="已清除題目。"
               />
             </div>
-            {!check.ok && draft.prompt.text.trim() !== '' && <p className="text-sm text-muted">題目還不能用：{promptProblem}</p>}
+            {!check.ok && draft.prompt.text.trim() !== '' && <p className="text-meta text-muted">題目還不能用：{promptProblem}</p>}
           </CustomPromptForm>
         )}
       </section>
@@ -798,23 +801,25 @@ function CustomEssayAttempt() {
       {check.ok && <ExemplarsButton target="自訂題目" customPrompt={check.value} hint />}
 
       {/* 切換按鈕（aria-pressed），和歷屆作答頁同一種做法；不用 tab 角色。 */}
-      <div role="group" aria-label="作答方式" className={segmentedTrackCls}>
-        {(['typed', 'photo'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={draft.mode === m}
-            onClick={() => update({ mode: m })}
-            className={segmentCls(draft.mode === m)}
-          >
-            {m === 'typed' ? '打字作答' : '拍照上傳手寫稿'}
-          </button>
-        ))}
+      <div className="border-t border-line pt-6">
+        <div role="group" aria-label="作答方式" className={segmentedTrackCls}>
+          {(['typed', 'photo'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={draft.mode === m}
+              onClick={() => update({ mode: m })}
+              className={segmentCls(draft.mode === m)}
+            >
+              {m === 'typed' ? '打字作答' : '拍照上傳手寫稿'}
+            </button>
+          ))}
+        </div>
       </div>
 
       {draft.mode === 'typed' ? (
-        <section aria-label="打字作答" className={`space-y-3 ${card}`}>
-          <label htmlFor={ESSAY_INPUT} className="block text-sm text-muted">
+        <section aria-label="打字作答" className="space-y-3">
+          <label htmlFor={ESSAY_INPUT} className="block text-meta text-muted">
             你的作文（段落之間換行）
           </label>
           <textarea
@@ -830,13 +835,13 @@ function CustomEssayAttempt() {
             className={textInput}
             {...englishInputProps}
           />
-          <p id="custom-essay-count" className="text-sm tabular-nums text-muted" aria-live="polite">
+          <p id="custom-essay-count" className="text-meta tabular-nums text-muted" aria-live="polite">
             <span className={length.overWords ? 'font-semibold text-bad' : ''}>{length.words} 個單詞</span>・
             <span className={hints.some((h) => h.id === 'paragraph_deduction') ? 'font-semibold text-bad' : ''}>{length.paragraphs} 段</span>
             {length.chars > 3000 && <span className={length.overChars ? 'font-semibold text-bad' : ''}>・{length.chars.toLocaleString('zh-TW')}／4,000 字元</span>}
           </p>
           {essayError && (
-            <p id="custom-essay-error" role="alert" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-3 text-sm text-bad">
+            <p id="custom-essay-error" role="alert" className="rounded-control bg-bad-soft px-4 py-3 text-meta text-bad">
               {essayError}
             </p>
           )}
@@ -846,7 +851,7 @@ function CustomEssayAttempt() {
                 <p>{h.text}</p>
               </Notice>
             ) : (
-              <p key={h.id} className="text-sm text-muted">
+              <p key={h.id} className="text-meta text-muted">
                 {h.text}
               </p>
             ),
@@ -856,11 +861,11 @@ function CustomEssayAttempt() {
               <p>超過上限（600 個單詞或 4,000 字元），不能送 AI 批改，請刪減。</p>
             </Notice>
           )}
-          <p className="flex items-start gap-1.5 text-sm text-muted">
+          <p className="flex items-start gap-1.5 text-meta text-muted">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             作文裡不要寫真實姓名、學校、地址或電話。
           </p>
-          <p className="text-sm text-muted" role="status">
+          <p className="text-meta text-muted" role="status">
             {saved ? '草稿會自動存在這台裝置。' : '這個瀏覽器無法儲存草稿（可能是無痕模式），離開頁面後內容會遺失。'}
           </p>
 
@@ -868,38 +873,38 @@ function CustomEssayAttempt() {
             <SubmitConfirm guard={guard} warnings={warnings} points={gradePoints} quota={quota} />
           ) : (
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={secondaryButton} aria-expanded={selfOpen} aria-controls="custom-essay-self" onClick={() => setSelfOpen((v) => !v)}>
-                {selfOpen ? '收起自我檢核' : '自我檢核與自評（不用 AI）'}
-              </button>
               {access.state === 'ready' && customOpen && !showConfirm && (
                 <button id="custom-send-typed" type="button" className={primaryButton} disabled={busy !== null || !canGrade} onClick={guard.request}>
                   {busy ?? `送出 AI 批改（${gradePoints} 點）`}
                 </button>
               )}
+              <button type="button" className={secondaryButton} aria-expanded={selfOpen} aria-controls="custom-essay-self" onClick={() => setSelfOpen((v) => !v)}>
+                {selfOpen ? '收起自我檢核' : '自我檢核與自評（不用 AI）'}
+              </button>
             </div>
           )}
           {access.state === 'ready' && customOpen && showConfirm && <RequirementsConfirm pending={pending} {...requirementsHandlers} />}
           {reqStatus && (
-            <p role="status" className="text-sm">
+            <p role="status" className="text-meta">
               {reqStatus}
             </p>
           )}
-          {access.state === 'ready' && customOpen && typedBlockedReason && <p className="text-sm text-muted">{typedBlockedReason}</p>}
+          {access.state === 'ready' && customOpen && typedBlockedReason && <p className="text-meta text-muted">{typedBlockedReason}</p>}
           {customOff ? (
             <Notice>
               <p>{CUSTOM_NOT_OPEN}</p>
             </Notice>
           ) : access.state === 'ready' ? (
             <>
-              <AiNotice generic />
               <QuotaSummary quota={quota} />
+              <AiNotice generic />
             </>
           ) : (
             <AiAccessNotice access={access} compact />
           )}
           {draft.lastSubmissionId && (
             <p>
-              <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">
+              <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className={btn('link', 'sm', 'gap-1')}>
                 看上次的批改結果
                 <ChevronRight aria-hidden="true" className="size-4" />
               </Link>
@@ -908,6 +913,7 @@ function CustomEssayAttempt() {
           {error && <ErrorMessage view={error} />}
           <div className="flex justify-end">
             <ConfirmButton
+              triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"
               question="確定要清除這篇作文的草稿與自評嗎？（題目會保留）"
               confirmLabel="確定清除"
@@ -918,7 +924,7 @@ function CustomEssayAttempt() {
           </div>
         </section>
       ) : (
-        <section aria-label="拍照上傳手寫稿" className={`space-y-3 ${card}`}>
+        <section aria-label="拍照上傳手寫稿" className="space-y-4">
           {photoAvailable ? (
             <>
               <AiNotice generic />
@@ -930,20 +936,10 @@ function CustomEssayAttempt() {
                 }}
                 disabled={busy !== null}
               />
-              <Notice>
-                <p className="font-medium">照片隱私</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                  <li>照片先在你的手機上縮小並去除拍攝資訊（EXIF，例如拍攝地點），才上傳。</li>
-                  <li>照片只用來辨識文字，辨識完成後立即刪除，最長保留 24 小時；不會給管理員看，也不會匯出。</li>
-                  <li>拍照前請遮住或不要入鏡姓名、學校等個人資料。</li>
-                </ul>
-              </Notice>
-              <p className="text-sm text-muted">
-                流程：上傳照片 → AI 辨識文字（{ocrPoints} 點）→ 你逐行確認、修正辨識錯誤 → AI 批改（{gradePoints} 點）。最多 {PHOTO_MAX_COUNT} 張。
-              </p>
+              <PhotoPrivacy ocrPoints={ocrPoints} gradePoints={gradePoints} />
               <QuotaSummary quota={quota} />
               {photoRisky && (
-                <label className="flex cursor-pointer items-start gap-2 text-sm">
+                <label className="flex cursor-pointer items-start gap-2 text-meta">
                   <input
                     type="checkbox"
                     checked={photoRiskAccepted}
@@ -953,7 +949,7 @@ function CustomEssayAttempt() {
                   <span>照片可能看不清楚（見上方提醒）。我了解辨識不出來仍會扣 {ocrPoints} 點，仍要送出辨識。</span>
                 </label>
               )}
-              <p className="text-sm">{customPhotoRule(ocrPoints)}</p>
+              <p className="text-meta">{customPhotoRule(ocrPoints)}</p>
               {showConfirm ? (
                 <RequirementsConfirm pending={pending} {...requirementsHandlers} />
               ) : (
@@ -968,11 +964,11 @@ function CustomEssayAttempt() {
                 </button>
               )}
               {reqStatus && (
-                <p role="status" className="text-sm">
+                <p role="status" className="text-meta">
                   {reqStatus}
                 </p>
               )}
-              {!check.ok && <p className="text-sm text-muted">題目還要修改：{promptProblem}</p>}
+              {!check.ok && <p className="text-meta text-muted">題目還要修改：{promptProblem}</p>}
               {error && <ErrorMessage view={error} />}
             </>
           ) : customOff || access.state === 'ready' ? (
@@ -986,7 +982,7 @@ function CustomEssayAttempt() {
             </Notice>
           ) : (
             <>
-              <p className="text-[0.95rem]">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。</p>
+              <p className="text-base">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。</p>
               <AiAccessNotice access={access} compact />
             </>
           )}

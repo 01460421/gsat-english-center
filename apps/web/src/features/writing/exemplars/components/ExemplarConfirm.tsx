@@ -42,7 +42,6 @@ import { customWordTargets, siteWordTargets, wordTargetLines } from '../lib/word
 import { ExemplarAccessNotice, useExemplarAccess } from './ExemplarAccess';
 import { ExemplarSiteMatchDialog } from './ExemplarSiteMatchDialog';
 import { SitePromptPreview } from './SitePromptPreview';
-import { cardCompactCls } from '../../../../components/ui/Card';
 import { alertCls } from '../../../../components/ui/Alert';
 
 export type ConfirmTarget = { kind: 'site'; groupId: string } | { kind: 'custom'; prompt: CustomEssayPromptInput & { figure_text: string | null } };
@@ -171,7 +170,7 @@ export function ExemplarConfirm({
   const skipLock = () => setLockPassed(true);
 
   const heading = (
-    <h2 id="exemplar-confirm-h" ref={headingRef} tabIndex={-1} className="text-lg font-semibold focus:outline-none">
+    <h2 id="exemplar-confirm-h" ref={headingRef} tabIndex={-1} className="text-section font-bold focus:outline-none">
       確認題目與點數
     </h2>
   );
@@ -180,7 +179,7 @@ export function ExemplarConfirm({
   let preview: ReactNode = null;
   if (target.kind === 'custom') {
     preview = (
-      <section aria-label="題目" className={cardCompactCls}>
+      <section aria-label="題目">
         <CustomPromptView prompt={{ ...target.prompt, paragraphs: target.prompt.paragraphs ?? null, min_words: target.prompt.min_words ?? null, max_words: target.prompt.max_words ?? null }} />
       </section>
     );
@@ -203,7 +202,7 @@ export function ExemplarConfirm({
   } else {
     preview = (
       <div className="space-y-1">
-        <p className="font-semibold">{site.value.task.title}</p>
+        <p className="text-card font-bold">{site.value.task.title}</p>
         <SitePromptPreview site={site.value} />
       </div>
     );
@@ -212,7 +211,7 @@ export function ExemplarConfirm({
   const attemptPath = groupId ? attemptPathOf('essay', groupId) : null;
 
   return (
-    <section aria-labelledby="exemplar-confirm-h" className="space-y-4" id="exemplar-confirm">
+    <section aria-labelledby="exemplar-confirm-h" className="space-y-5" id="exemplar-confirm">
       {heading}
       {preview}
       {bank && !lockPassed ? (
@@ -237,7 +236,7 @@ export function ExemplarConfirm({
             </Notice>
           )}
           {targets && blockedMessage === null && (
-            <div className="space-y-1 text-[0.95rem]" data-testid="exemplar-word-targets">
+            <div className="space-y-1 text-base" data-testid="exemplar-word-targets">
               {wordTargetLines(targets).map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -249,11 +248,11 @@ export function ExemplarConfirm({
             </Notice>
           ) : ready ? (
             statusLoading ? (
-              <p role="status" className="text-sm text-muted">
+              <p role="status" className="text-meta text-muted">
                 讀取點數中…
               </p>
             ) : (
-              <div role="status" className="space-y-1 text-[0.95rem]">
+              <div role="status" className="space-y-1 text-base">
                 {points.lines.map((line) => (
                   <p key={line} className={points.blocked ? 'font-semibold text-bad' : undefined}>
                     {line}
@@ -264,7 +263,7 @@ export function ExemplarConfirm({
           ) : (
             <>
               <ExemplarAccessNotice access={access} />
-              {cached && access.state !== 'closed' && <p className="text-sm">{CACHED_NEEDS_APPROVAL}</p>}
+              {cached && access.state !== 'closed' && <p className="text-meta">{CACHED_NEEDS_APPROVAL}</p>}
             </>
           )}
           <div className="flex flex-wrap items-center gap-2">
@@ -277,12 +276,12 @@ export function ExemplarConfirm({
               {target.kind === 'site' ? '換一題' : '修改題目'}
             </button>
           </div>
-          {lockOnSubmit && canSubmit && <p className="text-sm text-muted">{BANK_LOCK_ON_SUBMIT}</p>}
+          {lockOnSubmit && canSubmit && <p className="text-meta text-muted">{BANK_LOCK_ON_SUBMIT}</p>}
           {lockError && (
-            <p role="alert" className="text-sm text-bad">
+            <p role="alert" className="text-meta text-bad">
               {BANK_LOCK_STORAGE_ERROR}
               {attemptPath && (
-                <Link to={attemptPath} className="ml-1 font-medium text-primary underline underline-offset-2">
+                <Link to={attemptPath} className="ml-1 underline">
                   {BANK_LOCK_GO}
                 </Link>
               )}

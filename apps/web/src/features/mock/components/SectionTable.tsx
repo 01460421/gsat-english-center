@@ -4,6 +4,7 @@
  */
 import { formatDuration } from '../../exams/labels';
 import { formatPoints } from '../../exams/scoring';
+import { ScrollRegion, stickyFirstColCls, tableCls, tdCls, thCls } from '../../../components/ui/Table';
 import type { MockReport } from '../report';
 
 function minutes(sec: number): string {
@@ -20,29 +21,29 @@ function diffText(value: number): string {
 export function SectionTable({ report }: { report: MockReport }) {
   const showNational = !report.noNationalStats;
   return (
-    <div className="overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label="各大題得分與用時">
-      <table className="w-full min-w-[34rem] border-collapse text-sm">
+    <ScrollRegion label="各大題得分與用時">
+      <table className={`${tableCls} min-w-[34rem]`}>
         <caption className="sr-only">各大題得分、用時與全國期望得分</caption>
         <thead>
-          <tr className="border-b border-line bg-surface-2 text-left">
-            <th scope="col" className="px-3 py-2 font-medium">
+          <tr>
+            <th scope="col" className={`${thCls} ${stickyFirstColCls} pl-0`}>
               大題
             </th>
-            <th scope="col" className="px-3 py-2 font-medium">
+            <th scope="col" className={thCls}>
               得分／配分
             </th>
-            <th scope="col" className="px-3 py-2 font-medium">
+            <th scope="col" className={thCls}>
               答對
             </th>
-            <th scope="col" className="px-3 py-2 font-medium">
+            <th scope="col" className={thCls}>
               用時／建議
             </th>
             {showNational && (
               <>
-                <th scope="col" className="px-3 py-2 font-medium">
+                <th scope="col" className={thCls}>
                   全國期望得分
                 </th>
-                <th scope="col" className="px-3 py-2 font-medium">
+                <th scope="col" className={thCls}>
                   你 − 全國
                 </th>
               </>
@@ -53,16 +54,16 @@ export function SectionTable({ report }: { report: MockReport }) {
           {report.sections.map((s) => {
             const over = s.suggestedSec !== null && s.timeSec > s.suggestedSec * 1.2;
             return (
-              <tr key={s.sectionId} className="border-b border-line last:border-0">
-                <th scope="row" className="px-3 py-2 text-left font-normal whitespace-nowrap">
+              <tr key={s.sectionId}>
+                <th scope="row" className={`${tdCls} ${stickyFirstColCls} pl-0 font-semibold whitespace-nowrap`}>
                   {s.label}
                 </th>
-                <td className="px-3 py-2 tabular-nums whitespace-nowrap">
+                <td className={`${tdCls} whitespace-nowrap tabular-nums`}>
                   {formatPoints(s.earned)}／{formatPoints(s.max)}
-                  {s.pendingMax > 0 && <span className="block text-xs text-bad">（{formatPoints(s.pendingMax)} 分待自評）</span>}
+                  {s.pendingMax > 0 && <span className="block text-meta text-muted">（{formatPoints(s.pendingMax)} 分待自評）</span>}
                 </td>
-                <td className="px-3 py-2 tabular-nums whitespace-nowrap">{s.autoCount > 0 ? `${s.correctCount}／${s.autoCount}` : '—'}</td>
-                <td className="px-3 py-2 tabular-nums whitespace-nowrap">
+                <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{s.autoCount > 0 ? `${s.correctCount}／${s.autoCount}` : '—'}</td>
+                <td className={`${tdCls} whitespace-nowrap tabular-nums`}>
                   <span className={over ? 'font-semibold text-bad' : ''} title={formatDuration(s.timeSec)}>
                     {minutes(s.timeSec)}
                   </span>
@@ -71,8 +72,8 @@ export function SectionTable({ report }: { report: MockReport }) {
                 </td>
                 {showNational && (
                   <>
-                    <td className="px-3 py-2 tabular-nums whitespace-nowrap">{s.national === null ? '—' : formatPoints(s.national)}</td>
-                    <td className="px-3 py-2 tabular-nums whitespace-nowrap">
+                    <td className={`${tdCls} whitespace-nowrap tabular-nums`}>{s.national === null ? '—' : formatPoints(s.national)}</td>
+                    <td className={`${tdCls} whitespace-nowrap tabular-nums`}>
                       {s.national === null || s.pendingMax > 0 ? '—' : diffText(s.earned - s.national)}
                     </td>
                   </>
@@ -82,24 +83,24 @@ export function SectionTable({ report }: { report: MockReport }) {
           })}
         </tbody>
         <tfoot>
-          <tr className="border-t border-line font-semibold">
-            <th scope="row" className="px-3 py-2 text-left">
+          <tr className="font-bold">
+            <th scope="row" className={`${tdCls} ${stickyFirstColCls} pl-0 text-left`}>
               合計
             </th>
-            <td className="px-3 py-2 tabular-nums">
+            <td className={`${tdCls} tabular-nums`}>
               {formatPoints(report.raw)}／{formatPoints(report.fullScore)}
             </td>
-            <td className="px-3 py-2" />
-            <td className="px-3 py-2 tabular-nums whitespace-nowrap">
+            <td className={tdCls} />
+            <td className={`${tdCls} whitespace-nowrap tabular-nums`}>
               {minutes(report.usedSec)}
-              {report.awaySec > 0 && <span className="block text-xs font-normal text-muted">含離開頁面 {minutes(report.awaySec)}</span>}
+              {report.awaySec > 0 && <span className="block text-meta font-normal text-muted">含離開頁面 {minutes(report.awaySec)}</span>}
             </td>
             {showNational && (
               <>
-                <td className="px-3 py-2 tabular-nums">
+                <td className={`${tdCls} tabular-nums`}>
                   {report.nationalTotal !== null ? formatPoints(report.nationalTotal) : report.nationalPartial ? `${formatPoints(report.nationalPartial.national)}*` : '—'}
                 </td>
-                <td className="px-3 py-2 tabular-nums">
+                <td className={`${tdCls} tabular-nums`}>
                   {report.pendingMax > 0
                     ? '—'
                     : report.nationalTotal !== null
@@ -113,13 +114,13 @@ export function SectionTable({ report }: { report: MockReport }) {
           </tr>
         </tfoot>
       </table>
-    </div>
+    </ScrollRegion>
   );
 }
 
 export function SectionTableNotes({ report }: { report: MockReport }) {
   return (
-    <ul className="mt-2 ml-5 list-disc space-y-1 text-xs text-muted">
+    <ul className="mt-3 ml-5 list-disc max-w-3xl space-y-1 text-meta text-muted">
       <li>建議時間是本站依題量估計的參考值（合計 100 分鐘）；用時只算頁面開著、停在該大題的時間，離開頁面的時間另計。</li>
       {report.noNationalStats ? (
         <li>參考試卷沒有全國答題統計，所以沒有全國期望得分。</li>

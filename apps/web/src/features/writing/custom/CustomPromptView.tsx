@@ -18,27 +18,27 @@ export interface CustomPromptViewValue {
 
 export function CustomPromptView({ prompt, compact = false }: { prompt: CustomPromptViewValue; compact?: boolean }) {
   if (prompt.hidden) {
-    return <p className="text-[0.95rem] text-muted">{prompt.text}</p>;
+    return <p className="text-base text-muted">{prompt.text}</p>;
   }
   const requirement = requirementLabel(prompt);
   if (compact) {
     return (
       <div className="space-y-1">
-        <p className="line-clamp-2 whitespace-pre-line text-[0.95rem] [overflow-wrap:anywhere]">{prompt.text}</p>
-        <p className="text-sm font-medium">要求：{requirement ?? '沒有設定段數與字數'}</p>
+        <p className="line-clamp-2 whitespace-pre-line text-base [overflow-wrap:anywhere]">{prompt.text}</p>
+        <p className="font-bold">要求：{requirement ?? '沒有設定段數與字數'}</p>
       </div>
     );
   }
   return (
     <div className="space-y-2">
-      <p className="whitespace-pre-line text-[0.95rem] [overflow-wrap:anywhere]">{prompt.text}</p>
+      <p className="whitespace-pre-line text-base [overflow-wrap:anywhere]">{prompt.text}</p>
       {prompt.figure_text && (
-        <div className="rounded-xl bg-surface-2 p-3 text-[0.95rem]">
-          <p className="text-sm font-semibold">圖片描述：</p>
+        <div className="rounded-control bg-surface-2 p-3 text-base">
+          <p className="text-meta font-semibold">圖片描述：</p>
           <p className="mt-1 whitespace-pre-line [overflow-wrap:anywhere]">{prompt.figure_text}</p>
         </div>
       )}
-      {requirement && <p className="text-sm font-medium">要求：{requirement}</p>}
+      {requirement && <p className="font-bold">要求：{requirement}</p>}
     </div>
   );
 }

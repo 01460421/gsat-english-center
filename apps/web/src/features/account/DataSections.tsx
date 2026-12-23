@@ -7,10 +7,11 @@
 import { DELETE_ACCOUNT_CONFIRM, RECENT_LOGIN_MINUTES_SENSITIVE, type DeleteMeBody } from '@gsat/shared';
 import { Download, Trash2 } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
+import { SideSection } from '../../components/ui/SideSection';
 import { apiDelete, apiGet, useMe } from '../../lib/api';
 import { clearLocalWritingData } from '../writing/lib/drafts';
 import { errorCode, errorMessage } from '../../lib/apiErrors';
-import { btnDanger, btnSecondary, cardCls, fieldCls, labelCls, sectionTitleCls } from './styles';
+import { btnDanger, btnSecondary, fieldCls, labelCls } from './styles';
 import { Notice, ReauthPrompt } from './ui';
 
 
@@ -54,12 +55,11 @@ export function ExportSection({ reauthNext = '/account' }: { reauthNext?: string
   }
 
   return (
-    <section className={cardCls}>
-      <h2 className={sectionTitleCls}>匯出我的資料</h2>
-      <p className="mt-2 text-[0.95rem]">
+    <SideSection title="匯出我的資料">
+      <p>
         下載一份 JSON 檔，包含帳號資料、同意紀錄、寫作與批改紀錄、學習聊天的對話，以及學習助手的題目、解析與學習報告。手寫作文與題目照片在辨識後就已刪除，不在其中。
       </p>
-      <p className="mt-1 text-sm text-muted">{SENSITIVE_HINT}</p>
+      <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <button type="button" onClick={onExport} disabled={busy} className={`${btnSecondary} mt-3`}>
         <Download aria-hidden="true" className="size-4" />
         {busy ? '準備中…' : '匯出我的資料'}
@@ -75,7 +75,7 @@ export function ExportSection({ reauthNext = '/account' }: { reauthNext?: string
           {state.kind === 'error' && <Notice tone="error">{state.message}</Notice>}
         </div>
       )}
-    </section>
+    </SideSection>
   );
 }
 
@@ -109,12 +109,11 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
   }
 
   return (
-    <section className="rounded-card border border-bad-line bg-surface p-4 sm:p-5 lg:p-6">
-      <h2 className={sectionTitleCls}>刪除帳號</h2>
-      <p className="mt-2 text-[0.95rem]">
+    <SideSection title="刪除帳號">
+      <p>
         刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿也會清除。需要的話，請先匯出資料。
       </p>
-      <p className="mt-1 text-sm text-muted">{SENSITIVE_HINT}</p>
+      <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <form onSubmit={onSubmit} className="mt-3 space-y-3">
         <div>
           <label htmlFor={inputId} className={labelCls}>
@@ -129,11 +128,11 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
             autoComplete="off"
             className={fieldCls}
           />
-          <p id={hintId} className="mt-1 text-sm text-muted">
+          <p id={hintId} className="mt-1 text-meta text-muted">
             輸入完全相同的文字後，刪除按鈕才會啟用。
           </p>
         </div>
-        <button type="submit" disabled={!matches || busy} className={btnDanger}>
+        <button type="submit" disabled={!matches || busy} className={`${btnDanger} -ml-5 lg:-ml-4`}>
           <Trash2 aria-hidden="true" className="size-4" />
           {busy ? '刪除中…' : '永久刪除我的帳號'}
         </button>
@@ -148,6 +147,6 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
           {state.kind === 'error' && <Notice tone="error">{state.message}</Notice>}
         </div>
       )}
-    </section>
+    </SideSection>
   );
 }

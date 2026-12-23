@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { chooseOption } from './support/options';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const YEARS = [115, 114, 113, 112, 111];
@@ -45,12 +46,15 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(scroll).toBeLessThanOrEqual(client);
 }
 
-/** main 裡看得到的按鈕、連結、選項標籤至少 44px 高（行內文字連結除外）。 */
+/** main 裡看得到的按鈕、連結、選項標籤：手機至少 44px 高、桌機是共用元件的緊湊尺寸 36px（highlighter-redesign.md §5；行內文字連結除外）。 */
 async function smallTargets(page: Page) {
-  return page.locator('main').evaluate((main) =>
+  const min = (page.viewportSize()?.width ?? 0) < 1024 ? 43.5 : 35.5;
+  return page.locator('main').evaluate(
+    (main, min) =>
     [...main.querySelectorAll<HTMLElement>('button, a[href], summary, label')]
-      .filter((el) => el.checkVisibility() && el.getBoundingClientRect().height < 43.5)
+      .filter((el) => el.checkVisibility() && el.getBoundingClientRect().height < min)
       .map((el) => `${el.tagName} ${(el.textContent ?? '').trim().slice(0, 20)} ${el.getBoundingClientRect().height}`),
+    min,
   );
 }
 
@@ -82,14 +86,19 @@ test('練習模式：看答案、篩選（重新整理還在）、放大圖、�
   await page.getByRole('button', { name: '開始作答' }).click();
   const first = items[0] as RawItem;
   const q1 = card(page, first.label);
-  await q1.getByRole('radio', { name: new RegExp(`^\\(${first.answer}\\)`) }).check();
+  await chooseOption(q1.getByRole('radio', { name: new RegExp(`^${first.answer}`) }));
   await expect(q1).not.toContainText('答對率');
   await q1.getByRole('button', { name: '看答案' }).click();
   await expect(q1.getByText('答對', { exact: true })).toBeVisible();
   await expect(q1).toContainText(`全國答對率 ${Math.round((first.stats?.P ?? 0) * 100)}%（官方統計）`);
 
+  // 手機的篩選收在「篩選」按鈕後面，桌機直接看得到。
+  const filterButton = page.getByRole('button', { name: '篩選', exact: true });
+  const inSheet = await filterButton.isVisible();
+  if (inSheet) await filterButton.click();
   await page.getByText('地理', { exact: true }).click();
   await page.getByText('難', { exact: true }).click();
+  if (inSheet) await page.getByRole('button', { name: /^看 \d+ 題$/ }).click();
   await expect(page).toHaveURL(/subject=geography&level=hard/);
   const expected = items.filter((i) => i.subject === 'geography' && i.stats && Math.round(i.stats.P * 100) < 40);
   await expect(page.locator('[id^="sq-"]')).toHaveCount(expected.length);
@@ -123,7 +132,7 @@ test('考試模式：整份作答、交卷看成績，列表顯示分數', async
   for (const [n, item] of singles.entries()) {
     // 第一題故意答錯。
     const pick = n === 0 ? ['A', 'B', 'C', 'D'].find((o) => o !== item.answer) : item.answer;
-    await card(page, item.label).getByRole('radio', { name: new RegExp(`^\\(${pick}\\)`) }).check();
+    await chooseOption(card(page, item.label).getByRole('radio', { name: new RegExp(`^${pick}`) }));
   }
   await page.getByRole('button', { name: '交卷' }).click();
   await expect(page.getByRole('button', { name: '繼續作答' })).toBeFocused();
@@ -137,7 +146,7 @@ test('考試模式：整份作答、交卷看成績，列表顯示分數', async
   await expectNoHorizontalOverflow(page);
   await shot(page, testInfo, 'results');
   await page.goto('/social');
-  await expect(page.getByRole('link', { name: /115 學年度/ })).toContainText(`已交卷・單選 ${earned}／${max}`);
+  await expect(page.getByRole('link', { name: /^115 社會/ })).toContainText(`已交卷・單選 ${earned}／${max}`);
   expect(errors).toEqual([]);
 });
 

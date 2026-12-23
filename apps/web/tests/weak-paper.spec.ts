@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { FEATURES_ASSISTANT_ON, collectErrors, expectNoHorizontalOverflow, fakeAssist, fakeBackend, fakeReports, signedInMe } from './support/backend';
+import { chooseOption } from './support/options';
 import { reportDetail } from '../src/features/assistant/testing/report';
 
 const PREVIEW = '?weakpaper=preview&paperseed=20261023';
@@ -269,7 +270,7 @@ test.describe('加強卷', () => {
     await page.getByRole('button', { name: '不預估，直接開始' }).click();
     await expect(page.getByRole('timer')).toHaveAccessibleName(new RegExp(`^剩餘時間 (${minutes} 分鐘|${minutes - 1} 分)`));
     const q1 = page.locator('#q-1').getByRole('radio').first();
-    await q1.check();
+    await chooseOption(q1);
     await page.reload();
     await expect(page.getByText(/已接續上次的作答進度/)).toBeVisible();
     await page.getByRole('navigation', { name: '大題導覽' }).getByRole('button', { name: /^1\. / }).click();
@@ -464,7 +465,7 @@ test.describe('加強卷', () => {
     await page.goto('/assistant');
     await expect(page.getByRole('link', { name: /加強卷/ }).first()).toHaveAttribute('href', '/assistant/papers');
     await page.goto('/mock');
-    await expect(page.getByRole('link', { name: '依弱點組卷、隨機抽題 →' })).toHaveAttribute('href', '/assistant/papers');
+    await expect(page.getByRole('link', { name: '依弱點組卷、隨機抽題' })).toHaveAttribute('href', '/assistant/papers');
 
     // 學習報告：「待加強」下方帶這一版的 id；讀書計畫的題型練習與模擬考項目有「組加強卷」。
     await page.goto('/assistant/report/1');

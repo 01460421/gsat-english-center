@@ -19,6 +19,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { FeaturesResponse } from '@gsat/shared';
+import { chooseOption } from '../support/options';
 import {
   ADMIN_HEALTH,
   ADMIN_USAGE,
@@ -306,7 +307,7 @@ async function answerRadios(page: Page, n: number): Promise<number> {
     const radios = cards.nth(i).getByRole('radio');
     const total = await radios.count();
     const radio = radios.nth(i % Math.max(total, 1));
-    await radio.check();
+    await chooseOption(radio);
     await expect(radio).toBeChecked();
   }
   return count;
@@ -440,16 +441,16 @@ for (const [name, url, who, opts] of STATIC) {
   });
 }
 
-// ── 版面：「更多」面板（只有 < lg）與帳號選單 ──
+// ── 版面：頂端列的選單（只有 < lg）與帳號選單 ──
 
-test('01-home__more-sheet', async ({ page }, testInfo) => {
+test('01-home__phone-menu', async ({ page }, testInfo) => {
   const c = await setup(page, testInfo, 'anon');
-  test.skip(!c.narrow, '「更多」面板只在 < 1024px 出現');
+  test.skip(!c.narrow, '頂端列的選單只在 < 1024px 出現');
   await open(c, '/');
-  await page.getByRole('navigation', { name: '主要導覽' }).getByRole('button', { name: '更多' }).click();
-  await expect(page.getByRole('dialog', { name: '全部功能' })).toBeVisible();
-  // 面板是固定在視窗底部的對話框：截視窗（不是整頁）。
-  await c.shot('01-home__more-sheet', { fullPage: false });
+  await page.getByRole('button', { name: '選單' }).click();
+  await expect(page.getByRole('list', { name: '選單' })).toBeVisible();
+  // 選單接在黏住的頂端列下面：截視窗（不是整頁）。
+  await c.shot('01-home__phone-menu', { fullPage: false });
 });
 
 test('01-home__account-menu', async ({ page }, testInfo) => {
@@ -548,9 +549,9 @@ test('33-exam-paper__practice-flow', async ({ page }, testInfo) => {
   const c = await setup(page, testInfo, 'anon');
   await open(c, '/exams/gsat-115');
   await page.getByRole('button', { name: '開始作答' }).click();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   const q35 = page.locator('#q-35');
-  await q35.getByRole('radio', { name: /^\(C\)/ }).check();
+  await chooseOption(q35.getByRole('radio', { name: /^C/ }));
   await q35.getByRole('button', { name: '看答案' }).click();
   await expect(q35.getByTestId('question-feedback')).toContainText('全國答對率');
   await c.shot('33-exam-paper__practice-answered');
@@ -562,7 +563,7 @@ test('33-exam-paper__exam-flow', async ({ page }, testInfo) => {
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await page.getByRole('button', { name: '第 11 題空格，未作答' }).click();
   await page.getByRole('group', { name: '第 11 題的選項' }).getByRole('button', { name: /it turns out/ }).click();
   await page.getByRole('button', { name: '第 21 題空格，未作答' }).click();
@@ -587,9 +588,9 @@ test('34-mock-session__flow', async ({ page }, testInfo) => {
   await page.getByRole('spinbutton', { name: /你覺得這次會考幾分/ }).fill('60');
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await page.locator('#q-1').getByRole('button', { name: '標記第 1 題，稍後檢查' }).click();
-  await page.locator('#q-2').getByRole('radio').first().check();
+  await chooseOption(page.locator('#q-2').getByRole('radio').first());
   await expectAnswered(page, 2);
   await c.shot('34-mock-session__in-progress');
   const nav = page.getByRole('navigation', { name: '大題導覽' });
@@ -740,7 +741,7 @@ test('records__flow', async ({ page }, testInfo) => {
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await expectAnswered(page, 1);
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('button', { name: '確定交卷' }).click();

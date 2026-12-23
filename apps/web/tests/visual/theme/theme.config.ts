@@ -2,7 +2,7 @@
  * 全站 CSS 改版（docs/design/css-overhaul.md）的前後對照截圖與版面量測：手機 390×844、桌機 1280×800，淺色與深色。
  *
  * 和上一層的工具分工：`../visual.config.ts` 證明「逐像素不變」，`../audit/` 是桌機改版的前後對照；這裡給 CSS 改版的每個 PR
- * 截「主要路由 × 兩種寬度 × 兩種主題」，同時量每頁的水平溢出、過小的字與點擊目標、CLS 與 axe 的對比問題（_meta/*.json）。
+ * 截「每個路由 × 兩種寬度 × 兩種主題」，同時量每頁的水平溢出、過小的字與點擊目標、CLS 與 axe 的問題（_meta/*.json）。
  * 不在 `npm run test:e2e`（只收 *.spec.ts）與 vitest 裡；`npm run typecheck` 會檢查。
  *
  * 環境變數：
@@ -11,7 +11,7 @@
  *   THEME_SHOTS_PORT    vite preview 的連接埠；預設 4431
  *   THEME_SHOTS_THEMES  light、dark 或 light,dark；預設 light
  *   THEME_SHOTS_VIEWPORTS  360、390、430、1280 的任意組合（逗號分隔）；預設 390,1280
- *   THEME_SHOTS_AXE     axe-core 的 axe.min.js 路徑；有給才跑 axe（只檢查 color-contrast）
+ *   THEME_SHOTS_AXE     axe-core 的 axe.min.js 路徑；有給才跑 axe（WCAG 2.x A／AA 的規則）
  *
  * 用法（在 apps/web）：
  *   THEME_SHOTS_OUT=../../.shots/before npx playwright test -c tests/visual/theme/theme.config.ts

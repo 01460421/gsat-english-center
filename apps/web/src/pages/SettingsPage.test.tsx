@@ -55,9 +55,9 @@ describe('設定頁的帳號區塊', () => {
     mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': signedInMe() });
     renderApp('/settings');
     const section = await accountSection();
-    await waitFor(() => expect(section.getByRole('link', { name: '我的帳號' })).toHaveAttribute('href', '/account'));
-    expect(section.getByRole('link', { name: 'AI 批改申請' })).toHaveAttribute('href', '/ai/apply');
-    expect(section.getByRole('link', { name: '寫作練習' })).toHaveAttribute('href', '/writing');
+    await waitFor(() => expect(section.getByRole('link', { name: /^我的帳號/ })).toHaveAttribute('href', '/account'));
+    expect(section.getByRole('link', { name: /^AI 批改申請/ })).toHaveAttribute('href', '/ai/apply');
+    expect(section.getByRole('link', { name: /^寫作練習/ })).toHaveAttribute('href', '/writing');
   });
 });
 

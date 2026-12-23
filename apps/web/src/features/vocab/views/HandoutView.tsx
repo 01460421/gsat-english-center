@@ -6,10 +6,10 @@
  *   - 上次用的類型、選項、級別與範圍記在 localStorage（handout/options.ts）；來源不記。錯題本預設的「依來源順序」不寫進記住的設定。
  *   - 摘要的字數用索引就能算；題數與頁數要用到例句，所以打開後自動載入選字涵蓋的各級檔案（同一頁只下載一次）。
  *   - 選句、挖空、出題都在這個 lazy chunk 的主執行緒做完（handout/assemble.ts，600 字約 0.1 秒），PDF 在 Worker 排版。
- * 手機單欄；桌機（≥ lg）卡片置中，主欄到 ws 寬度時分成左欄（類型、選字、選項）與右欄（摘要與下載，不 sticky），
+ * 手機單欄；桌機（≥ lg）主欄到 ws 寬度時分成左欄（類型、選字、選項）與右欄（摘要與下載，不 sticky），
  * 只有一棵樹，分欄只靠 CSS（desktop-ui R4）。
  */
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import type { VocabEntry, VocabLevel } from '../../../data/vocab';
@@ -29,9 +29,10 @@ import { ErrorBlock, LoadingBlock } from '../ui/common';
 import { HandoutOptions } from '../ui/HandoutOptions';
 import { HandoutSourcePicker, type SourceKind } from '../ui/HandoutSourcePicker';
 import { HandoutSummary } from '../ui/HandoutSummary';
-import { btnText, cardCls } from '../ui/styles';
+import { btnLink, sectionTitleCls } from '../ui/styles';
 import { useLoad } from '../ui/useLoad';
-import { optionCardTopCls } from '../../../components/ui/Check';
+import { calloutCls } from '../../../components/ui/Card';
+import { Check, choiceListCls } from '../../../components/ui/Check';
 
 const ERROR_TEXT: PdfErrorTextMap = {
   unsupported: '這個瀏覽器無法產生 PDF。請更新到最新版的 Safari、Chrome、Edge 或 Firefox 後再試。',
@@ -216,13 +217,13 @@ export default function HandoutView() {
       : undefined;
 
   return (
-    <section aria-labelledby={titleId} className="space-y-4 lg:mx-auto lg:max-w-3xl lg:@ws/main:max-w-5xl">
-      <button type="button" onClick={close} className={btnText}>
-        <ArrowLeft aria-hidden="true" className="size-4" />
+    <section aria-labelledby={titleId} className="space-y-3">
+      <button type="button" onClick={close} className={`${btnLink} -mt-3`}>
+        <ChevronLeft aria-hidden="true" className="size-4" />
         返回
       </button>
-      <div className={cardCls}>
-        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-xl font-semibold focus:outline-none">
+      <div className="pb-3">
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-title leading-tight focus:outline-none">
           做成講義
         </h2>
         <p className="mt-1 text-muted">在瀏覽器裡產生 A4 PDF，可以直接列印。每份都附句意填空，答案在最後、可以拆下。</p>
@@ -230,12 +231,10 @@ export default function HandoutView() {
       {index.status === 'loading' && <LoadingBlock label="正在載入單字表…" />}
       {index.status === 'error' && <ErrorBlock error={index.error} onRetry={index.retry} title="單字表載入失敗" />}
       {index.status === 'ready' && (
-        <div className="space-y-4 lg:@ws/main:grid lg:@ws/main:grid-cols-[minmax(0,1fr)_18rem] lg:@ws/main:items-start lg:@ws/main:gap-4 lg:@ws/main:space-y-0">
-          <div className="min-w-0 space-y-4">
-            <div className={cardCls}>
-              <TypePicker kind={kind} onChange={setKind} disabled={download.busy} />
-            </div>
-            <div className={cardCls}>
+        <div className="space-y-6 lg:@ws/main:grid lg:@ws/main:grid-cols-[minmax(0,1fr)_20rem] lg:@ws/main:items-start lg:@ws/main:gap-12 lg:@ws/main:space-y-0">
+          <div className="min-w-0 space-y-6">
+            <TypePicker kind={kind} onChange={setKind} disabled={download.busy} />
+            <div className="border-t border-line pt-6">
               <HandoutSourcePicker
                 kind={sourceKind}
                 onKind={setSourceKind}
@@ -259,7 +258,7 @@ export default function HandoutView() {
                 disabled={download.busy}
               />
             </div>
-            <div className={cardCls}>
+            <div className="border-t border-line pt-6">
               <HandoutOptions
                 kind={kind}
                 options={effectiveOptions}
@@ -271,7 +270,7 @@ export default function HandoutView() {
               />
             </div>
           </div>
-          <div className={`${cardCls} min-w-0`}>
+          <div className={`${calloutCls} min-w-0 lg:p-5`}>
             {levelData.status === 'error' ? (
               <ErrorBlock error={levelData.error} onRetry={levelData.retry} title="單字資料載入失敗" />
             ) : (
@@ -297,19 +296,20 @@ function TypePicker({ kind, onChange, disabled }: { kind: VocabHandoutKind; onCh
   const name = useId();
   return (
     <fieldset className="min-w-0" disabled={disabled}>
-      <legend className="text-lg font-semibold">講義類型</legend>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <legend className={sectionTitleCls}>講義類型</legend>
+      <div className={`mt-2 ${choiceListCls} max-w-xl`}>
         {HANDOUT_KINDS.map((k) => (
-          <label
+          <Check
             key={k}
-            className={`${optionCardTopCls} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary`}
-          >
-            <input type="radio" className="mt-1 size-4 shrink-0" name={name} value={k} checked={kind === k} onChange={() => onChange(k)} />
-            <span className="min-w-0 break-words">
-              <span className="font-semibold">{HANDOUT_TYPES[k].label}</span>
-              <span className="block text-sm text-muted">{HANDOUT_TYPES[k].description}</span>
-            </span>
-          </label>
+            type="radio"
+            card
+            name={name}
+            value={k}
+            checked={kind === k}
+            onChange={() => onChange(k)}
+            label={<span className="font-bold">{HANDOUT_TYPES[k].label}</span>}
+            description={HANDOUT_TYPES[k].description}
+          />
         ))}
       </div>
     </fieldset>

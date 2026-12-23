@@ -61,7 +61,7 @@ export function UnderlineTools({
     });
   };
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
+    <div className="flex flex-wrap items-center gap-2 text-meta">
       <button
         type="button"
         disabled={disabled}

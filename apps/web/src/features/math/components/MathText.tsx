@@ -25,6 +25,27 @@ export function Tex({ tex, display = false, katex: given }: { tex: string; displ
       console.warn('公式排版失敗，改顯示原文', err);
     }
   }, [katex, tex, display]);
+  // 獨立一行的公式真的超出寬度時才能聚焦捲動（鍵盤使用者也捲得到）。
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!display || !el || typeof ResizeObserver === 'undefined') return;
+    const sync = () => {
+      const wide = el.scrollWidth > el.clientWidth + 1;
+      if (wide) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', '算式（可左右捲動）');
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    };
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    sync();
+    return () => observer.disconnect();
+  }, [display, katex, tex]);
   if (display) return <span ref={ref} className="math-display block max-w-full overflow-x-auto overflow-y-hidden py-1" />;
   if (tex.length >= LONG_INLINE_TEX) {
     // 大多數公式在桌機一行放得下，只在窄螢幕才需要捲動；不另外加 tabIndex（每個長公式都多一個 Tab 停留點太吵），

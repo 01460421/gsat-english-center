@@ -30,24 +30,24 @@ export function ExemplarCompareTable({ view, your = null, headingLevel = 2 }: { 
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <section aria-labelledby="exemplar-compare-h" className="space-y-2">
-      <Heading id="exemplar-compare-h" className="text-lg font-semibold">
+      <Heading id="exemplar-compare-h" className="text-section font-bold">
         三版對照
       </Heading>
-      <div className="overflow-x-auto rounded-xl border border-line" role="region" aria-label="三版對照的表格" tabIndex={0}>
-        <table className="w-full border-collapse text-sm">
+      <div className="overflow-x-auto border-y border-line" role="region" aria-label="三版對照的表格" tabIndex={0}>
+        <table className="w-full border-collapse text-meta">
           <caption className="sr-only">三版對照（本站計算）</caption>
           <thead>
-            <tr className="bg-surface-2">
-              <th scope="col" className="px-3 py-2 text-left font-semibold">
+            <tr className="text-muted">
+              <th scope="col" className="py-2.5 pr-3 text-left font-medium">
                 項目
               </th>
               {view.essays.map((e) => (
-                <th key={e.level} scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
+                <th key={e.level} scope="col" className="px-3 py-2.5 text-right font-medium whitespace-nowrap">
                   {levelLabel(e.level)}
                 </th>
               ))}
               {your && (
-                <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
+                <th scope="col" className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">
                   {YOUR_ESSAY_LABEL}
                 </th>
               )}
@@ -56,37 +56,37 @@ export function ExemplarCompareTable({ view, your = null, headingLevel = 2 }: { 
           <tbody>
             {your && (
               <tr className="border-t border-line">
-                <th scope="row" className="px-3 py-2 text-left font-medium">
+                <th scope="row" className="py-2.5 pr-3 text-left font-medium">
                   分數
                 </th>
                 {view.essays.map((e) => (
-                  <td key={e.level} className="px-3 py-2 text-right tabular-nums whitespace-nowrap">
+                  <td key={e.level} className="px-3 py-2.5 text-right tabular-nums whitespace-nowrap">
                     目標 {levelBand(e.level)}
                   </td>
                 ))}
-                <td className="px-3 py-2 text-right font-semibold tabular-nums whitespace-nowrap">
+                <td className="px-3 py-2.5 text-right font-semibold tabular-nums whitespace-nowrap">
                   {your.score === null ? '—' : `你的分數 ${formatScore(your.score)}／${ESSAY_MAX_SCORE}`}
                 </td>
               </tr>
             )}
             {ROWS.map((r) => (
               <tr key={r.label} className="border-t border-line">
-                <th scope="row" className="px-3 py-2 text-left font-medium whitespace-nowrap">
+                <th scope="row" className="py-2.5 pr-3 text-left font-medium whitespace-nowrap">
                   {r.label}
                 </th>
                 {view.essays.map((e) => (
-                  <td key={e.level} className="px-3 py-2 text-right tabular-nums">
+                  <td key={e.level} className="px-3 py-2.5 text-right tabular-nums">
                     {r.cell(e.metrics)}
                   </td>
                 ))}
-                {your && <td className="px-3 py-2 text-right tabular-nums">{r.cell(your.metrics)}</td>}
+                {your && <td className="px-3 py-2.5 text-right tabular-nums">{r.cell(your.metrics)}</td>}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-muted">本站計算；轉承詞依本站轉承詞清單比對，是約略值。字數是英文單詞數，句數與句長只算正文段。</p>
-      {your && <p className="text-sm text-muted">{YOUR_ESSAY_NOTE}</p>}
+      <p className="text-meta text-muted">本站計算；轉承詞依本站轉承詞清單比對，是約略值。字數是英文單詞數，句數與句長只算正文段。</p>
+      {your && <p className="text-meta text-muted">{YOUR_ESSAY_NOTE}</p>}
     </section>
   );
 }

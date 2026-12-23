@@ -7,8 +7,8 @@
  *
  * 鍵盤：空白鍵或 Enter 翻卡、1–4 評分（只有這個分頁顯示中、而且焦點不在輸入框時才生效）。
  */
-import { FileText, Flame, Undo2 } from 'lucide-react';
-import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { FileText, Undo2 } from 'lucide-react';
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { Rating, type Grade } from 'ts-fsrs';
 import { forgetFailedLoads } from '../../../data/client';
@@ -33,13 +33,17 @@ import {
 import { formatCount, posText, zhSenseLabel } from '../lib/text';
 import { entriesById, fetchIndex, fetchLevels, peekIndex } from '../lib/vocabData';
 import { handoutLink } from '../navigation';
-import { getSrsStore, useSrs } from '../state';
-import { EmptyState, ErrorBlock, LevelBadge, LoadingBlock, SpeakButton, StorageNotice, WordLink } from '../ui/common';
+import { getSrsStore, useMistakes, useSrs } from '../state';
+import { ErrorBlock, LevelBadge, LoadingBlock, SpeakButton, StorageNotice, WordLink } from '../ui/common';
 import { ExampleSentence } from '../ui/ExampleSentence';
 import { LevelPicker } from '../ui/LevelPicker';
-import { btnPrimary, btnText, cardCls, labelCls, sectionTitleCls } from '../ui/styles';
+import { bigWordCls, btnLink, labelCls } from '../ui/styles';
 import { useLoad } from '../ui/useLoad';
+import { btn } from '../../../components/ui/buttons';
+import { Section } from '../../../components/ui/Card';
 import { Select } from '../../../components/ui/Field';
+import { Mark } from '../../../components/ui/Mark';
+import { ProgressSummary } from '../../progress/ProgressSummary';
 
 type Session =
   | { phase: 'loading' }
@@ -54,19 +58,6 @@ const STUDY_HOTKEYS: HotkeyDef[] = [
   { keys: SRS_GRADES.map((g) => g.key), description: `評分（${SRS_GRADES.map((g) => `${g.key} ${g.label}`).join('、')}）`, group: '這一頁', listOnly: true, run: noop },
 ];
 
-function Stat({ label, value, hint, icon }: { label: string; value: string; hint?: string; icon?: ReactNode }) {
-  return (
-    <div className="min-w-0 rounded-xl bg-surface-2 p-3 sm:p-4">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-0.5 flex items-center gap-1 text-2xl font-bold">
-        {icon}
-        {value}
-      </dd>
-      {hint && <dd className="text-xs text-muted">{hint}</dd>}
-    </div>
-  );
-}
-
 function StudySettings({ candidates }: { candidates: readonly SrsCandidate[] }) {
   const srs = useSrs();
   const settings = srs.value.settings;
@@ -78,11 +69,8 @@ function StudySettings({ candidates }: { candidates: readonly SrsCandidate[] }) 
   // 存檔裡的數字不在預設選項時（例如之後的版本開放自訂）也要列出來，下拉選單才不會顯示錯的值。
   const choices = [...new Set<number>([...DAILY_NEW_CHOICES, settings.daily_new])].sort((a, b) => a - b);
   return (
-    <section className={cardCls} aria-labelledby={`${dailyId}-title`}>
-      <h2 id={`${dailyId}-title`} className={sectionTitleCls}>
-        學習設定
-      </h2>
-      <div className="mt-3 space-y-4">
+    <Section title="學習設定">
+      <div className="space-y-5">
         <div className="max-w-xs">
           <label htmlFor={dailyId} className={labelCls}>
             每日新字數
@@ -114,17 +102,17 @@ function StudySettings({ candidates }: { candidates: readonly SrsCandidate[] }) 
           }}
           hint={levelWarning ? '至少要選一個級別。' : undefined}
         />
-        <ul className="space-y-1 text-sm text-muted">
+        <ul className="space-y-1 text-meta text-muted">
           {VOCAB_TIERS.map((t) => (
             <li key={t.id}>
-              <span className="font-medium text-fg">
+              <span className="font-semibold text-fg">
                 {t.label}（L{t.levels.join('、L')}）
               </span>
               ：{t.description}
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted">
+        <p className="max-w-3xl text-meta text-muted">
           新字依歷屆學測、指考出現次數由多到少排入；到期的複習不受學習範圍影響。
           {inRange.length > 0 &&
             (unlearned > 0
@@ -132,7 +120,7 @@ function StudySettings({ candidates }: { candidates: readonly SrsCandidate[] }) 
               : `目前範圍（L${settings.levels.join('、L')}）的 ${formatCount(inRange.length)} 個字都學過了，可以再加入其他級別。`)}
         </p>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -141,21 +129,21 @@ function CardBack({ entry, answerRef }: { entry: VocabEntry; answerRef: RefObjec
   const example = feedbackExample(entry);
   const senses = entry.zh.filter((z) => z.match);
   return (
-    <div ref={answerRef} tabIndex={-1} className="space-y-3 border-t border-line pt-4 focus:outline-none" aria-label="答案">
-      {entry.ipa && <p className="text-center text-muted">/{entry.ipa}/</p>}
-      <ul className="space-y-1">
+    <div ref={answerRef} tabIndex={-1} className="space-y-3 border-t border-line pt-5 focus:outline-none" aria-label="答案">
+      {entry.ipa && <p className="text-muted">/{entry.ipa}/</p>}
+      <ul className="space-y-1 text-lg font-semibold">
         {(senses.length > 0 ? senses : entry.zh.slice(0, 1)).map((z, i) => {
           const label = zhSenseLabel(z);
           return (
             <li key={i} className="flex gap-2">
-              {label && <span className="shrink-0 rounded bg-surface-2 px-1.5 text-sm leading-7 text-muted">{label}</span>}
+              {label && <span className="shrink-0 text-meta leading-7 font-normal text-muted">{label}</span>}
               <span className="min-w-0 break-words">{z.text}</span>
             </li>
           );
         })}
       </ul>
       {example && <ExampleSentence example={example} forms={forms} />}
-      <WordLink id={entry.id} className={btnText}>
+      <WordLink id={entry.id} className={btnLink}>
         看完整單字卡
       </WordLink>
     </div>
@@ -197,25 +185,25 @@ function StudyCard({
   }, [revealed, entry.id]);
 
   return (
-    <article className={cardCls} aria-label="學習卡片">
-      <div className="flex items-center justify-between gap-2 text-sm text-muted">
-        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isNew ? 'bg-badge-bg text-badge-fg' : 'bg-primary-soft text-primary'}`}>
-          {isNew ? '新字' : '複習'}
-        </span>
-        <span>還有 {remaining} 張</span>
+    <article aria-label="學習卡片">
+      <div className="flex items-center justify-between gap-2 text-meta text-muted">
+        <span>{isNew ? '新字' : '複習'}</span>
+        <span className="tabular-nums">還有 {remaining} 張</span>
       </div>
-      <div className="flex flex-col items-center gap-1 py-6 text-center">
-        <p lang="en" className="max-w-full text-4xl font-bold break-words">
-          {entry.word}
-        </p>
-        <p className="flex items-center gap-2 text-muted">
+      <div className={revealed ? 'pt-6 pb-5' : 'pt-10 pb-12 lg:pt-14 lg:pb-16'}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p lang="en" className={bigWordCls}>
+            <Mark>{entry.word}</Mark>
+          </p>
+          <SpeakButton text={entry.word} />
+        </div>
+        <p className="mt-2 flex items-center gap-2 text-muted">
           <span lang="en">{posText(entry.pos)}</span>
           <LevelBadge level={entry.level} />
         </p>
-        <SpeakButton text={entry.word} />
       </div>
       {!revealed ? (
-        <button ref={revealRef} type="button" onClick={onReveal} className={`${btnPrimary} w-full scroll-mt-20 scroll-mb-24 lg:scroll-mb-6`}>
+        <button ref={revealRef} type="button" onClick={onReveal} className={btn('primary', 'lg', 'w-full scroll-mt-20 scroll-mb-24 sm:w-auto sm:min-w-64 lg:scroll-mb-6')}>
           顯示答案
         </button>
       ) : (
@@ -225,7 +213,7 @@ function StudyCard({
             ref={gradesRef}
             role="group"
             aria-label="評分：這個字記得多熟？"
-            className="mt-4 grid scroll-mb-24 grid-cols-2 gap-2 sm:grid-cols-4 lg:scroll-mb-6"
+            className="mt-5 grid scroll-mb-24 grid-cols-2 gap-2 sm:grid-cols-4 lg:scroll-mb-6"
           >
             {SRS_GRADES.map((g) => (
               <button
@@ -233,9 +221,7 @@ function StudyCard({
                 type="button"
                 onClick={() => onRate(g.grade)}
                 aria-keyshortcuts={g.key}
-                className={`flex min-h-14 flex-col items-center justify-center rounded-xl border px-2 py-1.5 font-medium hover:bg-surface-2 ${
-                  g.grade === Rating.Again ? 'border-bad text-bad' : 'border-line'
-                }`}
+                className={btn('secondary', 'md', `min-h-14! flex-col gap-0! ${g.grade === Rating.Again ? 'text-bad!' : ''}`)}
               >
                 <span>{g.label}</span>
                 <span className="text-xs font-normal text-muted">{formatInterval(preview[g.grade] - now.getTime())}後</span>
@@ -244,7 +230,7 @@ function StudyCard({
           </div>
         </>
       )}
-      <p className="mt-3 hidden text-center text-xs text-muted sm:block">快捷鍵：空白鍵翻卡，1–4 評分</p>
+      <p className="mt-4 hidden text-meta text-muted lg:block">快捷鍵：空白鍵翻卡，1–4 評分</p>
     </article>
   );
 }
@@ -272,6 +258,7 @@ export function StudyView({ active }: { active: boolean }) {
   // 做成講義（docs/design/vocab-handout.md §5.1）：加入過每日學習的字；沒有卡片時不顯示。
   const [pdfVisible] = useState(pdfDownloadVisible);
   const hasCards = Object.keys(srs.value.cards).length > 0;
+  const mistakeCount = Object.keys(useMistakes().value.items).length;
   const handout = handoutLink('study', { kind: 'study', which: 'all' });
 
   const start = async () => {
@@ -348,7 +335,7 @@ export function StudyView({ active }: { active: boolean }) {
     if (!entry) return null;
     const card = srs.value.cards[entry.id];
     return (
-      <div className="space-y-3">
+      <div className="max-w-2xl space-y-4">
         <StudyCard
           key={`${entry.id}:${session.done}`}
           entry={entry}
@@ -358,7 +345,7 @@ export function StudyView({ active }: { active: boolean }) {
           onReveal={reveal}
           onRate={rate}
         />
-        <button type="button" onClick={() => setSession(null)} className={btnText}>
+        <button type="button" onClick={() => setSession(null)} className={btnLink}>
           <Undo2 aria-hidden="true" className="size-4" />
           先停在這裡（已評分的進度都已儲存）
         </button>
@@ -368,54 +355,68 @@ export function StudyView({ active }: { active: boolean }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {session?.phase === 'finished' && (
-        <p role="status" className="rounded-xl bg-primary-soft px-4 py-3 text-primary">
+        <p role="status" className="rounded-control bg-ok-soft px-4 py-3 font-semibold text-ok">
           這一輪完成了！共評分 {session.done} 次。
         </p>
       )}
-      <section className={cardCls} aria-labelledby="study-today">
-        <h2 id="study-today" className={sectionTitleCls}>
+      <section aria-labelledby="study-today" className="pb-3">
+        <h2 id="study-today" className="text-meta text-muted">
           今日進度
         </h2>
-        <dl className="mt-3 grid grid-cols-3 gap-2">
-          <Stat label="待複習" value={String(summary.dueToday)} hint={summary.dueToday > summary.dueNow ? `${summary.dueNow} 張已到期` : undefined} />
-          <Stat label="新字" value={String(summary.newToday)} hint={`今天已學 ${summary.newDone} 個`} />
-          <Stat
-            label="連續學習"
-            value={`${summary.streak} 天`}
-            icon={<Flame aria-hidden="true" className={`size-5 ${summary.streak > 0 ? 'text-badge-fg' : 'text-muted'}`} />}
-            hint={summary.longestStreak > summary.streak ? `最長 ${summary.longestStreak} 天` : undefined}
-          />
-        </dl>
-        <p className="mt-3 text-sm text-muted">
-          已學過 {summary.learned} 個字；今天複習了 {summary.reviewsDone} 次。
-        </p>
-        <div className="mt-4">
-          {index.status === 'error' ? (
-            <ErrorBlock error={index.error} onRetry={index.retry} title="單字表載入失敗" />
-          ) : index.status === 'loading' ? (
-            // 佔一顆按鈕的高度，載入完換成「開始學習」時下面不會跳。
-            <p role="status" className="flex min-h-11 items-center text-muted">
-              正在載入單字表…
+        {index.status === 'error' ? (
+          <ErrorBlock error={index.error} onRetry={index.retry} title="單字表載入失敗" />
+        ) : (
+          <>
+            <p className="mt-1 text-hero leading-tight lg:text-hero-lg">
+              {index.status === 'loading' ? (
+                <span className="text-muted">今天要學…</span>
+              ) : queueLength > 0 ? (
+                <>
+                  今天要學 <Mark>{queueLength} 張</Mark>
+                </>
+              ) : (
+                '今天的進度完成了！'
+              )}
             </p>
-          ) : queueLength > 0 ? (
-            <button type="button" onClick={() => void start()} className={`${btnPrimary} w-full sm:w-auto`}>
-              開始學習（{queueLength} 張）
-            </button>
-          ) : (
-            <EmptyState title="今天的進度完成了！">
-              <p>
-                {summary.dueToday > 0
-                  ? `還有 ${summary.dueToday} 張會在今天稍晚到期，到時候再回來。`
-                  : '明天再來複習；想多練習可以到「測驗」分頁，或在單字卡按「加入每日學習」。'}
-              </p>
-            </EmptyState>
-          )}
-        </div>
+            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-muted tabular-nums">
+              <span>
+                待複習 {summary.dueToday} 張{summary.dueToday > summary.dueNow && `（${summary.dueNow} 張已到期）`}
+              </span>
+              <span>新字 {summary.newToday} 個</span>
+              <span>今天已學 {summary.newDone} 個</span>
+              {summary.longestStreak > summary.streak && <span>最長連續 {summary.longestStreak} 天</span>}
+              {summary.reviewsDone > 0 && <span>今天複習了 {summary.reviewsDone} 次</span>}
+            </p>
+            <div className="mt-5">
+              {index.status === 'loading' ? (
+                // 佔一顆按鈕的高度，載入完換成「開始學習」時下面不會跳。
+                <p role="status" className="flex min-h-12 items-center text-muted lg:min-h-11">
+                  正在載入單字表…
+                </p>
+              ) : queueLength > 0 ? (
+                <button type="button" onClick={() => void start()} className={btn('primary', 'lg', 'w-full sm:w-auto')}>
+                  開始學習（{queueLength} 張）
+                </button>
+              ) : (
+                <p>
+                  {summary.dueToday > 0
+                    ? `還有 ${summary.dueToday} 張會在今天稍晚到期，到時候再回來。`
+                    : '明天再來複習；想多練習可以到「測驗」分頁，或在單字卡按「加入每日學習」。'}
+                </p>
+              )}
+            </div>
+          </>
+        )}
       </section>
+      {(hasCards || mistakeCount > 0) && (
+        <Section title="學習進度">
+          <ProgressSummary area="vocab" />
+        </Section>
+      )}
       {pdfVisible && hasCards && (
-        <Link to={handout.to} state={handout.state} className={btnText}>
+        <Link to={handout.to} state={handout.state} className={btnLink}>
           <FileText aria-hidden="true" className="size-4" />
           把加入學習的字做成講義
         </Link>

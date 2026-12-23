@@ -5,7 +5,7 @@
  * 每答一題就寫入錯題本（不是等整份做完），中途離開也不會漏記答錯的字。
  * 鍵盤：選擇題按 1–4 作答；答完後焦點移到「下一題」，按 Enter 繼續。
  */
-import { CircleCheck, CircleX, RotateCcw } from 'lucide-react';
+import { Check, RotateCcw, X } from 'lucide-react';
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from 'react';
 import { dataErrorMessage, forgetFailedLoads } from '../../../data/client';
 import { levelFromEntryId, type VocabLevel } from '../../../data/vocab';
@@ -32,8 +32,11 @@ import { posLabel, posText } from '../lib/text';
 import { entriesById, fetchLevels } from '../lib/vocabData';
 import { getMistakeStore } from '../state';
 import { SpeakButton, WordLink } from '../ui/common';
-import { ExampleAttribution, ExampleSentence, HighlightedSentence } from '../ui/ExampleSentence';
-import { btnPrimary, btnSecondary, btnText, cardCls, fieldBaseCls, labelCls, sectionTitleCls } from '../ui/styles';
+import { ExampleAttribution, ExampleSentence } from '../ui/ExampleSentence';
+import { bigWordCls, btnLink, btnPrimary, btnSecondary, btnText, fieldBaseCls, labelCls, sectionTitleCls, wordCls } from '../ui/styles';
+import { btn } from '../../../components/ui/buttons';
+import { Mark } from '../../../components/ui/Mark';
+import { ProgressBar } from '../../../components/ui/ProgressBar';
 
 // ---------------------------------------------------------------------------
 // 出題
@@ -140,19 +143,21 @@ function posLabels(q: QuizQuestion): string {
 /** 快捷鍵說明裡列出的測驗按鍵（只列出，不經全站的登記表處理，lib/hotkeys.ts 的 listOnly）。 */
 const QUIZ_HOTKEYS: HotkeyDef[] = [{ keys: ['1', '2', '3', '4'], description: '選擇題作答（第 1–4 個選項）', group: '這一頁', listOnly: true, run: () => {} }];
 
+/** 圓圈裡的數字＝鍵盤快捷鍵。 */
+const BUBBLE_CLS = 'inline-flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] font-sans text-meta leading-none font-semibold';
+
+/**
+ * 四個選項，一列一個（外觀同 components/ui/OptionRow）。這裡按下去就作答、不能改，所以是按鈕而不是 radio：
+ * radio 用方向鍵移動就會選取，鍵盤使用者還沒看完選項就送出了。
+ */
 function ChoiceList({ q, answer, onChoose }: { q: ChoiceQuestion; answer: AnswerState | undefined; onChoose: (i: number) => void }) {
   return (
-    <ol className="grid gap-2 sm:grid-cols-2" aria-label="選項">
+    <ol className="space-y-1" aria-label="選項">
       {q.options.map((o, i) => {
         const isAnswer = i === q.answerIndex;
         const isChosen = answer?.choice === i;
-        const tone = !answer
-          ? 'border-line hover:border-primary hover:bg-primary-soft'
-          : isAnswer
-            ? 'border-ok bg-ok-soft'
-            : isChosen
-              ? 'border-bad bg-bad-soft'
-              : 'border-line text-muted';
+        const row = !answer ? 'hover:bg-surface-2 active:bg-primary-soft' : isAnswer ? 'bg-ok-soft' : isChosen ? 'bg-bad-soft' : 'text-muted';
+        const bubble = !answer || (!isAnswer && !isChosen) ? 'border-line-strong' : isAnswer ? 'border-ok bg-ok text-bg' : 'border-bad bg-bad text-bg';
         return (
           <li key={`${o.entryId}:${i}`} className="min-w-0">
             <button
@@ -162,25 +167,25 @@ function ChoiceList({ q, answer, onChoose }: { q: ChoiceQuestion; answer: Answer
               }}
               aria-disabled={answer ? true : undefined}
               aria-keyshortcuts={String(i + 1)}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left ${tone} ${answer ? 'cursor-default' : ''}`}
+              className={`-mx-3 flex min-h-13 w-[calc(100%+1.5rem)] items-center gap-3.5 rounded-control px-3 py-2.5 text-left transition-colors duration-150 motion-reduce:transition-none lg:min-h-12 ${row} ${answer ? 'cursor-default' : ''}`}
             >
-              <span aria-hidden="true" className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-2 text-xs font-semibold text-muted">
+              <span aria-hidden="true" className={`${BUBBLE_CLS} ${bubble}`}>
                 {i + 1}
               </span>
-              <span lang={q.mode === 'en2zh' ? undefined : 'en'} className="min-w-0 flex-1 break-words">
+              <span lang={q.mode === 'en2zh' ? undefined : 'en'} className={`min-w-0 flex-1 text-lg leading-normal break-words ${q.mode === 'en2zh' ? '' : 'font-exam'}`}>
                 {o.text}
               </span>
               {answer && isAnswer && (
-                <>
-                  <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-ok" />
-                  <span className="sr-only">（正解）</span>
-                </>
+                <span className="inline-flex shrink-0 items-center gap-1 text-meta font-semibold text-ok">
+                  <Check aria-hidden="true" className="size-4" strokeWidth={2.5} />
+                  {isChosen ? '你選的，答對了' : '答案'}
+                </span>
               )}
               {answer && isChosen && !isAnswer && (
-                <>
-                  <CircleX aria-hidden="true" className="size-5 shrink-0 text-bad" />
-                  <span className="sr-only">（你的答案）</span>
-                </>
+                <span className="inline-flex shrink-0 items-center gap-1 text-meta font-semibold text-bad">
+                  <X aria-hidden="true" className="size-4" strokeWidth={2.5} />
+                  你選的
+                </span>
               )}
             </button>
           </li>
@@ -190,28 +195,26 @@ function ChoiceList({ q, answer, onChoose }: { q: ChoiceQuestion; answer: Answer
   );
 }
 
+/** 挖空的句子：作答前螢光筆標空格，作答後標填進去的字。 */
 function ClozeSentence({ q, answered }: { q: ClozeQuestion; answered: boolean }) {
-  if (answered) {
-    return (
-      <p lang="en" className="text-xl break-words">
-        <HighlightedSentence parts={q.parts} />
-      </p>
-    );
-  }
   return (
-    <p lang="en" className="text-xl break-words">
+    <p lang="en" className="font-exam text-2xl leading-relaxed break-words">
       {q.parts.map((p, i) =>
-        p.target ? (
+        !p.target ? (
+          <span key={i}>{p.text}</span>
+        ) : answered ? (
+          <Mark key={i} className="font-bold">
+            {p.text}
+          </Mark>
+        ) : (
           <span key={i}>
-            <span aria-hidden="true" className="mx-1 inline-block w-20 border-b-2 border-fg align-baseline">
-              {' '}
-            </span>
+            <Mark run aria-hidden="true" className="mx-1 inline-block w-24">
+              {'\u00a0'}
+            </Mark>
             <span lang="zh-Hant-TW" className="sr-only">
               （空格）
             </span>
           </span>
-        ) : (
-          <span key={i}>{p.text}</span>
         ),
       )}
     </p>
@@ -222,46 +225,48 @@ function Prompt({ q, answered }: { q: QuizQuestion; answered: boolean }) {
   switch (q.mode) {
     case 'en2zh':
       return (
-        <div className="flex flex-col items-center gap-1 py-2 text-center">
-          <p className="text-sm text-muted">選出正確的中文意思</p>
-          <p lang="en" className="max-w-full text-4xl font-bold break-words">
-            {q.word}
-          </p>
-          <p lang="en" className="text-muted">
+        <div className="py-3">
+          <p className="text-meta text-muted">選出正確的中文意思</p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3">
+            <p lang="en" className={bigWordCls}>
+              {q.word}
+            </p>
+            <SpeakButton text={q.word} />
+          </div>
+          <p lang="en" className="mt-1 text-muted">
             {posText(q.pos)}
           </p>
-          <SpeakButton text={q.word} />
         </div>
       );
     case 'zh2en':
       return (
-        <div className="py-2 text-center">
-          <p className="text-sm text-muted">選出符合這個意思的英文單字</p>
-          <p className="mt-1 text-2xl font-bold break-words">{q.gloss}</p>
-          <p className="text-muted">{posLabels(q)}</p>
+        <div className="py-3">
+          <p className="text-meta text-muted">選出符合這個意思的英文單字</p>
+          <p className="mt-1 text-3xl leading-snug font-bold break-words">{q.gloss}</p>
+          <p className="mt-1 text-muted">{posLabels(q)}</p>
         </div>
       );
     case 'spelling':
       return (
-        <div className="py-2 text-center">
-          <p className="text-sm text-muted">拼出這個英文單字</p>
-          <p className="mt-1 text-2xl font-bold break-words">{q.gloss}</p>
-          <p className="text-muted">{posLabels(q)}</p>
-          <p aria-hidden="true" lang="en" className="mt-3 font-mono text-2xl tracking-[0.25em] break-all">
+        <div className="py-3">
+          <p className="text-meta text-muted">拼出這個英文單字</p>
+          <p className="mt-1 text-3xl leading-snug font-bold break-words">{q.gloss}</p>
+          <p className="mt-1 text-muted">{posLabels(q)}</p>
+          <p aria-hidden="true" lang="en" className="mt-4 font-mono text-2xl tracking-[0.25em] break-all">
             {q.hint.first}
             {'_'.repeat(Math.max(0, q.hint.length - 1))}
           </p>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             提示：開頭是「<span lang="en">{q.hint.first}</span>」，共 {q.hint.length} 個字母
           </p>
         </div>
       );
     case 'cloze':
       return (
-        <div className="space-y-2 py-2">
-          <p className="text-sm text-muted">選出最適合填入空格的字</p>
+        <div className="space-y-2 py-3">
+          <p className="text-meta text-muted">選出最適合填入空格的字</p>
           <ClozeSentence q={q} answered={answered} />
-          {q.blankIsInflected && !answered && <p className="text-sm text-muted">提示：空格裡的字有詞形變化，選項列的是原形。</p>}
+          {q.blankIsInflected && !answered && <p className="text-meta text-muted">提示：空格裡的字有詞形變化，選項列的是原形。</p>}
           {answered && <p className="text-muted">{q.example.zh}</p>}
           {answered && <ExampleAttribution example={q.example} />}
         </div>
@@ -321,13 +326,13 @@ function Feedback({ q, answer }: { q: QuizQuestion; answer: AnswerState }) {
   const forms = useMemo(() => buildFormMap({ word: q.word, pos: q.pos, forms: q.forms }), [q]);
   const chosen = q.mode !== 'spelling' && answer.choice !== null && !answer.correct ? q.options[answer.choice] : undefined;
   return (
-    <div className={`space-y-2 rounded-xl border-l-4 bg-surface-2 p-4 ${answer.correct ? 'border-ok' : 'border-bad'}`}>
-      <p className={`font-semibold ${answer.correct ? 'text-ok' : 'text-bad'}`}>
+    <div className="space-y-2 border-t border-line pt-5">
+      <p className={`text-section font-bold ${answer.correct ? 'text-ok' : 'text-bad'}`}>
         {answer.correct ? '答對了！' : answer.nearMiss ? '差一點！只差一個字母。' : '答錯了'}
       </p>
       <p className="break-words">
         正解：
-        <strong lang="en" className="text-lg">
+        <strong lang="en" className={`${wordCls} text-xl`}>
           {q.word}
         </strong>
         <span lang="en" className="mx-1 text-muted">
@@ -354,11 +359,9 @@ function Feedback({ q, answer }: { q: QuizQuestion; answer: AnswerState }) {
         </p>
       )}
       {q.mode !== 'cloze' && q.example && (
-        <div className="border-t border-line pt-2">
-          <ExampleSentence example={q.example} forms={forms} />
-        </div>
+        <ExampleSentence example={q.example} forms={forms} />
       )}
-      <WordLink id={q.entryId} className={btnText}>
+      <WordLink id={q.entryId} className={btnLink}>
         查看單字卡
       </WordLink>
     </div>
@@ -402,28 +405,30 @@ function Results({
   const message =
     ratio === 1 ? '全對，太厲害了！' : ratio >= 0.8 ? '很不錯！把錯的字再看一次就更穩了。' : ratio >= 0.5 ? '還可以，錯題再練一次會更熟。' : '這些字還不熟，先到每日學習多看幾次。';
   return (
-    <section className={`${cardCls} space-y-4`} aria-labelledby="quiz-result-title">
+    <section className="max-w-3xl space-y-6" aria-labelledby="quiz-result-title">
       <div>
-        <h2 id="quiz-result-title" ref={headingRef} tabIndex={-1} className={`${sectionTitleCls} focus:outline-none`}>
+        <h2 id="quiz-result-title" ref={headingRef} tabIndex={-1} className="scroll-mt-20 text-meta text-muted focus:outline-none">
           測驗結果（{quizModeLabel(config.mode)}）
         </h2>
-        <p className="mt-2 text-4xl font-bold">
+        <p className="mt-1 text-hero-lg leading-tight tabular-nums">
           {score}
-          <span className="text-xl text-muted">／{questions.length}</span>
+          <span className="text-2xl font-normal text-muted">／{questions.length} 題</span>
         </p>
-        <p className="mt-1">{message}</p>
+        <p className="mt-2">{message}</p>
       </div>
       {wrong.length > 0 && (
         <div>
-          <h3 className="font-semibold">錯題{config.practice ? '' : '（已加入錯題本）'}</h3>
-          <ul className="mt-2 divide-y divide-line">
+          <h3 className={sectionTitleCls}>
+            錯題<span className="ml-2 text-meta font-normal text-muted">{config.practice ? '還留在錯題本' : '已加入錯題本'}</span>
+          </h3>
+          <ul className="mt-1 divide-y divide-line">
             {wrong.map(({ q, a }) => (
-              <li key={q.key} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
-                <WordLink id={q.entryId} className="font-semibold text-primary underline-offset-2 hover:underline">
-                  <span lang="en">{q.word}</span>
+              <li key={q.key} className="flex flex-wrap items-center gap-x-4 py-1.5">
+                <WordLink id={q.entryId} className={btn('link', 'md')}>
+                  <span lang="en" className="font-exam text-lg">{q.word}</span>
                 </WordLink>
                 <span className="min-w-0 break-words">{q.gloss}</span>
-                <span className="text-sm break-words text-muted">
+                <span className="text-meta break-words text-muted">
                   你的答案：
                   {a.response ? <span lang={q.mode === 'en2zh' ? undefined : 'en'}>{a.response}</span> : '（沒有作答）'}
                 </span>
@@ -432,7 +437,7 @@ function Results({
           </ul>
         </div>
       )}
-      {config.practice && score > 0 && <p className="text-sm text-muted">答對的 {score} 個字已移出錯題本。</p>}
+      {config.practice && score > 0 && <p className="text-meta text-muted">答對的 {score} 個字已移出錯題本。</p>}
       <div className="flex flex-wrap gap-2">
         {wrong.length > 0 && (
           <button type="button" onClick={() => onRetryWrong(wrong.map((w) => w.q.entryId))} className={btnPrimary}>
@@ -443,7 +448,7 @@ function Results({
         <button type="button" onClick={onRestart} className={wrong.length > 0 ? btnSecondary : btnPrimary}>
           再來一輪
         </button>
-        <button type="button" onClick={onExit} className={btnSecondary}>
+        <button type="button" onClick={onExit} className={btnText}>
           {exitLabel}
         </button>
       </div>
@@ -554,23 +559,14 @@ export function QuizSession({
 
   const isLast = index === questions.length - 1;
   return (
-    <section className={`${cardCls} space-y-4`} aria-labelledby="quiz-question-title">
+    <section className="max-w-3xl space-y-4" aria-labelledby="quiz-question-title">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="quiz-question-title" ref={headingRef} tabIndex={-1} className="scroll-mt-20 font-semibold focus:outline-none">
-          第 {index + 1} 題<span className="text-muted">／共 {questions.length} 題</span>
+        <h2 id="quiz-question-title" ref={headingRef} tabIndex={-1} className="scroll-mt-20 text-card font-bold tabular-nums focus:outline-none">
+          第 {index + 1} 題<span className="font-normal text-muted">／共 {questions.length} 題</span>
         </h2>
-        <span className="text-sm text-muted">{quizModeLabel(q.mode)}</span>
+        <span className="text-meta text-muted">{quizModeLabel(q.mode)}</span>
       </div>
-      <div
-        role="progressbar"
-        aria-label="測驗進度"
-        aria-valuemin={0}
-        aria-valuemax={questions.length}
-        aria-valuenow={answers.filter(Boolean).length}
-        className="h-1.5 overflow-hidden rounded-full bg-surface-2"
-      >
-        <div className="h-full bg-primary transition-[width]" style={{ width: `${(answers.filter(Boolean).length / questions.length) * 100}%` }} />
-      </div>
+      <ProgressBar label="測驗進度" value={answers.filter(Boolean).length} max={questions.length} />
       <Prompt q={q} answered={Boolean(answer)} />
       {q.mode === 'spelling' ? (
         <SpellingInput key={q.key} q={q} answer={answer} onSubmit={spell} />
@@ -586,12 +582,12 @@ export function QuizSession({
           ref={nextRef}
           type="button"
           onClick={() => setIndex((i) => i + 1)}
-          className={`${btnPrimary} w-full scroll-mb-24 sm:w-auto lg:scroll-mb-6`}
+          className={btn('primary', 'lg', 'w-full scroll-mb-24 sm:w-auto sm:min-w-40 lg:scroll-mb-6')}
         >
           {isLast ? '看成績' : '下一題'}
         </button>
       )}
-      {!answer && q.mode !== 'spelling' && <p className="hidden text-xs text-muted sm:block">快捷鍵：按 1–4 作答</p>}
+      {!answer && q.mode !== 'spelling' && <p className="hidden text-meta text-muted lg:block">快捷鍵：按 1–4 作答</p>}
     </section>
   );
 }

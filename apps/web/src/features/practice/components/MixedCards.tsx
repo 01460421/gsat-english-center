@@ -77,11 +77,11 @@ export function MultiSelectCard({
         <EvidenceBlock label={q.label} evidence={item.evidence} located={located} onLocateEvidence={onLocateEvidence} />
       </Section>
       <Section step={2} title="每個選項的判斷">
-        <p className="rounded-lg bg-surface px-2 py-1 text-sm tabular-nums" data-testid="multi-select-formula">
+        <p className="text-meta tabular-nums" data-testid="multi-select-formula">
           {multiSelectFormula(q.points ?? 0, letters.length, q.answer, chosen)}
         </p>
-        <p className="text-xs text-muted">每個選項獨立判定：該選的沒選、不該選的選了，都算錯一個。不確定的選項不選，比亂猜划算。</p>
-        <ul className="space-y-2" aria-label="每個選項的判斷">
+        <p className="text-meta text-muted">每個選項獨立判定：該選的沒選、不該選的選了，都算錯一個。不確定的選項不選，比亂猜划算。</p>
+        <ul aria-label="每個選項的判斷">
           {letters.map((letter) => {
             const isKey = correct.has(letter);
             const picked = chosen.includes(letter);
@@ -94,7 +94,7 @@ export function MultiSelectCard({
             return (
               <li
                 key={letter}
-                className={`rounded-lg border px-2.5 py-2 break-words ${v.tone === 'ok' ? 'border-line bg-surface' : 'border-bad-line bg-bad-soft'}`}
+                className={`-mx-2 px-2 py-2.5 break-words ${v.tone === 'ok' ? 'border-t border-line' : 'rounded-nav bg-bad-soft'}`}
                 data-testid={`option-verdict-${letter}`}
               >
                 {/* 選項文字至少留 12rem：手機寬度放不下時判斷換到下一行，不把選項擠成一字一行。 */}
@@ -102,12 +102,12 @@ export function MultiSelectCard({
                   <span className="min-w-0 flex-[1_1_12rem]">
                     <OptionLabel letter={letter} options={q.options} />
                   </span>
-                  <span className={`inline-flex shrink-0 items-center gap-1 text-sm font-semibold whitespace-nowrap ${v.tone === 'ok' ? 'text-ok' : 'text-bad'}`}>
+                  <span className={`inline-flex shrink-0 items-center gap-1 text-meta font-semibold whitespace-nowrap ${v.tone === 'ok' ? 'text-ok' : 'text-bad'}`}>
                     {v.icon}
                     {v.text}
                   </span>
                 </p>
-                <p className="mt-1 text-sm">
+                <p className="mt-1 text-meta">
                   <span className="text-muted">{isKey ? '正解' : '錯誤選項'}</span>
                   {codeText && <span className="text-muted">：{codeText}</span>}
                   {note && <span>。{note}</span>}
@@ -168,7 +168,7 @@ export function openOutcomeReason(outcome: OpenOutcome, q: Pick<Question, 'mode'
 
 function OutcomeBadge({ outcome }: { outcome: OpenOutcome }) {
   const tone =
-    outcome.status === 'correct' ? 'bg-ok-soft text-ok' : outcome.earned > 0 ? 'bg-primary-soft text-primary' : outcome.status === 'unanswered' ? 'bg-surface-2 text-muted' : 'bg-bad-soft text-bad';
+    outcome.status === 'correct' ? 'bg-ok-soft text-ok' : outcome.earned > 0 ? 'bg-primary-soft text-fg' : outcome.status === 'unanswered' ? 'bg-surface-2 text-muted' : 'bg-bad-soft text-bad';
   const icon =
     outcome.status === 'correct' ? <CircleCheck aria-hidden="true" className="size-4" /> : outcome.earned > 0 || outcome.status === 'unanswered' ? <CircleMinus aria-hidden="true" className="size-4" /> : <CircleX aria-hidden="true" className="size-4" />;
   const text =
@@ -215,26 +215,26 @@ export function OpenAnswerFeedback({
   const located = item ? evidenceRanges(group, item).length > 0 : false;
   const hints = item?.hints ?? [];
   return (
-    <div className="mt-3 space-y-3 border-t border-line pt-3" data-testid="question-feedback">
+    <div className="mt-4 space-y-3" data-testid="question-feedback">
       {outcome && <OutcomeBadge outcome={outcome} />}
-      <dl className="grid gap-1 text-[0.95rem] sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-3">
+      <dl className="grid gap-1 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-3">
         <dt className="text-muted">你的答案</dt>
-        <dd lang="en" className="min-w-0 break-words">
-          {mine.trim() === '' ? <span lang="zh-Hant">未作答</span> : mine}
+        <dd lang="en" className="min-w-0 font-exam text-lg break-words">
+          {mine.trim() === '' ? <span lang="zh-Hant" className="font-sans text-body">未作答</span> : mine}
         </dd>
         <dt className="text-muted">正確答案</dt>
-        <dd lang="en" className="min-w-0 font-semibold break-words">
+        <dd lang="en" className="min-w-0 font-exam text-lg font-semibold break-words">
           {q.answer}
         </dd>
         <dt className="text-muted">可接受答案</dt>
         <dd className="min-w-0 break-words" data-testid="accepted-answers">
-          <span lang="en">{accepted.join('、')}</span>
+          <span lang="en" className="font-exam">{accepted.join('、')}</span>
           <span className="ml-1 text-xs text-muted">（完整清單；大小寫、包住答案的引號、結尾的標點不計）</span>
         </dd>
       </dl>
-      {outcome && <p className="text-sm break-words">{openOutcomeReason(outcome, q, item, mine)}</p>}
+      {outcome && <p className="text-meta break-words">{openOutcomeReason(outcome, q, item, mine)}</p>}
       {swappedWith && (
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           第 {q.label} 格和第 {swappedWith} 格可以互換，你的兩個答案對調放才對，照對調後計分。
         </p>
       )}
@@ -243,7 +243,7 @@ export function OpenAnswerFeedback({
           <Section step={1} title="正解依據">
             <p className="break-words">{item.explanation_zh}</p>
             {(item.source_token || shape) && (
-              <dl className="grid gap-x-3 gap-y-1 rounded-lg bg-surface px-2 py-1.5 text-sm sm:grid-cols-[auto_minmax(0,1fr)]" data-testid="transform-note">
+              <dl className="grid gap-x-3 gap-y-1 text-meta sm:grid-cols-[auto_minmax(0,1fr)]" data-testid="transform-note">
                 {item.source_token && (
                   <>
                     <dt className="text-muted">文中原字</dt>
@@ -269,7 +269,7 @@ export function OpenAnswerFeedback({
             <EvidenceBlock label={q.label} evidence={item.evidence} located={located} onLocateEvidence={onLocateEvidence} />
           </Section>
           <Section step={2} title="判分方式">
-            <ul className="ml-5 list-disc space-y-1 text-sm">
+            <ul className="ml-5 list-disc space-y-1 text-meta">
               <li>
                 寫出可接受答案（<span lang="en">{accepted.join('、')}</span>）得 {formatPoints(q.points ?? 0)} 分。
               </li>

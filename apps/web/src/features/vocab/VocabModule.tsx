@@ -22,7 +22,7 @@ import { QuizView } from './views/QuizView';
 import { StudyView } from './views/StudyView';
 import { WordDetailView } from './views/WordDetailView';
 import { LoadingBlock } from './ui/common';
-import { tabCls, tabListCls } from '../../components/ui/Tabs';
+import { SubNav } from '../../components/ui/Tabs';
 
 /** 做成講義的頁面（docs/design/vocab-handout.md §5.2）：選項、選句與 PDF 都在這個 lazy chunk 裡，一般的單字頁不必下載。 */
 const HandoutView = lazy(() => import('./views/HandoutView'));
@@ -30,26 +30,10 @@ const HandoutView = lazy(() => import('./views/HandoutView'));
 function TabNav({ current, wordOpen }: { current: VocabTab; wordOpen: boolean }) {
   // wordOpen：單字卡或講義頁蓋過了分頁內容，分頁列就不標示目前頁。
   return (
-    <nav aria-label="單字功能" className="mb-5">
-      <ul className={tabListCls}>
-        {VOCAB_TABS.map((t) => {
-          const selected = t.id === current;
-          const Icon = t.icon;
-          return (
-            <li key={t.id} className="flex flex-auto">
-              <Link
-                to={{ search: vocabSearch(t.id) }}
-                aria-current={selected && !wordOpen ? 'page' : undefined}
-                className={`${tabCls(selected && !wordOpen)} w-full justify-center gap-1 px-2 sm:gap-1.5 sm:px-3`}
-              >
-                <Icon aria-hidden="true" className="size-4 shrink-0" />
-                <span>{t.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <SubNav
+      label="單字功能"
+      items={VOCAB_TABS.map((t) => ({ to: { search: vocabSearch(t.id) }, label: t.label, current: t.id === current && !wordOpen }))}
+    />
   );
 }
 
@@ -68,14 +52,14 @@ function TabPanel({ tab, active }: { tab: VocabTab; active: boolean }) {
 
 function Credits() {
   return (
-    <footer className="mt-10 space-y-1 border-t border-line pt-4 text-xs text-muted">
+    <footer className="mt-12 space-y-1 border-t border-line pt-4 text-xs text-muted">
       <p>{VOCAB_CREDITS.wordlist}</p>
       <p>{VOCAB_CREDITS.ecdict}</p>
       <p>{VOCAB_CREDITS.wordnet}</p>
       <p>{VOCAB_CREDITS.cefr}</p>
       <p>例句：Tatoeba（CC BY 2.0 FR），每句旁標示句子編號與作者並連到原句。發音使用瀏覽器內建語音。</p>
       <p>
-        <Link to="/about" className="underline underline-offset-2 hover:text-primary">
+        <Link to="/about" className="inline-flex min-h-11 items-center underline hover:text-fg">
           完整的資料來源與授權聲明
         </Link>
       </p>
@@ -135,8 +119,7 @@ export function VocabModule() {
 
   return (
     <article>
-      <PageHeader page={getPage('/words')} />
-      <TabNav current={tab} wordOpen={overlay !== null} />
+      <PageHeader page={getPage('/words')} tabs={<TabNav current={tab} wordOpen={overlay !== null} />} />
       {openWord && <WordDetailView key="detail" id={openWord} />}
       {!openWord && handout && (
         <Suspense fallback={<LoadingBlock label="正在載入講義設定…" />}>

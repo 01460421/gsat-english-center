@@ -12,19 +12,19 @@ import { formatPercent, formatPoints, scoreExam } from '../scoring';
 import { sectionAnchorId } from './Paper';
 import { btn } from '../../../components/ui/buttons';
 import { numberFieldCls } from '../../../components/ui/fields';
-import { optionCardTopCls } from '../../../components/ui/Check';
-import { calloutCls, cardCls, resultCardCls, resultCardHeadCls } from '../../../components/ui/Card';
+import { choiceDotCls, choiceListCls, optionCardTopCls } from '../../../components/ui/Check';
+import { calloutCls } from '../../../components/ui/Card';
 
 /** 考卷的大題結構（開始畫面與列表卡片用）。 */
 export function SectionStructure({ exam }: { exam: Pick<Exam, 'sections'> }) {
   return (
-    <ul className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
       {exam.sections.map((s) => {
         const count = s.groups.reduce((acc, g) => acc + g.questions.length, 0);
         return (
-          <li key={s.id} className="flex justify-between gap-3 rounded-lg bg-surface-2 px-3 py-1.5">
+          <li key={s.id} className="flex min-h-11 items-center justify-between gap-3 border-b border-line">
             <span>{SECTION_TYPE_LABELS[s.type]}</span>
-            <span className="text-muted tabular-nums">
+            <span className="text-meta text-muted tabular-nums">
               {count} 題{s.points_total !== null ? `・${s.points_total} 分` : ''}
             </span>
           </li>
@@ -53,8 +53,8 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
   ];
 
   return (
-    <section aria-labelledby={`${name}-title`} className={cardCls}>
-      <h2 id={`${name}-title`} className="text-lg font-semibold">
+    <section aria-labelledby={`${name}-title`} className="pb-2">
+      <h2 id={`${name}-title`} className="text-section font-bold">
         選擇作答方式
       </h2>
       <form
@@ -67,7 +67,7 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
       >
         <fieldset>
           <legend className="sr-only">作答方式</legend>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className={`${choiceListCls} max-w-xl`}>
             {options.map((opt) => (
               <label
                 key={opt.value}
@@ -79,11 +79,11 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
                   value={opt.value}
                   checked={mode === opt.value}
                   onChange={() => setMode(opt.value)}
-                  className="mt-1 size-5 shrink-0 accent-primary"
+                  className={`${choiceDotCls} mt-0.5`}
                 />
                 <span>
-                  <span className="block font-medium">{opt.label}</span>
-                  <span className="block text-sm text-muted">{opt.hint}</span>
+                  <span className="block font-bold">{opt.label}</span>
+                  <span className="mt-0.5 block text-meta text-muted">{opt.hint}</span>
                 </span>
               </label>
             ))}
@@ -91,7 +91,7 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
         </fieldset>
         {mode === 'exam' && (
           <div>
-            <label htmlFor={minutesId} className="block text-sm font-medium">
+            <label htmlFor={minutesId} className="block text-meta font-semibold">
               作答時間（分鐘）
             </label>
             <input
@@ -111,10 +111,10 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
             </p>
           </div>
         )}
-        <button type="submit" className={btn('primary', 'lg')}>
+        <button type="submit" className={btn('primary', 'lg', 'w-full sm:w-auto')}>
           開始作答
         </button>
-        <p className="text-sm text-muted">
+        <p className="max-w-3xl text-meta text-muted">
           作答進度自動存在這台裝置的瀏覽器：關掉頁面再回來可以接著寫（計時在離開頁面時暫停），也可以隨時清除重來。
         </p>
       </form>
@@ -141,43 +141,51 @@ export function ResultSummary({
   const aiOpen = useAiGradingOpen();
 
   return (
-    <section aria-labelledby={titleId} className={resultCardCls}>
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className={`${resultCardHeadCls} text-xl font-bold`}>
-        交卷結果
-      </h2>
-      {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
-      <div className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
-        <div>
-          <p className="text-sm text-muted">選擇題得分</p>
-          <p className="text-4xl font-bold tabular-nums">
-            {formatPoints(score.earned)}
-            <span className="text-lg font-normal text-muted">／{formatPoints(score.autoMax)}</span>
-          </p>
-          {score.autoMax > 0 && <p className="text-sm text-muted">得分率 {formatPercent(score.earned / score.autoMax)}</p>}
-        </div>
-        {score.manualMax > 0 && (
-          <div>
-            <p className="text-sm text-muted">非選擇題（不自動計分）</p>
-            <p className="text-2xl font-semibold tabular-nums">{formatPoints(score.manualMax)} 分</p>
-            <p className="text-sm text-muted">
-              對照參考答案或官方評分原則自行評估；{aiOpen ? '中譯英與作文可以到「寫作練習」請 AI 批改' : 'AI 批改即將推出'}
-            </p>
+    <section aria-labelledby={titleId} className="pb-2">
+      <div className="rounded-card bg-surface-2 px-4 py-5 lg:px-6">
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
+          交卷結果
+        </h2>
+        {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 lg:flex lg:gap-x-14">
+          <div className="col-span-2">
+            <dt className="text-meta text-muted">選擇題得分</dt>
+            <dd>
+              <span className="text-hero-lg leading-tight font-bold tabular-nums">
+                {formatPoints(score.earned)}
+                <span className="text-lg font-normal text-muted">／{formatPoints(score.autoMax)}</span>
+              </span>
+              {score.autoMax > 0 && <span className="block text-meta text-muted">得分率 {formatPercent(score.earned / score.autoMax)}</span>}
+            </dd>
           </div>
-        )}
-        <div>
-          <p className="text-sm text-muted">用時</p>
-          <p className="text-2xl font-semibold">{formatDuration(elapsed)}</p>
-          {limit !== null && <p className="text-sm text-muted">限時 {Math.round(limit / 60)} 分鐘</p>}
-        </div>
-        <div>
-          <p className="text-sm text-muted">已作答</p>
-          <p className="text-2xl font-semibold tabular-nums">
-            {score.answeredCount}／{score.questionCount}
-          </p>
-        </div>
+          <div>
+            <dt className="text-meta text-muted">用時</dt>
+            <dd className="text-section font-bold">
+              {formatDuration(elapsed)}
+              {limit !== null && <span className="block text-meta font-normal text-muted">限時 {Math.round(limit / 60)} 分鐘</span>}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-meta text-muted">已作答</dt>
+            <dd className="text-section font-bold tabular-nums">
+              {score.answeredCount}／{score.questionCount}
+            </dd>
+          </div>
+          {score.manualMax > 0 && (
+            <div className="col-span-2 lg:max-w-xs">
+              <dt className="text-meta text-muted">非選擇題（不自動計分）</dt>
+              <dd className="text-section font-bold tabular-nums">
+                {formatPoints(score.manualMax)} 分
+                <span className="block text-meta font-normal text-muted">
+                  對照參考答案或官方評分原則自行評估；{aiOpen ? '中譯英與作文可以到「寫作練習」請 AI 批改' : 'AI 批改即將推出'}
+                </span>
+              </dd>
+            </div>
+          )}
+        </dl>
       </div>
 
-      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="各大題得分">
+      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="各大題得分">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">各大題得分</caption>
           <thead>
@@ -198,7 +206,7 @@ export function ResultSummary({
                       el?.scrollIntoView({ block: 'start' });
                       el?.focus({ preventScroll: true });
                     }}
-                    className="text-left text-primary underline-offset-2 hover:underline"
+                    className="min-h-11 text-left font-semibold underline decoration-1 hover:decoration-2 lg:min-h-0"
                   >
                     {SECTION_TYPE_LABELS[s.type]}
                   </button>
@@ -215,7 +223,7 @@ export function ResultSummary({
         </table>
       </div>
 
-      <ul className="mt-4 ml-5 list-disc space-y-1 text-sm text-muted">
+      <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
         <li>單選、文意選填、篇章結構答對得全部分數；多選題答錯 k 個選項得 (n − 2k)/n 題分；送分題一律給分。</li>
         {oldAstPenalty && <li>91–99 學年度指考的選擇題原本答錯倒扣，這裡一律以現制（不倒扣）計分。</li>}
         <li>每題下方有你的答案、正確答案、全國答對率與各選項選答比例；往下捲動即可檢討。</li>
@@ -266,7 +274,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
       onKeyDown={(e) => {
         if (e.key === 'Escape') cancel();
       }}
-      className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-bad-line bg-bad-soft p-3 text-sm lg:justify-end"
+      className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta lg:justify-end"
     >
       <p id={questionId} className="w-full font-medium lg:mr-auto lg:w-auto">
         確定要清除這份考卷的作答與成績嗎？清除後無法復原。
@@ -284,7 +292,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
 /** 頁尾出處（04 文件 §4.3、§7.1：慣例上標示「試題來源：大學入學考試中心 OOO 學年度…」並連到官方 PDF）。 */
 export function ExamSourceNote({ exam }: { exam: Exam }) {
   return (
-    <footer className={`${calloutCls} space-y-2 text-sm text-muted`}>
+    <footer className={`${calloutCls} space-y-2 text-meta text-muted`}>
       <p className="font-medium text-fg">
         試題來源：大學入學考試中心 {exam.title}（{exam.year} 學年度）
       </p>
@@ -295,9 +303,9 @@ export function ExamSourceNote({ exam }: { exam: Exam }) {
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
           {exam.official_files.map((f) => (
             <li key={f.url}>
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-primary lg:min-h-8 underline-offset-2 hover:underline">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-fg underline decoration-1 hover:decoration-2 lg:min-h-8">
                 {f.label}
-                <span className="text-xs uppercase">（{f.format}）</span>
+                <span className="text-xs text-muted uppercase">（{f.format}）</span>
                 <ExternalLink aria-hidden="true" className="size-3" />
                 <span className="sr-only">（另開新分頁）</span>
               </a>

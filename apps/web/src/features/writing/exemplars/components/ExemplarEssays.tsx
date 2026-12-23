@@ -79,7 +79,7 @@ function targetOf(level: ExemplarLevel, c: (typeof ESSAY_CRITERIA)[number]): str
 
 /** 範文本文的每一行（只有一欄時）。spans 依 kinds 過濾。 */
 function EssayLines({ essay, highlights }: { essay: ExemplarEssayView; highlights: HighlightState }) {
-  if (essay.text === null) return <p className="rounded-xl bg-surface-2 p-3 text-muted">{hiddenText(essay)}</p>;
+  if (essay.text === null) return <p className="rounded-control bg-surface-2 p-3 text-muted">{hiddenText(essay)}</p>;
   const lines = essayLines(essay.text);
   const spans = placeNotes(
     lines.map((l) => l.text),
@@ -100,7 +100,7 @@ function LineView({ line, spans, kinds, level }: { line: Line; spans: ReturnType
     const shown = spans.filter((s) => kinds.has(s.note.kind));
     return (
       <div className="space-y-1">
-        <p lang="en" className="break-words leading-relaxed">
+        <p lang="en" className="font-exam text-lg leading-8 break-words">
           {markedText(line.text, shown)}
         </p>
         <NoteList spans={shown} label={`${levelLabel(level)}的標示說明`} />
@@ -113,7 +113,7 @@ function LineView({ line, spans, kinds, level }: { line: Line; spans: ReturnType
       spans={spans}
       kinds={kinds}
       listLabel={`${levelLabel(level)}第 ${line.body} 段的標示說明`}
-      heading={<p className="text-sm font-semibold text-primary">第 {line.body} 段</p>}
+      heading={<p className="font-bold">第 {line.body} 段</p>}
     />
   );
 }
@@ -124,13 +124,13 @@ function Criteria({ essay, headingLevel }: { essay: ExemplarEssayView; headingLe
   const H = headingLevel === 3 ? 'h3' : 'h4';
   return (
     <section aria-labelledby={id} className="space-y-1.5">
-      <H id={id} className="font-semibold">
+      <H id={id} className="font-bold">
         {CRITERIA_TITLE}
       </H>
-      <dl className="space-y-1.5 text-[0.95rem]">
+      <dl className="space-y-1.5 text-base">
         {ESSAY_CRITERIA.map((c) => (
           <div key={c}>
-            <dt className="text-sm font-semibold">
+            <dt className="text-meta font-semibold">
               {ESSAY_CRITERION_LABELS[c]}
               <span className="ml-2 font-normal text-muted">{targetOf(essay.level, c)}</span>
             </dt>
@@ -148,10 +148,10 @@ function Next({ essay, headingLevel }: { essay: ExemplarEssayView; headingLevel:
   if (!essay.next_zh) return null;
   return (
     <section aria-labelledby={id} className="space-y-1">
-      <H id={id} className="font-semibold">
+      <H id={id} className="font-bold">
         {NEXT_TITLES[essay.level]}
       </H>
-      <p className="text-[0.95rem] break-words">{essay.next_zh}</p>
+      <p className="text-base break-words">{essay.next_zh}</p>
     </section>
   );
 }
@@ -170,12 +170,12 @@ function CardHeader({ essay, headingId, headingLevel }: { essay: ExemplarEssayVi
   return (
     <div className="space-y-1">
       <div className="flex flex-wrap items-center gap-2">
-        <H id={headingId} tabIndex={-1} className="text-lg font-semibold focus:outline-none">
+        <H id={headingId} tabIndex={-1} className="text-section font-bold focus:outline-none">
           {levelTitle(essay.level)}
         </H>
         <AiBadge variant="exemplar" />
       </div>
-      <p className="text-sm text-muted tabular-nums">
+      <p className="text-meta text-muted tabular-nums">
         {metricsLine(essay)}（目標 {essay.targets.words[0]}–{essay.targets.words[1]} 字）
       </p>
     </div>
@@ -196,7 +196,7 @@ export function ExemplarEssayCard({
 }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="space-y-4" data-exemplar-level={essay.level}>
+    <section aria-labelledby={id} className="max-w-3xl space-y-5" data-exemplar-level={essay.level}>
       <CardHeader essay={essay} headingId={id} headingLevel={3} />
       <EssayLines essay={essay} highlights={highlights} />
       {essay.text !== null && <Criteria essay={essay} headingLevel={4} />}
@@ -243,7 +243,7 @@ export function ExemplarColumns({ view, highlights, onCopy }: { view: ExemplarSe
   const rows = 1 + maxLines + 4;
   const kinds = shownKinds(highlights);
   return (
-    <div className="grid grid-cols-3 gap-x-4 gap-y-3" style={{ gridTemplateRows: `repeat(${rows}, auto)` }} data-exemplar-columns="">
+    <div className="grid grid-cols-3 gap-x-10 gap-y-4" style={{ gridTemplateRows: `repeat(${rows}, auto)` }} data-exemplar-columns="">
       {view.essays.map((e, col) => {
         const headingId = `exemplar-col-${e.level}`;
         const lines = lineSets[col];
@@ -255,7 +255,7 @@ export function ExemplarColumns({ view, highlights, onCopy }: { view: ExemplarSe
           : [];
         const cells: ReactNode[] = [];
         for (let i = 0; i < maxLines; i += 1) {
-          if (!lines) cells.push(i === 0 ? <p key={`l${i}`} className="rounded-xl bg-surface-2 p-3 text-muted">{hiddenText(e)}</p> : <div key={`l${i}`} />);
+          if (!lines) cells.push(i === 0 ? <p key={`l${i}`} className="rounded-control bg-surface-2 p-3 text-muted">{hiddenText(e)}</p> : <div key={`l${i}`} />);
           else {
             const line = lines[i];
             cells.push(line ? <LineView key={`l${i}`} line={line} spans={spans[i] ?? []} kinds={kinds} level={e.level} /> : <div key={`l${i}`} />);
@@ -265,7 +265,7 @@ export function ExemplarColumns({ view, highlights, onCopy }: { view: ExemplarSe
           <section
             key={e.level}
             aria-labelledby={headingId}
-            className="grid min-w-0 grid-rows-subgrid rounded-xl border border-line p-3"
+            className="grid min-w-0 grid-rows-subgrid"
             style={{ gridRow: `span ${rows} / span ${rows}` }}
             data-exemplar-level={e.level}
           >
@@ -292,18 +292,18 @@ export function ExemplarParagraphCompare({ view, highlights }: { view: ExemplarS
   const spansOf = view.essays.map((e, i) => (bodies[i] ? placeNotes(bodies[i]!, e.highlights) : []));
   const kinds = shownKinds(highlights);
   return (
-    <div className="space-y-4" data-exemplar-paragraphs="">
+    <div className="space-y-8" data-exemplar-paragraphs="">
       {Array.from({ length: count }, (_, p) => (
-        <section key={p} aria-labelledby={`exemplar-para-${p + 1}`} className="space-y-3 rounded-xl border border-line p-3 lg:p-4">
-          <h3 id={`exemplar-para-${p + 1}`} className="text-lg font-semibold">
+        <section key={p} aria-labelledby={`exemplar-para-${p + 1}`} className="max-w-3xl space-y-5 border-t border-line pt-5">
+          <h3 id={`exemplar-para-${p + 1}`} className="text-section font-bold">
             第 {p + 1} 段
           </h3>
           {view.essays.map((e, i) => {
             const text = bodies[i]?.[p] ?? null;
             const words = e.metrics.paragraph_words[p] ?? (text ? countEnglishWords(text) : 0);
             return (
-              <div key={e.level} className="space-y-1.5 border-l-4 border-primary/40 pl-3" data-exemplar-level={e.level}>
-                <h4 className="text-sm font-semibold">
+              <div key={e.level} className="space-y-1.5" data-exemplar-level={e.level}>
+                <h4 className="font-bold">
                   {levelLabel(e.level)}・{e.text === null ? '已隱藏' : `${words} 字`}
                 </h4>
                 {e.text === null ? (
@@ -328,10 +328,10 @@ export function ExemplarPrintEssays({ view }: { view: ExemplarSetView }) {
     <div className="space-y-6">
       {view.essays.map((e) => (
         <section key={e.level} className="exemplar-avoid-break space-y-3">
-          <h3 className="text-lg font-semibold">
+          <h3 className="text-section font-bold">
             {levelTitle(e.level)}（AI 範文，僅供參考）
           </h3>
-          <p className="text-sm">{metricsLine(e)}</p>
+          <p className="text-meta">{metricsLine(e)}</p>
           {e.text === null ? (
             <p>{hiddenText(e)}</p>
           ) : (
@@ -342,7 +342,7 @@ export function ExemplarPrintEssays({ view }: { view: ExemplarSetView }) {
             ))
           )}
           {e.text !== null && (
-            <dl className="space-y-1 text-sm">
+            <dl className="space-y-1 text-meta">
               {ESSAY_CRITERIA.map((c) => (
                 <div key={c}>
                   <dt className="font-semibold">
@@ -354,7 +354,7 @@ export function ExemplarPrintEssays({ view }: { view: ExemplarSetView }) {
             </dl>
           )}
           {e.text !== null && e.next_zh && (
-            <p className="text-sm">
+            <p className="text-meta">
               <span className="font-semibold">{NEXT_TITLES[e.level]}：</span>
               {e.next_zh}
             </p>

@@ -16,7 +16,7 @@ import {
   type CustomPromptCheck,
 } from '@gsat/shared';
 import { useMemo } from 'react';
-import { Notice, primaryButton } from '../../components/ui';
+import { primaryButton } from '../../components/ui';
 import { CustomPromptForm, type ExtraPromptProblem, type ExtraPromptWarning } from '../../custom/CustomPromptForm';
 import { toCustomPromptInput, type CustomPromptDraft } from '../../custom/drafts';
 import type { PromptFieldError } from '../../custom/errors';
@@ -66,9 +66,7 @@ export function ExemplarPromptForm({
       : null;
   return (
     <div className="space-y-4">
-      <Notice>
-        <p>{PROMPT_ONLY_NOTE}</p>
-      </Notice>
+      <p className="max-w-3xl text-muted">{PROMPT_ONLY_NOTE}</p>
       <CustomPromptForm
         idPrefix="exemplar"
         value={value}
@@ -87,7 +85,7 @@ export function ExemplarPromptForm({
           <button type="button" className={primaryButton} disabled={disabled || !result.ok} onClick={onNext}>
             下一步
           </button>
-          {!result.ok && value.text.trim() !== '' && firstProblem && <p className="text-sm text-muted">題目還不能用：{firstProblem}</p>}
+          {!result.ok && value.text.trim() !== '' && firstProblem && <p className="text-meta text-muted">題目還不能用：{firstProblem}</p>}
         </div>
       </CustomPromptForm>
     </div>

@@ -29,10 +29,10 @@ export function LevelPicker({
   return (
     <fieldset className="min-w-0">
       <legend className={labelCls}>{legend}</legend>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         {VOCAB_TIERS.map((tier) => (
           <div key={tier.id} className="flex items-center gap-1.5">
-            <span className="text-xs text-muted" aria-hidden="true">
+            <span className="mr-0.5 text-meta text-muted" aria-hidden="true">
               {tier.label}
             </span>
             {tier.levels.map((level) => {
@@ -59,7 +59,7 @@ export function LevelPicker({
           </div>
         ))}
       </div>
-      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
+      {hint && <p className="mt-1.5 text-meta text-muted">{hint}</p>}
     </fieldset>
   );
 }

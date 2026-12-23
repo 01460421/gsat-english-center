@@ -3,6 +3,7 @@
  * 下面的 LegacyModelTextView 是抽出之前的 ModelTextView 原文（只改了名字），兩者 render 同一份範文，
  * 比對 HTML（useId 的值不同，先換成固定字串）；切換一種標示之後再比一次。
  * CSS 改版 PR B 起標示的勾選膠囊改用共用的 chipCls()、checkbox 20px：舊版副本跟著改（刻意的改動，不是抽出造成的差異）。
+ * 螢光筆改版（highlighter-redesign.md）改了外框、AI 標示、字體與行寬：舊版副本的 class 也跟著改，結構與文字照舊。
  */
 import { ESSAY_CRITERIA, ESSAY_CRITERION_LABELS, MODEL_TEXT_NOTE_KINDS, type ModelText, type ModelTextNote, type ModelTextNoteKind } from '@gsat/shared';
 import { render, screen, within } from '@testing-library/react';
@@ -80,15 +81,15 @@ function LegacyModelTextView({ model }: { model: ModelText }) {
       return next;
     });
   return (
-    <section aria-labelledby={`${baseId}-h`} className="space-y-3 rounded-xl border border-line p-3 lg:p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <h4 id={`${baseId}-h`} className="text-lg font-semibold">
+    <section aria-labelledby={`${baseId}-h`} className="space-y-4 border-t border-line pt-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h4 id={`${baseId}-h`} className="text-section font-bold">
           {MODEL_TEXT_LABELS[model.label]}
         </h4>
-        <span className="rounded-full bg-badge-bg px-2.5 py-0.5 text-xs font-semibold text-badge-fg">{MODEL_TEXT_NOTICE}</span>
+        <span className="text-meta text-muted">{MODEL_TEXT_NOTICE}</span>
       </div>
       <fieldset>
-        <legend className="text-sm text-muted">標示</legend>
+        <legend className="text-meta text-muted">標示</legend>
         <div className="mt-1 flex flex-wrap gap-2">
           {MODEL_TEXT_NOTE_KINDS.map((k) => (
             <label
@@ -106,14 +107,14 @@ function LegacyModelTextView({ model }: { model: ModelText }) {
         const spans = (spansByParagraph[i] ?? []).filter((s) => kinds.has(s.note.kind));
         return (
           <div key={i} className="space-y-1.5">
-            <p className="text-sm font-semibold text-primary">
+            <p className="font-bold">
               第 {i + 1} 段{fn ? `：${fn.function_zh}` : ''}
             </p>
-            <p lang="en" className="break-words leading-relaxed">
+            <p lang="en" className="max-w-3xl font-exam text-lg leading-8 break-words">
               {marked(p, spans)}
             </p>
             {spans.length > 0 && (
-              <ul className="space-y-0.5 text-sm text-muted" aria-label={`第 ${i + 1} 段的標示說明`}>
+              <ul className="max-w-3xl space-y-0.5 text-meta text-muted" aria-label={`第 ${i + 1} 段的標示說明`}>
                 {[...spans]
                   .sort((a, b) => a.start - b.start)
                   .map((s) => (
@@ -127,7 +128,7 @@ function LegacyModelTextView({ model }: { model: ModelText }) {
           </div>
         );
       })}
-      <div className="rounded-xl bg-surface-2 p-3 text-sm">
+      <div className="max-w-3xl rounded-control bg-surface-2 p-4 text-meta">
         <p className="font-semibold tabular-nums">本站標的分數：{total}／20</p>
         <p className="mt-0.5 tabular-nums text-muted">{ESSAY_CRITERIA.map((c) => `${ESSAY_CRITERION_LABELS[c]} ${model.self_assessment.scores[c]}`).join('・')}</p>
         <p className="mt-1">{model.self_assessment.explanation_zh}</p>

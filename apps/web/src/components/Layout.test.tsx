@@ -1,6 +1,6 @@
 /**
  * 桌機殼層（components/Layout.tsx，設計文件 §3）：側邊欄的收合（只在有滑鼠的裝置）、[ 與 ? 快捷鍵、工作區路由的自動收合、
- * 目前位置、底部工具列，以及手機（< lg）上這些都不作用。路由與頁面的完整測試在 App.test.tsx。
+ * 目前位置、帳號選單，以及手機（< lg）上這些都不作用。路由與頁面的完整測試在 App.test.tsx。
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -9,6 +9,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetHotkeysForTests } from '../lib/hotkeys';
 import { useTimedSession } from '../lib/timedSession';
 import { setDesktopViewport } from '../test/viewport';
+import { SessionProvider } from '../lib/api';
+import { FEATURES_ON, mockApi, signedInMe } from '../features/account/testing';
 import { Layout } from './Layout';
 
 afterEach(() => resetHotkeysForTests());
@@ -80,28 +82,90 @@ function emulateTouchOnly() {
 }
 
 describe('桌機側邊欄', () => {
-  it('三段：品牌與收合鈕、導覽清單、底部工具列（設定、關於是圖示連結，仍在「主要導覽」裡）', () => {
+  const sideNav = () => within(sidebar() as HTMLElement).getByRole('navigation', { name: '主要導覽' });
+
+  it('6 項；目前頁所在的組自動展開，按另一組改開那一組，再按一次收起來', async () => {
+    const user = userEvent.setup();
     setDesktopViewport();
     renderAt('/cloze');
-    const [nav] = screen.getAllByRole('navigation', { name: '主要導覽' });
-    if (!nav) throw new Error('找不到側邊欄');
+    const nav = sideNav();
+    const practice = within(nav).getByRole('button', { name: '題型練習' });
+    expect(practice).toHaveAttribute('aria-expanded', 'true');
+    expect(within(document.getElementById(practice.getAttribute('aria-controls') ?? '') as HTMLElement).getAllByRole('link').map((a) => a.textContent)).toEqual([
+      '題庫練習',
+      '詞彙題',
+      '綜合測驗',
+      '文意選填',
+      '篇章結構',
+      '閱讀測驗',
+      '混合題',
+    ]);
     expect(within(nav).getByRole('link', { name: '綜合測驗' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: '設定' })).toHaveAttribute('href', '/settings');
-    expect(within(nav).getByRole('link', { name: '關於' })).toHaveAttribute('href', '/about');
-    expect(within(nav).getByRole('button', { name: '鍵盤快捷鍵' })).toHaveAttribute('aria-keyshortcuts', '?');
-    expect(within(nav).getByRole('button', { name: /^切換為深色主題/ })).toBeInTheDocument();
+    const exams = within(nav).getByRole('button', { name: '歷屆試題' });
+    expect(exams).toHaveAttribute('aria-expanded', 'false');
+    await user.click(exams);
+    expect(exams).toHaveAttribute('aria-expanded', 'true');
+    expect(practice).toHaveAttribute('aria-expanded', 'false');
+    expect(within(nav).getByRole('link', { name: '模擬考' })).toHaveAttribute('href', '/mock');
+    await user.click(exams);
+    expect(exams).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByRole('button', { name: '收合側邊欄' })).toHaveAttribute('aria-expanded', 'true');
-    // 「其他」群組不在清單裡（只剩底部的圖示連結）。
-    expect(within(nav).queryByText('其他')).not.toBeInTheDocument();
+  });
+
+  it('底部的選單：設定、關於、主題、鍵盤快捷鍵；Esc 關閉並把焦點還給按鈕', async () => {
+    const user = userEvent.setup();
+    setDesktopViewport();
+    renderAt('/settings');
+    const nav = sideNav();
+    const button = within(nav).getByRole('button', { name: '選單' });
+    await user.click(button);
+    const panel = document.getElementById(button.getAttribute('aria-controls') ?? '') as HTMLElement;
+    expect(within(panel).getByRole('link', { name: '設定' })).toHaveAttribute('aria-current', 'page');
+    expect(within(panel).getByRole('link', { name: '關於' })).toHaveAttribute('href', '/about');
+    expect(within(panel).getByRole('button', { name: /^切換為深色主題/ })).toBeInTheDocument();
+    expect(within(panel).getByRole('button', { name: '鍵盤快捷鍵' })).toHaveAttribute('aria-keyshortcuts', '?');
+    await user.keyboard('{Escape}');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
+  });
+
+  it('從選單打開鍵盤快捷鍵，關掉之後焦點回到選單鈕', async () => {
+    const user = userEvent.setup();
+    setDesktopViewport();
+    renderAt('/');
+    const button = within(sideNav()).getByRole('button', { name: '選單' });
+    await user.click(button);
+    await user.click(within(sideNav()).getByRole('button', { name: '鍵盤快捷鍵' }));
+    await user.click(await screen.findByRole('button', { name: '關閉' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(button).toHaveFocus();
+  });
+
+  it('收合時焦點在子項上：子項不見之後焦點到展開鈕，不掉到頁面最上面', () => {
+    setDesktopViewport();
+    renderAt('/cloze');
+    within(sideNav()).getByRole('link', { name: '綜合測驗' }).focus();
+    fireEvent.keyDown(document.activeElement as Element, { key: '[', code: 'BracketLeft' });
+    expect(sidebar()).toHaveAttribute('data-sidebar', 'collapsed');
+    expect(screen.getByRole('button', { name: '展開側邊欄' })).toHaveFocus();
+    expect(within(sideNav()).getByRole('link', { name: '題型練習' })).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('有到期的單字時「單字」顯示數量', async () => {
+    const { createSrsState, rateCard, serializeSrsState } = await import('../features/vocab/lib/srs');
+    const then = new Date(Date.now() - 3_600_000);
+    window.localStorage.setItem('gsat-vocab-srs', serializeSrsState(rateCard(rateCard(createSrsState(then.getTime()), 'apple|n.|3', 1, then), 'bridge|n.|3', 1, then)));
+    setDesktopViewport();
+    renderAt('/');
+    expect(await within(sideNav()).findByRole('link', { name: /^單字\s*2 個字到期$/ })).toBeInTheDocument();
   });
 
   it('寫作的子頁亮「中譯英」「英文作文」，同一時間只有一項是目前頁', () => {
     setDesktopViewport();
     renderAt('/writing/translation/gsat-115');
-    const [nav] = screen.getAllByRole('navigation', { name: '主要導覽' });
-    if (!nav) throw new Error('找不到側邊欄');
+    const nav = sideNav();
     expect(within(nav).getByRole('link', { name: '中譯英' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: '寫作' })).not.toHaveAttribute('aria-current');
+    expect(within(nav).getByRole('link', { name: '寫作練習' })).not.toHaveAttribute('aria-current');
     expect(within(nav).getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page')).toHaveLength(1);
   });
 
@@ -120,6 +184,26 @@ describe('桌機側邊欄', () => {
     fireEvent.keyDown(document.body, { key: '[', code: 'BracketLeft' });
     expect(sidebar()).toHaveAttribute('data-sidebar', 'expanded');
     expect(window.localStorage.getItem('gsat-ui:v1:sidebar')).toBe('expanded');
+  });
+
+  it('收合時學習助手自己一個圖示：它是「學習聊天」的子項，沒有別的入口', async () => {
+    mockApi({ 'GET /api/features': { ...FEATURES_ON, assistant: true }, 'GET /api/me': signedInMe() });
+    window.localStorage.setItem('gsat-ui:v1:sidebar', 'collapsed');
+    setDesktopViewport();
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="*" element={<Page />} />
+            </Route>
+          </Routes>
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    const link = await within(sidebar() as HTMLElement).findByRole('link', { name: '學習助手' });
+    expect(link).toHaveAttribute('href', '/assistant');
+    expect(link).toHaveAttribute('data-tip', '學習助手');
   });
 
   it('觸控為主的裝置沒有收合鈕、[ 不作用，已存的「收合」也不套用', () => {
@@ -213,6 +297,31 @@ describe('手機（< lg）', () => {
   });
 });
 
+describe('手機的頂端列與底部導覽', () => {
+  const bottomNav = () => screen.getAllByRole('navigation', { name: '主要導覽' }).find((n) => n.hasAttribute('data-bottom-nav')) ?? null;
+
+  it('5 項、沒有「更多」；目前頁屬於哪一項就亮哪一項（中譯英在題型練習、模擬考在歷屆試題）', () => {
+    const { unmount } = renderAt('/translation');
+    const nav = bottomNav() as HTMLElement;
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['首頁', '聊天', '單字', '題型練習', '歷屆試題']);
+    expect(screen.queryByRole('button', { name: '更多' })).not.toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: '題型練習' })).toHaveAttribute('aria-current', 'true');
+    unmount();
+    renderAt('/mock');
+    expect(within(bottomNav() as HTMLElement).getByRole('link', { name: '歷屆試題' })).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('對話裡（/chat/:id）沒有底部導覽，頂端列換成返回；/chat 照常', () => {
+    const { unmount } = renderAt('/chat/abc');
+    expect(bottomNav()).toBeNull();
+    expect(screen.getByRole('link', { name: '回到學習聊天' })).toHaveAttribute('href', '/chat');
+    unmount();
+    renderAt('/chat');
+    expect(bottomNav()).not.toBeNull();
+    expect(screen.queryByRole('link', { name: '回到學習聊天' })).not.toBeInTheDocument();
+  });
+});
+
 // ───────────────────────── 計時中離開確認（docs/design/desktop-polish.md §4.7） ─────────────────────────
 
 /** 計時中的作答頁：登記剩 1 小時 23 分 45 秒（模擬考的說法）。 */
@@ -291,13 +400,13 @@ describe('計時中離開確認', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/terms');
   });
 
-  it('側邊欄的每個清單都有名稱（分組標題；第一組是「開始」）', () => {
+  it('側邊欄的每個清單都有名稱（全站；展開的組用組名）', () => {
     setDesktopViewport();
-    renderAt('/');
+    renderAt('/reading');
     const nav = within(sidebar() as HTMLElement).getByRole('navigation', { name: '主要導覽' });
     const names = within(nav)
       .getAllByRole('list')
       .map((list) => list.getAttribute('aria-label') ?? document.getElementById(list.getAttribute('aria-labelledby') ?? '')?.textContent);
-    expect(names).toEqual(['開始', '單字', '選擇題型', '混合題與非選擇題', '實戰', '數學與社會']);
+    expect(names).toEqual(['全站', '題型練習']);
   });
 });

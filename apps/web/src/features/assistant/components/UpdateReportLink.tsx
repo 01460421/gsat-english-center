@@ -8,14 +8,15 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { readPrefs } from '../lib/prefs';
 import { useAssistantEnabled } from '../lib/useAssistantEnabled';
+import { btn } from '../../../components/ui/buttons';
 
 export function UpdateReportLink() {
   const enabled = useAssistantEnabled();
   const [hasReport] = useState(() => readPrefs().last_report_id !== undefined);
   if (!enabled || !hasReport) return null;
   return (
-    <p className="text-sm">
-      <Link to="/assistant/report?refresh=1" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline underline-offset-2">
+    <p className="text-meta">
+      <Link to="/assistant/report?refresh=1" className={btn('link', 'md', 'gap-1.5')}>
         <FileText aria-hidden="true" className="size-4" />
         用這份模考更新學習報告
       </Link>

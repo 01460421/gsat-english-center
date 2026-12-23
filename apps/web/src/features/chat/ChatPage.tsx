@@ -7,14 +7,18 @@
  *   - 從首頁帶過來的文字放在 navigation state 的 chatText，只跑第一層；用過就清掉，重新整理不會再跑一次。
  *   - 回覆附了站內題目（item_ref）就在文字下面放作答卡；作答只存在這台裝置，按「依我的答案講解」才連同選項送出（docs/design/chat-teaching.md）。
  *   - 在對話裡打字追問時，剛才那一題會再附一次（可以取消，lib/followUp.ts）：AI 看不到先前輪數的題目。
+ *   - 科目、回答方式、參考我的錯題收在輸入框上面的一行設定裡（components/ChatSettings.tsx）；新對話在桌機先看到輸入框與例句。
  *   - 焦點不搶：回答出來只由常駐的 live region 唸一次。
  */
-import { CHAT_LIMITS, CHAT_SUBJECTS, CHAT_SUBJECT_LABELS, isTeachRef, type ChatAbout, type ChatMessage, type ChatMode, type ChatSubject, type TeachRef } from '@gsat/shared';
-import { Plus } from 'lucide-react';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CHAT_LIMITS, isTeachRef, type ChatAbout, type ChatMessage, type ChatMode, type ChatSubject, type TeachRef } from '@gsat/shared';
+import { History, Plus } from 'lucide-react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { btn } from '../../components/ui/buttons';
-import { ChoiceChip } from '../../components/ui/Tabs';
+import { useTopBarSlot } from '../../components/nav/topBarSlot';
+import { btn, iconBtnCls } from '../../components/ui/buttons';
+import { CardChevron, Section } from '../../components/ui/Card';
+import { Sheet } from '../../components/ui/Sheet';
 import { dataErrorMessage, forgetFailedLoads } from '../../data/client';
 import { loadVocabIndex } from '../../data/vocab';
 import { ApiRequestError, loginHref, useMe } from '../../lib/api';
@@ -27,11 +31,11 @@ import { useSignedIn } from '../writing/lib/access';
 import type { ErrorView } from '../writing/lib/errors';
 import { AttachedQuestion, attachmentStatusOf } from './components/AttachedQuestion';
 import { ChatAccessNotice } from './components/ChatAccessNotice';
+import { SettingsButton, SettingsSheet, settingsText } from './components/ChatSettings';
 import { Composer } from './components/Composer';
-import { FollowUpToggle, followUpStatusOf } from './components/FollowUpToggle';
-import { AiExchange, LocalExchange } from './components/parts';
+import { FollowUpToggle, FollowUpUnavailable, followUpStatusOf } from './components/FollowUpToggle';
+import { AiExchange, LocalExchange, moreRowCls } from './components/parts';
 import { ThreadList, useThreads } from './components/ThreadList';
-import { WeakToggle } from './components/WeakToggle';
 import { useChatAccess, type ChatQuotaPeriod } from './lib/access';
 import { aboutFromState, loadAttachment, saveAttachment } from './lib/attachment';
 import { sendChatMessage } from './lib/chatApi';
@@ -106,6 +110,8 @@ function Conversation({ threadId }: { threadId: string | null }) {
   /** 第一層答不了：說明怎麼請 AI。 */
   const [needsAi, setNeedsAi] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const topBarSlot = useTopBarSlot();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [announcement, setAnnouncement] = useState({ id: 0, text: '' });
   /** id 當 key：同一句話再唸一次時換掉節點，讀屏才會唸。 */
   const announce = useCallback((message: string) => setAnnouncement((a) => ({ id: a.id + 1, text: message })), []);
@@ -401,9 +407,12 @@ function Conversation({ threadId }: { threadId: string | null }) {
         />
       ));
 
+  /** 最後一則回答附的題目：螢光筆與實心按鈕只留給它，講解過或往上捲的卡片不搶眼。 */
+  const lastCardRef = messages.at(-1)?.reply?.item_ref ?? null;
   const teachCard = (ref: TeachRef, answered: string | null) => (
     <TeachCard
       itemRef={ref}
+      current={ref === lastCardRef}
       answered={answered}
       onAnswer={(choice) => teach.setAnswer(ref, choice)}
       onExplain={ready ? (about) => void askAi(`我選 (${about.choice})，請依我的答案講解這一題。`, 'explain', about) : undefined}
@@ -415,7 +424,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
     const { about } = m;
     if (!about || !isTeachRef(about.ref)) return null;
     if (!messages.slice(0, index).some((p) => p.about?.ref === about.ref || p.reply?.item_ref === about.ref)) return teachCard(about.ref, about.choice ?? answeredOf(about.ref));
-    return <p className="text-right text-xs text-muted">問的是上面那一題</p>;
+    return <p className="text-right text-meta text-muted">問的是上面那一題</p>;
   };
 
   const empty = messages.length === 0 && view.local.length === 0;
@@ -430,69 +439,121 @@ function Conversation({ threadId }: { threadId: string | null }) {
   // 開著對話時先留好左欄，登入狀態回來才不會把對話往右推。
   const hasColumn = isDesktop && (threads !== null || (loading && threadId !== null));
 
+  const settingsLine = settingsText(subject, aiOpen ? prefs.mode : null, ready && weakFits(subject) ? weakOn : null);
+  const attachedToggle =
+    followUp && plan === null && followStatus === 'ok' ? <FollowUpToggle about={followUp} state={followItem} on={followOn} onChange={(on) => setFollowPick({ ref: followUp.ref, on })} /> : null;
+  // 桌機的新對話：輸入框在標題下面，例句接在後面；開始之後才移到底部。
+  const inline = isDesktop && empty && threadId === null && attachment === null;
+
+  // 輸入框從標題下面換到底部時會重新掛載：焦點還給它。
+  const wasInline = useRef(inline);
+  useLayoutEffect(() => {
+    if (wasInline.current && !inline && document.activeElement === document.body) inputRef.current?.focus({ preventScroll: true });
+    wasInline.current = inline;
+  }, [inline]);
+  /** 按送出後的說明：緊鄰輸入框（在底部時在它上面，在標題下面時接在它下面）。 */
+  const notices = (
+    <>
+      {error && <ErrorMessage view={error} />}
+      {quotaOut !== null && <ChatAccessNotice access={{ state: 'quota', period: quotaOut }} />}
+      {(needsAi || attachment !== null || access.state === 'full') && !ready && <ChatAccessNotice access={access} />}
+      {needsAi && ready && plan === null && quotaOut === null && text.trim() !== '' && (
+        <Notice>
+          <p>本站資料答不了這個問題。按「送出」請 AI 講解。</p>
+        </Notice>
+      )}
+      {replaced !== null && (
+        <button
+          type="button"
+          onClick={() => {
+            setText(replaced);
+            setReplaced(null);
+          }}
+          className={btn('link', 'sm')}
+        >
+          還原剛才打的字
+        </button>
+      )}
+    </>
+  );
+  const composer = (
+    <Composer
+      text={text}
+      onText={setText}
+      settings={<SettingsButton text={settingsLine} compact={attachedToggle !== null} weak={ready && weakFits(subject) && weakOn} onOpen={() => setSettingsOpen(true)} />}
+      rounds={threadId !== null && detail ? `${rounds}／${CHAT_LIMITS.roundsPerThread} 輪` : null}
+      attached={attachedToggle}
+      reserve={threadId !== null && text === '' && (!detail || followWaiting)}
+      inThread={threadId !== null}
+      inline={inline}
+      submitLabel={submitLabel}
+      submitText={plan?.kind === 'word' && busy === null ? submitLabel : null}
+      submitDisabled={busy !== null || (plan === null && (loading || (ready && (!canAsk || attachmentBlocked || followWaiting))))}
+      busy={busy !== null}
+      onSubmit={submit}
+      inputRef={inputRef}
+    />
+  );
+
+  const inTopBar = !isDesktop && topBarSlot !== null;
+  const threadBar = (
+    <div className={`flex min-h-11 min-w-0 items-center gap-1 ${inTopBar ? 'flex-1' : ''}`}>
+      {/* 標題就是第一句提問，下面的泡泡會再出現一次：只留一行。 */}
+      <h1 ref={headingRef} tabIndex={-1} title={title} className="min-w-0 flex-1 truncate text-card leading-7 font-bold lg:text-section">
+        {title}
+      </h1>
+      {threads && !isDesktop && (
+        <>
+          <button type="button" aria-label="對話列表" aria-haspopup="dialog" onClick={() => setListOpen(true)} className={`${iconBtnCls} text-fg`}>
+            <History aria-hidden="true" className="size-5.5" />
+          </button>
+          <Link to="/chat" aria-label="開新對話" className={`${iconBtnCls} text-fg`}>
+            <Plus aria-hidden="true" className="size-6" />
+          </Link>
+        </>
+      )}
+    </div>
+  );
+  /** 手機放進頂端列（nav/topBarSlot.ts），桌機在對話上面。 */
+  const threadHeader = inTopBar ? createPortal(threadBar, topBarSlot) : <header className="mb-3 lg:mb-6 lg:border-b lg:border-line lg:pb-4">{threadBar}</header>;
+
   return (
-    <div className={hasColumn ? 'grid grid-cols-[14rem_minmax(0,1fr)] gap-8' : ''}>
+    <div className={hasColumn ? 'grid grid-cols-[14rem_minmax(0,1fr)] gap-10 @ws/main:grid-cols-[16rem_minmax(0,1fr)] @ws/main:gap-14' : ''}>
       <title>{threadId !== null && detail ? `${detail.title}｜學習聊天｜${APP_NAME}` : `學習聊天｜${APP_NAME}`}</title>
       {hasColumn && (
-        <nav aria-label="對話列表" className="space-y-3">
-          <Link to="/chat" className={btn('secondary', 'sm', 'w-full')}>
-            <Plus aria-hidden="true" className="size-4" />
-            開新對話
-          </Link>
+        <nav aria-label="對話列表" className="sticky top-8 max-h-[calc(100dvh-4rem)] space-y-3 self-start overflow-y-auto overscroll-contain">
+          {threadId !== null && (
+            <Link to="/chat" className={btn('secondary', 'sm', 'w-full')}>
+              <Plus aria-hidden="true" className="size-4" />
+              開新對話
+            </Link>
+          )}
+          <h2 className="px-3 text-meta font-semibold text-muted">之前的對話</h2>
           {threads}
         </nav>
       )}
-      <div className="flex min-h-[calc(100dvh-11rem)] min-w-0 flex-col lg:min-h-[calc(100dvh-9rem)]">
-        <header className="space-y-2 pb-4">
-          <div className="flex items-center gap-2">
-            <div className="min-w-0 flex-1">
-              {/* 標題就是第一句提問，下面的泡泡會再出現一次：進入對話後縮成一行小字。 */}
-              <h1 ref={headingRef} tabIndex={-1} className={threadId === null ? 'text-title' : 'truncate text-meta font-semibold lg:text-section'}>{title}</h1>
-              {threadId !== null && detail && (
-                <p className="text-xs text-muted">
-                  {CHAT_SUBJECT_LABELS[detail.subject]}・{rounds}／{CHAT_LIMITS.roundsPerThread} 輪
-                </p>
-              )}
-            </div>
-            {threads && !isDesktop && (
-              <>
-                <button type="button" aria-expanded={listOpen} onClick={() => setListOpen((o) => !o)} className={btn('secondary', 'sm', 'shrink-0 px-3')}>
-                  對話列表
-                </button>
-                {threadId !== null && (
-                  <Link to="/chat" className={btn('secondary', 'sm', 'shrink-0 px-3')}>
-                    開新對話
-                  </Link>
-                )}
-              </>
-            )}
-          </div>
-          {threadId === null && <p className="text-meta text-muted">查單字、找練習不用登入。{aiOpen && '觀念、題目和讀書方法可以請 AI 講解。'}</p>}
-          {ready && weakFits(subject) && (
-            <WeakToggle
-              on={weakOn}
-              spots={weakSpots}
-              onChange={(on) => {
-                if (userId !== null) saveWeakOn(userId, on);
-                setWeakOn(on);
-              }}
-            />
-          )}
-          {threads && !isDesktop && listOpen && (
-            <nav aria-label="對話列表" className="rounded-card border border-line bg-surface p-2">
-              {threads}
-            </nav>
-          )}
-        </header>
+      <div className={`flex max-w-3xl min-w-0 flex-col min-h-[calc(100dvh-4.3125rem-var(--bottom-nav-h))] ${inline ? 'lg:min-h-[calc(100dvh-9rem)]' : 'lg:min-h-[calc(100dvh-2rem)]'}`}>
+        {threadId === null ? (
+          <header className="pb-5 lg:pb-6">
+            <h1 ref={headingRef} tabIndex={-1} className="text-title lg:text-title-lg">
+              {title}
+            </h1>
+            <p className="mt-1 text-muted">查單字、找練習不用登入。{aiOpen && '觀念、題目和讀書方法可以請 AI 講解。'}</p>
+          </header>
+        ) : (
+          threadHeader
+        )}
 
+        {inline && composer}
         <div className="flex-1 space-y-6 pb-6">
+          {inline && notices}
           <p role="status" aria-live="polite" className="sr-only">
             <span key={announcement.id}>{announcement.text}</span>
           </p>
           {threadId !== null && !loading && !signedIn && (
             <Notice>
               <p>登入後才看得到之前的對話。</p>
-              <a href={loginHref(location.pathname)} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+              <a href={loginHref(location.pathname)} className={btn('link', 'md')}>
                 用 Google 登入
               </a>
             </Notice>
@@ -515,26 +576,12 @@ function Conversation({ threadId }: { threadId: string | null }) {
               }}
             />
           )}
-          {threadId === null && !attachment && (
-            <div className="space-y-2">
-              <p id="chat-subject-label" className="text-meta font-semibold">
-                科目
-              </p>
-              <div role="radiogroup" aria-labelledby="chat-subject-label" className="flex flex-wrap gap-2">
-                {CHAT_SUBJECTS.map((s) => (
-                  <ChoiceChip key={s} name="chat-subject" value={s} checked={subject === s} onChange={() => setPrefs({ subject: s })}>
-                    {CHAT_SUBJECT_LABELS[s]}
-                  </ChoiceChip>
-                ))}
-              </div>
-            </div>
-          )}
           {empty && threadId === null && !attachment && (
-            <div className="space-y-2">
-              <p aria-hidden="true" className="text-meta font-semibold">
+            <div>
+              <p aria-hidden="true" className="mb-1 text-meta font-semibold text-muted">
                 可以這樣問
               </p>
-              <ul aria-label="可以這樣問（按了填進輸入框）" className="flex flex-wrap gap-2">
+              <ul aria-label="可以這樣問（按了填進輸入框）" className="divide-y divide-line border-y border-line">
                 {(aiOpen ? [...LOCAL_EXAMPLES, AI_EXAMPLES[subject]] : LOCAL_EXAMPLES).map((q) => (
                   <li key={q}>
                     <button
@@ -543,14 +590,21 @@ function Conversation({ threadId }: { threadId: string | null }) {
                         fill(q);
                         inputRef.current?.focus();
                       }}
-                      className={btn('secondary', 'sm', 'text-left')}
+                      className={`${moreRowCls} w-[calc(100%+1.5rem)] cursor-pointer text-left`}
                     >
                       {q}
+                      <CardChevron />
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
+          )}
+          {/* 手機的新對話：之前的對話列在例句下面，不用再按一次。 */}
+          {empty && threadId === null && !attachment && threads && !isDesktop && (
+            <Section title="之前的對話" level={2} divided={false}>
+              {threads}
+            </Section>
           )}
           <ol aria-label="對話內容" className="space-y-8 empty:hidden">
             {messages.map((m, i) => {
@@ -578,7 +632,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
             })}
             {localAfter(messages.length)}
           </ol>
-          {followUp && plan === null && <FollowUpToggle about={followUp} state={followItem} on={followOn} onChange={(on) => setFollowPick({ ref: followUp.ref, on })} />}
+          {followUp && plan === null && <FollowUpUnavailable state={followItem} />}
           {pollError && signedIn && (
             <div className="space-y-2">
               <ErrorMessage view={pollError} />
@@ -589,40 +643,43 @@ function Conversation({ threadId }: { threadId: string | null }) {
               )}
             </div>
           )}
-          {error && <ErrorMessage view={error} />}
-          {quotaOut !== null && <ChatAccessNotice access={{ state: 'quota', period: quotaOut }} />}
-          {(needsAi || attachment !== null || access.state === 'full') && !ready && <ChatAccessNotice access={access} />}
-          {needsAi && ready && plan === null && quotaOut === null && text.trim() !== '' && (
-            <Notice>
-              <p>本站資料答不了這個問題。按「送出」請 AI 講解。</p>
-            </Notice>
-          )}
-          {replaced !== null && (
-            <button
-              type="button"
-              onClick={() => {
-                setText(replaced);
-                setReplaced(null);
-              }}
-              className={btn('link', 'sm')}
-            >
-              還原剛才打的字
-            </button>
-          )}
+          {!inline && notices}
           <div ref={endRef} className="scroll-mb-52" />
         </div>
 
-        <Composer
-          text={text}
-          onText={setText}
-          mode={prefs.mode}
-          onMode={(mode) => setPrefs({ mode })}
-          submitLabel={submitLabel}
-          submitDisabled={busy !== null || (plan === null && (loading || (ready && (!canAsk || attachmentBlocked || followWaiting))))}
-          onSubmit={submit}
-          inputRef={inputRef}
-        />
+        {!inline && composer}
       </div>
+      {listOpen && threads && !isDesktop && (
+        <Sheet title="對話列表" onClose={() => setListOpen(false)}>
+          {/* 點了哪一段都收起來（目前這一段不會換頁）。 */}
+          <div onClick={(e) => e.target instanceof Element && e.target.closest('a') && setListOpen(false)}>{threads}</div>
+          {/* 面板開著時頁面是 inert，刪除的結果在這裡唸。 */}
+          <p role="status" className="sr-only">
+            <span key={announcement.id}>{announcement.text}</span>
+          </p>
+        </Sheet>
+      )}
+      {settingsOpen && (
+        <SettingsSheet
+          subject={subject}
+          onSubject={threadId === null && !attachment ? (next) => setPrefs({ subject: next }) : null}
+          mode={aiOpen ? prefs.mode : null}
+          onMode={(mode) => setPrefs({ mode })}
+          weak={
+            ready && weakFits(subject)
+              ? {
+                  on: weakOn,
+                  spots: weakSpots,
+                  onChange: (on) => {
+                    if (userId !== null) saveWeakOn(userId, on);
+                    setWeakOn(on);
+                  },
+                }
+              : null
+          }
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
     </div>
   );
 }

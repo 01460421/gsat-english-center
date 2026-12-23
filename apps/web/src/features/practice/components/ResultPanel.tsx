@@ -16,7 +16,6 @@ import { evidenceRanges } from '../evidence';
 import type { PracticeMistakeResult } from '../mistakes';
 import type { PracticeScore } from '../scoring';
 import { btn } from '../../../components/ui/buttons';
-import { resultCardCls, resultCardHeadCls } from '../../../components/ui/Card';
 
 /** 錯一格常連帶錯兩格：找出「第 i 格填了第 j 格的答案、第 j 格填了第 i 格的答案」的配對（SPEC §6.4 互換偵測）。 */
 export function swappedPairs(questions: readonly Question[], answers: Readonly<Record<string, AnswerValue>>): [string, string][] {
@@ -64,7 +63,7 @@ function MistakeNotes({ mistakes }: { mistakes: PracticeMistakeResult }) {
       {recorded.length > 0 && (
         <li>
           答錯的正解字已收進
-          <Link to="/words?tab=mistakes" className="mx-0.5 text-primary underline underline-offset-2">
+          <Link to="/words?tab=mistakes" className="mx-0.5 font-medium underline underline-offset-2">
             單字錯題本
           </Link>
           ：
@@ -82,6 +81,9 @@ function MistakeNotes({ mistakes }: { mistakes: PracticeMistakeResult }) {
     </>
   );
 }
+
+/** 成績區：整塊淡底、大數字，沒有框。 */
+const panelCls = 'rounded-card bg-surface-2 px-4 py-5 lg:px-6';
 
 export function ResultPanel({
   file,
@@ -120,32 +122,32 @@ export function ResultPanel({
   const guide = useMemo(() => evidenceGuide(file), [file]);
 
   return (
-    <section aria-labelledby={titleId} className={resultCardCls}>
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className={`${resultCardHeadCls} text-xl font-bold`}>
+    <section aria-labelledby={titleId} className={panelCls}>
+      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
-      <div className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
-        <div>
-          <p className="text-sm text-muted">答對</p>
-          <p className="text-4xl font-bold tabular-nums">
+      <div className="mt-2 flex flex-wrap items-start gap-x-12 gap-y-4">
+        <div className="w-full sm:w-auto">
+          <p className="text-meta text-muted">答對</p>
+          <p className="text-hero-lg leading-tight font-bold tabular-nums">
             {correct}
             <span className="text-lg font-normal text-muted">／{total} 題</span>
           </p>
-          {total > 0 && <p className="text-sm text-muted">答對率 {formatPercent(correct / total)}</p>}
-          {partial > 0 && <p className="text-sm text-muted">另有 {partial} 題部分給分</p>}
+          {total > 0 && <p className="text-meta text-muted">答對率 {formatPercent(correct / total)}</p>}
+          {partial > 0 && <p className="text-meta text-muted">另有 {partial} 題部分給分</p>}
         </div>
         <div>
-          <p className="text-sm text-muted">得分</p>
-          <p className="text-2xl font-semibold tabular-nums">
+          <p className="text-meta text-muted">得分</p>
+          <p className="text-section font-bold tabular-nums">
             {formatPoints(score.earned)}／{formatPoints(score.max)} 分
           </p>
         </div>
         <div>
-          <p className="text-sm text-muted">用時</p>
-          <p className="text-2xl font-semibold">{formatDuration(elapsed)}</p>
+          <p className="text-meta text-muted">用時</p>
+          <p className="text-section font-bold">{formatDuration(elapsed)}</p>
         </div>
       </div>
-      <ul className="mt-4 ml-5 list-disc space-y-1 text-sm">
+      <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta">
         {hinted.length > 0 && (
           <li>
             用了提示：第 {hinted.join('、')} 題（照樣計分，但不算「第一次就答對」）。
@@ -170,12 +172,12 @@ export function ResultPanel({
           再一組
         </button>
         {!embedded && (
-          <Link to="/practice" className={btn('secondary', 'sm')}>
+          <Link to="/practice" className={btn('ghost', 'md')}>
             回到題庫練習
           </Link>
         )}
       </div>
-      {repeatNotice && <p className="mt-2 text-sm text-muted">{repeatNotice}</p>}
+      {repeatNotice && <p className="mt-2 text-meta text-muted">{repeatNotice}</p>}
     </section>
   );
 }
@@ -187,11 +189,11 @@ export function ResultPanel({
 export function GradingPanel({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | null> }) {
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} aria-busy="true" className={resultCardCls} data-testid="grading-panel">
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className={`${resultCardHeadCls} text-xl font-bold`}>
+    <section aria-labelledby={titleId} aria-busy="true" className={panelCls} data-testid="grading-panel">
+      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
-      <p role="status" className="mt-2 text-sm text-muted">
+      <p role="status" className="mt-2 text-meta text-muted">
         判分中…正在下載單字索引（填充題的拼字錯誤、字形錯誤要查它），下載好就會顯示分數。
       </p>
     </section>

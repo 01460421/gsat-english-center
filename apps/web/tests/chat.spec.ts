@@ -1,14 +1,23 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { FAKE_CHAT_REPLY, FEATURES_CHAT_ON, collectErrors, expectNoHorizontalOverflow, fakeBackend, fakeChat, signedInMe } from './support/backend';
+import { chooseOption } from './support/options';
 
 /** 學習聊天（docs/design/chat.md §0、§3）：第一層、AI 一輪、失敗重問、不能用時不丟字、刪除、首頁帶過來的文字；
  * 站內題目（docs/design/chat-teaching.md）：對話裡作答與講解、從考卷與題庫的檢討帶題目進來、參考我的錯題、額度用完。 */
 
 const APPROVED = signedInMe({ ai_status: 'approved' });
 const box = (page: Page) => page.getByRole('textbox', { name: '輸入問題' });
+/** 科目、回答方式、參考我的錯題收在設定面板裡：打開、改、按完成。 */
+async function withSettings(page: Page, change: (sheet: Locator) => Promise<void>) {
+  await page.getByRole('button', { name: /^聊天設定：/ }).click();
+  const sheet = page.getByRole('dialog', { name: '聊天設定' });
+  await change(sheet);
+  await sheet.getByRole('button', { name: '完成' }).click();
+  await expect(sheet).toHaveCount(0);
+}
 const QUESTION = '關係代名詞 that 和 which 怎麼選';
 
 test('沒登入：查單字與找練習用本站資料回答，不呼叫聊天 API', async ({ page, isMobile }) => {
@@ -41,7 +50,8 @@ test('AI 一輪：回答照文字顯示，建議問題填進輸入框，接著�
   const backend = await fakeBackend(page, { features: FEATURES_CHAT_ON, me: APPROVED });
   const chat = fakeChat(backend);
   await page.goto('/chat');
-  await page.getByRole('radio', { name: '直接講解' }).check({ force: true });
+  await withSettings(page, (sheet) => sheet.getByRole('radio', { name: '直接講解' }).check({ force: true }));
+  await expect(page.getByRole('button', { name: '聊天設定：英文・直接講解・不參考錯題' })).toBeVisible();
   await box(page).fill(QUESTION);
   await page.getByRole('button', { name: '送出', exact: true }).click();
   await expect(page).toHaveURL(/\/chat\/chat-1$/);
@@ -104,10 +114,10 @@ test('刪除：先確認，刪掉正在看的對話回到新對話', async ({ pa
   await expect(page.getByRole('heading', { level: 1, name: QUESTION })).toBeVisible();
   if (isMobile) await page.getByRole('button', { name: '對話列表' }).click();
   await page.getByRole('button', { name: `刪除「${QUESTION}」` }).click();
-  await page.getByRole('dialog').getByRole('button', { name: '取消' }).click();
+  await page.getByRole('dialog', { name: '刪除這段對話？' }).getByRole('button', { name: '取消' }).click();
   expect(chat.threads).toHaveLength(1);
   await page.getByRole('button', { name: `刪除「${QUESTION}」` }).click();
-  await page.getByRole('dialog').getByRole('button', { name: '刪除對話' }).click();
+  await page.getByRole('dialog', { name: '刪除這段對話？' }).getByRole('button', { name: '刪除對話' }).click();
   await expect(page).toHaveURL(/\/chat$/);
   expect(chat.threads).toHaveLength(0);
 });
@@ -120,11 +130,12 @@ test('刪除別段對話：留在原頁，焦點移到剩下的那一列', async
   await expect(page.getByRole('heading', { level: 1, name: '第 2 段' })).toBeVisible();
   if (isMobile) await page.getByRole('button', { name: '對話列表' }).click();
   await page.getByRole('button', { name: '刪除「第 1 段」' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: '刪除對話' }).click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('dialog', { name: '刪除這段對話？' }).getByRole('button', { name: '刪除對話' }).click();
+  await expect(page.getByRole('dialog', { name: '刪除這段對話？' })).toHaveCount(0);
   await expect(page).toHaveURL(/\/chat\/chat-2$/);
   await expect(page.getByRole('link', { name: /第 2 段/ })).toBeFocused();
-  await expect(page.getByText('已刪除對話。')).toBeAttached();
+  // 手機的列表是面板：頁面是 inert，面板裡另有一份 live region。
+  await expect(page.getByText('已刪除對話。').last()).toBeAttached();
 });
 
 test('社會歷屆試題：本站資料指到 /social，不用 AI', async ({ page }) => {
@@ -208,21 +219,26 @@ test('科目：開新對話時每一個都看得到，鍵盤到得了最後一�
   fakeChat(backend);
   await page.goto('/chat');
   const group = page.getByRole('radiogroup', { name: '科目' });
-  const radios = group.getByRole('radio');
-  await expect(radios).toHaveCount(6);
-  const count = await radios.count();
-  const width = page.viewportSize()?.width ?? 0;
-  for (const label of await group.locator('label').all()) {
-    const b = await label.boundingBox();
-    expect(b && b.x >= 0 && b.x + b.width <= width).toBe(true);
-  }
-  await radios.first().focus();
-  for (let i = 1; i < count; i++) await page.keyboard.press('ArrowRight');
-  await expect(radios.nth(count - 1)).toBeChecked();
+  await withSettings(page, async () => {
+    const radios = group.getByRole('radio');
+    await expect(radios).toHaveCount(6);
+    const count = await radios.count();
+    const width = page.viewportSize()?.width ?? 0;
+    for (const label of await group.locator('label').all()) {
+      const b = await label.boundingBox();
+      expect(b && b.x >= 0 && b.x + b.width <= width).toBe(true);
+    }
+    await radios.first().focus();
+    for (let i = 1; i < count; i++) await page.keyboard.press('ArrowRight');
+    await expect(radios.nth(count - 1)).toBeChecked();
+  });
   await box(page).fill('關係代名詞怎麼選才對呢');
   await page.getByRole('button', { name: '送出', exact: true }).click();
   await expect(page).toHaveURL(/\/chat\/chat-1$/);
-  await expect(group).toHaveCount(0);
+  await withSettings(page, async (sheet) => {
+    await expect(sheet).toContainText('要換科目請開新對話');
+    await expect(group).toHaveCount(0);
+  });
 });
 
 test('先查幾個字再問 AI：換到新網址後停在剛送出的提問；Tab 的焦點不會停在輸入區底下，打字時頁面不動', async ({ page }) => {
@@ -320,6 +336,8 @@ test('對話裡作答：答錯看得到正解，按一次「依我的答案講�
   // 打字追問：剛作答的那一題跟著送；取消之後不附。
   const follow = page.getByRole('checkbox', { name: /接著問這一題/ });
   await expect(follow).toBeChecked();
+  // 手機多了這一列，輸入區仍然不超過 120px。
+  if (isMobile) expect((await page.locator('form').filter({ has: box(page) }).boundingBox())?.height).toBeLessThanOrEqual(120);
   chat.reply = FAKE_CHAT_REPLY;
   await box(page).fill('其他選項為什麼不行');
   await send(page).click();
@@ -342,7 +360,7 @@ test('對話裡作答：答錯看得到正解，按一次「依我的答案講�
   expect(await stored()).toBe(1);
   if (isMobile) await page.getByRole('button', { name: '對話列表' }).click();
   await page.getByRole('button', { name: /^刪除「出一題/ }).click();
-  await page.getByRole('dialog').getByRole('button', { name: '刪除對話' }).click();
+  await page.getByRole('dialog', { name: '刪除這段對話？' }).getByRole('button', { name: '刪除對話' }).click();
   await expect(page).toHaveURL(/\/chat$/);
   expect(await stored()).toBe(0);
   expect(errors).toEqual([]);
@@ -370,7 +388,7 @@ test('從考卷檢討帶題目進來：交卷前沒有按鈕；帶著代號與�
   await page.goto('/exams/gsat-115');
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
-  await page.locator('#q-1').getByRole('radio', { name: /hasty/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /hasty/ }));
   await expect(page.getByRole('link', { name: /用聊天問這題/ })).toHaveCount(0);
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('button', { name: '確定交卷' }).click();
@@ -395,7 +413,7 @@ test('從考卷檢討帶題目進來：交卷前沒有按鈕；帶著代號與�
   expect(chat.bodies).toEqual([{ text: '為什麼我錯了？', mode: 'explain', subject: 'english', about: { ref: REF, choice: 'A' } }]);
 
   await page.goto('/chat');
-  await expect(page.getByRole('radiogroup', { name: '科目' })).toBeVisible();
+  await withSettings(page, (sheet) => expect(sheet.getByRole('radiogroup', { name: '科目' })).toBeVisible());
   await expect(card).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -405,7 +423,7 @@ test('從題庫練習帶題目進來：可以移除，也可以自己打問題',
   const chat = fakeChat(backend);
   await mockBank(page);
   await page.goto('/practice/vocabulary/basic');
-  await page.locator('#q-1').getByRole('radio', { name: /thirsty/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /thirsty/ }));
   await expect(page.getByRole('link', { name: /用聊天問這題/ })).toHaveCount(0);
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('button', { name: '確定交卷' }).click();
@@ -422,7 +440,7 @@ test('聊天沒有對學生開放：檢討畫面沒有「用聊天問這題」',
   await fakeBackend(page, { me: APPROVED });
   await page.goto('/exams/gsat-115');
   await page.getByRole('button', { name: '開始作答' }).click();
-  await page.locator('#q-1').getByRole('radio', { name: /hasty/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /hasty/ }));
   await page.locator('#q-1').getByRole('button', { name: '看答案' }).click();
   await expect(page.locator('#q-1').getByTestId('question-feedback')).toBeVisible();
   await expect(page.getByRole('link', { name: /用聊天問這題/ })).toHaveCount(0);
@@ -434,15 +452,18 @@ test('參考我的錯題：預設關閉、不送；打開後寫明數字並附�
   await page.addInitScript((v) => localStorage.setItem('gsat-assist:v1:outcomes', v), OUTCOMES);
   await page.goto('/chat');
   const toggle = page.getByRole('checkbox', { name: /參考我的錯題/ });
-  await expect(toggle).not.toBeChecked();
+  await withSettings(page, () => expect(toggle).not.toBeChecked());
   await box(page).fill(QUESTION);
   await send(page).click();
   await expect(page.getByTestId('chat-reply')).toBeVisible({ timeout: 10_000 });
-  await toggle.check();
-  await expect(page.getByText('每次請 AI 講解會附上：詞彙題作答 2 題、答錯 1 題。不含題目、分數與姓名。')).toBeVisible();
+  await withSettings(page, async () => {
+    await toggle.check();
+    await expect(page.getByText('每次請 AI 講解會附上：詞彙題作答 2 題、答錯 1 題。不含題目、分數與姓名。')).toBeVisible();
+  });
+  await expect(page.getByRole('button', { name: '聊天設定：英文・引導・參考錯題' })).toBeVisible();
   await expectNoHorizontalOverflow(page, isMobile);
   await page.reload();
-  await expect(toggle).toBeChecked();
+  await withSettings(page, () => expect(toggle).toBeChecked());
   await box(page).fill('那我該先練什麼');
   await send(page).click();
   await expect(page.getByTestId('chat-reply')).toHaveCount(2, { timeout: 10_000 });
@@ -450,7 +471,7 @@ test('參考我的錯題：預設關閉、不送；打開後寫明數字並附�
   expect(chat.bodies[1]).toEqual({ text: '那我該先練什麼', mode: 'guide', subject: 'english', weak: [{ section: 'vocabulary', total: 2, wrong: 1 }] });
 });
 
-test('額度用完：說明明天再來，字留著；查單字照常；恢復後可以再送', async ({ page }) => {
+test('額度用完：說明明天再來，字留著；查單字照常；恢復後可以再送', async ({ page, isMobile }) => {
   const backend = await fakeBackend(page, { features: FEATURES_CHAT_ON, me: APPROVED });
   const chat = fakeChat(backend);
   chat.quotaOut = 'day';
@@ -459,8 +480,14 @@ test('額度用完：說明明天再來，字留著；查單字照常；恢復�
   await send(page).click();
   const notice = page.getByText('今天的聊天額度用完了，明天再來；查單字和找練習照常。', { exact: true }).last();
   await expect(notice).toBeVisible();
-  // 手機上不能被輸入區蓋住。
-  await expect.poll(async () => (await notice.boundingBox())!.y + (await notice.boundingBox())!.height).toBeLessThanOrEqual((await box(page).boundingBox())!.y);
+  // 手機上在輸入區上面，不能被蓋住；桌機的新對話輸入框在標題下面，說明緊接在它下面。
+  const form = page.locator('form').filter({ has: box(page) });
+  await expect
+    .poll(async () => {
+      const [n, f] = [(await notice.boundingBox())!, (await form.boundingBox())!];
+      return isMobile ? n.y + n.height <= f.y : n.y >= f.y + f.height && n.y < f.y + f.height + 60;
+    })
+    .toBe(true);
   await expect(box(page)).toHaveValue(QUESTION);
   await box(page).fill('affect 是什麼意思');
   await page.getByRole('button', { name: '查單字', exact: true }).click();

@@ -8,8 +8,11 @@
  */
 import { useId } from 'react';
 import { Link } from 'react-router';
+import { SideSection } from '../components/ui/SideSection';
 import { useOpenShortcutHelp } from '../components/desktop/shortcutHelpContext';
-import { DevBadge, InfoSection, PageHeader } from '../components/ModulePage';
+import { PageHeader } from '../components/ModulePage';
+import { Badge } from '../components/ui/Badge';
+import { pageBodyCls } from '../features/account/styles';
 import { SoonBadge } from '../features/account/ui';
 import { signedIn, useFeatures, useMe } from '../lib/api';
 import { useDesktopPref, type ListViewPref, type SidebarPref, type SingleKeyPref } from '../lib/desktopPrefs';
@@ -17,7 +20,8 @@ import { MQ, useIsDesktop, useMediaQuery } from '../lib/media';
 import { setThemePreference, useThemePreference, type ThemePreference } from '../lib/theme';
 import { getPage } from '../modules';
 import { btn } from '../components/ui/buttons';
-import { optionCardTopCls } from '../components/ui/Check';
+import { Row, Rows } from '../components/ui/Card';
+import { segmentCls, segmentedTrackCls } from '../components/ui/Tabs';
 
 const THEME_OPTIONS: { value: ThemePreference; label: string; hint: string }[] = [
   { value: 'system', label: '跟隨系統', hint: '依手機或電腦的深淺色設定自動切換' },
@@ -26,37 +30,10 @@ const THEME_OPTIONS: { value: ThemePreference; label: string; hint: string }[] =
 ];
 
 function ThemeSetting() {
-  const current = useThemePreference();
-  const name = useId();
-  return (
-    <fieldset>
-      <legend className="sr-only">外觀主題</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
-        {THEME_OPTIONS.map((opt) => (
-          <label
-            key={opt.value}
-            className={optionCardTopCls}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={opt.value}
-              checked={current === opt.value}
-              onChange={() => setThemePreference(opt.value)}
-              className="mt-1 size-5 shrink-0 accent-primary"
-            />
-            <span>
-              <span className="block font-medium">{opt.label}</span>
-              <span className="block text-sm text-muted">{opt.hint}</span>
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
+  return <PrefRadios legend="外觀主題" legendHidden options={THEME_OPTIONS} value={useThemePreference()} onChange={setThemePreference} />;
 }
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium text-primary underline';
 
 /**
  * 帳號：登入功能開放後連到 /account（未登入時那裡就是登入頁）與 /ai/apply；
@@ -86,61 +63,46 @@ function AccountSetting() {
     );
   }
   return (
-    <ul>
-      <li>
-        <Link to="/account" className={linkCls}>
-          我的帳號
-        </Link>
-        ：暱稱、年齡區間、登出、匯出或刪除資料。
-      </li>
-      {features.ai && (
-        <li>
-          <Link to="/ai/apply" className={linkCls}>
-            AI 批改申請
-          </Link>
-          ：申請狀態與剩餘點數。
-        </li>
-      )}
-      <li>
-        <Link to="/writing" className={linkCls}>
-          寫作練習
-        </Link>
-        ：我的寫作紀錄。
-      </li>
-    </ul>
+    <Rows className="-mt-3">
+      <Row to="/account" title="我的帳號" note="暱稱、年齡區間、登出、匯出或刪除資料" />
+      {features.ai && <Row to="/ai/apply" title="AI 批改申請" note="申請狀態與剩餘點數" />}
+      <Row to="/writing" title="寫作練習" note="我的寫作紀錄" />
+    </Rows>
   );
 }
 
-const optionCls =
-  optionCardTopCls;
-
-/** 一組桌機設定的單選（側邊欄、歷屆試題列表）。 */
+/** 三選一的設定（主題、側邊欄、歷屆試題列表）：分段按鈕，下面一行說明目前選的是什麼。 */
 function PrefRadios<T extends string>({
   legend,
+  legendHidden = false,
   options,
   value,
   onChange,
 }: {
   legend: string;
+  legendHidden?: boolean;
   options: ReadonlyArray<{ value: T; label: string; hint?: string }>;
   value: T;
   onChange: (v: T) => void;
 }) {
   const name = useId();
+  const hint = options.find((o) => o.value === value)?.hint;
   return (
-    <fieldset>
-      <legend className="mb-2 font-medium">{legend}</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
+    <fieldset className="min-w-0">
+      <legend className={legendHidden ? 'sr-only' : 'mb-2 font-semibold'}>{legend}</legend>
+      <div className={segmentedTrackCls}>
         {options.map((opt) => (
-          <label key={opt.value} className={optionCls}>
-            <input type="radio" name={name} value={opt.value} checked={value === opt.value} onChange={() => onChange(opt.value)} className="mt-1 size-5 shrink-0 accent-primary" />
-            <span>
-              <span className="block font-medium">{opt.label}</span>
-              {opt.hint && <span className="block text-sm text-muted">{opt.hint}</span>}
-            </span>
+          <label key={opt.value} className={segmentCls(value === opt.value)}>
+            <input type="radio" name={name} value={opt.value} checked={value === opt.value} onChange={() => onChange(opt.value)} className="sr-only" />
+            {opt.label}
           </label>
         ))}
       </div>
+      {hint && (
+        <p aria-live="polite" className="mt-2 text-meta text-muted">
+          {hint}
+        </p>
+      )}
     </fieldset>
   );
 }
@@ -158,8 +120,8 @@ function DesktopSettings() {
   const singleKeyId = useId();
   const singleKeyHintId = useId();
   return (
-    <InfoSection title="電腦版介面">
-      <div className="space-y-5">
+    <SideSection title="電腦版介面">
+      <div className="space-y-7">
         {pointerFine ? (
           <PrefRadios<'auto' | SidebarPref>
             legend="側邊欄"
@@ -167,15 +129,15 @@ function DesktopSettings() {
             onChange={(v) => setSidebar(v === 'auto' ? null : v)}
             options={[
               { value: 'auto', label: '自動', hint: '作答與寫作頁寬度不夠時收合' },
-              { value: 'expanded', label: '一律展開' },
+              { value: 'expanded', label: '一律展開', hint: '顯示圖示與文字' },
               { value: 'collapsed', label: '一律收合', hint: '只顯示圖示' },
             ]}
           />
         ) : (
-          <p className="text-sm text-muted">這台裝置以觸控為主，側邊欄一律展開。</p>
+          <p className="text-meta text-muted">這台裝置以觸控為主，側邊欄一律展開。</p>
         )}
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-h-11 items-center gap-2 lg:min-h-8">
             <input
               id={singleKeyId}
               type="checkbox"
@@ -184,11 +146,11 @@ function DesktopSettings() {
               aria-describedby={singleKeyHintId}
               className="size-5 shrink-0 accent-primary"
             />
-            <label htmlFor={singleKeyId} className="font-medium">
+            <label htmlFor={singleKeyId} className="py-1 font-medium">
               單鍵快捷鍵
             </label>
           </div>
-          <p id={singleKeyHintId} className="mt-1 text-sm text-muted">
+          <p id={singleKeyHintId} className="mt-1 text-meta text-muted">
             例如按 ? 打開快捷鍵說明、按 [ 收合側邊欄；焦點在文字欄位時不會作用。使用螢幕閱讀器或語音輸入時建議關閉。
             單字每日學習與測驗原本的按鍵（空白鍵、Enter、1–4）不受這個開關影響。
           </p>
@@ -214,9 +176,9 @@ function DesktopSettings() {
             </button>
           </p>
         )}
-        <p className="text-sm text-muted">這些設定只影響這台裝置的這個瀏覽器。</p>
+        <p className="text-meta text-muted">這些設定只影響這台裝置的這個瀏覽器。</p>
       </div>
-    </InfoSection>
+    </SideSection>
   );
 }
 
@@ -226,12 +188,12 @@ export default function SettingsPage() {
   return (
     <article>
       <PageHeader page={page} />
-      <div className="grid grid-cols-1 gap-4">
-        <InfoSection title="外觀主題">
+      <div className={pageBodyCls}>
+        <SideSection title="外觀主題">
           <ThemeSetting />
-          <p className="text-sm text-muted">這個設定只存在目前使用的瀏覽器。</p>
-        </InfoSection>
-        <InfoSection title="學習偏好">
+          <p className="mt-3 text-meta text-muted">這個設定只存在目前使用的瀏覽器。</p>
+        </SideSection>
+        <SideSection title="學習偏好">
           <p>
             每日新字數與新字的學習範圍（級別），在
             <Link to="/words?tab=study" className={`mx-1 ${linkCls}`}>
@@ -239,14 +201,14 @@ export default function SettingsPage() {
             </Link>
             分頁下方的學習設定調整。
           </p>
-          <p className="flex flex-wrap items-center gap-2">
-            <DevBadge />
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted">
+            <Badge>開發中</Badge>
             <span>複習提醒時間、發音聲音的選擇。</span>
           </p>
-        </InfoSection>
-        <InfoSection title="帳號">
+        </SideSection>
+        <SideSection title="帳號">
           <AccountSetting />
-        </InfoSection>
+        </SideSection>
         {isDesktop && <DesktopSettings />}
       </div>
     </article>

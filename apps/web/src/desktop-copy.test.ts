@@ -81,7 +81,7 @@ describe('桌機介面的文案', () => {
         './components/desktop/Slot.tsx',
         './components/Layout.tsx',
         './lib/hotkeys.ts',
-        './features/home/DesktopDashboard.tsx',
+        './features/home/TodaySteps.tsx',
         './features/home/continueItems.ts',
         './features/exams/ExamTable.tsx',
         './components/desktop/LeaveSessionDialog.tsx',

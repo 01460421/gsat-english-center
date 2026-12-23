@@ -1,0 +1,23 @@
+/**
+ * 選文與題目並排（docs/design/highlighter-redesign.md §4）：桌機左邊選文、右邊題目，中間一條直線，選文固定在畫面裡自己捲動；
+ * 手機上下排列。閱讀類題組與綜合測驗共用。
+ */
+import type { ReactNode } from 'react';
+
+export function SplitView({ passage, children }: { passage: ReactNode; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 lg:bleed lg:grid-cols-2">
+      {/* 可捲動的區域要能用鍵盤聚焦，才能用方向鍵捲（WCAG 2.1.1）。 */}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="選文"
+        className="min-w-0 pb-6 break-words lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:pr-8 lg:pb-2 [scrollbar-width:thin]"
+      >
+        {passage}
+      </div>
+      {/* 直線畫在題目這一欄：選文比較短時也一路到底。 */}
+      <div className="min-w-0 border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">{children}</div>
+    </div>
+  );
+}

@@ -18,6 +18,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { chooseOption } from './support/options';
+import { closeTierNav, openTierNav } from './support/tiers';
 
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'bank-public');
 /** 複製出來放在「綜合測驗・穩定基礎」的題組。 */
@@ -93,7 +95,9 @@ async function expectFitsWidth(page: Page, testInfo: TestInfo) {
   if (size) await page.setViewportSize(size);
 }
 
-const tierNav = (page: Page) => page.getByRole('navigation', { name: '綜合測驗的難度' });
+const tierNav = (page: Page) => openTierNav(page, '綜合測驗');
+/** 作答工具列：題組標題只給讀屏（頁首已經寫了題型與難度），看得到的是這一條。 */
+const toolbar = (page: Page) => page.locator('[data-attempt-bar]');
 const region = (page: Page) => page.getByRole('region', { name: '綜合測驗題庫練習' });
 
 test.beforeEach(async ({ page }) => {
@@ -112,13 +116,14 @@ test('綜合測驗頁：打開就是練習；作答、交卷、解析、再一�
   await expect(heading).toBeVisible();
   await expect(page).toHaveURL(/\/cloze\?tier=basic$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  const nav = tierNav(page);
+  let nav = await tierNav(page);
   await expect(nav.getByRole('link', { name: '穩定基礎：1 組，已做 0 組' })).toHaveAttribute('aria-current', 'page');
   await expect(nav.getByRole('link', { name: '進階練習：1 組，已做 0 組' })).toHaveAttribute('href', '/cloze?tier=advanced');
   await expect(nav.getByRole('link', { name: '超越頂標：出題中' })).toBeVisible();
-  // 第一個畫面（手機 375×667）就看得到難度切換、題組標題與交卷按鈕，不必先捲過一長段說明。
   await expect(nav).toBeInViewport();
-  await expect(heading).toBeInViewport();
+  await closeTierNav(page);
+  // 第一個畫面（手機 375×667）就看得到作答工具列、交卷按鈕與選文，不必先捲過一長段說明。
+  await expect(toolbar(page)).toBeInViewport();
   await expect(page.getByRole('button', { name: '交卷', exact: true })).toBeInViewport();
   await expect(region(page).getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeVisible();
   await page.waitForLoadState('networkidle');
@@ -129,9 +134,9 @@ test('綜合測驗頁：打開就是練習；作答、交卷、解析、再一�
   await expect(timer).toHaveText('0:00');
 
   // 作答、交卷：成績、解析卡；難度切換的「已做」跟著更新；分頁標題不變。
-  await page.getByRole('radio', { name: /^\(A\) but/ }).check();
+  await chooseOption(page.getByRole('radio', { name: /^A\s*but/ }));
   await expect(timer).toHaveAccessibleName(/^已用時間 \d+ 秒$/);
-  await page.getByRole('radio', { name: /^\(B\) eager/ }).check();
+  await chooseOption(page.getByRole('radio', { name: /^B\s*eager/ }));
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('button', { name: '確定交卷' }).click();
   const result = page.getByRole('region', { name: '交卷結果' });
@@ -143,29 +148,34 @@ test('綜合測驗頁：打開就是練習；作答、交卷、解析、再一�
   await expect(result.getByRole('link', { name: '回到題庫練習' })).toHaveCount(0);
   await expect(page.getByTestId('explanation-card')).toHaveCount(3);
   await expect(region(page).getByText('全文中譯（AI 翻譯）', { exact: true })).toBeVisible();
+  nav = await tierNav(page);
   await expect(nav.getByRole('link', { name: '穩定基礎：1 組，已做 1 組' })).toBeVisible();
+  await closeTierNav(page);
   await expect(page).toHaveTitle('綜合測驗｜學測英文中心');
   await expectFitsWidth(page, testInfo);
 
-  // 再一組：這一格只有一組 → 重做同一組，從空白開始，題組標題捲回畫面裡。
+  // 再一組：這一格只有一組 → 重做同一組，從空白開始，作答工具列回到畫面裡。
   await page.getByRole('button', { name: '再一組' }).first().click();
   await expect(page.getByText('穩定基礎的 1 組你都做過了，這是比較早做的一組，再練一次。')).toBeVisible();
   await expect(region(page).getByText(/這一格/)).toHaveCount(0);
   await expect(result).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: /^\(A\) but/ })).not.toBeChecked();
-  await expect(heading).toBeInViewport();
+  await expect(page.getByRole('radio', { name: /^A\s*but/ })).not.toBeChecked();
+  await expect(toolbar(page)).toBeInViewport();
 
   // 做到一半切到進階練習（網址 ?tier=advanced），再切回來：答案還在。
-  await page.getByRole('radio', { name: /^\(C\) remain/ }).check();
+  await chooseOption(page.getByRole('radio', { name: /^C\s*remain/ }));
+  nav = await tierNav(page);
   await nav.getByRole('link', { name: /^進階練習/ }).click();
   await expect(page).toHaveURL(/\/cloze\?tier=advanced$/);
   await expect(page.getByRole('heading', { level: 2, name: '綜合測驗・進階練習' })).toBeVisible();
+  nav = await tierNav(page);
   await expect(nav.getByRole('link', { name: /^進階練習/ })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('radio', { name: /^\(C\) remain/ })).not.toBeChecked();
+  await closeTierNav(page);
+  await expect(page.getByRole('radio', { name: /^C\s*remain/ })).not.toBeChecked();
   await page.goBack();
   await expect(page).toHaveURL(/\/cloze\?tier=basic$/);
   await expect(heading).toBeVisible();
-  await expect(page.getByRole('radio', { name: /^\(C\) remain/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^C\s*remain/ })).toBeChecked();
   await expect(page.getByText('已接續上次在穩定基礎做的題組。')).toBeVisible();
 
   // 題庫練習的作答頁：同一份練習紀錄，接著做同一組。
@@ -173,15 +183,15 @@ test('綜合測驗頁：打開就是練習；作答、交卷、解析、再一�
   await expect(page.getByRole('heading', { level: 1, name: '綜合測驗・穩定基礎' })).toBeVisible();
   await expect(page.getByRole('link', { name: '題庫練習' }).first()).toHaveAttribute('href', '/practice');
   await expect(page.getByText('已接續上次在這一格做的題組。')).toBeVisible();
-  await expect(page.getByRole('radio', { name: /^\(C\) remain/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^C\s*remain/ })).toBeChecked();
 
   // 在進階練習作答，之後網址沒有難度地打開綜合測驗頁：回到最近練過的進階練習。
   await page.goto('/cloze?tier=advanced');
-  await page.getByRole('radio', { name: /^\(D\) rare/ }).check();
+  await chooseOption(page.getByRole('radio', { name: /^D\s*rare/ }));
   await page.goto('/cloze');
   await expect(page).toHaveURL(/\/cloze\?tier=advanced$/);
   await expect(page.getByRole('heading', { level: 2, name: '綜合測驗・進階練習' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: /^\(D\) rare/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^D\s*rare/ })).toBeChecked();
 
   // 練習區下面：全部題型、歷屆試題各一個連結；學測怎麼考；收合的「題庫練習有什麼」。
   await expect(region(page).getByRole('link', { name: '題庫練習' })).toHaveAttribute('href', '/practice');
@@ -201,7 +211,7 @@ test('深色模式：難度切換（目前的難度）與題組用深色主題�
   await mockBank(page);
   await page.goto('/cloze?tier=advanced');
   await expect(page.getByRole('heading', { level: 2, name: '綜合測驗・進階練習' })).toBeVisible();
-  const current = tierNav(page).getByRole('link', { name: /^進階練習/ });
+  const current = (await tierNav(page)).getByRole('link', { name: /^進階練習/ });
   const colors = await current.evaluate((el) => {
     const s = getComputedStyle(el);
     return { bg: s.backgroundColor, fg: s.color, body: getComputedStyle(document.body).backgroundColor };

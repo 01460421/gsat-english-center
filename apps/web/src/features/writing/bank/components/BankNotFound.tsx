@@ -12,7 +12,7 @@ export function BankNotFound({ section, back }: { section: BankWritingSection; b
   return (
     <section className="py-6">
       <title>{`找不到這個題目｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這個題目</h1>
+      <h1 className="text-title">找不到這個題目</h1>
       <p className="mt-2 text-muted">可能打錯網址，或這題已更新、下架。</p>
       <Link to={back?.to ?? bankListPath(section)} className={`mt-4 ${primaryButton}`}>
         回到{back?.label ?? BANK_SECTION_TITLES[section]}

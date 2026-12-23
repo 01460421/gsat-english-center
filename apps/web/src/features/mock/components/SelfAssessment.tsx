@@ -40,9 +40,9 @@ import {
 import type { CompositionSelfDetail, SelfDetail, TranslationSelfDetail } from '../storage';
 import { btn } from '../../../components/ui/buttons';
 import { numberFieldCls } from '../../../components/ui/fields';
-import { optionCardTopCls } from '../../../components/ui/Check';
-import { cardCls } from '../../../components/ui/Card';
-import { badgeShapeCls } from '../../../components/ui/Badge';
+import { Check, choiceListCls } from '../../../components/ui/Check';
+import { cardCls, rowsCls } from '../../../components/ui/Card';
+import { Disclosure } from '../../../components/ui/Disclosure';
 
 export type SelfChange = (label: string, score: number | null, detail?: SelfDetail) => void;
 
@@ -76,23 +76,23 @@ const CIRCLED = ['①', '②', '③', '④'];
 function BankTranslationKey({ item }: { item: BankTranslationAnswerItem }) {
   const [main, ...others] = item.references;
   return (
-    <div className="mt-3 space-y-2 rounded-lg bg-surface-2 px-3 py-2 text-sm" data-testid="bank-translation-key">
-      <p className="font-medium">本站參考譯文（AI 撰寫，不是唯一答案）</p>
+    <div className="mt-4 space-y-2 rounded-control bg-surface-2 p-4" data-testid="bank-translation-key">
+      <p className="font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
       {main && (
-        <p lang="en" className="break-words">
+        <p lang="en" className="font-exam break-words">
           {main}
         </p>
       )}
       {others.length > 0 && (
         <p className="text-muted">
           其他寫法：
-          <span lang="en" className="break-words">
+          <span lang="en" className="font-exam break-words">
             {others.join('／')}
           </span>
         </p>
       )}
-      <p className="font-medium">評分重點（4 部分，各 1 分）</p>
-      <ul className="space-y-1">
+      <p className="font-semibold">評分重點（4 部分，各 1 分）</p>
+      <ul className="space-y-1.5">
         {item.parts.map((part, i) => (
           <li key={i} className="break-words">
             <span className="font-semibold">
@@ -101,7 +101,7 @@ function BankTranslationKey({ item }: { item: BankTranslationAnswerItem }) {
             </span>
             ：<span lang="en">{part.accepted.join('／')}</span>
             {part.common_errors.length > 0 && (
-              <span className="block text-xs text-muted">
+              <span className="block text-meta text-muted">
                 常見錯誤：
                 {part.common_errors.map((e, k) => (
                   <span key={k}>
@@ -132,9 +132,9 @@ function BankEssayKey({ answers }: { answers: BankEssayAnswersFile }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   return (
-    <div className="mt-3 space-y-2 rounded-lg bg-surface-2 px-3 py-2 text-sm" data-testid="bank-essay-key">
-      <p className="font-medium">本題評分重點</p>
-      <ul className="space-y-1">
+    <div className="mt-4 space-y-2 rounded-control bg-surface-2 p-4" data-testid="bank-essay-key">
+      <p className="font-semibold">本題評分重點</p>
+      <ul className="space-y-1.5">
         {ESSAY_CRITERIA.map((c) => (
           <li key={c} className="break-words">
             <span className="font-semibold">{ESSAY_CRITERION_LABELS[c]}</span>：{answers.criteria[c].focus_zh}
@@ -144,7 +144,7 @@ function BankEssayKey({ answers }: { answers: BankEssayAnswersFile }) {
       <p className="text-muted">扣分：{answers.deductions_zh}</p>
       {answers.model_texts.length > 0 && (
         <>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <button
               type="button"
               aria-expanded={open}
@@ -154,7 +154,7 @@ function BankEssayKey({ answers }: { answers: BankEssayAnswersFile }) {
             >
               {open ? '收起範文' : '看範文'}
             </button>
-            <span className="rounded-full bg-badge-bg px-2.5 py-0.5 text-xs font-semibold text-badge-fg">{MODEL_TEXT_NOTICE}</span>
+            <span className="text-meta text-muted">{MODEL_TEXT_NOTICE}</span>
           </div>
           {open && (
             <div id={panelId} className="space-y-3">
@@ -179,7 +179,7 @@ function ScoreBadge({ item }: { item: OpenItemResult }) {
       ? '尚未自評'
       : `${formatPoints(item.score)}／${formatPoints(item.max)} 分${item.source === 'auto' ? '（自動）' : item.source === 'suggested' ? '（建議，可改）' : '（自評）'}`;
   return (
-    <span className={`${badgeShapeCls('sm')} tabular-nums ${item.score === null ? 'bg-bad-soft text-bad' : 'bg-primary-soft text-primary'}`}>
+    <span className={`shrink-0 text-meta tabular-nums ${item.score === null ? 'text-muted' : 'font-semibold'}`}>
       {text}
     </span>
   );
@@ -198,44 +198,42 @@ function MixedItem({ item, answer, onChange }: { item: OpenItemResult; answer: A
     { value: 0, text: '答錯、空白，或寫了題目沒有要的字。' },
   ];
   return (
-    <li className="rounded-xl border border-line p-4">
+    <li className="py-5 first:pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-semibold">
+        <h4 className="text-card font-bold">
           {questionTitle(item.label)}
-          <span className="ml-2 text-xs font-normal text-muted">{q.mode === 'fill_in_blank' ? '填充' : '簡答'}</span>
+          <span className="ml-2 text-meta font-normal text-muted">{q.mode === 'fill_in_blank' ? '填充' : '簡答'}</span>
         </h4>
         <ScoreBadge item={item} />
       </div>
-      <dl className="mt-2 grid gap-1 text-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-3">
-        <dt className="text-muted">你的答案</dt>
+      <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+        <dt className="text-meta leading-6 text-muted">你的答案</dt>
         <dd className="min-w-0 break-words">{answerText(answer).trim() || '未作答'}</dd>
-        <dt className="text-muted">官方答案</dt>
+        <dt className="text-meta leading-6 text-muted">官方答案</dt>
         <dd className="min-w-0 break-words">
           {official[0] ?? '（未公布）'}
           {official.length > 1 && <span className="text-muted">（亦可：{official.slice(1).join('、')}）</span>}
         </dd>
       </dl>
-      {a && <p className="mt-2 text-sm text-muted">{OPEN_REASON_TEXT[a.reason]}</p>}
+      {a && <p className="mt-2 text-meta text-muted">{OPEN_REASON_TEXT[a.reason]}</p>}
       {a?.kind === 'self' && (
         <fieldset className="mt-2 min-w-0">
-          <legend className="text-sm font-medium">自評分數</legend>
-          <div className="mt-1 grid gap-1.5">
+          <legend className="text-meta font-semibold">自評分數</legend>
+          <div className={`mt-1 ${choiceListCls}`}>
             {choices.map((c) => (
-              <label
+              <Check
                 key={c.value}
-                className={`${optionCardTopCls} text-sm`}
-              >
-                <input
-                  type="radio"
-                  name={name}
-                  checked={item.score === c.value}
-                  onChange={() => onChange(item.label, c.value)}
-                  className="mt-1 size-5 shrink-0 accent-primary"
-                />
-                <span>
-                  <strong className="tabular-nums">{formatPoints(c.value)} 分</strong>　{c.text}
-                </span>
-              </label>
+                type="radio"
+                card
+                name={name}
+                checked={item.score === c.value}
+                onChange={() => onChange(item.label, c.value)}
+                label={
+                  <span className="font-normal">
+                    <strong className="tabular-nums">{formatPoints(c.value)} 分</strong>　{c.text}
+                  </span>
+                }
+              />
             ))}
           </div>
         </fieldset>
@@ -270,34 +268,33 @@ function TranslationItem({
     onChange(item.label, translationScore(item.max, d), d);
   };
   return (
-    <li className="rounded-xl border border-line p-4">
+    <li className="py-5 first:pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-semibold">{questionTitle(item.label)}</h4>
+        <h4 className="text-card font-bold">{questionTitle(item.label)}</h4>
         <ScoreBadge item={item} />
       </div>
       {item.question.stem && (
-        <div className="mt-2 text-sm">
+        <div className="mt-2">
           <RichText text={item.question.stem} />
         </div>
       )}
-      <p className="mt-2 text-sm text-muted">你的譯文</p>
-      <p className="whitespace-pre-wrap break-words" lang="en">
+      <p className="mt-3 text-meta text-muted">你的譯文</p>
+      <p className="font-exam whitespace-pre-wrap break-words" lang={blank ? undefined : 'en'}>
         {blank ? '未作答（0 分）' : text}
       </p>
       {!blank && (
         <div className="mt-3 space-y-3">
-          <details className="rounded-lg bg-surface-2 px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">檢核項目（每一處錯誤扣 0.5 分）</summary>
-            <ul className="mt-2 space-y-1">
+          <Disclosure variant="inline" summary="檢核項目（每一處錯誤扣 0.5 分）">
+            <ul className="mb-2 space-y-1">
               {TRANSLATION_CHECKLIST.map((c) => (
                 <li key={c.title}>
                   <strong>{c.title}</strong>：{c.hint}
                 </li>
               ))}
             </ul>
-          </details>
+          </Disclosure>
           <div>
-            <label htmlFor={`${id}-errors`} className="block text-sm font-medium">
+            <label htmlFor={`${id}-errors`} className="block text-meta font-semibold">
               錯誤處數
             </label>
             <div className="mt-1 flex items-center gap-2">
@@ -336,13 +333,13 @@ function TranslationItem({
                 <Plus aria-hidden="true" className="size-4" />
               </button>
             </div>
-            {errors === undefined && <p className="mt-1 text-xs text-muted">對照檢核項目數一數，沒有錯就填 0。</p>}
+            {errors === undefined && <p className="mt-1 text-meta text-muted">對照檢核項目數一數，沒有錯就填 0。</p>}
           </div>
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+          <label className="flex min-h-11 cursor-pointer items-start gap-3">
             <input type="checkbox" checked={mechanics} onChange={(e) => save({ errors: errors ?? 0, mechanics: e.currentTarget.checked })} className="mt-1 size-5 shrink-0 accent-primary" />
             <span>
               句首沒有大寫，或句尾標點不妥（−0.5，只扣一次）
-              <span className="block text-xs text-muted">
+              <span className="block text-meta text-muted">
                 {translationMechanicsIssue(text) ? '程式判斷：句首沒有大寫或句尾沒有句點等標點，已先勾選。' : '程式判斷：句首大寫與句尾標點看起來沒問題。'}
               </span>
             </span>
@@ -352,10 +349,10 @@ function TranslationItem({
       {bankItem !== undefined ? (
         bankItem && <BankTranslationKey item={bankItem} />
       ) : (
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-meta text-muted">
           官方參考譯文受著作權保護，本站不轉載，請見大考中心
           {scoringUrl ? (
-            <a href={scoringUrl} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 text-primary underline">
+            <a href={scoringUrl} target="_blank" rel="noopener noreferrer" className="mx-0.5 inline-flex items-center gap-0.5 text-fg underline">
               〈非選擇題評分原則〉
               <ExternalLink aria-hidden="true" className="size-3" />
               <span className="sr-only">（另開新分頁）</span>
@@ -395,50 +392,49 @@ function CompositionItem({
   const requirement = [wordCountLabel(q.tags.word_count), q.tags.paragraphs ? `${q.tags.paragraphs} 段` : null].filter(Boolean).join('、');
 
   return (
-    <li className="rounded-xl border border-line p-4">
+    <li className="py-5 first:pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-semibold">{questionTitle(item.label)}</h4>
+        <h4 className="text-card font-bold">{questionTitle(item.label)}</h4>
         <ScoreBadge item={item} />
       </div>
-      <p className="mt-2 text-sm tabular-nums">
+      <p className="mt-2 tabular-nums">
         {checks.words} 個單詞・{checks.paragraphs} 段{requirement ? <span className="text-muted">（題目要求：{requirement}）</span> : null}
       </p>
       {blank ? (
-        <p className="mt-1 text-sm text-muted">未作答（0 分）。</p>
+        <p className="mt-1 text-muted">未作答（0 分）。</p>
       ) : (
         <>
-          <ul className="mt-1 space-y-0.5 text-sm">
+          <ul className="mt-1 space-y-0.5 text-meta">
             {checks.tooShort && <li className="text-bad">少於 100 個單詞：形式扣 1 分。</li>}
             {checks.notParagraphed && <li className="text-bad">段數少於題目要求：形式扣 1 分（字數不足與未分段兩者都有也只扣 1 分）。</li>}
             {!checks.tooShort && checks.belowRecommended && <li className="text-muted">少於題目要求的字數，內容通常也會不夠充實。</li>}
           </ul>
-          <details className="mt-2 rounded-lg bg-surface-2 px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">看你的作文</summary>
-            <p className="mt-2 whitespace-pre-wrap break-words" lang="en">
+          <Disclosure variant="inline" summary="看你的作文">
+            <p className="mb-2 font-exam whitespace-pre-wrap break-words" lang="en">
               {text}
             </p>
-          </details>
-          <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+          </Disclosure>
+          <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3">
             <input type="checkbox" checked={current.offTopic} onChange={(e) => save({ ...current, offTopic: e.currentTarget.checked })} className="mt-1 size-5 shrink-0 accent-primary" />
             <span>
               離題（沒有依提示寫）
-              <span className="block text-xs text-muted">勾選後其他各項都算 0 分。</span>
+              <span className="block text-meta text-muted">勾選後其他各項都算 0 分。</span>
             </span>
           </label>
           {!current.offTopic && (
             <div className="mt-2 space-y-3">
               {COMPOSITION_CRITERIA.map((c) => (
                 <fieldset key={c.key} className="min-w-0">
-                  <legend className="text-sm font-medium">
+                  <legend className="font-semibold">
                     {c.title}（0–5 分）
-                    {current[c.key] !== null && <span className="ml-2 text-primary tabular-nums">{current[c.key]} 分</span>}
+                    {current[c.key] !== null && <span className="ml-2 tabular-nums">{current[c.key]} 分</span>}
                   </legend>
                   {/* 六格一列（手機 390px 也放得下，不換行）：每格高 44px，寬度平分。 */}
                   <div className="mt-1 grid max-w-xs grid-cols-6 gap-1">
                     {[0, 1, 2, 3, 4, 5].map((v) => (
                       <label
                         key={v}
-                        className="inline-flex h-11 min-w-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong text-sm tabular-nums has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:font-semibold has-[:checked]:text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
+                        className="inline-flex h-11 min-w-0 cursor-pointer items-center justify-center rounded-nav border border-line-strong tabular-nums has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:checked]:font-semibold has-[:checked]:text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)"
                       >
                         <input
                           type="radio"
@@ -452,7 +448,7 @@ function CompositionItem({
                       </label>
                     ))}
                   </div>
-                  <ul className="mt-1 space-y-0.5 text-xs text-muted">
+                  <ul className="mt-1 space-y-0.5 text-meta text-muted">
                     {c.levels.map((l) => (
                       <li key={l.range}>
                         <span className="font-semibold tabular-nums">{l.range}</span>　{l.text}
@@ -468,7 +464,7 @@ function CompositionItem({
       {bankAnswers ? (
         <BankEssayKey answers={bankAnswers} />
       ) : (
-        <p className="mt-3 text-xs text-muted">規準是本站自己的描述，僅供自評參考；不提供範文，考生佳作請見大考中心網站。</p>
+        <p className="mt-3 text-meta text-muted">規準是本站自己的描述，僅供自評參考；不提供範文，考生佳作請見大考中心網站。</p>
       )}
     </li>
   );
@@ -518,23 +514,23 @@ export function SelfAssessment({
   };
   return (
     <section id="self-assessment" aria-labelledby={`${id}-title`} tabIndex={-1} className={`${cardCls} scroll-mt-32`}>
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
+      <h2 id={`${id}-title`} className="text-section font-bold">
         非選擇題自評
       </h2>
       {bank ? (
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 max-w-3xl text-meta text-muted">
           中譯英與作文用自評計分，對照本站參考譯文與評分重點；分數一改，總分立刻更新。自評分數另外列，不影響難度建議。混合題的填充、簡答已自動判分，判分理由見檢討試卷。
         </p>
       ) : (
-        <p className="mt-1 text-sm text-muted">模擬考的非選擇題用自評計分；分數一改，總分與級分立刻更新。</p>
+        <p className="mt-1 max-w-3xl text-meta text-muted">模擬考的非選擇題用自評計分；分數一改，總分與級分立刻更新。</p>
       )}
       {aiOpen && aiLinks.length > 0 && (
-        <p className="mt-2 rounded-lg bg-primary-soft px-3 py-2 text-sm">
+        <p className="mt-2 max-w-3xl text-meta">
           想請 AI 批改：到{bank ? '寫作題庫' : '寫作練習'}的
           {aiLinks.map((link, i) => (
             <span key={link.to}>
               {i > 0 ? '、' : ' '}
-              <Link to={link.to} className="font-medium text-primary underline underline-offset-2">
+              <Link to={link.to} className="font-semibold underline">
                 {link.label}
               </Link>
             </span>
@@ -544,8 +540,8 @@ export function SelfAssessment({
       )}
       {mixed.length > 0 && (
         <>
-          <h3 className="mt-4 font-semibold">混合題：填充與簡答</h3>
-          <ul className="mt-2 space-y-3">
+          <h3 className="mt-6 text-card font-bold">混合題：填充與簡答</h3>
+          <ul className={rowsCls}>
             {mixed.map((item) => (
               <MixedItem key={item.label} item={item} answer={answers[item.label]} onChange={onChange} />
             ))}
@@ -557,8 +553,8 @@ export function SelfAssessment({
       )}
       {translation.length > 0 && (
         <>
-          <h3 className="mt-5 font-semibold">中譯英</h3>
-          <ul className="mt-2 space-y-3">
+          <h3 className="mt-6 text-card font-bold">中譯英</h3>
+          <ul className={rowsCls}>
             {translation.map((item) => (
               <TranslationItem
                 key={item.label}
@@ -576,8 +572,8 @@ export function SelfAssessment({
       )}
       {composition.length > 0 && (
         <>
-          <h3 className="mt-5 font-semibold">英文作文</h3>
-          <ul className="mt-2 space-y-3">
+          <h3 className="mt-6 text-card font-bold">英文作文</h3>
+          <ul className={rowsCls}>
             {composition.map((item) => (
               <CompositionItem
                 key={item.label}

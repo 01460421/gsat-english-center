@@ -10,13 +10,15 @@
  * 接上之後拿掉 planned。「AI 生成內容」只寫現在真的由 AI 產生的東西（題庫練習的文章、題目、解析與全文中譯，寫作的 AI 批改）。
  */
 import type { ReactNode } from 'react';
-import { InfoSection, PageHeader } from '../components/ModulePage';
+import { SideSection } from '../components/ui/SideSection';
+import { PageHeader } from '../components/ModulePage';
 import { APP_NAME, getPage } from '../modules';
-import { cardCls } from '../components/ui/Card';
+import { Badge } from '../components/ui/Badge';
+import { pageBodyCls } from '../features/account/styles';
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="break-words text-primary underline underline-offset-2">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="break-words text-primary underline">
       {children}
     </a>
   );
@@ -129,41 +131,38 @@ export default function AboutPage() {
   return (
     <article className="lg:[&_li]:max-w-prose lg:[&_p]:max-w-prose">
       <PageHeader page={page} />
-      <div className="grid grid-cols-1 gap-4">
-        <InfoSection title={`關於${APP_NAME}`}>
+      <div className={pageBodyCls}>
+        <SideSection title={`關於${APP_NAME}`}>
           <p>
             {APP_NAME}是為台灣高中生打造的學測英文備考網頁 App，涵蓋單字、各題型練習、歷屆試題與模擬考。AI 功能（題庫出題與解析、中譯英與作文批改、手寫作文辨識）使用 Anthropic 的 Claude。
           </p>
-          <p className="text-sm text-muted">
+          <p className="mt-3 text-meta text-muted">
             本站與大學入學考試中心沒有任何關係，也未經其授權或背書。「大考中心」「大學入學考試中心」「CEEC」為財團法人大學入學考試中心基金會的註冊商標。
           </p>
-        </InfoSection>
+        </SideSection>
 
-        <InfoSection title="AI 生成內容">
-          <ul>
+        <SideSection title="AI 生成內容">
+          <ul className="space-y-2 [&>li]:ml-5 [&>li]:list-disc">
             <li>題庫練習的文章與題目由 AI 撰寫，不是原文轉載；閱讀測驗與部分混合題是參考事實資料寫成的，選文下方會列出參考資料。</li>
             <li>題庫的解析與全文中譯、中譯英與作文的 AI 批改評語、修正版與參考改寫由 AI 產生，僅供參考；AI 對事實的陳述可能有誤，重要資訊請再查證。</li>
             <li>發音使用瀏覽器內建的語音合成，聲音依你的裝置而定。</li>
           </ul>
-        </InfoSection>
+        </SideSection>
 
-        <section className={cardCls}>
-          <h2 className="text-lg font-semibold">資料來源與授權致謝</h2>
-          <p className="mt-2 text-[0.95rem] text-muted">
+        <SideSection title="資料來源與授權致謝">
+          <p className="text-muted">
             以下是本站使用的資料來源，用到的頁面也會標示出處；標「規劃使用」的還沒用在網站上。
           </p>
-          <ul className="mt-4 divide-y divide-line">
+          <ul className="mt-2 divide-y divide-line">
             {CREDITS.map((credit, i) => (
-              <li key={i} className="py-4 first:pt-0 last:pb-0">
-                <h3 className="font-semibold">
+              <li key={i} className="py-5 last:pb-0">
+                <h3 className="text-card font-bold">
                   {credit.name}
                   {credit.planned && (
-                    <span className="ml-2 inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 align-middle text-xs font-medium text-muted">
-                      規劃使用
-                    </span>
+                    <Badge className="ml-2 align-middle">規劃使用</Badge>
                   )}
                 </h3>
-                <dl className="mt-1 grid gap-1 text-sm sm:grid-cols-[5rem_1fr]">
+                <dl className="mt-2 grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 text-meta">
                   <dt className="text-muted">用途</dt>
                   <dd>{credit.usage}</dd>
                   <dt className="text-muted">授權</dt>
@@ -178,7 +177,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </SideSection>
       </div>
     </article>
   );

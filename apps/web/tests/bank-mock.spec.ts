@@ -9,6 +9,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { chooseOption } from './support/options';
 import { collectErrors, expectNoHorizontalOverflow, fakeBackend } from './support/backend';
 
 /** 預覽模式＋固定種子（只給 e2e 用，src/features/mock/bank/flags.ts）。 */
@@ -96,7 +97,7 @@ test('組卷 → 作答 → 重新整理接續 → 交卷 → 成績單與 PDF �
   await page.getByRole('button', { name: '不預估，直接開始' }).click();
   await expect(page.getByRole('timer')).toHaveAccessibleName(/^剩餘時間 (100 分鐘|99 分)/);
   const q1 = page.locator('#q-1').getByRole('radio').first();
-  await q1.check();
+  await chooseOption(q1);
   await expect(q1).toBeChecked();
 
   // 每個大題的作答畫面都沒有「大考中心」；閱讀測驗有圖表（svg）或表格，畫面上沒有它的文字描述（描述可能洩漏答案）。

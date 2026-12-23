@@ -15,8 +15,10 @@ import {
   type MathGroup,
   type MathItem,
 } from '@gsat/shared';
-import { Camera } from 'lucide-react';
 import { Fragment, useId, type ReactNode } from 'react';
+import { btn } from '../../../components/ui/buttons';
+import { calloutCls } from '../../../components/ui/Card';
+import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
 import { SolutionView } from '../solutions';
 import { FillInput, fillAnswerLatex } from './FillInput';
@@ -60,7 +62,7 @@ function Stem({ item }: { item: MathItem }) {
       const next = tokens[i + 1];
       carry = next?.kind === 'text' ? (TRAILING_PUNCT.exec(next.text)?.[0] ?? '') : '';
       const box = (
-        <span className={`mx-0.5 inline-block rounded bg-primary-soft px-1 align-middle whitespace-normal ${carry !== '' ? 'max-w-[calc(100%-1.5em)]' : 'max-w-full'}`}>
+        <span className={`mx-0.5 inline-block rounded bg-surface-2 px-1 align-middle whitespace-normal ${carry !== '' ? 'max-w-[calc(100%-1.5em)]' : 'max-w-full'}`}>
           <span className="sr-only">（作答格）</span>
           {item.fill ? <Tex tex={fillFormatInline(item)} /> : '＿＿'}
         </span>
@@ -93,11 +95,6 @@ function fillFormatInline(item: MathItem): string {
   return item.fill ? fillAnswerLatex(item.fill, []) : '';
 }
 
-function TypeBadge({ item }: { item: MathItem }) {
-  const tone = item.type === 'constructed' ? 'bg-badge-bg text-badge-fg' : 'bg-primary-soft text-primary';
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone}`}>{MATH_ITEM_TYPE_LABELS[item.type]}</span>;
-}
-
 function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked: boolean; showFeedback: boolean }) {
   const store = useAttemptStore();
   const name = useId();
@@ -106,7 +103,6 @@ function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked:
   const multi = item.type === 'multi';
   const correct = asList(item.answer ?? undefined);
   const letters = Object.keys(item.options ?? {}).sort();
-  const hasFigures = item.options_figures !== undefined && Object.keys(item.options_figures).length > 0;
 
   const onChange = (letter: string, checked: boolean) => {
     if (!multi) {
@@ -119,40 +115,39 @@ function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked:
     store.setAnswer(item.label, [...next].sort());
   };
 
+  const resultOf = (letter: string): OptionResult | undefined => {
+    if (!showFeedback) return undefined;
+    if (correct.includes(letter)) return chosen.includes(letter) ? 'correct' : 'missed';
+    return chosen.includes(letter) ? 'wrong' : 'neutral';
+  };
+
   return (
-    <div className={`mt-3 grid gap-2 ${hasFigures ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1'}`}>
+    <OptionList type={multi ? 'checkbox' : 'radio'} label={`第 ${item.label} 題的選項`} className="mt-4">
       {letters.map((letter) => {
-        const checked = chosen.includes(letter);
-        const isCorrect = correct.includes(letter);
-        let state = 'border-line has-[:checked]:border-primary has-[:checked]:bg-primary-soft';
-        if (showFeedback && isCorrect) state = 'border-ok bg-ok/10';
-        else if (showFeedback && checked) state = 'border-bad bg-bad/10';
         const fig = item.options_figures?.[letter];
+        const text = item.options?.[letter] ?? '';
         return (
-          <label
+          <OptionRow
             key={letter}
-            className={`flex min-w-0 items-start gap-3 rounded-xl border px-3 py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${state} ${locked ? 'cursor-default' : 'cursor-pointer hover:border-primary'}`}
+            type={multi ? 'checkbox' : 'radio'}
+            name={name}
+            value={letter}
+            letter={letter}
+            exam={false}
+            checked={chosen.includes(letter)}
+            disabled={locked}
+            result={resultOf(letter)}
+            resultText={multi && chosen.includes(letter) && correct.includes(letter) ? '選對' : undefined}
+            onChange={(checked) => onChange(letter, checked)}
           >
-            <input
-              type={multi ? 'checkbox' : 'radio'}
-              name={name}
-              value={letter}
-              checked={checked}
-              disabled={locked}
-              onChange={(e) => onChange(letter, e.currentTarget.checked)}
-              className="mt-1.5 size-4 shrink-0 accent-[var(--primary)]"
-            />
-            <span className="min-w-0 flex-1 break-words">
-              <span className="font-semibold">({letter})</span> <MathText text={item.options?.[letter] ?? ''} />
+            <span className="block min-w-0 text-body break-words">
+              {text !== '' && <MathText text={text} />}
               {fig && <MathFigureView figure={fig} compact />}
             </span>
-            {showFeedback && (isCorrect || checked) && (
-              <span className={`shrink-0 text-xs font-semibold ${isCorrect ? 'text-ok' : 'text-bad'}`}>{isCorrect ? '✓ 正確' : '✗ 你的答案'}</span>
-            )}
-          </label>
+          </OptionRow>
         );
       })}
-    </div>
+    </OptionList>
   );
 }
 
@@ -175,19 +170,16 @@ function FillArea({ item, locked, showFeedback }: { item: MathItem; locked: bool
 /** 「拍照 AI 批改」的預告（之後的步驟才做；現在不呼叫任何 API）。 */
 export function PhotoGradingPlaceholder() {
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-line px-3 py-1" aria-disabled="true">
-        <Camera aria-hidden="true" className="size-4" />
-        拍照 AI 批改即將推出
-      </span>
-      <span>之後可以拍下紙本計算過程，由 AI 依步驟給回饋。</span>
+    <p className="mt-2 text-meta text-muted">
+      <strong className="font-semibold">拍照 AI 批改即將推出</strong>
+      <span>。之後可以拍下紙本計算過程，由 AI 依步驟給回饋。</span>
     </p>
   );
 }
 
 function ConstructedNote({ item, showFeedback }: { item: MathItem; showFeedback: boolean }) {
   return (
-    <div className="mt-3 rounded-xl border border-dashed border-line bg-surface-2 px-3 py-2.5 text-sm">
+    <div className={`mt-4 ${calloutCls}`}>
       <p>
         <strong>作答區：</strong>非選擇題（{formatPoints(item.points)} 分）請在紙上作答，寫出計算過程或理由。
         {item.constructed?.has_drawing && '本題需要作圖，請在紙上畫出圖形。'}
@@ -199,7 +191,7 @@ function ConstructedNote({ item, showFeedback }: { item: MathItem; showFeedback:
 }
 
 const STATUS_TEXT: Record<MathAutoOutcome['status'], string> = { correct: '答對', partial: '部分得分', wrong: '答錯', unanswered: '未作答' };
-const STATUS_TONE: Record<MathAutoOutcome['status'], string> = { correct: 'text-ok', partial: 'text-primary', wrong: 'text-bad', unanswered: 'text-muted' };
+const STATUS_TONE: Record<MathAutoOutcome['status'], string> = { correct: 'text-ok', partial: 'text-fg', wrong: 'text-bad', unanswered: 'text-muted' };
 
 function Feedback({ item }: { item: MathItem }) {
   const answer = useAttemptSelector((s) => s.answers[item.label]);
@@ -207,10 +199,10 @@ function Feedback({ item }: { item: MathItem }) {
   const rate = mathCorrectRate(item);
   const full = item.type === 'multi' ? item.stats?.T : null;
   return (
-    <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
+    <div className="mt-4 space-y-1">
       {outcome.kind === 'auto' && (
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className={`font-semibold ${STATUS_TONE[outcome.status]}`}>{STATUS_TEXT[outcome.status]}</span>
+          <span className={`text-card font-bold ${STATUS_TONE[outcome.status]}`}>{STATUS_TEXT[outcome.status]}</span>
           <span className="tabular-nums">
             得分 {formatPoints(outcome.earned)}／{formatPoints(outcome.max)}
           </span>
@@ -232,7 +224,7 @@ function Feedback({ item }: { item: MathItem }) {
         )
       )}
       {rate !== null && (
-        <p className="text-muted">
+        <p className="text-meta text-muted">
           {item.type === 'multi' ? '全國得分率' : '全國答對率'} {Math.round(rate * 100)}%
           {typeof full === 'number' && `、全對率 ${Math.round(full * 100)}%`}（官方統計）
         </p>
@@ -250,7 +242,7 @@ function RevealButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => store.reveal([label])}
-      className="mt-3 inline-flex items-center rounded-full border border-primary px-4 py-1.5 text-sm font-medium text-primary hover:bg-primary-soft"
+      className={btn('secondary', 'sm', 'mt-4')}
     >
       看答案與詳解
     </button>
@@ -261,20 +253,21 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
   const { showFeedback, locked } = useQuestionState(item.label);
   const headingId = useId();
   return (
-    <article id={mathItemAnchorId(item.label)} aria-labelledby={headingId} tabIndex={-1} className="scroll-mt-32 rounded-2xl border border-line bg-surface p-4 lg:p-5">
+    <article id={mathItemAnchorId(item.label)} aria-labelledby={headingId} tabIndex={-1} className="scroll-mt-16 lg:scroll-mt-2 border-t border-line pt-5 pb-9">
       <header className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h3 id={headingId} className="font-semibold text-primary">
+        <h3 id={headingId} className="text-card font-bold">
           第 {item.label} 題
         </h3>
-        <TypeBadge item={item} />
-        <span className="text-xs text-muted">{formatPoints(item.points)} 分</span>
+        <span className="text-meta text-muted">
+          {MATH_ITEM_TYPE_LABELS[item.type]}・{formatPoints(item.points)} 分
+        </span>
       </header>
       <Stem item={item} />
       {item.figures.map((f) => (
         <MathFigureView key={f.id} figure={f} />
       ))}
       {item.type === 'multi' && !showFeedback && (
-        <p className="mt-2 text-xs text-muted">
+        <p className="mt-2 text-meta text-muted">
           至少有一個正確選項，每個選項獨立判定；答錯 k 個選項得 (n − 2k)/n 題分（本題 n = {Object.keys(item.options ?? {}).length}），低於 0 以 0 計。
         </p>
       )}
@@ -295,9 +288,9 @@ export function MathGroupView({ group, renderSelfAssess }: { group: MathGroup; r
   const items = group.items.map((item) => <MathItemCard key={item.label} item={item} selfAssess={renderSelfAssess?.(item)} />);
   if (!hasStimulus) return <>{items}</>;
   return (
-    <div className="space-y-3">
-      <div className="rounded-2xl border border-primary/40 bg-surface p-4 lg:p-5">
-        {group.group_label && <p className="mb-2 text-sm font-semibold text-primary">{group.group_label}</p>}
+    <div>
+      <div className={`mb-6 ${calloutCls} lg:p-5`}>
+        {group.group_label && <p className="mb-2 text-meta font-bold">{group.group_label}</p>}
         {group.stem && (
           <p className="leading-relaxed break-words">
             <MathText text={group.stem} />

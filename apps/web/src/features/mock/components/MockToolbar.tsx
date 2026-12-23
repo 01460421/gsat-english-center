@@ -1,18 +1,27 @@
 /**
- * 作答時固定在畫面上方的工具列：剩餘時間（期限倒數）、模式、已答／已標記、交卷。
+ * 模擬考的作答工具列：剩餘時間（期限倒數）、題號列、已答／已標記、交卷；外殼和歷屆試題同一套（exams/components/AttemptBar.tsx）。
+ * 題號面板裡點題號預設是「前往」；切到「標記」時點題號是標記／取消標記——文意選填、篇章結構的空格在選文裡，
+ * 沒有題號標題可以放「標記」按鈕，要從這裡標記。
  *
  * 只有倒數計時（MockClock）與實考模式的交卷鎖每秒重繪；剩 10／5／1 分鐘用 aria-live 提醒一次，不每秒播報。
  * 時間到自動交卷（onTimeout）。實考模式開考 60 分鐘內交卷鈕停用，旁邊寫出還要等多久。
  */
-import { Flag, Timer as TimerIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type Ref } from 'react';
+import { Flag } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState, type Ref } from 'react';
 import { useAttemptSelector } from '../../exams/AttemptContext';
+import { AttemptBar, ClockFace } from '../../exams/components/AttemptBar';
+import { useFocusedQuestion } from '../../exams/components/QuestionJump';
+import { questionAnchorId } from '../../exams/components/Questions';
 import { formatClock, formatDuration } from '../../exams/labels';
+import { questionTitle } from '../../exams/richText';
 import { isAnswered } from '../../exams/scoring';
-import { useMockMeta } from '../MockSessionContext';
+import { useCurrentItem } from '../../../lib/useCurrentItem';
+import { useMockMeta, useMockSession } from '../MockSessionContext';
+import type { PaperIndex } from '../paperIndex';
 import { crossedWarning, remainingSec, strictLockRemainingSec } from '../timer';
 import { useNow } from '../useNow';
 import { btn } from '../../../components/ui/buttons';
+import { segmentCls, segmentedTrackCls } from '../../../components/ui/Tabs';
 
 /** active 為 false（唯讀：別的分頁在作答）時照樣倒數，只是時間到不在這個分頁交卷。 */
 function MockClock({ onTimeout, active }: { onTimeout: () => void; active: boolean }) {
@@ -36,16 +45,11 @@ function MockClock({ onTimeout, active }: { onTimeout: () => void; active: boole
 
   const urgent = remaining <= 300;
   return (
-    <span className={`inline-flex items-center gap-1.5 font-semibold tabular-nums ${urgent ? 'text-bad' : ''}`}>
-      <TimerIcon aria-hidden="true" className="size-4" />
-      <span className="text-xs font-normal text-muted">剩餘</span>
-      <span role="timer" aria-label={`剩餘時間 ${formatDuration(remaining)}`}>
-        {formatClock(remaining)}
-      </span>
+    <ClockFace label="剩餘" name={`剩餘時間 ${formatDuration(remaining)}`} value={formatClock(remaining)} urgent={urgent}>
       <span className="sr-only" aria-live="polite">
         {announcement}
       </span>
-    </span>
+    </ClockFace>
   );
 }
 
@@ -68,7 +72,7 @@ export function useStrictLockLeft(): number {
 /** 交卷鎖的說明文字（手機寫短一點）；id 給停用的交卷鈕當 aria-describedby。 */
 export function StrictLockText({ id, lockLeft }: { id: string; lockLeft: number }) {
   return (
-    <span id={id} className="text-xs text-muted">
+    <span id={id} className="text-meta text-muted">
       <span className="sm:hidden">
         還要 <span className="tabular-nums">{formatClock(lockLeft)}</span> 才能交卷
       </span>
@@ -84,7 +88,7 @@ function SubmitControl({ onSubmit, disabled, buttonRef }: { onSubmit: () => void
   const lockLeft = useStrictLockLeft();
   const locked = lockLeft > 0;
   return (
-    <span className="ml-auto inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+    <span className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
       {locked && <StrictLockText id="mock-submit-lock" lockLeft={lockLeft} />}
       <button
         ref={buttonRef}
@@ -101,44 +105,92 @@ function SubmitControl({ onSubmit, disabled, buttonRef }: { onSubmit: () => void
 }
 
 export function MockToolbar({
-  total,
+  index,
   onSubmit,
   onTimeout,
+  onGoQuestion,
   readOnly,
   submitRef,
 }: {
-  total: number;
+  index: PaperIndex;
   onSubmit: () => void;
   onTimeout: () => void;
+  onGoQuestion: (label: string) => void;
   readOnly: boolean;
   submitRef: Ref<HTMLButtonElement>;
 }) {
+  const session = useMockSession();
   const strict = useMockMeta((m) => m.strict);
-  const markedCount = useMockMeta((m) => m.marked.length);
+  const marked = useMockMeta((m) => m.marked);
+  const active = useMockMeta((m) => m.activeSectionId);
+  const submitted = useMockMeta((m) => m.status === 'submitted');
   const answers = useAttemptSelector((s) => s.answers);
-  let answered = 0;
-  for (const value of Object.values(answers)) if (isAnswered(value)) answered += 1;
+  const focused = useFocusedQuestion();
+  const [marking, setMarking] = useState(false);
+  const modeName = useId();
+  const labels = useMemo(() => index.sections.find((s) => s.id === active)?.labels ?? [], [index, active]);
+  const scrolled = useCurrentItem(labels, questionAnchorId);
+  const answered = index.labels.filter((l) => isAnswered(answers[l])).length;
+  const sections = index.sections.map((s) => ({
+    id: s.id,
+    label: s.id === active ? `${s.label}（目前大題）` : s.label,
+    items: s.labels.map((label) => ({
+      id: label,
+      number: label,
+      state: isAnswered(answers[label]) ? ('answered' as const) : ('empty' as const),
+      flag: marked.includes(label),
+      ...(label.length > 3 ? { name: questionTitle(label) } : {}),
+    })),
+  }));
+  const current = focused !== null && labels.includes(focused) ? focused : (scrolled ?? labels.find((l) => !isAnswered(answers[l])) ?? null);
+  const canMark = !readOnly && !submitted;
 
   return (
-    <div data-mock-toolbar="" className="sticky top-14 z-10 -mx-4 border-b border-line bg-surface/95 px-4 py-2 backdrop-blur lg:top-0 lg:-mx-(--page-px) lg:px-(--page-px)">
-      {/* 手機上收窄間距、模式只寫兩個字：390px 寬時工具列維持一到兩行。 */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
-        <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
-          {strict ? '實考' : '考試'}
-          <span className="hidden sm:inline">模式</span>
+    <AttemptBar
+      mock
+      mode={strict ? '實考模式' : '考試模式'}
+      clock={<MockClock onTimeout={onTimeout} active={!readOnly} />}
+      answered={answered}
+      total={index.labels.length}
+      sections={sections}
+      currentId={current}
+      currentSectionId={active}
+      onJump={onGoQuestion}
+      extra={
+        // 一般的 span 不能用 aria-label 命名（螢幕報讀器不唸），所以畫面上的數字藏起來，另外放一段只給報讀器的文字。
+        <span className="inline-flex items-center gap-1 text-meta text-muted tabular-nums">
+          <Flag aria-hidden="true" className="size-4" />
+          <span aria-hidden="true">{marked.length}</span>
+          <span className="sr-only">已標記 {marked.length} 題</span>
         </span>
-        <MockClock onTimeout={onTimeout} active={!readOnly} />
-        <span className="text-sm tabular-nums">
-          已答 {answered}／{total}
-        </span>
-        {/* 一般的 span 不能用 aria-label 命名（螢幕報讀器不唸），所以畫面上的數字藏起來，另外放一段只給報讀器的文字。 */}
-        <span className="inline-flex items-center gap-1 text-sm tabular-nums">
-          <Flag aria-hidden="true" className="size-3.5" />
-          <span aria-hidden="true">{markedCount}</span>
-          <span className="sr-only">已標記 {markedCount} 題</span>
-        </span>
-        <SubmitControl onSubmit={onSubmit} disabled={readOnly} buttonRef={submitRef} />
-      </div>
-    </div>
+      }
+      action={<SubmitControl onSubmit={onSubmit} disabled={readOnly} buttonRef={submitRef} />}
+      sheetTop={
+        canMark && (
+          <fieldset className="min-w-0">
+            <legend className="mb-1.5 text-meta font-semibold">點題號時</legend>
+            <div className={segmentedTrackCls}>
+              {(
+                [
+                  [false, '前往那一題'],
+                  [true, '標記／取消標記'],
+                ] as const
+              ).map(([value, text]) => (
+                <label key={text} className={segmentCls(marking === value)}>
+                  <input type="radio" name={modeName} checked={marking === value} onChange={() => setMarking(value)} className="sr-only" />
+                  {text}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )
+      }
+      sheetSelect={(label) => {
+        if (!marking || !canMark) return false;
+        session.toggleMarks([label]);
+        return true;
+      }}
+      sheetNote="實心＝已作答、空心＝未作答、旗號＝已標記；文意選填與篇章結構的空格請從這裡標記。"
+    />
   );
 }

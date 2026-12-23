@@ -3,7 +3,7 @@
  * 後端用 tests/support/backend.ts 的假 Worker（fakeAssist 的 POST／GET /api/assist/zh-exemplars：歷屆題目用 repo 的
  * data/zh-writing/prompts.json 組題目、貼上的題目跑國文貼上的同一套檢查；範文用本站自寫的示範）。
  *
- *   1. 從導覽（桌機側邊欄、手機「更多」）進國寫範文 → 選歷屆題目（111 知性）→ 題目全文 → 行內確認（10 點、今天還有幾點、固定標籤、
+ *   1. 從導覽（桌機側邊欄、手機題型練習的入口頁）進國寫範文 → 選歷屆題目（111 知性）→ 題目全文 → 行內確認（10 點、今天還有幾點、固定標籤、
  *      不能繳交）→ 等待 → 結果（固定標籤、問題（一）、方法卡；沒有複製或列印）→ 我的國寫範文列出這一題；
  *   2. 貼上題目：沒填時的說明 → 情意題＋題目＋素材＋字數規定 → 確認 → 結果；這一題也出現在學習助手的列表，案例頁指回國寫範文；
  *   3. 失敗：退還說明 →「再試一次（10 點）」→ POST {source:'case'} → 結果；
@@ -44,13 +44,15 @@ async function setup(page: Page, options: FakeAssistOptions = {}, features = FEA
   return { backend, assist };
 }
 
-/** 從導覽打開某一頁：桌機是側邊欄，手機是底部導覽的「更多」。 */
+/** 從導覽打開某一頁：桌機是側邊欄，手機是題型練習入口頁（/practice）的「寫作」一組。 */
 async function openFromNav(page: Page, testInfo: TestInfo, name: string) {
   const nav = page.getByRole('navigation', { name: '主要導覽' });
   if (isMobile(testInfo)) {
-    await nav.getByRole('button', { name: '更多' }).click();
-    await page.getByRole('dialog', { name: '全部功能' }).getByRole('link', { name }).click();
+    await nav.getByRole('link', { name: '題型練習' }).click();
+    await expect(page).toHaveURL(/\/practice$/);
+    await page.getByRole('main').getByRole('link', { name }).click();
   } else {
+    await nav.getByRole('button', { name: '寫作' }).click();
     await nav.getByRole('link', { name }).click();
   }
 }
@@ -73,8 +75,8 @@ function postedBodies(backend: Awaited<ReturnType<typeof setup>>['backend']): Cr
 test('從導覽進國寫範文 → 選歷屆題目 → 確認 10 點 → 等待 → 結果；我的國寫範文列出這一題', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   const { backend } = await setup(page, { pendingPolls: 2 });
-  await page.goto('/');
-  // 首頁的學習模組（手機是卡片，桌機是「全部功能」）也有國寫範文。
+  // 題型練習的入口頁（手機的「題型練習」分頁）也有國寫範文；首頁不再列出全部功能。
+  await page.goto('/practice');
   await expect(page.locator('main a[href="/zh-writing"]').first()).toBeVisible();
   await openFromNav(page, testInfo, '國寫範文');
   await expect(page).toHaveURL(/\/zh-writing$/);
@@ -276,9 +278,9 @@ test('國寫範文沒開：導覽與學習助手首頁都沒有入口，直接�
   await expect(page.getByRole('link', { name: /問國文題/ })).toBeVisible();
   await expect(page.locator('a[href="/zh-writing"]')).toHaveCount(0);
   if (isMobile(testInfo)) {
-    await page.getByRole('navigation', { name: '主要導覽' }).getByRole('button', { name: '更多' }).click();
-    await expect(page.getByRole('dialog', { name: '全部功能' }).getByRole('link', { name: '國寫範文' })).toHaveCount(0);
-    await page.keyboard.press('Escape');
+    await page.getByRole('navigation', { name: '主要導覽' }).getByRole('link', { name: '題型練習' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: '題庫練習' })).toBeVisible();
+    await expect(page.locator('a[href="/zh-writing"]')).toHaveCount(0);
   }
   await page.goto('/zh-writing');
   await expect(page.getByText('國寫範文暫停使用中，暫時不能送出新的題目；你之前看過的示範仍然可以看與刪除。')).toBeVisible();

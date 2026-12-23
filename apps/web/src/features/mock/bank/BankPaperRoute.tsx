@@ -30,7 +30,7 @@ import { bk2UniformTier } from './paperId';
 import { newPaperPath } from './PaperInfo';
 import { hasLocalUse, loadBankPaperStrict, resolveBankPaper, type ResolveResult, type StrictLoadResult } from './resolve';
 import { btn } from '../../../components/ui/buttons';
-import { cardFrameCls } from '../../../components/ui/Card';
+import { calloutCls } from '../../../components/ui/Card';
 
 type LoadResult = StrictLoadResult | ResolveResult;
 
@@ -71,7 +71,7 @@ function NewPaperLink({ tier, weak, className }: { tier: Tier | null; weak: bool
 function Loading({ weak = false }: { weak?: boolean }) {
   const name = weak ? '學習助手加強卷' : '本站自組模擬考';
   return (
-    <div className="py-10 text-center">
+    <div className="min-h-dvh py-10 text-center">
       <title>{`${name}｜${APP_NAME}`}</title>
       <h1 className="sr-only">{name}</h1>
       <p role="status" className="text-muted">
@@ -85,7 +85,7 @@ function Message({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="py-6">
       <title>{`${title}｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">{title}</h1>
+      <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>
     </section>
   );
@@ -140,10 +140,10 @@ function Changed({ paperId, tier, weak }: { paperId: string; tier: Tier | null; 
         已經交卷的成績留在作答紀錄裡。
       </p>
       {active && (
-        <div className={`${cardFrameCls} rounded-control p-4 space-y-2 text-fg`}>
+        <div className={`${calloutCls} space-y-2 text-fg`}>
           <p>這份卷子還有一筆作答中的紀錄，已經無法接著作答。</p>
           {confirming ? (
-            <span role="group" aria-label="確認放棄" className="inline-flex flex-wrap items-center gap-2 text-sm">
+            <span role="group" aria-label="確認放棄" className="inline-flex flex-wrap items-center gap-2 text-meta">
               <span>確定要放棄嗎？這次的作答會刪除，不會留下成績。</span>
               <button
                 type="button"
@@ -162,14 +162,14 @@ function Changed({ paperId, tier, weak }: { paperId: string; tier: Tier | null; 
               </button>
             </span>
           ) : (
-            <button type="button" onClick={() => setConfirming(true)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-2 hover:text-primary">
+            <button type="button" onClick={() => setConfirming(true)} className={btn('link', 'sm')}>
               放棄這次作答
             </button>
           )}
         </div>
       )}
       {abandoned && (
-        <p ref={abandonedRef} tabIndex={-1} className={`${cardFrameCls} rounded-control p-4 text-fg`}>
+        <p ref={abandonedRef} tabIndex={-1} className={`${calloutCls} text-fg`}>
           已放棄這次作答。可以組一份新卷，或回模擬考列表。
         </p>
       )}

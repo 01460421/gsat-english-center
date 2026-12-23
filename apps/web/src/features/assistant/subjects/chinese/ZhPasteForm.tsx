@@ -188,7 +188,7 @@ export function ZhPasteForm({
   return (
     <form
       noValidate
-      className="space-y-5"
+      className="max-w-3xl space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
@@ -198,7 +198,7 @@ export function ZhPasteForm({
         <Notice>
           <p>
             {ZH_COPY.relatedCaseHint}
-            <Link to={`/assistant/case/${encodeURIComponent(related.id)}`} className="ml-1 font-medium text-primary underline underline-offset-2">
+            <Link to={`/assistant/case/${encodeURIComponent(related.id)}`} className="ml-1 font-medium underline">
               回到上一題
             </Link>
           </p>
@@ -215,7 +215,7 @@ export function ZhPasteForm({
         </div>
       )}
       <div>
-        <label htmlFor={`${id}-text`} className="font-semibold">
+        <label htmlFor={`${id}-text`} className="font-bold">
           題目全文（必填）
         </label>
         {section?.section === 'zh_form' && (
@@ -251,24 +251,24 @@ export function ZhPasteForm({
         <p id={`${id}-text-count`} className={`text-xs tabular-nums ${length > ASSIST_LIMITS.questionMaxChars ? 'font-semibold text-bad' : 'text-muted'}`}>
           {length}／{ASSIST_LIMITS.questionMaxChars.toLocaleString('en-US')} 字元
         </p>
-        <p id={`${id}-text-problem`} role={touched && blocker ? 'alert' : undefined} className={touched && blocker ? 'text-sm font-medium text-bad' : 'sr-only'}>
+        <p id={`${id}-text-problem`} role={touched && blocker ? 'alert' : undefined} className={touched && blocker ? 'text-meta font-medium text-bad' : 'sr-only'}>
           {touched && blocker ? blocker : ''}
         </p>
         {hitText !== null && hit && hit.ranges.length > 0 && (
           <div className="mt-2 space-y-1">
-            <p className="text-sm">命中的位置（刪掉這一段再送出）：</p>
+            <p className="text-meta">命中的位置（刪掉這一段再送出）：</p>
             <Highlighted text={hitText} ranges={hit.ranges} />
           </div>
         )}
       </div>
       <div>
-        <label htmlFor={`${id}-figure`} className="font-semibold">
+        <label htmlFor={`${id}-figure`} className="font-bold">
           圖表或圖片的文字描述（選填）
         </label>
         <textarea id={`${id}-figure`} rows={3} value={figure} onChange={(e) => setFigure(e.currentTarget.value)} className={`mt-1 ${inputCls}`} lang="zh-Hant" />
       </div>
       <div>
-        <label htmlFor={`${id}-label`} className="font-semibold">
+        <label htmlFor={`${id}-label`} className="block font-bold">
           要問的題號（選填）
         </label>
         <input
@@ -309,7 +309,7 @@ export function ZhPasteForm({
           ))}
         </ul>
       )}
-      <p className="rounded-xl bg-surface-2 px-4 py-3 text-sm" data-testid="zh-points">
+      <p className="rounded-control bg-surface-2 px-4 py-3 text-meta" data-testid="zh-points">
         這次會用 <strong className="tabular-nums">{points}</strong> 點{remaining !== null && <>；今天還剩 {remaining} 點</>}。
         你貼的題目只用來解析這一題，不會給其他同學看。
       </p>

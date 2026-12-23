@@ -2,13 +2,14 @@
 import { AI_ERROR_MESSAGES, CHAT_LIMITS } from '@gsat/shared';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
+import { btn } from '../../../components/ui/buttons';
 import { loginHref } from '../../../lib/api';
 import { welcomeHref } from '../../account/ui';
 import { Notice } from '../../writing/components/ui';
 import { AI_PAUSED_MESSAGE } from '../../writing/lib/errors';
 import type { ChatAccess } from '../lib/access';
 
-const linkCls = 'inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2';
+const linkCls = btn('link', 'md');
 
 function content(access: ChatAccess, here: string): ReactNode {
   switch (access.state) {

@@ -195,6 +195,8 @@ test('AI 開、自訂題目批改沒開，沒登入或還沒申請：入口不�
   // 預設：沒登入、features 是上線時的狀態（customEssay: false）。
   const backend = await fakeBackend(page);
   await page.goto('/composition');
+  // 長的說明收在「說明」裡，先展開。
+  await page.getByRole('main').getByText('說明', { exact: true }).click();
   await expect(page.getByText(/也可以貼上自己的題目練習。/).first()).toBeVisible();
   await expect(page.getByRole('main')).not.toContainText('貼上自己的題目送 AI 批改');
 

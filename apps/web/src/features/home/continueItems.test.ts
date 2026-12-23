@@ -1,5 +1,5 @@
 /**
- * 首頁儀表板「繼續學習」的資料（docs/design/desktop-ui.md §5.1）：只讀 localStorage，依最後更新時間排序、最多 4 張；
+ * 首頁「做到一半的」的資料（docs/design/highlighter-redesign.md §4）：只讀 localStorage，依最後更新時間排序、最多 4 張；
  * 交卷的、只打開過沒作答的、已經對照或送出批改的都不算。
  */
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -36,7 +36,7 @@ describe('collectContinueItems', () => {
     saveAttempt(examAttempt('ast-110', 9, { '1': 'A' }, true));
     saveAttempt(examAttempt('practice:ai.vo.abc@1', 12, { '1': 'A' }));
     expect(collectContinueItems(T0)).toEqual([
-      { key: 'exam:gsat-115', kind: 'exam', title: '115 學測', detail: '考試模式・已答 2 題', to: '/exams/gsat-115', at: at(5).getTime() },
+      { key: 'exam:gsat-115', kind: 'exam', title: '115 學測', detail: '考試模式・已答 2／53 題', progress: { answered: 2, total: 53 }, to: '/exams/gsat-115', at: at(5).getTime() },
     ]);
   });
 

@@ -9,6 +9,10 @@ import { MATH_ITEM_TYPE_LABELS, choiceAnswerText, iterateMathItems, mathCorrectR
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { btn, buttonRowCls } from '../../components/ui/buttons';
+import { calloutCls } from '../../components/ui/Card';
+import { Select } from '../../components/ui/Field';
+import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathShortName, type MathPaper } from '../../data/math';
 import { APP_NAME } from '../../modules';
@@ -37,7 +41,7 @@ function pct(x: number): string {
 
 const STATUS = {
   correct: { text: '答對', tone: 'text-ok' },
-  partial: { text: '部分', tone: 'text-primary' },
+  partial: { text: '部分', tone: 'text-fg' },
   wrong: { text: '答錯', tone: 'text-bad' },
   unanswered: { text: '未答', tone: 'text-muted' },
 } as const;
@@ -72,62 +76,62 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className="rounded-2xl border-2 border-primary bg-surface p-5 lg:p-6">
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-xl font-bold">
+    <section aria-labelledby={titleId} className="border-t border-line pt-6">
+      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
       {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
-      <div className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
-        <div>
-          <p className="text-sm text-muted">自動批改（選擇＋選填）</p>
-          <p className="text-4xl font-bold tabular-nums">
+      <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-12">
+        <div className="col-span-2">
+          <p className="text-meta text-muted">自動批改（選擇＋選填）</p>
+          <p className="text-hero-lg tabular-nums">
             {fmt(score.earned)}
             <span className="text-lg font-normal text-muted">／{fmt(score.autoMax)}</span>
           </p>
-          {score.autoMax > 0 && <p className="text-sm text-muted">得分率 {pct(score.earned / score.autoMax)}</p>}
+          {score.autoMax > 0 && <p className="text-meta text-muted">得分率 {pct(score.earned / score.autoMax)}</p>}
         </div>
         {score.manualMax > 0 && (
           <div>
-            <p className="text-sm text-muted">非選擇題（自評）</p>
+            <p className="text-meta text-muted">非選擇題（自評）</p>
             <p className="text-2xl font-semibold tabular-nums">
               {selfDone.length > 0 ? fmt(selfTotal) : '—'}
               <span className="text-base font-normal text-muted">／{fmt(score.manualMax)}</span>
             </p>
-            <p className="text-sm text-muted">{selfDone.length < constructed.length ? `對照詳解自評（已評 ${selfDone.length}／${constructed.length} 題）` : '已全部自評'}</p>
+            <p className="text-meta text-muted">{selfDone.length < constructed.length ? `對照詳解自評（已評 ${selfDone.length}／${constructed.length} 題）` : '已全部自評'}</p>
           </div>
         )}
         <div>
-          <p className="text-sm text-muted">用時</p>
+          <p className="text-meta text-muted">用時</p>
           <p className="text-2xl font-semibold">{formatDuration(elapsed)}</p>
-          <p className="text-sm text-muted">{mode === 'exam' && limit !== null ? `限時 ${Math.round(limit / 60)} 分鐘` : '練習模式'}</p>
+          <p className="text-meta text-muted">{mode === 'exam' && limit !== null ? `限時 ${Math.round(limit / 60)} 分鐘` : '練習模式'}</p>
         </div>
         <div>
-          <p className="text-sm text-muted">已作答（選擇＋選填）</p>
+          <p className="text-meta text-muted">已作答（選擇＋選填）</p>
           <p className="text-2xl font-semibold tabular-nums">
             {score.answeredCount}／{score.autoCount}
           </p>
         </div>
       </div>
       {selfDone.length > 0 && score.manualMax > 0 && (
-        <p className="mt-3 text-sm">
+        <p className="mt-4">
           合計（含自評）：<strong className="tabular-nums">{fmt(score.earned + selfTotal)}</strong>／{fmt(score.autoMax + score.manualMax)} 分（自評部分僅供參考）
         </p>
       )}
 
-      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="各大題得分">
-        <table className="w-full border-collapse text-sm">
+      <ScrollRegion label="各大題得分" className="mt-6">
+        <table className={tableCls}>
           <caption className="sr-only">各大題得分</caption>
           <thead>
-            <tr className="border-b border-line text-left text-muted">
-              <th scope="col" className="py-2 pr-3 font-medium">大題</th>
-              <th scope="col" className="py-2 pr-3 font-medium whitespace-nowrap">答對</th>
-              <th scope="col" className="py-2 font-medium whitespace-nowrap">得分</th>
+            <tr>
+              <th scope="col" className={thCls}>大題</th>
+              <th scope="col" className={`${thCls} ${numCls}`}>答對</th>
+              <th scope="col" className={`${thCls} ${numCls}`}>得分</th>
             </tr>
           </thead>
           <tbody>
             {score.sections.map((s) => (
-              <tr key={s.sectionId} className="border-b border-line last:border-0">
-                <th scope="row" className="py-2 pr-3 text-left font-normal">
+              <tr key={s.sectionId}>
+                <th scope="row" className={`${tdCls} font-normal`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -135,80 +139,80 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
                       el?.scrollIntoView({ block: 'start' });
                       el?.focus({ preventScroll: true });
                     }}
-                    className="text-left text-primary underline-offset-2 hover:underline"
+                    className="inline-flex min-h-11 items-center text-left text-primary underline lg:min-h-0"
                   >
                     {s.title.replace(/（.*?）/, '')}
                   </button>
                 </th>
-                <td className="py-2 pr-3 whitespace-nowrap tabular-nums">{s.autoCount > 0 ? `${s.correctCount}／${s.autoCount}` : '—'}</td>
-                <td className="py-2 tabular-nums">
+                <td className={`${tdCls} ${numCls}`}>{s.autoCount > 0 ? `${s.correctCount}／${s.autoCount}` : '—'}</td>
+                <td className={`${tdCls} ${numCls}`}>
                   <span className="whitespace-nowrap">
                     {fmt(s.earned)}／{fmt(s.autoMax)}
                   </span>
                   {/* 手機上這句另起一行，數字欄才不會被擠成一個字一行。 */}
-                  {s.manualMax > 0 && <span className="block text-xs text-muted sm:inline sm:text-sm">（另 {fmt(s.manualMax)} 分非選擇題自評）</span>}
+                  {s.manualMax > 0 && <span className="block text-meta text-muted sm:inline">（另 {fmt(s.manualMax)} 分非選擇題自評）</span>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
 
-      <h3 className="mt-6 font-semibold">逐題結果</h3>
-      <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="逐題結果">
-        <table className="w-full border-collapse text-sm">
+      <h3 className="mt-8 text-card font-bold">逐題結果</h3>
+      <ScrollRegion label="逐題結果" className="mt-2">
+        <table className={`${tableCls} [&_tbody_td]:py-1 [&_tbody_td]:align-middle [&_tbody_th]:align-middle`}>
           <caption className="sr-only">逐題結果</caption>
           <thead>
-            <tr className="border-b border-line text-left text-muted">
-              <th scope="col" className="py-2 pr-2 font-medium">題號</th>
-              <th scope="col" className="py-2 pr-2 font-medium">題型</th>
-              <th scope="col" className="py-2 pr-2 font-medium">結果</th>
-              <th scope="col" className="py-2 pr-2 font-medium">你的答案</th>
-              <th scope="col" className="py-2 pr-2 font-medium">正確答案</th>
-              <th scope="col" className="py-2 pr-2 font-medium">得分</th>
-              {hasStats && <th scope="col" className="py-2 font-medium">全國答對率</th>}
+            <tr>
+              <th scope="col" className={thCls}>題號</th>
+              <th scope="col" className={thCls}>題型</th>
+              <th scope="col" className={thCls}>結果</th>
+              <th scope="col" className={thCls}>你的答案</th>
+              <th scope="col" className={thCls}>正確答案</th>
+              <th scope="col" className={`${thCls} ${numCls}`}>得分</th>
+              {hasStats && <th scope="col" className={`${thCls} ${numCls}`}>全國答對率</th>}
             </tr>
           </thead>
           <tbody>
             {items.map((item) => {
               const o = score.items[item.label];
               return (
-                <tr key={item.label} className="border-b border-line last:border-0">
-                  <th scope="row" className="py-1.5 pr-2 text-left font-normal">
+                <tr key={item.label}>
+                  <th scope="row" className={`${tdCls} py-0 font-normal`}>
                     <a
                       href={`#${mathItemAnchorId(item.label)}`}
                       onClick={(e) => {
                         e.preventDefault();
                         goToMathItem(item.label);
                       }}
-                      className="text-primary underline-offset-2 hover:underline"
+                      className="inline-flex min-h-11 min-w-11 items-center text-primary underline lg:min-h-10"
                     >
                       {item.label}
                     </a>
                   </th>
-                  <td className="py-1.5 pr-2 whitespace-nowrap">{MATH_ITEM_TYPE_LABELS[item.type].replace('題', '')}</td>
-                  <td className={`py-1.5 pr-2 font-semibold whitespace-nowrap ${o?.kind === 'auto' ? STATUS[o.status].tone : 'text-muted'}`}>
+                  <td className={`${tdCls} whitespace-nowrap`}>{MATH_ITEM_TYPE_LABELS[item.type].replace('題', '')}</td>
+                  <td className={`${tdCls} font-semibold whitespace-nowrap ${o?.kind === 'auto' ? STATUS[o.status].tone : 'text-muted'}`}>
                     {o?.kind === 'auto' ? STATUS[o.status].text : selfScores[item.label] !== undefined ? '已自評' : '自評'}
                   </td>
-                  <td className="py-1.5 pr-2 whitespace-nowrap">
+                  <td className={`${tdCls} whitespace-nowrap`}>
                     <YourAnswer item={item} />
                   </td>
-                  <td className="py-1.5 pr-2 whitespace-nowrap">
+                  <td className={`${tdCls} whitespace-nowrap`}>
                     <CorrectAnswer item={item} />
                   </td>
-                  <td className="py-1.5 pr-2 whitespace-nowrap tabular-nums">
+                  <td className={`${tdCls} ${numCls}`}>
                     {o?.kind === 'auto' ? `${fmt(o.earned)}／${fmt(o.max)}` : `${selfScores[item.label] !== undefined ? fmt(selfScores[item.label] ?? 0) : '—'}／${fmt(item.points)}`}
                   </td>
                   {hasStats && (
-                    <td className="py-1.5 tabular-nums">{mathCorrectRate(item) !== null ? pct(mathCorrectRate(item) ?? 0) : '—'}</td>
+                    <td className={`${tdCls} ${numCls}`}>{mathCorrectRate(item) !== null ? pct(mathCorrectRate(item) ?? 0) : '—'}</td>
                   )}
                 </tr>
               );
             })}
           </tbody>
         </table>
-      </div>
-      <ul className="mt-4 ml-5 list-disc space-y-1 text-sm text-muted">
+      </ScrollRegion>
+      <ul className="mt-4 ml-5 list-disc space-y-1 text-meta text-muted">
         <li>依題本封面的計分方式：單選答對得全分；多選答錯 k 個選項得 (n − 2k)/n 題分；選填每格全對才給分。</li>
         <li>{hasStats ? '全國答對率取自官方統計（多選題是得分率；非選擇題官方沒有公布）。' : '這份卷子的官方答對率尚未整理進來。'}每題的本站詳解在下方，往下捲動即可檢討。</li>
       </ul>
@@ -219,15 +223,16 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
 function SelfAssess({ item, value, onChange }: { item: MathItem; value: number | undefined; onChange: (v: number | undefined) => void }) {
   const id = useId();
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
       <label htmlFor={id} className="font-semibold">
         自評分數
       </label>
-      <select
+      <Select
+        compact
+        wrapperClassName="w-24"
         id={id}
         value={value === undefined ? '' : String(value)}
         onChange={(e) => onChange(e.currentTarget.value === '' ? undefined : Number(e.currentTarget.value))}
-        className="rounded-lg border border-line bg-bg px-2 py-1"
       >
         <option value="">未評</option>
         {Array.from({ length: item.points + 1 }, (_, k) => (
@@ -235,8 +240,8 @@ function SelfAssess({ item, value, onChange }: { item: MathItem; value: number |
             {k} 分
           </option>
         ))}
-      </select>
-      <span className="text-muted">／{item.points} 分：看完詳解後，依自己的計算過程與答案給分（只存在這台裝置，不列入自動批改）。</span>
+      </Select>
+      <span className="text-meta text-muted">／{item.points} 分：看完詳解後，依自己的計算過程與答案給分（只存在這台裝置，不列入自動批改）。</span>
     </div>
   );
 }
@@ -261,10 +266,10 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   };
   return (
     <AttemptContext value={store}>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <Summary paper={paper} selfScores={selfScores} headingRef={headingRef} />
-        <div className="flex flex-wrap items-center gap-3">
-          <Link to={`/math${subjectSearch(paper)}`} className="rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-primary">
+        <div className={`${buttonRowCls} gap-x-4`}>
+          <Link to={`/math${subjectSearch(paper)}`} className={btn('secondary', 'sm')}>
             回到卷子列表
           </Link>
           <ClearControl onClear={restart} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />
@@ -298,10 +303,10 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
       {store ? (
         <Results paper={paper} store={store} />
       ) : (
-        <section className="rounded-2xl border border-line bg-surface p-5">
-          <h2 className="text-lg font-semibold">還沒有交卷</h2>
+        <section className={`${calloutCls} lg:p-6`}>
+          <h2 className="text-section font-bold">還沒有交卷</h2>
           <p className="mt-1 text-muted">這台裝置沒有這份卷子的交卷紀錄。作答並交卷後，成績、逐題對錯與詳解會出現在這裡。</p>
-          <Link to={`/math/${paper.id}`} className="mt-3 inline-block rounded-full bg-primary px-4 py-2 font-medium text-on-primary">
+          <Link to={`/math/${paper.id}`} className={btn('primary', 'md', 'mt-4')}>
             開始作答
           </Link>
         </section>
@@ -316,7 +321,7 @@ export default function MathResultsPage() {
   const promise = useMemo(() => loadMathPaper(paperId), [paperId, retry]);
   return (
     <article>
-      <Link to={`/math/${paperId}`} className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+      <Link to={`/math/${paperId}`} className={btn('link', 'sm', 'mb-2')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         回到卷子
       </Link>
@@ -330,8 +335,8 @@ export default function MathResultsPage() {
           error instanceof DataLoadError && error.kind === 'not_found' ? (
             <section className="py-6">
               <title>{`找不到這份卷子｜${APP_NAME}`}</title>
-              <h1 className="text-2xl font-bold">找不到這份卷子</h1>
-              <Link to="/math" className="mt-4 inline-block rounded-full bg-primary px-4 py-2 font-medium text-on-primary">
+              <h1 className="text-title">找不到這份卷子</h1>
+              <Link to="/math" className={btn('primary', 'md', 'mt-5')}>
                 回到學測數學
               </Link>
             </section>
@@ -340,7 +345,7 @@ export default function MathResultsPage() {
       >
         <Suspense
           fallback={
-            <p role="status" className="py-10 text-center text-muted">
+            <p role="status" className="min-h-dvh py-10 text-center text-muted">
               成績載入中…
             </p>
           }

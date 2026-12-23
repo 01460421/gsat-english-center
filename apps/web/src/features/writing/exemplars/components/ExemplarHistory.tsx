@@ -18,6 +18,7 @@ import { EXEMPLARS_PATH, SOURCE_LABELS } from '../labels';
 import { useExemplarErrorView } from '../lib/errors';
 import { deleteExemplarSet, listExemplarSets } from '../lib/exemplarsApi';
 import { badgeCls } from '../../../../components/ui/Badge';
+import { rowsCls } from '../../../../components/ui/Card';
 
 export const SET_STATUS_LABELS: Record<ExemplarSetStatus, string> = { queued: '產生中', running: '產生中', done: '完成', failed: '沒有完成' };
 
@@ -110,18 +111,18 @@ export function ExemplarHistory({ refreshKey = 0 }: { refreshKey?: number }) {
 
   return (
     <section aria-labelledby="exemplar-history-h" className={`space-y-3 ${card}`}>
-      <h2 id="exemplar-history-h" className="text-lg font-semibold">
+      <h2 id="exemplar-history-h" className="text-section font-bold">
         我的範文
       </h2>
-      <p className="text-sm text-muted">最後一次更新後 180 天自動刪除，也可以自己刪除（產生中的要等完成）。</p>
+      <p className="text-meta text-muted">最後一次更新後 180 天自動刪除，也可以自己刪除（產生中的要等完成）。</p>
       {error && <ErrorMessage view={error} />}
       <p role="status" className="sr-only">
         {status}
       </p>
       {!loaded && loading ? (
-        <p className="text-sm text-muted">讀取中…</p>
+        <p className="text-meta text-muted">讀取中…</p>
       ) : loaded && items.length === 0 ? (
-        <p className="text-sm text-muted">還沒有範文。選一個題目，產生第一組吧。</p>
+        <p className="text-meta text-muted">還沒有範文。選一個題目，產生第一組吧。</p>
       ) : isDesktop ? (
         <DataTable
           caption="我的範文"
@@ -132,13 +133,13 @@ export function ExemplarHistory({ refreshKey = 0 }: { refreshKey?: number }) {
           primaryLink={(s) => ({ to: setHref(s.id), label: s.title, title: s.title })}
         />
       ) : (
-        <ul className="space-y-2">
+        <ul className={rowsCls}>
           {items.map((s) => (
-            <li key={s.id} className="flex items-center gap-2 rounded-xl border border-line p-3">
+            <li key={s.id} className="flex items-center gap-2 py-3">
               <Link to={setHref(s.id)} className="group flex min-w-0 flex-1 items-center gap-2">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium break-words">{s.title}</span>
-                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+                  <span className="block font-bold break-words">{s.title}</span>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-muted">
                     <span>
                       {SOURCE_LABELS[s.source]}・{SET_STATUS_LABELS[s.status]}・{formatUnixTime(s.created_at)}
                     </span>

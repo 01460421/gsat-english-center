@@ -3,7 +3,7 @@
  *
  *   - StickyBar（捲動後仍看得到）：考試膠囊、學年度、「只看作答中」、筆數。篩選仍放在網址（?kind=&year=&progress=active）；
  *   - DataTable：考卷（「115 學測」＋新制、補考標章，可存取名稱和卡片一樣以考卷名稱開頭；題本全名放 title）、題數、全國答對率、
- *     題型結構（精簡寫法，全文放 title）、我的進度。沒有「滿分」欄（66 份都是 100）、沒有「時間」欄（放進分組標題「學測・100 分鐘」）、
+ *     題型結構（精簡寫法，全文放 title）、我的進度。沒有「滿分」欄（66 份都是 100）、沒有「時間」欄（放進分段標題「學測 111–115・100 分鐘」）、
  *     沒有「動作」欄（「開始」和第一欄連到同一頁：每列只有一個連結，tests/exams.spec.ts 要求 /指考/ 的連結只有 1 個）。
  *   - 列連結帶 state.listSearch（和 ExamCard 一樣）：作答頁的「‹ 歷屆試題列表」回到篩選過的列表。
  * main 不到 ws（58.5rem；1024 寬、側邊欄展開）時藏起「題型結構」欄（lg:@max-ws/main:hidden），表格不必水平捲動。
@@ -16,6 +16,7 @@ import { attemptProgress, type AttemptProgress } from './attempt';
 import { isNewSystem } from './labels';
 import { formatPoints } from './scoring';
 import { badgeCls } from '../../components/ui/Badge';
+import { ProgressBar } from '../../components/ui/ProgressBar';
 
 /** 題型結構的一字簡稱（「詞10 綜10 文10 篇4 閱12 混4 譯2 作1」）。 */
 const SECTION_SHORT: Record<SectionType, string> = {
@@ -49,9 +50,39 @@ export function examGroupKey(e: Pick<ExamSummary, 'exam' | 'session' | 'time_min
   return e.time_minutes !== null ? `${examCategory(e)}・${e.time_minutes} 分鐘` : examCategory(e);
 }
 
+/** 學測、指考再依題型結構的年代分段：111 起（新制）、94–110、93 以前（highlighter-redesign §4）。補考與參考試卷份數少，不分。 */
+export function examEra(e: Pick<ExamSummary, 'exam' | 'session' | 'year'>): 0 | 1 | 2 {
+  if (e.session !== 'regular' || e.exam === 'reference') return 0;
+  return e.year >= 111 ? 0 : e.year >= 94 ? 1 : 2;
+}
+
+const eraKey = (e: ExamSummary) => `${examGroupKey(e)}#${examEra(e)}`;
+
+export interface ExamGroup {
+  key: string;
+  /** 「學測 111–115・100 分鐘」。 */
+  label: string;
+  exams: ExamSummary[];
+}
+
+/** 分段的清單（手機的列與桌機的表格共用）。年度範圍從全部的考卷（all）算，篩選之後標題不變。 */
+export function examGroups(exams: readonly ExamSummary[], all: readonly ExamSummary[] = exams): ExamGroup[] {
+  const groups = new Map<string, ExamSummary[]>();
+  for (const e of groupedExams(exams)) groups.set(eraKey(e), [...(groups.get(eraKey(e)) ?? []), e]);
+  return [...groups].map(([key, list]) => {
+    const first = list[0] as ExamSummary;
+    const category = examCategory(first);
+    if (category !== '學測' && category !== '指考') return { key, label: examGroupKey(first), exams: list };
+    const years = all.filter((e) => eraKey(e) === key).map((e) => e.year);
+    const [from, to] = [Math.min(...years), Math.max(...years)];
+    const time = first.time_minutes !== null ? `・${first.time_minutes} 分鐘` : '';
+    return { key, label: `${category} ${from === to ? from : `${from}–${to}`}${time}`, exams: list };
+  });
+}
+
 /** 依分組排好（組的順序固定，時間長的在前；組內維持索引的順序＝新到舊）。DataTable 的組順序是資料第一次出現的順序。 */
 export function groupedExams(exams: readonly ExamSummary[]): ExamSummary[] {
-  const rank = (e: ExamSummary) => CATEGORY_ORDER.indexOf(examCategory(e)) * 1000 - (e.time_minutes ?? 0);
+  const rank = (e: ExamSummary) => CATEGORY_ORDER.indexOf(examCategory(e)) * 10_000 + examEra(e) * 1000 - (e.time_minutes ?? 0);
   return exams
     .map((e, i) => ({ e, i }))
     .sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i)
@@ -71,18 +102,14 @@ function ProgressCell({ exam, progress }: { exam: ExamSummary; progress: Attempt
   if (!progress) return <span className="text-muted">—</span>;
   const inProgress = progress.status === 'in_progress';
   const result = inProgress ? null : progress.result;
-  const ratio = inProgress ? (exam.question_count > 0 ? progress.answered / exam.question_count : 0) : result && result.autoMax > 0 ? result.earned / result.autoMax : null;
+  const bar: [number, number] | null = inProgress ? [progress.answered, exam.question_count] : result && result.autoMax > 0 ? [result.earned, result.autoMax] : null;
   const text = inProgress
     ? `作答中・${progress.answered}／${exam.question_count}`
     : `已交卷${result ? `・${formatPoints(result.earned)}／${formatPoints(result.autoMax)}` : ''}`;
   return (
     <span className="flex min-w-0 items-center gap-2">
-      {ratio !== null && (
-        <span aria-hidden="true" className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-surface-2">
-          <span className={`block h-full rounded-full ${inProgress ? 'bg-primary' : 'bg-ok'}`} style={{ width: `${Math.round(Math.min(1, ratio) * 100)}%` }} />
-        </span>
-      )}
-      <span className={`text-sm tabular-nums ${inProgress ? 'font-semibold text-primary' : ''}`}>{text}</span>
+      {bar && <ProgressBar value={bar[0]} max={bar[1]} className="w-12 shrink-0" />}
+      <span className={`text-meta tabular-nums ${inProgress ? 'font-semibold' : ''}`}>{text}</span>
     </span>
   );
 }
@@ -111,7 +138,7 @@ const COLUMNS: Column<Row>[] = [
     id: 'structure',
     header: '題型結構',
     cell: (r) => (
-      <span className="block truncate text-sm text-muted" title={sectionStructure(r.exam, SECTION_TYPE_LABELS, ' ')}>
+      <span className="block truncate text-meta text-muted" title={sectionStructure(r.exam, SECTION_TYPE_LABELS, ' ')}>
         {sectionStructure(r.exam, SECTION_SHORT, '')}
       </span>
     ),
@@ -128,15 +155,29 @@ const COLUMNS: Column<Row>[] = [
 
 function ExamLinkLabel({ exam }: { exam: ExamSummary }) {
   return (
-    <span className="inline-flex flex-wrap items-center gap-2">
+    <span className="inline-flex min-h-8 flex-wrap items-center gap-2 text-card">
       <span>{examShortName(exam)}</span>
-      {isNewSystem(exam) && <span className={badgeCls('primary')}>新制</span>}
-      {exam.session === 'makeup' && <span className={badgeCls('warn')}>補考</span>}
+      {isNewSystem(exam) && <span className={badgeCls('neutral')}>新制</span>}
+      {exam.session === 'makeup' && <span className={badgeCls('neutral')}>補考</span>}
     </span>
   );
 }
 
-export function ExamTable({ exams, listSearch, filters, count }: { exams: readonly ExamSummary[]; listSearch: string; filters: ReactNode; count: ReactNode }) {
+export function ExamTable({
+  exams,
+  all,
+  listSearch,
+  filters,
+  count,
+}: {
+  exams: readonly ExamSummary[];
+  /** 全部的考卷：分段標題的年度範圍用。 */
+  all: readonly ExamSummary[];
+  listSearch: string;
+  filters: ReactNode;
+  count: ReactNode;
+}) {
+  const labels = new Map(examGroups(exams, all).map((g) => [g.key, g.label]));
   const rows: Row[] = groupedExams(exams).map((exam) => ({ exam, progress: attemptProgress(exam.id) }));
   return (
     <div className="space-y-3">
@@ -146,7 +187,7 @@ export function ExamTable({ exams, listSearch, filters, count }: { exams: readon
         <span className="ml-auto">{count}</span>
       </StickyBar>
       {rows.length === 0 ? (
-        <p className="rounded-card border border-dashed border-line p-6 text-center text-muted">沒有符合條件的考卷。</p>
+        <p className="rounded-card bg-surface-2 p-6 text-center text-muted">沒有符合條件的考卷。</p>
       ) : (
         <DataTable
           caption="歷屆試題"
@@ -156,7 +197,8 @@ export function ExamTable({ exams, listSearch, filters, count }: { exams: readon
           rowKey={(r) => r.exam.id}
           primaryLink={(r) => ({ to: `/exams/${r.exam.id}`, label: <ExamLinkLabel exam={r.exam} />, state: { listSearch }, title: r.exam.title })}
           initialSort={{ id: 'exam', dir: 'desc' }}
-          groupBy={(r) => examGroupKey(r.exam)}
+          groupBy={(r) => eraKey(r.exam)}
+          groupLabel={(key) => labels.get(key) ?? key}
           stickyHeader
         />
       )}

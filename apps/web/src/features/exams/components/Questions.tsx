@@ -20,22 +20,30 @@ import { ChoiceFeedback, OpenFeedback, sortedLetters } from './QuestionFeedback'
 import { RichText } from './RichText';
 import { btn } from '../../../components/ui/buttons';
 import { fieldCls, textareaCls } from '../../../components/ui/fields';
-import { cardFrameCls } from '../../../components/ui/Card';
+import { badgeCls } from '../../../components/ui/Badge';
+import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 
 /** 題目區塊的 DOM id：綜合測驗的空格按鈕、結果頁的「檢討」連結都靠它捲動過去。 */
 export function questionAnchorId(label: string): string {
   return `q-${label}`;
 }
 
-export const cardClass = `${cardFrameCls} p-4 scroll-mt-32`;
+/** 一題：題與題之間一條線，第一題上面沒有（外層已經有標題或分隔線）。 */
+export const cardClass = 'scroll-mt-16 lg:scroll-mt-2 border-t border-line py-5 first:border-t-0 first:pt-1 lg:py-6 lg:first:pt-1';
+
+/** 題幹：18px 襯線；有選文的題目加粗，和選文分得開。 */
+const stemCls = 'mt-2 block text-lg leading-relaxed break-words';
 
 export function QuestionHeading({
   title,
   points,
   extra,
   labels,
+  id,
 }: {
   title: string;
+  /** 給選項清單的 aria-labelledby 用。 */
+  id?: string;
   points: number | null;
   extra?: ReactNode;
   /** 這個區塊的題號；有提供時，題號旁畫 QuestionExtras.renderHeadingAccessory 的附加元件（模擬考的「標記」）。 */
@@ -43,9 +51,11 @@ export function QuestionHeading({
 }) {
   const accessory = useQuestionExtras()?.renderHeadingAccessory;
   return (
-    <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <span className="font-semibold text-primary">{title}</span>
-      {points !== null && <span className="text-xs text-muted">{formatPoints(points)} 分</span>}
+    <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+      <span id={id} className="text-card font-bold">
+        {title}
+      </span>
+      {points !== null && <span className="text-meta text-muted tabular-nums">{formatPoints(points)} 分</span>}
       {extra}
       {accessory && labels && labels.length > 0 && accessory(labels)}
     </span>
@@ -54,20 +64,18 @@ export function QuestionHeading({
 
 /**
  * 原卷勘誤（labels.ts 的 QUESTION_ERRATA／GROUP_ERRATA）。用文字標「原卷勘誤」，不只靠底色。
- * 用 block 的 <span> 而不是 <p>：選擇題的題幹在 <legend> 裡，legend 只能放行內內容。
  */
 export function ErratumNote({ text }: { text: string | null }) {
   if (!text) return null;
   return (
-    <span className="mt-2 block rounded-lg bg-badge-bg px-3 py-2 text-sm font-normal text-badge-fg">
+    <span className="mt-2 block rounded-nav bg-badge-bg px-3 py-2 text-meta font-normal text-badge-fg">
       <strong>原卷勘誤：</strong>
       {text}
     </span>
   );
 }
 
-const revealButtonClass =
-  btn('secondary', 'sm', 'mt-3');
+const revealButtonClass = btn('secondary', 'sm', 'mt-3');
 
 /** 練習模式的「看答案」按鈕；考試模式或已看過時不顯示。 */
 export function RevealButton({ labels, children = '看答案' }: { labels: readonly string[]; children?: ReactNode }) {
@@ -88,20 +96,24 @@ function asLetters(value: AnswerValue | undefined): string[] {
   return typeof value === 'string' ? [value] : [...value];
 }
 
-/** 選項都很短（詞彙題）時排成兩欄，手機上少捲一點；有句子長度的選項（閱讀測驗）維持一欄比較好讀。 */
-function shortOptions(options: OptionMap | null): boolean {
-  return Object.values(options ?? {}).every((t) => t.length <= 28);
+/** 交卷或看答案後，一個選項的對錯。 */
+function optionResult(isCorrect: boolean, checked: boolean): OptionResult {
+  if (isCorrect) return checked ? 'correct' : 'missed';
+  return checked ? 'wrong' : 'neutral';
 }
 
 export function ChoiceQuestionBlock({
   q,
   options,
   highlighted = false,
+  strongStem = false,
 }: {
   q: AutoScoredQuestion;
   options: OptionMap | null;
-  /** 綜合測驗：目前選中的空格對應的題目加上外框，讓人知道選項在哪。 */
+  /** 綜合測驗：目前選中的空格對應的題目加淡底，讓人知道選項在哪。 */
   highlighted?: boolean;
+  /** 有選文的題組：題幹加粗。 */
+  strongStem?: boolean;
 }) {
   const store = useAttemptStore();
   const exam = useExam();
@@ -124,63 +136,52 @@ export function ChoiceQuestionBlock({
     store.setAnswer(q.label, [...next].sort());
   };
 
+  const titleId = `${name}-title`;
+  const stemId = `${name}-stem`;
   return (
-    <div id={questionAnchorId(q.label)} className={`${cardClass} ${highlighted ? 'ring-2 ring-primary' : ''}`}>
-      <fieldset className="min-w-0">
-        <legend className="mb-3 w-full">
-          <QuestionHeading
-            title={questionTitle(q.label)}
-            points={q.points}
-            labels={[q.label]}
-            extra={multi ? <span className="rounded-full bg-primary-soft px-2 text-xs font-semibold text-primary">多選</span> : null}
-          />
-          {q.stem && <RichText text={q.stem} variant="inline" className="mt-1 block break-words" lang="en" />}
-          <ErratumNote text={questionErratum(exam.id, q.label)} />
-          {multi && (
-            <span className="mt-1 block text-sm text-muted">
-              至少有一個正確選項，每個選項獨立判定；答錯 k 個選項得 (n − 2k)/n 題分（本題 n = {letters.length}）。
-            </span>
-          )}
-        </legend>
-        {/* grid-cols-1（minmax(0, 1fr)）：預設的 auto 欄寬會被「Middle East→Greece→England…」這種不能斷行的長字串撐開（gsat-101）。 */}
-        <div className={`grid grid-cols-1 gap-2 ${shortOptions(options) ? 'sm:grid-cols-2' : ''}`}>
-          {letters.map((letter) => {
-            const checked = chosen.includes(letter);
-            const isCorrect = correct.includes(letter);
-            let state = 'border-line has-[:checked]:border-primary has-[:checked]:bg-primary-soft';
-            if (showFeedback && isCorrect) state = 'border-ok bg-ok-soft';
-            else if (showFeedback && checked) state = 'border-bad bg-bad-soft';
-            return (
-              <label
-                key={letter}
-                className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 ${state} ${locked ? 'cursor-default' : 'cursor-pointer hover:border-primary'}`}
-              >
-                <input
-                  type={multi ? 'checkbox' : 'radio'}
-                  name={name}
-                  value={letter}
-                  checked={checked}
-                  disabled={locked}
-                  onChange={(e) => onChange(letter, e.currentTarget.checked)}
-                  className="mt-1.5 size-4 shrink-0 accent-primary"
-                />
-                <span className="min-w-0 flex-1 wrap-anywhere">
-                  <span className="font-semibold">({letter})</span>{' '}
-                  <RichText text={options?.[letter] ?? ''} variant="inline" className="inline" lang="en" />
-                </span>
-                {showFeedback && (isCorrect || checked) && (
-                  <span className={`shrink-0 text-xs font-semibold ${isCorrect ? 'text-ok' : 'text-bad'}`}>
-                    {isCorrect ? '✓ 正確' : '✗ 你的答案'}
-                  </span>
-                )}
-              </label>
-            );
-          })}
+    <div id={questionAnchorId(q.label)} data-question={q.label} className={`${cardClass} ${highlighted ? '-mx-3 rounded-control border-transparent bg-surface-2 px-3' : ''}`}>
+      <QuestionHeading
+        id={titleId}
+        title={questionTitle(q.label)}
+        points={q.points}
+        labels={[q.label]}
+        extra={multi ? <span className={badgeCls('neutral')}>多選</span> : null}
+      />
+      {q.stem && (
+        <div id={stemId} className={`${stemCls} ${strongStem ? 'font-semibold' : ''}`}>
+          <RichText text={q.stem} variant="inline" lang="en" />
         </div>
-      </fieldset>
+      )}
+      <ErratumNote text={questionErratum(exam.id, q.label)} />
+      {multi && (
+        <p className="mt-1 text-meta text-muted">
+          至少有一個正確選項，每個選項獨立判定；答錯 k 個選項得 (n − 2k)/n 題分（本題 n = {letters.length}）。
+        </p>
+      )}
+      <OptionList type={multi ? 'checkbox' : 'radio'} labelledBy={q.stem ? `${titleId} ${stemId}` : titleId} className="mt-3 max-w-3xl">
+        {letters.map((letter) => {
+          const checked = chosen.includes(letter);
+          return (
+            <OptionRow
+              key={letter}
+              type={multi ? 'checkbox' : 'radio'}
+              name={name}
+              value={letter}
+              letter={letter}
+              checked={checked}
+              disabled={locked}
+              onChange={(next) => onChange(letter, next)}
+              result={showFeedback ? optionResult(correct.includes(letter), checked) : undefined}
+            >
+              {/* wrap-anywhere：「Middle East→Greece→England…」這種不能斷行的長字串不撐開版面（gsat-101）。 */}
+              <RichText text={options?.[letter] ?? ''} variant="inline" className="inline wrap-anywhere" lang="en" />
+            </OptionRow>
+          );
+        })}
+      </OptionList>
       <RevealButton labels={[q.label]} />
       {!showFeedback && extras?.renderWhileAnswering?.(q)}
-      {showFeedback && <ChoiceFeedback q={q} answer={answer} options={options} />}
+      {showFeedback && <ChoiceFeedback q={q} answer={answer} options={options} inOptions />}
     </div>
   );
 }
@@ -213,12 +214,13 @@ function InlineBlankInput({ q }: { q: Question }) {
     <input
       type="text"
       aria-label={`${questionTitle(q.label)}作答`}
+      data-question={q.label}
       aria-invalid={tooMany || undefined}
       value={value}
       disabled={locked}
       onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)}
       placeholder={q.label}
-      className={`mx-1 inline-block w-36 max-w-full rounded-md border bg-surface px-2 py-0.5 text-fg placeholder:text-muted disabled:bg-surface-2 disabled:text-muted ${tooMany ? 'border-bad' : 'border-line-strong'}`}
+      className={`mx-1 my-1 inline-block min-h-11 w-36 max-w-full rounded-nav border bg-surface px-2 py-0.5 font-exam text-fg lg:min-h-9 placeholder:text-muted disabled:bg-surface-2 disabled:text-muted ${tooMany ? 'border-bad' : 'border-line-strong'}`}
       {...englishInputProps}
     />
   );
@@ -246,7 +248,7 @@ function OpenFeedbackFor({ q }: { q: Question }) {
   return (
     <div>
       {/* 多題併在一起時標出是哪一題的回饋。 */}
-      <p className="mt-3 text-sm font-semibold">{questionTitle(q.label)}</p>
+      <p className="mt-5 text-meta font-semibold">{questionTitle(q.label)}</p>
       {extras?.renderOpenFeedback ? extras.renderOpenFeedback(q, answer) : <OpenFeedback q={q} answer={answer} />}
       {extras?.renderAfterOpenFeedback?.(q, answer)}
     </div>
@@ -260,12 +262,13 @@ export function FillClusterBlock({ stem, questions }: { stem: string; questions:
   const labels = questions.map((q) => q.label);
   const points = questions.reduce((acc, q) => acc + (q.points ?? 0), 0);
   return (
-    <div id={questionAnchorId(labels[0] ?? '')} className={cardClass}>
+    <div id={questionAnchorId(labels[0] ?? '')} data-question={labels[0] ?? ''} className={cardClass}>
       <QuestionHeading title={questionRangeTitle(labels)} points={points} labels={labels} />
-      <div className="mt-2 break-words leading-loose">
+      <div className="mt-2 text-lg leading-loose break-words">
         <RichText
           text={stem}
           lang="en"
+          zhClassName="text-base leading-relaxed"
           renderBlank={(token) => {
             const q = resolveBlankQuestion(token, questions);
             return q ? <InlineBlankInput q={q} /> : undefined;
@@ -273,7 +276,7 @@ export function FillClusterBlock({ stem, questions }: { stem: string; questions:
         />
       </div>
       <MultiWordWarning questions={questions} />
-      <p className="mt-2 text-xs text-muted">{extras?.openAnswerNote ? extras.openAnswerNote(questions[0] as Question) : '每格限填一個單詞；非選擇題不自動計分。'}</p>
+      <p className="mt-2 text-meta text-muted">{extras?.openAnswerNote ? extras.openAnswerNote(questions[0] as Question) : '每格限填一個單詞；非選擇題不自動計分。'}</p>
       {!showFeedback && questions.map((q) => <Fragment key={q.label}>{extras?.renderWhileAnswering?.(q)}</Fragment>)}
       <RevealButton labels={labels}>看參考答案</RevealButton>
       {questions.map((q) => (
@@ -293,23 +296,23 @@ export function TextAnswerBlock({ q, multiline }: { q: Question; multiline: bool
   const translation = q.mode === 'translation';
   const aiOpen = useAiGradingOpen();
   return (
-    <div id={questionAnchorId(q.label)} className={cardClass}>
+    <div id={questionAnchorId(q.label)} data-question={q.label} className={cardClass}>
       <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
       {q.stem && (
-        <div className="mt-2 break-words">
+        <div className={stemCls}>
           <RichText text={q.stem} lang="en" />
         </div>
       )}
-      <label htmlFor={id} className="mt-3 block text-sm text-muted">
+      <label htmlFor={id} className="mt-4 block text-meta font-semibold">
         {translation ? '英文譯文' : '你的答案'}
       </label>
       {multiline ? (
-        <textarea id={id} rows={3} value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 ${textInputClass}`} {...englishInputProps} />
+        <textarea id={id} rows={3} value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`} {...englishInputProps} />
       ) : (
-        <input id={id} type="text" value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 ${fieldCls}`} {...englishInputProps} />
+        <input id={id} type="text" value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam ${fieldCls}`} {...englishInputProps} />
       )}
       {q.mode === 'fill_in_blank' && <MultiWordWarning questions={[q]} />}
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-2 text-meta text-muted">
         {translation
           ? `答案只存在這台裝置；${aiOpen ? '想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。'}`
           : extras?.openAnswerNote
@@ -339,10 +342,10 @@ export function CompositionBlock({ q }: { q: Question }) {
   const minWords = q.tags.word_count?.min ?? q.tags.word_count?.approx ?? null;
   const aiOpen = useAiGradingOpen();
   return (
-    <div id={questionAnchorId(q.label)} className={cardClass}>
+    <div id={questionAnchorId(q.label)} data-question={q.label} className={cardClass}>
       <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
       {q.stem && (
-        <div className="mt-2 break-words">
+        <div className={stemCls}>
           <RichText text={q.stem} lang="en" />
         </div>
       )}
@@ -351,7 +354,7 @@ export function CompositionBlock({ q }: { q: Question }) {
           要求：{[requirement, q.tags.paragraphs ? `${q.tags.paragraphs} 段` : null].filter(Boolean).join('、')}
         </p>
       )}
-      <label htmlFor={id} className="mt-3 block text-sm text-muted">
+      <label htmlFor={id} className="mt-4 block text-meta font-semibold">
         你的作文（段落之間空一行）
       </label>
       <textarea
@@ -361,13 +364,13 @@ export function CompositionBlock({ q }: { q: Question }) {
         disabled={locked}
         aria-describedby={countId}
         onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)}
-        className={`mt-1 ${textInputClass}`}
+        className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`}
         {...englishInputProps}
       />
       <p id={countId} className="mt-1 text-sm text-muted tabular-nums">
         <span className={minWords !== null && words < minWords ? 'text-bad' : ''}>{words} 個單詞</span>・{paragraphs} 段
       </p>
-      <p className="mt-2 rounded-lg bg-primary-soft px-3 py-2 text-sm text-primary">
+      <p className="mt-2 text-meta text-muted">
         {aiOpen ? '作文只存在這台裝置，不會上傳；想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。作文目前只存在這台裝置，不會上傳。'}
       </p>
       <RevealButton labels={[q.label]}>看說明</RevealButton>
@@ -387,14 +390,14 @@ export function TableAnswerBlock({ q, group }: { q: Question; group: QuestionGro
   const [head, ...body] = rows;
   let blankIndex = 0;
   return (
-    <div id={questionAnchorId(q.label)} className={cardClass}>
+    <div id={questionAnchorId(q.label)} data-question={q.label} className={cardClass}>
       <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
       {q.stem && (
-        <div className="mt-2 break-words">
+        <div className={stemCls}>
           <RichText text={q.stem} lang="en" />
         </div>
       )}
-      <div className="mt-3 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="作答表格">
+      <div className="mt-3 overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-label="作答表格">
         <table className="w-full border-collapse text-sm">
           {head && (
             <thead>
@@ -433,7 +436,7 @@ export function TableAnswerBlock({ q, group }: { q: Question; group: QuestionGro
                           next[index] = e.currentTarget.value;
                           store.setAnswer(q.label, next);
                         }}
-                        className={`min-w-32 ${fieldCls}`}
+                        className={`min-w-32 font-exam ${fieldCls}`}
                         {...englishInputProps}
                       />
                     </td>
@@ -444,7 +447,7 @@ export function TableAnswerBlock({ q, group }: { q: Question; group: QuestionGro
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-muted">非選擇題不自動計分，看參考答案後自行對照。</p>
+      <p className="mt-2 text-meta text-muted">非選擇題不自動計分，看參考答案後自行對照。</p>
       <RevealButton labels={[q.label]}>看參考答案</RevealButton>
       {showFeedback && <OpenFeedback q={q} answer={answer} />}
     </div>

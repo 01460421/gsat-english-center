@@ -5,7 +5,7 @@
  * （115 試題特色提醒不要只補充大量詞類變化）。每一區的資料來源標示放在該區底下（04 文件 §7.1）。
  * Cambridge 只外連、開新分頁，不嵌入（04 文件 §2.2）；不顯示 Collins 星級或 Oxford 標記（§7.4）。
  */
-import { ArrowLeft, Check, Plus } from 'lucide-react';
+import { Check, ChevronLeft, Plus } from 'lucide-react';
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import {
   cefrLabel,
@@ -24,18 +24,20 @@ import { useCloseWord } from '../navigation';
 import { getSrsStore, useSrs } from '../state';
 import { EmptyState, ErrorBlock, ExternalLink, LevelBadge, LoadingBlock, SpeakButton, WordLink } from '../ui/common';
 import { ExampleSentence } from '../ui/ExampleSentence';
-import { btnPrimary, btnSecondary, btnText, cardCls, sectionTitleCls } from '../ui/styles';
+import { bigWordCls, btnLink, btnPrimary, btnSecondary, wordCls } from '../ui/styles';
 import { useLoad } from '../ui/useLoad';
+import { badgeCls } from '../../../components/ui/Badge';
+import { Section as UiSection } from '../../../components/ui/Card';
 import { btn } from '../../../components/ui/buttons';
 import { DisclosureChevron, disclosureInlineSummaryCls } from '../../../components/ui/Disclosure';
 
+/** 單字卡的一段：標題、內容、這一段的資料來源。 */
 function Section({ title, children, credit }: { title: string; children: ReactNode; credit?: string }) {
   return (
-    <section className={cardCls}>
-      <h3 className={sectionTitleCls}>{title}</h3>
-      <div className="mt-2">{children}</div>
+    <UiSection title={title} level={3} className="pb-5!">
+      {children}
       {credit && <p className="mt-3 text-xs text-muted">{credit}</p>}
-    </section>
+    </UiSection>
   );
 }
 
@@ -67,7 +69,7 @@ function StudyButton({ entryId }: { entryId: string }) {
     );
   }
   return (
-    <p className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm">
+    <p className="inline-flex min-h-11 items-center gap-2 font-semibold">
       <Check aria-hidden="true" className="size-4 text-ok" />
       學習中 · 下次複習 {shortDate.format(card.due)}
     </p>
@@ -76,38 +78,38 @@ function StudyButton({ entryId }: { entryId: string }) {
 
 function WordHeader({ entry, headingRef }: { entry: VocabEntry; headingRef: RefObject<HTMLHeadingElement | null> }) {
   return (
-    <section className={cardCls} aria-label="單字">
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <h2 ref={headingRef} tabIndex={-1} lang="en" className="text-3xl font-bold break-words focus:outline-none lg:text-4xl">
-            {entry.word}
-          </h2>
-          {entry.ipa && (
-            <p className="mt-1 text-lg text-muted">
-              <span className="sr-only">音標 </span>/{entry.ipa}/
-            </p>
-          )}
-        </div>
+    <section aria-label="單字" className="pb-6">
+      <div className="flex flex-wrap items-center gap-x-2">
+        <h2 ref={headingRef} tabIndex={-1} lang="en" className={`${bigWordCls} focus:outline-none`}>
+          {entry.word}
+        </h2>
         <SpeakButton text={entry.word} />
       </div>
-      <ul className="mt-3 flex flex-wrap items-center gap-2" aria-label="級別與詞性">
-        <li>
-          <LevelBadge level={entry.level} withTier />
-        </li>
-        {entry.pos.map((p) => (
-          <li key={p} className="rounded-full border border-line px-2.5 py-0.5 text-xs">
-            {posLabel(p)} <span lang="en">{p}</span>
-          </li>
-        ))}
-        {entry.cefr && (
-          <li className="rounded-full border border-line px-2.5 py-0.5 text-xs" title={VOCAB_CREDITS.cefr}>
-            {cefrLabel(entry.cefr.level)}
-          </li>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {entry.ipa && (
+          <p className="text-lg text-muted">
+            <span className="sr-only">音標 </span>/{entry.ipa}/
+          </p>
         )}
-      </ul>
-      <div className="mt-4 flex flex-wrap gap-2">
+        <ul className="flex flex-wrap items-center gap-1.5" aria-label="級別與詞性">
+          <li>
+            <LevelBadge level={entry.level} withTier />
+          </li>
+          {entry.pos.map((p) => (
+            <li key={p} className={badgeCls('neutral', 'sm')}>
+              {posLabel(p)} <span lang="en">{p}</span>
+            </li>
+          ))}
+          {entry.cefr && (
+            <li className={badgeCls('neutral', 'sm')} title={VOCAB_CREDITS.cefr}>
+              {cefrLabel(entry.cefr.level)}
+            </li>
+          )}
+        </ul>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
         <StudyButton entryId={entry.id} />
-        <ExternalLink href={entry.cambridge_url} className={btnSecondary} icon>
+        <ExternalLink href={entry.cambridge_url} className={btn('link', 'md')} icon>
           {VOCAB_CREDITS.cambridgeButton}
         </ExternalLink>
       </div>
@@ -119,7 +121,7 @@ function SenseLine({ sense }: { sense: VocabEntry['zh'][number] }) {
   const label = zhSenseLabel(sense);
   return (
     <li className="flex gap-2">
-      {label && <span className="shrink-0 rounded bg-surface-2 px-1.5 text-sm leading-7 text-muted">{label}</span>}
+      {label && <span className="shrink-0 text-meta leading-7 text-muted">{label}</span>}
       <span className="min-w-0 break-words">{sense.text}</span>
     </li>
   );
@@ -132,14 +134,14 @@ function MeaningSection({ entry }: { entry: VocabEntry }) {
   const shown = main.length > 0 ? main : entry.zh;
   return (
     <Section title="中文釋義" credit={VOCAB_CREDITS.ecdict}>
-      <ul className="space-y-1.5">
+      <ul className="space-y-1.5 text-lg">
         {shown.map((z, i) => (
           <SenseLine key={i} sense={z} />
         ))}
       </ul>
       {main.length > 0 && others.length > 0 && (
         <details className="group mt-3">
-          <summary className={`${disclosureInlineSummaryCls} text-sm`}>
+          <summary className={`${disclosureInlineSummaryCls} text-meta`}>
             <DisclosureChevron inline />
             其他詞性與專業領域的釋義（{others.length}）
           </summary>
@@ -152,8 +154,8 @@ function MeaningSection({ entry }: { entry: VocabEntry }) {
       )}
       {entry.en_def && (
         <p className="mt-3 break-words">
-          <span className="text-sm text-muted">英文釋義：</span>
-          <span lang="en">{entry.en_def}</span>
+          <span className="text-meta text-muted">英文釋義：</span>
+          <span lang="en" className="font-exam text-lg">{entry.en_def}</span>
         </p>
       )}
     </Section>
@@ -174,8 +176,8 @@ function VariantSection({ variants }: { variants: VariantInfo[] }) {
       <ul className="space-y-2">
         {variants.map((v) => (
           <li key={v.form} className="min-w-0">
-            <span className="mr-2 rounded bg-surface-2 px-1.5 text-sm text-muted">{VARIANT_TYPE_LABELS[v.type]}</span>
-            <span lang="en" className="font-semibold">
+            <span className="mr-2 text-meta text-muted">{VARIANT_TYPE_LABELS[v.type]}</span>
+            <span lang="en" className={`${wordCls} text-lg`}>
               {v.form}
             </span>
             {v.ipa && <span className="ml-2 text-muted">/{v.ipa}/</span>}
@@ -195,11 +197,11 @@ function FormsSection({ forms }: { forms: VocabEntry['forms'] }) {
   if (rows.length === 0) return null;
   return (
     <Section title="詞形變化">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
         {rows.map((r) => (
           <div key={r.key} className="contents">
             <dt className="text-muted">{FORM_LABELS[r.key]}</dt>
-            <dd lang="en" className="min-w-0 break-words">
+            <dd lang="en" className="min-w-0 font-exam text-lg break-words">
               {r.value}
             </dd>
           </div>
@@ -209,23 +211,24 @@ function FormsSection({ forms }: { forms: VocabEntry['forms'] }) {
   );
 }
 
-function RelatedChips({ words }: { words: RelatedWord[] }) {
+function RelatedWords({ words }: { words: RelatedWord[] }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-x-5">
       {words.map((w) =>
         w.in_list ? (
           <li key={w.entry_id}>
-            <WordLink
-              id={w.entry_id}
-              className={btn('secondary', 'md')}
-            >
-              <span lang="en">{w.word}</span>
+            <WordLink id={w.entry_id} className={btn('link', 'md', 'gap-1.5')}>
+              <span lang="en" className="font-exam text-lg">
+                {w.word}
+              </span>
               <LevelBadge level={w.level} />
             </WordLink>
           </li>
         ) : (
-          <li key={w.word} className="inline-flex min-h-11 items-center rounded-full bg-surface-2 px-3 text-muted">
-            <span lang="en">{w.word}</span>
+          <li key={w.word} className="inline-flex min-h-11 items-center text-muted lg:min-h-10">
+            <span lang="en" className="font-exam text-lg">
+              {w.word}
+            </span>
             <span className="sr-only">（不在詞彙表內）</span>
           </li>
         ),
@@ -241,23 +244,23 @@ function RelatedSection({ entry }: { entry: VocabEntry }) {
       <div className="space-y-4">
         {entry.synonyms.length > 0 && (
           <div>
-            <h4 className="mb-1.5 text-sm font-semibold text-muted">同義詞</h4>
-            <RelatedChips words={entry.synonyms} />
+            <h4 className="text-meta font-semibold text-muted">同義詞</h4>
+            <RelatedWords words={entry.synonyms} />
           </div>
         )}
         {entry.antonyms.length > 0 && (
           <div>
-            <h4 className="mb-1.5 text-sm font-semibold text-muted">反義詞</h4>
-            <RelatedChips words={entry.antonyms} />
+            <h4 className="text-meta font-semibold text-muted">反義詞</h4>
+            <RelatedWords words={entry.antonyms} />
           </div>
         )}
         {entry.family.length > 0 && (
           <div>
-            <h4 className="mb-1.5 text-sm font-semibold text-muted">同詞族</h4>
-            <RelatedChips words={entry.family.map((f) => ({ word: f.word, in_list: true, level: f.level, entry_id: f.entry_id }))} />
+            <h4 className="text-meta font-semibold text-muted">同詞族</h4>
+            <RelatedWords words={entry.family.map((f) => ({ word: f.word, in_list: true, level: f.level, entry_id: f.entry_id }))} />
           </div>
         )}
-        <p className="text-xs text-muted">標有級別的字在詞彙表內，點一下可以查看；灰色的字不在詞彙表內。</p>
+        <p className="text-xs text-muted">有底線的字可以點開；灰色的字不在詞彙表內。</p>
       </div>
     </Section>
   );
@@ -293,7 +296,7 @@ function ExamStatsSection({ stats }: { stats: VocabEntry['exam_stats'] }) {
             正解 <strong>{formatCount(stats.answer)}</strong> 次、選項 <strong>{formatCount(stats.distractor)}</strong> 次、選文{' '}
             <strong>{formatCount(stats.passage)}</strong> 次
           </p>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             「正解」指單字題、綜合測驗、文意選填的答案就是這個字；「選項」指出現在錯誤選項。
             {stats.answer_in_phrase > 0 && `另有 ${formatCount(stats.answer_in_phrase)} 次出現在片語正解裡。`}
             {stats.stem > 0 && `題幹出現 ${formatCount(stats.stem)} 次。`}
@@ -308,15 +311,22 @@ function ExamStatsSection({ stats }: { stats: VocabEntry['exam_stats'] }) {
 
 function WordCard({ entry, headingRef }: { entry: VocabEntry; headingRef: RefObject<HTMLHeadingElement | null> }) {
   return (
-    <div className="grid grid-cols-1 gap-4">
+    <>
       <WordHeader entry={entry} headingRef={headingRef} />
-      <MeaningSection entry={entry} />
-      <ExamplesSection entry={entry} />
-      {entry.variant_info && entry.variant_info.length > 0 && <VariantSection variants={entry.variant_info} />}
-      <FormsSection forms={entry.forms} />
-      <RelatedSection entry={entry} />
-      <ExamStatsSection stats={entry.exam_stats} />
-    </div>
+      {/* 主畫面先放意思與例句；桌機把延伸資料（詞形、相關字、歷屆出現）放到右欄。 */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-x-12">
+        <div className="min-w-0">
+          <MeaningSection entry={entry} />
+          <ExamplesSection entry={entry} />
+        </div>
+        <div className="min-w-0">
+          {entry.variant_info && entry.variant_info.length > 0 && <VariantSection variants={entry.variant_info} />}
+          <FormsSection forms={entry.forms} />
+          <RelatedSection entry={entry} />
+          <ExamStatsSection stats={entry.exam_stats} />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -333,9 +343,9 @@ export function WordDetailView({ id }: { id: string }) {
   }, [id, ready]);
 
   return (
-    <section aria-label="單字卡" className="space-y-4">
-      <button type="button" onClick={close} className={btnText}>
-        <ArrowLeft aria-hidden="true" className="size-4" />
+    <section aria-label="單字卡" className="space-y-3">
+      <button type="button" onClick={close} className={`${btnLink} -mt-3`}>
+        <ChevronLeft aria-hidden="true" className="size-4" />
         返回
       </button>
       {entry.status === 'loading' && <LoadingBlock label="正在載入單字資料…" />}

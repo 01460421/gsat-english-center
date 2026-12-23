@@ -24,6 +24,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { chooseOption } from './support/options';
 
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'bank-public');
 const EMPTY_INDEX = { version: 'empty', count: 0, groups: [] };
@@ -246,11 +247,11 @@ test('詞彙題：卡片內看提示；答錯的正解字收進單字錯題本',
   await expect(q1.getByRole('listitem').filter({ hasText: '刪去 C、D：和身體感覺無關。' })).toBeFocused();
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('LI');
 
-  await q1.getByRole('radio', { name: /\(B\) honest/ }).check();
-  await page.locator('#q-2').getByRole('radio', { name: /\(C\) quiet/ }).check();
+  await chooseOption(q1.getByRole('radio', { name: /^B\s*honest/ }));
+  await chooseOption(page.locator('#q-2').getByRole('radio', { name: /^C\s*quiet/ }));
   // 第 4、5 題答錯：正解是變化形 postponed、ingredients（真實題庫的詞彙題常這樣）。
-  await page.locator('#q-4').getByRole('radio', { name: /\(B\) celebrated/ }).check();
-  await page.locator('#q-5').getByRole('radio', { name: /\(A\) customers/ }).check();
+  await chooseOption(page.locator('#q-4').getByRole('radio', { name: /^B\s*celebrated/ }));
+  await chooseOption(page.locator('#q-5').getByRole('radio', { name: /^A\s*customers/ }));
   await expectFitsWidth(page, testInfo);
 
   const result = await submit(page);
@@ -415,10 +416,10 @@ test('閱讀（圖表）：折線圖、資料表、參考資料；作答、交�
   await page.waitForLoadState('networkidle');
   await expectFitsWidth(page, testInfo);
 
-  await page.getByRole('radio', { name: /How the death rate of young children has changed since 1990/ }).check();
-  await page.getByRole('radio', { name: /Sub-Saharan Africa\./ }).check();
-  await page.getByRole('radio', { name: /Its rate in 1990 was the highest in the chart\./ }).check();
-  await page.getByRole('radio', { name: /Possible to achieve soon\./ }).check();
+  await chooseOption(page.getByRole('radio', { name: /How the death rate of young children has changed since 1990/ }));
+  await chooseOption(page.getByRole('radio', { name: /Sub-Saharan Africa\./ }));
+  await chooseOption(page.getByRole('radio', { name: /Its rate in 1990 was the highest in the chart\./ }));
+  await chooseOption(page.getByRole('radio', { name: /Possible to achieve soon\./ }));
   const result = await submit(page);
   await expect(result).toContainText('3／4 題');
   await expect(result).toContainText('6／8 分');
@@ -454,9 +455,9 @@ test('混合題：多文本、摘要填空、多選、簡答；自動判分、�
   await blank1.fill('Turned');
   await expect(page.getByText(/每格只能填一個單詞/)).toHaveCount(0);
   await page.getByRole('textbox', { name: '第 2 題作答' }).fill('filling');
-  await page.getByRole('checkbox', { name: /They keep track of the food they throw away/ }).check();
-  await page.getByRole('checkbox', { name: /They now spend less money on food/ }).check();
-  await page.getByRole('checkbox', { name: /They now cook or serve smaller amounts of food/ }).check();
+  await chooseOption(page.getByRole('checkbox', { name: /They keep track of the food they throw away/ }));
+  await chooseOption(page.getByRole('checkbox', { name: /They now spend less money on food/ }));
+  await chooseOption(page.getByRole('checkbox', { name: /They now cook or serve smaller amounts of food/ }));
   // 簡答照抄時加了引號：照樣算對（正規化會去掉包住答案的引號）。
   await page.getByRole('textbox', { name: '你的答案' }).fill('“weigh”');
   await page.waitForLoadState('networkidle');

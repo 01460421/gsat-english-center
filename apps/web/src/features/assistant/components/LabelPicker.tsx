@@ -43,12 +43,12 @@ export function LabelPicker({
   };
   return (
     <fieldset className="space-y-2" aria-describedby={`${id}-hint`}>
-      <legend className="font-semibold">要問哪{pick.single ? '一' : '幾'}{unit}</legend>
-      <p id={`${id}-hint`} className="text-sm text-muted">
+      <legend className="font-bold">要問哪{pick.single ? '一' : '幾'}{unit}</legend>
+      <p id={`${id}-hint`} className="text-meta text-muted">
         {pick.single ? `一次問一${unit}。` : `同一組一次最多 ${pick.max} ${unit}；預設勾這組的錯題與疑點。`}
         {pick.overflow.length > 0 && !pick.single && ` 超過上限沒勾的：${pick.overflow.map(displayOf).join('、')}，可以下次再問。`}
       </p>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-x-8 gap-y-0.5 sm:grid-cols-2">
         {items.map((item) => {
           const checked = value.includes(item.label);
           const disabled = !pick.single && !checked && full;
@@ -56,8 +56,8 @@ export function LabelPicker({
           return (
             <li key={item.label} className="min-w-0">
               <label
-                className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-2 ${
-                  checked ? 'border-primary bg-primary-soft' : 'border-line'
+                className={`flex min-h-11 items-center gap-3 -mx-3 rounded-control px-3 py-2 ${
+                  checked ? 'bg-primary-soft' : 'hover:bg-surface-2'
                 } ${disabled ? 'opacity-60' : 'cursor-pointer'}`}
               >
                 <input
@@ -70,7 +70,7 @@ export function LabelPicker({
                 />
                 <span className="min-w-0 flex-1">
                   <span className="font-medium break-words">{/^\d/.test(item.display) ? `第 ${item.display} ${unit}` : item.display}</span>
-                  {hint && <span className="ml-2 text-sm text-muted">{hint}</span>}
+                  {hint && <span className="ml-2 text-meta text-muted">{hint}</span>}
                 </span>
               </label>
             </li>
@@ -78,7 +78,7 @@ export function LabelPicker({
         })}
       </ul>
       {full && !pick.single && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           已經勾滿 {pick.max} {unit}。
         </p>
       )}

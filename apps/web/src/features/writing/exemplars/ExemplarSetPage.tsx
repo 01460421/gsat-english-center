@@ -56,6 +56,7 @@ import { loadSitePrompt } from './lib/sitePrompts';
 import { defaultLevelFor, useYourEssay } from './lib/yourEssay';
 import { badgeCls } from '../../../components/ui/Badge';
 import { DisclosureChevron, disclosureSummaryCls } from '../../../components/ui/Disclosure';
+import { btn } from '../../../components/ui/buttons';
 
 export default function ExemplarSetPage() {
   const { id = '' } = useParams();
@@ -114,7 +115,7 @@ function NotFound() {
   return (
     <section className="space-y-3 py-2">
       <title>{`找不到這一組範文｜寫作練習｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這一組範文</h1>
+      <h1 className="text-title">找不到這一組範文</h1>
       <p className="text-muted">這一組範文可能已經刪除，或超過保存期限（最後一次更新後 180 天）。</p>
       <BackLink to={EXEMPLARS_PATH}>{EXEMPLARS_TITLE}</BackLink>
     </section>
@@ -126,7 +127,7 @@ function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) 
   return (
     <section className="space-y-3 py-2">
       <title>{`${EXEMPLARS_TITLE}｜寫作練習｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">讀不到這一組範文</h1>
+      <h1 className="text-title">讀不到這一組範文</h1>
       {view && <ErrorMessage view={view} />}
       <button type="button" onClick={onRetry} className={primaryButton}>
         再試一次
@@ -138,9 +139,9 @@ function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) 
 /** 等待中：三個骨架卡片（aria-hidden；狀態在 live region）。 */
 function Skeletons() {
   return (
-    <div aria-hidden="true" className="grid gap-3 sm:grid-cols-3">
+    <div aria-hidden="true" className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
       {EXEMPLAR_LEVELS.map((l) => (
-        <div key={l} className="space-y-2 rounded-xl border border-line p-4">
+        <div key={l} className="space-y-2 border-t border-line pt-4">
           <p className="font-semibold text-muted">{levelLabel(l)}</p>
           <div className="h-3 w-full animate-pulse rounded bg-surface-2 motion-reduce:animate-none" />
           <div className="h-3 w-5/6 animate-pulse rounded bg-surface-2 motion-reduce:animate-none" />
@@ -358,8 +359,8 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
     <div>
       <BackLink to={EXEMPLARS_PATH}>{EXEMPLARS_TITLE}</BackLink>
       <ExemplarsHeader title={detail.title} docTitle={`${detail.title}｜${EXEMPLARS_TITLE}`} headingRef={h1Ref}>
-        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-fg">{SOURCE_LABELS[detail.source]}</span>
+        <p className="flex flex-wrap items-center gap-2 text-meta text-muted">
+          <span className={badgeCls('neutral', 'sm')}>{SOURCE_LABELS[detail.source]}</span>
           <span>{formatUnixTime(detail.created_at)}</span>
           {detail.cache_hit && <span className={badgeCls('ok')}>0 點（共用）</span>}
         </p>
@@ -368,9 +369,9 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
   );
 
   return (
-    <article className="space-y-5" data-exemplar-print="">
+    <article className="space-y-7" data-exemplar-print="">
       {header}
-      <p className="exemplar-print-only text-sm">{EXEMPLAR_COPY_DISCLAIMER.replace(/^— /, '')}</p>
+      <p className="exemplar-print-only text-meta">{EXEMPLAR_COPY_DISCLAIMER.replace(/^— /, '')}</p>
       <p aria-live="polite" role="status" className="sr-only">
         {announcement}
       </p>
@@ -387,8 +388,8 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
 
       {pending && (
         <section aria-label="產生中" className="space-y-3">
-          <p className="text-[0.95rem]">{detail.status === 'queued' ? QUEUED_TEXT : poller.snapshot.speed === 'slow' ? SLOW_TEXT : RUNNING_TEXT}</p>
-          {poller.snapshot.error !== null && poller.snapshot.phase !== 'error' && <p className="text-sm text-muted">連線不穩，正在重試…</p>}
+          <p className="text-base">{detail.status === 'queued' ? QUEUED_TEXT : poller.snapshot.speed === 'slow' ? SLOW_TEXT : RUNNING_TEXT}</p>
+          {poller.snapshot.error !== null && poller.snapshot.phase !== 'error' && <p className="text-meta text-muted">連線不穩，正在重試…</p>}
           {poller.snapshot.phase === 'error' && <PollStopped error={poller.snapshot.error} onRetry={() => poller.restart()} />}
           <Skeletons />
         </section>
@@ -436,34 +437,34 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
           {(view.safety_flag ?? detail.safety_flag) && <AssistSafetyCare note="下面的範文照常提供。" />}
           <details ref={promptRef} className={`group ${card} exemplar-expand`}>
             <summary className={disclosureSummaryCls}>
-              <h2 className="inline text-lg">題目</h2>
+              <h2 className="inline text-section font-bold">題目</h2>
               <DisclosureChevron />
             </summary>
             <div className="mt-2">{promptBlock}</div>
           </details>
           {(view.task_reading_zh || view.plan_zh) && (
-            <div className="grid gap-3 lg:@ws/main:grid-cols-2">
+            <div className="grid gap-x-10 lg:@ws/main:grid-cols-2">
               {view.task_reading_zh && (
                 <section aria-labelledby="exemplar-reading-h" className={card}>
-                  <h2 id="exemplar-reading-h" className="text-lg font-semibold">
+                  <h2 id="exemplar-reading-h" className="text-section font-bold">
                     AI 怎麼理解這一題
                   </h2>
-                  <p className="mt-1 text-[0.95rem] break-words">{view.task_reading_zh}</p>
+                  <p className="mt-1 max-w-3xl break-words">{view.task_reading_zh}</p>
                 </section>
               )}
               {view.plan_zh && (
                 <section aria-labelledby="exemplar-plan-h" className={card}>
-                  <h2 id="exemplar-plan-h" className="text-lg font-semibold">
+                  <h2 id="exemplar-plan-h" className="text-section font-bold">
                     三篇共用的構想
                   </h2>
-                  <p className="mt-1 text-[0.95rem] break-words">{view.plan_zh}</p>
+                  <p className="mt-1 max-w-3xl break-words">{view.plan_zh}</p>
                 </section>
               )}
             </div>
           )}
 
           <section aria-labelledby="exemplar-essays-h" className="space-y-4">
-            <h2 id="exemplar-essays-h" className="text-xl font-bold">
+            <h2 id="exemplar-essays-h" className="text-section font-bold">
               三篇範文
             </h2>
             {printing ? (
@@ -492,7 +493,7 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
         </>
       )}
 
-      <p role="status" className="text-sm text-muted">
+      <p role="status" className="text-meta text-muted">
         {copyStatus}
       </p>
 
@@ -520,7 +521,7 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
             </button>
           </div>
         )}
-        {detail.rating === 'wrong' && <p className="text-sm text-muted">已回報這組範文有問題；同一題有兩位同學回報，共用的範文就會停用。再按一次可以取消。</p>}
+        {detail.rating === 'wrong' && <p className="text-meta text-muted">已回報這組範文有問題；同一題有兩位同學回報，共用的範文就會停用。再按一次可以取消。</p>}
         <div className="flex flex-wrap gap-2">
           {view && canCreate && (
             <ConfirmButton
@@ -546,7 +547,7 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
         {actionError && <ErrorMessage view={actionError} />}
         <div className="flex justify-end">
           <ConfirmButton
-            label="刪除這一組"
+            label="刪除這一組" triggerClassName={btn('danger-ghost', 'sm')}
             question="確定要刪除這一組範文嗎？刪除後無法復原（共用的範文不受影響）。"
             confirmLabel="確定刪除"
             onConfirm={() => void remove()}
@@ -556,8 +557,8 @@ function SetView({ detail, poller }: { detail: ExemplarSetDetail; poller: Exempl
         {pending && <p className="text-right text-xs text-muted">範文產生中，完成後才能刪除。</p>}
       </div>
 
-      <p className="text-sm text-muted">{EXEMPLAR_FOOTER}</p>
-      <p className="exemplar-print-only text-sm">{EXEMPLAR_COPY_DISCLAIMER.replace(/^— /, '')}</p>
+      <p className="text-meta text-muted">{EXEMPLAR_FOOTER}</p>
+      <p className="exemplar-print-only text-meta">{EXEMPLAR_COPY_DISCLAIMER.replace(/^— /, '')}</p>
     </article>
   );
 }

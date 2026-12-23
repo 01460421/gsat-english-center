@@ -537,7 +537,7 @@ export function ChartView({ chart, label, highlight }: ChartProps) {
 
   if (!hasData) {
     return (
-      <p role="note" className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-sm text-muted">
+      <p role="note" className="rounded-nav bg-bg px-3 py-4 text-center text-sm text-muted">
         這張圖沒有資料可以畫。
       </p>
     );
@@ -551,7 +551,7 @@ export function ChartView({ chart, label, highlight }: ChartProps) {
       </p>
       <div
         ref={ref}
-        className="overflow-x-auto overscroll-x-contain rounded-lg bg-surface"
+        className="overflow-x-auto overscroll-x-contain rounded-nav bg-bg"
         {...(scrolls ? { tabIndex: 0, role: 'group', 'aria-label': '圖表（可以左右捲動）' } : {})}
         data-testid="chart-scroll"
       >

@@ -4,7 +4,8 @@
 import { RefreshCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { errorMessage } from '../../lib/apiErrors';
-import { btnSecondary, cardCls, sectionTitleCls } from '../account/styles';
+import { btn } from '../../components/ui/buttons';
+import { btnSecondary, sectionTitleCls } from '../account/styles';
 import { Notice } from '../account/ui';
 
 export type LightState = 'ok' | 'warn' | 'error';
@@ -24,7 +25,7 @@ const LIGHT_TEXT: Record<LightState, string> = {
 /** 紅綠燈＋狀態文字（例如「已設定」「未設定」）。 */
 export function StatusLight({ state, text }: { state: LightState; text: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold ${LIGHT_TEXT[state]}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 text-meta font-semibold ${LIGHT_TEXT[state]}`}>
       <span aria-hidden="true" className={`size-2.5 rounded-full ${LIGHT_DOT[state]}`} />
       {text}
     </span>
@@ -43,14 +44,14 @@ export function AdminSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${cardCls} scroll-mt-20`}>
+    <section id={id} aria-labelledby={`${id}-title`} className="min-w-0 scroll-mt-20 border-t border-line py-6 lg:scroll-mt-6 lg:py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={`${id}-title`} className={sectionTitleCls}>
           {title}
         </h2>
         {actions}
       </div>
-      <div className="mt-3">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -69,7 +70,7 @@ export function SectionError({ error, onRetry }: { error: unknown; onRetry: () =
 
 export function ReloadButton({ onClick, busy, label = '重新整理' }: { onClick: () => void; busy: boolean; label?: string }) {
   return (
-    <button type="button" onClick={onClick} disabled={busy} className={btnSecondary}>
+    <button type="button" onClick={onClick} disabled={busy} className={btn('secondary', 'sm')}>
       <RefreshCw aria-hidden="true" className={`size-4 ${busy ? 'animate-spin' : ''}`} />
       {label}
     </button>

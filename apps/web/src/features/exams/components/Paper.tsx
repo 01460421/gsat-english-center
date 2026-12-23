@@ -6,19 +6,20 @@
  */
 import { useMemo } from 'react';
 import type { ExamSection, QuestionGroup } from '../../../data/exams';
-import { SECTION_TYPE_LABELS } from '../../../data/exams';
+import { useCurrentItem } from '../../../lib/useCurrentItem';
+import { paperIndex } from '../../mock/paperIndex';
 import { useAttemptSelector } from '../AttemptContext';
 import { useExam } from '../ExamContext';
 import { groupErratum } from '../labels';
 import { clusterQuestions, groupLayout } from '../paper';
 import { useGroupHighlights, useQuestionExtras } from '../QuestionExtras';
-import { isAutoScored } from '../scoring';
+import { isAnswered, isAutoScored } from '../scoring';
 import { BankGroup, ClozeGroup } from './BlankGroups';
 import { PassageView, groupHasStimulus } from './Passage';
 import { ScoreDistribution } from './QuestionFeedback';
 import { ChoiceQuestionBlock, CompositionBlock, ErratumNote, FillClusterBlock, TableAnswerBlock, TextAnswerBlock } from './Questions';
-import { btn } from '../../../components/ui/buttons';
-import { cardCompactCls, cardFrameCls } from '../../../components/ui/Card';
+import { SectionTabs } from './SectionTabs';
+import { SplitView } from './SplitView';
 
 /** 選文和題目並排的大題類型；翻譯、作文的選文（例如 gsat-85 的短文翻譯）放在題目上方就好。 */
 const SIDE_BY_SIDE_TYPES: ReadonlySet<ExamSection['type']> = new Set(['reading', 'mixed', 'short_answer', 'other']);
@@ -29,7 +30,7 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
   const items = useMemo(() => clusterQuestions(group.questions), [group.questions]);
 
   const questions = (
-    <div className="min-w-0 space-y-3">
+    <div className="min-w-0">
       {items.map((item) => {
         if (item.kind === 'fill_cluster') {
           return <FillClusterBlock key={item.questions[0]?.label ?? item.stem} stem={item.stem} questions={item.questions} />;
@@ -37,7 +38,7 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
         const q = item.question;
         if (isAutoScored(q)) {
           // bank_choice 出現在這裡代表題組沒有選項庫以外的作答介面可用，就把選項庫當成本題選項。
-          return <ChoiceQuestionBlock key={q.label} q={q} options={q.options ?? group.options_bank} />;
+          return <ChoiceQuestionBlock key={q.label} q={q} options={q.options ?? group.options_bank} strongStem={groupHasStimulus(group)} />;
         }
         switch (q.mode) {
           case 'composition':
@@ -61,7 +62,7 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
   if (!groupHasStimulus(group)) return questions;
 
   const passage = (
-    <div className={`${cardCompactCls} break-words`}>
+    <div className="break-words">
       <PassageView group={group} highlights={highlights} />
       <ErratumNote text={groupErratum(exam.id, group.id)} />
     </div>
@@ -74,20 +75,7 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
       </div>
     );
   }
-  return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
-      {/* 桌機上選文自己捲動；可捲動的區域要能用鍵盤聚焦，才能用方向鍵捲（WCAG 2.1.1）。 */}
-      <div
-        tabIndex={0}
-        role="region"
-        aria-label="選文"
-        className="min-w-0 rounded-card lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto"
-      >
-        {passage}
-      </div>
-      {questions}
-    </div>
-  );
+  return <SplitView passage={passage}>{questions}</SplitView>;
 }
 
 /** 一個題組的作答介面（依資料形狀選擇）。題庫練習頁直接用它畫 AI 題組。 */
@@ -125,47 +113,39 @@ function SectionView({ section }: { section: ExamSection }) {
   );
   return (
     <section aria-labelledby={`${sectionAnchorId(section.id)}-title`} className="space-y-4">
-      <header id={sectionAnchorId(section.id)} tabIndex={-1} className="scroll-mt-32 border-b border-line pb-2">
-        <h2 id={`${sectionAnchorId(section.id)}-title`} className="text-xl font-bold">
+      <header id={sectionAnchorId(section.id)} tabIndex={-1} className="scroll-mt-16 lg:scroll-mt-2">
+        <h2 id={`${sectionAnchorId(section.id)}-title`} className="text-section font-bold">
           {section.title}
         </h2>
-        {section.instructions && <p className="mt-1 text-sm whitespace-pre-line text-muted">{section.instructions}</p>}
+        {section.instructions && <p className="mt-1 max-w-3xl text-meta whitespace-pre-line text-muted">{section.instructions}</p>}
       </header>
       {section.groups.map((group) => (
-        <GroupView key={group.id} group={group} section={section} />
+        <div key={group.id} className="border-t border-line pt-5">
+          <GroupView group={group} section={section} />
+        </div>
       ))}
       {showStats && <ScoreDistribution section={section} />}
     </section>
   );
 }
 
-/** 大題導覽：按鈕捲到該大題並把焦點移過去（不用 #錨點，避免每點一次就多一筆瀏覽紀錄）。 */
+/** 大題導覽：按了捲到該大題並把焦點移過去（不用 #錨點，避免每點一次就多一筆瀏覽紀錄）；目前的大題看捲到哪裡。 */
 export function SectionNav() {
   const exam = useExam();
+  const answers = useAttemptSelector((s) => s.answers);
+  const index = paperIndex(exam);
+  const ids = useMemo(() => index.sections.map((s) => s.id), [index]);
+  const active = useCurrentItem(ids, sectionAnchorId) ?? ids[0] ?? null;
   return (
-    <nav aria-label="大題導覽" className={`${cardFrameCls} p-3`}>
-      <ul className="flex flex-wrap gap-2">
-        {exam.sections.map((s) => {
-          const count = s.groups.reduce((acc, g) => acc + g.questions.length, 0);
-          return (
-            <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  const el = document.getElementById(sectionAnchorId(s.id));
-                  el?.scrollIntoView({ block: 'start' });
-                  el?.focus({ preventScroll: true });
-                }}
-                className={btn('secondary', 'sm')}
-              >
-                {SECTION_TYPE_LABELS[s.type]}
-                <span className="ml-1 text-xs text-muted">{count} 題</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+    <SectionTabs
+      activeId={active}
+      onGo={(id) => {
+        const el = document.getElementById(sectionAnchorId(id));
+        el?.scrollIntoView({ block: 'start' });
+        el?.focus({ preventScroll: true });
+      }}
+      tabs={index.sections.map((s) => ({ id: s.id, label: s.label, answered: s.labels.filter((l) => isAnswered(answers[l])).length, total: s.labels.length }))}
+    />
   );
 }
 
@@ -179,15 +159,15 @@ export function ExamPaper({ sectionIds }: { sectionIds?: readonly string[] } = {
   const partBySection = new Map((exam.parts ?? []).map((p) => [p.sections[0], p] as const));
   const sections = sectionIds ? exam.sections.filter((s) => sectionIds.includes(s.id)) : exam.sections;
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {sections.map((section) => {
         const part = partBySection.get(section.id);
         return (
           <div key={section.id} className="space-y-4">
             {part && (part.title || part.instructions) && (
-              <div className="rounded-xl bg-surface-2 px-4 py-3">
-                {part.title && <p className="font-semibold">{part.title}</p>}
-                {part.instructions && <p className="mt-1 text-sm whitespace-pre-line text-muted">{part.instructions}</p>}
+              <div className="rounded-control bg-surface-2 px-4 py-3">
+                {part.title && <p className="font-bold">{part.title}</p>}
+                {part.instructions && <p className="mt-1 text-meta whitespace-pre-line text-muted">{part.instructions}</p>}
               </div>
             )}
             <SectionView section={section} />

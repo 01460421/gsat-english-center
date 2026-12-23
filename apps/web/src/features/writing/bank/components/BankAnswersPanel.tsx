@@ -13,37 +13,37 @@ import { EssayRubric, ModelTexts } from './EssayReveal';
 
 function TranslationAnswersView({ answers }: { answers: BankTranslationAnswersFile }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-5">
       {answers.items.map((item, i) => (
-        <section key={item.label} aria-labelledby={`bank-ans-${i}`} className="space-y-2 rounded-xl border border-line p-3">
-          <h3 id={`bank-ans-${i}`} className="font-semibold">
+        <section key={item.label} aria-labelledby={`bank-ans-${i}`} className="space-y-3 border-t border-line pt-4 first:border-t-0 first:pt-0">
+          <h3 id={`bank-ans-${i}`} className="font-bold">
             第 {i + 1} 句
           </h3>
           <div>
-            <p className="text-sm font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
+            <p className="text-meta font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
             <ul className="mt-1 space-y-1">
               {item.references.map((r) => (
-                <li key={r} lang="en" className="break-words rounded-lg bg-surface-2 px-3 py-2">
+                <li key={r} lang="en" className="max-w-3xl rounded-control bg-surface-2 px-4 py-3 font-exam text-lg break-words">
                   {r}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold">評分規準（4 部分，每部分 1 分）</p>
-            <ol className="mt-1 space-y-1 text-[0.95rem]">
+            <p className="text-meta font-semibold">評分規準（4 部分，每部分 1 分）</p>
+            <ol className="mt-1 space-y-1 text-base">
               {item.parts.map((p, j) => (
                 <li key={j} className="break-words">
                   <span className="font-medium">
                     {j + 1}. {p.zh}
                   </span>
                   <span className="text-muted">：</span>
-                  <span lang="en">{p.accepted.join('／')}</span>
+                  <span lang="en" className="font-exam">{p.accepted.join('／')}</span>
                 </li>
               ))}
             </ol>
           </div>
-          <p className="text-sm text-muted">解析：{item.explanation_zh}</p>
+          <p className="text-meta text-muted">解析：{item.explanation_zh}</p>
         </section>
       ))}
     </div>
@@ -71,7 +71,7 @@ export function BankAnswersPanel({ uid, version, kind }: { uid: string; version:
   const title = kind === 'translation' ? '本站參考譯文與評分規準' : '本站評分規準與範文';
   return (
     <section aria-labelledby={`${panelId}-h`} className={`space-y-3 ${card}`}>
-      <h2 id={`${panelId}-h`} className="text-lg font-semibold">
+      <h2 id={`${panelId}-h`} className="text-section font-bold">
         {title}
       </h2>
       <button type="button" className={secondaryButton} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
@@ -79,7 +79,7 @@ export function BankAnswersPanel({ uid, version, kind }: { uid: string; version:
       </button>
       {open && (
         <div id={panelId} className="space-y-3">
-          <p className="text-sm text-muted">本站撰寫的參考內容，可以和 AI 的批改對照；參考譯文與範文都不是唯一答案。</p>
+          <p className="text-meta text-muted">本站撰寫的參考內容，可以和 AI 的批改對照；參考譯文與範文都不是唯一答案。</p>
           <AnswersContent uid={uid} version={version} />
         </div>
       )}

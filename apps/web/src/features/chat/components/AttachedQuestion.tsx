@@ -45,7 +45,7 @@ export function AttachedQuestion({
   return (
     <section aria-labelledby="chat-attached" className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="chat-attached" className="text-meta font-semibold">
+        <h2 id="chat-attached" className="text-section font-bold">
           要問的題目
         </h2>
         <button type="button" onClick={onRemove} className={btn('ghost', 'sm', '-mr-3')}>
@@ -53,8 +53,9 @@ export function AttachedQuestion({
           移除這一題
         </button>
       </div>
+      <TeachCard itemRef={about.ref} answered={about.choice} onAnswer={onAnswer} onState={onState} />
       {status === 'ok' && (
-        <ul aria-label="想問什麼（按了填進輸入框）" className="flex flex-wrap gap-2">
+        <ul aria-label="想問什麼（按了填進輸入框）" className="flex flex-wrap gap-2 pt-2">
           {PICKS.filter((p) => !p.wrongOnly || isWrong(state, about.choice)).map((p) => (
             <li key={p.text}>
               <button type="button" onClick={() => onPick(p.text, p.mode)} className={btn('secondary', 'sm')}>
@@ -64,7 +65,6 @@ export function AttachedQuestion({
           ))}
         </ul>
       )}
-      <TeachCard itemRef={about.ref} answered={about.choice} onAnswer={onAnswer} onState={onState} />
       {status === 'no' && <p className="text-meta text-muted">這一題現在不能用聊天問；移除之後可以問別的問題。</p>}
     </section>
   );

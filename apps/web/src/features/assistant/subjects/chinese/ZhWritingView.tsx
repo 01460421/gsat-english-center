@@ -16,13 +16,15 @@ import {
   type ZhSection,
   type ZhWritingView as ZhWritingAnalysis,
 } from '@gsat/shared';
-import { ChevronDown } from 'lucide-react';
 import { AnalysisSection } from '../../components/parts';
 import { CharCount } from './components/CharCount';
 import { LocateQuote } from './components/LocateQuote';
 import { ZH_COPY, ZH_DRAFT_STATUS_TEXT } from './copy';
 import { zhQuoteId } from './quotes';
 import { DoubtReplies, SectionTag, TestedSection, TipsSection, TypeStepsSection, ZhHeadNotes, ZhOffTopic, fieldNotice, type ZhViewCommonProps } from './ZhCommon';
+import { Disclosure } from '../../../../components/ui/Disclosure';
+import { rowsCls } from '../../../../components/ui/Card';
+import { badgeCls } from '../../../../components/ui/Badge';
 
 function List({ items }: { items: readonly string[] }) {
   return (
@@ -43,11 +45,11 @@ function DraftProgramChecks({ text, section, target }: { text: string; section: 
   const findings = zhDraftChecks(text, section, { target });
   return (
     <div className="space-y-1 border-t border-line pt-3" data-zh-draft-program>
-      <h3 className="font-semibold">{ZH_COPY.draftChecksTitle}</h3>
+      <h3 className="font-bold">{ZH_COPY.draftChecksTitle}</h3>
       {findings.length > 0 ? (
         <ul className="space-y-2">
           {findings.map((f) => (
-            <li key={f.id} className="space-y-0.5 rounded-xl bg-surface-2 px-3 py-2" data-zh-draft-check={f.id}>
+            <li key={f.id} className="space-y-0.5 rounded-control bg-surface-2 px-3 py-2" data-zh-draft-check={f.id}>
               <p className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{f.label_zh}</span>
                 <span className="text-xs text-muted">{zhErrorLabel(f.code)}</span>
@@ -68,31 +70,26 @@ function DraftProgramChecks({ text, section, target }: { text: string; section: 
 function MethodCards({ section }: { section: ZhSection }) {
   const lines = zhMethodCardLines(section);
   return (
-    <details className="group rounded-card border border-line bg-surface px-4 py-2" data-zh-method-cards>
-      {/* flex 會拿掉瀏覽器內建的展開三角形：改放一個會轉向的箭頭，看得出可以展開（Safari 的內建記號另外藏起來）。 */}
-      <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden">
-        {ZH_COPY.methodCardsSummary}
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
-      </summary>
-      <div className="space-y-3 pb-2">
-        <ul className="space-y-3">
+    <Disclosure summary={ZH_COPY.methodCardsSummary} data-zh-method-cards>
+      <div className="space-y-3">
+        <ul className={rowsCls}>
           {ZH_WRITING_METHOD_CARDS.map((card) => (
-            <li key={card.id} className="space-y-1 rounded-xl bg-surface-2 px-3 py-2" data-method-card={card.id}>
+            <li key={card.id} className="space-y-1 py-4 first:pt-0" data-method-card={card.id}>
               <p className="font-semibold break-words">{card.title_zh}</p>
               <p className="break-words">{card.point_zh}</p>
               {lines.reason && (
-                <p className="text-[0.95rem] break-words">
+                <p className="text-base break-words">
                   <span className="font-medium">{ZH_COPY.methodCardsReason}：</span>
                   {card.reason_zh}
                 </p>
               )}
               {lines.emotion && (
-                <p className="text-[0.95rem] break-words">
+                <p className="text-base break-words">
                   <span className="font-medium">{ZH_COPY.methodCardsEmotion}：</span>
                   {card.emotion_zh}
                 </p>
               )}
-              <p className="text-[0.95rem] break-words text-muted">
+              <p className="text-base break-words text-muted">
                 <span className="font-medium">{ZH_COPY.methodCardsPractice}：</span>
                 {card.practice_zh}
               </p>
@@ -101,7 +98,7 @@ function MethodCards({ section }: { section: ZhSection }) {
         </ul>
         <p className="text-xs text-muted">{ZH_COPY.methodCardsSource}</p>
       </div>
-    </details>
+    </Disclosure>
   );
 }
 
@@ -112,7 +109,7 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
   const q1Notice = fieldNotice(analysis.notices, 'q1.demo_zh');
   return (
     <div className="space-y-6">
-      <p role="note" className="rounded-xl border border-line bg-surface-2 px-4 py-2 text-sm">
+      <p role="note" className="text-meta text-muted">
         {ZH_COPY.writingNotice}
       </p>
       <ZhHeadNotes sourceNote={common.sourceNote} notices={analysis.notices} />
@@ -136,7 +133,7 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
                 <div className="min-w-0 flex-1 space-y-1">
                   <p className="font-medium break-words">{r.point_zh}</p>
                   {r.quote && <LocateQuote quote={r.quote} locatable={common.locatable(zhQuoteId.requirement(i))} onLocate={() => common.onLocate(zhQuoteId.requirement(i))} />}
-                  {r.how_zh && <p className="text-[0.95rem] break-words text-muted">怎麼回應：{r.how_zh}</p>}
+                  {r.how_zh && <p className="text-base break-words text-muted">怎麼回應：{r.how_zh}</p>}
                 </div>
               </li>
             ))}
@@ -145,7 +142,7 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
       )}
       {analysis.q1 && (analysis.q1.points.length > 0 || analysis.q1.frame_zh || analysis.q1.demo_zh || q1Notice) && (
         <AnalysisSection title="問題（一）怎麼答">
-          <p className="text-sm text-muted">問題（一）只依素材作答：每個要點都找得到素材原文，不加自己的評價。</p>
+          <p className="text-meta text-muted">問題（一）只依素材作答：每個要點都找得到素材原文，不加自己的評價。</p>
           {analysis.q1.points.length > 0 && (
             <ol className="space-y-2">
               {analysis.q1.points.map((p, i) => (
@@ -159,9 +156,8 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
               ))}
             </ol>
           )}
-          {analysis.q1.frame_zh && <p className="rounded-xl bg-surface-2 px-3 py-2 break-words">句型：{analysis.q1.frame_zh}</p>}
-          <details className="rounded-xl border border-line px-3 py-2">
-            <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{ZH_COPY.demoSummary}</summary>
+          {analysis.q1.frame_zh && <p className="break-words">句型：{analysis.q1.frame_zh}</p>}
+          <Disclosure summary={ZH_COPY.demoSummary}>
             {analysis.q1.demo_zh ? (
               <div className="space-y-1 pb-1">
                 <p className="break-words">「{analysis.q1.demo_zh}」</p>
@@ -171,9 +167,9 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
                 </p>
               </div>
             ) : (
-              <p className="pb-1 text-sm text-muted">{q1Notice ?? '這一題沒有示範答案。'}</p>
+              <p className="pb-1 text-meta text-muted">{q1Notice ?? '這一題沒有示範答案。'}</p>
             )}
-          </details>
+          </Disclosure>
         </AnalysisSection>
       )}
       {analysis.stances_zh.length > 0 && (
@@ -202,16 +198,16 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
         <AnalysisSection title="示範">
           <p className="text-xs text-muted">{ZH_COPY.exampleNotGoodWork}；三句以內，或一段不超過 150 字的主體段。</p>
           {analysis.examples.length > 0 ? (
-            <ul className="space-y-2">
+            <ul className={rowsCls}>
               {analysis.examples.map((e, i) => (
-                <li key={i} className="rounded-xl bg-surface-2 px-3 py-2">
-                  {e.use_zh && <p className="text-sm font-semibold">{e.use_zh}</p>}
+                <li key={i} className="space-y-1 py-3 first:pt-0">
+                  {e.use_zh && <p className="text-meta font-semibold">{e.use_zh}</p>}
                   <p className="break-words">「{e.text}」</p>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted">{fieldNotice(analysis.notices, 'examples')}</p>
+            <p className="text-meta text-muted">{fieldNotice(analysis.notices, 'examples')}</p>
           )}
         </AnalysisSection>
       )}
@@ -222,28 +218,28 @@ export function ZhWritingView({ analysis, common, draftText = null }: { analysis
             <CharCount count={analysis.draft.count} />
           </p>
           {analysis.draft.checks.length > 0 && (
-            <ul className="space-y-2">
+            <ul className={rowsCls}>
               {analysis.draft.checks.map((c, i) => (
-                <li key={i} className="space-y-0.5 rounded-xl border border-line px-3 py-2">
+                <li key={i} className="space-y-0.5 py-3">
                   <p className="flex flex-wrap items-center gap-2">
                     <span className="font-medium break-words">{c.point_zh}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c.status === 'met' ? 'bg-ok-soft text-ok' : c.status === 'missing' ? 'bg-bad-soft text-bad' : 'bg-primary-soft text-primary'}`}>
+                    <span className={badgeCls(c.status === 'met' ? 'ok' : c.status === 'missing' ? 'bad' : 'neutral', 'xs')}>
                       {ZH_DRAFT_STATUS_TEXT[c.status]}
                     </span>
                   </p>
                   {c.comment_zh && <p className="break-words">{c.comment_zh}</p>}
-                  {c.quote && <p className="text-sm break-words text-muted">你寫的：「{c.quote}」</p>}
+                  {c.quote && <p className="text-meta break-words text-muted">你寫的：「{c.quote}」</p>}
                 </li>
               ))}
             </ul>
           )}
           {analysis.draft.typos.length > 0 && (
             <div className="space-y-1">
-              <h3 className="font-semibold">錯別字</h3>
+              <h3 className="font-bold">錯別字</h3>
               <ul className="space-y-1">
                 {analysis.draft.typos.map((t, i) => (
                   <li key={i} className="break-words">
-                    「{t.wrong}」→「{t.right}」{t.quote && <span className="text-sm text-muted">（{t.quote}）</span>}
+                    「{t.wrong}」→「{t.right}」{t.quote && <span className="text-meta text-muted">（{t.quote}）</span>}
                   </li>
                 ))}
               </ul>

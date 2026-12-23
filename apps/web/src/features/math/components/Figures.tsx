@@ -15,7 +15,7 @@ export function MathFigureView({ figure, compact = false }: { figure: Figure; co
   const cssWidth = Math.round(figure.width / (compact ? 2.2 : 1.6));
   return (
     <figure className="my-2 max-w-full">
-      <a href={src} target="_blank" rel="noopener noreferrer" className="inline-block max-w-full rounded-lg bg-white p-1 ring-1 ring-line" title="開新分頁看原圖">
+      <a href={src} target="_blank" rel="noopener noreferrer" className="inline-block max-w-full rounded-nav bg-paper p-1 ring-1 ring-line" title="開新分頁看原圖">
         <img
           src={src}
           alt={figure.alt}
@@ -36,9 +36,9 @@ export function MathTableView({ table, index }: { table: MathTable; index: numbe
   const [head, ...body] = table.rows;
   return (
     <div className="my-3">
-      <div className="max-w-full overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={table.caption ?? `表 ${index}`}>
-        <table className="w-full border-collapse text-sm">
-          {table.caption && <caption className="px-2 py-1 text-left text-xs text-muted">{table.caption}</caption>}
+      <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={table.caption ?? `表 ${index}`}>
+        <table className="w-full border-collapse text-meta">
+          {table.caption && <caption className="px-2 py-1 text-left text-meta text-muted">{table.caption}</caption>}
           {head && (
             <thead>
               <tr className="bg-surface-2">
@@ -69,7 +69,7 @@ export function MathTableView({ table, index }: { table: MathTable; index: numbe
           </tbody>
         </table>
       </div>
-      {table.note && <p className="mt-1 text-xs text-muted">註：{table.note}</p>}
+      {table.note && <p className="mt-1 text-meta text-muted">註：{table.note}</p>}
     </div>
   );
 }

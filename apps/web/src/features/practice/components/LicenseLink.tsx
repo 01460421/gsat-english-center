@@ -10,7 +10,7 @@ export function LicenseLink({ license }: { license: string }) {
   const url = licenseUrl(license);
   if (!url) return <>{label}</>;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer license" className="inline-flex items-center gap-0.5 text-primary underline" data-testid="license-link">
+    <a href={url} target="_blank" rel="noopener noreferrer license" className="inline-flex items-center gap-0.5 text-fg underline" data-testid="license-link">
       {label}
       <ExternalLink aria-hidden="true" className="size-3" />
       <span className="sr-only">（授權條款，另開新分頁）</span>

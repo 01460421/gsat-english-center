@@ -92,11 +92,11 @@ export function PhotoPicker({ photos, onChange, disabled }: { photos: PickedPhot
           </button>
         )}
       </div>
-      <p className="text-sm text-muted">
+      <p className="text-meta text-muted">
         最多 {PHOTO_MAX_COUNT} 張（作文寫超過一頁時拍第 2 張），依順序辨識。光線充足、紙張平放、整頁入鏡，避免陰影與反光。
       </p>
       {processing && (
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="text-meta text-muted">
           照片處理中…
         </p>
       )}
@@ -106,13 +106,13 @@ export function PhotoPicker({ photos, onChange, disabled }: { photos: PickedPhot
         </Notice>
       )}
       {photos.length > 0 && (
-        <ol className="grid gap-3 sm:grid-cols-2">
+        <ol className="grid gap-5 sm:grid-cols-2">
           {photos.map((p, i) => {
             const issue = photoQualityIssue(p);
             return (
-            <li key={p.key} className="min-w-0 rounded-xl border border-line p-2">
-              <img src={p.previewUrl} alt={`第 ${i + 1} 張作文照片預覽`} className="max-h-80 w-full rounded-lg bg-surface-2 object-contain" />
-              <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <li key={p.key} className="min-w-0">
+              <img src={p.previewUrl} alt={`第 ${i + 1} 張作文照片預覽`} className="max-h-80 w-full rounded-control bg-surface-2 object-contain" />
+              <p className="mt-2 flex flex-wrap items-center justify-between gap-2 text-meta">
                 <span className="tabular-nums text-muted">
                   第 {i + 1} 張・{p.width}×{p.height}・{formatBytes(p.blob.size)}
                   {p.originalBytes > p.blob.size ? `（原檔 ${formatBytes(p.originalBytes)}）` : ''}

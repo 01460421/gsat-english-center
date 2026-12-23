@@ -65,7 +65,7 @@ describe('作答頁', () => {
     const link = await screen.findByRole('link', { name: ENTRY });
     expect(link).toHaveAccessibleName('看這題的三個層級範文：115 學測 英文作文');
     expect(link).toHaveAttribute('href', '/writing/essay/exemplars?group=gsat-115.s8g1%401');
-    expect(link.className).not.toMatch(/bg-primary/);
+    expect(link.className).not.toMatch(/bg-primary(?!-)/);
     expect(screen.getByText('建議先自己寫一次再看範文，比較看得出差在哪裡。')).toBeInTheDocument();
   });
 
@@ -124,7 +124,7 @@ describe('批改結果頁', () => {
     renderPage('/writing/submissions/sub-e', { ...baseRoutes({ ...FEATURES_EX, assistant: true }, ME), 'GET /api/submissions/sub-e': () => jsonResponse(essaySubmission()) }, pages);
     const link = await screen.findByRole('link', { name: ENTRY });
     expect(link).toHaveAttribute('href', '/writing/essay/exemplars?group=gsat-115.s8g1%401&sub=sub-e');
-    expect(link.className).not.toMatch(/bg-primary/);
+    expect(link.className).not.toMatch(/bg-primary(?!-)/);
     expect(document.querySelectorAll('[data-assist-entry="primary"]')).toHaveLength(1);
   });
 

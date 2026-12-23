@@ -22,11 +22,11 @@ export function AskVocabBatch({ items }: { items: readonly MistakeItem[] }) {
   const valid = chosen.filter((c) => shown.some((i) => i.entry_id === c));
   const full = valid.length >= max;
   return (
-    <section aria-labelledby={`${id}-h`} className={`${cardFrameCls} p-4 space-y-3`}>
-      <h2 id={`${id}-h`} className="font-semibold">
+    <section aria-labelledby={`${id}-h`} className={`${cardFrameCls} space-y-4 py-5`}>
+      <h2 id={`${id}-h`} className="text-section font-bold">
         請學習助手一次解析這幾個字
       </h2>
-      <p className="text-sm text-muted">一次最多 {max} 個字：依易混字分組，說明字義、搭配、詞類變化與記法。預設勾錯最多次的字。</p>
+      <p className="text-meta text-muted">一次最多 {max} 個字：依易混字分組，說明字義、搭配、詞類變化與記法。預設勾錯最多次的字。</p>
       <ul className="flex flex-wrap gap-2">
         {shown.map((item) => {
           const checked = valid.includes(item.entry_id);
@@ -55,13 +55,13 @@ export function AskVocabBatch({ items }: { items: readonly MistakeItem[] }) {
       {valid.length > 0 ? (
         <Link
           to={assistAskHref({ src: 'vocab', entries: valid })}
-          className={btn('primary', 'sm')}
+          className={btn('secondary', 'sm')}
         >
           <MessageCircleQuestionMark aria-hidden="true" className="size-4" />
           一次解析這 {valid.length} 個字
         </Link>
       ) : (
-        <p className="text-sm text-muted">至少勾一個字。</p>
+        <p className="text-meta text-muted">至少勾一個字。</p>
       )}
     </section>
   );

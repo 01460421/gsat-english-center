@@ -10,6 +10,8 @@ import { ZH_FLAW_LABELS, ZH_ROW_FLAG_TEXT, zhVerdictText, type ZhFlawCode, type 
 import { CircleCheck, CircleHelp, CircleX } from 'lucide-react';
 import { useIsDesktop } from '../../../../../lib/media';
 import { LocateQuote } from './LocateQuote';
+import { badgeCls } from '../../../../../components/ui/Badge';
+import { rowsCls } from '../../../../../components/ui/Card';
 
 /** 選項代號的顯示：字母寫成 (A)，敘述編號照原樣（①）。 */
 export function optionName(option: string): string {
@@ -52,9 +54,8 @@ export function studentCell(option: ZhOptionView, labels: ZhJudgeLabels | null, 
 }
 
 function StudentBadge({ cell }: { cell: { text: string; ok: boolean | null } }) {
-  const tone = cell.ok === true ? 'bg-ok-soft text-ok' : cell.ok === false ? 'bg-bad-soft text-bad' : 'bg-surface-2 text-muted';
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${tone}`}>
+    <span className={badgeCls(cell.ok === true ? 'ok' : cell.ok === false ? 'bad' : 'neutral', 'xs', 'gap-1 whitespace-nowrap')}>
       {cell.ok === true ? <CircleCheck aria-hidden="true" className="size-3.5" /> : cell.ok === false ? <CircleX aria-hidden="true" className="size-3.5" /> : null}
       {cell.text}
     </span>
@@ -100,7 +101,7 @@ export function OptionVerdictTable({
 
   if (isDesktop) {
     return (
-      <table className="w-full table-fixed border-collapse text-left text-sm">
+      <table className="w-full table-fixed border-collapse text-left text-meta">
         <caption className="sr-only">{caption}</caption>
         <colgroup>
           <col className="w-14" />
@@ -151,11 +152,11 @@ export function OptionVerdictTable({
   }
 
   return (
-    <ul role="list" aria-label={caption} className="space-y-2">
+    <ul role="list" aria-label={caption} className={rowsCls}>
       {options.map((o, i) => {
         const cell = studentCell(o, labels, multi);
         return (
-          <li key={`${o.option}-${i}`} className={`space-y-1 rounded-xl border px-3 py-2 ${differs(o) ? 'border-bad-line bg-bad/5' : 'border-line bg-surface'}`}>
+          <li key={`${o.option}-${i}`} className={`space-y-1 py-3 ${differs(o) ? '-mx-3 rounded-control bg-bad/5 px-3' : ''}`}>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-semibold">{optionName(o.option)}</span>
               <VerdictText verdict={o.verdict} labels={labels} />
@@ -184,8 +185,8 @@ function OptionBody({ option, index, locate }: { option: ZhOptionView; index: nu
       {option.key_zh && <p className="font-medium break-words">{option.key_zh}</p>}
       {option.reason_zh && <p className="break-words">{option.reason_zh}</p>}
       {(flaw || option.quote) && (
-        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          {flaw && <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs">{flaw}</span>}
+        <p className="flex flex-wrap items-center gap-2 text-meta text-muted">
+          {flaw && <span className={badgeCls('neutral', 'xs')}>{flaw}</span>}
           {option.quote && (
             <LocateQuote quote={option.quote} locatable={locate?.locatable(index) ?? false} onLocate={() => locate?.onLocate(index)} />
           )}

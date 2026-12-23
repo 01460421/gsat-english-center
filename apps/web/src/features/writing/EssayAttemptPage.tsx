@@ -9,7 +9,7 @@
  * 草稿（文字、自評、檢核清單）自動存在這台裝置；照片不存。送出前可以先自評（不用 AI）。
  * 作文範文（docs/design/model-essays.md §1.4）：題目下方「看這題的三個層級範文」（次要樣式、一直出現、只建議先寫；開關關著時不出現）。
  */
-import { PHOTO_MAX_COUNT, type EssayBody, type SelfAssessment } from '@gsat/shared';
+import { type EssayBody, type SelfAssessment } from '@gsat/shared';
 import { ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
@@ -21,7 +21,7 @@ import { EssaySelfAssess } from './components/EssaySelfAssess';
 import { PhotoPicker, type PickedPhoto } from './components/PhotoPicker';
 import { PromptNotFound, SourceNote } from './components/SourceNote';
 import { SubmitConfirm, essaySubmitWarnings, useSubmitGuard } from './components/SubmitGuard';
-import { AiNotice, BackLink, ConfirmButton, DataError, ErrorMessage, Loading, Notice, card, englishInputProps, primaryButton, secondaryButton, textInput } from './components/ui';
+import { AiNotice, BackLink, ConfirmButton, DataError, ErrorMessage, Loading, Notice, englishInputProps, primaryButton, secondaryButton, textInput } from './components/ui';
 import { findEssayPrompt, groupIdOf, loadEssayIndex, type EssayPrompt } from './data';
 import { useAiAccess } from './lib/access';
 import { clearDraft, completeEssayScores, draftKey, isEssayDraft, loadDraft, saveDraft, type EssayDraft } from './lib/drafts';
@@ -38,6 +38,9 @@ import { useWritingHandoff } from '../assistant/lib/handoff';
 import { deletePhotos, uploadPhoto } from './lib/writingApi';
 import { ExemplarsButton } from './exemplars/components/ExemplarsButton';
 import { segmentCls, segmentedTrackCls } from '../../components/ui/Tabs';
+import { Badge } from '../../components/ui/Badge';
+import { btn } from '../../components/ui/buttons';
+import { PhotoPrivacy } from './components/PhotoPrivacy';
 
 export default function EssayAttemptPage() {
   const { examId = '' } = useParams();
@@ -46,19 +49,19 @@ export default function EssayAttemptPage() {
   // 從英文作文題型頁（/composition）的列表點進來的，返回那一頁。
   const back = listOriginBack(useLocation().state, { to: '/writing/essay', label: '英文作文題目' });
   return (
-    <article>
+    <article className="max-w-4xl">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
           <title>{`英文作文作答｜${APP_NAME}`}</title>
           <h1 className="sr-only">英文作文作答</h1>
-          <Loading>題目載入中…</Loading>
+          <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>
         </>
       )}
       {data.status === 'error' && (
         <>
           <title>{`英文作文作答｜${APP_NAME}`}</title>
-          <h1 className="mb-4 text-2xl font-bold">英文作文作答</h1>
+          <h1 className="mb-4 text-title">英文作文作答</h1>
           <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />
         </>
       )}
@@ -192,14 +195,14 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
   const guard = useSubmitGuard({ warnings, onSubmit: () => void submitTyped(), returnFocusId: 'essay-text' });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <header>
         <title>{`${title}｜寫作練習｜${APP_NAME}`}</title>
-        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <h1 className="text-title lg:text-title-lg">{title}</h1>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-meta text-muted">
           <span>{prompt.title}</span>
-          {prompt.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
+          {prompt.session === 'makeup' && <Badge>補考</Badge>}
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
       </header>
 
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
@@ -224,8 +227,8 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
       </div>
 
       {draft.mode === 'typed' ? (
-        <section aria-label="打字作答" className={`space-y-3 ${card}`}>
-          <label htmlFor="essay-text" className="block text-sm text-muted">
+        <section aria-label="打字作答" className="space-y-3">
+          <label htmlFor="essay-text" className="block text-meta text-muted">
             你的作文（段落之間換行）
           </label>
           <textarea
@@ -237,7 +240,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
             className={textInput}
             {...englishInputProps}
           />
-          <p id="essay-count" className="text-sm tabular-nums text-muted" aria-live="polite">
+          <p id="essay-count" className="text-meta tabular-nums text-muted" aria-live="polite">
             <span className={length.belowHint || length.overWords ? 'font-semibold text-bad' : ''}>{length.words} 個單詞</span>・
             <span className={length.paragraphDeduction ? 'font-semibold text-bad' : ''}>{length.paragraphs} 段</span>
             {length.chars > 3000 && <span className={length.overChars ? 'font-semibold text-bad' : ''}>・{length.chars.toLocaleString('zh-TW')}／4,000 字元</span>}
@@ -257,7 +260,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
           ) : (
             length.paragraphMismatch &&
             prompt.paragraphs && (
-              <p className="text-sm text-muted">
+              <p className="text-meta text-muted">
                 題目要求文分 {prompt.paragraphs} 段，目前是 {length.paragraphs} 段。
               </p>
             )
@@ -267,11 +270,11 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
               <p>超過上限（600 個單詞或 4,000 字元），不能送 AI 批改，請刪減。</p>
             </Notice>
           )}
-          <p className="flex items-start gap-1.5 text-sm text-muted">
+          <p className="flex items-start gap-1.5 text-meta text-muted">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             作文裡不要寫真實姓名、學校、地址或電話。
           </p>
-          <p className="text-sm text-muted" role="status">
+          <p className="text-meta text-muted" role="status">
             {saved ? '草稿會自動存在這台裝置。' : '這個瀏覽器無法儲存草稿（可能是無痕模式），離開頁面後內容會遺失。'}
           </p>
 
@@ -279,20 +282,20 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
             <SubmitConfirm guard={guard} warnings={warnings} points={gradePoints} quota={quota} />
           ) : (
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={secondaryButton} aria-expanded={selfOpen} aria-controls="essay-self" onClick={() => setSelfOpen((v) => !v)}>
-                {selfOpen ? '收起自我檢核' : '自我檢核與自評（不用 AI）'}
-              </button>
               {access.state === 'ready' && (
                 <button type="button" className={primaryButton} disabled={busy !== null || length.empty || length.tooLong} onClick={guard.request}>
                   {busy ?? `送出 AI 批改（${gradePoints} 點）`}
                 </button>
               )}
+              <button type="button" className={access.state === 'ready' ? secondaryButton : primaryButton} aria-expanded={selfOpen} aria-controls="essay-self" onClick={() => setSelfOpen((v) => !v)}>
+                {selfOpen ? '收起自我檢核' : '自我檢核與自評（不用 AI）'}
+              </button>
             </div>
           )}
           {access.state === 'ready' ? (
             <>
-              <AiNotice />
               <QuotaSummary quota={quota} />
+              <AiNotice />
             </>
           ) : (
             <AiAccessNotice access={access} compact />
@@ -300,6 +303,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
           {error && <ErrorMessage view={error} />}
           <div className="flex justify-end">
             <ConfirmButton
+              triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"
               question="確定要清除這篇作文的草稿與自評嗎？"
               confirmLabel="確定清除"
@@ -310,7 +314,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
           </div>
         </section>
       ) : (
-        <section aria-label="拍照上傳手寫稿" className={`space-y-3 ${card}`}>
+        <section aria-label="拍照上傳手寫稿" className="space-y-4">
           {photoAvailable ? (
             <>
               <AiNotice />
@@ -322,20 +326,10 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
                 }}
                 disabled={busy !== null}
               />
-              <Notice>
-                <p className="font-medium">照片隱私</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                  <li>照片先在你的手機上縮小並去除拍攝資訊（EXIF，例如拍攝地點），才上傳。</li>
-                  <li>照片只用來辨識文字，辨識完成後立即刪除，最長保留 24 小時；不會給管理員看，也不會匯出。</li>
-                  <li>拍照前請遮住或不要入鏡姓名、學校等個人資料。</li>
-                </ul>
-              </Notice>
-              <p className="text-sm text-muted">
-                流程：上傳照片 → AI 辨識文字（{ocrPoints} 點）→ 你逐行確認、修正辨識錯誤 → AI 批改（{gradePoints} 點）。最多 {PHOTO_MAX_COUNT} 張。
-              </p>
+              <PhotoPrivacy ocrPoints={ocrPoints} gradePoints={gradePoints} />
               <QuotaSummary quota={quota} />
               {photoRisky && (
-                <label className="flex cursor-pointer items-start gap-2 text-sm">
+                <label className="flex cursor-pointer items-start gap-2 text-meta">
                   <input
                     type="checkbox"
                     checked={photoRiskAccepted}
@@ -363,7 +357,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
             </Notice>
           ) : (
             <>
-              <p className="text-[0.95rem]">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。</p>
+              <p className="text-base">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。</p>
               <AiAccessNotice access={access} compact />
             </>
           )}

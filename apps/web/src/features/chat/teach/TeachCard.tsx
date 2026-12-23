@@ -5,14 +5,16 @@
  * 按 Enter 或空白鍵才作答。作答後選項用 aria-disabled 而不是 disabled，焦點留在原來的選項上。
  * 作答不寫進練習紀錄（理由見 useTeachAnswers.ts）。
  */
+import { prefersReducedMotion } from '../../../components/desktop/scroll';
 import { CHAT_LINKS, PUBLISHER_ASSIST_NO_SCOPE_TEXT, type ChatAbout, type TeachRef } from '@gsat/shared';
-import { ArrowRight, CircleCheck, CircleX, CloudOff, MessageCircleQuestionMark } from 'lucide-react';
+import { Check, CloudOff, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { alertCls } from '../../../components/ui/Alert';
-import { btn, buttonRowCls } from '../../../components/ui/buttons';
-import { cardFrameCls } from '../../../components/ui/Card';
+import { btn } from '../../../components/ui/buttons';
+import { CardChevron } from '../../../components/ui/Card';
 import { Disclosure } from '../../../components/ui/Disclosure';
+import { Mark } from '../../../components/ui/Mark';
 import { hasExplanationText } from '../../../data/bank';
 import { SECTION_TYPE_LABELS, type OptionLetter } from '../../../data/exams';
 import { groupHasStimulus } from '../../exams/components/Passage';
@@ -22,6 +24,7 @@ import { formatPercent, scoreQuestion } from '../../exams/scoring';
 import { ExplanationCard } from '../../practice/components/ExplanationCard';
 import { GroupSourceBadge, GroupSourceNote } from '../../practice/components/GroupSource';
 import { READING_OPTION_CODE_LABELS, practicePath, publisherExplanationBy } from '../../practice/labels';
+import { moreRowCls } from '../components/parts';
 import { TeachPassage } from './TeachPassage';
 import { figuresFor } from './teachRefs';
 import { useTeachItem, type TeachItem, type TeachItemState } from './useTeachItem';
@@ -35,6 +38,8 @@ export interface TeachCardProps {
   onExplain?: (about: ChatAbout) => void;
   /** 暫時不能作答、不能請 AI 講解（例如上一則還在回覆）。 */
   disabled?: boolean;
+  /** 對話裡最新的一張：正解畫螢光筆、講解是實心按鈕；往上捲的舊卡片不搶眼（一個畫面最多一處）。 */
+  current?: boolean;
   /** 題目載入的結果（要穩定的函式）：聊天頁用它決定這一題能不能送出。 */
   onState?: (state: TeachItemState) => void;
 }
@@ -57,14 +62,18 @@ function useNearViewport(ref: RefObject<HTMLElement | null>): boolean {
   return near;
 }
 
-function Placeholder() {
+/** 先佔住和載入後差不多的高度；作答過的卡片多一段結果與按鈕。 */
+function Placeholder({ answered }: { answered: boolean }) {
   return (
-    <div aria-busy="true" className="flex min-h-80 flex-col gap-3" data-testid="teach-loading">
+    <div aria-busy="true" className="flex flex-col gap-3" data-testid="teach-loading">
       <p className="text-meta text-muted">題目載入中…</p>
-      <div aria-hidden="true" className="h-16 rounded-control bg-surface-2" />
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} aria-hidden="true" className="h-11 rounded-control bg-surface-2" />
-      ))}
+      <div aria-hidden="true" className="h-26 rounded-control bg-surface-2 lg:h-22" />
+      <div aria-hidden="true" className="grid gap-1">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-13 rounded-control bg-surface-2 lg:h-12" />
+        ))}
+      </div>
+      {answered && <div aria-hidden="true" className="h-37" />}
     </div>
   );
 }
@@ -88,7 +97,6 @@ function Options({
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   // Tab 只停一個選項（radiogroup 的慣例），預設是選過的或第一個。
   const [focused, setFocused] = useState(() => Math.max(0, letters.indexOf(chosen as OptionLetter)));
-  const short = letters.every((l) => (question.options?.[l] ?? '').length <= 24);
 
   const onKeyDown = (e: KeyboardEvent) => {
     const n = letters.length;
@@ -108,12 +116,17 @@ function Options({
   };
 
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} onKeyDown={onKeyDown} className={`grid grid-cols-1 gap-2 ${short ? 'sm:grid-cols-2' : ''}`}>
+    <div role="radiogroup" aria-labelledby={labelledBy} onKeyDown={onKeyDown} className="-mx-3 grid gap-1">
       {letters.map((letter, i) => {
         const checked = letter === chosen;
         const right = chosen !== null && letter === question.answer;
         const wrong = checked && !right;
-        const tone = right ? 'border-ok bg-ok-soft' : wrong ? 'border-bad bg-bad-soft' : 'border-line-strong bg-surface';
+        const tone = right ? 'bg-ok-soft text-ok' : wrong ? 'bg-bad-soft text-bad' : '';
+        const bubble = right
+          ? 'border-ok bg-ok text-bg'
+          : wrong
+            ? 'border-bad bg-bad text-bg'
+            : 'border-line-strong';
         return (
           <button
             key={letter}
@@ -129,25 +142,21 @@ function Options({
             onClick={() => {
               if (!locked) onAnswer(letter);
             }}
-            className={`flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-control border px-3 py-2.5 text-left ${tone} ${
-              locked ? `cursor-default ${chosen === null ? 'text-muted' : ''}` : 'cursor-pointer hover:border-primary hover:bg-primary-soft'
+            className={`flex min-h-13 w-full min-w-0 items-center gap-3.5 rounded-control px-3 py-2 text-left transition-colors duration-150 motion-reduce:transition-none lg:min-h-12 ${tone} ${
+              locked ? `cursor-default ${chosen === null ? 'text-muted' : ''}` : 'cursor-pointer hover:bg-surface-2'
             }`}
           >
-            {right ? (
-              <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ok" />
-            ) : wrong ? (
-              <CircleX aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-bad" />
-            ) : (
-              <span aria-hidden="true" className="mt-0.5 size-5 shrink-0 rounded-full border-2 border-line-strong" />
-            )}
-            <span className="min-w-0 flex-1 wrap-anywhere">
-              <span className="font-semibold">({letter})</span> <RichText text={question.options?.[letter] ?? ''} variant="inline" className="inline" lang="en" />
-              {(right || wrong) && (
-                <span className={`ml-2 text-xs font-semibold whitespace-nowrap ${right ? 'text-ok' : 'text-bad'}`}>
-                  {right ? (checked ? '你的答案，正確' : '正確答案') : '你的答案'}
-                </span>
-              )}
+            <span aria-hidden="true" className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] text-meta leading-none font-semibold ${bubble}`}>
+              {letter}
             </span>
+            <span className="sr-only">({letter}) </span>
+            <RichText text={question.options?.[letter] ?? ''} variant="inline" className={`min-w-0 flex-1 font-exam text-lg leading-normal wrap-anywhere ${right ? 'font-bold' : ''}`} lang="en" />
+            {(right || wrong) && (
+              <span className="inline-flex shrink-0 items-center gap-1 text-meta font-semibold">
+                {right ? <Check aria-hidden="true" className="size-4" strokeWidth={2.5} /> : <X aria-hidden="true" className="size-4" strokeWidth={2.5} />}
+                {right ? (checked ? '你選的，答對了' : '答案') : '你選的'}
+              </span>
+            )}
           </button>
         );
       })}
@@ -162,7 +171,8 @@ function ReadyCard({
   onAnswer,
   onExplain,
   disabled,
-}: Omit<TeachCardProps, 'itemRef' | 'disabled' | 'onState'> & { item: TeachItem; titleId: string; disabled: boolean }) {
+  current,
+}: Omit<TeachCardProps, 'itemRef' | 'disabled' | 'onState' | 'current'> & { item: TeachItem; titleId: string; disabled: boolean; current: boolean }) {
   const { question, group, explanation, file, section } = item;
   // 存下來的選項在這個版本的題目裡找不到時，當成還沒作答。
   const chosen = answered !== null && question.options?.[answered as OptionLetter] !== undefined ? answered : null;
@@ -174,6 +184,13 @@ function ReadyCard({
   // 剛在這裡作答就直接展開解析；重新開啟舊對話時先收起來，不讓對話變得很長。
   const [wasAnswered] = useState(chosen !== null);
   const root = useRef<HTMLDivElement>(null);
+  const explainRef = useRef<HTMLButtonElement>(null);
+
+  // 剛作答：結果與「依我的答案講解」要在輸入框上面看得到（輸入框的高度由 index.css 的 scroll-padding-bottom 讓出）。
+  const justAnswered = chosen !== null && !wasAnswered;
+  useEffect(() => {
+    if (justAnswered) explainRef.current?.scrollIntoView?.({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [justAnswered]);
 
   // 「在文中標出證據句」：文章展開後捲過去並移焦點。
   useEffect(() => {
@@ -184,12 +201,16 @@ function ReadyCard({
   }, [locate]);
 
   const moreHref = file ? practicePath(section, file.tier) : CHAT_LINKS[section].path;
+  // 「115 學測・詞彙題」在左、「第 1 題」在右；讀屏唸的還是完整的一句。
+  const cut = item.origin.lastIndexOf('・');
+  const answerText = `(${question.answer}) ${question.options?.[question.answer] ?? ''}`;
   const showExplanation = chosen !== null && explanation !== null && hasExplanationText(explanation);
 
   return (
     <div ref={root} className="space-y-3">
-      <h3 id={titleId} className="font-semibold break-words text-primary">
-        {item.origin}
+      <h3 id={titleId} aria-label={item.origin} className="flex items-baseline justify-between gap-4 text-meta font-bold">
+        <span className="min-w-0 break-words">{item.origin.slice(0, cut)}</span>
+        <span className="shrink-0 font-normal text-muted">{item.origin.slice(cut + 1)}</span>
       </h3>
       {file && <GroupSourceBadge file={file} />}
 
@@ -213,7 +234,7 @@ function ReadyCard({
       ))}
 
       <div>
-        <div id={stemId} className="wrap-anywhere">
+        <div id={stemId} className={question.stem ? 'font-exam text-xl leading-relaxed wrap-anywhere lg:text-[1.375rem]' : 'font-semibold'}>
           {question.stem ? <RichText text={question.stem} variant="inline" lang="en" /> : `文章第 ${question.label} 格要填哪一個？`}
         </div>
         {chosen === null && <p className="mt-1 text-meta text-muted">點選項就會對答案。</p>}
@@ -223,19 +244,38 @@ function ReadyCard({
         <Options item={item} chosen={chosen} disabled={disabled} labelledBy={stemId} onAnswer={onAnswer} />
 
         {/* 一直留在畫面上，內容改變時螢幕閱讀器才會念。 */}
-        <div role="status" className={chosen === null ? 'sr-only' : alertCls(isRight ? 'success' : 'error', 'mt-3 flex items-start gap-2 text-base')} data-testid="teach-result">
+        <div role="status" className={chosen === null ? 'sr-only' : 'mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'} data-testid="teach-result">
           {chosen !== null && (
             <>
-              {isRight ? <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-ok" /> : <CircleX aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-bad" />}
               <p className="min-w-0 wrap-anywhere">
-                <strong className={isRight ? 'text-ok' : 'text-bad'}>{isRight ? '答對了' : '答錯了'}</strong>
-                ，正確答案是 <OptionText letter={question.answer} options={question.options} />
-                {item.nationalRate !== null && <span className="block text-meta text-muted">全國答對率 {formatPercent(item.nationalRate)}</span>}
+                <strong className={isRight ? 'text-ok' : 'text-bad'}>{isRight ? '答對了' : '答錯了'}</strong>，正確答案是{' '}
+                {current ? (
+                  <Mark run={answerText.length > 24} className="ml-1 font-exam text-lg font-bold">
+                    <OptionText letter={question.answer} options={question.options} />
+                  </Mark>
+                ) : (
+                  <OptionText letter={question.answer} options={question.options} />
+                )}
               </p>
+              {item.nationalRate !== null && <span className="shrink-0 text-meta text-muted tabular-nums">全國答對率 {formatPercent(item.nationalRate)}</span>}
             </>
           )}
         </div>
       </div>
+
+      {chosen !== null && onExplain && item.aiAllowed && (
+        <button
+          ref={explainRef}
+          type="button"
+          aria-disabled={disabled || undefined}
+          onClick={() => {
+            if (!disabled) onExplain({ ref: item.ref, choice: chosen });
+          }}
+          className={current ? btn('primary', 'lg', 'scroll-mb-2 min-h-13 w-full text-[1.0625rem] font-bold sm:w-auto sm:px-8') : btn('secondary', 'md')}
+        >
+          依我的答案講解
+        </button>
+      )}
 
       {showExplanation && (
         <Disclosure summary="本站解析" open={!wasAnswered}>
@@ -258,35 +298,22 @@ function ReadyCard({
         </Disclosure>
       )}
 
-      {chosen !== null && (
-        <div className={buttonRowCls}>
-          {onExplain && item.aiAllowed && (
-            <button
-              type="button"
-              aria-disabled={disabled || undefined}
-              onClick={() => {
-                if (!disabled) onExplain({ ref: item.ref, choice: chosen });
-              }}
-              className={btn('primary', 'sm')}
-            >
-              <MessageCircleQuestionMark aria-hidden="true" className="size-4 shrink-0" />
-              依我的答案講解
-            </button>
-          )}
-          <Link to={moreHref} className={btn('secondary', 'sm')}>
-            多練{SECTION_TYPE_LABELS[section]}
-            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-          </Link>
-        </div>
-      )}
       {chosen !== null && onExplain && !item.aiAllowed && <p className="text-meta text-muted">{PUBLISHER_ASSIST_NO_SCOPE_TEXT}。</p>}
 
       {file && <GroupSourceNote file={file} items={section === 'vocabulary'} />}
+      {chosen !== null && (
+        <div className="border-t border-line pt-1">
+          <Link to={moreHref} className={moreRowCls}>
+            多練{SECTION_TYPE_LABELS[section]}
+            <CardChevron />
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
 
-export function TeachCard({ itemRef, answered, onAnswer, onExplain, disabled = false, onState }: TeachCardProps) {
+export function TeachCard({ itemRef, answered, onAnswer, onExplain, disabled = false, current = true, onState }: TeachCardProps) {
   const root = useRef<HTMLElement>(null);
   const titleId = useId();
   const near = useNearViewport(root);
@@ -298,11 +325,11 @@ export function TeachCard({ itemRef, answered, onAnswer, onExplain, disabled = f
       tabIndex={-1}
       aria-label={state.status === 'ready' ? undefined : '站內題目'}
       aria-labelledby={state.status === 'ready' ? titleId : undefined}
-      className={`${cardFrameCls} min-w-0 p-3 sm:p-4`}
+      className="min-w-0 border-t-3 border-fg pt-2.5"
       data-testid="teach-card"
       data-teach-ref={itemRef}
     >
-      {state.status === 'loading' && <Placeholder />}
+      {state.status === 'loading' && <Placeholder answered={answered !== null} />}
       {state.status === 'unavailable' && <p className="text-muted">{state.message}</p>}
       {state.status === 'error' && (
         <div role="alert" className="space-y-2">
@@ -332,6 +359,7 @@ export function TeachCard({ itemRef, answered, onAnswer, onExplain, disabled = f
           onAnswer={onAnswer}
           onExplain={onExplain}
           disabled={disabled}
+          current={current}
         />
       )}
     </section>

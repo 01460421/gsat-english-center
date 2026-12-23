@@ -24,15 +24,14 @@ import { fetchIndex, peekIndex } from '../lib/vocabData';
 import { handoutLink } from '../navigation';
 import { EmptyState, ErrorBlock, LevelBadge, LoadingBlock, WordLink } from '../ui/common';
 import { LevelPicker } from '../ui/LevelPicker';
-import { btnSecondary, btnText, cardCls, fieldCls, labelCls } from '../ui/styles';
+import { btnSecondary, fieldCls, labelCls, wordCls } from '../ui/styles';
 import { useLoad } from '../ui/useLoad';
+import { btn } from '../../../components/ui/buttons';
+import { rowLinkCls } from '../../../components/ui/Card';
 import { Select } from '../../../components/ui/Field';
 
 const PAGE_SIZE = 50;
-/**
- * content-visibility 的單位（見 WordChunk）。比 PAGE_SIZE 小：一段進入畫面時要一次排版整段，段越小卡頓越短。
- * 必須是偶數：桌機排兩欄，每段是獨立的格線，奇數筆會在每段最後留下一格空白。
- */
+/** content-visibility 的單位（見 WordChunk）。比 PAGE_SIZE 小：一段進入畫面時要一次排版整段，段越小卡頓越短。 */
 const CHUNK_SIZE = 24;
 
 function FilterSelect<T extends string>({
@@ -78,29 +77,26 @@ function FilterSelect<T extends string>({
  */
 const WordRow = memo(function WordRow({ entry }: { entry: VocabIndexEntry }) {
   return (
-    <WordLink
-      id={entry.id}
-      className="flex h-full items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-primary"
-    >
-      <span className="min-w-0 flex-1">
+    <WordLink id={entry.id} className={`${rowLinkCls} min-h-12! sm:py-2.5!`}>
+      <span className="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
         <span className="flex flex-wrap items-baseline gap-x-2">
-          <span lang="en" className="text-lg font-semibold break-words">
+          <span lang="en" className={`${wordCls} text-xl leading-snug break-words`}>
             {entry.word}
           </span>
           {entry.variants && entry.variants.length > 0 && (
-            <span lang="en" className="text-sm break-words text-muted">
+            <span lang="en" className="text-meta break-words text-muted">
               / {entry.variants.join(' / ')}
             </span>
           )}
-          <span lang="en" className="text-sm text-muted">
+          <span lang="en" className="text-meta text-muted">
             {posText(entry.pos)}
           </span>
         </span>
-        <span className="mt-0.5 block text-sm break-words text-muted">{entry.zh}</span>
+        <span className="block break-words text-muted sm:text-fg">{entry.zh}</span>
       </span>
-      <span className="flex shrink-0 flex-col items-end gap-1">
+      <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4">
         <LevelBadge level={entry.level} />
-        {entry.exam_total > 0 && <span className="text-xs whitespace-nowrap text-muted">歷屆 {formatCount(entry.exam_total)} 次</span>}
+        {entry.exam_total > 0 && <span className="text-xs whitespace-nowrap text-muted tabular-nums">歷屆 {formatCount(entry.exam_total)} 次</span>}
       </span>
     </WordLink>
   );
@@ -118,17 +114,18 @@ function chunk<T>(items: readonly T[], size: number): T[][] {
  * 捲動的 p90 影格間隔約 200 ms、3,000 列時中位數 133 ms，越捲越卡；完全不加又會讓每補一批都要重排整張清單
  * （400 列時就要約 460 ms）。以段為單位，要檢查的元素少二十幾倍，畫面外的段照樣跳過排版與繪製；
  * 改了之後 3,000 列時補一批約 65 ms、捲動 p90 影格 17 ms，只在新的一段進入畫面時偶爾頓一下。
- * contain-intrinsic-size 是還沒畫過的段的預估高度（手機一欄約 24 × 84px、桌機兩欄約 12 × 84px），畫過一次後 auto 會記住實際高度。
+ * contain-intrinsic-size 是還沒畫過的段的預估高度（手機約 24 × 84px、桌機約 24 × 53px），畫過一次後 auto 會記住實際高度。
+ * 左右多 16px 的內距：content-visibility 會裁掉超出這一段的東西，hover 底色與焦點框才不會被切掉。
  * 外層用 role="list"／"listitem"、中間這層 role="none"：螢幕閱讀器看到的仍是同一張清單，而不是好幾張小清單。
  */
 const WordChunk = memo(function WordChunk({ rows }: { rows: VocabIndexEntry[] }) {
   return (
     <div
       role="none"
-      className="grid gap-2 [contain-intrinsic-size:auto_2000px] [content-visibility:auto] sm:grid-cols-2 sm:[contain-intrinsic-size:auto_1000px]"
+      className="-mx-4 px-4 [contain-intrinsic-size:auto_2000px] [content-visibility:auto] sm:[contain-intrinsic-size:auto_1270px]"
     >
       {rows.map((entry) => (
-        <div key={entry.id} role="listitem" className="min-w-0">
+        <div key={entry.id} role="listitem" className="min-w-0 border-t border-line">
           <WordRow entry={entry} />
         </div>
       ))}
@@ -189,8 +186,8 @@ export function LibraryView({ active }: { active: boolean }) {
   const levelSummary = filters.levels.length > 0 ? `L${filters.levels.join('、')}` : '未選級別';
 
   return (
-    <div className="space-y-4">
-      <div className={`${cardCls} space-y-4`}>
+    <div className="space-y-3">
+      <div className="space-y-4">
         <div role="search">
           <label htmlFor={searchId} className="sr-only">
             搜尋單字
@@ -217,13 +214,13 @@ export function LibraryView({ active }: { active: boolean }) {
           onClick={() => setFiltersOpen((open) => !open)}
           aria-expanded={filtersOpen}
           aria-controls={filterPanelId}
-          className={`${btnSecondary} w-full justify-between rounded-xl sm:hidden`}
+          className={btn('secondary', 'md', 'w-full justify-between! sm:hidden')}
         >
           <span className="inline-flex items-center gap-2">
             <SlidersHorizontal aria-hidden="true" className="size-4" />
             篩選與排序
           </span>
-          <span className="inline-flex min-w-0 items-center gap-1 text-sm font-normal text-muted">
+          <span className="inline-flex min-w-0 items-center gap-1 text-meta font-normal text-muted">
             <span className="truncate">
               {levelSummary}
               {extraFilters > 0 && `・另 ${extraFilters} 項`}
@@ -246,7 +243,7 @@ export function LibraryView({ active }: { active: boolean }) {
           </div>
         </div>
         {!isDefaultFilters(filters) && (
-          <button type="button" onClick={() => setFilters(DEFAULT_FILTERS)} className={btnText}>
+          <button type="button" onClick={() => setFilters(DEFAULT_FILTERS)} className={btn('link', 'sm')}>
             <X aria-hidden="true" className="size-4" />
             清除搜尋與篩選
           </button>
@@ -259,22 +256,22 @@ export function LibraryView({ active }: { active: boolean }) {
       {result && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-3">
-            <p role="status" className="text-sm text-muted">
+            <p role="status" className="text-meta text-muted">
               {result.mode === 'lemma'
                 ? `找不到以「${deferred.query.trim()}」開頭的字，以下是可能的原形（共 ${formatCount(total)} 筆）`
                 : `共 ${formatCount(total)} 筆`}
             </p>
             {pdfVisible && total > 0 && (
-              <Link to={handout.to} state={handout.state} className={btnText}>
+              <Link to={handout.to} state={handout.state} className={btn('link', 'sm')}>
                 <FileText aria-hidden="true" className="size-4" />
                 做成講義
               </Link>
             )}
           </div>
           {result.otherLevelCount > 0 && (
-            <p className="flex flex-wrap items-center gap-x-2 text-sm">
+            <p className="flex flex-wrap items-center gap-x-2">
               <span>未勾選的級別還有 {formatCount(result.otherLevelCount)} 筆符合。</span>
-              <button type="button" onClick={() => update({ levels: [...VOCAB_LEVELS] })} className={btnText}>
+              <button type="button" onClick={() => update({ levels: [...VOCAB_LEVELS] })} className={btn('link', 'md')}>
                 搜尋全部級別
               </button>
             </p>
@@ -287,14 +284,14 @@ export function LibraryView({ active }: { active: boolean }) {
               )}
             </EmptyState>
           ) : (
-            <div role="list" aria-label="單字列表" className="space-y-2">
+            <div role="list" aria-label="單字列表">
               {chunk(result.entries.slice(0, limit), CHUNK_SIZE).map((rows) => (
                 <WordChunk key={rows[0]?.id} rows={rows} />
               ))}
             </div>
           )}
           {hasMore && (
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-start gap-3 border-t border-line pt-4">
               <div ref={sentinelRef} aria-hidden="true" className="h-px w-full" />
               <button type="button" onClick={showMore} className={btnSecondary}>
                 顯示更多（還有 {formatCount(total - limit)} 筆）

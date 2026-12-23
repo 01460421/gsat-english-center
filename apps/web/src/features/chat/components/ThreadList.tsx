@@ -1,4 +1,4 @@
-/** 對話列表：新到舊、載入更多、刪除（先確認）。桌機在左欄，手機收在「對話列表」按鈕後面。 */
+/** 對話列表：新到舊、載入更多、刪除（先確認）。桌機在左欄；手機的新對話列在例句下面，對話裡收在「對話列表」按鈕後面。 */
 import { CHAT_SUBJECT_LABELS, type ChatThreadSummary } from '@gsat/shared';
 import { Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -91,11 +91,11 @@ export function ThreadList({ list, currentId, onDeleted }: { list: ReturnType<ty
   return (
     <div ref={boxRef} tabIndex={-1} className="space-y-1">
       {list.threads.length === 0 && !list.loading && list.error === null && <p className="text-meta text-muted">還沒有對話。</p>}
-      <ul className="space-y-1">
+      <ul className="-mx-3 space-y-0.5 lg:mx-0">
         {list.threads.map((t) => (
-          <li key={t.id} className={`flex items-center rounded-control ${t.id === currentId ? 'bg-primary-soft' : 'hover:bg-surface-2'}`}>
-            <Link data-thread={t.id} to={`/chat/${encodeURIComponent(t.id)}`} aria-current={t.id === currentId ? 'page' : undefined} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center rounded-control px-3 py-1.5">
-              <span className="truncate text-meta font-medium">{t.title}</span>
+          <li key={t.id} className={`flex items-center rounded-nav transition-colors duration-150 motion-reduce:transition-none ${t.id === currentId ? 'bg-primary-soft' : 'hover:bg-surface-2'}`}>
+            <Link data-thread={t.id} to={`/chat/${encodeURIComponent(t.id)}`} aria-current={t.id === currentId ? 'page' : undefined} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center rounded-nav px-3 py-2">
+              <span className={`truncate text-control ${t.id === currentId ? 'font-bold' : 'font-medium'}`}>{t.title}</span>
               <span className="text-xs text-muted">
                 {CHAT_SUBJECT_LABELS[t.subject]}・{DATE.format(new Date(t.updated_at * 1000))}
               </span>

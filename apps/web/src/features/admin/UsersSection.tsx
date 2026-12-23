@@ -3,7 +3,7 @@
  *
  * 動作都是 AI 狀態的變更（suspend＝停用 AI、unsuspend＝恢復）；自己那一列不給「停用 AI」（後端也會回 409）。
  * 只顯示暱稱、email 與申請資料，不顯示學習內容（SPEC §9）；申請說明是使用者填的，標示「未經查證」，
- * 以純文字顯示（React 會跳脫 HTML）。手機上用卡片排列，不用寬表格。
+ * 以純文字顯示（React 會跳脫 HTML）。一人一列，不用寬表格。
  * 操作成功後先就地更新那一列，再重新讀第一頁（名額數字會變，已不符合篩選條件的人會離開列表）。
  */
 import { AI_STATUSES, type AdminUserAction, type AdminUserRow, type AdminUsersResponse, type AiStatus } from '@gsat/shared';
@@ -19,10 +19,13 @@ import {
   AI_TIER_LABELS,
   ROLE_LABELS,
 } from '../account/labels';
-import { btnPrimary, btnSecondary, labelCls } from '../account/styles';
+import { btnSecondary, labelCls } from '../account/styles';
 import { AiStatusBadge, LoadingBlock, Notice } from '../account/ui';
 import { AdminSection, ReloadButton, SectionError, formatUnixTime } from './adminUi';
 import { isAdminUserActionResponse, isAdminUsersResponse } from './guards';
+import { Badge } from '../../components/ui/Badge';
+import { btn, type ButtonVariant } from '../../components/ui/buttons';
+import { Rows } from '../../components/ui/Card';
 import { Select } from '../../components/ui/Field';
 
 type Filter = AiStatus | 'all';
@@ -160,21 +163,17 @@ export function UsersSection({
           </Select>
         </div>
         {list.approval && (
-          <p className="pb-2 text-[0.95rem]">
+          <p className="pb-2">
             已核准 <strong>{list.approval.approved}</strong>／名額 <strong>{list.approval.cap}</strong> 人
           </p>
         )}
       </div>
 
       {approvalsAllowed === false && (
-        <div className="mt-3">
-          <Notice tone="warn">啟動檢查未通過，後端會拒絕新的核准。請先到「設定與啟動檢查」修正。</Notice>
-        </div>
+        <Notice tone="warn" className="mt-3">啟動檢查未通過，後端會拒絕新的核准。請先到「設定與啟動檢查」修正。</Notice>
       )}
       {message && (
-        <div className="mt-3">
-          <Notice tone={message.ok ? 'success' : 'error'}>{message.text}</Notice>
-        </div>
+        <Notice tone={message.ok ? 'success' : 'error'} className="mt-3">{message.text}</Notice>
       )}
 
       <div className="mt-4">
@@ -183,17 +182,15 @@ export function UsersSection({
         ) : list.loading && list.users.length === 0 ? (
           <LoadingBlock />
         ) : list.users.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-line bg-surface-2 px-4 py-6 text-center text-muted">
+          <p className="py-6 text-muted">
             沒有{filter === 'all' ? '' : `「${filterLabel(filter)}」的`}使用者。
           </p>
         ) : (
           <>
             {list.error !== null && (
-              <div className="mb-3">
-                <Notice tone="error">重新整理失敗：{errorMessage(list.error)}</Notice>
-              </div>
+              <Notice tone="error" className="mb-3">重新整理失敗：{errorMessage(list.error)}</Notice>
             )}
-            <ul className="space-y-3" aria-busy={list.loading}>
+            <Rows className="border-t border-line" aria-busy={list.loading}>
               {list.users.map((row) => (
                 <UserCard
                   key={row.id}
@@ -204,7 +201,7 @@ export function UsersSection({
                   onAction={act}
                 />
               ))}
-            </ul>
+            </Rows>
             {list.nextCursor && (
               <button type="button" onClick={loadMore} disabled={list.loadingMore} className={`${btnSecondary} mt-3`}>
                 {list.loadingMore ? '載入中…' : '載入更多'}
@@ -216,6 +213,15 @@ export function UsersSection({
     </AdminSection>
   );
 }
+
+/** 一頁有很多列，都不用實心按鈕：放行是淡底，其他是文字，停用是紅字。 */
+const ACTION_VARIANT: Record<AdminUserAction, ButtonVariant> = {
+  approve: 'secondary',
+  unsuspend: 'secondary',
+  waitlist: 'ghost',
+  reject: 'danger-ghost',
+  suspend: 'danger-ghost',
+};
 
 function UserCard({
   row,
@@ -234,22 +240,20 @@ function UserCard({
   const allowed = (AI_STATUSES as readonly string[]).includes(row.ai_status) ? ADMIN_ACTIONS_FOR_STATUS[row.ai_status] : [];
   const actions = allowed.filter((a) => !(isSelf && a === 'suspend'));
   return (
-    <li className="rounded-xl border border-line p-3 sm:p-4" aria-label={`${name}（${AI_STATUS_LABELS[row.ai_status]}）`}>
+    <li className="py-5" aria-label={`${name}（${AI_STATUS_LABELS[row.ai_status]}）`}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-0 font-semibold break-words">{name}</span>
-        {isSelf && <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted">你</span>}
+        <span className="min-w-0 text-card font-bold break-words">{name}</span>
+        {isSelf && <Badge>你</Badge>}
         {row.role === 'admin' && (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted">{ROLE_LABELS.admin}</span>
+          <Badge>{ROLE_LABELS.admin}</Badge>
         )}
         <AiStatusBadge status={row.ai_status} />
         {row.status !== 'active' && (
-          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-bad">
-            {row.status === 'suspended' ? '帳號停權' : '刪除中'}
-          </span>
+          <Badge tone="bad">{row.status === 'suspended' ? '帳號停權' : '刪除中'}</Badge>
         )}
       </div>
-      <p className="mt-0.5 text-sm break-all text-muted">{row.email}</p>
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
+      <p className="mt-0.5 text-meta break-all text-muted">{row.email}</p>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-meta sm:grid-cols-[auto_1fr_auto_1fr] sm:gap-x-4">
         <dt className="text-muted">年齡區間</dt>
         <dd>{row.age_band ? AGE_BAND_LABELS[row.age_band] : '未填'}</dd>
         <dt className="text-muted">額度等級</dt>
@@ -264,16 +268,16 @@ function UserCard({
         <dd>{row.last_active_day ?? '—'}</dd>
       </dl>
       {row.ai_apply_note && (
-        <div className="mt-2 rounded-lg bg-surface-2 px-3 py-2">
-          <p className="text-xs font-semibold text-muted">申請說明（使用者填寫，未經查證）</p>
-          <p className="mt-0.5 text-sm break-words whitespace-pre-wrap">{row.ai_apply_note}</p>
+        <div className="mt-3 max-w-2xl rounded-control bg-surface-2 px-3 py-2">
+          <p className="text-xs font-medium text-muted">申請說明（使用者填寫，未經查證）</p>
+          <p className="mt-0.5 text-meta break-words whitespace-pre-wrap">{row.ai_apply_note}</p>
         </div>
       )}
       {row.ai_status === 'none' && (
-        <p className="mt-2 text-xs text-muted">尚未申請：直接核准後，仍要等他本人同意 AI 處理說明才能使用。</p>
+        <p className="mt-2 text-meta text-muted">尚未申請：直接核准後，仍要等他本人同意 AI 處理說明才能使用。</p>
       )}
       {actions.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className={`mt-3 flex flex-wrap gap-2 ${ACTION_VARIANT[actions[0]!] === 'secondary' ? '' : '-ml-4 lg:-ml-3.5'}`}>
           {actions.map((action) => (
             <button
               key={action}
@@ -281,7 +285,7 @@ function UserCard({
               onClick={() => onAction(row, action)}
               disabled={disabled}
               aria-label={`${ADMIN_ACTION_LABELS[action]}：${name}`}
-              className={action === 'approve' || action === 'unsuspend' ? btnPrimary : btnSecondary}
+              className={btn(ACTION_VARIANT[action], 'sm')}
             >
               {busy ? '處理中…' : ADMIN_ACTION_LABELS[action]}
             </button>

@@ -28,7 +28,8 @@ describe('QuotaMeters', () => {
     const bars = screen.getByTestId('quota-meters').querySelectorAll('[aria-hidden="true"]');
     expect(bars).toHaveLength(3);
     expect(bars[1]?.firstElementChild).toHaveClass('bg-bad');
-    expect(bars[0]?.firstElementChild).toHaveStyle({ width: '67%' });
+    expect(bars[0]?.firstElementChild).not.toHaveClass('bg-bad');
+    expect(bars[0]?.firstElementChild).toHaveStyle({ width: `${(20 / 30) * 100}%` });
   });
 
   it('不限的等級：寫「不限（已用 N 點）」，不畫條', () => {

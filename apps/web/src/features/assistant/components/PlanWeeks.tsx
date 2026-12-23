@@ -6,6 +6,7 @@
  * 考前調整週的說明照 shared 的 planSkeleton 與 Worker 的 plan.ts：份量依這一週的天數照比例算，只有考前最後
  * ASSIST_FINAL_TAPER_DAYS 天減半；以檢討錯題、複習單字為主，可以計時做單一大題，不排整份模擬考（§10「審查修正」）。
  */
+import { btn } from '../../../components/ui/buttons';
 import { ASSIST_FINAL_TAPER_DAYS, type AssistPlanItem, type AssistPlanWeek, type AssistPlanWeekNote, type AssistReportPlan, type Tier } from '@gsat/shared';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -15,6 +16,8 @@ import { dateRangeText, planItemAmount, planItemTitle, weekTitle } from '../repo
 import { usePlanChecks, weekProgress, type PlanChecks } from '../planProgress';
 import { weakPaperVisible } from '../papers/flags';
 import { papersHref } from '../papers/params';
+import { badgeCls } from '../../../components/ui/Badge';
+import { disclosureInlineSummaryCls, DisclosureChevron } from '../../../components/ui/Disclosure';
 
 export const WEEK_NOTE_TEXT: Record<AssistPlanWeekNote, string> = {
   school_exam: '段考週：份量減半。',
@@ -67,24 +70,25 @@ function Week({ week, done, toggle, tier, open, current }: { week: AssistPlanWee
   const weekName = week.week === 0 ? '每週菜單' : `第 ${week.week} 週`;
   return (
     <li className="report-avoid-break">
-      <details open={open} className="report-expand rounded-card border border-line bg-surface">
-        <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
-          <span className="font-semibold">{weekTitle(week)}</span>
-          {current && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">這週</span>}
-          <span className="text-sm text-muted">
+      <details open={open} className="report-expand group border-t border-line">
+        <summary className={`${disclosureInlineSummaryCls} w-full flex-wrap gap-x-3 gap-y-1 py-3 no-underline`}>
+          <DisclosureChevron inline />
+          <span className="text-card font-bold">{weekTitle(week)}</span>
+          {current && <span className={badgeCls('neutral', 'xs')}>這週</span>}
+          <span className="text-meta text-muted">
             預計 {week.planned} 分鐘、已完成 {p.done}／{p.total} 項
           </span>
         </summary>
-        <div className="space-y-2 border-t border-line px-4 py-3">
+        <div className="space-y-2 pb-5">
           {week.notes.length > 0 && (
-            <ul className="space-y-1 text-sm text-muted">
+            <ul className="space-y-1 text-meta text-muted">
               {week.notes.map((n) => (
                 <li key={n}>{WEEK_NOTE_TEXT[n]}</li>
               ))}
             </ul>
           )}
           {week.items.length === 0 ? (
-            <p className="text-sm text-muted">這週沒有排項目。</p>
+            <p className="text-meta text-muted">這週沒有排項目。</p>
           ) : (
             <ul className="space-y-2">
               {week.items.map((item) => {
@@ -105,13 +109,13 @@ function Week({ week, done, toggle, tier, open, current }: { week: AssistPlanWee
                       <span className="sr-only">{weekName}：</span>
                       <span className="font-medium">{planItemTitle(item)}</span>
                       <span className="text-muted">：{planItemAmount(item)}</span>
-                      {item.detail_zh && <span className="block text-sm break-words text-muted">{item.detail_zh}</span>}
+                      {item.detail_zh && <span className="block text-meta break-words text-muted">{item.detail_zh}</span>}
                     </label>
                     {href && (
                       <Link
                         to={href}
                         aria-label={`去練習（${weekName}：${planItemTitle(item)}）`}
-                        className="report-screen-only shrink-0 text-sm font-medium text-primary underline underline-offset-2"
+                        className={btn('link', 'sm', 'report-screen-only shrink-0')}
                       >
                         去練習
                       </Link>
@@ -120,7 +124,7 @@ function Week({ week, done, toggle, tier, open, current }: { week: AssistPlanWee
                       <Link
                         to={papersHrefOf(item) as string}
                         aria-label={`組加強卷（${weekName}：${planItemTitle(item)}）`}
-                        className="report-screen-only shrink-0 text-sm text-primary underline underline-offset-2"
+                        className={btn('link', 'sm', 'report-screen-only shrink-0')}
                       >
                         組加強卷
                       </Link>
@@ -131,7 +135,7 @@ function Week({ week, done, toggle, tier, open, current }: { week: AssistPlanWee
             </ul>
           )}
           {week.milestones.length > 0 && (
-            <ul className="space-y-1 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+            <ul className="space-y-1 rounded-control bg-surface-2 px-3 py-2 text-meta">
               {week.milestones.map((m) => (
                 <li key={`${m.kind}-${m.detail_zh}`}>里程碑：{m.detail_zh}</li>
               ))}
@@ -151,12 +155,12 @@ export function PlanWeeks({ reportId, plan, tier, todayTw }: { reportId: string;
   const lt = plan.skeleton.long_term;
   return (
     <div className="space-y-3">
-      <p className="text-sm text-muted">
+      <p className="text-meta text-muted">
         距離考試日（{plan.skeleton.exam_date}）{plan.skeleton.total_weeks} 週，每週約 {plan.skeleton.weekly_minutes} 分鐘。份量是本站的程式依每組用時排的；勾選只存在這台裝置。
       </p>
       {plan.long_term && lt && (
         <div className="space-y-2">
-          <p className="text-sm">
+          <p className="text-meta">
             第 1–{lt.to} 週（{dateRangeText(lt.start, lt.end)}）照下面的每週菜單；最後 {plan.weeks.length} 週再逐週排。
           </p>
           <ul>

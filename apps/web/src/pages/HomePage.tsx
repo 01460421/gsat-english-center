@@ -1,30 +1,28 @@
 /**
- * 首頁：提問框（帶到 /chat）→ 今天練什麼 → 學習進度 → 全部功能。
+ * 首頁（docs/design/highlighter-redesign.md §4）：一句「今天先做這件事」與主要按鈕 → 提問框 → 接著做、寫作批改。
  *
- * HomePage 打包在主程式裡，不能把寫作、模擬考、練習、單字的模組拉進來：「今天練什麼」（features/home/TodaySteps.tsx）與
- * 學習進度（features/progress/ProgressStats.tsx）按需載入，只讀這台裝置瀏覽器裡的紀錄，不下載資料檔；載入失敗（例如網站剛更新、
- * 舊分頁的 chunk 不見了）只有那一區顯示提示。「全部功能」只用 PAGES，留在這個檔案。
+ * HomePage 打包在主程式裡，不能把寫作、模擬考、練習、單字的模組拉進來：下一步（features/home/TodaySteps.tsx）與
+ * 寫作批改（features/home/WritingReview.tsx）按需載入，下一步只讀這台裝置瀏覽器裡的紀錄，不下載資料檔；載入失敗
+ * （例如網站剛更新、舊分頁的 chunk 不見了）只有那一區換成提示與固定的連結。
  *
- * 桌機 main ≥ 58.5rem（ws 寬度，docs/design/desktop-ui.md §5.1）時，提問框以下換成按需載入的 features/home/DesktopDashboard.tsx
- * （右欄是學習進度與 AI 點數）。頁首與提問框在兩種寬度是同一個元素：換樹時打到一半的字還在。
+ * 提問框：桌機在大標題下面，手機固定在底部導覽上方（AskBox 的 docked）；打到一半的字由這裡保管。
  */
-import { Component, Suspense, lazy, useMemo, type ErrorInfo, type ReactNode } from 'react';
+import { Component, Suspense, lazy, useState, type ErrorInfo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { BackendStatus } from '../components/BackendStatus';
-import { PageIcon } from '../components/icons';
-import { DevBadge } from '../components/ModulePage';
+import { AI_NOTE_TEXT } from '../components/ui/AiNote';
+import { btn } from '../components/ui/buttons';
 import { signedIn, useMe } from '../lib/api';
-import { useMainTier } from '../lib/media';
-import { usePageFeatureFlags } from '../features/assistant/lib/useAssistantEnabled';
+import { useIsDesktop, useMainTier } from '../lib/media';
 import { AskBox } from '../features/home/AskBox';
-import { featureLine } from '../features/home/featureLines';
-import { APP_NAME, NAV_GROUPS, documentTitle, getPage, isDevPage, navPages, type PageMeta } from '../modules';
+import { documentTitle, getPage } from '../modules';
 
 const home = getPage('/');
 
-const ProgressStats = lazy(() => import('../features/progress/ProgressStats'));
-const TodaySteps = lazy(() => import('../features/home/TodaySteps'));
-const DesktopDashboard = lazy(() => import('../features/home/DesktopDashboard'));
+const loadSteps = () => import('../features/home/TodaySteps');
+const TodayHero = lazy(() => loadSteps().then((m) => ({ default: m.TodayHero })));
+const NextList = lazy(() => loadSteps().then((m) => ({ default: m.NextList })));
+const WritingReview = lazy(() => import('../features/home/WritingReview'));
 
 /** 按需載入的一區：載入中佔好高度，失敗時只有這一區換成 fallback。 */
 class SectionBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
@@ -43,151 +41,122 @@ class SectionBoundary extends Component<{ children: ReactNode; fallback: ReactNo
   }
 }
 
-const unreadable = <p className="text-sm text-muted">暫時讀不到學習紀錄，請重新整理頁面再試一次。</p>;
-
-function Placeholder({ className }: { className: string }) {
+/** 讀不到下一步時的標題：仍然有事可做。 */
+function HeroUnavailable() {
   return (
-    <>
-      <p role="status" className="sr-only">
-        讀取學習紀錄中…
-      </p>
-      <div aria-hidden="true" className={`rounded-card bg-surface-2 ${className}`} />
-    </>
-  );
-}
-
-/**
- * 有群組標題、而且有學習模組的群組，以及每個群組的學習模組。
- * 在元件裡依功能開關算（docs/design/learning-assistant.md §5.1）：學習助手的開關關著時不列它，畫面和沒有這一頁時相同。
- */
-function useHomeGroups(): { id: string; label: string; pages: PageMeta[] }[] {
-  const flags = usePageFeatureFlags();
-  return useMemo(() => {
-    const modules = navPages(flags).filter((p) => p.isStudyModule);
-    return NAV_GROUPS.flatMap((g) => {
-      const pages = modules.filter((p) => p.group === g.id);
-      return g.label && pages.length > 0 ? [{ id: g.id, label: g.label, pages }] : [];
-    });
-  }, [flags.assistant, flags.zhExemplar]);
-}
-
-/**
- * 「全部功能」：依群組排的圖示清單（標題＋一行短說明）。手機兩欄；ws 寬度 CSS 多欄（columns-2，群組不拆開）照 DOM 順序分成兩欄；
- * wide 寬度（main ≥ 80rem）一個群組一欄。
- */
-function AllFeatures() {
-  const groups = useHomeGroups();
-  return (
-    <section aria-labelledby="all-features-heading">
-      <h2 id="all-features-heading" className="mb-2 text-lg font-semibold">
-        全部功能
-      </h2>
-      <div className="space-y-3 @ws/main:columns-2 @ws/main:gap-x-6 @ws/main:space-y-0 @wide/main:grid @wide/main:grid-cols-4 @wide/main:gap-x-4">
-        {groups.map((group) => (
-          <section key={group.id} aria-labelledby={`group-${group.id}`} className="break-inside-avoid @ws/main:mb-4">
-            <h3 id={`group-${group.id}`} className="mb-1 text-xs font-semibold text-muted @ws/main:px-2 @ws/main:text-sm">
-              {group.label}
-            </h3>
-            <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 @ws/main:block">
-              {group.pages.map((page) => (
-                <li key={page.path} className="min-w-0 only:col-span-full">
-                  <Link
-                    to={page.path}
-                    className="group flex h-full items-center gap-2 rounded-control border border-line bg-surface px-2 py-1.5 hover:border-primary @ws/main:gap-3 @ws/main:border-transparent @ws/main:bg-transparent @ws/main:hover:border-transparent @ws/main:hover:bg-surface-2"
-                  >
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                      <PageIcon icon={page.icon} className="size-4" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 leading-snug">
-                        <span className="font-semibold group-hover:text-primary">{page.title}</span>
-                        {isDevPage(page) && <DevBadge />}
-                      </span>
-                      <span className="line-clamp-1 text-sm text-muted">{featureLine(page)}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+    <div>
+      <h1 className="text-hero lg:text-hero-lg">選一項開始練習</h1>
+      <p className="mt-1 text-muted">暫時讀不到學習紀錄，請重新整理頁面再試一次。</p>
+      <p className="mt-2 flex flex-wrap gap-x-6">
+        {[
+          ['/words', '單字'],
+          ['/practice', '題庫練習'],
+          ['/exams', '歷屆試題'],
+        ].map(([to, label]) => (
+          <Link key={to} to={to ?? '/'} className={btn('link', 'md')}>
+            {label}
+          </Link>
         ))}
-      </div>
-    </section>
-  );
-}
-
-function TodaySection() {
-  return (
-    <section aria-labelledby="today-heading">
-      <h2 id="today-heading" className="mb-2 text-lg font-semibold">
-        今天練什麼
-      </h2>
-      <SectionBoundary fallback={unreadable}>
-        <Suspense fallback={<Placeholder className="h-40" />}>
-          <TodaySteps />
-        </Suspense>
-      </SectionBoundary>
-    </section>
-  );
-}
-
-function DashboardPlaceholder() {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_20rem] gap-8">
-      <div>
-        <Placeholder className="h-96" />
-      </div>
-      <div aria-hidden="true" className="h-72 rounded-card bg-surface-2" />
+      </p>
     </div>
   );
 }
 
+/** 高度和載入後相同（標題一行、說明一行、按鈕），下面的內容不會跳。 */
+function HeroPlaceholder() {
+  return (
+    <div className="lg:flex lg:items-center lg:gap-9">
+      <p role="status" className="sr-only">
+        讀取學習紀錄中…
+      </p>
+      <div aria-hidden="true">
+        <div className="flex h-11 items-center lg:h-13.75">
+          <div className="h-8 w-60 rounded-nav bg-surface-2 lg:h-10 lg:w-80" />
+        </div>
+        <div className="mt-1 flex h-7 items-center">
+          <div className="h-4 w-40 rounded-nav bg-surface-2" />
+        </div>
+      </div>
+      <div aria-hidden="true" className="mt-4 h-13 rounded-control bg-surface-2 lg:mt-0 lg:h-14 lg:w-36" />
+    </div>
+  );
+}
+
+function ListPlaceholder() {
+  return (
+    <div aria-hidden="true" className="divide-y divide-line">
+      {['w-1/2', 'w-2/5', 'w-1/3'].map((w) => (
+        <div key={w} className="flex h-18.5 items-center">
+          <div className={`h-5 rounded-nav bg-surface-2 ${w}`} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const headingCls = 'text-section font-bold';
+
 export default function HomePage() {
   const { ws } = useMainTier();
+  const isDesktop = useIsDesktop();
   const { me } = useMe();
   const name = signedIn(me)?.user.display_name;
+  // 以進首頁的時間為準；換頁回來就會更新。
+  const [now] = useState(() => Date.now());
+  const [text, setText] = useState('');
+  const ask = <AskBox text={text} onText={setText} docked={!isDesktop} />;
   return (
-    <div className={ws ? 'bleed space-y-6 text-pretty' : 'space-y-5'}>
+    <div className={ws ? 'bleed' : ''}>
       <title>{documentTitle(home)}</title>
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{APP_NAME}</h1>
+      {/* 手機內容不夠長時也撐到停靠列上緣，頁尾的線不會貼在停靠列上面變成兩條。 */}
+      <div className="min-h-[calc(100dvh-6.5rem-var(--bottom-nav-h))] max-w-230 lg:min-h-0 lg:pt-3">
         {/* 一律佔一行：/api/me 回來之後只換字，不把下面往下推。 */}
-        <p className="mb-3 max-w-3xl truncate text-muted">{name ? `${name}，歡迎回來` : '單字、題型練習與歷屆試題'}</p>
-        <AskBox />
-        <BackendStatus />
-      </header>
-      {ws ? (
-        <SectionBoundary
-          fallback={
-            <div className="space-y-6">
-              {unreadable}
-              <AllFeatures />
-            </div>
-          }
-        >
-          <Suspense fallback={<DashboardPlaceholder />}>
-            <DesktopDashboard today={<TodaySection />} allFeatures={<AllFeatures />} />
+        <p className="flex text-muted lg:text-[1.0625rem]">
+          {name && <span className="truncate">{name}</span>}
+          <span className="shrink-0">{name ? '，今天先做這件事' : '今天先做這件事'}</span>
+        </p>
+        <SectionBoundary fallback={<HeroUnavailable />}>
+          <Suspense fallback={<HeroPlaceholder />}>
+            <TodayHero now={now} />
           </Suspense>
         </SectionBoundary>
-      ) : (
-        <>
-          <TodaySection />
-          <section aria-labelledby="progress-heading">
-            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
-              <h2 id="progress-heading" className="text-lg font-semibold">
-                學習進度
-              </h2>
-              <p className="text-xs text-muted">只統計這台裝置的紀錄</p>
-            </div>
-            <SectionBoundary fallback={unreadable}>
-              <Suspense fallback={<Placeholder className="h-24" />}>
-                <ProgressStats />
+        <BackendStatus />
+
+        {isDesktop ? (
+          <section aria-labelledby="ask-heading" className="mt-9">
+            <h2 id="ask-heading" className={`mb-3 ${headingCls}`}>
+              有不懂的，直接問
+            </h2>
+            {ask}
+          </section>
+        ) : (
+          ask
+        )}
+
+        <div className="mt-8 grid gap-x-16 gap-y-8 lg:mt-7 @ws/main:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <section aria-labelledby="next-heading" className="min-w-0">
+            <h2 id="next-heading" className={headingCls}>
+              接著做
+            </h2>
+            <SectionBoundary fallback={<p className="mt-2 text-muted">暫時讀不到學習紀錄，請重新整理頁面再試一次。</p>}>
+              <Suspense fallback={<ListPlaceholder />}>
+                <NextList now={now} />
               </Suspense>
             </SectionBoundary>
           </section>
-          <AllFeatures />
-        </>
-      )}
+          <section aria-labelledby="review-heading" className="min-w-0">
+            <h2 id="review-heading" className={headingCls}>
+              寫作批改
+              <small className="ml-2 text-meta font-normal text-muted">{AI_NOTE_TEXT.grading}</small>
+            </h2>
+            <SectionBoundary fallback={<p className="mt-2 text-muted">暫時讀不到批改紀錄，請重新整理頁面再試一次。</p>}>
+              <Suspense fallback={<ListPlaceholder />}>
+                <WritingReview />
+              </Suspense>
+            </SectionBoundary>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

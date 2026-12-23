@@ -10,7 +10,7 @@
  * 作文範文（docs/design/model-essays.md §1.3、§1.4）：「看這題的三個層級範文」只放在對照之後才出現的「評分規準與範文」區
  * （沿用「寫完才對照、對照後鎖定」；次要樣式；開關關著時不出現）。
  */
-import { ESSAY_SHORT_WORDS, PHOTO_MAX_COUNT, TIER_LABELS, type EssayBody, type SelfAssessment } from '@gsat/shared';
+import { ESSAY_SHORT_WORDS, TIER_LABELS, type EssayBody, type SelfAssessment } from '@gsat/shared';
 import { ChevronRight, Lock, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -47,6 +47,9 @@ import { bankErrorView } from './errors';
 import { nextEntry, useBankItem } from './useBankItem';
 import { ExemplarsButton } from '../exemplars/components/ExemplarsButton';
 import { segmentCls, segmentedTrackCls } from '../../../components/ui/Tabs';
+import { badgeCls } from '../../../components/ui/Badge';
+import { btn } from '../../../components/ui/buttons';
+import { PhotoPrivacy } from '../components/PhotoPrivacy';
 
 export default function BankEssayAttemptPage() {
   const { code } = useParams();
@@ -64,19 +67,19 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article>
+    <article className="max-w-4xl">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
           <title>{`本站仿真作文｜${APP_NAME}`}</title>
           <h1 className="sr-only">本站仿真作文</h1>
-          <Loading>題目載入中…</Loading>
+          <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>
         </>
       )}
       {data.status === 'error' && (
         <>
           <title>{`本站仿真作文｜${APP_NAME}`}</title>
-          <h1 className="mb-4 text-2xl font-bold">本站仿真作文</h1>
+          <h1 className="mb-4 text-title">本站仿真作文</h1>
           <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />
         </>
       )}
@@ -90,28 +93,28 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
 function EssayPromptSection({ prompt }: { prompt: BankEssayPromptFile }) {
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-labelledby="bank-prompt-h" className={`space-y-3 ${card}`}>
-      <h2 id="bank-prompt-h" className="font-semibold">
+    <section aria-labelledby="bank-prompt-h" className="max-w-3xl space-y-3">
+      <h2 id="bank-prompt-h" className="text-section font-bold">
         題目
       </h2>
-      <p className="whitespace-pre-line text-[1.02rem]">{prompt.stem}</p>
+      <p className="whitespace-pre-line text-lg">{prompt.stem}</p>
       {prompt.figures.map((f, i) => (
         <BankFigure key={i} figure={f} index={i} />
       ))}
       {prompt.moves.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold">題目要你寫什麼</h3>
-          <ul className="mt-1 space-y-1 text-[0.95rem]">
+          <h3 className="font-bold">題目要你寫什麼</h3>
+          <ul className="mt-1 space-y-1 text-base">
             {prompt.moves.map((m) => (
               <li key={`${m.paragraph}-${m.zh}`} className="flex items-start gap-2">
-                <span className="mt-0.5 shrink-0 whitespace-nowrap rounded-full bg-primary-soft px-2 text-sm font-semibold text-primary">第 {m.paragraph} 段</span>
+                <span className={badgeCls('neutral', 'sm')}>第 {m.paragraph} 段</span>
                 <span className="min-w-0">{m.zh}</span>
               </li>
             ))}
           </ul>
         </div>
       )}
-      {requirement && <p className="text-sm font-medium">要求：{requirement}</p>}
+      {requirement && <p className="font-bold">要求：{requirement}</p>}
     </section>
   );
 }
@@ -236,15 +239,13 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
   const revealButtonClass = revealed ? secondaryButton : primaryButton;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <header>
         <title>{`本站仿真${title}｜寫作練習｜${APP_NAME}`}</title>
-        <p className="text-sm text-muted">本站仿真・{TIER_LABELS[entry.tier]}</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
-        <div className="mt-2">
-          <AiGroupBadge />
-        </div>
-        <p className="mt-2 text-[0.95rem]">{prompt.instructions}</p>
+        <h1 className="text-title lg:text-title-lg">{title}</h1>
+        <p className="mt-1 text-meta text-muted">本站仿真・{TIER_LABELS[entry.tier]}</p>
+        <AiGroupBadge />
+        <p className="mt-3 max-w-3xl">{prompt.instructions}</p>
       </header>
 
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
@@ -255,7 +256,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
       {prompt.scaffold && <BankScaffold scaffold={prompt.scaffold} />}
       {prompt.hints.length > 0 && (
         <section aria-labelledby="bank-hints-h" className={card}>
-          <h2 id="bank-hints-h" className="font-semibold">
+          <h2 id="bank-hints-h" className="text-section font-bold">
             審題提示
           </h2>
           <BankHints hints={prompt.hints} level={draft.hintLevel} label="這一題的提示" onLevel={(hintLevel) => update({ hintLevel })} />
@@ -277,8 +278,8 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
       </div>
 
       {draft.mode === 'typed' ? (
-        <section aria-label="打字作答" className={`space-y-3 ${card}`}>
-          <label htmlFor="bank-essay-text" className="block text-sm text-muted">
+        <section aria-label="打字作答" className="space-y-3">
+          <label htmlFor="bank-essay-text" className="block text-meta text-muted">
             你的作文（段落之間換行）{revealed && <span>（已對照，作答已鎖定）</span>}
           </label>
           <textarea
@@ -291,7 +292,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
             className={`${textInput} ${revealed ? 'bg-surface-2' : ''}`}
             {...englishInputProps}
           />
-          <p id="bank-essay-count" className="text-sm tabular-nums text-muted" aria-live="polite">
+          <p id="bank-essay-count" className="text-meta tabular-nums text-muted" aria-live="polite">
             <span className={length.belowHint || length.overWords ? 'font-semibold text-bad' : ''}>{length.words} 個單詞</span>・
             <span className={length.paragraphDeduction ? 'font-semibold text-bad' : ''}>{length.paragraphs} 段</span>
             {length.chars > 3000 && <span className={length.overChars ? 'font-semibold text-bad' : ''}>・{length.chars.toLocaleString('zh-TW')}／4,000 字元</span>}
@@ -313,11 +314,11 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
               <p>超過上限（600 個單詞或 4,000 字元），不能送 AI 批改，請刪減。</p>
             </Notice>
           )}
-          <p className="flex items-start gap-1.5 text-sm text-muted">
+          <p className="flex items-start gap-1.5 text-meta text-muted">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             作文裡不要寫真實姓名、學校、地址或電話。
           </p>
-          <p className="text-sm text-muted" role="status">
+          <p className="text-meta text-muted" role="status">
             {saved ? '草稿會自動存在這台裝置。' : '這個瀏覽器無法儲存草稿（可能是無痕模式），離開頁面後內容會遺失。'}
           </p>
 
@@ -358,18 +359,18 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
               )}
             </div>
           )}
-          {!revealed && length.empty && <p className="text-sm text-muted">寫了內容才能看評分規準與範文（對照後作答會鎖定，不能再修改）。</p>}
+          {!revealed && length.empty && <p className="text-meta text-muted">寫了內容才能看評分規準與範文（對照後作答會鎖定，不能再修改）。</p>}
           {access.state === 'ready' ? (
             <>
-              <AiNotice />
               <QuotaSummary quota={quota} />
+              <AiNotice />
             </>
           ) : (
             <AiAccessNotice access={access} compact />
           )}
           {draft.lastSubmissionId && (
             <p>
-              <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline underline-offset-2">
+              <Link to={`/writing/submissions/${encodeURIComponent(draft.lastSubmissionId)}`} className={btn('link', 'sm', 'gap-1')}>
                 看上次的批改結果
                 <ChevronRight aria-hidden="true" className="size-4" />
               </Link>
@@ -378,6 +379,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
           {error && <ErrorMessage view={error} />}
           <div className="flex justify-end">
             <ConfirmButton
+              triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"
               question="確定要清除這篇作文、對照與自評嗎？"
               confirmLabel="確定清除"
@@ -388,7 +390,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
           </div>
         </section>
       ) : (
-        <section aria-label="拍照上傳手寫稿" className={`space-y-3 ${card}`}>
+        <section aria-label="拍照上傳手寫稿" className="space-y-4">
           {photoAvailable ? (
             <>
               <AiNotice />
@@ -400,20 +402,10 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
                 }}
                 disabled={busy !== null}
               />
-              <Notice>
-                <p className="font-medium">照片隱私</p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                  <li>照片先在你的手機上縮小並去除拍攝資訊（EXIF，例如拍攝地點），才上傳。</li>
-                  <li>照片只用來辨識文字，辨識完成後立即刪除，最長保留 24 小時；不會給管理員看，也不會匯出。</li>
-                  <li>拍照前請遮住或不要入鏡姓名、學校等個人資料。</li>
-                </ul>
-              </Notice>
-              <p className="text-sm text-muted">
-                流程：上傳照片 → AI 辨識文字（{ocrPoints} 點）→ 你逐行確認、修正辨識錯誤 → AI 批改（{gradePoints} 點）。最多 {PHOTO_MAX_COUNT} 張。
-              </p>
+              <PhotoPrivacy ocrPoints={ocrPoints} gradePoints={gradePoints} />
               <QuotaSummary quota={quota} />
               {photoRisky && (
-                <label className="flex cursor-pointer items-start gap-2 text-sm">
+                <label className="flex cursor-pointer items-start gap-2 text-meta">
                   <input type="checkbox" checked={photoRiskAccepted} onChange={(e) => setPhotoRiskAccepted(e.currentTarget.checked)} className="mt-0.5 size-5 shrink-0 accent-primary" />
                   <span>照片可能看不清楚（見上方提醒）。我了解辨識不出來仍會扣 {ocrPoints} 點，仍要送出辨識。</span>
                 </label>
@@ -431,7 +423,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
             </Notice>
           ) : (
             <>
-              <p className="text-[0.95rem]">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。不用 AI 的話，請用打字作答並對照評分規準與範文。</p>
+              <p className="text-base">拍照上傳手寫稿需要 AI 批改的權限：AI 先辨識你的字跡，你確認文字後再批改。不用 AI 的話，請用打字作答並對照評分規準與範文。</p>
               <AiAccessNotice access={access} compact />
             </>
           )}
@@ -440,7 +432,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
 
       {revealed && (
         <section id="bank-reveal" ref={panel} aria-labelledby="bank-reveal-h" tabIndex={-1} className="scroll-mt-20 space-y-3 focus:outline-none">
-          <h2 id="bank-reveal-h" className="text-xl font-bold">
+          <h2 id="bank-reveal-h" className="text-section font-bold">
             評分規準與範文
           </h2>
           <EssayAnswers prompt={prompt} selfScores={draft.selfScores} onScores={(selfScores) => update({ selfScores })} />

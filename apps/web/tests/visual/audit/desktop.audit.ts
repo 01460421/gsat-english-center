@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { FeaturesResponse } from '@gsat/shared';
+import { chooseOption } from '../../support/options';
 import {
   ADMIN_HEALTH,
   ADMIN_USAGE,
@@ -341,7 +342,7 @@ async function answerRadios(page: Page, n: number): Promise<number> {
     const radios = cards.nth(i).getByRole('radio');
     const total = await radios.count();
     const radio = radios.nth(i % Math.max(total, 1));
-    await radio.check();
+    await chooseOption(radio);
     await expect(radio).toBeChecked();
   }
   return count;
@@ -509,7 +510,7 @@ test('history-flow', async ({ page }, testInfo) => {
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await expectAnswered(page, 1);
   await page.getByRole('button', { name: '交卷', exact: true }).click();
   await page.getByRole('button', { name: '確定交卷' }).click();
@@ -588,9 +589,9 @@ test('12-exam-paper-practice-flow', async ({ page }, testInfo) => {
   const c = await setup(page, testInfo, 'anon');
   await open(c, '/exams/gsat-115');
   await page.getByRole('button', { name: '開始作答' }).click();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   const q35 = page.locator('#q-35');
-  await q35.getByRole('radio', { name: /^\(C\)/ }).check();
+  await chooseOption(q35.getByRole('radio', { name: /^C/ }));
   await q35.getByRole('button', { name: '看答案' }).click();
   await expect(q35.getByTestId('question-feedback')).toContainText('全國答對率');
   await c.shot('12-exam-paper-practice-answered', '歷屆試卷 115 學測，練習模式：第 1 題作答、第 35 題看答案（全國答對率）');
@@ -605,7 +606,7 @@ test('12-exam-paper-exam-flow', async ({ page }, testInfo) => {
   await page.locator('label').filter({ hasText: '考試模式' }).click();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await page.getByRole('button', { name: '第 11 題空格，未作答' }).click();
   await page.getByRole('group', { name: '第 11 題的選項' }).getByRole('button', { name: /it turns out/ }).click();
   await page.getByRole('button', { name: '第 21 題空格，未作答' }).click();
@@ -646,9 +647,9 @@ test('14-mock-flow', async ({ page }, testInfo) => {
   await page.getByRole('spinbutton', { name: /你覺得這次會考幾分/ }).fill('60');
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toBeVisible();
-  await page.locator('#q-1').getByRole('radio', { name: /\(B\) tight/ }).check();
+  await chooseOption(page.locator('#q-1').getByRole('radio', { name: /^B\s*tight/ }));
   await page.locator('#q-1').getByRole('button', { name: '標記第 1 題，稍後檢查' }).click();
-  await page.locator('#q-2').getByRole('radio').first().check();
+  await chooseOption(page.locator('#q-2').getByRole('radio').first());
   await expectAnswered(page, 2);
   await c.shot('14-mock-paper-midway', '歷屆模擬考 115 學測作答中：作答 2 題、標記 1 題（詞彙大題）', { dark: true });
   // PR 1：計時中點側邊欄的「首頁」→ 先問要不要離開（焦點在「留下來作答」）。

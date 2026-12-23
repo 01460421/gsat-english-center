@@ -7,12 +7,13 @@
 import { TRANSLATION_GROUP_MAX, TRANSLATION_SENTENCE_MAX, type TranslationTargetWord } from '@gsat/shared';
 import { Minus, Plus } from 'lucide-react';
 import { Fragment, useId, type ReactNode } from 'react';
-import { card } from '../../components/ui';
 import { formatScore } from '../../lib/format';
 import type { BankTranslationAnswerItem, BankTranslationAnswersFile, BankTranslationItem } from '../data';
 import { TRAP_TYPE_LABELS } from '../labels';
 import { bankTranslationSelfScore } from '../selfScore';
 import { btn } from '../../../../components/ui/buttons';
+import { Disclosure } from '../../../../components/ui/Disclosure';
+import { rowsCls } from '../../../../components/ui/Card';
 
 const CIRCLED = ['①', '②', '③', '④'];
 /** 每部分最多記幾個錯誤（每錯扣 0.5，兩個就扣完）。 */
@@ -51,7 +52,7 @@ function Highlighted({ text, words }: { text: string; words: readonly Translatio
   for (const [s, e] of targetRanges(text, words)) {
     if (s > at) out.push(text.slice(at, s));
     out.push(
-      <strong key={s} className="font-semibold text-primary">
+      <strong key={s} className="font-bold underline decoration-line-strong underline-offset-4">
         {text.slice(s, e)}
       </strong>,
     );
@@ -63,10 +64,9 @@ function Highlighted({ text, words }: { text: string; words: readonly Translatio
 
 function Collapsible({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="rounded-xl border border-line px-3">
-      <summary className="cursor-pointer py-3 font-medium">{title}</summary>
-      <div className="space-y-2 pb-3 text-[0.95rem]">{children}</div>
-    </details>
+    <Disclosure summary={title}>
+      <div className="max-w-3xl space-y-2 pb-3">{children}</div>
+    </Disclosure>
   );
 }
 
@@ -93,29 +93,29 @@ function SentenceReveal({
   const score = bankTranslationSelfScore(text, partErrors, partMissing);
   const n = index + 1;
   return (
-    <section aria-labelledby={`${baseId}-h`} className="space-y-3 rounded-xl border border-line p-3 lg:p-4">
-      <h3 id={`${baseId}-h`} className="text-lg font-semibold">
+    <section aria-labelledby={`${baseId}-h`} className="space-y-5 border-t border-line pt-6">
+      <h3 id={`${baseId}-h`} className="text-section font-bold">
         第 {n} 句
       </h3>
-      {prompt && <p className="text-[0.95rem] text-muted">{prompt.stem}</p>}
+      {prompt && <p className="mt-2 max-w-3xl">{prompt.stem}</p>}
       <div>
-        <p className="text-sm font-semibold">你的譯文</p>
-        <p lang="en" className="mt-0.5 whitespace-pre-wrap break-words rounded-lg bg-surface-2 px-3 py-2">
+        <p className="text-meta font-semibold">你的譯文</p>
+        <p lang="en" className="mt-1 max-w-3xl rounded-control bg-surface-2 px-4 py-3 font-exam text-lg whitespace-pre-wrap break-words">
           {text.trim() === '' ? <span className="text-muted">（沒有作答）</span> : text}
         </p>
       </div>
 
       <div>
-        <p className="text-sm font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
-        <ul className="mt-1 space-y-1">
+        <p className="text-meta font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
+        <ul className="mt-1 space-y-2">
           {answer.references.map((r) => (
-            <li key={r} lang="en" className="break-words rounded-lg border border-line px-3 py-2">
+            <li key={r} lang="en" className="max-w-3xl rounded-control bg-ok-soft px-4 py-3 font-exam text-lg break-words">
               <Highlighted text={r} words={answer.target_words} />
             </li>
           ))}
         </ul>
         {answer.patterns.length > 0 && (
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             標的句型：
             {answer.patterns.map((p, i) => (
               <Fragment key={p.code + p.frame}>
@@ -128,36 +128,35 @@ function SentenceReveal({
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-semibold">評分規準：4 個部分，每部分 1 分、每個錯誤扣 0.5</p>
-        <ol className="space-y-2">
+        <p className="font-bold">評分規準：4 個部分，每部分 1 分、每個錯誤扣 0.5</p>
+        <ol className={rowsCls}>
           {answer.parts.map((part, j) => {
             const errors = partErrors[j] ?? 0;
             const missing = partMissing[j] ?? false;
             const label = `第 ${n} 句第 ${j + 1} 部分`;
             return (
-              <li key={j} className="rounded-xl bg-surface-2 p-3">
+              <li key={j} className="py-4">
                 <dl className="space-y-1">
                   <div className="flex flex-wrap gap-x-2">
                     <dt className="sr-only">中文</dt>
-                    <dd className="font-semibold">
+                    <dd className="text-card font-bold">
                       <span aria-hidden="true">{CIRCLED[j]} </span>
                       <span className="sr-only">第 {j + 1} 部分：</span>
                       {part.zh}
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline text-sm text-muted">可接受：</dt>
-                    <dd lang="en" className="inline break-words text-[0.95rem]">
+                    <dt className="inline text-meta text-muted">可接受：</dt>
+                    <dd lang="en" className="inline font-exam break-words">
                       {part.accepted.join('／')}
                     </dd>
                   </div>
                 </dl>
                 {part.common_errors.length > 0 && (
-                  <details className="mt-1 text-sm">
-                    <summary className="cursor-pointer py-2 text-primary">常見錯誤（{part.common_errors.length}）</summary>
-                    <ul className="space-y-1.5">
+                  <Disclosure variant="inline" summary={`常見錯誤（${part.common_errors.length}）`} className="text-meta">
+                    <ul className="max-w-3xl space-y-1.5">
                       {part.common_errors.map((ce) => (
-                        <li key={ce.wrong} className="rounded-lg bg-surface px-3 py-2">
+                        <li key={ce.wrong} className="rounded-control bg-surface-2 px-4 py-3">
                           <p lang="en" className="break-words">
                             <span className="rounded-sm bg-bad-soft px-1 line-through decoration-bad/60">{ce.wrong}</span>
                             {ce.right && (
@@ -174,7 +173,7 @@ function SentenceReveal({
                         </li>
                       ))}
                     </ul>
-                  </details>
+                  </Disclosure>
                 )}
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className="inline-flex items-center gap-1" role="group" aria-label={`${label}的錯誤數`}>
@@ -187,7 +186,7 @@ function SentenceReveal({
                     >
                       <Minus aria-hidden="true" className="size-4" />
                     </button>
-                    <span className="w-16 text-center text-sm tabular-nums">{errors} 個錯誤</span>
+                    <span className="w-16 text-center text-meta tabular-nums">{errors} 個錯誤</span>
                     <button
                       type="button"
                       onClick={() => onPartErrors(j, Math.min(MAX_PART_ERRORS, errors + 1))}
@@ -198,11 +197,11 @@ function SentenceReveal({
                       <Plus aria-hidden="true" className="size-4" />
                     </button>
                   </span>
-                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-meta">
                     <input type="checkbox" checked={missing} onChange={(e) => onPartMissing(j, e.currentTarget.checked)} className="size-5 shrink-0 accent-primary" />
                     這部分整個漏譯
                   </label>
-                  <span className="ml-auto text-sm tabular-nums text-muted">
+                  <span className="ml-auto text-meta tabular-nums text-muted">
                     {formatScore(score.parts[j] ?? 0)}／1 分
                   </span>
                 </div>
@@ -210,7 +209,7 @@ function SentenceReveal({
             );
           })}
         </ol>
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           {score.capitalization || score.punctuation
             ? `程式檢查：${[score.capitalization ? '句首沒有大寫' : null, score.punctuation ? '句尾標點不對' : null].filter(Boolean).join('、')}，各扣 0.5（整句最低 0 分）。`
             : '程式檢查：句首大寫、句尾標點都沒問題。'}
@@ -220,16 +219,16 @@ function SentenceReveal({
         </p>
       </div>
 
-      <div className="space-y-2">
+      <div className="divide-y divide-line border-t border-line">
         {answer.traps.length > 0 && (
           <Collapsible title={`誤譯陷阱（${answer.traps.length}）`}>
             <ul className="space-y-2">
               {answer.traps.map((t) => (
                 <li key={t.zh + t.literal_error}>
                   <p className="font-medium">
-                    「{t.zh}」<span className="ml-1 text-sm text-muted">{TRAP_TYPE_LABELS[t.type] ?? t.type}・第 {t.part} 部分</span>
+                    「{t.zh}」<span className="ml-1 text-meta text-muted">{TRAP_TYPE_LABELS[t.type] ?? t.type}・第 {t.part} 部分</span>
                   </p>
-                  <p lang="en" className="break-words text-sm">
+                  <p lang="en" className="break-words text-meta">
                     <span className="sr-only">照字面直譯會寫成：</span>
                     <span className="rounded-sm bg-bad-soft px-1 line-through decoration-bad/60">{t.literal_error}</span>
                   </p>
@@ -286,8 +285,8 @@ export function TranslationReveal({
 }) {
   const total = items.reduce((sum, _item, i) => sum + bankTranslationSelfScore(texts[i] ?? '', partErrors[i] ?? [], partMissing[i] ?? []).score, 0);
   return (
-    <div className={`space-y-4 ${card}`}>
-      <p className="text-sm text-muted">
+    <div className="space-y-8">
+      <p className="text-meta text-muted">
         對照本站參考譯文與評分規準，逐部分記下自己的錯誤（每部分最多扣到 0 分）。參考譯文是 AI 撰寫的範例：意思正確、通順的不同寫法一樣可以拿分。
       </p>
       {items.map((item, i) => {
@@ -307,10 +306,10 @@ export function TranslationReveal({
           />
         );
       })}
-      <p role="status" className="text-lg font-semibold tabular-nums">
+      <p role="status" className="border-t border-line pt-5 text-section font-bold tabular-nums">
         合計自評 {formatScore(total)}／{TRANSLATION_GROUP_MAX}
       </p>
-      <p className="text-sm text-muted">同一個拼字或文法錯誤在兩句都出現時，實際閱卷只扣一次，請自己判斷。</p>
+      <p className="text-meta text-muted">同一個拼字或文法錯誤在兩句都出現時，實際閱卷只扣一次，請自己判斷。</p>
     </div>
   );
 }

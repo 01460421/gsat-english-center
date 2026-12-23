@@ -24,7 +24,9 @@ import { ZH_EXEMPLAR_POINTS } from '../../subjects/chinese/exemplar';
 import { ZhExemplarConfirm } from '../../subjects/chinese/ZhExemplarSection';
 import { ZH_WRITING_COPY, ZH_WRITING_SECTION_SHORT, zhWritingHref } from '../labels';
 import { loadZhWritingPrompts, zhHistoryStatus, zhPromptsByYear } from '../lib';
-import { insetBoxCls } from '../../../../components/ui/Card';
+import { btn } from '../../../../components/ui/buttons';
+import { rowLinkCls } from '../../../../components/ui/Card';
+import { badgeCls } from '../../../../components/ui/Badge';
 
 
 /** 列表上的一題（按鈕；回來時焦點放回這裡）。 */
@@ -70,32 +72,32 @@ export function PastPrompts({
   if (current) return <PromptDetail key={current.id} prompt={current} item={byId.get(current.id)} onBack={() => onSelect(null)} onStarted={onStarted} />;
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted">{ZH_WRITING_COPY.pastIntro}</p>
+    <div className="space-y-6">
+      <p className="text-meta text-muted">{ZH_WRITING_COPY.pastIntro}</p>
       {zhPromptsByYear(prompts).map((group) => (
         <section key={group.year} aria-labelledby={`zh-year-${group.year}`} className="space-y-2">
-          <h3 id={`zh-year-${group.year}`} className="font-semibold">
+          <h3 id={`zh-year-${group.year}`} className="font-bold">
             {ZH_WRITING_COPY.pastYear(group.year)}
           </h3>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
             {group.prompts.map((p) => {
               const item = byId.get(p.id);
               const st = item ? zhHistoryStatus(item) : null;
               return (
-                <li key={p.id} className="min-w-0">
+                <li key={p.id} className="min-w-0 border-b border-line">
                   <button
                     type="button"
                     onClick={() => onSelect(p.id)}
-                    className="flex h-full min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-left lg:hover:border-primary"
+                    className={`${rowLinkCls} h-full w-full text-left`}
                     {...{ [promptButtonAttr]: p.id }}
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium break-words">{ZH_WRITING_COPY.pastItem(p.section, p.topic)}</span>
-                      <span className="mt-0.5 block text-sm text-muted">
+                      <span className="block text-card font-bold break-words">{ZH_WRITING_COPY.pastItem(p.section, p.topic)}</span>
+                      <span className="mt-0.5 block text-meta text-muted">
                         {p.number === 1 ? '第一大題' : '第二大題'}
                         {st && (
                           <span
-                            className={`ml-2 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${st.tone === 'failed' ? 'bg-bad-soft text-bad' : 'bg-primary-soft text-primary'}`}
+                            className={badgeCls(st.tone === 'failed' ? 'bad' : 'neutral', 'xs', 'ml-2')}
                             data-testid="zh-prompt-status"
                           >
                             {st.text}
@@ -146,16 +148,16 @@ function PromptDetail({
   const triggerLabel = lastFailed ? ZH_EXEMPLAR_COPY.retry(points) : done > 0 ? ZH_EXEMPLAR_COPY.again(points) : ZH_EXEMPLAR_COPY.button(points);
 
   return (
-    <article aria-labelledby={`${promptId}-h`} className="space-y-4" data-zh-prompt-detail={prompt.id}>
-      <button type="button" onClick={onBack} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+    <article aria-labelledby={`${promptId}-h`} className="max-w-3xl space-y-5" data-zh-prompt-detail={prompt.id}>
+      <button type="button" onClick={onBack} className="inline-flex min-h-11 items-center gap-1 text-meta text-muted underline">
         <ChevronLeft aria-hidden="true" className="size-4" />
         {ZH_WRITING_COPY.pastBack}
       </button>
       <div className="space-y-1">
-        <h3 id={`${promptId}-h`} ref={headingRef} tabIndex={-1} className="text-lg font-semibold break-words outline-none">
+        <h3 id={`${promptId}-h`} ref={headingRef} tabIndex={-1} className="text-section font-bold break-words outline-none">
           {zhWritingPromptLabel(prompt)}
         </h3>
-        <p className="text-sm text-muted">
+        <p className="text-meta text-muted">
           {ZH_WRITING_SECTION_SHORT[prompt.section]}・{prompt.topic}
           {prompt.title_given && `・${ZH_WRITING_COPY.pastTitleGiven(prompt.title_given)}`}
         </p>
@@ -163,23 +165,23 @@ function PromptDetail({
       <div className="space-y-2">
         {prompt.material.map((b, i) =>
           b.kind === 'figure' ? (
-            <div key={i} className="rounded-xl border border-dashed border-line bg-surface-2 p-3 text-[0.95rem]">
+            <div key={i} className="rounded-control bg-surface-2 p-4 text-base">
               <p className="text-xs font-semibold text-muted">{ZH_WRITING_COPY.figureLabel}</p>
               <p className="mt-1 whitespace-pre-wrap break-words">{b.text}</p>
             </div>
           ) : (
-            <div key={i} className={insetBoxCls}>
+            <div key={i} className="py-1">
               {i === 0 && <p className="text-xs font-semibold text-muted">{ZH_WRITING_COPY.materialLabel}</p>}
               <p className="mt-1 whitespace-pre-wrap break-words leading-relaxed">{b.text}</p>
             </div>
           ),
         )}
-        <div className="rounded-control border border-primary/40 bg-surface p-3">
+        <div className="border-t border-line pt-4">
           <p className="text-xs font-semibold text-muted">{ZH_WRITING_COPY.promptLabel}</p>
-          <p className="mt-1 whitespace-pre-wrap break-words leading-relaxed">{prompt.prompt}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words text-lg leading-relaxed">{prompt.prompt}</p>
         </div>
       </div>
-      <div className="text-sm">
+      <div className="text-meta">
         <p className="font-semibold">{ZH_WRITING_COPY.pastLimits}</p>
         {prompt.limits_printed.length > 0 ? (
           <ul className="mt-1 space-y-0.5">
@@ -194,13 +196,13 @@ function PromptDetail({
       <div className="space-y-2" data-testid="zh-prompt-actions">
         {item && (
           <p>
-            <Link to={zhWritingHref(item.case_id)} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+            <Link to={zhWritingHref(item.case_id)} className={btn('link', 'md')}>
               {ZH_WRITING_COPY.pastOpen(done, pending)}
             </Link>
           </p>
         )}
         {full ? (
-          <p className="text-sm text-muted">{ZH_EXEMPLAR_COPY.perCaseFull(ASSIST_LIMITS.zhExemplarsPerCase)}</p>
+          <p className="text-meta text-muted">{ZH_EXEMPLAR_COPY.perCaseFull(ASSIST_LIMITS.zhExemplarsPerCase)}</p>
         ) : pending ? null : confirming ? (
           <ZhExemplarConfirm
             standalone
@@ -217,7 +219,7 @@ function PromptDetail({
           />
         ) : (
           <div className="space-y-2">
-            {done === 0 && <p className="text-sm">{ZH_WRITING_COPY.writeFirst}</p>}
+            {done === 0 && <p className="text-meta">{ZH_WRITING_COPY.writeFirst}</p>}
             <button ref={triggerRef} type="button" onClick={() => setConfirming(true)} className={primaryBtn}>
               {triggerLabel}
             </button>

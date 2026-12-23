@@ -5,21 +5,19 @@
  * 狀態都讀 localStorage（gsat-mock:v1:*），不必下載考卷；只有展開「下載 PDF（考試格式）」時才載入那一份考卷。
  * 別的分頁交卷、開考時（storage 事件）重新讀取，列表跟著更新。
  *
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.8）：仍是 6 個 article（tests/mock.spec.ts 依賴 region「卷別」裡的 article 與 h3），
- * main ≥ ws（58.5rem）時一張一列，排成「列式卡片」：卷別｜狀態（＋最佳成績、最近一次、沿用題標章）｜動作，每列欄寬相同，
- * 看起來就是對齊的表格；不到 ws（1024 寬）維持兩欄卡片。
- * 用卡片自己的寬度判斷（li 是 lg:@container，≥ 48rem 才排成一列；三欄的寬度固定，每一列的欄位才對齊）。全部只加 lg: 起的 class，
- * 只在桌機出現的文字是 hidden lg:…（小而無狀態，R3）；手機像素不變。
+ * 最上面是作答中的那一份（整頁唯一的螢光筆與實心按鈕）；沒有作答中的時候，照建議順序的下一份用實心按鈕。
+ * 一份卷子一列（region「卷別」裡的 6 個 article，tests/mock.spec.ts 依賴 article 與 h3）。桌機主欄夠寬時（li 是 lg:@container，≥ 48rem）
+ * 每列排成同樣欄寬的 grid：卷別｜狀態｜開始｜成績單｜下載 PDF；不夠寬時和手機一樣折行。用同一棵樹，展開中的 PDF 區塊不會重新掛載（R4）。
  */
-import { ChevronRight, CircleAlert, Download, FileText } from 'lucide-react';
-import { Suspense, use, useEffect, useId, useMemo, useState } from 'react';
+import { Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { forgetFailedLoads } from '../../data/client';
 import { loadExam, type Exam } from '../../data/exams';
 import { formatClock, formatDuration } from '../exams/labels';
-import { formatPoints } from '../exams/scoring';
+import { formatPoints, isAnswered } from '../exams/scoring';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { ExamPdfDownload } from '../pdf/ExamPdfDownload';
+import { ResumePaper } from '../math/components/PaperList';
 import { pdfDownloadVisible } from '../pdf/index';
 import { bankMockVisible } from './bank/flags';
 import { formatDateTime, signedPoints } from './format';
@@ -37,7 +35,8 @@ import {
 import { isExpired, remainingSec } from './timer';
 import { useNow } from './useNow';
 import { btn } from '../../components/ui/buttons';
-import { cardCls, cardFrameCls } from '../../components/ui/Card';
+import { Rows, Section, rowsGroupCls } from '../../components/ui/Card';
+import { Mark } from '../../components/ui/Mark';
 
 interface Snapshot {
   active: ReadonlyMap<string, MockAttemptRecord>;
@@ -102,13 +101,13 @@ function shortDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
 }
 
-function StatusLine({ active, done, reuseNotice }: { active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; reuseNotice?: string }) {
+function StatusLine({ active, done, suggested }: { active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; suggested: boolean }) {
   const latest = done[0];
   const best = bestEntry(done);
   return (
-    <p className="text-sm">
+    <p className="text-meta">
       {active ? (
-        <span className="font-semibold text-primary">
+        <span className="font-semibold">
           <Remaining record={active} />
         </span>
       ) : latest ? (
@@ -117,19 +116,15 @@ function StatusLine({ active, done, reuseNotice }: { active: MockAttemptRecord |
           {latest.pendingMax > 0 && <span className="text-muted">（非選擇題還沒自評）</span>}
         </span>
       ) : (
-        <span className="text-muted">未作答</span>
+        <>
+          <span className="text-muted">未作答</span>
+          {suggested && <span className="font-semibold">・建議先寫這份</span>}
+        </>
       )}
-      {/* 桌機的列式卡片：最佳成績與最近一次（每個值自帶短標籤）、沿用題的小標章（全文放 title）。 */}
+      {/* 桌機：最佳成績與最近一次（每個值自帶短標籤）。 */}
       {best && latest && (
         <span className="hidden text-muted lg:@3xl:block">
           最佳 <span className="tabular-nums">{formatPoints(best.raw)}</span> 分{levelText(best)}・最近 {shortDate(latest.submittedAt)}
-        </span>
-      )}
-      {reuseNotice && (
-        <span title={reuseNotice} className="mt-1 hidden w-fit items-center gap-1 rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg lg:@3xl:flex">
-          <CircleAlert aria-hidden="true" className="size-3.5" />
-          沿用題提醒
-          <span className="sr-only">：{reuseNotice}</span>
         </span>
       )}
     </p>
@@ -145,20 +140,13 @@ function PaperPdf({ paper }: { paper: MockPaper }) {
   const examPromise = useMemo(() => (open ? loadExam(paper.examId) : null), [open, paper.examId, retry]);
   if (!visible) return null;
   return (
-    <div className="border-t border-line pt-3 lg:@3xl:col-span-full">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={`${id}-panel`}
-        onClick={() => setOpen((v) => !v)}
-        className={btn('secondary', 'sm')}
-      >
-        <Download aria-hidden="true" className="size-4" />
+    <>
+      <button type="button" aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen((v) => !v)} className={btn('link', 'sm')}>
         下載 PDF（考試格式）
         <span className="sr-only">：{paper.label}</span>
       </button>
       {open && examPromise && (
-        <div id={`${id}-panel`} className="mt-3">
+        <div id={`${id}-panel`} className="basis-full pb-2 lg:@3xl:col-span-full">
           <DataErrorBoundary
             key={retry}
             onRetry={() => {
@@ -168,7 +156,7 @@ function PaperPdf({ paper }: { paper: MockPaper }) {
           >
             <Suspense
               fallback={
-                <p role="status" className="text-sm text-muted">
+                <p role="status" className="text-meta text-muted">
                   考卷載入中…
                 </p>
               }
@@ -178,140 +166,155 @@ function PaperPdf({ paper }: { paper: MockPaper }) {
           </DataErrorBoundary>
         </div>
       )}
-    </div>
+    </>
   );
 }
 
 function PaperPdfLoaded({ paper, examPromise }: { paper: MockPaper; examPromise: Promise<Exam> }) {
   const exam = use(examPromise);
   const meta = useMemo(() => mockPdfMeta(paper, false), [paper]);
-  return <ExamPdfDownload exam={exam} mockMeta={meta} className="bg-surface-2" />;
+  return <ExamPdfDownload exam={exam} mockMeta={meta} />;
 }
 
-function PaperCard({ paper, active, done, order }: { paper: MockPaper; active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; order: number }) {
+/** 「115 學測」→ 年度是大數字，其餘照一般字重（和數學、社會的清單相同）。 */
+function PaperName({ label, mark }: { label: string; mark: boolean }) {
+  const [year = '', ...rest] = label.split(' ');
+  const text = (
+    <>
+      <span className="text-2xl leading-snug font-extrabold tabular-nums">{year}</span> <span className="text-card font-bold">{rest.join(' ')}</span>
+    </>
+  );
+  return mark ? <Mark>{text}</Mark> : text;
+}
+
+function PaperRow({ paper, active, done, suggested }: { paper: MockPaper; active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; suggested: boolean }) {
   const id = useId();
   const latest = done[0];
   return (
     <li className="lg:@container">
       <article
         aria-labelledby={`${id}-title`}
-        className={`${cardFrameCls} p-4 flex h-full flex-col gap-3 lg:@3xl:grid lg:@3xl:grid-cols-[14rem_minmax(0,1fr)_16.5rem] lg:@3xl:items-center lg:@3xl:gap-x-6 lg:@3xl:py-3`}
+        className="flex flex-wrap items-center gap-x-5 py-3 lg:@3xl:grid lg:@3xl:grid-cols-[13rem_minmax(0,1fr)_7rem_5.5rem_auto]"
       >
-        <header className="flex items-start gap-3">
-          <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary tabular-nums">
-            {order}
-          </span>
-          <span className="min-w-0 flex-1">
-            <h3 id={`${id}-title`} className="text-lg font-semibold">
-              {paper.label}
-            </h3>
-            <span className="block text-sm text-muted">
-              {/* 桌機的列式卡片欄寬只有 14rem：「級分對照 115 學年度」整段一起換行，不拆成「級／分對照」。 */}
-              {MOCK_DURATION_MIN} 分鐘・滿分 100 分・<span className="lg:whitespace-nowrap">級分對照 {paper.scaleYear} 學年度</span>
-            </span>
-          </span>
+        <header className="-order-2 min-w-0 flex-1 basis-[calc(100%-8rem)] lg:@3xl:order-none">
+          <h3 id={`${id}-title`}>
+            <PaperName label={paper.label} mark={suggested} />
+          </h3>
+          <p className="text-meta text-muted">
+            級分對照 {paper.scaleYear} 學年度
+          </p>
         </header>
-        <StatusLine active={active} done={done} reuseNotice={paper.reuseNotice} />
+        {/* 手機：名稱與「開始」同一行、狀態與 PDF 在下一行；桌機照 DOM 順序（狀態在中間）。 */}
+        <StatusLine active={active} done={done} suggested={suggested} />
+        <Link to={`/mock/${paper.examId}`} className={btn(suggested ? 'primary' : 'secondary', 'md', '-order-1 lg:@3xl:order-none')}>
+          {active ? '繼續作答' : latest ? '再做一次' : '開始'}
+          <span className="sr-only">：{paper.label}模擬考</span>
+        </Link>
+        {latest ? (
+          <Link to={`/mock/report/${latest.id}`} className={btn('link', 'sm')}>
+            最近成績單
+            <span className="sr-only">：{paper.label}</span>
+          </Link>
+        ) : (
+          <span aria-hidden="true" className="hidden lg:@3xl:block" />
+        )}
+        <PaperPdf paper={paper} />
         {paper.reuseNotice && (
-          <p className="flex gap-2 rounded-xl bg-badge-bg px-3 py-2 text-sm text-badge-fg lg:@3xl:hidden">
-            <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            <span>
-              <strong>沿用題提醒：</strong>
+          <p className="basis-full text-meta text-muted lg:@3xl:col-span-full lg:@3xl:mt-1">
+            <span title={paper.reuseNotice}>
+              <strong className="text-fg">沿用題提醒：</strong>
               {paper.reuseNotice}
             </span>
           </p>
         )}
-        <div className="mt-auto flex flex-wrap items-center gap-2 lg:@3xl:mt-0">
-          <Link
-            to={`/mock/${paper.examId}`}
-            className={btn('primary', 'md')}
-          >
-            {active ? '繼續作答' : latest ? '再做一次' : '開始'}
-            <span className="sr-only">：{paper.label}模擬考</span>
-            <ChevronRight aria-hidden="true" className="size-4" />
-          </Link>
-          {latest && (
-            <Link to={`/mock/report/${latest.id}`} className={btn('secondary', 'sm')}>
-              <FileText aria-hidden="true" className="size-4" />
-              最近成績單
-              <span className="sr-only">：{paper.label}</span>
-            </Link>
-          )}
-        </div>
-        <PaperPdf paper={paper} />
       </article>
     </li>
   );
 }
 
 function HistoryList({ history }: { history: readonly MockHistoryEntry[] }) {
-  const id = useId();
   // 本站自組模擬考看得到時（docs/design/bank-mock.md §2.1）：自組卷只記原始分數，說明改寫。
   const [bankVisible] = useState(bankMockVisible);
   return (
-    <section aria-labelledby={`${id}-title`} className={`${cardCls} lg:max-w-[60rem]`}>
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
-        作答紀錄
-      </h2>
-      <p className="mt-1 text-sm text-muted">
-        只存在這台裝置的瀏覽器（最多 {HISTORY_LIMIT} 筆）；換裝置或清除網站資料就沒有了。
-        {bankVisible ? '歷屆卷的級分是非官方換算；本站自組卷只記原始分數。' : '級分是非官方換算。'}
-      </p>
-      <ol className="mt-3 divide-y divide-line">
+    <Section
+      title="作答紀錄"
+      className="lg:max-w-[60rem]"
+      note={
+        <>
+          只存在這台裝置的瀏覽器（最多 {HISTORY_LIMIT} 筆）；換裝置或清除網站資料就沒有了。
+          {bankVisible ? '歷屆卷的級分是非官方換算；本站自組卷只記原始分數。' : '級分是非官方換算。'}
+        </>
+      }
+    >
+      <Rows as="ol">
         {history.map((entry) => {
           // 自組卷直接解代號得到「本站自組（穩定基礎）B-7Q2MK」，讀屏不會念出 72 個字元的代號。
           const label = mockPaperLabel(entry.paperId);
           return (
-            <li key={entry.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+            <li key={entry.id} className="flex items-center justify-between gap-4 py-2.5">
               <span className="min-w-0">
-                <span className="font-medium">{label}</span>
-                <span className="ml-2 text-sm text-muted">{formatDateTime(entry.submittedAt)}</span>
-                <span className="block text-sm">
-                  <strong className="tabular-nums">{formatPoints(entry.raw)}</strong> 分{levelText(entry)}
+                <span className="font-semibold">{label}</span>
+                <span className="ml-2 text-meta text-muted">{formatDateTime(entry.submittedAt)}</span>
+                <span className="block text-meta">
+                  <strong className="text-base tabular-nums">{formatPoints(entry.raw)}</strong> 分{levelText(entry)}
                   {entry.level !== null && <span className="text-muted">（對照 {entry.scaleYear} 學年度）</span>}
                   {entry.predictedScore !== null && (
                     <span className="text-muted">
                       ・預估 {entry.predictedScore} 分（{signedPoints(entry.raw - entry.predictedScore)}）
                     </span>
                   )}
-                  {entry.pendingMax > 0 && <span className="text-bad">・非選擇題 {formatPoints(entry.pendingMax)} 分未自評</span>}
+                  {entry.pendingMax > 0 && <span className="text-muted">・非選擇題 {formatPoints(entry.pendingMax)} 分未自評</span>}
                 </span>
               </span>
-              <Link to={`/mock/report/${entry.id}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-primary underline-offset-2 hover:underline">
+              <Link to={`/mock/report/${entry.id}`} className={btn('link', 'sm', 'shrink-0')}>
                 成績單
-                <span className="sr-only">：{label}，{formatDateTime(entry.submittedAt)}</span>
-                <ChevronRight aria-hidden="true" className="size-4" />
+                <span className="sr-only">
+                  ：{label}，{formatDateTime(entry.submittedAt)}
+                </span>
               </Link>
             </li>
           );
         })}
-      </ol>
-    </section>
+      </Rows>
+    </Section>
   );
 }
 
-export function MockPaperList() {
+/** 作答中的那一份（好幾份時取最晚開始的）。 */
+function latestActive(active: ReadonlyMap<string, MockAttemptRecord>): MockAttemptRecord | undefined {
+  return [...active.values()].sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
+}
+
+/** note：卷別標題下面的說明（有本站自組模擬考時的一句話與連結）。 */
+export function MockPaperList({ note }: { note?: ReactNode }) {
   const { active, history: all } = useMockSnapshot();
+  const listId = useId();
   // 加強卷的練習性卷子（弱點加強卷、模考格式卷、隨機抽題卷）列在組卷頁的「我的加強卷」，這裡不列（docs/design/weak-paper.md §7.7）。
   const history = all.filter((h) => !isPracticePaperId(h.paperId));
-  const id = useId();
+  const doneOf = (paper: MockPaper) => history.filter((h) => h.paperId === paper.examId);
+  const resume = latestActive(active);
+  // 沒有作答中的卷子時，建議順序裡第一份還沒做過的。
+  const suggested = resume ? undefined : MOCK_PAPERS.find((p) => doneOf(p).length === 0);
   return (
     <>
-      <section aria-labelledby={`${id}-papers`}>
-        <h2 id={`${id}-papers`} className="mb-3 text-lg font-semibold">
-          卷別
+      {resume && (
+        <ResumePaper
+          name={mockPaperLabel(resume.paperId)}
+          to={`/mock/${resume.paperId}`}
+          answered={Object.values(resume.attempt.answers).filter(isAnswered).length}
+          extra={<Remaining record={resume} />}
+        />
+      )}
+      <section aria-labelledby={listId} className="lg:max-w-[60rem]">
+        {note}
+        <h2 className={`${rowsGroupCls} mt-2`}>
+          <span id={listId}>卷別</span>・{MOCK_DURATION_MIN} 分鐘
         </h2>
-        <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:max-w-[60rem] lg:@ws/main:grid-cols-1">
-          {MOCK_PAPERS.map((paper, i) => (
-            <PaperCard
-              key={paper.examId}
-              order={i + 1}
-              paper={paper}
-              active={active.get(paper.examId)}
-              done={history.filter((h) => h.paperId === paper.examId)}
-            />
+        <Rows as="ol">
+          {MOCK_PAPERS.map((paper) => (
+            <PaperRow key={paper.examId} paper={paper} active={active.get(paper.examId)} done={doneOf(paper)} suggested={paper === suggested} />
           ))}
-        </ol>
+        </Rows>
       </section>
       {history.length > 0 && <HistoryList history={history} />}
     </>

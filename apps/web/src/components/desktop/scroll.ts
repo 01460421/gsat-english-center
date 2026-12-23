@@ -2,7 +2,7 @@
  * 桌機的捲動與 sticky 工具（docs/design/desktop-ui.md §3.4、§4.10）。
  *
  * - scrollIntoPane：只捲元素所在的面板（[data-pane-scroll]，分欄時自己捲動的 Pane、分頁面板），不像 scrollIntoView
- *   連整頁一起捲；不在面板裡時才捲 window，並扣掉 sticky 工具列（--session-bar-h）、篩選列（--sticky-bar-h）
+ *   連整頁一起捲；不在面板裡時才捲 window，並扣掉手機頂端列（--top-bar-h）、sticky 工具列（--session-bar-h）、篩選列（--sticky-bar-h）
  *   與資料表 sticky 表頭（--table-head-h）的高度（和 index.css 的 scroll-padding-top 相同）。
  * - scrollAndFocus：先捲、後聚焦。一般的 focus() 會立刻再捲一次 window 與祖先容器，打斷剛開始的平滑捲動，
  *   停的位置也和 scrollIntoPane 算的不同，所以捲動之後的程式焦點移動一律用它（focus 帶 preventScroll）。
@@ -12,12 +12,12 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
 export type ScrollBlock = 'nearest' | 'center' | 'start';
-export type StickyHeightVar = '--session-bar-h' | '--sticky-bar-h' | '--table-head-h' | '--ws-head-h' | '--composer-h';
+export type StickyHeightVar = '--session-bar-h' | '--sticky-bar-h' | '--table-head-h' | '--ws-head-h' | '--composer-h' | '--top-bar-h';
 
 /** 和 index.css 的 scroll-padding-top 一樣，在 sticky 列下方多留的空間。 */
 const GAP_PX = 16;
 
-function prefersReducedMotion(): boolean {
+export function prefersReducedMotion(): boolean {
   return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
@@ -61,7 +61,7 @@ export function scrollIntoPane(el: Element, opts: { block?: ScrollBlock } = {}):
     if (top !== null) pane.scrollTo({ top: Math.max(0, top), behavior });
     return;
   }
-  const reserved = rootVarPx('--session-bar-h') + rootVarPx('--sticky-bar-h') + rootVarPx('--table-head-h') + GAP_PX;
+  const reserved = rootVarPx('--top-bar-h') + rootVarPx('--session-bar-h') + rootVarPx('--sticky-bar-h') + rootVarPx('--table-head-h') + GAP_PX;
   const top = targetScroll(
     block,
     { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY },

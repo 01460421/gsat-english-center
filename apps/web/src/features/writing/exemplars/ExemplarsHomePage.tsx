@@ -15,7 +15,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { LoginPrompt } from '../../account/ui';
-import { BackLink, Notice, card } from '../components/ui';
+import { BackLink, Notice } from '../components/ui';
 import { emptyCustomPromptDraft, promptDraftFrom, type CustomPromptDraft } from '../custom/drafts';
 import { withSnapshot, type PromptFieldError } from '../custom/errors';
 import { useSignedIn } from '../lib/access';
@@ -139,12 +139,10 @@ function Home() {
   );
 
   return (
-    <article className="space-y-5">
+    <article className="space-y-6">
       <div>
         <BackLink to={back.to}>{back.label}</BackLink>
-        <ExemplarsHeader title={EXEMPLARS_TITLE}>
-          <p className="text-[0.95rem]">{EXEMPLARS_INTRO}</p>
-        </ExemplarsHeader>
+        <ExemplarsHeader title={EXEMPLARS_TITLE} intro={<p className="max-w-3xl text-muted">{EXEMPLARS_INTRO}</p>} />
       </div>
 
       {readOnly ? (
@@ -162,7 +160,7 @@ function Home() {
             </Notice>
           )}
           {target ? (
-            <div className={card}>
+            <div>
               <ExemplarConfirm
                 key={target.kind === 'site' ? `site:${target.groupId}` : `custom:${JSON.stringify(target.prompt)}`}
                 target={target}
@@ -182,7 +180,7 @@ function Home() {
               />
             </div>
           ) : (
-            <section aria-label="選擇題目" className={card}>
+            <section aria-label="選擇題目">
               <Tabs
                 label="題目從哪裡來"
                 value={tab}
@@ -199,7 +197,7 @@ function Home() {
 
       {signedIn && <ExemplarHistory />}
 
-      <p className="text-sm text-muted">{EXEMPLAR_FOOTER}</p>
+      <p className="text-meta text-muted">{EXEMPLAR_FOOTER}</p>
     </article>
   );
 }

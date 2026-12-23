@@ -48,7 +48,7 @@ function fieldId(base: string, field: ZhPasteField): string {
 function HitPreview({ text, ranges }: { text: string; ranges: ReadonlyArray<readonly [number, number]> }) {
   return (
     <div className="mt-2 space-y-1">
-      <p className="text-sm">{ZH_WRITING_COPY.hitTitle}</p>
+      <p className="text-meta">{ZH_WRITING_COPY.hitTitle}</p>
       <p className="max-h-64 overflow-y-auto rounded-control border border-bad-line bg-surface p-3 whitespace-pre-wrap break-words">
         <ZhText text={text} marks={ranges.map(([start, end]) => ({ start, end, active: true }))} />
       </p>
@@ -129,7 +129,7 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
   const errorText = (field: ZhPasteField) => {
     const p = problemOf(field);
     return (
-      <p id={`${fieldId(base, field)}-error`} role={p ? 'alert' : undefined} className={p ? 'text-sm font-medium text-bad' : 'sr-only'}>
+      <p id={`${fieldId(base, field)}-error`} role={p ? 'alert' : undefined} className={p ? 'text-meta font-medium text-bad' : 'sr-only'}>
         {p?.message ?? ''}
       </p>
     );
@@ -145,7 +145,7 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
   );
   const limitInput = (key: 'q1' | 'body' | 'lines', label: string) => (
     <label className="block min-w-0">
-      <span className="text-sm font-medium">{label}</span>
+      <span className="text-meta font-medium">{label}</span>
       <input
         id={key === 'body' ? fieldId(base, 'limits') : undefined}
         value={draft[key]}
@@ -163,19 +163,19 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
   );
 
   return (
-    <div className="space-y-5">
+    <div className="max-w-3xl space-y-6">
       <form
         noValidate
-        className="space-y-5"
+        className="space-y-6"
         onSubmit={(e) => {
           e.preventDefault();
           next();
         }}
       >
-        <p className="text-sm text-muted">{ZH_WRITING_COPY.pasteIntro}</p>
+        <p className="text-meta text-muted">{ZH_WRITING_COPY.pasteIntro}</p>
         <fieldset id={fieldId(base, 'section')} aria-describedby={`${fieldId(base, 'section')}-hint ${fieldId(base, 'section')}-error`}>
-          <legend className="font-semibold">{ZH_WRITING_COPY.sectionLegend}</legend>
-          <p id={`${fieldId(base, 'section')}-hint`} className="text-sm text-muted">
+          <legend className="font-bold">{ZH_WRITING_COPY.sectionLegend}</legend>
+          <p id={`${fieldId(base, 'section')}-hint`} className="text-meta text-muted">
             {ZH_WRITING_COPY.sectionHint}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -201,10 +201,10 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
         </fieldset>
 
         <div>
-          <label htmlFor={fieldId(base, 'prompt')} className="font-semibold">
+          <label htmlFor={fieldId(base, 'prompt')} className="font-bold">
             {ZH_WRITING_COPY.promptField}
           </label>
-          <p id={`${fieldId(base, 'prompt')}-hint`} className="text-sm text-muted">
+          <p id={`${fieldId(base, 'prompt')}-hint`} className="text-meta text-muted">
             {ZH_WRITING_COPY.promptHint}
           </p>
           <textarea
@@ -223,10 +223,10 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
         </div>
 
         <div>
-          <label htmlFor={fieldId(base, 'material')} className="font-semibold">
+          <label htmlFor={fieldId(base, 'material')} className="font-bold">
             {ZH_WRITING_COPY.materialField}
           </label>
-          <p id={`${fieldId(base, 'material')}-hint`} className="text-sm text-muted">
+          <p id={`${fieldId(base, 'material')}-hint`} className="text-meta text-muted">
             {ZH_WRITING_COPY.materialHint}
           </p>
           <textarea
@@ -245,8 +245,8 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
         </div>
 
         <fieldset>
-          <legend className="font-semibold">{ZH_WRITING_COPY.limitsLegend}</legend>
-          <p id={`${fieldId(base, 'limits')}-hint`} className="text-sm text-muted">
+          <legend className="font-bold">{ZH_WRITING_COPY.limitsLegend}</legend>
+          <p id={`${fieldId(base, 'limits')}-hint`} className="text-meta text-muted">
             {ZH_WRITING_COPY.limitsHint(ZH_EXEMPLAR_DEFAULT_LIMITS.q1Chars, ZH_EXEMPLAR_DEFAULT_LIMITS.q2Chars, SHEET_LINES)}
           </p>
           <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -260,7 +260,7 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
 
         {!confirmInput && (
           <div className="space-y-2">
-            <p className="text-sm">{ZH_WRITING_COPY.writeFirst}</p>
+            <p className="text-meta">{ZH_WRITING_COPY.writeFirst}</p>
             <button ref={nextRef} type="submit" className={primaryBtn}>
               {ZH_WRITING_COPY.next}
             </button>

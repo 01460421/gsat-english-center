@@ -9,6 +9,9 @@ import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useParams, useSearchParams } from 'react-router';
+import { Alert } from '../../components/ui/Alert';
+import { btn } from '../../components/ui/buttons';
+import { Rows, Section, calloutCls } from '../../components/ui/Card';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
@@ -18,32 +21,31 @@ import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { SetupPanel } from '../math/components/SetupPanel';
 import { clearSocialAttempt, loadSocialAttempt, socialAttemptPersistence, submitSocialAttempt } from './attempt';
-import { FilterBar, PaperHeader, PaperSections, QuestionNav, ResultSummary, SocialSourceNote } from './components/PaperParts';
+import { FilterBar, PaperHeader, PaperSections, ResultSummary, SocialSourceNote, goToSocialItem, useSocialSections } from './components/PaperParts';
 import { loadSocialPaper, type SocialPaper } from './data';
 import { SUBJECT_SHORT_LABELS, filterSections, parseFilter, type SocialFilter } from './filter';
 
 function Structure({ paper }: { paper: SocialPaper }) {
   const items = socialItems(paper);
   return (
-    <section aria-label="卷子結構" className="space-y-3 rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-semibold">卷子結構</h2>
-      <ul className="grid grid-cols-1 gap-1.5 text-sm">
+    <Section title="卷子結構">
+      <Rows className="max-w-xl">
         {paper.sections.map((s) => (
-          <li key={s.id} className="flex justify-between gap-3 rounded-lg bg-surface-2 px-3 py-1.5">
+          <li key={s.id} className="flex justify-between gap-3 py-2">
             <span>{s.title}</span>
             <span className="shrink-0 text-muted tabular-nums">
               {s.groups.reduce((n, g) => n + g.items.length, 0)} 題・{s.points_total} 分
             </span>
           </li>
         ))}
-      </ul>
-      <ul className="ml-5 list-disc space-y-1 text-sm">
+      </Rows>
+      <ul className="mt-4 ml-5 list-disc space-y-1.5">
         <li>分科：{SOCIAL_SUBJECTS.map((s) => `${SUBJECT_SHORT_LABELS[s]} ${items.filter((i) => i.subject === s).length} 題`).join('、')}（本站依題目內容標示）。</li>
         <li>單選題答對得該題分數，答錯或沒有作答是零分。</li>
         <li>非選擇題請在紙上作答，本站不給分，也不提供官方參考答案。</li>
         <li>目前還沒有詳解；看答案時會顯示正確答案與全國答對率。</li>
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -60,6 +62,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   const { subject, level } = filter;
   const sections = useMemo(() => (canFilter ? filterSections(paper.sections, { subject, level }) : paper.sections), [paper, canFilter, subject, level]);
   const items = useMemo(() => socialItems(paper), [paper]);
+  const bar = useSocialSections(sections);
   const shown = sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0);
 
   const setFilter = (next: SocialFilter) => {
@@ -85,7 +88,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   return (
     <div className="space-y-6">
       {resumed && !submitted && (
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-primary-soft px-4 py-2 text-sm">
+        <p className="flex flex-wrap items-center gap-x-3 text-meta text-muted">
           <span>
             已接續上次的作答進度（{mode === 'exam' ? '考試模式' : '練習模式'}，已答 {answered} 題）。
           </span>
@@ -93,50 +96,44 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
         </p>
       )}
       {!persisted && (
-        <p role="status" className="rounded-xl border border-bad/40 bg-bad/10 px-4 py-2 text-sm text-bad">
+        <Alert tone="error" role="status">
           這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
-        </p>
+        </Alert>
       )}
-      {submitted ? (
+      {/* 交卷後工具列留著：題號標出對錯，用來檢討。 */}
+      <PaperToolbar
+        answered={answered}
+        total={items.filter((i) => i.type === 'single').length}
+        itemsLabel="選擇題"
+        sections={bar.sections}
+        currentId={bar.currentId}
+        onJump={goToSocialItem}
+        onSubmit={onSubmit}
+      />
+      {submitted && (
         <ResultSummary
           paper={paper}
           headingRef={headingRef}
           actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />}
         />
-      ) : (
-        <PaperToolbar answered={answered} total={items.filter((i) => i.type === 'single').length} itemsLabel="選擇題" onSubmit={onSubmit} />
       )}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-6">
-        <div className="min-w-0 space-y-6">
-          {canFilter && <FilterBar filter={filter} onChange={setFilter} shown={shown} total={items.length} />}
-          {shown === 0 ? (
-            <div className="rounded-2xl border border-dashed border-line p-6 text-center text-muted">
-              <p>這份卷子沒有符合條件的題目。</p>
-              <button type="button" onClick={() => setFilter({ subject: null, level: null })} className="mt-2 inline-flex min-h-11 items-center text-primary underline underline-offset-2">
-                列出全部題目
-              </button>
-            </div>
-          ) : (
-            <>
-              <details className="rounded-2xl border border-line bg-surface px-4 lg:hidden [&[open]]:pb-4">
-                <summary className="cursor-pointer py-2.5 font-semibold">題號一覽</summary>
-                <QuestionNav sections={sections} />
-              </details>
-              <PaperSections paper={paper} sections={sections} />
-            </>
-          )}
-          {!submitted && (
-            <div className="flex justify-end">
-              <ClearControl onClear={onClear} />
-            </div>
-          )}
-        </div>
-        <aside className="hidden lg:block">
-          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-3">
-            <p className="mb-2 text-sm font-semibold">題號一覽</p>
-            <QuestionNav sections={sections} />
+      <div className="space-y-8 lg:max-w-3xl">
+        {canFilter && <FilterBar filter={filter} onChange={setFilter} shown={shown} total={items.length} />}
+        {shown === 0 ? (
+          <div className={calloutCls}>
+            <p>這份卷子沒有符合條件的題目。</p>
+            <button type="button" onClick={() => setFilter({ subject: null, level: null })} className={btn('link', 'sm')}>
+              列出全部題目
+            </button>
           </div>
-        </aside>
+        ) : (
+          <PaperSections paper={paper} sections={sections} />
+        )}
+        {!submitted && (
+          <div className="flex justify-end">
+            <ClearControl onClear={onClear} />
+          </div>
+        )}
       </div>
       <SocialSourceNote paper={paper} />
     </div>
@@ -157,13 +154,13 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
   return (
     <>
       <title>{`${paper.year} 社會｜社會歷屆試題｜${APP_NAME}`}</title>
-      <PaperHeader paper={paper} />
+      <PaperHeader paper={paper} compact={session.store !== null} />
       {session.store ? (
         <AttemptContext value={session.store}>
           <ActiveSession paper={paper} resumed={session.resumed} onClear={clear} />
         </AttemptContext>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-8">
           <SetupPanel
             timeMinutes={paper.time_minutes}
             hints={{
@@ -189,8 +186,11 @@ function PaperNotFound() {
   return (
     <section className="py-6">
       <title>{`找不到這份卷子｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這份卷子</h1>
+      <h1 className="text-title">找不到這份卷子</h1>
       <p className="mt-2 text-muted">網址裡的卷子代號可能打錯了。目前有 111–115 學年度的卷子。</p>
+      <Link to="/social" className={btn('primary', 'md', 'mt-5')}>
+        看全部卷子
+      </Link>
     </section>
   );
 }
@@ -201,7 +201,7 @@ export default function SocialPaperPage() {
   const promise = useMemo(() => loadSocialPaper(paperId), [paperId, retry]);
   return (
     <article>
-      <Link to="/social" className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+      <Link to="/social" className={btn('link', 'sm', 'mb-2')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         社會歷屆試題列表
       </Link>
@@ -215,7 +215,7 @@ export default function SocialPaperPage() {
       >
         <Suspense
           fallback={
-            <div className="py-10 text-center">
+            <div className="min-h-dvh py-10 text-center">
               <h1 className="sr-only">社會歷屆試題</h1>
               <p role="status" className="text-muted">
                 卷子載入中…

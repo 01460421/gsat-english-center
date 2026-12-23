@@ -26,7 +26,7 @@ import {
 } from '@gsat/shared';
 import { useId, useState } from 'react';
 import { HintSteps } from '../../components/AnalysisView';
-import { AnalysisSection, VerdictBadge, secondaryBtn } from '../../components/parts';
+import { AnalysisSection, VerdictBadge } from '../../components/parts';
 import { CardTable, zhCardLayout } from './components/CardTable';
 import { MultiScoreLine } from './components/MultiScoreLine';
 import { LocateQuote } from './components/LocateQuote';
@@ -36,6 +36,7 @@ import { CertaintyNote, DoubtReplies, SectionTag, TestedSection, TipsSection, Ty
 import { btn } from '../../../../components/ui/buttons';
 import { cardFrameCls } from '../../../../components/ui/Card';
 import { alertCls } from '../../../../components/ui/Alert';
+import { Disclosure } from '../../../../components/ui/Disclosure';
 
 /**
  * 子模式改了（單選 → 多選，0 點）之後的一題：依已存的逐選項判定與答案重算多選計分與「你」欄（純函式，測試用）。
@@ -75,7 +76,7 @@ function AnswerLine({ item }: { item: ZhChoiceItemView }) {
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="font-semibold">{/^[A-E]+$/.test(key.text) ? [...key.text].map((l) => `(${l})`).join('') : key.text}</span>
-      {key.from === 'student' ? <span className="text-sm text-muted">（你提供的答案）</span> : <CertaintyNote certainty={key.certainty} />}
+      {key.from === 'student' ? <span className="text-meta text-muted">（你提供的答案）</span> : <CertaintyNote certainty={key.certainty} />}
     </p>
   );
 }
@@ -101,7 +102,7 @@ function Warnings({ item, onSwitchToMulti, switching }: { item: ZhChoiceItemView
         <li key={w} className="space-y-1">
           <p>{ZH_ITEM_WARNING_TEXT[w]}</p>
           {w === 'multi_suspect' && onSwitchToMulti && (
-            <button type="button" onClick={onSwitchToMulti} disabled={switching} className={`${secondaryBtn} border-badge-fg/40 bg-surface text-fg`}>
+            <button type="button" onClick={onSwitchToMulti} disabled={switching} className={btn('secondary', 'sm')}>
               {switching ? '改成多選中…' : '改成多選重看（0 點）'}
             </button>
           )}
@@ -141,24 +142,24 @@ function ChoiceItem({
   // 你的答案錯在哪（模型的診斷常直接寫出正解）：先看提示時收進「看完整解析」。
   const diagnosis = (
     <div className="space-y-1">
-      <h4 className="font-semibold">{headline}</h4>
-      {codes.length > 0 && <p className="text-sm text-muted">錯因：{codes.join('、')}</p>}
+      <h4 className="font-bold">{headline}</h4>
+      {codes.length > 0 && <p className="text-meta text-muted">錯因：{codes.join('、')}</p>}
       {item.diagnosis.summary_zh && <p className="font-medium break-words">{item.diagnosis.summary_zh}</p>}
       {item.diagnosis.detail_zh && <p className="break-words">{item.diagnosis.detail_zh}</p>}
     </div>
   );
   return (
-    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} p-4 space-y-3`} data-zh-item={item.label}>
+    <section aria-labelledby={`${bodyId}-h`} className={`${cardFrameCls} space-y-4 py-5 first:border-t-0 first:pt-0`} data-zh-item={item.label}>
       <div className="flex flex-wrap items-center gap-2">
-        <h3 id={`${bodyId}-h`} className="text-base font-semibold">
+        <h3 id={`${bodyId}-h`} className={single ? 'sr-only' : 'text-card font-bold'}>
           {single ? '解析' : zhItemTitle(item.display_label)}
         </h3>
         <SectionTag section={item.item_type} />
-        <span className="text-sm text-muted">{ZH_CHOICE_MODE_LABELS[item.choice_mode]}</span>
+        <span className="text-meta text-muted">{ZH_CHOICE_MODE_LABELS[item.choice_mode]}</span>
         <VerdictBadge status={item.verdict} />
         {item.verdict_basis !== 'none' && <span className="text-xs text-muted">{ZH_VERDICT_BASIS_TEXT[item.verdict_basis]}</span>}
       </div>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-sm">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-meta">
         <dt className="text-muted">你的答案</dt>
         <dd>{item.student_answer ? <span className="font-semibold">{[...item.student_answer].map((l) => `(${l})`).join('')}</span> : <span className="text-muted">未作答</span>}</dd>
       </dl>
@@ -188,7 +189,7 @@ function ChoiceItem({
         ))}
         {item.solution_steps.length > 0 && (
           <div className="space-y-1">
-            <h4 className="font-semibold">正確解法</h4>
+            <h4 className="font-bold">正確解法</h4>
             <ol className="space-y-2">
               {item.solution_steps.map((step, i) => (
                 <li key={i} className="flex gap-2">
@@ -209,9 +210,9 @@ function ChoiceItem({
           </div>
         )}
         <div className="space-y-1">
-          <h4 className="font-semibold">{item.judge_labels ? '敘述判定' : '逐選項判定'}</h4>
+          <h4 className="font-bold">{item.judge_labels ? '敘述判定' : '逐選項判定'}</h4>
           {item.judge_labels && (
-            <p className="text-sm text-muted">
+            <p className="text-meta text-muted">
               用題目的標籤：{item.judge_labels.positive}／{item.judge_labels.negative}／{item.judge_labels.unknown}
             </p>
           )}
@@ -229,12 +230,12 @@ function ChoiceItem({
         </div>
         {combo && (
           <div className="space-y-1">
-            <h4 className="font-semibold">推出組合</h4>
+            <h4 className="font-bold">推出組合</h4>
             <p className="break-words">{combo}</p>
           </div>
         )}
         <div className="space-y-1">
-          <h4 className="font-semibold">正確答案</h4>
+          <h4 className="font-bold">正確答案</h4>
           <AnswerLine item={item} />
           {item.multi_score && <MultiScoreLine score={item.multi_score} />}
         </div>
@@ -291,10 +292,9 @@ export function ZhChoiceView({
       <DoubtReplies replies={analysis.doubt_replies} />
       {shared.length > 0 && !common.hintFirst && <div className="space-y-3">{sharedTables}</div>}
       {shared.length > 0 && common.hintFirst && (
-        <details className="rounded-card border border-line bg-surface px-4 py-2" data-zh-shared-cards>
-          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">看完整解析：整組共用的題型卡</summary>
-          <div className="space-y-3 pb-2">{sharedTables}</div>
-        </details>
+        <Disclosure summary="看完整解析：整組共用的題型卡" data-zh-shared-cards>
+          <div className="space-y-3">{sharedTables}</div>
+        </Disclosure>
       )}
       <AnalysisSection title={single ? '解析' : '逐題解析'}>
         <div className="space-y-3">

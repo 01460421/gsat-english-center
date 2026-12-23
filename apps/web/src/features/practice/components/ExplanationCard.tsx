@@ -6,7 +6,7 @@
  *   4. 提示階梯（作答時沒打開的也一起列出）。
  * 「加入複習」要等登入與單字卡同步後再做；詞彙題答錯的正解字已經自動收進單字錯題本（mistakes.ts）。
  */
-import { Bot, Crosshair } from 'lucide-react';
+import { Crosshair } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { hasExplanationText, type ExplanationItem } from '../../../data/bank';
 import type { OptionLetter, OptionMap, QuestionGroup } from '../../../data/exams';
@@ -17,14 +17,9 @@ import { btn } from '../../../components/ui/buttons';
 
 export function Section({ step, title, children }: { step: number; title: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2">
-      <span aria-hidden="true" className="mt-0.5 inline-flex size-6 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">
-        {step}
-      </span>
-      <div className="min-w-0">
-        <h4 className="text-sm font-semibold">{title}</h4>
-        <div className="mt-1 space-y-2 text-[0.95rem]">{children}</div>
-      </div>
+    <div data-step={step}>
+      <h4 className="text-meta font-bold">{title}</h4>
+      <div className="mt-1 space-y-2">{children}</div>
     </div>
   );
 }
@@ -33,7 +28,7 @@ export function OptionLabel({ letter, options }: { letter: string; options: Opti
   const text = options?.[letter as OptionLetter];
   return (
     <span className="font-semibold">
-      ({letter}){text !== undefined && <> <RichText text={text} variant="inline" className="inline" /></>}
+      ({letter}){text !== undefined && <> <RichText text={text} variant="inline" className="inline" lang="en" /></>}
     </span>
   );
 }
@@ -45,20 +40,11 @@ export function OptionLabel({ letter, options }: { letter: string; options: Opti
 export function CardShell({ label, hintsUsed, byline, children }: { label: string; hintsUsed: number; byline?: string | null; children: ReactNode }) {
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} className="space-y-3 rounded-xl border border-line bg-surface-2/50 p-3" data-testid="explanation-card">
-      <h3 id={titleId} className="flex flex-wrap items-center gap-2 font-semibold">
+    <section aria-labelledby={titleId} className="mt-1 space-y-4 rounded-control bg-surface-2 px-4 py-4" data-testid="explanation-card">
+      <h3 id={titleId} className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-bold">
         <span>第 {label} 題解析</span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">
-          {byline ? (
-            byline
-          ) : (
-            <>
-              <Bot aria-hidden="true" className="size-3.5" />
-              AI 撰寫
-            </>
-          )}
-        </span>
-        {hintsUsed > 0 && <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-normal text-muted">作答時用了 {hintsUsed} 層提示</span>}
+        <span className="text-xs font-normal text-muted">{byline ? byline : 'AI 撰寫'}</span>
+        {hintsUsed > 0 && <span className="text-xs font-normal text-muted">作答時用了 {hintsUsed} 層提示</span>}
       </h3>
       {children}
     </section>
@@ -68,9 +54,9 @@ export function CardShell({ label, hintsUsed, byline, children }: { label: strin
 /** 一句逐字證據（英文原句）。from：證據出自圖表或表格時的小標籤。 */
 export function EvidenceQuote({ text, from, tone = 'ok' }: { text: string; from?: string | null; tone?: 'ok' | 'muted' }) {
   return (
-    <li lang="en" className={`border-l-4 px-2 py-1 break-words ${tone === 'ok' ? 'border-ok bg-ok-soft' : 'border-line bg-surface'}`}>
+    <li lang="en" className={`border-l-2 py-0.5 pl-3 font-exam text-[1.0625rem] leading-relaxed break-words ${tone === 'ok' ? 'border-ok' : 'border-line-strong'}`}>
       {from && (
-        <span lang="zh-Hant" className="mr-1.5 rounded-full bg-surface px-1.5 py-0.5 text-xs text-muted">
+        <span lang="zh-Hant" className="mr-1.5 font-sans text-xs text-muted">
           {from}
         </span>
       )}
@@ -95,7 +81,7 @@ export function EvidenceBlock({
 }) {
   return (
     <div>
-      <p className="text-sm text-muted">證據句</p>
+      <p className="text-meta text-muted">證據句</p>
       <ul className="mt-1 space-y-1">
         {evidence.map((e, i) => (
           <EvidenceQuote key={i} text={e} from={evidenceSource?.(e) ?? null} />
@@ -105,7 +91,7 @@ export function EvidenceBlock({
         <button
           type="button"
           onClick={() => onLocateEvidence(label)}
-          className={btn('secondary', 'sm', 'mt-2')}
+          className={btn('link', 'sm', 'mt-1')}
         >
           <Crosshair aria-hidden="true" className="size-4" />
           在文中標出證據句
@@ -188,7 +174,7 @@ export function ExplanationCard({
     const quotes = optionEvidence[letter as OptionLetter] ?? [];
     return (
       <>
-        {code && <span className="ml-1 rounded-full bg-surface px-2 py-0.5 text-xs text-muted">誘答類型：{code}</span>}
+        {code && <span className="ml-1 text-meta text-muted">誘答類型：{code}</span>}
         {quotes.length > 0 && (
           <ul className="mt-1 space-y-1">
             {quotes.map((e, i) => (
@@ -205,11 +191,9 @@ export function ExplanationCard({
       <Section step={1} title="正解依據">
         <p className="break-words">{item.explanation_zh}</p>
         {badges.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5" aria-label="考點">
+          <ul className="flex flex-wrap gap-x-4 gap-y-0.5 text-meta text-muted" aria-label="考點">
             {badges.map((b) => (
-              <li key={b} className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted">
-                {b}
-              </li>
+              <li key={b}>{b}</li>
             ))}
           </ul>
         )}
@@ -219,14 +203,14 @@ export function ExplanationCard({
       {(wrongChosen !== null || otherNotes.length > 0) && (
         <Section step={2} title={wrongChosen !== null ? '你選的為什麼錯' : '其他選項為什麼錯'}>
           {wrongChosen !== null && (
-            <div className="rounded-lg border border-bad-line bg-bad-soft px-2 py-1 break-words">
-              <span className="text-sm font-semibold text-bad">你選的 </span>
+            <div className="rounded-nav bg-bad-soft px-3 py-2 break-words">
+              <span className="text-meta font-semibold text-bad">你選的 </span>
               <OptionLabel letter={wrongChosen} options={options} />：{notes[wrongChosen as OptionLetter] ?? '這個選項放進空格，語意或文法不通。'}
               {optionDetail(wrongChosen)}
             </div>
           )}
           {otherNotes.length > 0 && (
-            <ul className="space-y-1" aria-label="其他錯誤選項">
+            <ul className="space-y-1.5" aria-label="其他錯誤選項">
               {otherNotes.map((l) => (
                 <li key={l} className="break-words">
                   <OptionLabel letter={l} options={options} />

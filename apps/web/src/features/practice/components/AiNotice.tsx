@@ -8,7 +8,7 @@
  *     表格照原樣用了它的數值，CC BY 的標示要寫授權）；
  *     交卷後在同一個位置放「全文中譯」（展開才看得到，作答中不顯示，免得直接看中文作答）。
  */
-import { Bot, ExternalLink, Languages } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 import { useId } from 'react';
 import type { PracticeGroupFile, PracticeReference } from '../../../data/bank';
 import { AI_ITEMS_NOTICE, AI_PASSAGE_NOTICE, AI_REFERENCES_NOTICE } from '../labels';
@@ -27,14 +27,14 @@ const ROLE_LABELS: Record<PracticeGroupFile['provenance']['sources'][number]['ro
 function References({ references }: { references: readonly PracticeReference[] }) {
   const titleId = useId();
   return (
-    <div className="rounded-lg bg-surface-2 px-3 py-2" data-testid="references">
+    <div className="pt-1" data-testid="references">
       <p id={titleId} className="font-semibold text-fg">
         參考資料
       </p>
       <ol aria-labelledby={titleId} className="mt-1 ml-5 list-decimal space-y-1">
         {references.map((r) => (
           <li key={r.url} className="break-words">
-            <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-primary underline" lang="en">
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-fg underline" lang="en">
               {r.publisher}: {r.title}
               <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3 align-baseline" />
               <span lang="zh-Hant" className="sr-only">
@@ -64,11 +64,8 @@ export function AiSourceNote({ file, items = false }: { file: PracticeGroupFile;
   const references = pv.references ?? [];
   const notice = references.length > 0 ? AI_REFERENCES_NOTICE : items ? AI_ITEMS_NOTICE : AI_PASSAGE_NOTICE;
   return (
-    <div className="space-y-2 border-t border-line pt-2 text-sm text-muted" data-testid="ai-source-note">
-      <p className="flex items-start gap-1.5">
-        <Bot aria-hidden="true" className="mt-1 size-4 shrink-0" />
-        <span>{notice}</span>
-      </p>
+    <div className="space-y-2 border-t border-line pt-3 text-meta text-muted" data-testid="ai-source-note">
+      <p>{notice}</p>
       {references.length > 0 && <References references={references} />}
       {adapted && pv.attribution_text && (
         <p className="break-words" data-testid="attribution">
@@ -83,7 +80,7 @@ export function AiSourceNote({ file, items = false }: { file: PracticeGroupFile;
         <ul className="flex flex-wrap gap-x-3">
           {pv.sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-primary underline">
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-fg underline">
                 {ROLE_LABELS[s.role]}
                 <ExternalLink aria-hidden="true" className="size-3" />
                 <span className="sr-only">（另開新分頁）</span>
@@ -99,13 +96,13 @@ export function AiSourceNote({ file, items = false }: { file: PracticeGroupFile;
 /** 全文中譯（交卷後才有）。 */
 export function TranslationDetails({ text }: { text: string }) {
   return (
-    <details className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-[0.95rem]">
-      <summary className="flex cursor-pointer items-center gap-1.5 font-medium text-primary">
-        <Languages aria-hidden="true" className="size-4" />
-        全文中譯
+    <details className="group">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-semibold">
+        <span className="underline decoration-1 underline-offset-4">全文中譯</span>
         <span className="text-xs font-normal text-muted">（AI 翻譯）</span>
+        <ChevronDown aria-hidden="true" className="size-4 text-muted group-open:rotate-180" />
       </summary>
-      <div className="mt-2 space-y-2 leading-relaxed">
+      <div className="mt-1 space-y-2 rounded-control bg-surface-2 px-4 py-3 leading-relaxed">
         {text
           .split('\n')
           .filter((p) => p.trim() !== '')

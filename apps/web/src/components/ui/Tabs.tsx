@@ -1,10 +1,10 @@
 /**
- * 選擇控制項（docs/design/css-overhaul.md §4.5、§4.9；desktop-polish §2.8）：一個角色一種樣式，實心主色只給主要按鈕。
+ * 選擇控制項（docs/design/highlighter-redesign.md §1、§6）：一個角色一種樣式，實心墨色只給主要按鈕；選中一定差在字重、填色或框線。
  *
  *   換頁或換視圖  SubNav（<nav>＋連結＋aria-current）／PaneTabs（tablist）：底線分頁。高 44（桌機 40）、14px 600；
- *                目前＝主色字＋2px 主色底線；其他 muted，hover fg；整列下方 1px line；手機放不下時橫向捲動
- *   切換模式      Segmented：surface-2 軌道裡的膠囊；選中＝surface 底＋line-strong 框＋fg 600；手機撐滿寬度、每段 44 高
- *   篩選          ChoiceChip：line-strong 外框膠囊；選中＝primary-soft 底＋primary 字與框＋600；手機 44 高、桌機 32
+ *                目前＝墨色字＋700＋3px 墨色底線；其他 muted，hover fg；整列下方 1px line；手機放不下時橫向捲動
+ *   切換模式      Segmented：surface-2 軌道；選中＝surface 底＋line-strong 框＋fg 600；手機撐滿寬度、每段 44 高
+ *   篩選          ChoiceChip：line-strong 外框、圓角 8；選中＝primary-soft 底＋墨色框＋600；手機 44 高、桌機 32
  *   難度          tierTileCls：方塊；選中＝primary-soft 底＋2px primary 框
  *
  * 選中狀態從元素自己的語意讀（不另外存）：has-[:checked]（label 包 radio／checkbox）、aria-pressed（切換鈕）、
@@ -21,14 +21,15 @@ import { Link, type To } from 'react-router';
 export const tabListCls = 'flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]';
 
 const TAB_BASE =
-  '-mb-px inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-meta font-semibold whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none lg:min-h-10';
-const TAB_ON = 'border-primary text-primary forced-colors:border-[color:Highlight]';
-const TAB_OFF = 'border-transparent text-muted hover:text-fg';
+  '-mb-px inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-3 px-3 text-meta font-semibold whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none';
+const TAB_ON = 'border-primary font-bold text-primary forced-colors:border-[color:Highlight]';
+/** 高對比模式會把透明框線換成系統色，沒選的指定成 Canvas（看不見）。 */
+const TAB_OFF = 'border-transparent text-muted hover:text-fg forced-colors:border-[color:Canvas]';
 
 /** 一個分頁；selected 不給時看 aria-current="page"（SubNav 的連結）。 */
 export function tabCls(selected?: boolean): string {
   if (selected === undefined) {
-    return `${TAB_BASE} ${TAB_OFF} aria-[current=page]:border-primary aria-[current=page]:text-primary forced-colors:aria-[current=page]:border-[color:Highlight]`;
+    return `${TAB_BASE} ${TAB_OFF} aria-[current=page]:border-primary aria-[current=page]:font-bold aria-[current=page]:text-primary forced-colors:aria-[current=page]:border-[color:Highlight]`;
   }
   return `${TAB_BASE} ${selected ? TAB_ON : TAB_OFF}`;
 }
@@ -64,10 +65,10 @@ export function SubNav({ label, items, className }: { label: string; items: read
 // ───────────── 分段控制 ─────────────
 
 /** 軌道：手機撐滿寬度（每段等寬），桌機依內容寬。 */
-export const segmentedTrackCls = 'grid w-full auto-cols-fr grid-flow-col gap-1 rounded-full bg-surface-2 p-1 lg:inline-grid lg:w-auto lg:auto-cols-auto';
+export const segmentedTrackCls = 'grid w-full auto-cols-fr grid-flow-col gap-1 rounded-control bg-surface-2 p-1 lg:inline-grid lg:w-auto lg:auto-cols-auto';
 
 const SEG_BASE =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-4 text-meta whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none lg:min-h-9 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)';
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-nav border px-4 text-meta whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none lg:min-h-9 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)';
 const SEG_ON = 'border-line-strong bg-surface font-semibold text-fg shadow-(--shadow-card) forced-colors:border-[color:Highlight]';
 const SEG_OFF = 'border-transparent text-muted hover:text-fg';
 /** 分段控制的一段（切換鈕本身用 aria-pressed 或 radio 表達選中，這裡依 selected 給外觀）。 */
@@ -78,7 +79,7 @@ export function segmentCls(selected: boolean): string {
 // ───────────── 篩選膠囊 ─────────────
 
 const CHIP_BASE =
-  'relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3.5 text-meta transition-colors duration-150 motion-reduce:transition-none lg:min-h-8 lg:px-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring) has-[:disabled]:cursor-not-allowed has-[:disabled]:border-line has-[:disabled]:text-muted';
+  'relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-nav border px-3.5 text-meta transition-colors duration-150 motion-reduce:transition-none lg:min-h-8 lg:px-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring) has-[:disabled]:cursor-not-allowed has-[:disabled]:border-line has-[:disabled]:text-muted';
 const CHIP_ON =
   'border-primary bg-primary-soft font-semibold text-primary forced-colors:border-[color:Highlight] forced-colors:bg-[color:Highlight] forced-colors:text-[color:HighlightText] forced-colors:forced-color-adjust-none';
 const CHIP_OFF = 'border-line-strong bg-surface text-fg hover:border-primary hover:text-primary';

@@ -1,27 +1,29 @@
 /**
- * 卡片（docs/design/css-overhaul.md §4.6）：
- *   區塊卡  cardCls          rounded-card、line 框、surface 底、p-4（桌機 p-6），沒有陰影：表單、說明、結果
- *   列表卡  cardCompactCls   同上，桌機 p-5：列表裡的一項、寫作與學習助手的區塊
- *   可點卡  cardLinkCls      列表卡＋陰影（只有能點的卡片有，學生不用 hover 就知道哪裡能點）、hover 主色框＋較深的陰影；整張是一個 <a>
- *   說明框  calloutCls       rounded-control、surface-2 底、無框線：「三種難度給誰」、頁尾的出處說明、空白提示
- *   結果卡  resultCardCls    區塊卡＋頂端 primary-soft 標題列（第一個子元素加 resultCardHeadCls）：交卷結果、成績單、批改總分
- * cardFrameCls 只有外框（圓角、框線、底色），內距由呼叫端決定：作答頁的題目卡這類版面固定的地方。
- * 深色主題的卡片陰影是 none（--shadow-card），層次靠 surface／line。不放卡中卡；卡片裡的小框用 rounded-control。
+ * 區塊（docs/design/highlighter-redesign.md §1、§6）：沒有「白底加細框的卡片」，分塊靠留白、上緣一條 1px 分隔線或淡底。
+ *   Section   一段內容：標題（20px）＋內容；和上一段之間一條線（divided，預設）。新頁面優先用這個
+ *   Rows／Row 同類的東西一列一個（考卷、題型、批改紀錄）：列與列之間 1px 線，標題、一行說明、右邊放進度或箭頭
+ *   Card      variant="callout" 是淡底的小區塊（說明、空白提示、頁尾出處）；block、compact 等於一段有分隔線的內容
+ *
+ * 原本的 class 名稱都還在，只換外觀：
+ *   cardFrameCls／cardCls／cardCompactCls  上緣分隔線、左右貼齊頁面（px-0；呼叫端寫 p-4 時只剩上下內距）
+ *   cardLinkCls    可以點的一塊：淡底、hover 更深一點
+ *   calloutCls、insetBoxCls                淡底區塊
+ *   resultCardCls＋resultCardHeadCls       結果：總分那一行放在淡底的標題列
  */
 import { ChevronRight } from 'lucide-react';
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useId, type HTMLAttributes, type ReactNode } from 'react';
+import { Link, type To } from 'react-router';
 
-export const cardFrameCls = 'rounded-card border border-line bg-surface';
-export const cardCls = `${cardFrameCls} p-4 lg:p-6`;
-export const cardCompactCls = `${cardFrameCls} p-4 lg:p-5`;
-export const cardLinkCls = `${cardFrameCls} p-4 shadow-(--shadow-card) transition-[border-color,box-shadow] duration-150 hover:border-primary hover:shadow-(--shadow-card-hover) motion-reduce:transition-none lg:p-5`;
+export const cardFrameCls = 'border-t border-line px-0';
+export const cardCls = `${cardFrameCls} py-5 lg:py-6`;
+export const cardCompactCls = `${cardFrameCls} py-4 lg:py-5`;
+export const cardLinkCls =
+  'rounded-control bg-surface-2 p-4 transition-colors duration-150 hover:bg-primary-soft motion-reduce:transition-none forced-colors:border';
 export const calloutCls = 'rounded-control bg-surface-2 p-4';
-/** 結果卡的標題列放在卡片的第一個子元素（h2 或「原得總分」那一行）上：負外距貼齊卡片上緣與左右，primary-soft 底。 */
 export const resultCardCls = cardCls;
-export const resultCardHeadCls =
-  '-mx-4 -mt-4 mb-4 rounded-t-[calc(var(--radius-card)-1px)] border-b border-line bg-primary-soft px-4 py-3 lg:-mx-6 lg:-mt-6 lg:mb-5 lg:px-6';
-/** 卡片裡的小框（引文、題目預覽、表格的一列卡片）：內層圓角 10、line 框。 */
-export const insetBoxCls = 'rounded-control border border-line bg-surface p-3';
+export const resultCardHeadCls = 'mb-5 rounded-control bg-surface-2 px-4 py-3';
+/** 內容裡的小框（引文、題目預覽）。 */
+export const insetBoxCls = 'rounded-control bg-surface-2 p-3';
 
 export type CardVariant = 'block' | 'compact' | 'callout';
 
@@ -33,7 +35,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-/** 靜態的卡片（不能點）。 */
+/** 靜態的區塊（不能點）。 */
 export function Card({ as: Tag = 'div', variant = 'block', className, children, ...rest }: CardProps) {
   return (
     <Tag {...rest} className={`${VARIANT_CLS[variant]}${className ? ` ${className}` : ''}`}>
@@ -42,7 +44,97 @@ export function Card({ as: Tag = 'div', variant = 'block', className, children, 
   );
 }
 
-/** 可點卡片右上角的箭頭（裝飾；可存取名稱由卡片的連結文字決定）。 */
+/** 可以點的列或區塊右邊的箭頭（裝飾；可存取名稱由連結文字決定）。 */
 export function CardChevron({ className = '' }: { className?: string }) {
-  return <ChevronRight aria-hidden="true" className={`size-5 shrink-0 text-muted transition-colors group-hover:text-primary ${className}`} />;
+  return <ChevronRight aria-hidden="true" className={`size-5 shrink-0 text-muted transition-colors group-hover:text-fg ${className}`} />;
+}
+
+export interface SectionProps {
+  title: ReactNode;
+  /** 標題右邊的一個動作（「看全部」）。 */
+  aside?: ReactNode;
+  /** 標題下面一行灰字。 */
+  note?: ReactNode;
+  /** 和上一段之間的分隔線；頁面的第一段給 false。 */
+  divided?: boolean;
+  level?: 2 | 3;
+  id?: string;
+  className?: string;
+  children?: ReactNode;
+}
+
+/** 一段內容：用標題命名的 <section>。段落之間靠留白與一條線，不包框。 */
+export function Section({ title, aside, note, divided = true, level = 2, id, className, children }: SectionProps) {
+  const titleId = useId();
+  const Heading = level === 2 ? 'h2' : 'h3';
+  return (
+    <section id={id} aria-labelledby={titleId} className={`min-w-0 ${divided ? 'border-t border-line pt-6' : ''} pb-2${className ? ` ${className}` : ''}`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <Heading id={titleId} className={level === 2 ? 'text-section font-bold' : 'text-card font-bold'}>
+          {title}
+        </Heading>
+        {aside}
+      </div>
+      {note && <p className="mt-1 max-w-3xl text-meta text-muted">{note}</p>}
+      {children && <div className="mt-3">{children}</div>}
+    </section>
+  );
+}
+
+/** 一列一個的清單：列與列之間 1px 線，頭尾沒有線。ordered 給有順序的（步驟）。 */
+export const rowsCls = 'divide-y divide-line';
+
+export function Rows({ as: Tag = 'ul', className, children, ...rest }: HTMLAttributes<HTMLElement> & { as?: 'ul' | 'ol' }) {
+  return (
+    <Tag {...rest} className={`${rowsCls}${className ? ` ${className}` : ''}`}>
+      {children}
+    </Tag>
+  );
+}
+
+/** 分組標題列（依年度、題型分段）：淡底的一條，放在兩段 Rows 之間。 */
+export const rowsGroupCls = 'rounded-nav bg-surface-2 px-3 py-1.5 text-meta font-semibold text-muted';
+
+export interface RowProps {
+  /** 整列是一個連結；不給就是靜態的列。 */
+  to?: To;
+  state?: unknown;
+  title: ReactNode;
+  /** 標題下面一行（14px 灰字）。 */
+  note?: ReactNode;
+  /** 右邊的東西：進度條、分數、狀態文字。 */
+  end?: ReactNode;
+  /** 標題前面（圖示、題號）。 */
+  start?: ReactNode;
+  className?: string;
+}
+
+const rowBodyCls = 'flex min-h-16 items-center gap-4 py-3';
+/** 整列可點：hover 時淡底往左右各多 12px，文字不動。 */
+export const rowLinkCls = `group ${rowBodyCls} -mx-3 rounded-nav px-3 transition-colors duration-150 hover:bg-surface-2 motion-reduce:transition-none`;
+
+/** Rows 的一列（<li>）。連結的可存取名稱＝標題＋說明＋右邊的文字。 */
+export function Row({ to, state, title, note, end, start, className }: RowProps) {
+  const body = (
+    <>
+      {start}
+      <span className="min-w-0 flex-1">
+        <span className="block text-card font-bold">{title}</span>
+        {note && <span className="block text-meta text-muted">{note}</span>}
+      </span>
+      {end && <span className="flex shrink-0 items-center gap-3 text-meta text-muted tabular-nums">{end}</span>}
+      {to !== undefined && <CardChevron />}
+    </>
+  );
+  return (
+    <li className={className}>
+      {to === undefined ? (
+        <div className={rowBodyCls}>{body}</div>
+      ) : (
+        <Link to={to} state={state} className={rowLinkCls}>
+          {body}
+        </Link>
+      )}
+    </li>
+  );
 }

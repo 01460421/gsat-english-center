@@ -17,13 +17,13 @@ import { zhExemplarTotals, zhMethodCard, zhMethodCardName } from './exemplar';
 import { zhQuoteId } from './quotes';
 import { ZhOffTopic } from './ZhCommon';
 import { alertCls } from '../../../../components/ui/Alert';
+import { btn } from '../../../../components/ui/buttons';
+import { rowsCls } from '../../../../components/ui/Card';
 
 /** 一篇範文的標題 id（案例頁在示範寫好時把焦點移過來）。 */
 export function zhExemplarHeadingId(turnId: string): string {
   return `zh-exemplar-${turnId}-h`;
 }
-
-const chipCls = 'inline-flex min-h-8 items-center rounded-full bg-surface-2 px-3 py-1 text-sm';
 
 /** 方法卡 chip：按下展開那張卡的要點（題型知道時另列知性或情意的做法）。 */
 function MethodCardChip({ id, section }: { id: ZhExemplarParagraph['card']; section: ZhSection }) {
@@ -39,12 +39,12 @@ function MethodCardChip({ id, section }: { id: ZhExemplarParagraph['card']; sect
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-primary-soft px-3 text-sm font-medium text-primary"
+        className={btn('link', 'sm')}
         data-zh-exemplar-card={card.id}
       >
         {ZH_EXEMPLAR_COPY.card}：{zhMethodCardName(card)}
       </button>
-      <div id={panelId} hidden={!open} className="basis-full space-y-1 rounded-xl border border-line bg-surface px-3 py-2 text-[0.95rem]">
+      <div id={panelId} hidden={!open} className="basis-full space-y-1 rounded-control bg-surface-2 px-4 py-3">
         <p className="font-semibold break-words">{card.title_zh}</p>
         <p className="break-words">{card.point_zh}</p>
         {line && <p className="break-words text-muted">{line}</p>}
@@ -58,13 +58,13 @@ function Paragraph({ index, paragraph, section }: { index: number; paragraph: Zh
   const hidden = paragraph.hidden !== null;
   const card = hidden ? null : paragraph.card;
   return (
-    <li className="space-y-2 rounded-xl border border-line px-3 py-3" data-zh-exemplar-paragraph={index + 1} data-hidden={hidden ? paragraph.hidden : undefined}>
+    <li className="space-y-2 py-5 first:pt-0" data-zh-exemplar-paragraph={index + 1} data-hidden={hidden ? paragraph.hidden : undefined}>
       <p className="text-xs font-semibold text-muted">第 {index + 1} 段</p>
       <p className={hidden ? 'break-words text-muted' : 'break-words leading-loose indent-[2em]'}>{paragraph.text}</p>
       {(paragraph.role_zh !== '' || card !== null) && (
         <div className="flex flex-wrap items-center gap-2">
           {paragraph.role_zh !== '' && (
-            <span className={chipCls}>
+            <span className="text-meta">
               <span className="font-medium">{ZH_EXEMPLAR_COPY.role}：</span>
               {paragraph.role_zh}
             </span>
@@ -73,7 +73,7 @@ function Paragraph({ index, paragraph, section }: { index: number; paragraph: Zh
         </div>
       )}
       {!hidden && paragraph.technique_zh !== '' && (
-        <p className="text-[0.95rem] break-words text-muted">
+        <p className="text-base break-words text-muted">
           <span className="font-medium">{ZH_EXEMPLAR_COPY.technique}</span>
           {paragraph.technique_zh}
         </p>
@@ -86,14 +86,14 @@ function Q1({ turnId, q1, locatable, onLocate }: { turnId: string; q1: NonNullab
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="space-y-2" data-zh-exemplar-q1>
-      <h4 id={headingId} className="font-semibold">
+      <h4 id={headingId} className="font-bold">
         {ZH_EXEMPLAR_COPY.q1}
       </h4>
       {q1.hidden !== null ? (
-        <p className="text-sm text-muted">{ZH_EXEMPLAR_COPY.q1Hidden[q1.hidden]}</p>
+        <p className="text-meta text-muted">{ZH_EXEMPLAR_COPY.q1Hidden[q1.hidden]}</p>
       ) : (
         <>
-          <p className="rounded-xl border border-line px-3 py-3 break-words leading-loose">{q1.answer_zh}</p>
+          <p className="break-words leading-loose">{q1.answer_zh}</p>
           <p>
             <CharCount count={q1.count} max={q1.limit} />
           </p>
@@ -102,7 +102,7 @@ function Q1({ turnId, q1, locatable, onLocate }: { turnId: string; q1: NonNullab
               {q1.quotes.map((q, i) => {
                 const id = zhQuoteId.exemplar(turnId, i);
                 return (
-                  <li key={i} className="text-[0.95rem]">
+                  <li key={i} className="text-base">
                     <span className="mr-1 text-muted">素材原文：</span>
                     <LocateQuote quote={q.quote} locatable={locatable(id)} onLocate={() => onLocate(id)} />
                   </li>
@@ -135,11 +135,11 @@ export function ZhExemplarView({
   const coverage = exemplar.coverage.filter((c) => c.paragraph === 0 || exemplar.paragraphs[c.paragraph - 1]?.hidden === null);
   const totals = zhExemplarTotals(exemplar);
   return (
-    <article aria-labelledby={zhExemplarHeadingId(turnId)} className="space-y-5" data-zh-exemplar={turnId}>
+    <article aria-labelledby={zhExemplarHeadingId(turnId)} className="max-w-3xl space-y-6" data-zh-exemplar={turnId}>
       <h3
         id={zhExemplarHeadingId(turnId)}
         tabIndex={-1}
-        className="inline-flex rounded-full border border-badge-line bg-badge-bg px-3 py-1 text-sm font-semibold text-badge-fg outline-none"
+        className="text-meta font-normal text-muted outline-none"
         data-testid="zh-exemplar-label"
       >
         {ZH_EXEMPLAR_LABEL}
@@ -156,16 +156,16 @@ export function ZhExemplarView({
           )}
           {reason && exemplar.q1 && <Q1 turnId={turnId} q1={exemplar.q1} locatable={locatable} onLocate={onLocate} />}
           <section aria-labelledby={bodyId} className="space-y-3">
-            <h4 id={bodyId} className="font-semibold">
+            <h4 id={bodyId} className="font-bold">
               {reason ? ZH_EXEMPLAR_COPY.q2 : ZH_EXEMPLAR_COPY.essay}
             </h4>
-            {exemplar.title_zh !== '' && <p className="text-center text-lg font-semibold break-words">{exemplar.title_zh}</p>}
-            <ol className="space-y-3">
+            {exemplar.title_zh !== '' && <p className="text-center text-section font-bold break-words">{exemplar.title_zh}</p>}
+            <ol className={rowsCls}>
               {exemplar.paragraphs.map((p, i) => (
                 <Paragraph key={i} index={i} paragraph={p} section={exemplar.section} />
               ))}
             </ol>
-            <p className={`text-sm tabular-nums ${totals.over ? 'font-semibold text-bad' : 'text-muted'}`} data-testid="zh-exemplar-totals">
+            <p className={`text-meta tabular-nums ${totals.over ? 'font-semibold text-bad' : 'text-muted'}`} data-testid="zh-exemplar-totals">
               {totals.text}
               {totals.limit && `；${totals.limit}`}
               {totals.over && `，${totals.over}`}
@@ -173,13 +173,13 @@ export function ZhExemplarView({
           </section>
           {exemplar.notes.length > 0 && (
             <section className="space-y-2">
-              <h4 className="font-semibold">{ZH_EXEMPLAR_COPY.notes}</h4>
-              <ul className="space-y-2">
+              <h4 className="font-bold">{ZH_EXEMPLAR_COPY.notes}</h4>
+              <ul className={rowsCls}>
                 {exemplar.notes.map((n, i) => {
                   const card = zhMethodCard(n.card);
                   return (
-                    <li key={i} className="space-y-1 rounded-xl bg-surface-2 px-3 py-2">
-                      {card && <p className="text-xs font-semibold text-primary">{`${ZH_EXEMPLAR_COPY.card}：${zhMethodCardName(card)}`}</p>}
+                    <li key={i} className="space-y-1 py-3 first:pt-0">
+                      {card && <p className="text-xs font-semibold text-muted">{`${ZH_EXEMPLAR_COPY.card}：${zhMethodCardName(card)}`}</p>}
                       <p className="break-words">{n.text_zh}</p>
                     </li>
                   );
@@ -189,12 +189,12 @@ export function ZhExemplarView({
           )}
           {coverage.length > 0 && (
             <section className="space-y-2">
-              <h4 className="font-semibold">{ZH_EXEMPLAR_COPY.coverage}</h4>
-              <ul className="space-y-2">
+              <h4 className="font-bold">{ZH_EXEMPLAR_COPY.coverage}</h4>
+              <ul className={rowsCls}>
                 {coverage.map((c, i) => (
-                  <li key={i} className="space-y-0.5 rounded-xl border border-line px-3 py-2" data-zh-exemplar-coverage={c.paragraph}>
+                  <li key={i} className="space-y-0.5 py-3 first:pt-0" data-zh-exemplar-coverage={c.paragraph}>
                     <p className="font-medium break-words">{c.point_zh}</p>
-                    <p className="text-sm break-words text-muted">
+                    <p className="text-meta break-words text-muted">
                       → {ZH_EXEMPLAR_COPY.coverageTo(c.paragraph)}
                       {c.quote !== '' && `「${c.quote}」`}
                     </p>
@@ -205,7 +205,7 @@ export function ZhExemplarView({
           )}
           {exemplar.self_check_zh.length > 0 && (
             <section className="space-y-2">
-              <h4 className="font-semibold">{ZH_EXEMPLAR_COPY.selfCheck}</h4>
+              <h4 className="font-bold">{ZH_EXEMPLAR_COPY.selfCheck}</h4>
               <ul className="space-y-1">
                 {exemplar.self_check_zh.map((c, i) => (
                   <li key={i} className="flex gap-2 break-words">

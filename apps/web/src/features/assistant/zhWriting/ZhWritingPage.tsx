@@ -60,13 +60,8 @@ function Home() {
   };
 
   return (
-    <article className="space-y-5">
-      <ZhWritingHeader title={ZH_WRITING_TITLE}>
-        <p className="text-[0.95rem]">{ZH_WRITING_COPY.intro}</p>
-      </ZhWritingHeader>
-      <p className="text-sm text-muted" data-testid="zh-writing-records-note">
-        {ZH_EXEMPLAR_RECORDS_NOTE}
-      </p>
+    <article className="space-y-6">
+      <ZhWritingHeader title={ZH_WRITING_TITLE} intro={<p className="max-w-3xl text-muted">{ZH_WRITING_COPY.intro}</p>} />
 
       {access.state === 'ready' ? (
         <section aria-label="選擇題目" className={card}>
@@ -88,6 +83,9 @@ function Home() {
         <ZhWritingAccessNotice access={access} />
       )}
 
+      <p className="text-meta text-muted" data-testid="zh-writing-records-note">
+        {ZH_EXEMPLAR_RECORDS_NOTE}
+      </p>
       {signedIn && <ZhWritingHistory history={history} canStart={access.state === 'ready'} />}
     </article>
   );

@@ -39,6 +39,7 @@ import {
 } from '@gsat/shared';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { SideSection } from '../../components/ui/SideSection';
 import { apiPost, needsOnboarding, signedIn, useFeatures, useMe } from '../../lib/api';
 import { errorMessage } from '../../lib/apiErrors';
 import { APP_NAME } from '../../modules';
@@ -50,10 +51,14 @@ import { AI_STATUS_DESCRIPTIONS, AI_TIER_LABELS } from './labels';
 import { AI_CONSENT_VERSION, AI_PROCESSING_NOTICE } from './policy';
 import { PolicyView } from './PolicyView';
 import { RequireAccount } from './RequireAccount';
-import { btnPrimary, btnSecondary, cardCls, checkboxCls, labelCls, pageTitleCls, sectionTitleCls } from './styles';
-import { AI_NOTICE, AiNoticeBadge, AiStatusBadge, ComingSoon, LoadingBlock, Notice } from './ui';
+import { btnPrimary, btnSecondary, checkboxCls, labelCls, pageBodyCls, pageTitleCls } from './styles';
+import { AI_NOTICE, AiStatusBadge, ComingSoon, LoadingBlock, Notice } from './ui';
 import { isNum, isObject, useApiData } from './useApiData';
+import { AiNote } from '../../components/ui/AiNote';
+import { Disclosure } from '../../components/ui/Disclosure';
 import { textareaCls } from '../../components/ui/fields';
+import { ProgressBar } from '../../components/ui/ProgressBar';
+import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 
 /**
  * 上限的後備值：和 apps/api/wrangler.toml 的 [vars]（AI_POINTS_USER_DAY 等）相同。
@@ -122,7 +127,7 @@ export default function AiApplyPage() {
         soonTitle="AI 批改即將開放"
         loginMessage={<p>申請 AI 批改需要先登入。</p>}
       >
-        {(signedInMe) => <ApplySection me={signedInMe} quota={quota.data} about={about} />}
+        {(signedInMe) => <ApplySection me={signedInMe} quota={quota.data} quotaLoading={quota.loading} about={about} />}
       </RequireAccount>
     );
 
@@ -130,9 +135,9 @@ export default function AiApplyPage() {
     <article>
       <title>{`申請 AI 批改｜${APP_NAME}`}</title>
       <h1 className={pageTitleCls}>申請 AI 批改</h1>
-      <div className="mt-6 grid grid-cols-1 gap-4">
-        {!statusFirst && about}
+      <div className={pageBodyCls}>
         {body}
+        {!loading && !statusFirst && about}
       </div>
     </article>
   );
@@ -174,8 +179,8 @@ function ChinesePointRows({ photo, exemplar }: { photo: boolean; exemplar: boole
     <>
       {rows.map(([task, value]) => (
         <tr key={task}>
-          <td className="py-1.5 pr-3">{task}</td>
-          <td className="whitespace-nowrap py-1.5 text-right">{value}</td>
+          <td className={`${tdCls} pl-0`}>{task}</td>
+          <td className={`${tdCls} ${numCls} pr-0`}>{value}</td>
         </tr>
       ))}
     </>
@@ -199,12 +204,8 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
   // 管理員（不限點數）的額度不代表一般規則，改顯示預設值。
   const personal = quota !== null && !isUnlimited(quota.points.day_limit) ? quota : null;
   return (
-    <section className={cardCls}>
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className={sectionTitleCls}>AI 批改是什麼</h2>
-        <AiNoticeBadge />
-      </div>
-      <div className="mt-2 space-y-2 text-[0.95rem]">
+    <SideSection title="AI 批改是什麼" aside={<AiNote kind="grading" />}>
+      <div className="space-y-3">
         <p>
           AI 依學測的評分方式批改你的中譯英與英文作文：中譯英逐句標出錯誤、說明扣分原因，並給你保留原意的修正版；
           英文作文給內容、組織、文法句構、字彙拼字四項分數、三個優先改進與逐段建議。手寫作文可以拍照，由 AI 辨識文字，你確認後再批改。
@@ -212,7 +213,7 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
         {assistant && (
           <p>
             核准後也可以使用
-            <Link to="/assistant" className="mx-1 font-medium text-primary underline underline-offset-2">
+            <Link to="/assistant" className="mx-1 font-medium text-primary underline">
               學習助手
             </Link>
             ：從錯題或你{assistantPhoto ? '拍照、' : ''}貼上的題目請 AI 說明錯在哪、正確解法與相關觀念，可以追問，也可以產生學習報告。
@@ -221,7 +222,7 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
         {exemplars && (
           <p>
             核准後也可以使用
-            <Link to={EXEMPLARS_PATH} className="mx-1 font-medium text-primary underline underline-offset-2">
+            <Link to={EXEMPLARS_PATH} className="mx-1 font-medium text-primary underline">
               {EXEMPLARS_TITLE}
             </Link>
             ：輸入或選一個英文作文題目，看 AI 寫的基礎版、穩健版、頂標版三篇範文與說明。範文僅供學習參考，請不要當成自己的作品繳交。
@@ -230,7 +231,7 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
         {chat && (
           <p>
             核准後也可以在
-            <Link to="/chat" className="mx-1 font-medium text-primary underline underline-offset-2">
+            <Link to="/chat" className="mx-1 font-medium text-primary underline">
               學習聊天
             </Link>
             直接打字問課業問題。回答由 AI 產生，可能有錯；它不是心理諮商或緊急求助服務。
@@ -239,75 +240,75 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
         <p className="text-muted">你正在和 AI 互動：{AI_NOTICE}，不是正式的考試評分，也可能有錯誤。</p>
       </div>
 
-      <h3 className="mt-4 font-semibold">點數規則</h3>
-      <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="點數規則">
-        <table className="w-full min-w-[16rem] text-left text-[0.95rem]">
-          <thead className="text-sm text-muted">
+      <h3 className="mt-8 text-card font-bold">點數規則</h3>
+      <ScrollRegion label="點數規則" className="mt-2">
+        <table className={`${tableCls} min-w-[16rem]`}>
+          <thead>
             <tr>
-              <th scope="col" className="py-1 pr-3 font-medium">
+              <th scope="col" className={`${thCls} pl-0`}>
                 項目
               </th>
-              <th scope="col" className="whitespace-nowrap py-1 text-right font-medium">
+              <th scope="col" className={`${thCls} pr-0 text-right`}>
                 點數
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody>
             <tr>
-              <td className="py-1.5 pr-3">中譯英批改（2 句一組）</td>
-              <td className="whitespace-nowrap py-1.5 text-right">{points.translation_grade} 點</td>
+              <td className={`${tdCls} pl-0`}>中譯英批改（2 句一組）</td>
+              <td className={`${tdCls} ${numCls} pr-0`}>{points.translation_grade} 點</td>
             </tr>
             <tr>
-              <td className="py-1.5 pr-3">英文作文批改</td>
-              <td className="whitespace-nowrap py-1.5 text-right">{points.essay_grade} 點</td>
+              <td className={`${tdCls} pl-0`}>英文作文批改</td>
+              <td className={`${tdCls} ${numCls} pr-0`}>{points.essay_grade} 點</td>
             </tr>
             <tr>
-              <td className="py-1.5 pr-3">手寫作文照片辨識＊</td>
-              <td className="whitespace-nowrap py-1.5 text-right">{points.essay_ocr} 點</td>
+              <td className={`${tdCls} pl-0`}>手寫作文照片辨識＊</td>
+              <td className={`${tdCls} ${numCls} pr-0`}>{points.essay_ocr} 點</td>
             </tr>
             {exemplars && (
               <tr>
-                <td className="py-1.5 pr-3">作文範文（三個層級一組；網站上的題目已經有共用的範文時 0 點）</td>
-                <td className="whitespace-nowrap py-1.5 text-right">{points.essay_exemplars} 點</td>
+                <td className={`${tdCls} pl-0`}>作文範文（三個層級一組；網站上的題目已經有共用的範文時 0 點）</td>
+                <td className={`${tdCls} ${numCls} pr-0`}>{points.essay_exemplars} 點</td>
               </tr>
             )}
             {assistant && (
               <>
                 <tr>
-                  <td className="py-1.5 pr-3">
+                  <td className={`${tdCls} pl-0`}>
                     {english}：解析（同一個題組每多一題加 {assistAnalyzePoints('item', 2) - assistAnalyzePoints('item', 1)} 點，最多{' '}
                     {assistAnalyzePoints('item', Number.MAX_SAFE_INTEGER)} 點）
                   </td>
-                  <td className="whitespace-nowrap py-1.5 text-right">{points.assist_analyze} 點起</td>
+                  <td className={`${tdCls} ${numCls} pr-0`}>{points.assist_analyze} 點起</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 pr-3">{english}：追問一次</td>
-                  <td className="whitespace-nowrap py-1.5 text-right">{points.assist_followup} 點</td>
+                  <td className={`${tdCls} pl-0`}>{english}：追問一次</td>
+                  <td className={`${tdCls} ${numCls} pr-0`}>{points.assist_followup} 點</td>
                 </tr>
                 <tr>
-                  <td className="py-1.5 pr-3">學習助手：學習報告</td>
-                  <td className="whitespace-nowrap py-1.5 text-right">{points.assist_report} 點</td>
+                  <td className={`${tdCls} pl-0`}>學習助手：學習報告</td>
+                  <td className={`${tdCls} ${numCls} pr-0`}>{points.assist_report} 點</td>
                 </tr>
                 {assistantPhoto && (
                   <tr>
-                    <td className="py-1.5 pr-3">{english}：拍照轉錄題目</td>
-                    <td className="whitespace-nowrap py-1.5 text-right">{points.assist_ocr} 點</td>
+                    <td className={`${tdCls} pl-0`}>{english}：拍照轉錄題目</td>
+                    <td className={`${tdCls} ${numCls} pr-0`}>{points.assist_ocr} 點</td>
                   </tr>
                 )}
               </>
             )}
             {chat && (
               <tr>
-                <td className="py-1.5 pr-3">學習聊天：請 AI 回答一次</td>
-                <td className="whitespace-nowrap py-1.5 text-right">{points.assist_chat} 點</td>
+                <td className={`${tdCls} pl-0`}>學習聊天：請 AI 回答一次</td>
+                <td className={`${tdCls} ${numCls} pr-0`}>{points.assist_chat} 點</td>
               </tr>
             )}
             {chinese && <ChinesePointRows photo={chinese.photo} exemplar={chinese.exemplar === true} />}
           </tbody>
         </table>
-      </div>
-      <p className="mt-1 text-sm text-muted">＊確認辨識文字後送批改，另計作文批改的 {points.essay_grade} 點。</p>
-      <ul className="mt-3 space-y-1 text-[0.95rem]">
+      </ScrollRegion>
+      <p className="mt-2 text-meta text-muted">＊確認辨識文字後送批改，另計作文批改的 {points.essay_grade} 點。</p>
+      <ul className="mt-5 space-y-1.5">
         <li className="ml-5 list-disc">
           每天 {personal?.points.day_limit ?? DEFAULT_AI_LIMITS.pointsDay} 點、每月{' '}
           {personal?.points.month_limit ?? DEFAULT_AI_LIMITS.pointsMonth} 點
@@ -331,11 +332,10 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
         )}
         <li className="ml-5 list-disc">台灣時間 00:00 重置；{refundText}失敗會全額退還點數。</li>
       </ul>
-      <p className="mt-2 text-sm text-muted">做題、看解析、單字與自評都不花點數。</p>
+      <p className="mt-2 text-meta text-muted">做題、看解析、單字與自評都不花點數。</p>
 
-      <details className="mt-4">
-        <summary className="cursor-pointer py-2.5 font-semibold">使用須知（能做什麼、不能做什麼、遇到不當內容怎麼辦）</summary>
-        <ul className="mt-2 space-y-1 text-[0.95rem]">
+      <Disclosure variant="inline" summary="使用須知（能做什麼、不能做什麼、遇到不當內容怎麼辦）" className="mt-4">
+        <ul className="mt-2 space-y-1.5">
           <li className="ml-5 list-disc">
             AI 能做的：依學測的評分方式指出錯誤、說明原因、給分數與修改建議
             {exemplars ? '；作文範文依你選或輸入的題目寫出三個層級的範文與說明，讓你參考寫法' : ''}
@@ -351,8 +351,8 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
             AI 的回饋會先經過過濾才顯示。如果仍看到不恰當或讓你不舒服的內容，請不要理會它，可以刪除那份紀錄，並告訴你信任的老師或家人（線上回報即將開放）。
           </li>
         </ul>
-      </details>
-    </section>
+      </Disclosure>
+    </SideSection>
   );
 }
 
@@ -375,32 +375,45 @@ function usedOf(used: number, limit: number, unit: string, verb = '已用'): str
   return isUnlimited(limit) ? `${verb} ${used} ${unit}（不限）` : `${verb} ${used}／${limit} ${unit}`;
 }
 
-/** 已核准時的今日／本月用量。 */
+/** 一列用量：名稱、數字與進度條（不限點數時沒有進度條）。 */
+function UsageRow({ label, used, limit, unit, verb }: { label: string; used: number; limit: number; unit: string; verb?: string }) {
+  return (
+    // dl 裡每組只能是一層 div 包 dt 與 dd，所以進度條放在 dd 裡、折到下一行撐滿。
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
+      <dt>{label}</dt>
+      <dd className="contents">
+        <span className="text-meta text-muted tabular-nums">{usedOf(used, limit, unit, verb)}</span>
+        {!isUnlimited(limit) && <ProgressBar value={used} max={limit} className="mt-2 w-full" />}
+      </dd>
+    </div>
+  );
+}
+
+/** 已核准時的今日／本月用量：剩餘點數放大，其他三項各一條進度。 */
 function QuotaUsage({ quota }: { quota: AiQuotaResponse }) {
   const remaining = remainingToday(quota);
   return (
-    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.95rem]">
-      <dt className="text-muted">今日剩餘</dt>
-      <dd>
-        {remaining === null ? (
-          '不限點數'
-        ) : (
-          <>
-            <strong>{remaining}</strong> 點（台灣時間 00:00 重置）
-          </>
-        )}
-      </dd>
-      <dt className="text-muted">今日點數</dt>
-      <dd>{usedOf(quota.points.day_used, quota.points.day_limit, '點')}</dd>
-      <dt className="text-muted">本月點數</dt>
-      <dd>{usedOf(quota.points.month_used, quota.points.month_limit, '點')}</dd>
-      <dt className="text-muted">今日作文</dt>
-      <dd>{usedOf(quota.essays.day_used, quota.essays.day_limit, '篇', '已批改')}</dd>
+    <dl className="mt-5 divide-y divide-line">
+      <div className="pb-4">
+        <dt className="text-meta text-muted">今日剩餘</dt>
+        <dd className="mt-0.5 text-meta text-muted">
+          {remaining === null ? (
+            <strong className="text-title text-fg">不限點數</strong>
+          ) : (
+            <>
+              <strong className="text-title text-fg tabular-nums">{remaining}</strong> 點（台灣時間 00:00 重置）
+            </>
+          )}
+        </dd>
+      </div>
+      <UsageRow label="今日點數" used={quota.points.day_used} limit={quota.points.day_limit} unit="點" />
+      <UsageRow label="本月點數" used={quota.points.month_used} limit={quota.points.month_limit} unit="點" />
+      <UsageRow label="今日作文" used={quota.essays.day_used} limit={quota.essays.day_limit} unit="篇" verb="已批改" />
     </dl>
   );
 }
 
-function ApplySection({ me, quota, about }: { me: MeResponseSignedIn; quota: AiQuotaResponse | null; about: ReactNode }) {
+function ApplySection({ me, quota, quotaLoading, about }: { me: MeResponseSignedIn; quota: AiQuotaResponse | null; quotaLoading: boolean; about: ReactNode }) {
   const features = useFeatures();
   const [applied, setApplied] = useState<AiStatus | null>(null);
   const status = applied ?? me.user.ai_status;
@@ -408,16 +421,13 @@ function ApplySection({ me, quota, about }: { me: MeResponseSignedIn; quota: AiQ
 
   return (
     <>
-      <section className={cardCls} aria-live="polite">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className={sectionTitleCls}>目前狀態</h2>
-          <AiStatusBadge status={status} />
-        </div>
-        <p className="mt-2 text-[0.95rem]">{AI_STATUS_DESCRIPTIONS[status]}</p>
+      <SideSection title="目前狀態" aside={<AiStatusBadge status={status} />} live="polite">
+        <p>{AI_STATUS_DESCRIPTIONS[status]}</p>
         {status === 'approved' && (
           <>
-            <p className="mt-1 text-sm text-muted">額度等級：{AI_TIER_LABELS[me.user.ai_tier]}</p>
-            {quota && <QuotaUsage quota={quota} />}
+            <p className="mt-1 text-meta text-muted">額度等級：{AI_TIER_LABELS[me.user.ai_tier]}</p>
+            {/* 讀額度時先佔住高度，下面的說明才不會被往下推。 */}
+            {quota ? <QuotaUsage quota={quota} /> : quotaLoading && <div className="h-74" />}
             <Link to="/writing" className={`${btnSecondary} mt-3`}>
               前往寫作練習
             </Link>
@@ -429,16 +439,14 @@ function ApplySection({ me, quota, about }: { me: MeResponseSignedIn; quota: AiQ
           </Link>
         )}
         {status === 'rejected' && (
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-meta text-muted">
             每次申請至少間隔 {AI_APPLY_COOLDOWN_SECONDS} 秒，每個帳號最多申請 {AI_APPLY_MAX_COUNT} 次。
           </p>
         )}
         {features.aiPaused && (
-          <div className="mt-3">
-            <Notice tone="warn">AI 功能暫停中（最晚台灣時間明天 00:00 自動恢復），暫時無法送出批改；申請仍然可以送出。</Notice>
-          </div>
+          <Notice tone="warn" className="mt-3">AI 功能暫停中（最晚台灣時間明天 00:00 自動恢復），暫時無法送出批改；申請仍然可以送出。</Notice>
         )}
-      </section>
+      </SideSection>
       {about}
       {canApply && <ApplyForm me={me} capFull={quota?.approval.full === true} onApplied={setApplied} />}
       {!canApply && pendingAiConsents(me, status).length > 0 && (
@@ -483,8 +491,8 @@ function AiReconsentForm({ me, kinds }: { me: MeResponseSignedIn; kinds: Consent
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4">
-      <Notice tone="warn" title="請重新確認 AI 處理說明">
+    <form onSubmit={onSubmit} className="grid grid-cols-1">
+      <Notice tone="warn" title="請重新確認 AI 處理說明" className="mb-6">
         <p>AI 處理說明已更新、你撤回了同意，或你的年齡區間改了。重新同意後才能繼續使用 AI 批改、作文範文、學習助手等 AI 功能；其他功能不受影響。</p>
         {kinds.includes('ai_processing') && AI_PROCESSING_NOTICE.changes.length > 0 && (
           <>
@@ -500,13 +508,11 @@ function AiReconsentForm({ me, kinds }: { me: MeResponseSignedIn; kinds: Consent
         )}
       </Notice>
       {kinds.includes('ai_processing') && <PolicyView doc={AI_PROCESSING_NOTICE} />}
-      <section className={cardCls}>
+      <SideSection title="重新同意">
         {versionStale && (
-          <div className="mb-3">
-            <Notice tone="error" title="AI 處理說明剛剛更新了">
-              <p>本頁顯示的不是最新版本。請重新整理頁面後再同意。</p>
-            </Notice>
-          </div>
+          <Notice tone="error" title="AI 處理說明剛剛更新了" className="mb-3">
+            <p>本頁顯示的不是最新版本。請重新整理頁面後再同意。</p>
+          </Notice>
         )}
         <div className="space-y-3">
           {kinds.map((kind) => (
@@ -524,14 +530,12 @@ function AiReconsentForm({ me, kinds }: { me: MeResponseSignedIn; kinds: Consent
           ))}
         </div>
         {error && (
-          <div className="mt-3">
-            <Notice tone="error">{error}</Notice>
-          </div>
+          <Notice tone="error" className="mt-3">{error}</Notice>
         )}
         <button type="submit" disabled={!canSubmit} className={`${btnPrimary} mt-4`}>
           {busy ? '送出中…' : '同意並繼續使用'}
         </button>
-      </section>
+      </SideSection>
     </form>
   );
 }
@@ -585,23 +589,18 @@ function ApplyForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4">
+    <form onSubmit={onSubmit} className="grid grid-cols-1">
       <PolicyView doc={AI_PROCESSING_NOTICE} />
-      <section className={cardCls}>
-        <h2 className={sectionTitleCls}>申請表</h2>
+      <SideSection title="申請表">
         {capFull && (
-          <div className="mt-3">
-            <Notice tone="warn" title="本月名額已滿">
-              <p>現在送出申請會先排入候補，有名額時依申請順序核准。</p>
-            </Notice>
-          </div>
+          <Notice tone="warn" title="本月名額已滿" className="mt-3">
+            <p>現在送出申請會先排入候補，有名額時依申請順序核准。</p>
+          </Notice>
         )}
         {versionStale && (
-          <div className="mt-3">
-            <Notice tone="error" title="AI 處理說明剛剛更新了">
-              <p>本頁顯示的不是最新版本。請重新整理頁面後再申請；若仍看到這則提示，代表網站還在更新，請稍後再試。</p>
-            </Notice>
-          </div>
+          <Notice tone="error" title="AI 處理說明剛剛更新了" className="mt-3">
+            <p>本頁顯示的不是最新版本。請重新整理頁面後再申請；若仍看到這則提示，代表網站還在更新，請稍後再試。</p>
+          </Notice>
         )}
         <div className="mt-3">
           <label htmlFor={noteId} className={labelCls}>
@@ -615,9 +614,9 @@ function ApplyForm({
             onChange={(e) => setNote(e.target.value)}
             aria-describedby={noteHintId}
             placeholder="例如：準備學測，想每週練兩篇作文並看看哪裡要加強。"
-            className={`${textareaCls}`}
+            className={textareaCls}
           />
-          <p id={noteHintId} className="mt-1 flex flex-wrap justify-between gap-x-3 text-sm text-muted">
+          <p id={noteHintId} className="mt-1 flex flex-wrap justify-between gap-x-3 text-meta text-muted">
             <span>站主審核時會看到這段說明。請不要寫真實姓名、學校或聯絡方式。</span>
             <span>
               {note.length}／{AI_APPLY_NOTE_MAX}
@@ -637,19 +636,17 @@ function ApplyForm({
           )}
         </div>
         {error && (
-          <div className="mt-3">
-            <Notice tone="error">{error}</Notice>
-          </div>
+          <Notice tone="error" className="mt-3">{error}</Notice>
         )}
         <button type="submit" disabled={!canSubmit} className={`${btnPrimary} mt-4`}>
           {busy ? '送出中…' : '送出申請'}
         </button>
         {!canSubmit && !busy && !versionStale && (
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-meta text-muted">
             填寫用途說明並勾選同意{under18 ? '（含法定代理人）' : ''}後才能送出。
           </p>
         )}
-      </section>
+      </SideSection>
     </form>
   );
 }

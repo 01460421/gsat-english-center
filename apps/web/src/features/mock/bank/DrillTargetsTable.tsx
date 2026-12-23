@@ -53,7 +53,7 @@ function NextAction({ row, attemptId, paperId, canAsk }: { row: DrillRow; attemp
         {groups.map((g) => {
           const labels = wrong.filter((q) => q.group === g).map((q) => q.display);
           return (
-            <Link key={g} to={assistAskHref({ src: 'bankmock', attempt: attemptId, labels })} className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">
+            <Link key={g} to={assistAskHref({ src: 'bankmock', attempt: attemptId, labels })} className="inline-flex min-h-11 items-center underline">
               {questionsText(labels.map((display) => ({ display })))}
             </Link>
           );
@@ -62,7 +62,7 @@ function NextAction({ row, attemptId, paperId, canAsk }: { row: DrillRow; attemp
     );
   }
   return (
-    <Link to={papersHref({ same: paperId })} className="inline-flex min-h-11 items-center text-primary underline underline-offset-2">
+    <Link to={papersHref({ same: paperId })} className="inline-flex min-h-11 items-center underline">
       再組一份加強卷
     </Link>
   );
@@ -126,14 +126,17 @@ export function DrillTargetsTable({
     if (covered.length === 0) return null;
     return (
       <section aria-labelledby={`${id}-title`} className={cardCls} data-testid="drill-targets">
-        <h2 id={`${id}-title`} className="text-lg font-semibold">
+        <h2 id={`${id}-title`} className="text-section font-bold">
           本卷涵蓋的技能
         </h2>
-        <p className="mt-1 text-sm text-muted">這份卷子不是在這台裝置組的，沒有組卷時的弱點；下面是卷子裡各技能的題數。</p>
-        <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+        <p className="mt-1 text-meta text-muted">這份卷子不是在這台裝置組的，沒有組卷時的弱點；下面是卷子裡各技能的題數。</p>
+        <ul className="mt-3 max-w-2xl divide-y divide-line">
           {covered.map((c) => (
-            <li key={`${c.section}-${c.code}`} className="rounded-full border border-line px-3 py-1">
-              {skillName(c.code)}（{SECTION_SHORT[c.section]}）{c.n} 題
+            <li key={`${c.section}-${c.code}`} className="flex justify-between gap-4 py-2">
+              <span>
+                {skillName(c.code)}（{SECTION_SHORT[c.section]}）
+              </span>
+              <span className="shrink-0 tabular-nums">{c.n} 題</span>
             </li>
           ))}
         </ul>
@@ -143,19 +146,19 @@ export function DrillTargetsTable({
   if (own.targets.length === 0) return null;
   return (
     <section aria-labelledby={`${id}-title`} className={cardCls} data-testid="drill-targets">
-      <h2 id={`${id}-title`} className="text-lg font-semibold">
+      <h2 id={`${id}-title`} className="text-section font-bold">
         這次的弱點表現
       </h2>
-      <p className="mt-1 text-sm text-muted">「現在」是加上這次作答之後、依這台裝置的作答紀錄重算的答對率；下一步也依重算的結果決定。</p>
+      <p className="mt-1 text-meta text-muted">「現在」是加上這次作答之後、依這台裝置的作答紀錄重算的答對率；下一步也依重算的結果決定。</p>
       {rows === null ? (
-        <p role="status" className="mt-2 text-sm text-muted">
+        <p role="status" className="mt-2 text-meta text-muted">
           計算中…
         </p>
       ) : (
         <ul className="mt-3 divide-y divide-line">
           {rows.map((row) => (
-            <li key={row.target.key} className="space-y-0.5 py-2 text-sm lg:grid lg:grid-cols-[minmax(0,13rem)_minmax(0,10rem)_6rem_minmax(0,1fr)] lg:items-baseline lg:gap-x-4 lg:space-y-0">
-              <p className="font-medium">{storedTargetLabel(row.target)}</p>
+            <li key={row.target.key} className="space-y-0.5 py-3 lg:grid lg:grid-cols-[minmax(0,13rem)_minmax(0,10rem)_6rem_minmax(0,1fr)] lg:items-baseline lg:gap-x-4 lg:space-y-0">
+              <p className="font-semibold">{storedTargetLabel(row.target)}</p>
               <p className="text-muted">{questionsText(row.questions)}</p>
               <p className="tabular-nums">{row.questions.length > 0 ? `答對 ${row.correct}／${row.questions.length}` : '—'}</p>
               <div className="space-y-0.5">

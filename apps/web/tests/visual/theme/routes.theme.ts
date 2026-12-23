@@ -7,7 +7,7 @@
  *   - targets：可點的元素（a、button、input、select、summary、[role=button|tab|radio|checkbox]）寬或高小於 24／44px 的個數
  *     （examples 是 < 24 的例子、examples44 是 < 44 的例子）；
  *   - cls：layout-shift 的累計值（載入到截圖之間，不含使用者輸入後 500ms 內的位移）；
- *   - axe：有給 THEME_SHOTS_AXE 時，axe-core 的 color-contrast 違規數（含例子）。
+ *   - axe：有給 THEME_SHOTS_AXE 時，axe-core 的 WCAG 2.x A／AA 違規數（含例子）。
  * 主題：深色用 localStorage 的 gsat-theme（走手動切換那條路，index.html 的繪製前腳本會在第一次繪製前套用）。
  * 確定性：時間固定、Math.random 固定、關掉動畫（同 ../capture.shots.ts），後端一律用假的（tests/support/backend.ts）。
  */
@@ -58,6 +58,39 @@ const ROUTES: Array<[string, string, Who, boolean?]> = [
   ['25-chat-student', '/chat', 'student'],
   ['26-chat-thread', '/chat/chat-1', 'student'],
   ['27-chat-pending', '/chat/chat-2', 'student'],
+  // 其餘的路由（螢光筆改版起每一頁都截）。
+  ['28-words-study', '/words?tab=study', 'anon'],
+  ['28-words-mistakes', '/words?tab=mistakes', 'anon'],
+  ['28-words-handout', '/words?handout=1', 'anon'],
+  ['28-words-detail', '/words?word=abandon%7Cv.%7C4', 'anon'],
+  ['29-vocabulary', '/vocabulary', 'anon'],
+  ['29-cloze', '/cloze', 'anon'],
+  ['29-word-bank', '/word-bank', 'anon'],
+  ['29-structure', '/structure', 'anon'],
+  ['29-mixed', '/mixed', 'anon'],
+  ['30-translation', '/translation', 'student'],
+  ['30-composition', '/composition', 'student'],
+  ['31-writing-anon', '/writing', 'anon'],
+  ['31-writing-translation-list', '/writing/translation', 'anon'],
+  ['31-writing-translation-ai-list', '/writing/translation/ai', 'anon'],
+  ['31-writing-essay-ai-list', '/writing/essay/ai', 'anon'],
+  ['31-writing-translation-exam', '/writing/translation/gsat-115', 'student'],
+  ['31-writing-essay-custom', '/writing/essay/custom', 'student'],
+  ['31-writing-exemplars', '/writing/essay/exemplars', 'student'],
+  ['32-math', '/math', 'anon'],
+  ['32-math-paper', '/math/gsat-matha-115', 'anon'],
+  ['32-math-results-none', '/math/gsat-matha-115/results', 'anon'],
+  ['33-social', '/social', 'anon'],
+  ['33-social-paper', '/social/gsat-social-115', 'anon'],
+  ['34-assistant-mistakes', '/assistant/mistakes', 'student', true],
+  ['34-assistant-papers', '/assistant/papers?weakpaper=preview', 'student', true],
+  ['35-welcome', '/account/welcome', 'student'],
+  ['35-ai-apply', '/ai/apply', 'student'],
+  ['35-ai-apply-anon', '/ai/apply', 'anon'],
+  ['36-privacy', '/privacy', 'anon'],
+  ['36-terms', '/terms', 'anon'],
+  ['37-not-found', '/no-such-page', 'anon'],
+  ['37-mock-report-none', '/mock/report/nope', 'anon'],
 ];
 
 function determinism() {
@@ -231,7 +264,7 @@ for (const [name, url, who, assistant] of ROUTES) {
       }
     }
     await page.goto(url);
-    await expect(page.locator('main h1').first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible({ timeout: 30_000 });
     await settle(page);
     const metrics = await page.evaluate(measure);
     let axe: { incomplete: number; violations: number; nodes: number; examples: string[] } | null = null;
@@ -241,13 +274,13 @@ for (const [name, url, who, assistant] of ROUTES) {
         const w = window as unknown as {
           axe: { run: (ctx: Document, opts: object) => Promise<{ incomplete: Array<{ nodes: unknown[] }>; violations: Array<{ id: string; nodes: Array<{ target: string[]; any: Array<{ message: string }> }> }> }> };
         };
-        const res = await w.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] } });
-        const nodes = res.violations.flatMap((v) => v.nodes);
+        const res = await w.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+        const nodes = res.violations.flatMap((v) => v.nodes.map((n) => ({ ...n, id: v.id })));
         return {
           incomplete: res.incomplete.flatMap((v) => v.nodes).length,
           violations: res.violations.length,
           nodes: nodes.length,
-          examples: nodes.slice(0, 10).map((n) => `${n.target.join(' ')} — ${n.any[0]?.message ?? ''}`),
+          examples: nodes.slice(0, 10).map((n) => `${n.id}: ${n.target.join(' ')} — ${n.any[0]?.message ?? ''}`),
         };
       });
     }

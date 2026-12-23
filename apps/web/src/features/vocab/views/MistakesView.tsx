@@ -13,11 +13,12 @@ import { fetchIndex, peekIndex } from '../lib/vocabData';
 import { handoutLink } from '../navigation';
 import { getMistakeStore, useMistakes } from '../state';
 import { EmptyState, LevelBadge, StorageNotice, WordLink } from '../ui/common';
-import { btnPrimary, btnSecondary, cardCls, iconBtn, labelCls, sectionTitleCls } from '../ui/styles';
+import { btnPrimary, btnSecondary, iconBtn, labelCls, sectionTitleCls, wordCls } from '../ui/styles';
 import { useLoad } from '../ui/useLoad';
 import { LaunchStatus, QuizSession, useQuizLauncher } from './QuizSession';
 import { AskAssistantButton } from '../../assistant/components/AskAssistantButton';
 import { AskVocabBatch } from '../../assistant/components/AskVocabBatch';
+import { btn } from '../../../components/ui/buttons';
 import { Select } from '../../../components/ui/Field';
 
 const dateFormat = new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric' });
@@ -68,8 +69,8 @@ export function MistakesView({ active }: { active: boolean }) {
   }
 
   return (
-    <div className="space-y-4">
-      <section className={`${cardCls} space-y-4`} aria-labelledby={`${modeId}-title`}>
+    <div className="space-y-5">
+      <section className="space-y-4 pb-2" aria-labelledby={`${modeId}-title`}>
         <div>
           <h2 id={`${modeId}-title`} className={sectionTitleCls}>
             錯題練習
@@ -117,25 +118,27 @@ export function MistakesView({ active }: { active: boolean }) {
       {/* 學習助手（開關關著時 render null）：一次解析最多 8 個字（docs/design/learning-assistant.md §2.8）。 */}
       <AskVocabBatch items={mistakesForPractice(book.value)} />
 
-      <section aria-label="錯題清單" className="space-y-2">
-        <ul className="grid gap-2">
+      <section aria-label="錯題清單" className="border-t border-line pt-3">
+        <ul className="divide-y divide-line">
           {items.map((item) => {
             const entry = byId.get(item.entry_id);
             return (
-              <li key={item.entry_id} className="flex items-center gap-2 rounded-xl border border-line bg-surface py-2 pr-1 pl-4">
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-x-2">
-                    <WordLink id={item.entry_id} className="min-w-0 text-lg font-semibold break-words text-primary underline-offset-2 hover:underline">
-                      <span lang="en">{item.word}</span>
-                    </WordLink>
-                    {entry && <LevelBadge level={entry.level} />}
-                  </p>
-                  {entry && <p className="text-sm break-words text-muted">{entry.zh}</p>}
-                  <p className="text-xs text-muted">
-                    錯 {item.wrong_count} 次 · 最近一次 {dateFormat.format(item.last_wrong_at)}（{item.last_source === 'bank_practice' ? '題庫練習' : quizModeLabel(item.last_mode)}）
-                  </p>
-                  {/* 學習助手（開關關著時 render null）：放在文字下面一行，320px 時長的字（telecommunications）也不會把整列撐寬。 */}
-                  <AskAssistantButton ask={{ src: 'vocab', entries: [item.entry_id] }} variant="secondary" label="問學習助手" target={item.word} className="mt-1" />
+              <li key={item.entry_id} className="flex items-start gap-2 py-3">
+                <div className="min-w-0 flex-1 sm:flex sm:items-start sm:justify-between sm:gap-4">
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-x-2">
+                      <WordLink id={item.entry_id} className="min-w-0 text-xl leading-snug break-words underline decoration-1 hover:decoration-2">
+                        <span lang="en" className={wordCls}>{item.word}</span>
+                      </WordLink>
+                      {entry && <LevelBadge level={entry.level} />}
+                    </p>
+                    {entry && <p className="break-words">{entry.zh}</p>}
+                    <p className="text-meta text-muted">
+                      錯 {item.wrong_count} 次 · 最近一次 {dateFormat.format(item.last_wrong_at)}（{item.last_source === 'bank_practice' ? '題庫練習' : quizModeLabel(item.last_mode)}）
+                    </p>
+                  </div>
+                  {/* 學習助手（開關關著時 render null）：手機放在文字下面一行，320px 時長的字（telecommunications）也不會把整列撐寬。 */}
+                  <AskAssistantButton ask={{ src: 'vocab', entries: [item.entry_id] }} variant="secondary" label="問學習助手" target={item.word} className="mt-1 sm:mt-0" />
                 </div>
                 <button
                   type="button"
@@ -150,17 +153,17 @@ export function MistakesView({ active }: { active: boolean }) {
             );
           })}
         </ul>
-        <div className="flex flex-wrap items-center gap-2 pt-2">
+        <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
           {confirmClear ? (
             <>
-              <span className="text-sm">確定要清空 {items.length} 個字？</span>
+              <span className="mr-1">確定要清空 {items.length} 個字？</span>
               <button
                 type="button"
                 onClick={() => {
                   getMistakeStore().update((b) => clearMistakes(b, Date.now()));
                   setConfirmClear(false);
                 }}
-                className={`${btnSecondary} border-bad text-bad`}
+                className={btn('danger', 'md')}
               >
                 確定清空
               </button>
@@ -169,7 +172,7 @@ export function MistakesView({ active }: { active: boolean }) {
               </button>
             </>
           ) : (
-            <button type="button" onClick={() => setConfirmClear(true)} className={btnSecondary}>
+            <button type="button" onClick={() => setConfirmClear(true)} className={btn('danger-ghost', 'sm', '-ml-4 lg:-ml-3.5')}>
               <Trash2 aria-hidden="true" className="size-4" />
               清空錯題本
             </button>

@@ -4,6 +4,7 @@
  */
 import { Lightbulb } from 'lucide-react';
 import { useId } from 'react';
+import { btn } from '../../../../components/ui/buttons';
 
 export function BankHints({
   hints,
@@ -23,12 +24,12 @@ export function BankHints({
   const shown = Math.min(level, hints.length);
   const done = shown >= hints.length;
   return (
-    <div className="mt-2 text-sm">
+    <div className="mt-2 text-meta">
       {shown > 0 && (
-        <ol id={listId} aria-label={label} className="mb-1 space-y-1 rounded-xl bg-surface-2 px-4 py-2">
+        <ol id={listId} aria-label={label} className="mb-1 max-w-3xl space-y-1.5 rounded-control bg-surface-2 px-4 py-3 text-base">
           {hints.slice(0, shown).map((h, i) => (
             <li key={i} className="flex gap-2">
-              <span className="shrink-0 font-semibold text-primary tabular-nums">{i + 1}.</span>
+              <span className="shrink-0 font-bold tabular-nums">{i + 1}.</span>
               <span className="min-w-0 break-words">{h}</span>
             </li>
           ))}
@@ -41,7 +42,7 @@ export function BankHints({
           aria-expanded={shown > 0}
           aria-controls={shown > 0 ? listId : undefined}
           aria-label={`${label}：看第 ${shown + 1} 層（共 ${hints.length} 層）`}
-          className="inline-flex min-h-11 items-center gap-1.5 text-primary underline-offset-2 hover:underline"
+          className={btn('link', 'sm', 'gap-1.5')}
         >
           <Lightbulb aria-hidden="true" className="size-4" />
           看提示（{shown + 1}／{hints.length}）

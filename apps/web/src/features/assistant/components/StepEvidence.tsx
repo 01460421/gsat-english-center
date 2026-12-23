@@ -21,14 +21,14 @@ export function StepEvidence({
 }) {
   if (steps.length === 0) return null;
   return (
-    <ol className="space-y-2">
+    <ol className="space-y-4">
       {steps.map((step, i) => (
         <li key={i} className="flex gap-2">
           <span className="shrink-0 font-semibold text-muted tabular-nums">{i + 1}.</span>
           <div className="min-w-0 flex-1 space-y-1">
             <p className="break-words">{step.text_zh}</p>
             {step.quote && (
-              <blockquote className="border-l-4 border-ok/60 pl-3 text-[0.95rem]">
+              <blockquote className="rounded-control bg-surface-2 px-4 py-2.5 text-lg">
                 <En>{step.quote}</En>
               </blockquote>
             )}

@@ -15,20 +15,20 @@ export function MethodCard({ method, note }: { method: AssistSectionMethod; note
     <article aria-labelledby={id} className={`${cardCompactCls} report-avoid-break space-y-3`}>
       <h3 id={id} className="text-base font-semibold">
         {method.title}
-        <span className="ml-2 text-sm font-normal text-muted">
+        <span className="ml-2 text-meta font-normal text-muted">
           {method.suggested_minutes !== null && `考試時建議 ${method.suggested_minutes} 分鐘・`}練習一{method.unit.label}約 {method.unit.minutes} 分鐘（含檢討）
         </span>
       </h3>
       {note && (
-        <div className="rounded-xl bg-primary-soft px-3 py-2">
-          <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <div className="rounded-control bg-surface-2 px-4 py-3">
+          <p className="flex flex-wrap items-center gap-2 text-meta font-medium">
             對你來說要特別注意 <AiBadge compact variant="assistant" />
           </p>
           <p className="mt-1 break-words">{note}</p>
         </div>
       )}
       <div>
-        <p className="text-sm font-medium">本站的做法</p>
+        <p className="text-meta font-medium">本站的做法</p>
         <ol className="mt-1 list-decimal space-y-1 pl-5">
           {method.steps.map((s) => (
             <li key={s}>{s}</li>
@@ -36,22 +36,22 @@ export function MethodCard({ method, note }: { method: AssistSectionMethod; note
         </ol>
       </div>
       <details className="report-expand group">
-        <summary className={`${disclosureInlineSummaryCls} text-sm font-medium`}>
+        <summary className={`${disclosureInlineSummaryCls} text-meta font-medium`}>
           <DisclosureChevron inline />
           常見陷阱與提分重點
         </summary>
         <div className="space-y-2 pt-1">
-          <ul className="list-disc space-y-1 pl-5 text-[0.95rem]">
+          <ul className="list-disc space-y-1 pl-5 text-base">
             {method.traps.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <ul className="list-disc space-y-1 pl-5 text-[0.95rem]">
+          <ul className="list-disc space-y-1 pl-5 text-base">
             {method.score_tips.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <p className="text-sm text-muted">{method.stat_note}</p>
+          <p className="text-meta text-muted">{method.stat_note}</p>
         </div>
       </details>
     </article>

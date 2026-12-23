@@ -8,6 +8,7 @@
  *   開關開著：沒登入、AI 未核准、待同意、全站暫停 → 確認畫面顯示怎麼開通（ExemplarAccessNotice）。
  * 文案寫「AI」而不是「AI 批改」：作文範文不打分數。
  */
+import { IntroHeader } from '../../../../components/ui/IntroHeader';
 import { AI_ERROR_MESSAGES } from '@gsat/shared';
 import { createContext, useContext, type ReactNode, type Ref } from 'react';
 import { Link, useLocation } from 'react-router';
@@ -17,10 +18,10 @@ import { welcomeHref } from '../../../account/ui';
 import { AiNotice, Notice } from '../../components/ui';
 import { useAiAccess, useSignedIn, type AiAccess } from '../../lib/access';
 import { AI_PAUSED_MESSAGE } from '../../lib/errors';
-import { CLOSED_SIGNED_OUT_TEXT, CLOSED_TEXT, EXEMPLARS_PATH, EXEMPLARS_TITLE } from '../labels';
+import { CLOSED_SIGNED_OUT_TEXT, CLOSED_TEXT, EXEMPLARS_TITLE } from '../labels';
 import { useExemplarsEnabled } from '../lib/useExemplarsEnabled';
 
-const linkCls = 'font-medium text-primary underline underline-offset-2';
+const linkCls = 'font-medium text-primary underline';
 
 /** 能不能產生新的範文：AiAccess 再加一種 closed（開關關著、頁面是唯讀模式）。 */
 export type ExemplarAccess = AiAccess | { state: 'closed' };
@@ -42,22 +43,23 @@ export function ExemplarsHeader({
   title,
   docTitle,
   headingRef,
+  intro,
   children,
 }: {
   title: string;
   docTitle?: string;
   headingRef?: Ref<HTMLHeadingElement>;
+  /** 長說明：手機收進「說明」。 */
+  intro?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <header className="space-y-2">
+    <>
       <title>{`${docTitle ?? title}｜寫作練習｜${APP_NAME}`}</title>
-      <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="text-2xl font-bold tracking-tight break-words focus:outline-none lg:text-3xl">
-        {title}
-      </h1>
-      {children}
-      <AiNotice variant="exemplar" />
-    </header>
+      <IntroHeader title={title} headingRef={headingRef} intro={intro} note={<AiNotice variant="exemplar" />}>
+        {children}
+      </IntroHeader>
+    </>
   );
 }
 
@@ -66,8 +68,8 @@ export function ExemplarsClosed() {
   return (
     <section className="space-y-3 py-2">
       <title>{`${EXEMPLARS_TITLE}｜寫作練習｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{EXEMPLARS_TITLE}</h1>
-      <p className="rounded-card border border-dashed border-line bg-surface-2 p-5">{CLOSED_SIGNED_OUT_TEXT}</p>
+      <h1 className="text-title lg:text-title-lg">{EXEMPLARS_TITLE}</h1>
+      <p className="max-w-3xl">{CLOSED_SIGNED_OUT_TEXT}</p>
       <Link to="/writing" className={linkCls}>
         回到寫作練習
       </Link>
@@ -191,5 +193,3 @@ export function ExemplarAccessNotice({ access }: { access: ExemplarAccess }) {
   }
 }
 
-/** 回到作文範文首頁的連結文字與網址。 */
-export const BACK_TO_HOME = { to: EXEMPLARS_PATH, label: EXEMPLARS_TITLE } as const;

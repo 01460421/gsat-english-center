@@ -4,7 +4,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Check, checkInputCls, optionCardCls, optionCardTopCls } from './Check';
+import { Check, checkInputCls, choiceDotCls, optionCardCls, optionCardTopCls } from './Check';
 import { Field, Input, Select, Textarea } from './Field';
 import { fieldBaseCls, fieldCls, numberFieldCls, selectCls, selectCompactCls, textareaCls } from './fields';
 
@@ -12,11 +12,14 @@ const tokens = (cls: string) => cls.split(/\s+/);
 
 describe('欄位的 class', () => {
   it('互動元件的框線都是 line-strong（不是裝飾用的 line）；fieldBaseCls 不含框線顏色', () => {
-    for (const [name, cls] of Object.entries({ fieldCls, numberFieldCls, textareaCls, selectCls, selectCompactCls, optionCardCls, optionCardTopCls })) {
+    for (const [name, cls] of Object.entries({ fieldCls, numberFieldCls, textareaCls, selectCls, selectCompactCls })) {
       expect(tokens(cls), name).toContain('border-line-strong');
       expect(tokens(cls), name).not.toContain('border-line');
     }
     expect(tokens(fieldBaseCls)).not.toContain('border-line-strong');
+    // 單選清單的列沒有框；看得出是選項靠圓圈的 line-strong 外框。
+    for (const cls of [optionCardCls, optionCardTopCls]) expect(cls).not.toMatch(/(^|\s)border/);
+    expect(tokens(choiceDotCls)).toContain('border-line-strong');
   });
 
   it('白底（surface）、16px 字、rounded-control；單行手機 48、桌機 40；不靠 opacity 表示停用', () => {
@@ -83,7 +86,7 @@ describe('<Field>', () => {
 });
 
 describe('<Check>', () => {
-  it('原生 20px、整個 label 是點擊範圍（至少 44 高）；選項卡選中時 primary 框＋淡底', () => {
+  it('原生元件、整個 label 是點擊範圍（至少 44 高）；單選的一列用圓圈，選中時整列淡底', () => {
     render(
       <>
         <Check label="跟隨系統" type="radio" name="t" card defaultChecked />
@@ -92,10 +95,11 @@ describe('<Check>', () => {
       </>,
     );
     const radio = screen.getByRole('radio', { name: /跟隨系統/ });
-    expect(radio.className).toBe(checkInputCls);
+    expect(radio.className).toBe(choiceDotCls);
+    expect(screen.getByRole('checkbox', { name: '我同意' }).className).toBe(checkInputCls);
     expect(radio.closest('label')?.className).toBe(optionCardCls);
     expect(screen.getByRole('radio', { name: /淺色/ }).closest('label')?.className).toBe(optionCardTopCls);
-    expect(tokens(optionCardCls)).toEqual(expect.arrayContaining(['min-h-11', 'has-[:checked]:border-primary', 'has-[:checked]:bg-primary-soft']));
+    expect(tokens(optionCardCls)).toEqual(expect.arrayContaining(['min-h-13', 'has-[:checked]:bg-primary-soft']));
     expect(tokens(screen.getByRole('checkbox', { name: '我同意' }).closest('label')?.className ?? '')).toContain('min-h-11');
   });
 });

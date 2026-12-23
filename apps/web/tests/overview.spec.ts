@@ -1,9 +1,9 @@
 /**
- * 首頁學習進度與各說明頁的「已上線」內容，在建置後的產物上跑，桌機與手機（playwright.config.ts 的兩個 project）都要過：
+ * 首頁的下一步、學習進度與各說明頁的「已上線」內容，在建置後的產物上跑，桌機與手機（playwright.config.ts 的兩個 project）都要過：
  *
- *   1. 首頁學習進度：沒有紀錄時顯示從哪裡開始；這台裝置有紀錄（先寫進 localStorage）時，三格統計（今日待複習單字、
- *      題庫練習、單字錯題本）的數字正確、各自連到對應的頁面；首頁不下載任何資料檔（單字索引、題庫），只讀 localStorage。
- *   2. 在題型頁（詞彙題）直接作答、交卷，回到首頁看得到這一組的紀錄（整條路徑接起來）。
+ *   1. 首頁：沒有紀錄時從學單字開始；這台裝置有紀錄（先寫進 localStorage）時主要的下一步是到期的單字；
+ *      不下載任何資料檔，只讀 localStorage。累計數字在題庫練習與單字頁（ProgressSummary），數字與連結正確。
+ *   2. 在題型頁（詞彙題）直接作答、交卷，題庫練習看得到這一組的紀錄（整條路徑接起來）。
  *   3. 六個題型頁：標題旁沒有「開發中」、沒有「規劃中的功能」；頁首下面就是練習（三種難度的切換＋抽到的題組），
  *      下面有題庫練習與歷屆試題的連結、學測怎麼考、收合的「題庫練習有什麼」；閱讀、混合題直接看得到題組，
  *      從題庫練習選同一格也接著做同一組。
@@ -18,7 +18,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { EXAM_TOTAL_COUNT, examTotal } from '../src/features/home/examTotals';
 import { FEATURES_ON } from './support/backend';
+import { chooseOption } from './support/options';
+import { closeTierNav, openTierNav } from './support/tiers';
 
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'bank-public');
 const DAY = 86_400_000;
@@ -144,10 +147,6 @@ function storedRecords(now: number): Record<string, string> {
   };
 }
 
-function progressRegion(page: Page) {
-  return page.getByRole('region', { name: '學習進度' });
-}
-
 test('首頁提問框：送出與範例問題都帶到 /chat，不打聊天的 API', async ({ page }) => {
   const chatCalls: string[] = [];
   page.on('request', (req) => {
@@ -160,13 +159,23 @@ test('首頁提問框：送出與範例問題都帶到 /chat，不打聊天的 A
   await expect(page).toHaveURL(/\/chat$/);
   await expect(page.locator('main')).toContainText('abandon 是什麼意思？');
   await page.goto('/');
+  // 手機的範例點進輸入框才出現。
+  await page.getByRole('textbox', { name: /查單字/ }).click();
   await page.getByRole('button', { name: '哪裡可以練閱讀測驗？' }).click();
   await expect(page).toHaveURL(/\/chat$/);
   expect(chatCalls).toEqual([]);
 });
 
-test.describe('首頁學習進度', () => {
-  test('沒有紀錄：提示從哪裡開始，沒有「開發中」，也不下載任何資料檔', async ({ page }, testInfo) => {
+test('首頁寫的總題數和考卷索引一致', () => {
+  const read = (file: string) => readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', file), 'utf8');
+  const index = JSON.parse(read('public/data/exams/index.json')) as { exams: { id: string; question_count: number }[] };
+  // examTotals.ts 沒有執行期的 import，直接載入比對。
+  expect(EXAM_TOTAL_COUNT).toBe(index.exams.length);
+  for (const { id, question_count } of index.exams) expect(examTotal(id), id).toBe(question_count);
+});
+
+test.describe('首頁的下一步與各頁的學習進度', () => {
+  test('沒有紀錄：從學單字開始，另外三個選擇；不下載任何資料檔', async ({ page }, testInfo) => {
     const errors = collectErrors(page);
     const dataRequests: string[] = [];
     page.on('request', (req) => {
@@ -174,15 +183,11 @@ test.describe('首頁學習進度', () => {
     });
     await mockBackend(page);
     await page.goto('/');
-    const region = progressRegion(page);
-    await expect(region.getByText('還沒有紀錄，從單字或題庫練習開始吧')).toBeVisible();
-    await expect(region.getByRole('link', { name: '開始每日學習' })).toHaveAttribute('href', '/words?tab=study');
-    await expect(region.getByRole('link', { name: '題庫練習' })).toHaveAttribute('href', '/practice');
+    await expect(page.getByTestId('primary-step').getByRole('link', { name: '開始學單字' })).toHaveAttribute('href', '/words?tab=study');
+    await expect(page.getByTestId('secondary-step')).toHaveCount(3);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.getByText('開發中', { exact: true })).toHaveCount(0);
-    await expect(page.getByText(/登入與作答紀錄完成後/)).toHaveCount(0);
-    // 今天練什麼：沒有紀錄時從每日單字開始，另外兩個選擇。
-    await expect(page.getByTestId('primary-step').getByRole('link')).toHaveAttribute('href', '/words?tab=study');
-    await expect(page.getByTestId('secondary-step')).toHaveCount(2);
+    await expect(page.getByRole('region', { name: '學習進度' })).toHaveCount(0);
     await page.waitForLoadState('networkidle');
     expect(dataRequests).toEqual([]);
     // 手機的新訪客首頁不超過 1,500px。
@@ -191,7 +196,29 @@ test.describe('首頁學習進度', () => {
     expect(errors).toEqual([]);
   });
 
-  test('有紀錄：三格統計的數字與連結；點「題庫練習」進到題庫練習', async ({ page }, testInfo) => {
+  test('手機的提問列：不蓋住最後一個連結；點進去時蓋住底部導覽並列出範例', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', '只看手機');
+    await mockBackend(page);
+    await page.goto('/');
+    await expect(page.getByTestId('secondary-step')).toHaveCount(3);
+    const dock = page.getByTestId('ask-dock');
+    const last = page.locator('footer').getByRole('link').last();
+    // 用鍵盤走到最後一個連結：整個都在提問列上面。
+    await last.focus();
+    await expect
+      .poll(async () => {
+        const [l, d] = [(await last.boundingBox())!, (await dock.boundingBox())!];
+        return l.y + l.height <= d.y;
+      })
+      .toBe(true);
+    await expect(dock.getByRole('button', { name: '哪裡可以練閱讀測驗？' })).toBeHidden();
+    await dock.getByRole('textbox').click();
+    await expect(dock.getByRole('button', { name: '哪裡可以練閱讀測驗？' })).toBeVisible();
+    const box = (await dock.boundingBox())!;
+    expect(Math.round(box.y + box.height)).toBe(page.viewportSize()?.height);
+  });
+
+  test('有紀錄：首頁叫學生複習到期的單字，累計數字在題庫練習與單字頁', async ({ page }, testInfo) => {
     const errors = collectErrors(page);
     const dataRequests: string[] = [];
     page.on('request', (req) => {
@@ -202,43 +229,33 @@ test.describe('首頁學習進度', () => {
     await mockBank(page);
     const records = storedRecords(Date.now());
     await page.addInitScript((entries) => {
-      // 只在第一次載入時寫入：之後的頁面（點進題庫練習）沿用同一份紀錄。
+      // 只在第一次載入時寫入：之後的頁面沿用同一份紀錄。
       if (sessionStorage.getItem('seeded')) return;
       for (const [k, v] of Object.entries(entries)) localStorage.setItem(k, v);
       sessionStorage.setItem('seeded', '1');
     }, records);
     await page.goto('/');
 
-    const tiles = progressRegion(page).getByTestId('progress-stat');
-    await expect(tiles).toHaveCount(3);
-    const vocab = tiles.nth(0);
-    await expect(vocab).toHaveAttribute('href', '/words?tab=study');
-    await expect(vocab).toContainText('今日待複習單字');
-    await expect(vocab).toContainText(/2\s*個/);
-    await expect(vocab).toContainText('已學過 3 個字・連續 2 天');
-    const practice = tiles.nth(1);
-    await expect(practice).toHaveAttribute('href', '/practice');
-    await expect(practice).toContainText(/2\s*組\s*已完成的題組・/);
-    await expect(practice).toContainText('答對率 60%（12／20 題）');
-    const mistakes = tiles.nth(2);
-    await expect(mistakes).toHaveAttribute('href', '/words?tab=mistakes');
-    await expect(mistakes).toContainText(/1\s*個字/);
-    await expect(progressRegion(page).getByText('還沒有紀錄', { exact: false })).toHaveCount(0);
-    await expect(page.getByText('開發中', { exact: true })).toHaveCount(0);
+    // 有到期的單字：主要的下一步就是複習。
+    await expect(page.getByTestId('primary-step')).toContainText('複習 2 個單字');
+    await expect(page.getByTestId('secondary-step').filter({ hasText: '重練 1 個答錯的字' })).toHaveAttribute('href', '/words?tab=mistakes');
     await page.waitForLoadState('networkidle');
     expect(dataRequests, '首頁只讀 localStorage，不下載資料檔').toEqual([]);
     await expectFitsWidth(page, testInfo);
 
-    // 有到期的單字：主要的下一步就是複習。
-    await expect(page.getByTestId('primary-step')).toContainText('複習 2 個單字');
-
-    await practice.click();
-    await expect(page).toHaveURL(/\/practice$/);
-    await expect(page.getByRole('heading', { level: 1, name: '題庫練習' })).toBeVisible();
+    await page.goto('/practice');
+    const practice = page.getByTestId('progress-practice').getByTestId('progress-stat');
+    await expect(practice).toHaveText(['已完成的題組2組', '答對率60%', '答對12／20 題']);
+    await expectFitsWidth(page, testInfo);
+    await page.goto('/words?tab=study');
+    const vocab = page.getByTestId('progress-vocab').getByTestId('progress-stat');
+    await expect(vocab).toHaveText(['今日待複習2個', '已學過3個字', '連續學習2天', '單字錯題本1個字']);
+    await expect(vocab.nth(3).getByRole('link')).toHaveAttribute('href', '/words?tab=mistakes');
+    await expectFitsWidth(page, testInfo);
     expect(errors).toEqual([]);
   });
 
-  test('在詞彙題頁直接作答、交卷，回到首頁看得到這一組', async ({ page }, testInfo) => {
+  test('在詞彙題頁直接作答、交卷，題庫練習看得到這一組', async ({ page }, testInfo) => {
     const errors = collectErrors(page);
     await mockBackend(page);
     await mockBank(page);
@@ -251,10 +268,8 @@ test.describe('首頁學習進度', () => {
     await page.getByRole('button', { name: '確定交卷' }).click();
     await expect(page.getByRole('region', { name: '交卷結果' })).toBeVisible();
 
-    await page.goto('/');
-    const practice = progressRegion(page).getByTestId('progress-stat').nth(1);
-    await expect(practice).toContainText(/1\s*組\s*已完成的題組・/);
-    await expect(practice).toContainText('答對率 0%（0／5 題）');
+    await page.goto('/practice');
+    await expect(page.getByTestId('progress-practice').getByTestId('progress-stat')).toHaveText(['已完成的題組1組', '答對率0%', '答對0／5 題']);
     await expectFitsWidth(page, testInfo);
     expect(errors).toEqual([]);
   });
@@ -284,12 +299,13 @@ test.describe('題型頁：頁首下面就是題庫練習', () => {
       await expect(page.getByRole('heading', { level: 2, name: '學測怎麼考' })).toBeVisible();
       const region = page.getByRole('region', { name: `${meta.title}題庫練習` });
       // 三種難度：連到這一頁的 ?tier=；範例題庫每個題型只有一個難度有題組，其他顯示出題中。
-      const nav = region.getByRole('navigation', { name: `${meta.title}的難度` });
+      const nav = await openTierNav(page, meta.title);
       for (const [tier, label] of TIERS) {
         await expect(nav.getByRole('link', { name: new RegExp(`^${label}：`) })).toHaveAttribute('href', `${meta.path}?tier=${tier}`);
       }
       await expect(nav.getByRole('link', { name: /：1 組，已做 0 組$/ })).toHaveAttribute('aria-current', 'page');
       await expect(nav.getByRole('link', { name: /：出題中$/ })).toHaveCount(2);
+      await closeTierNav(page);
       // 抽到的題組就在這一頁（題組標題是 <h2>，頁面只有一個 <h1>）。
       await expect(region.getByRole('heading', { level: 2, name: new RegExp(`^${meta.title}・`) })).toBeVisible();
       await expect(region.getByRole('button', { name: '交卷', exact: true })).toBeVisible();
@@ -325,7 +341,7 @@ test.describe('題型頁：頁首下面就是題庫練習', () => {
         meta.slug === 'reading'
           ? page.getByRole('radio', { name: /How the death rate of young children has changed since 1990/ })
           : page.getByRole('textbox', { name: '第 1 題作答' });
-      if (meta.slug === 'reading') await answered.check();
+      if (meta.slug === 'reading') await chooseOption(answered);
       else await answered.fill('turns');
       await region.getByRole('link', { name: '題庫練習' }).click();
       await page.getByRole('link', { name: `${meta.title}・穩定基礎：1 組，已做 0 組` }).click();

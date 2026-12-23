@@ -12,15 +12,29 @@ export function followUpStatusOf(state: TeachItemState): 'ok' | 'wait' | 'off' {
   return state.status === 'ready' && state.item.aiAllowed ? 'ok' : 'off';
 }
 
+/** 設定面板裡的說明；開關在輸入框上面，只有接著問同一題時才出現。 */
+export const FOLLOW_UP_TEXT = '在對話裡接著問同一題時，輸入框上面會有「接著問這一題」：打勾時，那一題與你選的答案會跟著下一則一起送出；要問別的就取消打勾。';
+
+/** 題目附不上時的說明，放在對話裡（不占輸入區的高度）。 */
+export function FollowUpUnavailable({ state }: { state: TeachItemState }) {
+  if (followUpStatusOf(state) !== 'off') return null;
+  return <p className="text-meta text-muted">剛才那一題現在不能附上，下一則會直接問。</p>;
+}
+
+/** 輸入框上面的一列：送出前看得到附的是哪一題，可以取消。 */
 export function FollowUpToggle({ about, state, on, onChange }: { about: ChatAbout; state: TeachItemState; on: boolean; onChange: (on: boolean) => void }) {
-  if (state.status === 'loading') return null;
-  if (state.status !== 'ready' || !state.item.aiAllowed) return <p className="text-meta text-muted">剛才那一題現在不能附上，下一則會直接問。</p>;
+  if (state.status !== 'ready' || !state.item.aiAllowed) return null;
   return (
     <Check
       checked={on}
       onChange={(e) => onChange(e.currentTarget.checked)}
-      label={<span className="text-meta font-semibold">接著問這一題：{state.item.origin}</span>}
-      description={`打勾時，這一題${about.choice === null ? '' : '與你選的答案'}會跟著下一則一起送出；要問別的就取消。`}
+      labelClassName="min-w-0 flex-1 leading-snug"
+      label={
+        <span className="block text-meta">
+          <span className="block truncate font-semibold">接著問這一題：{state.item.origin}</span>
+          <span className="block truncate text-muted">{about.choice === null ? '題目' : '題目與你的答案'}會一起送出</span>
+        </span>
+      }
     />
   );
 }

@@ -96,13 +96,13 @@ export function TeachPassage({
 
   const mask = `linear-gradient(to bottom, ${scrolled ? 'transparent, #000 2rem' : '#000'}, #000 calc(100% - 2.5rem), transparent)`;
   return (
-    <div className="rounded-control bg-surface-2 p-3">
+    <div className="rounded-control bg-surface-2 p-4">
       <div
         ref={box}
         id={boxId}
         role="group"
         aria-label="選文"
-        className={`wrap-anywhere text-[0.95rem] ${collapsed ? 'max-h-60 overflow-hidden' : ''}`}
+        className={`wrap-anywhere text-base ${collapsed ? 'max-h-60 overflow-hidden' : ''}`}
         style={collapsed ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
       >
         <QuestionExtrasContext value={extras}>

@@ -23,7 +23,7 @@ export function ExemplarViewSwitch({ value, onChange }: { value: ExemplarViewMod
   return (
     <div>
       <div role="radiogroup" aria-labelledby={`${id}-l`} className="flex flex-wrap items-center gap-2">
-        <span id={`${id}-l`} className="text-sm font-semibold">
+        <span id={`${id}-l`} className="text-meta font-semibold">
           檢視
         </span>
         {(['essay', 'paragraph'] as const).map((m) => (

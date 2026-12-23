@@ -86,12 +86,12 @@ function RowActions({ row, asked }: { row: MistakeRow; asked: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {row.askHref && (
-        <Link to={row.askHref} className={btn('primary', 'sm')} aria-label={`問學習助手：${row.title}`}>
+        <Link to={row.askHref} className={btn('secondary', 'sm')} aria-label={`問學習助手：${row.title}`}>
           問學習助手
         </Link>
       )}
       {row.links.map((l) => (
-        <Link key={l.to} to={l.to} className={btn('secondary', 'sm')}>
+        <Link key={l.to} to={l.to} className={btn('link', 'sm')}>
           {l.label}
         </Link>
       ))}
@@ -103,17 +103,17 @@ function RowActions({ row, asked }: { row: MistakeRow; asked: boolean }) {
 
 function MobileList({ ranked, asked, clusters }: { ranked: RankedRow[]; asked: (row: MistakeRow) => boolean; clusters: Map<string, string> }) {
   return (
-    <ul className="space-y-3">
+    <ul>
       {ranked.map(({ row, note }) => (
-        <li key={row.key} className={`${cardFrameCls} p-4 space-y-2`}>
-          <p className="font-semibold break-words">{row.title}</p>
-          <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+        <li key={row.key} className={`${cardFrameCls} space-y-2.5 py-4`}>
+          <p className="text-card font-bold break-words">{row.title}</p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-meta text-muted">
             <span>{SOURCE_LABELS[row.source]}</span>
             {rowSummary(row) && <span>{rowSummary(row)}</span>}
             {row.at > 0 && <span>{DATE.format(new Date(row.at))}</span>}
           </p>
-          {note && <p className="text-sm font-medium text-primary">{note}</p>}
-          {clusters.get(row.key) && <p className="text-sm text-muted">{clusters.get(row.key)}</p>}
+          {note && <p className="text-meta font-medium">{note}</p>}
+          {clusters.get(row.key) && <p className="text-meta text-muted">{clusters.get(row.key)}</p>}
           <RowActions row={row} asked={asked(row)} />
         </li>
       ))}
@@ -127,12 +127,12 @@ function DesktopTable({ ranked, asked, clusters }: { ranked: RankedRow[]; asked:
       id: 'title',
       header: '題目',
       cell: ({ row, note }) => (
-        <span className="block text-sm text-muted">
+        <span className="block text-meta text-muted">
           {[note, clusters.get(row.key)].filter(Boolean).join('；')}
         </span>
       ),
     },
-    { id: 'source', header: '來源', cell: ({ row }) => SOURCE_LABELS[row.source], sortValue: ({ row }) => SOURCE_LABELS[row.source] },
+    { id: 'source', header: '來源', cell: ({ row }) => SOURCE_LABELS[row.source], sortValue: ({ row }) => SOURCE_LABELS[row.source], className: 'whitespace-nowrap' },
     { id: 'summary', header: '狀態', cell: ({ row }) => rowSummary(row) || '—' },
     { id: 'date', header: '日期', cell: ({ row }) => (row.at > 0 ? DATE.format(new Date(row.at)) : '—'), sortValue: ({ row }) => row.at, align: 'end' },
     {
@@ -142,7 +142,7 @@ function DesktopTable({ ranked, asked, clusters }: { ranked: RankedRow[]; asked:
       cell: ({ row }) => (
         <div className="flex flex-wrap items-center gap-2">
           {row.links.map((l) => (
-            <Link key={l.to} to={l.to} className="text-sm text-primary underline underline-offset-2">
+            <Link key={l.to} to={l.to} className="inline-flex min-h-8 items-center text-meta whitespace-nowrap underline">
               {l.label}
             </Link>
           ))}
@@ -210,9 +210,9 @@ function Body() {
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => setFilters((f) => ({ ...f, [key]: value }));
 
   const filterBar = (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="grid grid-cols-2 items-end gap-3 lg:flex lg:flex-wrap">
       <div>
-        <label htmlFor={`${id}-source`} className="block text-sm font-medium">
+        <label htmlFor={`${id}-source`} className="block text-meta font-medium">
           來源
         </label>
         <Select id={`${id}-source`} value={filters.source} onChange={(e) => set('source', e.currentTarget.value as Filters['source'])} wrapperClassName="w-full mt-1">
@@ -225,7 +225,7 @@ function Body() {
         </Select>
       </div>
       <div>
-        <label htmlFor={`${id}-section`} className="block text-sm font-medium">
+        <label htmlFor={`${id}-section`} className="block text-meta font-medium">
           大題
         </label>
         <Select id={`${id}-section`} value={filters.section} onChange={(e) => set('section', e.currentTarget.value as Filters['section'])} wrapperClassName="w-full mt-1">
@@ -238,7 +238,7 @@ function Body() {
         </Select>
       </div>
       <div>
-        <label htmlFor={`${id}-days`} className="block text-sm font-medium">
+        <label htmlFor={`${id}-days`} className="block text-meta font-medium">
           日期
         </label>
         <Select id={`${id}-days`} value={filters.days} onChange={(e) => set('days', Number(e.currentTarget.value) as Filters['days'])} wrapperClassName="w-full mt-1">
@@ -248,7 +248,7 @@ function Body() {
         </Select>
       </div>
       <div>
-        <label htmlFor={`${id}-kind`} className="block text-sm font-medium">
+        <label htmlFor={`${id}-kind`} className="block text-meta font-medium">
           種類
         </label>
         <Select id={`${id}-kind`} value={filters.kind} onChange={(e) => set('kind', e.currentTarget.value as Filters['kind'])} wrapperClassName="w-full mt-1">
@@ -258,7 +258,7 @@ function Body() {
         </Select>
       </div>
       <div>
-        <label htmlFor={`${id}-sort`} className="block text-sm font-medium">
+        <label htmlFor={`${id}-sort`} className="block text-meta font-medium">
           排序
         </label>
         <Select id={`${id}-sort`} value={filters.sort} onChange={(e) => set('sort', e.currentTarget.value as Filters['sort'])} wrapperClassName="w-full mt-1">
@@ -273,44 +273,49 @@ function Body() {
     </div>
   );
 
+  // min-h-dvh：批改紀錄比本機紀錄晚到，列表變長時頁尾已經在畫面外，不會看到它跳。
   return (
-    <div className="space-y-5 lg:bleed">
+    <div className="min-h-dvh space-y-5 lg:bleed">
       <BackLink to="/assistant">學習助手</BackLink>
-      <AssistHeader title="錯題與疑點" docTitle="錯題與疑點｜學習助手">
-        <p className="text-muted">
-          這台裝置上答錯、部分給分、未作答，以及答對但標記過、用了提示的題目。預設依「建議先問」排序：同程度考生大多答對、你卻答錯的題排前面。
-        </p>
-        {/* 錯題清單第一版只有英文的站內作答紀錄；國文的解析在首頁篩選（docs/design/assistant-subjects.md §1.6）。 */}
-        {zhOpen && (
-          <p className="text-sm text-muted">
-            {ZH_COPY.mistakesHint}
-            <Link to="/assistant" className="ml-1 font-medium text-primary underline underline-offset-2">
-              到學習助手首頁
-            </Link>
-          </p>
-        )}
-      </AssistHeader>
+      <AssistHeader title="錯題與疑點" docTitle="錯題與疑點｜學習助手"
+        intro={
+          <>
+            <p className="text-muted">
+              這台裝置上答錯、未作答或沒把握的題目。「建議先問」把同程度考生大多答對、你卻答錯的排前面。
+            </p>
+            {/* 錯題清單第一版只有英文的站內作答紀錄；國文的解析在首頁篩選（docs/design/assistant-subjects.md §1.6）。 */}
+            {zhOpen && (
+              <p className="text-meta text-muted">
+                {ZH_COPY.mistakesHint}
+                <Link to="/assistant" className="ml-1 font-medium underline">
+                  到學習助手首頁
+                </Link>
+              </p>
+            )}
+          </>
+        }
+      />
       {isDesktop ? <StickyBar label="篩選">{filterBar}</StickyBar> : filterBar}
       {rows === null ? (
         <p role="status" className="text-muted">
           讀取作答紀錄中…
         </p>
       ) : rows.length === 0 ? (
-        <div className="rounded-card border border-dashed border-line bg-surface-2 p-5">
-          <p className="font-semibold">還沒有錯題或疑點</p>
+        <div className="max-w-3xl border-t border-line pt-6">
+          <p className="text-section font-bold">還沒有錯題或疑點</p>
           <p className="mt-1 text-muted">做一組題庫練習、一份歷屆試題或模擬考，交卷後答錯的題就會出現在這裡。也可以直接貼上一題問。</p>
-          <Link to="/assistant/new" className="mt-3 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+          <Link to="/assistant/new" className={btn('link', 'md', 'mt-2')}>
             貼上題目
           </Link>
         </div>
       ) : (
         <>
-          <p role="status" className="text-sm text-muted">
+          <p role="status" className="text-meta text-muted">
             共 {ranked.length} 組{ranked.length !== rows.length ? `（全部 ${rows.length} 組）` : ''}
           </p>
           {papersLink && (
-            <p className="text-sm">
-              <Link to={papersLink} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2">
+            <p className="text-meta">
+              <Link to={papersLink} className={btn('link', 'md')}>
                 用目前篩選的錯題組一份加強卷
               </Link>
             </p>

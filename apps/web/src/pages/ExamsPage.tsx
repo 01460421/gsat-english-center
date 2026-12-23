@@ -15,7 +15,6 @@ import { loadExamIndex } from '../data/exams';
 import { useDesktopPref, type ListViewPref } from '../lib/desktopPrefs';
 import { useIsDesktop } from '../lib/media';
 import { getPage } from '../modules';
-import { calloutCls } from '../components/ui/Card';
 
 /** 頁首的說明：年度範圍與兩種作答模式合成一段（取代原本的摘要＋一段說明）。 */
 const SUMMARY = '學測 83–115、指考 91–110 學年度英文考科整份作答。練習模式每題寫完就能看答案；考試模式計時，交卷後計分。進度存在這台裝置。';
@@ -49,9 +48,9 @@ export default function ExamsPage() {
     return (
       <article className="bleed">
         <PageHeader page={page} className="[&>p]:max-w-3xl" />
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-8">
           {list}
-          <footer className={`${calloutCls} max-w-3xl text-sm text-muted`}>
+          <footer className="max-w-3xl border-t border-line pt-4 text-meta text-muted">
             試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。
             題目、選項與答案依官方公告的試題與答案整理；每份考卷頁都附有官方 PDF 連結，內容如有出入以官方檔案為準。
           </footer>
@@ -63,9 +62,9 @@ export default function ExamsPage() {
   return (
     <article className="lg:bleed lg:[&>*]:max-w-[59rem]">
       <PageHeader page={page} />
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-8">
         {list}
-        <footer className={`${calloutCls} text-sm text-muted`}>
+        <footer className="max-w-3xl border-t border-line pt-4 text-meta text-muted">
           試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。
           題目、選項與答案依官方公告的試題與答案整理；每份考卷頁都附有官方 PDF 連結，內容如有出入以官方檔案為準。
         </footer>

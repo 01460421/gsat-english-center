@@ -8,13 +8,15 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { DataLoadError, dataErrorMessage } from '../../../data/client';
 import { btn } from '../../../components/ui/buttons';
-import { cardCls } from '../../../components/ui/Card';
+import { calloutCls } from '../../../components/ui/Card';
 
 interface Props {
   children: ReactNode;
   onRetry: () => void;
   /** 自訂某些錯誤的畫面（例如考卷不存在）；回傳 null 就用預設畫面。 */
   renderError?: (error: unknown) => ReactNode | null;
+  /** 失敗時接在提示下面、不靠這份資料也能用的內容（例如連到其他頁的清單）。 */
+  after?: ReactNode;
 }
 
 interface State {
@@ -38,8 +40,8 @@ export class DataErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children;
     const custom = this.props.renderError?.(this.state.error);
     if (custom) return custom;
-    return (
-      <div role="alert" className={cardCls}>
+    const alert = (
+      <div role="alert" className={calloutCls}>
         <p className="font-semibold">資料載入失敗</p>
         <p className="mt-1 text-muted">{dataErrorMessage(this.state.error)}</p>
         <button
@@ -50,6 +52,14 @@ export class DataErrorBoundary extends Component<Props, State> {
           再試一次
         </button>
       </div>
+    );
+    return this.props.after ? (
+      <>
+        {alert}
+        {this.props.after}
+      </>
+    ) : (
+      alert
     );
   }
 }

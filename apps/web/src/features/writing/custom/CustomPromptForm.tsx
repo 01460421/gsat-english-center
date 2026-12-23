@@ -37,6 +37,8 @@ import { pendingRequirements } from './requirements';
 import { btn } from '../../../components/ui/buttons';
 import { numberFieldCls } from '../../../components/ui/fields';
 import { chipCls } from '../../../components/ui/Tabs';
+import { Disclosure } from '../../../components/ui/Disclosure';
+import { calloutCls } from '../../../components/ui/Card';
 
 /** 題目欄位 → 畫面上的輸入框 id（idPrefix 是預設的 'custom' 時；錯誤時捲過去並把焦點移過去）。 */
 export const PROMPT_FIELD_INPUT: Record<CustomPromptField, string> = {
@@ -102,7 +104,7 @@ function MarkedLines({ text, ranges }: { text: string; ranges: ReadonlyArray<rea
   const lines = linesOf(text).filter((l) => ranges.some(([s, e]) => s < l.start + Math.max(l.text.length, 1) && e > l.start));
   if (lines.length === 0) return null;
   return (
-    <div className="mt-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm">
+    <div className="mt-2 rounded-control bg-surface px-3 py-2 text-meta">
       <p className="text-muted">標出的位置：</p>
       <ul className="mt-1 space-y-1">
         {lines.slice(0, 5).map((l) => {
@@ -189,7 +191,7 @@ function IssueList({ issues, text }: { issues: FieldIssue[]; text: string }) {
   if (issues.length === 0) return null;
   const ranges = issues.flatMap((i) => i.hits.map((h) => [h.start, h.end] as const));
   return (
-    <div className="rounded-xl border border-bad-line bg-bad-soft px-3 py-2 text-sm">
+    <div className="rounded-control bg-bad-soft px-4 py-3 text-meta">
       <ul className="space-y-1">
         {issues.map((i) => (
           <li key={i.code} className="text-bad">
@@ -387,7 +389,7 @@ export function CustomPromptForm({
           </Notice>
         ))}
         {undoHere && (
-          <p className="flex flex-wrap items-center gap-2 text-sm text-muted" role="status">
+          <p className="flex flex-wrap items-center gap-2 text-meta text-muted" role="status">
             已刪掉 {undoHere.removed} 行。
             <button
               type="button"
@@ -410,16 +412,16 @@ export function CustomPromptForm({
   const wordsInvalid = wordIssues.length > 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="space-y-2">
-        <label htmlFor={ids.text} className="block font-semibold">
+        <label htmlFor={ids.text} className="block font-bold">
           作文題目
         </label>
-        <p id={`${ids.text}-help`} className="text-sm text-muted">
+        <p id={`${ids.text}-help`} className="text-meta text-muted">
           {promptHelp ?? (
             <>
               {PROMPT_HELP}如果是歷屆學測或指考的題目，請到
-              <Link to="/writing/essay" className="mx-0.5 font-medium text-primary underline underline-offset-2">
+              <Link to="/writing/essay" className="mx-0.5 font-medium text-primary underline">
                 歷屆試題
               </Link>
               作答，那裡附圖片的文字描述與段數要求，批改比較準。
@@ -436,7 +438,7 @@ export function CustomPromptForm({
           aria-describedby={`${ids.text}-help ${ids.text}-count ${ids.text}-error`}
           className={`${textInput} [overflow-wrap:anywhere]`}
         />
-        <p id={`${ids.text}-count`} className="text-sm tabular-nums text-muted" aria-live="polite">
+        <p id={`${ids.text}-count`} className="text-meta tabular-nums text-muted" aria-live="polite">
           <FieldCounter raw={value.text} normalized={normalized.text} maxChars={L.textMaxChars} rawMaxChars={L.textRawMaxChars} counts={textCounts} />
         </p>
         <div id={`${ids.text}-error`} aria-live="polite">
@@ -446,10 +448,10 @@ export function CustomPromptForm({
       </div>
 
       <div className="space-y-2">
-        <label htmlFor={ids.figure} className="block font-semibold">
+        <label htmlFor={ids.figure} className="block font-bold">
           圖片或圖表的文字描述（選填）
         </label>
-        <p id={`${ids.figure}-help`} className="text-sm text-muted">
+        <p id={`${ids.figure}-help`} className="text-meta text-muted">
           {FIGURE_HELP}
         </p>
         <textarea
@@ -462,7 +464,7 @@ export function CustomPromptForm({
           aria-describedby={`${ids.figure}-help ${ids.figure}-count ${ids.figure}-error`}
           className={`${textInput} [overflow-wrap:anywhere]`}
         />
-        <p id={`${ids.figure}-count`} className="text-sm tabular-nums text-muted" aria-live="polite">
+        <p id={`${ids.figure}-count`} className="text-meta tabular-nums text-muted" aria-live="polite">
           <FieldCounter raw={value.figure} normalized={normalized.figure} maxChars={L.figureMaxChars} rawMaxChars={L.figureRawMaxChars} counts={figureCounts} />
           {combined && <span className="ml-2 font-semibold text-bad">（和題目合計超過 {fmt(L.combinedMaxChars)} 字元）</span>}
         </p>
@@ -473,8 +475,8 @@ export function CustomPromptForm({
       </div>
 
       <fieldset id={`${idPrefix}-paragraphs`} tabIndex={-1} aria-describedby={`${idPrefix}-paragraphs-help`} className="focus:outline-none">
-        <legend className="font-semibold">段數要求</legend>
-        <p id={`${idPrefix}-paragraphs-help`} className="text-sm text-muted">
+        <legend className="font-bold">段數要求</legend>
+        <p id={`${idPrefix}-paragraphs-help`} className="text-meta text-muted">
           本站依學測規則計分：題目要求 2 段以上卻只寫 1 段，總分扣 1 分。
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -489,7 +491,7 @@ export function CustomPromptForm({
           ))}
         </div>
         {pending.paragraphs !== undefined && (
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-meta">
             <span>題目文字提到要分 {pending.paragraphs} 段，要把段數要求設成 {pending.paragraphs} 段嗎？</span>
             <button type="button" onClick={() => set({ paragraphs: pending.paragraphs ?? null })} className={btn('link', 'md')}>
               設成 {pending.paragraphs} 段
@@ -502,11 +504,11 @@ export function CustomPromptForm({
       </fieldset>
 
       <fieldset aria-describedby={`${idPrefix}-words-help`}>
-        <legend className="font-semibold">字數要求</legend>
-        <p id={`${idPrefix}-words-help`} className="text-sm text-muted">
+        <legend className="font-bold">字數要求</legend>
+        <p id={`${idPrefix}-words-help`} className="text-meta text-muted">
           AI 會依這個要求判斷內容與長度是否恰當；扣分仍依學測規則：少於 100 個單詞扣總分 1 分。可以只填一格或都不填。
         </p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-meta">
           {(
             [
               ['minWords', ids.minWords, '至少'],
@@ -532,7 +534,7 @@ export function CustomPromptForm({
           ))}
         </div>
         {pending.words && (
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-meta">
             <span>
               題目文字提到{pending.words.label}，要把字數要求設成{pending.words.label}嗎？
             </span>
@@ -553,15 +555,14 @@ export function CustomPromptForm({
         </div>
       </fieldset>
 
-      <details className="text-sm">
-        <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary">怎麼貼題目、拍照小技巧</summary>
-        <div className="mt-1 space-y-1 rounded-xl bg-surface-2 px-4 py-3">
+      <Disclosure variant="inline" summary="怎麼貼題目、拍照小技巧" className="text-meta">
+        <div className={`mt-1 space-y-1 ${calloutCls}`}>
           <p>{PHOTO_TIP}</p>
           <p>{pasteTip}</p>
         </div>
-      </details>
+      </Disclosure>
 
-      <p className="flex items-start gap-1.5 text-sm text-muted">
+      <p className="flex items-start gap-1.5 text-meta text-muted">
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         {privacyNote}
       </p>

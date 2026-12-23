@@ -2,7 +2,7 @@
  * 一格（題型 × 難度）的題庫練習：載入題庫索引 → 從這一格抽一組（pick.ts）→ 載入題組 → 作答（PracticeSession.tsx）。
  * 兩個入口共用這一份，練習紀錄（history.ts 的 current、done）也是同一份，從哪裡進來都接著做同一組：
  *   - 作答頁 /practice/:section/:tier（PracticeSessionPage.tsx）：題組標題是頁面的 <h1> 與 <title>；
- *   - 題型頁 /vocabulary、/cloze…（SectionPractice.tsx，按需載入這個檔案）：上方多一列難度切換（網址 ?tier=），
+ *   - 題型頁 /vocabulary、/cloze…（SectionPractice.tsx，按需載入這個檔案）：頁首右邊多一個難度切換（網址 ?tier=），
  *     題組標題是 <h2>，頁面標題維持題型名稱。
  *
  * 抽到哪一組記在練習紀錄的 current：重新整理或離開再回來，接著做同一組；交卷後按「再一組」才換。
@@ -12,7 +12,9 @@
  * 載入失敗分兩層：題庫索引失敗時整個練習區顯示錯誤與「再試一次」；某一組題組載入失敗時只有作答區顯示錯誤，
  * 難度切換照常可以用。
  */
-import { Suspense, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Suspense, use, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, type To } from 'react-router';
 import { forgetFailedLoads } from '../../data/client';
 import {
@@ -25,16 +27,22 @@ import {
   type Tier,
 } from '../../data/bank';
 import { APP_NAME } from '../../modules';
-import { clearAttempt, loadAttempt } from '../exams/attempt';
+import { clearAttempt } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { cellKey, clearGroupRecords, getPracticeHistory, setCurrent, updatePracticeHistory, usePracticeHistory } from './history';
 import { PRACTICE_SECTION_LABELS, TIER_AUDIENCE, TIER_LABELS, TIERS, practicePath } from './labels';
+import { attemptActivity } from './attemptActivity';
 import { cellEntries, cellProgress, defaultTier, pickGroup, type Pick } from './pick';
 import { SourceGate } from './components/GroupSource';
 import { GroupSession } from './PracticeSession';
-import { practiceAttemptId, practiceAttemptIdForKey } from './practiceExam';
+import { practiceAttemptId } from './practiceExam';
 import { btn } from '../../components/ui/buttons';
+import { rowsCls } from '../../components/ui/Card';
+import { choiceRowCls } from '../../components/ui/Check';
+import { Sheet } from '../../components/ui/Sheet';
 import { tierTileCls } from '../../components/ui/Tabs';
+import { useIsDesktop } from '../../lib/media';
+import { TierSlotContext } from './tierSlot';
 
 /** 題型頁內嵌時才有：難度切換的連結，以及網址沒指定難度時把選定的預設難度寫回網址。 */
 export interface PracticeEmbed {
@@ -48,7 +56,7 @@ export interface PracticeEmbed {
 function Loading({ text, embedded }: { text: string; embedded: boolean }) {
   if (embedded) {
     return (
-      <p role="status" className="min-h-dvh rounded-card border border-line bg-surface py-10 text-center text-muted">
+      <p role="status" className="min-h-dvh py-10 text-center text-muted">
         {text}
       </p>
     );
@@ -78,8 +86,8 @@ function EmptyCell({ index, section, tier, embedded }: { index: BankIndex; secti
   const others = TIERS.filter((t) => t !== tier && cellEntries(index.groups, section, t).length > 0);
   const title = `${PRACTICE_SECTION_LABELS[section]}・${TIER_LABELS[tier]}`;
   const box = (
-    <div className="rounded-card border border-dashed border-line bg-surface-2 p-5">
-      <p className="text-lg font-semibold">出題中</p>
+    <div className="rounded-card bg-surface-2 p-5">
+      <p className="text-card font-bold">出題中</p>
       <p className="mt-1 text-muted">
         {embedded ? '這個難度' : '這一格'}的 AI 題組還在出題與驗證中；通過自動驗證（兩位 AI 盲解都答對、只有唯一正解）後就會出現在這裡。
       </p>
@@ -89,16 +97,16 @@ function EmptyCell({ index, section, tier, embedded }: { index: BankIndex; secti
     // 題型頁：上面的難度切換已經列出每個難度有幾組，這裡不再重複一排連結。
     return (
       <section className="space-y-3">
-        <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+        <h2 className="text-section font-bold">{title}</h2>
         {box}
-        {others.length > 0 && <p className="text-[0.95rem]">{others.map((t) => TIER_LABELS[t]).join('、')}已經有題組，可以在上方切換難度先練。</p>}
+        {others.length > 0 && <p>{others.map((t) => TIER_LABELS[t]).join('、')}已經有題組，可以在上方切換難度先練。</p>}
       </section>
     );
   }
   return (
     <section className="space-y-4 py-2">
       <title>{`${title}｜題庫練習｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{title}</h1>
+      <h1 className="text-title lg:text-title-lg">{title}</h1>
       {box}
       {others.length > 0 && (
         <div>
@@ -161,16 +169,6 @@ function GroupLoader({
       />
     </SourceGate>
   );
-}
-
-/**
- * 題組（uid@version）的作答紀錄最後一次作答的時間；沒有紀錄、或只是打開過一題都沒作答，回傳 null。
- * （作答頁的計時器每秒把用時寫進作答紀錄，紀錄存在不代表練過；updatedAt 只在作答、交卷時更新。）
- */
-export function attemptActivity(key: string): string | null {
-  const state = loadAttempt(practiceAttemptIdForKey(key));
-  if (!state) return null;
-  return state.submittedAt !== null || Object.keys(state.answers).length > 0 ? state.updatedAt : null;
 }
 
 /**
@@ -281,7 +279,65 @@ function CellSession({
  * 題型頁的難度切換：三個連結（網址 ?tier=），目前的難度標 aria-current，每個難度顯示有幾組、這台裝置做過幾組；
  * 還沒有題組的顯示「出題中」（仍然可以點，作答區說明出題中）。
  */
-function TierSwitcher({ index, section, active, tierLink }: { index: BankIndex; section: PracticeSectionType; active: Tier; tierLink: (tier: Tier) => To }) {
+function TierSwitcher(props: TierSwitcherProps) {
+  const isDesktop = useIsDesktop();
+  const slot = useContext(TierSlotContext);
+  if (isDesktop) return <TierTiles {...props} />;
+  const button = <TierSheet {...props} />;
+  return slot ? createPortal(button, slot) : button;
+}
+
+interface TierSwitcherProps {
+  index: BankIndex;
+  section: PracticeSectionType;
+  active: Tier;
+  tierLink: (tier: Tier) => To;
+}
+
+/** 手機：標題右邊一顆「穩定基礎」，按了打開面板選難度（每列寫適合誰、幾組、做過幾組）。 */
+function TierSheet({ index, section, active, tierLink }: TierSwitcherProps) {
+  const history = usePracticeHistory().value;
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)} className={btn('secondary', 'sm', 'gap-1 whitespace-nowrap')}>
+        <span className="sr-only">難度：</span>
+        {TIER_LABELS[active]}
+        <ChevronDown aria-hidden="true" className="size-4 text-muted" />
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title="選難度" bodyClassName="px-5 pb-4">
+        <nav aria-label={`${PRACTICE_SECTION_LABELS[section]}的難度`}>
+          <ul className={rowsCls}>
+            {TIERS.map((t) => {
+              const { total, done } = cellProgress(index.groups, history, section, t);
+              const current = t === active;
+              return (
+                <li key={t}>
+                  <Link
+                    to={tierLink(t)}
+                    onClick={() => setOpen(false)}
+                    aria-current={current ? 'page' : undefined}
+                    aria-label={total > 0 ? `${TIER_LABELS[t]}：${total} 組，已做 ${done} 組` : `${TIER_LABELS[t]}：出題中`}
+                    className={choiceRowCls(current)}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold">{TIER_LABELS[t]}</span>
+                      <span className="block text-meta text-muted">適合{TIER_AUDIENCE[t].who}</span>
+                    </span>
+                    <span className="shrink-0 text-meta text-muted tabular-nums">{total === 0 ? '出題中' : done > 0 ? `已做 ${done}／${total} 組` : `${total} 組`}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </Sheet>
+    </>
+  );
+}
+
+/** 桌機：三個難度方塊，定位到頁首右邊。 */
+function TierTiles({ index, section, active, tierLink }: TierSwitcherProps) {
   const history = usePracticeHistory().value;
   return (
     // 桌機：定位到頁首右邊（SectionPractice.tsx 的 SectionModulePage；只有題型頁會 render 這個元件）。
@@ -299,7 +355,7 @@ function TierSwitcher({ index, section, active, tierLink }: { index: BankIndex; 
                 aria-label={total > 0 ? `${TIER_LABELS[t]}：${total} 組，已做 ${done} 組` : `${TIER_LABELS[t]}：出題中`}
                 className={`${tierTileCls(current, total > 0 ? 'ready' : 'pending')} h-full min-h-14`}
               >
-                <span className="text-sm font-semibold">{TIER_LABELS[t]}</span>
+                <span className="text-meta font-semibold">{TIER_LABELS[t]}</span>
                 {/* 按鈕夠寬（約 92px 以上）時「20 組・已做 3」排一行；320px 手機上排成兩行，不留一個落單的「・」。 */}
                 <span className="@container w-full text-xs tabular-nums">
                   {total > 0 ? (

@@ -56,7 +56,8 @@ describe('OptionVerdictTable', () => {
     expect(rows[1]).toHaveTextContent('②');
     expect(rows[1]).toHaveTextContent('不符合');
     expect(rows[1]).toHaveTextContent('你判：無法判斷');
-    expect(rows[1]!.className).toContain('border-bad');
+    expect(rows[1]!.className).toContain('bg-bad/5');
+    expect(rows[0]!.className).not.toContain('bg-bad/5');
     expect(screen.queryByText('該選')).toBeNull();
   });
 

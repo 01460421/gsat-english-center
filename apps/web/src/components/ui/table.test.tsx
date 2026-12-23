@@ -25,8 +25,8 @@ describe('ScrollRegion', () => {
 });
 
 describe('表格的 class', () => {
-  it('表頭 surface-2＋14px 600 muted、儲存格列分隔 line-subtle、數字欄靠右等寬', () => {
-    expect(thCls.split(' ')).toEqual(expect.arrayContaining(['bg-surface-2', 'text-meta', 'font-semibold', 'text-muted']));
+  it('表頭同頁面底色＋14px 600 muted、儲存格列分隔 line-subtle、數字欄靠右等寬', () => {
+    expect(thCls.split(' ')).toEqual(expect.arrayContaining(['bg-bg', 'text-meta', 'font-semibold', 'text-muted']));
     expect(tdCls.split(' ')).toEqual(expect.arrayContaining(['border-line-subtle', 'py-2.5', 'px-3']));
     expect(numCls.split(' ')).toEqual(expect.arrayContaining(['text-right', 'tabular-nums']));
   });

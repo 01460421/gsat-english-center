@@ -10,9 +10,9 @@ export default function NotFoundPage() {
   return (
     <article className="py-6">
       <title>{`找不到這個頁面｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這個頁面</h1>
+      <h1 className="text-title lg:text-title-lg">找不到這個頁面</h1>
       <p className="mt-2 text-muted">網址可能打錯了，或是這個頁面已經搬家。</p>
-      <Link to="/" className={btn('primary', 'md', 'mt-4')}>
+      <Link to="/" className={btn('primary', 'lg', 'mt-6')}>
         回到首頁
       </Link>
     </article>

@@ -1,6 +1,6 @@
 /**
  * 模擬考作答頁（/mock/:paperId）：開考前（預估分數、實考模式）→ 作答（100 分鐘倒數、一次一個大題、
- * 題號面板與標記、自動存檔）→ 交卷（完成後 replace 到成績單）。設計見 docs/design/mock-exam-pdf.md §6。
+ * 工具列的題號與標記、自動存檔）→ 交卷（完成後 replace 到成績單）。設計見 docs/design/mock-exam-pdf.md §6。
  *
  * 進來時這份卷子有作答中的紀錄就直接接續；已經超過期限就以最後存檔的作答交卷（submitReason: 'expired'）。
  * 題目畫面重用歷屆試題的元件（ExamPaper 的 sectionIds、QuestionExtras 的 renderHeadingAccessory 放「標記」），AttemptState 的
@@ -17,6 +17,7 @@ import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import { ExamContext } from '../exams/ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from '../exams/QuestionExtras';
+import { compactHeaderCls, compactTitleCls } from '../exams/components/AttemptBar';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { ExamPaper, sectionAnchorId } from '../exams/components/Paper';
 import { ExamSourceNote } from '../exams/components/SessionPanels';
@@ -25,7 +26,7 @@ import { formatDuration } from '../exams/labels';
 import { questionTitle } from '../exams/richText';
 import { MockToolbar, StrictLockText, useStrictLockLeft } from './components/MockToolbar';
 import { MarkToggle } from './components/MarkToggle';
-import { QuestionPalette, SectionNavigator } from './components/SectionNavigator';
+import { SectionNavigator } from './components/SectionNavigator';
 import { StartScreen, type StartOptions } from './components/StartScreen';
 import { SubmitDialog } from './components/SubmitDialog';
 import { isBankPaperId } from './bank/paperId';
@@ -36,6 +37,7 @@ import { computeReport, historyEntryFor } from './report';
 import { MockSession } from './session';
 import { createRecord, loadActiveRecord, loadRecord, saveRecord, setActiveId, upsertHistory, type MockAttemptRecord, type MockSubmitReason } from './storage';
 import { remainingSec } from './timer';
+import { Alert, alertCls } from '../../components/ui/Alert';
 import { btn } from '../../components/ui/buttons';
 
 /** 本站自組卷的卷子頁（代號解析、嚴格載入、換題轉址；docs/design/bank-mock.md §2.2）：只有打開 /mock/bk1-… 時才載入。 */
@@ -125,7 +127,7 @@ function FinishButton({ onClick }: { onClick: () => void }) {
         onClick={onClick}
         disabled={locked}
         aria-describedby={locked ? hintId : undefined}
-        className={btn('primary', 'md')}
+        className={btn('secondary', 'md')}
       >
         寫完了，準備交卷
       </button>
@@ -142,13 +144,13 @@ function AbandonControl({ onAbandon }: { onAbandon: () => void }) {
   }, [confirming]);
   if (!confirming) {
     return (
-      <button type="button" onClick={() => setConfirming(true)} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-2 hover:text-primary">
+      <button type="button" onClick={() => setConfirming(true)} className={btn('link', 'sm', 'text-muted!')}>
         放棄這次作答
       </button>
     );
   }
   return (
-    <span role="group" aria-label="確認放棄" className="inline-flex flex-wrap items-center gap-2 text-sm">
+    <span role="group" aria-label="確認放棄" className="inline-flex flex-wrap items-center gap-2 text-meta">
       <span>確定要放棄嗎？這次的作答會刪除，不會留下成績。</span>
       <button ref={confirmRef} type="button" onClick={onAbandon} className={btn('danger', 'sm')}>
         確定放棄
@@ -165,11 +167,11 @@ function ConflictBanner({ onTakeOver, onRestart }: { onTakeOver: () => void; onR
   const id = useMockMeta((m) => m.id);
   if (!conflict) return null;
   return (
-    <div role="alert" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-3 text-sm">
+    <Alert tone="error" role="alert" icon={false}>
       {conflict === 'other_tab' && (
         <>
           <p className="font-semibold text-bad">這份模擬考正在另一個分頁作答。</p>
-          <p className="mt-1">為了避免兩邊的答案互相覆蓋，這個分頁暫停為唯讀。時間照常倒數。</p>
+          <p>為了避免兩邊的答案互相覆蓋，這個分頁暫停為唯讀。時間照常倒數。</p>
           <button type="button" onClick={onTakeOver} className={btn('primary', 'md', 'mt-2')}>
             改在這個分頁作答
           </button>
@@ -191,7 +193,7 @@ function ConflictBanner({ onTakeOver, onRestart }: { onTakeOver: () => void; onR
           </button>
         </>
       )}
-    </div>
+    </Alert>
   );
 }
 
@@ -218,6 +220,7 @@ function ActiveExam(props: ActiveExamProps) {
 
 function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon, onTakeOver }: ActiveExamProps) {
   const index = paperIndex(exam);
+  const strict = useMockMeta((m) => m.strict);
   const activeSectionId = useMockMeta((m) => m.activeSectionId);
   const conflict = useMockConflict();
   const readOnly = conflict !== null;
@@ -315,23 +318,25 @@ function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon,
     <>
       <title>{`${paper.bank?.heading ?? `${paper.label}模擬考`}（作答中）｜${APP_NAME}`}</title>
       <div className="space-y-4">
-        <header>
-          {/* 加強卷的標題與上方小字（MockPaperBank.heading、kicker，docs/design/weak-paper.md §3.5）；其他卷子不變。 */}
-          <p className="text-sm text-muted">{paper.bank?.kicker ?? `模擬考・${exam.title}`}</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight">{paper.bank?.heading ?? `${paper.label}模擬考`}</h1>
+        <header className={compactHeaderCls}>
+          {/* 加強卷的標題與後面的小字（MockPaperBank.heading、kicker，docs/design/weak-paper.md §3.5）。 */}
+          <h1 className={compactTitleCls}>{paper.bank?.heading ?? `${paper.label}模擬考`}</h1>
+          <p className="text-meta text-muted">
+            <span className="lg:hidden">{strict ? '實考模式' : '考試模式'}・</span>
+            {paper.bank?.kicker ?? exam.title}
+          </p>
         </header>
         {resumedAt !== null && !readOnly && (
-          <p className="rounded-xl bg-primary-soft px-4 py-2 text-sm">已接續上次的作答進度。離開期間時間照常計算，目前剩下 {formatDuration(resumedAt)}。</p>
+          <p className={alertCls('info')}>已接續上次的作答進度。離開期間時間照常計算，目前剩下 {formatDuration(resumedAt)}。</p>
         )}
         {!persisted && !readOnly && (
-          <p role="status" className="rounded-xl border border-bad-line bg-bad-soft px-4 py-2 text-sm text-bad">
+          <p role="status" className={alertCls('error')}>
             這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理或關掉分頁後答案會遺失。
           </p>
         )}
         <ConflictBanner onTakeOver={onTakeOver} onRestart={onAbandon} />
-        <MockToolbar total={index.labels.length} onSubmit={() => setSubmitOpen(true)} onTimeout={onTimeout} readOnly={readOnly} submitRef={submitRef} />
+        <MockToolbar index={index} onGoQuestion={goQuestion} onSubmit={() => setSubmitOpen(true)} onTimeout={onTimeout} readOnly={readOnly} submitRef={submitRef} />
         <SectionNavigator index={index} onGo={goSection} />
-        <QuestionPalette index={index} onGoQuestion={goQuestion} />
         <div ref={paperRef}>
           {/* 唯讀時用 disabled 的 fieldset 一次停用所有作答元件（min-w-0：fieldset 預設的最小寬度會撐開手機版面）。 */}
           <fieldset disabled={readOnly} className="min-w-0">
@@ -343,7 +348,7 @@ function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon,
         </div>
         <nav aria-label="上一個與下一個大題" className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4">
           {prev ? (
-            <button type="button" onClick={() => goSection(prev.id)} className={btn('secondary', 'md')}>
+            <button type="button" onClick={() => goSection(prev.id)} className={btn('ghost', 'md', '-ml-3 px-3! no-underline!')}>
               <ChevronLeft aria-hidden="true" className="size-4" />
               上一大題：{prev.label}
             </button>
@@ -351,7 +356,7 @@ function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon,
             <span />
           )}
           {next ? (
-            <button type="button" onClick={() => goSection(next.id)} className={btn('primary', 'md')}>
+            <button type="button" onClick={() => goSection(next.id)} className={btn('secondary', 'md')}>
               下一大題：{next.label}
               <ChevronRight aria-hidden="true" className="size-4" />
             </button>
@@ -450,7 +455,7 @@ function MockFlow({ paper, exam }: { paper: MockPaper; exam: Exam }) {
   if (flow.kind === 'start') return <StartScreen paper={paper} exam={exam} onStart={start} />;
   if (flow.kind === 'expired') {
     return (
-      <p role="status" className="py-10 text-center text-muted">
+      <p role="status" className="min-h-dvh py-10 text-center text-muted">
         已超過作答時間，正在以最後存檔的作答交卷…
       </p>
     );
@@ -483,7 +488,7 @@ function SessionLoader({ paper, examPromise }: { paper: MockPaper; examPromise: 
 
 function Loading({ label }: { label: string }) {
   return (
-    <div className="py-10 text-center">
+    <div className="min-h-dvh py-10 text-center">
       <title>{`${label}模擬考｜${APP_NAME}`}</title>
       <h1 className="sr-only">{label}模擬考</h1>
       <p role="status" className="text-muted">
@@ -497,7 +502,7 @@ function PaperNotFound() {
   return (
     <section className="py-6">
       <title>{`找不到這份模擬考｜${APP_NAME}`}</title>
-      <h1 className="text-2xl font-bold">找不到這份模擬考</h1>
+      <h1 className="text-title lg:text-title-lg">找不到這份模擬考</h1>
       <p className="mt-2 text-muted">網址裡的卷別代號可能打錯了。目前的模擬考是 111–115 學測與 115 參考試卷。</p>
       <Link to="/mock" className={btn('primary', 'md', 'mt-4')}>
         回到模擬考列表
@@ -529,7 +534,7 @@ export default function MockSessionPage() {
   const paper = findMockPaper(paperId);
   return (
     <article>
-      <Link to="/mock" className="mb-1 inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-primary">
+      <Link to="/mock" className={btn('link', 'sm', 'mb-1 gap-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         模擬考列表
       </Link>
