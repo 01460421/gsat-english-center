@@ -222,6 +222,30 @@ const OLD_ID = 'gsat-math-110';
 const oldPaper = JSON.parse(readFileSync(path.join(ROOT, 'data', 'exams', 'parsed-math', `${OLD_ID}.json`), 'utf8')) as RawPaper;
 const oldItems = oldPaper.sections.flatMap((s) => s.groups.flatMap((g) => g.items));
 
+test('公式看不見的撐高元素不會蓋住隔壁的選項：每一列選項點下去都是自己', async ({ page }) => {
+  await page.goto('/math/gsat-matha-113');
+  await page.getByRole('button', { name: '開始作答' }).click();
+  await expect(card(page, '1').locator('label .katex').first()).toBeVisible();
+  // 選項有分數與根號、修正前量得到重疊的兩題（整份考卷逐點掃太慢）。
+  const covered = await page.evaluate(() => {
+    const bad: string[] = [];
+    for (const label of document.querySelectorAll<HTMLElement>('#mq-1 ul[role="presentation"] label, #mq-10 ul[role="presentation"] label')) {
+      label.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = label.getBoundingClientRect();
+      let hits = 0;
+      for (let y = r.top + 2; y < r.bottom - 1; y += 4)
+        for (let x = r.left + 4; x < r.right - 3; x += 12) {
+          const el = document.elementFromPoint(x, y);
+          if (el && !label.contains(el) && el.closest('.katex')) hits += 1;
+        }
+      if (hits > 0) bad.push(`${label.closest('article')?.id ?? ''} ${label.querySelector('input')?.value ?? ''}（${hits} 點）`);
+    }
+    return bad;
+  });
+  await expect(page.locator('#mq-1 ul label, #mq-10 ul label')).toHaveCount(10);
+  expect(covered).toEqual([]);
+});
+
 test('舊課綱：分頁、選填格標題本列號、整份作答交卷滿分、詳解準備中', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   const errors = collectErrors(page);

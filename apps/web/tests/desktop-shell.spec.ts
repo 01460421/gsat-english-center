@@ -783,7 +783,10 @@ test.describe('審查修正：版面', () => {
     }
     // 1366 寬：內容放得下一行時每列一行（不在有空間時換行）。放不放得下看字型：本機的 Liberation Sans 約剩 45px，
     // 部分 CI 機器的拉丁字型較寬就放不下，這時只要求每格最多兩行（上面的迴圈已檢查）。
-    const fit = await page.getByRole('table', { name: '我的中譯英紀錄' }).evaluate((t) => {
+    const translations = page.getByRole('table', { name: '我的中譯英紀錄' });
+    // 切換後先等資料換成中譯英，否則量到的是英文作文的兩行列。
+    await expect(translations.getByRole('link')).toHaveCount(5);
+    const fit = await translations.evaluate((t) => {
       const avail = t.getBoundingClientRect().width;
       t.style.width = 'max-content';
       const need = t.getBoundingClientRect().width;
