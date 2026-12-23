@@ -33,6 +33,8 @@ import { PRACTICE_SECTION_LABELS, PUBLISHER_NO_EXPLANATION, READING_OPTION_CODE_
 import { NO_PRACTICE_MISTAKES, recordPracticeMistakes, type PracticeMistakeResult } from './mistakes';
 import { practiceAttemptId, practiceExam } from './practiceExam';
 import { freezeGrades, needsWordIndex, scorePractice, useWordLookup, type PracticeScore } from './scoring';
+import { ChatAskLink, aboutOf } from '../chat/teach/chatAsk';
+import { teachRefOfBank } from '../chat/teach/teachRefs';
 import { AskAssistantButton } from '../assistant/components/AskAssistantButton';
 import { AskEntry } from '../assistant/components/AskEntry';
 import { recordOutcomesOnce } from '../assistant/entries';
@@ -393,6 +395,7 @@ export function GroupSession({
         <>
           <CardFor file={file} q={q} answer={answer} onLocate={onLocate} />
           <AskFor file={file} q={q} answer={answer} score={score} allowed={askAllowed} />
+          {askAllowed && <ChatAskLink about={aboutOf(teachRefOfBank(file, q), answer)} label={q.label} />}
         </>
       ),
       renderOpenFeedback: (q, answer) => (

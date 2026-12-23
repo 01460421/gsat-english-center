@@ -4,11 +4,13 @@
  * 寧可漏掉也不搶答：整句扣掉功能名稱與一小張虛詞表之後要什麼都不剩，而且要有明確的「找地方」或「想去練」的說法。
  * 所以「閱讀測驗怎麼練」「作文在哪裡扣分」「混合題會考什麼」都不會被攔下來。
  */
-import { CHAT_LIMITS, type ChatLinkCode, type ChatSubject } from '@gsat/shared';
+import { CHAT_LIMITS, type ChatSubject } from '@gsat/shared';
+import type { LocalLinkCode } from './links';
 
 /** 功能的說法 → 連結代碼；長的在前面（「數學歷屆試題」要先於「歷屆試題」）。 */
-const FEATURES: ReadonlyArray<readonly [RegExp, ChatLinkCode]> = [
+const FEATURES: ReadonlyArray<readonly [RegExp, LocalLinkCode]> = [
   [/(?:學測)?數學(?:考科)?(?:的)?(?:歷屆試題|歷屆考題|歷屆|考古題|試題|題目|題)/, 'math'],
+  [/(?:學測)?社會(?:科|考科)?(?:的)?(?:歷屆試題|歷屆考題|歷屆|考古題|試題|題目|題)/, 'social'],
   [/每日單字|單字複習|複習單字|背單字/, 'words_daily'],
   [/查單字|單字卡|單字庫|單字表|字典|單字/, 'words'],
   [/詞彙題|詞彙測驗/, 'vocabulary'],
@@ -36,10 +38,10 @@ const IMPERATIVE = /^(?:練習|練|做|查|背|寫|找)/;
 const HOW_FAR = /(?:要練習|[練做寫背看查讀])到?哪[裡裏邊兒]/;
 
 /** 只有英文版、但別科也有的東西：選了別的科目時，句子要寫明英文才算。 */
-const ENGLISH_ONLY: ReadonlySet<ChatLinkCode> = new Set(['vocabulary', 'cloze', 'reading', 'mixed', 'translation', 'essay', 'exams', 'mock']);
+const ENGLISH_ONLY: ReadonlySet<LocalLinkCode> = new Set(['vocabulary', 'cloze', 'reading', 'mixed', 'translation', 'essay', 'exams', 'mock']);
 
 /** 這個連結適合選的科目嗎；讀書方法不分科。 */
-function fitsSubject(code: ChatLinkCode, subject: ChatSubject): boolean {
+function fitsSubject(code: LocalLinkCode, subject: ChatSubject): boolean {
   if (subject === 'english' || subject === 'study') return true;
   // 貼題目問解析目前只收英文與國文。
   if (code === 'assistant_new') return subject === 'chinese';
@@ -47,19 +49,20 @@ function fitsSubject(code: ChatLinkCode, subject: ChatSubject): boolean {
 }
 
 /** 問的是站內的哪個功能；不確定回 null。 */
-export function findFeature(text: string, subject: ChatSubject = 'english'): ChatLinkCode[] | null {
+export function findFeature(text: string, subject: ChatSubject = 'english'): LocalLinkCode[] | null {
   const q = text.replace(/[\s?？。.!！~～]/gu, '');
   if (q.length === 0 || q.length > 30) return null;
   // 「作文要寫在哪裡」問的是答案卷，不是網站。
   if (/[寫做答填]在|寫到/.test(q) || HOW_FAR.test(q)) return null;
   let rest = q;
   const namesEnglish = q.includes('英文');
-  const codes: ChatLinkCode[] = [];
+  const codes: LocalLinkCode[] = [];
   for (const [re, code] of FEATURES) {
     const next = rest.replace(re, '');
     if (next === rest) continue;
     rest = next;
-    const resolved = code === 'exams' && subject === 'math' && !namesEnglish ? 'math' : code;
+    // 歷屆試題每一科各有一頁：沒寫明英文時跟著選的科目。
+    const resolved = code === 'exams' && !namesEnglish && (subject === 'math' || subject === 'social') ? subject : code;
     if (!codes.includes(resolved)) codes.push(resolved);
   }
   if (codes.length === 0 || codes.length > CHAT_LIMITS.linksMax) return null;

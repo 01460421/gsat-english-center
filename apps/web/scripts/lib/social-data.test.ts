@@ -116,6 +116,43 @@ describe('buildSocialData', () => {
     expect(text).toContain('"file":"social/figures/gsat-social-115/f2a.jpg"');
   });
 
+  it('下架的圖（removed）：圖檔不輸出，有沒有原檔都建得起來；保留替代文字，其他圖不受影響', () => {
+    const p = paper();
+    const group = p.sections[0]!.groups[0]!;
+    Object.assign(group.figures[0]!, { removed: true });
+    write('data/exams/parsed-social/gsat-social-115.json', p);
+    const check = () => {
+      const out = build();
+      expect([...out.assets.keys()]).toEqual(['social/figures/gsat-social-115/f2a.jpg']);
+      const text = JSON.stringify(out.papers);
+      expect(text).not.toContain('f1.png');
+      expect(text).toContain(
+        '{"id":"f1","label":"圖1","kind":"map","alt":"一張標出甲、乙兩地的示意地圖","file":"","width":10,"height":10,"removed":true}',
+      );
+      expect(text.match(/"removed"/g)).toHaveLength(1);
+    };
+    check();
+    rmSync(path.join(root, 'data/exams/figures-social/gsat-social-115/f1.png'));
+    check();
+  });
+
+  it('選項的圖也可以單獨下架；removed 是 false 時照常輸出、缺檔照樣擋下，寫成別的型別會擋下', () => {
+    const withOption = (removed: unknown) => {
+      const p = paper();
+      Object.assign((p.sections[0]!.groups[0]!.items[1] as unknown as { options_figures: { A: object } }).options_figures.A, { removed });
+      write('data/exams/parsed-social/gsat-social-115.json', p);
+    };
+    withOption(true);
+    expect([...build().assets.keys()]).toEqual(['social/figures/gsat-social-115/f1.png']);
+    withOption('yes');
+    expect(build).toThrow(/removed 只能是/);
+    withOption(false);
+    expect(build().assets.size).toBe(2);
+    expect(JSON.stringify(build().papers)).not.toContain('removed');
+    rmSync(path.join(root, 'data/exams/figures-social/gsat-social-115/f2a.jpg'));
+    expect(build).toThrow(/找不到圖檔/);
+  });
+
   it('新的年度在前；沒有資料夾時是空的', () => {
     expect(build().papers).toEqual([]);
     const plain = { sections: [], parts: [] };

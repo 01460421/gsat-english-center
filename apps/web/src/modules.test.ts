@@ -60,6 +60,22 @@ describe('學習聊天（docs/design/chat.md）', () => {
     expect(getPage('/chat')).toMatchObject({ title: '學習聊天', group: 'start', icon: 'chat' });
     expect(getPage('/chat').feature).toBeUndefined();
   });
+
+  it('說明寫出兩層：查站內資料，以及問 AI（docs/design/chat.md §9 第 9 點）；不提廠商、模型與官方考試單位', () => {
+    const { summary } = getPage('/chat');
+    expect(summary).toContain('查單字');
+    expect(summary).toContain('問 AI');
+    expect(summary).toContain('學測五科與讀書方法');
+    expect(summary).not.toMatch(/大考中心|CEEC|Anthropic|Claude/);
+  });
+});
+
+describe('圖示', () => {
+  it('每一頁的圖示都不同（側邊欄收合時只看得到圖示）；社會有自己的圖示', () => {
+    expect(getPage('/social').icon).toBe('social');
+    const icons = PAGES.map((p) => p.icon);
+    expect(new Set(icons).size).toBe(icons.length);
+  });
 });
 
 describe('由功能開關控制的頁面（學習助手，docs/design/learning-assistant.md §5.1）', () => {

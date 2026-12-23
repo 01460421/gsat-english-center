@@ -44,6 +44,7 @@ import { errorMessage } from '../../lib/apiErrors';
 import { APP_NAME } from '../../modules';
 import { useAssistantEnabled, useAssistantPhotoEnabled, useAssistantSubjects } from '../assistant/lib/useAssistantEnabled';
 import { EXEMPLARS_PATH, EXEMPLARS_TITLE } from '../writing/exemplars/entry';
+import { chatEnabledOf } from '../chat/lib/access';
 import { useExemplarsEnabled } from '../writing/exemplars/lib/useExemplarsEnabled';
 import { AI_STATUS_DESCRIPTIONS, AI_TIER_LABELS } from './labels';
 import { AI_CONSENT_VERSION, AI_PROCESSING_NOTICE } from './policy';
@@ -86,10 +87,10 @@ export function isAiQuotaResponse(value: unknown): value is AiQuotaResponse {
 /**
  * 「同意 AI 處理說明」的勾選文字（申請表與重新同意共用）：和 policy.ts 的 AI 處理說明第一點同一個範圍
  * （docs/design/learning-assistant.md §4.17；2026-10-30 版依功能用「；」分開列，加上作文範文的題目文字與學習助手的科目與題型、
- * 簡答、作文段落、講義答案：docs/design/model-essays.md §6.3、docs/design/assistant-subjects.md §10）。
+ * 簡答、作文段落、講義答案：docs/design/model-essays.md §6.3、docs/design/assistant-subjects.md §10；2026-12-23 版加上學習聊天：docs/design/chat.md §8）。
  */
 export function aiConsentLabel(version: string): string {
-  return `我已閱讀並同意 AI 處理說明（${version} 版）：我使用 AI 批改、作文範文、學習助手等 AI 功能時，下面這些內容會傳給 Anthropic 的 API 處理，處理地點可能在台灣境外：AI 批改的翻譯與作文（手寫作文是照片）；產生作文範文時我輸入或貼上的題目文字（含圖片描述）；學習助手的題目照片、題目文字、我選的科目與題型、我的作答（含簡答與作文段落）、我提供的講義答案（選擇題）與提問；產生學習報告時的目標、每週讀書時間、考試與段考日期、我寫的回饋與作答紀錄的摘要`;
+  return `我已閱讀並同意 AI 處理說明（${version} 版）：我使用 AI 批改、作文範文、學習助手等 AI 功能時，下面這些內容會傳給 Anthropic 的 API 處理，處理地點可能在台灣境外：AI 批改的翻譯與作文（手寫作文是照片）；產生作文範文時我輸入或貼上的題目文字（含圖片描述）；學習助手的題目照片、題目文字、我選的科目與題型、我的作答（含簡答與作文段落）、我提供的講義答案（選擇題）與提問；產生學習報告時的目標、每週讀書時間、考試與段考日期、我寫的回饋與作答紀錄的摘要；學習聊天裡我打的訊息、這段對話先前的問答、我選的科目與回答方式，以及我正在問的站內題目與我選的選項，還有我打開「參考我的錯題」時各大題最近的作答題數與答錯題數`;
 }
 
 function isAiApplyResponse(value: unknown): value is { ai_status: AiStatus } {
@@ -189,6 +190,8 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
   const chinese = useAssistantSubjects().find((s) => s.subject === 'chinese') ?? null;
   // 作文範文（docs/design/model-essays.md §6.3）：開放時說明多一段、點數表多一列。
   const exemplars = useExemplarsEnabled();
+  // 學習聊天（docs/design/chat.md §8）：對這位使用者開放時多一段說明與一列點數。
+  const chat = chatEnabledOf(useFeatures(), useMe().me);
   // 國文的幾列也在表上時，英文那幾列標「學習助手英文」，免得把英文的拍照、追問點數看成國文的。
   const english = chinese ? '學習助手英文' : '學習助手';
   const refundable = ['批改', ...(exemplars ? ['產生範文'] : []), ...(assistant ? ['解析'] : [])];
@@ -222,6 +225,15 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
               {EXEMPLARS_TITLE}
             </Link>
             ：輸入或選一個英文作文題目，看 AI 寫的基礎版、穩健版、頂標版三篇範文與說明。範文僅供學習參考，請不要當成自己的作品繳交。
+          </p>
+        )}
+        {chat && (
+          <p>
+            核准後也可以在
+            <Link to="/chat" className="mx-1 font-medium text-primary underline underline-offset-2">
+              學習聊天
+            </Link>
+            直接打字問課業問題。回答由 AI 產生，可能有錯；它不是心理諮商或緊急求助服務。
           </p>
         )}
         <p className="text-muted">你正在和 AI 互動：{AI_NOTICE}，不是正式的考試評分，也可能有錯誤。</p>
@@ -283,6 +295,12 @@ function AboutAi({ quota }: { quota: AiQuotaResponse | null }) {
                   </tr>
                 )}
               </>
+            )}
+            {chat && (
+              <tr>
+                <td className="py-1.5 pr-3">學習聊天：請 AI 回答一次</td>
+                <td className="whitespace-nowrap py-1.5 text-right">{points.assist_chat} 點</td>
+              </tr>
             )}
             {chinese && <ChinesePointRows photo={chinese.photo} exemplar={chinese.exemplar === true} />}
           </tbody>

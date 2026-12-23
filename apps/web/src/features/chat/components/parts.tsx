@@ -1,5 +1,5 @@
 /** 對話裡的小元件：學生的泡泡、本站資料的回答、AI 的回答、等待與失敗。 */
-import { CHAT_LINKS, type AiRefundReason, type ChatLinkCode, type ChatMessage } from '@gsat/shared';
+import type { AiRefundReason, ChatMessage } from '@gsat/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { badgeCls } from '../../../components/ui/Badge';
@@ -9,8 +9,8 @@ import { useAssistantEnabled } from '../../assistant/lib/useAssistantEnabled';
 import { posText } from '../../vocab/lib/text';
 import { vocabSearch } from '../../vocab/navigation';
 import { AiBadge } from '../../writing/components/ui';
-import { CHAT_POINTS } from '../lib/access';
 import type { LocalTurn } from '../lib/session';
+import { LOCAL_LINKS, type LocalLinkCode } from '../local/links';
 import { RichText } from './RichText';
 
 export function UserBubble({ children }: { children: ReactNode }) {
@@ -24,17 +24,17 @@ export function UserBubble({ children }: { children: ReactNode }) {
   );
 }
 
-/** 站內連結（文字與路徑來自 CHAT_LINKS）；學習助手沒有開放時不列「貼上整題問解析」。 */
-export function LinkButtons({ links }: { links: readonly ChatLinkCode[] }) {
+/** 站內連結（文字與路徑來自 local/links.ts）；學習助手沒有開放時不列「貼上整題問解析」。 */
+export function LinkButtons({ links }: { links: readonly LocalLinkCode[] }) {
   const assistant = useAssistantEnabled();
-  const shown = links.filter((code) => Object.hasOwn(CHAT_LINKS, code) && (code !== 'assistant_new' || assistant));
+  const shown = links.filter((code) => Object.hasOwn(LOCAL_LINKS, code) && (code !== 'assistant_new' || assistant));
   if (shown.length === 0) return null;
   return (
     <ul aria-label="站內練習" className="flex flex-wrap gap-2">
       {shown.map((code) => (
         <li key={code}>
-          <Link to={CHAT_LINKS[code].path} className={btn('secondary', 'sm')}>
-            {CHAT_LINKS[code].label}
+          <Link to={LOCAL_LINKS[code].path} className={btn('secondary', 'sm')}>
+            {LOCAL_LINKS[code].label}
           </Link>
         </li>
       ))}
@@ -101,11 +101,11 @@ export function LocalExchange({ turn, onAskAi, disabled }: { turn: LocalTurn; on
     <li className="space-y-3">
       <UserBubble>{turn.text}</UserBubble>
       <div data-testid="chat-local" className="space-y-2">
-        <span className={badgeCls('neutral', 'xs')}>本站資料・0 點</span>
+        <span className={badgeCls('neutral', 'xs')}>本站資料</span>
         <LocalBody turn={turn} />
         {onAskAi && (
           <button type="button" onClick={onAskAi} disabled={disabled} className={btn('ghost', 'sm', '-ml-4 lg:-ml-3.5')}>
-            請 AI 講解（{CHAT_POINTS} 點）
+            請 AI 講解
           </button>
         )}
       </div>
@@ -161,6 +161,8 @@ export function AiExchange({
   poll,
   onRetry,
   onChip,
+  about = null,
+  item = null,
 }: {
   message: ChatMessage;
   poll: { slow: boolean; trouble: boolean; stopped: boolean };
@@ -168,22 +170,27 @@ export function AiExchange({
   onRetry: (() => void) | null;
   /** 建議問題填進輸入框；null＝不顯示（只有最後一則有）。 */
   onChip: ((text: string) => void) | null;
+  /** 這一則問的題目（接在提問下面）。 */
+  about?: ReactNode;
+  /** 回覆附的站內題目（接在回答文字下面）。 */
+  item?: ReactNode;
 }) {
   const { reply } = message;
   const safety = reply?.safety_flag !== undefined && reply.safety_flag !== 'none';
   return (
     <li id={`chat-${message.id}`} className="scroll-mt-20 space-y-3">
       <UserBubble>{message.text}</UserBubble>
+      {about}
       {(message.status === 'queued' || message.status === 'running') &&
         (poll.stopped ? <p className="text-muted">自動更新已停止，還不知道這一則有沒有完成。</p> : <Waiting since={message.created_at} queued={message.status === 'queued'} slow={poll.slow} trouble={poll.trouble} />)}
       {message.status === 'failed' && (
         <div className="space-y-2">
           <p className="text-bad">
-            {(message.failure && FAILURE_TEXT[message.failure]) ?? '沒有得到回答'}。這次的點數已經退還。
+            {(message.failure && FAILURE_TEXT[message.failure]) ?? '沒有得到回答'}。可以再問一次。
           </p>
           {onRetry && (
             <button type="button" onClick={onRetry} className={btn('secondary', 'sm')}>
-              再問一次（{CHAT_POINTS} 點）
+              再問一次
             </button>
           )}
         </div>
@@ -193,6 +200,7 @@ export function AiExchange({
           {safety && <AssistSafetyCare note="下面的回答照常提供。" />}
           <span className="sr-only">AI 回答：</span>
           <RichText text={reply.reply} />
+          {item}
           <LinkButtons links={reply.links} />
           {onChip && reply.chips.length > 0 && (
             <ul aria-label="接著可以問（按了填進輸入框）" className="flex flex-wrap gap-2">

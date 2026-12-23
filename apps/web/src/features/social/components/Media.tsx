@@ -2,13 +2,13 @@
  * 圖與表。
  *
  * 圖：官方題本裁切的原圖，圖號已經印在圖裡，不再重複。width／height 先佔好位置，載入時版面不跳；底色固定白色、不反轉，
- * 深色模式的灰階地圖才看得清楚。「放大」在原地換成至少原圖大小，超出的部分在圖框裡捲動，頁面不會水平捲動。
+ * 深色模式的灰階地圖才看得清楚。已下架的圖不發請求、沒有「放大」，改顯示說明。「放大」在原地換成至少原圖大小，超出的部分在圖框裡捲動，頁面不會水平捲動。
  * 表：合併儲存格照題本；太寬時在表格框裡捲動。answer_form 是非選擇題的作答表格，請學生照樣畫在紙上。
  */
 import type { SocialFigure, SocialTable } from '@gsat/shared';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { socialFigureUrl } from '../data';
+import { isRemovedFigure, socialFigureUrl } from '../data';
 import { InlineText } from './InlineText';
 
 /** 只有圖框；放大狀態由外面決定（選項的圖要放在 <label> 裡，按鈕在外面）。 */
@@ -16,6 +16,13 @@ export function FigureFrame({ figure, zoomed, id }: { figure: SocialFigure; zoom
   const [failed, setFailed] = useState(false);
   // 原圖是 200 dpi：縮成約題本上的大小；很小的圖至少顯示 240 px（不超過原圖）。
   const inline = Math.max(Math.round(figure.width / 1.6), Math.min(figure.width, 240));
+  if (isRemovedFigure(figure)) {
+    return (
+      <span className="block rounded-lg border border-dashed border-line p-3 text-sm text-muted">
+        {figure.label && `${figure.label}：`}圖片已移除，請看官方試題。圖的說明：{figure.alt}
+      </span>
+    );
+  }
   if (failed) {
     return <span className="block rounded-lg border border-dashed border-line p-3 text-sm text-muted">圖片已移除或暫時讀不到，請看官方試題。圖的說明：{figure.alt}</span>;
   }
@@ -65,7 +72,7 @@ export function SocialFigureView({ figure }: { figure: SocialFigure }) {
   return (
     <figure className="max-w-full">
       <FigureFrame figure={figure} zoomed={zoomed} id={id} />
-      <ZoomButton name={figure.label ?? '圖片'} zoomed={zoomed} onToggle={() => setZoomed((z) => !z)} controls={id} />
+      {!isRemovedFigure(figure) && <ZoomButton name={figure.label ?? '圖片'} zoomed={zoomed} onToggle={() => setZoomed((z) => !z)} controls={id} />}
     </figure>
   );
 }

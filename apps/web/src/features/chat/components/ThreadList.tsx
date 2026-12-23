@@ -1,12 +1,14 @@
 /** 對話列表：新到舊、載入更多、刪除（先確認）。桌機在左欄，手機收在「對話列表」按鈕後面。 */
 import { CHAT_SUBJECT_LABELS, type ChatThreadSummary } from '@gsat/shared';
 import { Trash2 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { btn, iconBtnCls } from '../../../components/ui/buttons';
 import { Dialog } from '../../../components/ui/Dialog';
 import { ErrorMessage } from '../../writing/components/ui';
 import type { ErrorView } from '../../writing/lib/errors';
+import { saveAssistDraft } from '../../assistant/lib/drafts';
+import { forgetTeachAnswers } from '../teach/useTeachAnswers';
 import { deleteChatThread, listChatThreads } from '../lib/chatApi';
 import { useChatErrorView } from '../lib/errors';
 
@@ -54,6 +56,16 @@ export function ThreadList({ list, currentId, onDeleted }: { list: ReturnType<ty
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<ErrorView | null>(null);
   const errorView = useChatErrorView();
+  const boxRef = useRef<HTMLDivElement>(null);
+  /** 刪掉之後焦點要去的對話：原本的按鈕跟著那一列不見了（Dialog 還不回去）。'' ＝列表本身。 */
+  const focusNext = useRef<string | null>(null);
+  useEffect(() => {
+    if (target !== null || focusNext.current === null) return;
+    const id = focusNext.current;
+    focusNext.current = null;
+    const link = [...(boxRef.current?.querySelectorAll<HTMLElement>('a[data-thread]') ?? [])].find((a) => a.dataset['thread'] === id);
+    (link ?? boxRef.current)?.focus();
+  }, [target]);
 
   const remove = async () => {
     if (!target || deleting) return;
@@ -61,6 +73,11 @@ export function ThreadList({ list, currentId, onDeleted }: { list: ReturnType<ty
     setError(null);
     try {
       await deleteChatThread(target.id);
+      // 這段對話留在這台裝置上的作答與草稿也刪掉。
+      forgetTeachAnswers(target.id);
+      saveAssistDraft(`chat:${target.id}`, '');
+      const at = list.threads.findIndex((t) => t.id === target.id);
+      focusNext.current = (list.threads[at + 1] ?? list.threads[at - 1])?.id ?? '';
       list.remove(target.id);
       setTarget(null);
       onDeleted(target.id);
@@ -72,12 +89,12 @@ export function ThreadList({ list, currentId, onDeleted }: { list: ReturnType<ty
   };
 
   return (
-    <div className="space-y-1">
+    <div ref={boxRef} tabIndex={-1} className="space-y-1">
       {list.threads.length === 0 && !list.loading && list.error === null && <p className="text-meta text-muted">還沒有對話。</p>}
       <ul className="space-y-1">
         {list.threads.map((t) => (
           <li key={t.id} className={`flex items-center rounded-control ${t.id === currentId ? 'bg-primary-soft' : 'hover:bg-surface-2'}`}>
-            <Link to={`/chat/${encodeURIComponent(t.id)}`} aria-current={t.id === currentId ? 'page' : undefined} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center rounded-control px-3 py-1.5">
+            <Link data-thread={t.id} to={`/chat/${encodeURIComponent(t.id)}`} aria-current={t.id === currentId ? 'page' : undefined} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center rounded-control px-3 py-1.5">
               <span className="truncate text-meta font-medium">{t.title}</span>
               <span className="text-xs text-muted">
                 {CHAT_SUBJECT_LABELS[t.subject]}・{DATE.format(new Date(t.updated_at * 1000))}

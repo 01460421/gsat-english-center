@@ -150,9 +150,22 @@ export async function requireCase(db: D1Database, userId: number, id: string, no
   return row;
 }
 
+const turnsStatement = (db: D1Database, userId: number, caseId: string) =>
+  db.prepare(`SELECT ${TURN_COLUMNS} FROM assist_turns WHERE case_id = ?1 AND user_id = ?2 ORDER BY seq`).bind(caseId, userId);
+
 export async function loadTurns(db: D1Database, userId: number, caseId: string): Promise<TurnRow[]> {
-  const res = await db.prepare(`SELECT ${TURN_COLUMNS} FROM assist_turns WHERE case_id = ?1 AND user_id = ?2 ORDER BY seq`).bind(caseId, userId).all<TurnRow>();
-  return res.results;
+  return (await turnsStatement(db, userId, caseId).all<TurnRow>()).results;
+}
+
+/**
+ * 案例與全部輪次同一次讀（batch 是一個交易）。輪詢用：分兩次讀時，中間剛好結算會回「這一輪完成、案例還是舊的」，
+ * 前端看到完成就停止輪詢，追問次數、錯因與狀態會停在舊的內容。
+ */
+export async function requireCaseWithTurns(db: D1Database, userId: number, id: string, now: number): Promise<{ row: CaseRow; turns: TurnRow[] }> {
+  const [cases, turns] = await db.batch([db.prepare(SELECT_CASE).bind(id, userId, now), turnsStatement(db, userId, id)]);
+  const row = cases?.results[0] as CaseRow | undefined;
+  if (!row) throw new ApiError(404, 'not_found', '找不到這一題');
+  return { row, turns: (turns?.results ?? []) as TurnRow[] };
 }
 
 /** JSON 陣列欄位（技能、錯因、疑問種類）：壞掉或不是字串陣列時回空陣列。 */
@@ -316,8 +329,8 @@ export async function listCases(
 }
 
 /** 詳情（前端輪詢這支）：題目、全部 turn、進行中的任務、錯因歷史、旗標。 */
-export async function toDetail(db: D1Database, row: CaseRow, now: number, extra: { masked?: boolean; existing?: boolean } = {}): Promise<AssistCaseDetail> {
-  const [turns, history] = await Promise.all([loadTurns(db, row.user_id, row.id), historyLine(db, row, now)]);
+export async function toDetail(db: D1Database, row: CaseRow, now: number, extra: { masked?: boolean; existing?: boolean; turns?: TurnRow[] } = {}): Promise<AssistCaseDetail> {
+  const [turns, history] = await Promise.all([extra.turns ?? loadTurns(db, row.user_id, row.id), historyLine(db, row, now)]);
   const inflight = turns.find((t) => t.status === 'queued' || t.status === 'running');
   const doubtKinds = codeList(row.doubt_kinds_json).filter((d): d is AssistDoubtKind => (ASSIST_DOUBT_KINDS as readonly string[]).includes(d));
   return {

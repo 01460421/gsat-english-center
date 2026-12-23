@@ -331,6 +331,8 @@ describe('deploy-summary.mjs', () => {
     expect(admin.warnings).toEqual([]);
     expect(admin.notices).toHaveLength(1);
     expect(admin.notices[0]).toContain('chat_preview');
+    // 開放的前置步驟（條款升版）已經做完，提醒不再叫人先去做。
+    expect(admin.notices[0]).not.toContain('§6');
     expect(buildDeploySummary({ ...base, chatVar: 'on' }).warnings.some((w) => w.includes('學習聊天') && w.includes('對不起來'))).toBe(true);
     expect(buildDeploySummary({ ...base, features: { ...base.features, chat: true }, chatVar: 'admin' }).warnings.some((w) => w.includes('學習聊天'))).toBe(true);
 

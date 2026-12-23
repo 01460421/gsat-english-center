@@ -8,7 +8,7 @@ import { buildExport } from '../src/account/export';
 import { resetD8ForTests } from '../src/ai/d8';
 import { call, seedUser } from './helpers/ai';
 import { FakeAnthropic } from './helpers/anthropic';
-import { chatBody, chatOutput, chatSetup, count, quiet, row, runMessage, send, type ChatSetup } from './helpers/chat';
+import { chatBody, chatOutput, chatSetup, count, quiet, row, runMessage, seedAiOp, send, type ChatSetup } from './helpers/chat';
 import { seedAssistCase, seedAssistTurn } from './helpers/assist';
 import { bankSource, callAs, fakeSite } from './helpers/assistSite';
 import { fakeFingerprintFile } from './helpers/customEssay';
@@ -81,13 +81,13 @@ describe('誰能用', () => {
 });
 
 describe('開新對話', () => {
-  it('202、扣 2 點、排入佇列；案例與第一輪的欄位；詳情與列表的形狀', async () => {
+  it('202、0 點、排入佇列；案例與第一輪的欄位；詳情與列表的形狀', async () => {
     const s = chatSetup();
     const res = await send(s, 'POST', '/threads', chatBody({ text: '  判別式\n等於 0 代表什麼？ ', mode: 'guide' }));
     expect(res.status).toBe(202);
-    expect(res.body).toEqual({ thread_id: expect.any(String), message_id: expect.any(String), op_id: expect.any(String), points: 2 });
+    expect(res.body).toEqual({ thread_id: expect.any(String), message_id: expect.any(String), op_id: expect.any(String), points: 0 });
     expect(s.env.AI_QUEUE.sent).toEqual([{ op_id: res.body.op_id }]);
-    expect(row(s.env, 'SELECT task, status, ref_id, points_reserved FROM ai_ops')).toEqual({ task: 'assist_chat', status: 'reserved', ref_id: res.body.message_id, points_reserved: 2 });
+    expect(row(s.env, 'SELECT task, status, ref_id, points_reserved FROM ai_ops')).toEqual({ task: 'assist_chat', status: 'reserved', ref_id: res.body.message_id, points_reserved: 0 });
     expect(row(s.env, 'SELECT source, kind, status, followups, analyses, question_json, title FROM assist_cases')).toEqual({ source: 'chat', kind: 'chat', status: 'ready', followups: 0, analyses: 0, question_json: null, title: '判別式 等於 0 代表什麼？' });
     expect(row(s.env, 'SELECT kind, seq, mode, meta_json FROM assist_turns')).toEqual({ kind: 'followup', seq: 1, mode: 'hint', meta_json: '{"task":"chat"}' });
     // subject 不是英文：退回舊版 Worker 時不會被當成英文案例寫進學習報告。
@@ -118,7 +118,20 @@ describe('開新對話', () => {
     expect(row(s.env, 'SELECT op_id, kind, category FROM ai_safety_events')).toEqual({ op_id: res.body.op_id, kind: 'injection_flag', category: 'zh_ignore' });
   });
 
-  it('同一則提問還在處理中又送一次：回同一段，只扣一次', async () => {
+  it('市話也遮（寫在隱私權說明裡）；數學的數字、小數與選項不動', async () => {
+    for (const phone of ['02-2345-6789', '(02)2345-6789', '0223456789', '07-345-6789']) {
+      const s = chatSetup();
+      expect((await send(s, 'POST', '/threads', chatBody({ text: `我家電話 ${phone}，判別式怎麼用？` }))).status).toBe(202);
+      expect(row(s.env, 'SELECT input_text FROM assist_turns').input_text, phone).toBe('我家電話 ［已隱藏］，判別式怎麼用？');
+      expect(row(s.env, 'SELECT title FROM assist_cases').title, phone).not.toMatch(/\d{3}/);
+    }
+    const s = chatSetup();
+    const text = '113 學測第 5 題的 0.0123456789 和 20250120、3-5x 要怎麼算？';
+    await send(s, 'POST', '/threads', chatBody({ text }));
+    expect(row(s.env, 'SELECT input_text FROM assist_turns').input_text).toBe(text);
+  });
+
+  it('同一則提問還在處理中又送一次：回同一段，只送一次', async () => {
     const s = chatSetup();
     const a = await send(s, 'POST', '/threads', chatBody());
     const b = await send(s, 'POST', '/threads', chatBody());
@@ -132,15 +145,12 @@ describe('開新對話', () => {
     expect(row(t.env, "SELECT COUNT(*) AS n FROM ai_ops WHERE status = 'reserved'").n).toBe(1);
   });
 
-  it('點數不夠、寫入失敗、排不進佇列：點數退還，不留下對話，也不計入每天的段數', async () => {
-    const poor = chatSetup();
-    poor.user = seedUser(poor.env.DB, { aiPointsDay: 1 });
-    expect((await send(poor, 'POST', '/threads', chatBody())).status).toBe(429);
-    expectNothing(poor);
-
+  it('寫入失敗、排不進佇列：退還，不留下對話；文案不提點數', async () => {
     const broken = chatSetup();
     broken.env.DB.sqlite.exec(`CREATE TRIGGER no_turn BEFORE INSERT ON assist_turns BEGIN SELECT RAISE(ABORT, 'boom'); END`);
-    expect((await send(broken, 'POST', '/threads', chatBody())).status).toBe(409);
+    const failed = await send(broken, 'POST', '/threads', chatBody());
+    expect(failed.status).toBe(409);
+    expect(failed.body.error.message).not.toContain('點');
     expectNothing(broken);
     expect(row(broken.env, 'SELECT status, points_charged FROM ai_ops')).toEqual({ status: 'refunded', points_charged: 0 });
 
@@ -148,21 +158,28 @@ describe('開新對話', () => {
     jam.env.AI_QUEUE.send = async () => {
       throw new Error('queue down');
     };
-    expect((await send(jam, 'POST', '/threads', chatBody())).status).toBe(503);
+    const jammed = await send(jam, 'POST', '/threads', chatBody());
+    expect(jammed.status).toBe(503);
+    expect(jammed.body.error.message).not.toContain('點');
     expectNothing(jam);
-    expect(row(jam.env, "SELECT COUNT(*) AS n FROM ops_events WHERE kind = 'chat_thread_created'").n).toBe(0);
   });
 
-  it('每天 20 段：刪掉也算；到了回 429 threads_per_day；別人不受影響', async () => {
+  it('每天開幾段沒有上限，也不再寫開對話的紀錄；點數用完、上限被調低的學生照樣能聊', async () => {
     const s = chatSetup();
-    for (let i = 0; i < CHAT_LIMITS.threadsPerDay; i += 1) {
-      const id = await open(s, chatBody({ text: `第 ${i} 個問題` }));
-      if (i % 2 === 0) expect((await send(s, 'DELETE', `/threads/${id}`)).status).toBe(204);
-    }
-    const ops = count(s.env, 'ai_ops');
-    expect(await send(s, 'POST', '/threads', chatBody())).toMatchObject({ status: 429, body: { error: { code: 'assist_limit', reason: 'threads_per_day' } } });
-    expect(count(s.env, 'ai_ops')).toBe(ops);
-    expect((await send(s, 'POST', '/threads', chatBody(), seedUser(s.env.DB))).status).toBe(202);
+    s.user = seedUser(s.env.DB, { aiPointsDay: 5, aiPointsMonth: 5 });
+    // 當天已經用了 14 點，之後上限才調低成 5：已用超過上限。
+    seedAiOp(s, { task: 'essay_grade', status: 'settled', points: 14 });
+    for (let i = 0; i < 25; i += 1) await open(s, chatBody({ text: `第 ${i} 個問題` }));
+    expect(count(s.env, 'assist_cases')).toBe(25);
+    expect(row(s.env, "SELECT COUNT(*) AS n FROM ops_events WHERE kind = 'chat_thread_created'").n).toBe(0);
+    expect(row(s.env, "SELECT SUM(points_charged) AS n FROM ai_ops WHERE task = 'assist_chat'").n).toBe(0);
+    // 用量照算：後台與額度頁看得到次數與費用，點數是 0。
+    const quota = (await quiet(() => call(s.env, s.user, 'GET', '/api/ai/quota'))).body;
+    expect(quota).toMatchObject({ points: { day_used: 14, day_limit: 5 }, task_points: { assist_chat: 0 }, chat: { budget_available: true } });
+    const admin = seedUser(s.env.DB, { role: 'admin' });
+    const usage = (await quiet(() => call(s.env, admin, 'GET', '/api/admin/usage'))).body;
+    expect(JSON.stringify(usage)).toContain('"assist_chat"');
+    expect(JSON.stringify(usage)).not.toMatch(/NaN|null,"usd|Infinity/);
   });
 });
 
@@ -171,7 +188,7 @@ describe('接著問、讀取與刪除', () => {
     const s = chatSetup();
     const id = await open(s);
     const res = await send(s, 'POST', `/threads/${id}/messages`, chatBody({ text: '小於 0 呢？', subject: 'chinese' }));
-    expect(res.body).toMatchObject({ thread_id: id, points: 2 });
+    expect(res.body).toMatchObject({ thread_id: id, points: 0 });
     await runMessage(s, answer());
     const d = (await send(s, 'GET', `/threads/${id}`)).body;
     expect(d).toMatchObject({ subject: 'math', rounds: 2, pending: null });

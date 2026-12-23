@@ -5,6 +5,8 @@
 import { CHAT_MODES, CHAT_SUBJECTS, type ChatMessage, type ChatMode, type ChatSubject } from '@gsat/shared';
 import { loadAssistDraft, saveAssistDraft } from '../../assistant/lib/drafts';
 import type { LocalAnswer } from '../local';
+import { reloadTeachAnswers } from '../teach/useTeachAnswers';
+import { saveAttachment } from './attachment';
 
 export interface LocalTurn {
   id: number;
@@ -44,14 +46,22 @@ export function claimSession(userId: string | null): 'same' | 'left' | 'switched
   const result = userId === null ? 'left' : lastUser !== null && lastUser !== userId ? 'switched' : 'same';
   owner = userId;
   if (userId !== null) lastUser = userId;
-  if (result !== 'same') views.clear();
-  if (result === 'switched') saveAssistDraft(PREFS_KEY, '');
+  if (result !== 'same') {
+    views.clear();
+    reloadTeachAnswers(result === 'switched');
+  }
+  if (result === 'switched') {
+    saveAssistDraft(PREFS_KEY, '');
+    saveAttachment(null);
+  }
   return result;
 }
 
 export function resetChatSession(): void {
   views.clear();
   saveAssistDraft(PREFS_KEY, '');
+  saveAttachment(null);
+  reloadTeachAnswers(true);
 }
 
 /** key：對話 id；還沒開對話是 'new'。 */

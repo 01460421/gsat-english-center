@@ -1,5 +1,5 @@
-/** 聊天頁的純函式與元件：回覆的標記、可不可以用 AI、送出按鈕寫的點數、沒有 AI 時不丟字、中文輸入法的 Enter。 */
-import type { AiQuotaResponse, FeaturesResponse } from '@gsat/shared';
+/** 聊天頁的純函式與元件：回覆的標記、可不可以用 AI、沒有 AI 時不丟字、中文輸入法的 Enter。 */
+import type { FeaturesResponse } from '@gsat/shared';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,15 +10,13 @@ import { setDesktopViewport } from '../../test/viewport';
 import { AiExchange } from './components/parts';
 import { RichText, parseBlocks, parseInline } from './components/RichText';
 import { chatAccessOf } from './lib/access';
-import { chatErrorMessage } from './lib/errors';
+import { chatErrorMessage, chatQuotaPeriodOf } from './lib/errors';
 import { claimSession, resetChatSession } from './lib/session';
 
 const SOURCES = import.meta.glob<string>(['./**/*.{ts,tsx}', '!./**/*.test.{ts,tsx}'], { query: '?raw', import: 'default', eager: true });
 
 const CHAT_ON: FeaturesResponse = { ...FEATURES_ON, chat: true };
 const APPROVED = signedInMe({ user: { ai_status: 'approved' } });
-const quota = (day_used: number, month_used = 0): AiQuotaResponse =>
-  ({ points: { day_used, day_limit: 30, month_used, month_limit: 300 }, resets_at: { day: '2026-12-23T16:00:00Z', month: '2026-12-31T16:00:00Z' } }) as AiQuotaResponse;
 const LIST = { threads: [], next_cursor: null };
 const VOCAB = { version: 't', count: 1, entries: [{ id: 'affect|v.|2', word: 'affect', level: 2, pos: ['v.'], zh: '影響, 感動', cefr: null, exam_total: 0, exam_answer: 0 }] };
 
@@ -69,7 +67,7 @@ it('等待秒數從送出的時間算起；時鐘比伺服器慢時不會是負�
 });
 
 describe('可不可以請 AI 講解', () => {
-  const state = (f: FeaturesResponse, me: Parameters<typeof chatAccessOf>[1], q: AiQuotaResponse | null = null, rounds = 0) => chatAccessOf(f, me, false, q, rounds).state;
+  const state = (f: FeaturesResponse, me: Parameters<typeof chatAccessOf>[1], rounds = 0) => chatAccessOf(f, me, false, rounds).state;
   it('開關沒開時不請學生登入或申請；管理員預覽可以用', () => {
     expect(state(FEATURES_ON, { user: null })).toBe('closed');
     expect(state(FEATURES_ON, APPROVED)).toBe('closed');
@@ -79,23 +77,21 @@ describe('可不可以請 AI 講解', () => {
     expect(state(CHAT_ON, { user: null })).toBe('signed_out');
     expect(state(CHAT_ON, signedInMe())).toBe('apply');
     expect(state({ ...CHAT_ON, aiPaused: true }, APPROVED)).toBe('paused');
-    expect(state(CHAT_ON, APPROVED, quota(29))).toBe('no_points');
-    expect(state(CHAT_ON, APPROVED, quota(28))).toBe('ready');
-    expect(chatAccessOf(CHAT_ON, APPROVED, false, quota(0, 299), 0)).toMatchObject({ state: 'no_points', period: 'month' });
-    expect(state(CHAT_ON, APPROVED, null, 20)).toBe('full');
+    expect(state(CHAT_ON, APPROVED, 19)).toBe('ready');
+    expect(state(CHAT_ON, APPROVED, 20)).toBe('full');
   });
 });
 
 describe('聊天頁', () => {
-  it('沒登入：查單字是 0 點；要用 AI 的問題說明要登入，字留在輸入框', async () => {
+  it('沒登入：查單字不用登入；要用 AI 的問題說明要登入，字留在輸入框', async () => {
     const user = userEvent.setup();
     const api = mockApi({ 'GET /api/features': CHAT_ON, 'GET /api/me': { user: null }, 'GET /data/vocab/index.json': VOCAB });
     renderApp('/chat');
     const box = await screen.findByRole('textbox', { name: '輸入問題' }, { timeout: 5000 });
     await user.type(box, 'affect 是什麼意思');
-    await user.click(screen.getByRole('button', { name: '查單字（0 點）' }));
+    await user.click(screen.getByRole('button', { name: '查單字' }));
     expect(await screen.findByText('影響, 感動')).toBeInTheDocument();
-    expect(screen.getByText('本站資料・0 點')).toBeInTheDocument();
+    expect(screen.getByText('本站資料')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /請 AI 講解/ })).not.toBeInTheDocument();
 
     await user.type(box, '假設語氣怎麼用');
@@ -110,7 +106,6 @@ describe('聊天頁', () => {
     const api = mockApi({
       'GET /api/features': CHAT_ON,
       'GET /api/me': APPROVED,
-      'GET /api/ai/quota': quota(0),
       'GET /api/chat/threads': LIST,
       'POST /api/chat/threads': () => apiError('busy', 429),
       'GET /data/vocab/index.json': VOCAB,
@@ -118,8 +113,8 @@ describe('聊天頁', () => {
     renderApp('/chat');
     const box = await screen.findByRole('textbox', { name: '輸入問題' }, { timeout: 5000 });
     await user.type(box, 'qwerty 是什麼意思');
-    await user.click(screen.getByRole('button', { name: '查單字（0 點）' }));
-    const ask = await screen.findByRole('button', { name: '請 AI 講解（2 點）' });
+    await user.click(screen.getByRole('button', { name: '查單字' }));
+    const ask = await screen.findByRole('button', { name: '請 AI 講解' });
     expect(api.callsTo('POST', '/api/chat')).toHaveLength(0);
     await user.click(ask);
     expect(await screen.findByText('請等前一個 AI 任務完成再送出。')).toBeInTheDocument();
@@ -147,7 +142,7 @@ describe('聊天頁', () => {
     for (let i = 0; i < 2; i += 1) {
       await user.clear(box);
       await user.type(box, 'affect');
-      await user.click(screen.getByRole('button', { name: '查單字（0 點）' }));
+      await user.click(screen.getByRole('button', { name: '查單字' }));
       await waitFor(() => expect(screen.getAllByTestId('chat-local')).toHaveLength(i + 1));
       await waitFor(() => expect(live).toHaveTextContent('affect：影響, 感動'));
       spoken.push(live.firstElementChild!);
@@ -165,11 +160,10 @@ describe('聊天頁', () => {
     // happy-dom 沒有 pointer: fine：只改這一個查詢。
     const original = window.matchMedia.bind(window);
     vi.spyOn(window, 'matchMedia').mockImplementation((q) => (q === '(pointer: fine)' ? original('all') : original(q)));
-    const accepted = { thread_id: 't1', message_id: 'm1', op_id: 'o1', points: 2 };
+    const accepted = { thread_id: 't1', message_id: 'm1', op_id: 'o1', points: 0 };
     const api = mockApi({
       'GET /api/features': CHAT_ON,
       'GET /api/me': APPROVED,
-      'GET /api/ai/quota': quota(0),
       'GET /api/chat/threads': LIST,
       'POST /api/chat/threads': () => json(accepted, 202),
       'GET /api/chat/threads/t1': {
@@ -180,7 +174,7 @@ describe('聊天頁', () => {
     renderApp('/chat');
     const box = await screen.findByRole('textbox', { name: '輸入問題' }, { timeout: 5000 });
     fireEvent.change(box, { target: { value: '假設語氣怎麼用' } });
-    await screen.findByRole('button', { name: '送出（2 點）' });
+    await screen.findByRole('button', { name: '送出' });
     fireEvent.keyDown(box, { key: 'Enter', isComposing: true });
     fireEvent.keyDown(box, { key: 'Enter', keyCode: 229 });
     fireEvent.keyDown(box, { key: 'Enter', shiftKey: true });
@@ -192,10 +186,21 @@ describe('聊天頁', () => {
   });
 });
 
-it('次數上限：每天的對話數與每段的輪數說法不同', () => {
-  const limit = (reason: string) => chatErrorMessage(new ApiRequestError(429, 'assist_limit', '', { reason }), 'send');
-  expect(limit('threads_per_day')).toContain('20 段新對話');
-  expect(limit('rounds_per_thread')).toContain('請開新對話');
+it('送出的錯誤：輪數滿了、額度用完；都不提點數', () => {
+  const err = (code: 'assist_limit' | 'site_budget' | 'busy' | 'quota_day' | 'quota_month', reason?: string) => new ApiRequestError(429, code, '', { reason: reason ?? null });
+  expect(chatErrorMessage(err('assist_limit', 'rounds_per_thread'), 'send')).toContain('請開新對話');
+  expect(chatQuotaPeriodOf(err('site_budget'))).toBe('day');
+  expect(chatQuotaPeriodOf(err('site_budget', 'chat_budget_month'))).toBe('month');
+  expect(chatQuotaPeriodOf(err('quota_day'))).toBe('day');
+  expect(chatQuotaPeriodOf(err('busy'))).toBeNull();
+  expect(chatErrorMessage(new ApiRequestError(429, 'rate_limited', '', { reason: 'chat_refunds' }), 'send')).toContain('明天再來');
+  expect(chatErrorMessage(new ApiRequestError(409, 'assist_source_unavailable', '', { reason: 'about_unavailable' }), 'send')).toContain('讀不到這一題');
+  expect(chatQuotaPeriodOf(new TypeError('offline'))).toBeNull();
+});
+
+it('畫面不提點數', () => {
+  const visible = Object.entries(SOURCES).map(([f, s]) => [f, s.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')] as const);
+  expect(visible.filter(([, s]) => /點數|扣點|\d 點|POINTS/.test(s)).map(([f]) => f)).toEqual([]);
 });
 
 it('登入過期不清輸入框的字；換成另一個人才清', () => {

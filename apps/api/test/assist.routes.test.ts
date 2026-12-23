@@ -484,6 +484,27 @@ describe('解析：預扣、排入 Queue、上限與衝突（§4.4、§4.7）', 
     expect(del.body.error.message).toBe('解析進行中，完成後再刪');
   });
 
+  it('輪詢時剛好結算：這一輪和案例是同一個時間點的內容，不會一新一舊', async () => {
+    const env = assistEnv();
+    const site = fakeSite();
+    const user = seedUser(env.DB);
+    const id = (await create(env, site, user, { source: bankSource() })).body.id;
+    await callAs(env, site, user, 'POST', `/api/assist/cases/${id}/analyze`, {});
+    // 讀輪次的前一刻結算。
+    const prepare = env.DB.prepare.bind(env.DB);
+    let settled = false;
+    env.DB.prepare = (sql: string) => {
+      if (!settled && /FROM assist_turns WHERE case_id = \?1 AND user_id = \?2 ORDER BY seq$/.test(sql)) {
+        settled = true;
+        env.DB.sqlite.exec("UPDATE assist_turns SET status = 'done'; UPDATE assist_cases SET status = 'analyzed'");
+      }
+      return prepare(sql);
+    };
+    const { body } = await callAs(env, site, user, 'GET', `/api/assist/cases/${id}`);
+    expect(settled).toBe(true);
+    expect([body.status, body.turns[0].status, body.pending]).toEqual(['analyzed', 'done', null]);
+  });
+
   it('單字固定 6 點；單題 6 點；點數不足 429 quota_day', async () => {
     const env = assistEnv();
     const site = fakeSite();

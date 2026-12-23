@@ -186,6 +186,8 @@ class Importer:
         self.used_figs.add(key)
         fig_id = "f" + name.split("-")[1] + (option.lower() if option else "")
         out_dir = os.path.join(FIGURES, pid)
+        if cfg.get("removed"):
+            return self.removed_figure(pid, fig_id, cfg)
         if self.images.enabled and not cfg.get("recropped"):
             crop = OPTION_CROPS[name][option] if option else None
             photo = cfg["kind"] in ("photo", "illustration", "document")
@@ -201,6 +203,16 @@ class Importer:
         out = {"id": fig_id, "label": cfg["label"], "kind": cfg["kind"], "alt": cfg["alt"],
                "file": os.path.relpath(path, ROOT).replace(os.sep, "/"), "width": w, "height": h,
                "source": {"page": cfg["page"], "bbox_pt": cfg["bbox_pt"]}}
+        if cfg.get("rights_note"):
+            out["rights_check"] = True
+        return out
+
+    def removed_figure(self, pid, fig_id, cfg):
+        """已下架的圖：不重新產生圖檔，檔名與寬高沿用上一次的輸出。"""
+        old = {f["id"]: f for f in all_figures(read_json(os.path.join(PARSED, pid + ".json")))}[fig_id]
+        out = {"id": fig_id, "label": cfg["label"], "kind": cfg["kind"], "alt": cfg["alt"],
+               "file": old["file"], "width": old["width"], "height": old["height"],
+               "source": {"page": cfg["page"], "bbox_pt": cfg["bbox_pt"]}, "removed": True}
         if cfg.get("rights_note"):
             out["rights_check"] = True
         return out
@@ -323,8 +335,9 @@ class Importer:
         for key, fig in self.figs.items():
             if fig.get("rights_note"):
                 year, rest = key.split("-", 1)
-                items.append({"id": f"gsat-social-{year}", "location": f"f{rest}", "kind": "figure_rights", "status": "open",
-                              "detail": f"{fig['label'] or '（無圖號）'}：{fig['rights_note']}。"})
+                items.append({"id": f"gsat-social-{year}", "location": f"f{rest}", "kind": "figure_rights",
+                              "status": "resolved" if fig.get("removed") else "open",
+                              "detail": f"{fig['label'] or '（無圖號）'}：{fig['rights_note']}。" + ("已下架。" if fig.get("removed") else "")})
         return {
             "description": "學測社會科（111–115）結構化資料的待決事項。能依題本確定的已直接修正；這裡只列需要人判斷、或之後才做的事。",
             "fields": {

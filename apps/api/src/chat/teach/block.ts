@@ -42,6 +42,8 @@ export type TeachResult = 'correct' | 'wrong' | 'unanswered';
 export interface TeachAbout {
   item: TeachCandidate;
   choice: string | null;
+  /** 不是從題目卡帶來的，是學生打字點名的（「113 學測第 7 題為什麼選 B」）：不知道作答了沒，問的就是答案，照著講解。 */
+  named?: boolean;
 }
 
 /** 批改：不在選項裡的答案當成沒作答。 */
@@ -99,24 +101,26 @@ function vocabLine(e: SiteVocabEntry): string {
   return oneLine(`${e.word} | ${(e.pos ?? []).join('/')} | level ${e.level} of 6 | ${clip(e.zh ?? '', GLOSS_MAX)} | ${freq}`);
 }
 
-const VOCAB_NOTE = 'Entries from the website\'s own word list for the words the student asked about (counts cover past papers since the 1990s). Use these meanings and numbers; never state other frequency numbers.';
+const VOCAB_NOTE = 'Entries from the website\'s own word list for the words the student asked about (counts cover past papers since the 1990s). The Chinese glosses are short and in no particular order: teach the common meaning that fits the question, skip rare senses, and correct or add a sense when needed. Take level and frequency numbers only from here.';
 const ITEMS_NOTE = `Practice questions the website can show under your reply. Showing one is optional: if one fits what the student wants, put its exact id in item_ref, otherwise leave item_ref empty; no other id is valid. The website itself displays the whole question and grades the answer, so do not copy the question or options into your reply, never invent an exam question, and do not say or hint which option is correct (the key is not given here). "[…]" marks omitted text.`;
 const ABOUT_NOTE = `The question the student is asking about. The answer key and the result were determined by the website; do not contradict them. "[…]" marks omitted text: if what you need is not shown, say so instead of guessing.`;
 /** 還沒作答：AI 要知道答案才不會講錯，但不能先說出來。 */
-const UNANSWERED_NOTE = 'The student has not answered this question yet. The key is only for your own checking: do not state it or hint at which option is correct unless the student explicitly asks for the answer. Guide them to work it out.';
+const UNANSWERED_NOTE = 'The student has not answered this question yet. The key is only for your own checking: do not state it or hint at which option is correct. Guide them to work it out. If they explicitly ask for the answer: in mode explain, give it with the evidence; in mode guide, give one more hint and offer to reveal it if they ask again.';
+/** 學生點名的題目：要的是這一題的講解，不套用「不能說答案」。 */
+const NAMED_NOTE = 'The student named this past question in their message and is asking about it; whether they answered it is not recorded. Answer what they asked about it, using the key below.';
 
 function render(items: readonly TeachCandidate[], vocab: readonly SiteVocabEntry[], about: TeachAbout | null, aboutRoom: Room, room: Room): string {
   const out: string[] = [];
   if (about) {
     const { item } = about;
-    const result = gradeChoice(item, about.choice);
+    const result = about.named ? 'not recorded' : gradeChoice(item, about.choice);
     const choice = about.choice?.trim().toUpperCase() ?? '';
     out.push(
       ABOUT_NOTE,
-      ...(result === 'unanswered' ? [UNANSWERED_NOTE] : []),
+      ...(result === 'unanswered' ? [UNANSWERED_NOTE] : result === 'not recorded' ? [NAMED_NOTE] : []),
       wrap('question', itemLines(item, aboutRoom)),
       wrap('student_answer', [
-        result === 'unanswered' ? 'Student has not answered.' : `Student chose: (${choice})`,
+        result === 'unanswered' ? 'Student has not answered.' : result === 'not recorded' ? 'Student named this question; no choice recorded.' : `Student chose: (${choice})`,
         `Answer key: (${item.answer})`,
         `Result: ${result}`,
       ]),

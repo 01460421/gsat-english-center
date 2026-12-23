@@ -87,7 +87,15 @@ export interface TaskConfig {
   calls: CallSpec[];
   /** 計入「每日篇數」的任務家族（null＝不限篇數）。 */
   family: TaskFamily | null;
+  /**
+   * 預扣要涵蓋幾次付費產生（沒給＝1）。只有學習聊天給 2：它的上限（全站預算的 60%）靠預扣擋，進行中的操作若會花到預扣以上，
+   * 同時送出就會超過；consumer 依 ai_calls 的累計保證跨投遞也不超過這個次數（chat/attempts.ts）。
+   */
+  paidAttempts?: number;
 }
+
+/** 學習聊天的一則最多付費產生幾次（跨 Queue 投遞累計）。 */
+export const CHAT_PAID_ATTEMPTS = 2;
 
 /**
  * 逾時（毫秒）：OCR 90 秒、中譯英 120 秒、作文 240 秒（§6.2 第 16 條）；學習助手的轉錄與追問、學習聊天 90 秒、解析 180 秒
@@ -305,17 +313,19 @@ export function taskConfig(task: AiTask, config: AppConfig, size?: AssistTaskSiz
         family: null,
       };
     case 'assist_chat':
-      // 學習聊天的一輪（docs/design/chat.md §1）：預扣依最壞情況，實際估計見 §5。
+      // 學習聊天的一輪（docs/design/chat.md §1、§8）：0 點，但美元照樣預扣最壞情況（60% 上限靠它才擋得準）。
       return {
         task,
         points: AI_TASK_POINTS[task],
         target: { kind: 'assist_turn' },
         timeoutMs: TASK_TIMEOUT_MS[task],
         maxRetries: SDK_MAX_RETRIES,
-        // 系統提示＋先前對話（≤ CHAT_LIMITS.contextChars 字元）＋這一則提問。
-        inputTokensEstimate: 9_000,
+        // 系統提示與輸出格式約 3.3k＋先前對話（≤ CHAT_LIMITS.contextChars 字元）5.2k＋站內資料區塊（≤ TEACH_BLOCK_MAX_TOKENS）2.5k＋
+        // 這一則提問、任務行與錯題次數約 0.9k，再留一成。test/chat.teach.consumer.test.ts 用 estimateTokens 量最長的合法輸入。
+        inputTokensEstimate: 13_000,
         calls: [{ role: 'tutor', model: models.default, effort: effort.chat, maxTokens: 4_000, framework: 'assist', systemCacheTtl: '1h' }],
         family: null,
+        paidAttempts: CHAT_PAID_ATTEMPTS,
       };
     case 'assist_report':
       return {
@@ -382,7 +392,7 @@ export function taskModelsPriced(tc: TaskConfig): boolean {
   return tc.calls.every((c) => isPricedModel(c.model));
 }
 
-/** 預扣的美元（微美元）：所有可能的評分者（含第三位）最壞情況加總（§6.4）。 */
+/** 預扣的美元（微美元）：所有可能的評分者（含第三位）最壞情況加總（§6.4），再乘上要涵蓋的付費產生次數。 */
 export function reserveMicros(tc: TaskConfig): number {
-  return tc.calls.reduce((sum, c) => sum + worstCaseMicros(c.model, tc.inputTokensEstimate, c.maxTokens), 0);
+  return (tc.paidAttempts ?? 1) * tc.calls.reduce((sum, c) => sum + worstCaseMicros(c.model, tc.inputTokensEstimate, c.maxTokens), 0);
 }

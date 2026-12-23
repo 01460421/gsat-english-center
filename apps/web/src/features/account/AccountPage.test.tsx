@@ -216,6 +216,9 @@ describe('已登入', () => {
       ),
     ).toBeInTheDocument();
     expect(within(main).getByRole('link', { name: '學習助手' })).toHaveAttribute('href', '/assistant');
+    // 學習聊天的對話同樣保留，也連得到。
+    expect(within(main).getByText(/仍然可以看與刪除（學習聊天的對話也一樣）/)).toBeInTheDocument();
+    expect(within(main).getByRole('link', { name: '學習聊天' })).toHaveAttribute('href', '/chat');
     await user.click(await within(main).findByRole('button', { name: '撤回同意' }));
     expect(api.callsTo('POST', '/api/me/consents')).toHaveLength(0);
     await user.click(within(main).getByRole('button', { name: '確定撤回' }));

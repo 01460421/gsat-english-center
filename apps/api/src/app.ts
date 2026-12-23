@@ -28,7 +28,7 @@
  *   （MVP 沒有 Cron；每個 isolate 每分鐘最多一次，不影響回應時間）。
  */
 import type { HealthResponse } from '@gsat/shared';
-import { Hono } from 'hono';
+import { Hono, type MiddlewareHandler } from 'hono';
 import pkg from '../package.json';
 import type { AppEnv } from './env';
 import { loadConfig } from './config';
@@ -75,10 +75,13 @@ app.route('/api/submissions', submissionRoutes);
 app.route('/api/ai/apply', aiApplyRoutes);
 app.route('/api/ai', aiRoutes);
 // 學習助手讀公開題目檔的工具：外層（測試）已經放了就用它，否則依 SITE_DATA_ORIGIN（沒設＝APP_ORIGIN）建立。
-app.use('/api/assist/*', async (c, next) => {
+// 學習聊天也用它確認學生附的題目讀得到（docs/design/chat-teaching.md）。
+const withSiteData: MiddlewareHandler<AppEnv> = async (c, next) => {
   if (!c.var.siteData) c.set('siteData', createSiteData({ origin: loadConfig(c.env).urls.siteDataOrigin }));
   await next();
-});
+};
+app.use('/api/assist/*', withSiteData);
+app.use('/api/chat/*', withSiteData);
 app.route('/api/assist', assistRoutes);
 app.route('/api/chat', chatRoutes);
 app.route('/api/exemplars', exemplarRoutes);

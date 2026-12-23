@@ -126,7 +126,8 @@
   "file": "data/exams/figures-social/gsat-social-111/f30a.png",
   "width": 537, "height": 727,
   "source": { "page": 9, "bbox_pt": [338, 107, 535, 373] },  // 在題本 PDF 的位置；選項圖記整張圖的位置
-  "rights_check": true                // 用了第三方照片或圖像，要確認能不能公開；沒有這個欄位表示目前沒有疑問
+  "rights_check": true,               // 用了第三方照片或圖像，要確認能不能公開；沒有這個欄位表示目前沒有疑問
+  "removed": true                     // 已下架：網站不輸出圖檔，改顯示文字說明，圖檔可以刪掉。平常沒有這個欄位
 }
 ```
 
@@ -140,7 +141,7 @@
 
 - `data/social/index.json`：每份卷子的摘要（題數、三個分科的題數、單選滿分）。
 - `data/social/{id}.json`：去掉 `sources`、`extraction`、圖的 `source` 與 `rights_check`；`file` 換成相對 `/data/` 的路徑。
-- `data/social/figures/{id}/…`：圖檔原樣複製。
+- `data/social/figures/{id}/…`：圖檔原樣複製；`removed` 的圖不複製，輸出的 `file` 是空字串（步驟見 [design/social.md](design/social.md)「下架一張圖」）。
 
 型別、型別檢查與批改在 `packages/shared/src/social-exam.ts`。
 

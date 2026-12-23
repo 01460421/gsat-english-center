@@ -176,7 +176,9 @@ export async function purgeExpiredAssist(db: D1Database, nowMs: number): Promise
   const out = { photos: 0, ocr: 0, cases: 0, reports: 0, cache: 0 };
   const step = async (name: keyof typeof out, label: string, statement: D1PreparedStatement) => {
     try {
-      out[name] = (await statement.run()).meta.changes ?? 0;
+      const res = await statement.run();
+      // 案例用 RETURNING 數：D1 的 changes 會連同隨外鍵刪除的輪次與照片一起算。
+      out[name] = name === 'cases' ? res.results.length : (res.meta.changes ?? 0);
     } catch (err) {
       console.error(`學習助手的到期清理失敗：${label}`, err);
     }
@@ -192,7 +194,7 @@ export async function purgeExpiredAssist(db: D1Database, nowMs: number): Promise
            SELECT c.id FROM assist_cases c
             WHERE c.expires_at < ?1
               AND NOT EXISTS (SELECT 1 FROM assist_turns t WHERE t.case_id = c.id AND t.status IN ('queued', 'running'))
-            LIMIT ?2)`,
+            LIMIT ?2) RETURNING id`,
       )
       .bind(now, ASSIST_PURGE_BATCH),
   );

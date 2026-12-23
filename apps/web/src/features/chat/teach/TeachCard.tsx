@@ -1,5 +1,5 @@
 /**
- * 聊天裡的作答卡（docs/design/chat-teaching.md §3）：AI 只給題目代號，題幹、選項、答案都從站內公開資料讀出，對錯由程式批改（0 點）。
+ * 聊天裡的作答卡（docs/design/chat-teaching.md §3）：AI 只給題目代號，題幹、選項、答案都從站內公開資料讀出，對錯由程式批改。
  *
  * 選項是單選鈕樣式的按鈕：點一下就作答。方向鍵只移動焦點、不作答（原生 radio 的方向鍵會直接改選，等於一按就交卷），
  * 按 Enter 或空白鍵才作答。作答後選項用 aria-disabled 而不是 disabled，焦點留在原來的選項上。
@@ -24,7 +24,7 @@ import { GroupSourceBadge, GroupSourceNote } from '../../practice/components/Gro
 import { READING_OPTION_CODE_LABELS, practicePath, publisherExplanationBy } from '../../practice/labels';
 import { TeachPassage } from './TeachPassage';
 import { figuresFor } from './teachRefs';
-import { useTeachItem, type TeachItem } from './useTeachItem';
+import { useTeachItem, type TeachItem, type TeachItemState } from './useTeachItem';
 
 export interface TeachCardProps {
   itemRef: TeachRef;
@@ -33,9 +33,10 @@ export interface TeachCardProps {
   onAnswer: (choice: string) => void;
   /** 「依我的答案講解」：不給就不顯示按鈕。 */
   onExplain?: (about: ChatAbout) => void;
-  explainPoints?: number;
   /** 暫時不能作答、不能請 AI 講解（例如上一則還在回覆）。 */
   disabled?: boolean;
+  /** 題目載入的結果（要穩定的函式）：聊天頁用它決定這一題能不能送出。 */
+  onState?: (state: TeachItemState) => void;
 }
 
 /** 捲到附近才開始載入（一段對話可能有很多張卡）；沒有 IntersectionObserver 時直接載入。 */
@@ -160,9 +161,8 @@ function ReadyCard({
   answered,
   onAnswer,
   onExplain,
-  explainPoints,
   disabled,
-}: Omit<TeachCardProps, 'itemRef' | 'disabled'> & { item: TeachItem; titleId: string; disabled: boolean }) {
+}: Omit<TeachCardProps, 'itemRef' | 'disabled' | 'onState'> & { item: TeachItem; titleId: string; disabled: boolean }) {
   const { question, group, explanation, file, section } = item;
   // 存下來的選項在這個版本的題目裡找不到時，當成還沒作答。
   const chosen = answered !== null && question.options?.[answered as OptionLetter] !== undefined ? answered : null;
@@ -216,7 +216,7 @@ function ReadyCard({
         <div id={stemId} className="wrap-anywhere">
           {question.stem ? <RichText text={question.stem} variant="inline" lang="en" /> : `文章第 ${question.label} 格要填哪一個？`}
         </div>
-        {chosen === null && <p className="mt-1 text-meta text-muted">點選項就會對答案，不扣點數。</p>}
+        {chosen === null && <p className="mt-1 text-meta text-muted">點選項就會對答案。</p>}
       </div>
 
       <div>
@@ -270,7 +270,7 @@ function ReadyCard({
               className={btn('primary', 'sm')}
             >
               <MessageCircleQuestionMark aria-hidden="true" className="size-4 shrink-0" />
-              依我的答案講解{explainPoints !== undefined && `（${explainPoints} 點）`}
+              依我的答案講解
             </button>
           )}
           <Link to={moreHref} className={btn('secondary', 'sm')}>
@@ -286,11 +286,12 @@ function ReadyCard({
   );
 }
 
-export function TeachCard({ itemRef, answered, onAnswer, onExplain, explainPoints, disabled = false }: TeachCardProps) {
+export function TeachCard({ itemRef, answered, onAnswer, onExplain, disabled = false, onState }: TeachCardProps) {
   const root = useRef<HTMLElement>(null);
   const titleId = useId();
   const near = useNearViewport(root);
   const { state, retry } = useTeachItem(itemRef, near);
+  useEffect(() => onState?.(state), [onState, state]);
   return (
     <section
       ref={root}
@@ -330,7 +331,6 @@ export function TeachCard({ itemRef, answered, onAnswer, onExplain, explainPoint
           answered={answered}
           onAnswer={onAnswer}
           onExplain={onExplain}
-          explainPoints={explainPoints}
           disabled={disabled}
         />
       )}

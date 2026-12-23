@@ -52,12 +52,12 @@ async function replyTo(output: unknown, s = chatSetup()) {
 }
 
 describe('結算與退還', () => {
-  it('正常：結算 2 點、寫回回覆、meta 的 task 還在；請求只有科目、方式與提問，沒有帳號資料', async () => {
+  it('正常：結算 0 點、寫回回覆、meta 的 task 還在；請求只有科目、方式與提問，沒有帳號資料', async () => {
     const s = chatSetup();
     const a = await start(s, { mode: 'guide' });
     const fake = json(chatOutput());
     expect((await runMessage(s, fake)).acked).toBe(true);
-    expect(row(s.env, 'SELECT status, points_charged FROM ai_ops')).toEqual({ status: 'settled', points_charged: 2 });
+    expect(row(s.env, 'SELECT status, points_charged FROM ai_ops')).toEqual({ status: 'settled', points_charged: 0 });
     const m = (await detail(s, a.thread_id)).messages[0];
     expect(m).toMatchObject({ status: 'done', failure: null, mode: 'guide' });
     expect(m.reply).toEqual({ reply: '判別式等於 0，表示**兩根相等**。\n\n- 圖形和 x 軸相切', chips: ['小於 0 又代表什麼？'], links: ['assistant_new'], off_topic: false });
@@ -79,7 +79,7 @@ describe('結算與退還', () => {
     await runMessage(s, fake);
     expect((await runMessage(s, fake, { opId: a.op_id, attempts: 2 })).acked).toBe(true);
     expect(fake.requests).toHaveLength(1);
-    expect(row(s.env, 'SELECT status, points_charged FROM ai_ops')).toEqual({ status: 'settled', points_charged: 2 });
+    expect(row(s.env, 'SELECT status, points_charged FROM ai_ops')).toEqual({ status: 'settled', points_charged: 0 });
   });
 
   it('拒答、截斷、格式不符、空的回覆：全額退還，這一則標成失敗，對話還能接著問', async () => {
@@ -135,7 +135,7 @@ describe('結算與退還', () => {
     const s = chatSetup();
     const caseId = seedAssistCase(s.env.DB, s.user.id);
     const turnId = crypto.randomUUID();
-    const opId = seedAssistOp(s.env.DB, s.user.id, 'assist_chat', turnId, { points: 2 });
+    const opId = seedAssistOp(s.env.DB, s.user.id, 'assist_chat', turnId, { points: 0 });
     seedAssistTurn(s.env.DB, s.user.id, caseId, { id: turnId, kind: 'followup', status: 'queued', opId });
     const fake = json(chatOutput());
     await runMessage(s, fake, { opId });

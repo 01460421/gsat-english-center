@@ -105,12 +105,19 @@ describe('findFeature', () => {
     ['我想背單字', ['words_daily']],
     ['模擬考在哪', ['mock']],
     ['數學歷屆試題在哪裡', ['math']],
+    ['哪裡可以練社會歷屆試題', ['social']],
+    ['社會科考古題在哪裡', ['social']],
     ['哪裡可以練閱讀和混合題', ['reading', 'mixed']],
     ['我要去哪裡練閱讀', ['reading']],
     ['閱讀練習哪裡有', ['reading']],
   ])('%s', (text, codes) => expect(findFeature(text)).toEqual(codes));
 
   it('科目是數學時，歷屆試題指到數學', () => expect(findFeature('歷屆試題在哪裡', 'math')).toEqual(['math']));
+  it('科目是社會時，歷屆試題指到社會；寫明英文還是英文；「社會」本身不攔', () => {
+    expect(findFeature('哪裡有歷屆試題', 'social')).toEqual(['social']);
+    expect(findFeature('我想做英文歷屆試題', 'social')).toEqual(['exams']);
+    for (const t of ['社會歷屆試題怎麼準備', '社會科要怎麼練', '學測社會考什麼']) expect(findFeature(t, 'social'), t).toBeNull();
+  });
 
   it.each([
     '閱讀測驗怎麼練',
@@ -143,7 +150,6 @@ describe('findFeature', () => {
     ['我想練作文', 'chinese'],
     ['我想練閱讀測驗', 'chinese'],
     ['我想做歷屆試題', 'science'],
-    ['我想做歷屆試題', 'social'],
     ['做模擬考', 'math'],
     ['貼上題目', 'science'],
   ] as const)('只有英文版的功能，選了別科就不攔：%s（%s）', (text, subject) => expect(findFeature(text, subject)).toBeNull());

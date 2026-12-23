@@ -159,10 +159,18 @@ export const CUSTOM_TITLE_MAX_CHARS = 30;
 
 /**
  * 市話（含 0800）：0 開頭、括號、空白、連字號都可以（「(02)2771-1234」「02 2771 1234」「02-27711234」「0227711234」）。
- * 數字合計 9–10 位才遮（LANDLINE_DIGITS），年份、「120-150 words」這類數字不是 0 開頭也不會被遮。
+ * 數字合計 9–10 位才遮（LANDLINE_DIGITS），年份、「120-150 words」這類數字不是 0 開頭也不會被遮；小數點後面的數字不是電話。
  */
-const LANDLINE_RE = /\(0\d{1,3}\)\s?\d{2,4}[-\s]?\d{3,4}\b|\b0\d{1,3}[-\s]?\d{2,4}[-\s]?\d{3,4}\b/g;
+const LANDLINE_RE = /\(0\d{1,3}\)\s?\d{2,4}[-\s]?\d{3,4}\b|\b(?<!\d\.)0\d{1,3}[-\s]?\d{2,4}[-\s]?\d{3,4}\b/g;
 const LANDLINE_DIGITS = { min: 9, max: 10 } as const;
+
+/** 市話換成 mask() 的回傳值：自訂作文題目與國文、學習聊天的文字（assist-zh.ts 的 normalizeZhText）共用。 */
+export function maskLandlines(text: string, mask: () => string): string {
+  return text.replace(LANDLINE_RE, (m) => {
+    const digits = m.replace(/\D/g, '').length;
+    return digits >= LANDLINE_DIGITS.min && digits <= LANDLINE_DIGITS.max ? mask() : m;
+  });
+}
 
 /**
  * 題目文字的正規化（§2.4.1）：
@@ -192,13 +200,7 @@ export function normalizeCustomPromptText(raw: string): { text: string; masked: 
     masked += 1;
     return CUSTOM_PROMPT_MASK;
   };
-  text = text
-    .replace(EMAIL_RE, mask)
-    .replace(PHONE_RE, mask)
-    .replace(LANDLINE_RE, (m) => {
-      const digits = m.replace(/\D/g, '').length;
-      return digits >= LANDLINE_DIGITS.min && digits <= LANDLINE_DIGITS.max ? mask() : m;
-    });
+  text = maskLandlines(text.replace(EMAIL_RE, mask).replace(PHONE_RE, mask), mask);
   return { text, masked };
 }
 

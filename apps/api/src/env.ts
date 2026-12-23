@@ -134,7 +134,7 @@ export interface AppVariables {
   /** 目前登入的使用者；未登入為 null。由 getSessionUser() 第一次呼叫時解析並快取。 */
   sessionUser: import('./auth/session').SessionUser | null;
   /**
-   * 學習助手讀網站公開題目檔的工具（src/assist/siteData.ts）。/api/assist/* 的中介層（app.ts）在沒有設定時建立；
+   * 學習助手與學習聊天讀網站公開題目檔的工具（src/assist/siteData.ts）。/api/assist/* 與 /api/chat/* 的中介層（app.ts）在沒有設定時建立；
    * 測試在外層先放假的（注入 fetchImpl），不 stub 全域 fetch。
    */
   siteData: import('./assist/siteData').SiteData;

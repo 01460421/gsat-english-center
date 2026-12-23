@@ -7,6 +7,7 @@ import { useId, useState } from 'react';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
 import { LEVEL_LABELS, SUBJECT_SHORT_LABELS, itemLevel, ratePercent } from '../filter';
 import { InlineText } from './InlineText';
+import { isRemovedFigure } from '../data';
 import { FigureFrame, ZoomButton } from './Media';
 import { SocialText } from './SocialText';
 
@@ -45,7 +46,7 @@ function Option({ item, letter, name, locked, showFeedback }: { item: SocialItem
         )}
       </label>
       {/* 放大按鈕在 label 外面：按它不會選到這個選項。 */}
-      {figure && (
+      {figure && !isRemovedFigure(figure) && (
         <div className="px-3 pb-1 pl-10">
           <ZoomButton name={`選項 ${letter} 的圖`} zoomed={zoomed} onToggle={() => setZoomed((z) => !z)} controls={figureId} />
         </div>

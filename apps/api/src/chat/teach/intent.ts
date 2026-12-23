@@ -2,7 +2,7 @@
  * 從學生的話看出想練或想問什麼（docs/design/chat-teaching.md §3 第 1 點）：大題、技能、難度、指定的單字，以及要題目還是要講解。
  * 純函式、只看關鍵字。寧可漏掉也不亂猜：看不出和英文有關時回傳空的結果，聊天照第一版回答。
  */
-import { TIERS, type AssistSection, type AssistSkillCode, type ChatSubject, type Tier } from '@gsat/shared';
+import { TEACH_SECTIONS, TIERS, type AssistSection, type AssistSkillCode, type ChatSubject, type Tier } from '@gsat/shared';
 import { isFunctionWord } from './words';
 
 /** 考卷代號的開頭：學測、指考、參考試卷。 */
@@ -111,13 +111,15 @@ const GRAMMAR = /文法|\bgrammar\b/i;
 const THIS_ITEM = '(?:這|那|上|前|此)(?:一|兩|幾)?(?:題|道)|第\\s*[\\d一二三四五六七八九十]+\\s*題';
 const WANT_QUESTION: readonly RegExp[] = [
   /(?:出|給|來|再來?|換|找|挑|考|練|做|寫)(?:我|個)?\s*(?:[一二兩三四五幾\d]+|些|多)\s*(?:題|道|個題目)/,
-  /(?:出|給我|來(?:個|點|些)|再來|找|挑|想練|想做|想寫|要練|有沒有|哪裡有|考)[^，。！？,!?\n]{0,24}(?:題|克漏字|綜合測驗)(?!目?(?:方向|趨勢|老師|重點|頻率|機率))/,
+  /(?:出|給我|來(?:個|點|些)|再來|找|挑|想練|想做|想寫|要練|有沒有|哪裡有|(?<![會有常])考)[^，。！？,!?\n]{0,24}(?:題|克漏字|綜合測驗)(?!目?(?:方向|趨勢|老師|重點|頻率|機率))/,
   /(?:想|我)要[^，。！？,!?\n]{0,4}[一二兩三四五幾\d]+\s*(?:題|道)|(?:題|克漏字|綜合測驗|閱讀)\s*[一二兩三四五六七八九十\d]+\s*題/,
   /考考我|考我(?!們老師)|測驗我|測試我|下一題|想練習?|(?:我要|來|開始)練習?|隨堂考|小考一下|再來(?:一個|一次)?\s*[!！。~～]*$/,
   /\bquiz\s+me\b|\btest\s+me\b|\b(?:give|show|send|find)\s+me\b[^.?!\n]{0,40}\b(?:questions?|quiz|exercises?|one)\b|\banother\s+(?:one|question)\b|\bone\s+more\b|\bnext\s+question\b|\bpractice\s+questions?\b/i,
 ];
 /** 「差別、分別、特別」的別不是「不要」；「要不要出題」也不是。 */
 const NO_ITEMS = /(?:(?<!要)不要|(?<!用)不用|(?<![差分特區個類級性派道識辨告離])別|先不|(?<!想)不想)[^，。！？,!?\n]{0,6}(?:出題|題目|給題|做題|寫題|考我|練習)/;
+/** 「英文會考幾題閱讀」問的是考試，不是要題目（「考我幾題」才是）。 */
+const HOW_MANY = /考(?:了|過)?\s*(?:幾|多少)\s*(?:大)?題(?![^，。！？,!?\n]{0,10}(?:給我|吧|練))/g;
 const WANT_EXPLAIN =
   /意思|怎麼(?:用|看|判斷|寫|解|選|找|分|記|唸|讀|翻|辦|考)|用法|差別|差在|差異|不同|區別|分別|為什麼|為何|解釋|講解|解說|說明|教我|是什麼|什麼是|不懂|不會|不太會|搞不|分不清|舉例|例句|例子|翻譯|觀念|\bexplain\b|\bwhat\s+(?:does|is|are|do)\b|\bwhat's\b|\bdifferences?\b|\bhow\s+(?:to|do|can)\b|\bwhy\b|\bmeaning\b|\bdefine\b/i;
 const FOLLOW_UP = /再|換|下一題|繼續|同樣|一樣的|類似|更|太難|太簡單|(?:難|簡單|容易)一(?:點|些)|舉例|例子|\banother\b|\bone\s+more\b|\bnext\b|\bharder\b|\beasier\b/i;
@@ -125,7 +127,7 @@ const FOLLOW_UP = /再|換|下一題|繼續|同樣|一樣的|類似|更|太難|�
 const HARDER = /太簡單|難一(?:點|些)|難(?:點|些)的|更難|再難|\bharder\b|\btoo\s+easy\b/i;
 const EASIER = /太難|(?:簡單|容易)一(?:點|些)|(?:簡單|容易)(?:點|些)的|更(?:簡單|容易)|再(?:簡單|容易)|\beasier\b|\btoo\s+(?:hard|difficult)\b/i;
 const TIER_WORDS: ReadonlyArray<readonly [Tier, RegExp]> = [
-  ['top', /超越頂標|頂標|最難|高難度|困難的|(?:很|超|有點)?難的|難題|有?挑戰性|\b(?:hard|difficult|challenging)\b/i],
+  ['top', /超越頂標|頂標|最難(?![忘過得以])|高難度|困難的|(?:很|超|有點)?難的|難題|有?挑戰性|\b(?:hard|difficult|challenging)\b/i],
   ['basic', /(?:很|超|最)?(?:簡單|容易)的|基礎|入門|基本(?:的|題)|\b(?:easy|basic)\b/i],
   ['advanced', /中等|中間程度|普通難度|進階|\bmedium\b/i],
 ];
@@ -133,6 +135,8 @@ const TIER_WORDS: ReadonlyArray<readonly [Tier, RegExp]> = [
 /** 只在英文科與讀書方法看題目；其他科要明說英文。 */
 const ENGLISH_NAMED = /英文|英語|\bEnglish\b/i;
 const ENGLISH_ONLY_SECTION = /克漏字|綜合測驗|文意選填|詞彙題|中譯英/;
+/** 打開「參考我的錯題」時，這些話說的是那份英文次數。 */
+const MISTAKES = /錯題|弱點|弱項|最弱|常錯|最需要/;
 const OTHER_SUBJECT = /國文|國寫|文言|白話文|數學|物理|化學|生物|地科|歷史|地理|公民|社會科|自然科/;
 
 /** 學年度：後面要有「年」或考試名稱，才不會把分數、題數當成年度。 */
@@ -249,13 +253,13 @@ function parseOne(raw: string, previous: TeachIntent): TeachIntent {
   }
   const noItems = NO_ITEMS.test(text);
   // 「這一題為什麼選 B」不是要新的一題。
-  const asked = text.replace(new RegExp(THIS_ITEM, 'g'), '，');
+  const asked = text.replace(new RegExp(THIS_ITEM, 'g'), '，').replace(HOW_MANY, '，');
   const question = !noItems && WANT_QUESTION.some((re) => re.test(asked));
   const words = targetWords(rest);
   const paper = paperOf(text);
   const tier = tierOf(asked, previous.tier);
-  // 「頂標程度的閱讀題」：說了難度與大題，就是想要那樣的題目。
-  const described = !noItems && tier !== null && section !== null && !WANT_EXPLAIN.test(text);
+  // 「頂標程度的閱讀題」：說了難度與大題，就是想要那樣的題目。只看對話裡能作答的大題：作文常常是「寫一段困難的經驗」。
+  const described = !noItems && tier !== null && (TEACH_SECTIONS as readonly (string | null)[]).includes(section) && !WANT_EXPLAIN.test(text);
   const want = question || described ? 'question' : WANT_EXPLAIN.test(text) ? 'explain' : null;
 
   const topic = section !== null || skills.size > 0 || words.length > 0;
@@ -270,13 +274,13 @@ function parseOne(raw: string, previous: TeachIntent): TeachIntent {
 
 /**
  * 看出學生要什麼。history 是這段對話先前的提問（舊到新）；「再來一題」「難一點」沿用前面的主題與難度。
- * 其他科目、或看不出和英文有關時回傳空的結果。
+ * 其他科目、或看不出和英文有關時回傳空的結果。weak＝這一則附了錯題次數（只有英文的），「讀書方法」裡說錯題就是英文。
  */
-export function parseTeachIntent(text: string, history: TeachHistory, subject: ChatSubject): TeachIntent {
+export function parseTeachIntent(text: string, history: TeachHistory, subject: ChatSubject, weak = false): TeachIntent {
   const related = (t: string): boolean => {
     if (ENGLISH_NAMED.test(t)) return true;
     if (OTHER_SUBJECT.test(t)) return false;
-    return subject === 'english' || (subject === 'study' && ENGLISH_ONLY_SECTION.test(t));
+    return subject === 'english' || (subject === 'study' && (ENGLISH_ONLY_SECTION.test(t) || (weak && MISTAKES.test(t))));
   };
   let state = emptyIntent();
   for (const turn of history.slice(-HISTORY_MAX)) {

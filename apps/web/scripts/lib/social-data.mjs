@@ -55,6 +55,7 @@ function bannedKeys(value, found = new Set()) {
 
 /**
  * 一張圖：只留畫面要用的欄位，記下要複製的圖檔。
+ * removed: true 是已下架的圖：不複製圖檔（原檔可以已經刪掉），file 給空字串，頁面改顯示文字說明。
  * @param {unknown} fig @param {string} paperId @param {string} at @param {Context} ctx
  */
 function outFigure(fig, paperId, at, ctx) {
@@ -63,12 +64,16 @@ function outFigure(fig, paperId, at, ctx) {
   check(typeof fig.alt === 'string' && fig.alt.trim().length >= 8, `${at} 圖 ${fig.id}：alt 太短`);
   const ext = path.extname(fig.file);
   check(FIGURE_EXTENSIONS.has(ext), `${at} 圖 ${fig.id}：只收 .png、.jpg`);
+  check(fig.removed === undefined || typeof fig.removed === 'boolean', `${at} 圖 ${fig.id}：removed 只能是 true 或 false`);
+  const removed = fig.removed === true;
   const source = path.join(ctx.repoRoot, fig.file);
-  check(existsSync(source), `${at} 圖 ${fig.id}：找不到圖檔 ${fig.file}`);
+  check(removed || existsSync(source), `${at} 圖 ${fig.id}：找不到圖檔 ${fig.file}`);
   const rel = `social/figures/${paperId}/${fig.id}${ext}`;
   check((ctx.assets.get(rel) ?? source) === source, `${at} 圖 ${fig.id}：id 重複`);
+  const out = { id: fig.id, label: fig.label ?? null, kind: fig.kind, alt: fig.alt, file: removed ? '' : rel, width: fig.width, height: fig.height };
+  if (removed) return { ...out, removed: true };
   ctx.assets.set(rel, source);
-  return { id: fig.id, label: fig.label ?? null, kind: fig.kind, alt: fig.alt, file: rel, width: fig.width, height: fig.height };
+  return out;
 }
 
 /** @param {unknown} list @param {string} paperId @param {string} at @param {Context} ctx */

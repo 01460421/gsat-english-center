@@ -4,8 +4,10 @@
  * 科目寫在 ref_json.chat_subject；ref_json.subject 固定是 'chat'：不認得聊天的舊版 Worker 把沒有這個鍵的案例當成英文，
  * 退版時對話的標題會進學習報告（docs/design/chat.md §9）。
  * 輪數以完成的 turn 計，不動 assist_cases.followups（CHECK 上限是 8）。
+ * meta_json（上限 4,096 字元）：送出時是 task＋about（題目代號與選項）＋weak（錯題次數）；結算時換成 task＋版本與計數＋about＋出過的題目代號，
+ * weak 用完就丟。題目文字從來不存。
  */
-import { CHAT_LIMITS, CHAT_SOURCE, CHAT_SUBJECTS, type ChatMessage, type ChatMode, type ChatReplyView, type ChatSubject, type ChatThreadDetail, type ChatThreadSummary } from '@gsat/shared';
+import { CHAT_LIMITS, CHAT_SOURCE, CHAT_SUBJECTS, CHAT_TURN_TASK, isTeachRef, type ChatAbout, type ChatMessage, type ChatMode, type ChatReplyView, type ChatSubject, type ChatThreadDetail, type ChatThreadSummary, type ChatWeakSpot } from '@gsat/shared';
 import { ApiError } from '../errors';
 import { failureOf, loadTurns, type TurnRow } from '../assist/repo';
 import { parseJson } from '../submissions/repo';
@@ -65,12 +67,31 @@ export function toThreadSummary(row: ThreadRow): ChatThreadSummary {
   return { id: row.id, title: row.title, subject: chatSubjectOf(row.ref_json), rounds: row.rounds, updated_at: row.updated_at };
 }
 
+/** 送出時的 meta_json。 */
+export function queuedMeta(about: ChatAbout | null, weak: readonly ChatWeakSpot[]): string {
+  return JSON.stringify({ task: CHAT_TURN_TASK, ...(about ? { about: { ref: about.ref, choice: about.choice } } : {}), ...(weak.length > 0 ? { weak } : {}) });
+}
+
+/** 這一輪問的是哪一題（沒有、或內容不對時是 null）。 */
+export function aboutOf(metaJson: string | null): ChatAbout | null {
+  const a = parseJson<{ about?: { ref?: unknown; choice?: unknown } }>(metaJson)?.about;
+  return isTeachRef(a?.ref) ? { ref: a.ref, choice: typeof a.choice === 'string' ? a.choice : null } : null;
+}
+
+/** 這一輪附的錯題次數（送出時已經檢查過）。 */
+export function weakOf(metaJson: string | null): ChatWeakSpot[] {
+  const w = parseJson<{ weak?: unknown }>(metaJson)?.weak;
+  return Array.isArray(w) ? (w as ChatWeakSpot[]) : [];
+}
+
 function toMessage(t: TurnRow): ChatMessage {
+  const about = aboutOf(t.meta_json);
   return {
     id: t.id,
     seq: t.seq,
     text: t.input_text ?? '',
     mode: chatModeOf(t.mode),
+    ...(about ? { about } : {}),
     status: t.status,
     reply: t.status === 'done' ? parseJson<ChatReplyView>(t.output_json) : null,
     failure: t.status === 'failed' ? failureOf(t.failure) : null,

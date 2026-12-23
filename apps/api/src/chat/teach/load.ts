@@ -66,7 +66,10 @@ function passageText(group: Record<string, unknown>): string | null {
   return out.length > 0 ? out.join('\n') : null;
 }
 
-/** 這一題用得到的圖的文字；有圖沒有描述時回 false（不能只靠文字作答）。 */
+/** 描述裡註明只是裝飾、作答不需要看的圖（用語同 docs/exam-json-schema.md 的 chart_reading 規則）。 */
+const DECORATIVE = /不需依圖作答|作答所需資訊都?在文字中|(?:為配圖|僅為(?:裝飾|插圖))/;
+
+/** 這一題用得到的圖的文字（只是裝飾的不算）；有圖沒有描述時回 false（不能只靠文字作答）。 */
 function figureText(group: Record<string, unknown>, no: number, options: Record<string, string>): string | null | false {
   const pictures = Object.values(options).some((o) => o.startsWith('［圖］'));
   const parts: string[] = [];
@@ -75,6 +78,7 @@ function figureText(group: Record<string, unknown>, no: number, options: Record<
     if (!own && f['question_no'] !== null && f['question_no'] !== undefined) continue;
     const rows = Array.isArray(f['rows']) ? (f['rows'] as unknown[]).filter(Array.isArray).map((r) => (r as unknown[]).map(String).join(' | ')) : [];
     if (!filled(f['description']) && rows.length === 0) return false;
+    if (!own && rows.length === 0 && filled(f['description']) && DECORATIVE.test(f['description'])) continue;
     // 選項本身就是圖、已經寫成文字時，不重複整張圖的描述。
     if (own && pictures) continue;
     parts.push([f['label'], f['caption'], ...rows, f['description']].filter(filled).join('\n'));

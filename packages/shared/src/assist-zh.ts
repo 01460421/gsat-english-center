@@ -54,7 +54,7 @@ import {
   ZH_TW_FORM_MAP,
   ZH_TW_READINGS,
 } from './assist-zh-data';
-import { firstBadCharacter, markupHits, officialLikeHits, requestToAiHits, type TextPatternHit } from './custom-essay';
+import { firstBadCharacter, markupHits, officialLikeHits, requestToAiHits, maskLandlines, CUSTOM_PROMPT_MASK, type TextPatternHit } from './custom-essay';
 import { multiSelectFraction } from './exam-scoring';
 
 // ───────────────────────── 題型、格式、子模式（§2.1、§3.9） ─────────────────────────
@@ -957,7 +957,7 @@ function circled(n: number): string {
  *   3. 全形英數字（Ａ–Ｚ、ａ–ｚ、０–９）換半形（白名單，其他全形字一律不動）；
  *   4. PDF 的「○1」「○\n1」換成「①」；
  *   5. Tab 換成空白、每行去掉行尾空白、三個以上的換行併成一個空行、整段去掉頭尾空白；
- *   6. 遮個資（maskAssistPersonalInfo，同英文）。
+ *   6. 遮個資（maskAssistPersonalInfo，同英文；市話用 maskLandlines，同自訂題）。
  * 保留：①–⑳、⑴–⒇、㈠–㈩、輕聲「˙」（U+02D9）、注音符號、全形中文標點與全形空白。冪等。
  */
 export function normalizeZhText(raw: string): { text: string; masked: number } {
@@ -974,7 +974,12 @@ export function normalizeZhText(raw: string): { text: string; masked: number } {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
   const masked = maskAssistPersonalInfo(text);
-  return { text: masked.text, masked: masked.masked };
+  let landlines = 0;
+  const out = maskLandlines(masked.text, () => {
+    landlines += 1;
+    return CUSTOM_PROMPT_MASK;
+  });
+  return { text: out, masked: masked.masked + landlines };
 }
 
 /** zhMatchKey 去掉的字元：空白、標點（含引號、⟦⟧）、符號（含 ~、○）、組合記號。 */

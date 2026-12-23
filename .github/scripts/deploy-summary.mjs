@@ -305,7 +305,7 @@ export function buildDeploySummary(input) {
   if (f.ai && modeC === 'admin') {
     notices.push(
       '學習聊天是「只有管理員能用」：admin 模式只有管理員登入後看得到（/api/me 的 chat_preview），/api/features 不會出現；學生只有網站自己的 0 點回答。' +
-        `用 ADMIN_EMAIL 的帳號登入後打開 ${input.appUrl}/api/me 確認；要對所有學生開放，先完成 docs/design/chat.md §6 的步驟，再把 apps/api/wrangler.toml 的 AI_CHAT 改成 "on"；要完全關閉就改成 "off"。`,
+        `用 ADMIN_EMAIL 的帳號登入後打開 ${input.appUrl}/api/me 確認；要對所有學生開放，把 apps/api/wrangler.toml 的 AI_CHAT 改成 "on"；要完全關閉就改成 "off"。`,
     );
   }
 

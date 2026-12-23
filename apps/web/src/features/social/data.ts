@@ -4,7 +4,7 @@
  *   /data/social/{id}.json    一份卷子（gsat-social-exam/v1）；圖的 file 是相對 /data/ 的路徑
  * 型別與批改在 @gsat/shared 的 social-exam.ts。
  */
-import { isSocialPaper, type SocialPaperBase, type SocialPaperSummary } from '@gsat/shared';
+import { isSocialPaper, type SocialFigure, type SocialPaperBase, type SocialPaperSummary } from '@gsat/shared';
 import { DATA_BASE_URL, DataLoadError, fetchDataFile, isRecord, memoizeAsync } from '../../data/client';
 
 export type SocialPaper = SocialPaperBase;
@@ -37,6 +37,11 @@ export function loadSocialIndex(): Promise<SocialIndex> {
 
 export function loadSocialPaper(id: string): Promise<SocialPaper> {
   return paperLoader(id);
+}
+
+/** 已下架的圖（資料的 removed: true）：沒有圖檔，畫面改顯示文字說明（docs/design/social.md「下架一張圖」）。 */
+export function isRemovedFigure(figure: SocialFigure & { removed?: boolean }): boolean {
+  return figure.removed === true;
 }
 
 export function socialFigureUrl(file: string): string {

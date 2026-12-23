@@ -49,7 +49,6 @@ function Host(props: Partial<TeachCardProps> & { itemRef: string }) {
     <MemoryRouter>
       <TeachCard
         onExplain={onExplain}
-        explainPoints={2}
         {...props}
         answered={answered}
         onAnswer={(c) => {
@@ -108,7 +107,7 @@ describe('TeachCard：歷屆試題', () => {
 
     await user.click(within(group).getByRole('radio', { name: /tight/ }));
     expect(onAnswer).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole('button', { name: '依我的答案講解（2 點）' }));
+    await user.click(screen.getByRole('button', { name: '依我的答案講解' }));
     expect(onExplain).toHaveBeenCalledWith({ ref: 'exam:gsat-115#1', choice: 'A' });
     expect(screen.getByRole('link', { name: '多練詞彙題' })).toHaveAttribute('href', '/vocabulary');
   });
@@ -187,7 +186,7 @@ describe('TeachCard：題庫', () => {
     expect(screen.getByTestId('explanation-card').closest('details')).not.toHaveAttribute('open');
     a.unmount();
     await mount({ itemRef: 'bank:ai.vo.1c2d3e@1#1', answered: 'K' });
-    expect(await screen.findByText('點選項就會對答案，不扣點數。')).toBeInTheDocument();
+    expect(await screen.findByText('點選項就會對答案。')).toBeInTheDocument();
   });
 });
 

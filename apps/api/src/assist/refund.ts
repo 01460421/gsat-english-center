@@ -9,6 +9,7 @@
  *   - 轉錄：案例從 ocr_queued 回到 draft；內容造成的退還（拒答、看不出是英文題目、截斷）同時刪照片（要重拍），
  *     系統原因（API 錯誤、逾時、暫停…）保留照片到 24 小時到期，可以直接再試；
  *   - 追問：案例不變（追問不改案例狀態）。
+ *   - 學習聊天：案例不變；這一輪附的錯題次數（meta_json.weak）用不到了，一起拿掉。
  * 帳號已刪（列已隨 CASCADE 消失）時只退還點數。
  */
 import { ASSIST_LIMITS } from '@gsat/shared';
@@ -42,7 +43,7 @@ export async function refundWithAssistRef(db: D1Database, op: OpRef, reason: str
       const statements = [
         db
           .prepare(
-            `UPDATE assist_turns SET status = 'failed', failure = ?1, lease_until = NULL, updated_at = ?2
+            `UPDATE assist_turns SET status = 'failed', failure = ?1, lease_until = NULL, updated_at = ?2${op.task === 'assist_chat' ? ", meta_json = json_remove(meta_json, '$.weak')" : ''}
               WHERE id = ?3 AND user_id = ?4 AND op_id = ?5 AND status IN ('queued', 'running')
                 AND EXISTS (SELECT 1 FROM ai_ops WHERE id = ?5 AND settle_token = ?6)`,
           )

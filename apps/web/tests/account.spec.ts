@@ -5,18 +5,21 @@
  *   3. AI 未核准：寫作頁引導到 /ai/apply → 送出申請 → 顯示「審核中」，回寫作頁看到等待核准的說明；
  *   4. 管理員：帳號選單進 /admin → 看到待審核的使用者 → 核准一位；
  *   5. 後端沒部署、或只開了登入沒開 AI：帳號、申請、後台、批改結果頁都是「即將開放」，不是錯誤畫面。
+ *   6. 三份說明改版：已核准的學生重新同意隱私、條款與 AI 處理說明，不用重新申請。
  * 桌機與手機（playwright.config.ts 的兩個 project）各跑一次。
  */
 import { expect, test } from '@playwright/test';
 import {
   ADMIN_HEALTH,
   ADMIN_USAGE,
+  FEATURES_CHAT_ON,
   FEATURES_ON,
   VERSIONS,
   adminUserRow,
   collectErrors,
   expectNoHorizontalOverflow,
   fakeBackend,
+  fakeChat,
   ok,
   signedInMe,
 } from './support/backend';
@@ -84,6 +87,75 @@ test('首次登入：導到 /account/welcome，同意並填年齡區間後回到
     age_band: '18plus',
     display_name: '小明',
   });
+  expect(errors).toEqual([]);
+});
+
+test('三份說明改版（學習聊天）：已核准的學生先重新同意隱私與條款，再到 /ai/apply 重新同意 AI 處理說明，之後聊天可以用 AI', async ({ page }) => {
+  const errors = collectErrors(page);
+  const approved = { ai_status: 'approved' as const, age_band: 'under18' as const };
+  const ai: ('ai_processing' | 'guardian_ack')[] = ['ai_processing', 'guardian_ack'];
+  const backend = await fakeBackend(page, {
+    me: signedInMe(approved, { pending_consents: ['privacy', 'terms'], onboarded: false, pending_ai_consents: ai }),
+    features: FEATURES_CHAT_ON,
+  });
+  const chat = fakeChat(backend);
+  const ask = async () => {
+    await page.getByRole('textbox', { name: '輸入問題' }).fill('關係代名詞 that 和 which 怎麼選');
+    await page.getByRole('button', { name: '送出', exact: true }).click();
+  };
+  let posts = 0;
+  backend.on('POST /api/me/consents', () => {
+    posts += 1;
+    backend.me = signedInMe(approved, { pending_ai_consents: posts === 1 ? ai : [] });
+    return ok(backend.me);
+  });
+
+  // 1. 任何一頁都先導到歡迎頁：列出改了什麼、只問兩份同意（不再問年齡與暱稱）。
+  await page.goto('/chat');
+  await expect(page).toHaveURL(/\/account\/welcome\?next=%2Fchat$/);
+  await expect(page.getByText('隱私權說明或服務條款已更新')).toBeVisible();
+  await expect(page.getByText(/^隱私權說明：新增「學習聊天」/)).toBeVisible();
+  await expect(page.getByRole('radio', { name: '18 歲以上' })).toHaveCount(0);
+  await page.getByRole('checkbox', { name: `我已閱讀並同意隱私權說明（${VERSIONS.privacy} 版）` }).check();
+  await page.getByRole('checkbox', { name: `我已閱讀並同意服務條款（${VERSIONS.terms} 版）` }).check();
+  await page.getByRole('button', { name: '同意並繼續' }).click();
+
+  // 2. 回到聊天：問 AI 時沒有送出，連到重新同意的地方。
+  await expect(page).toHaveURL(/\/chat$/);
+  await ask();
+  await page.getByRole('link', { name: '前往重新同意' }).click();
+  expect(chat.bodies).toHaveLength(0);
+  await expect(page.getByText(/範圍加上學習聊天/)).toBeVisible();
+  const submit = page.getByRole('button', { name: '同意並繼續使用' });
+  await page.getByRole('checkbox', { name: new RegExp(`同意 AI 處理說明（${VERSIONS.ai} 版）`) }).check();
+  await expect(submit).toBeDisabled();
+  await page.getByRole('checkbox', { name: /未滿 18 歲，已告知法定代理人/ }).check();
+  await submit.click();
+
+  // 3. 核准狀態不變，不用重新申請；聊天可以問 AI 了。
+  await expect(submit).toHaveCount(0);
+  await expect(page.locator('section', { has: page.getByRole('heading', { name: '目前狀態' }) })).toContainText('已核准');
+  await page.goto('/chat');
+  await expect(page.getByRole('heading', { level: 1, name: '學習聊天' })).toBeVisible();
+  await ask();
+  await expect(page.getByTestId('chat-reply')).toBeVisible({ timeout: 10_000 });
+  expect(chat.bodies).toHaveLength(1);
+  const bodies = backend.callsTo('POST', '/api/me/consents').map((c) => c.json);
+  expect(bodies).toEqual([
+    {
+      items: [
+        { kind: 'privacy', version: VERSIONS.privacy, granted: true },
+        { kind: 'terms', version: VERSIONS.terms, granted: true },
+      ],
+    },
+    {
+      items: [
+        { kind: 'ai_processing', version: VERSIONS.ai, granted: true },
+        { kind: 'guardian_ack', version: VERSIONS.ai, granted: true },
+      ],
+    },
+  ]);
+  expect(backend.callsTo('POST', '/api/ai/apply')).toHaveLength(0);
   expect(errors).toEqual([]);
 });
 

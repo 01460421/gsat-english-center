@@ -29,7 +29,7 @@ export function isTeachSection(type: string): type is TeachSection {
 
 /**
  * 聊天裡能當場作答的題：單選、有自己的選項、只有一個答案。例外計分（送分、多個答案都給分）與選項是圖又沒有描述的題不收：
- * Worker（apps/api/src/chat/teach/load.ts）讀不到這些題，網站給了代號，學生就會為 AI 看不到的題目付點數。
+ * Worker（apps/api/src/chat/teach/load.ts）讀不到這些題，網站給了代號，學生就會拿 AI 看不到的題目去問。
  * 兩邊一致由 scripts/lib/teach-index.data.test.ts 用真實資料檢查。
  */
 export function isTeachQuestion(q: Question): q is ChoiceQuestion {

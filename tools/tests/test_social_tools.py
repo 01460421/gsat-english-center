@@ -5,6 +5,7 @@
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -62,6 +63,7 @@ class ConfigSyncTest(unittest.TestCase):
                 cfg = figs[key]
                 seen.add(key)
                 self.assertEqual((fig["alt"], fig["label"], fig["source"]["bbox_pt"]), (cfg["alt"], cfg["label"], cfg["bbox_pt"]), key)
+                self.assertEqual(fig.get("removed", False), cfg.get("removed", False), key)
         self.assertEqual(seen, set(figs))
 
 
@@ -117,6 +119,38 @@ class ValidateTest(unittest.TestCase):
             return next(f for f in imp.all_figures(p))
         self.assertIn("alt 太短", self.errors(lambda p: fig(p).update(alt="地圖")))
         self.assertIn("寬高應該是", self.errors(lambda p: fig(p).update(width=1)))
+
+    def test_removed_figure(self):
+        """下架一張圖：原檔可以刪掉；圖檔還在時只提醒。其他欄位照樣檢查。"""
+        fig = next(imp.all_figures(copy.deepcopy(self.good)))
+
+        def check(root=val.ROOT, **change):
+            rep = val.Report("t")
+            val.check_figure(rep, "題", {**fig, **change}, "gsat-social-115", root, set())
+            return "\n".join(rep.errors), "\n".join(rep.warnings)
+        with tempfile.TemporaryDirectory() as empty:
+            self.assertIn("找不到圖檔", check(empty)[0])
+            self.assertIn("找不到圖檔", check(empty, removed=False)[0])
+            self.assertEqual(check(empty, removed=True), ("", ""))
+            self.assertIn("alt 太短", check(empty, removed=True, alt="地圖")[0])
+        errors, warnings = check(removed=True)
+        self.assertEqual(errors, "")
+        self.assertIn("圖檔還在", warnings)
+        self.assertIn("removed 只能是", check(removed="yes")[0])
+
+    def test_import_keeps_removed_figure(self):
+        """重跑匯入：已下架的圖不重新產生，待決清單標成已處理。"""
+        old = next(f for f in imp.all_figures(self.good) if f.get("rights_check"))
+        importer = object.__new__(imp.Importer)
+        cfg = {k: old[k] for k in ("label", "kind", "alt")} | {"page": 1, "bbox_pt": [0, 0, 1, 1], "rights_note": "出處不明", "removed": True}
+        key = f"115-{old['id'][1:]}"
+        importer.figs, importer.used_figs, importer.cfg = {key: cfg}, set(), {"todo": []}
+        out = importer.figure("gsat-social-115", key)
+        self.assertEqual((out["removed"], out["rights_check"], out["file"], out["width"]), (True, True, old["file"], old["width"]))
+        self.assertEqual(importer.used_figs, {key})
+        item = importer.todo([115])["items"][0]
+        self.assertEqual((item["location"], item["status"]), (old["id"], "resolved"))
+        self.assertIn("已下架", item["detail"])
 
     def test_table_merges(self):
         rep = val.Report("t")

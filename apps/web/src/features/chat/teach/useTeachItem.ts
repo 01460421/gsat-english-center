@@ -98,12 +98,12 @@ async function load(ref: TeachRef): Promise<TeachItemState> {
 
 const LOADING: TeachItemState = { status: 'loading' };
 
-/** enabled 是 false（還沒捲到附近）時不下載。 */
-export function useTeachItem(ref: TeachRef, enabled: boolean): { state: TeachItemState; retry: () => void } {
+/** enabled 是 false（還沒捲到附近）、或沒有題目時不下載。 */
+export function useTeachItem(ref: TeachRef | null, enabled: boolean): { state: TeachItemState; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ ref: TeachRef; attempt: number; state: TeachItemState } | null>(null);
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || ref === null) return;
     let alive = true;
     void load(ref)
       .catch((error: unknown): TeachItemState =>

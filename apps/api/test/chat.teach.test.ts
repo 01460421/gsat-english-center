@@ -144,6 +144,18 @@ describe('parseTeachIntent', () => {
 
 // ───────────────────────── 單字 ─────────────────────────
 
+describe('考試題數、最難忘', () => {
+  it('問考試考幾題不是要題目；考我幾題才是', () => {
+    for (const t of ['117 學測英文會考幾題閱讀', '學測英文詞彙題考多少題', '學測會考混合題嗎']) expect(parseTeachIntent(t, [], 'english').want, t).not.toBe('question');
+    for (const t of ['考我幾題閱讀', '考我三題詞彙題', '考幾題閱讀給我練', '給我幾題克漏字']) expect(parseTeachIntent(t, [], 'english').want, t).toBe('question');
+  });
+
+  it('最難忘不是最難；最難的閱讀題還是', () => {
+    expect(parseTeachIntent('我最難忘的旅行這篇作文怎麼開頭', [], 'english')).toMatchObject({ want: null, tier: null, section: 'composition' });
+    expect(parseTeachIntent('最難的閱讀題', [], 'english')).toMatchObject({ want: 'question', tier: 'top', section: 'reading' });
+  });
+});
+
 describe('單字的原形與字表', () => {
   it.each([
     ['studies', 'study'],
@@ -310,6 +322,19 @@ describe('loadCandidate', () => {
     ['出版社題沒有來源', `bank:${PB_REF}#1`, { [`bank/groups/${PB_REF}.json`]: { ...publisherGroup(), source: undefined } }],
   ] as Array<[string, string, SiteFiles]>)('%s：null，不丟錯', async (_name, ref, extra) => {
     expect(await load(ref, extra)).toBeNull();
+  });
+
+  it('註明只是裝飾的圖不附；有表格列、或指明是這一題的照附', async () => {
+    const withFigure = (figure: Record<string, unknown>) => {
+      const g = readingGroup() as any;
+      g.group.figures = [{ kind: 'photo', question_no: null, ...figure }];
+      return load(`bank:${RD_REF}#1`, { [`bank/groups/${RD_REF}.json`]: g });
+    };
+    const decorative = '選文右側的照片，為配圖，題目不需依圖作答：五根柱子。';
+    expect(await withFigure({ description: decorative })).toMatchObject({ figure_text: null });
+    expect((await withFigure({ description: decorative, question_no: 1 }))?.figure_text).toContain('五根柱子');
+    expect((await withFigure({ description: decorative, rows: [['a', 'b']] }))?.figure_text).toContain('a | b');
+    expect((await withFigure({ description: '路線圖：由北往南。' }))?.figure_text).toContain('由北往南');
   });
 
   it('圖沒有描述或例外計分：null', async () => {
@@ -526,6 +551,23 @@ describe('prepareTeach', () => {
     const r = await run(site());
     expect(r.candidates.map((c) => c.ref).sort()).toEqual([`bank:${VO_REF}#1`, `bank:${PB_REF}#2`].sort());
     expect(r.candidates.every((c) => isTeachRef(c.ref) && r.block.includes(`id: ${c.ref}`))).toBe(true);
+  });
+
+  it('點名一題要講解：附題目與答案、不是候選；要拿來練習、或打不開時照舊', async () => {
+    const files = { 'teach/english.json': indexOf([entry('exam:gsat-115#35', { s: 'reading', y: 115 })]) } as SiteFiles;
+    const named = await run(site(files), { text: '為什麼 115 學測第 35 題的答案是 B' });
+    expect(named).toMatchObject({ about: { item: { ref: 'exam:gsat-115#35' }, choice: null, named: true }, candidates: [] });
+    expect(named.block).toContain('Answer key: (B)');
+    expect(named.block).toContain('Result: not recorded');
+    expect(named.block).not.toMatch(/has not answered|practice_candidates/);
+
+    for (const text of ['115 學測第 35 題', '出 115 學測第 35 題考我']) {
+      const drill = await run(site(files), { text });
+      expect(drill.about, text).toBeNull();
+      expect(drill.candidates.map((c) => c.ref), text).toEqual(['exam:gsat-115#35']);
+      expect(drill.block).not.toContain('Answer key');
+    }
+    expect(await run(site({ ...files, 'exams/gsat-115.json': 500 }), { text: '為什麼 115 學測第 35 題的答案是 B' })).toMatchObject({ about: null, candidates: [], block: '' });
   });
 
   it('沒有關係的話不讀任何檔案', async () => {

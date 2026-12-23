@@ -19,6 +19,7 @@ const FEATURE_LINES: Readonly<Record<string, string>> = {
   '/mock': '限時並換算級分',
   '/assistant': '問錯題與觀念',
   '/math': '數A、數B 整份',
+  '/social': '111–115 整份',
 };
 
 /** 新頁面還沒寫短說明時先用 summary（畫面上只顯示一行）。 */

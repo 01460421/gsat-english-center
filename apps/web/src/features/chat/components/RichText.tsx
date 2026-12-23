@@ -4,7 +4,14 @@
  */
 import { Component, Fragment, Suspense, lazy, type ReactNode } from 'react';
 
-const Tex = lazy(() => import('./ChatTex'));
+/**
+ * 連 KaTeX 一起等：數學頁的 Tex 只在還沒下載好時呼叫 use()，等待中剛好下載完又重畫的話 React 會丟錯（#520）。
+ * 聊天等待回答時會一直重畫，所以先載好，Tex 在這裡不會再等。
+ */
+const Tex = lazy(async () => {
+  const [mod] = await Promise.all([import('./ChatTex'), import('../../math/katex').then((m) => m.loadKatex())]);
+  return mod;
+});
 
 export type RichBlock = { kind: 'p'; text: string } | { kind: 'ul'; items: string[] };
 export type RichInline = { kind: 'text' | 'math'; text: string; bold: boolean };

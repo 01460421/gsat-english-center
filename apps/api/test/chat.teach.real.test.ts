@@ -102,6 +102,31 @@ describe.skipIf(!existsSync(path.join(PUBLIC, 'data', 'teach', 'english.json')))
     }
   });
 
+  it.each([
+    ['為什麼 113 學測詞彙題第 7 題的答案是 credit', 'exam:gsat-113#7'],
+    ['113 學測閱讀第 7 題怎麼解', 'exam:gsat-113#7'],
+    ['115 學測第 1 題答案是什麼', 'exam:gsat-115#1'],
+    ['115 學測第 1 題我選 A，對嗎', 'exam:gsat-115#1'],
+  ])('點名要講解的歷屆題：附題目與答案，不當成練習題：%s', async (text, ref) => {
+    const r = await prepareTeach(siteData, { text, history: [], subject: 'english', seed: 1, nowMs: NOW });
+    expect(r.about).toMatchObject({ item: { ref }, choice: null, named: true });
+    expect(r.candidates).toEqual([]);
+    expect(r.block).toContain(`Answer key: (${r.about!.item.answer})`);
+    expect(r.block).toContain('Result: not recorded');
+    expect(r.block).not.toContain('practice_candidates');
+    expect(r.block).not.toMatch(/do not state it|has not answered/);
+  });
+
+  it('只是裝飾的圖不附描述；作答要看的圖照附', async () => {
+    const plain = (await loadCandidate(siteData, 'exam:gsat-113#47', { nowMs: NOW }))?.figure_text ?? null;
+    expect(plain).toBeNull();
+    const all = await Promise.all((await siteData.teachIndex()).entries.filter((e) => e.r.startsWith('exam:')).map((e) => loadCandidate(siteData, e.r, { nowMs: NOW })));
+    const figures = all.flatMap((c) => (c?.figure_text ? [c.figure_text] : []));
+    expect(figures.length).toBeGreaterThan(10);
+    // 有表格列的（選文配圖也整理成表格）仍然保留。
+    for (const f of figures.filter((x) => /不需依圖作答|僅為裝飾/.test(x))) expect(f).toContain(' | ');
+  });
+
   it('索引裡的每一題都讀得到，內容和索引一致', async () => {
     const { entries } = await siteData.teachIndex();
     const bad: string[] = [];

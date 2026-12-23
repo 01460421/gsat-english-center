@@ -4,6 +4,8 @@
  * 一段對話＝assist_cases 的一列（source 與 kind 都是 'chat'），一則提問＋回覆＝assist_turns 的一列（kind 'followup'、
  * meta_json.task＝'chat'）。沿用既有的表，不做結構遷移（12/18–1/23 凍結期）；匯出、刪除帳號、到期清理一併沿用。
  */
+import type { ChatAbout, TeachRef } from './chat-teach';
+import type { AssistSection } from './assist';
 import type { AiRefundReason } from './writing';
 
 /** assist_cases 的 source 與 kind、assist_turns 的 meta_json.task（不放進 ASSIST_SOURCES：學習助手的頁面不認得這種案例）。 */
@@ -17,8 +19,6 @@ export const CHAT_LIMITS = {
   roundsPerThread: 20,
   /** 送給 AI 的先前對話最多幾個字元（從最新往回取完整的輪）。 */
   contextChars: 4_000,
-  /** 每人每天最多開幾段新對話。 */
-  threadsPerDay: 20,
   titleMaxChars: 40,
   /** 模型輸出的上限（Worker 截斷用同一份）。 */
   replyMaxChars: 1_200,
@@ -60,6 +60,7 @@ export const CHAT_LINKS = {
   exams: { path: '/exams', label: '做歷屆試題' },
   mock: { path: '/mock', label: '做模擬考' },
   math: { path: '/math', label: '做數學歷屆試題' },
+  social: { path: '/social', label: '做社會歷屆試題' },
   assistant_new: { path: '/assistant/new', label: '貼上整題問解析' },
 } as const satisfies Record<string, { path: string; label: string }>;
 export type ChatLinkCode = keyof typeof CHAT_LINKS;
@@ -75,6 +76,8 @@ export interface ChatReplyView {
   /** 建議接著問的問題（按了填進輸入框，不直接送出）。 */
   chips: string[];
   links: ChatLinkCode[];
+  /** 這一輪附的站內題目（只會是當次候選之一，由程式驗證；題目與答案由網站自己讀）。 */
+  item_ref?: TeachRef;
   off_topic: boolean;
   /** 只在需要顯示求助資源時出現。 */
   safety_flag?: string;
@@ -88,6 +91,8 @@ export interface ChatMessage {
   seq: number;
   text: string;
   mode: ChatMode;
+  /** 這一則問的是哪一題（沒有這個欄位＝一般提問）。 */
+  about?: ChatAbout;
   status: ChatMessageStatus;
   reply: ChatReplyView | null;
   failure: AiRefundReason | null;
@@ -118,7 +123,17 @@ export interface SendChatMessageBody {
   text: string;
   mode: ChatMode;
   subject: ChatSubject;
+  about?: ChatAbout;
+  /** 學生打開「參考我的錯題」時才送：各大題最近的作答與答錯題數（這台裝置的紀錄），最多 CHAT_WEAK_MAX 筆。不含題目、分數與姓名。 */
+  weak?: ChatWeakSpot[];
 }
+
+export interface ChatWeakSpot {
+  section: AssistSection;
+  total: number;
+  wrong: number;
+}
+export const CHAT_WEAK_MAX = 6;
 
 /** 202：已排入處理，前端輪詢 GET /api/chat/threads/:id。 */
 export interface ChatAccepted {

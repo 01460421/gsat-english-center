@@ -140,6 +140,13 @@ def check_figure(r, at, fig, pid, root, seen):
         r.err(f"{at}：file 應該是 {want}.png 或 .jpg")
         return
     path = os.path.join(root, file)
+    if not isinstance(fig.get("removed", False), bool):
+        r.err(f"{at}：removed 只能是 true 或 false")
+    elif fig.get("removed"):
+        # 已下架：網站不輸出這張圖，原檔可以刪掉
+        if os.path.isfile(path):
+            r.warn(f"{at}：已下架，但圖檔還在 {file}")
+        return
     if not os.path.isfile(path):
         r.err(f"{at}：找不到圖檔 {file}")
         return

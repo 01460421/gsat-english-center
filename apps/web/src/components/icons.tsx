@@ -11,6 +11,7 @@ import {
   Feather,
   House,
   Info,
+  Landmark,
   Languages,
   MessageCircleQuestionMark,
   MessagesSquare,
@@ -47,6 +48,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   assistant: MessageCircleQuestionMark,
   'zh-writing': Feather,
   math: Sigma,
+  social: Landmark,
   settings: Settings,
   about: Info,
 };

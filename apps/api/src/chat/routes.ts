@@ -3,18 +3,22 @@
  *
  * 讀取與刪除只要登入，不看開關（關閉之後仍然能看、能刪自己的對話）。送出的檢查順序同 assist/gate.ts 的 writeGate：登入 → AI_CHAT 對
  * 這位使用者開放（否則 503）→ AI 核准 → AI 已設定 → 英文與國文的 D8 指紋可用。之後的預扣、排入 Queue 與退還共用 assist/routes.ts 的 queueTurn。
- * 開新對話：案例與第一輪在同一個 batch；預扣失敗、寫不進去或排不進 Queue 時，不留下空的對話，也不計入每天的段數。
+ * 開新對話：案例與第一輪在同一個 batch；預扣失敗、寫不進去或排不進 Queue 時，不留下空的對話。每天開幾段沒有上限（docs/design/chat.md §8）。
+ *
+ * 附題目（about）：預扣之前先確認讀得到那一題（requireAbout），讀不到就拒絕，不會讓學生等到一則沒看到題目的回答。沒附題目時這裡完全
+ * 不讀站內資料，所以站內資料壞掉不擋一般提問。候選題在 consumer 才挑（chat/consumer.ts）。
  */
 import {
   AI_ERROR_MESSAGES,
   CHAT_LIMITS,
   CHAT_SOURCE,
-  CHAT_TURN_TASK,
   type AssistTaskAccepted,
+  type ChatAbout,
   type ChatAccepted,
   type ChatMode,
   type ChatSubject,
   type ChatThreadListResponse,
+  type ChatWeakSpot,
 } from '@gsat/shared';
 import { Hono, type Context } from 'hono';
 import { readJsonBody } from '../account/validate';
@@ -22,7 +26,7 @@ import { detectInjection } from '../ai/filter';
 import { opsEvent, userRefFor } from '../ai/ledger';
 import { taskConfig, taskModelsPriced } from '../ai/tasks';
 import { sessionUser, writeGate } from '../assist/gate';
-import { decodeCursor, encodeCursor, expiresFrom, taiwanDayStart } from '../assist/repo';
+import { decodeCursor, encodeCursor, expiresFrom } from '../assist/repo';
 import { queueTurn, textProblem } from '../assist/routes';
 import { ASSIST_BODY_MAX } from '../assist/schemas';
 import { requireZhFingerprints } from '../assist/subjects/chinese/d8';
@@ -32,8 +36,9 @@ import type { AppEnv } from '../env';
 import { ApiError } from '../errors';
 import { chatAccess } from '../features';
 import { nowSeconds } from '../time';
-import { chatRefJson, listThreads, requireThread, storedMode, threadNotFound, toThreadDetail, toThreadSummary } from './repo';
+import { chatRefJson, listThreads, queuedMeta, requireThread, storedMode, threadNotFound, toThreadDetail, toThreadSummary } from './repo';
 import { createThreadSchema, sendMessageSchema } from './schemas';
+import { loadCandidate } from './teach';
 
 export const chatRoutes = new Hono<AppEnv>();
 
@@ -72,35 +77,37 @@ async function deleteIdleThread(db: D1Database, userId: number, id: string): Pro
     )
     .bind(id, userId)
     .run();
-  return (res.meta.changes ?? 0) === 1;
+  // D1 的 changes 連同隨外鍵刪除的訊息一起算，有訊息的對話會大於 1。
+  return (res.meta.changes ?? 0) > 0;
 }
 
 // ───────────────────────── 送出 ─────────────────────────
-
-/** 每開一段新對話寫一筆的 ops 事件（每日上限的計數；學生刪了對話也還在，只有假名）。 */
-const THREAD_CREATED_MARK = 'chat_thread_created';
-
-/** 今天開的對話數：還在的與紀錄的取大的（同 assist/routes.ts 的 casesTodaySql，兩邊各算各的）。 */
-function threadsTodaySql(userParam: string, dayStartParam: string, refParam: string): string {
-  return `MAX((SELECT COUNT(*) FROM assist_cases WHERE user_id = ${userParam} AND source = '${CHAT_SOURCE}' AND created_at >= ${dayStartParam}),
-              (SELECT COUNT(*) FROM ops_events WHERE kind = '${THREAD_CREATED_MARK}' AND created_at >= ${dayStartParam}
-                  AND json_extract(detail_json, '$.user_ref') = ${refParam}))`;
-}
-
-function threadsPerDayError(): ApiError {
-  return new ApiError(429, 'assist_limit', `今天已經開了 ${CHAT_LIMITS.threadsPerDay} 段對話，請接著舊的對話問，或明天再開`, { reason: 'threads_per_day' });
-}
 
 function roundsError(): ApiError {
   return new ApiError(429, 'assist_limit', `這段對話已經有 ${CHAT_LIMITS.roundsPerThread} 輪，請開新對話`, { reason: 'rounds_per_thread' });
 }
 
+/** 附了題目就先確認讀得到（同 prepareTeach 的 about）；讀不到時不預扣、不建立任何東西。 */
+async function requireAbout(c: Context<AppEnv>, about: ChatAbout | null): Promise<void> {
+  if (about && !(await loadCandidate(c.var.siteData, about.ref))) {
+    throw new ApiError(409, 'assist_source_unavailable', '現在讀不到這一題，問題沒有送出。請稍後再試，或不附題目直接問', { reason: 'about_unavailable' });
+  }
+}
+
+interface SendBody {
+  text: string;
+  mode: ChatMode;
+  subject?: unknown;
+  about?: ChatAbout | undefined;
+  weak?: ChatWeakSpot[] | undefined;
+}
+
 /** 送出的共同檢查：開關與指紋、任務設定、文字（正規化、遮個資、長度、字元與標籤）、注入樣式。 */
-async function prepare(c: Context<AppEnv>, body: (c: Context<AppEnv>) => Promise<{ text: string; mode: ChatMode; subject?: unknown }>) {
+async function prepare(c: Context<AppEnv>, body: (c: Context<AppEnv>) => Promise<SendBody>) {
   const { user, config } = await writeGate(c, chatAccess);
   const db = c.env.DB;
   if (!(await requireZhFingerprints(db))) throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
-  const { text: raw, mode, subject } = await body(c);
+  const { text: raw, mode, subject, about = null, weak = [] } = await body(c);
   // 國文那一支不做 NFKC：x²、①、全形標點照學生打的保留。
   const text = checkZhText(raw, CHAT_LIMITS.messageMaxChars);
   if (!text.ok) throw textProblem(text.problems[0]!, 'text');
@@ -109,7 +116,7 @@ async function prepare(c: Context<AppEnv>, body: (c: Context<AppEnv>) => Promise
     await opsEvent(db, 'ai_model_not_priced', 'error', { task: tc.task, models: tc.calls.map((x) => x.model) });
     throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
   }
-  return { user, config, db, tc, mode, subject, text: text.value, injection: detectInjection(text.value), ref: await userRefFor(config.auth.ledgerSalt, user.id) };
+  return { user, config, db, tc, mode, subject, about, meta: queuedMeta(about, weak), text: text.value, injection: detectInjection(text.value), ref: await userRefFor(config.auth.ledgerSalt, user.id) };
 }
 
 /** 注入樣式的安全事件（只在這一輪寫進去時寫；只有代碼）。 */
@@ -124,41 +131,37 @@ function injectionStatements(db: D1Database, injection: readonly string[], ref: 
 
 const accepted = (a: AssistTaskAccepted): ChatAccepted => ({ thread_id: a.case_id, message_id: a.turn_id, op_id: a.op_id!, points: a.points });
 
-const TURN_META = JSON.stringify({ task: CHAT_TURN_TASK });
-
 function threadTitle(text: string): string {
   const chars = [...text.replace(/\s+/g, ' ').trim()];
   return chars.length > CHAT_LIMITS.titleMaxChars ? `${chars.slice(0, CHAT_LIMITS.titleMaxChars - 1).join('')}…` : chars.join('');
 }
 
-/** 同一則提問剛開的對話還在處理中（連按兩次、網路重送）：回那一段，不再扣點。 */
-async function inflightThread(db: D1Database, userId: number, subject: ChatSubject, mode: ChatMode, text: string): Promise<Omit<ChatAccepted, 'points'> | null> {
+/** 比對「問的是同一題」用的字串：和 json_extract(meta_json, '$.about') 取出來的一樣（沒附題目是 null）。 */
+const aboutKey = (about: ChatAbout | null): string | null => (about ? JSON.stringify({ ref: about.ref, choice: about.choice }) : null);
+
+/** 同一則提問（文字、方式、科目、題目都一樣）剛開的對話還在處理中（連按兩次、網路重送）：回那一段，不再送一次。 */
+async function inflightThread(db: D1Database, userId: number, subject: ChatSubject, mode: ChatMode, text: string, about: ChatAbout | null): Promise<Omit<ChatAccepted, 'points'> | null> {
   return db
     .prepare(
       `SELECT c.id AS thread_id, t.id AS message_id, t.op_id AS op_id FROM assist_turns t JOIN assist_cases c ON c.id = t.case_id
          JOIN ai_ops o ON o.id = t.op_id AND o.status = 'reserved'
         WHERE t.user_id = ?1 AND t.status IN ('queued', 'running') AND t.seq = 1 AND t.input_text = ?2 AND t.mode = ?3
-          AND c.source = '${CHAT_SOURCE}' AND json_extract(c.ref_json, '$.chat_subject') = ?4 LIMIT 1`,
+          AND c.source = '${CHAT_SOURCE}' AND json_extract(c.ref_json, '$.chat_subject') = ?4
+          AND json_extract(t.meta_json, '$.about') IS ?5 LIMIT 1`,
     )
-    .bind(userId, text, storedMode(mode), subject)
+    .bind(userId, text, storedMode(mode), subject, aboutKey(about))
     .first<Omit<ChatAccepted, 'points'>>();
 }
 
 chatRoutes.post('/threads', async (c) => {
   const p = await prepare(c, (ctx) => readJsonBody(ctx, createThreadSchema, ASSIST_BODY_MAX.small));
-  const { user, config, db, tc, mode, text, injection, ref } = p;
+  const { user, config, db, tc, mode, about, meta, text, injection, ref } = p;
   const subject = p.subject as ChatSubject;
-  const existing = await inflightThread(db, user.id, subject, mode, text);
+  const existing = await inflightThread(db, user.id, subject, mode, text, about);
   if (existing) return c.json({ ...existing, points: tc.points } satisfies ChatAccepted, 202);
 
-  const nowMs = Date.now();
-  const now = nowSeconds(nowMs);
-  const dayStart = taiwanDayStart(nowMs);
-  const dailyFull = async (): Promise<boolean> => {
-    const today = await db.prepare(`SELECT ${threadsTodaySql('?1', '?2', '?3')} AS n`).bind(user.id, dayStart, ref).first<{ n: number }>();
-    return (today?.n ?? 0) >= CHAT_LIMITS.threadsPerDay;
-  };
-  if (await dailyFull()) throw threadsPerDayError();
+  const now = nowSeconds();
+  await requireAbout(c, about);
 
   const threadId = crypto.randomUUID();
   const turnId = crypto.randomUUID();
@@ -176,43 +179,36 @@ chatRoutes.post('/threads', async (c) => {
           .prepare(
             `INSERT INTO assist_cases (id, user_id, source, kind, ref_json, trust, title, status, injection_flag, created_at, updated_at, expires_at)
              SELECT ?1, ?2, '${CHAT_SOURCE}', '${CHAT_SOURCE}', ?3, 'student', ?4, 'ready', ?5, ?6, ?6, ?7
-              WHERE ${threadsTodaySql('?2', '?8', '?10')} < ?9
-                AND NOT EXISTS (SELECT 1 FROM assist_turns t JOIN assist_cases c ON c.id = t.case_id
+              WHERE NOT EXISTS (SELECT 1 FROM assist_turns t JOIN assist_cases c ON c.id = t.case_id
                                  JOIN ai_ops o ON o.id = t.op_id AND o.status = 'reserved'
                                  WHERE t.user_id = ?2 AND c.source = '${CHAT_SOURCE}' AND t.seq = 1 AND t.status IN ('queued', 'running')
-                                   AND t.input_text = ?11 AND t.mode = ?12 AND c.ref_json = ?3)`,
+                                   AND t.input_text = ?8 AND t.mode = ?9 AND c.ref_json = ?3
+                                   AND json_extract(t.meta_json, '$.about') IS ?10)`,
           )
-          .bind(threadId, user.id, chatRefJson(subject), threadTitle(text), injection.length > 0 ? 1 : 0, now, expiresFrom(now), dayStart, CHAT_LIMITS.threadsPerDay, ref, text, storedMode(mode)),
+          .bind(threadId, user.id, chatRefJson(subject), threadTitle(text), injection.length > 0 ? 1 : 0, now, expiresFrom(now), text, storedMode(mode), aboutKey(about)),
         db
           .prepare(
             `INSERT INTO assist_turns (id, case_id, user_id, seq, kind, status, op_id, input_text, mode, meta_json, created_at, updated_at)
              SELECT ?1, ?2, ?3, 1, 'followup', 'queued', ?4, ?5, ?6, ?7, ?8, ?8
               WHERE EXISTS (SELECT 1 FROM assist_cases WHERE id = ?2 AND user_id = ?3)`,
           )
-          .bind(turnId, threadId, user.id, opId, text, storedMode(mode), TURN_META, now),
+          .bind(turnId, threadId, user.id, opId, text, storedMode(mode), meta, now),
         ...injectionStatements(db, injection, ref, turnId, opId),
       ],
       inserted: (r) => r[0]?.meta.changes === 1 && r[1]?.meta.changes === 1,
-      conflict: async () => ((await dailyFull()) ? threadsPerDayError() : new ApiError(409, 'conflict', '沒有送出，點數已退還，請再試一次')),
+      conflict: async () => new ApiError(409, 'conflict', '沒有送出，請再試一次'),
     });
   } catch (err) {
     // queueTurn 已經退還：連同剛建立的對話一起拿掉（退還也失敗時這一輪還在進行中，刪不掉，留給 housekeeping 回收）。
     await deleteIdleThread(db, user.id, threadId).catch((e) => console.error('清掉沒有送出的對話失敗', threadId, e));
     throw err;
   }
-  if (ref) {
-    await db
-      .prepare(`INSERT INTO ops_events (kind, severity, detail_json, created_at, acked_at) VALUES (?1, 'info', ?2, ?3, ?3)`)
-      .bind(THREAD_CREATED_MARK, JSON.stringify({ user_ref: ref }), now)
-      .run()
-      .catch((err) => console.error('寫入開對話的紀錄失敗', err));
-  }
   return c.json(accepted(result), 202);
 });
 
 chatRoutes.post('/threads/:id/messages', async (c) => {
   const p = await prepare(c, (ctx) => readJsonBody(ctx, sendMessageSchema, ASSIST_BODY_MAX.small));
-  const { user, config, db, tc, mode, text, injection, ref } = p;
+  const { user, config, db, tc, mode, about, meta, text, injection, ref } = p;
   const now = nowSeconds();
   const thread = await requireThread(db, user.id, c.req.param('id'), now);
   // 進行中與輪數先查一次（不預扣）；同時送出的競爭由下面的條件式 INSERT 擋。
@@ -229,6 +225,7 @@ chatRoutes.post('/threads/:id/messages', async (c) => {
   };
   const early = await blocked();
   if (early) throw early;
+  await requireAbout(c, about);
   const turnId = crypto.randomUUID();
   const result = await queueTurn(c, {
     user,
@@ -246,7 +243,7 @@ chatRoutes.post('/threads/:id/messages', async (c) => {
               AND (SELECT COUNT(*) FROM assist_turns WHERE case_id = ?2 AND status = 'done') < ?9
               AND EXISTS (SELECT 1 FROM assist_cases WHERE id = ?2 AND user_id = ?3 AND source = '${CHAT_SOURCE}')`,
         )
-        .bind(turnId, thread.id, user.id, opId, text, storedMode(mode), TURN_META, now, CHAT_LIMITS.roundsPerThread),
+        .bind(turnId, thread.id, user.id, opId, text, storedMode(mode), meta, now, CHAT_LIMITS.roundsPerThread),
       db
         .prepare(
           `UPDATE assist_cases SET injection_flag = CASE WHEN ?1 = 1 THEN 1 ELSE injection_flag END, updated_at = ?2, expires_at = ?3

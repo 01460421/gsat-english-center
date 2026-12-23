@@ -73,7 +73,8 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
     db
       .prepare(
         `SELECT case_id, id, seq, CASE WHEN json_extract(meta_json, '$.task') = 'zh_exemplar' THEN 'zh_exemplar' ELSE kind END AS kind,
-                status, input_text, label, mode, output_json, failure, cache_hit, created_at, updated_at
+                status, input_text, label, mode, output_json, failure, cache_hit, created_at, updated_at,
+                json_extract(meta_json, '$.about') AS chat_about
          FROM assist_turns WHERE user_id = ? ORDER BY case_id, seq`,
       )
       .bind(userId),
@@ -140,9 +141,10 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
   };
   const turnsByCase = new Map<string, Array<Record<string, unknown>>>();
   for (const t of (assistTurns?.results ?? []) as Array<Record<string, unknown>>) {
-    const { case_id: caseId, ...turn } = t;
+    const { case_id: caseId, chat_about: about, ...turn } = t;
     const list = turnsByCase.get(String(caseId)) ?? [];
-    list.push(jsonColumns(turn));
+    // about 只有學習聊天有：這一則問的是哪一題（題目代號與選項）。
+    list.push({ ...jsonColumns(turn), ...(typeof about === 'string' ? { about: parseJson(about) } : {}) });
     turnsByCase.set(String(caseId), list);
   }
   // 每個案例多一個 subject（由 ref_json 算出；沒有就是英文，docs/design/assistant-subjects.md §7.6）。ref_json 本來就會匯出。
@@ -169,6 +171,7 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
         text: t['input_text'],
         mode: chatModeOf(t['mode']),
         status: t['status'],
+        ...(t['about'] ? { about: t['about'] } : {}),
         reply: t['output'],
         failure: t['failure'],
         created_at: t['created_at'],

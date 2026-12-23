@@ -1,5 +1,6 @@
 /**
- * 聊天作答卡的答案（docs/design/chat-teaching.md §3）：localStorage 的 gsat-chat-teach:v1，依對話分開存。
+ * 聊天作答卡的答案（docs/design/chat-teaching.md §3）：localStorage 的 gsat-assist:v1:draft:chat:teach，依對話分開存。
+ * 和聊天的草稿同一個前綴：登出、刪除帳號時由 clearLocalWritingData() 一起清掉；刪除一段對話時只刪那一段的（forgetTeachAnswers）。
  *
  * 只記「這段對話裡這一題選了哪個選項」，重新整理後作答卡維持已作答的樣子。刻意不寫進既有的練習紀錄：
  *   - 題庫練習的 done（practice/history.ts）以整個題組為單位；記一題會讓整組變成「做過」，抽題跳過它，首頁的題數也跟著錯。
@@ -11,8 +12,9 @@
  */
 import { isTeachRef, type TeachRef } from '@gsat/shared';
 import { useCallback, useSyncExternalStore } from 'react';
+import { assistDraftKey } from '../../assistant/lib/drafts';
 
-export const TEACH_ANSWERS_KEY = 'gsat-chat-teach:v1';
+export const TEACH_ANSWERS_KEY = assistDraftKey('chat:teach');
 export const MAX_TEACH_THREADS = 50;
 export const MAX_ANSWERS_PER_THREAD = 60;
 
@@ -142,6 +144,20 @@ export function forgetTeachAnswers(threadId: string): void {
     next.delete(threadId);
     return next;
   });
+}
+
+/** 登入的人變了：丟掉記憶體裡的紀錄，重新從 localStorage 讀（按登出時那裡已經清空）；清掉整份用 clear。 */
+export function reloadTeachAnswers(clear = false): void {
+  pending = [];
+  if (clear) {
+    try {
+      window.localStorage.removeItem(TEACH_ANSWERS_KEY);
+    } catch {
+      // 不能用就算了：本來就存不進去
+    }
+  }
+  snapshot = null;
+  for (const l of listeners) l();
 }
 
 /** 測試用：丟掉記憶體裡的紀錄，下一次使用時重新從 localStorage 讀。 */

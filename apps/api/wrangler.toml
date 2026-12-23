@@ -76,9 +76,9 @@ ALLOWED_ORIGINS = "https://gsat-english-center.vercel.app"
 APP_ORIGIN = "https://gsat-english-center.vercel.app"
 
 # 條款版本：改版時改這裡，使用者下次使用前會被要求重新同意（ARCHITECTURE §5、§8.2）。
-PRIVACY_POLICY_VERSION = "2026-10-30"
-TERMS_VERSION = "2026-10-30"
-AI_CONSENT_VERSION = "2026-10-30"
+PRIVACY_POLICY_VERSION = "2026-12-23"
+TERMS_VERSION = "2026-12-23"
+AI_CONSENT_VERSION = "2026-12-23"
 
 # ── AI（ARCHITECTURE §6.1、§6.3、§11）。程式的預設值在 src/config.ts 的 CONFIG_DEFAULTS，
 #    兩邊必須一致（test/skeleton.test.ts 會檢查）；要調整就兩邊一起改。
@@ -139,13 +139,14 @@ AI_EFFORT_ASSIST = "medium"
 AI_EFFORT_CHAT = "low"
 # 學習助手讀網站公開題目檔的來源（SITE_DATA_ORIGIN）：不設＝APP_ORIGIN（正式站不用設；只有 local-e2e 指到假的靜態檔伺服器）。
 
-# 學習聊天（docs/design/chat.md；自由提問，每輪 2 點）：只認 "on"、"admin"，其他任何值都當成關（fail closed）。
+# 學習聊天（docs/design/chat.md；自由提問，0 點、不限次數）：只認 "on"、"admin"，其他任何值都當成關（fail closed）。
 #   和 AI_ASSISTANT 互不影響。關閉或 admin 時，網站自己的 0 點回答（查單字、找功能）照常。
-# 目前是 "admin"：沒有用真模型測過，站主先用管理員帳號試用。改成 "on" 之前要先把聊天補進隱私權說明、服務條款與 AI 同意書，
-#   三個版本日期一起升版（docs/design/chat.md §6）。
-# 緊急關閉：先在 /admin 按「AI 全站暫停」止血，再把這一行改成 "off" 推到 main。已經排隊的照常完成；學生仍然可以看與刪除之前的對話。
+# 目前是 "on"：2026-12-23 站主決定直接對已核准的學生開放（docs/design/chat.md §8）。沒有用真模型測過。登入、同意條款、核准 AI 三個條件不變。
+#   費用的上限：聊天只能用到 AI_BUDGET_SITE_USD_DAY、AI_BUDGET_SITE_USD_MONTH 的 60%（src/ai/guard.ts 的 CHAT_BUDGET_PERCENT），
+#   用完只有聊天停，作文批改等照常。
+# 緊急關閉（docs/SETUP-KEYS.md §8.6；不要用退版關）：先在 /admin 按「AI 全站暫停」止血，再把這一行改成 "off" 推到 main。已經排隊的照常完成；學生仍然可以看與刪除之前的對話。
 # 這一行是例外：src/config.ts 的程式預設固定是 off（[vars] 漏設時偏向關），不用跟著改（test/skeleton.test.ts）。
-AI_CHAT = "admin"
+AI_CHAT = "on"
 
 # 作文範文（docs/design/model-essays.md §7.5；輸入或選一個作文題目，AI 寫出基礎版、穩健版、頂標版三篇範文）。
 # 只認 "on"、"admin"，其他任何值都當成關（fail closed）：
@@ -192,6 +193,7 @@ binding = "AI_QUEUE"
 queue = "ai-tasks"
 
 # max_batch_size 1：一則一則處理（每則可能要等 Claude 數分鐘）；max_concurrency 5 同時就是送往 Anthropic 的速率閘。
+# 免費的聊天和批改共用這個佇列：聊天同時最多 20 則（src/ai/guard.ts 的 CHAT_ACTIVE_LIMIT，依這裡的 5 算的），改 max_concurrency 要一起看。
 [[queues.consumers]]
 queue = "ai-tasks"
 max_batch_size = 1

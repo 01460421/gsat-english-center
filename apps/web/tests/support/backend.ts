@@ -91,7 +91,7 @@ import {
 import { setView as exemplarSetViewFixture } from '../../src/features/writing/exemplars/testing/fixtures';
 
 /** 現行條款版本：要和 src/features/account/policy.ts（以及後端 wrangler.toml）一致，歡迎頁才允許送出。 */
-export const VERSIONS = { privacy: '2026-10-30', terms: '2026-10-30', ai: '2026-10-30' } as const;
+export const VERSIONS = { privacy: '2026-12-23', terms: '2026-12-23', ai: '2026-12-23' } as const;
 
 /**
  * 假後端的預設：登入、AI、OCR 都開；自訂題目批改關閉（AI_CUSTOM_ESSAY 的程式預設 off，也是只關自訂題時的狀態，
@@ -167,7 +167,7 @@ export const QUOTA: AiQuotaResponse = {
   site: { paused: false, budget_available: true },
   approval: { cap: 49, approved: 12, full: false },
   resets_at: { day: '2026-10-09T16:00:00Z', month: '2026-10-31T16:00:00Z' },
-  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10, assist_chat: 2 },
+  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10, assist_chat: 0 },
 };
 
 export const ADMIN_HEALTH: AdminHealthResponse = {
@@ -1517,13 +1517,15 @@ export const FAKE_CHAT_REPLY: ChatReplyView = {
   off_topic: false,
 };
 
-/** 有狀態的聊天假後端：送出 → 第一次讀到進行中、之後完成（或 failNext 時失敗並退還）；刪除、列表。 */
+/** 有狀態的聊天假後端：送出 → 第一次讀到進行中、之後完成（或 failNext 時失敗）；刪除、列表、額度用完。 */
 export class FakeChat {
   readonly threads: ChatThreadDetail[] = [];
   readonly bodies: SendChatMessageBody[] = [];
   reply: ChatReplyView = FAKE_CHAT_REPLY;
-  /** 下一則失敗（點數退還）。 */
+  /** 下一則失敗（可以再問一次）。 */
   failNext = false;
+  /** 聊天的額度用完了：送出一律 503 site_budget（docs/design/chat.md §8 第 4 點）。 */
+  quotaOut: 'day' | 'month' | null = null;
   private pendingReads = 0;
   private seq = 0;
 
@@ -1531,6 +1533,7 @@ export class FakeChat {
     const summary = ({ messages: _m, pending: _p, ...rest }: ChatThreadDetail) => rest;
     backend.on('GET /api/chat/threads', () => ok({ threads: [...this.threads].reverse().map(summary), next_cursor: null } satisfies ChatThreadListResponse));
     backend.on('POST /api/chat/threads', (call) => {
+      if (this.quotaOut) return this.budgetError(this.quotaOut);
       const body = call.json as SendChatMessageBody;
       const thread: ChatThreadDetail = { id: `chat-${this.threads.length + 1}`, title: body.text.slice(0, 40), subject: body.subject, rounds: 0, updated_at: 1_798_000_000, messages: [], pending: null };
       this.threads.push(thread);
@@ -1555,19 +1558,24 @@ export class FakeChat {
     });
   }
 
+  private budgetError(period: 'day' | 'month'): Reply {
+    return { status: 503, json: { error: { code: 'site_budget', message: 'e2e', reason: `chat_budget_${period}` } } };
+  }
+
   private find(id: string | undefined) {
     return this.threads.find((t) => t.id === id);
   }
 
   private accept(thread: ChatThreadDetail, body: SendChatMessageBody): Reply {
+    if (this.quotaOut) return this.budgetError(this.quotaOut);
     if (thread.pending !== null) return apiError(409, 'conflict');
     this.bodies.push(body);
     this.seq += 1;
-    const message: ChatMessage = { id: `m${this.seq}`, seq: thread.messages.length + 1, text: body.text, mode: body.mode, status: 'running', reply: null, failure: null, created_at: 1_798_000_000 };
+    const message: ChatMessage = { id: `m${this.seq}`, seq: thread.messages.length + 1, text: body.text, mode: body.mode, ...(body.about ? { about: body.about } : {}), status: 'running', reply: null, failure: null, created_at: 1_798_000_000 };
     thread.messages.push(message);
     thread.pending = message.id;
     this.pendingReads = 1;
-    return ok({ thread_id: thread.id, message_id: message.id, op_id: `op-${message.id}`, points: 2 } satisfies ChatAccepted, 202);
+    return ok({ thread_id: thread.id, message_id: message.id, op_id: `op-${message.id}`, points: 0 } satisfies ChatAccepted, 202);
   }
 
   private settle(thread: ChatThreadDetail) {

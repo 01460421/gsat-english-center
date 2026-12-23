@@ -5,8 +5,8 @@ import { Link, useLocation } from 'react-router';
 import { loginHref } from '../../../lib/api';
 import { welcomeHref } from '../../account/ui';
 import { Notice } from '../../writing/components/ui';
-import { AI_PAUSED_MESSAGE, formatResetTime } from '../../writing/lib/errors';
-import { CHAT_POINTS, type ChatAccess } from '../lib/access';
+import { AI_PAUSED_MESSAGE } from '../../writing/lib/errors';
+import type { ChatAccess } from '../lib/access';
 
 const linkCls = 'inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-2';
 
@@ -17,7 +17,7 @@ function content(access: ChatAccess, here: string): ReactNode {
       return null;
     case 'off':
     case 'closed':
-      return <p>AI 講解還沒有開放。現在可以查單字，或問「哪裡可以練閱讀測驗」。</p>;
+      return <p>AI 講解目前沒有開放。現在可以查單字，或問「哪裡可以練閱讀測驗」。</p>;
     case 'signed_out':
       return (
         <>
@@ -61,14 +61,8 @@ function content(access: ChatAccess, here: string): ReactNode {
       );
     case 'paused':
       return <p>{AI_PAUSED_MESSAGE}。</p>;
-    case 'no_points': {
-      const when = formatResetTime(access.resetsAt);
-      return (
-        <p>
-          {access.period === 'day' ? '今天' : '這個月'}的點數不夠一次 AI 講解（{CHAT_POINTS} 點）{when ? `，${when}（台灣時間）重置` : ''}。
-        </p>
-      );
-    }
+    case 'quota':
+      return access.period === 'day' ? <p>今天的聊天額度用完了，明天再來；查單字和找練習照常。</p> : <p>這個月的聊天額度用完了，下個月再來；查單字和找練習照常。</p>;
     case 'full':
       return (
         <>
@@ -84,5 +78,5 @@ function content(access: ChatAccess, here: string): ReactNode {
 export function ChatAccessNotice({ access }: { access: ChatAccess }) {
   const location = useLocation();
   const body = content(access, location.pathname);
-  return body && <Notice tone={access.state === 'paused' || access.state === 'no_points' ? 'warn' : 'info'}>{body}</Notice>;
+  return body && <Notice tone={access.state === 'paused' || access.state === 'quota' ? 'warn' : 'info'}>{body}</Notice>;
 }

@@ -29,6 +29,7 @@ export type IconKey =
   | 'assistant'
   | 'zh-writing'
   | 'math'
+  | 'social'
   | 'settings'
   | 'about';
 
@@ -94,12 +95,12 @@ export const PAGES = [
     isStudyModule: false,
   },
   {
-    // 學習聊天（docs/design/chat.md）：緊接首頁、沒有分組標題。第一層不用 AI，所以不看開關、一律出現。首頁最上面就是它的輸入框，
+    // 學習聊天（docs/design/chat.md）：緊接首頁、沒有分組標題。第一層不用 AI，所以不看開關、一律出現；說明寫 AI（§9 第 9 點：正式開放）。首頁最上面就是它的輸入框，
     // 不另外放卡片（isStudyModule: false）。子頁 /chat/:id 的路由在 App.tsx。
     path: '/chat',
     title: '學習聊天',
     navLabel: '學習聊天',
-    summary: '直接打字查單字、找想練的題型。',
+    summary: '直接打字查單字、找想練的題目，也可以問 AI 學測五科與讀書方法的問題。',
     group: 'start',
     icon: 'chat',
     status: 'ready',
@@ -287,7 +288,7 @@ export const PAGES = [
     navLabel: '社會',
     summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依歷史、地理、公民與難度挑題；單選自動批改，目前還沒有詳解。',
     group: 'math',
-    icon: 'exams',
+    icon: 'social',
     status: 'ready',
     isStudyModule: true,
   },

@@ -15,6 +15,8 @@ import { ExamPdfDownload } from '../pdf/ExamPdfDownload';
 import { officialAskExtras, recordOutcomesOnce } from '../assistant/entries';
 import { examOutcomes, isAssistableQuestion } from '../assistant/outcomeBuilders';
 import { useAssistantEnabled } from '../assistant/lib/useAssistantEnabled';
+import { useChatOpen } from '../chat/lib/access';
+import { examTeachRefs, withChatAsk } from '../chat/teach/chatAsk';
 import { AttemptContext, useAttemptSelector } from './AttemptContext';
 import { AttemptStore, clearAttempt, loadAttempt, type AttemptMode } from './attempt';
 import { ExamContext } from './ExamContext';
@@ -161,10 +163,12 @@ function useAssistOutcomes(exam: Exam, store: AttemptStore) {
 
 function AssistExtras({ exam, children }: { exam: Exam; children: ReactNode }) {
   const enabled = useAssistantEnabled();
-  const extras = useMemo<QuestionExtras | null>(
-    () => (enabled ? officialAskExtras((label) => ({ src: 'exam', exam: exam.id, labels: [label] })) : null),
-    [enabled, exam.id],
-  );
+  // 「用聊天問這題」（docs/design/chat-teaching.md §3）：和學習助手各看各的開關。
+  const chat = useChatOpen();
+  const extras = useMemo<QuestionExtras | null>(() => {
+    const ask = enabled ? officialAskExtras((label) => ({ src: 'exam', exam: exam.id, labels: [label] })) : null;
+    return chat ? withChatAsk(ask ?? {}, examTeachRefs(exam)) : ask;
+  }, [enabled, chat, exam]);
   // 一律包同一個提供者（關著時 value 是 null，和沒有提供者一樣）：開關要等 /api/features、/api/me 回來才確定，
   // 換元素類型會讓整份考卷重新掛載，正在作答的學生會丟掉焦點與輸入中的字。
   return <QuestionExtrasContext value={extras}>{children}</QuestionExtrasContext>;

@@ -113,6 +113,27 @@ describe('練習模式', () => {
     expect(within(group).getByText(/圖片已移除或暫時讀不到，請看官方試題/)).toBeInTheDocument();
   });
 
+  it('已下架的圖：題組的圖與選項的圖都改顯示說明，不放圖、不請求圖檔、沒有放大；其他圖照常', async () => {
+    const removed = { file: '', removed: true };
+    const paper = structuredClone(MINI_SOCIAL);
+    Object.assign(paper.sections[0]!.groups[1]!.figures[0]!, removed);
+    Object.assign(paper.sections[0]!.groups[2]!.items[0]!.options_figures!.C!, removed);
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.endsWith(`/social/${ID}.json`) ? json(paper) : json(MINI_SOCIAL_INDEX))));
+    const { user } = await start('practice');
+    const group = screen.getByRole('region', { name: '2-3為題組' });
+    expect(within(group).getByText('圖1：圖片已移除，請看官方試題。圖的說明：f2a 的完整文字描述')).toBeInTheDocument();
+    expect(within(group).queryByRole('img')).not.toBeInTheDocument();
+    expect(within(group).queryByRole('button', { name: /放大/ })).not.toBeInTheDocument();
+    const q4 = card('4');
+    expect(within(q4).getAllByRole('img')).toHaveLength(3);
+    expect(within(q4).queryByRole('button', { name: '放大選項 C 的圖' })).not.toBeInTheDocument();
+    expect(within(q4).getByRole('button', { name: '放大選項 D 的圖' })).toBeInTheDocument();
+    // 選項照樣選得到，名稱讀得到圖的說明。
+    const option = within(q4).getByRole('radio', { name: /\(C\).*圖片已移除，請看官方試題。圖的說明：f4c 的完整文字描述/ });
+    await user.click(option);
+    expect(option).toBeChecked();
+  });
+
   it('題文換行分成各自的段落', async () => {
     await start('practice');
     const group = screen.getByRole('region', { name: '5為題組' });

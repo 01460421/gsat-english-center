@@ -13,6 +13,13 @@
  *   所以「內容造成的退還」（拒答、截斷、輸出格式不符、照片看不出是作文）每人每天最多 AI_REFUNDS_PER_DAY 次，
  *   超過就不再預扣（429 rate_limited），否則可以零成本反覆呼叫 Claude、耗光全站預算。系統原因的退還
  *   （API 錯誤、逾時、暫停、排隊太久、內部錯誤）不算。
+ * - 學習聊天是 0 點（docs/design/chat.md §8），多四條規則：
+ *     1. 只能用到全站今日與本月預算的 60%（siteLimitsFor）：預扣時傳較低的 ?15、?16，和其他任務同一句 SQL；預扣涵蓋這一則可能的
+ *        全部付費產生（tasks.ts 的 paidAttempts），所以同時送出也不會超過。其他任務照舊用到 100%，聊天用完不影響它們。
+ *        管理員與 unlimited 等級也一樣。只是被進行中的預扣擠到（已結算的還沒滿）時說「稍等」（chat_busy），不說今天用完。
+ *     2. 內容退還分開算：聊天的退還不佔批改與學習助手的 5 次，反過來也是；聊天自己每天最多 CHAT_REFUNDS_PER_DAY 次。
+ *     3. 全站同時處理中的聊天最多 CHAT_ACTIVE_LIMIT 則（?18）：和批改共用一個佇列，不能讓聊天把批改擠到逾時。
+ *     4. 0 點的任務不看點數上限（pointCaps）：個別調低上限、或當天點數已經用過頭的學生，仍然可以聊天。
  */
 import { isAssistTask, isExemplarTask, type AiReserveErrorCode, type AiTask } from '@gsat/shared';
 import { refundWithAssistRef } from '../assist/refund';
@@ -33,6 +40,26 @@ export const UNLIMITED = 1_000_000_000;
  */
 export const AI_REFUNDS_PER_DAY = 5;
 
+/**
+ * 學習聊天每人每天「內容造成的退還」上限（設計值；和上面那一個分開算）。聊天 0 點、輪數多，偶爾擋下一則不該讓學生整天不能問；
+ * 但每一次退還都花了錢（跨投遞最多 CHAT_PAID_ATTEMPTS 次產生），所以仍然要有上限。全部聊天另外受 60% 預算限制。
+ */
+export const CHAT_REFUNDS_PER_DAY = 10;
+
+/** 學習聊天最多用到全站預算的百分之幾（docs/design/chat.md §8 第 4 點）；其餘留給作文批改等扣點功能。 */
+export const CHAT_BUDGET_PERCENT = 60;
+
+/**
+ * 全站同時處理中的聊天最多幾則（設計值）。佇列一次處理 5 則（wrangler.toml 的 max_concurrency），聊天一則最久占 90 秒 × 3：
+ * 20 ÷ 5 × 270 秒＝18 分鐘，小於 housekeeping 把沒人處理的預扣收回的 30 分鐘，所以排在後面的批改一定輪得到。
+ */
+export const CHAT_ACTIVE_LIMIT = 20;
+
+/** 一位使用者今天的聊天花到聊天每日額度的百分之幾時，寫一筆 ops_events（只通知，不擋）。 */
+export const CHAT_USER_ALERT_PERCENT = 20;
+
+const CHAT_TASK = 'assist_chat' satisfies AiTask;
+
 /** 算進每日退還上限的退還原因（RESERVE_SQL 與 usageSnapshot 裡寫死同一組字串）。 */
 export const COUNTED_REFUND_REASONS = ['refusal', 'invalid_output', 'max_tokens'] as const;
 
@@ -46,8 +73,10 @@ export interface UserLimits {
   familyCaps: Record<FamilyCapKey, number>;
   capConc: number;
   unlimited: boolean;
-  /** 每日「內容造成的退還」上限（沒給＝AI_REFUNDS_PER_DAY）。 */
+  /** 每日「內容造成的退還」上限，不含學習聊天（沒給＝AI_REFUNDS_PER_DAY）。 */
   refundCap?: number;
+  /** 學習聊天的每日內容退還上限（沒給＝CHAT_REFUNDS_PER_DAY）。 */
+  chatRefundCap?: number;
 }
 
 /** 依等級與個別覆寫算出這位使用者的上限（ARCHITECTURE §6.3；users.ai_points_day／_month 可個別覆寫）。 */
@@ -62,6 +91,7 @@ export function userLimits(config: AppConfig, user: Pick<SessionUser, 'role' | '
       capConc: Math.max(1, l.concurrentUser),
       unlimited,
       refundCap: UNLIMITED,
+      chatRefundCap: UNLIMITED,
     };
   }
   const dayDefault = user.aiTier === 'trial' ? l.pointsTrialDay : l.pointsUserDay;
@@ -72,12 +102,21 @@ export function userLimits(config: AppConfig, user: Pick<SessionUser, 'role' | '
     capConc: Math.max(1, Math.floor(l.concurrentUser)),
     unlimited,
     refundCap: AI_REFUNDS_PER_DAY,
+    chatRefundCap: CHAT_REFUNDS_PER_DAY,
   };
 }
 
 /** 全站美元上限（微美元）。 */
 export function siteLimitsMicros(config: AppConfig): { day: number; month: number } {
   return { day: Math.floor(config.ai.budget.siteUsdDay * 1_000_000), month: Math.floor(config.ai.budget.siteUsdMonth * 1_000_000) };
+}
+
+/** 這個任務可以用到的全站上限（微美元）：學習聊天是 60%，其他任務是 100%。先乘再除，整數運算、無條件捨去。 */
+export function siteLimitsFor(config: AppConfig, task: AiTask): { day: number; month: number } {
+  const site = siteLimitsMicros(config);
+  if (task !== CHAT_TASK) return site;
+  const share = (micros: number) => Math.floor((micros * CHAT_BUDGET_PERCENT) / 100);
+  return { day: share(site.day), month: share(site.month) };
 }
 
 export interface ReserveInput {
@@ -94,9 +133,10 @@ export interface ReserveInput {
 }
 
 /**
- * 預扣的 SQL（DB_SCHEMA §3.7 原文，具名參數改成 D1 支援的 ?N；最後多一個「每日退還上限」條件，見檔頭）：
+ * 預扣的 SQL（DB_SCHEMA §3.7 原文，具名參數改成 D1 支援的 ?N；最後多「每日退還上限」與「聊天同時處理數」兩個條件，見檔頭）：
  *   ?1 id ?2 uid ?3 task ?4 ref ?5 pts ?6 usd ?7 day ?8 month ?9 now ?10 cap_day ?11 cap_month
- *   ?12 family_cap ?13 family_tasks(JSON) ?14 cap_conc ?15 site_day ?16 site_month ?17 refund_cap
+ *   ?12 family_cap ?13 family_tasks(JSON) ?14 cap_conc ?15 site_day ?16 site_month ?17 refund_cap ?18 chat_active
+ * 退還次數分兩邊算：這次是學習聊天就只數聊天的退還，否則只數其他任務的。
  */
 export const RESERVE_SQL = `INSERT INTO ai_ops (id, user_id, task, ref_id, status, points_reserved, usd_reserved_micros, tw_day, tw_month, created_at)
 SELECT ?1, ?2, ?3, ?4, 'reserved', ?5, ?6, ?7, ?8, ?9
@@ -114,10 +154,15 @@ WHERE (SELECT COALESCE(SUM(COALESCE(points_charged, points_reserved)), 0) FROM a
         WHERE tw_day BETWEEN ?8 || '-01' AND ?8 || '-31')
       + (SELECT COALESCE(SUM(usd_reserved_micros), 0) FROM ai_ops WHERE status = 'reserved') + ?6 <= ?16
   AND (SELECT COUNT(*) FROM ai_ops WHERE user_id = ?2 AND tw_day = ?7 AND status = 'refunded'
-        AND refund_reason IN ('refusal', 'invalid_output', 'max_tokens')) < ?17`;
+        AND (task = 'assist_chat') = (?3 = 'assist_chat')
+        AND refund_reason IN ('refusal', 'invalid_output', 'max_tokens')) < ?17
+  AND (?3 <> 'assist_chat' OR (SELECT COUNT(*) FROM ai_ops WHERE status = 'reserved' AND task = 'assist_chat') < ?18)`;
 
-/** 預扣失敗的原因：共用的 AI_RESERVE_ERROR_CODES，另加每日退還上限（路由回 429 rate_limited）。 */
-export type ReserveFailureCode = AiReserveErrorCode | 'refund_limit';
+/**
+ * 預扣失敗的原因：共用的 AI_RESERVE_ERROR_CODES，另加每日退還上限（路由回 429 rate_limited），以及學習聊天自己的今日／本月額度
+ * （路由回 503 site_budget，帶 reason）與暫時太多人在用（429 busy，reason＝chat_busy）。
+ */
+export type ReserveFailureCode = AiReserveErrorCode | 'refund_limit' | 'chat_budget_day' | 'chat_budget_month' | 'chat_busy';
 
 export type ReserveResult = { ok: true } | { ok: false; code: ReserveFailureCode };
 
@@ -126,6 +171,7 @@ export async function reserveOp(db: D1Database, input: ReserveInput): Promise<Re
   const day = taiwanDay(input.nowMs);
   const month = taiwanMonth(input.nowMs);
   const familyCap = familyCapOf(input);
+  const points = pointCaps(input);
   const res = await db
     .prepare(RESERVE_SQL)
     .bind(
@@ -138,22 +184,28 @@ export async function reserveOp(db: D1Database, input: ReserveInput): Promise<Re
       day,
       month,
       nowSeconds(input.nowMs),
-      input.limits.capDay,
-      input.limits.capMonth,
+      points.day,
+      points.month,
       familyCap,
       JSON.stringify(input.family?.tasks ?? []),
       input.limits.capConc,
       input.site.day,
       input.site.month,
-      refundCapOf(input.limits),
+      refundCapOf(input),
+      CHAT_ACTIVE_LIMIT,
     )
     .run();
   if (res.meta.changes === 1) return { ok: true };
   return { ok: false, code: await diagnoseReserveFailure(db, input) };
 }
 
-function refundCapOf(limits: UserLimits): number {
-  return limits.refundCap ?? AI_REFUNDS_PER_DAY;
+function refundCapOf({ limits, task }: Pick<ReserveInput, 'limits' | 'task'>): number {
+  return task === CHAT_TASK ? (limits.chatRefundCap ?? CHAT_REFUNDS_PER_DAY) : (limits.refundCap ?? AI_REFUNDS_PER_DAY);
+}
+
+/** 這次預扣適用的點數上限：0 點的任務不看點數（「已用＋0 ≤ 上限」在已經用過頭時仍然會擋）。 */
+function pointCaps(input: Pick<ReserveInput, 'points' | 'limits'>): { day: number; month: number } {
+  return input.points === 0 ? { day: UNLIMITED, month: UNLIMITED } : { day: input.limits.capDay, month: input.limits.capMonth };
 }
 
 /** 這次預扣適用的家族上限：任務在家族清單裡才算（0＝不限）。 */
@@ -170,8 +222,12 @@ export interface UsageSnapshot {
   siteDaySettled: number;
   siteMonthSettled: number;
   siteReserved: number;
-  /** 今天「內容造成的退還」次數（COUNTED_REFUND_REASONS）。 */
+  /** 今天「內容造成的退還」次數（COUNTED_REFUND_REASONS），不含學習聊天。 */
   refundsToday: number;
+  /** 今天學習聊天的「內容造成的退還」次數。 */
+  chatRefundsToday: number;
+  /** 全站正在處理的學習聊天。 */
+  chatActive: number;
 }
 
 /** 唯讀查詢目前的用量（預扣失敗的原因判斷、GET /api/ai/quota 共用）。 */
@@ -193,7 +249,10 @@ export async function usageSnapshot(db: D1Database, userId: number, family: read
          (SELECT COALESCE(SUM(online_usd_micros), 0) FROM ai_budget_daily WHERE tw_day BETWEEN ?3 || '-01' AND ?3 || '-31') AS site_month,
          (SELECT COALESCE(SUM(usd_reserved_micros), 0) FROM ai_ops WHERE status = 'reserved') AS site_reserved,
          (SELECT COUNT(*) FROM ai_ops WHERE user_id = ?1 AND tw_day = ?2 AND status = 'refunded'
-            AND refund_reason IN ('refusal', 'invalid_output', 'max_tokens')) AS refunds_today`,
+            AND task <> 'assist_chat' AND refund_reason IN ('refusal', 'invalid_output', 'max_tokens')) AS refunds_today,
+         (SELECT COUNT(*) FROM ai_ops WHERE user_id = ?1 AND tw_day = ?2 AND status = 'refunded'
+            AND task = 'assist_chat' AND refund_reason IN ('refusal', 'invalid_output', 'max_tokens')) AS chat_refunds_today,
+         (SELECT COUNT(*) FROM ai_ops WHERE status = 'reserved' AND task = 'assist_chat') AS chat_active`,
     )
     .bind(userId, day, month, JSON.stringify(family))
     .first<Record<string, number>>();
@@ -208,6 +267,8 @@ export async function usageSnapshot(db: D1Database, userId: number, family: read
     siteMonthSettled: n('site_month'),
     siteReserved: n('site_reserved'),
     refundsToday: n('refunds_today'),
+    chatRefundsToday: n('chat_refunds_today'),
+    chatActive: n('chat_active'),
   };
 }
 
@@ -215,14 +276,22 @@ export async function usageSnapshot(db: D1Database, userId: number, family: read
 export async function diagnoseReserveFailure(db: D1Database, input: ReserveInput): Promise<ReserveFailureCode> {
   const s = await usageSnapshot(db, input.userId, input.family?.tasks ?? [], input.nowMs);
   if (s.paused) return 'ai_paused';
-  if (s.dayPoints + input.points > input.limits.capDay) return 'quota_day';
-  if (s.monthPoints + input.points > input.limits.capMonth) return 'quota_month';
+  const points = pointCaps(input);
+  if (s.dayPoints + input.points > points.day) return 'quota_day';
+  if (s.monthPoints + input.points > points.month) return 'quota_month';
   const familyCap = familyCapOf(input);
   if (familyCap > 0 && s.familyToday >= familyCap) return 'daily_limit';
   if (s.active >= input.limits.capConc) return 'busy';
-  if (s.refundsToday >= refundCapOf(input.limits)) return 'refund_limit';
-  if (s.siteDaySettled + s.siteReserved + input.usdMicros > input.site.day) return 'site_budget';
+  const chat = input.task === CHAT_TASK;
+  if ((chat ? s.chatRefundsToday : s.refundsToday) >= refundCapOf(input)) return 'refund_limit';
+  if (chat) {
+    // 已結算的就放不下這一則才算用完；預扣是最壞情況，做完多半會還回來，只是被它擠到時請學生稍等。本月也滿了就說本月。
+    if (s.siteMonthSettled + input.usdMicros > input.site.month) return 'chat_budget_month';
+    if (s.siteDaySettled + input.usdMicros > input.site.day) return 'chat_budget_day';
+    return 'chat_busy';
+  }
   if (s.siteMonthSettled + s.siteReserved + input.usdMicros > input.site.month) return 'site_budget';
+  if (s.siteDaySettled + s.siteReserved + input.usdMicros > input.site.day) return 'site_budget';
   // 兩次查詢之間狀態變了（例如另一個任務剛結算）：當成暫時忙碌，請前端稍後再試。
   return 'busy';
 }

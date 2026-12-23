@@ -14,7 +14,8 @@ import { loadScoreScales, scaleForYear, type ScoreScales } from '../../data/scor
 import { APP_NAME } from '../../modules';
 import { AttemptContext } from '../exams/AttemptContext';
 import { AttemptStore } from '../exams/attempt';
-import { ExamContext } from '../exams/ExamContext';
+import { ExamContext, useExam } from '../exams/ExamContext';
+import { examTeachRefs, withChatAsk } from '../chat/teach/chatAsk';
 import { QuestionExtrasContext, type QuestionExtras } from '../exams/QuestionExtras';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { ExamPaper, SectionNav } from '../exams/components/Paper';
@@ -78,12 +79,18 @@ function ReviewPaper({ record }: { record: MockAttemptRecord }) {
   const marked = useMemo(() => new Set(record.marked), [record.marked]);
   // 學習助手（開關打開時）：每題回饋下方的「問學習助手」（錯、未作答、標記過）／「這題有疑問？」（docs/design/learning-assistant.md §1.4）。
   const assistant = useAssistantEnabled();
+  const exam = useExam();
+  const chatRefs = useMemo(() => examTeachRefs(exam), [exam]);
   const extras = useMemo<QuestionExtras>(
-    () => ({
-      renderHeadingAccessory: (labels) => <MarkedBadge labels={labels} marked={marked} />,
-      ...(assistant ? officialAskExtras((label) => ({ src: 'mock', attempt: record.id, labels: [label] }), { marked, selfScores: record.selfScores }) : {}),
-    }),
-    [marked, assistant, record.id, record.selfScores],
+    () =>
+      withChatAsk(
+        {
+          renderHeadingAccessory: (labels) => <MarkedBadge labels={labels} marked={marked} />,
+          ...(assistant ? officialAskExtras((label) => ({ src: 'mock', attempt: record.id, labels: [label] }), { marked, selfScores: record.selfScores }) : {}),
+        },
+        chatRefs,
+      ),
+    [marked, assistant, record.id, record.selfScores, chatRefs],
   );
   return (
     <section aria-labelledby={`${id}-title`} className="space-y-4">

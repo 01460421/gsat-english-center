@@ -77,7 +77,7 @@ import { Hono, type Context } from 'hono';
 import { readJsonBody } from '../account/validate';
 import { buildClaudeRequest } from '../ai/client';
 import { detectInjection } from '../ai/filter';
-import { reserveOp, siteLimitsMicros, userLimits } from '../ai/guard';
+import { reserveOp, siteLimitsFor, userLimits } from '../ai/guard';
 import { reclaimStaleOps } from '../ai/housekeeping';
 import { opsEvent, userRefFor } from '../ai/ledger';
 import { reserveFailure } from '../ai/reserveErrors';
@@ -105,6 +105,7 @@ import {
   findCase,
   listCases,
   requireCase,
+  requireCaseWithTurns,
   taiwanDayStart,
   toDetail,
   toSummary,
@@ -298,8 +299,8 @@ async function detailOf(c: Context<AppEnv>, row: CaseRow, now: number, extra: Pa
 assistRoutes.get('/cases/:id', async (c) => {
   const user = await sessionUser(c);
   const now = nowSeconds();
-  const row = await requireCase(c.env.DB, user.id, c.req.param('id'), now);
-  return c.json(await detailOf(c, row, now));
+  const { row, turns } = await requireCaseWithTurns(c.env.DB, user.id, c.req.param('id'), now);
+  return c.json(await detailOf(c, row, now, { turns }));
 });
 
 // ───────────────────────── 建立 ─────────────────────────
@@ -551,7 +552,8 @@ assistRoutes.delete('/cases/:id', async (c) => {
     .prepare(`DELETE FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND ${NOT_CHAT_SQL} AND NOT EXISTS (SELECT 1 FROM assist_turns WHERE case_id = ?1 AND status IN ('queued', 'running'))`)
     .bind(id, user.id)
     .run();
-  if ((res.meta.changes ?? 0) === 1) return c.body(null, 204);
+  // D1 的 changes 連同隨外鍵刪除的輪次與照片一起算，解析過的案例會大於 1。
+  if ((res.meta.changes ?? 0) > 0) return c.body(null, 204);
   const exists = await db.prepare(`SELECT 1 AS x FROM assist_cases WHERE id = ?1 AND user_id = ?2 AND ${NOT_CHAT_SQL}`).bind(id, user.id).first<{ x: number }>();
   if (!exists) throw new ApiError(404, 'not_found', '找不到這一題');
   throw new ApiError(409, 'conflict', '解析進行中，完成後再刪');
@@ -686,7 +688,7 @@ export async function queueTurn(
     usdMicros: reserveMicros(tc),
     family: tc.family,
     limits: userLimits(config, user),
-    site: siteLimitsMicros(config),
+    site: siteLimitsFor(config, tc.task),
     nowMs,
   });
   if (!reserved.ok) throw await reserveFailure(db, reserved.code, ref, tc.task, nowMs);
@@ -712,7 +714,7 @@ export async function queueTurn(
   } catch (err) {
     console.error('排入 Queue 失敗，退還點數', opId, err);
     await refundWithAssistRef(db, op, 'internal', Date.now()).catch((e) => console.error('退還失敗，交給 housekeeping 回收', opId, e));
-    throw new ApiError(503, 'not_configured', '送出失敗，點數已退還，請稍後再試');
+    throw new ApiError(503, 'not_configured', tc.points === 0 ? '送出失敗，請稍後再試' : '送出失敗，點數已退還，請稍後再試');
   }
   return { op_id: opId, case_id: row.id, turn_id: turnId, status: 'queued', points: tc.points };
 }
