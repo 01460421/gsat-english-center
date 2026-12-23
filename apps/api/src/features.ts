@@ -53,6 +53,8 @@ export async function computeFeatures(env: Env): Promise<FeaturesResponse> {
     ...(ai && config.ai.assistant === 'on' ? { assistant: true, ...(config.ai.assistantPhoto === 'on' ? { assistantPhoto: true } : {}) } : {}),
     // 作文範文：同上，只在對所有人開放（on）時出現；關著或 admin 時回應和沒有這個功能時逐字相同。
     ...(ai && config.ai.essayExemplars === 'on' ? { essayExemplars: true } : {}),
+    // 學習聊天：同上，只在對所有人開放（on）時出現；和學習助手的開關互不影響。
+    ...(ai && config.ai.chat === 'on' ? { chat: true } : {}),
     // 學習助手英文以外的科目：只在對所有人開放（on）時出現；關著或 admin 時回應和沒有這個功能時逐字相同。
     ...(ai && publicSubjects(config).length > 0 ? { assistantSubjects: publicSubjects(config) } : {}),
   };
@@ -138,6 +140,20 @@ export function exemplarsAccess(config: AppConfig, role: UserRole | null): { ena
  */
 export function exemplarsPreview(config: AppConfig, role: UserRole): boolean {
   return role === 'admin' && config.ai.essayExemplars === 'admin' && exemplarsAccess(config, role).enabled;
+}
+
+/**
+ * 學習聊天對這位使用者開不開（docs/design/chat.md §0 第 6 點）：AI 已設定，而且 AI_CHAT 是 on，或是 admin 而這位是管理員。
+ * 不看 AI_ASSISTANT。送出的端點與 /api/me 的預覽資格都用這一支。
+ */
+export function chatAccess(config: AppConfig, role: UserRole | null): { enabled: boolean } {
+  const mode = config.ai.chat;
+  return { enabled: config.ai.configured && (mode === 'on' || (mode === 'admin' && role === 'admin')) };
+}
+
+/** /api/me 的 chat_preview：學習聊天是 admin 模式、這位是管理員、AI 已設定時才是 true（on 時前端看 /api/features）。 */
+export function chatPreview(config: AppConfig, role: UserRole): boolean {
+  return role === 'admin' && config.ai.chat === 'admin' && chatAccess(config, role).enabled;
 }
 
 export const featureRoutes = new Hono<AppEnv>();

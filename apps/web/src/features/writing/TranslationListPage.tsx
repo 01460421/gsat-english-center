@@ -25,10 +25,10 @@ function SetCard({ set }: { set: TranslationSet }) {
   const aiReady = isAiGradableTranslation(set);
   const origin = useListOriginState();
   return (
-    <Link to={`/writing/translation/${encodeURIComponent(set.exam_id)}`} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-2`}>
+    <Link to={`/writing/translation/${encodeURIComponent(set.exam_id)}`} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
       <span className="flex items-start gap-2">
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <span className="text-lg font-semibold">{examRefLabel(set)}</span>
+          <span className="font-semibold lg:text-lg">{examRefLabel(set)}</span>
           {set.session === 'makeup' && <span className="rounded-full bg-badge-bg px-2 py-0.5 text-xs font-semibold text-badge-fg">補考</span>}
           {!aiReady && (
             <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs">
@@ -36,12 +36,12 @@ function SetCard({ set }: { set: TranslationSet }) {
             </span>
           )}
         </span>
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
+        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
       </span>
-      <ol className="list-decimal space-y-1 pl-5 text-[0.95rem]">
+      <ol className="list-decimal pl-5 text-[0.95rem] max-lg:text-sm lg:space-y-1">
         {set.items.map((item) => (
           <li key={item.label} className="break-words">
-            {item.stem}
+            <span className="max-lg:line-clamp-1">{item.stem}</span>
           </li>
         ))}
       </ol>
@@ -106,7 +106,7 @@ export function TranslationPromptList({
   };
   return (
     <div className={`space-y-6 ${className}`}>
-      {data.status === 'loading' && <Loading>題目載入中…</Loading>}
+      {data.status === 'loading' && <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>}
       {data.status === 'error' && <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />}
       {data.status === 'ready' && <TranslationLists sets={data.value.sets} kind={kind} onKind={setKind} headingLevel={headingLevel} legend={filterLegend} />}
       <footer className={`${calloutCls} text-sm text-muted`}>
@@ -151,7 +151,7 @@ function TranslationLists({
               {EXAM_KIND_LABELS[k]}
               <span className="ml-2 text-sm font-normal text-muted">{list.length} 組</span>
             </Heading>
-            <ul className="grid gap-3 md:grid-cols-2 lg:@wide/main:grid-cols-3">
+            <ul className="grid gap-2 md:grid-cols-2 lg:gap-3 lg:@wide/main:grid-cols-3">
               {list.map((s) => (
                 <li key={s.exam_id} className="min-w-0">
                   <SetCard set={s} />

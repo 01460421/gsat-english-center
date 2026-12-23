@@ -68,7 +68,7 @@ export function SourceGate({ file, action, children }: { file: Pick<PracticeGrou
   const status = useGroupSourceStatus(file, ['web']);
   if (status === null) {
     return (
-      <p role="status" className="py-10 text-center text-muted">
+      <p role="status" className="min-h-dvh py-10 text-center text-muted">
         題組載入中…
       </p>
     );

@@ -27,6 +27,8 @@ import { MultiSelectCard, OpenAnswerFeedback } from '../../practice/components/M
 import { evidenceHighlights } from '../../practice/evidence';
 import { PUBLISHER_NO_EXPLANATION, READING_OPTION_CODE_LABELS, publisherExplanationBy } from '../../practice/labels';
 import { MarkedBadge } from '../components/MarkToggle';
+import { ChatAskLink } from '../../chat/teach/chatAsk';
+import { bankPaperAbouts } from '../../chat/teach/bankPaperRefs';
 import { AskEntry, choiceState } from '../../assistant/components/AskEntry';
 import { okFromRatio } from '../../assistant/outcomes';
 import { isAnswered } from '../../exams/scoring';
@@ -146,6 +148,8 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
     return { byLabel: labels, itemsByGroup: groups };
   }, [exam, paper.explanations, paper.groups]);
   const askAllowed = useAskAllowed(paper.groups);
+  // 「用聊天問這題」：卷面題號與對調過的選項換回題庫原本的那一題。
+  const chatAbouts = useMemo(() => bankPaperAbouts(paper), [paper]);
   const renderGroupSource = useMemo(() => groupSourceRenderer(paper), [paper]);
   const evidence = useMemo(() => Object.values(paper.explanations).flatMap((item) => item.evidence), [paper.explanations]);
   const onLocate = useCallback((label: string) => setLocate((cur) => ({ label, n: (cur?.n ?? 0) + 1 })), []);
@@ -178,7 +182,10 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
           <ReviewCard q={q} answer={answer} item={paper.explanations[q.label]} at={byLabel.get(q.label)} onLocate={onLocate} />
           {/* 學習助手的入口（開關關著時 render null；卷面題號，docs/design/learning-assistant.md §1.4）；出版社題組要授權包含 ai_assist。 */}
           {askAllowed(byLabel.get(q.label)?.source) && (
-            <AskEntry ask={{ src: 'bankmock', attempt: record.id, labels: [q.label] }} q={q} state={choiceState(q, answer)} marked={marked.has(q.label)} />
+            <>
+              <AskEntry ask={{ src: 'bankmock', attempt: record.id, labels: [q.label] }} q={q} state={choiceState(q, answer)} marked={marked.has(q.label)} />
+              <ChatAskLink about={chatAbouts.get(q.label)?.(answer) ?? null} label={q.label} />
+            </>
           )}
         </>
       ),
@@ -223,7 +230,7 @@ export function BankReview({ paper, record, scores }: { paper: BankPaper; record
       extraHighlights: (group) => evidenceHighlights(group, itemsByGroup.get(group.id) ?? {}, active),
       locateRequest: locate,
     }),
-    [marked, evidence, paper.explanations, byLabel, onLocate, scores, itemsByGroup, active, locate, record.id, askAllowed, renderGroupSource],
+    [marked, evidence, paper.explanations, byLabel, onLocate, scores, itemsByGroup, active, locate, record.id, askAllowed, renderGroupSource, chatAbouts],
   );
 
   return (

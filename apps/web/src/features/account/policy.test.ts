@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import configTs from '../../../../api/src/config.ts?raw';
 import wranglerToml from '../../../../api/wrangler.toml?raw';
-import { AI_TASK_POINTS, ASSIST_LIMITS, EXEMPLAR_LIMITS, PHOTO_MAX_AGE_HOURS } from '@gsat/shared';
+import { AI_TASK_POINTS, ASSIST_LIMITS, CHAT_LIMITS, EXEMPLAR_LIMITS, PHOTO_MAX_AGE_HOURS } from '@gsat/shared';
 import {
   AI_CONSENT_VERSION,
   AI_PROCESSING_NOTICE,
@@ -84,25 +84,69 @@ function allTexts(doc: PolicyDoc): string[] {
 }
 const DOCS = [PRIVACY_POLICY, TERMS_OF_SERVICE, AI_PROCESSING_NOTICE] as const;
 
-describe('2026-10-30 升版：作文範文與學習助手國文一起上線，只請大家重新同意一次（docs/design/model-essays.md §6.3、docs/design/assistant-subjects.md §10）', () => {
-  it('三份說明同一天升版（2026-10-30，比學習助手上線的 2026-10-23 新）；每一份都寫了改了什麼', () => {
-    expect([PRIVACY_POLICY_VERSION, TERMS_VERSION, AI_CONSENT_VERSION]).toEqual(['2026-10-30', '2026-10-30', '2026-10-30']);
-    for (const v of [PRIVACY_POLICY_VERSION, TERMS_VERSION, AI_CONSENT_VERSION]) expect(v > '2026-10-23').toBe(true);
+describe('2026-12-23 升版：學習聊天開放給全部已核准的學生（docs/design/chat.md §8 第 6 點）', () => {
+  it('三份說明同一天升版（比上一版 2026-10-30 新）；每一份都寫了改了什麼，已核准的學生要重新同意', () => {
+    expect([PRIVACY_POLICY_VERSION, TERMS_VERSION, AI_CONSENT_VERSION]).toEqual(['2026-12-23', '2026-12-23', '2026-12-23']);
+    for (const v of [PRIVACY_POLICY_VERSION, TERMS_VERSION, AI_CONSENT_VERSION]) expect(v > '2026-10-30').toBe(true);
     for (const doc of DOCS) {
       expect(doc.changes.length, doc.title).toBeGreaterThan(0);
-      expect(doc.changes.join(''), doc.title).toContain('作文範文');
+      expect(doc.changes.join(''), doc.title).toContain('學習聊天');
     }
-    expect(PRIVACY_POLICY.changes.join('')).toContain('學習助手的題目可以是不同科目');
-    // 拿掉的點數數字不是漲價：英文的點數沒有改。
-    expect(TERMS_OF_SERVICE.changes).toContain('學習助手的點數改成在送出前的畫面與 AI 申請頁列出（依科目、題型與題數）；英文的點數沒有改。');
     // 已申請（等核准、候補）或已核准的學生要重新同意 AI 處理說明（session.ts 的 AI_STATUSES_NEEDING_CONSENT）；
     // 未滿 18 歲的 guardian_ack 也跟 AI 處理說明的版本（CONSENT_VERSION_SOURCE），重新同意的畫面會列出這一段。
     expect(AI_PROCESSING_NOTICE.changes).toContain(
       '已經申請或核准使用 AI 的同學要重新同意一次；未滿 18 歲的同學也要再確認一次已告知父母或監護人。',
     );
-    expect(AI_PROCESSING_NOTICE.changes.join('')).not.toContain('已經核准使用 AI 的同學');
   });
 
+  it('傳給 AI 的內容：訊息、先前的問答（上限和程式一致）、站內題目與選項；錯題題數只在打開開關時送。四處的範圍相同', () => {
+    expect(CHAT_LIMITS.contextChars).toBe(4_000);
+    const places = [
+      PRIVACY_POLICY.summary.find((t) => t.startsWith('你在學習聊天')) ?? '',
+      sectionText(PRIVACY_POLICY, '四、'),
+      AI_PROCESSING_NOTICE.summary[0] ?? '',
+      aiConsentLabel(AI_CONSENT_VERSION),
+    ];
+    for (const text of places) {
+      for (const phrase of [/打的訊息、這段對話先前的問答/, /選的科目與回答方式/, /正在問的站內題目與(你|我)選的選項/, /打開「參考我的錯題」時/, /各大題最近的作答題數與答錯題數/]) {
+        expect(text).toMatch(phrase);
+      }
+    }
+    for (const text of places.slice(0, 3)) expect(text).toContain(`最多約 ${CHAT_LIMITS.contextChars.toLocaleString('en-US')} 字`);
+    expect(sectionText(PRIVACY_POLICY, '二、')).toContain('「參考我的錯題」：預設關閉');
+    expect(sectionText(PRIVACY_POLICY, '二、')).toContain('這些題數在回答產生後就從伺服器清掉');
+    expect(sectionText(PRIVACY_POLICY, '四、')).toContain('沒有打開就不送');
+    // 第一層（查單字、找練習）在瀏覽器裡回答。
+    expect(sectionText(PRIVACY_POLICY, '四、')).toContain('在你的瀏覽器裡處理，你打的字不會傳到本站伺服器，也不會傳給 AI');
+  });
+
+  it('存了什麼、180 天、刪除與匯出、管理員看不到、安全紀錄', () => {
+    expect(sectionText(PRIVACY_POLICY, '一、')).toContain('你在學習聊天請 AI 回答時，你打的訊息');
+    const collected = sectionText(PRIVACY_POLICY, '二、');
+    expect(collected).toContain('學習聊天：請 AI 回答時你打的訊息、AI 的回覆');
+    expect(collected).toContain('不含你寫的內容');
+    expect(sectionText(PRIVACY_POLICY, '三、')).toContain('提供學習聊天：');
+    expect(sectionText(PRIVACY_POLICY, '六、')).toContain('還有學習聊天的訊息與回覆');
+    const retention = sectionText(PRIVACY_POLICY, '七、');
+    expect(retention).toContain(`學習聊天的對話：最後一次更新後 ${ASSIST_LIMITS.retentionDays} 天自動刪除，你也可以隨時自己刪除整段對話`);
+    expect(retention).toContain('安全紀錄：不含你寫的內容，刪除對話或帳號時不會一起刪除');
+    expect(sectionText(PRIVACY_POLICY, '八、')).toContain('包含學習聊天的對話');
+    expect(sectionText(PRIVACY_POLICY, '十、')).toContain('學習聊天還沒送出的文字');
+    // 打字追問時，勾著的那一題也會跟著送（ChatPage 的 followUp）。
+    expect(sectionText(PRIVACY_POLICY, '十、')).toContain('或送出訊息時勾著「接著問這一題」（預設打勾，可以取消），才會送出那一題的代號與你選的選項');
+  });
+
+  it('三份都寫回答可能有錯、不是諮商服務；條款寫輪數（和程式一致）、不扣點數與求助專線', () => {
+    for (const doc of DOCS) expect(doc.summary.some((t) => /學習聊天的回答由 AI 產生.*可能有錯；它不是心理諮商或緊急求助服務/.test(t)), doc.title).toBe(true);
+    const three = sectionText(TERMS_OF_SERVICE, '三、');
+    expect(three).toContain(`在學習聊天請 AI 回答不扣點數，但同時進行的數量、每段對話的輪數（${CHAT_LIMITS.roundsPerThread} 輪，滿了可以開新對話）`);
+    expect(three).toContain('學習聊天不是心理諮商、醫療或緊急求助服務，沒有真人即時看你的訊息');
+    for (const phone of ['1925', '113', '110', '119']) expect(three).toContain(phone);
+    expect(sectionText(TERMS_OF_SERVICE, '五、')).toContain('你在學習聊天打的文字');
+  });
+});
+
+describe('作文範文與學習助手國文的說明（2026-10-30 加入，現行版照樣涵蓋；docs/design/model-essays.md §6.3、docs/design/assistant-subjects.md §10）', () => {
   it('學習助手與作文範文的點數不寫數字：提到「學習助手」或「作文範文」的每一段都沒有「N 點」（0 點的規則除外）；點數在確認畫面與 AI 申請頁', () => {
     const pointNumber = /[1-9]\d*\s*點/;
     for (const doc of DOCS) {
@@ -186,7 +230,6 @@ describe('2026-10-30 升版：作文範文與學習助手國文一起上線，�
     expect(sectionText(PRIVACY_POLICY, '八、')).toContain('撤回後本站不會再把你的內容送給 AI');
     expect(sectionText(PRIVACY_POLICY, '九、')).toContain('未滿 18 歲的使用者申請 AI 功能時');
     expect(sectionText(TERMS_OF_SERVICE, '五、你的作品')).toContain('（包括傳給 AI 批改、解析與計算統計）');
-    expect(PRIVACY_POLICY.changes.join('')).toContain('改成涵蓋所有 AI 功能');
   });
 });
 
@@ -261,7 +304,7 @@ describe('學習助手的說明（docs/design/learning-assistant.md §4.17；202
   it('AI 處理說明：第一點涵蓋學習助手送出的內容（含學習報告的設定與回饋），勾選文字同一個範圍', () => {
     // 依功能用「；」分開列（同一個範圍，比一長句好讀）。
     expect(AI_PROCESSING_NOTICE.summary[0]).toBe(
-      '你使用 AI 批改、作文範文、學習助手等 AI 功能時，下面這些內容會傳給 Anthropic, PBC 的 API 處理，處理地點可能在台灣境外（例如美國）：AI 批改的翻譯與作文（手寫作文是照片）；產生作文範文時你輸入或貼上的題目文字（含圖片描述）；學習助手的題目照片、題目文字、你選的科目與題型、你的作答（含簡答與作文段落）、你提供的講義答案（選擇題）與提問；產生學習報告時的目標、每週讀書時間、考試與段考日期、你寫的回饋與作答紀錄的摘要。',
+      '你使用 AI 批改、作文範文、學習助手等 AI 功能時，下面這些內容會傳給 Anthropic, PBC 的 API 處理，處理地點可能在台灣境外（例如美國）：AI 批改的翻譯與作文（手寫作文是照片）；產生作文範文時你輸入或貼上的題目文字（含圖片描述）；學習助手的題目照片、題目文字、你選的科目與題型、你的作答（含簡答與作文段落）、你提供的講義答案（選擇題）與提問；產生學習報告時的目標、每週讀書時間、考試與段考日期、你寫的回饋與作答紀錄的摘要；學習聊天裡你打的訊息、這段對話先前的問答（從最近的往回取，最多約 4,000 字）、你選的科目與回答方式，以及你正在問的站內題目與你選的選項，還有你打開「參考我的錯題」時各大題最近的作答題數與答錯題數。',
     );
     // 作文範文的自訂題目是學生自己打的：「題目」也列進不要留真實姓名的地方。
     expect(AI_PROCESSING_NOTICE.summary[1]).toContain('請不要在題目、作答、提問、回饋或照片裡留下真實姓名、學校、地址');

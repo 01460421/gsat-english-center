@@ -15,6 +15,7 @@
  * 日誌只記 op id、任務、角色、狀態與微美元，不記任何學生文字（ARCHITECTURE §7「紀錄外洩」）。
  */
 import type { AiTask } from '@gsat/shared';
+import type { SiteData } from '../assist/siteData';
 import { loadConfig } from '../config';
 import type { Env } from '../env';
 import { nowSeconds, taiwanDay } from '../time';
@@ -35,6 +36,8 @@ export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promis
 export interface ConsumerDeps {
   fetch?: FetchLike;
   now?: () => number;
+  /** 讀網站公開題目檔的工具（學習聊天的教學資料）；沒給就依 SITE_DATA_ORIGIN 建立。 */
+  siteData?: SiteData;
 }
 
 /** ai_ops 的一列（consumer 讀到的操作）。 */

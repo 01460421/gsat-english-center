@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-export const CONTRACT_PARTS = /** @type {const} */ (['meta', 'vocab', 'exams', 'bank', 'writing', 'writingBank', 'mockPool', 'paperSkills', 'sources']);
+export const CONTRACT_PARTS = /** @type {const} */ (['meta', 'vocab', 'exams', 'bank', 'writing', 'writingBank', 'mockPool', 'paperSkills', 'sources', 'teach']);
 /** @typedef {(typeof CONTRACT_PARTS)[number]} ContractPart */
 
 /**
@@ -188,6 +188,13 @@ export function contractSource({ dataDir, srcDir, parts = CONTRACT_PARTS }) {
     lines.push(`import type { ${SOURCES_TYPE.name} } from ${JSON.stringify(types)};`);
     lines.push(`export const sourceRegistry: ${SOURCES_TYPE.name} = ${JSON.stringify(file)};`);
     summary.push(`題目來源登記（${(file.sources ?? []).length} 個來源）`);
+  }
+  if (parts.includes('teach')) {
+    // 聊天教學的候選索引（docs/design/chat-teaching.md）：型別在 shared，網站與 Worker 共用。build-data 一定會輸出；缺檔就讓檢查失敗。
+    const file = read('teach/english.json');
+    lines.push("import type { TeachIndexEntry, TeachIndexFile } from '@gsat/shared';");
+    chunked('teachIndex', 'TeachIndexFile', 'TeachIndexEntry', file);
+    summary.push(`聊天教學的候選索引（${/** @type {{ entries: unknown[] }} */ (file).entries.length} 題）`);
   }
   return { source: lines.join('\n'), summary };
 }

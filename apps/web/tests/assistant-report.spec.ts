@@ -9,6 +9,7 @@
  */
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { FEATURES_ASSISTANT_ON, collectErrors, expectNoHorizontalOverflow, fakeAssist, fakeBackend, fakeReports, signedInMe } from './support/backend';
+import { REPORT_CREATED_AT } from '../src/features/assistant/testing/report';
 
 const APPROVED = signedInMe({ ai_status: 'approved' });
 const isMobile = (testInfo: TestInfo) => testInfo.project.name === 'mobile';
@@ -63,6 +64,8 @@ async function seedMock(page: Page) {
 }
 
 test('學習報告：前標、每週 2–4 小時 → 產生 → 目標表與逐週計畫 → 勾兩項 → 第 2 版（帶回饋）→ 版本選單；模考成績單的更新連結', async ({ page }, testInfo) => {
+  // 範例計畫的日期是固定的（第 1 週從 REPORT_TODAY 起），頁面只展開「這週」：時間要跟範例同一天，否則過了第 1 週就是收合的。
+  await page.clock.setFixedTime(new Date(REPORT_CREATED_AT * 1000));
   const errors = collectErrors(page);
   const backend = await fakeBackend(page, { features: FEATURES_ASSISTANT_ON, me: APPROVED });
   // 學習助手首頁的「最近的解析」（GET /api/assist/cases）。

@@ -31,10 +31,14 @@
  * （routes 預扣時用的同一組；沒有 subject＝英文，舊的 turn 沒有這幾個鍵時照題目重算，和現行相同）。
  * 國寫範文（assist_zh_exemplar；國寫範文設計 §7）：turn 的 kind 是 followup、meta_json.task 是 zh_exemplar，只有國文的國寫案例；
  * 走 subjects/chinese/run.ts 的 runZhExemplar。任務和 turn 對不上（範文的 turn 給了追問的任務，或反過來）一律以 internal 退還。
+ * 學習聊天（assist_chat；docs/design/chat.md）：租約、暫停、指紋與退還都走這裡，第 5、6 步在 src/chat/consumer.ts 的 runChat；
+ * 案例的 source、turn 的 meta_json.task 與任務三者要一致。
  */
 import {
   ASSIST_LIMITS,
   assistItemCount,
+  CHAT_SOURCE,
+  CHAT_TURN_TASK,
   isAssistErrorCode,
   isAssistSubject,
   isAssistTask,
@@ -69,6 +73,7 @@ import { FILTER_VERSION, OutputFilter } from '../ai/filter';
 import { settleOp, setPausedStatement } from '../ai/guard';
 import { opsEvent, opsEventStatement, userRefFor } from '../ai/ledger';
 import { LEASE_SECONDS, QUEUE_MAX_DELIVERIES, taskConfig, type AssistTaskSize } from '../ai/tasks';
+import { runChat } from '../chat/consumer';
 import { loadConfig } from '../config';
 import { parseJson } from '../submissions/repo';
 import { nowSeconds, taiwanDay } from '../time';
@@ -92,6 +97,8 @@ const TASK_TARGETS: Record<AssistTask, { table: Extract<LeaseTable, 'assist_turn
   assist_report: { table: 'assist_reports', kind: null },
   // 國寫範文的 turn 在資料庫是 followup（meta_json.task＝'zh_exemplar'；國寫範文設計 §1）。
   assist_zh_exemplar: { table: 'assist_turns', kind: 'followup' },
+  // 學習聊天的一輪同樣是 followup（meta_json.task＝'chat'；docs/design/chat.md §0 第 4 點）。
+  assist_chat: { table: 'assist_turns', kind: 'followup' },
 };
 
 /** 學習助手內容退還的計數與告警（ops_events 的 kind）。 */
@@ -267,6 +274,18 @@ export async function handleAssistMessage(env: Env, msg: Message<AiQueueMessage>
   const subject = caseRow ? subjectOfCase(caseRow) : 'english';
   const turnMeta = turn ? (parseJson<{ subject?: unknown; kind?: unknown; items?: unknown; photos?: unknown; task?: unknown }>(turn.meta_json) ?? {}) : {};
   const metaItems = typeof turnMeta.items === 'number' && Number.isFinite(turnMeta.items) ? turnMeta.items : null;
+  // 學習聊天：案例沒有題目，只有對話；英文與國文的 D8 指紋都要（五科共用）。
+  const chat = task === 'assist_chat';
+  if (chat !== (turnMeta.task === CHAT_TURN_TASK) || chat !== ((caseRow?.source as string | undefined) === CHAT_SOURCE)) {
+    log('assist_question_invalid', { op_id: op.id, task });
+    return fail('internal');
+  }
+  if (chat) {
+    const zh = await requireZhFingerprints(db);
+    if (!zh || !turn || !caseRow) return fail('internal');
+    const action = await runChat({ ...(await callBase({ items: 1 })), turn, caseRow, fp, zh });
+    return finish(action, () => db.prepare('UPDATE assist_turns SET lease_until = NULL WHERE id = ?1 AND user_id = ?2 AND op_id = ?3').bind(turn.id, turn.user_id, op.id).run());
+  }
   // 國寫範文與追問共用 followup 的 turn：任務和 meta_json.task 要對得上，範文只有國文。
   if ((task === 'assist_zh_exemplar') !== (turnMeta.task === 'zh_exemplar') || (task === 'assist_zh_exemplar' && subject !== 'chinese')) {
     log('assist_question_invalid', { op_id: op.id, task, subject });

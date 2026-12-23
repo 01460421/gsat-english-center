@@ -14,8 +14,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import type { FeaturesResponse } from '@gsat/shared';
-import { ADMIN_HEALTH, ADMIN_USAGE, FEATURES_CUSTOM_ON, fakeAssist, fakeBackend, fakeReports, ok } from '../../support/backend';
+import type { ChatMessage, FeaturesResponse } from '@gsat/shared';
+import { ADMIN_HEALTH, ADMIN_USAGE, FAKE_CHAT_REPLY, FEATURES_CUSTOM_ON, fakeAssist, fakeBackend, fakeChat, fakeReports, ok } from '../../support/backend';
 import { BANK_CP_CODE, BANK_TR_CODE, FIXED_NOW, QUOTA_NOW, SUBMISSIONS, historyRows, meFor, type Who } from '../fixtures';
 
 const OUT = process.env['THEME_SHOTS_OUT'];
@@ -54,6 +54,10 @@ const ROUTES: Array<[string, string, Who, boolean?]> = [
   ['22-admin', '/admin', 'admin'],
   ['23-about', '/about', 'anon'],
   ['24-zh-writing', '/zh-writing', 'student', true],
+  ['25-chat', '/chat', 'anon'],
+  ['25-chat-student', '/chat', 'student'],
+  ['26-chat-thread', '/chat/chat-1', 'student'],
+  ['27-chat-pending', '/chat/chat-2', 'student'],
 ];
 
 function determinism() {
@@ -194,8 +198,9 @@ for (const [name, url, who, assistant] of ROUTES) {
         // 無痕模式
       }
     }, theme);
+    const chat = url.startsWith('/chat');
     const backend = await fakeBackend(page, {
-      features: assistant ? FEATURES_ASSISTANT : FEATURES_CUSTOM_ON,
+      features: assistant ? FEATURES_ASSISTANT : chat ? { ...FEATURES_CUSTOM_ON, chat: true } : FEATURES_CUSTOM_ON,
       me: meFor(who),
       quota: QUOTA_NOW,
     });
@@ -211,6 +216,19 @@ for (const [name, url, who, assistant] of ROUTES) {
     if (assistant) {
       fakeAssist(backend);
       fakeReports(backend);
+    }
+    if (chat) {
+      const threads = fakeChat(backend).threads;
+      const updated_at = Math.floor(FIXED_NOW.getTime() / 1000);
+      const first: ChatMessage = { id: 'm1', seq: 1, text: '關係代名詞 that 和 which 怎麼選？', mode: 'guide', status: 'done', reply: FAKE_CHAT_REPLY, failure: null, created_at: updated_at };
+      const thread = { id: 'chat-1', title: '關係代名詞 that 和 which 怎麼選', subject: 'english' as const, rounds: 1, updated_at, pending: null, messages: [first] };
+      threads.push(thread);
+      if (url === '/chat/chat-2') {
+        // 一直停在等待中（假後端平常第二次讀就完成）。
+        const waiting = { ...thread, id: 'chat-2', pending: 'm2', messages: [first, { ...first, id: 'm2', seq: 2, text: '那 what 呢？', status: 'running' as const, reply: null }] };
+        threads.push(waiting);
+        backend.on('GET /api/chat/threads/chat-2', () => ok(waiting));
+      }
     }
     await page.goto(url);
     await expect(page.locator('main h1').first()).toBeVisible({ timeout: 30_000 });

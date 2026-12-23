@@ -13,8 +13,12 @@ import { Layout } from './components/Layout';
 import { PAGES, type PagePath } from './modules';
 import HomePage from './pages/HomePage';
 
+/** 學習聊天（docs/design/chat.md §3）：/chat（新對話）與 /chat/:id 是同一頁。 */
+const ChatPage = lazy(() => import('./features/chat/ChatPage'));
+
 const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/': HomePage,
+  '/chat': ChatPage,
   '/words': lazy(() => import('./pages/WordsPage')),
   '/practice': lazy(() => import('./features/practice/PracticeHome')),
   '/vocabulary': lazy(() => import('./pages/VocabularyPage')),
@@ -31,6 +35,7 @@ const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/assistant': lazy(() => import('./features/assistant/AssistantHomePage')),
   '/zh-writing': lazy(() => import('./features/assistant/zhWriting/ZhWritingPage')),
   '/math': lazy(() => import('./features/math/MathLandingPage')),
+  '/social': lazy(() => import('./features/social/SocialLandingPage')),
   '/settings': lazy(() => import('./pages/SettingsPage')),
   '/about': lazy(() => import('./pages/AboutPage')),
 };
@@ -105,6 +110,8 @@ const ZhWritingResultPage = lazy(() => import('./features/assistant/zhWriting/Zh
  */
 const MathPaperPage = lazy(() => import('./features/math/MathPaperPage'));
 const MathResultsPage = lazy(() => import('./features/math/MathResultsPage'));
+/** 社會歷屆試題的卷子頁（/social/:paperId）：作答與成績同一頁。 */
+const SocialPaperPage = lazy(() => import('./features/social/SocialPaperPage'));
 
 export function App() {
   return (
@@ -118,6 +125,7 @@ export function App() {
             <Route key={path} path={path.slice(1)} element={<Page />} />
           );
         })}
+        <Route path="chat/:id" element={<ChatPage />} />
         <Route path="exams/:examId" element={<ExamPaperPage />} />
         <Route path="mock/report/:attemptId" element={<MockReportPage />} />
         <Route path="mock/:paperId" element={<MockSessionPage />} />
@@ -150,6 +158,7 @@ export function App() {
         <Route path="zh-writing/:id" element={<ZhWritingResultPage />} />
         <Route path="math/:paperId" element={<MathPaperPage />} />
         <Route path="math/:paperId/results" element={<MathResultsPage />} />
+        <Route path="social/:paperId" element={<SocialPaperPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

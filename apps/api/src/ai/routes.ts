@@ -51,13 +51,13 @@ import type { AppEnv } from '../env';
 import { ApiError } from '../errors';
 import { taiwanDayStart } from '../assist/repo';
 import { exemplarSetsToday } from '../exemplars/repo';
-import { assistantAccess, exemplarsAccess, zhExemplarAccess } from '../features';
+import { assistantAccess, chatAccess, exemplarsAccess, zhExemplarAccess } from '../features';
 import { groupForSubmission, requireCustomEssayAvailable, storedPromptInput, validateCustomPrompt } from '../submissions/custom';
 import { findSubmission, parseJson, requireSubmission, type SubmissionRow } from '../submissions/repo';
 import { nowSeconds } from '../time';
 import type { WritingGroup } from './bank';
 import { detectInjection, sanitizeStudentText } from './filter';
-import { refundOp, reserveOp, siteLimitsMicros, UNLIMITED, usageSnapshot, userLimits } from './guard';
+import { refundOp, reserveOp, siteLimitsFor, siteLimitsMicros, UNLIMITED, usageSnapshot, userLimits, type UsageSnapshot } from './guard';
 import { reclaimStaleOps } from './housekeeping';
 import { opsEvent, userRefFor } from './ledger';
 import { reserveFailure } from './reserveErrors';
@@ -330,6 +330,13 @@ function taskHandler(task: AiTask) {
   };
 }
 
+/** 學習聊天的額度（全站預算的 60%）用完了沒：和 diagnoseReserveFailure 說「用完」的條件相同（只看已結算的，不算進行中的預扣）。 */
+function chatBudgetAvailable(config: AppConfig, snap: UsageSnapshot): boolean {
+  const site = siteLimitsFor(config, 'assist_chat');
+  const next = reserveMicros(taskConfig('assist_chat', config));
+  return snap.siteDaySettled + next <= site.day && snap.siteMonthSettled + next <= site.month;
+}
+
 aiRoutes.get('/quota', requireUser(), async (c) => {
   const config = loadConfig(c.env);
   const user = await sessionUser(c);
@@ -375,6 +382,7 @@ aiRoutes.get('/quota', requireUser(), async (c) => {
         }
       : {}),
     ...(exemplarSets !== null ? { exemplars: { day_used: exemplarSets, day_limit: EXEMPLAR_LIMITS.setsPerDay } } : {}),
+    ...(chatAccess(config, user.role).enabled ? { chat: { budget_available: chatBudgetAvailable(config, snap) } } : {}),
   };
   return c.json(body);
 });

@@ -96,8 +96,10 @@ class FakeStatement {
     const stmt = this.sqlite.prepare(this.sql);
     // columns() 為空表示這句不回傳資料（一般的 INSERT／UPDATE／DELETE）。
     if (stmt.columns().length === 0) {
+      // 和 D1 一樣把外鍵連帶刪除的列也算進 changes（node:sqlite 的 r.changes 不算；2026-12-23 本機 wrangler dev 確認）。
+      const before = this.totalChanges();
       const r = stmt.run(...this.params);
-      return { rows: [], changes: Number(r.changes), lastRowId: Number(r.lastInsertRowid) };
+      return { rows: [], changes: this.totalChanges() - before, lastRowId: Number(r.lastInsertRowid) };
     }
     const before = this.totalChanges();
     const rows = (stmt.all(...this.params) as Row[]).map(plain);

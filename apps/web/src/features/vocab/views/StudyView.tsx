@@ -395,7 +395,10 @@ export function StudyView({ active }: { active: boolean }) {
           {index.status === 'error' ? (
             <ErrorBlock error={index.error} onRetry={index.retry} title="單字表載入失敗" />
           ) : index.status === 'loading' ? (
-            <LoadingBlock label="正在載入單字表…" />
+            // 佔一顆按鈕的高度，載入完換成「開始學習」時下面不會跳。
+            <p role="status" className="flex min-h-11 items-center text-muted">
+              正在載入單字表…
+            </p>
           ) : queueLength > 0 ? (
             <button type="button" onClick={() => void start()} className={`${btnPrimary} w-full sm:w-auto`}>
               開始學習（{queueLength} 張）

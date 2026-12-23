@@ -26,8 +26,9 @@ function StandardsScale({ level, scale }: { level: number; scale: YearScale }) {
   const byLevel = new Map(scale.five_standards.map((s) => [s.level, s] as const));
   const cells = Array.from({ length: 16 }, (_, i) => i);
   return (
-    <div aria-hidden="true" className="mt-3">
-      <div className="grid grid-cols-16 gap-px text-center text-[0.65rem] leading-tight sm:text-xs">
+    <div aria-hidden="true" className="mt-3 max-sm:-mx-2">
+      {/* 320 寬一格約 16px：往卡片內距借一點、字距收緊，12px 的兩位數才不會黏在一起。 */}
+      <div className="grid grid-cols-16 gap-px text-center text-xs leading-tight max-sm:tracking-tighter">
         {cells.map((i) => (
           <span key={`s${i}`} className="h-4 font-semibold text-primary">
             {byLevel.has(i) ? STANDARD_SHORT[byLevel.get(i)?.name ?? '均標'] : ''}

@@ -78,16 +78,16 @@ function TranslationCard({ card, linkRef }: { card: BankTranslationCard; linkRef
   const progress = progressOf({ uid: card.uid, version: card.version, section_type: 'translation' });
   const origin = useListOriginState();
   return (
-    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-2`}>
+    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
       <span className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 text-lg font-semibold">{topic}</span>
+        <span className="min-w-0 flex-1 font-semibold lg:text-lg">{topic}</span>
         <ProgressBadge progress={progress} />
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
+        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
       </span>
-      <ol className="list-decimal space-y-1 pl-5 text-[0.95rem]">
+      <ol className="list-decimal pl-5 text-[0.95rem] max-lg:text-sm lg:space-y-1">
         {card.stems.map((s) => (
           <li key={s} className="break-words">
-            {s}
+            <span className="max-lg:line-clamp-1">{s}</span>
           </li>
         ))}
       </ol>
@@ -100,16 +100,16 @@ function EssayCard({ card, linkRef }: { card: BankEssayCard; linkRef?: Ref<HTMLA
   const progress = progressOf({ uid: card.uid, version: card.version, section_type: 'composition' });
   const origin = useListOriginState();
   return (
-    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-2`}>
+    <Link ref={linkRef} to={bankAttemptPath(card.uid) ?? '#'} state={origin} className={`${cardLinkCls} group flex h-full flex-col gap-1 max-lg:p-3 lg:gap-2`}>
       <span className="flex items-start gap-2">
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <span className="text-lg font-semibold">{topic}</span>
+          <span className="font-semibold lg:text-lg">{topic}</span>
           {card.essay_type && <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">{ESSAY_TYPE_LABELS[card.essay_type] ?? '其他'}</span>}
         </span>
         <ProgressBadge progress={progress} />
-        <ChevronRight aria-hidden="true" className="mt-1.5 size-4 shrink-0 text-muted group-hover:text-primary" />
+        <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted group-hover:text-primary lg:mt-1.5" />
       </span>
-      <span className="break-words text-[0.95rem]">{card.prompt_excerpt}</span>
+      <span className="break-words text-[0.95rem] max-lg:line-clamp-2 max-lg:text-sm">{card.prompt_excerpt}</span>
       {card.figure_count > 0 && <span className="text-sm text-muted">附圖 {card.figure_count} 張</span>}
     </Link>
   );
@@ -134,7 +134,7 @@ function TierCards({ section, tier, limit }: { section: BankWritingSection; tier
   useEffect(() => {
     if (expanded) firstNewRef.current?.focus();
   }, [expanded]);
-  if (data.status === 'loading') return <Loading>題目載入中…</Loading>;
+  if (data.status === 'loading') return <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>;
   if (data.status === 'error') return <DataError message={dataErrorMessage(data.error)} onRetry={data.retry} />;
   const list = data.value;
   const total = list.groups.length;
@@ -142,7 +142,7 @@ function TierCards({ section, tier, limit }: { section: BankWritingSection; tier
   const refAt = (i: number) => (limit !== undefined && i === limit ? firstNewRef : undefined);
   return (
     <>
-      <ul className="grid gap-3 md:grid-cols-2 lg:@wide/main:grid-cols-3">
+      <ul className="grid gap-2 md:grid-cols-2 lg:gap-3 lg:@wide/main:grid-cols-3">
         {list.section_type === 'translation'
           ? shownCards(list.groups, section, limit, expanded).map((c, i) => (
               <li key={c.uid} className="min-w-0">
@@ -324,7 +324,7 @@ export function BankPromptList({
   const index = useStaticData(loadWritingBankIndex);
   return (
     <div className={`space-y-6 ${className}`}>
-      {index.status === 'loading' && <Loading>題目載入中…</Loading>}
+      {index.status === 'loading' && <div className="min-h-dvh"><Loading>題目載入中…</Loading></div>}
       {index.status === 'error' && <DataError message={dataErrorMessage(index.error)} onRetry={index.retry} />}
       {index.status === 'ready' && <BankLists section={section} index={index.value} headingLevel={headingLevel} limit={limit} />}
       <BankSourceNote />

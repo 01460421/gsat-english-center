@@ -44,7 +44,7 @@ function consentLabel(kind: ConsentKind, version: string): string {
     case 'terms':
       return `我已閱讀並同意服務條款（${version} 版）`;
     case 'ai_processing':
-      return `我同意 AI 處理說明（${version} 版）：作答內容會傳給 Anthropic 的 API 處理，處理地點可能在台灣境外`;
+      return `我同意 AI 處理說明（${version} 版）：作答、提問與學習聊天的內容會傳給 Anthropic 的 API 處理，處理地點可能在台灣境外`;
     case 'guardian_ack':
       return '我已告知法定代理人（父母或監護人）並取得同意';
     case 'improve_grading':

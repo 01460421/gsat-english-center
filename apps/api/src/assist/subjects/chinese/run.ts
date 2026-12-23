@@ -65,14 +65,14 @@ const OUTPUT_JSON_MAX_CHARS = 98_304;
 export type ZhCtx = CallContext & { turn: TurnRow; caseRow: CaseRow; fp: D8Fingerprints; zh: ZhFingerprints };
 
 /** ops 事件（只在這次結算成功時寫：以 settle_token 為條件）。 */
-function opsEventIfSettled(db: D1Database, opId: string, token: string, kind: string, detail: Record<string, unknown>): D1PreparedStatement {
+export function opsEventIfSettled(db: D1Database, opId: string, token: string, kind: string, detail: Record<string, unknown>): D1PreparedStatement {
   return db
     .prepare(`INSERT INTO ops_events (kind, severity, detail_json) SELECT ?1, 'warn', ?2 WHERE EXISTS (SELECT 1 FROM ai_ops WHERE id = ?3 AND settle_token = ?4)`)
     .bind(kind, JSON.stringify(detail).slice(0, 4000), opId, token);
 }
 
 /** 安全事件（同上）。 */
-function safetyIfSettled(db: D1Database, opId: string, token: string, category: string, ref: string | null): D1PreparedStatement {
+export function safetyIfSettled(db: D1Database, opId: string, token: string, category: string, ref: string | null): D1PreparedStatement {
   return db
     .prepare(`INSERT INTO ai_safety_events (op_id, kind, category, user_ref) SELECT ?1, 'wellbeing_flag', ?2, ?3 WHERE EXISTS (SELECT 1 FROM ai_ops WHERE id = ?1 AND settle_token = ?4)`)
     .bind(opId, category, ref, token);

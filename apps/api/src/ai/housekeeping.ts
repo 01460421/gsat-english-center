@@ -18,6 +18,8 @@
  *   3. 學習助手的到期清理（purgeExpiredAssist，每一步各自吞錯誤）：過期照片（最長 24 小時）、照片到期而沒確認的轉錄文字
  *      （只留統計）、過期案例（最後一次更新後 180 天，每次最多 200 個，CASCADE turn 與照片）、過期報告、過期的共用快取
  *      （每次最多 200 筆）。進行中的案例與報告不刪。
+ *      在它之前先跑 repairOrphanChatTurns：聊天的一輪還是進行中、但操作已經退還（退回舊版 Worker 時，舊版不認得 assist_chat，
+ *      只退點數、不改這一輪），標成失敗；不修的話那段對話不能接著問、不能刪，也永遠不會到期。
  *   4. 作文範文的到期清理（purgeExpiredExemplars）：最後一次更新後 180 天的 exemplar_sets，每次最多 200 列；進行中的不刪。
  *      共用快取的範文由第 3 步的共用快取清理一起處理。
  *
@@ -27,7 +29,7 @@
  *   - 送出 AI 任務之前（同步回收，卡住的預扣不會讓這次預扣失敗）
  * 這些都是「有人在用」才會跑：整站完全沒有流量時照片會留到下一個請求為止（真正的保證要等 Cron，設計文件 §1.2）。
  */
-import { ASSIST_TASKS, EXEMPLAR_TASKS } from '@gsat/shared';
+import { ASSIST_TASKS, CHAT_TURN_TASK, EXEMPLAR_TASKS } from '@gsat/shared';
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from '../env';
 import { nowSeconds } from '../time';
@@ -139,6 +141,28 @@ export async function reclaimStaleOps(db: D1Database, nowMs: number): Promise<nu
 }
 
 /**
+ * 聊天的一輪還是進行中、操作卻已經不是 reserved（或不存在）：標成失敗（點數在退還操作時已經退了）。回傳修了幾筆。
+ * 正常流程裡操作與這一輪在同一個 batch 改，不會出現這種列（檔頭第 3 點）。只看聊天：學習助手的解析與轉錄還要改案例狀態。
+ */
+export async function repairOrphanChatTurns(db: D1Database, nowMs: number): Promise<number> {
+  try {
+    const res = await db
+      .prepare(
+        `UPDATE assist_turns SET status = 'failed', failure = 'internal', lease_until = NULL, updated_at = ?1
+          WHERE id IN (SELECT t.id FROM assist_turns t LEFT JOIN ai_ops o ON o.id = t.op_id
+                        WHERE t.status IN ('queued', 'running') AND json_extract(t.meta_json, '$.task') = '${CHAT_TURN_TASK}'
+                          AND (o.id IS NULL OR o.status <> 'reserved') LIMIT ?2)`,
+      )
+      .bind(nowSeconds(nowMs), ASSIST_PURGE_BATCH)
+      .run();
+    return res.meta.changes ?? 0;
+  } catch (err) {
+    console.error('修復聊天卡住的一輪失敗', err);
+    return 0;
+  }
+}
+
+/**
  * 學習助手的到期清理（設計文件 §4.8、§4.17）。每一步各自吞錯誤（一步失敗不影響其他步）；回傳各步刪了幾筆。
  *   1. 過期的題目照片（上傳後 24 小時）。
  *   2. 沒確認的轉錄文字：照片到期（轉錄結算時記下的照片到期時間已過）而學生還沒確認的轉錄 turn，文字清掉、只留統計
@@ -152,7 +176,9 @@ export async function purgeExpiredAssist(db: D1Database, nowMs: number): Promise
   const out = { photos: 0, ocr: 0, cases: 0, reports: 0, cache: 0 };
   const step = async (name: keyof typeof out, label: string, statement: D1PreparedStatement) => {
     try {
-      out[name] = (await statement.run()).meta.changes ?? 0;
+      const res = await statement.run();
+      // 案例用 RETURNING 數：D1 的 changes 會連同隨外鍵刪除的輪次與照片一起算。
+      out[name] = name === 'cases' ? res.results.length : (res.meta.changes ?? 0);
     } catch (err) {
       console.error(`學習助手的到期清理失敗：${label}`, err);
     }
@@ -168,7 +194,7 @@ export async function purgeExpiredAssist(db: D1Database, nowMs: number): Promise
            SELECT c.id FROM assist_cases c
             WHERE c.expires_at < ?1
               AND NOT EXISTS (SELECT 1 FROM assist_turns t WHERE t.case_id = c.id AND t.status IN ('queued', 'running'))
-            LIMIT ?2)`,
+            LIMIT ?2) RETURNING id`,
       )
       .bind(now, ASSIST_PURGE_BATCH),
   );
@@ -201,7 +227,7 @@ export async function purgeExpiredExemplars(db: D1Database, nowMs: number): Prom
   }
 }
 
-/** 四件事都跑；任何錯誤只記 log，不影響呼叫端。 */
+/** 每一件都跑；任何錯誤只記 log，不影響呼叫端。 */
 export async function runHousekeeping(db: D1Database, nowMs: number): Promise<void> {
   try {
     await purgeExpiredPhotos(db, nowMs);
@@ -213,6 +239,7 @@ export async function runHousekeeping(db: D1Database, nowMs: number): Promise<vo
   } catch (err) {
     console.error('回收卡住的預扣失敗', err);
   }
+  await repairOrphanChatTurns(db, nowMs);
   await purgeExpiredAssist(db, nowMs);
   await purgeExpiredExemplars(db, nowMs);
 }

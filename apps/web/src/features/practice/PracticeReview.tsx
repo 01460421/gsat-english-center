@@ -78,7 +78,7 @@ export function PracticeReview({ reviewKey, section, tier }: { reviewKey: string
     >
       <Suspense
         fallback={
-          <p role="status" className="py-10 text-center text-muted">
+          <p role="status" className="min-h-dvh py-10 text-center text-muted">
             題組載入中…
           </p>
         }

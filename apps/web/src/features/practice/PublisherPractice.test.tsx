@@ -20,6 +20,7 @@ import mxJson from '../../../tests/fixtures/publisher-public/bank/groups/pb.mx.7
 import sourcesJson from '../../../tests/fixtures/publisher-public/bank/sources.json';
 import { SourceGate, useGroupSourceStatus } from './components/GroupSource';
 import { resetPracticeHistoryForTests } from './history';
+import { SessionProvider } from '../../lib/api';
 import { AI_GROUP_LABEL, PUBLISHER_NO_EXPLANATION, PUBLISHER_NOTICE, PUBLISHER_SOURCE_ENDED, sourceLabelOf } from './labels';
 import PracticeSessionPage from './PracticeSessionPage';
 import { MINI_VOCAB_INDEX } from './testFixtures';
@@ -110,6 +111,37 @@ describe('出版社題組的出處', () => {
     registry = null;
     await renderAt('/practice/cloze/advanced');
     expect(await screen.findByText('出題中')).toBeInTheDocument();
+  });
+});
+
+describe('用聊天問這題', () => {
+  it.each([
+    ['授權含 AI：交卷後才有按鈕', ['web', 'pdf', 'ai_assist'], 3],
+    ['授權不含 AI：沒有按鈕', ['web', 'pdf'], 0],
+  ])('%s', async (_name, scope, count) => {
+    registry = withPub({ scope });
+    const data = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (String(input).endsWith('/api/features')) return jsonResponse({ auth: true, ai: true, ocr: false, aiPaused: false, chat: true });
+      return data(input, init);
+    });
+    const user = userEvent.setup();
+    await act(async () => {
+      render(
+        <MemoryRouter initialEntries={['/practice/cloze/advanced']}>
+          <SessionProvider>
+            <Routes>
+              <Route path="/practice/:section/:tier" element={<PracticeSessionPage />} />
+            </Routes>
+          </SessionProvider>
+        </MemoryRouter>,
+      );
+    });
+    await user.click(await screen.findByRole('button', { name: '交卷' }));
+    expect(screen.queryByRole('link', { name: /用聊天問這題/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '確定交卷' }));
+    await screen.findByRole('heading', { level: 2, name: '交卷結果' });
+    await waitFor(() => expect(screen.queryAllByRole('link', { name: /用聊天問這題/ })).toHaveLength(count));
   });
 });
 

@@ -34,15 +34,15 @@ test('沒有桌機的殼層：側邊欄、快捷鍵按鈕、提示泡泡、回�
   expect(errors).toEqual([]);
 });
 
-test('只在 ≥ lg 生效的 CSS 在手機上不作用（scroll-padding、scrollbar-gutter、main 不是 container）', async ({ page }) => {
+test('只在 ≥ lg 生效的 CSS 在手機上不作用（scroll-padding、scrollbar-gutter、main 不是 container）；main 撐滿視窗高，頁尾不會跳', async ({ page }) => {
   await fakeBackend(page);
   await page.goto('/');
   const css = await page.evaluate(() => {
     const html = getComputedStyle(document.documentElement);
     const main = getComputedStyle(document.getElementById('main') as HTMLElement);
-    return { scrollPaddingTop: html.scrollPaddingTop, gutter: html.scrollbarGutter, containerType: main.containerType, display: main.display };
+    return { scrollPaddingTop: html.scrollPaddingTop, gutter: html.scrollbarGutter, containerType: main.containerType, display: main.display, minHeight: parseFloat(main.minHeight) >= window.innerHeight };
   });
-  expect(css).toEqual({ scrollPaddingTop: 'auto', gutter: 'auto', containerType: 'normal', display: 'block' });
+  expect(css).toEqual({ scrollPaddingTop: 'auto', gutter: 'auto', containerType: 'normal', display: 'flex', minHeight: true });
 });
 
 test('作答頁：按字母鍵不改變答案', async ({ page }) => {
@@ -83,7 +83,6 @@ test('PR A2 的頁面在手機上是原本的樣子：沒有儀表板、矩陣�
   await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
   await page.goto('/');
   await expect(page.getByRole('region', { name: '學習進度' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: '全部功能' })).toHaveCount(0);
   await expect(page.getByRole('complementary', { name: '我的學習' })).toHaveCount(0);
 
   await page.goto('/practice');

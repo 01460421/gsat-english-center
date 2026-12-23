@@ -8,6 +8,7 @@ import { NAV_GROUPS, PAGES, getPage, isDevPage, isPageEnabled, navPages, type Pa
 
 const READY: readonly PagePath[] = [
   '/',
+  '/chat',
   '/words',
   '/practice',
   '/vocabulary',
@@ -24,6 +25,7 @@ const READY: readonly PagePath[] = [
   '/mock',
   '/assistant',
   '/math',
+  '/social',
   '/settings',
   '/about',
 ];
@@ -49,6 +51,30 @@ describe('modules.ts 的完成狀態', () => {
         if (other.path !== page.path) expect(page.summary, `${page.path} 的說明含「${other.title}」`).not.toContain(other.title);
       }
     }
+  });
+});
+
+describe('學習聊天（docs/design/chat.md）', () => {
+  it('緊接在首頁後面，不看功能開關', () => {
+    expect(navPages({ assistant: false }).slice(0, 2).map((p) => p.path)).toEqual(['/', '/chat']);
+    expect(getPage('/chat')).toMatchObject({ title: '學習聊天', group: 'start', icon: 'chat' });
+    expect(getPage('/chat').feature).toBeUndefined();
+  });
+
+  it('說明寫出兩層：查站內資料，以及問 AI（docs/design/chat.md §9 第 9 點）；不提廠商、模型與官方考試單位', () => {
+    const { summary } = getPage('/chat');
+    expect(summary).toContain('查單字');
+    expect(summary).toContain('問 AI');
+    expect(summary).toContain('學測五科與讀書方法');
+    expect(summary).not.toMatch(/大考中心|CEEC|Anthropic|Claude/);
+  });
+});
+
+describe('圖示', () => {
+  it('每一頁的圖示都不同（側邊欄收合時只看得到圖示）；社會有自己的圖示', () => {
+    expect(getPage('/social').icon).toBe('social');
+    const icons = PAGES.map((p) => p.icon);
+    expect(new Set(icons).size).toBe(icons.length);
   });
 });
 

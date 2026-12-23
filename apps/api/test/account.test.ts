@@ -116,6 +116,36 @@ describe('首次登入與條款改版', () => {
     expect(((await ok.json()) as MeResponseSignedIn).pending_consents).toEqual([]);
   });
 
+  it('2026-12-23 三份一起升版（學習聊天）：已核准、同意都是 2026-10-30 的學生，先補隱私與條款，再補 AI 處理說明（未滿 18 歲另加 guardian_ack），最後聊天才放行', async () => {
+    expect(VERSIONS).toEqual({ privacy: '2026-12-23', terms: '2026-12-23', ai: '2026-12-23' });
+    const u = insertUser(env.DB, { aiStatus: 'approved', ageBand: 'under18' });
+    env.DB.sqlite.exec('DROP TRIGGER IF EXISTS trg_consents_no_update');
+    env.DB.sqlite.prepare("UPDATE consents SET version = '2026-10-30' WHERE user_id = ?").run(u.id);
+    const cookie = await cookieFor(u);
+    const chatEnv = { ...env, AI_CHAT: 'on', ANTHROPIC_API_KEY: 'test-key-not-real', AI_QUEUE: { send: async () => undefined } } as unknown as TestEnv;
+    const chat = () => call(chatEnv, 'POST', '/api/chat/threads', { cookie, json: {} });
+    const consent = (kinds: string[]) =>
+      call(env, 'POST', '/api/me/consents', {
+        cookie,
+        json: { items: kinds.map((kind) => ({ kind, version: kind === 'privacy' ? VERSIONS.privacy : kind === 'terms' ? VERSIONS.terms : VERSIONS.ai, granted: true })) },
+      });
+    const me = (await (await call(env, 'GET', '/api/me', { cookie })).json()) as MeResponseSignedIn;
+    expect(me.pending_consents).toEqual(['privacy', 'terms']);
+    expect(me.pending_ai_consents).toEqual(['ai_processing', 'guardian_ack']);
+    expect(await errorCode(await chat())).toBe('consent_required');
+
+    const login = (await (await consent(['privacy', 'terms'])).json()) as MeResponseSignedIn;
+    expect(login.pending_consents).toEqual([]);
+    expect(login.pending_ai_consents).toEqual(['ai_processing', 'guardian_ack']);
+    expect(await errorCode(await chat())).toBe('consent_required');
+
+    const done = (await (await consent(['ai_processing', 'guardian_ack'])).json()) as MeResponseSignedIn;
+    expect(done.pending_ai_consents).toEqual([]);
+    expect(done.user?.ai_status).toBe('approved');
+    // 同意都補齊後，擋下來的只剩請求內容不對（空的 body），不再是同意。
+    expect(await errorCode(await chat())).toBe('bad_request');
+  });
+
   it('撤回同意（granted=false）：之後又變成需要同意', async () => {
     const u = insertUser(env.DB);
     const cookie = await cookieFor(u);

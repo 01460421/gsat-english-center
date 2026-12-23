@@ -9,6 +9,7 @@ export interface DeploySummaryInput {
     assistant?: boolean;
     assistantPhoto?: boolean;
     essayExemplars?: boolean;
+    chat?: boolean;
     assistantSubjects?: Array<{ subject: string; photo: boolean; exemplar?: boolean }>;
   };
   secretNames: string[];
@@ -29,6 +30,8 @@ export interface DeploySummaryInput {
   subjectsPhotoVar?: string | null;
   /** wrangler.toml 的 AI_ZH_EXEMPLAR（學習助手國寫範文；沒有那一行或省略＝null，Worker 用預設值 off）。 */
   zhExemplarVar?: string | null;
+  /** wrangler.toml 的 AI_CHAT（學習聊天；沒有那一行或省略＝null，Worker 用預設值 off）。 */
+  chatVar?: string | null;
 }
 
 export type AssistantMode = 'off' | 'admin' | 'on';
@@ -56,4 +59,7 @@ export declare function subjectsMode(value: string | null | undefined): Assistan
 export declare const ZH_EXEMPLAR_DEFAULT: string;
 export declare function zhExemplarVarFrom(wranglerToml: string): string | null;
 export declare function zhExemplarMode(value: string | null | undefined): AssistantMode;
+export declare const CHAT_DEFAULT: string;
+export declare function chatVarFrom(wranglerToml: string): string | null;
+export declare function chatMode(value: string | null | undefined): AssistantMode;
 export declare function buildDeploySummary(input: DeploySummaryInput): DeploySummary;

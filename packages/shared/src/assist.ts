@@ -61,8 +61,10 @@ import { EMAIL_RE, PHONE_RE } from './writing-mechanics';
 /**
  * 學習助手的 AI 任務（代號同時登記在 writing.ts 的 AI_TASKS）：轉錄、解析、追問、報告，以及國寫案例的整篇 AI 示範
  * （assist_zh_exemplar；國寫範文設計 §1：turn 的 kind 仍是 followup，以 meta_json.task＝'zh_exemplar' 區分）。
+ * assist_chat 是學習聊天的一輪（docs/design/chat.md §1）：不屬於學習助手的頁面，但同樣是 assist_turns 的一列，租約、結算、退還、
+ * 卡住回收與死信全部依這份清單分流，所以登記在這裡。
  */
-export const ASSIST_TASKS = ['assist_ocr', 'assist_analyze', 'assist_followup', 'assist_report', 'assist_zh_exemplar'] as const satisfies readonly AiTask[];
+export const ASSIST_TASKS = ['assist_ocr', 'assist_analyze', 'assist_followup', 'assist_report', 'assist_zh_exemplar', 'assist_chat'] as const satisfies readonly AiTask[];
 export type AssistTask = (typeof ASSIST_TASKS)[number];
 
 /** 這個任務代號是不是學習助手的任務（consumer 依它分流，housekeeping 依它分開回收）。 */

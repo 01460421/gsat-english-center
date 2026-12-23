@@ -11,8 +11,10 @@ import {
   Feather,
   House,
   Info,
+  Landmark,
   Languages,
   MessageCircleQuestionMark,
+  MessagesSquare,
   Newspaper,
   NotebookPen,
   PenLine,
@@ -29,6 +31,7 @@ import type { IconKey } from '../modules';
 
 const ICONS: Record<IconKey, LucideIcon> = {
   home: House,
+  chat: MessagesSquare,
   words: BookA,
   practice: Dumbbell,
   vocabulary: SpellCheck,
@@ -45,6 +48,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   assistant: MessageCircleQuestionMark,
   'zh-writing': Feather,
   math: Sigma,
+  social: Landmark,
   settings: Settings,
   about: Info,
 };

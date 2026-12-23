@@ -2,7 +2,7 @@
  * 選填題的仿答題卷作答（FillInput）：點選劃記、鍵盤直接輸入數字／減號並跳到下一格、Backspace 清除、批改後的對錯標示。
  */
 import type { MathFill } from '@gsat/shared';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -76,13 +76,9 @@ describe('FillInput', () => {
     const rows = await renderHarness({ onChange });
     const firstRadio = within(rows[0]!).getAllByRole('radio')[0]!;
     firstRadio.focus();
-    vi.useFakeTimers({ toFake: ['requestAnimationFrame'] });
     fireEvent.keyDown(firstRadio, { key: '-' });
     expect(onChange).toHaveBeenLastCalledWith(['-', '', '']);
-    act(() => {
-      vi.advanceTimersToNextFrame();
-    });
-    vi.useRealTimers();
+    // 同一次按鍵裡就要跳好：連續快打時不能等下一個畫格。
     expect(rows[1]!.contains(document.activeElement)).toBe(true);
     fireEvent.keyDown(document.activeElement!, { key: '7' });
     expect(onChange).toHaveBeenLastCalledWith(['-', '7', '']);

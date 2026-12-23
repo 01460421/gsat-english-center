@@ -64,6 +64,8 @@ describe('任務代號與點數', () => {
     for (const t of ASSIST_TASKS) expect(AI_TASKS).toContain(t);
     expect(AI_TASK_POINTS).toMatchObject({ assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10 });
     expect(isAssistTask('assist_report')).toBe(true);
+    // 學習聊天和追問用同一套 turn：租約、結算、退還與回收都照學習助手的任務走。
+    expect(isAssistTask('assist_chat')).toBe(true);
     expect(isAssistTask('essay_grade')).toBe(false);
   });
 

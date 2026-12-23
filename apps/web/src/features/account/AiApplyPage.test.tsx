@@ -20,7 +20,7 @@ const QUOTA: AiQuotaResponse = {
   site: { paused: false, budget_available: true },
   approval: { cap: 49, approved: 10, full: false },
   resets_at: { day: '2026-10-08T16:00:00Z', month: '2026-10-31T16:00:00Z' },
-  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10 },
+  task_points: { translation_grade: 3, essay_grade: 7, essay_ocr: 2, assist_ocr: 2, assist_analyze: 6, assist_followup: 3, assist_report: 10, essay_exemplars: 8, assist_zh_exemplar: 10, assist_chat: 2 },
 };
 
 async function openApply() {
@@ -180,6 +180,25 @@ describe('說明與開關', () => {
     expect(within(main).getByText(/AI 不能做的/)).toHaveTextContent('替你寫要繳交的作文（作文範文只供參考）');
   });
 
+  it('學習聊天開放時：說明多一段（連到聊天、寫明可能有錯與不是諮商）、點數表多一列（點數是 task_points）；關著時沒有', async () => {
+    mockApi({
+      'GET /api/features': { ...FEATURES_ON, chat: true },
+      'GET /api/me': signedInMe({ user: { ai_status: 'approved' } }),
+      'GET /api/ai/quota': { ...QUOTA, task_points: { ...QUOTA.task_points, assist_chat: 0 } },
+    });
+    const main = await openApply();
+    expect(await within(main).findByText(/直接打字問課業問題。回答由 AI 產生，可能有錯；它不是心理諮商或緊急求助服務/)).toBeInTheDocument();
+    expect(within(main).getByRole('link', { name: '學習聊天' })).toHaveAttribute('href', '/chat');
+    expect(await within(main).findByRole('row', { name: /學習聊天：請 AI 回答一次.*0 點/ })).toBeInTheDocument();
+  });
+
+  it('學習聊天關著：說明與點數表沒有學習聊天', async () => {
+    mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': signedInMe({ user: { ai_status: 'approved' } }), 'GET /api/ai/quota': QUOTA });
+    const main = await openApply();
+    expect(within(main).getByRole('table')).not.toHaveTextContent('學習聊天');
+    expect(within(main).queryByText(/直接打字問課業問題/)).not.toBeInTheDocument();
+  });
+
   it('學習助手關著：說明與點數表沒有學習助手', async () => {
     mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': signedInMe({ user: { ai_status: 'pending' } }) });
     const main = await openApply();
@@ -322,7 +341,8 @@ describe('各狀態', () => {
     expect(within(main).getByText(/重新同意後才能繼續使用 AI 批改、作文範文、學習助手等 AI 功能；其他功能不受影響/)).toBeInTheDocument();
     // 改了什麼：AI 處理說明這一版的 changes。
     expect(within(main).getByText(`${VERSIONS.ai} 版更新的內容：`)).toBeInTheDocument();
-    expect(within(main).getByText(/範圍加上作文範文/)).toBeInTheDocument();
+    expect(within(main).getByText(/範圍加上學習聊天/)).toBeInTheDocument();
+    expect(within(main).getByRole('checkbox', { name: /同意 AI 處理說明/ })).toHaveAccessibleName(/學習聊天裡我打的訊息、這段對話先前的問答/);
     expect(within(main).getByRole('checkbox', { name: /同意 AI 處理說明/ })).toHaveAccessibleName(/學習助手的題目照片、題目文字、我選的科目與題型/);
     const submit = within(main).getByRole('button', { name: '同意並繼續使用' });
     await user.click(within(main).getByRole('checkbox', { name: /同意 AI 處理說明/ }));

@@ -119,7 +119,11 @@ function AccountContent({ me, onSessionEnded }: { me: MeResponseSignedIn; onSess
               <Link to="/assistant" className="mx-1 font-medium text-primary underline underline-offset-2">
                 學習助手
               </Link>
-              查看與刪除（學習助手暫停使用時也可以）。
+              查看與刪除（學習助手暫停使用時也可以）；學習聊天的對話到
+              <Link to="/chat" className="mx-1 font-medium text-primary underline underline-offset-2">
+                學習聊天
+              </Link>
+              查看與刪除。
             </p>
           </>
         ) : (
@@ -186,7 +190,7 @@ function AiConsentControl({ me }: { me: MeResponseSignedIn }) {
         <div className="mt-4 border-t border-line pt-4">
           <h3 className="font-semibold">撤回 AI 處理同意</h3>
           <p className="mt-1 text-sm text-muted">
-            撤回後就不能使用 AI 批改、作文範文、學習助手等 AI 功能；已有的批改紀錄、作文範文、學習助手的題目與報告會保留，仍然可以看與刪除；核准狀態不變，想再使用時重新同意即可。
+            撤回後就不能使用 AI 批改、作文範文、學習助手等 AI 功能；已有的批改紀錄、作文範文、學習助手的題目與報告會保留，仍然可以看與刪除（學習聊天的對話也一樣）；核准狀態不變，想再使用時重新同意即可。
           </p>
           {!confirming ? (
             <button type="button" onClick={() => setConfirming(true)} className={`${btnSecondary} mt-3`}>

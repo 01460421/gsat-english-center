@@ -79,6 +79,9 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/writing/essay/exemplars/:id', 'workspace'],
   ['/writing/essay/:examId', 'workspace'],
   ['/writing/submissions/:id', 'workspace'],
+  // 學習聊天（docs/design/chat.md §3）：預設寬度；桌機左邊對話列表、右邊對話（頁面自己排）。
+  ['/chat', 'default'],
+  ['/chat/:id', 'default'],
   // 學習助手（docs/design/learning-assistant.md §1.9）：首頁與錯題清單放寬、確認頁窄版、貼上題目預設寬度、案例頁是工作區。
   ['/assistant', 'list'],
   ['/assistant/mistakes', 'list'],
@@ -99,6 +102,9 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/math', 'list'],
   ['/math/:paperId', 'default'],
   ['/math/:paperId/results', 'default'],
+  // 社會歷屆試題：同數學。
+  ['/social', 'list'],
+  ['/social/:paperId', 'default'],
 ];
 
 /**

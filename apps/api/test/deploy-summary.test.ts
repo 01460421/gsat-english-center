@@ -7,6 +7,7 @@
  * /api/features 和 on 對不起來時警告，admin 模式（只有管理員能用）給提醒。
  * 作文範文的開關（docs/design/model-essays.md §7.6）：多一列寫出 wrangler.toml 的值；規則同學習助手。關著（上線前）只有這一列。
  * 學習助手國寫範文（AI_ZH_EXEMPLAR；國寫範文設計 §7）：一列寫出 wrangler.toml 的值，/api/features 看國文那一項的 exemplar。
+ * 學習聊天（AI_CHAT；docs/design/chat.md §6）：一列寫出 wrangler.toml 的值；規則同作文範文。
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -18,6 +19,9 @@ import {
   assistantMode,
   assistantVarsFrom,
   buildDeploySummary,
+  CHAT_DEFAULT,
+  chatMode,
+  chatVarFrom,
   CUSTOM_ESSAY_DEFAULT,
   customEssayExpected,
   customEssayVarFrom,
@@ -312,6 +316,36 @@ describe('deploy-summary.mjs', () => {
     const s = buildDeploySummary({ ...input({ ...on, customEssay: true, ...(mode === 'on' ? { essayExemplars: true } : {}) }), exemplarsVar: exemplarsVarFrom(toml) });
     expect(s.warnings.some((w) => w.includes('作文範文'))).toBe(false);
     if (mode !== 'admin') expect(s.notices.some((n) => n.includes('作文範文'))).toBe(false);
+  });
+
+  it('學習聊天：一列寫出 AI_CHAT 的值；on 卻沒有 chat、admin 卻出現時警告；admin 給提醒；判斷和 src/config.ts 相同', () => {
+    const CHAT_ROW = '學習聊天（chat）';
+    const base = assistantInput({ assistant: true, assistantPhoto: true }, 'on', 'on');
+    const off = buildDeploySummary({ ...base, chatVar: 'off' });
+    expect(row(off, CHAT_ROW)).toBe('關閉（wrangler.toml 的 AI_CHAT："off"）');
+    expect([off.warnings, off.notices]).toEqual([[], []]);
+    const opened = buildDeploySummary({ ...base, features: { ...base.features, chat: true }, chatVar: 'on' });
+    expect(row(opened, CHAT_ROW)).toBe('對所有人開放（wrangler.toml 的 AI_CHAT："on"）');
+    expect([opened.warnings, opened.notices]).toEqual([[], []]);
+    const admin = buildDeploySummary({ ...base, chatVar: 'admin' });
+    expect(admin.warnings).toEqual([]);
+    expect(admin.notices).toHaveLength(1);
+    expect(admin.notices[0]).toContain('chat_preview');
+    // 開放的前置步驟（條款升版）已經做完，提醒不再叫人先去做。
+    expect(admin.notices[0]).not.toContain('§6');
+    expect(buildDeploySummary({ ...base, chatVar: 'on' }).warnings.some((w) => w.includes('學習聊天') && w.includes('對不起來'))).toBe(true);
+    expect(buildDeploySummary({ ...base, features: { ...base.features, chat: true }, chatVar: 'admin' }).warnings.some((w) => w.includes('學習聊天'))).toBe(true);
+
+    expect(CHAT_DEFAULT).toBe(CONFIG_DEFAULTS.AI_CHAT);
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      for (const v of [null, '', 'on', ' On ', 'admin', 'off', 'true', 'onn']) expect(chatMode(v), JSON.stringify(v)).toBe(featureModeSwitch('AI_CHAT', v ?? undefined));
+    } finally {
+      console.warn = warn;
+    }
+    expect(chatVarFrom('# AI_CHAT = "on" 的說明\n[vars]\nAI_CHAT = "admin"\n')).toBe('admin');
+    expect(chatVarFrom(readFileSync(path.join(REPO, 'apps', 'api', 'wrangler.toml'), 'utf8'))).toMatch(/^(off|admin|on)$/);
   });
 
   it('worker-deploy.yml 的部署後確認呼叫這支腳本', () => {

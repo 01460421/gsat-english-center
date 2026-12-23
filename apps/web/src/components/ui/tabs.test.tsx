@@ -5,7 +5,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { ChoiceChip, chipCls, segmentCls, SubNav, tabCls, tierTileCls } from './Tabs';
+import { ChoiceChip, chipCls, chipRowCls, segmentCls, SubNav, tabCls, tierTileCls } from './Tabs';
 
 const tokens = (cls: string) => cls.split(/\s+/);
 
@@ -23,6 +23,10 @@ describe('class', () => {
     for (const cls of [tabCls(false), segmentCls(false), chipCls(false), tierTileCls(false)]) expect(tokens(cls)).toContain('min-h-11');
     expect(tokens(chipCls(false))).toContain('border-line-strong');
     expect(tokens(chipCls())).toContain('lg:min-h-8');
+  });
+
+  it('橫向捲動的膠囊列：膠囊不壓縮、字不折行', () => {
+    expect(tokens(chipRowCls)).toEqual(expect.arrayContaining(['overflow-x-auto', '*:shrink-0', '*:whitespace-nowrap']));
   });
 
   it('選中狀態從語意讀；高對比模式選中用 Highlight', () => {

@@ -1,0 +1,37 @@
+/** 首頁「今天練什麼」的順序：做到一半的 → 該複習的單字 → 其他做到一半的 → 錯題本 → 起步的選擇，一共三個。 */
+import { describe, expect, it } from 'vitest';
+import { emptyHistory, type DoneRecord } from '../practice/history';
+import type { LocalStats } from '../progress/localStats';
+import type { ContinueItem } from './continueItems';
+import { computeNextSteps } from './nextSteps';
+
+const stats = (over: { cards?: number; dueNow?: number; mistakes?: number } = {}): LocalStats => ({
+  vocab: { cards: over.cards ?? 0, dueToday: over.dueNow ?? 0, dueNow: over.dueNow ?? 0, learned: 0, streak: 0, reviewsDone: 0 },
+  practice: { groups: 0, correct: 0, total: 0 },
+  mistakes: over.mistakes ?? 0,
+});
+const item = (key: string): ContinueItem => ({ key, kind: 'exam', title: '115 學測', detail: '已答 1 題', to: `/exams/${key}`, at: 1 });
+const keys = (steps: { key: string }[]) => steps.map((s) => s.key);
+
+describe('computeNextSteps', () => {
+  it('新訪客：每日單字、詞彙題、歷屆試題', () => {
+    const steps = computeNextSteps([], stats(), emptyHistory());
+    expect(steps.map((s) => s.to)).toEqual(['/words?tab=study', '/vocabulary', '/exams']);
+  });
+
+  it('做到一半的排第一，該複習的單字排在第二份做到一半的前面；最多三個', () => {
+    expect(keys(computeNextSteps([item('a'), item('b'), item('c')], stats({ cards: 9, dueNow: 4, mistakes: 2 }), emptyHistory()))).toEqual(['a', 'due', 'b']);
+  });
+
+  it('只有該複習的單字：單字是主要的下一步，並寫出字數', () => {
+    const [primary, second] = computeNextSteps([], stats({ cards: 9, dueNow: 4, mistakes: 2 }), emptyHistory());
+    expect(primary).toMatchObject({ key: 'due', title: '複習 4 個單字', to: '/words?tab=study' });
+    expect(second?.to).toBe('/words?tab=mistakes');
+  });
+
+  it('單字都還沒到期：不叫學生複習，改推薦做過最少組的題型', () => {
+    const record: DoneRecord = { version: 1, section: 'vocabulary', tier: 'basic', at: '2026-10-08T02:00:00.000Z', correct: 8, total: 10, hinted: 0 };
+    const steps = computeNextSteps([], stats({ cards: 9 }), { ...emptyHistory(), done: { x: record } });
+    expect(steps.map((s) => s.to)).toEqual(['/cloze', '/exams']);
+  });
+});

@@ -58,6 +58,20 @@ test('列表：依考試與學年度篩選，進入考卷後可以帶著篩選�
   expect(errors).toEqual([]);
 });
 
+test('手機列表：篩選膠囊一行、卡片兩行（不超過 88px）', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', '只有手機用卡片');
+  await page.goto('/exams');
+  for (const name of [/^全部/, /^學測/]) {
+    const box = await page.locator('label').filter({ hasText: name }).boundingBox();
+    expect(box?.height).toBeLessThanOrEqual(46);
+    expect(box?.width ?? 0).toBeGreaterThan(box?.height ?? 0);
+  }
+  const card = await page.getByRole('link', { name: /115 學測/ }).boundingBox();
+  expect(card?.height ?? 0).toBeGreaterThanOrEqual(44);
+  expect(card?.height).toBeLessThanOrEqual(88);
+  await expectNoHorizontalOverflow(page);
+});
+
 test('考試模式：作答、重新整理後續作、交卷計分', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   await page.goto('/exams/gsat-115');

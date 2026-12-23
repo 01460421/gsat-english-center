@@ -158,6 +158,12 @@ function problemsOf(input: unknown): AssistInputProblem[] {
 }
 
 describe('normalizeZhText：存檔與送出的文字不用 NFKC', () => {
+  it('信箱、手機、市話都遮掉並計數；再跑一次不變', () => {
+    const r = normalizeZhText('a.b@x.com、0912-345-678、02-2345-6789、(07)345-6789');
+    expect(r).toEqual({ text: '［已隱藏］、［已隱藏］、［已隱藏］、［已隱藏］', masked: 4 });
+    expect(normalizeZhText(r.text)).toEqual({ text: r.text, masked: 0 });
+  });
+
   it('研判題、含輕聲的字音題、標點題逐字不變（①②③、˙、全形中文標點都保留）', () => {
     for (const fixture of [JUDGE_FIXTURE, SOUND_FIXTURE, PUNCT_FIXTURE]) {
       expect(normalizeZhText(fixture)).toEqual({ text: fixture, masked: 0 });

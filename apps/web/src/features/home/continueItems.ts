@@ -1,11 +1,11 @@
 /**
- * 首頁儀表板的「繼續學習」（docs/design/desktop-ui.md §5.1）：這台裝置上做到一半的東西，依最後更新時間新到舊、最多 4 張。
+ * 首頁「今天練什麼」用的（nextSteps.ts）：這台裝置上做到一半的東西，依最後更新時間新到舊、最多 4 張。
  *
  *   - 作答中的歷屆試題（features/exams/attempt.ts；標題用 examIdLabel，不必下載考卷索引）；
  *   - 進行中的模擬考（features/mock/storage.ts 的 active 鍵；剩餘時間）；
  *   - 題庫練習目前的題組（practice/history.ts 的 current，而且已經作答過、還沒交卷：只打開過題型頁不算）；
  *   - 寫作草稿（歷屆、本站仿真、自訂題目；有文字、還沒對照，而且送 AI 批改之後又改過——送出之後沒再動的作答不算）。
- * 今天要複習的單字數在右欄的「學習進度」，這裡不重複。
+ * 該複習的單字由 nextSteps.ts 另外加。
  *
  * 全部只讀 localStorage：不打 API、不下載 /data/（tests/overview.spec.ts 斷言首頁沒有 /data/ 請求）。
  * localStorage 不能用時（無痕模式、封鎖網站資料）回傳空陣列，這一區就不顯示。

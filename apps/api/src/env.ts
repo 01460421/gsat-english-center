@@ -96,7 +96,12 @@ export interface Env {
   AI_ZH_EXEMPLAR?: string;
   /** 學習助手解析與報告的 effort（預設 medium）。 */
   AI_EFFORT_ASSIST?: string;
-  /** 學習助手追問的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
+  /**
+   * 學習聊天的總開關（docs/design/chat.md §0 第 6 點）：同樣只認 on、admin，其他一律關；沒設定時用 config.ts 的預設值 off。
+   * 和 AI_ASSISTANT 互不影響。
+   */
+  AI_CHAT?: string;
+  /** 學習助手追問與學習聊天的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
   AI_EFFORT_CHAT?: string;
   /**
    * 作文範文的總開關（docs/design/model-essays.md §7.5）：規則同 AI_ASSISTANT（只認 on、admin，其他任何值都當成關；沒設定時
@@ -129,7 +134,7 @@ export interface AppVariables {
   /** 目前登入的使用者；未登入為 null。由 getSessionUser() 第一次呼叫時解析並快取。 */
   sessionUser: import('./auth/session').SessionUser | null;
   /**
-   * 學習助手讀網站公開題目檔的工具（src/assist/siteData.ts）。/api/assist/* 的中介層（app.ts）在沒有設定時建立；
+   * 學習助手與學習聊天讀網站公開題目檔的工具（src/assist/siteData.ts）。/api/assist/* 與 /api/chat/* 的中介層（app.ts）在沒有設定時建立；
    * 測試在外層先放假的（注入 fetchImpl），不 stub 全域 fetch。
    */
   siteData: import('./assist/siteData').SiteData;

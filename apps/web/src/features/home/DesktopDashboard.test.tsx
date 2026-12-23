@@ -1,6 +1,6 @@
 /**
- * 首頁的桌機儀表板（docs/design/desktop-ui.md §5.1）：main ≥ ws（58.5rem）才換樹；繼續學習、全部功能（連結名稱和卡片相同）、
- * 右欄的學習進度（region 名稱與 data-testid 不變）、登入後的問候、AI 點數與最近的寫作紀錄、後端狀態的文字不變。
+ * 首頁的桌機儀表板（docs/design/desktop-ui.md §5.1）：main ≥ ws（58.5rem）才換樹；今天練什麼、全部功能、
+ * 右欄的學習進度、登入後的問候、AI 點數與最近的寫作紀錄。
  */
 import type { SubmissionSummary } from '@gsat/shared';
 import { screen, waitFor, within } from '@testing-library/react';
@@ -25,15 +25,14 @@ function summary(detail: ReturnType<typeof translationSubmission>, updated_at: n
 }
 
 describe('首頁儀表板', () => {
-  it('手機與不到 ws 寬度：原本的首頁，不載入儀表板', async () => {
+  it('手機與不到 ws 寬度：沒有儀表板的右欄', async () => {
     setDesktopViewport(1024, 768);
     renderPage('/', baseRoutes(FEATURES_OFF), { '/': <HomePage /> });
     await screen.findByRole('region', { name: '學習進度' });
-    expect(screen.queryByRole('heading', { name: '全部功能' })).not.toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: '我的學習' })).not.toBeInTheDocument();
   });
 
-  it('ws 寬度、沒登入：繼續學習、全部功能、右欄的學習進度與後端狀態；問候不帶暫稱、沒有 AI 區塊', async () => {
+  it('ws 寬度、沒登入：做到一半的考卷是下一步、全部功能、右欄的學習進度；連不上後端才有提示；問候不帶暫稱、沒有 AI 區塊', async () => {
     setDesktopViewport();
     const attempt = { ...createAttempt('gsat-115', 'practice', null), answers: { '1': 'B' } };
     localStorage.setItem(attemptStorageKey('gsat-115'), JSON.stringify(attempt));
@@ -41,9 +40,9 @@ describe('首頁儀表板', () => {
     expect(screen.getByRole('heading', { level: 1, name: APP_NAME })).toBeInTheDocument();
     await screen.findByRole('heading', { name: '全部功能' }, { timeout: 5000 });
 
-    const resume = screen.getByRole('region', { name: '繼續學習' });
-    expect(within(resume).getByRole('link', { name: /115 學測/ })).toHaveAttribute('href', '/exams/gsat-115');
-    expect(within(resume).getByRole('link', { name: /115 學測/ })).toHaveTextContent('練習模式・已答 1 題');
+    const primary = await within(screen.getByRole('region', { name: '今天練什麼' })).findByTestId('primary-step');
+    expect(primary).toHaveTextContent('115 學測練習模式・已答 1 題');
+    expect(within(primary).getByRole('link', { name: '繼續' })).toHaveAttribute('href', '/exams/gsat-115');
 
     const all = screen.getByRole('region', { name: '全部功能' });
     // 學習助手的開關關著：「全部功能」不列它（docs/design/learning-assistant.md §5.1）。
@@ -51,26 +50,24 @@ describe('首頁儀表板', () => {
     for (const page of PAGES.filter((p) => p.isStudyModule && isPageEnabled(p, { assistant: false }))) {
       const link = within(all).getByRole('link', { name: new RegExp(`^${page.title}`) });
       expect(link).toHaveAttribute('href', page.path);
-      // 可存取名稱和手機的卡片一樣含完整說明（畫面上只顯示一行，全文也放在 title）。
-      expect(link).toHaveTextContent(page.summary);
-      expect(link).toHaveAttribute('title', page.summary);
     }
 
     const rail = screen.getByRole('complementary', { name: '我的學習' });
     const progress = within(rail).getByRole('region', { name: '學習進度' });
     expect(await within(progress).findByText('還沒有紀錄，從單字或題庫練習開始吧')).toBeInTheDocument();
-    expect(await within(rail).findByText('後端未連線')).toBeInTheDocument();
-    expect(within(rail).getByRole('button', { name: '重新檢查' })).toBeInTheDocument();
+    expect(await screen.findByText('後端未連線')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '重新檢查' })).toBeInTheDocument();
     // 問候那一行一律在（/api/me 回來之後換字，不多出一行把儀表板往下推）；沒登入時沒有暱稱。
-    expect(screen.getByText('今天練什麼？')).toBeInTheDocument();
+    expect(screen.getByText('單字、題型練習與歷屆試題')).toBeInTheDocument();
     expect(within(rail).queryByRole('region', { name: 'AI 點數' })).not.toBeInTheDocument();
   });
 
-  it('沒有做到一半的東西：不顯示「繼續學習」', async () => {
+  it('沒有任何紀錄：主要的下一步是每日單字，另外最多兩個選擇', async () => {
     setDesktopViewport();
     renderPage('/', baseRoutes(FEATURES_OFF), { '/': <HomePage /> });
-    await screen.findByRole('heading', { name: '全部功能' }, { timeout: 5000 });
-    expect(screen.queryByRole('region', { name: '繼續學習' })).not.toBeInTheDocument();
+    const primary = await screen.findByTestId('primary-step', {}, { timeout: 5000 });
+    expect(within(primary).getByRole('link')).toHaveAttribute('href', '/words?tab=study');
+    expect(screen.getAllByTestId('secondary-step').map((a) => a.getAttribute('href'))).toEqual(['/vocabulary', '/exams']);
   });
 
   it('已登入且 AI 已核准：問候、AI 點數量表、最近 3 筆寫作紀錄（中譯英與作文合併，新到舊）', async () => {
@@ -87,8 +84,8 @@ describe('首頁儀表板', () => {
       { '/': <HomePage /> },
     );
     // /api/me 還沒回來（SessionProvider 一開始是 loading）：問候那一行已經在；回來之後是同一個元素換字，不是多插一行。
-    const greeting = screen.getByText('今天練什麼？');
-    expect(await screen.findByText('小明，今天練什麼？')).toBe(greeting);
+    const greeting = screen.getByText('單字、題型練習與歷屆試題');
+    expect(await screen.findByText('小明，歡迎回來')).toBe(greeting);
     const rail = await screen.findByRole('complementary', { name: '我的學習' }, { timeout: 5000 });
     const quota = await within(rail).findByRole('region', { name: 'AI 點數' });
     expect(within(quota).getByTestId('quota-meters')).toHaveTextContent('今日剩');

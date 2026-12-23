@@ -30,7 +30,7 @@ import { detectInjection } from '../ai/filter';
 import { combineGradingRows, loadGradingRows, parseJson } from '../submissions/repo';
 import type { CaseStats, WritingStats } from './facts';
 import { WRITING_BANK_KEY_PATTERN } from './siteData';
-import { CASE_SUBJECT_SQL, codeList } from './repo';
+import { CASE_SUBJECT_SQL, codeList, NOT_CHAT_SQL } from './repo';
 
 /** 一個代表案例（提示裡的一行；存進報告的 input_json）。 */
 export interface CaseDigest {
@@ -120,7 +120,7 @@ export async function loadCaseDigests(db: D1Database, userId: number, now: numbe
   const res = await db
     .prepare(
       `SELECT id, source, title, section, verdict, understood, errors_json, skills_json, updated_at FROM assist_cases
-        WHERE user_id = ?1 AND expires_at > ?2 AND status IN ('analyzed', 'ready', 'failed', 'analyzing') AND ${CASE_SUBJECT_SQL} = 'english'
+        WHERE user_id = ?1 AND expires_at > ?2 AND status IN ('analyzed', 'ready', 'failed', 'analyzing') AND ${CASE_SUBJECT_SQL} = 'english' AND ${NOT_CHAT_SQL}
         ORDER BY updated_at DESC, id DESC LIMIT ?3`,
     )
     .bind(userId, now, CASES_SCAN_MAX)

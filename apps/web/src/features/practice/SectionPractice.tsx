@@ -159,7 +159,7 @@ export function SectionPractice({ section }: { section: PracticeSectionType }) {
       <PracticeChunkBoundary>
         <Suspense
           fallback={
-            <p role="status" className="rounded-card border border-line bg-surface py-10 text-center text-muted">
+            <p role="status" className="min-h-dvh rounded-card border border-line bg-surface py-10 text-center text-muted">
               題庫練習載入中…
             </p>
           }

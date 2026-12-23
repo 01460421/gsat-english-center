@@ -16,10 +16,10 @@ export const AI_STATUS_LABELS: Record<AiStatus, string> = {
 
 /** 申請頁與帳號頁的狀態說明（SPEC §8.2）。 */
 export const AI_STATUS_DESCRIPTIONS: Record<AiStatus, string> = {
-  none: '你還沒有申請 AI 批改。申請通過後，就能讓 AI 批改中譯英與英文作文。',
+  none: '你還沒有申請 AI 批改。申請通過後，就能讓 AI 批改中譯英與英文作文，也能在「學習聊天」請 AI 講解。',
   pending: '已收到你的申請，正在等站主審核。核准後重新整理這一頁就能開始使用。',
   waitlist: '本月的 AI 批改名額已滿，你已排入候補。有名額時會依申請順序核准。',
-  approved: '你的 AI 批改已核准，可以在「寫作練習」使用中譯英與英文作文的 AI 批改。',
+  approved: '你的 AI 批改已核准，可以在「寫作練習」使用中譯英與英文作文的 AI 批改，也可以在「學習聊天」請 AI 講解。',
   rejected: '這次的申請沒有通過。你可以補充用途說明後再申請一次。',
   suspended: '你的 AI 批改目前已停用，帳號的其他功能不受影響。如有疑問請聯絡站主。',
 };
@@ -60,6 +60,7 @@ export const AI_TASK_LABELS: Record<AiTask, string> = {
   assist_report: '學習報告',
   essay_exemplars: '作文範文',
   assist_zh_exemplar: '學習助手國寫範文',
+  assist_chat: '學習聊天',
 };
 
 /** /auth/google/callback 失敗時帶回 /account?auth_error=<代碼>。 */

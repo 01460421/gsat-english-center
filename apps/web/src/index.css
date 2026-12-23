@@ -262,6 +262,12 @@
     outline-offset: 2px;
   }
 
+  /* 聊天的輸入區黏在底部（features/chat/components/Composer.tsx 寫入高度，含手機的底部導覽）：Tab 的焦點不會停在它底下。
+     焦點在輸入區裡時不留：輸入區自己就在這塊範圍，留了的話每次點進去、每打一個字頁面都會往下捲。 */
+  html:not(:has([data-composer]:focus-within)) {
+    scroll-padding-bottom: var(--composer-h, auto);
+  }
+
   /*
    * 桌機（≥ lg）：
    *   - scroll-padding-top：Tab／Shift+Tab、錨點跳轉、scrollIntoView 都留出 sticky 工具列、篩選列與資料表 sticky 表頭的高度，
