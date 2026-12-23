@@ -43,3 +43,5 @@ export * from './skill-aliases';
 export * from './item-source';
 // 學測數學歷屆試題（gsat-math-exam/v1）：型別、選填 template 與題幹標記的切分、官方計分方式的批改（docs/design/math.md §5）。
 export * from './math-exam';
+// 學測社會科歷屆試題：型別、題文標記、單選批改（gsat-social-exam/v1）。
+export * from './social-exam';

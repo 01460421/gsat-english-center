@@ -101,6 +101,13 @@ jobs:
           python3 -m unittest tools/tests/test_validate_publisher.py tools/tests/test_difficulty_bands.py
           python3 tools/validate_publisher.py --sources tools/tests/data/publisher-sources.json tools/tests/data/publisher/pub-test/v1/cloze/advanced/pb.cz.5a6b7c@1.json tools/tests/data/publisher/pub-test/v1/mixed/advanced/pb.mx.7a8b9c@1.json
 
+      # 社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）：題數、配分、答案、標記、圖檔。
+      - name: 檢查 data/exams/parsed-social（validate_social_exam.py）
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/validate_social_exam.py --all
+          python3 -m unittest tools/tests/test_social_tools.py
+
       # grammar-patterns.json 的歷屆翻譯題代碼要能對上題庫的 exam id 與題號（tools/link_grammar_refs.py 補上 exam_id／no）。
       - name: 檢查句型資料的翻譯題代碼都對得上題庫（link_grammar_refs.py --check）
         if: ${{ !cancelled() }}
