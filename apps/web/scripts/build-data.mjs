@@ -47,6 +47,8 @@
  *                        規則在 scripts/lib/bank-paper-skills.mjs（docs/design/weak-paper.md §6.2）
  *   bank/sources.json    公開的來源登記（出處句、授權範圍、是否有效、到期日 ends_on；不含合約編號），
  *                        規則在 scripts/lib/item-sources.mjs（docs/design/weak-paper.md §8.3、§7.6）
+ *   teach/english.json   聊天教學的候選索引：可以在對話裡當場作答的英文單選題（題號代號、技能、考的字、答對率；不含題目文字），
+ *                        規則在 scripts/lib/teach-index.mjs（docs/design/chat-teaching.md），型別在 packages/shared/src/chat-teach.ts
  *   math/index.json、math/{id}.json、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        學測數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
@@ -103,6 +105,7 @@ import { BANK_MOCK_POOL_SCRIPT, BankMockPoolError, MOCK_POOL_PATH, buildMockPool
 import { BANK_MOCK_THEMES_SCRIPT } from './lib/bank-mock-themes.mjs';
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
 import { BANK_PAPER_SKILLS_SCRIPT, PAPER_SKILLS_PATH, buildPaperSkills } from './lib/bank-paper-skills.mjs';
+import { TEACH_INDEX_MAX_BYTES, TEACH_INDEX_PATH, TEACH_INDEX_SCRIPT, buildTeachIndex } from './lib/teach-index.mjs';
 import { SCORE_SCALES_SCRIPT, ScoreScalesError, buildScoreScales } from './lib/score-scales.mjs';
 import {
   WRITING_BANK_INDEX_PATH,
@@ -1110,6 +1113,7 @@ function main() {
     BANK_MOCK_THEMES_SCRIPT,
     BANK_MOCK_LETTERS_SCRIPT,
     BANK_PAPER_SKILLS_SCRIPT,
+    TEACH_INDEX_SCRIPT,
     FONT_COVERAGE_SCRIPT,
     MATH_DATA_SCRIPT,
     ...math.inputs,
@@ -1152,6 +1156,15 @@ function main() {
   emit(MOCK_POOL_PATH, { ...mockPool.pool, version });
   // 加強卷的技能分布（逐題的技能代碼與誘答組成；scripts/lib/bank-paper-skills.mjs，docs/design/weak-paper.md §6.2）。
   emit(PAPER_SKILLS_PATH, buildPaperSkills({ version, practice: bank.groups, writing: writingBank.index }));
+  // 聊天教學的候選索引（scripts/lib/teach-index.mjs，docs/design/chat-teaching.md）：來源要有效、授權包含 ai_assist。
+  const examsById = new Map(exams.details.map((d) => [String(d.id), d]));
+  emit(TEACH_INDEX_PATH, buildTeachIndex({
+    version,
+    exams: exams.summaries.flatMap((x) => examsById.get(String(x.id)) ?? []),
+    practice: bank.groups,
+    aiSources: new Set(sources.effective.filter((e) => e.state === 'active' && e.entry.licence.scope.includes('ai_assist')).map((e) => e.entry.id)),
+    lexicon: [...vocab.byLevel.values()].flat(),
+  }));
   // 公開的來源登記（scripts/lib/item-sources.mjs，docs/design/weak-paper.md §8.3）：前端與 Worker 自己比對 ends_on。
   emit(SOURCES_PATH, publicSourceRegistry(sources.effective, version));
   // 國寫範文獨立頁的歷屆國寫題目（packages/shared/src/zh-writing-prompts.ts 的 ZH_WRITING_PROMPTS_PATH）。
@@ -1179,6 +1192,9 @@ function main() {
     `vocab/index.json gzip 後 ${formatBytes(indexGzip)}，超過預算 ${formatBytes(VOCAB_INDEX_GZIP_BUDGET)}。` +
       '請縮短索引欄位（例如 INDEX_GLOSS_SENSES），或和 UI 開發者討論後調整預算。',
   );
+
+  const teachBytes = fileSizes[TEACH_INDEX_PATH]?.bytes ?? 0;
+  check(teachBytes <= TEACH_INDEX_MAX_BYTES, `${TEACH_INDEX_PATH} 有 ${formatBytes(teachBytes)}，超過上限 ${formatBytes(TEACH_INDEX_MAX_BYTES)}（Worker 每次要讀整份）`);
 
   const questionCount = exams.summaries.reduce((n, s) => n + s.question_count, 0);
   emit('meta.json', {
@@ -1226,6 +1242,7 @@ function main() {
     [MOCK_POOL_PATH, fileSizes[MOCK_POOL_PATH]],
     [PAPER_SKILLS_PATH, fileSizes[PAPER_SKILLS_PATH]],
     [SOURCES_PATH, fileSizes[SOURCES_PATH]],
+    [TEACH_INDEX_PATH, fileSizes[TEACH_INDEX_PATH]],
     ['writing/translation.json', fileSizes['writing/translation.json']],
     ['writing/essay.json', fileSizes['writing/essay.json']],
     [WRITING_BANK_INDEX_PATH, fileSizes[WRITING_BANK_INDEX_PATH]],

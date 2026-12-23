@@ -256,3 +256,27 @@ describe('出版社題組與來源登記的型別契約（docs/design/weak-paper
     expect(result.output).toMatch(/ends_on/);
   }, 60_000);
 });
+
+describe('聊天教學的候選索引（teach/english.json）的型別契約', () => {
+  const entry = { r: 'exam:gsat-115#1', s: 'vocabulary', t: null, k: ['tp:collocation'], w: ['tight'], p: 57, y: 115 };
+  function teachDir(entries: unknown[]): string {
+    const dir = mkdtempSync(path.join(tmpdir(), 'gsat-contract-teach-'));
+    cleanup.push(dir);
+    mkdirSync(path.join(dir, 'teach'));
+    writeFileSync(path.join(dir, 'teach', 'english.json'), JSON.stringify({ version: 'v', count: entries.length, entries }));
+    return dir;
+  }
+
+  it('符合 shared 的 TeachIndexFile；大題拼錯、多了題目文字的欄位時 tsc 失敗', () => {
+    const ok = check(teachDir([entry]), 'teach-ok', ['teach']);
+    expect(ok.output).toBe('');
+    expect(ok.ok).toBe(true);
+    expect(ok.summary).toEqual(['聊天教學的候選索引（1 題）']);
+    expect(check(teachDir([{ ...entry, s: 'vocab' }]), 'teach-bad', ['teach']).ok).toBe(false);
+    expect(check(teachDir([{ ...entry, stem: 'text' }]), 'teach-extra', ['teach']).ok).toBe(false);
+  }, 60_000);
+
+  it('缺檔時檢查失敗', () => {
+    expect(() => check(path.dirname(teachDir([entry])) + '/no-such-dir', 'teach-none', ['teach'])).toThrow();
+  });
+});

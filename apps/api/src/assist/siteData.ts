@@ -12,16 +12,22 @@
  *   - isolate 內快取（Map，最多 24 個檔、10 分鐘）：同一個 isolate 處理同一份考卷的多題時不重抓。
  *   - 404 → SiteDataError('gone')（題庫題已改版、舊版不再發布）；其他錯誤 → 'unreachable'。路由換成 409／502。
  *   - 報告（WP-C）另外讀三份索引重建推薦候選：bank/index.json、writing/bank/index.json、exams/index.json。
+ *   - 聊天教學（docs/design/chat-teaching.md）另外讀候選索引 teach/english.json（約 0.7 MB，同樣的大小上限與快取）。
  *   - 出版社題（pb.…，docs/design/weak-paper.md §9.6）：題組檔一定帶 source（守衛在 shared）；授權狀態讀 bank/sources.json
  *     （同樣的快取；到期日由呼叫端每次和今天比，所以就算靜態站沒有重建，過了 ends_on 也會停用）。
  */
 import {
   EXAM_ID_PATTERN,
   GROUP_KEY_PATTERN,
+  TEACH_SECTIONS,
+  TIERS,
+  isTeachRef,
   isPracticeGroupFileCore,
   isSourceRegistry,
   type PracticeGroupFileCore,
   type SourceRegistry,
+  type TeachIndexEntry,
+  type TeachIndexFile,
 } from '@gsat/shared';
 import { ApiError } from '../errors';
 
@@ -103,6 +109,8 @@ export interface SiteVocabEntry {
   pos: string[];
   zh: string;
   cefr?: string | null;
+  /** 變體（a/an、medium/media）；沒有就沒有這個欄位。 */
+  variants?: string[];
   exam_total?: number;
   exam_answer?: number;
 }
@@ -159,6 +167,8 @@ export interface SiteData {
   examsIndex(): Promise<SiteExamSummary[]>;
   /** 公開的來源登記（bank/sources.json；出版社題的授權狀態）。 */
   sourceRegistry(): Promise<SourceRegistry>;
+  /** 聊天教學的候選索引（teach/english.json）。 */
+  teachIndex(): Promise<TeachIndexFile>;
 }
 
 export interface SiteDataOptions {
@@ -209,6 +219,28 @@ const isWritingIndex = isIndexOf<SiteWritingIndexEntry>(
   (e) => typeof e['uid'] === 'string' && typeof e['version'] === 'number' && (e['section_type'] === 'translation' || e['section_type'] === 'composition') && typeof e['tier'] === 'string',
 );
 const isExamsIndex = isIndexOf<SiteExamSummary>('exams', (e) => typeof e['id'] === 'string' && typeof e['year'] === 'number' && typeof e['exam'] === 'string');
+
+const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+const isNumberOrNull = (v: unknown): boolean => v === null || (typeof v === 'number' && Number.isFinite(v));
+
+/** 候選索引的一筆；出版社題（bank:pb.…）一定要有來源 id，其他題不能有（fail closed）。 */
+function isTeachEntry(v: unknown): v is TeachIndexEntry {
+  return (
+    isRecord(v) &&
+    isTeachRef(v['r']) &&
+    (TEACH_SECTIONS as readonly unknown[]).includes(v['s']) &&
+    (v['t'] === null || (TIERS as readonly unknown[]).includes(v['t'])) &&
+    isStrings(v['k']) &&
+    isStrings(v['w']) &&
+    isNumberOrNull(v['p']) &&
+    isNumberOrNull(v['y']) &&
+    (v['r'].startsWith('bank:pb.') ? typeof v['src'] === 'string' && v['src'] !== '' : v['src'] === undefined)
+  );
+}
+
+function isTeachIndex(v: unknown): v is TeachIndexFile {
+  return isRecord(v) && typeof v['version'] === 'string' && Array.isArray(v['entries']) && v['count'] === v['entries'].length && v['entries'].every(isTeachEntry);
+}
 
 function isWritingAnswers(v: unknown, key: string): v is SiteWritingAnswers {
   return isRecord(v) && typeof v['uid'] === 'string' && typeof v['version'] === 'number' && `${v['uid']}@${v['version']}` === key;
@@ -304,6 +336,9 @@ export function createSiteData(options: SiteDataOptions): SiteData {
     },
     async sourceRegistry() {
       return getJson('bank/sources.json', isSourceRegistry);
+    },
+    async teachIndex() {
+      return getJson('teach/english.json', isTeachIndex);
     },
   };
 }
