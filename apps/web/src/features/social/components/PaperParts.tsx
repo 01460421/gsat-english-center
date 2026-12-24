@@ -40,7 +40,7 @@ export function PaperHeader({ paper, compact = false }: { paper: SocialPaper; co
   );
 }
 
-function Pills<T extends string>({ legend, value, options, onChange }: { legend: string; value: T | null; options: readonly { value: T; label: string }[]; onChange: (v: T | null) => void }) {
+export function Pills<T extends string>({ legend, value, options, onChange }: { legend: string; value: T | null; options: readonly { value: T; label: string }[]; onChange: (v: T | null) => void }) {
   const name = useId();
   return (
     <fieldset className="min-w-0">
@@ -211,7 +211,7 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
         </tbody>
       </table>
       <p className="mt-4 text-meta text-muted">
-        非選擇題 {score.manualMax} 分在紙上作答，沒有算進上面的分數。每題的正確答案與全國答對率在下方；目前還沒有詳解。
+        非選擇題 {score.manualMax} 分在紙上作答，沒有算進上面的分數。每題的正確答案、全國答對率與本站詳解在下方：答對的詳解先收起來，非選擇題附示範答案與自我檢查。
       </p>
       <div className="mt-3">{actions}</div>
     </section>
@@ -223,7 +223,7 @@ export function SocialSourceNote({ paper }: { paper: SocialPaper }) {
     <footer className="space-y-2 border-t border-line pt-4 text-meta text-muted">
       <p className="font-medium text-fg">試題來源：官方 {paper.title}試題</p>
       <p>
-        文字依官方題本整理，圖從官方題本裁切並附文字描述，圖中的出處照原樣保留；單選題答案與全國答對率取自官方公布的資料。非選擇題不轉載官方參考答案與評分原則。內容如有出入，以官方檔案為準。
+        文字依官方題本整理，圖從官方題本裁切並附文字描述，圖中的出處照原樣保留；單選題答案與全國答對率取自官方公布的資料。非選擇題不轉載官方參考答案與評分原則；詳解與示範答案是本站寫的，由 AI 撰寫並獨立解題核對。內容如有出入，以官方檔案為準。
       </p>
     </footer>
   );

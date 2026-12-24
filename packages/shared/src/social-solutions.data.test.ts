@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { isSocialSolution, isSocialSolutions } from './social-solutions';
+import { isSocialSolution, isSocialSolutions, isSocialUnitItems, isSocialUnits } from './social-solutions';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const guide = readFileSync(join(ROOT, 'docs', 'social-solutions-guide.md'), 'utf8');
@@ -22,6 +22,14 @@ describe('社會科詳解的型別', () => {
       expect(isSocialSolutions({ version: 'v', id: 'a', count: 1, items: { [x.no]: x } }, 'a')).toBe(true);
       expect(isSocialSolutions({ version: 'v', id: 'a', count: 1, items: { 999: x } }, 'a')).toBe(false);
     }
+  });
+
+  it('單元清單與每題的單元', () => {
+    expect(isSocialUnits({ version: 'v', count: units.units.length, units: units.units })).toBe(true);
+    expect(isSocialUnits({ version: 'v', count: 1, units: [{ id: 'his.A', theme: '', name: '', subject: 'math', stage: 'senior' }] })).toBe(false);
+    const item = { paper: 'gsat-social-115', year: 115, label: '8', units: ['his.Da'] };
+    expect(isSocialUnitItems({ version: 'v', count: 1, items: [item] })).toBe(true);
+    for (const bad of [{ ...item, units: [] }, { ...item, year: '115' }, { ...item, label: 8 }]) expect(isSocialUnitItems({ version: 'v', count: 1, items: [bad] })).toBe(false);
   });
 
   it('少欄位或型別不對就不通過', () => {

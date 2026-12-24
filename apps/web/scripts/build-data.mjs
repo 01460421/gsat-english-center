@@ -55,8 +55,8 @@
  *   math/index.json、math/{id}.json、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        學測數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
- *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/figures/{id}/*
- *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
+ *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/unit-items.json、social/figures/{id}/*
+ *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單、每題的單元與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *
@@ -1200,6 +1200,7 @@ function main() {
   emit('social/index.json', { version, count: social.summaries.length, papers: social.summaries });
   for (const d of social.papers) emit(`social/${d.id}.json`, d);
   emit('social/units.json', { version, count: social.units.length, units: social.units });
+  emit('social/unit-items.json', { version, count: social.unitItems.length, items: social.unitItems });
   for (const s of social.solutions) emit(`social/solutions/${s.id}.json`, { version, id: s.id, count: s.count, items: s.items });
   for (const w of social.warnings) console.warn(`[build-data] 注意：${w}`);
   for (const [rel, source] of social.assets) assetOutputs.set(rel, source);
@@ -1300,7 +1301,7 @@ function main() {
     `[build-data] 數學：${math.summaries.length} 份卷子（${math.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${solved} 題、圖 ${math.assets.size} 張；math/{id}.json 合計 ${formatBytes(mathFiles.bytes)}（gzip ${formatBytes(mathFiles.gzip)}）`,
   );
-  const socialFiles = sum((rel) => rel.startsWith('social/') && !rel.startsWith('social/solutions/') && rel !== 'social/index.json' && rel !== 'social/units.json');
+  const socialFiles = sum((rel) => rel.startsWith('social/') && !rel.startsWith('social/solutions/') && rel !== 'social/index.json' && rel !== 'social/units.json' && rel !== 'social/unit-items.json');
   console.log(
     `[build-data] 社會：${social.summaries.length} 份卷子（${social.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${social.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,

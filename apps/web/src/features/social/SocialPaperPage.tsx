@@ -1,7 +1,7 @@
 /**
  * 社會卷子頁（/social/:paperId）：開始畫面 → 作答 → 交卷後同一頁顯示成績與每題答案。
  * 流程與本機續作同數學卷子；共用的開始畫面、工具列、清除確認在 features/math/components。
- *   練習模式  逐題看答案，可以依分科、難度篩選。
+ *   練習模式  逐題看答案與本站詳解，可以依分科、難度篩選。
  *   考試模式  整份倒數計時，交卷前不能看答案、也不能篩選（題目全部列出）；交卷後可以篩選來檢討。
  */
 import { SOCIAL_SUBJECTS, socialItems } from '@gsat/shared';
@@ -23,6 +23,7 @@ import { SetupPanel } from '../math/components/SetupPanel';
 import { clearSocialAttempt, loadSocialAttempt, socialAttemptPersistence, submitSocialAttempt } from './attempt';
 import { FilterBar, PaperHeader, PaperSections, ResultSummary, SocialSourceNote, goToSocialItem, useSocialSections } from './components/PaperParts';
 import { loadSocialPaper, type SocialPaper } from './data';
+import { SocialScopeContext } from './scope';
 import { SUBJECT_SHORT_LABELS, filterSections, parseFilter, type SocialFilter } from './filter';
 
 function Structure({ paper }: { paper: SocialPaper }) {
@@ -43,7 +44,7 @@ function Structure({ paper }: { paper: SocialPaper }) {
         <li>分科：{SOCIAL_SUBJECTS.map((s) => `${SUBJECT_SHORT_LABELS[s]} ${items.filter((i) => i.subject === s).length} 題`).join('、')}（本站依題目內容標示）。</li>
         <li>單選題答對得該題分數，答錯或沒有作答是零分。</li>
         <li>非選擇題請在紙上作答，本站不給分，也不提供官方參考答案。</li>
-        <li>目前還沒有詳解；看答案時會顯示正確答案與全國答對率。</li>
+        <li>看答案或交卷後，每題會顯示正確答案、全國答對率與本站詳解；非選擇題有示範答案與自我檢查。</li>
       </ul>
     </Section>
   );
@@ -145,6 +146,7 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
     const saved = loadSocialAttempt(paper.id);
     return { store: saved ? new AttemptStore(saved, true, socialAttemptPersistence) : null, resumed: saved !== null };
   });
+  const scope = useMemo(() => ({ paperId: paper.id, year: paper.year, mixed: false }), [paper]);
   const start = (mode: AttemptMode, limitSec: number | null) => setSession({ store: AttemptStore.start(paper.id, mode, limitSec, socialAttemptPersistence), resumed: false });
   const clear = () => {
     clearSocialAttempt(paper.id);
@@ -157,15 +159,17 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
       <PaperHeader paper={paper} compact={session.store !== null} />
       {session.store ? (
         <AttemptContext value={session.store}>
-          <ActiveSession paper={paper} resumed={session.resumed} onClear={clear} />
+          <SocialScopeContext value={scope}>
+            <ActiveSession paper={paper} resumed={session.resumed} onClear={clear} />
+          </SocialScopeContext>
         </AttemptContext>
       ) : (
         <div className="space-y-8">
           <SetupPanel
             timeMinutes={paper.time_minutes}
             hints={{
-              practice: '不限時間；可以依分科、難度挑題，每題作答後看答案（看了就不能改），也可以整份交卷看成績。',
-              exam: `整份倒數計時（預設 ${paper.time_minutes} 分鐘，與當年考試相同），交卷後才顯示答案與分數；時間到自動交卷。`,
+              practice: '不限時間；可以依分科、難度挑題，每題作答後看答案與詳解（看了就不能改），也可以整份交卷看成績。',
+              exam: `整份倒數計時（預設 ${paper.time_minutes} 分鐘，與當年考試相同），交卷後才顯示答案、詳解與分數；時間到自動交卷。`,
             }}
             onStart={start}
           />

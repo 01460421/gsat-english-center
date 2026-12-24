@@ -23,6 +23,23 @@ export interface SocialUnits {
   units: SocialUnit[];
 }
 
+/** 一題屬於哪些單元（data/social/unit-items.json）。詳解還沒公開的題目也在裡面。 */
+export interface SocialUnitItem {
+  /** 卷子 id。 */
+  paper: string;
+  year: number;
+  label: string;
+  /** 第一個是主要單元。 */
+  units: string[];
+}
+
+export interface SocialUnitItems {
+  version: string;
+  count: number;
+  /** 新的年度在前，同一卷依題本順序。 */
+  items: SocialUnitItem[];
+}
+
 /** 怎麼讀資料。ref：text、group.text、options、item.{圖或表 id}、group.{圖或表 id}。 */
 export interface SocialReading {
   ref: string;
@@ -127,4 +144,22 @@ export function isSocialSolution(v: unknown): v is SocialSolution {
 
 export function isSocialSolutions(v: unknown, id: string): v is SocialSolutions {
   return isObject(v) && v.id === id && isString(v.version) && isObject(v.items) && Object.entries(v.items).every(([no, s]) => isSocialSolution(s) && String(s.no) === no);
+}
+
+export function isSocialUnits(v: unknown): v is SocialUnits {
+  return (
+    isObject(v) &&
+    isString(v.version) &&
+    rowsWith(v.units, ['id', 'theme', 'name']) &&
+    (v.units as Record<string, unknown>[]).every((u) => isSocialSubject(u.subject) && (u.stage === 'senior' || u.stage === 'junior'))
+  );
+}
+
+export function isSocialUnitItems(v: unknown): v is SocialUnitItems {
+  return (
+    isObject(v) &&
+    isString(v.version) &&
+    rowsWith(v.items, ['paper', 'label']) &&
+    (v.items as Record<string, unknown>[]).every((i) => Number.isInteger(i.year) && isStrings(i.units) && i.units.length > 0)
+  );
 }

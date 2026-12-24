@@ -248,6 +248,17 @@ describe('本站詳解', () => {
     expect(out.inputs.map((f) => path.relative(root, f))).toEqual(expect.arrayContaining([SOLUTIONS, 'data/exams/social-units.json']));
   });
 
+  it('每題的單元：還沒公開的詳解也列，只有單元、沒有答案；單元不在清單就不列', () => {
+    write(
+      SOLUTIONS,
+      solutionFile([solution(1), solution(2, { units: ['geo.Zz'] }), solution(3, { units: ['his.Ba', 'geo.Ac'], check: { status: 'pending', note: '兩人答案不同' } })]),
+    );
+    expect(build().unitItems).toEqual([
+      { paper: 'gsat-social-115', year: 115, label: '1', units: ['geo.Ac'] },
+      { paper: 'gsat-social-115', year: 115, label: '3', units: ['his.Ba', 'geo.Ac'] },
+    ]);
+  });
+
   it.each([
     ['待複核', { check: { status: 'pending' } }, '還沒複核'],
     ['沒有 check', { check: undefined }, '還沒複核'],

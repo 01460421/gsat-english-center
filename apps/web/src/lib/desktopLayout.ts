@@ -107,6 +107,7 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/math/:paperId/results', 'default'],
   // 社會歷屆試題：同數學。
   ['/social', 'list'],
+  ['/social/units', 'default'],
   ['/social/:paperId', 'default'],
 ];
 

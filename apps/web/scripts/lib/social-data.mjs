@@ -6,6 +6,7 @@
  *   social/{id}.json               一份卷子（去掉 sources、extraction；圖去掉 PDF 座標，file 換成相對 /data/ 的路徑）
  *   social/solutions/{id}.json     本站詳解（data/exams/social-solutions/{id}.json；沒有詳解檔時 items 是空的）
  *   social/units.json              詳解用的單元清單（data/exams/social-units.json）
+ *   social/unit-items.json         每一題屬於哪些單元（依單元練習用；詳解還沒公開的題目也列，只有單元、沒有答案與詳解）
  *   social/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-social/ 原樣複製；照片是 .jpg）
  *
  * 官方非選擇題參考答案、評分原則、評分標準不輸出：試題檔本來就不收（tools/validate_social_exam.py 擋），這裡輸出前再檢查一次。
@@ -212,6 +213,25 @@ function solutionProblem(x, item, unitIds) {
   return banned ? `含禁止字詞「${banned}」` : null;
 }
 
+/**
+ * 一卷裡每一題的單元（題本順序）。詳解還在確認的題目也列：單元標籤不會透露答案，學生照樣可以練這一題。
+ * @param {unknown} raw 詳解檔 @param {ReturnType<typeof socialPaperDetail>} paper @param {Set<unknown>} unitIds
+ */
+export function socialUnitItems(raw, paper, unitIds) {
+  const solutions = isObject(raw) && Array.isArray(raw.items) ? raw.items.filter(isObject) : [];
+  const unitsByNo = new Map(solutions.map((x) => [x.no, x.units]));
+  return paper.sections.flatMap((s) =>
+    s.groups.flatMap((g) =>
+      g.items.flatMap((it) => {
+        const item = /** @type {JsonObject} */ (it);
+        const units = unitsByNo.get(item.no);
+        if (!Array.isArray(units) || units.length === 0 || !units.every((u) => unitIds.has(u))) return [];
+        return [{ paper: paper.id, year: Number(paper.year), label: String(item.label), units: units.map(String) }];
+      }),
+    ),
+  );
+}
+
 /** @param {ReturnType<typeof socialPaperDetail>} d @param {number} [solutionCount] */
 export function socialPaperSummary(d, solutionCount = 0) {
   let singleCount = 0;
@@ -288,16 +308,20 @@ export function buildSocialData({ parsedDir, solutionsDir, unitsFile, repoRoot, 
   const papers = inputs.map((file) => socialPaperDetail(readJson(file, relative), file, { repoRoot, assets, relative }));
   papers.sort((a, b) => Number(b.year) - Number(a.year));
   inputs.push(unitsFile);
+  /** @type {ReturnType<typeof socialUnitItems>} */
+  const unitItems = [];
   const solutions = papers.map((d) => {
     const file = path.join(solutionsDir, `${d.id}.json`);
     if (!existsSync(file)) return { id: d.id, count: 0, items: {} };
     inputs.push(file);
-    const { items, skipped } = socialSolutions(readJson(file, relative), d, unitIds, relative(file));
+    const raw = readJson(file, relative);
+    const { items, skipped } = socialSolutions(raw, d, unitIds, relative(file));
+    unitItems.push(...socialUnitItems(raw, d, unitIds));
     for (const s of skipped) warnings.push(`${relative(file)}：${s}（不輸出）`);
     return { id: d.id, count: Object.keys(items).length, items };
   });
   for (const name of listJson(solutionsDir)) {
     if (!papers.some((d) => `${d.id}.json` === name)) warnings.push(`${relative(path.join(solutionsDir, name))}：檔名對不到卷子（不輸出）`);
   }
-  return { inputs, papers, summaries: papers.map((d, i) => socialPaperSummary(d, solutions[i]?.count)), units, solutions, assets, warnings };
+  return { inputs, papers, summaries: papers.map((d, i) => socialPaperSummary(d, solutions[i]?.count)), units, unitItems, solutions, assets, warnings };
 }

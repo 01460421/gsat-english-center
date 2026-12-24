@@ -230,12 +230,12 @@ export const PAGES = [
     status: 'ready',
   },
   {
-    // 社會歷屆試題：子頁 /social/:paperId 的路由在 App.tsx。
+    // 社會歷屆試題：子頁 /social/units（依單元練習）、/social/:paperId 的路由在 App.tsx。
     // navLabel 不寫「歷屆試題」：和英文的那一項分得開。
     path: '/social',
     title: '社會歷屆試題',
     navLabel: '社會',
-    summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依歷史、地理、公民與難度挑題；單選自動批改，目前還沒有詳解。',
+    summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依單元、分科與難度挑題；單選自動批改，附本站詳解，非選擇題附示範答案與自我檢查。',
     icon: 'social',
     status: 'ready',
   },
