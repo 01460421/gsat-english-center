@@ -563,6 +563,28 @@
   :where([data-page-content]) :is(p, ul, ol).max-w-3xl:not([class*='lg:max-w-']) {
     max-width: min(46em, 48rem);
   }
+  :where([data-page-content]) p.text-meta.max-w-3xl:not([class*='lg:max-w-']) {
+    max-width: 56em;
+  }
+}
+/*
+ * 桌機裡自己捲動的欄（選文、選項庫）：上下還有內容時，那一端有一道淡淡的陰影；捲到底就消失。
+ */
+@utility scroll-hint {
+  @media (min-width: 64rem) {
+    background:
+      linear-gradient(var(--bg) 40%, transparent) center top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent, var(--bg) 60%) center bottom / 100% 2.5rem no-repeat local,
+      linear-gradient(color-mix(in srgb, var(--fg) 16%, transparent), transparent) center top / 100% 0.75rem no-repeat scroll,
+      linear-gradient(transparent, color-mix(in srgb, var(--fg) 16%, transparent)) center bottom / 100% 0.75rem no-repeat scroll;
+  }
+}
+
+/* 有作答工具列的頁：題號一直在畫面上，不需要「回到頂端」（它會蓋到右邊的題目）。 */
+@media (min-width: 64rem) {
+  body:has([data-attempt-bar]) [data-back-to-top] {
+    display: none;
+  }
 }
 @layer base {
   @media (min-width: 64rem) {
@@ -570,8 +592,16 @@
       max-width: min(46em, 48rem);
       text-wrap: pretty;
     }
+    /* 小字說明：兩三行平均分配，最後一行不會只剩一兩個字。 */
+    :where([data-page-content] p.text-meta:not([class*='bg-'], [class*='flex'], [class*='text-right'], [class*='text-center'], [class*='justify-'], [class*='mx-auto'])) {
+      max-width: 56em;
+      text-wrap: balance;
+    }
     :where([data-page-content] li) {
       text-wrap: pretty;
+    }
+    :where([data-page-content] :is(ul.list-disc, ol.list-decimal) > li, [data-page-content] li.break-words:not([class*='flex'], [class*='grid'])) {
+      max-width: 48rem;
     }
   }
 }

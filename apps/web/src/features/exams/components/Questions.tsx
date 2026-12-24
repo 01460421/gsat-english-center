@@ -112,6 +112,9 @@ export function RevealButton({ labels, children = '看答案' }: { labels: reado
   );
 }
 
+/** 選項都是一兩個字（詞彙題）：放在題幹下面排成 2×2 或一列，不用另外開一欄。 */
+const SHORT_OPTION_MAX = 24;
+
 function asLetters(value: AnswerValue | undefined): string[] {
   if (value === undefined) return [];
   return typeof value === 'string' ? [value] : [...value];
@@ -148,6 +151,7 @@ export function ChoiceQuestionBlock({
   const chosen = asLetters(answer);
   const correct = multi ? q.answer : acceptedLetters(q);
   const letters = sortedLetters(options);
+  const short = columns && letters.length === 4 && letters.every((l) => (options?.[l] ?? '').length <= SHORT_OPTION_MAX);
 
   const onChange = (letter: string, checked: boolean) => {
     if (!multi) {
@@ -165,7 +169,7 @@ export function ChoiceQuestionBlock({
   return (
     <div id={questionAnchorId(q.label)} data-question={q.label} className={`${cardClass} ${highlighted ? '-mx-3 rounded-control border-transparent bg-surface-2 px-3' : ''}`}>
       <QuestionColumns
-        columns={columns}
+        columns={columns && !short}
         stem={
           <>
             <QuestionHeading
@@ -189,7 +193,7 @@ export function ChoiceQuestionBlock({
           </>
         }
       >
-        <OptionList type={multi ? 'checkbox' : 'radio'} labelledBy={q.stem ? `${titleId} ${stemId}` : titleId} className="mt-3 max-w-3xl lg:max-w-none">
+        <OptionList type={multi ? 'checkbox' : 'radio'} labelledBy={q.stem ? `${titleId} ${stemId}` : titleId} grid={short} className="mt-3 max-w-3xl lg:max-w-none">
           {letters.map((letter) => {
             const checked = chosen.includes(letter);
             return (

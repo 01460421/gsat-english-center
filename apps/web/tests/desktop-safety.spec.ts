@@ -44,7 +44,7 @@ async function expectInViewport(page: Page, locator: ReturnType<Page['locator']>
 }
 
 test.describe('交卷與清除', () => {
-  test('歷屆交卷後「清除作答，重新開始」：卡片底部右側的紅字按鈕，先確認、焦點在「取消」，按 Enter 不清除；「確定清除」才清除', async ({ page }) => {
+  test('歷屆交卷後「清除作答，重新開始」：卡片底部的紅字按鈕，先確認、焦點在「取消」，按 Enter 不清除；「確定清除」才清除', async ({ page }) => {
     const errors = collectErrors(page);
     await fakeBackend(page);
     await startExamMode(page);
@@ -54,7 +54,7 @@ test.describe('交卷與清除', () => {
     await expect(result).toBeVisible();
 
     const restart = result.getByRole('button', { name: '清除作答，重新開始' });
-    // 桌機：紅字（danger-ghost）、靠卡片右側（和其他動作分開）。
+    // 桌機：紅字（danger-ghost）、自己一行、和其他內容同一個左緣。
     const look = await restart.evaluate((el) => {
       const card = el.closest('section') as HTMLElement;
       const bad = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim();
@@ -63,9 +63,8 @@ test.describe('交卷與清除', () => {
       document.body.appendChild(probe);
       const badRgb = getComputedStyle(probe).color;
       probe.remove();
-      // 卡片內容區的右緣＝外框右緣－框線－內距。
-      const inset = parseFloat(getComputedStyle(card).paddingRight) + parseFloat(getComputedStyle(card).borderRightWidth);
-      return { color: getComputedStyle(el).color, badRgb, gap: card.getBoundingClientRect().right - inset - el.getBoundingClientRect().right };
+      const inset = parseFloat(getComputedStyle(card).paddingLeft) + parseFloat(getComputedStyle(card).borderLeftWidth);
+      return { color: getComputedStyle(el).color, badRgb, gap: el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).borderLeftWidth) - card.getBoundingClientRect().left - inset };
     });
     expect(look.color).toBe(look.badRgb);
     expect(Math.abs(look.gap)).toBeLessThanOrEqual(1);

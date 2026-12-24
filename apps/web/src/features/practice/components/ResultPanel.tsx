@@ -3,7 +3,7 @@
  * 計分見 scoring.ts（選擇題沿用歷屆試題的 scoreQuestion；混合題的填充、簡答依 SPEC §4.6 自動判分）。
  */
 import { RotateCcw } from 'lucide-react';
-import { useId, useMemo, type RefObject } from 'react';
+import { useId, useMemo, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
 import type { PracticeGroupFile } from '../../../data/bank';
 import type { ChoiceQuestion, Question } from '../../../data/exams';
@@ -94,6 +94,7 @@ export function ResultPanel({
   repeatNotice,
   onNext,
   embedded = false,
+  ask,
 }: {
   file: PracticeGroupFile;
   /** 這一組的計分（scoring.ts 的 scorePractice）。 */
@@ -111,6 +112,8 @@ export function ResultPanel({
    * （練習區下面已經有一行連到題庫練習與歷屆試題）。作答頁（/practice/:section/:tier）照常有。
    */
   embedded?: boolean;
+  /** 「問學習助手」：和「再一組」同一列。 */
+  ask?: ReactNode;
 }) {
   const answers = useAttemptSelector((s) => s.answers);
   const elapsed = useAttemptSelector((s) => s.elapsedSec);
@@ -171,6 +174,7 @@ export function ResultPanel({
           <RotateCcw aria-hidden="true" className="size-4" />
           再一組
         </button>
+        {ask}
         {!embedded && (
           <Link to="/practice" className={btn('ghost', 'md')}>
             回到題庫練習

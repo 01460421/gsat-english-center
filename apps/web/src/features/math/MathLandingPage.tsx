@@ -106,9 +106,9 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
           total={resume.paper.question_count - resume.paper.constructed_count}
         />
       )}
-      <div>
+      <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-6">
         {showExams && (
-          <fieldset className="mb-3 min-w-0">
+          <fieldset className="mb-3 min-w-0 lg:mb-0">
             <legend className="sr-only">考試</legend>
             <div className={chipRowCls}>
               {EXAM_CHOICES.map((c) => (
@@ -131,7 +131,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
             ))}
           </div>
         </fieldset>
-        {tab && <p className="mt-3 text-meta text-muted">{SUBJECT_NOTES[tab.value]}</p>}
+        {tab && <p className="mt-3 text-meta text-muted lg:w-full">{SUBJECT_NOTES[tab.value]}</p>}
       </div>
       {tab && (
         <Rows className="border-y border-line">

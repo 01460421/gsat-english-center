@@ -14,6 +14,7 @@ import { Alert } from '../../components/ui/Alert';
 import { Rows, Section, calloutCls } from '../../components/ui/Card';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
+import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
@@ -69,7 +70,7 @@ function Structure({ paper }: { paper: MathPaper }) {
 function PaperNotFound({ paperId }: { paperId: string }) {
   const list = listLinkFor(paperId);
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這份卷子｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這份卷子</h1>
       <p className="mt-2 text-muted">網址裡的卷子代號可能打錯了，或是這份卷子已經改名。</p>
@@ -99,6 +100,8 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
   const mode = useAttemptSelector((s) => s.mode);
   const answeredCount = useAttemptSelector((s) => Object.keys(s.answers).length);
   const persisted = useAttemptSelector(() => store.persisted);
+  // 作答中一題接一題（reading）；開始畫面與成績和列表同寬。
+  useContentWidth(submitted ? 'standard' : 'reading');
   const goResults = useCallback(() => navigate(`/math/${paper.id}/results`), [navigate, paper.id]);
   return (
     <div className="space-y-6">
@@ -131,7 +134,7 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
           <PaperSections paper={paper} />
         </SolutionsProvider>
         {!submitted && (
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:justify-start">
             <ClearControl onClear={onClear} />
           </div>
         )}
@@ -203,7 +206,7 @@ export default function MathPaperPage() {
   };
   return (
     <article>
-      <Link to={`/math${listSearchFrom(location.state) || list.search}`} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={`/math${listSearchFrom(location.state) || list.search}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {list.name}列表
       </Link>

@@ -117,6 +117,9 @@ function DesktopConfirmText({ unanswered }: { unanswered: number }) {
  * waitForFirstAnswer：第一次作答才開始計時（見 AttemptTimer；題型頁內嵌的題庫練習用）。
  * results：交卷後每題的對錯（題庫練習自動判分的填充、簡答；見 QuestionJump）。
  */
+/** 確認列分兩欄：題號小一點，一個大題的十題排得進一行。 */
+const compactChipCls = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-nav border border-line-strong bg-surface px-1 text-meta tabular-nums hover:border-primary hover:bg-surface-2';
+
 export function ExamToolbar({
   exam,
   modeLabel,
@@ -186,6 +189,8 @@ export function ExamToolbar({
           {isDesktop && unanswered > 0 && (
             <div className="w-full border-t border-line pt-2">
               <UnansweredList
+                twoColumns
+                chipClassName={compactChipCls}
                 groups={unansweredBySection(paperIndex(exam), answers)}
                 onJump={(label) => {
                   setConfirming(false);

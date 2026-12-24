@@ -15,8 +15,7 @@
  */
 import { AI_TASK_POINTS } from '@gsat/shared';
 import { Link } from 'react-router';
-import { SlotProvider, useSlotTarget } from '../components/desktop/Slot';
-import { JumpLink, ListJumpBar, ListSection, revealListSection } from '../components/ListSection';
+import { JumpLink, ListJumpBar, ListSection } from '../components/ListSection';
 import { InfoSection, ModulePage, PageHeader } from '../components/ModulePage';
 import { AiGroupBadge } from '../features/practice/components/AiGroupBadge';
 import { BankPromptList } from '../features/writing/bank/BankListPage';
@@ -28,9 +27,6 @@ import { getPage } from '../modules';
 
 const linkCls = 'font-medium text-primary underline';
 
-/** 桌機的歷屆試題篩選（在整頁共用的 sticky 篩選列裡，只篩「歷屆試題」區）。 */
-const EXAM_FILTER_DESKTOP = { filterLegend: '歷屆試題的考試', onKindChange: () => revealListSection('exam-questions') };
-
 /** 本站仿真題先列幾組（手機上一組約 180px；下面還有歷屆試題）。 */
 const BANK_PREVIEW = 6;
 
@@ -39,7 +35,6 @@ export default function TranslationPage() {
   const features = useFeatures();
   const aiOpen = features.auth && features.ai;
   const isDesktop = useIsDesktop();
-  const [slot, slotRef] = useSlotTarget();
   const page = getPage('/translation');
   // 桌機的 sticky 篩選列已經有頁內跳轉，標題列右邊的「跳到歷屆試題」不再 render。
   const lists = (
@@ -53,8 +48,8 @@ export default function TranslationPage() {
       </ListSection>
       <ListSection id="exam-questions" title="歷屆試題">
         <p className="text-muted">歷屆學測、指考與參考試卷的中譯英，依考試分開、新到舊排列。</p>
-        {/* 桌機：篩選在整頁共用的篩選列，legend 寫清楚只篩歷屆試題；改了篩選就把這一區捲進畫面。 */}
-        <TranslationPromptList headingLevel={3} {...(isDesktop ? EXAM_FILTER_DESKTOP : {})} />
+        {/* 篩選就在這一區的標題下面，只篩這份列表。 */}
+        <TranslationPromptList headingLevel={3} filterLegend="歷屆試題的考試" />
       </ListSection>
     </>
   );
@@ -71,13 +66,9 @@ export default function TranslationPage() {
                 { href: '#bank-questions', label: '本站仿真題' },
                 { href: '#exam-questions', label: '歷屆試題' },
               ]}
-              slotRef={slotRef}
-              filterLabel="歷屆試題"
             />
             <ListOrigin value="/translation">
-              <SlotProvider name="kind-filter" target={slot}>
-                {lists}
-              </SlotProvider>
+              {lists}
             </ListOrigin>
           </div>
           {info}

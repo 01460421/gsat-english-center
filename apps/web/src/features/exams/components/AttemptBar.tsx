@@ -1,17 +1,17 @@
 /**
  * 作答工具列的共用外殼（docs/design/highlighter-redesign.md §4）：英文、數學、社會、模擬考、題庫練習都用這一條。
- *   桌機一行  模式｜計時｜題號列｜已答 n／N（按了打開全部題號）｜交卷；一行放不下所有題號時，題號列自己一行、和題目同寬
+ *   桌機一行  模式｜計時｜題號列｜已答 n／N（按了打開全部題號）｜交卷；題數多時題號另外排，全部看得到、不用捲：
+ *             一題接一題的頁（reading）右邊留白夠寬就排成方格放在留白裡，不夠寬或左右對照的頁（wide）折成兩三行
  *   手機兩行  計時、已答、交卷｜題號列（橫向捲動；視窗不到 700px 高時收起來，按「已答」一樣找得到每一題）
- * 題號列在桌機放整份的題號，看得到幾題就幾題，跟著目前在寫的那一題捲；手機一次放一個大題（題數少的整組放）。
+ * 題號列在桌機放整份的題號；手機一次放一個大題（題數少的整組放）。題號另外排時在 DOM 裡放最後，Tab 順序和畫面相同。
  * 全部題號依大題分段放在面板裡。
  * 高度寫進 --session-bar-h，捲到某一題時不會被蓋住。
  */
 import { Check, ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { useLocation } from 'react-router';
 import { useStickyHeightVar } from '../../../components/desktop/scroll';
 import { useIsDesktop } from '../../../lib/media';
-import { desktopWidthMode } from '../../../lib/desktopLayout';
+import { useWidthMode } from '../../../lib/contentWidth';
 import { btn } from '../../../components/ui/buttons';
 import { QuestionStrip, type QuestionStripItem } from '../../../components/ui/QuestionStrip';
 import { Sheet } from '../../../components/ui/Sheet';
@@ -19,8 +19,8 @@ import { Sheet } from '../../../components/ui/Sheet';
 /** 整組不到這麼多題就不分大題，題號列一次全放。 */
 const WHOLE_STRIP_MAX = 12;
 
-/** 一題接一題的作答頁（46rem）：工具列一行裡留給題號列的位置放得下幾題（一題 40px）；更多就讓題號列自己一行。 */
-const READING_ROW_MAX = 7;
+/** 工具列一行裡留給題號列的位置放得下幾題（一題 40px）；更多就讓題號另外排。 */
+const INLINE_MAX = { reading: 7, standard: 10, wide: 12 } as const;
 
 /** 作答中的頁首：短名稱與題數排在一行，把畫面留給題目。 */
 export const compactHeaderCls = 'mb-2 flex flex-wrap items-baseline gap-x-3';
@@ -94,7 +94,17 @@ export function AttemptBar({
     sections.find((s) => (currentSectionId ? s.id === currentSectionId : s.items.some((i) => i.id === currentId))) ?? sections[0];
   const isDesktop = useIsDesktop();
   const strip = isDesktop || all.length <= WHOLE_STRIP_MAX ? all : (section?.items.filter((i) => i.name === undefined) ?? []);
-  const twoRows = desktopWidthMode(useLocation().pathname) === 'reading' && strip.length > READING_ROW_MAX;
+  const width = useWidthMode();
+  const apart = strip.length > INLINE_MAX[width];
+  const numbers = strip.length > 0 && (
+    <QuestionStrip
+      items={strip}
+      currentId={currentId}
+      onSelect={onJump}
+      layout={!apart ? 'line' : width === 'reading' ? 'rail' : 'rows'}
+      className={`w-full max-lg:[@media(max-height:43.7rem)]:hidden ${apart ? '' : 'order-last lg:order-none lg:w-auto lg:flex-1'}`}
+    />
+  );
   const pick = (id: string) => {
     if (sheetSelect?.(id)) return;
     setTarget(id);
@@ -107,17 +117,10 @@ export function AttemptBar({
       data-mock-toolbar={mock ? '' : undefined}
       className="sticky top-14 z-10 -mx-4 border-b border-line bg-bg px-4 py-1.5 lg:top-0 lg:page-bar lg:border-b-0 lg:py-2"
     >
-      <div className={`flex flex-wrap items-center gap-x-4 ${twoRows ? '' : 'lg:flex-nowrap'} lg:gap-x-5`}>
+      <div className={`flex flex-wrap items-center gap-x-4 ${apart ? '' : 'lg:flex-nowrap'} lg:gap-x-5`}>
         <span className="hidden text-meta whitespace-nowrap text-muted lg:inline">{mode}</span>
         {clock}
-        {strip.length > 0 && (
-          <QuestionStrip
-            items={strip}
-            currentId={currentId}
-            onSelect={onJump}
-            className={`order-last w-full max-lg:[@media(max-height:43.7rem)]:hidden ${twoRows ? '' : 'lg:order-none lg:w-auto lg:flex-1'}`}
-          />
-        )}
+        {!apart && numbers}
         <button
           type="button"
           aria-haspopup="dialog"
@@ -132,6 +135,7 @@ export function AttemptBar({
         </button>
         {extra}
         <div className="ml-auto flex min-w-0 items-center lg:ml-0">{action}</div>
+        {apart && numbers}
       </div>
       {children}
       <Sheet open={open} onClose={() => setOpen(false)} title="題號">

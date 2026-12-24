@@ -36,6 +36,7 @@ import { ChevronRight, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { ApiRequestError, loginHref, useFeatures, useMe } from '../../../lib/api';
+import { useIsDesktop } from '../../../lib/media';
 import { APP_NAME } from '../../../modules';
 import { AiAccessNotice, QuotaSummary, taskPoints } from '../components/AiAccessPanel';
 import { EssaySelfAssess } from '../components/EssaySelfAssess';
@@ -659,6 +660,7 @@ function CustomEssayAttempt() {
     min_words: check.ok ? check.value.min_words : null,
     max_words: check.ok ? check.value.max_words : null,
   };
+  const isDesktop = useIsDesktop();
   const showConfirm = confirmingReq !== null && pendingAny;
   // 桌機：字數或段數有提醒時，送出前先確認（components/SubmitGuard.tsx）；確定之後照舊走題目要求的確認（submitTyped）。
   const warnings = customSubmitWarnings(length, hints, minWords);
@@ -677,7 +679,10 @@ function CustomEssayAttempt() {
     <div className="space-y-6">
       <header>
         <title>{`自訂題目作文｜寫作練習｜${APP_NAME}`}</title>
-        <h1 className="text-title lg:text-title-lg">自訂題目作文</h1>
+        {/* 桌機：和歷屆試題、本站仿真的列表同一個標題（WritingListBar.tsx），換分頁時標題與分頁都不動。 */}
+        <h1 aria-label={isDesktop ? '英文作文：自訂題目' : undefined} className="text-title lg:text-title-lg">
+          {isDesktop ? '英文作文' : '自訂題目作文'}
+        </h1>
         <SourceTabs kind="essay" current="custom" />
         <p className="mt-4 max-w-3xl text-muted">{customOpen ? CUSTOM_INTRO : CUSTOM_INTRO_SELF_ONLY}</p>
       </header>
@@ -911,7 +916,7 @@ function CustomEssayAttempt() {
             </p>
           )}
           {error && <ErrorMessage view={error} />}
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
             <ConfirmButton
               triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"

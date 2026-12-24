@@ -31,13 +31,15 @@ describe('desktopWidthMode', () => {
   });
 
   it('三種寬度（docs/design/desktop-polish.md §9.1）', () => {
-    for (const path of ['/math/gsat-matha-113', '/math/gsat-matha-113/results', '/math/units', '/social/gsat-social-113', '/social/units', '/science/gsat-nat-115', '/science/units/physics/x']) {
-      expect(desktopWidthMode(path), path).toBe('reading');
+    // 開始畫面、單元清單與成績和列表同寬；作答中才由頁面換成 reading 或 wide（lib/contentWidth.ts）。
+    for (const path of ['/math/gsat-matha-113', '/math/gsat-matha-113/results', '/math/units', '/social/gsat-social-113', '/social/units', '/science/gsat-nat-115', '/exams/gsat-115', '/mock/gsat-115']) {
+      expect(desktopWidthMode(path), path).toBe('standard');
     }
+    expect(desktopWidthMode('/science/units/physics/x')).toBe('reading');
     for (const path of ['/', '/words', '/chat', '/settings', '/about', '/account', '/privacy', '/admin', '/assistant', '/mock/report/x', '/no-such-page']) {
       expect(desktopWidthMode(path), path).toBe('standard');
     }
-    for (const path of ['/exams/gsat-115', '/mock/gsat-115', '/practice/reading/basic', '/assistant/case/case-1']) {
+    for (const path of ['/practice/reading/basic', '/assistant/case/case-1', '/writing/essay/gsat-115', '/writing/essay/ai/1d423d']) {
       expect(desktopWidthMode(path), path).toBe('wide');
     }
   });
@@ -46,7 +48,7 @@ describe('desktopWidthMode', () => {
     const groups = [
       EXAM_TABS.map((t) => t.path),
       ['/practice', '/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed', '/practice/cloze/top'],
-      ['/writing', '/translation', '/composition', '/zh-writing', '/writing/translation', '/writing/essay/ai', '/writing/essay/gsat-115', '/writing/essay/custom', '/writing/submissions/sub-1'],
+      ['/writing', '/translation', '/composition', '/zh-writing', '/writing/translation', '/writing/essay/ai', '/writing/translation/gsat-115', '/writing/essay/custom', '/writing/submissions/sub-1'],
     ];
     for (const paths of groups) expect(new Set(paths.map(desktopWidthMode)).size, paths.join(' ')).toBe(1);
   });

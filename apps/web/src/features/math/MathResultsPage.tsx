@@ -10,10 +10,11 @@ import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
-import { calloutCls } from '../../components/ui/Card';
+import { calloutCls, resultCardCls } from '../../components/ui/Card';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
+import { useIsDesktop } from '../../lib/media';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import type { AttemptStore } from '../exams/attempt';
@@ -25,6 +26,7 @@ import { mathItemAnchorId } from './components/MathItem';
 import { Tex } from './components/MathText';
 import { formatDuration } from './components/PaperToolbar';
 import { ClearControl } from './components/ClearControl';
+import { MathToolbar } from './components/MathToolbar';
 import { SelfAssess } from './components/SelfAssess';
 import { MathSourceNote, PaperHeader, PaperSections, ReferenceFormulas, goToMathItem, sectionAnchorId } from './components/PaperParts';
 import { SolutionsProvider } from './solutions';
@@ -76,7 +78,8 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className="border-t border-line pt-6">
+    <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
+      <div className={resultCardCls}>
       <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
@@ -111,6 +114,7 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
             {score.answeredCount}／{score.autoCount}
           </p>
         </div>
+      </div>
       </div>
       {selfDone.length > 0 && score.manualMax > 0 && (
         <p className="mt-4">
@@ -220,10 +224,13 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
   );
 }
 
+const NOOP = () => undefined;
+
 function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   const navigate = useNavigate();
   const [selfScores, setSelfScores] = useState<SelfScores>(() => loadSelfScores(paper.id));
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const isDesktop = useIsDesktop();
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
@@ -241,6 +248,8 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   return (
     <AttemptContext value={store}>
       <div className="space-y-8">
+        {/* 桌機：和社會、自然一樣，工具列與題號留在成績上面，可以直接跳到某一題的檢討。 */}
+        {isDesktop && <MathToolbar paper={paper} onSubmitted={NOOP} />}
         <Summary paper={paper} selfScores={selfScores} headingRef={headingRef} />
         <div className={`${buttonRowCls} gap-x-4`}>
           <Link to={`/math${subjectSearch(paper)}`} className={btn('secondary', 'sm')}>
@@ -264,6 +273,8 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
 }
 
 function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
+  // 桌機的標題和作答中、和社會、自然的成績一樣短。
+  const isDesktop = useIsDesktop();
   const paper = use(promise);
   use(loadKatex());
   const [store] = useState(() => {
@@ -273,7 +284,7 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
   return (
     <>
       <title>{`${mathShortName(paper)} 成績與詳解｜${mathExamName(paper)}｜${APP_NAME}`}</title>
-      <PaperHeader paper={paper} subtitle="成績與詳解" />
+      <PaperHeader paper={paper} subtitle="成績與詳解" compact={isDesktop} />
       {store ? (
         <Results paper={paper} store={store} />
       ) : (
@@ -295,7 +306,7 @@ export default function MathResultsPage() {
   const promise = useMemo(() => loadMathPaper(paperId), [paperId, retry]);
   return (
     <article>
-      <Link to={`/math/${paperId}`} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={`/math/${paperId}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         回到卷子
       </Link>
@@ -307,7 +318,7 @@ export default function MathResultsPage() {
         }}
         renderError={(error) =>
           error instanceof DataLoadError && error.kind === 'not_found' ? (
-            <section className="py-6">
+            <section className="py-6 lg:pt-0">
               <title>{`找不到這份卷子｜${APP_NAME}`}</title>
               <h1 className="text-title">找不到這份卷子</h1>
               <Link to={`/math${listLinkFor(paperId).search}`} className={btn('primary', 'md', 'mt-5')}>

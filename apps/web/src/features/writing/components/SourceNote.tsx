@@ -33,7 +33,7 @@ export function SourceNote({ exam, extra }: { exam: WritingExamRef & { answer_sh
 
 export function PromptNotFound({ backTo, backLabel }: { backTo: string; backLabel: string }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <h1 className="text-title">找不到這個題目</h1>
       <p className="mt-2 text-muted">網址裡的考卷代號可能打錯了，或是這份考卷沒有這種題目。</p>
       <Link to={backTo} className={`mt-4 ${primaryButton}`}>

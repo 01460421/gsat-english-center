@@ -14,6 +14,7 @@ import { ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { dataErrorMessage } from '../../data/client';
+import { useIsDesktop } from '../../lib/media';
 import { APP_NAME } from '../../modules';
 import { AiAccessNotice, QuotaSummary, taskPoints } from './components/AiAccessPanel';
 import { EssayPromptView } from './components/EssayPromptView';
@@ -106,6 +107,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
     setDraft(next);
   };
   const access = useAiAccess();
+  const isDesktop = useIsDesktop();
   const errorView = useErrorView();
   const { quota, refresh: refreshQuota } = useQuota(access.state === 'ready');
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
@@ -208,9 +210,14 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
       <HandoffApplied applied={handoff.applied} />
 
+      {/* 桌機左右對照：左邊題目（自己捲動），右邊作答；手機由上往下。 */}
+      <div className="space-y-6 lg:@ws/main:grid lg:@ws/main:grid-cols-2 lg:@ws/main:gap-12 lg:@ws/main:space-y-0">
+      <div tabIndex={isDesktop ? 0 : undefined} role={isDesktop ? 'region' : undefined} aria-label={isDesktop ? '題目與提示' : undefined} className="scroll-hint min-w-0 space-y-6 lg:@ws/main:sticky lg:@ws/main:top-4 lg:@ws/main:max-h-[calc(100dvh-2rem)] lg:@ws/main:self-start lg:@ws/main:overflow-y-auto lg:@ws/main:pr-2">
       <EssayPromptView prompt={prompt} />
       <ExemplarsButton target={title} group={groupId} hint />
 
+      </div>
+      <div className="min-w-0 space-y-6">
       {/* 切換按鈕（aria-pressed），和辨識確認的「逐行／整篇」同一種做法；不用 tab 角色（沒有方向鍵操作的分頁會誤導讀屏）。 */}
       <div role="group" aria-label="作答方式" className={segmentedTrackCls}>
         {(['typed', 'photo'] as const).map((m) => (
@@ -301,7 +308,7 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
             <AiAccessNotice access={access} compact />
           )}
           {error && <ErrorMessage view={error} />}
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
             <ConfirmButton
               triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"
@@ -375,6 +382,9 @@ function EssayAttempt({ prompt }: { prompt: EssayPrompt }) {
           />
         </div>
       )}
+
+      </div>
+      </div>
 
       <SourceNote exam={prompt} extra="，圖片改以文字描述" />
     </div>

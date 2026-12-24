@@ -70,7 +70,7 @@ function SectionRow({
           </p>
         )}
         {(!collapsible || expanded) && (
-          <ul id={listId} className="flex flex-wrap gap-1.5">
+          <ul id={listId} className="flex flex-wrap gap-1">
             {labels.map((label) => (
               <li key={label}>
                 <button type="button" onClick={() => onJump(label)} aria-label={`回到${questionTitle(label)}`} className={chipClassName}>
@@ -90,12 +90,15 @@ export function UnansweredList({
   onJump,
   heading = '未作答（點題號回去作答）',
   collapseOver = 10,
+  twoColumns = false,
   chipClassName = 'inline-flex min-h-9 min-w-9 items-center justify-center rounded-nav border border-line-strong bg-surface px-1.5 text-meta tabular-nums hover:border-primary hover:bg-surface-2',
 }: {
   groups: readonly { section: SectionEntry; labels: readonly string[] }[];
   onJump: (label: string) => void;
   heading?: string;
   collapseOver?: number;
+  /** 放在工具列下面（整頁寬）時排成兩欄；對話框裡一欄。 */
+  twoColumns?: boolean;
   chipClassName?: string;
 }) {
   const headingId = useId();
@@ -105,9 +108,11 @@ export function UnansweredList({
       <h3 id={headingId} className="text-sm font-semibold">
         {heading}
       </h3>
-      {groups.map(({ section, labels }) => (
-        <SectionRow key={section.id} section={section} labels={labels} onJump={onJump} collapseOver={collapseOver} chipClassName={chipClassName} />
-      ))}
+      <div className={twoColumns ? 'grid grid-cols-2 gap-x-10 gap-y-1.5' : 'space-y-1.5'}>
+        {groups.map(({ section, labels }) => (
+          <SectionRow key={section.id} section={section} labels={labels} onJump={onJump} collapseOver={collapseOver} chipClassName={chipClassName} />
+        ))}
+      </div>
     </section>
   );
 }

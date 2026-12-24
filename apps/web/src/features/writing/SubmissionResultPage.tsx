@@ -903,7 +903,7 @@ function SubmissionView({ id }: { id: string }) {
       {actionError && <ErrorMessage view={actionError} />}
 
       {canDelete && (
-        <div className="flex justify-end">
+        <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
           <ConfirmButton triggerClassName={btn('danger-ghost', 'sm')} label="刪除這份紀錄" question="確定要刪除這份作答與批改結果嗎？刪除後無法復原。" confirmLabel="確定刪除" onConfirm={() => void remove()} disabled={busy} />
         </div>
       )}

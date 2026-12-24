@@ -365,19 +365,19 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="lg:flex lg:flex-col">
         <title>{`${label}${kind ? '' : '模擬考'}成績單｜${APP_NAME}`}</title>
-        <p className="text-meta text-muted">{kind ? `學習助手加強卷・卷號 ${paper.code}` : `模擬考成績單・${paper.exam.title}`}</p>
-        <h1 id={titleId} className="mt-1 text-title lg:text-title-lg">
+        <p className="text-meta text-muted lg:order-1 lg:mt-1">{kind ? `學習助手加強卷・卷號 ${paper.code}` : `模擬考成績單・${paper.exam.title}`}</p>
+        <h1 id={titleId} className="mt-1 text-title lg:mt-0 lg:text-title-lg">
           {label}
           {kind ? '' : '模擬考'}成績單
         </h1>
-        <p className="mt-1 text-meta text-muted">
+        <p className="mt-1 text-meta text-muted lg:order-2">
           卷號 {paper.code}・{record.submittedAt ? formatDateTime(record.submittedAt) : ''}・{record.strict ? '實考模式' : '考試模式'}・用時 {formatDuration(report.usedSec)}
           {report.awaySec > 0 ? `（含離開頁面 ${formatDuration(report.awaySec)}）` : ''}・{record.submitReason ? REASON_TEXT[record.submitReason] : ''}
         </p>
         {record.submitReason === 'expired' && (
-          <p className={alertCls('info', 'mt-3')}>已超過作答時間，以最後存檔的作答計分。</p>
+          <p className={alertCls('info', 'mt-3 lg:order-3')}>已超過作答時間，以最後存檔的作答計分。</p>
         )}
       </header>
 
@@ -550,7 +550,7 @@ function ReportBody({ paper, initial }: { paper: BankPaper; initial: MockAttempt
 
 function Message({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`${title}｜${APP_NAME}`}</title>
       <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>

@@ -13,6 +13,7 @@ import { forgetFailedLoads } from '../../data/client';
 import { loadExam, type Exam } from '../../data/exams';
 import { loadScoreScales, scaleForYear, type ScoreScales } from '../../data/scoreScales';
 import { useTimedSession } from '../../lib/timedSession';
+import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import { ExamContext } from '../exams/ExamContext';
@@ -219,6 +220,8 @@ function ActiveExam(props: ActiveExamProps) {
 }
 
 function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon, onTakeOver }: ActiveExamProps) {
+  // 作答中左右對照（選文｜題目），用寬的版面；開考前和列表同寬。
+  useContentWidth('wide');
   const index = paperIndex(exam);
   const strict = useMockMeta((m) => m.strict);
   const activeSectionId = useMockMeta((m) => m.activeSectionId);
@@ -365,7 +368,7 @@ function ActiveExamBody({ exam, paper, session, resumed, onSubmitted, onAbandon,
           )}
         </nav>
         {!readOnly && (
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:justify-start">
             <AbandonControl
               onAbandon={() => {
                 session.discard();
@@ -500,7 +503,7 @@ function Loading({ label }: { label: string }) {
 
 function PaperNotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這份模擬考｜${APP_NAME}`}</title>
       <h1 className="text-title lg:text-title-lg">找不到這份模擬考</h1>
       <p className="mt-2 text-muted">網址裡的卷別代號可能打錯了。目前的模擬考是 111–115 學測與 115 參考試卷。</p>

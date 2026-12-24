@@ -352,7 +352,7 @@ function Chip({
       <LetterBubble letter={letter} pressed={pressed} dimmed={used} />
       <span className={`min-w-0 ${used ? 'text-muted' : ''}`}>
         <RichText text={text} variant="inline" className={`inline leading-snug ${long ? 'text-[1.0625rem]' : 'text-lg'}`} lang="en" />
-        {usedBy !== undefined && <span className="block font-sans text-xs">（已用於{questionTitle(usedBy)}）</span>}
+        {usedBy !== undefined && <span className="block font-sans text-xs lg:whitespace-nowrap">（已用於{questionTitle(usedBy)}）</span>}
       </span>
     </button>
   );
@@ -579,9 +579,9 @@ export function BankGroup({ group }: { group: QuestionGroup }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-6 lg:@wide/main:grid-cols-2 lg:@wide/main:gap-8">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6 lg:@wide/main:grid-cols-2 lg:@wide/main:gap-8">
         <div className="min-w-0 break-words lg:pr-2">{stimulus}</div>
-        <div className="border-t border-line pt-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 [scrollbar-width:thin]">
+        <div className="scroll-hint border-t border-line pt-4 lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 [scrollbar-width:thin]">
           <h4 className="text-card font-bold">選項</h4>
           <p className="mt-1 text-meta text-muted">
             先點文中的空格，再點選項填入；也可以把選項拖到空格上。用過的選項會變灰，再點一次會改放到目前的空格。

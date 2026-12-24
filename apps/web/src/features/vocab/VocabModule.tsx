@@ -22,17 +22,19 @@ import { QuizView } from './views/QuizView';
 import { StudyView } from './views/StudyView';
 import { WordDetailView } from './views/WordDetailView';
 import { LoadingBlock } from './ui/common';
+import { useIsDesktop } from '../../lib/media';
 import { SubNav } from '../../components/ui/Tabs';
 
 /** 做成講義的頁面（docs/design/vocab-handout.md §5.2）：選項、選句與 PDF 都在這個 lazy chunk 裡，一般的單字頁不必下載。 */
 const HandoutView = lazy(() => import('./views/HandoutView'));
 
 function TabNav({ current, wordOpen }: { current: VocabTab; wordOpen: boolean }) {
-  // wordOpen：單字卡或講義頁蓋過了分頁內容，分頁列就不標示目前頁。
+  // wordOpen：單字卡或講義頁蓋過了分頁內容。手機不標示目前頁；桌機照樣標出從哪一個分頁打開的。
+  const isDesktop = useIsDesktop();
   return (
     <SubNav
       label="單字功能"
-      items={VOCAB_TABS.map((t) => ({ to: { search: vocabSearch(t.id) }, label: t.label, current: t.id === current && !wordOpen }))}
+      items={VOCAB_TABS.map((t) => ({ to: { search: vocabSearch(t.id) }, label: t.label, current: t.id === current && (isDesktop || !wordOpen) }))}
     />
   );
 }

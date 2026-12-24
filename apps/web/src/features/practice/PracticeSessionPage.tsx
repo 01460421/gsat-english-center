@@ -14,7 +14,7 @@ import { btn } from '../../components/ui/buttons';
 
 function BackLink() {
   return (
-    <Link to="/practice" className={btn('link', 'sm', 'gap-1')}>
+    <Link to="/practice" className={btn('link', 'sm', 'gap-1 lg:mb-1')}>
       <ChevronLeft aria-hidden="true" className="size-4" />
       題庫練習
     </Link>
@@ -23,7 +23,7 @@ function BackLink() {
 
 function NotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這個練習｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這個練習</h1>
       <p className="mt-2 text-muted">網址裡的題型或難度可能打錯了。</p>

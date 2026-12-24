@@ -12,7 +12,7 @@ export function SplitView({ passage, children }: { passage: ReactNode; children:
         tabIndex={0}
         role="region"
         aria-label="選文"
-        className="min-w-0 pb-6 break-words lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:pr-8 lg:pb-2 [scrollbar-width:thin]"
+        className="scroll-hint min-w-0 pb-6 break-words lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:pr-8 lg:pb-2 [scrollbar-width:thin]"
       >
         {passage}
       </div>

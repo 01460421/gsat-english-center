@@ -133,11 +133,12 @@ export function StartScreen({ paper, exam, onStart }: { paper: MockPaper; exam: 
 
   return (
     <div className="space-y-6">
-      <header>
+      {/* 桌機：標題在最上面（和其他有返回連結的頁同一個高度），小字接在後面。 */}
+      <header className="lg:flex lg:flex-col">
         <title>{`${heading}｜${APP_NAME}`}</title>
-        <p className="text-meta text-muted">{paper.bank?.kicker ?? `模擬考・${exam.title}`}</p>
-        <h1 className="mt-1 text-title lg:text-title-lg">{heading}</h1>
-        <p className="mt-1 text-muted tabular-nums">
+        <p className="text-meta text-muted lg:order-1 lg:mt-1">{paper.bank?.kicker ?? `模擬考・${exam.title}`}</p>
+        <h1 className="mt-1 text-title lg:mt-0 lg:text-title-lg">{heading}</h1>
+        <p className="mt-1 text-muted tabular-nums lg:order-2">
           {duration} 分鐘・滿分 {exam.full_score} 分・{count} 題
         </p>
       </header>

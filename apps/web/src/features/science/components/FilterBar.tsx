@@ -25,7 +25,7 @@ function Pills<T extends string>({ legend, value, options, onChange }: { legend:
       <legend className={labelCls}>{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {[{ value: null, label: '全部' }, ...options].map((o) => (
-          <ChoiceChip key={o.value ?? 'all'} name={name} checked={value === o.value} onChange={() => onChange(o.value)} className="min-h-11! lg:min-h-9!">
+          <ChoiceChip key={o.value ?? 'all'} name={name} checked={value === o.value} onChange={() => onChange(o.value)}>
             {o.label}
           </ChoiceChip>
         ))}
@@ -73,13 +73,12 @@ export function FilterBar({
           onChange={(field) => onChange({ ...filter, field, unit: filter.unit !== null && inField(field)[filter.unit] ? filter.unit : null })}
         />
       )}
-      {levels.length > 0 && <Pills legend="難度" value={filter.level} options={levels.map((l) => ({ value: l, label: l }))} onChange={(level) => onChange({ ...filter, level })} />}
       {byUnit && (
         <div className="min-w-0">
           <label htmlFor={unitId} className={labelCls}>
             單元
           </label>
-          <Select compact id={unitId} wrapperClassName="w-full sm:w-72" className="w-full" value={filter.unit ?? ''} onChange={(e) => onChange({ ...filter, unit: e.currentTarget.value || null })}>
+          <Select compact id={unitId} wrapperClassName="w-full sm:w-72 lg:w-60" className="w-full" value={filter.unit ?? ''} onChange={(e) => onChange({ ...filter, unit: e.currentTarget.value || null })}>
             <option value="">全部單元</option>
             {units.map((g) => (
               <optgroup key={g.field} label={fieldGroupLabel(g.field)}>
@@ -93,6 +92,7 @@ export function FilterBar({
           </Select>
         </div>
       )}
+      {levels.length > 0 && <Pills legend="難度" value={filter.level} options={levels.map((l) => ({ value: l, label: l }))} onChange={(level) => onChange({ ...filter, level })} />}
     </>
   );
   const miss = submitted && <Check checked={filter.miss} onChange={(e) => onChange({ ...filter, miss: e.currentTarget.checked })} label="只看沒拿滿分的選擇題" />;

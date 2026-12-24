@@ -18,13 +18,15 @@ export interface LayoutReport {
   footer: LayoutBox;
   /** 內容區裡畫出來的東西的左右緣；黏在頂端的列不算，頁尾不算。 */
   ink: LayoutBox;
-  /** 作答工具列、篩選列裡面那一排的左右緣。 */
+  /** 作答工具列、篩選列裡面那一排的左右緣（放在右邊留白裡的題號方格不算）。 */
   bars: LayoutBox[];
   /** 超出內容區左右緣（容許選中列的淡底往外一點）的元素。 */
   outside: string[];
   /** 互相重疊的文字（同一個畫面裡）。 */
   overlaps: string[];
-  /** 整頁水平溢出幾 px。 */
+  /** 第一個 <h1> 的上緣（頁面座標）；只給讀報器的不算，是 null。 */
+  titleTop: number | null;
+  /** 整頁水平溢出幾 px（要用畫得出捲軸的瀏覽器量，見 desktop-layout.spec.ts 的 --hide-scrollbars）。 */
   overflow: number;
   /** 最長的一行中文有幾個字寬（rem），和它的開頭。 */
   longest: { rem: number; text: string };
@@ -120,6 +122,8 @@ export async function measureLayout(page: Page): Promise<LayoutReport> {
       }
     }
     const f = footerNav.getBoundingClientRect();
+    const h1 = container.querySelector<HTMLElement>('h1');
+    const h1Box = h1 && !h1.closest('.sr-only') ? h1.getBoundingClientRect() : null;
     return {
       space,
       content,
@@ -127,7 +131,7 @@ export async function measureLayout(page: Page): Promise<LayoutReport> {
       ink,
       bars: bars.map((b) => {
         const kids = Array.from(b.matches('[data-attempt-bar]') ? (b.firstElementChild?.children ?? []) : b.children)
-          .filter((k) => k.checkVisibility())
+          .filter((k) => k.checkVisibility() && getComputedStyle(k).position !== 'absolute')
           .map((k) => k.getBoundingClientRect())
           .filter((r) => r.width > 0);
         return { left: Math.min(...kids.map((r) => r.left)), right: Math.max(...kids.map((r) => r.right)) };
@@ -135,6 +139,7 @@ export async function measureLayout(page: Page): Promise<LayoutReport> {
       outside: outside.slice(0, 5),
       overlaps: overlaps.slice(0, 5),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      titleTop: h1Box && h1Box.width > 2 ? h1Box.top + scrollY : null,
       longest,
     };
   }, BLEED_PX);

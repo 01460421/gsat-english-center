@@ -193,7 +193,8 @@ test.describe('加強卷', () => {
     await expect(page.getByRole('heading', { level: 1, name: '加強卷' })).toBeVisible();
     await expect(page.getByRole('radio', { name: /弱點加強卷/ })).toBeDisabled();
     await expectNoHorizontalOverflow(page, testInfo.project.name === 'mobile');
-    await page.getByRole('button', { name: '先做一份診斷卷' }).click();
+    // 桌機：選好的卷別就是診斷卷，右邊的「組卷」是唯一的主要動作；手機照舊在說明下面。
+    await page.getByRole('button', { name: testInfo.project.name === 'mobile' ? '先做一份診斷卷' : /^組卷：診斷卷/ }).click();
     await expect(page).toHaveURL(/\/mock\/bk2-m-[0-9a-hjkmnp-tv-z]{77}$/);
     await expect(page.getByTestId('paper-info')).toContainText('這份是診斷卷');
     await expect(page.getByRole('heading', { level: 1, name: /^診斷卷（.+）$/ })).toBeVisible();

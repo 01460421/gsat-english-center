@@ -323,12 +323,11 @@ function BankListPage({ section }: { section: BankWritingSection }) {
       ? `兩句都寫完，就能對照參考譯文與評分規準${aiOpen ? '；登入並通過申請後，也能送 AI 批改' : ''}。`
       : `寫完可以對照評分重點與兩篇範文${aiOpen ? `；登入並通過申請後，也能送 AI 批改${features.ocr ? '或拍照上傳手寫稿' : ''}` : ''}。`;
   if (isDesktop) {
-    // 桌機（docs/design/desktop-ui.md §5.6）：返回連結、標題、來源分頁與難度切換收成一列 sticky 篩選列，
-    // AI 標章和說明併成一行；段落限寬。
+    // 桌機（docs/design/desktop-ui.md §5.6）：標題與來源分頁固定，難度切換在下面的 sticky 篩選列。
     return (
       <article className="max-lg:[&_footer]:max-w-3xl max-lg:[&_p]:max-w-3xl">
         <title>{`${title}｜${APP_NAME}`}</title>
-        <WritingListBar title={title} kind={section === 'translation' ? 'translation' : 'essay'} current="bank" slotRef={slotRef} />
+        <WritingListBar kind={section === 'translation' ? 'translation' : 'essay'} current="bank" slotRef={slotRef} />
         <p className="mt-4 text-muted">{description}</p>
         <AiGroupBadge />
         <SlotProvider name="tier-picker" target={slot}>

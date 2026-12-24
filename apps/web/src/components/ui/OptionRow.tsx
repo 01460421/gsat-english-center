@@ -113,17 +113,20 @@ export function OptionList({
   label,
   labelledBy,
   className,
+  grid = false,
   children,
 }: {
   type?: 'radio' | 'checkbox';
   label?: string;
   labelledBy?: string;
   className?: string;
+  /** 選項都很短（詞彙題）：桌機排成 2×2，主要區域夠寬時排成一列；手機照樣一欄。 */
+  grid?: boolean;
   children: ReactNode;
 }) {
   return (
     <div role={type === 'radio' ? 'radiogroup' : 'group'} aria-label={label} aria-labelledby={labelledBy} className={className}>
-      <ul role="presentation" className="space-y-1">
+      <ul role="presentation" className={`space-y-1${grid ? ' lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-1 lg:space-y-0 lg:@wide/main:grid-cols-4' : ''}`}>
         {children}
       </ul>
     </div>

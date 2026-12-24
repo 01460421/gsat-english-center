@@ -16,6 +16,7 @@ import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { loadKatex } from '../math/katex';
+import { useContentWidth } from '../../lib/contentWidth';
 import { clearScienceAttempt, loadScienceAttempt, scienceAttemptPersistence, submitScienceAttempt } from './attempt';
 import { FilterBar } from './components/FilterBar';
 import { PaperSections, ReferenceBlock, SourceNote, goToScienceItem, useScienceSections } from './components/PaperParts';
@@ -33,6 +34,8 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
   const answered = useAttemptSelector((s) => Object.keys(s.answers).length);
   const allAnswers = useAttemptSelector((s) => s.answers);
   const persisted = useAttemptSelector(() => store.persisted);
+  // 作答中一題接一題（reading）；成績和列表同寬。
+  useContentWidth(submitted ? 'standard' : 'reading');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [params, setParams] = useSearchParams();
   const canFilter = submitted || mode === 'practice';
@@ -105,7 +108,7 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
             <PaperSections set={set} sections={sections} />
           )}
           {!submitted && (
-            <div className="flex justify-end">
+            <div className="flex justify-end lg:justify-start">
               <ClearControl onClear={onClear} question={`確定要清除${what}的作答與計時嗎？`} />
             </div>
           )}

@@ -595,7 +595,7 @@ function Body() {
         intro={<p className="text-muted">依你這台裝置的作答紀錄挑題，組成一份可以線上計時作答、也可以下載 PDF 的卷子。選題由本站的程式完成，不用點數、不用登入。</p>}
       />
 
-      <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6 lg:space-y-0">
+      <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-12 lg:space-y-0">
         <div className="space-y-6">
           <section aria-labelledby={`${id}-kind`} className={`${cardCls} space-y-4`}>
             <h2 id={`${id}-kind`} className="text-section font-bold">
@@ -638,7 +638,8 @@ function Body() {
                   還沒有足夠的作答紀錄可以判斷弱點。先做一份診斷卷：各大題的題型與技能盡量分散，交卷後就能看出哪個大題比較需要加強；技能層級的弱點通常要再累積一兩份練習。
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={diagnostic} aria-disabled={busy || undefined} className={btn('secondary')}>
+                  {/* 桌機：選的就是診斷卷時，右邊已經有「組卷：診斷卷」。 */}
+                  <button type="button" onClick={diagnostic} aria-disabled={busy || undefined} className={btn('secondary', 'md', diagnosticF ? 'lg:hidden' : '')}>
                     先做一份診斷卷
                   </button>
                   <Link to="/practice" className={btn('link')}>

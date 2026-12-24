@@ -12,6 +12,7 @@
  *     （失敗、還在產生）時改讀列表裡最近一版 done 的；一版 done 的都沒有才是「產生第一份報告」。
  *   - 完成時把這一版記成 prefs 的 last_report_id（模考成績單的「用這份模考更新學習報告」）。
  */
+import { useIsDesktop } from '../../lib/media';
 import { ASSIST_STANDARD_LEVELS, taiwanToday, type AssistReportAccepted, type AssistReportDetail, type AssistReportSummary } from '@gsat/shared';
 import { Copy, Printer, RefreshCw } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -113,6 +114,10 @@ function Toolbar({
       setError(await errorView(err, { deleting: true }));
     }
   };
+  const isDesktop = useIsDesktop();
+  const removeButton = detail.status !== 'queued' && detail.status !== 'running' && (
+    <ConfirmButton label="刪除這一版" triggerClassName={btn('danger-ghost', 'sm')} question="確定刪除這一版報告？刪除後無法復原。" confirmLabel="刪除" onConfirm={() => void remove()} />
+  );
   return (
     <div className="report-screen-only space-y-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -144,13 +149,12 @@ function Toolbar({
             {detail.status === 'failed' ? '再產生一次' : '依這版產生新版本'}
           </button>
         )}
+        {isDesktop && removeButton}
       </div>
       <p role="status" className="text-meta text-muted">
         {copyState === 'done' ? '已複製報告的文字（開頭與結尾附 AI 聲明）。' : copyState === 'failed' ? '這個瀏覽器不能複製，請改用列印。' : ''}
       </p>
-      {detail.status !== 'queued' && detail.status !== 'running' && (
-        <ConfirmButton label="刪除這一版" triggerClassName={btn('danger-ghost', 'sm')} question="確定刪除這一版報告？刪除後無法復原。" confirmLabel="刪除" onConfirm={() => void remove()} />
-      )}
+      {!isDesktop && removeButton}
       {error && <ErrorMessage view={error} />}
     </div>
   );

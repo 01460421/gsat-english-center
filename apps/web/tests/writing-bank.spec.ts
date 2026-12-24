@@ -185,7 +185,7 @@ test('功能全關：列表依難度 → 作答、提示 → 對照前不下載 
   await page.goto('/writing');
   await page.getByRole('main').getByRole('link', { name: /^本站仿真中譯英/ }).click();
   await expect(page).toHaveURL(/\/writing\/translation\/ai$/);
-  await expect(page.getByRole('heading', { level: 1, name: '本站仿真中譯英' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /^(本站仿真中譯英|中譯英：本站仿真題)$/ })).toBeVisible();
   await expect(page.getByText(AI_GROUP_LABEL).first()).toBeVisible();
   const tiers = page.getByRole('group', { name: '難度' });
   await expect(tiers.getByRole('radio', { name: /穩定基礎/ })).toBeChecked();
@@ -252,7 +252,7 @@ test('作文：圖是 <img alt="">（data: URL），figure 裡沒有 svg；列�
   const bankFiles = trackBankRequests(page);
 
   await page.goto('/writing/essay/ai');
-  await expect(page.getByRole('heading', { level: 1, name: '本站仿真作文' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /^(本站仿真作文|英文作文：本站仿真題)$/ })).toBeVisible();
   const card = page.getByRole('link', { name: /打掃時間的分工/ });
   await expect(card).toContainText('附圖 1 張');
   await expectFitsWidth(page, testInfo);

@@ -238,7 +238,7 @@ export function ResultSummary({
 /**
  * 交卷後的「清除作答，重新開始」：會清掉交卷結果、逐題檢討和列表上的「已交卷」紀錄，所以先就地確認一次，
  * 焦點在「取消」（連按 Enter 不會清掉）；Esc 或「取消」收起、焦點回到按鈕（docs/design/desktop-polish.md §3.6、§4.7）。
- * 手機與桌機都要確認（站主決定，§7 第 1 點 (a)）；按鈕在手機維持原本的樣子，桌機是卡片底部右側的紅字按鈕（danger-ghost）。
+ * 手機與桌機都要確認（站主決定，§7 第 1 點 (a)）；按鈕在手機維持原本的樣子，桌機是結果底部、對齊左緣的紅字按鈕（danger-ghost）。
  */
 function RestartControl({ onRestart }: { onRestart: () => void }) {
   const [confirming, setConfirming] = useState(false);
@@ -257,7 +257,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
   };
   if (!confirming) {
     return (
-      <div className="mt-4 flex flex-wrap gap-2 lg:justify-end">
+      <div className="mt-4 flex flex-wrap gap-2 lg:-ml-[0.9375rem]">
         <button
           ref={triggerRef}
           type="button"
@@ -276,7 +276,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
       onKeyDown={(e) => {
         if (e.key === 'Escape') cancel();
       }}
-      className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta lg:justify-end"
+      className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta"
     >
       <p id={questionId} className="w-full font-medium lg:mr-auto lg:w-auto">
         確定要清除這份考卷的作答與成績嗎？清除後無法復原。

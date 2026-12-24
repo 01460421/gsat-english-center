@@ -44,7 +44,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<SocialIndex> }) {
   return (
     <div className="space-y-5">
       {resume && <ResumePaper name={`${resume.paper.year} 社會`} to={`/social/${resume.paper.id}`} answered={resume.answered} total={resume.paper.single_count} />}
-      <Rows>
+      <Rows className="lg:-mt-2 lg:border-b lg:border-line">
         <Row to="/social/units" title="依單元練習" note="把五年考過同一個單元的題目放在一起寫，寫完看詳解。" />
       </Rows>
       <div>

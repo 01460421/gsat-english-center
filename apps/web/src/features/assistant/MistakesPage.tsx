@@ -301,7 +301,7 @@ function Body() {
           讀取作答紀錄中…
         </p>
       ) : rows.length === 0 ? (
-        <div className="max-w-3xl lg:max-w-none border-t border-line pt-6">
+        <div className="max-w-3xl lg:max-w-none border-t border-line pt-6 lg:border-t-0 lg:pt-0">
           <p className="text-section font-bold">還沒有錯題或疑點</p>
           <p className="mt-1 text-muted">做一組題庫練習、一份歷屆試題或模擬考，交卷後答錯的題就會出現在這裡。也可以直接貼上一題問。</p>
           <Link to="/assistant/new" className={btn('link', 'md', 'mt-2')}>

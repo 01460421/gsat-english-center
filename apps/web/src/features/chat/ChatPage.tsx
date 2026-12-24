@@ -437,7 +437,9 @@ function Conversation({ threadId }: { threadId: string | null }) {
   };
   const threads = signedIn ? <ThreadList list={list} currentId={threadId} onDeleted={onDeleted} /> : null;
   // 開著對話時先留好左欄，登入狀態回來才不會把對話往右推。
-  const hasColumn = isDesktop && (threads !== null || (loading && threadId !== null));
+  // 還沒有任何對話時不留空的左欄（標題會被推到右邊）。
+  const noThreads = threadId === null && !list.loading && !list.error && list.threads.length === 0;
+  const hasColumn = isDesktop && ((threads !== null && !noThreads) || (loading && threadId !== null));
 
   const settingsLine = settingsText(subject, aiOpen ? prefs.mode : null, ready && weakFits(subject) ? weakOn : null);
   const attachedToggle =

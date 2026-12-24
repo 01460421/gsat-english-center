@@ -2,7 +2,7 @@
  * 桌機版面依路徑決定的事（docs/design/desktop-ui.md §2.3、§3.2、§4.2）：內容寬度模式、側邊欄的目前位置與自動收合。
  *
  * Layout 不知道 <Routes> 命中哪一條，所以只看 pathname。對照表用路由樣式寫，以 react-router 的 matchPath 比對，
- * 順序與 App.tsx 相同（靜態段 ai、custom、report 排在 :examId、:paperId 前面）。對照表沒有的路徑一律 standard。頁面不能自己改模式，避免 lazy 載入完成後才變寬、畫面跳動。
+ * 順序與 App.tsx 相同（靜態段 ai、custom、report 排在 :examId、:paperId 前面）。對照表沒有的路徑一律 standard。只有「開始畫面 → 作答」的頁在作答中覆寫（lib/contentWidth.ts），其他頁不改，避免 lazy 載入完成後才變寬。
  */
 import { matchPath } from 'react-router';
 import { PAGES } from '../modules';
@@ -60,16 +60,18 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/social', 'standard'],
   ['/science', 'standard'],
   ['/mock', 'standard'],
-  // 英文考卷有選文與題目並排的大題，數學、社會、自然是一題接一題。
-  ['/exams/:examId', 'wide'],
+  // 開始畫面、單元清單與成績和列表同寬；作答中才換寬度（lib/contentWidth.ts）：英文考卷與模擬考有選文與題目並排的大題，
+  // 用 wide；數學、社會、自然一題接一題，用 reading。
+  ['/exams/:examId', 'standard'],
   ['/mock/report/:attemptId', 'standard'],
-  ['/mock/:paperId', 'wide'],
-  ['/math/units', 'reading'],
-  ['/math/:paperId', 'reading'],
-  ['/math/:paperId/results', 'reading'],
-  ['/social/units', 'reading'],
-  ['/social/:paperId', 'reading'],
-  ['/science/:paperId', 'reading'],
+  ['/mock/:paperId', 'standard'],
+  ['/math/units', 'standard'],
+  ['/math/:paperId', 'standard'],
+  ['/math/:paperId/results', 'standard'],
+  ['/social/units', 'standard'],
+  ['/social/:paperId', 'standard'],
+  ['/science/:paperId', 'standard'],
+  // 單元題組打開就是作答。
   ['/science/units/:subject/:unit', 'reading'],
   // 寫作的四頁、題目列表、作答頁與結果頁都同寬：從列表點進去再回來，左右緣不動。作文範文、本站仿真要在 :examId 之前。
   ['/writing', 'standard'],
@@ -83,11 +85,11 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/writing/translation/ai/:code', 'standard'],
   ['/writing/translation/:examId', 'standard'],
   ['/writing/essay/ai', 'standard'],
-  ['/writing/essay/ai/:code', 'standard'],
+  ['/writing/essay/ai/:code', 'wide'],
   ['/writing/essay/custom', 'standard'],
   ['/writing/essay/exemplars', 'standard'],
   ['/writing/essay/exemplars/:id', 'standard'],
-  ['/writing/essay/:examId', 'standard'],
+  ['/writing/essay/:examId', 'wide'],
   ['/writing/submissions/:id', 'standard'],
   // 學習助手：案例頁是左題右解析，其餘和首頁同寬。
   ['/assistant', 'standard'],
@@ -101,29 +103,64 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/admin', 'standard'],
 ];
 
-/**
- * 工作區路由（作答與寫作）：寬度不夠左右對照時自動收合側邊欄。tight：上下留白也縮小，把高度留給題目；
- * 題型頁有頁首，和題型練習的入口頁一樣高，換頁時標題不會上下跳。
- */
-const WORKSPACE_ROUTES: ReadonlyArray<readonly [pattern: string, tight: boolean]> = [
-  ['/vocabulary', false],
-  ['/cloze', false],
-  ['/word-bank', false],
-  ['/structure', false],
-  ['/reading', false],
-  ['/mixed', false],
-  ['/practice/:section/:tier', true],
-  ['/exams/:examId', true],
-  ['/mock/:paperId', true],
-  ['/writing/translation/ai/:code', true],
-  ['/writing/translation/:examId', true],
-  ['/writing/essay/ai/:code', true],
-  ['/writing/essay/custom', true],
-  ['/writing/essay/exemplars/:id', true],
-  ['/writing/essay/:examId', true],
-  ['/writing/submissions/:id', true],
-  ['/assistant/case/:id', true],
+/** 工作區路由（作答與寫作）：寬度不夠左右對照時自動收合側邊欄。 */
+const WORKSPACE_ROUTES: readonly string[] = [
+  '/vocabulary',
+  '/cloze',
+  '/word-bank',
+  '/structure',
+  '/reading',
+  '/mixed',
+  '/practice/:section/:tier',
+  '/exams/:examId',
+  '/mock/:paperId',
+  '/writing/translation/ai/:code',
+  '/writing/translation/:examId',
+  '/writing/essay/ai/:code',
+  '/writing/essay/custom',
+  '/writing/essay/exemplars/:id',
+  '/writing/essay/:examId',
+  '/writing/submissions/:id',
+  '/assistant/case/:id',
 ];
+
+/**
+ * 標題上面有返回連結的頁：上緣少 16px，返回連結排在留白裡。全站的標題因此只有兩個高度：
+ * 沒有返回連結的 32px、有返回連結的 56px（desktop-layout.spec.ts 守門）。
+ */
+const BACK_LINK_ROUTES: ReadonlySet<string> = new Set([
+  '/practice/:section/:tier',
+  '/exams/:examId',
+  '/mock/:paperId',
+  '/mock/report/:attemptId',
+  '/math/units',
+  '/math/:paperId',
+  '/math/:paperId/results',
+  '/social/units',
+  '/social/:paperId',
+  '/science/:paperId',
+  '/science/units/:subject/:unit',
+  '/zh-writing/:id',
+  '/writing/translation',
+  '/writing/essay',
+  '/writing/translation/ai',
+  '/writing/translation/ai/:code',
+  '/writing/translation/:examId',
+  '/writing/essay/ai',
+  '/writing/essay/ai/:code',
+  '/writing/essay/custom',
+  '/writing/essay/exemplars',
+  '/writing/essay/exemplars/:id',
+  '/writing/essay/:examId',
+  '/writing/submissions/:id',
+  '/assistant/mistakes',
+  '/assistant/ask',
+  '/assistant/new',
+  '/assistant/case/:id',
+  '/assistant/papers',
+  '/assistant/report',
+  '/assistant/report/:version',
+]);
 
 /** 走預設寬度、不必列進 ROUTE_MODES 的路由（404）。只給測試用：App.tsx 新增路由時，測試逼作者決定寬度。 */
 export const DEFAULT_MODE_ROUTES: readonly string[] = ['*'];
@@ -136,22 +173,20 @@ export function desktopWidthMode(pathname: string): WidthMode {
   return findRoute(ROUTE_MODES, pathname)?.[1] ?? 'standard';
 }
 
-/**
- * 作答與寫作頁（工作區路由）：寬度不夠時自動收合側邊欄。比對用的樣式要是 ROUTE_MODES 命中的那一條，
- * 「/writing/translation/ai」才不會被「/writing/translation/:examId」認走。
- */
-function workspaceRoute(pathname: string): readonly [string, boolean] | undefined {
-  const pattern = findRoute(ROUTE_MODES, pathname)?.[0];
-  return WORKSPACE_ROUTES.find(([p]) => p === pattern);
+/** 路由表命中的那一條；「/writing/translation/ai」才不會被「/writing/translation/:examId」認走。 */
+function routePattern(pathname: string): string | undefined {
+  return findRoute(ROUTE_MODES, pathname)?.[0];
 }
 
+/** 作答與寫作頁（工作區路由）：寬度不夠時自動收合側邊欄。 */
 export function isWorkspaceRoute(pathname: string): boolean {
-  return workspaceRoute(pathname) !== undefined;
+  const pattern = routePattern(pathname);
+  return pattern !== undefined && WORKSPACE_ROUTES.includes(pattern);
 }
 
-/** 內容容器在 ≥ lg 的寬度、左右與上下留白（手機的基底在 Layout）。 */
-export function contentClasses(pathname: string): string {
-  return `${WIDTH_CLASSES[desktopWidthMode(pathname)]} ${workspaceRoute(pathname)?.[1] ? 'lg:pt-4 lg:pb-4' : 'lg:pt-8 lg:pb-10'}`;
+/** 內容容器在 ≥ lg 的寬度、左右與上下留白（手機的基底在 Layout）。mode：作答中的覆寫（lib/contentWidth.ts）。 */
+export function contentClasses(pathname: string, mode: WidthMode = desktopWidthMode(pathname)): string {
+  return `${WIDTH_CLASSES[mode]} ${BACK_LINK_ROUTES.has(routePattern(pathname) ?? '') ? 'lg:pt-4 lg:pb-4' : 'lg:pt-8 lg:pb-10'}`;
 }
 
 /**

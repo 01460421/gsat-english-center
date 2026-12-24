@@ -6,52 +6,24 @@
  *
  * 兩種用法：包一個新的桌機元素（<StickyBar>），或把 STICKY_BAR_CLASS 與 useStickyBar 加在原本就存在的篩選容器上
  * （只加 lg: class，手機像素不變，R1）。
- *
- * collapseFirstLine（寫作題目列表的 WritingListBar）：寬度不夠、列換成兩行時（1024 寬：返回連結＋標題＋來源分頁一行、
- * 篩選一行，共約 115px，是 600 高的視窗的五分之一），第一行跟著頁面捲走，只有最後一行黏在頂端：sticky 的 top 是負的
- * 「第一個子元素到最後一個子元素的距離」（--sticky-bar-hide，量的時候寫在列上），--sticky-bar-h 只算黏住時看得到的高度。
- * 鍵盤焦點進到第一行（[data-bar-head] 裡的 :focus-visible）時整條列回到 top: 0，焦點不會停在畫面外。一行放得下時兩者都是 0。
  */
-import { useCallback, useRef, type ReactNode, type RefObject } from 'react';
+import { useRef, type ReactNode, type RefObject } from 'react';
 import { useIsDesktop } from '../../lib/media';
 import { useStickyHeightVar } from './scroll';
 
-const STICKY_BAR_BASE = 'lg:sticky lg:z-10 lg:page-bar lg:bg-bg/95 lg:py-2 lg:backdrop-blur';
-export const STICKY_BAR_CLASS = `lg:top-0 ${STICKY_BAR_BASE}`;
-const COLLAPSING_TOP = 'lg:top-[calc(-1*var(--sticky-bar-hide,0px))] lg:has-[[data-bar-head]_:focus-visible]:top-0';
-
-/** 換成兩行時第一行要捲走多少（第一個與最後一個子元素的上緣距離）；同一行時是 0。順便寫進列上的 --sticky-bar-hide。 */
-export function measureCollapsingBar(el: HTMLElement): number {
-  const first = el.firstElementChild;
-  const last = el.lastElementChild;
-  const hide = first && last && first !== last ? Math.max(0, Math.round(last.getBoundingClientRect().top - first.getBoundingClientRect().top)) : 0;
-  el.style.setProperty('--sticky-bar-hide', `${hide}px`);
-  return el.getBoundingClientRect().height - hide;
-}
+export const STICKY_BAR_CLASS = 'lg:sticky lg:top-0 lg:z-10 lg:page-bar lg:bg-bg/95 lg:py-2 lg:backdrop-blur';
 
 /** 在 ≥ lg 把 ref 元素的高度寫進 --sticky-bar-h（卸載時移除）。 */
-export function useStickyBar(ref: RefObject<HTMLElement | null>, opts: { collapseFirstLine?: boolean } = {}) {
+export function useStickyBar(ref: RefObject<HTMLElement | null>) {
   const isDesktop = useIsDesktop();
-  const measure = useCallback(measureCollapsingBar, []);
-  useStickyHeightVar(ref, '--sticky-bar-h', { enabled: isDesktop, measure: opts.collapseFirstLine ? measure : undefined });
+  useStickyHeightVar(ref, '--sticky-bar-h', { enabled: isDesktop });
 }
 
-export function StickyBar({
-  children,
-  className = '',
-  label,
-  collapseFirstLine = false,
-}: {
-  children: ReactNode;
-  className?: string;
-  label?: string;
-  collapseFirstLine?: boolean;
-}) {
+export function StickyBar({ children, className = '', label }: { children: ReactNode; className?: string; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  useStickyBar(ref, { collapseFirstLine });
-  const top = collapseFirstLine ? `${COLLAPSING_TOP} ${STICKY_BAR_BASE}` : STICKY_BAR_CLASS;
+  useStickyBar(ref);
   return (
-    <div ref={ref} role={label ? 'region' : undefined} aria-label={label} data-sticky-bar="" className={`${top} ${className}`}>
+    <div ref={ref} role={label ? 'region' : undefined} aria-label={label} data-sticky-bar="" className={`${STICKY_BAR_CLASS} ${className}`}>
       {children}
     </div>
   );
