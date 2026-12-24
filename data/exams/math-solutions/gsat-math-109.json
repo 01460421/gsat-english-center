@@ -1,0 +1,632 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "gsat-math-109",
+ "note": "本站自撰詳解。solver_a：只看題目與圖、未看官方答案時手解並先存檔的答案；solver_b：程式由題目條件直接計算或窮舉（SymPy 與數值方法，不使用手解結果），不是第二位解題者。兩者完成後才與官方答案比對。curriculum_108.gsat_scope：in＝在 108 課綱學測範圍內，partial＝部分選項超出，out＝主題超出（outside_topic 說明）。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "三角比（銳角的正弦）",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.79,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：正弦是「對邊比斜邊」。先從圖上找出 $\\alpha,\\beta$ 各自的對邊，算出數值再和 $\\sin30^\\circ=\\dfrac12$ 比。\n\n**詳解**\n\n1. 左圖：$\\alpha$ 的對邊是 $3$、斜邊是 $5$，$\\sin\\alpha=\\dfrac35=0.6$。\n2. 右圖：$\\beta$ 的對邊是 $5$、斜邊是 $13$，$\\sin\\beta=\\dfrac5{13}\\approx0.385$。\n3. $\\sin30^\\circ=\\dfrac12=0.5$。\n4. $0.6>0.5>0.385$，所以 $\\sin\\alpha>\\sin30^\\circ>\\sin\\beta$。\n\n**答案**：(2)\n\n**另解（不用除法）**：斜邊的一半和對邊比就好。$5$ 的一半是 $2.5<3$，所以 $\\sin\\alpha>\\dfrac12$；$13$ 的一半是 $6.5>5$，所以 $\\sin\\beta<\\dfrac12$。\n\n**常見錯誤**：只看對邊的長度，因為 $5>3$ 就認為 $\\sin\\beta>\\sin\\alpha$。正弦看的是「對邊占斜邊的比例」，不是對邊有多長。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "空間向量（內積）",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.43,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：兩個內積都有 $\\overrightarrow{AB}$，移項後把 $\\overrightarrow{AB}$ 提出來。\n\n**詳解**\n\n1. 由條件移項：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}-\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0$。\n2. 用分配律：$\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}-\\overrightarrow{AD})=0$。\n3. $\\overrightarrow{AC}-\\overrightarrow{AD}=\\overrightarrow{DC}$，所以 $\\overrightarrow{AB}\\cdot\\overrightarrow{DC}=0$。\n4. $\\overrightarrow{CD}=-\\overrightarrow{DC}$，所以 $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$，(1) 正確。\n5. 其他選項舉一個反例就能全部排除：取 $A(0,0,0)$、$B(1,0,0)$、$C(1,1,0)$、$D(1,1,2)$，則 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=1$，符合條件。\n6. 這個例子中，$\\overline{AC}=\\sqrt2$、$\\overline{AD}=\\sqrt6$，不相等，(2) 錯。\n7. $\\overrightarrow{CD}=(0,0,2)$ 與 $\\overrightarrow{AB}=(1,0,0)$ 不平行，(3) 錯。\n8. $\\overrightarrow{BC}=(0,1,0)$，$\\overrightarrow{AD}\\cdot\\overrightarrow{BC}=1\\ne0$，(4) 錯。\n9. $A,B,C$ 都在 $z=0$ 上，$D$ 不在，四點不共平面，(5) 錯。\n\n**答案**：(1)\n\n**另解（用正射影想）**：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$ 表示 $C,D$ 投影到直線 $AB$ 上是同一點，所以 $\\overrightarrow{CD}$ 沒有沿著 $\\overrightarrow{AB}$ 方向的分量，兩者垂直。\n\n**常見錯誤**：把 $\\overrightarrow{AB}$ 從等號兩邊「約掉」，得到 $\\overrightarrow{AC}=\\overrightarrow{AD}$ 而選 (2)（全體考生有 $23\\%$ 選它）。內積不能約分；投影相同，不代表向量或長度相同。",
+   "answer_display": "(1)",
+   "check": {
+    "official": "1",
+    "solver_a": "1",
+    "solver_b": "1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "平面向量（線性組合）",
+   "unit_tags": [
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.76,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：點在 $\\Delta ODE$ 內部，就是把 $\\overrightarrow{OP}$ 寫成 $x\\overrightarrow{OD}+y\\overrightarrow{OE}$ 時，$x>0$、$y>0$、$x+y<1$。選項用的是 $\\overrightarrow{OC}$，先把它換掉。\n\n**詳解**\n\n1. $OCDE$ 是平行四邊形，所以 $\\overrightarrow{OD}=\\overrightarrow{OC}+\\overrightarrow{OE}$，也就是 $\\overrightarrow{OC}=\\overrightarrow{OD}-\\overrightarrow{OE}$。\n2. (1)：$\\overrightarrow{OP}=\\overrightarrow{OC}+\\overrightarrow{OE}=\\overrightarrow{OD}$，$P$ 就是頂點 $D$，不在內部。\n3. (2)：$\\overrightarrow{OP}=\\dfrac14(\\overrightarrow{OD}-\\overrightarrow{OE})+\\dfrac12\\overrightarrow{OE}=\\dfrac14\\overrightarrow{OD}+\\dfrac14\\overrightarrow{OE}$。兩個係數都是正的，和為 $\\dfrac12<1$，所以 $P$ 在 $\\Delta ODE$ 內部。\n4. (3)：$\\overrightarrow{OP}=-\\dfrac14(\\overrightarrow{OD}-\\overrightarrow{OE})+\\dfrac12\\overrightarrow{OE}=-\\dfrac14\\overrightarrow{OD}+\\dfrac34\\overrightarrow{OE}$，$\\overrightarrow{OD}$ 的係數是負的，不在內部。\n5. (4)：$\\overrightarrow{OP}=\\dfrac14\\overrightarrow{OD}-\\dfrac34\\overrightarrow{OE}$，有負係數，不在內部。\n6. (5)：$\\overrightarrow{OP}=-\\dfrac14\\overrightarrow{OD}-\\dfrac14\\overrightarrow{OE}$，兩個係數都是負的，不在內部。\n\n**答案**：(2)\n\n**另解（看圖走路，最快）**：$\\overline{ED}$ 在上方，所以 $\\overrightarrow{OE}$ 的係數要是正的，(4)(5) 先刪。(1) 走到頂點 $D$。剩下 (2)(3)：從 $O$ 往 $E$ 走一半之後，(2) 再往右走 $\\dfrac14$ 個邊長，進入 $\\Delta ODE$；(3) 往左走，進入 $\\Delta OEF$。\n\n**常見錯誤**：直接看 $\\overrightarrow{OC},\\overrightarrow{OE}$ 的係數「都是正的、和小於 $1$」就說在三角形內部。這個判斷只能說 $P$ 在 $\\Delta OCE$ 內部，不是 $\\Delta ODE$；這一題碰巧也會選到 (2)，換一組數字就會錯，例如 $\\dfrac12\\overrightarrow{OC}+\\dfrac14\\overrightarrow{OE}=\\dfrac12\\overrightarrow{OD}-\\dfrac14\\overrightarrow{OE}$ 不在 $\\Delta ODE$ 內部。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "矩陣（反方陣、乘法）",
+   "unit_tags": [
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.61,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：先用分配律把 $BA$ 乘開。$A^{-1}A=I$，所以不求反方陣也能算。\n\n**詳解**\n\n1. $BA=(I+A+A^{-1})A=A+A^2+I$。\n2. $A^2=\\begin{bmatrix}1&1\\\\3&4\\end{bmatrix}\\begin{bmatrix}1&1\\\\3&4\\end{bmatrix}=\\begin{bmatrix}1+3&1+4\\\\3+12&3+16\\end{bmatrix}=\\begin{bmatrix}4&5\\\\15&19\\end{bmatrix}$。\n3. $BA=\\begin{bmatrix}1&1\\\\3&4\\end{bmatrix}+\\begin{bmatrix}4&5\\\\15&19\\end{bmatrix}+\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}=\\begin{bmatrix}6&6\\\\18&24\\end{bmatrix}$。\n\n**答案**：(5)\n\n**另解（更快）**：$\\det A=1\\cdot4-1\\cdot3=1$，所以 $A^{-1}=\\begin{bmatrix}4&-1\\\\-3&1\\end{bmatrix}$。$B=I+A+A^{-1}=\\begin{bmatrix}6&0\\\\0&6\\end{bmatrix}=6I$，因此 $BA=6A=\\begin{bmatrix}6&6\\\\18&24\\end{bmatrix}$。\n\n**常見錯誤**：算出 $B=6I$ 就選 (2)（全體考生有 $14\\%$ 選它），忘了題目問的是 $BA$，還要再乘 $A$。選項 (3) 是 $A^{-1}$，(4) 是 $A$，都是計算途中會出現的矩陣，作答前要回頭看題目問什麼。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "unit": "實數（絕對值、數線上的距離）",
+   "unit_tags": [
+    "real_numbers"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.68,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：先估出兩個根號的位置，再把「距離」寫成數線上的範圍。\n\n**詳解**\n\n1. $10^2=100$、$10.1^2=102.01$，所以 $10<\\sqrt{101}<10.1$。$6^2=36$、$6.2^2=38.44$，所以 $6<\\sqrt{38}<6.2$。\n2. 與 $\\sqrt{101}$ 的距離小於 $5$：$\\sqrt{101}-5<x<\\sqrt{101}+5$，左端介於 $5$ 與 $5.1$ 之間，右端介於 $15$ 與 $15.1$ 之間，所以整數 $x$ 為 $6,7,\\ldots,15$。\n3. 與 $\\sqrt{38}$ 的距離大於 $3$：$x<\\sqrt{38}-3$ 或 $x>\\sqrt{38}+3$。$\\sqrt{38}-3$ 介於 $3$ 與 $3.2$ 之間，$\\sqrt{38}+3$ 介於 $9$ 與 $9.2$ 之間，所以整數 $x\\le3$ 或 $x\\ge10$。\n4. 兩個條件都要成立：$x=10,11,12,13,14,15$，共 $6$ 個。\n\n**答案**：(3)\n\n**常見錯誤**：\n- 把「距離大於 $3$」看成小於 $3$，得到 $6,7,8,9$ 共 $4$ 個而選 (2)。\n- 把 $\\sqrt{38}$ 當成 $6$，在端點 $9$ 猶豫。$\\sqrt{38}$ 比 $6$ 大一點，所以 $9$ 到 $\\sqrt{38}$ 的距離比 $3$ 小一點，不能算進去。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "unit": "對數、機率（古典機率）",
+   "unit_tags": [
+    "exp_log",
+    "probability"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.61,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：用對數律把兩項合成一個對數，不等式就變成 $a^2b>10$，再一個一個 $a$ 去數。\n\n**詳解**\n\n1. $\\log(a^2)+\\log b=\\log(a^2b)>1=\\log10$，所以 $a^2b>10$。\n2. 投擲兩次共有 $6\\times6=36$ 種等可能的結果 $(a,b)$。\n3. 依 $a$ 分類。$a=1$：$b>10$，$0$ 種。\n4. $a=2$：$4b>10$，$b>2.5$，$b=3,4,5,6$，$4$ 種。\n5. $a=3$：$9b>10$，$b=2,3,4,5,6$，$5$ 種。\n6. $a=4,5,6$：$a^2\\ge16$，$b$ 任意，$3\\times6=18$ 種。\n7. 共 $4+5+18=27$ 種，機率為 $\\dfrac{27}{36}=\\dfrac34$。\n\n**答案**：(4)\n\n**另解（反面比較少）**：數 $a^2b\\le10$：$a=1$ 有 $6$ 種、$a=2$ 有 $b=1,2$ 共 $2$ 種、$a=3$ 有 $b=1$ 共 $1$ 種，合計 $9$ 種。機率 $=1-\\dfrac{9}{36}=\\dfrac34$。\n\n**常見錯誤**：以為 $\\log(\\ \\ )>1$ 就是真數大於 $1$。常用對數的底數是 $10$，$1=\\log10$，所以是真數大於 $10$。另外 $(3,1)$ 的 $a^2b=9$，沒有超過 $10$，不能算。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "unit": "函數圖形的對稱、廣義角三角比",
+   "unit_tags": [
+    "functions",
+    "trigonometry",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.46,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$y=-\\sqrt3x^3$ 的圖形對稱於原點，圓也對稱於原點，所以 $P,Q$ 兩點對稱於原點。\n\n**詳解**\n\n1. 若 $(x,y)$ 在圖形上，則 $-\\sqrt3(-x)^3=\\sqrt3x^3=-y$，所以 $(-x,-y)$ 也在圖形上，圖形對稱於原點。\n2. $P(\\cos\\theta,\\sin\\theta)$ 在圖形上且到原點距離為 $1$，所以 $(-\\cos\\theta,-\\sin\\theta)$ 也在圖形上且到原點距離為 $1$。\n3. 這種點剛好只有兩個：距離為 $1$ 表示 $x^2+3x^6=1$，左邊在 $x>0$ 時隨 $x$ 變大而變大，所以正的 $x$ 只有一個，負的 $x$ 也只有一個。因此 $Q$ 就是 $(-\\cos\\theta,-\\sin\\theta)$。\n4. $\\sin(-\\theta)=-\\sin\\theta$，所以 $Q(-\\cos\\theta,\\sin(-\\theta))$。\n\n**答案**：(4)\n\n**另解（先化簡選項）**：$\\cos(-\\theta)=\\cos\\theta$、$\\sin(-\\theta)=-\\sin\\theta$。(1)(3)(5) 都化成 $(\\cos\\theta,-\\sin\\theta)$，是同一點；單選題不可能三個都對，全部刪掉。(2) 是 $P$ 對 $y$ 軸的對稱點，但是圖形在第二、四象限，$P$ 對 $y$ 軸的對稱點會落在第一、三象限，不可能。只剩 (4)。\n\n**常見錯誤**：看到指數就以為圖形對稱於 $y$ 軸而選 (2)。對稱於 $y$ 軸的是 $y=x^2$ 這類偶次方；$y=ax^3$ 對稱於原點，$x,y$ 兩個坐標都要變號。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "等差數列、邏輯（恰滿足一個條件）",
+   "unit_tags": [
+    "sequence",
+    "logic_set"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.72,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：獎金恰為 $100$ 元，表示 (A)(B)「恰好一個」成立。把五種點數各檢查一次兩個條件。\n\n**詳解**\n\n1. 已知 $1,3$ 都是奇數，所以 (A) 成立就是第三顆為奇數。\n2. (B) 成立就是三數排好後，中間的數減最小的數，等於最大的數減中間的數。\n3. 第三顆是 $2$：$1,2,3$，(A) 不成立、(B) 成立，獎金 $100$ 元。\n4. 第三顆是 $3$：$1,3,3$，(A) 成立、(B) 不成立（差是 $2$ 和 $0$），獎金 $100$ 元。\n5. 第三顆是 $4$：$1,3,4$，(A)(B) 都不成立，獎金 $0$ 元。\n6. 第三顆是 $5$：$1,3,5$，(A)(B) 都成立，獎金 $200$ 元。\n7. 第三顆是 $6$：$1,3,6$，(A)(B) 都不成立，獎金 $0$ 元。\n\n**選項分析**\n\n- (1) 對：點數 $2$，只滿足 (B)。\n- (2) 對：點數 $3$，只滿足 (A)。\n- (3) 錯：點數 $4$，兩個條件都不滿足。\n- (4) 錯：點數 $5$，兩個條件都滿足，得 $200$ 元。\n- (5) 錯：點數 $6$，兩個條件都不滿足。\n\n**答案**：(1)(2)\n\n**常見錯誤**：只檢查「有沒有滿足條件」，把 $5$ 也選進來（全體考生有 $25\\%$ 選了 (4)）。$1,3,5$ 兩個條件都滿足，獎金是 $200$ 元。\n\n**補充**：點數 $1$（$1,1,3$，只滿足 (A)）也會得 $100$ 元，只是沒有列在選項中。",
+   "answer_display": "(1)(2)",
+   "check": {
+    "official": "1,2",
+    "solver_a": "1,2",
+    "solver_b": "1,2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "multi",
+   "unit": "平面向量（內積）、圓",
+   "unit_tags": [
+    "vector_plane",
+    "circle"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.42,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：先找出圓上所有「與 $L$ 夾 $30^\\circ$」的點，共有 $4$ 個；再看任取兩點時，$\\overrightarrow{OP},\\overrightarrow{OQ}$ 的夾角有哪幾種。\n\n**詳解**\n\n1. 內積只和夾角有關，可以把 $L$ 轉成 $x$ 軸。與 $L$ 夾 $30^\\circ$ 的半徑，方向角是 $30^\\circ,150^\\circ,210^\\circ,330^\\circ$，共 $4$ 個方向。\n2. 任取兩個不同方向，夾角只有三種：$60^\\circ$（例如 $30^\\circ$ 與 $330^\\circ$）、$120^\\circ$（例如 $30^\\circ$ 與 $150^\\circ$）、$180^\\circ$（例如 $30^\\circ$ 與 $210^\\circ$）。\n3. $\\overrightarrow{OP}\\cdot\\overrightarrow{OQ}=2\\cdot2\\cdot\\cos(\\text{夾角})=4\\cos(\\text{夾角})$，三種值依序為 $2,\\ -2,\\ -4$。\n\n**選項分析**\n\n- (1) 錯：$2\\sqrt3=4\\cos30^\\circ$，但是兩向量的夾角不可能是 $30^\\circ$。\n- (2) 錯：$-2\\sqrt3=4\\cos150^\\circ$，夾角不可能是 $150^\\circ$。\n- (3) 錯：$0$ 表示夾角 $90^\\circ$，不可能。\n- (4) 對：夾角 $120^\\circ$ 時內積為 $-2$。\n- (5) 對：夾角 $180^\\circ$ 時內積為 $-4$。\n\n**答案**：(4)(5)\n\n**常見錯誤**：把題目的 $30^\\circ$ 當成 $\\overrightarrow{OP}$ 與 $\\overrightarrow{OQ}$ 的夾角，算出 $2\\cdot2\\cos30^\\circ=2\\sqrt3$ 而選 (1)（全體考生有 $36\\%$ 選了它）。$30^\\circ$ 是半徑和直線 $L$ 的夾角。另外，$L$ 是直線，兩側、兩個方向都要考慮，不要只畫一種圖。",
+   "answer_display": "(4)(5)",
+   "check": {
+    "official": "4,5",
+    "solver_a": "4,5",
+    "solver_b": "4,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "multi",
+   "unit": "多項式函數（方程式的根）",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.54,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：式子只有 $x^4,x^2$ 和常數項。令 $t=x^2$ 就是二次式，可以直接因式分解，把根求出來。\n\n**詳解**\n\n1. 令 $t=x^2$：$3t^2+11t-4=(3t-1)(t+4)$，所以 $f(x)=(3x^2-1)(x^2+4)$。\n2. $x^2+4=0$ 沒有實根。\n3. $3x^2-1=0$，得 $x^2=\\dfrac13$，$x=\\pm\\dfrac{1}{\\sqrt3}=\\pm\\dfrac{\\sqrt3}{3}\\approx\\pm0.577$。\n4. 所以實根只有 $\\dfrac{\\sqrt3}3$ 與 $-\\dfrac{\\sqrt3}3$ 兩個。\n\n**選項分析**\n\n- (1) 對：$f(0)=-4<0$。\n- (2) 錯：實根只有 $2$ 個。\n- (3) 錯：兩個實根 $\\pm\\dfrac{\\sqrt3}3$ 都是無理數。\n- (4) 對：$\\dfrac{\\sqrt3}{3}\\approx0.577$ 介於 $0$ 與 $1$ 之間。\n- (5) 錯：$x>1$ 時 $3x^2-1>0$ 且 $x^2+4>0$，$f(x)>0$，沒有根。\n\n**答案**：(1)(4)\n\n**常見錯誤**：看到 $f(x)$ 可以分解成整係數的 $(3x^2-1)(x^2+4)$，就以為有有理根而選 (3)（全體考生有 $53\\%$ 選了它）。要有「一次」的有理係數因式才有有理根；$3x^2-1$ 不能再分解成有理係數的一次式。\n\n**補充**：舊課綱常用一次因式檢驗法找有理根、用勘根定理找根的範圍。這一題直接解出根就能判斷每個選項，不必用到這兩個工具。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "multi",
+   "unit": "指數與對數、等比數列",
+   "unit_tags": [
+    "exp_log",
+    "sequence"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.62,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：把對數寫回指數：$a=10^{1.1}$、$b=10^{2.2}$、$c=10^{3.3}$。指數成等差，原數就成等比。\n\n**詳解**\n\n1. $a=10^{1.1}$、$b=10^{2.2}$、$c=10^{3.3}$。\n2. $\\dfrac ba=10^{1.1}$、$\\dfrac cb=10^{1.1}$，所以 $a,b,c$ 是公比 $10^{1.1}$ 的等比數列。\n3. $1.1>1$，所以 $a>10$。\n4. $\\log2000=\\log2+3\\approx3.3010$，而 $\\log c=3.3$，$3<3.3<3.3010$，所以 $1000<c<2000$。\n\n**選項分析**\n\n- (1) 錯：$a+c=2b$ 是等差的條件。這裡 $c>1000$，而 $b=10^{2.2}<10^{2.5}<320$，$2b<640$，不可能相等。\n- (2) 錯：$a=10^{1.1}>10$。\n- (3) 對：$c=10^{3.3}\\approx1995$。\n- (4) 錯：$\\log b=2\\log a$ 表示 $b=a^2$，不是 $b=2a$。\n- (5) 對：$b^2=10^{4.4}=ac$，公比是 $10^{1.1}$。\n\n**答案**：(3)(5)\n\n**常見錯誤**：把對數值的關係直接搬到原數上：看到 $1.1,2.2,3.3$ 成等差就選 (1)，看到 $2.2=2\\times1.1$ 就選 (4)。對數「相加」對應原數「相乘」，對數「變 $2$ 倍」對應原數「平方」。",
+   "answer_display": "(3)(5)",
+   "check": {
+    "official": "3,5",
+    "solver_a": "3,5",
+    "solver_b": "3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "multi",
+   "unit": "數據分析（統計表判讀）",
+   "unit_tags": [
+    "statistics",
+    "data_modeling"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.76,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：先看清楚單位。總就業人口用「萬人」，男性與各年齡層用「千人」，比較前要換成同一個單位。\n\n**詳解**\n\n1. $1$ 萬人 $=10$ 千人。例如 2011 年總就業人口 $1{,}070.9$ 萬人 $=10{,}709$ 千人。\n2. 「49 歲以下」要把「39 歲以下」和「40–49 歲」兩欄相加。\n3. 依序檢查各選項。\n\n**選項分析**\n\n- (1) 對：65 歲以上，2013 至 2018 年為 $69.7$、$72.6$、$73.2$、$73.3$、$74.8$、$79.4$，每年都增加。\n- (2) 錯：50 至 64 歲，2015 年 $181.3$ 千人，2016 年降為 $176.4$ 千人。\n- (3) 對：總就業人口最少的一年是 2011 年，它的 $5\\%$ 是 $10{,}709\\times0.05\\approx535$ 千人；表中男性農業就業人口最多也只有 2018 年的 $415.1$ 千人，所以每一年的比率都小於 $5\\%$（實際約 $3.5\\%$ 至 $3.7\\%$）。\n- (4) 錯：2011 年 49 歲以下為 $67.6+85.4=153.0$ 千人，少於 50 至 64 歲的 $164.2$ 千人。事實上每一年都是 50 至 64 歲比較多。\n- (5) 錯：$79.4-69.1=10.3$ 千人 $=10{,}300$ 人，超過一萬人。\n\n**答案**：(1)(3)\n\n**另解（(3) 的省時算法）**：不必算 $8$ 個比率。用「最大的分子」和「最小的分母」比：$\\dfrac{415.1}{10709}<5\\%$，其他年的比率不會比這個更大。\n\n**常見錯誤**：沒有換單位，把 (3) 算成 $\\dfrac{386.3}{1070.9}\\approx36\\%$；或把 $10.3$ 千人看成比一萬人少。",
+   "answer_display": "(1)(3)",
+   "check": {
+    "official": "1,3",
+    "solver_a": "1,3",
+    "solver_b": "1,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "multi",
+   "unit": "空間概念（四面體、兩平面夾角）、三角",
+   "unit_tags": [
+    "geometry",
+    "space_line_plane",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.64,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：兩個正三角形共用 $\\overline{OA}$，所以 $\\overline{OA}=\\overline{OB}=\\overline{OC}=\\overline{AB}=\\overline{AC}$。設它們都是 $1$，只有 $\\overline{BC}$ 不一樣。\n\n**詳解**\n\n1. 設 $\\overline{OA}=\\overline{OB}=\\overline{OC}=\\overline{AB}=\\overline{AC}=1$。\n2. 在 $\\Delta OBC$ 用餘弦定理：$\\overline{BC}^2=1+1-2\\cos30^\\circ=2-\\sqrt3\\approx0.268$，$\\overline{BC}\\approx0.518$。\n3. $\\Delta OBC$ 與 $\\Delta ABC$：$\\overline{OB}=\\overline{AB}$、$\\overline{OC}=\\overline{AC}$、$\\overline{BC}$ 共用，所以兩個三角形全等（SSS）。\n4. 求兩平面的夾角：取 $\\overline{OA}$ 的中點 $M$。正三角形的中線垂直底邊，所以 $\\overline{BM}\\perp\\overline{OA}$、$\\overline{CM}\\perp\\overline{OA}$，$\\angle BMC$ 就是平面 $OAB$ 與平面 $OAC$ 的夾角。\n5. $\\overline{BM}=\\overline{CM}=\\dfrac{\\sqrt3}2$，$$\\cos\\angle BMC=\\dfrac{\\frac34+\\frac34-(2-\\sqrt3)}{2\\cdot\\frac34}=\\dfrac{2\\sqrt3-1}{3}\\approx0.821$$\n6. $\\cos30^\\circ\\approx0.866>0.821$，所以 $\\angle BMC>30^\\circ$（約 $34.8^\\circ$）。\n\n**選項分析**\n\n- (1) 錯：$\\overline{BC}\\approx0.518<1=\\overline{OC}$。也可以想：頂角只有 $30^\\circ$，比 $60^\\circ$ 小，底邊比腰短。\n- (2) 對：$\\overline{OB}=\\overline{OC}$。\n- (3) 錯：$\\Delta OBC=\\dfrac12\\sin30^\\circ=\\dfrac14$，$\\Delta OAB=\\dfrac12\\sin60^\\circ=\\dfrac{\\sqrt3}4$，前者比較小。\n- (4) 對：$\\Delta ABC\\cong\\Delta OBC$，$\\angle CAB=\\angle BOC=30^\\circ$。\n- (5) 錯：夾角約 $34.8^\\circ$，大於 $30^\\circ$。\n\n**答案**：(2)(4)\n\n**另解（(5) 不用計算）**：$\\Delta MBC$ 與 $\\Delta OBC$ 是同一個底邊 $\\overline{BC}$ 的兩個等腰三角形，腰長分別是 $\\dfrac{\\sqrt3}2$ 與 $1$。底邊一樣長，腰比較短的頂角比較大，所以 $\\angle BMC>\\angle BOC=30^\\circ$。\n\n**常見錯誤**：以為 $\\angle BOC=30^\\circ$ 就是兩平面的夾角，或以為夾角比它小而選 (5)（全體考生有 $36\\%$ 選了它）。兩平面的夾角要在交線 $OA$ 上取一點，兩邊都作垂直於 $OA$ 的線；$\\overline{OB},\\overline{OC}$ 並沒有垂直 $\\overline{OA}$。",
+   "answer_display": "(2)(4)",
+   "check": {
+    "official": "2,4",
+    "solver_a": "2,4",
+    "solver_b": "2,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "fill",
+   "unit": "等比數列、數學建模",
+   "unit_tags": [
+    "sequence",
+    "data_modeling"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.78,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：每次減半的是「利潤」，不是售價；成本 $200$ 元一直不變。\n\n**詳解**\n\n1. 原售價 $200\\times5=1000$ 元，原利潤 $1000-200=800$ 元。\n2. 每調降一次，利潤變成一半：$800\\to400\\to200\\to100$，三次後利潤為 $100$ 元。\n3. 售價 $=200+100=300$ 元。\n\n**答案**：$300$（14-1 填 $3$，14-2 填 $0$，14-3 填 $0$）\n\n**另解（列式）**：調降 $n$ 次後售價為 $200+800\\left(\\dfrac12\\right)^n$，$n=3$ 時為 $200+100=300$。\n\n**常見錯誤**：把售價減半三次，得 $1000\\div8=125$ 元；或把原利潤當成 $1000$ 元，得 $200+125=325$ 元。",
+   "answer_display": "$300$",
+   "check": {
+    "official": {
+     "14-1": "3",
+     "14-2": "0",
+     "14-3": "0"
+    },
+    "solver_a": {
+     "14-1": "3",
+     "14-2": "0",
+     "14-3": "0"
+    },
+    "solver_b": {
+     "14-1": "3",
+     "14-2": "0",
+     "14-3": "0"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "fill",
+   "unit": "機率（分步的條件機率）",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.69,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：後一次的顏色機率由前一次決定，沿著「黑黑黑」「白白白」兩條路各自把機率乘起來，再相加。\n\n**詳解**\n\n1. 三次都是黑色：$\\dfrac12\\times\\dfrac13\\times\\dfrac13=\\dfrac1{18}$。\n2. 三次都是白色：$\\dfrac12\\times\\dfrac13\\times\\dfrac13=\\dfrac1{18}$。\n3. 兩種情形不會同時發生，相加：$\\dfrac1{18}+\\dfrac1{18}=\\dfrac19$。\n\n**答案**：$\\dfrac19$（15-1 填 $1$，15-2 填 $9$）\n\n**另解（更快）**：第一次出現什麼顏色都可以，只要第二次、第三次都和前一次同色：$\\dfrac13\\times\\dfrac13=\\dfrac19$。\n\n**常見錯誤**：只算黑色，得 $\\dfrac1{18}$；或把三次都當成 $\\dfrac12$，得 $\\dfrac14$，沒有用到「與前一次同色的機率為 $\\dfrac13$」。",
+   "answer_display": "$\\frac{1}{9}$",
+   "check": {
+    "official": {
+     "15-1": "1",
+     "15-2": "9"
+    },
+    "solver_a": {
+     "15-1": "1",
+     "15-2": "9"
+    },
+    "solver_b": {
+     "15-1": "1",
+     "15-2": "9"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "fill",
+   "unit": "直線方程式、線段上的最小值",
+   "unit_tags": [
+    "coordinate_line",
+    "inequality_lp"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.53,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：直線 $3x-y=c$ 與 $S$ 有交點，表示 $c$ 是 $S$ 上某一點的 $3x-y$ 的值。所以要找的是 $3x-y$ 在線段 $S$ 上的最小值，最小值出現在端點。\n\n**詳解**\n\n1. 求端點 $1$：$2x+y=10$ 與 $x-2y=-15$。由 $y=10-2x$ 代入，$x-20+4x=-15$，$x=1$、$y=8$。\n2. 求端點 $2$：$2x+y=10$ 與 $x=2y$。代入得 $5y=10$，$y=2$、$x=4$。\n3. $S$ 是連接 $(1,8)$ 與 $(4,2)$ 的線段。\n4. $3x-y$ 在兩端點的值：$(1,8)$ 為 $3-8=-5$；$(4,2)$ 為 $12-2=10$。\n5. 沿著線段，$3x-y$ 從 $-5$ 一直增加到 $10$，所以 $-5\\le c\\le10$，最小值為 $-5$。\n\n**答案**：$-5$（16-1 填 $-$，16-2 填 $5$）\n\n**另解（變成一個未知數）**：$S$ 上 $y=10-2x$，所以 $c=3x-(10-2x)=5x-10$。$S$ 上 $1\\le x\\le4$，$c$ 隨 $x$ 變大而變大，$x=1$ 時最小，$c=-5$。\n\n**常見錯誤**：把端點聯立時的正負號弄錯（$x-2y+15=0$ 是 $x-2y=-15$，不是 $15$）；或把最大值 $10$ 當成答案。兩個答案格都能填，所以要回頭看題目問的是最小值。\n\n**補充**：「目標函數與平行直線系」的線性規劃作法，在 108 課綱移到 12 年級選修數學乙。這一題只要會求交點，用上面的另解就能做，仍在現行學測範圍內。",
+   "answer_display": "$-5$",
+   "check": {
+    "official": {
+     "16-1": "-",
+     "16-2": "5"
+    },
+    "solver_a": {
+     "16-1": "-",
+     "16-2": "5"
+    },
+    "solver_b": {
+     "16-1": "-",
+     "16-2": "5"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "fill",
+   "unit": "三角（餘弦定理、面積公式）",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.35,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：箏形的對角線 $\\overline{BD}$ 是對稱軸，會垂直平分 $\\overline{AC}$。所以 $\\overline{AC}$ 的一半，就是 $\\Delta ABD$ 以 $\\overline{BD}$ 為底的高。\n\n**詳解**\n\n1. 在 $\\Delta ABD$ 用餘弦定理，$\\cos135^\\circ=-\\dfrac{\\sqrt2}2$：$$\\overline{BD}^2=(\\sqrt2)^2+2^2-2\\cdot\\sqrt2\\cdot2\\cdot\\left(-\\dfrac{\\sqrt2}2\\right)=2+4+4=10$$ 所以 $\\overline{BD}=\\sqrt{10}$。\n2. $\\Delta ABD$ 面積 $=\\dfrac12\\cdot\\sqrt2\\cdot2\\cdot\\sin135^\\circ=\\dfrac12\\cdot\\sqrt2\\cdot2\\cdot\\dfrac{\\sqrt2}2=1$。\n3. 設 $A$ 到 $\\overline{BD}$ 的距離為 $h$：$\\dfrac12\\cdot\\sqrt{10}\\cdot h=1$，$h=\\dfrac{2}{\\sqrt{10}}=\\dfrac{\\sqrt{10}}5$。\n4. $\\overline{AC}=2h=\\dfrac{2\\sqrt{10}}5$。\n\n**答案**：$\\overline{AC}=\\dfrac{2\\sqrt{10}}5$（17-1 填 $2$，17-2 填 $1$，17-3 填 $0$，17-4 填 $5$）\n\n**另解（坐標化）**：取 $A(0,0)$、$D(2,0)$。$\\overline{AB}=\\sqrt2$、$\\angle BAD=135^\\circ$，所以 $B(-1,1)$。直線 $BD$ 為 $x+3y-2=0$，$A$ 到直線 $BD$ 的距離為 $\\dfrac{2}{\\sqrt{10}}$，$\\overline{AC}=\\dfrac{4}{\\sqrt{10}}=\\dfrac{2\\sqrt{10}}5$。\n\n**常見錯誤**：\n- $\\cos135^\\circ$ 忘了負號，得到 $\\overline{BD}^2=2$。\n- 求出高 $\\dfrac{\\sqrt{10}}5$ 就停下來，忘了 $\\overline{AC}$ 是高的兩倍。\n- 以為兩條對角線互相平分。箏形只有 $\\overline{BD}$ 平分 $\\overline{AC}$，反過來不成立。",
+   "answer_display": "$\\frac{2\\sqrt{10}}{5}$",
+   "check": {
+    "official": {
+     "17-1": "2",
+     "17-2": "1",
+     "17-3": "0",
+     "17-4": "5"
+    },
+    "solver_a": {
+     "17-1": "2",
+     "17-2": "1",
+     "17-3": "0",
+     "17-4": "5"
+    },
+    "solver_b": {
+     "17-1": "2",
+     "17-2": "1",
+     "17-3": "0",
+     "17-4": "5"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "fill",
+   "unit": "空間向量（直線參數式、垂足）",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.33,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：交點 $P$ 在直線 $BC$ 上，先用參數 $t$ 表示 $P$，再用 $\\overrightarrow{AP}\\perp\\overrightarrow{BC}$（內積為 $0$）求 $t$。\n\n**詳解**\n\n1. $\\overrightarrow{BC}=(0-2,\\,-4+6,\\,1-3)=(-2,2,-2)$，方向向量可以取 $\\overrightarrow d=(1,-1,1)$。\n2. 直線 $BC$ 上的點：$P(2+t,\\,-6-t,\\,3+t)$。\n3. $\\overrightarrow{AP}=(2+t-1,\\,-6-t-7,\\,3+t-2)=(t+1,\\,-t-13,\\,t+1)$。\n4. $\\overrightarrow{AP}\\cdot\\overrightarrow d=(t+1)+(t+13)+(t+1)=3t+15=0$，$t=-5$。\n5. $P(2-5,\\,-6+5,\\,3-5)=(-3,-1,-2)$。\n6. 驗算：$\\overrightarrow{AP}=(-4,-8,-4)$，$\\overrightarrow{AP}\\cdot(1,-1,1)=-4+8-4=0$。\n\n**答案**：$(-3,-1,-2)$（18-1 填 $-$，18-2 填 $3$；18-3 填 $-$，18-4 填 $1$；18-5 填 $-$，18-6 填 $2$）\n\n**另解（正射影）**：$\\overrightarrow{BA}=(-1,13,-1)$，在 $\\overrightarrow d$ 上的正射影為 $\\dfrac{\\overrightarrow{BA}\\cdot\\overrightarrow d}{|\\overrightarrow d|^2}\\overrightarrow d=\\dfrac{-15}{3}(1,-1,1)=(-5,5,-5)$。從 $B$ 出發：$(2,-6,3)+(-5,5,-5)=(-3,-1,-2)$。\n\n**常見錯誤**：\n- 算 $\\overrightarrow{AP}$ 的 $y$ 分量時弄錯正負號：$-6-t-7=-t-13$，不是 $-t+1$。\n- 看到 $P$ 不在 $B,C$ 之間就以為算錯。題目說的是「直線 $BC$」，垂足落在線段的延長線上是可以的。",
+   "answer_display": "$(-3,-1,-2)$",
+   "check": {
+    "official": {
+     "18-1": "-",
+     "18-2": "3",
+     "18-3": "-",
+     "18-4": "1",
+     "18-5": "-",
+     "18-6": "2"
+    },
+    "solver_a": {
+     "18-1": "-",
+     "18-2": "3",
+     "18-3": "-",
+     "18-4": "1",
+     "18-5": "-",
+     "18-6": "2"
+    },
+    "solver_b": {
+     "18-1": "-",
+     "18-2": "3",
+     "18-3": "-",
+     "18-4": "1",
+     "18-5": "-",
+     "18-6": "2"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "fill",
+   "unit": "圓錐曲線（拋物線的焦距）",
+   "unit_tags": [
+    "conics"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.21,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "out",
+    "outside_topic": "拋物線的焦距與標準式（二次曲線），108 課綱為 12 年級選修數學甲；數學B 只認識圓錐截痕，不處理方程式"
+   },
+   "solution_md": "**解題關鍵**：把拋物線的頂點放在原點、對稱軸放在 $y$ 軸。上底、下底都被對稱軸平分，所以四個點的 $x$ 坐標是 $\\pm2$ 和 $\\pm3$。\n\n**詳解**\n\n1. 設 $\\Gamma$：$y=ax^2$（$a>0$）。梯形的兩底垂直對稱軸，長 $4$ 的底兩端在 $x=\\pm2$，長 $6$ 的底兩端在 $x=\\pm3$。\n2. 兩底的高度：$x=\\pm2$ 時 $y=4a$；$x=\\pm3$ 時 $y=9a$。\n3. 梯形的高為 $14$：$9a-4a=14$，$a=\\dfrac{14}5$。\n4. 化成標準式：$x^2=\\dfrac1a y=\\dfrac5{14}y$。與 $x^2=4cy$ 比較，$4c=\\dfrac5{14}$，$c=\\dfrac5{56}$。\n5. 焦距為 $\\dfrac5{56}$。\n\n**答案**：$\\dfrac5{56}$（19-1 填 $5$，19-2 填 $5$，19-3 填 $6$）\n\n**另解（直接用標準式）**：設 $x^2=4cy$，則 $y=\\dfrac{x^2}{4c}$。高 $=\\dfrac{9-4}{4c}=14$，$c=\\dfrac5{56}$。\n\n**常見錯誤**：\n- 直接用底長 $4,6$ 當 $x$ 坐標，得 $\\dfrac{36-16}{4c}=14$，$c=\\dfrac5{14}$。這個答案剛好也能填進答案格，要特別小心。\n- 把 $4c=\\dfrac5{14}$ 當成焦距，忘了再除以 $4$。\n\n> **課綱提醒**：拋物線的焦距與標準式 $x^2=4cy$ 在 108 課綱屬於 12 年級選修數學甲，不在現行學測範圍；準備現行學測可以只練到第 3 步（求二次函數 $y=ax^2$ 的 $a$），準備數學甲再練完整題。",
+   "answer_display": "$\\frac{5}{56}$",
+   "check": {
+    "official": {
+     "19-1": "5",
+     "19-2": "5",
+     "19-3": "6"
+    },
+    "solver_a": {
+     "19-1": "5",
+     "19-2": "5",
+     "19-3": "6"
+    },
+    "solver_b": {
+     "19-1": "5",
+     "19-2": "5",
+     "19-3": "6"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "fill",
+   "unit": "圓、扇形與弓形面積",
+   "unit_tags": [
+    "circle",
+    "geometry",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.48,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：灰色區域 $=$ 半圓 $QRT$ $-$ 弦 $\\overline{QT}$ 與弧 $QST$ 圍成的弓形；弓形 $=$ 扇形 $PQT$ $-$ $\\Delta PQT$。\n\n**詳解**\n\n1. 半圓的半徑為 $\\dfrac{2\\sqrt3}2=\\sqrt3$，面積為 $\\dfrac12\\pi(\\sqrt3)^2=\\dfrac{3\\pi}2$。\n2. $O$ 是 $\\overline{QT}$ 中點，$\\overline{PQ}=\\overline{PT}$，所以 $\\overline{PO}\\perp\\overline{QT}$。$\\overline{PQ}=2$、$\\overline{OQ}=\\sqrt3$，得 $\\overline{PO}=\\sqrt{4-3}=1$，$\\angle QPO=60^\\circ$，$\\angle QPT=120^\\circ$。\n3. 扇形 $PQT$ 面積 $=\\dfrac{120}{360}\\cdot\\pi\\cdot2^2=\\dfrac{4\\pi}3$。\n4. $\\Delta PQT$ 面積 $=\\dfrac12\\cdot2\\sqrt3\\cdot1=\\sqrt3$。\n5. 弓形面積 $=\\dfrac{4\\pi}3-\\sqrt3$。\n6. 灰色區域 $=\\dfrac{3\\pi}2-\\left(\\dfrac{4\\pi}3-\\sqrt3\\right)=\\dfrac{\\pi}6+\\sqrt3$。\n7. 對照 $a\\pi+\\sqrt b$：$a=\\dfrac16$，$b=3$。\n\n**答案**：$a=\\dfrac16,\\ b=3$（20-1 填 $1$，20-2 填 $6$，20-3 填 $3$）\n\n**另解（一次算完）**：灰色區域 $=$ 半圓 $+$ $\\Delta PQT$ $-$ 扇形 $PQT$ $=\\dfrac{3\\pi}2+\\sqrt3-\\dfrac{4\\pi}3=\\dfrac{\\pi}6+\\sqrt3$。這樣不必先算弓形，也不容易弄錯正負號。\n\n**常見錯誤**：\n- 用 $60^\\circ$ 當扇形的圓心角。$60^\\circ$ 是 $\\angle QPO$，只有一半；扇形 $PQT$ 的圓心角是 $120^\\circ$。\n- 去括號時忘了變號，算成 $\\dfrac{\\pi}6-\\sqrt3$。它是負數，面積不可能是負的。",
+   "answer_display": "$a=\\frac{1}{6},\\ b=3$",
+   "check": {
+    "official": {
+     "20-1": "1",
+     "20-2": "6",
+     "20-3": "3"
+    },
+    "solver_a": {
+     "20-1": "1",
+     "20-2": "6",
+     "20-3": "3"
+    },
+    "solver_b": {
+     "20-1": "1",
+     "20-2": "6",
+     "20-3": "3"
+    },
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}
