@@ -57,6 +57,10 @@
   {"id": "ast-matha-112", "location": "7, 11", "kind": "typography", "status": "open",
    "detail": "這兩題的題幹保留題本的分行（第7題兩個「●」規則、第11題條件 (1)(2)），字串裡有換行字元；其他卷都接成一段。網站題幹（MathItem.tsx 的 Stem）沒有 whitespace-pre-line，換行目前會顯示成空格，題意不受影響；要照題本分行需改前端。"},
   {"id": "ast-matha-113", "location": "13", "kind": "typography", "status": "open",
-   "detail": "題末的「（註：令…）」在題本另起一行，JSON 接在「（非選擇題，4分）」後面成一段，題意不受影響。"}
+   "detail": "題末的「（註：令…）」在題本另起一行，JSON 接在「（非選擇題，4分）」後面成一段，題意不受影響。"},
+  {"id": "ast-mathb-114", "location": "3, 5, 9, group 16-18", "kind": "typography", "status": "open",
+   "detail": "第3題骰子點數、第5題兩組數據、第9題（一）（二）兩種選擇、第16–18題組（一）（二）（三）三個條件，在題本各自另起一行；JSON 接成一段，題意不受影響。第5題的圖在題本印在「…方程式為 y=5/4x−1/4。」之後、第二段之前。"},
+  {"id": "ast-mathb-114", "location": "18", "kind": "answer_area", "status": "deferred",
+   "detail": "作圖區的坐標格線（答題卷第4頁，兩軸每格 1 單位、標到 30）未裁切；處理方式同「*」的 answer_area 項目，依 manifest 的 answer_sheet 檔另做。"}
  ]
 }
