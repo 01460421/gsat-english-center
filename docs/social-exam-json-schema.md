@@ -10,7 +10,7 @@
 | `python3 tools/validate_social_exam.py --all`（`npm run validate:social`） | 檢查格式、題數、配分、答案、標記、圖檔。有 error 以 1 結束；CI 會跑 |
 | `python3 tools/validate_social_exam.py --all --answers <資料夾>` | 另外直接讀官方答案檔的文字，再比對一次每題答案 |
 | `python3 -m unittest tools/tests/test_social_tools.py` | 上面兩支程式的測試 |
-| `tools/social_import/papers.json` | 人工決定的東西：大題結構、底線與粗體、表格合併（`rows` 可以整張改寫）、轉錄漏掉的表格（`added_tables`）、更正紀錄（`corrections`）、配分例外、待決事項 |
+| `tools/social_import/papers.json` | 人工決定的東西：大題結構、底線與粗體、表格合併（`rows` 可以整張改寫）、轉錄漏掉的表格、只印在答題卷的作答表格（`added_tables`；115 第 65 題的是答題卷的，`note` 有註明）、更正紀錄（`corrections`）、配分例外、待決事項 |
 | `tools/social_import/figures.json` | 每張圖的圖號、種類、替代文字、在 PDF 的位置、需要確認出處的理由；`recropped` 是重新裁切過的圖，匯入時沿用現有圖檔 |
 | `tools/social_import/answer-keys.json` | 官方選擇題答案，一年一行（`／` 是非選擇題），validator 用來核對 |
 | `data/exams/parsed-social-todo.json` | 待決事項，由匯入程式產生；要改內容請改 `papers.json`、`figures.json` |

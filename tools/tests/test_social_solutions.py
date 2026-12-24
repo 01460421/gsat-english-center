@@ -63,6 +63,12 @@ class GuideTest(unittest.TestCase):
                 self.assertEqual(x["no"], no)
                 self.assertEqual(run([x], pid).errors, [])
 
+    def test_examples_match_files(self):
+        for (pid, no), x in EXAMPLES.items():
+            items = json.loads((Path(val.SOLS) / f"{pid}.json").read_text(encoding="utf-8"))["items"]
+            with self.subTest(pid=pid, no=no):
+                self.assertEqual(x, next(i for i in items if i["no"] == no))
+
 
 class ValidatorTest(unittest.TestCase):
     def bad(self, no, change, expect, **kw):
@@ -126,7 +132,7 @@ class ValidatorTest(unittest.TestCase):
         def ck(**kw):
             return lambda x: x["check"].update(kw)
         self.bad(8, ck(official="B"), "check.official")
-        self.bad(8, ck(status="passed"), "兩位解題者都要有結果")
+        self.bad(8, ck(solver_b=None), "兩位解題者都要有結果")
         self.bad(8, ck(status="passed", solver_b="B"), "status 不能是 passed")
         self.bad(8, ck(status="pending", solver_b="B"), "flags 要說明")
         self.bad(8, ck(status="resolved", solver_b="B"), "flags 要有一筆 resolved")
@@ -156,7 +162,9 @@ class ValidatorTest(unittest.TestCase):
         self.assertTrue(any("排列" in e for e in run([b, a]).errors))
         self.assertTrue(any("不在試題" in e for e in run([{"no": 99}, 3]).errors))
         self.assertTrue(any("缺 63 題" in w for w in run([a, b]).warnings))
-        errors = run([a, b], status="complete").errors
+        pending = copy.deepcopy(a)
+        pending["check"].update(solver_b=None, status="pending")
+        errors = run([pending, b], status="complete").errors
         self.assertTrue(any("缺 63 題" in e for e in errors))
         self.assertTrue(any("pending" in e for e in errors))
 
