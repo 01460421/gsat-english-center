@@ -1,0 +1,936 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-114",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "108課綱",
+ "year": 114,
+ "session": "regular",
+ "title": "114學年度分科測驗數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/114/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/114/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/114/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-mathb/114/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/114/stats-1.xls",
+   "data/raw/ceec/ast-matha/114/stats-2.xls",
+   "data/raw/ceec/ast-matha/114/stats-3.xls",
+   "data/raw/ceec/ast-matha/114/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/114/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占72分）",
+   "points": 72,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占28分）",
+   "points": 28,
+   "instructions": "說明︰本部分共有 2 題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占30分）",
+   "instructions": "說明：第1題至第6題，每題5分。",
+   "points_total": 30,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "試選出$1.\\overline{5}\\times 5$的值。",
+       "options": {
+        "1": "$7.\\overline{5}$",
+        "2": "$7.\\overline{6}$",
+        "3": "$7.\\overline{7}$",
+        "4": "$7.\\overline{8}$",
+        "5": "$7.\\overline{9}$"
+       },
+       "answer": "3",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "real_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.77,
+        "Ph": 0.97,
+        "Pl": 0.47,
+        "D": 0.5,
+        "options": {
+         "1": 0.15,
+         "2": 0.04,
+         "3": 0.77,
+         "4": 0.03,
+         "5": 0.01
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "坐標平面上，試問下列哪一個方程式的圖形是通過點$(1,1)$的圓？",
+       "options": {
+        "1": "$(x-1)^{2}+y^{2}=1$",
+        "2": "$(x-1)^{2}+(y-1)^{2}=1$",
+        "3": "$3(x-1)^{2}+y^{2}=1$",
+        "4": "$x^{2}+y^{2}=1$",
+        "5": "$x^{2}+3y=4$"
+       },
+       "answer": "1",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle"
+        ]
+       },
+       "stats": {
+        "P": 0.6,
+        "Ph": 0.91,
+        "Pl": 0.25,
+        "D": 0.66,
+        "options": {
+         "1": 0.6,
+         "2": 0.19,
+         "3": 0.07,
+         "4": 0.05,
+         "5": 0.09
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "已知有兩個公正的六面骰子A、B： A上的點數分別為1、2、5、6、7、9， B上的點數分別為1、3、4、5、6、9， 記錄A、B點數大小關係如下表所示。例如：A與B的點數分別為5與3，記錄為「A大」；A與B點數均為5，記錄為「和局」。 [[TABLE:1]] 今某人同時擲A、B兩骰子，則在A點數大於B點數的條件下，B點數是6的機率為何？",
+       "options": {
+        "1": "$\\frac{1}{6}$",
+        "2": "$\\frac{1}{9}$",
+        "3": "$\\frac{1}{16}$",
+        "4": "$\\frac{1}{18}$",
+        "5": "$\\frac{1}{32}$"
+       },
+       "answer": "2",
+       "points": 5,
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "B點數＼A點數",
+           "1",
+           "2",
+           "5",
+           "6",
+           "7",
+           "9"
+          ],
+          [
+           "1",
+           "和局",
+           "A大",
+           "A大",
+           "A大",
+           "A大",
+           "A大"
+          ],
+          [
+           "3",
+           "B大",
+           "B大",
+           "A大",
+           "A大",
+           "A大",
+           "A大"
+          ],
+          [
+           "4",
+           "B大",
+           "B大",
+           "A大",
+           "A大",
+           "A大",
+           "A大"
+          ],
+          [
+           "5",
+           "B大",
+           "B大",
+           "和局",
+           "A大",
+           "A大",
+           "A大"
+          ],
+          [
+           "6",
+           "B大",
+           "B大",
+           "B大",
+           "和局",
+           "A大",
+           "A大"
+          ],
+          [
+           "9",
+           "B大",
+           "B大",
+           "B大",
+           "B大",
+           "B大",
+           "和局"
+          ]
+         ],
+         "note": "題本表格上方以「A」橫跨六欄、左側以「B」縱跨六列標示，左上角為「點數」；這裡合併寫在左上角。"
+        }
+       ],
+       "figures": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "stats": {
+        "P": 0.65,
+        "Ph": 0.95,
+        "Pl": 0.29,
+        "D": 0.66,
+        "options": {
+         "1": 0.05,
+         "2": 0.65,
+         "3": 0.04,
+         "4": 0.24,
+         "5": 0.01
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "stem": "空間中有一個邊長為1的正立方體。點$O$為其中一個頂點，其餘7個頂點為$A$、$B$、$C$、$D$、$E$、$F$、$G$。已知$\\overline{OA}=\\overline{AB}=\\overline{BC}=\\overline{CD}=\\overline{DE}=\\overline{EF}=\\overline{FG}=1$且$\\overline{OG}>1$，試選出距離點$O$最遠的頂點。",
+       "options": {
+        "1": "$C$",
+        "2": "$D$",
+        "3": "$E$",
+        "4": "$F$",
+        "5": "$G$"
+       },
+       "answer": "5",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometry"
+        ]
+       },
+       "stats": {
+        "P": 0.78,
+        "Ph": 0.96,
+        "Pl": 0.54,
+        "D": 0.42,
+        "options": {
+         "1": 0.04,
+         "2": 0.04,
+         "3": 0.07,
+         "4": 0.06,
+         "5": 0.78
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "stem": "某公司統計上週8家分店的來店人數$x$（單位：百人）及營業額$y$（單位：萬元），得到8筆數據$(x,y)$，記錄如下： $(3,3)$、$(3,5)$、$(3,2)$、$(4,4)$、$(5,8)$、$(6,7)$、$(8,12)$、$(8,7)$。 在坐標平面上標出這8個點（如圖所示），推得這8筆數據$y$對$x$的最適直線（迴歸直線）方程式為$y=\\frac{5}{4}x-\\frac{1}{4}$。 公司想從另一個角度分析，將這8筆數據的來店人數、營業額各自從小到大排序，得到新的8筆數據$(x,y)$如下： $(3,2)$、$(3,3)$、$(3,4)$、$(4,5)$、$(5,7)$、$(6,7)$、$(8,8)$、$(8,12)$。 設新的8筆數據$y$對$x$的最適直線（迴歸直線）方程式為$y=mx+b$，其中$m$、$b$為實數。根據上述，試選出正確的選項。",
+       "options": {
+        "1": "$m=\\frac{5}{4}$且$b=-\\frac{1}{4}$",
+        "2": "$m>\\frac{5}{4}$且$b>-\\frac{1}{4}$",
+        "3": "$m>\\frac{5}{4}$且$b<-\\frac{1}{4}$",
+        "4": "$m<\\frac{5}{4}$且$b>-\\frac{1}{4}$",
+        "5": "$m<\\frac{5}{4}$且$b<-\\frac{1}{4}$"
+       },
+       "answer": "3",
+       "points": 5,
+       "figures": [
+        {
+         "id": "f5",
+         "kind": "graph",
+         "alt": "坐標平面上的散布圖：橫軸 x 與縱軸 y 都從 0 標到 13，每 1 單位一個刻度；圖上畫出 8 個點，坐標為 (3,2)、(3,3)、(3,5)、(4,4)、(5,8)、(6,7)、(8,7)、(8,12)，沒有畫出任何直線。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           286,
+           370,
+           435,
+           516
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-114/f5.png",
+         "width": 408,
+         "height": 400
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "stats": {
+        "P": 0.34,
+        "Ph": 0.48,
+        "Pl": 0.26,
+        "D": 0.22,
+        "options": {
+         "1": 0.27,
+         "2": 0.15,
+         "3": 0.34,
+         "4": 0.18,
+         "5": 0.06
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "stem": "試選出$\\sum_{k=1}^{5} \\log_{7}\\left(\\frac{2k-1}{2k+1} \\right)$的值。",
+       "options": {
+        "1": "$-\\log 11$",
+        "2": "$\\log 11$",
+        "3": "$\\log \\frac{11}{7}$",
+        "4": "$-\\frac{\\log 11}{\\log 7}$",
+        "5": "$\\frac{\\log 11}{\\log 7}$"
+       },
+       "answer": "4",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "sequence"
+        ]
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.91,
+        "Pl": 0.2,
+        "D": 0.71,
+        "options": {
+         "1": 0.08,
+         "2": 0.07,
+         "3": 0.16,
+         "4": 0.56,
+         "5": 0.13
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占24分）",
+   "instructions": "說明：第7題至第9題，每題8分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "設二階方陣$A=\\begin{bmatrix}1 & 0 \\\\ 1 & 0\\end{bmatrix}$，$B=\\begin{bmatrix}0 & 1 \\\\ 0 & 1\\end{bmatrix}$。試選出正確的選項。",
+       "options": {
+        "1": "$A^{2}=A$",
+        "2": "$A+B=B+A$",
+        "3": "$AB=BA$",
+        "4": "$(A-B)^{2}=A^{2}-2AB+B^{2}$",
+        "5": "$(A+B)^{2}=2(A+B)$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "stats": {
+        "P": 0.67,
+        "Ph": 0.96,
+        "Pl": 0.3,
+        "D": 0.66,
+        "T": 0.55,
+        "options": {
+         "1": 0.83,
+         "2": 0.9,
+         "3": 0.17,
+         "4": 0.22,
+         "5": 0.7
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "平面上有一個三角形$ABC$，其中$\\angle A=91^{\\circ}$、$\\angle C=29^{\\circ}$。令$\\overline{BC}=a$、$\\overline{CA}=b$、$\\overline{AB}=c$。試選出正確的選項。",
+       "options": {
+        "1": "$a^{2}>b^{2}+c^{2}$",
+        "2": "$\\frac{c}{a}>\\sin 29^{\\circ}$",
+        "3": "$\\frac{b}{a}>\\cos 29^{\\circ}$",
+        "4": "$\\frac{a^{2}+b^{2}-c^{2}}{ab}<\\sqrt{3}$",
+        "5": "三角形$ABC$的外接圓半徑小於$c$"
+       },
+       "answer": [
+        "1",
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.31,
+        "Ph": 0.54,
+        "Pl": 0.14,
+        "D": 0.4,
+        "T": 0.13,
+        "options": {
+         "1": 0.75,
+         "2": 0.51,
+         "3": 0.41,
+         "4": 0.47,
+         "5": 0.4
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "multi",
+       "stem": "有一個抽牌拿獎金活動，規則如下： 在一個不透明箱子中有2張標示金額「1000元」的牌及3張標示金額「0元」的牌。參加者從箱中隨機抽出一張牌，在不知道抽出牌標示的金額情況下，主持人再將一張標示金額「500元」的牌放入箱中。此時參加者有以下兩種選擇： （一） 保留原先抽出的牌，該牌標示的金額即為獲得的獎金。 （二） 放棄原先抽出的牌且不放回，再從箱中隨機抽出一張牌，該牌標示的金額即為獲得的獎金。 今某甲參加此活動，假設每張牌被抽中的機會均相等，試選出正確的選項。",
+       "options": {
+        "1": "若某甲選擇（一），則獲得獎金0元的機率為$\\frac{3}{5}$",
+        "2": "若某甲選擇（一），則獲得獎金的期望值為500元",
+        "3": "若某甲選擇（二），則獲得獎金1000元的機率為$\\frac{2}{5}$",
+        "4": "若某甲選擇（二），則獲得獎金0元的機率為$\\frac{12}{25}$",
+        "5": "若某甲選擇（二），則獲得獎金的期望值為420元"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable"
+        ]
+       },
+       "stats": {
+        "P": 0.63,
+        "Ph": 0.9,
+        "Pl": 0.36,
+        "D": 0.54,
+        "T": 0.45,
+        "options": {
+         "1": 0.89,
+         "2": 0.12,
+         "3": 0.19,
+         "4": 0.72,
+         "5": 0.68
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第10題至第12題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "設$i=\\sqrt{-1}$。已知複數$\\frac{1-7i}{-1+i}=a+bi$，其中$a$、$b$為實數。則[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "template": "a=[[10-1]][[10-2]],\\ b=[[10-3]]",
+        "answer_cells": {
+         "10-1": "-",
+         "10-2": "4",
+         "10-3": "3"
+        },
+        "answer_latex": "a=-4,\\ b=3"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.96,
+        "Pl": 0.08,
+        "D": 0.88
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "某洗衣機的行程必須從一、二、三、四、五共5種不同衣料擇一，搭配甲、乙、丙、丁共4種不同模式擇一，另有A、B、C共3種附加功能，每種附加功能可以自由選擇是否開啟，但是「第一種衣料」不可以與附加功能「A」同時使用。例如「第二種衣料」搭配「甲模式」，且同時開啟「A」、「B」兩種附加功能為一個可以的行程；但「第一種衣料」搭配「甲模式」，且同時開啟「A」、「B」兩種附加功能為一個不可以的行程。根據上述，此洗衣機共有[[FILL]]個可以的行程。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3"
+        ],
+        "template": "[[11-1]][[11-2]][[11-3]]",
+        "answer_cells": {
+         "11-1": "1",
+         "11-2": "4",
+         "11-3": "4"
+        },
+        "answer_latex": "144"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "stats": {
+        "P": 0.28,
+        "Ph": 0.62,
+        "Pl": 0.03,
+        "D": 0.59
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "fill",
+       "stem": "平面上有不共線的三點$A$、$B$、$C$，已知向量$\\overrightarrow{AB}$與$\\overrightarrow{AC}$的內積為16，$\\overrightarrow{CB}$與$\\overrightarrow{AC}$的內積為3，則[[FILL]]。（化為最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "12-1",
+         "12-2"
+        ],
+        "template": "\\overline{AC}=\\sqrt{[[12-1]][[12-2]]}",
+        "answer_cells": {
+         "12-1": "1",
+         "12-2": "3"
+        },
+        "answer_latex": "\\overline{AC}=\\sqrt{13}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.41,
+        "Ph": 0.73,
+        "Pl": 0.16,
+        "D": 0.57
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占28分）",
+   "instructions": "說明︰本部分共有 2 題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 28,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "13-15題為題組",
+     "stem": "設$f(x)$為實係數三次多項式。已知函數$y=f(x)$在$x=-3$處有極小值；在$x=1$處有極大值。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "stem": "下列關於$f''(-3)$和$f''(1)$的敘述，試選出正確的選項。（單選題，3分）",
+       "options": {
+        "1": "$f''(-3)=f''(1)=0$",
+        "2": "$f''(-3)>0$且$f''(1)>0$",
+        "3": "$f''(-3)>0$且$f''(1)<0$",
+        "4": "$f''(-3)<0$且$f''(1)>0$",
+        "5": "$f''(-3)<0$且$f''(1)<0$"
+       },
+       "answer": "3",
+       "points": 3,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps"
+        ]
+       },
+       "stats": {
+        "P": 0.48,
+        "Ph": 0.85,
+        "Pl": 0.25,
+        "D": 0.6,
+        "options": {
+         "1": 0.09,
+         "2": 0.08,
+         "3": 0.48,
+         "4": 0.3,
+         "5": 0.03
+        },
+        "omit": 0.02
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "已知通過$y=f(x)$圖形反曲點的切線斜率為4，試求$f'(x)$。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps",
+         "derivatives",
+         "polynomial"
+        ]
+       }
+      },
+      {
+       "no": 15,
+       "label": "15",
+       "type": "constructed",
+       "stem": "承14題，試求$\\int_{-3}^{1} f'(x)\\,dx$的值。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "16-18題為題組",
+     "stem": "某人想在農地種植甲、乙兩種水果，並設定甲水果的種植面積（甲面積）、乙水果的種植面積（乙面積）符合以下三個條件： （一）甲面積不超過15公畝。 （二）甲面積與乙面積的和不超過24公畝。 （三）甲面積不超過乙面積的3倍，且乙面積不超過甲面積的2倍。 設甲面積為$x$公畝、乙面積為$y$公畝。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "stem": "試問下列哪一個選項的數對$(x,y)$會滿足上述的三個條件？（單選題，3分）",
+       "options": {
+        "1": "$(7,15)$",
+        "2": "$(12,13)$",
+        "3": "$(14,10)$",
+        "4": "$(15,4)$",
+        "5": "$(16,8)$"
+       },
+       "answer": "3",
+       "points": 3,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "stats": {
+        "P": 0.82,
+        "Ph": 0.96,
+        "Pl": 0.59,
+        "D": 0.37,
+        "options": {
+         "1": 0.06,
+         "2": 0.04,
+         "3": 0.82,
+         "4": 0.05,
+         "5": 0.02
+        },
+        "omit": 0.02
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "試將某人對甲面積、乙面積所設定的三個條件，以$x$、$y$的二元一次聯立不等式表示。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       }
+      },
+      {
+       "no": 18,
+       "label": "18",
+       "type": "constructed",
+       "stem": "已知某人的農地收成時，甲水果每公畝可獲利6萬元、乙水果每公畝可獲利7萬元。試求某人種植甲、乙兩種水果的最大獲利為多少萬元？在答題卷求解區寫出計算過程，並在答題卷作圖區畫出可行解區域及標出其所有頂點坐標，且以斜線標示該區域。（非選擇題，8分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2} \\right)^{2}$",
+  "3. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "4. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2})}$",
+  "5. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "6. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "7. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "8. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "issues": [],
+  "verified_by": "visual-check",
+  "corrections": [
+   "第1題 stem、選項：骨架的循環小數多出 \\,、\\quad → 依 PDF 改為「1.\\overline{5}」「7.\\overline{5}」等",
+   "參考公式第7條：骨架的對數值之間少了逗號 → 依 PDF 補上",
+   "第3題表格：左上兩格「A」「B」合併標示改寫在左上角表頭（見表格 note），各格內容與 PDF 相同"
+  ]
+ }
+}
