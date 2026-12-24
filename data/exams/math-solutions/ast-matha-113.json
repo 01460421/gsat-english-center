@@ -1,0 +1,428 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-113",
+ "note": "本站自撰詳解。solver_a：只看題目與圖、未看官方答案時手解並先存檔的答案；solver_b：程式由題目條件直接計算或窮舉（SymPy 與數值方法；第 8 題 (4) 以反例判斷），不是第二位解題者。兩者完成後才與官方答案比對；非選擇題沒有官方答案可比，只比對手解與程式的結果。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "三角比（正切與高）",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.88,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：高 $\\overline{AD}$ 把三角形分成兩個直角三角形，兩邊都用「正切＝對邊÷鄰邊」求底邊。\n\n**詳解**\n\n1. 在直角三角形 $ABD$ 中，$\\tan\\angle B=\\dfrac{\\overline{AD}}{\\overline{BD}}=\\dfrac32$，所以 $\\overline{BD}=12\\times\\dfrac23=8$。\n2. 在直角三角形 $ACD$ 中，$\\tan\\angle C=\\dfrac{\\overline{AD}}{\\overline{CD}}=\\dfrac23$，所以 $\\overline{CD}=12\\times\\dfrac32=18$。\n3. 兩個角的正切都是正的，$\\angle B$、$\\angle C$ 都是銳角，所以 $D$ 在 $B$、$C$ 之間（和圖一致），$\\overline{BC}=8+18=26$。\n\n**答案**：(5)\n\n**另解（看比例）**：把高看成 $12$。$\\tan\\angle B=\\dfrac32=\\dfrac{12}8$、$\\tan\\angle C=\\dfrac23=\\dfrac{12}{18}$，把分子都化成 $12$，分母就是兩段底邊 $8$ 和 $18$。\n\n**常見錯誤**：把正切倒過來，寫成 $\\overline{BD}=12\\times\\dfrac32=18$。這題兩段剛好互換，總和還是 $26$，換一組數字就會錯；先寫出 $\\dfrac{\\overline{AD}}{\\overline{BD}}=\\dfrac32$ 再移項最安全。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "二次曲線（橢圓的伸縮與焦點）",
+   "unit_tags": [
+    "conics"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.63,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把新圖形上的點「縮回去」，就是原橢圓 $\\Gamma$ 上的點。題目問的是**原來的** $\\Gamma$ 的焦點。\n\n**詳解**\n\n1. 伸縮把 $\\Gamma$ 上的點 $(x,y)$ 變成 $(2x,3y)$。新圖形上的 $(18,0)$ 是由 $\\Gamma$ 上的 $\\left(\\dfrac{18}2,\\dfrac03\\right)=(9,0)$ 變來的。\n2. $(9,0)$ 在 $\\Gamma$ 上，代入得 $\\dfrac{81}{a^2}=1$，因為 $a>0$，所以 $a=9$。\n3. $\\Gamma$：$\\dfrac{x^2}{9^2}+\\dfrac{y^2}{6^2}=1$。$9>6$，長軸在 $x$ 軸上，焦點也在 $x$ 軸上。\n4. $c^2=9^2-6^2=45$，$c=3\\sqrt5$，焦點是 $(\\pm3\\sqrt5,0)$。\n\n**答案**：(2)\n\n**常見錯誤**\n\n- 橢圓是 $c^2=a^2-b^2$，不是相加。誤用 $81+36=117$ 會得 $c=3\\sqrt{13}$，選到 (4)。\n- 選 (5) 的 $(9,0)$：那是長軸的頂點，不是焦點。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "排列組合（分類計數）",
+   "unit_tags": [
+    "counting"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.36,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：受限制的只有第一列，所以依「第一列有沒有放棋子」分成兩類。\n\n**詳解**\n\n1. **第一列有放**：只能放第二或第四格，有 $2$ 種。剩下 $3$ 個城堡要放在第二到第五列，而且不能用已被占的那一行，等於在 $4\\times4$ 的格子放 $3$ 個。① 從 $4$ 列中選 $3$ 列：$C^4_3=4$ 種。② 這 $3$ 列由上到下依序選不同的行：$4\\times3\\times2=24$ 種。③ 小計 $2\\times4\\times24=192$ 種。\n2. **第一列沒放**：第二到第五列共 $4$ 列，$4$ 個城堡必須每列各放一個。由上到下依序選不同的行：$5\\times4\\times3\\times2=120$ 種。\n3. 兩類相加：$192+120=312$。\n\n**答案**：(4)\n\n**另解（全部減去不合）**\n\n- 沒有限制時：選 $4$ 列，再依序選不同的行，$C^5_4\\times(5\\times4\\times3\\times2)=5\\times120=600$ 種。\n- 不合的是第一列放在第一、三或五格。每一格固定後，其餘 $3$ 個放在 $4\\times4$ 中，有 $4\\times24=96$ 種，共 $3\\times96=288$ 種。\n- $600-288=312$。\n\n**常見錯誤**\n\n- (3) 的 $288$ 剛好是「不合的擺法數」，算到這裡還要用 $600$ 去減。全體考生選 (3) 的有 $38\\%$，比選正確答案的 $36\\%$ 還多。\n- 以為每一列都要放。棋盤有 $5$ 列、只有 $4$ 個城堡，一定有一列空著，第一列也可能是空的。\n- 城堡都相同，選好 $4$ 個位置就是一種擺法，不必再乘 $4!$。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "multi",
+   "unit": "幾何分布、機率（反面計算）、對數",
+   "unit_tags": [
+    "geometric_dist",
+    "probability",
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.56,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：「至少中獎一次」用反面算：$1-P(\\text{全部沒中})=1-0.9^n$。\n\n**詳解**\n\n1. 每次中獎機率 $p=\\dfrac1{10}$，沒中的機率是 $0.9$，各次互相獨立。\n2. 抽 $n$ 次至少中一次的機率為 $1-0.9^n$。\n3. 逐項判斷。\n\n**選項分析**\n\n- (1) 對：抽到第一次中獎為止的次數是幾何分布，期望值 $\\dfrac1p=10$。\n- (2) 錯：$1-0.9^2=0.19$，不是 $0.2$。\n- (3) 錯：$10$ 次都沒中的機率是 $0.9^{10}\\approx0.349$，比抽 $1$ 次就中的 $0.1$ 大。不用計算機也能估：$0.9^2=0.81$，$0.9^4\\approx0.656$，$0.9^8\\approx0.43$，$0.9^{10}\\approx0.43\\times0.81\\approx0.35$。\n- (4) 對：要 $1-0.9^n>0.9$，即 $0.9^n<0.1$。取常用對數得 $n\\log0.9<-1$，而 $\\log0.9=2\\log3-1\\approx-0.0458$。除以負數，不等號要變向：$n>\\dfrac1{0.0458}\\approx21.8$，所以至少要 $22$ 個。\n- (5) 錯：不管 $n$ 多大，$0.9^n>0$，所以 $1-0.9^n<1$。機率可以很接近 $1$，但不會等於 $1$。\n\n**答案**：(1)(4)\n\n**常見錯誤**\n\n- (2) 直接把 $0.1+0.1=0.2$ 相加，這樣「兩次都中」的 $0.01$ 被算了兩次。\n- 把期望值 $10$ 想成「抽 $10$ 次就會中」。其實抽 $10$ 次仍有約 $35\\%$ 的機會一次都沒中。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "多項式方程式（虛根成對）、餘式定理",
+   "unit_tags": [
+    "equation_roots",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.52,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：實係數多項式的虛根成對出現，所以 $f(x)$ 有一個二次因式可以直接寫出來；剩下的一次因式用餘式的條件求。\n\n**詳解**\n\n1. $-2-3i$ 是根，它的共軛 $-2+3i$ 也是根。兩根的和是 $-4$、積是 $4+9=13$，所以 $f(x)$ 有因式 $x^2+4x+13$。\n2. 設 $f(x)=(x^2+4x+13)(ax+b)$。\n3. $x^2+x-2=(x+2)(x-1)$。把 $f(x)$ 寫成 $(x+2)(x-1)Q(x)+18$，代 $x=1$ 和 $x=-2$，得 $f(1)=18$、$f(-2)=18$。\n4. $f(1)=18(a+b)=18$，得 $a+b=1$；$f(-2)=9(-2a+b)=18$，得 $-2a+b=2$。\n5. 兩式相減：$3a=-1$，$a=-\\dfrac13$，$b=\\dfrac43$。所以 $$\\begin{aligned}f(x)&=-\\dfrac13(x-4)(x^2+4x+13)\\\\[4pt]&=-\\dfrac13x^3+x+\\dfrac{52}3\\end{aligned}$$\n\n**選項分析**\n\n- (1) 錯：三個根是 $-2\\pm3i$ 和 $4$，$2+3i$ 不是根。\n- (2) 對：由步驟 3，$f(-2)=18$。\n- (3) 對：三次項係數是 $-\\dfrac13<0$。\n- (4) 對：另外兩根是虛根，實根只有 $4$，而且是正的。\n- (5) 錯：展開後沒有 $x^2$ 項，對稱中心的 $x$ 坐標是 $0$，中心是 $\\left(0,\\dfrac{52}3\\right)$，在 $y$ 軸上，不屬於任何象限。\n\n**答案**：(2)(3)(4)\n\n**另解（不展開也能判斷 (5)）**：三次函數 $ax^3+bx^2+cx+d$ 的對稱中心在 $x=-\\dfrac b{3a}$，剛好是三根的平均。這裡 $\\dfrac{(-2-3i)+(-2+3i)+4}3=0$，不用展開就知道中心在 $y$ 軸上。\n\n**常見錯誤**\n\n- 共軛只改虛部的正負號：$-2-3i$ 的共軛是 $-2+3i$，不是 $2+3i$。\n- (5) 看到 $y$ 坐標是正的就選「第一象限」，忘了坐標軸上的點不屬於任何象限。",
+   "answer_display": "(2)(3)(4)",
+   "check": {
+    "official": "2,3,4",
+    "solver_a": "2,3,4",
+    "solver_b": "2,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "空間向量（內積與外積）",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.31,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：內積給出 $|\\overrightarrow{u}||\\overrightarrow{v}|\\cos\\theta$，外積的長度給出 $|\\overrightarrow{u}||\\overrightarrow{v}|\\sin\\theta$。兩個合起來，夾角和長度的乘積就都知道了。\n\n**詳解**\n\n1. $|\\overrightarrow{u}||\\overrightarrow{v}|\\cos\\theta=\\sqrt{15}$。\n2. $|\\overrightarrow{u}||\\overrightarrow{v}|\\sin\\theta=|(-1,0,3)|=\\sqrt{10}$。\n3. 兩式平方相加：$(|\\overrightarrow{u}||\\overrightarrow{v}|)^2=15+10=25$，所以 $|\\overrightarrow{u}||\\overrightarrow{v}|=5$。\n4. 兩式相除：$\\tan\\theta=\\dfrac{\\sqrt{10}}{\\sqrt{15}}=\\sqrt{\\dfrac23}$。\n\n**選項分析**\n\n- (1) 錯：內積為正，$\\theta$ 是銳角；又 $\\tan\\theta=\\sqrt{\\dfrac23}<1$，所以 $\\theta<\\dfrac\\pi4$。\n- (2) 錯：$\\overrightarrow{u}$ 必須垂直外積 $(-1,0,3)$。但是 $(1,0,-1)\\cdot(-1,0,3)=-1-3=-4\\ne0$。\n- (3) 對：由算幾不等式，$|\\overrightarrow{u}|+|\\overrightarrow{v}|\\ge2\\sqrt{|\\overrightarrow{u}||\\overrightarrow{v}|}=2\\sqrt5$。\n- (4) 對：已知 $\\overrightarrow{v}$ 時，$\\overrightarrow{u}$ 必須在垂直 $(-1,0,3)$ 的平面上，長度是 $\\dfrac5{|\\overrightarrow{v}|}$，和 $\\overrightarrow{v}$ 夾固定的角 $\\theta$。這樣的方向有兩個，在 $\\overrightarrow{v}$ 的兩側；外積的方向（右手定則）只符合其中一個，所以 $\\overrightarrow{u}$ 唯一。\n- (5) 錯：只知道和與積，兩個長度可以互換。例如和是 $6$ 時，$(|\\overrightarrow{u}|,|\\overrightarrow{v}|)$ 可以是 $(1,5)$，也可以是 $(5,1)$。這兩種都做得出來：在垂直 $(-1,0,3)$ 的平面上取夾角 $\\theta$、照右手定則排好的兩個方向，長度任意配，只要乘積是 $5$ 就符合條件。\n\n**答案**：(3)(4)\n\n**另解（(4) 的代數說明）**：如果 $\\overrightarrow{u_1}$、$\\overrightarrow{u_2}$ 都符合，令 $\\overrightarrow{w}=\\overrightarrow{u_1}-\\overrightarrow{u_2}$，則 $\\overrightarrow{w}\\cdot\\overrightarrow{v}=0$ 而且 $\\overrightarrow{w}\\times\\overrightarrow{v}=\\overrightarrow{0}$。$\\overrightarrow{w}$ 和非零向量 $\\overrightarrow{v}$ 又垂直又平行，只能是 $\\overrightarrow{0}$，所以 $\\overrightarrow{u_1}=\\overrightarrow{u_2}$。\n\n**常見錯誤**\n\n- (5) 由「和」與「積」解出兩個長度後就選它，沒注意到不知道哪一個是 $|\\overrightarrow{v}|$。只有和剛好是 $2\\sqrt5$（兩長度相等）時才唯一。全體考生有 $56\\%$ 選了 (5)。\n- 只用內積的條件判斷 (4)。只知道內積時，$\\overrightarrow{u}$ 有無限多個；要內積和外積一起用。",
+   "answer_display": "(3)(4)",
+   "check": {
+    "official": "3,4",
+    "solver_a": "3,4",
+    "solver_b": "3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "微分的應用（增減與凹向）、三角函數（週期）",
+   "unit_tags": [
+    "derivatives",
+    "derivative_apps",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.33,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：增減看 $f'(x)$ 的正負，凹向看 $f''(x)$ 的正負。先把導函數**因式分解**，正負就看得出來。\n\n**詳解**\n\n1. $f'(x)=5x^4-15x^2+10x=5x(x^3-3x+2)=5x(x-1)^2(x+2)$。\n2. $f''(x)=20x^3-30x+10=10(2x^3-3x+1)=10(x-1)(2x^2+2x-1)$。\n3. $g(x)=\\sin\\left(\\dfrac{\\pi x}3+\\dfrac\\pi2\\right)=\\cos\\dfrac{\\pi x}3$，週期是 $\\dfrac{2\\pi}{\\pi/3}=6$。\n\n**選項分析**\n\n- (1) 對：$f'(1)=5-15+10=0$。\n- (2) 對：$0\\le x\\le2$ 時，$5x\\ge0$、$(x-1)^2\\ge0$、$x+2>0$，所以 $f'(x)\\ge0$，而且只在 $x=0$、$1$ 兩點等於 $0$，因此 $f(x)$ 遞增。\n- (3) 錯：找一個反例就夠。$f''\\left(\\dfrac12\\right)=\\dfrac{20}8-15+10=-2.5<0$，在 $x=\\dfrac12$ 附近是凹向下。\n- (4) 錯：$g(x)$ 的週期是 $6$，不是 $6\\pi$。代 $x=0$：$g(0)=\\cos0=1$，而 $g(6\\pi)=\\cos(2\\pi^2)\\approx0.63\\ne1$。\n- (5) 對：$x$ 在 $[3,4]$ 時，$f'(x)=5x(x-1)^2(x+2)>0$，$f(x)$ 遞增；$\\dfrac{\\pi x}3$ 由 $\\pi$ 增加到 $\\dfrac{4\\pi}3$，餘弦由 $-1$ 增加到 $-\\dfrac12$，$g(x)$ 也遞增。\n\n**答案**：(1)(2)(5)\n\n**常見錯誤**\n\n- (2) 看到 $f'(1)=0$ 就認為 $x=1$ 是極值、不是遞增。$(x-1)^2$ 在 $x=1$ 兩側都是正的，$f'$ 沒有變號，所以仍然遞增。\n- (3) 只檢查端點：$f''(0)=10>0$、$f''(2)=110>0$，就認為整段凹向上。中間還有 $x=\\dfrac{-1+\\sqrt3}2\\approx0.37$ 和 $x=1$ 兩個變號點。\n- (4) 看到三角函數就以為週期帶有 $\\pi$。這裡 $x$ 的係數已經有 $\\pi$，約掉之後週期是 $6$。",
+   "answer_display": "(1)(2)(5)",
+   "check": {
+    "official": "1,2,5",
+    "solver_a": "1,2,5",
+    "solver_b": "1,2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "複數（棣美弗定理）、數列的收斂",
+   "unit_tags": [
+    "complex_numbers",
+    "limits_series"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.26,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：棣美弗定理給出 $x_n=\\alpha^n\\cos n\\beta$、$y_n=\\alpha^n\\sin n\\beta$。敘述要成立就得說明理由，要否定只需要一個反例；反例先從**實數** $z$ 找起。\n\n**詳解**\n\n1. $z=\\alpha(\\cos\\beta+i\\sin\\beta)$，所以 $z^n=\\alpha^n(\\cos n\\beta+i\\sin n\\beta)$。\n2. $z^6=(z^3)^2=(x_3+iy_3)^2=(x_3^2-y_3^2)+2x_3y_3\\,i$，所以 $x_6=x_3^2-y_3^2$、$y_6=2x_3y_3$。\n3. $z^{n+1}=z^n\\cdot z$ 的實部是 $x_{n+1}=x_n\\alpha\\cos\\beta-y_n\\alpha\\sin\\beta$，這個關係用來判斷 (5)。\n\n**選項分析**\n\n- (1) 錯：$x_{10}=\\cos\\dfrac{30\\pi}7=\\cos\\dfrac{2\\pi}7>0$，$x_3=\\cos\\dfrac{9\\pi}7=\\cos\\left(\\pi+\\dfrac{2\\pi}7\\right)=-\\cos\\dfrac{2\\pi}7<0$，兩者差一個負號。\n- (2) 對：$y_3=0$ 時，$y_6=2x_3y_3=0$。\n- (3) 錯：$x_3=1$ 時，$x_6=1-y_3^2$，只有 $y_3=0$ 才等於 $1$。反例：取 $z$ 使 $z^3=1+i$，則 $z^6=(1+i)^2=2i$，$x_6=0$。\n- (4) 錯：反例 $z=2$，$z^n=2^n$ 都是實數，$y_n=0$ 收斂，但 $\\alpha=2>1$。\n- (5) 對：分兩種情形。① $\\sin\\beta=0$：$z$ 是實數，$y_n$ 全部是 $0$，收斂。② $\\sin\\beta\\ne0$：由步驟 3 得 $y_n=\\dfrac{\\alpha\\cos\\beta\\cdot x_n-x_{n+1}}{\\alpha\\sin\\beta}$。$\\langle x_n\\rangle$ 收斂時，$\\langle x_{n+1}\\rangle$ 也收斂到同一個值，所以右邊收斂，$\\langle y_n\\rangle$ 也收斂。\n\n**答案**：(2)(5)\n\n**考場上的快速判斷（(4) 與 (5)）**：先試實數 $z$。虛部永遠是 $0$，$\\langle y_n\\rangle$ 一定收斂，和 $\\alpha$ 的大小無關，所以 (4) 立刻不成立，(5) 在實數時成立。$z$ 不是實數時，$z^n$ 會繞著原點轉，實部要收斂只能靠 $\\alpha<1$ 把它縮到 $0$，這時虛部也趨近 $0$。\n\n**常見錯誤**\n\n- (4) 只想到「$\\alpha>1$ 時 $\\alpha^n$ 會發散」，忘了 $\\sin n\\beta$ 可以一直是 $0$。全體考生有 $62\\%$ 選了 (4)。\n- (3) 把「實部是 $1$」當成「$z^3=1$」，直接平方得 $1$。\n- (1) 用週期 $7$ 去想：$\\beta=\\dfrac{3\\pi}7$ 時 $7\\beta=3\\pi$，不是 $2\\pi$ 的倍數，所以 $z^7=-1$，$z^{10}=-z^3$。",
+   "answer_display": "(2)(5)",
+   "check": {
+    "official": "2,5",
+    "solver_a": "2,5",
+    "solver_b": "2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "矩陣列運算、聯立方程組",
+   "unit_tags": [
+    "linear_system",
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.42,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：三個方程組的左邊完全相同，只有右邊的常數不同。先把 $\\begin{bmatrix}0\\\\1\\end{bmatrix}$ 寫成前兩組常數 $\\begin{bmatrix}2\\\\1\\end{bmatrix}$、$\\begin{bmatrix}-1\\\\-1\\end{bmatrix}$ 的組合，解也用同樣的組合得到。\n\n**詳解**\n\n1. 列運算不改變方程組的解，先解出前兩組。① 第一組化成 $x-y=3$、$y=2$，解為 $(x,y)=(5,2)$。② 第二組化成 $x-y=2$、$y=-1$，解為 $(x,y)=(1,-1)$。\n2. 設 $\\begin{bmatrix}0\\\\1\\end{bmatrix}=s\\begin{bmatrix}2\\\\1\\end{bmatrix}+t\\begin{bmatrix}-1\\\\-1\\end{bmatrix}$，得 $2s-t=0$、$s-t=1$，解得 $s=-1$、$t=-2$。\n3. 令 $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$，則 $A\\begin{bmatrix}5\\\\2\\end{bmatrix}=\\begin{bmatrix}2\\\\1\\end{bmatrix}$、$A\\begin{bmatrix}1\\\\-1\\end{bmatrix}=\\begin{bmatrix}-1\\\\-1\\end{bmatrix}$。乘上 $-1$ 和 $-2$ 再相加： $$A\\left(-\\begin{bmatrix}5\\\\2\\end{bmatrix}-2\\begin{bmatrix}1\\\\-1\\end{bmatrix}\\right)=\\begin{bmatrix}0\\\\1\\end{bmatrix}$$\n4. 所求的解是 $-(5,2)-2(1,-1)=(-7,0)$。化簡後的左邊 $\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$ 可逆，原來的係數矩陣也可逆，所以解只有這一組。\n\n**答案**：$x=-7,\\ y=0$（9-1 填 $-$，9-2 填 $7$，9-3 填 $0$）\n\n**另解（直接求出係數矩陣）**：把兩組解代回原方程組。\n\n- $5a+2b=2$、$a-b=-1$，得 $a=0$、$b=1$。\n- $5c+2d=1$、$c-d=-1$，得 $c=-\\dfrac17$、$d=\\dfrac67$。\n- 新的方程組是 $y=0$、$-\\dfrac17x+\\dfrac67y=1$，解得 $x=-7$、$y=0$，結果相同，也可以當驗算。\n\n**常見錯誤**：把增廣矩陣最右邊的一行直接當成解，寫成 $(3,2)$、$(2,-1)$。第一列是 $x-y=3$，還要把 $y$ 代回去才有 $x$。",
+   "answer_display": "$x=-7,\\ y=0$",
+   "check": {
+    "official": {
+     "9-1": "-",
+     "9-2": "7",
+     "9-3": "0"
+    },
+    "solver_a": {
+     "9-1": "-",
+     "9-2": "7",
+     "9-3": "0"
+    },
+    "solver_b": {
+     "9-1": "-",
+     "9-2": "7",
+     "9-3": "0"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "圓與直線（弦長）",
+   "unit_tags": [
+    "circle",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.39,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$x$ 軸通過圓心，所以弦 $PQ$ 和直徑的夾角就是直線的傾斜角。畫出弦心距，或連接直徑的另一端點，就能用直角三角形求半徑。\n\n**詳解**\n\n1. 圓對稱於 $y$ 軸，取 $P(r,0)$ 或 $P(-r,0)$ 只是方位不同，半徑一樣。取 $P(-r,0)$，直徑的另一端點為 $R(r,0)$。\n2. 設直線和 $x$ 軸的銳夾角為 $\\theta$，$\\tan\\theta=\\dfrac12$。取鄰邊 $2$、對邊 $1$，斜邊是 $\\sqrt5$，所以 $\\cos\\theta=\\dfrac2{\\sqrt5}$。\n3. $\\overline{PR}$ 是直徑，所以 $\\angle PQR=90^\\circ$。在直角三角形 $PQR$ 中，$\\overline{PQ}=\\overline{PR}\\cos\\theta=2r\\cdot\\dfrac2{\\sqrt5}$。\n4. $\\dfrac{4r}{\\sqrt5}=1$，所以 $r=\\dfrac{\\sqrt5}4$。\n\n**答案**：$\\dfrac{\\sqrt5}4$（10-1 填 $5$，10-2 填 $4$）\n\n**另解（坐標）**：由 $P(-r,0)$ 沿斜率 $\\dfrac12$ 的方向走 $1$ 單位，得 $Q\\left(-r+\\dfrac2{\\sqrt5},\\dfrac1{\\sqrt5}\\right)$。代入 $x^2+y^2=r^2$：$r^2-\\dfrac{4r}{\\sqrt5}+\\dfrac45+\\dfrac15=r^2$，得 $r=\\dfrac{\\sqrt5}4$。\n\n**常見錯誤**\n\n- 把 $\\dfrac12$ 當成 $\\sin\\theta$ 或 $\\cos\\theta$。斜率是 $\\tan\\theta$。\n- 把 $\\overline{PQ}=1$ 當成直徑或半徑。$\\overline{PQ}$ 只是一條弦。\n- 算出 $2r=\\dfrac{\\sqrt5}2$ 就填，忘了再除以 $2$。",
+   "answer_display": "$\\frac{\\sqrt5}{4}$",
+   "check": {
+    "official": {
+     "10-1": "5",
+     "10-2": "4"
+    },
+    "solver_a": {
+     "10-1": "5",
+     "10-2": "4"
+    },
+    "solver_b": {
+     "10-1": "5",
+     "10-2": "4"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "等差數列、對數（等比中項）",
+   "unit_tags": [
+    "sequence",
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.21,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：三個對數成等差，等於真數成等比：$b^2=a_3a_9$。再把每一項都用 $a_3$ 表示，逐一試 $b$ 是哪一項。\n\n**詳解**\n\n1. $2\\log_2b=\\log_2a_3+\\log_2a_9$，所以 $b^2=a_3a_9$。\n2. 設 $a_3=t>0$，公差是 $2$，所以 $a_9=t+12$。$b$ 是 $a_4$ 到 $a_8$ 其中一項，可寫成 $b=t+2k$，$k=1,2,3,4,5$。\n3. 代入：$(t+2k)^2=t(t+12)$。展開後 $t^2$ 消去，得 $4kt+4k^2=12t$，即 $(3-k)t=k^2$。\n4. $t>0$、$k^2>0$，所以 $3-k>0$，只有 $k=1$ 或 $k=2$。① $k=1$：$t=\\dfrac12$，$a_1=t-4=-\\dfrac72\\ne0$，符合。② $k=2$：$t=4$，$a_1=4-4=0$，和 $a_1\\ne0$ 不合。\n5. 所以 $a_3=\\dfrac12$，$a_9=\\dfrac12+12=\\dfrac{25}2$。驗算：$b=a_4=\\dfrac52$，$b^2=\\dfrac{25}4=\\dfrac12\\times\\dfrac{25}2$，正確。\n\n**答案**：$\\dfrac{25}2$（11-1 填 $2$，11-2 填 $5$，11-3 填 $2$）\n\n**另解（先縮小範圍）**：正數的等比中項不會超過等差中項，而且 $a_3\\ne a_9$，所以 $b<\\dfrac{a_3+a_9}2=a_6$，$b$ 只可能是 $a_4$ 或 $a_5$，只要試兩個。\n\n**常見錯誤**\n\n- 只求出 $b=a_5$ 這一組就停，得 $a_9=16$。這時 $a_1=0$，題目已經排除；答案格是分數，也可以提醒你還有另一組。\n- 以為 $b$ 是 $a_3$ 到 $a_9$ 正中間的 $a_6$。那是等差中項，成等差的是對數，不是 $a_3,b,a_9$。\n- 看到 $a_1$ 是負的就刪掉。題目只要求取對數的 $a_3,b,a_9$ 是正的，$a_1$ 可以是負數。",
+   "answer_display": "$\\frac{25}{2}$",
+   "check": {
+    "official": {
+     "11-1": "2",
+     "11-2": "5",
+     "11-3": "2"
+    },
+    "solver_a": {
+     "11-1": "2",
+     "11-2": "5",
+     "11-3": "2"
+    },
+    "solver_b": {
+     "11-1": "2",
+     "11-2": "5",
+     "11-3": "2"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "空間中的平面與直線、三元一次聯立方程組",
+   "unit_tags": [
+    "space_line_plane",
+    "linear_system"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$P$ 同時在三條交線上，也就同時在三個平面上，所以解三個平面方程式的聯立就可以。兩式相加減，一次就能消掉兩個未知數。\n\n**詳解**\n\n1. $L_3$ 在 $E_1$、$E_2$ 上，$L_1$ 在 $E_2$、$E_3$ 上，所以共同交點 $P$ 滿足三個平面的方程式。\n2. $E_1-E_2$：$2y=7-3=4$，得 $y=2$。\n3. $E_1+E_3$：$2x=7+(-5)=2$，得 $x=1$。\n4. 代回 $E_1$：$1+2+z=7$，得 $z=4$。\n5. 驗算：$E_2$：$1-2+4=3$；$E_3$：$1-2-4=-5$，都符合。\n\n**答案**：$P(1,2,4)$\n\n**常見錯誤**：只用兩個平面算，得到的是一整條直線，不是一點；或 $E_3$ 右邊的負號漏掉，得 $x=6$。算完把三個方程式都代一次最保險。\n\n**評分重點（本站整理）**\n\n- 說明 $P$ 在三個平面上，列出三式聯立。\n- 有消去過程，並求出正確坐標 $(1,2,4)$。",
+   "answer_display": "$P(1,2,4)$",
+   "check": {
+    "official": null,
+    "solver_a": "P(1,2,4)",
+    "solver_b": "P(1,2,4)",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "空間中的平面與直線（兩平面的交線）、空間向量（外積與夾角）",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：兩平面的交線同時垂直兩個法向量，所以方向向量可以取**兩法向量的外積**。求出三個方向向量後，用內積算夾角。\n\n**詳解**\n\n1. 三個平面的法向量：$\\overrightarrow{n_1}=(1,1,1)$、$\\overrightarrow{n_2}=(1,-1,1)$、$\\overrightarrow{n_3}=(1,-1,-1)$。\n2. 求方向向量，再約成最簡：① $L_1$（$E_2$、$E_3$）：$\\overrightarrow{n_2}\\times\\overrightarrow{n_3}=(2,2,0)$，取 $\\overrightarrow{d_1}=(1,1,0)$。② $L_2$（$E_3$、$E_1$）：$\\overrightarrow{n_3}\\times\\overrightarrow{n_1}=(0,-2,2)$，取 $\\overrightarrow{d_2}=(0,1,-1)$。③ $L_3$（$E_1$、$E_2$）：$\\overrightarrow{n_1}\\times\\overrightarrow{n_2}=(2,0,-2)$，取 $\\overrightarrow{d_3}=(1,0,-1)$。\n3. 三個方向向量的長度都是 $\\sqrt2$。兩直線的銳夾角用內積的絕對值計算： $$\\begin{aligned}\\cos\\alpha&=\\dfrac{|\\overrightarrow{d_1}\\cdot\\overrightarrow{d_2}|}{\\sqrt2\\cdot\\sqrt2}=\\dfrac{|0+1+0|}2=\\dfrac12\\\\[4pt]\\cos\\beta&=\\dfrac{|\\overrightarrow{d_2}\\cdot\\overrightarrow{d_3}|}{\\sqrt2\\cdot\\sqrt2}=\\dfrac{|0+0+1|}2=\\dfrac12\\\\[4pt]\\cos\\gamma&=\\dfrac{|\\overrightarrow{d_3}\\cdot\\overrightarrow{d_1}|}{\\sqrt2\\cdot\\sqrt2}=\\dfrac{|1+0+0|}2=\\dfrac12\\end{aligned}$$\n4. $\\alpha,\\beta,\\gamma$ 都是銳角，餘弦都是 $\\dfrac12$，所以 $\\alpha=\\beta=\\gamma=60^\\circ$。\n\n**答案**：任兩直線所夾的銳角皆為 $60^\\circ$。\n\n**另解（不用外積求方向向量）**：直接從方程式看哪個量不變。$E_1$、$E_2$ 相減得 $y=2$，代回得 $x+z=5$，所以 $L_3$ 上 $y$ 不變、$x$ 增加多少 $z$ 就減少多少，方向是 $(1,0,-1)$。另外兩條也一樣：$E_2$、$E_3$ 相減得 $z=4$、$x-y=-1$，方向 $(1,1,0)$；$E_1$、$E_3$ 相加得 $x=1$、$y+z=6$，方向 $(0,1,-1)$。\n\n**常見錯誤**\n\n- 直接用法向量算夾角。法向量的夾角是**平面**之間的角，不是交線之間的角。\n- 方向向量取反方向時內積是 $-1$，得到 $120^\\circ$。直線沒有正反向，銳角要取絕對值，仍是 $60^\\circ$。\n- 只算一組就說「其他同理」。三個方向向量不同，題目要說明任兩條，三組都要寫出來。\n\n**評分重點（本站整理）**\n\n- 正確求出三條交線的方向向量，並寫出方法。\n- 三組夾角都用內積計算，得餘弦為 $\\dfrac12$，並由銳角得出 $60^\\circ$。",
+   "answer_display": "三個夾角都滿足 $\\cos=\\frac12$，所以都是 $60^\\circ$",
+   "check": {
+    "official": null,
+    "solver_a": "方向向量 (1,1,0),(0,1,-1),(1,0,-1)，兩兩 cos=1/2",
+    "solver_b": "三組方向向量的 |cos| 都是 1/2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "空間中的平面與直線、空間向量、正四面體",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：正四面體的一個頂點是 $P$，從 $P$ 出發的三條稜就在 $L_1,L_2,L_3$ 上。沿三條直線各走 $6\\sqrt2$，走到的三個點決定 $E_4$。三條稜可以一起往一邊走，也可以一起往反方向走，所以有兩個答案。\n\n**詳解**\n\n1. $E_1,E_2,E_3$ 交於 $P(1,2,4)$，所以 $P$ 是四面體的頂點，三條稜在 $L_1,L_2,L_3$ 上，另外三個頂點都在 $E_4$ 上。\n2. 正四面體的每個面都是正三角形，三條稜的方向兩兩夾 $60^\\circ$（不能是 $120^\\circ$），所以方向向量兩兩的內積要是正的。$(1,1,0)$、$(0,1,-1)$、$(1,0,-1)$ 兩兩內積都是 $1$，符合。如果只把其中一個或兩個反向，就會有內積變成 $-1$、夾角變成 $120^\\circ$，不合。所以只有「三個都不變」和「三個都反向」兩種情形。\n3. 每個方向向量長 $\\sqrt2$，走 $6\\sqrt2$ 就是加上方向向量的 $\\pm6$ 倍。① 取 $+6$ 倍：$A(7,8,4)$、$B(1,8,-2)$、$C(7,2,-2)$。② 取 $-6$ 倍：$A'(-5,-4,4)$、$B'(1,-4,10)$、$C'(-5,2,10)$。\n4. 求法向量：$\\overrightarrow{BA}=(6,0,6)$、$\\overrightarrow{CA}=(0,6,6)$。設法向量 $(p,q,r)$，由 $p+r=0$、$q+r=0$，取 $(1,1,-1)$。第二組的邊和第一組平行，法向量相同。\n5. 平面寫成 $x+y-z=c$，代入頂點：① 代 $A$：$c=7+8-4=11$（$B$：$1+8+2=11$，$C$：$7+2+2=11$，都符合）。② 代 $A'$：$c=-5-4-4=-13$（$B'$：$1-4-10=-13$，$C'$：$-5+2-10=-13$，都符合）。\n\n**答案**：$x+y-z=11$ 或 $x+y-z=-13$\n\n**另解（用高，更快）**：$E_4$ 垂直於從 $P$ 往底面中心的方向，也就是三個方向向量的和 $(1,1,0)+(0,1,-1)+(1,0,-1)=(2,2,-2)$，所以設 $E_4:x+y-z=c$。邊長 $s$ 的正四面體，高是 $\\dfrac{\\sqrt6}3s=\\dfrac{\\sqrt6}3\\times6\\sqrt2=4\\sqrt3$。$P(1,2,4)$ 到 $E_4$ 的距離為\n$$\\dfrac{|1+2-4-c|}{\\sqrt3}=4\\sqrt3$$\n得 $|c+1|=12$，$c=11$ 或 $c=-13$。\n\n**常見錯誤**\n\n- 只寫一個平面。$P$ 的兩側各有一個正四面體，$E_4$ 有兩個。\n- 直接加 $6\\sqrt2$ 倍的方向向量。$(1,1,0)$ 的長度是 $\\sqrt2$，不是 $1$，加 $6$ 倍才走了 $6\\sqrt2$。\n- 把 $(0,1,-1)$ 取成 $(0,-1,1)$ 卻沒有檢查夾角，和另外兩條稜夾 $120^\\circ$，圍出來的不是正四面體。\n\n**評分重點（本站整理）**\n\n- 說明 $P$ 是頂點、三條稜在 $L_1,L_2,L_3$ 上，並求出 $E_4$ 上的點（或用高與距離列式）。\n- 求出 $E_4$ 的法向量 $(1,1,-1)$。\n- 兩個平面都寫出來，並依題目要求寫成 $x+ay+bz=c$ 的形式。",
+   "answer_display": "$x+y-z=11$ 或 $x+y-z=-13$",
+   "check": {
+    "official": null,
+    "solver_a": "x+y-z=11 或 x+y-z=-13",
+    "solver_b": "x+y-z=11 或 x+y-z=-13",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "single",
+   "unit": "導函數（多項式的微分）",
+   "unit_tags": [
+    "derivatives"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.89,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：逐項微分，$x^n$ 的導函數是 $nx^{n-1}$，常數項的導函數是 $0$。\n\n**詳解**\n\n1. $x^3\\to3x^2$。\n2. $-9x^2\\to-18x$。\n3. $15x\\to15$，$-4\\to0$。\n4. $f'(x)=3x^2-18x+15$。\n\n**答案**：(4)\n\n**另解（刪去法）**：三次函數微分後是二次，(2)(3) 的最高次項是 $x^3$，先刪掉；首項係數應該是 $3\\times1=3$，(1)(5) 也刪掉。\n\n**常見錯誤**：選 (2) 或 (3)：係數乘了次數，次數卻沒有減 $1$。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "導數（切線方程式）",
+   "unit_tags": [
+    "derivatives"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：點在圖形上，表示 $f(1)=3$；切線的斜率是 $f'(1)$。\n\n**詳解**\n\n1. $f(1)=1-9+15-4=3$，所以 $P(1,3)$ 在 $\\Gamma$ 上。\n2. $f'(x)=3x^2-18x+15$，切線斜率 $f'(1)=3-18+15=0$。\n3. 切線過 $(1,3)$、斜率 $0$：$y-3=0\\cdot(x-1)$，即 $y=3$。\n\n**答案**：$L$ 的方程式為 $y=3$。\n\n**常見錯誤**\n\n- 斜率算出 $0$ 就以為沒有切線。斜率 $0$ 表示切線是水平線，$y=3$ 就是答案。\n- 寫成 $x=1$。那是過 $P$ 的鉛直線。\n- 只求切線，沒有寫出「$f(1)=3$」這一步；題目要求說明 $P$ 在 $\\Gamma$ 上。\n\n**評分重點（本站整理）**\n\n- 代入 $x=1$，說明 $f(1)=3$，所以 $P$ 在 $\\Gamma$ 上。\n- 求出 $f'(1)=0$，並寫出切線方程式 $y=3$。",
+   "answer_display": "$L:\\ y=3$",
+   "check": {
+    "official": null,
+    "solver_a": "f(1)=3；y=3",
+    "solver_b": "f(1)=3；y=3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "定積分的應用（曲線與切線圍成的面積）",
+   "unit_tags": [
+    "integral_apps",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：先求 $\\Gamma$ 和 $L$ 的交點當積分範圍，再判斷誰在上面，積分「上減下」。因為在 $x=1$ 相切，$f(x)-3$ 一定有因式 $(x-1)^2$，分解很快。\n\n**詳解**\n\n1. 求交點：$f(x)=3$，即 $x^3-9x^2+15x-7=0$。左邊有因式 $(x-1)^2$，比較首項與常數項得 $(x-1)^2(x-7)=0$，交點在 $x=1$（切點）和 $x=7$。\n2. 判斷上下：$1<x<7$ 時，$(x-1)^2>0$、$x-7<0$，所以 $f(x)-3<0$，直線 $L$ 在上、$\\Gamma$ 在下。\n3. 面積為 $$\\begin{aligned}&\\int_1^7\\left[3-f(x)\\right]dx\\\\[4pt]&=\\int_1^7\\left(-x^3+9x^2-15x+7\\right)dx\\\\[4pt]&=\\left[-\\dfrac{x^4}4+3x^3-\\dfrac{15}2x^2+7x\\right]_1^7\\end{aligned}$$\n4. 代 $x=7$：$-\\dfrac{2401}4+1029-\\dfrac{735}2+49=\\dfrac{-2401+4116-1470+196}4=\\dfrac{441}4$。\n5. 代 $x=1$：$-\\dfrac14+3-\\dfrac{15}2+7=\\dfrac94$。\n6. 面積 $=\\dfrac{441}4-\\dfrac94=\\dfrac{432}4=108$。\n\n**答案**：$108$\n\n**另解（平移，計算少很多）**：令 $u=x-1$，把切點移到 $0$。$3-f(x)=(x-1)^2(7-x)=u^2(6-u)$，$u$ 從 $0$ 到 $6$：\n$$\\begin{aligned}\\int_0^6(6u^2-u^3)\\,du&=\\left[2u^3-\\dfrac{u^4}4\\right]_0^6\\\\[4pt]&=432-324=108\\end{aligned}$$\n\n**驗算用的公式**：首項係數為 $a$ 的三次函數和它的切線，若切點與另一交點的 $x$ 坐標相差 $d$，圍成的面積是 $\\dfrac{|a|d^4}{12}$。這裡 $\\dfrac{6^4}{12}=108$。作答時仍要寫出積分過程。\n\n**常見錯誤**\n\n- 積分 $f(x)-3$ 得 $-108$，沒有發現上下相反。面積不會是負的，但不要只把負號拿掉，要寫出 $L$ 在上面的理由。\n- 忘了減 $3$，直接算 $\\displaystyle\\int_1^7f(x)\\,dx$。那不是 $\\Gamma$ 和 $L$ 之間的面積。\n- 用極小值所在的 $x=5$ 當積分上限。圍成的區域到 $\\Gamma$ 再碰到 $L$ 的 $x=7$ 才結束。\n\n**評分重點（本站整理）**\n\n- 解出 $\\Gamma$ 與 $L$ 的交點 $x=1$、$x=7$。\n- 說明區間內 $L$ 在 $\\Gamma$ 上方，列出正確的定積分。\n- 積分計算過程與結果 $108$ 正確。",
+   "answer_display": "$108$",
+   "check": {
+    "official": null,
+    "solver_a": "108",
+    "solver_b": "108",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}
