@@ -1,0 +1,866 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-115",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "108課綱",
+ "year": 115,
+ "session": "regular",
+ "title": "115學年度分科測驗數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/115/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/115/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/115/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-matha/115/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/115/stats-1.xls",
+   "data/raw/ceec/ast-matha/115/stats-2.xls",
+   "data/raw/ceec/ast-matha/115/stats-3.xls",
+   "data/raw/ceec/ast-matha/115/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/115/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "points": 24,
+   "instructions": "說明︰本部分共有 2 題組，選擇（填）題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇（填）題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "已知圖中「粗灰線」橢圓的方程式為$\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1$，試選出最有可能為圖中「粗黑線」圖形方程式的選項。",
+       "options": {
+        "1": "$\\frac{x^{2}}{b^{2}}+\\frac{y^{2}}{a^{2}}=1$",
+        "2": "$\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1$",
+        "3": "$\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=-1$",
+        "4": "$\\frac{x^{2}}{b^{2}}-\\frac{y^{2}}{a^{2}}=1$",
+        "5": "$\\frac{x^{2}}{b^{2}}-\\frac{y^{2}}{a^{2}}=-1$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [
+        {
+         "id": "f1",
+         "kind": "graph",
+         "alt": "坐標平面圖：x 軸標示 −10、−5、0、5、10，y 軸標示 5、−5。粗灰線為以原點為中心的直立橢圓，與 x 軸約交於 ±2.2，與 y 軸約交於 ±4.2。粗黑線分成左右兩支，對稱於兩坐標軸：右支與 x 軸約交於 4.2、開口向右，畫到 x=10 時 y 約為 ±4.7；左支與 x 軸約交於 −4.2、開口向左，畫到 x=−10 時 y 約為 ±4.7。粗黑線與 y 軸不相交。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           294,
+           203,
+           530,
+           350
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-115/f1.png",
+         "width": 642,
+         "height": 402
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics"
+        ]
+       },
+       "stats": {
+        "P": 0.65,
+        "Ph": 0.87,
+        "Pl": 0.38,
+        "D": 0.49,
+        "options": {
+         "1": 0.03,
+         "2": 0.19,
+         "3": 0.07,
+         "4": 0.65,
+         "5": 0.06
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "已知$a_{1},a_{2},a_{3},\\ldots$為首項為$1$、公比為$r$的無窮等比數列（其中$r$為非零實數），且知兩無窮等比級數$a_{1}+a_{2}+a_{3}+\\cdots+a_{n}+\\cdots$與$a_{1}+a_{3}+a_{5}+\\cdots+a_{2n-1}+\\cdots$皆收斂且其乘積為$1$。試選出正確的$r$值。",
+       "options": {
+        "1": "$-\\frac{1}{2}$",
+        "2": "$\\frac{1-\\sqrt{3}}{2}$",
+        "3": "$\\frac{1+\\sqrt{3}}{2}$",
+        "4": "$\\frac{1-\\sqrt{5}}{2}$",
+        "5": "$\\frac{1+\\sqrt{5}}{2}$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "sequence"
+        ]
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.87,
+        "Pl": 0.19,
+        "D": 0.68,
+        "options": {
+         "1": 0.05,
+         "2": 0.23,
+         "3": 0.1,
+         "4": 0.52,
+         "5": 0.09
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "對任意實數$x$，試選出函數$f(x)=\\sin \\left(x+\\frac{\\pi}{3} \\right)+\\sin x-\\sqrt{3}\\cos x$的最大值。",
+       "options": {
+        "1": "$1$",
+        "2": "$\\sqrt{2}$",
+        "3": "$\\sqrt{3}$",
+        "4": "$1+\\sqrt{2}$",
+        "5": "$1+\\sqrt{3}$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.6,
+        "Ph": 0.92,
+        "Pl": 0.25,
+        "D": 0.67,
+        "options": {
+         "1": 0.07,
+         "2": 0.05,
+         "3": 0.6,
+         "4": 0.08,
+         "5": 0.19
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題8分。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "箱中有編號分別為$1,2,3$的球各$n_{1},n_{2},n_{3}$顆（其中$n_{1},n_{2},n_{3}$皆為正整數）。隨機抽取一球（每球被抽中的機率相等），所抽出球的編號為$1,2,3$的機率分別記為$p_{1},p_{2},p_{3}$。試選出正確的選項。",
+       "options": {
+        "1": "在已知抽出一球且此球不是$1$號球的條件下，則該球為$2$號球的機率為$\\frac{p_{2}}{1-p_{1}}$",
+        "2": "抽出球編號的期望值等於$2+p_{3}-p_{1}$",
+        "3": "若$n_{1},n_{2},n_{3}$為等差數列，則$p_{1},p_{2},p_{3}$亦為等差數列",
+        "4": "若$n_{1},n_{2},n_{3}$為等比數列，則$p_{2}\\ge \\frac{1}{3}$",
+        "5": "若$p_{k}<\\frac{1}{2}$對$k=1,2,3$都成立，則$n_{1},n_{2},n_{3}$可以構成一個三角形的三個邊長"
+       },
+       "answer": [
+        "1",
+        "2",
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable",
+         "sequence"
+        ]
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.66,
+        "Pl": 0.27,
+        "D": 0.39,
+        "T": 0.16,
+        "options": {
+         "1": 0.78,
+         "2": 0.51,
+         "3": 0.84,
+         "4": 0.17,
+         "5": 0.56
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "設$a$為實數，關於複數$z=\\frac{a-2i}{1+2i}$的性質，試選出正確的選項（其中$i=\\sqrt{-1}$，$\\overline{z}$為$z$的共軛複數）。",
+       "options": {
+        "1": "$z$的實部為$\\frac{a-4}{5}$",
+        "2": "若$\\overline{z}=z$，則$a=1$",
+        "3": "$|z|^{2}\\ge \\frac{4}{5}$",
+        "4": "若$a=0$，則$z$的主輻角大於$\\pi$",
+        "5": "無論$a$值為何，$z$都不會落在複數平面上的第一象限"
+       },
+       "answer": [
+        "1",
+        "3",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.47,
+        "Ph": 0.74,
+        "Pl": 0.2,
+        "D": 0.54,
+        "T": 0.21,
+        "options": {
+         "1": 0.78,
+         "2": 0.24,
+         "3": 0.52,
+         "4": 0.74,
+         "5": 0.65
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "對於實係數多項式$f(x)$，將閉區間$[a,b]$分割成三等分段，取每個分段左端點上的$f(x)$函數值所得到的黎曼和記為$M_{a}^{b}(f)$， 即$M_{a}^{b}(f)=\\frac{b-a}{3}\\left[f(a)+f\\left(a+\\frac{b-a}{3} \\right)+f\\left(a+\\frac{2(b-a)}{3} \\right) \\right]$； 取每個分段右端點上的$f(x)$函數值所得到的黎曼和記為$N_{a}^{b}(f)$， 即$N_{a}^{b}(f)=\\frac{b-a}{3}\\left[f\\left(a+\\frac{b-a}{3} \\right)+f\\left(a+\\frac{2(b-a)}{3} \\right)+f(b) \\right]$。 若已知$f(x)$及其一階與二階導函數在三段開區間的正、負，如下表： [[TABLE:1]] 例如：在開區間$(2,3)$上，滿足$f(x)>0$，$f'(x)<0$且$f''(x)<0$。試選出正確的選項。",
+       "options": {
+        "1": "在開區間$(4,5)$上，函數$y=f(x)$遞增且圖形凹口向上",
+        "2": "在閉區間$[5,6]$上，函數$y=f(x)$的圖形有反曲點",
+        "3": "$\\int_{2}^{3} f(x)\\,dx<M_{2}^{3}(f)$",
+        "4": "$\\int_{4}^{5} f(x)\\,dx>N_{4}^{5}(f)$",
+        "5": "$\\int_{6}^{7} f(x)\\,dx>\\frac{1}{2}\\left(M_{6}^{7}(f)+N_{6}^{7}(f)\\right)$"
+       },
+       "answer": [
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "區間",
+           "$(2,3)$",
+           "$(4,5)$",
+           "$(6,7)$"
+          ],
+          [
+           "$f(x)$",
+           "正",
+           "負",
+           "負"
+          ],
+          [
+           "$f'(x)$",
+           "負",
+           "正",
+           "負"
+          ],
+          [
+           "$f''(x)$",
+           "負",
+           "負",
+           "正"
+          ]
+         ]
+        }
+       ],
+       "figures": [],
+       "tags": {
+        "units": [
+         "derivative_apps",
+         "integrals"
+        ]
+       },
+       "stats": {
+        "P": 0.45,
+        "Ph": 0.7,
+        "Pl": 0.22,
+        "D": 0.48,
+        "T": 0.24,
+        "options": {
+         "1": 0.19,
+         "2": 0.84,
+         "3": 0.63,
+         "4": 0.42,
+         "5": 0.41
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "考慮函數$f(x)=\\log \\left(\\frac{1+x}{1-x} \\right)$，試選出正確的選項。",
+       "options": {
+        "1": "當$x<1$時，$f(x)$都有意義",
+        "2": "當$f(x)$與$f(-x)$都有意義時，$f(-x)=-f(x)$成立",
+        "3": "若$f(x)>0$，則$x>0$",
+        "4": "存在實數$a$，滿足$f(a)=-100$",
+        "5": "坐標平面上，$y=f(x)$的圖形與$y=10^{\\frac{1+x}{1-x}}$的圖形對直線$y=x$對稱"
+       },
+       "answer": [
+        "2",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "functions"
+        ]
+       },
+       "stats": {
+        "P": 0.3,
+        "Ph": 0.51,
+        "Pl": 0.15,
+        "D": 0.36,
+        "T": 0.12,
+        "options": {
+         "1": 0.23,
+         "2": 0.61,
+         "3": 0.57,
+         "4": 0.6,
+         "5": 0.62
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "坐標平面上兩向量$\\overrightarrow{u},\\overrightarrow{v}$滿足$|\\overrightarrow{u}+\\overrightarrow{v}|=2$與$\\overrightarrow{u}-\\overrightarrow{v}=(2,2)$。試選出正確的選項。",
+       "options": {
+        "1": "$|\\overrightarrow{v}+(1,1)|=1$",
+        "2": "$\\overrightarrow{u}\\cdot \\overrightarrow{v}=-1$",
+        "3": "$|\\overrightarrow{v}|\\le 2$",
+        "4": "$\\overrightarrow{u}$不可能與$\\overrightarrow{v}$平行",
+        "5": "若$\\overrightarrow{u},\\overrightarrow{v}$的夾角為$\\theta$，則$|\\overrightarrow{u}||\\overrightarrow{v}|\\sin \\theta \\le 2\\sqrt{2}$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.25,
+        "Ph": 0.35,
+        "Pl": 0.16,
+        "D": 0.19,
+        "T": 0.06,
+        "options": {
+         "1": 0.48,
+         "2": 0.63,
+         "3": 0.44,
+         "4": 0.41,
+         "5": 0.5
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第9題至第11題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "fill",
+       "stem": "某甲到菜市場買蓮霧、草莓與葡萄共三種水果，每斤的價格依序為$110$、$190$與$160$元。已知某甲共買了$11$斤半的水果，共花費$1945$元，且草莓比葡萄多買了$2$斤。設蓮霧、草莓與葡萄依序分別買了$x$、$y$與$z$斤，將以上訊息寫成三元一次聯立方程式，再利用高斯消去法化簡得到增廣矩陣$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & \\frac{23}{2} \\\\ 0 & 8 & a & 68 \\\\ 0 & 0 & 1 & b\\end{array}\\right]$，則[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "template": "a=[[9-1]],\\ b=[[9-2]]",
+        "answer_cells": {
+         "9-1": "5",
+         "9-2": "4"
+        },
+        "answer_latex": "a=5,\\ b=4"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_system"
+        ]
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.95,
+        "Pl": 0.35,
+        "D": 0.6
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "坐標平面上，一圓$C$的圓心在$x$軸上，且圓$C$與兩直線$L_{1}:y=\\frac{4}{3}x$、$L_{2}:y=-\\frac{3}{4}x$皆不相交。設圓$C$上的點到$L_{1}$之最短距離為$d_{1}$，圓$C$上的點到$L_{2}$之最短距離為$d_{2}$。若$d_{1}$是$d_{2}$的三倍，則過原點$(0,0)$且與圓$C$相切的直線，其斜率為[[FILL]]。（化為最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "template": "\\frac{[[10-1]]\\sqrt{[[10-2]]}}{[[10-3]]}",
+        "answer_cells": {
+         "10-1": "±",
+         "10-2": "3",
+         "10-3": "3"
+        },
+        "answer_latex": "\\frac{±\\sqrt{3}}{3}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line"
+        ]
+       },
+       "stats": {
+        "P": 0.15,
+        "Ph": 0.39,
+        "Pl": 0.0,
+        "D": 0.39
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "某甲參加一遊戲，其規則如下： 在第一階段連續投擲一公正骰子五次，設隨機變數$X$為出現點數大於$4$點的次數，若$X\\ge 3$才可進入第二階段，否則就淘汰。 第二階段仍然連續投擲一公正骰子五次，設隨機變數$Y$為出現偶數點數的次數，若$Y=X-1$才可獲獎，否則就淘汰。 則在某甲獲獎的條件下，$X=3$的機率為[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3",
+         "11-4",
+         "11-5"
+        ],
+        "template": "\\frac{[[11-1]][[11-2]]}{[[11-3]][[11-4]][[11-5]]}",
+        "answer_cells": {
+         "11-1": "8",
+         "11-2": "0",
+         "11-3": "1",
+         "11-4": "0",
+         "11-5": "1"
+        },
+        "answer_latex": "\\frac{80}{101}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "binomial",
+         "probability"
+        ]
+       },
+       "stats": {
+        "P": 0.22,
+        "Ph": 0.53,
+        "Pl": 0.01,
+        "D": 0.52
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "instructions": "說明︰本部分共有 2 題組，選擇（填）題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇（填）題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "12-14題為題組",
+     "stem": "設$p(x),q(x)$為實係數多項式，已知$q(x)$為首項係數為$1$的二次式，且滿足$[q(x)]^{2}=x\\int_{1}^{x} p(t)\\,dt$。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "constructed",
+       "stem": "試證明$q(0)=q(1)$。（非選擇題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "type_label_raw": "（非選擇題，2分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "integrals"
+        ]
+       }
+      },
+      {
+       "no": 13,
+       "label": "13",
+       "type": "constructed",
+       "stem": "試求$p(x)$。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "type_label_raw": "（非選擇題，4分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "integrals",
+         "derivatives"
+        ]
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "試求多項式函數$\\int_{1}^{x} \\left(p(t)-q(t)\\right)\\,dt$在閉區間$\\left[\\frac{1}{2},3 \\right]$上的最大值與最小值。 （非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "type_label_raw": "（非選擇題，6分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "derivative_apps"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "15-17題為題組",
+     "stem": "考慮坐標空間中兩平面$E_{1}:x+y+2z=2$、$E_{2}:2x-y+z=1$，並設其交線為$L$。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "fill",
+       "stem": "點$(1,0,0)$到$E_{1}$的距離為[[FILL]]。（化為最簡根式）（選填題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "type_label_raw": "（選填題，2分）",
+       "fill": {
+        "cells": [
+         "15-1",
+         "15-2"
+        ],
+        "template": "\\frac{\\sqrt{[[15-1]]}}{[[15-2]]}",
+        "answer_cells": {
+         "15-1": "6",
+         "15-2": "6"
+        },
+        "answer_latex": "\\frac{\\sqrt{6}}{6}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.71,
+        "Ph": 0.96,
+        "Pl": 0.34,
+        "D": 0.62
+       }
+      },
+      {
+       "no": 16,
+       "label": "16",
+       "type": "constructed",
+       "stem": "設另一平面$E_{3}$與$L$平行且包含直線$\\begin{cases}x=3+t \\\\ y=-2-t \\\\ z=2+3t\\end{cases}$，$t$為實數，試求平面$E_{3}$的方程式。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "type_label_raw": "（非選擇題，4分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "承16，設另一平面$E$與三平面$E_{1},E_{2},E_{3}$皆垂直，且設$E$分別與$E_{1}$、$E_{2}$、$E_{3}$的三條交線在$E$上所圍出的三角形為$\\Gamma$。試證明$\\Gamma$為正三角形並求$\\Gamma$的邊長。 （非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "type_label_raw": "（非選擇題，6分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2} \\right)^{2}$",
+  "3. 三角函數的和角公式：$\\sin (A+B)=\\sin A\\cos B+\\cos A\\sin B$",
+  "$\\cos (A+B)=\\cos A\\cos B-\\sin A\\sin B$",
+  "$\\tan (A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}$",
+  "4. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "5. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}\\left(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2} \\right)}$",
+  "6. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "7. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "8. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "9. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$；",
+  "若$X\\sim G(p)$為幾何分布，則期望值$E(X)=\\frac{1}{p}$，變異數$Var(X)=\\frac{1-p}{p^{2}}$。"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "issues": [],
+  "verified_by": "visual-check",
+  "corrections": [
+   "第9題 stem：Word 版的增廣矩陣是兩個分開的 matrix 加單邊直線 → 依 PDF 版面改用 array{ccc|c}（內容相同）",
+   "第16題 stem：直線參數式由 \\left\\{…\\right. 改用 cases（內容相同）"
+  ]
+ }
+}
