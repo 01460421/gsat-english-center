@@ -1,0 +1,998 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-115",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "108課綱",
+ "year": 115,
+ "session": "regular",
+ "title": "115學年度分科測驗數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/115/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/115/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/115/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-mathb/115/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/115/stats-1.xls",
+   "data/raw/ceec/ast-matha/115/stats-2.xls",
+   "data/raw/ceec/ast-matha/115/stats-3.xls",
+   "data/raw/ceec/ast-matha/115/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/115/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占72分）",
+   "points": 72,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占28分）",
+   "points": 28,
+   "instructions": "說明︰本部分共有2題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占30分）",
+   "instructions": "說明：第1題至第6題，每題5分。",
+   "points_total": 30,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "試選出$\\log_{2}(8\\sqrt{2})-\\log_{2}(4\\sqrt{2})$的值。",
+       "options": {
+        "1": "$1$",
+        "2": "$2$",
+        "3": "$\\frac{1}{2}$",
+        "4": "$\\frac{3}{2}$",
+        "5": "$\\frac{5}{2}$"
+       },
+       "answer": "1",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.96,
+        "Pl": 0.14,
+        "D": 0.82,
+        "options": {
+         "1": 0.59,
+         "2": 0.19,
+         "3": 0.11,
+         "4": 0.07,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "設$i=\\sqrt{-1}$、複數$z=2+i$、$w=1+i$。試問下列哪一個複數的絕對值等於5？",
+       "options": {
+        "1": "$z-w$",
+        "2": "$z-2w$",
+        "3": "$z-3w$",
+        "4": "$z-4w$",
+        "5": "$z-5w$"
+       },
+       "answer": "5",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.85,
+        "Pl": 0.13,
+        "D": 0.72,
+        "options": {
+         "1": 0.02,
+         "2": 0.06,
+         "3": 0.22,
+         "4": 0.24,
+         "5": 0.46
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "一袋中有三顆球，球上分別印有號碼1,2,6。假設每次抽球時，袋中每顆球被抽到的機率均相等，考慮以下三種情況： （甲）隨機抽出一顆球，設此球號碼的期望值為$a$。 （乙）隨機抽出一顆球，記錄號碼後放回袋中，再隨機抽出一顆球，設前後兩顆球號碼平均數的期望值為$b$。 （丙）隨機抽出一顆球，取後不放回，再隨機抽出另一顆球，設前後兩顆球號碼平均數的期望值為$c$。 有關$a,b,c$的大小關係，試選出正確的選項。",
+       "options": {
+        "1": "$a>b>c$",
+        "2": "$a=b>c$",
+        "3": "$a=b=c$",
+        "4": "$a=b<c$",
+        "5": "$a<b<c$"
+       },
+       "answer": "3",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability"
+        ]
+       },
+       "stats": {
+        "P": 0.42,
+        "Ph": 0.73,
+        "Pl": 0.15,
+        "D": 0.58,
+        "options": {
+         "1": 0.14,
+         "2": 0.18,
+         "3": 0.42,
+         "4": 0.16,
+         "5": 0.1
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "stem": "坐標平面上有一圓$\\Gamma$。已知直線$L:y=x$與圓$\\Gamma$相切，且圓$\\Gamma$的圓心對直線$L$的對稱點坐標為$(5,3)$。試選出圓$\\Gamma$的方程式。",
+       "options": {
+        "1": "$(x-5)^{2}+(y+3)^{2}=0$",
+        "2": "$(x-5)^{2}+(y+3)^{2}=2$",
+        "3": "$(x-5)^{2}+(y+3)^{2}=4$",
+        "4": "$(x-3)^{2}+(y-5)^{2}=2$",
+        "5": "$(x-3)^{2}+(y-5)^{2}=4$"
+       },
+       "answer": "4",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line"
+        ]
+       },
+       "stats": {
+        "P": 0.58,
+        "Ph": 0.96,
+        "Pl": 0.17,
+        "D": 0.79,
+        "options": {
+         "1": 0.08,
+         "2": 0.08,
+         "3": 0.1,
+         "4": 0.58,
+         "5": 0.15
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "stem": "坐標空間中有一點$A(6,8,-8)$。試問在$x$軸、$y$軸、$z$軸這三條坐標軸上，總共有幾個點與點$A$的距離等於$10$？",
+       "options": {
+        "1": "$0$",
+        "2": "$2$",
+        "3": "$3$",
+        "4": "$4$",
+        "5": "$6$"
+       },
+       "answer": "2",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "stats": {
+        "P": 0.5,
+        "Ph": 0.81,
+        "Pl": 0.23,
+        "D": 0.58,
+        "options": {
+         "1": 0.05,
+         "2": 0.5,
+         "3": 0.17,
+         "4": 0.13,
+         "5": 0.14
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "stem": "設三次多項式$f(x)=\\int_{0}^{x} t(t-2)\\,dt$。試問下列選項中，哪一個最有可能是函數$y=f(x)$在坐標平面上的圖形？",
+       "options": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+       },
+       "answer": "2",
+       "points": 5,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "derivative_apps"
+        ]
+       },
+       "options_figures": {
+        "1": {
+         "id": "f6-1",
+         "kind": "graph",
+         "alt": "坐標平面，x 軸向右、y 軸向上，兩軸各標出刻度 5。曲線由左下方上升，在 x 約為 −1 處穿過 x 軸，到 y 軸上高度約 1.3 的最高點後下降，在 x 約為 2 處碰到 x 軸但不穿過，再向右上方急升。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           97.5,
+           474,
+           221,
+           596
+          ],
+          "mask_pt": [
+           [
+            97.5,
+            474,
+            106.5,
+            479
+           ]
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f6-1.png",
+         "width": 343,
+         "height": 333
+        },
+        "2": {
+         "id": "f6-2",
+         "kind": "graph",
+         "alt": "坐標平面，x 軸向右、y 軸向上，兩軸各標出刻度 5。曲線由左下方上升，到原點碰到 x 軸但不穿過，隨即下降到 x 約為 2、高度約 −1.3 的最低點，再上升，在 x 約為 3 處穿過 x 軸，向右上方急升。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           243.7,
+           474,
+           367,
+           596
+          ],
+          "mask_pt": [
+           [
+            243.7,
+            474,
+            252.7,
+            479
+           ]
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f6-2.png",
+         "width": 342,
+         "height": 333
+        },
+        "3": {
+         "id": "f6-3",
+         "kind": "graph",
+         "alt": "坐標平面，x 軸向右、y 軸向上，兩軸各標出刻度 5。曲線由左下方上升，在原點穿過 x 軸，到 x 約為 1、高度約 1.3 的最高點後下降，在 x 約為 3 處碰到 x 軸但不穿過，再向右上方急升。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           390,
+           474,
+           513.5,
+           596
+          ],
+          "mask_pt": [
+           [
+            390,
+            474,
+            399,
+            479
+           ]
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f6-3.png",
+         "width": 343,
+         "height": 333
+        },
+        "4": {
+         "id": "f6-4",
+         "kind": "graph",
+         "alt": "坐標平面，x 軸向右、y 軸向上，兩軸各標出刻度 5。曲線由左上方急降，到原點碰到 x 軸但不穿過，隨即上升到 x 約為 1.6、高度約 1.3 的最高點，再下降，在 x 約為 2.3 處穿過 x 軸，向右下方急降。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           97,
+           613.5,
+           220.5,
+           736
+          ],
+          "mask_pt": [
+           [
+            97,
+            613.5,
+            106,
+            618.5
+           ]
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f6-4.png",
+         "width": 343,
+         "height": 333
+        },
+        "5": {
+         "id": "f6-5",
+         "kind": "graph",
+         "alt": "坐標平面，x 軸向右、y 軸向上，兩軸各標出刻度 5。曲線由左上方急降，在原點穿過 x 軸，到 x 約為 0.8、高度約 −1.3 的最低點後上升，在 x 約為 2.3 處碰到 x 軸但不穿過，再向右下方急降。",
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           243.2,
+           613.5,
+           367,
+           736
+          ],
+          "mask_pt": [
+           [
+            243.2,
+            613.5,
+            252.2,
+            618.5
+           ]
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f6-5.png",
+         "width": 343,
+         "height": 333
+        }
+       },
+       "stats": {
+        "P": 0.49,
+        "Ph": 0.85,
+        "Pl": 0.21,
+        "D": 0.64,
+        "options": {
+         "1": 0.16,
+         "2": 0.49,
+         "3": 0.21,
+         "4": 0.07,
+         "5": 0.07
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占24分）",
+   "instructions": "說明：第7題至第9題，每題8分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "根據經驗，某甲在閱讀某社群媒體上的文章時，對每篇文章是否「按讚」為獨立事件，且對每篇文章「按讚」的機率皆為$\\frac{1}{3}$。已知某甲在某日依序讀了4篇文章。試選出正確的選項。",
+       "options": {
+        "1": "某甲對第4篇文章「按讚」的機率是$\\frac{1}{3}$",
+        "2": "在某甲對第1篇文章「按讚」的條件下，某甲對第2篇文章「按讚」的機率小於$\\frac{1}{3}$",
+        "3": "某甲在此4篇文章中，恰對2篇文章「按讚」的機率是$\\frac{4}{81}$",
+        "4": "某甲在此4篇文章中，至少對2篇文章「按讚」的機率是$\\frac{11}{27}$",
+        "5": "某甲在此4篇文章中，至少連續對2篇文章「按讚」的機率是$\\frac{7}{27}$"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "binomial",
+         "probability"
+        ]
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.61,
+        "Pl": 0.24,
+        "D": 0.37,
+        "T": 0.15,
+        "options": {
+         "1": 0.91,
+         "2": 0.19,
+         "3": 0.37,
+         "4": 0.55,
+         "5": 0.38
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "設$a_{1},a_{2},a_{3},\\ldots,a_{7}$為等差數列，且滿足$10^{a_{3}}=2$，$10^{a_{5}}=5$。試選出正確的選項。",
+       "options": {
+        "1": "$10^{a_{1}},10^{a_{2}},10^{a_{3}},\\ldots,10^{a_{7}}$為等比數列",
+        "2": "$10^{a_{7}}=\\frac{25}{2}$",
+        "3": "$a_{4}=\\log\\frac{7}{2}$",
+        "4": "$a_{1}>0$",
+        "5": "$\\sum_{k=3}^{6} (a_{k+1}-a_{k})=2-4\\log 2$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "sequence",
+         "exp_log"
+        ]
+       },
+       "stats": {
+        "P": 0.35,
+        "Ph": 0.62,
+        "Pl": 0.14,
+        "D": 0.48,
+        "T": 0.15,
+        "options": {
+         "1": 0.58,
+         "2": 0.68,
+         "3": 0.36,
+         "4": 0.4,
+         "5": 0.58
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "multi",
+       "stem": "某甲收集某廠牌車輛50筆行車速率（公里／小時）與煞停距離（公尺）的數據，並以行車速率為$x$軸、煞停距離為$y$軸繪製成散布圖，如下圖所示，其中直線$L$為$y$對$x$的最適直線（迴歸直線）。 已知此50筆行車速率與煞停距離數據的平均數分別為24.8與12.6，相關係數為0.8，且直線$L$通過點$(6.8,0)$。試選出正確的選項。",
+       "options": {
+        "1": "直線$L$通過點$(12.6,24.8)$",
+        "2": "直線$L$的斜率為0.8",
+        "3": "當此廠牌車輛的行車速率為每小時46.8公里時，以最適直線$L$推估其煞停距離應為28公尺",
+        "4": "設此50筆數據行車速率的標準差為$\\sigma_{x}$（公里／小時），且煞停距離的標準差為$\\sigma_{y}$（公尺），則$\\sigma_{x}>\\sigma_{y}$",
+        "5": "若此50筆數據改以煞停距離為$x$軸、行車速率為$y$軸，則$y$對$x$的最適直線斜率為$\\frac{10}{7}$"
+       },
+       "answer": [
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "f9",
+         "kind": "chart",
+         "alt": "散布圖：橫軸為行車速率（公里／小時），刻度 0、10、20、30、40；縱軸為煞停距離（公尺），刻度 0、10、20、30、40。資料點的行車速率約從 6 到 40，煞停距離約從 1 到 31，大致由左下往右上分布，速率較大時上下散得較開。一條標示為 L 的粗直線穿過點群，從橫軸上 0 與 10 之間往右上方延伸，到行車速率約 40 處為止。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           206,
+           144,
+           390,
+           314
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-115/f9.png",
+         "width": 471,
+         "height": 460
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "stats": {
+        "P": 0.37,
+        "Ph": 0.6,
+        "Pl": 0.21,
+        "D": 0.39,
+        "T": 0.14,
+        "options": {
+         "1": 0.28,
+         "2": 0.42,
+         "3": 0.68,
+         "4": 0.74,
+         "5": 0.51
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第10題至第12題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "設二階實數方陣$I=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$、$A=\\begin{bmatrix}a & 1 \\\\ 0 & 1\\end{bmatrix}$。已知$A^{2}+2A=3I$，則$a=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "template": "[[10-1]][[10-2]]",
+        "answer_cells": {
+         "10-1": "-",
+         "10-2": "3"
+        },
+        "answer_latex": "-3"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.98,
+        "Pl": 0.27,
+        "D": 0.71
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "坐標平面上有四邊形$\\Gamma$，其四個頂點分別為$(6,1),(5,5),(2,7)$和$(-1,8)$。若點$P(x,y)$在$\\Gamma$的內部（含邊界），則$x+4y$的最大值為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2"
+        ],
+        "template": "[[11-1]][[11-2]]",
+        "answer_cells": {
+         "11-1": "3",
+         "11-2": "1"
+        },
+        "answer_latex": "31"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.88,
+        "Pl": 0.16,
+        "D": 0.72
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "fill",
+       "stem": "箱中有編號分別為$1,2,3,\\ldots,10$的卡片各一張，共10張卡片。從箱子中一次取出6張卡片，此6張卡片編號的中位數恰為5的組合共有[[FILL]]種。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "12-1",
+         "12-2"
+        ],
+        "template": "[[12-1]][[12-2]]",
+        "answer_cells": {
+         "12-1": "2",
+         "12-2": "1"
+        },
+        "answer_latex": "21"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting",
+         "statistics"
+        ]
+       },
+       "stats": {
+        "P": 0.32,
+        "Ph": 0.69,
+        "Pl": 0.03,
+        "D": 0.66
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占28分）",
+   "instructions": "說明︰本部分共有2題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 28,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "13-15題為題組",
+     "stem": "某藥廠經營者希望能夠控制成本。假設當藥廠產量為$x$公斤時，總成本函數為$C(x)$（單位：萬元），其中$C(0)$稱為固定成本，$C(x)-C(0)$稱為變動成本函數。 當$x>0$時，變動成本函數除以產量稱為平均變動成本函數$A(x)$（單位：萬元／公斤），即平均變動成本函數為$A(x)=\\frac{C(x)-C(0)}{x}$。 今已知該藥廠的總成本函數為$C(x)=x^{3}-12x^{2}+60x+42$，其中$0\\le x\\le 15$。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "stem": "試問此藥廠的固定成本為多少萬元？（單選題，3分）",
+       "options": {
+        "1": "12",
+        "2": "42",
+        "3": "60",
+        "4": "90",
+        "5": "91"
+       },
+       "answer": "2",
+       "points": 3,
+       "type_label_raw": "（單選題，3分）",
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "stats": {
+        "P": 0.81,
+        "Ph": 1.0,
+        "Pl": 0.52,
+        "D": 0.48,
+        "options": {
+         "1": 0.02,
+         "2": 0.81,
+         "3": 0.09,
+         "4": 0.04,
+         "5": 0.02
+        },
+        "omit": 0.01
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "當$0<x\\le 15$時，試求此藥廠的平均變動成本函數$A(x)$，並求右極限$\\lim_{x\\to 0^{+}}A(x)$的值。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "type_label_raw": "（非選擇題，4分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "limits_continuity"
+        ]
+       }
+      },
+      {
+       "no": 15,
+       "label": "15",
+       "type": "constructed",
+       "stem": "試求此藥廠的平均變動成本函數$A(x)$的最小值，並求此時藥廠產量為多少公斤？（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "type_label_raw": "（非選擇題，6分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "derivative_apps"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "16-18題為題組",
+     "stem": "坐標平面上有一向量$\\overrightarrow{u}=(1,2)$及三點$A(1,1)$、$B(4,2)$、$C$，其中點$C$位於第二象限。已知$\\overrightarrow{u}$與向量$\\overrightarrow{CA}$垂直，且$\\overrightarrow{u}$與向量$\\overrightarrow{CB}$的夾角為$\\theta$，其餘弦值為$\\cos \\theta=\\frac{1}{\\sqrt{10}}$。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "stem": "試問下列哪一個向量與向量$\\overrightarrow{u}$垂直？（單選題，3分）",
+       "options": {
+        "1": "$(-2,1)$",
+        "2": "$(-1,0)$",
+        "3": "$(-1,-2)$",
+        "4": "$(1,-1)$",
+        "5": "$(2,1)$"
+       },
+       "answer": "1",
+       "points": 3,
+       "type_label_raw": "（單選題，3分）",
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.67,
+        "Ph": 0.98,
+        "Pl": 0.26,
+        "D": 0.72,
+        "options": {
+         "1": 0.67,
+         "2": 0.06,
+         "3": 0.11,
+         "4": 0.09,
+         "5": 0.05
+        },
+        "omit": 0.02
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{AB}$以及$\\cos \\angle BAC$的值。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "type_label_raw": "（非選擇題，6分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "trigonometry"
+        ]
+       }
+      },
+      {
+       "no": 18,
+       "label": "18",
+       "type": "constructed",
+       "stem": "試求線段$\\overline{BC}$的長度。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "type_label_raw": "（非選擇題，6分）",
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "trigonometry"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2} \\right)^{2}$",
+  "3. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "4. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2})}$",
+  "5. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "6. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "7. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "8. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "issues": [],
+  "verified_by": "visual-check",
+  "corrections": [
+   "reference_formulas 第7條：Word 版骨架「0.3010\\,\\ \\log 3」等三處漏掉逗號 → 依 PDF 改為「0.3010,\\ \\log 3」"
+  ]
+ }
+}
