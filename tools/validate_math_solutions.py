@@ -10,13 +10,18 @@
 
 檢查項目：
 - 題目齊全：每一題（依 data/exams/parsed-math/{paper-id}.json）都有詳解，題號與題型一致，沒有多餘的題。
-  --all 時 108 課綱每一卷都要有詳解檔；舊課綱（era「舊課綱」，100–110）的詳解另排，沒有檔案只列出、不算 error
-  （網站該卷顯示「詳解準備中」）。
+  --all 時每一卷都要有詳解檔。
 - difficulty.official_p 等於試題 JSON 的 stats.P（兩者都取自官方答對率及鑑別度表，
   stats 由 tools/merge_math_stats.py 併入）；沒有 stats 的題目 official_p 必須是 null。
 - check.official 與歷屆試題 JSON 的官方答案（選擇、選填各格）一致；非選擇題 official 必須是 null。
 - 選擇（填）題 check.agree 必須等於「解題者 A＝解題者 B＝官方」；非選擇題 agree 由兩位解題者比對。
   agree 為 false 的題目必須有 flags（severity：resolved＝已複核、說明差異；owner_review＝待站主決定）。
+- flags 說明某位解題者解題前看過答案（「未看答案」「盲解」）時，要用 not_blind 列出是哪一位；
+  網站只把 solver_b 沒看過答案的題目標成「已獨立驗算」。
+- 舊課綱卷每一題都要有 curriculum_108（gsat_scope：in／partial／out；後兩種 outside_topic 要說明超出的是什麼）；
+  108 課綱與分科測驗的卷子不可以有。
+- 選填題詳解要提到每一格：寫「題號-格號」，或題本的圈號（fill.official_cells，⑭⑮…）。
+- 粗體：同一行裡（公式以外）的 ** 要成對，否則網頁會顯示出星號。
 - solution_md 有「解題關鍵」「詳解」「答案」段落；多選題逐一說明 (1)–(5)；非選擇題有「評分重點」。
 - 不含禁止字詞（官方機構名稱、「評分原則」「參考答案」、AI 模型名稱）。
 - KaTeX：$…$、$$…$$ 成對；--katex（或自動找到 apps/web/node_modules/katex、node_modules/katex）時
@@ -39,6 +44,9 @@ SOLS = os.path.join(ROOT, "data", "exams", "math-solutions")
 SCHEMA = "gsat-math-solutions/v1"
 LEVELS = {"穩定基礎", "進階練習", "超越頂標"}
 SEVERITIES = {"resolved", "owner_review"}
+SOLVERS = {"solver_a", "solver_b"}
+SCOPES = {"in", "partial", "out"}
+NOT_BLIND_RE = re.compile(r"未看答案|盲解")
 # 與 packages/shared/src/assist-methods-zh.test.ts 的寫法一致（不分大小寫）
 FORBIDDEN_RE = re.compile(r"大考中心|考試中心|ceec|評分原則|參考答案|claude|anthropic|opus|sonnet|haiku|gpt|gemini|openai",
                           re.I)
@@ -80,6 +88,44 @@ def math_segments(s):
     return out
 
 
+def circled(n):
+    """1–50 的圈號（同 packages/shared 的 circledNumber）；超出範圍回傳 None。"""
+    if 1 <= n <= 20:
+        return chr(0x2460 + n - 1)
+    if 21 <= n <= 35:
+        return chr(0x3251 + n - 21)
+    if 36 <= n <= 50:
+        return chr(0x32B1 + n - 36)
+    return None
+
+
+def cell_names(fill, i):
+    """第 i 格在詳解裡可以用的名稱：13-1，有題本列號時也可以寫圈號。"""
+    names = [fill["cells"][i]]
+    rows = fill.get("official_cells") or []
+    if i < len(rows) and str(rows[i]).isdigit() and circled(int(rows[i])):
+        names.append(circled(int(rows[i])))
+    return names
+
+
+def check_scope(r, w, x, old_era):
+    """curriculum_108：舊課綱卷必填，其他卷不可以有。"""
+    c = x.get("curriculum_108")
+    if not old_era:
+        if c is not None:
+            r.err(f"{w}: 只有舊課綱卷可以有 curriculum_108")
+        return
+    if not isinstance(c, dict) or c.get("gsat_scope") not in SCOPES:
+        r.err(f"{w}: 缺 curriculum_108，或 gsat_scope 不是 {sorted(SCOPES)}")
+        return
+    topic = c.get("outside_topic")
+    if c["gsat_scope"] == "in":
+        if topic is not None:
+            r.err(f"{w}: 在範圍內（in）時 outside_topic 要是 null")
+    elif not isinstance(topic, str) or not topic.strip():
+        r.err(f"{w}: gsat_scope {c['gsat_scope']} 要在 outside_topic 說明超出的主題")
+
+
 def official_key(it):
     t = it["type"]
     if t == "single":
@@ -113,7 +159,8 @@ def check_text(r, where, s, jobs):
 def validate(path, jobs):
     r = Report(os.path.basename(path))
     try:
-        d = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
     except (OSError, ValueError) as e:
         r.err(f"讀取失敗：{e}")
         return r
@@ -124,7 +171,9 @@ def validate(path, jobs):
     if not os.path.exists(ppath):
         r.err(f"找不到歷屆試題 {ppath}")
         return r
-    paper = json.load(open(ppath, encoding="utf-8"))
+    with open(ppath, encoding="utf-8") as fh:
+        paper = json.load(fh)
+    old_era = paper.get("era") == "舊課綱"
     want = {}
     for s in paper["sections"]:
         for g in s["groups"]:
@@ -176,9 +225,16 @@ def validate(path, jobs):
                 if f"({k})" not in md:
                     r.err(f"{w}: 多選題沒有說明選項 ({k})")
         if t == "fill":
-            for c in it["fill"]["cells"]:
-                if c not in md:
-                    r.warn(f"{w}: 選填題詳解沒有提到格子 {c}")
+            for i in range(len(it["fill"]["cells"])):
+                names = cell_names(it["fill"], i)
+                if not any(name in md for name in names):
+                    r.warn(f"{w}: 選填題詳解沒有提到格子 {'／'.join(names)}")
+        for line in (md or "").split("\n"):
+            if re.sub(r"\$[^$]*\$", "", line).count("**") % 2:
+                r.err(f"{w}: 這一行的 ** 不成對：{line[:60]}")
+        check_scope(r, w, x, old_era)
+        if isinstance(x.get("curriculum_108"), dict) and x["curriculum_108"].get("outside_topic"):
+            check_text(r, f"{w}.curriculum_108", x["curriculum_108"]["outside_topic"], jobs)
         if t == "constructed" and "**評分重點" not in md:
             r.err(f"{w}: 非選擇題缺「評分重點」")
         ck = x["check"]
@@ -203,6 +259,11 @@ def validate(path, jobs):
                 r.err(f"{w}: flag 格式錯誤 {f}")
             else:
                 check_text(r, f"{w}.flags", f["detail"], jobs)
+                seen = f.get("not_blind")
+                if seen is not None and (not isinstance(seen, list) or not seen or not set(seen) <= SOLVERS):
+                    r.err(f"{w}: flag 的 not_blind 應為 {sorted(SOLVERS)} 的清單")
+                elif seen is None and NOT_BLIND_RE.search(f["detail"]):
+                    r.err(f"{w}: flag 說解題前看過答案，要用 not_blind 列出是哪一位解題者")
         if ck["agree"] is not True and not flags:
             r.err(f"{w}: 解題者與官方不一致，卻沒有 flag")
     return r
@@ -250,20 +311,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
     files = list(a.files)
     n_err = 0
-    pending = []
     if a.all:
         for p in sorted(glob.glob(os.path.join(PARSED, "*.json"))):
             sp = os.path.join(SOLS, os.path.basename(p))
             if os.path.exists(sp):
                 files.append(sp)
-            elif json.load(open(p, encoding="utf-8")).get("era") == "舊課綱":
-                pending.append(os.path.basename(p)[:-5])
             else:
                 print(f"ERROR 缺詳解檔 {os.path.relpath(sp, ROOT)}")
                 n_err += 1
-        if pending:
-            print(f"[pending] 舊課綱 {len(pending)} 卷尚無詳解檔（另排）：{pending[0]} … {pending[-1]}",
-                  file=sys.stderr)
     jobs = []
     reps = [validate(f, jobs) for f in files]
     kdir = a.katex or next((d for d in KATEX_DIRS if os.path.isdir(d)), None)

@@ -115,6 +115,15 @@ jobs:
           python3 tools/validate_social_solutions.py --all
           python3 -m unittest tools/tests/test_social_solutions.py
 
+      # 數學歷屆試題與本站詳解（docs/math-exam-json-schema.md、docs/design/math-solutions-report.md §4）。
+      # 公式的實際排版要 KaTeX，在下面安裝套件之後再檢查。
+      - name: 檢查 data/exams/parsed-math 與詳解的格式（validate_math_exam.py、validate_math_solutions.py）
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/validate_math_exam.py --all
+          python3 tools/validate_math_solutions.py --all
+          python3 -m unittest tools/tests/test_math_tools.py tools/tests/test_math_ast.py
+
       # grammar-patterns.json 的歷屆翻譯題代碼要能對上題庫的 exam id 與題號（tools/link_grammar_refs.py 補上 exam_id／no）。
       - name: 檢查句型資料的翻譯題代碼都對得上題庫（link_grammar_refs.py --check）
         if: ${{ !cancelled() }}
@@ -143,6 +152,10 @@ jobs:
           npm run test:science
           npm run validate:science
           npm run validate:science-solutions
+
+      - name: 以 KaTeX 排版數學試題與詳解的每一段公式
+        if: ${{ !cancelled() }}
+        run: npm run validate:math && npm run validate:math-solutions -- --require-katex
 
       # 上一步失敗也照跑（!cancelled()）：兩種檢查抓的問題不同，一次看到全部比修一個跑一次快。
       - name: 檢查資料符合 @gsat/shared 的型別、用真實題庫組卷（npm run test:data）

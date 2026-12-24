@@ -1,14 +1,15 @@
-# 學測數學歷屆試題 JSON 格式（`gsat-math-exam/v1`）
+# 數學歷屆試題 JSON 格式（`gsat-math-exam/v1`）
 
-108 課綱學測**數學A、數學B**（111 學年度起）與**舊課綱學測數學**（100–110 學年度，網站標示「舊課綱」）每份考卷一個檔案：`data/exams/parsed-math/{id}.json`。圖檔在 `data/exams/figures-math/{id}/`。格式沿用英文題庫 [`gsat-exam/v1.1`](exam-json-schema.md) 的慣例（id、sources、parts／sections／groups、extraction），但題型、答案與公式的寫法依數學需要重新設計。
+108 課綱學測**數學A、數學B**（111 學年度起）、**舊課綱學測數學**（100–110 學年度，網站標示「舊課綱」）與**分科測驗數學甲**（111 起）、**數學乙**（114 起）每份考卷一個檔案：`data/exams/parsed-math/{id}.json`。圖檔在 `data/exams/figures-math/{id}/`。格式沿用英文題庫 [`gsat-exam/v1.1`](exam-json-schema.md) 的慣例（id、sources、parts／sections／groups、extraction），但題型、答案與公式的寫法依數學需要重新設計。
 
 | 工具 | 用途 |
 |---|---|
 | `python3 tools/fetch_ceec_math.py discover｜fetch｜verify` | 下載官方檔案，清單在 `data/exams/math-manifest.json` |
 | `python3 -I tools/docx_math_draft.py <paper.docx>` | Word 版題本 → 草稿（MathType 公式轉 LaTeX，見 `tools/mathtype_latex.py`） |
-| `python3 -I tools/build_math_exam.py --subject a --year 115` | 草稿＋答案 PDF → JSON 骨架（不覆寫已校對檔，除非 `--force`）；舊課綱用 `--subject old`（見 §舊課綱） |
+| `python3 -I tools/build_math_exam.py --subject a --year 115` | 草稿＋答案 PDF → JSON 骨架（不覆寫已校對檔，除非 `--force`）；舊課綱用 `--subject old`（見 §舊課綱），分科測驗用 `ast-a`／`ast-b`（見 §分科測驗） |
+| `tools/math_exam_spec.py` | 考科、id、單元標籤與分科測驗卷面結構的登記表（各工具共用；與 `packages/shared/src/math-exam.ts` 的一致性由 `tools/tests/test_math_ast.py` 檢查） |
 | `python3 -I tools/crop_math_figures.py --all` | 依 JSON 裡每張圖的頁碼與 bbox 從 PDF 裁圖 |
-| `python3 -I tools/merge_math_stats.py --all` | 官方答對率／鑑別度、選項分析 → 每題 `stats`（`--old` 舊課綱、`--new` 數A／數B） |
+| `python3 -I tools/merge_math_stats.py --all` | 官方答對率／鑑別度、選項分析 → 每題 `stats`（`--old` 舊課綱、`--new` 數A／數B、`--ast` 分科測驗） |
 | `python3 tools/validate_math_exam.py --all [--katex <node_modules/katex>]` | 檢查格式；`--katex` 另以 KaTeX 實際排版每一段公式。有 error 以 1 結束 |
 | `data/exams/parsed-math-todo.json` | 看過原卷後仍待決的事項 |
 
@@ -16,13 +17,13 @@
 
 ## 檔名與 id
 
-| 考科 | id | 例 |
-|---|---|---|
-| 考科 | id | subject | era | 例 |
-|---|---|---|---|---|
-| 數學A | `gsat-matha-{學年度}` | `math_a` | `108課綱` | `gsat-matha-115` |
-| 數學B | `gsat-mathb-{學年度}` | `math_b` | `108課綱` | `gsat-mathb-115` |
-| 學測數學（舊課綱，100–110） | `gsat-math-{學年度}` | `math` | `舊課綱` | `gsat-math-110` |
+| 考科 | id | exam | subject | era | 例 |
+|---|---|---|---|---|---|
+| 數學A | `gsat-matha-{學年度}` | `gsat` | `math_a` | `108課綱` | `gsat-matha-115` |
+| 數學B | `gsat-mathb-{學年度}` | `gsat` | `math_b` | `108課綱` | `gsat-mathb-115` |
+| 學測數學（舊課綱，100–110） | `gsat-math-{學年度}` | `gsat` | `math` | `舊課綱` | `gsat-math-110` |
+| 分科測驗數學甲（111 起） | `ast-matha-{學年度}` | `ast` | `ast_math_a` | `108課綱` | `ast-matha-115` |
+| 分科測驗數學乙（114 起） | `ast-mathb-{學年度}` | `ast` | `ast_math_b` | `108課綱` | `ast-mathb-115` |
 
 舊課綱每年只有一次學測（100–110 都沒有補考卷），所以 id 不帶 session。
 
@@ -32,8 +33,8 @@
 {
   "schema": "gsat-math-exam/v1",
   "id": "gsat-matha-115",
-  "exam": "gsat",
-  "subject": "math_a",               // math_a | math_b | math（舊課綱）
+  "exam": "gsat",                    // gsat（學測）| ast（分科測驗）
+  "subject": "math_a",               // math_a | math_b | math（舊課綱）| ast_math_a（數學甲）| ast_math_b（數學乙）
   "era": "108課綱",                  // 108課綱（111 起）| 舊課綱（100–110）；網站以此標示「舊課綱」
   "year": 115,
   "session": "regular",
@@ -147,6 +148,23 @@
 
 只存題幹、配分與 `has_drawing`（題目要求在答題卷作圖區作圖時為 true）。`official_answer_stored` 固定是 `false`。P2 的詳解由本專案另外撰寫並獨立驗算（見 `docs/design/math.md`）。
 
+### 分科測驗（`exam: "ast"`，數學甲、數學乙）
+
+題本封面與各大題說明（111–115 數學甲、114–115 數學乙，7 份都逐頁看過）。兩科都是 80 分鐘、滿分 100，選擇題都是 5 個選項，機器計分 78 分、非選擇題 22 分。
+
+| | 數學甲 | 數學乙 |
+|---|---|---|
+| 單選 | 第 1–3 題，每題 6 分 | 第 1–6 題，每題 5 分 |
+| 多選 | 第 4–8 題，每題 8 分 | 第 7–9 題，每題 8 分 |
+| 選填 | 第 9–11 題，每題 6 分 | 第 10–12 題，每題 6 分 |
+| 第貳部分 | 第 12–14、15–17 題兩個題組，24 分 | 第 13–15、16–18 題兩個題組，28 分 |
+
+- **多選部分給分**：與學測同一條公式。8 分題錯 1 個選項得 4.8 分、錯 2 個得 1.6 分、錯 3 個以上或全未作答 0 分；分數可能有一位小數。
+- **第貳部分逐題的題型與配分每年不同**，登記在 `tools/math_exam_spec.py` 的 `AST_MIXED`；建置與 validator 都逐題比對。新年度的卷子要先看題本補這張表。
+- 混合題組裡的選填偶爾只有一格，題本把格子印成**題號的圈號**（111 數學甲第 12 題的⑫）：`cells: ["12-1"]`、`official_cells: ["12"]`。這是分科測驗唯一會寫 `official_cells` 的情形。
+- 骨架留給人填的欄位：`tags.units` 為 `[]`、`constructed.has_drawing` 為 `null`、template 可能有 `[[?]]`。沒填完 validator 會報 error。
+- 轉錄步驟與各年容易看錯的地方：[`docs/ast-math-transcription-guide.md`](ast-math-transcription-guide.md)。
+
 ## stats（官方試題統計）
 
 `item.stats` 由 `tools/merge_math_stats.py` 從官方「答對率及鑑別度表」與「選擇題選項分析」產生（不手改；重跑會覆寫）。所有比率是 0–1 的小數（原表整數百分比 ÷ 100），原表空白為 `null`。
@@ -162,7 +180,7 @@
 
 合併時交叉檢查：表上「*」（多選）與 `type` 一致、題號與卷內 `no` 一致、選項分析標示的正確選項等於 `answer`；不一致就停下來不寫檔。
 
-數學A／B（111 起）：官方表是各科合併檔，只掛在 manifest 的 `gsat-matha` 下一次，工作表「數學A」「數學B」；表上只有選擇（填）題（第 1–18 題，含混合題組裡的單選與選填），**非選擇題沒有 `stats`**。本站詳解 `data/exams/math-solutions/` 的 `difficulty.official_p` 取自同一張表的 P，`validate_math_solutions.py` 檢查兩邊相等。
+數學A／B（111 起）：官方表是各科合併檔，只掛在 manifest 的 `gsat-matha` 下一次，工作表「數學A」「數學B」；表上只有選擇（填）題（第 1–18 題，含混合題組裡的單選與選填），**非選擇題沒有 `stats`**。分科測驗相同：合併檔只掛在 `ast-matha` 下，工作表「數學甲」「數學乙」。本站詳解 `data/exams/math-solutions/` 的 `difficulty.official_p` 取自同一張表的 P，`validate_math_solutions.py` 檢查兩邊相等。
 
 ## 文字與公式
 
@@ -226,6 +244,32 @@
 | `functions` | 函數圖形的一般性質、平移伸縮 |
 | `logic_set` | 集合、文氏圖、列聯表（D-10-1、D-11B-2） |
 | `data_modeling` | 以情境建立數學模型（單點透視、成長率、週期現象等跨單元應用） |
+
+### 12 年級單元（只用於分科測驗）
+
+依領綱 12 年級加深加廣選修數學甲、數學乙。學測卷用到這些標籤時 validator 報 error。
+
+| 值 | 範圍（領綱條目） | 數學甲 | 數學乙 |
+|---|---|:-:|:-:|
+| `complex_numbers` | 複數平面、四則與絕對值；數學甲另含極式、棣美弗定理、$n$ 次方根（N-12甲-3、N-12乙-1） | ○ | ○ |
+| `equation_roots` | 虛根成對、代數基本定理（A-12甲-1、A-12乙-2） | ○ | ○ |
+| `limits_series` | 數列的極限、夾擠、無窮等比級數、循環小數（N-12甲-1～2；數學乙只有無窮等比級數 N-12乙-2） | ○ | ○ |
+| `limits_continuity` | 函數的極限、連續、介值定理、夾擠定理（F-12甲-2、F-12乙-2） | ○ | ○ |
+| `derivatives` | 導數定義、切線、微分公式；數學甲另含乘除法律與連鎖律（F-12甲-3～4、F-12乙-3～4） | ○ | ○ |
+| `derivative_apps` | 單調性、凹凸與反曲點、極值與最佳化、一次估計；數學乙的邊際意涵（F-12甲-4、F-12乙-4） | ○ | ○ |
+| `integrals` | 黎曼和、反導函數、定積分、微積分基本定理（F-12甲-5～6、F-12乙-5；數學乙限一次與二次函數） | ○ | ○ |
+| `integral_apps` | 平均值、面積、位移與總變化量；數學甲的體積（切片、旋轉體），數學乙的總量與剩餘意涵（F-12甲-7、F-12乙-6） | ○ | ○ |
+| `random_variable` | 離散型隨機變數的期望值、變異數、標準差、獨立性（D-12甲-1、D-12乙-1） | ○ | ○ |
+| `binomial` | 重複試驗、二項分布（D-12甲-2、D-12乙-2） | ○ | ○ |
+| `geometric_dist` | 幾何分布（D-12甲-2） | ○ | |
+| `linear_programming` | 線性規劃、目標函數的平行直線系（A-12乙-1） | | ○ |
+
+沿用原有標籤的 12 年級內容：二次曲線標準式與橢圓參數式（G-12甲-1）用 `conics`；函數的奇偶、凹凸、反函數與合成（F-12甲-1、F-12乙-1）用 `functions`。
+
+不能用的標籤：
+
+- 兩科都不用 `inequality_lp`（名稱混了不等式與線性規劃）：線性規劃用 `linear_programming`，其他不等式依內容用 `polynomial`、`real_numbers`、`coordinate_line`。
+- 數學乙不用 `conics`、`geometric_dist`、`space_line_plane`：不在測驗範圍。空間概念用 `geometry`，空間坐標用 `vector_space`。
 
 單元標籤是本專案標註，不是官方資料；P4（AI 題庫）用來做「單元 × 難度」的抽題。
 

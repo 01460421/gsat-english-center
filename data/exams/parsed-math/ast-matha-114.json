@@ -1,0 +1,847 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-114",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "108課綱",
+ "year": 114,
+ "session": "regular",
+ "title": "114學年度分科測驗數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/114/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/114/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/114/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-matha/114/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/114/stats-1.xls",
+   "data/raw/ceec/ast-matha/114/stats-2.xls",
+   "data/raw/ceec/ast-matha/114/stats-3.xls",
+   "data/raw/ceec/ast-matha/114/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/114/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "points": 24,
+   "instructions": "說明：本部分共有2題組，選擇題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用2B鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "坐標平面上，函數$y=\\sin x$的圖形對稱於$x=\\frac{\\pi}{2}$，如圖所示。試選出在$0<\\theta \\le \\pi$的範圍中滿足$\\sin \\theta=\\sin (\\theta+\\frac{\\pi}{5})$的$\\theta$值。",
+       "options": {
+        "1": "$\\frac{\\pi}{5}$",
+        "2": "$\\frac{2\\pi}{5}$",
+        "3": "$\\frac{3\\pi}{5}$",
+        "4": "$\\frac{4\\pi}{5}$",
+        "5": "$\\pi$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [
+        {
+         "id": "f1",
+         "kind": "graph",
+         "alt": "坐標平面上 y＝sin x 的圖形，畫出從原點左側一小段到 2π 右側一小段。曲線通過原點，在 x＝π/2 處達最高點，由最高點畫一條鉛直虛線到 x 軸，垂足標示 π/2；曲線在 x＝π 處穿過 x 軸，之後在 x 軸下方到最低點，再回到 x 軸。x 軸上從 0 到 π（含兩端）標有六個間隔相等的黑點，其中只有右端點標示 π；π/2 不在黑點上，落在第三與第四個黑點之間。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           165,
+           218,
+           430,
+           334
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-114/f1.png",
+         "width": 730,
+         "height": 322
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.78,
+        "Ph": 0.96,
+        "Pl": 0.51,
+        "D": 0.45,
+        "options": {
+         "1": 0.02,
+         "2": 0.78,
+         "3": 0.09,
+         "4": 0.09,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "空間中一正立方體$ABCD-EFGH$，其中頂點$A$、$B$、$C$、$D$在同一個平面上，且$\\overline{AE}$為其中一個邊，如圖所示。下列選項中，試選出與平面$BGH$以及平面$CFE$皆垂直的平面。",
+       "options": {
+        "1": "平面$ADH$",
+        "2": "平面$BCD$",
+        "3": "平面$CDG$",
+        "4": "平面$DFG$",
+        "5": "平面$DFH$"
+       },
+       "answer": "1",
+       "points": 6,
+       "figures": [
+        {
+         "id": "f2",
+         "kind": "diagram",
+         "alt": "正立方體 ABCD−EFGH 的立體示意圖。底面為 ABCD：A 在左前、B 在右前、C 在右後、D 在左後；頂面為 EFGH：E 在 A 的正上方、F 在 B 的正上方、G 在 C 的正上方、H 在 D 的正上方。通過 D 的三個邊 DA、DC、DH 被遮住，畫成虛線，其餘各邊為實線。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           287,
+           455,
+           413,
+           583
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-114/f2.png",
+         "width": 330,
+         "height": 342
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "stats": {
+        "P": 0.62,
+        "Ph": 0.93,
+        "Pl": 0.25,
+        "D": 0.68,
+        "options": {
+         "1": 0.62,
+         "2": 0.03,
+         "3": 0.04,
+         "4": 0.2,
+         "5": 0.1
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "《幾何原本》上說：「給定相異兩點可決定一條直線」。一般來說，相異三點可決定$C_{2}^{3}=3$條直線；但若這三點共線，此時僅決定一條直線。坐標平面上，已知圓$\\Gamma_{1}$：$x^{2}+y^{2}=4$與兩坐標軸交於4點、圓$\\Gamma_{2}$：$x^{2}+y^{2}=2$與直線$x-y=0$交於2點、圓$\\Gamma_{2}$與直線$x+y=0$交於2點。試問這8點共可決定幾條不同的直線？",
+       "options": {
+        "1": "12",
+        "2": "16",
+        "3": "20",
+        "4": "24",
+        "5": "28"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting",
+         "circle"
+        ]
+       },
+       "stats": {
+        "P": 0.35,
+        "Ph": 0.57,
+        "Pl": 0.18,
+        "D": 0.39,
+        "options": {
+         "1": 0.03,
+         "2": 0.09,
+         "3": 0.36,
+         "4": 0.17,
+         "5": 0.35
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題8分。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "試從下列坐標平面上的二次曲線中，選出與所有的鉛直線都相交的選項。",
+       "options": {
+        "1": "$\\frac{x^{2}}{9}+\\frac{y^{2}}{4}=1$",
+        "2": "$\\frac{x^{2}}{9}-\\frac{y^{2}}{4}=1$",
+        "3": "$-\\frac{x^{2}}{9}+\\frac{y^{2}}{4}=1$",
+        "4": "$y=\\frac{4}{9}x^{2}$",
+        "5": "$x=\\frac{4}{9}y^{2}$"
+       },
+       "answer": [
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics"
+        ]
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.93,
+        "Pl": 0.24,
+        "D": 0.69,
+        "T": 0.49,
+        "options": {
+         "1": 0.22,
+         "2": 0.26,
+         "3": 0.75,
+         "4": 0.84,
+         "5": 0.22
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "有一實數數列$\\langle a_{n}\\rangle$，其中$a_{n}=\\cos (n\\pi-\\frac{\\pi}{6})$，$n$為正整數。試選出正確的選項。",
+       "options": {
+        "1": "$a_{1}=-\\frac{1}{2}$",
+        "2": "$a_{2}=a_{3}$",
+        "3": "$a_{4}=a_{24}$",
+        "4": "$\\langle a_{n}\\rangle$為收斂數列，且$\\lim_{n\\to \\infty}a_{n}<1$",
+        "5": "$\\sum_{n=1}^{\\infty} (a_{n})^{n}=3-2\\sqrt{3}$"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry",
+         "limits_series"
+        ]
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.9,
+        "Pl": 0.36,
+        "D": 0.54,
+        "T": 0.49,
+        "options": {
+         "1": 0.14,
+         "2": 0.12,
+         "3": 0.92,
+         "4": 0.3,
+         "5": 0.71
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設指數函數$f(x)=1.2^{x}$。試選出正確的選項。",
+       "options": {
+        "1": "$f(0)>0$",
+        "2": "$f(10)>10$",
+        "3": "坐標平面上，$y=1.2^{x}$的圖形與直線$y=x$相交",
+        "4": "坐標平面上，$y=1.2^{x}$與$y=\\log (1.2^{x})$的圖形對稱於直線$y=x$",
+        "5": "對任意正實數$b$，$\\log_{1.2}b\\ne 1.2^{b}$"
+       },
+       "answer": [
+        "1",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "functions"
+        ]
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.55,
+        "Pl": 0.28,
+        "D": 0.27,
+        "T": 0.18,
+        "options": {
+         "1": 0.92,
+         "2": 0.18,
+         "3": 0.53,
+         "4": 0.41,
+         "5": 0.54
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "已知實係數多項式$f(x)$的次數大於5，且其最高次項係數為正。又$f(x)$在$x=1$、$2$、$4$處有極小值，且在$x=3$、$5$處有極大值。根據上述，試選出正確的選項。",
+       "options": {
+        "1": "$f(1)<f(3)$",
+        "2": "存在實數$a,b$滿足$1<a<b<2$，使得$f'(a)>0$且$f'(b)<0$",
+        "3": "$f''(3)>0$",
+        "4": "存在實數$c>5$，使得$f'(c)>0$",
+        "5": "$f(x)$的次數大於7"
+       },
+       "answer": [
+        "2",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps"
+        ]
+       },
+       "stats": {
+        "P": 0.45,
+        "Ph": 0.77,
+        "Pl": 0.15,
+        "D": 0.62,
+        "T": 0.27,
+        "options": {
+         "1": 0.4,
+         "2": 0.69,
+         "3": 0.27,
+         "4": 0.74,
+         "5": 0.54
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "設複數$z$的虛部不為0且$|z|=2$。已知在複數平面上，1、$z$、$z^{3}$共線。試選出正確的選項。",
+       "options": {
+        "1": "$z\\cdot \\overline{z}=2$",
+        "2": "$\\frac{z^{3}-z}{z-1}$的虛部為$0$",
+        "3": "$z$的實部為$-\\frac{1}{2}$",
+        "4": "$z$滿足$z^{2}-z+4=0$",
+        "5": "在複數平面上，$-2$、$z$、$z^{2}$共線"
+       },
+       "answer": [
+        "2",
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.3,
+        "Ph": 0.37,
+        "Pl": 0.23,
+        "D": 0.14,
+        "T": 0.06,
+        "options": {
+         "1": 0.29,
+         "2": 0.72,
+         "3": 0.56,
+         "4": 0.58,
+         "5": 0.55
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第9題至第11題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "fill",
+       "stem": "令$A$為以原點為中心逆時針旋轉$\\theta$角的旋轉矩陣，且令$B$為以$x$軸為鏡射軸（對稱軸）的鏡射矩陣。令$A=\\begin{bmatrix}a_{1} & a_{2} \\\\ a_{3} & a_{4}\\end{bmatrix}$、$BA=\\begin{bmatrix}c_{1} & c_{2} \\\\ c_{3} & c_{4}\\end{bmatrix}$。已知$a_{1}+a_{2}+a_{3}+a_{4}=2(c_{1}+c_{2}+c_{3}+c_{4})$，則$\\tan \\theta=$[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "template": "\\frac{[[9-1]][[9-2]]}{[[9-3]]}",
+        "answer_cells": {
+         "9-1": "-",
+         "9-2": "1",
+         "9-3": "2"
+        },
+        "answer_latex": "\\frac{-1}{2}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.92,
+        "Pl": 0.16,
+        "D": 0.76
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "坐標空間中一平面與平面$x=0$、平面$z=0$分別交於直線$L_{1}$、$L_{2}$。已知$L_{1}$、$L_{2}$互相平行，且$L_{1}$通過點$(0,2,-11)$、$L_{2}$通過點$(8,21,0)$，則$L_{1}$、$L_{2}$的距離為[[FILL]]。（化為最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "template": "\\sqrt{[[10-1]][[10-2]][[10-3]]}",
+        "answer_cells": {
+         "10-1": "1",
+         "10-2": "8",
+         "10-3": "5"
+        },
+        "answer_latex": "\\sqrt{185}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "stats": {
+        "P": 0.33,
+        "Ph": 0.7,
+        "Pl": 0.03,
+        "D": 0.67
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "坐標平面上有一平行四邊形$\\Gamma$，其中兩邊所在的直線與$5x-y=0$平行、另兩邊所在的直線與$3x-2y=0$垂直。令$\\Gamma$的兩對角線交點為$Q$。已知$\\Gamma$有一頂點$P$，滿足$\\overrightarrow{PQ}=(10,-1)$，則$\\Gamma$的面積為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3"
+        ],
+        "template": "[[11-1]][[11-2]][[11-3]]",
+        "answer_cells": {
+         "11-1": "2",
+         "11-2": "0",
+         "11-3": "4"
+        },
+        "answer_latex": "204"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "coordinate_line"
+        ]
+       },
+       "stats": {
+        "P": 0.17,
+        "Ph": 0.43,
+        "Pl": 0.0,
+        "D": 0.43
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "instructions": "說明：本部分共有2題組，選擇題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇題與「非選擇題作圖部分」使用2B鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "12-14題為題組",
+     "stem": "某商店以抽獎方式販售一熱門公仔，每次抽獎都互相獨立且抽中的機率為$\\frac{2}{5}$。參加者可用以下兩種方式參加抽獎。方式一：先付225元得到兩次抽獎機會，只要抽中即停止抽獎且得到一個公仔；若這兩次皆未抽中，則必須再多付75元得到一個公仔。方式二：抽獎次數不限，每抽獎一次付100元。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "stem": "若以方式一抽獎，則共需付300元才能得到一個公仔的機率為何？（單選題，2分）",
+       "options": {
+        "1": "$\\left(\\frac{2}{5} \\right)^{2}$",
+        "2": "$\\left(\\frac{2}{5} \\right)^{3}$",
+        "3": "$\\left(\\frac{3}{5} \\right)^{2}$",
+        "4": "$\\left(\\frac{3}{5} \\right)^{3}$",
+        "5": "$\\left(\\frac{2}{5} \\right)\\times \\left(\\frac{3}{5} \\right)^{2}$"
+       },
+       "answer": "3",
+       "points": 2,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "stats": {
+        "P": 0.78,
+        "Ph": 0.89,
+        "Pl": 0.64,
+        "D": 0.25,
+        "options": {
+         "1": 0.03,
+         "2": 0.03,
+         "3": 0.78,
+         "4": 0.03,
+         "5": 0.12
+        },
+        "omit": 0.01
+       }
+      },
+      {
+       "no": 13,
+       "label": "13",
+       "type": "constructed",
+       "stem": "若以方式二抽獎直到抽中一個公仔為止，試依期望值定義，使用$\\sum$符號表示所需抽獎次數的期望值，並求其值。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometric_dist",
+         "random_variable",
+         "limits_series"
+        ]
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "假設花費金額不設限直到得到一個公仔為止，試分別求出這兩種抽獎方式得到一個公仔所需付金額的期望值，並說明這兩個期望值的大小關係。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "geometric_dist"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "15-17題為題組",
+     "stem": "設實係數多項式函數$f(x)=3ax^{2}+(1-a)$，其中$-\\frac{1}{2}\\le a\\le 1$。在坐標平面上，令$\\Gamma$為$y=f(x)$與$x$軸在$-1\\le x\\le 1$所圍的區域。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "constructed",
+       "stem": "證明當$-1\\le x\\le 1$時，$f(x)\\ge 0$皆成立。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       }
+      },
+      {
+       "no": 16,
+       "label": "16",
+       "type": "constructed",
+       "stem": "證明對於所有$a\\in [-\\frac{1}{2},1]$，$\\Gamma$的面積皆為2。（非選擇題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "integral_apps"
+        ]
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "令$V$為$\\Gamma$繞$x$軸旋轉所得旋轉體的體積。試問對所有$a\\in [-\\frac{1}{2},1]$，$V$是否都相等？若相等，則求其值；若不相等，則當$a$為多少時，$V$有最大值，並求此最大值。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integral_apps",
+         "polynomial"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2} \\right)^{2}$",
+  "3. 三角函數的和角公式：$\\sin (A+B)=\\sin A\\cos B+\\cos A\\sin B$",
+  "$\\cos (A+B)=\\cos A\\cos B-\\sin A\\sin B$",
+  "$\\tan (A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}$",
+  "4. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "5. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2})}$",
+  "6. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "7. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "8. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "9. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$；",
+  "若$X\\sim G(p)$為幾何分布，則期望值$E(X)=\\frac{1}{p}$，變異數$Var(X)=\\frac{1-p}{p^{2}}$。"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "issues": [],
+  "verified_by": "visual-check",
+  "corrections": [
+   "第2題 stem／options：Word 版的頂點與平面名稱（ABCD－EFGH、A、B、C、D、BGH、CFE、ADH 等）為一般文字 → 依 PDF 斜體改為公式",
+   "第6題 options(4)：刪除 log 與括號間多餘的間距",
+   "第7題 stem：「$x=$1、2、4」「$x=$3、5」→ 依 PDF 把數字併入公式",
+   "第9題 stem／template：骨架把「tanθ=」收進作答格 → 依 PDF 放回題幹，作答格只含分數",
+   "第17題 stem：「當a為多少」的 a 依 PDF 斜體改為公式",
+   "reference_formulas 1、7、8：首項 a 改為公式；對數值之間漏掉的逗號依 PDF 補上；多餘間距刪除"
+  ]
+ }
+}

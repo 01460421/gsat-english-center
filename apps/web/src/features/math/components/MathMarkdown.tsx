@@ -13,7 +13,9 @@ import { Tex } from './MathText';
 export type MdBlock =
   | { kind: 'p'; text: string }
   | { kind: 'heading'; text: string }
-  | { kind: 'ul' | 'ol'; items: string[] }
+  | { kind: 'ul'; items: string[] }
+  /** start：第一項在原文的號碼（中間隔了獨立公式或段落時，接著往下編）。 */
+  | { kind: 'ol'; items: string[]; start: number }
   | { kind: 'quote'; text: string }
   | { kind: 'math'; tex: string };
 
@@ -61,14 +63,13 @@ export function parseMarkdownBlocks(md: string): MdBlock[] {
       continue;
     }
     const ul = /^[-*]\s+(.*)$/.exec(trimmed);
-    const ol = /^\d+[.)]\s+(.*)$/.exec(trimmed);
+    const ol = /^(\d+)[.)]\s+(.*)$/.exec(trimmed);
     if (ul || ol) {
       flush();
-      const kind = ul ? 'ul' : 'ol';
-      const text = (ul ?? ol)?.[1] ?? '';
+      const text = ul?.[1] ?? ol?.[2] ?? '';
       const prev = blocks.at(-1);
-      if (prev && prev.kind === kind) prev.items.push(text);
-      else blocks.push({ kind, items: [text] });
+      if (prev?.kind === (ul ? 'ul' : 'ol')) prev.items.push(text);
+      else blocks.push(ol ? { kind: 'ol', items: [text], start: Number(ol[1]) } : { kind: 'ul', items: [text] });
       continue;
     }
     const quote = /^>\s?(.*)$/.exec(trimmed);
@@ -91,25 +92,55 @@ export function parseMarkdownBlocks(md: string): MdBlock[] {
   return blocks;
 }
 
-/** 行內：公式優先切出來（公式裡的 * 不是粗體），其餘文字再處理 **粗體** 與 `程式碼`。 */
+type InlineToken = { kind: 'bold' } | { kind: 'text' | 'code'; text: string } | { kind: 'math'; tex: string; display: boolean };
+
+/** 行內的記號：公式優先切出來（公式裡的 * 不是粗體），其餘文字再切 ** 與 `程式碼`。 */
+function inlineTokens(text: string): InlineToken[] {
+  const tokens: InlineToken[] = [];
+  for (const seg of splitMathText(text)) {
+    if (seg.kind === 'math') {
+      tokens.push({ kind: 'math', tex: seg.tex, display: seg.display });
+      continue;
+    }
+    let last = 0;
+    for (const m of seg.text.matchAll(/\*\*|`([^`]+)`/g)) {
+      if (m.index > last) tokens.push({ kind: 'text', text: seg.text.slice(last, m.index) });
+      tokens.push(m[1] === undefined ? { kind: 'bold' } : { kind: 'code', text: m[1] });
+      last = m.index + m[0].length;
+    }
+    if (last < seg.text.length) tokens.push({ kind: 'text', text: seg.text.slice(last) });
+  }
+  // 沒有收尾的 ** 照原樣顯示。
+  const marks = tokens.flatMap((t, i) => (t.kind === 'bold' ? [i] : []));
+  const unpaired = marks.length % 2 === 1 ? marks.at(-1) : undefined;
+  if (unpaired !== undefined) tokens[unpaired] = { kind: 'text', text: '**' };
+  return tokens;
+}
+
+/** 一段行內文字；粗體裡面可以有公式（「**由 $a>0$ 知**」）。 */
 function Inline({ text }: { text: string }) {
   const nodes: ReactNode[] = [];
-  splitMathText(text).forEach((seg, i) => {
-    if (seg.kind === 'math') {
-      nodes.push(<Tex key={`m${i}`} tex={seg.tex} display={seg.display} />);
+  let bold: ReactNode[] | null = null;
+  inlineTokens(text).forEach((t, i) => {
+    if (t.kind === 'bold') {
+      if (bold === null) bold = [];
+      else {
+        if (bold.length > 0) nodes.push(<strong key={i}>{bold}</strong>);
+        bold = null;
+      }
       return;
     }
-    const re = /\*\*([^*]+)\*\*|`([^`]+)`/g;
-    let last = 0;
-    let j = 0;
-    for (const m of seg.text.matchAll(re)) {
-      const at = m.index ?? 0;
-      if (at > last) nodes.push(<Fragment key={`t${i}-${j++}`}>{seg.text.slice(last, at)}</Fragment>);
-      if (m[1] !== undefined) nodes.push(<strong key={`b${i}-${j++}`}>{m[1]}</strong>);
-      else nodes.push(<code key={`c${i}-${j++}`} className="rounded bg-surface-2 px-1 text-[0.9em]">{m[2]}</code>);
-      last = at + m[0].length;
-    }
-    if (last < seg.text.length) nodes.push(<Fragment key={`t${i}-${j++}`}>{seg.text.slice(last)}</Fragment>);
+    const node =
+      t.kind === 'math' ? (
+        <Tex key={i} tex={t.tex} display={t.display} />
+      ) : t.kind === 'code' ? (
+        <code key={i} className="rounded bg-surface-2 px-1 text-[0.9em]">
+          {t.text}
+        </code>
+      ) : (
+        <Fragment key={i}>{t.text}</Fragment>
+      );
+    (bold ?? nodes).push(node);
   });
   return <>{nodes}</>;
 }
@@ -136,7 +167,7 @@ export function MathMarkdown({ md, className }: { md: string; className?: string
           case 'ol': {
             const List = b.kind;
             return (
-              <List key={i} className={`ml-5 space-y-1 ${b.kind === 'ul' ? 'list-disc' : 'list-decimal'}`}>
+              <List key={i} {...(b.kind === 'ol' && b.start !== 1 ? { start: b.start } : {})} className={`ml-5 space-y-1 ${b.kind === 'ul' ? 'list-disc' : 'list-decimal'}`}>
                 {b.items.map((item, k) => (
                   <li key={k}>
                     <Inline text={item} />

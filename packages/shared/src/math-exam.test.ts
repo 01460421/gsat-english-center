@@ -4,6 +4,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   FILL_CELL_VALUES,
+  MATH_GRADE12_UNITS,
+  MATH_PAPER_ID_PATTERN,
+  MATH_LEVELS,
+  MATH_SUBJECT_LABELS,
+  MATH_UNIT_THEMES,
+  MATH_UNIT_LABELS,
+  MATH_UNITS,
   choiceAnswerText,
   circledNumber,
   fillCellDisplay,
@@ -15,8 +22,13 @@ import {
   gradeSingle,
   isFillCellValue,
   isMathAnswered,
+  isMathLevel,
   mathCorrectRate,
   mathEraOf,
+  mathExamKind,
+  mathLevelOf,
+  mathUnitItemKey,
+  mathUnitsFor,
   parseFillTemplate,
   referencedTables,
   scoreMathPaper,
@@ -73,6 +85,14 @@ describe('gradeMulti（n − 2k）/ n', () => {
     const four = item({ type: 'multi', options: { '1': 'a', '2': 'b', '3': 'c', '4': 'd' }, answer: ['1', '2'], points: 4 });
     expect(gradeMulti(four, ['1']).earned).toBe(2);
     expect(gradeMulti(four, ['1', '3']).earned).toBe(0);
+  });
+  it('分科測驗的 8 分題：錯 1 個 4.8、錯 2 個 1.6、錯 3 個以上 0', () => {
+    const eight = item({ type: 'multi', options: OPTS, answer: ['1', '4'], points: 8 });
+    expect(gradeMulti(eight, ['1', '4']).earned).toBe(8);
+    expect(gradeMulti(eight, ['1']).earned).toBe(4.8);
+    expect(gradeMulti(eight, ['1', '2']).earned).toBe(1.6);
+    expect(gradeMulti(eight, ['2', '3', '4']).earned).toBe(0);
+    expect(gradeMulti(eight, []).status).toBe('unanswered');
   });
   it('不在選項裡的值忽略', () => {
     expect(gradeMulti(q, ['2', '4', '9'])).toMatchObject({ earned: 5 });
@@ -141,6 +161,58 @@ describe('scoreMathPaper', () => {
   });
 });
 
+describe('分科測驗整卷計分', () => {
+  it('多個 4.8、1.6 相加沒有浮點誤差', () => {
+    const multi = (no: number) => item({ no, label: String(no), type: 'multi', options: OPTS, answer: ['1'], points: 8 });
+    const paper = {
+      subject: 'ast_math_a',
+      sections: [{ id: 's', type: 'multi', title: '', instructions: null, points_total: 24, groups: [{ id: 'g', group_label: null, stem: null, figures: [], tables: [], items: [multi(1), multi(2), multi(3)] }] }],
+    } as unknown as MathPaperBase;
+    const s = scoreMathPaper(paper, { '1': ['1', '2'], '2': ['1', '2'], '3': ['2'] });
+    expect(s.earned).toBe(11.2);
+    expect(s.autoMax).toBe(24);
+  });
+});
+
+describe('分科測驗的考科與單元', () => {
+  it('考試別、名稱、卷子 id', () => {
+    expect([mathExamKind('ast_math_a'), mathExamKind('ast_math_b'), mathExamKind('math_a'), mathExamKind('math')]).toEqual(['ast', 'ast', 'gsat', 'gsat']);
+    expect([MATH_SUBJECT_LABELS.ast_math_a, MATH_SUBJECT_LABELS.ast_math_b]).toEqual(['數學甲', '數學乙']);
+    for (const id of ['gsat-matha-115', 'gsat-mathb-111', 'gsat-math-100', 'ast-matha-111', 'ast-mathb-115']) expect(id).toMatch(MATH_PAPER_ID_PATTERN);
+    for (const id of ['ast-math-111', 'ast-physics-111', 'gsat-mathc-111', 'ast-matha-111/../x']) expect(id).not.toMatch(MATH_PAPER_ID_PATTERN);
+  });
+  it('每個單元都有名稱而且不重複；12 年級單元只給分科測驗', () => {
+    const labels = MATH_UNITS.map((u) => MATH_UNIT_LABELS[u]);
+    expect(labels.every(Boolean)).toBe(true);
+    expect(new Set(labels).size).toBe(MATH_UNITS.length);
+    for (const s of ['math_a', 'math_b', 'math'] as const) {
+      expect(mathUnitsFor(s)).toHaveLength(21);
+      expect(mathUnitsFor(s)).not.toContain('derivatives');
+    }
+    const a = mathUnitsFor('ast_math_a');
+    const b = mathUnitsFor('ast_math_b');
+    expect(MATH_GRADE12_UNITS.filter((u) => !a.includes(u))).toEqual(['linear_programming']);
+    expect(MATH_GRADE12_UNITS.filter((u) => !b.includes(u))).toEqual(['geometric_dist']);
+    expect(a).toContain('conics');
+    expect(b).not.toContain('conics');
+  });
+});
+
+describe('依單元練習', () => {
+  it('每個單元剛好在一個主題裡；高三選修的兩組就是 MATH_GRADE12_UNITS', () => {
+    const listed = MATH_UNIT_THEMES.flatMap((t) => [...t.units]);
+    expect([...listed].sort()).toEqual([...MATH_UNITS].sort());
+    const grade12 = MATH_UNIT_THEMES.filter((t) => t.label.startsWith('高三')).flatMap((t) => [...t.units]);
+    expect(grade12.sort()).toEqual([...MATH_GRADE12_UNITS].sort());
+  });
+  it('難度的界線：60%、30%', () => {
+    expect([1, 0.6, 0.59, 0.3, 0.29, 0].map(mathLevelOf)).toEqual(['穩定基礎', '穩定基礎', '進階練習', '進階練習', '超越頂標', '超越頂標']);
+    expect(MATH_LEVELS.every(isMathLevel)).toBe(true);
+    expect(isMathLevel('難')).toBe(false);
+  });
+  it('不同卷的同一個題號不會撞在一起', () => expect(mathUnitItemKey('gsat-matha-115', '3')).not.toBe(mathUnitItemKey('gsat-mathb-115', '3')));
+});
+
 describe('題幹與 template 切分', () => {
   it('splitMathStem 切出 [[FILL]] 與 [[TABLE:k]]', () => {
     expect(splitMathStem('已知$x$如下：[[TABLE:1]]則$y=$[[FILL]]。')).toEqual([
@@ -179,6 +251,7 @@ describe('mathEraOf', () => {
     expect(mathEraOf({ subject: 'math_a' })).toBe('108課綱');
     expect(mathEraOf({ subject: 'math_b' })).toBe('108課綱');
     expect(mathEraOf({ subject: 'math' })).toBe('舊課綱');
+    expect(mathEraOf({ subject: 'ast_math_a' })).toBe('108課綱');
     expect(mathEraOf({ subject: 'math_a', era: '舊課綱' })).toBe('舊課綱');
     expect(mathEraOf({ subject: 'math', era: 'x' })).toBe('舊課綱');
   });
@@ -200,6 +273,8 @@ describe('選填格名稱（舊課綱用列號圈號）', () => {
     expect(fillCellLabel({ cells: ['14-1', '14-2'], official_cells: ['14', '15'] }, '14-2')).toBe('⑮');
     expect(fillCellLabel({ cells: ['13-1', '13-2'] }, '13-2')).toBe('13-2');
     expect(fillCellLabel({ cells: ['13-1'], official_cells: ['x'] }, '13-1')).toBe('13-1');
+    // 分科測驗：單獨一格，題本印題號的圈號（111 數學甲第 12 題）
+    expect(fillCellLabel({ cells: ['12-1'], official_cells: ['12'] }, '12-1')).toBe('⑫');
   });
 });
 

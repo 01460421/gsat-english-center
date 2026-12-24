@@ -66,7 +66,44 @@ export const MINI_SOLUTIONS: MathSolutions = {
   version: 'test',
   id: 'gsat-matha-115',
   count: 1,
-  items: { '1': { no: 1, unit: 'real_numbers', difficulty: '穩定基礎', solution_md: '**關鍵**：$1+1=2$。\n\n- 所以選 (2)', answer_display: '(2)', checked: true } },
+  items: { '1': { no: 1, unit: 'real_numbers', difficulty: '穩定基礎', solution_md: '**關鍵**：$1+1=2$。\n\n- 所以選 (2)', answer_display: '(2)', checked: true, independent: true, scope: null } },
+};
+
+/** 分科測驗（數學甲）的迷你卷：8 分多選、題本印題號圈號的單格選填、非選擇題。 */
+export const MINI_AST: MathPaper = {
+  ...MINI_MATH,
+  id: 'ast-matha-111',
+  exam: 'ast',
+  subject: 'ast_math_a',
+  year: 111,
+  title: '111學年度分科測驗數學甲考科',
+  time_minutes: 80,
+  full_score: 14,
+  sections: [
+    {
+      id: 's2', type: 'multi', title: '二、多選題（占8分）', instructions: null, points_total: 8,
+      groups: [{ id: 's2g1', group_label: null, stem: null, figures: [], tables: [], items: [
+        { no: 4, label: '4', type: 'multi', stem: '選出$x^2=1$的根。', options: OPTS, answer: ['1', '4'], points: 8, figures: [], tables: [], tags: { units: ['equation_roots'] }, stats: { P: 0.59, T: 0.46 } },
+      ] }],
+    },
+    {
+      id: 's4', type: 'mixed', title: '第貳部分、混合題或非選擇題（占6分）', instructions: null, points_total: 6,
+      groups: [{ id: 's4g1', group_label: '12-13題為題組', stem: '已知$a=3$。', figures: [], tables: [], items: [
+        { no: 12, label: '12', type: 'fill', stem: '$a=$[[FILL]]。（選填題，2分）', options: null, answer: null, points: 2, figures: [], tables: [],
+          fill: { cells: ['12-1'], official_cells: ['12'], template: '[[12-1]]', answer_cells: { '12-1': '3' }, answer_latex: '3' }, tags: { units: ['derivatives'] } },
+        { no: 13, label: '13', type: 'constructed', stem: '證明$a>2$。（非選擇題，4分）', options: null, answer: null, points: 4, constructed: { official_answer_stored: false, has_drawing: false }, figures: [], tables: [], tags: { units: ['integrals'] } },
+      ] }],
+    },
+  ],
+};
+
+export const MINI_INDEX_WITH_AST: MathIndex = {
+  ...MINI_MATH_INDEX,
+  count: 3,
+  papers: [
+    ...MINI_MATH_INDEX.papers,
+    { id: 'ast-matha-111', subject: 'ast_math_a', era: '108課綱', year: 111, session: 'regular', title: MINI_AST.title, time_minutes: 80, full_score: 14, question_count: 3, constructed_count: 1, auto_max: 10, manual_max: 4, has_stats: true, solution_count: 0, sections: [], units: {} },
+  ],
 };
 
 export function jsonResponse(body: unknown): Response {

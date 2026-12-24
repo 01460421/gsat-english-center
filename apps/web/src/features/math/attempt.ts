@@ -2,11 +2,12 @@
  * 數學卷子的作答紀錄（本機 localStorage），沿用英文歷屆試題的 AttemptStore（features/exams/attempt.ts）：
  * 同一套鎖定規則（交卷後全部鎖、練習模式看過答案的題目鎖）、每秒寫回用時、續作。只有儲存的鍵不同：
  *   gsat-math-attempt:v1:{paperId}   作答（單選 "3"、多選 ["2","4"]、選填 ["1","","-"]，見 @gsat/shared math-exam.ts）
+ *                                    依單元練習的 paperId 是 math-units，全部單元共用一筆，題目的鍵是「gsat-matha-115:3」
  *   gsat-math-self:v1:{paperId}      非選擇題的自評分數（交卷後才填，所以不放在作答紀錄裡：交卷後作答紀錄是鎖住的）
  *
  * localStorage 在無痕模式、被封鎖的網站資料裡會丟例外，讀寫一律包 try/catch（理由同 features/exams/attempt.ts 檔頭）。
  */
-import { AttemptStore, isEmptyAnswer, parseAttempt, type AttemptMode, type AttemptPersistence, type AttemptState } from '../exams/attempt';
+import { AttemptStore, createAttempt, isEmptyAnswer, parseAttempt, type AttemptMode, type AttemptPersistence, type AttemptState } from '../exams/attempt';
 
 const ATTEMPT_PREFIX = 'gsat-math-attempt:v1:';
 const SELF_PREFIX = 'gsat-math-self:v1:';
@@ -84,4 +85,26 @@ export function saveSelfScores(paperId: string, scores: SelfScores): boolean {
   } catch {
     return false;
   }
+}
+
+/** 依單元練習：所有單元共用一筆紀錄（一題可以屬於兩三個單元），和整份卷子的作答分開。 */
+export const UNIT_ATTEMPT_ID = 'math-units';
+
+export function openUnitAttempt(): AttemptStore {
+  return resumeMathAttempt(loadMathAttempt(UNIT_ATTEMPT_ID) ?? createAttempt(UNIT_ATTEMPT_ID, 'practice', null));
+}
+
+/** 看過答案的題目。 */
+export function seenUnitItems(): ReadonlySet<string> {
+  return new Set(loadMathAttempt(UNIT_ATTEMPT_ID)?.revealed ?? []);
+}
+
+/** 重做一個單元：只清這些題目的作答與自評，其他單元不動。 */
+export function resetUnitItems(store: AttemptStore, keys: readonly string[]): AttemptStore {
+  const drop = new Set(keys);
+  const keep = <T>(record: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(record).filter(([k]) => !drop.has(k)));
+  const s = store.getState();
+  const next = { ...s, answers: keep(s.answers), revealed: s.revealed.filter((k) => !drop.has(k)), updatedAt: new Date().toISOString() };
+  saveSelfScores(UNIT_ATTEMPT_ID, keep(loadSelfScores(UNIT_ATTEMPT_ID)));
+  return new AttemptStore(next, mathAttemptPersistence.save(next), mathAttemptPersistence);
 }

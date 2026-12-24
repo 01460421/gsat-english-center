@@ -6,7 +6,7 @@
  *   - 焦點在某一列時直接按數字鍵或減號就劃記那一格，並跳到下一列；Backspace／Delete 清除這一列；
  *   - 每一列有「清除」按鈕（radio 選了就不能用點的取消）。
  * 上方用 KaTeX 排出作答格式（每一格標格號），下方即時預覽「你的答案」，讓學生確認帶分數、根號位置這類格式。
- * 格號：108 課綱寫「13-1」；舊課綱（fill.official_cells）用題本與答案卡的列號圈號「⑭」（fillCellLabel）。
+ * 格號：108 課綱寫「13-1」；舊課綱（fill.official_cells）與分科測驗只有一格的選填，用題本的圈號「⑭」（fillCellLabel）。
  * 手機：12 個劃記排成兩排各 6 個（可以點的範圍 44 px 高），320 px 寬也放得下；lg 以上排成一排。
  */
 import { fillCellDisplay, fillCellLabel, fillCellLatex, fillTemplateLatex, FILL_CELL_VALUES, type MathFill } from '@gsat/shared';

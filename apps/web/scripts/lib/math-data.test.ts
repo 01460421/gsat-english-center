@@ -48,6 +48,7 @@ function paper(over: Record<string, unknown> = {}) {
                 answer: '2',
                 points: 5,
                 tags: { units: ['functions'] },
+                type_label_raw: '（單選題，5分）',
                 figures: [{ id: 'f1', kind: 'graph', alt: '一條直線的函數圖形示意', source: { page: 2, bbox_pt: [0, 0, 1, 1] }, file: 'data/exams/figures-math/gsat-matha-115/f1.png', width: 10, height: 10 }],
                 tables: [],
               },
@@ -109,6 +110,7 @@ describe('buildMathData', () => {
     expect(d).not.toHaveProperty('sources');
     expect(d).not.toHaveProperty('extraction');
     expect(d).toMatchObject({ era: '108課綱', verified: true });
+    expect(JSON.stringify(d)).not.toContain('type_label_raw');
     const fig = (d as { sections: { groups: { items: { figures: Record<string, unknown>[] }[] }[] }[] }).sections[0]?.groups[0]?.items[0]?.figures[0];
     expect(fig).toEqual({ id: 'f1', kind: 'graph', alt: '一條直線的函數圖形示意', width: 10, height: 10, file: 'math/figures/gsat-matha-115/f1.png' });
     expect([...out.assets.keys()]).toEqual(['math/figures/gsat-matha-115/f1.png']);
@@ -137,6 +139,28 @@ describe('buildMathData', () => {
     ]);
   });
 
+  it('分科測驗的卷子排在學測後面、保留 exam', () => {
+    write('data/exams/parsed-math/gsat-math-105.json', paper({ id: 'gsat-math-105', subject: 'math', year: 105 }));
+    write('data/exams/parsed-math/ast-mathb-115.json', paper({ id: 'ast-mathb-115', exam: 'ast', subject: 'ast_math_b', era: '108課綱' }));
+    write('data/exams/parsed-math/ast-matha-114.json', paper({ id: 'ast-matha-114', exam: 'ast', subject: 'ast_math_a', era: '108課綱', year: 114 }));
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'ast', subject: 'ast_math_a', era: '108課綱' }));
+    const out = build();
+    expect(out.summaries.map((s) => [s.id, s.era])).toEqual([
+      ['gsat-math-105', '舊課綱'],
+      ['ast-matha-115', '108課綱'],
+      ['ast-matha-114', '108課綱'],
+      ['ast-mathb-115', '108課綱'],
+    ]);
+    expect(out.papers.find((p) => p.id === 'ast-mathb-115')).toMatchObject({ exam: 'ast', subject: 'ast_math_b' });
+  });
+
+  it('id、exam 與 subject 不一致時建置失敗', () => {
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'gsat', subject: 'ast_math_a' }));
+    expect(() => build()).toThrow(/不一致/);
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'ast', subject: 'math_a' }));
+    expect(() => build()).toThrow(/不一致/);
+  });
+
   it('有不能公開的欄位（官方評分原則）時建置失敗', () => {
     const p = paper();
     (p.sections[1] as { groups: { items: Record<string, unknown>[] }[] }).groups[0]!.items[0]!['scoring_notes'] = '…';
@@ -155,7 +179,22 @@ describe('buildMathData', () => {
     write('data/exams/math-solutions/gsat-matha-115.json', { items: [{ no: 1, unit: 'functions', difficulty: 'basic', solution_md: '因為 $x=2$。', answer_display: '(2)', check: { independent: 'pass', official_match: true }, flags: [] }] });
     const out = build();
     expect(out.summaries[0]?.solution_count).toBe(1);
-    expect(out.solutions[0]?.items).toEqual({ '1': { no: 1, unit: 'functions', difficulty: 'basic', solution_md: '因為 $x=2$。', answer_display: '(2)', checked: true } });
+    expect(out.solutions[0]?.items).toEqual({ '1': { no: 1, unit: 'functions', difficulty: 'basic', solution_md: '因為 $x=2$。', answer_display: '(2)', checked: true, independent: false, scope: null } });
+  });
+});
+
+describe('依單元練習的題目索引', () => {
+  it('一題一列：難度依答對率，沒有答對率時用詳解的估計', () => {
+    const raw = paper();
+    Object.assign(raw.sections[0]!.groups[0]!.items[0]!, { stats: { P: 0.6 } });
+    write('data/exams/parsed-math/gsat-matha-115.json', raw);
+    write('data/exams/math-solutions/gsat-matha-115.json', {
+      items: [{ no: 1, solution_md: 'a', difficulty: { level: '超越頂標' } }, { no: 2, solution_md: 'b', difficulty: { level: '進階練習' }, curriculum_108: { gsat_scope: 'out', outside_topic: '虛根' } }],
+    });
+    expect(build().unitItems).toEqual([
+      { paper: 'gsat-matha-115', no: 1, label: '1', type: 'single', units: ['functions'], rate: 0.6, level: '穩定基礎', scope: null },
+      { paper: 'gsat-matha-115', no: 2, label: '2', type: 'constructed', units: [], rate: null, level: '進階練習', scope: 'out' },
+    ]);
   });
 });
 
@@ -200,10 +239,10 @@ describe('normalizeSolutions', () => {
       ...extra,
     });
     const ok = normalizeSolutions({ schema: 'gsat-math-solutions/v1', items: [v1({})] }, nos, 'x').items['1'];
-    expect(ok).toEqual({ no: 1, unit: '機率（條件機率）', difficulty: '進階練習', solution_md: '**解題關鍵**：…', answer_display: '(2)', checked: true });
+    expect(ok).toEqual({ no: 1, unit: '機率（條件機率）', difficulty: '進階練習', solution_md: '**解題關鍵**：…', answer_display: '(2)', checked: true, independent: true, scope: null });
     // 解題者 B 不一致、已複核（resolved）且 A 的答案等於官方：照常發布、算驗算通過。
     const resolved = v1({ check: { official: '2', solver_a: '2', solver_b: '3', agree: false }, flags: [{ severity: 'resolved', detail: '複核後官方正確' }] });
-    expect(normalizeSolutions([resolved], nos, 'x').items['1']?.checked).toBe(true);
+    expect(normalizeSolutions([resolved], nos, 'x').items['1']).toMatchObject({ checked: true, independent: false });
     // A 的最終答案和官方不同：不算通過。
     const wrongA = v1({ check: { official: '2', solver_a: '3', solver_b: '2', agree: false }, flags: [{ severity: 'resolved', detail: '…' }] });
     expect(normalizeSolutions([wrongA], nos, 'x').items['1']?.checked).toBe(false);
@@ -211,6 +250,21 @@ describe('normalizeSolutions', () => {
     const pending = normalizeSolutions([v1({ flags: [{ severity: 'owner_review', detail: '待決' }] })], nos, 'x');
     expect(pending.items).toEqual({});
     expect(pending.skipped[0]).toMatch(/owner_review/);
+  });
+  it('獨立驗算：第二位解題者看過答案就不算；只有撰寫者看過、第二位沒看過仍算', () => {
+    const independent = (not_blind: string[]) =>
+      normalizeSolutions([{ no: 1, solution_md: 'a', check: { agree: true }, flags: [{ severity: 'resolved', detail: '…', not_blind }] }], nos, 'x').items['1'];
+    expect(independent(['solver_b'])).toMatchObject({ checked: true, independent: false });
+    expect(independent(['solver_a', 'solver_b'])).toMatchObject({ checked: true, independent: false });
+    expect(independent(['solver_a'])).toMatchObject({ checked: true, independent: true });
+  });
+  it('舊課綱的範圍：partial、out 帶說明（去掉句點），in 與沒有說明的是 null', () => {
+    const scope = (curriculum_108: unknown) => normalizeSolutions([{ no: 1, solution_md: 'a', curriculum_108 }], nos, 'x').items['1']?.scope;
+    expect(scope({ gsat_scope: 'out', outside_topic: '複數平面。' })).toEqual({ level: 'out', topic: '複數平面' });
+    expect(scope({ gsat_scope: 'partial', outside_topic: '選項 (5)' })).toEqual({ level: 'partial', topic: '選項 (5)' });
+    expect(scope({ gsat_scope: 'in', outside_topic: null })).toBeNull();
+    expect(scope({ gsat_scope: 'out', outside_topic: null })).toBeNull();
+    expect(scope(undefined)).toBeNull();
   });
   it('格式不對時丟錯', () => {
     expect(() => normalizeSolutions('x', nos, 'x')).toThrow(MathDataError);

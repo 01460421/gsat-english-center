@@ -1,0 +1,676 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "gsat-math-103",
+ "note": "本站自撰詳解。solver_a：撰寫者只看題目與圖、未看官方答案時手解並先存檔的答案。solver_b：第二位解題者在另一個工作階段手解的答案，解題前未看詳解與 solver_a；第 1–12 題解題前也未看官方答案，第 13–20 題由另一位只看題本的解題者（2026-12-24）重新解出，解題前沒有看過官方答案、詳解與 solver_a；原來的第二位解題者解這些題前已看過答案，結果不再採用（見各題 flags）。撰寫時與複核時各以程式由題目條件計算、窮舉或取樣核對過。選填題格號用題本圈號，與作答區相同。curriculum_108.gsat_scope：in＝在 108 課綱學測範圍內，partial＝部分選項超出，out＝主題超出（outside_topic 說明）。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "對數（對數律）",
+   "unit_tags": [
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.82,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$2^{(3^5)}$ 是「$2$ 的 $3^5$ 次方」，次方是整個 $3^5$，用 $\\log a^k=k\\log a$ 把它整塊搬到前面。\n\n**詳解**\n\n1. 先看清楚括號：指數是 $3^5=243$，所以 $2^{(3^5)}=2^{243}$。\n2. 由對數律 $\\log a^k=k\\log a$，取 $a=2$、$k=3^5$：$$\\log\\left(2^{(3^5)}\\right)=3^5\\log 2$$ （理由：$2=10^{\\log2}$，所以 $2^{243}=(10^{\\log2})^{243}=10^{243\\log2}$，取 $\\log$ 就是 $243\\log2$。）\n\n**答案**：(5)\n\n**常見錯誤**：把 $2^{(3^5)}$ 看成 $(2^3)^5=2^{15}$，就會選 (1) 或 (2)（這兩個選項其實相等，都是 $15\\log2$）。$2^{(3^5)}=2^{243}$，和 $2^{15}$ 差非常多；次方疊在次方上時，要從最上面先算。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "空間坐標（距離公式）",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.74,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$xy$ 平面上的點 $z$ 坐標是 $0$，設 $P(x,y,0)$，用兩個距離條件列式再相減。\n\n**詳解**\n\n1. 設 $P(x,y,0)$。\n2. $\\overline{PA}=13$：$(x-5)^2+y^2+12^2=169$，得 $(x-5)^2+y^2=25$。\n3. $\\overline{PB}=13$：$(x+5)^2+y^2+12^2=169$，得 $(x+5)^2+y^2=25$。\n4. 兩式相減：$20x=0$，得 $x=0$。代回：$25+y^2=25$，得 $y=0$。\n5. 所以 $P$ 只能是原點 $(0,0,0)$。\n\n**答案**：(4)\n\n**另解（代入選項，更快）**：(5) 的 $z=24\\neq0$，不在 $xy$ 平面上，先刪去。$A,B$ 對稱於 $yz$ 平面（$x=0$），$\\overline{PA}=\\overline{PB}$ 表示 $x=0$，再刪去 (1)(2)。剩下 (3)(4)：$(0,12,0)$ 到 $A$ 的距離為 $\\sqrt{25+144+144}=\\sqrt{313}\\neq13$；$(0,0,0)$ 到 $A$ 的距離為 $\\sqrt{25+0+144}=13$，符合。\n\n**常見錯誤**：只檢查其中一個距離。例如 $(5,5,0)$ 到 $A$ 的距離是 $\\sqrt{0+25+144}=13$，但到 $B$ 的距離是 $\\sqrt{100+25+144}=\\sqrt{269}$，不合。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "圓方程式、圓與直線",
+   "unit_tags": [
+    "circle",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.73,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：把圓配方，找出圓心和半徑後畫圖。圓心剛好是正方形的一個頂點。\n\n**詳解**\n\n1. 配方：$x^2+2x+1+y^2+2y+1=1$，即 $(x+1)^2+(y+1)^2=1$，圓心 $(-1,-1)$、半徑 $1$。\n2. 圓上的點都滿足 $-2\\le x\\le0$、$-2\\le y\\le0$，所以碰不到上邊 $y=1$ 與右邊 $x=1$，只要看左邊和下邊。\n3. 左邊 $x=-1$（$-1\\le y\\le1$）：代入得 $(y+1)^2=1$，$y=0$ 或 $-2$，只有 $y=0$ 在邊上，交點 $(-1,0)$。\n4. 下邊 $y=-1$（$-1\\le x\\le1$）：同理 $x=0$，交點 $(0,-1)$。\n5. 共有 $2$ 個交點。\n\n**答案**：(2)\n\n**常見錯誤**：把左邊、下邊當成整條直線，連 $(-1,-2)$、$(-2,-1)$ 也算進去而得 $4$ 個。正方形的邊是線段，解出坐標後要檢查有沒有在範圍內。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "實數（絕對值不等式）",
+   "unit_tags": [
+    "real_numbers"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.68,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$|A|\\le B$ 就是 $-B\\le A\\le B$，拆成兩個一次不等式，兩個都要成立。\n\n**詳解**\n\n1. $|4x-12|\\le2x$ 等價於 $-2x\\le4x-12\\le2x$。（這時自然有 $2x\\ge0$。）\n2. 左半：$-2x\\le4x-12$，$6x\\ge12$，得 $x\\ge2$。\n3. 右半：$4x-12\\le2x$，$2x\\le12$，得 $x\\le6$。\n4. 兩個都成立：$2\\le x\\le6$，區間長度為 $6-2=4$。\n\n**答案**：(4)\n\n**另解（看圖形）**：$y=|4x-12|$ 是尖點在 $(3,0)$ 的 V 形，$y=2x$ 是過原點的直線。兩個圖形交在 $4x-12=\\pm2x$，即 $x=6$ 與 $x=2$；直線在 V 形上方的部分就是 $2\\le x\\le6$。\n\n**常見錯誤**：只解 $4x-12\\le2x$ 得 $x\\le6$，再配上 $x\\ge0$，得長度 $6$ 而選 (5)。忘了 $4x-12$ 是負數的情形（例如 $x=1$ 時 $|4-12|=8>2$，不合）。\n\n> **課綱提醒**：108 課綱的絕對值不等式以 $|x-a|\\le b$、$|x-a|\\ge b$ 為主，本題右邊含有 $x$，稍難一些；但只要會拆成兩個一次不等式就能解。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "unit": "排列組合（二項式定理）",
+   "unit_tags": [
+    "counting"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.69,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：用二項式定理展開，$\\sqrt2$ 的奇數次方才會留下 $\\sqrt2$，所以 $b$ 只收集奇數次的項。\n\n**詳解**\n\n1. $(1+\\sqrt2)^6=C_0^6+C_1^6\\sqrt2+C_2^6(\\sqrt2)^2+C_3^6(\\sqrt2)^3+C_4^6(\\sqrt2)^4+C_5^6(\\sqrt2)^5+C_6^6(\\sqrt2)^6$。\n2. 奇數次：$(\\sqrt2)^1=\\sqrt2$、$(\\sqrt2)^3=2\\sqrt2$、$(\\sqrt2)^5=2^2\\sqrt2$。\n3. 把含 $\\sqrt2$ 的項合併：$\\left(C_1^6+2C_3^6+2^2C_5^6\\right)\\sqrt2$，所以 $$b=C_1^6+2C_3^6+2^2C_5^6$$\n\n**答案**：(2)\n\n**驗算**：$b=6+2\\cdot20+4\\cdot6=70$。另外直接乘：$(1+\\sqrt2)^2=3+2\\sqrt2$，$(1+\\sqrt2)^4=17+12\\sqrt2$，$(17+12\\sqrt2)(3+2\\sqrt2)=99+70\\sqrt2$，$b=70$，一致。\n\n**常見錯誤**：看到 $C_1,C_3,C_5$ 就選 (4)。(4) 的每一項都多乘了一個 $2$，那是 $140$；提出 $\\sqrt2$ 之後，$(\\sqrt2)^3$ 只剩 $2$，不是 $2^2$。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "unit": "機率（條件機率）",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.33,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：「第一次失敗」是已經知道的事，它會讓病人是第二類的可能性變大。先算第一次失敗的總機率當分母。\n\n**詳解**\n\n1. 第一次失敗有兩種來源：第一類且失敗，機率 $0.7\\times0.3=0.21$；第二類（一定失敗），機率 $0.3\\times1=0.3$。\n2. $P(\\text{第一次失敗})=0.21+0.3=0.51$。\n3. 第二類不可能成功，所以「第一次失敗、第二次成功」一定是第一類。第一類病人每次療程互相獨立，機率為 $0.7\\times0.3\\times0.7=0.147$。\n4. 所求的條件機率是「第一次失敗且第二次成功」的機率除以「第一次失敗」的機率： $$\\dfrac{0.147}{0.51}=\\dfrac{49}{170}\\approx0.288$$ 最接近 $0.3$。\n\n**答案**：(2)\n\n**另解（用人數想）**：假設有 $1000$ 位病人，第一類 $700$ 人、第二類 $300$ 人。第一次失敗的有 $210+300=510$ 人；這 $510$ 人中只有第一類的 $210$ 人第二次可能成功，成功 $210\\times0.7=147$ 人。$\\dfrac{147}{510}\\approx0.288$。\n\n**常見錯誤**：直接算 $0.7\\times0.7=0.49$ 而選 (5)。$0.49$ 是「不知道第一次結果」時成功的機率；已知第一次失敗後，是第一類的機率已經從 $0.7$ 降為 $\\dfrac{0.21}{0.51}\\approx0.41$。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "函數圖形、對數（格子點）",
+   "unit_tags": [
+    "functions",
+    "exp_log",
+    "conics"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.62,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：說「有」只要找到一個格子點；說「沒有」則要說明為什麼整數不可能成立，常用倍數來判斷。\n\n**詳解**\n\n1. 對每個圖形，先試幾個簡單的整數；找到一個整數解就確定有格子點。\n2. 試不出來時，改找理由，例如兩邊除以 $3$ 的餘數不同，或範圍內只有少數幾個整數可以全部檢查。\n\n**選項分析**\n\n- (1) 對：$x=0$ 時 $y=0$，$(0,0)$ 是格子點。\n- (2) 錯：$x,y$ 都是整數時，左邊 $3y$ 是 $3$ 的倍數，右邊 $9x+1$ 除以 $3$ 餘 $1$，不可能相等。\n- (3) 對：$x=-2$ 時 $y^2=0$，$(-2,0)$ 是格子點。\n- (4) 錯：$x^2,y^2$ 只能是 $0,1,4,\\ldots$，而且都不超過 $3$，所以只能取 $0$ 或 $1$，和最大是 $2$，不可能等於 $3$。\n- (5) 對：$\\log_9x$ 要剛好補上 $\\dfrac12$ 才會是整數。取 $x=3$，因為 $9^{\\frac12}=3$，所以 $\\log_93=\\dfrac12$，$y=1$，$(3,1)$ 是格子點。\n\n**答案**：(1)(3)(5)\n\n**常見錯誤**：(5) 只試 $x=1,9,81$，得到 $y=\\dfrac12,\\dfrac32,\\dfrac52$ 就說沒有。這些 $x$ 是 $9$ 的整數次方；要讓 $\\log_9x$ 是「整數加一半」，應該試 $x=3,27$ 這種 $3$ 的奇數次方。\n\n> **課綱提醒**：(5) 的底數是 $9$。108 課綱把「一般底的對數」列在 11 年級數學A，10 年級只談 $\\log$（底數 $10$）。準備學測數學B 時，把 $\\log_9x$ 讀成「$9$ 的幾次方等於 $x$」就能判斷這個選項。",
+   "answer_display": "(1)(3)(5)",
+   "check": {
+    "official": "1,3,5",
+    "solver_a": "1,3,5",
+    "solver_b": "1,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "實數（根式的大小比較）",
+   "unit_tags": [
+    "real_numbers"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.73,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：兩邊都是正數時，比較平方就能比較大小；分母有根號時先有理化。\n\n**詳解**\n\n1. 若 $a,b>0$，則 $a>b$ 等價於 $a^2>b^2$。\n2. 有差的式子先移項變成「和」，讓兩邊都是正數再平方。\n\n**選項分析**\n\n- (1) 對：$3.5^2=12.25<13$，所以 $\\sqrt{13}>3.5$。\n- (2) 錯：$3.6^2=12.96<13$，所以 $\\sqrt{13}>3.6$。\n- (3) 錯：移項後比較 $\\sqrt{13}$ 與 $\\sqrt{10}+\\sqrt3$。$(\\sqrt{10}+\\sqrt3)^2=13+2\\sqrt{30}>13$，所以 $\\sqrt{10}+\\sqrt3>\\sqrt{13}$，即 $\\sqrt{13}-\\sqrt3<\\sqrt{10}$。\n- (4) 對：$(\\sqrt{13}+\\sqrt3)^2=16+2\\sqrt{39}>16$，所以 $\\sqrt{13}+\\sqrt3>\\sqrt{16}$。\n- (5) 錯：$\\dfrac1{\\sqrt{13}-\\sqrt3}=\\dfrac{\\sqrt{13}+\\sqrt3}{13-3}=\\dfrac{\\sqrt{13}+\\sqrt3}{10}$。$3.7^2=13.69>13$、$1.8^2=3.24>3$，得 $\\sqrt{13}<3.7$、$\\sqrt3<1.8$，所以它小於 $\\dfrac{5.5}{10}=0.55$，不可能大於 $0.6$。\n\n**答案**：(1)(4)\n\n**另解（(3)(4) 看規律）**：$a,b>0$ 時一定有 $\\sqrt a+\\sqrt b>\\sqrt{a+b}$。(4) 取 $a=13,b=3$；(3) 取 $a=10,b=3$，直接得到 $\\sqrt{10}+\\sqrt3>\\sqrt{13}$。\n\n**常見錯誤**：以為 $\\sqrt{13}-\\sqrt3=\\sqrt{13-3}$、$\\sqrt{13}+\\sqrt3=\\sqrt{13+3}$。根號不能這樣加減，(3)(4) 就是在考這一點。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "multi",
+   "unit": "平面向量（方向）",
+   "unit_tags": [
+    "vector_plane",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.71,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：寫出經過時間 $t$ 後的位置，要找到同一個 $t>0$ 讓 $x$、$y$ 坐標同時為正。\n\n**詳解**\n\n1. 設 $\\overrightarrow v=(p,q)$，出發後的位置為 $(-3+pt,\\ 6+qt)$，$t>0$。\n2. 起點在第二象限。要進入第一象限，需要 $-3+pt>0$ 且 $6+qt>0$。\n3. 所以 $p$ 一定要是正的（向右走）。物體在 $t=\\dfrac3p$ 時到達 $y$ 軸，高度是 $6+\\dfrac{3q}p$。\n4. 這個高度大於 $0$，再往前一點就在第一象限；若高度小於或等於 $0$，表示物體一路往下走（$q<0$），之後只會更低，進不了第一象限。所以條件是：$p>0$ 且 $6+\\dfrac{3q}p>0$。\n\n**選項分析**\n\n- (1) 錯：$t=3$ 時到達 $(0,0)$，正好通過原點，接著進入第四象限。\n- (2) 對：$t=3$ 時到達 $(0,3)$，再往前就進入第一象限，例如 $t=4$ 時在 $(1,2)$。\n- (3) 對：水平向右走，$y$ 一直是 $6$；$t>3000$ 時 $x>0$，進入第一象限。\n- (4) 對：$x$ 越來越大、$y$ 也越來越大，$t>3000$ 時 $x>0$ 且 $y>0$。\n- (5) 錯：$x$ 坐標從 $-3$ 開始越來越小，永遠不會變正。\n\n**答案**：(2)(3)(4)\n\n**另解（看斜率）**：從 $(-3,6)$ 到原點的斜率是 $-2$。只要向右走，而且斜率大於 $-2$，就會從原點上方越過 $y$ 軸。(2)(3)(4) 的斜率依序是 $-1$、$0$、$1000$，都符合；(1) 的斜率剛好是 $-2$，不合。\n\n**常見錯誤**：看到 $0.001$ 很小就以為到不了。題目說「持續前進」，走多久都可以，向量的長短不影響，只看方向。",
+   "answer_display": "(2)(3)(4)",
+   "check": {
+    "official": "2,3,4",
+    "solver_a": "2,3,4",
+    "solver_b": "2,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "multi",
+   "unit": "二次函數（圖形與方程式的根）",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.53,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：畫出 $f$ 的草圖：在 $1$ 為正、$2$ 為負、$3$ 為正，只能是開口向上的拋物線。再看加上去的 $(x-2)(x-3)$ 在各處是正、是負還是 $0$。\n\n**詳解**\n\n1. 設 $f(x)=ax^2+bx+c$。$f(1)-2f(2)+f(3)=2a$，左邊是「正 $+$ 正 $+$ 正」，所以 $a>0$，$f$ 的圖形開口向上。\n2. 開口向上而 $f(2)<0$，圖形在 $x=2$ 的左、右兩側各穿過 $x$ 軸一次。由 $f(1)>0$，左邊的根在 $1$ 與 $2$ 之間；由 $f(3)>0$，右邊的根在 $2$ 與 $3$ 之間。\n3. $g(x)=f(x)+(x-2)(x-3)$ 的二次項係數為 $a+1>0$，也開口向上。\n4. $(x-2)(x-3)$ 在 $x=1$ 時為 $2$，在 $x=2$、$x=3$ 時為 $0$，在 $2<x<3$ 時為負。\n\n**選項分析**\n\n- (1) 錯：$a>0$，開口向上。\n- (2) 錯：二次項係數 $a+1>0$，開口向上。\n- (3) 對：$g(1)=f(1)+(-1)(-2)=f(1)+2>f(1)$。\n- (4) 對：$g(1)=f(1)+2>0$，$g(2)=f(2)<0$，$g(3)=f(3)>0$。$g$ 的圖形是一條開口向上的拋物線，在 $1$ 與 $2$ 之間、$2$ 與 $3$ 之間各穿過 $x$ 軸一次；二次方程式最多兩個實根，所以 $1$ 與 $2$ 之間恰有一個。\n- (5) 錯：最大實根 $\\alpha$ 在 $2$ 與 $3$ 之間，$f(\\alpha)=0$，所以 $g(\\alpha)=(\\alpha-2)(\\alpha-3)$，前一個因式正、後一個因式負，$g(\\alpha)<0$。\n\n**答案**：(3)(4)\n\n**常見錯誤**：(5) 只知道 $g(\\alpha)=(\\alpha-2)(\\alpha-3)$，沒有先找 $\\alpha$ 的位置，以為 $\\alpha$ 比 $3$ 大就選了。由第 2 步，較大的根在 $2$ 與 $3$ 之間，$2<\\alpha<3$。\n\n> **課綱提醒**：舊課綱常用「勘根定理」說明 (4)；108 課綱把它（介值定理）放在 12 年級選修。本題是二次函數，用 10 年級學的拋物線圖形就能判斷，仍在現行學測範圍內。",
+   "answer_display": "(3)(4)",
+   "check": {
+    "official": "3,4",
+    "solver_a": "3,4",
+    "solver_b": "3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "multi",
+   "unit": "數列（等差數列）",
+   "unit_tags": [
+    "sequence"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.5,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$a_1=1>0$ 固定，數列的正負只由公差 $d$ 決定。$d<0$ 時，數列從正數一路往下掉，一旦變負就不會再變正。\n\n**詳解**\n\n1. $a_n=1+(n-1)d$，所以 $a_{100}=1+99d$、$a_{1000}=1+999d$。\n2. $a_{100}<0$ 等價於 $d<-\\dfrac1{99}$；$a_{1000}<0$ 等價於 $d<-\\dfrac1{999}$。\n3. $-\\dfrac1{99}<-\\dfrac1{999}$，所以 $a_{100}<0$ 的條件比較嚴格；當 $d$ 介於 $-\\dfrac1{99}$ 與 $-\\dfrac1{999}$ 之間時，$a_{100}>0$ 而 $a_{1000}<0$。\n\n**選項分析**\n\n- (1) 錯：取 $d=-\\dfrac1{100}$，$a_{100}=1-0.99=0.01>0$，但 $a_{1000}=1-9.99=-8.99<0$。\n- (2) 對：$a_{100}<0$ 表示 $d<0$，之後每一項更小，所以 $a_{1000}<a_{100}<0$。\n- (3) 對：$a_{1000}>0$ 時，若 $d\\ge0$，則 $a_{100}\\ge1>0$；若 $d<0$，則 $a_{100}>a_{1000}>0$。\n- (4) 錯：和 (1) 同一個反例，$a_{1000}<0$ 但 $a_{100}=0.01>0$。\n- (5) 對：左邊 $=(1000-10)d=990d$，右邊 $=10\\cdot99d=990d$。\n\n**答案**：(2)(3)(5)\n\n**另解（邏輯）**：(3) 是「若 $a_{1000}>0$，則 $a_{100}>0$」，它的否逆命題是「若 $a_{100}\\le0$，則 $a_{1000}\\le0$」。$a_1=1>0$，若 $a_{100}\\le0$，數列一定遞減，結論成立，所以 (3) 對。同樣地，(1) 與 (4) 都被「先正後負」的數列推翻。\n\n**常見錯誤**：(1) 看到前 $100$ 項都是正的，就以為後面也是正的。公差可以是很小的負數，慢慢降，到第 $1000$ 項才變負。",
+   "answer_display": "(2)(3)(5)",
+   "check": {
+    "official": "2,3,5",
+    "solver_a": "2,3,5",
+    "solver_b": "2,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "multi",
+   "unit": "數據分析（比率、加權平均）",
+   "unit_tags": [
+    "statistics",
+    "data_modeling"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.44,
+    "basis": "官方得分率（多選）"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：合併後的失業率是兩個年齡層失業率的「加權平均」，權數是勞動力人數；結果靠近哪一邊，那一邊的勞動力人數就多。\n\n**詳解**\n\n1. 失業率 $=\\dfrac{\\text{失業人數}}{\\text{勞動力人數}}$。表中只有比率，沒有人數。\n2. 35~44 歲是 35~39 歲與 40~44 歲合併。設兩者的勞動力人數為 $m$、$n$。失業人數等於失業率乘以勞動力人數，兩層相加等於合併的失業人數（各項的 $\\%$ 同時約去）： $$9.80m+13.17n=12.66(m+n)$$\n3. 整理：$0.51n=2.86m$，所以 $\\dfrac nm=\\dfrac{2.86}{0.51}\\approx5.6$，40~44 歲的勞動力人數較多。\n4. 45~49 歲沒有和其他年齡層合併的數據，無法知道它的勞動力人數。\n\n**選項分析**\n\n- (1) 對：四個失業率中 $13.17\\%$ 最大，就是 40~44 歲。\n- (2) 錯：45~49 歲只知道失業率，無法比較勞動力人數。\n- (3) 錯：直接平均只有在兩個年齡層的勞動力人數相等時才成立，題目沒有這個條件。\n- (4) 對：由第 3 步，35~39 歲的勞動力人數少於 40~44 歲。\n- (5) 錯：兩個年齡層的失業率各自計算，表中沒有任何資料說明一個降低會讓另一個升高。\n\n**答案**：(1)(4)\n\n**另解（(4) 的快速判斷）**：$12.66$ 離 $13.17$ 只差 $0.51$，離 $9.80$ 差 $2.86$。加權平均靠近權數大的一邊，所以 40~44 歲的勞動力人數較多，不用列方程式。\n\n**常見錯誤**：以為「只有失業率就不能比較人數」，把 (4) 也刪掉。(2) 不能比，是因為沒有 40~49 歲合併的失業率；(4) 有 35~44 歲合併的失業率，就可以比。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "fill",
+   "unit": "圓的切線、相似三角形",
+   "unit_tags": [
+    "circle",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.64,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：切線垂直於過切點的半徑，所以 $\\overline{CD}\\perp\\overline{OD}$；又 $\\overline{AB}\\perp\\overline{OD}$，兩條線平行，出現相似三角形。\n\n**詳解**\n\n1. $\\overline{CD}$ 是切線，$\\angle ODC=90^\\circ$。$\\overline{OD}=24$、$\\overline{OC}=26$，所以 $\\overline{CD}=\\sqrt{26^2-24^2}=\\sqrt{100}=10$。\n2. $\\overline{AB}\\perp\\overline{OD}$，$\\overline{CD}\\perp\\overline{OD}$，所以 $\\overline{AB}\\parallel\\overline{CD}$，$\\Delta OAB\\sim\\Delta OCD$。\n3. $A$ 在圓上，$\\overline{OA}=24$。對應邊成比例：$\\dfrac{\\overline{AB}}{\\overline{CD}}=\\dfrac{\\overline{OA}}{\\overline{OC}}=\\dfrac{24}{26}$。\n4. $\\overline{AB}=10\\times\\dfrac{24}{26}=\\dfrac{120}{13}$。\n\n**答案**：$\\overline{AB}=\\dfrac{120}{13}$（⑬ 填 $1$，⑭ 填 $2$，⑮ 填 $0$，⑯ 填 $1$，⑰ 填 $3$）\n\n**另解（三角比）**：在 $\\Delta OCD$ 中 $\\sin\\angle COD=\\dfrac{10}{26}=\\dfrac5{13}$，在 $\\Delta OAB$ 中 $\\overline{AB}=24\\sin\\angle COD=24\\times\\dfrac5{13}=\\dfrac{120}{13}$。\n\n**常見錯誤**：誤認 $\\overline{OB}=24$，或把相似比寫成 $\\dfrac{\\overline{OA}}{\\overline{AC}}$。圓上的是 $A$ 和 $D$，所以 $\\overline{OA}=\\overline{OD}=24$，$\\overline{OB}$ 比 $24$ 小；相似比要用整條邊 $\\overline{OC}=26$，不是只用 $\\overline{AC}=2$。",
+   "answer_display": "$\\overline{AB}=\\frac{120}{13}$",
+   "check": {
+    "official": {
+     "13-1": "1",
+     "13-2": "2",
+     "13-3": "0",
+     "13-4": "1",
+     "13-5": "3"
+    },
+    "solver_a": {
+     "13-1": "1",
+     "13-2": "2",
+     "13-3": "0",
+     "13-4": "1",
+     "13-5": "3"
+    },
+    "solver_b": {
+     "13-1": "1",
+     "13-2": "2",
+     "13-3": "0",
+     "13-4": "1",
+     "13-5": "3"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "type": "fill",
+   "unit": "二次函數與直線（判別式）",
+   "unit_tags": [
+    "polynomial",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.15,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：直線與拋物線「恰交於一點」，就是聯立後的二次方程式有重根，判別式為 $0$。兩條拋物線各給一個式子，解 $a,b$。\n\n**詳解**\n\n1. 與 $y=x^2$ 聯立：$x^2-ax-b=0$ 有重根，判別式 $$a^2+4b=0$$\n2. 與 $y=(x-2)^2+12=x^2-4x+16$ 聯立：$x^2-(a+4)x+(16-b)=0$ 有重根，判別式 $$(a+4)^2-4(16-b)=0$$ 即 $a^2+8a-48+4b=0$。\n3. 第 2 式減第 1 式：$8a-48=0$，得 $a=6$。\n4. 代回第 1 式：$36+4b=0$，得 $b=-9$。\n\n**答案**：$a=6,\\ b=-9$（⑱ 填 $6$，⑲ 填 $-$，⑳ 填 $9$）\n\n**驗算**：$y=6x-9$ 與 $y=x^2$：$x^2-6x+9=(x-3)^2=0$，切於 $(3,9)$。與第二個圖形：$x^2-10x+25=(x-5)^2=0$，切於 $(5,21)$。都恰交於一點。\n\n**另解（用平移，更快）**：$y=(x-2)^2+12$ 是把 $y=x^2$ 向右 $2$、向上 $12$ 平移得到的。同一條直線 $L$ 和兩個圖形都相切；把 $L$ 也照樣平移，會得到和第二個拋物線相切、斜率同為 $a$ 的直線，而這樣的切線只有一條，所以就是 $L$ 自己。直線沿 $(2,12)$ 平移後不變，表示它的斜率是 $\\dfrac{12}2=6$。再由 $a^2+4b=0$ 得 $b=-9$。\n\n**常見錯誤**：把 $x^2=ax+b$ 移項後的常數項寫成 $+b$，判別式就變成 $a^2-4b$，最後 $b$ 的正負號會錯。移項後是 $x^2-ax-b=0$，判別式是 $(-a)^2-4(-b)=a^2+4b$。",
+   "answer_display": "$a=6,\\ b=-9$",
+   "check": {
+    "official": {
+     "14-1": "6",
+     "14-2": "-",
+     "14-3": "9"
+    },
+    "solver_a": {
+     "14-1": "6",
+     "14-2": "-",
+     "14-3": "9"
+    },
+    "solver_b": {
+     "14-1": "6",
+     "14-2": "-",
+     "14-3": "9"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "type": "fill",
+   "unit": "幾何（畢氏定理）、三角比",
+   "unit_tags": [
+    "geometry",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.49,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：先畫圖。從 $A$ 作道路的垂線，垂足 $H$；$A$ 到道路的距離 $6$ 是垂線段長，不是到 $B$ 的距離。\n\n**詳解**\n\n1. 設 $H$ 為 $A$ 到道路的垂足，$\\overline{AH}=6$、$\\overline{AB}=12$，所以 $\\overline{HB}=\\sqrt{12^2-6^2}=\\sqrt{108}=6\\sqrt3$。\n2. 以道路為 $x$ 軸、$H$ 為原點，取 $A(0,6)$、$B(6\\sqrt3,0)$，超市 $S(x,0)$。用坐標設，就不必先猜 $S$ 在 $H$ 的哪一邊。\n3. $\\overline{SA}=\\overline{SB}$，兩邊平方： $$\\begin{aligned}x^2+36&=(x-6\\sqrt3)^2\\\\&=x^2-12\\sqrt3\\,x+108\\end{aligned}$$\n4. 消去 $x^2$：$12\\sqrt3\\,x=72$，$x=\\dfrac6{\\sqrt3}=2\\sqrt3$，位置只有一個。\n5. $\\overline{SA}=\\sqrt{(2\\sqrt3)^2+6^2}=\\sqrt{48}=4\\sqrt3$。\n\n**答案**：$4\\sqrt3$（㉑ 填 $4$，㉒ 填 $3$）\n\n**另解（特殊角，更快）**：$\\sin\\angle ABH=\\dfrac6{12}=\\dfrac12$，所以 $\\angle ABH=30^\\circ$。$\\overline{SA}=\\overline{SB}$，等腰三角形兩底角相等，$\\angle SAB=\\angle ABH=30^\\circ$，外角 $\\angle ASH=30^\\circ+30^\\circ=60^\\circ$。在直角三角形 $AHS$ 中， $\\overline{SA}=\\dfrac6{\\sin60^\\circ}=4\\sqrt3$。\n\n**常見錯誤**：把超市放在 $H$（離 $A$ 最近的點），答成 $6$；或以為等距的點是 $\\overline{AB}$ 的中點，答成 $6$。中點不在道路上，等距的點要在 $\\overline{AB}$ 的中垂線與道路的交點。",
+   "answer_display": "$4\\sqrt{3}$",
+   "check": {
+    "official": {
+     "15-1": "4",
+     "15-2": "3"
+    },
+    "solver_a": {
+     "15-1": "4",
+     "15-2": "3"
+    },
+    "solver_b": {
+     "15-1": "4",
+     "15-2": "3"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "type": "fill",
+   "unit": "空間向量（內積、直線參數式）",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.31,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$P$ 在直線 $CD$ 上，用一個參數 $t$ 表示 $P$，內積就變成 $t$ 的二次函數，配方求最小值。\n\n**詳解**\n\n1. $\\overrightarrow{CD}=(1,-1,1)$，所以 $P(-2+t,\\ 4-t,\\ t)$，$t$ 為任意實數。\n2. $\\overrightarrow{PA}=(4-t,\\ t-4,\\ -t)$，$\\overrightarrow{PB}=(5-t,\\ t,\\ 2-t)$。\n3. 內積：$$\\begin{aligned}&\\overrightarrow{PA}\\cdot\\overrightarrow{PB}\\\\&=(4-t)(5-t)\\\\&\\quad+(t-4)t-t(2-t)\\\\&=t^2-9t+20+t^2-4t+t^2-2t\\\\&=3t^2-15t+20\\end{aligned}$$\n4. 配方：$3\\left(t-\\dfrac52\\right)^2+20-\\dfrac{75}4=3\\left(t-\\dfrac52\\right)^2+\\dfrac54$。\n5. $t$ 可以是任意實數，所以 $t=\\dfrac52$ 時有最小值 $\\dfrac54$。\n\n**答案**：$\\dfrac54$（㉓ 填 $5$，㉔ 填 $4$）\n\n**另解（用中點）**：設 $M$ 為 $\\overline{AB}$ 中點，則 $\\overrightarrow{MB}=-\\overrightarrow{MA}$，所以 $$\\begin{aligned}&\\overrightarrow{PA}\\cdot\\overrightarrow{PB}\\\\&=(\\overrightarrow{PM}+\\overrightarrow{MA})\\cdot(\\overrightarrow{PM}-\\overrightarrow{MA})\\\\&=\\overline{PM}^2-\\overline{AM}^2\\end{aligned}$$ $\\overline{AM}$ 固定，所以 $P$ 取 $M$ 到直線 $CD$ 的垂足時最小，再用畢氏定理求 $\\overline{PM}^2$。$M\\left(\\dfrac52,2,1\\right)$，$\\overline{AM}^2=\\dfrac{1^2+4^2+2^2}4=\\dfrac{21}4$。$\\overrightarrow{CM}=\\left(\\dfrac92,-2,1\\right)$，$\\overline{CM}^2=\\dfrac{101}4$，$\\overrightarrow{CM}\\cdot\\overrightarrow{CD}=\\dfrac{15}2$，$|\\overrightarrow{CD}|^2=3$，$\\overrightarrow{CM}$ 在 $\\overrightarrow{CD}$ 上的正射影長的平方為 $\\dfrac{(15/2)^2}3=\\dfrac{75}4$，所以 $\\overline{PM}^2$ 最小為 $\\dfrac{101}4-\\dfrac{75}4=\\dfrac{26}4$，最小值 $=\\dfrac{26}4-\\dfrac{21}4=\\dfrac54$。\n\n**常見錯誤**：一個寫成 $\\overrightarrow{AP}$（$P$ 的坐標減 $A$ 的坐標）、另一個寫成 $\\overrightarrow{PB}$，方向不一致，內積就會變號。兩個都用「終點坐標減起點坐標」。\n\n> **課綱提醒**：空間向量的內積與空間直線參數式在 108 課綱屬於 11 年級數學A，準備學測數學B 可以略過。",
+   "answer_display": "$\\frac{5}{4}$",
+   "check": {
+    "official": {
+     "16-1": "5",
+     "16-2": "4"
+    },
+    "solver_a": {
+     "16-1": "5",
+     "16-2": "4"
+    },
+    "solver_b": {
+     "16-1": "5",
+     "16-2": "4"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "type": "fill",
+   "unit": "平面向量（加法、內積）",
+   "unit_tags": [
+    "vector_plane",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.31,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：$|\\overrightarrow u|=|\\overrightarrow v|=1$，所以 $\\overrightarrow u,\\overrightarrow v$ 圍成菱形，$\\overrightarrow u+\\overrightarrow v$ 是對角線，會平分兩向量的夾角。\n\n**詳解**\n\n1. 以 $\\overrightarrow u$、$\\overrightarrow v$ 為鄰邊作平行四邊形，兩鄰邊都是 $1$，所以是菱形。\n2. 菱形的對角線平分內角，$\\overrightarrow u+\\overrightarrow v$ 與 $\\overrightarrow u$ 夾 $75^\\circ$，所以 $\\overrightarrow u$ 與 $\\overrightarrow v$ 夾 $2\\times75^\\circ=150^\\circ$。\n3. $\\overrightarrow u\\cdot\\overrightarrow v=1\\cdot1\\cdot\\cos150^\\circ=-\\dfrac{\\sqrt3}2$。\n\n**答案**：$\\dfrac{-\\sqrt3}2$（㉕ 填 $-$，㉖ 填 $3$，㉗ 填 $2$）\n\n**另解（計算法）**：設 $\\overrightarrow u\\cdot\\overrightarrow v=k$。和向量不是零向量（才有夾角），所以 $k>-1$，$1+k>0$。$(\\overrightarrow u+\\overrightarrow v)\\cdot\\overrightarrow u=|\\overrightarrow u|^2+k=1+k$，$|\\overrightarrow u+\\overrightarrow v|^2=1+2k+1=2+2k$。所以 $\\cos75^\\circ=\\dfrac{1+k}{\\sqrt{2(1+k)}}=\\sqrt{\\dfrac{1+k}2}$，平方得 $k=2\\cos^275^\\circ-1=\\cos150^\\circ=-\\dfrac{\\sqrt3}2$。\n\n**常見錯誤**：把 $75^\\circ$ 當成 $\\overrightarrow u$ 與 $\\overrightarrow v$ 的夾角，去算 $\\cos75^\\circ$。題目給的是「和向量」與 $\\overrightarrow u$ 的夾角，只有一半。",
+   "answer_display": "$\\frac{-\\sqrt{3}}{2}$",
+   "check": {
+    "official": {
+     "17-1": "-",
+     "17-2": "3",
+     "17-3": "2"
+    },
+    "solver_a": {
+     "17-1": "-",
+     "17-2": "3",
+     "17-3": "2"
+    },
+    "solver_b": {
+     "17-1": "-",
+     "17-2": "3",
+     "17-3": "2"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "type": "fill",
+   "unit": "排列組合（分類討論、遞迴）",
+   "unit_tags": [
+    "counting"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.22,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：從限制最多的地方開始。第三列那兩格只有「合用一塊橫的」或「各用一塊直的」兩種蓋法，分兩類討論。\n\n**詳解**\n\n1. 先算「高 $2$、寬 $n$」的長方形有 $F_n$ 種鋪法。最左邊放一塊直的，剩寬 $n-1$；或放兩塊橫的（上下疊），剩寬 $n-2$。所以 $F_n=F_{n-1}+F_{n-2}$，$F_1=1$、$F_2=2$，得 $F_3=3$、$F_4=5$、$F_5=8$。\n2. **第一類：第三列兩格用一塊橫的蓋住。** 剩下上面兩列，是高 $2$、寬 $5$ 的長方形，有 $F_5=8$ 種。\n3. **第二類：第三列兩格沒有用同一塊蓋住。** 這兩格只能各自往上，用直的磚蓋住第二、三列，共兩塊。\n4. 這時第一列最左邊的格子，下面那格已經蓋住，只能和右邊那格合用一塊橫的，方法唯一。左邊兩直行就全部蓋滿，剩下右邊高 $2$、寬 $3$ 的長方形，有 $F_3=3$ 種。\n5. 共 $8+3=11$ 種。\n\n**答案**：$11$（㉘ 填 $1$，㉙ 填 $1$）\n\n**另解（換一個地方切開）**：看左邊 $3\\times2$ 區塊與右邊 $2\\times3$ 區塊的交界。沒有磚跨過交界時：左邊有 $F_3=3$ 種、右邊有 $F_3=3$ 種，共 $3\\times3=9$ 種。有磚跨過時：只有第一、二列的橫磚能跨過。左邊區塊有 $6$ 格，不跨過的磚每塊占 $2$ 格，所以跨過的磚在左邊占的格數也是偶數，只能是第一、二列各一塊。左邊剩下第一直行 $3$ 格與第三列第 $2$ 格：第三列第 $2$ 格的上面已經蓋住，要和左邊那格合用一塊橫的，第一直行上面兩格放一塊直的，只有 $1$ 種。右邊剩高 $2$、寬 $2$，有 $F_2=2$ 種，所以共 $1\\times2=2$ 種。合計 $9+2=11$ 種，一致。\n\n**常見錯誤**：只算第一類得 $8$，或只看左右兩塊各自鋪滿得 $9$。直接畫圖硬湊容易漏，要先決定用哪一格分類，做到不重複、不遺漏。",
+   "answer_display": "$11$",
+   "check": {
+    "official": {
+     "18-1": "1",
+     "18-2": "1"
+    },
+    "solver_a": {
+     "18-1": "1",
+     "18-2": "1"
+    },
+    "solver_b": {
+     "18-1": "1",
+     "18-2": "1"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "type": "fill",
+   "unit": "矩陣（轉移矩陣、行列式）",
+   "unit_tags": [
+    "matrix",
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.35,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：轉移矩陣每一行（直的）的和是 $1$，用 $a,d$ 表示 $b,c$，行列式就只剩 $a+d$。\n\n**詳解**\n\n1. 轉移矩陣的每一行加起來是 $1$：$a+c=1$、$b+d=1$，所以 $c=1-a$、$b=1-d$。\n2. 行列式：$$\\begin{aligned}ad-bc&=ad-(1-d)(1-a)\\\\&=ad-(1-a-d+ad)\\\\&=a+d-1\\end{aligned}$$\n3. $a+d-1=\\dfrac58$，所以 $a+d=\\dfrac{13}8$。\n\n**答案**：$a+d=\\dfrac{13}8$（㉚ 填 $1$，㉛ 填 $3$，㉜ 填 $8$）\n\n**另解（取特例，適合選填題）**：題目問的 $a+d$ 是固定的數，任何一個符合條件的矩陣都會得到同樣的結果。可取 $d=1$、$b=0$，則行列式為 $a=\\dfrac58$，$a+d=\\dfrac58+1=\\dfrac{13}8$。$c=\\dfrac38$，各元都介於 $0$ 與 $1$ 之間，確實是轉移矩陣。\n\n**常見錯誤**：想分別求出 $a$ 和 $d$。條件不夠，$a,d$ 各有很多可能，但和是固定的；題目問 $a+d$，就把式子整理成 $a+d$。\n\n> **課綱提醒**：二階轉移方陣在 108 課綱屬於 11 年級數學A，準備學測數學B 可以略過。",
+   "answer_display": "$a+d=\\frac{13}{8}$",
+   "check": {
+    "official": {
+     "19-1": "1",
+     "19-2": "3",
+     "19-3": "8"
+    },
+    "solver_a": {
+     "19-1": "1",
+     "19-2": "3",
+     "19-3": "8"
+    },
+    "solver_b": {
+     "19-1": "1",
+     "19-2": "3",
+     "19-3": "8"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "type": "fill",
+   "unit": "三角（正弦定理）",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.28,
+    "basis": "官方答對率"
+   },
+   "curriculum_108": {
+    "gsat_scope": "in",
+    "outside_topic": null
+   },
+   "solution_md": "**解題關鍵**：要求的 $\\overline{DE}$ 是 $\\overline{AE}$ 減去 $\\overline{AD}$，而 $\\overline{AD}$ 會等於 $\\overline{BE}$，所以只要解一個三角形 $ABE$。\n\n**詳解**\n\n1. 看圖：$D$ 在 $\\overline{AE}$ 上，$E$ 在 $\\overline{BF}$ 上，$F$ 在 $\\overline{CD}$ 上。正三角形的內角都是 $60^\\circ$。\n2. $\\Delta ABE$ 中，$\\angle BAE=\\angle1=15^\\circ$，$\\angle ABE=60^\\circ-\\angle2=45^\\circ$，所以 $\\angle AEB=120^\\circ$（正好和 $\\angle DEF=60^\\circ$ 互補）。\n3. 同理，$\\Delta CAD$ 中 $\\angle ACD=15^\\circ$、$\\angle CAD=60^\\circ-15^\\circ=45^\\circ$，又夾邊 $\\overline{CA}=\\overline{AB}=1$，由 ASA 全等，$\\Delta CAD\\cong\\Delta ABE$（$C$ 對 $A$、$A$ 對 $B$、$D$ 對 $E$），$\\overline{AD}=\\overline{BE}$。\n4. 在 $\\Delta ABE$ 中用正弦定理： $$\\dfrac{\\overline{AE}}{\\sin45^\\circ}=\\dfrac{\\overline{BE}}{\\sin15^\\circ}=\\dfrac{\\overline{AB}}{\\sin120^\\circ}=\\dfrac2{\\sqrt3}$$\n5. 所以 $$\\begin{aligned}\\overline{DE}&=\\overline{AE}-\\overline{AD}=\\overline{AE}-\\overline{BE}\\\\&=\\dfrac2{\\sqrt3}\\left(\\sin45^\\circ-\\sin15^\\circ\\right)\\end{aligned}$$\n6. 代入 $\\sin45^\\circ=\\dfrac{\\sqrt2}2=\\dfrac{2\\sqrt2}4$ 與題目給的 $\\sin15^\\circ$： $$\\begin{aligned}&\\sin45^\\circ-\\sin15^\\circ\\\\&=\\dfrac{2\\sqrt2-(\\sqrt6-\\sqrt2)}4\\\\&=\\dfrac{3\\sqrt2-\\sqrt6}4\\end{aligned}$$ 因此 $$\\begin{aligned}\\overline{DE}&=\\dfrac2{\\sqrt3}\\cdot\\dfrac{3\\sqrt2-\\sqrt6}4\\\\&=\\dfrac{3\\sqrt2-\\sqrt6}{2\\sqrt3}\\\\&=\\dfrac{(3\\sqrt2-\\sqrt6)\\sqrt3}{6}\\\\&=\\dfrac{3\\sqrt6-3\\sqrt2}{6}=\\dfrac{\\sqrt6}2-\\dfrac{\\sqrt2}2\\end{aligned}$$\n\n**答案**：$\\dfrac{\\sqrt6}2-\\dfrac{\\sqrt2}2$（㉝ 填 $6$，㉞ 填 $2$，㉟ 填 $2$，㊱ 填 $2$）\n\n**驗算**：$\\dfrac{\\sqrt6}2-\\dfrac{\\sqrt2}2\\approx1.225-0.707=0.518$，比邊長 $1$ 小，和圖上的比例相符。\n\n**常見錯誤**：算出 $\\overline{AE}$ 就當成答案，忘記減去 $\\overline{AD}$；或把 $\\angle ABE$ 當成 $15^\\circ$。$15^\\circ$ 的 $\\angle2$ 是 $\\angle CBE$，$\\angle ABE$ 是剩下的 $45^\\circ$。",
+   "answer_display": "$\\frac{\\sqrt{6}}{2}-\\frac{\\sqrt{2}}{2}$",
+   "check": {
+    "official": {
+     "20-1": "6",
+     "20-2": "2",
+     "20-3": "2",
+     "20-4": "2"
+    },
+    "solver_a": {
+     "20-1": "6",
+     "20-2": "2",
+     "20-3": "2",
+     "20-4": "2"
+    },
+    "solver_b": {
+     "20-1": "6",
+     "20-2": "2",
+     "20-3": "2",
+     "20-4": "2"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原來的第二位解題者解題前看過答案，所以改由另一位只看題本的解題者重新解題；solver_b 是這次重解的結果，與 solver_a、官方答案一致。"
+    }
+   ]
+  }
+ ]
+}
