@@ -162,6 +162,10 @@ export interface DataMeta {
     /** 學測數學歷屆試題的卷數與題數（/data/math/index.json）。 */
     math_papers: number;
     math_items: number;
+    social_papers: number;
+    social_items: number;
+    science_papers: number;
+    science_items: number;
   };
   /** 每個輸出檔（相對 /data/）的大小；gzip_bytes 是 gzip -9 的估計值，實際傳輸由 Vercel 壓縮。 */
   files: Record<string, { bytes: number; gzip_bytes: number }>;

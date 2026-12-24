@@ -1,0 +1,255 @@
+{
+ "description": "自然科單元標籤（封閉清單）。欄位：代號、名稱、涵蓋內容。本站自訂，依 108 課綱高中自然領域的學習內容歸納，不是官方分類。packages/shared/src/science-exam.ts 的 SCIENCE_UNITS 要和這裡相同（science-exam.test.ts 會比對）。",
+ "fields": {
+  "physics": {
+   "phy_measurement": {
+    "label": "物理量、單位與測量",
+    "covers": "因次、數量級、有效數字、不確定度、數據作圖"
+   },
+   "phy_kinematics": {
+    "label": "運動學",
+    "covers": "位移、速度、加速度、運動圖形、拋體、圓周與簡諧運動"
+   },
+   "phy_newton": {
+    "label": "力與牛頓運動定律",
+    "covers": "合力、摩擦力、彈力、浮力、阻力、向心力"
+   },
+   "phy_statics": {
+    "label": "力矩與靜力平衡",
+    "covers": "力矩、重心、平衡條件"
+   },
+   "phy_gravitation": {
+    "label": "萬有引力與天體運動",
+    "covers": "重力場、克卜勒定律、衛星、拉格朗日點"
+   },
+   "phy_momentum": {
+    "label": "動量與角動量",
+    "covers": "衝量、動量守恆、碰撞、角動量、質心"
+   },
+   "phy_energy": {
+    "label": "功與能量",
+    "covers": "動能、位能、功率、力學能守恆、能量轉換效率"
+   },
+   "phy_thermal": {
+    "label": "熱學與氣體動力論",
+    "covers": "溫度、比熱、熱傳播、理想氣體、內能"
+   },
+   "phy_waves": {
+    "label": "波動與聲波",
+    "covers": "波速、疊加、駐波、共鳴、都卜勒效應"
+   },
+   "phy_optics": {
+    "label": "光學",
+    "covers": "反射、折射、透鏡、干涉、繞射、偏振"
+   },
+   "phy_electrostatics": {
+    "label": "靜電學",
+    "covers": "庫侖力、電場、電位、電容"
+   },
+   "phy_circuits": {
+    "label": "電流與電路",
+    "covers": "歐姆定律、串並聯、電功率、內電阻、電表"
+   },
+   "phy_magnetism": {
+    "label": "磁場與磁力",
+    "covers": "磁鐵、電流磁效應、帶電粒子受磁力、質譜"
+   },
+   "phy_induction": {
+    "label": "電磁感應與電磁波",
+    "covers": "法拉第定律、冷次定律、發電機、變壓器、電磁波譜"
+   },
+   "phy_modern": {
+    "label": "量子現象與近代物理",
+    "covers": "光電效應、光子、能階、物質波、X 光"
+   },
+   "phy_particles": {
+    "label": "物質組成與基本交互作用",
+    "covers": "原子結構、原子核、四種交互作用、核反應、質能互換"
+   }
+  },
+  "chemistry": {
+   "chem_matter": {
+    "label": "物質的分類與分離",
+    "covers": "混合物、純物質、過濾、結晶、萃取、層析"
+   },
+   "chem_stoichiometry": {
+    "label": "化學式與化學計量",
+    "covers": "莫耳、反應式平衡、限量試劑、產率、基本定律"
+   },
+   "chem_atomic": {
+    "label": "原子結構與週期性",
+    "covers": "電子組態、同位素、週期表、游離能、原子半徑"
+   },
+   "chem_bonding": {
+    "label": "化學鍵、分子結構與作用力",
+    "covers": "離子鍵、共價鍵、金屬鍵、路易斯結構、混成、分子間作用力、晶體"
+   },
+   "chem_states": {
+    "label": "物質狀態與氣體",
+    "covers": "相圖、理想氣體、分壓、擴散"
+   },
+   "chem_solutions": {
+    "label": "溶液",
+    "covers": "濃度、溶解度、膠體、依數性質"
+   },
+   "chem_thermo": {
+    "label": "化學反應與熱",
+    "covers": "反應熱、赫斯定律、鍵能、燃燒熱"
+   },
+   "chem_kinetics": {
+    "label": "反應速率",
+    "covers": "速率定律、活化能、碰撞學說、催化"
+   },
+   "chem_equilibrium": {
+    "label": "化學平衡",
+    "covers": "平衡常數、勒沙特列原理、溶度積"
+   },
+   "chem_acid_base": {
+    "label": "酸鹼反應",
+    "covers": "pH、指示劑、滴定、緩衝溶液、解離常數、鹽類"
+   },
+   "chem_redox": {
+    "label": "氧化還原與電化學",
+    "covers": "氧化數、氧化還原滴定、電池、電解"
+   },
+   "chem_inorganic": {
+    "label": "元素與無機化合物",
+    "covers": "金屬、非金屬、過渡元素、錯合物"
+   },
+   "chem_organic": {
+    "label": "有機化合物",
+    "covers": "官能基、異構物、命名、有機反應"
+   },
+   "chem_biopolymer": {
+    "label": "生物分子與聚合物",
+    "covers": "醣類、蛋白質、核酸、油脂、塑膠、橡膠"
+   },
+   "chem_applied": {
+    "label": "能源、材料與環境化學",
+    "covers": "化石燃料、電池材料、奈米、空氣與水污染、綠色化學"
+   },
+   "chem_lab": {
+    "label": "化學實驗",
+    "covers": "器材、步驟、觀察、檢驗、實驗安全"
+   }
+  },
+  "biology": {
+   "bio_cell": {
+    "label": "細胞的構造與組成",
+    "covers": "胞器、細胞膜與物質運輸、細胞學說、生物分子"
+   },
+   "bio_metabolism": {
+    "label": "酵素與能量代謝",
+    "covers": "ATP、酵素、光合作用、呼吸作用、發酵"
+   },
+   "bio_cell_division": {
+    "label": "細胞週期與分裂",
+    "covers": "有絲分裂、減數分裂、細胞分化"
+   },
+   "bio_genetics": {
+    "label": "遺傳",
+    "covers": "孟德爾定律、譜系、性聯、連鎖、血型、突變"
+   },
+   "bio_molecular": {
+    "label": "基因表現與生物技術",
+    "covers": "DNA 複製、轉錄、轉譯、基因調控、重組 DNA、PCR"
+   },
+   "bio_evolution": {
+    "label": "演化與親緣關係",
+    "covers": "天擇、共同祖先、親緣關係樹、族群遺傳"
+   },
+   "bio_diversity": {
+    "label": "生物分類與多樣性",
+    "covers": "分類系統、學名、原核與真核生物、病毒"
+   },
+   "bio_plant": {
+    "label": "植物的構造與生理",
+    "covers": "營養與水分運輸、氣孔、激素、向性、生殖、逆境"
+   },
+   "bio_transport": {
+    "label": "循環與氣體交換",
+    "covers": "心臟、血管、血液、淋巴、呼吸運動"
+   },
+   "bio_homeostasis": {
+    "label": "消化、排泄與恆定",
+    "covers": "消化吸收、腎臟、血糖、體溫與水分恆定"
+   },
+   "bio_nerve_endocrine": {
+    "label": "神經與內分泌",
+    "covers": "神經訊息、反射、感覺、運動、激素與回饋"
+   },
+   "bio_immunity": {
+    "label": "免疫",
+    "covers": "先天與後天免疫、抗體、疫苗、過敏與自體免疫"
+   },
+   "bio_reproduction": {
+    "label": "生殖與發生",
+    "covers": "配子形成、月經週期、受精、胚胎發育、性別決定"
+   },
+   "bio_ecology": {
+    "label": "生態",
+    "covers": "族群、群集、食物網、能量流動、物質循環、保育"
+   },
+   "bio_lab": {
+    "label": "生物實驗",
+    "covers": "顯微鏡、玻片製作、DNA 萃取、色素層析、解剖觀察"
+   }
+  },
+  "earth_science": {
+   "earth_solar_system": {
+    "label": "太陽系與地球的運動",
+    "covers": "行星、月球、隕石、自轉公轉、四季、天球"
+   },
+   "earth_universe": {
+    "label": "恆星與宇宙",
+    "covers": "星等、光譜、恆星演化、星系、宇宙膨脹、天文觀測"
+   },
+   "earth_interior": {
+    "label": "地球內部與板塊運動",
+    "covers": "地球分層、板塊邊界、地磁、地殼均衡"
+   },
+   "earth_quake_volcano": {
+    "label": "地震、海嘯與火山",
+    "covers": "震波、震度、規模、預警、火山活動"
+   },
+   "earth_rocks_history": {
+    "label": "岩石、地層與地球歷史",
+    "covers": "岩石礦物、地質構造、化石、定年、地質年代"
+   },
+   "earth_atmosphere": {
+    "label": "大氣的組成與水氣",
+    "covers": "大氣分層、輻射、溼度、飽和水氣壓、穩定度、雲與降水"
+   },
+   "earth_weather": {
+    "label": "風與天氣系統",
+    "covers": "氣壓、風、鋒面、氣旋、颱風、季風、天氣圖"
+   },
+   "earth_ocean": {
+    "label": "海洋",
+    "covers": "海水性質、洋流、波浪、潮汐、海氣交互作用"
+   },
+   "earth_climate": {
+    "label": "氣候與氣候變遷",
+    "covers": "溫室效應、碳循環、古氣候、聖嬰現象"
+   },
+   "earth_resources": {
+    "label": "地球資源與環境",
+    "covers": "地下水、礦產、能源、地質災害、遙測與地圖判讀"
+   }
+  },
+  "common": {
+   "sci_inquiry": {
+    "label": "探究與實作",
+    "covers": "變因、對照組、實驗設計、從圖表歸納與推論"
+   },
+   "sci_history": {
+    "label": "科學史與科學本質",
+    "covers": "重要發現、科學家、科學方法"
+   },
+   "sci_society": {
+    "label": "科技、社會與永續",
+    "covers": "能源政策、再生能源、公共議題、科技應用"
+   }
+  }
+ }
+}

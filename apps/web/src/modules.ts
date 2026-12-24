@@ -30,6 +30,7 @@ export type IconKey =
   | 'zh-writing'
   | 'math'
   | 'social'
+  | 'science'
   | 'settings'
   | 'about';
 
@@ -240,6 +241,16 @@ export const PAGES = [
     status: 'ready',
   },
   {
+    // 自然歷屆試題：子頁 /science/:paperId、/science/units/:subject/:unit 的路由在 App.tsx。
+    // 分科測驗物理、化學、生物有卷子以後也在這一頁（features/science/subjects.ts）。
+    path: '/science',
+    title: '自然歷屆試題',
+    navLabel: '自然',
+    summary: '自然考科 111–115 學年度學測：整份作答或依單元練習，選擇題自動批改（多選有部分給分），每題都有本站詳解。',
+    icon: 'science',
+    status: 'ready',
+  },
+  {
     path: '/settings',
     title: '設定',
     navLabel: '設定',
@@ -353,6 +364,7 @@ export const SIDEBAR_NAV: readonly SidebarEntry[] = [
       { path: '/mock', label: '模擬考' },
       { path: '/math', label: '數學' },
       { path: '/social', label: '社會' },
+      { path: '/science', label: '自然' },
     ],
   },
 ];
@@ -399,6 +411,7 @@ export const EXAM_TABS: readonly NavLinkItem[] = [
   { path: '/exams', label: '英文' },
   { path: '/math', label: '數學' },
   { path: '/social', label: '社會' },
+  { path: '/science', label: '自然' },
   { path: '/mock', label: '模擬考' },
 ];
 

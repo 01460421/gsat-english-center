@@ -8,6 +8,7 @@ import {
   Blocks,
   Feather,
   FileText,
+  FlaskConical,
   House,
   Info,
   Landmark,
@@ -49,6 +50,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   'zh-writing': Feather,
   math: Sigma,
   social: Landmark,
+  science: FlaskConical,
   settings: Settings,
   about: Info,
 };

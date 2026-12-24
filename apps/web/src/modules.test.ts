@@ -41,6 +41,7 @@ const READY: readonly PagePath[] = [
   '/assistant',
   '/math',
   '/social',
+  '/science',
   '/settings',
   '/about',
 ];
@@ -88,6 +89,7 @@ describe('學習聊天（docs/design/chat.md）', () => {
 describe('圖示', () => {
   it('每一頁的圖示都不同（側邊欄收合時只看得到圖示）；社會有自己的圖示', () => {
     expect(getPage('/social').icon).toBe('social');
+    expect(getPage('/science').icon).toBe('science');
     const icons = PAGES.map((p) => p.icon);
     expect(new Set(icons).size).toBe(icons.length);
   });

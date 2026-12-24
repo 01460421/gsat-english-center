@@ -61,6 +61,7 @@ export const CHAT_LINKS = {
   mock: { path: '/mock', label: '做模擬考' },
   math: { path: '/math', label: '做數學歷屆試題' },
   social: { path: '/social', label: '做社會歷屆試題' },
+  science: { path: '/science', label: '做自然歷屆試題' },
   assistant_new: { path: '/assistant/new', label: '貼上整題問解析' },
 } as const satisfies Record<string, { path: string; label: string }>;
 export type ChatLinkCode = keyof typeof CHAT_LINKS;

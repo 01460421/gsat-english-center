@@ -51,3 +51,5 @@ export * from './chat-teach';
 export * from './social-exam';
 // 學測社會科本站詳解：型別與檢查（gsat-social-solutions/v1）。
 export * from './social-solutions';
+// 自然科歷屆試題與詳解（學測自然、分科物理／化學／生物）：型別、單元清單、題文切分、批改（gsat-science-exam/v1、gsat-science-solutions/v1）。
+export * from './science-exam';

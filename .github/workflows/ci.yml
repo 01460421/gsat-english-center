@@ -135,6 +135,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm ci
 
+      # 自然科歷屆試題與詳解（docs/science-exam-json-schema.md）：放在 npm ci 後面，因為每段公式要用 KaTeX 排版。
+      # 還沒轉錄的考卷只列數量，不算錯。
+      - name: 檢查 data/exams/parsed-science、science-solutions
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:science
+          npm run validate:science
+          npm run validate:science-solutions
+
       # 上一步失敗也照跑（!cancelled()）：兩種檢查抓的問題不同，一次看到全部比修一個跑一次快。
       - name: 檢查資料符合 @gsat/shared 的型別、用真實題庫組卷（npm run test:data）
         if: ${{ !cancelled() }}

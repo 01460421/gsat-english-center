@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 /** 歷屆試題四個分頁的頁首都寫「歷屆試題」，科目只給讀屏（分頁標題 document.title 不變）。 */
-const EXAM_TAB_H1: Record<string, RegExp> = { '/math': /^歷屆試題\s*：學測數學$/, '/social': /^歷屆試題\s*：社會歷屆試題$/, '/mock': /^歷屆試題\s*：模擬考$/ };
+const EXAM_TAB_H1: Record<string, RegExp> = { '/math': /^歷屆試題\s*：學測數學$/, '/social': /^歷屆試題\s*：社會歷屆試題$/, '/science': /^歷屆試題\s*：自然歷屆試題$/, '/mock': /^歷屆試題\s*：模擬考$/ };
 
 describe('路由', () => {
   for (const page of PAGES) {
@@ -113,10 +113,10 @@ describe('版面', () => {
     expect(screen.queryByRole('list', { name: '選單' })).not.toBeInTheDocument();
   });
 
-  it.each(['/exams', '/math', '/social', '/mock'])('%s 的頁首有英文、數學、社會、模擬考四個分頁，目前那一個是 current', async (path) => {
+  it.each(['/exams', '/math', '/social', '/science', '/mock'])('%s 的頁首有英文、數學、社會、自然、模擬考五個分頁，目前那一個是 current', async (path) => {
     renderAt(path);
     const tabs = await screen.findByRole('navigation', { name: '歷屆試題的科目' }, { timeout: 5000 });
-    expect(within(tabs).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/exams', '/math', '/social', '/mock']);
+    expect(within(tabs).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/exams', '/math', '/social', '/science', '/mock']);
     expect(within(tabs).getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.getAttribute('href'))).toEqual([path]);
   });
 });

@@ -54,7 +54,7 @@ const FORMAT = `Format of reply_zh:
 - Plain text with only these marks: a blank line between paragraphs, "- " at the start of a list item, **bold** for a few key words, and $...$ for a short inline formula. No headings, tables, code blocks, HTML, or numbered citations.
 - Do not include web addresses, emails, or phone numbers. To point to a page on this website, use link_codes; do not describe pages that are not in the list.`;
 
-const LINKS = `Website pages (closed list for link_codes; choose at most ${CHAT_LIMITS.linksMax}, only when the page helps with this question). The social page has the past social studies papers for 111 to 115. The website has no practice pages for science or Chinese:
+const LINKS = `Website pages (closed list for link_codes; choose at most ${CHAT_LIMITS.linksMax}, only when the page helps with this question). The social page has the past social studies papers for 111 to 115. The science page has the past science papers (物理, 化學, 生物, 地球科學) for 111 to 115 with worked solutions, also grouped by unit. The website has no practice pages for Chinese:
 ${Object.entries(CHAT_LINKS)
   .map(([code, link]) => `- ${code} ${link.label}`)
   .join('\n')}`;

@@ -36,6 +36,7 @@ const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/zh-writing': lazy(() => import('./features/assistant/zhWriting/ZhWritingPage')),
   '/math': lazy(() => import('./features/math/MathLandingPage')),
   '/social': lazy(() => import('./features/social/SocialLandingPage')),
+  '/science': lazy(() => import('./features/science/ScienceLandingPage')),
   '/settings': lazy(() => import('./pages/SettingsPage')),
   '/about': lazy(() => import('./pages/AboutPage')),
 };
@@ -114,6 +115,9 @@ const MathResultsPage = lazy(() => import('./features/math/MathResultsPage'));
 const SocialPaperPage = lazy(() => import('./features/social/SocialPaperPage'));
 /** 社會依單元練習（/social/units）：跨年度，同一個單元的題目放在一起。 */
 const SocialUnitsPage = lazy(() => import('./features/social/SocialUnitsPage'));
+/** 自然科歷屆試題的卷子頁（/science/:paperId）與單元題組（/science/units/:subject/:unit）：作答與成績同一頁。 */
+const SciencePaperPage = lazy(() => import('./features/science/SciencePaperPage'));
+const ScienceUnitPage = lazy(() => import('./features/science/ScienceUnitPage'));
 
 export function App() {
   return (
@@ -162,6 +166,8 @@ export function App() {
         <Route path="math/:paperId/results" element={<MathResultsPage />} />
         <Route path="social/units" element={<SocialUnitsPage />} />
         <Route path="social/:paperId" element={<SocialPaperPage />} />
+        <Route path="science/:paperId" element={<SciencePaperPage />} />
+        <Route path="science/units/:subject/:unit" element={<ScienceUnitPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

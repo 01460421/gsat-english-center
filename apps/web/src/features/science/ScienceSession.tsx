@@ -1,0 +1,213 @@
+/**
+ * 作答到檢討的共用畫面：整份卷子（SciencePaperPage）與單元題組（ScienceUnitPage）都用這一個。
+ *   練習模式  逐題看答案與詳解，可以依領域、單元、難度篩選。
+ *   考試模式  整份倒數計時，交卷前不能看答案、也不能篩選（題目全部列出）；交卷後可以篩選來檢討。
+ */
+import { Suspense, use, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { useSearchParams } from 'react-router';
+import { Alert } from '../../components/ui/Alert';
+import { btn } from '../../components/ui/buttons';
+import { calloutCls } from '../../components/ui/Card';
+import { forgetFailedLoads } from '../../data/client';
+import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
+import { AttemptStore, type AttemptMode } from '../exams/attempt';
+import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import { ClearControl } from '../math/components/ClearControl';
+import { PaperToolbar } from '../math/components/PaperToolbar';
+import { loadKatex } from '../math/katex';
+import { clearScienceAttempt, loadScienceAttempt, scienceAttemptPersistence, submitScienceAttempt } from './attempt';
+import { FilterBar } from './components/FilterBar';
+import { PaperSections, ReferenceBlock, SourceNote, goToScienceItem, useScienceSections } from './components/PaperParts';
+import { ResultSummary } from './components/ResultSummary';
+import { NO_FILTER, filterParams, filterSections, parseFilter, type ScienceFilter } from './filter';
+import { SelfScoreProvider } from './selfScores';
+import { setItems, type ScienceSet } from './sets';
+import { SolutionsProvider } from './solutions';
+import '../math/math.css';
+
+function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet; resumed: boolean; sourceTitle: string; onClear: () => void }) {
+  const store = useAttemptStore();
+  const submitted = useAttemptSelector((s) => s.submittedAt !== null);
+  const mode = useAttemptSelector((s) => s.mode);
+  const answered = useAttemptSelector((s) => Object.keys(s.answers).length);
+  const allAnswers = useAttemptSelector((s) => s.answers);
+  const persisted = useAttemptSelector(() => store.persisted);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const [params, setParams] = useSearchParams();
+  const canFilter = submitted || mode === 'practice';
+  const parsed = parseFilter(params);
+  // 不能用的條件（作答中還沒有對錯、單元題組沒有單元可選）不算，網址上有也不理。
+  const filter: ScienceFilter = canFilter ? { ...parsed, ...(set.kind === 'unit' && { field: null, unit: null }), miss: submitted && parsed.miss } : NO_FILTER;
+  const { field, unit, level, miss } = filter;
+  // 沒選「沒拿滿分」時篩選和作答無關：作答一次不必重算整份。
+  const answers = miss ? allAnswers : undefined;
+  const sections = useMemo(() => filterSections(set.sections, { field, unit, level, miss }, answers), [set, field, unit, level, miss, answers]);
+  const items = useMemo(() => setItems(set), [set]);
+  const bar = useScienceSections(sections);
+  const shown = setItems({ sections }).length;
+  const setFilter = (next: ScienceFilter) => setParams(filterParams(params, next), { replace: true, preventScrollReset: true });
+
+  const onSubmit = useCallback(
+    (reason: 'manual' | 'timeout') => {
+      // 先讓成績畫出來，再把焦點與畫面移過去。
+      flushSync(() => submitScienceAttempt(store, set, reason));
+      window.scrollTo({ top: 0 });
+      headingRef.current?.focus({ preventScroll: true });
+    },
+    [store, set],
+  );
+  const what = set.kind === 'unit' ? '這個單元' : '這份卷子';
+  return (
+    <SolutionsProvider set={set}>
+      <div className="space-y-6">
+        {resumed && !submitted && (
+          <p className="flex flex-wrap items-center gap-x-3 text-meta text-muted">
+            <span>
+              已接續上次的作答進度（{mode === 'exam' ? '考試模式' : '練習模式'}，已答 {answered} 題）。
+            </span>
+            <ClearControl onClear={onClear} label="清除重來" />
+          </p>
+        )}
+        {!persisted && (
+          <Alert tone="error" role="status">
+            這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
+          </Alert>
+        )}
+        {/* 交卷後工具列留著：題號標出對錯，用來檢討。 */}
+        <PaperToolbar
+          answered={answered}
+          total={items.filter((i) => i.type !== 'constructed').length}
+          itemsLabel="選擇題"
+          sections={bar.sections}
+          currentId={bar.currentId}
+          onJump={goToScienceItem}
+          onSubmit={onSubmit}
+        />
+        {submitted && (
+          <ResultSummary
+            set={set}
+            headingRef={headingRef}
+            actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？清除後無法復原。`} />}
+          />
+        )}
+        <div className="space-y-8 lg:max-w-3xl">
+          <ReferenceBlock reference={set.reference} />
+          {canFilter && <FilterBar items={items} filter={filter} onChange={setFilter} shown={shown} submitted={submitted} byUnit={set.kind === 'paper'} />}
+          {shown === 0 ? (
+            <div className={calloutCls}>
+              <p>{miss ? '沒有符合條件的題目：這個範圍的選擇題都拿滿分了。' : `${what}沒有符合條件的題目。`}</p>
+              <button type="button" onClick={() => setFilter(NO_FILTER)} className={btn('link', 'sm')}>
+                列出全部題目
+              </button>
+            </div>
+          ) : (
+            <PaperSections set={set} sections={sections} />
+          )}
+          {!submitted && (
+            <div className="flex justify-end">
+              <ClearControl onClear={onClear} question={`確定要清除${what}的作答與計時嗎？`} />
+            </div>
+          )}
+        </div>
+        <SourceNote title={sourceTitle} />
+      </div>
+    </SolutionsProvider>
+  );
+}
+
+/**
+ * setup：還沒開始作答時的畫面（選練習或考試模式）；不給就直接開始練習（單元題組）。
+ * header：開始作答後頁首縮成一行，題目才看得到。
+ */
+export function ScienceSession({
+  set,
+  header,
+  setup,
+  sourceTitle,
+}: {
+  set: ScienceSet;
+  header: (compact: boolean) => ReactNode;
+  setup?: (start: (mode: AttemptMode, limitSec: number | null) => void) => ReactNode;
+  sourceTitle: string;
+}) {
+  const direct = setup === undefined;
+  const begin = (mode: AttemptMode, limitSec: number | null) => AttemptStore.start(set.id, mode, limitSec, scienceAttemptPersistence);
+  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
+    const saved = loadScienceAttempt(set.id);
+    if (saved) return { store: new AttemptStore(saved, true, scienceAttemptPersistence), resumed: Object.keys(saved.answers).length > 0 || saved.revealed.length > 0, round: 0 };
+    return { store: direct ? begin('practice', null) : null, resumed: false, round: 0 };
+  });
+  const clear = () => {
+    clearScienceAttempt(set.id);
+    setSession((s) => ({ store: direct ? begin('practice', null) : null, resumed: false, round: s.round + 1 }));
+    window.scrollTo({ top: 0 });
+  };
+  return (
+    <>
+      {header(session.store !== null)}
+      {session.store ? (
+        <AttemptContext value={session.store}>
+          <SelfScoreProvider key={session.round} setId={set.id}>
+            <ActiveSession set={set} resumed={session.resumed} sourceTitle={sourceTitle} onClear={clear} />
+          </SelfScoreProvider>
+        </AttemptContext>
+      ) : (
+        <div className="space-y-8">
+          {setup?.((mode, limitSec) => setSession((s) => ({ store: begin(mode, limitSec), resumed: false, round: s.round })))}
+          <SourceNote title={sourceTitle} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function WithKatex<T>({ promise, children }: { promise: Promise<T>; children: (value: T) => ReactNode }) {
+  const value = use(promise);
+  // 公式排版的程式在這裡才下載，列表頁與其他科目都不會載到。
+  use(loadKatex());
+  return <>{children(value)}</>;
+}
+
+/** 載入資料與公式、失敗時可以重試。load 要穩定（useCallback）。 */
+export function ScienceLoader<T>({
+  id,
+  load,
+  renderError,
+  title,
+  children,
+}: {
+  id: string;
+  load: () => Promise<T>;
+  renderError: (error: unknown) => ReactNode | null;
+  /** 載入中給報讀的頁面標題。 */
+  title: string;
+  children: (value: T) => ReactNode;
+}) {
+  const [retry, setRetry] = useState(0);
+  const promise = useMemo(() => load(), [load, retry]);
+  return (
+    <DataErrorBoundary
+      key={`${id}:${retry}`}
+      onRetry={() => {
+        forgetFailedLoads();
+        setRetry((n) => n + 1);
+      }}
+      renderError={renderError}
+    >
+      <Suspense
+        fallback={
+          <div className="min-h-dvh py-10 text-center">
+            <h1 className="sr-only">{title}</h1>
+            <p role="status" className="text-muted">
+              題目載入中…
+            </p>
+          </div>
+        }
+      >
+        <WithKatex promise={promise}>{children}</WithKatex>
+      </Suspense>
+    </DataErrorBoundary>
+  );
+}
+

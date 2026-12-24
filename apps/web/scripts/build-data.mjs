@@ -24,6 +24,8 @@
  *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
  *   data/exams/social-solutions/{id}.json  社會科本站詳解（gsat-social-solutions/v1，docs/social-solutions-guide.md；可以不存在）
  *   data/exams/social-units.json           社會科詳解的單元清單
+ *   data/exams/parsed-science/*.json       自然科歷屆試題（學測自然與分科物理、化學、生物；gsat-science-exam/v1，docs/science-exam-json-schema.md）；
+ *                                          圖在 data/exams/figures-science/，本站詳解在 data/exams/science-solutions/{id}.json
  *   （新增輸入路徑時，根目錄 vercel.json 的 ignoreCommand 要一起加，否則只改那個路徑的提交不會重新建置；
  *    Vercel 限制 ignoreCommand 最多 256 字，超過時部署一建立就失敗，路徑太多就改列上層目錄）
  *
@@ -57,6 +59,8 @@
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
  *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/unit-items.json、social/figures/{id}/*
  *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單、每題的單元與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
+ *   science/index.json、science/{id}.json、science/solutions/{id}.json、science/figures/{id}/*
+ *                        自然科歷屆試題：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/science-data.mjs；前端型別在 src/features/science/data.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *
@@ -109,6 +113,7 @@ import { BANK_MOCK_LETTERS_SCRIPT } from './lib/bank-mock-letters.mjs';
 import { BANK_MOCK_POOL_SCRIPT, BankMockPoolError, MOCK_POOL_PATH, buildMockPool, mockPoolLogLines, readTopicPlans } from './lib/bank-mock-pool.mjs';
 import { BANK_MOCK_THEMES_SCRIPT } from './lib/bank-mock-themes.mjs';
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
+import { SCIENCE_DATA_SCRIPT, ScienceDataError, buildScienceData } from './lib/science-data.mjs';
 import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
 import { BANK_PAPER_SKILLS_SCRIPT, PAPER_SKILLS_PATH, buildPaperSkills } from './lib/bank-paper-skills.mjs';
 import { TEACH_INDEX_MAX_BYTES, TEACH_INDEX_PATH, TEACH_INDEX_SCRIPT, buildTeachIndex } from './lib/teach-index.mjs';
@@ -172,6 +177,9 @@ const SOCIAL_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-social');
 /** 社會科本站詳解（陸續寫入，可以不存在）與單元清單（docs/social-solutions-guide.md）。 */
 const SOCIAL_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'social-solutions');
 const SOCIAL_UNITS_FILE = path.join(DATA_DIR, 'exams', 'social-units.json');
+/** 自然科歷屆試題與本站詳解（docs/science-exam-json-schema.md）。 */
+const SCIENCE_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-science');
+const SCIENCE_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'science-solutions');
 /** 寫作題庫的 SVG 清理（版本雜湊用：清理規則改了，輸出就可能改變）。 */
 const SVG_SANITIZE_SCRIPT = path.join(REPO_ROOT, 'packages', 'shared', 'scripts', 'svg-sanitize.mjs');
 /** PDF 字型的缺字檢查（版本雜湊用：自組模擬考的組卷池依它判斷題本缺字的題組）。 */
@@ -1118,6 +1126,8 @@ function main() {
     relative,
   });
   check(social.papers.length > 0, `${relative(SOCIAL_PARSED_DIR)} 裡沒有任何社會科試題檔`);
+  const science = buildScienceData({ parsedDir: SCIENCE_PARSED_DIR, solutionsDir: SCIENCE_SOLUTIONS_DIR, repoRoot: REPO_ROOT, relative });
+  check(science.papers.length > 0, `${relative(SCIENCE_PARSED_DIR)} 裡沒有任何自然科試題檔`);
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
     ...(registry.exists ? [SOURCES_FILE] : []),
@@ -1138,6 +1148,8 @@ function main() {
     ...math.inputs,
     SOCIAL_DATA_SCRIPT,
     ...social.inputs,
+    SCIENCE_DATA_SCRIPT,
+    ...science.inputs,
     // 字型子集改變會改變哪些題組因為題本缺字不能組新卷（docs/design/bank-mock.md §7.6），資料版本要跟著變。
     ...fontVersionInputs(),
     INPUTS.lexicon,
@@ -1204,6 +1216,11 @@ function main() {
   for (const s of social.solutions) emit(`social/solutions/${s.id}.json`, { version, id: s.id, count: s.count, items: s.items });
   for (const w of social.warnings) console.warn(`[build-data] 注意：${w}`);
   for (const [rel, source] of social.assets) assetOutputs.set(rel, source);
+  // 自然科歷屆試題（scripts/lib/science-data.mjs）：摘要、每卷內容、本站詳解、圖檔。
+  emit('science/index.json', { version, count: science.summaries.length, papers: science.summaries });
+  for (const d of science.papers) emit(`science/${d.id}.json`, d);
+  for (const s of science.solutions) emit(`science/solutions/${s.id}.json`, { version, ...s });
+  for (const [rel, source] of science.assets) assetOutputs.set(rel, source);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
   assertWritingBankOutputs(outputs, writingBank.corpus);
@@ -1242,6 +1259,8 @@ function main() {
       math_items: math.summaries.reduce((n, s) => n + s.question_count, 0),
       social_papers: social.summaries.length,
       social_items: social.summaries.reduce((n, s) => n + s.question_count, 0),
+      science_papers: science.summaries.length,
+      science_items: science.summaries.reduce((n, s) => n + s.question_count, 0),
     },
     files: fileSizes,
   });
@@ -1305,6 +1324,11 @@ function main() {
   console.log(
     `[build-data] 社會：${social.summaries.length} 份卷子（${social.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${social.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,
+  );
+  const scienceFiles = sum((rel) => rel.startsWith('science/') && rel !== 'science/index.json');
+  console.log(
+    `[build-data] 自然：${science.summaries.length} 份卷子（${science.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
+      `本站詳解 ${science.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${science.assets.size} 張；science/ 合計 ${formatBytes(scienceFiles.bytes)}（gzip ${formatBytes(scienceFiles.gzip)}）`,
   );
   console.log(`[build-data] 完成，用時 ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }
@@ -1415,7 +1439,8 @@ try {
     err instanceof BankMockPoolError ||
     err instanceof ItemSourcesError ||
     err instanceof MathDataError ||
-    err instanceof SocialDataError
+    err instanceof SocialDataError ||
+    err instanceof ScienceDataError
   ) {
     console.error(`[build-data] 錯誤：${err.message}`);
     process.exit(1);

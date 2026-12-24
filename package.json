@@ -28,6 +28,10 @@
     "validate:math-solutions": "python3 tools/validate_math_solutions.py --all",
     "validate:social": "python3 tools/validate_social_exam.py --all",
     "validate:social-solutions": "python3 tools/validate_social_solutions.py --all",
+    "import:science": "python3 -I tools/import_science_exam.py",
+    "validate:science": "python3 -I tools/import_science_exam.py --all --check && python3 tools/validate_science_exam.py --all --require gsat-nat --require-katex",
+    "validate:science-solutions": "python3 tools/validate_science_solutions.py --all --require gsat-nat --require-katex",
+    "test:science": "python3 -m unittest tools/tests/test_science_tools.py",
     "gen:tiers": "node packages/shared/scripts/dump-tiers.ts"
   },
   "devDependencies": {
