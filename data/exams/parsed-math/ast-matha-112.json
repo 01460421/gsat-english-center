@@ -1,0 +1,823 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-112",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "108課綱",
+ "year": 112,
+ "session": "regular",
+ "title": "112學年度分科測驗數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/112/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/112/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/112/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-matha/112/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/112/stats-1.xls",
+   "data/raw/ceec/ast-matha/112/stats-2.xls",
+   "data/raw/ceec/ast-matha/112/stats-3.xls",
+   "data/raw/ceec/ast-matha/112/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/112/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "points": 24,
+   "instructions": "說明：本部分共有 2 題組，選填題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇（填）題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "坐標平面上，一質點由點$(-3,-2)$出發，沿著向量$(a,1)$的方向移動$5$單位長之後剛好抵達$x$軸，其中$a$為正實數。試問$a$值等於下列哪一個選項？",
+       "options": {
+        "1": "$\\frac{\\sqrt{13}}{2}$",
+        "2": "$2$",
+        "3": "$\\sqrt{5}$",
+        "4": "$\\frac{\\sqrt{21}}{2}$",
+        "5": "$2\\sqrt{6}$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.68,
+        "Ph": 0.96,
+        "Pl": 0.31,
+        "D": 0.65,
+        "options": {
+         "1": 0.09,
+         "2": 0.05,
+         "3": 0.07,
+         "4": 0.68,
+         "5": 0.11
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "放射性物質的半衰期$T$定義為「每經過時間$T$，該物質的質量會衰退成原來的一半」。鉛製容器中有$A$、$B$兩種放射性物質，其半衰期分別為$T_{A}$、$T_{B}$。開始記錄時這兩種物質的質量相等，112天後測量發現物質$B$的質量為物質$A$的質量的四分之一。根據上述，試問$T_{A}$、$T_{B}$滿足下列哪一個關係式？",
+       "options": {
+        "1": "$-2+\\frac{112}{T_{A}}=\\frac{112}{T_{B}}$",
+        "2": "$2+\\frac{112}{T_{A}}=\\frac{112}{T_{B}}$",
+        "3": "$-2+\\log_{2}\\frac{112}{T_{A}}=\\log_{2}\\frac{112}{T_{B}}$",
+        "4": "$2+\\log_{2}\\frac{112}{T_{A}}=\\log_{2}\\frac{112}{T_{B}}$",
+        "5": "$2\\log_{2}\\frac{112}{T_{A}}=\\log_{2}\\frac{112}{T_{B}}$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.78,
+        "Pl": 0.11,
+        "D": 0.67,
+        "options": {
+         "1": 0.13,
+         "2": 0.46,
+         "3": 0.17,
+         "4": 0.12,
+         "5": 0.12
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "試問極限 $\\displaystyle\\lim_{n\\to\\infty}\\frac{3}{n^{2}}\\left(\\sqrt{4n^{2}+9\\times 1^{2}}+\\sqrt{4n^{2}+9\\times 2^{2}}+\\cdots+\\sqrt{4n^{2}+9\\times (n-1)^{2}}\\right)$ 的值可用下列哪一個定積分表示？",
+       "options": {
+        "1": "$\\int_{0}^{3} \\sqrt{1+x^{2}}\\,dx$",
+        "2": "$\\int_{0}^{3} \\sqrt{1+9x^{2}}\\,dx$",
+        "3": "$\\int_{0}^{3} \\sqrt{4+x^{2}}\\,dx$",
+        "4": "$\\int_{0}^{3} \\sqrt{4+9x^{2}}\\,dx$",
+        "5": "$\\int_{0}^{3} \\sqrt{4x^{2}+9}\\,dx$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals"
+        ]
+       },
+       "stats": {
+        "P": 0.21,
+        "Ph": 0.32,
+        "Pl": 0.12,
+        "D": 0.2,
+        "options": {
+         "1": 0.03,
+         "2": 0.09,
+         "3": 0.21,
+         "4": 0.47,
+         "5": 0.19
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題8分。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "設$a,b$為實數。已知四個數$-3,-1,4,7$皆滿足$x$的不等式$|x-a|\\le b$，試選出正確的選項。",
+       "options": {
+        "1": "$\\sqrt{10}$也滿足$x$的不等式$|x-a|\\le b$",
+        "2": "$3,1,-4,-7$滿足$x$的不等式$|x+a|\\le b$",
+        "3": "$-\\frac{3}{2},-\\frac{1}{2},2,\\frac{7}{2}$滿足$x$的不等式$|x-a|\\le \\frac{b}{2}$",
+        "4": "$b$可能等於4",
+        "5": "$a,b$可能相等"
+       },
+       "answer": [
+        "1",
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "real_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.41,
+        "Ph": 0.6,
+        "Pl": 0.22,
+        "D": 0.38,
+        "T": 0.22,
+        "options": {
+         "1": 0.78,
+         "2": 0.57,
+         "3": 0.5,
+         "4": 0.29,
+         "5": 0.26
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "考慮實係數多項式$f(x)=x^{4}-4x^{3}-2x^{2}+ax+b$。已知方程式$f(x)=0$有虛根$1+2i$（其中$i=\\sqrt{-1}$），試選出正確的選項。",
+       "options": {
+        "1": "$1-2i$也是$f(x)=0$的根",
+        "2": "$a,b$皆為正數",
+        "3": "$f'(2.1)<0$",
+        "4": "函數$y=f(x)$在$x=1$有局部極小值",
+        "5": "$y=f(x)$圖形反曲點的$x$坐標皆大於0"
+       },
+       "answer": [
+        "1",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "equation_roots",
+         "derivatives",
+         "derivative_apps"
+        ]
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.78,
+        "Pl": 0.3,
+        "D": 0.48,
+        "T": 0.32,
+        "options": {
+         "1": 0.89,
+         "2": 0.19,
+         "3": 0.74,
+         "4": 0.41,
+         "5": 0.27
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$a,b,c,d,r,s,t$皆為實數，已知坐標空間中三個非零向量$\\overrightarrow{u}=(a,b,0)$、$\\overrightarrow{v}=(c,d,0)$及$\\overrightarrow{w}=(r,s,t)$滿足內積$\\overrightarrow{w}\\cdot \\overrightarrow{u}=\\overrightarrow{w}\\cdot \\overrightarrow{v}=0$。考慮三階方陣$A=\\begin{bmatrix}a & b & 0 \\\\ c & d & 0 \\\\ r & s & t\\end{bmatrix}$，試選出正確的選項。",
+       "options": {
+        "1": "若$\\overrightarrow{u}\\cdot \\overrightarrow{v}=0$，則行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}\\ne 0$",
+        "2": "若$t\\ne 0$，則行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}\\ne 0$",
+        "3": "若存在一個向量$\\overrightarrow{w'}$滿足$\\overrightarrow{w'}\\cdot \\overrightarrow{u}=\\overrightarrow{w'}\\cdot \\overrightarrow{v}=0$且外積$\\overrightarrow{w'}\\times \\overrightarrow{w}\\ne \\overrightarrow{0}$，則行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}\\ne 0$",
+        "4": "若對任意三個實數$e,f,g$，向量$(e,f,g)$都可以表示成$\\overrightarrow{u},\\overrightarrow{v},\\overrightarrow{w}$的線性組合，則行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}\\ne 0$",
+        "5": "若行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}\\ne 0$，則$A$的行列式不等於0"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "stats": {
+        "P": 0.24,
+        "Ph": 0.39,
+        "Pl": 0.13,
+        "D": 0.26,
+        "T": 0.07,
+        "options": {
+         "1": 0.57,
+         "2": 0.51,
+         "3": 0.5,
+         "4": 0.62,
+         "5": 0.5
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "有一個依順時針方向依序標示$1,2,\\ldots,12$數字的圓形時鐘（如圖所示）。一開始在此時鐘「12」點鐘位置擺設一枚棋子，然後每次投擲一枚均勻銅板，依投擲結果，照以下規則移動這枚棋子的位置：\n● 若出現正面，將棋子從當時位置依順時針方向移動5個鐘點。\n● 若出現反面，將棋子從當時位置依逆時針方向移動5個鐘點。\n例如：若投擲銅板三次均為正面，則棋子第一次移動到「5」點鐘位置、第二次移動到「10」點鐘位置，第三次移動到「3」點鐘位置。\n對任一正整數$n$，令隨機變數$X_{n}$代表依上述規則經過$n$次移動後棋子所在的點鐘位置，$P(X_{n}=k)$代表$X_{n}=k$的機率（其中$k=1,2,\\ldots,12$），且令$E(X_{n})$代表$X_{n}$的期望值。試選出正確的選項。",
+       "options": {
+        "1": "$E(X_{1})=6$",
+        "2": "$P(X_{2}=12)=\\frac{1}{4}$",
+        "3": "$P(X_{8}=5)\\ge \\frac{1}{2^{8}}$",
+        "4": "$P(X_{8}=4)=P(X_{8}=8)$",
+        "5": "$E(X_{8})\\le 7$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "f7",
+         "kind": "diagram",
+         "alt": "圓形時鐘鐘面示意圖：圓周內側有 12 個等距的黑點，旁邊依順時針方向標示數字 1 到 12，12 在正上方、3 在最右、6 在正下方、9 在最左；鐘面上沒有指針，也沒有畫出棋子。",
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           441,
+           451,
+           535,
+           545
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-112/f7.png",
+         "width": 253,
+         "height": 254
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "binomial"
+        ]
+       },
+       "stats": {
+        "P": 0.34,
+        "Ph": 0.51,
+        "Pl": 0.16,
+        "D": 0.35,
+        "T": 0.13,
+        "options": {
+         "1": 0.61,
+         "2": 0.3,
+         "3": 0.54,
+         "4": 0.72,
+         "5": 0.47
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "複數平面上，設$\\overline{z}$代表複數$z$的共軛複數，且$i=\\sqrt{-1}$。試選出正確的選項。",
+       "options": {
+        "1": "若$z=2i$，則$z^{3}=4i\\overline{z}$",
+        "2": "若非零複數$\\alpha$滿足$\\alpha^{3}=4i\\overline{\\alpha}$，則$|\\alpha |=2$",
+        "3": "若非零複數$\\alpha$滿足$\\alpha^{3}=4i\\overline{\\alpha}$且令$\\beta=i\\alpha$，則$\\beta^{3}=4i\\overline{\\beta}$",
+        "4": "滿足$z^{3}=4i\\overline{z}$的所有非零複數$z$中，其主輻角的最小可能值為$\\frac{\\pi}{6}$",
+        "5": "恰有3個相異非零複數$z$滿足$z^{3}=4i\\overline{z}$"
+       },
+       "answer": [
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.25,
+        "Ph": 0.38,
+        "Pl": 0.15,
+        "D": 0.23,
+        "T": 0.07,
+        "options": {
+         "1": 0.27,
+         "2": 0.69,
+         "3": 0.57,
+         "4": 0.57,
+         "5": 0.6
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第9題至第11題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "fill",
+       "stem": "已知平面上直角$\\Delta ABC$的三邊長$\\overline{AB}=\\sqrt{7}$、$\\overline{AC}=\\sqrt{3}$、$\\overline{BC}=2$。若分別以$\\overline{AB}$與$\\overline{AC}$為底邊在$\\Delta ABC$的外部作頂角等於$120^{\\circ}$的等腰三角形$\\Delta MAB$與$\\Delta NAC$，則$\\overline{MN}^{2}=$[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "template": "\\frac{[[9-1]][[9-2]]}{[[9-3]]}",
+        "answer_cells": {
+         "9-1": "1",
+         "9-2": "3",
+         "9-3": "3"
+        },
+        "answer_latex": "\\frac{13}{3}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.29,
+        "Ph": 0.62,
+        "Pl": 0.03,
+        "D": 0.59
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "坐標空間中有方向向量為$(1,-2,2)$的直線$L$、平面$E_{1}:2x+3y+6z=10$與平面$E_{2}:2x+3y+6z=-4$。則$L$被$E_{1}$、$E_{2}$所截線段的長度為[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "template": "\\frac{[[10-1]][[10-2]]}{[[10-3]]}",
+        "answer_cells": {
+         "10-1": "2",
+         "10-2": "1",
+         "10-3": "4"
+        },
+        "answer_latex": "\\frac{21}{4}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.37,
+        "Ph": 0.81,
+        "Pl": 0.02,
+        "D": 0.79
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "百貨公司舉辦父親節抽牌送獎品活動，規則如下：主辦單位準備編號1、2、…、9的牌卡十張，其中編號8的牌卡有兩張，其他編號的牌卡均只有一張。從這十張牌隨機抽出四張，且抽出不放回，依抽出順序由左至右排列成一個四位數。若排成的四位數滿足下列任一個條件，就可獲得獎品：\n(1) 此四位數大於6400\n(2) 此四位數含有兩個數字8\n例如：若抽出四張牌編號依序為5、8、2、8，則此四位數為5828，可獲得獎品。\n依上述規則，共有[[FILL]]個抽出排成的四位數可獲得獎品。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3",
+         "11-4"
+        ],
+        "template": "[[11-1]][[11-2]][[11-3]][[11-4]]",
+        "answer_cells": {
+         "11-1": "1",
+         "11-2": "5",
+         "11-3": "5",
+         "11-4": "4"
+        },
+        "answer_latex": "1554"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "stats": {
+        "P": 0.02,
+        "Ph": 0.04,
+        "Pl": 0.0,
+        "D": 0.04
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "instructions": "說明：本部分共有 2 題組，選填題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選擇（填）題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "12-14題為題組",
+     "stem": "設$a,b$為實數，並設$O$為坐標平面的原點。已知二次函數$f(x)=ax^{2}$的圖形與圓$\\Omega:x^{2}+y^{2}-3y+b=0$皆通過點$P\\left(1,\\frac{1}{2}\\right)$，並令點$C$為$\\Omega$的圓心。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{CO}$與$\\overrightarrow{CP}$夾角的餘弦值。（非選擇題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "circle"
+        ]
+       }
+      },
+      {
+       "no": 13,
+       "label": "13",
+       "type": "constructed",
+       "stem": "試證明$y=f(x)$圖形與$\\Omega$在$P$點有共同的切線。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "circle"
+        ]
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "試求$y=f(x)$圖形上方與$\\Omega$下半圓弧所圍區域的面積。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integral_apps",
+         "circle"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "15-17題為題組",
+     "stem": "坐標平面上，設$\\Gamma$為中心在原點且長軸落在$y$軸上的橢圓。已知對原點逆時針旋轉$\\theta$角（其中$0<\\theta<\\pi$）的線性變換將$\\Gamma$變換到新橢圓$\\Gamma':40x^{2}+4\\sqrt{5}xy+41y^{2}=180$，點$\\left(-\\frac{5}{3},\\frac{2\\sqrt{5}}{3}\\right)$為$\\Gamma'$上離原點最遠的兩點之一。根據上述，試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "fill",
+       "stem": "橢圓$\\Gamma'$的長軸長為[[FILL]]。（化為最簡根式）（選填題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "fill": {
+        "cells": [
+         "15-1",
+         "15-2"
+        ],
+        "template": "[[15-1]]\\sqrt{[[15-2]]}",
+        "answer_cells": {
+         "15-1": "2",
+         "15-2": "5"
+        },
+        "answer_latex": "2\\sqrt{5}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics"
+        ]
+       },
+       "stats": {
+        "P": 0.51,
+        "Ph": 0.85,
+        "Pl": 0.18,
+        "D": 0.67
+       }
+      },
+      {
+       "no": 16,
+       "label": "16",
+       "type": "constructed",
+       "stem": "試求$\\Gamma'$短軸所在的直線方程式與短軸長。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics",
+         "coordinate_line"
+        ]
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "已知在$\\Gamma$上的一點$P$經由此旋轉後得到的點$P'$落在$x$軸上，且$P'$點的$x$坐標大於0。試求$P$點的坐標。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics",
+         "matrix"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2}\\right)^{2}$",
+  "3. 三角函數的和角公式：$\\sin (A+B)=\\sin A\\cos B+\\cos A\\sin B$",
+  "$\\cos (A+B)=\\cos A\\cos B-\\sin A\\sin B$",
+  "$\\tan (A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}$",
+  "4. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "5. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2})}$",
+  "6. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "7. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "$\\sin 23^{\\circ}\\approx 0.40,\\ \\sin 37^{\\circ}\\approx 0.60,\\ \\sin 53^{\\circ}\\approx 0.80,\\ \\cos 23^{\\circ}\\approx 0.92,\\ \\cos 37^{\\circ}\\approx 0.80,\\ \\cos 53^{\\circ}\\approx 0.60$",
+  "8. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "9. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$；",
+  "若$X\\sim G(p)$為幾何分布，則期望值$E(X)=\\frac{1}{p}$，變異數$Var(X)=\\frac{1-p}{p^{2}}$。"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "corrections": [
+   "第7題 stem：Word 版項目符號與換行在轉檔時遺失 → 依 PDF 補回兩個「●」與段落換行",
+   "第11題 stem：條件 (1)、(2) 與「例如」「依上述規則」的段落換行 → 依 PDF 補回",
+   "參考公式 7、8：數值之間的逗號在轉檔時遺失 → 依 PDF 補回",
+   "第貳部分說明：「說明︰」→ 依 PDF 改為「說明：」"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}
