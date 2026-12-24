@@ -1,0 +1,437 @@
+{
+  "schema": "gsat-math-solutions/v1",
+  "paper_id": "ast-matha-112",
+  "note": "本站自撰詳解。solver_a：只看題目與圖、未看官方答案時手解並先存檔的答案；solver_b：程式由題目條件直接計算、窮舉或數值檢查（SymPy 與數值方法，不使用手解結果），不是第二位解題者；第 6 題以整數向量窮舉找反例，選項成立的理由由詳解證明。兩者完成後才與官方選擇（填）題答案比對。非選擇題沒有官方答案可比，agree 只表示手解與程式一致。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "unit": "平面向量（位移）",
+      "unit_tags": [
+        "vector_plane"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.68,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：到達 $x$ 軸，表示 $y$ 坐標由 $-2$ 變成 $0$，上升 $2$。方向向量的 $y$ 分量是 $1$，所以位移剛好是 $(a,1)$ 的 $2$ 倍。\n\n**詳解**\n\n1. 設位移為 $t(a,1)=(ta,t)$，其中 $t>0$。\n2. 終點的 $y$ 坐標為 $-2+t=0$，得 $t=2$，位移為 $(2a,2)$。\n3. 移動 $5$ 單位長，就是位移的長度為 $5$：$$\\begin{aligned}\\sqrt{(2a)^2+2^2}&=5\\\\[2pt]4a^2&=21\\\\[2pt]a^2&=\\frac{21}{4}\\end{aligned}$$\n4. $a>0$，所以 $a=\\dfrac{\\sqrt{21}}{2}$。\n\n**答案**：(4)\n\n**快解**：畫直角三角形，斜邊 $5$、鉛直邊 $2$，水平邊是 $\\sqrt{25-4}=\\sqrt{21}$。$a$ 是「水平比鉛直」，所以 $a=\\dfrac{\\sqrt{21}}2$。\n\n**常見錯誤**：把位移直接寫成 $5(a,1)$。$(a,1)$ 不是單位向量，它的長度是 $\\sqrt{a^2+1}$，移動 $5$ 單位長時位移是 $\\dfrac{5}{\\sqrt{a^2+1}}(a,1)$。若把 $(a,1)$ 的長度當成 $5$，會得到 $a=\\sqrt{24}=2\\sqrt6$，誤選 (5)。",
+      "answer_display": "(4)",
+      "check": {
+        "official": "4",
+        "solver_a": "4",
+        "solver_b": "4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "unit": "指數與對數（半衰期）",
+      "unit_tags": [
+        "exp_log"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.46,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：半衰期為 $T$ 的物質，經過時間 $t$ 會減半 $\\dfrac tT$ 次，剩下原來的 $\\left(\\dfrac12\\right)^{\\frac tT}$ 倍。把「四分之一」也寫成 $\\dfrac12$ 的次方，就能直接比較指數。\n\n**詳解**\n\n1. 設兩物質原來的質量都是 $m$。112 天後，$A$ 剩 $m\\left(\\dfrac12\\right)^{\\frac{112}{T_A}}$，$B$ 剩 $m\\left(\\dfrac12\\right)^{\\frac{112}{T_B}}$。\n2. $B$ 是 $A$ 的四分之一：$$\\begin{aligned}\\left(\\frac12\\right)^{\\frac{112}{T_B}}&=\\frac14\\left(\\frac12\\right)^{\\frac{112}{T_A}}\\\\[2pt]&=\\left(\\frac12\\right)^{2+\\frac{112}{T_A}}\\end{aligned}$$\n3. 底數相同，比較指數得 $2+\\dfrac{112}{T_A}=\\dfrac{112}{T_B}$。\n\n**答案**：(2)\n\n**快解**：$\\dfrac{112}{T_A}$、$\\dfrac{112}{T_B}$ 分別是 $A$、$B$ 減半的次數。$B$ 剩的是 $A$ 的四分之一，表示 $B$ 比 $A$ 多減半 $2$ 次，所以 $\\dfrac{112}{T_B}=\\dfrac{112}{T_A}+2$。\n\n**常見錯誤**：看到指數就想取對數，而選了 (3)(4)(5)。減半次數本身就是指數，題目不需要對次數再取一次 $\\log_2$。另外要分清楚誰減半較多：$B$ 剩得少，所以 $B$ 減半的次數較多，$2$ 要加在 $A$ 那一邊；加錯邊會選到 (1)。",
+      "answer_display": "(2)",
+      "check": {
+        "official": "2",
+        "solver_a": "2",
+        "solver_b": "2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "unit": "積分（黎曼和與變數代換）",
+      "unit_tags": [
+        "integrals"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.21,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：先提出根號裡的 $n^2$，湊出 $\\dfrac kn$。選項的積分區間都是 $0$ 到 $3$，所以把 $\\dfrac{3k}{n}$ 整個看成 $x$，前面的 $\\dfrac3n$ 剛好是每一小段的寬。\n\n**詳解**\n\n1. 第 $k$ 項為 $\\sqrt{4n^2+9k^2}=n\\sqrt{4+\\dfrac{9k^2}{n^2}}=n\\sqrt{4+\\left(\\dfrac{3k}{n}\\right)^2}$，其中 $k=1,2,\\ldots,n-1$。\n2. 原式成為 $$\\begin{aligned}&\\lim_{n\\to\\infty}\\frac{3}{n^2}\\sum_{k=1}^{n-1}n\\sqrt{4+\\left(\\frac{3k}{n}\\right)^2}\\\\[2pt]=\\ &\\lim_{n\\to\\infty}\\sum_{k=1}^{n-1}\\frac3n\\sqrt{4+\\left(\\frac{3k}{n}\\right)^2}\\end{aligned}$$\n3. 把區間 $[0,3]$ 分成 $n$ 等分，每段寬 $\\dfrac3n$，分點為 $x_k=\\dfrac{3k}{n}$。上式就是 $\\sqrt{4+x^2}$ 的黎曼和。\n4. 式子只加到 $k=n-1$，比 $k=1$ 到 $n$ 的黎曼和少一項 $\\dfrac3n\\sqrt{4+9}$。這一項趨近 $0$，不影響極限。\n5. 極限值為 $\\displaystyle\\int_0^3\\sqrt{4+x^2}\\,dx$。\n\n**答案**：(3)\n\n**另解（先寫成 0 到 1 的積分）**：令 $u_k=\\dfrac kn$，原式 $=3\\displaystyle\\int_0^1\\sqrt{4+9u^2}\\,du$。再令 $x=3u$，$dx=3\\,du$，$u$ 從 $0$ 到 $1$ 時 $x$ 從 $0$ 到 $3$，得 $\\displaystyle\\int_0^3\\sqrt{4+x^2}\\,dx$。\n\n**常見錯誤**：將近一半的考生選了 (4)。原因是把 $\\dfrac kn$ 當成 $x$ 得到 $\\sqrt{4+9x^2}$，又因為前面有 $3$，就把上限寫成 $3$。用 $x=\\dfrac kn$ 時區間是 $[0,1]$，$3$ 要留在積分外面；要把區間變成 $[0,3]$，函數裡的 $9u^2$ 也要一起換成 $x^2$。",
+      "answer_display": "(3)",
+      "check": {
+        "official": "3",
+        "solver_a": "3",
+        "solver_b": "3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "multi",
+      "unit": "實數（絕對值不等式）",
+      "unit_tags": [
+        "real_numbers"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.41,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：$|x-a|\\le b$ 的解是以 $a$ 為中心、左右各 $b$ 的區間 $[a-b,\\,a+b]$。四個數都在裡面，只要最小的 $-3$ 和最大的 $7$ 都在裡面就夠了。\n\n**詳解**\n\n1. 由四個數都滿足，得 $a-b\\le-3$ 且 $a+b\\ge7$。\n2. 兩式相減：$(a+b)-(a-b)=2b\\ge10$，所以 $b\\ge5$。\n3. 區間 $[a-b,a+b]$ 一定包含 $[-3,7]$，但可能更長，中心 $a$ 也不一定是 $2$。\n\n**選項分析**\n\n- (1) 對：$3<\\sqrt{10}<4$，在 $-3$ 與 $7$ 之間，一定在區間內。\n- (2) 對：$|x+a|=|(-x)-a|$，所以 $x$ 滿足 $|x+a|\\le b$，等同於 $-x$ 滿足原不等式。$3,1,-4,-7$ 變號後是 $-3,-1,4,7$，都滿足。\n- (3) 錯：這四個數是原來四個數的一半，但中心 $a$ 沒有跟著減半。取 $a=2$、$b=5$（原不等式的解為 $-3\\le x\\le7$，符合題意），$|x-2|\\le\\dfrac52$ 的解是 $-\\dfrac12\\le x\\le\\dfrac92$，不含 $-\\dfrac32$。\n- (4) 錯：已證 $b\\ge5$，$b$ 不可能是 $4$。\n- (5) 錯：若 $a=b$，則 $a-b=0$，與 $a-b\\le-3$ 矛盾。\n\n**答案**：(1)(2)\n\n**常見錯誤**：有一半的考生選了 (3)，以為把 $b$ 除以 $2$，解也跟著除以 $2$。每個解都除以 $2$ 時，$\\left|\\dfrac x2-\\dfrac a2\\right|\\le\\dfrac b2$ 才成立，中心也要變成 $\\dfrac a2$。",
+      "answer_display": "(1)(2)",
+      "check": {
+        "official": "1,2",
+        "solver_a": "1,2",
+        "solver_b": "1,2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "multi",
+      "unit": "多項式方程式的虛根、微分的應用（極值與反曲點）",
+      "unit_tags": [
+        "equation_roots",
+        "derivatives",
+        "derivative_apps"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.56,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：實係數方程式的虛根成對出現，由 $1\\pm2i$ 得到一個二次因式，比較係數就能把 $f(x)$ 完全分解。\n\n**詳解**\n\n1. $1-2i$ 也是根。兩根和為 $2$、積為 $1^2+2^2=5$，所以 $x^2-2x+5$ 是因式。\n2. 設 $f(x)=(x^2-2x+5)(x^2+px+q)$。比較 $x^3$ 係數：$p-2=-4$，得 $p=-2$；比較 $x^2$ 係數：$q-2p+5=-2$，即 $q+4+5=-2$，得 $q=-11$。\n3. $x$ 係數：$a=-2q+5p=22-10=12$；常數項：$b=5q=-55$。\n4. $f(x)=x^4-4x^3-2x^2+12x-55$，微分得 $$\\begin{aligned}f'(x)&=4x^3-12x^2-4x+12\\\\[2pt]&=4(x-1)(x+1)(x-3)\\end{aligned}$$\n5. $f''(x)=12x^2-24x-4=4(3x^2-6x-1)$。\n\n**選項分析**\n\n- (1) 對：實係數多項式方程式的虛根共軛成對。\n- (2) 錯：$a=12>0$，但 $b=-55<0$。\n- (3) 對：$x=2.1$ 在 $1$ 與 $3$ 之間，$x-1>0$、$x+1>0$、$x-3<0$，所以 $f'(2.1)<0$。\n- (4) 錯：$f'$ 在 $x=1$ 的左邊附近為正、右邊附近為負，$f$ 先增後減，$x=1$ 是局部極大值。\n- (5) 錯：$3x^2-6x-1=0$ 的兩根為 $x=1\\pm\\dfrac{2\\sqrt3}{3}$，兩根的積為 $-\\dfrac13<0$，一正一負。$f''$ 在兩根的左右都變號，所以都是反曲點的 $x$ 坐標，其中一個小於 $0$。\n\n**答案**：(1)(3)\n\n**快解**：兩個二次因式都有 $x^2-2x=(x-1)^2-1$。令 $u=(x-1)^2$，$f(x)=(u+4)(u-12)=u^2-8u-48$，圖形對稱於直線 $x=1$。於是 $f(x)=(x-1)^4-8(x-1)^2-48$，$f'(x)=4(x-1)\\left[(x-1)^2-4\\right]$，$f''(x)=12(x-1)^2-16$，各選項都可以很快判斷。\n\n**常見錯誤**：看到 $f'(1)=0$ 就選 (4)，沒有檢查 $f'$ 的變號情形，或沒有發現 $f''(1)=-16<0$。",
+      "answer_display": "(1)(3)",
+      "check": {
+        "official": "1,3",
+        "solver_a": "1,3",
+        "solver_b": "1,3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "multi",
+      "unit": "空間向量（行列式、外積與線性組合）",
+      "unit_tags": [
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.24,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：記 $D=\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc$。$\\overrightarrow u$、$\\overrightarrow v$ 都在 $xy$ 平面上，所以 $D\\ne0$ 就是「$\\overrightarrow u$、$\\overrightarrow v$ 不平行」，$D=0$ 就是「平行」。每個選項都先翻譯成這句話。\n\n**詳解**\n\n1. $A$ 的第三行（直行）為 $0,0,t$，沿第三行展開得 $\\det A=t(ad-bc)=tD$。\n2. 三個向量都不是零向量，而且 $\\overrightarrow w$ 同時垂直 $\\overrightarrow u$ 與 $\\overrightarrow v$。\n3. 若 $D\\ne0$：$\\overrightarrow u,\\overrightarrow v$ 不平行，同時垂直它們的向量必平行 $z$ 軸，所以 $r=s=0$。又 $\\overrightarrow w\\ne\\overrightarrow0$，故 $t\\ne0$。\n4. 若 $D=0$：$\\overrightarrow u,\\overrightarrow v$ 平行，同時垂直它們的向量有一整個平面那麼多，方向不只一種。\n\n**選項分析**\n\n- (1) 對：兩個非零向量互相垂直，就一定不平行，所以 $D\\ne0$。\n- (2) 錯：取 $\\overrightarrow u=\\overrightarrow v=(1,0,0)$、$\\overrightarrow w=(0,0,1)$，符合題意且 $t=1\\ne0$，但 $D=0$。\n- (3) 錯：$\\overrightarrow{w'}\\times\\overrightarrow w\\ne\\overrightarrow0$ 表示 $\\overrightarrow{w'}$ 與 $\\overrightarrow w$ 不平行，也就是同時垂直 $\\overrightarrow u,\\overrightarrow v$ 的方向不只一種。由步驟 3、4，這時反而一定是 $D=0$。例如 $\\overrightarrow u=\\overrightarrow v=(1,0,0)$、$\\overrightarrow w=(0,0,1)$、$\\overrightarrow{w'}=(0,1,0)$。\n- (4) 對：空間中每個向量都能寫成 $\\overrightarrow u,\\overrightarrow v,\\overrightarrow w$ 的線性組合，表示三向量不共平面，$\\det A=tD\\ne0$，所以 $D\\ne0$。\n- (5) 對：由步驟 3，$D\\ne0$ 時 $t\\ne0$，所以 $\\det A=tD\\ne0$。\n\n**答案**：(1)(4)(5)\n\n**常見錯誤**：\n\n- 選 (3)：看到「外積不為零向量」就以為行列式不為 $0$。這個外積是 $\\overrightarrow{w'}$ 與 $\\overrightarrow w$ 的，不是 $\\overrightarrow u$ 與 $\\overrightarrow v$ 的。\n- 不敢選 (5)：由 $\\det A=tD$ 擔心 $t$ 可能是 $0$，忘了題目說 $\\overrightarrow w$ 是非零向量，而且和 $\\overrightarrow u,\\overrightarrow v$ 都垂直。",
+      "answer_display": "(1)(4)(5)",
+      "check": {
+        "official": "1,4,5",
+        "solver_a": "1,4,5",
+        "solver_b": "1,4,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "multi",
+      "unit": "離散型隨機變數（期望值）、二項分布",
+      "unit_tags": [
+        "random_variable",
+        "binomial"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.34,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：最後的位置只和正面次數有關。設 $n$ 次中有 $H$ 次正面，棋子共順時針移動 $5H-5(n-H)=5(2H-n)$ 個鐘點，除以 $12$ 看餘數就知道位置。正反面機率相等，所以左右對稱的位置機率也相等。\n\n**詳解**\n\n1. $X_1$：正面到 $5$，反面到 $7$，機率各 $\\dfrac12$。\n2. $X_2$：兩正到 $10$，兩反到 $2$，一正一反回到 $12$。\n3. $n=8$ 時，移動量為 $5(2H-8)=10(H-4)$，一定是偶數，所以 $X_8$ 只可能是偶數。\n4. $X_8=12$ 時，$10(H-4)$ 是 $12$ 的倍數，即 $H-4$ 是 $6$ 的倍數。因為 $-4\\le H-4\\le4$，只有 $H=4$，所以 $$\\begin{aligned}P(X_8=12)&=\\frac{C^8_4}{2^8}=\\frac{70}{256}\\\\[2pt]&=\\frac{35}{128}\\end{aligned}$$\n5. 把每次的正反面互換，位置 $k$ 就變成 $12-k$（$k=1,\\ldots,11$），所以 $P(X_8=k)=P(X_8=12-k)$。\n\n**選項分析**\n\n- (1) 對：$E(X_1)=\\dfrac{5+7}{2}=6$。\n- (2) 錯：一正一反有「正反、反正」兩種順序，$P(X_2=12)=\\dfrac24=\\dfrac12$。\n- (3) 錯：$X_8$ 只可能是偶數，$P(X_8=5)=0$。\n- (4) 對：$4$ 與 $8$ 對稱（$12-4=8$），機率相等。\n- (5) 錯：除了 $12$ 以外，$k$ 與 $12-k$ 成對且機率相等，平均是 $6$；只有 $12$ 沒有對稱的 $0$。設 $p=P(X_8=12)$，$$\\begin{aligned}E(X_8)&=6(1-p)+12p\\\\[2pt]&=6+6p=6+\\frac{105}{64}\\\\[2pt]&=\\frac{489}{64}\\approx7.64>7\\end{aligned}$$\n\n**答案**：(1)(4)\n\n**常見錯誤**：超過一半的考生選了 (3)，以為「只要投夠多次，每個位置都有機會」。每次移動 $5$ 格（奇數），鐘面共 $12$ 格（偶數），所以每走一步，位置的奇偶性就改變一次；走 $8$ 步一定回到偶數。另外，不要因為左右對稱就認定 $E(X_8)=6$：棋子在正上方時，數值是 $12$ 而不是 $0$，會把期望值拉高。",
+      "answer_display": "(1)(4)",
+      "check": {
+        "official": "1,4",
+        "solver_a": "1,4",
+        "solver_b": "1,4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "multi",
+      "unit": "複數（極式、共軛與方程式的根）",
+      "unit_tags": [
+        "complex_numbers"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.25,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：等式兩邊同乘 $z$，利用 $z\\overline z=|z|^2$，就變成單純的四次方 $z^4=4i|z|^2$，再分別看絕對值和輻角。\n\n**詳解**\n\n1. 設 $z\\ne0$ 且 $z^3=4i\\overline z$。兩邊取絕對值：$|z|^3=4|z|$，得 $|z|^2=4$，$|z|=2$。\n2. 兩邊同乘 $z$：$z^4=4i\\cdot z\\overline z=4i|z|^2=16i$。\n3. 反過來，若 $z^4=16i$，則 $|z|=2$、$z\\overline z=4$，$z^3=\\dfrac{16i}{z}=\\dfrac{16i\\,\\overline z}{4}=4i\\overline z$，所以兩個方程式的非零解相同。\n4. $16i=16\\left(\\cos\\dfrac\\pi2+i\\sin\\dfrac\\pi2\\right)$，所以 $z$ 的輻角 $\\theta$ 滿足 $4\\theta=\\dfrac\\pi2+2k\\pi$，即 $$\\theta=\\frac\\pi8+\\frac{k\\pi}{2},\\quad k=0,1,2,3$$ 主輻角為 $\\dfrac\\pi8,\\dfrac{5\\pi}8,\\dfrac{9\\pi}8,\\dfrac{13\\pi}8$。\n\n**選項分析**\n\n- (1) 錯：$z^3=(2i)^3=-8i$，而 $4i\\overline z=4i(-2i)=8$，不相等。\n- (2) 對：由步驟 1，$|\\alpha|=2$。\n- (3) 對：$\\beta^3=i^3\\alpha^3=-i\\cdot4i\\overline\\alpha=4\\overline\\alpha$；$4i\\overline\\beta=4i\\cdot\\overline{i\\alpha}=4i\\cdot(-i)\\overline\\alpha=4\\overline\\alpha$，兩邊相等。也可以說：四個解的輻角每隔 $\\dfrac\\pi2$ 一個，乘以 $i$ 就是轉 $\\dfrac\\pi2$，正好變成下一個解。\n- (4) 錯：主輻角的最小值是 $\\dfrac\\pi8$。\n- (5) 錯：有 $4$ 個相異的非零解。\n\n**答案**：(2)(3)\n\n**常見錯誤**：\n\n- 看到左邊是 $z^3$ 就認定非零解有 $3$ 個，因此選 (5)，輻角也用 $3\\theta=\\dfrac\\pi2$ 算出 $\\dfrac\\pi6$ 而選 (4)。右邊的 $\\overline z$ 也含有輻角 $-\\theta$，正確的關係是 $3\\theta=\\dfrac\\pi2-\\theta+2k\\pi$，也就是 $4\\theta=\\dfrac\\pi2+2k\\pi$。\n- (3) 中忘了 $\\overline{i\\alpha}=\\overline i\\cdot\\overline\\alpha=-i\\overline\\alpha$，漏掉負號。",
+      "answer_display": "(2)(3)",
+      "check": {
+        "official": "2,3",
+        "solver_a": "2,3",
+        "solver_b": "2,3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "fill",
+      "unit": "三角（餘弦定理、和角公式）",
+      "unit_tags": [
+        "trigonometry"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.29,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：$M$、$N$ 都和 $A$ 相連，所以在 $\\Delta MAN$ 中用餘弦定理。兩個等腰三角形的底角都是 $30^\\circ$，又都作在外部，所以 $\\angle MAN=\\angle BAC+60^\\circ$。\n\n**詳解**\n\n1. $\\overline{AC}^2+\\overline{BC}^2=3+4=7=\\overline{AB}^2$，所以直角在 $C$。因此 $$\\begin{aligned}\\cos A&=\\frac{\\overline{AC}}{\\overline{AB}}=\\frac{\\sqrt3}{\\sqrt7}\\\\[2pt]\\sin A&=\\frac{\\overline{BC}}{\\overline{AB}}=\\frac{2}{\\sqrt7}\\end{aligned}$$\n2. 頂角 $120^\\circ$、底角 $30^\\circ$ 的等腰三角形，腰長 $=\\dfrac{\\text{底}/2}{\\cos30^\\circ}=\\dfrac{\\text{底}}{\\sqrt3}$。所以 $\\overline{AM}=\\dfrac{\\sqrt7}{\\sqrt3}$，$\\overline{AN}=\\dfrac{\\sqrt3}{\\sqrt3}=1$。\n3. $\\angle MAN=30^\\circ+A+30^\\circ=A+60^\\circ$，$$\\begin{aligned}&\\cos(A+60^\\circ)\\\\[2pt]=\\ &\\frac{\\sqrt3}{\\sqrt7}\\cdot\\frac12-\\frac{2}{\\sqrt7}\\cdot\\frac{\\sqrt3}{2}\\\\[2pt]=\\ &-\\frac{\\sqrt3}{2\\sqrt7}\\end{aligned}$$\n4. 由餘弦定理：$$\\begin{aligned}&\\overline{MN}^2\\\\[2pt]=\\ &\\frac73+1-2\\cdot\\frac{\\sqrt7}{\\sqrt3}\\cdot1\\cdot\\left(-\\frac{\\sqrt3}{2\\sqrt7}\\right)\\\\[2pt]=\\ &\\frac73+1+1=\\frac{13}{3}\\end{aligned}$$\n\n**答案**：$\\dfrac{13}{3}$（9-1 填 $1$、9-2 填 $3$、9-3 填 $3$）\n\n**另解（坐標）**：設 $C(0,0)$、$A(0,\\sqrt3)$、$B(2,0)$。$N$ 在 $\\overline{AC}$ 的左側，到中點 $\\left(0,\\dfrac{\\sqrt3}2\\right)$ 的距離為 $\\dfrac{\\sqrt3}{2}\\tan30^\\circ=\\dfrac12$，所以 $N\\left(-\\dfrac12,\\dfrac{\\sqrt3}2\\right)$。$\\overline{AB}$ 的中點為 $\\left(1,\\dfrac{\\sqrt3}2\\right)$，$M$ 到它的距離為 $\\dfrac{\\sqrt7}2\\cdot\\dfrac1{\\sqrt3}=\\dfrac{\\sqrt7}{2\\sqrt3}$，方向為向外的單位法向量 $\\dfrac{1}{\\sqrt7}(\\sqrt3,2)$，所以 $M=\\left(1+\\dfrac12,\\ \\dfrac{\\sqrt3}2+\\dfrac{1}{\\sqrt3}\\right)$。於是 $\\overline{MN}^2=2^2+\\left(\\dfrac1{\\sqrt3}\\right)^2=\\dfrac{13}3$。\n\n**常見錯誤**：\n\n- 沒有先判斷直角在哪裡，順手把 $A$ 當直角。最長邊 $\\sqrt7$ 是 $\\overline{AB}$，它所對的 $C$ 才是直角。\n- 把 $\\angle MAN$ 當成 $A+30^\\circ$，漏掉另一個底角。",
+      "answer_display": "$\\dfrac{13}{3}$",
+      "check": {
+        "official": {
+          "9-1": "1",
+          "9-2": "3",
+          "9-3": "3"
+        },
+        "solver_a": {
+          "9-1": "1",
+          "9-2": "3",
+          "9-3": "3"
+        },
+        "solver_b": {
+          "9-1": "1",
+          "9-2": "3",
+          "9-3": "3"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "fill",
+      "unit": "空間中的平面與直線（直線截平行平面）",
+      "unit_tags": [
+        "space_line_plane"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.37,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：直線的位置沒有給，表示答案和位置無關。沿著 $L$ 走時，$2x+3y+6z$ 的值會穩定增加，只要看它從 $-4$ 變到 $10$ 需要走多少倍的方向向量。\n\n**詳解**\n\n1. 設 $L$ 過點 $(x_0,y_0,z_0)$，$L$ 上的點為 $(x_0+t,\\ y_0-2t,\\ z_0+2t)$。\n2. 代入 $2x+3y+6z$：$$\\begin{aligned}&2(x_0+t)+3(y_0-2t)+6(z_0+2t)\\\\[2pt]=\\ &(2x_0+3y_0+6z_0)+8t\\end{aligned}$$ 參數 $t$ 每增加 $1$，這個值增加 $8$。\n3. 兩交點的值分別為 $-4$ 與 $10$，相差 $14$，所以參數差 $\\Delta t=\\dfrac{14}{8}=\\dfrac74$。\n4. 方向向量的長度為 $\\sqrt{1^2+(-2)^2+2^2}=3$，所以線段長 $=3\\times\\dfrac74=\\dfrac{21}{4}$。\n\n**答案**：$\\dfrac{21}{4}$（10-1 填 $2$、10-2 填 $1$、10-3 填 $4$）\n\n**另解（距離與夾角）**：兩平行平面的距離為 $\\dfrac{|10-(-4)|}{\\sqrt{2^2+3^2+6^2}}=\\dfrac{14}{7}=2$。$L$ 與法向量 $(2,3,6)$ 的夾角 $\\varphi$ 滿足 $\\cos\\varphi=\\dfrac{|2-6+12|}{3\\times7}=\\dfrac{8}{21}$，線段長 $=\\dfrac{2}{\\cos\\varphi}=2\\times\\dfrac{21}{8}=\\dfrac{21}{4}$。\n\n**常見錯誤**：\n\n- 算出兩平面距離 $2$ 就當成答案。$L$ 不垂直平面，截出的線段比距離長。\n- 求出 $\\Delta t=\\dfrac74$ 就停下來，忘了乘上方向向量的長度 $3$。",
+      "answer_display": "$\\dfrac{21}{4}$",
+      "check": {
+        "official": {
+          "10-1": "2",
+          "10-2": "1",
+          "10-3": "4"
+        },
+        "solver_a": {
+          "10-1": "2",
+          "10-2": "1",
+          "10-3": "4"
+        },
+        "solver_b": {
+          "10-1": "2",
+          "10-2": "1",
+          "10-3": "4"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "fill",
+      "unit": "排列組合（分類計數、不重複計算）",
+      "unit_tags": [
+        "counting"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.02,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：兩個條件有重疊，直接相加會重複計算。改分成兩類互不重疊的情形：「含兩個 $8$」的全部得獎；「不含兩個 $8$」的，四個數字都不同，只要數大於 $6400$ 的。題目問的是有幾個**四位數**，所以兩張 $8$ 對調仍是同一個數。\n\n**詳解**\n\n1. **含兩個 8**：先選兩個 $8$ 的位置，有 $C^4_2=6$ 種；另外兩個位置由其餘 $8$ 個數字（$1,2,3,4,5,6,7,9$）選兩個不同的來排，有 $8\\times7=56$ 種。共 $6\\times56=336$ 個。\n2. **不含兩個 8**（四個數字都不同，從 $1$ 到 $9$ 中取），且大於 $6400$，千位是 $7,8,9$：$3\\times(8\\times7\\times6)=1008$ 個。\n3. **不含兩個 8**，且大於 $6400$，千位是 $6$：牌卡沒有 $0$，百位為 $4$ 時一定大於 $6400$，所以百位可以是 $4,5,7,8,9$，共 $5$ 種；十位與個位有 $7\\times6=42$ 種。共 $5\\times42=210$ 個。\n4. 合計 $336+1008+210=1554$ 個。\n\n**答案**：$1554$（11-1 填 $1$、11-2 填 $5$、11-3 填 $5$、11-4 填 $4$）\n\n**驗算（扣掉不得獎的）**：\n\n- 全部可能排成的數：四數都不同 $9\\times8\\times7\\times6=3024$ 個，含兩個 $8$ 的 $336$ 個，共 $3360$ 個。\n- 不得獎的數，四數都不同且小於 $6400$：千位 $1$ 到 $5$ 有 $5\\times336=1680$ 個；千位 $6$、百位 $1,2,3$ 有 $3\\times42=126$ 個，共 $1806$ 個。\n- $3360-1806=1554$，相符。\n\n**常見錯誤**：\n\n- 先數「大於 $6400$」再數「含兩個 $8$」後直接相加。像 $8812$ 同時符合兩個條件，會數兩次。\n- 數大於 $6400$ 時，忘了十位、個位也可能出現第二個 $8$（例如 $7885$），因此漏算。\n- 把兩張 $8$ 當成不同的牌，將 $5828$ 算成兩個。求機率時可以把牌視為相異，但這題問的是四位數的個數。\n- 千位是 $6$ 時，漏掉百位等於 $4$，或百位又用了 $6$。",
+      "answer_display": "$1554$",
+      "check": {
+        "official": {
+          "11-1": "1",
+          "11-2": "5",
+          "11-3": "5",
+          "11-4": "4"
+        },
+        "solver_a": {
+          "11-1": "1",
+          "11-2": "5",
+          "11-3": "5",
+          "11-4": "4"
+        },
+        "solver_b": {
+          "11-1": "1",
+          "11-2": "5",
+          "11-3": "5",
+          "11-4": "4"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "constructed",
+      "unit": "平面向量（內積與夾角）、圓",
+      "unit_tags": [
+        "vector_plane",
+        "circle"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：把 $P$ 代入圓方程式求出 $b$，配方得到圓心 $C$，再用內積公式求夾角的餘弦。\n\n**詳解**\n\n1. $P\\left(1,\\dfrac12\\right)$ 在圓上：$1+\\dfrac14-\\dfrac32+b=0$，得 $b=\\dfrac14$。\n2. 配方：$x^2+\\left(y-\\dfrac32\\right)^2=\\dfrac94-\\dfrac14=2$，圓心 $C\\left(0,\\dfrac32\\right)$，半徑 $\\sqrt2$。\n3. $\\overrightarrow{CO}=\\left(0,-\\dfrac32\\right)$，$\\overrightarrow{CP}=\\left(1,\\dfrac12-\\dfrac32\\right)=(1,-1)$。\n4. 設夾角為 $\\theta$：$$\\begin{aligned}\\cos\\theta&=\\frac{\\overrightarrow{CO}\\cdot\\overrightarrow{CP}}{|\\overrightarrow{CO}||\\overrightarrow{CP}|}\\\\[2pt]&=\\frac{\\frac32}{\\frac32\\cdot\\sqrt2}=\\frac{\\sqrt2}{2}\\end{aligned}$$\n\n**答案**：$\\dfrac{\\sqrt2}{2}$\n\n**快解**：圓心的 $y$ 坐標直接由 $-3y$ 看出是 $\\dfrac32$，不必先求 $b$。$\\overrightarrow{CO}$ 指向正下方，$\\overrightarrow{CP}=(1,-1)$ 指向右下方 $45^\\circ$，夾角就是 $45^\\circ$。\n\n**常見錯誤**：把向量方向寫反，例如用 $\\overrightarrow{OC}$ 和 $\\overrightarrow{CP}$ 相乘，得到 $-\\dfrac{\\sqrt2}2$。兩個向量都要從 $C$ 出發，「終點減起點」。\n\n**評分重點（本站整理）**\n\n- 求出圓心 $C\\left(0,\\dfrac32\\right)$，並正確寫出 $\\overrightarrow{CO}$、$\\overrightarrow{CP}$。\n- 用內積公式或 $45^\\circ$ 夾角得到餘弦值 $\\dfrac{\\sqrt2}2$。",
+      "answer_display": "$\\dfrac{\\sqrt2}{2}$",
+      "check": {
+        "official": null,
+        "solver_a": "cos＝√2/2（C(0,3/2)，CO=(0,−3/2)，CP=(1,−1)）",
+        "solver_b": "cos＝√2/2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "constructed",
+      "unit": "微分（切線）、圓的切線",
+      "unit_tags": [
+        "derivatives",
+        "circle"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：兩圖形都通過 $P$，所以只要證明在 $P$ 點的切線斜率相同。拋物線用微分，圓用「切線垂直於過切點的半徑」。\n\n**詳解**\n\n1. $P\\left(1,\\dfrac12\\right)$ 在 $y=ax^2$ 上，得 $a=\\dfrac12$，$f(x)=\\dfrac12x^2$。\n2. $f'(x)=x$，所以 $y=f(x)$ 的圖形在 $P$ 點的切線斜率為 $f'(1)=1$。\n3. 圓 $\\Omega$ 的圓心為 $C\\left(0,\\dfrac32\\right)$，半徑 $\\overline{CP}$ 的斜率為 $$\\frac{\\frac12-\\frac32}{1-0}=-1$$\n4. 圓在 $P$ 點的切線垂直 $\\overline{CP}$，兩斜率的積為 $-1$，所以切線斜率為 $1$。\n5. 兩條切線都通過 $P$、斜率都是 $1$，所以是同一條直線 $y-\\dfrac12=1\\cdot(x-1)$，即 $y=x-\\dfrac12$。得證。\n\n**答案**：兩圖形在 $P$ 點的切線都是 $y=x-\\dfrac12$，故有共同的切線。\n\n**另解（只微分，不用半徑）**：$P$ 附近的下半圓為 $y=\\dfrac32-\\sqrt{2-x^2}$，$y'=\\dfrac{x}{\\sqrt{2-x^2}}$，$x=1$ 時 $y'=1$，與 $f'(1)$ 相同。\n\n**常見錯誤**：只說明「兩圖形都通過 $P$」，或只算出其中一條切線。證明題要寫出兩個斜率，並說明「過同一點且斜率相同，所以是同一條直線」。\n\n**評分重點（本站整理）**\n\n- 求出 $a=\\dfrac12$，用微分得到拋物線在 $P$ 點的切線斜率 $1$。\n- 說明圓的切線垂直半徑 $\\overline{CP}$，得到圓在 $P$ 點的切線斜率 $1$。\n- 有寫出結論：過同一點 $P$、斜率相同，所以切線相同。",
+      "answer_display": "兩圖形在 $P$ 點的切線都是 $y=x-\\dfrac12$，得證",
+      "check": {
+        "official": null,
+        "solver_a": "切線同為 y=x−1/2",
+        "solver_b": "切線同為 y=x−1/2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "constructed",
+      "unit": "積分的應用（面積）、圓",
+      "unit_tags": [
+        "integral_apps",
+        "circle"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：兩圖形都對稱於 $y$ 軸，所以在 $P\\left(1,\\dfrac12\\right)$ 與 $P'\\left(-1,\\dfrac12\\right)$ 相切，圍出的區域在 $-1\\le x\\le1$。面積是「下半圓弧減拋物線」的積分，其中 $\\sqrt{2-x^2}$ 的積分用圖形面積求。\n\n**詳解**\n\n1. 由前兩題，$f(x)=\\dfrac12x^2$，圓 $\\Omega:x^2+\\left(y-\\dfrac32\\right)^2=2$，下半圓弧為 $y=\\dfrac32-\\sqrt{2-x^2}$。\n2. 求交點與上下關係：拋物線上的點滿足 $x^2=2y$，它到圓心 $C$ 的距離平方為 $$\\begin{aligned}2y+\\left(y-\\frac32\\right)^2&=y^2-y+\\frac94\\\\[2pt]&=\\left(y-\\frac12\\right)^2+2\\ge2\\end{aligned}$$ 等號只在 $y=\\dfrac12$、即 $x=\\pm1$ 時成立。所以兩圖形只在 $x=\\pm1$ 相接，拋物線的其他點都在圓外。\n3. 在 $x=0$ 處，拋物線的高度為 $0$，下半圓弧的高度為 $\\dfrac32-\\sqrt2>0$，兩曲線在 $-1<x<1$ 沒有交點，上下關係不會改變，所以都是圓弧在上、拋物線在下。\n4. 面積 $$\\begin{aligned}&\\int_{-1}^{1}\\left(\\frac32-\\sqrt{2-x^2}-\\frac12x^2\\right)dx\\\\[2pt]=\\ &3-\\frac13-\\int_{-1}^{1}\\sqrt{2-x^2}\\,dx\\end{aligned}$$\n5. $\\displaystyle\\int_{-1}^{1}\\sqrt{2-x^2}\\,dx$ 是圓 $x^2+y^2=2$ 的上半圓下方、$-1\\le x\\le1$ 的面積。連接原點與 $(1,1)$、$(-1,1)$，可分成圓心角 $90^\\circ$ 的扇形（面積 $\\dfrac14\\cdot\\pi\\cdot2=\\dfrac\\pi2$）與左右兩個直角三角形（面積共 $2\\times\\dfrac12\\times1\\times1=1$），所以積分值為 $\\dfrac\\pi2+1$。\n6. 所求面積 $=3-\\dfrac13-\\left(\\dfrac\\pi2+1\\right)=\\dfrac53-\\dfrac\\pi2$。\n\n**答案**：$\\dfrac53-\\dfrac\\pi2$\n\n**快解（用弦切開）**：連 $\\overline{PP'}$（在直線 $y=\\dfrac12$ 上）。\n\n- 弦與拋物線圍成的面積：$\\displaystyle\\int_{-1}^1\\left(\\frac12-\\frac12x^2\\right)dx=1-\\frac13=\\frac23$。\n- 弦與下半圓弧圍成的弓形：由第 12 題，$\\overline{CO}$ 與 $\\overline{CP}$ 夾 $45^\\circ$，所以 $\\angle PCP'=90^\\circ$，弓形面積 $=$ 扇形 $-$ 三角形 $=\\dfrac\\pi2-\\dfrac12\\cdot\\sqrt2\\cdot\\sqrt2=\\dfrac\\pi2-1$。\n- 相減：$\\dfrac23-\\left(\\dfrac\\pi2-1\\right)=\\dfrac53-\\dfrac\\pi2$。\n\n**驗算**：$\\dfrac53-\\dfrac\\pi2\\approx1.6667-1.5708=0.0959>0$。區域是夾在兩條曲線間的細長部分，面積很小是合理的。\n\n**常見錯誤**：\n\n- 圓弧取成上半圓 $y=\\dfrac32+\\sqrt{2-x^2}$，正負號弄反。\n- 把扇形面積直接當成 $\\displaystyle\\int_{-1}^1\\sqrt{2-x^2}\\,dx$，漏掉兩個三角形。\n- 積分範圍寫成 $-\\sqrt2$ 到 $\\sqrt2$。兩曲線在 $x=\\pm1$ 就已經相接，圍成的區域到此為止。\n\n**評分重點（本站整理）**\n\n- 正確寫出下半圓弧 $y=\\dfrac32-\\sqrt{2-x^2}$ 與積分範圍 $-1$ 到 $1$。\n- 列出「上減下」的積分式，或說明用扇形、三角形拆解的方法。\n- 正確求出 $\\sqrt{2-x^2}$ 的積分或弓形面積，最後得到 $\\dfrac53-\\dfrac\\pi2$。",
+      "answer_display": "$\\dfrac53-\\dfrac\\pi2$",
+      "check": {
+        "official": null,
+        "solver_a": "5/3 − π/2",
+        "solver_b": "5/3 − π/2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "fill",
+      "unit": "圓錐曲線（橢圓的長軸）",
+      "unit_tags": [
+        "conics"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.51,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：橢圓上離中心最遠的兩點就是長軸的兩個端點。旋轉的中心是原點，所以 $\\Gamma'$ 的中心仍是原點，已知點到原點的距離就是半長軸長。\n\n**詳解**\n\n1. 點 $\\left(-\\dfrac53,\\dfrac{2\\sqrt5}{3}\\right)$ 到原點的距離為 $$\\sqrt{\\frac{25}{9}+\\frac{20}{9}}=\\sqrt5$$\n2. 這是半長軸長，所以長軸長為 $2\\sqrt5$。\n\n**答案**：$2\\sqrt5$（15-1 填 $2$、15-2 填 $5$）\n\n**常見錯誤**：求出 $\\sqrt5$ 就作答。$\\sqrt5$ 是中心到端點的距離，長軸長是兩端點之間的距離，要乘以 $2$。",
+      "answer_display": "$2\\sqrt5$",
+      "check": {
+        "official": {
+          "15-1": "2",
+          "15-2": "5"
+        },
+        "solver_a": {
+          "15-1": "2",
+          "15-2": "5"
+        },
+        "solver_b": {
+          "15-1": "2",
+          "15-2": "5"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "constructed",
+      "unit": "圓錐曲線（橢圓的短軸）、直線與坐標",
+      "unit_tags": [
+        "conics",
+        "coordinate_line"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：短軸通過中心，並且垂直長軸。長軸的方向由第 15 題的點就知道，所以短軸所在的直線可以直接寫出，再和 $\\Gamma'$ 求交點得到短軸長。\n\n**詳解**\n\n1. 長軸通過原點與 $\\left(-\\dfrac53,\\dfrac{2\\sqrt5}3\\right)$，斜率為 $\\dfrac{2\\sqrt5/3}{-5/3}=-\\dfrac{2\\sqrt5}{5}=-\\dfrac{2}{\\sqrt5}$。\n2. 短軸垂直長軸且通過原點，斜率為 $\\dfrac{\\sqrt5}{2}$，所以短軸所在的直線為 $y=\\dfrac{\\sqrt5}2x$，即 $\\sqrt5x-2y=0$。\n3. 代入 $40x^2+4\\sqrt5xy+41y^2=180$：$$\\begin{aligned}40x^2+10x^2+\\frac{205}{4}x^2&=180\\\\[2pt]\\frac{405}{4}x^2&=180\\\\[2pt]x^2&=\\frac{16}{9}\\end{aligned}$$\n4. 得 $x=\\pm\\dfrac43$，$y=\\pm\\dfrac{2\\sqrt5}3$（同號）。短軸端點到原點的距離為 $\\sqrt{\\dfrac{16}9+\\dfrac{20}9}=2$。\n5. 短軸長為 $2\\times2=4$。\n\n**答案**：短軸所在的直線為 $y=\\dfrac{\\sqrt5}{2}x$（即 $\\sqrt5x-2y=0$），短軸長為 $4$。\n\n**快解（求短軸長）**：令 $Q(x,y)=40x^2+4\\sqrt5xy+41y^2$。對任意兩個互相垂直的單位向量 $(p,q)$、$(-q,p)$，$$\\begin{aligned}&Q(p,q)+Q(-q,p)\\\\[2pt]=\\ &40(p^2+q^2)+41(p^2+q^2)=81\\end{aligned}$$ 若沿單位向量方向走距離 $d$ 到達橢圓，則 $d^2Q=180$。長軸方向 $d^2=5$，$Q=36$；所以短軸方向 $Q=81-36=45$，$d^2=\\dfrac{180}{45}=4$，$d=2$，短軸長 $4$。\n\n**常見錯誤**：\n\n- 把求出的半短軸長 $2$ 當成短軸長。\n- 垂直時只取倒數、忘了變號，把短軸斜率寫成 $-\\dfrac{\\sqrt5}2$。\n\n**評分重點（本站整理）**\n\n- 說明短軸通過原點且與長軸垂直，寫出直線方程式 $y=\\dfrac{\\sqrt5}2x$。\n- 將直線與 $\\Gamma'$ 聯立求出端點，或用其他正確方法求出半短軸長 $2$。\n- 結論寫出短軸長 $4$（不是半短軸長）。",
+      "answer_display": "直線 $y=\\dfrac{\\sqrt5}{2}x$（即 $\\sqrt5x-2y=0$），短軸長 $4$",
+      "check": {
+        "official": null,
+        "solver_a": "直線 y=(√5/2)x，短軸長 4",
+        "solver_b": "直線 y=(√5/2)x，短軸長 4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "constructed",
+      "unit": "矩陣（旋轉變換）、圓錐曲線",
+      "unit_tags": [
+        "conics",
+        "matrix"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：先求 $P'$，再把它「轉回去」$\\theta$ 角就是 $P$。$\\theta$ 的正弦、餘弦由長軸端點的對應得到：$\\Gamma$ 的長軸端點 $(0,\\sqrt5)$ 會轉到 $\\Gamma'$ 的長軸端點。\n\n**詳解**\n\n1. 求 $P'$：在 $\\Gamma'$ 中令 $y=0$，$40x^2=180$，$x^2=\\dfrac92$。因為 $x>0$，$P'\\left(\\dfrac{3\\sqrt2}{2},0\\right)$。\n2. 求 $\\theta$：$\\Gamma$ 的長軸在 $y$ 軸上，半長軸長為 $\\sqrt5$，端點 $(0,\\sqrt5)$ 旋轉後為 $$\\begin{aligned}&\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}\\begin{bmatrix}0\\\\\\sqrt5\\end{bmatrix}\\\\[2pt]=\\ &\\begin{bmatrix}-\\sqrt5\\sin\\theta\\\\\\sqrt5\\cos\\theta\\end{bmatrix}\\end{aligned}$$ 它必為 $\\Gamma'$ 的長軸端點 $\\left(-\\dfrac53,\\dfrac{2\\sqrt5}3\\right)$ 或 $\\left(\\dfrac53,-\\dfrac{2\\sqrt5}3\\right)$。\n3. 因為 $0<\\theta<\\pi$，$\\sin\\theta>0$，上面向量的 $x$ 坐標是負的，所以是前者：$$\\sin\\theta=\\frac{5}{3\\sqrt5}=\\frac{\\sqrt5}{3},\\quad\\cos\\theta=\\frac23$$\n4. 轉回去：$P$ 由 $P'$ 旋轉 $-\\theta$ 得到，$$\\begin{aligned}P&=\\begin{bmatrix}\\cos\\theta&\\sin\\theta\\\\-\\sin\\theta&\\cos\\theta\\end{bmatrix}\\begin{bmatrix}\\frac{3\\sqrt2}{2}\\\\[2pt]0\\end{bmatrix}\\\\[2pt]&=\\frac{3\\sqrt2}{2}\\begin{bmatrix}\\frac23\\\\[2pt]-\\frac{\\sqrt5}3\\end{bmatrix}=\\begin{bmatrix}\\sqrt2\\\\[2pt]-\\frac{\\sqrt{10}}{2}\\end{bmatrix}\\end{aligned}$$\n\n**答案**：$P\\left(\\sqrt2,-\\dfrac{\\sqrt{10}}2\\right)$\n\n**驗算**：$\\Gamma$ 的半長軸長 $\\sqrt5$、半短軸長 $2$，方程式為 $\\dfrac{x^2}{4}+\\dfrac{y^2}{5}=1$。代入 $P$：$\\dfrac24+\\dfrac{10/4}{5}=\\dfrac12+\\dfrac12=1$，符合。\n\n**另解（用長度，不寫矩陣）**：設 $P(x,y)$。$P$ 在 $\\Gamma$ 上，且旋轉不改變到原點的距離，所以 $$\\frac{x^2}4+\\frac{y^2}5=1,\\quad x^2+y^2=\\frac92$$ 解得 $x^2=2$、$y^2=\\dfrac52$。再決定正負號：$P$ 是由 $x$ 軸正向轉 $-\\theta$ 得到，$0<\\theta<\\pi$，所以 $P$ 在 $x$ 軸下方，$y<0$；又 $\\cos\\theta=\\dfrac23>0$，$\\theta$ 是銳角，所以 $x>0$。得 $P\\left(\\sqrt2,-\\dfrac{\\sqrt{10}}2\\right)$。\n\n**常見錯誤**：\n\n- 旋轉方向弄反，把 $P'$ 再逆時針轉 $\\theta$，得到 $\\left(\\sqrt2,\\dfrac{\\sqrt{10}}2\\right)$。題目是 $P$ 轉成 $P'$，求 $P$ 要順時針轉回去。\n- 把 $\\left(-\\dfrac53,\\dfrac{2\\sqrt5}3\\right)$ 除以 $\\sqrt5$ 後直接當成 $(\\cos\\theta,\\sin\\theta)$。$\\theta$ 是從 $y$ 軸正向轉過去的角，不是這個點的方向角。\n\n**評分重點（本站整理）**\n\n- 求出 $P'\\left(\\dfrac{3\\sqrt2}2,0\\right)$。\n- 由長軸端點的對應求出 $\\sin\\theta=\\dfrac{\\sqrt5}3$、$\\cos\\theta=\\dfrac23$，並用 $0<\\theta<\\pi$ 說明正負號。\n- 用反向旋轉（或長度與象限的判斷）正確求出 $P$ 的坐標。",
+      "answer_display": "$P\\left(\\sqrt2,-\\dfrac{\\sqrt{10}}{2}\\right)$",
+      "check": {
+        "official": null,
+        "solver_a": "P(√2, −√10/2)",
+        "solver_b": "P(√2, −√10/2)",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}
