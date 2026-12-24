@@ -45,6 +45,10 @@
   {"id": "gsat-math-*", "location": "全部選填題", "kind": "content", "status": "open",
    "detail": "舊課綱選填題的答案卡列號（⑭⑮…）存在 fill.official_cells；作答介面若要仿題本顯示圈號，需用 official_cells 而不是 cells 的「題號-格號」。批改規則與 108 課綱相同（每格全對才給分）。"},
   {"id": "gsat-math-*", "location": "tags.units", "kind": "tags", "status": "open",
-   "detail": "單元標籤是 108 課綱的封閉集合。舊課綱才有的內容（複數與複數平面：100 第7題、101 第10題、102 第B題；轉移矩陣：103 第G題、104 第G題；常態分布：101 第4題）暫標最接近的單元（real_numbers、trigonometry、matrix、probability、statistics），P4 抽題若要排除舊課綱專屬內容，需要另加標籤或以 era 過濾。"}
+   "detail": "單元標籤是 108 課綱的封閉集合。舊課綱才有的內容（複數與複數平面：100 第7題、101 第10題、102 第B題；轉移矩陣：103 第G題、104 第G題；常態分布：101 第4題）暫標最接近的單元（real_numbers、trigonometry、matrix、probability、statistics），P4 抽題若要排除舊課綱專屬內容，需要另加標籤或以 era 過濾。"},
+  {"id": "ast-matha-111", "location": "9, 10", "kind": "emphasis", "status": "open",
+   "detail": "第9題「大吉百貨」加專名號（底線）；第10題「一定要」「不要」為粗體加底線，JSON 未標示（理由同 gsat-matha-112 第5題）。"},
+  {"id": "ast-matha-111", "location": "9", "kind": "typography", "status": "open",
+   "detail": "題本在「…停止抽籤並得到紅包。」後換行另起一段（「我們可將每位顧客…」），JSON 接成一段；題意不受影響。"}
  ]
 }

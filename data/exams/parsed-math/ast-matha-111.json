@@ -1,0 +1,843 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-111",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "108課綱",
+ "year": 111,
+ "session": "regular",
+ "title": "111學年度分科測驗數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/111/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/111/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/111/answer.pdf"
+  ],
+  "answer_sheet": [
+   "data/raw/ceec/ast-matha/111/other.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/111/stats-1.xls",
+   "data/raw/ceec/ast-matha/111/stats-2.xls",
+   "data/raw/ceec/ast-matha/111/stats-3.xls",
+   "data/raw/ceec/ast-matha/111/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/111/scoring.pdf"
+  ]
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題有$n$個空格，須全部答對才給分，答錯不倒扣。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇（填）題（占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "points": 24,
+   "instructions": "說明︰本部分共有2題組，選填題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選填題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時，應以橡皮擦擦拭，切勿使用修正液（帶）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "設$a_{1},a_{2},a_{3},a_{4}$是首項為$10$、公比是$10$的等比數列。令$b=\\sum_{n=1}^{3} \\log_{a_{n}}a_{n+1}$，試選出正確的選項。",
+       "options": {
+        "1": "$2<b\\le 3$",
+        "2": "$3<b\\le 4$",
+        "3": "$4<b\\le 5$",
+        "4": "$5<b\\le 6$",
+        "5": "$6<b\\le 7$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "sequence"
+        ]
+       },
+       "stats": {
+        "P": 0.75,
+        "Ph": 0.95,
+        "Pl": 0.46,
+        "D": 0.49,
+        "options": {
+         "1": 0.05,
+         "2": 0.09,
+         "3": 0.75,
+         "4": 0.08,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "設$c$為實數使得三元一次方程組$\\begin{cases}x-y+z=0 \\\\ 2x+cy+3z=1 \\\\ 3x-3y+cz=0\\end{cases}$無解。試選出$c$之值。",
+       "options": {
+        "1": "$-3$",
+        "2": "$-2$",
+        "3": "$0$",
+        "4": "$2$",
+        "5": "$3$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_system"
+        ]
+       },
+       "stats": {
+        "P": 0.53,
+        "Ph": 0.8,
+        "Pl": 0.26,
+        "D": 0.54,
+        "options": {
+         "1": 0.08,
+         "2": 0.54,
+         "3": 0.06,
+         "4": 0.07,
+         "5": 0.24
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "坐標空間中$O$為原點，點$P$在第一卦限且$\\overline{OP}=1$。已知直線$OP$與$x$軸有一夾角為$45^{\\circ}$，且$P$點到$y$軸的距離為$\\frac{\\sqrt{6}}{3}$。試選出點$P$的$z$坐標。",
+       "options": {
+        "1": "$\\frac{1}{2}$",
+        "2": "$\\frac{\\sqrt{2}}{4}$",
+        "3": "$\\frac{\\sqrt{3}}{3}$",
+        "4": "$\\frac{\\sqrt{6}}{6}$",
+        "5": "$\\frac{\\sqrt{3}}{6}$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.86,
+        "Pl": 0.22,
+        "D": 0.64,
+        "options": {
+         "1": 0.02,
+         "2": 0.06,
+         "3": 0.27,
+         "4": 0.56,
+         "5": 0.08
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題8分。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "設多項式$f(x)=x^{3}+2x^{2}-2x+k$、$g(x)=x^{2}+ax+1$，其中$k,a$為實數。已知$g(x)$整除$f(x)$，且方程式$g(x)=0$有虛根。試選出為方程式$f(x)=0$的根之選項。",
+       "options": {
+        "1": "$-3$",
+        "2": "$0$",
+        "3": "$1$",
+        "4": "$\\frac{1+\\sqrt{-3}}{2}$",
+        "5": "$\\frac{3+\\sqrt{-5}}{2}$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "equation_roots",
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.87,
+        "Pl": 0.28,
+        "D": 0.59,
+        "T": 0.46,
+        "options": {
+         "1": 0.71,
+         "2": 0.13,
+         "3": 0.31,
+         "4": 0.8,
+         "5": 0.25
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "坐標平面上有一圖形$\\Gamma$，其方程式為$(x-1)^{2}+(y-1)^{2}=101$。試選出正確的選項。",
+       "options": {
+        "1": "$\\Gamma$與$x$軸負向、$y$軸負向分別交於$(-9,0)$、$(0,-9)$",
+        "2": "$\\Gamma$上$x$坐標最大的點是點$(11,0)$",
+        "3": "$\\Gamma$上的點與原點距離的最大值為$\\sqrt{2}+\\sqrt{101}$",
+        "4": "$\\Gamma$在第三象限的點之極坐標可用$[9,\\theta]$表示，其中$\\pi<\\theta<\\frac{3}{2}\\pi$",
+        "5": "$\\Gamma$經旋轉線性變換後，其圖形仍可用一個不含$xy$項的二元二次方程式表示"
+       },
+       "answer": [
+        "1",
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "trigonometry",
+         "matrix"
+        ]
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.73,
+        "Pl": 0.18,
+        "D": 0.55,
+        "T": 0.24,
+        "options": {
+         "1": 0.71,
+         "2": 0.38,
+         "3": 0.77,
+         "4": 0.28,
+         "5": 0.61
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "假設$2$階方陣$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$所代表的線性變換將坐標平面上三點$O(0,0),\\ A(1,0),\\ B(0,1)$分別映射到$O(0,0),\\ A'(3,\\sqrt{3}),\\ B'(-\\sqrt{3},3)$，並將與原點距離為1的點$C(x,y)$映射到點$C'(x',y')$。試選出正確的選項。",
+       "options": {
+        "1": "行列式$\\begin{vmatrix}a & b \\\\ c & d\\end{vmatrix}=6$",
+        "2": "$\\overline{OC'}=2\\sqrt{3}$",
+        "3": "$\\overrightarrow{OC}$和$\\overrightarrow{OC'}$的夾角為$60^{\\circ}$",
+        "4": "有可能$y=y'$",
+        "5": "若$x<y$則$x'<y'$"
+       },
+       "answer": [
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "vector_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.43,
+        "Ph": 0.68,
+        "Pl": 0.2,
+        "D": 0.48,
+        "T": 0.22,
+        "options": {
+         "1": 0.18,
+         "2": 0.83,
+         "3": 0.35,
+         "4": 0.59,
+         "5": 0.51
+        },
+        "omit": 0.0
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "假設$A,B$為一拋物線$\\Gamma$上兩點且其連線段通過$\\Gamma$的焦點$F$。設$A,F,B$在$\\Gamma$之準線上的投影分別為$A',F',B'$。試選出等於$\\frac{\\overline{A'F'}}{\\overline{A'A}}$的選項。（注意：此示意圖僅說明各點的相關位置，各點間距離關係並不正確）",
+       "options": {
+        "1": "$\\tan \\angle 1$，其中$\\angle 1=\\angle A'F'A$",
+        "2": "$\\sin \\angle 2$，其中$\\angle 2=\\angle AF'F$",
+        "3": "$\\sin \\angle 3$，其中$\\angle 3=\\angle A'AF$",
+        "4": "$\\cos \\angle 4$，其中$\\angle 4=\\angle F'FB$",
+        "5": "$\\tan \\angle 5$，其中$\\angle 5=\\angle FF'B$"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "f7",
+         "kind": "diagram",
+         "alt": "拋物線 Γ 與準線的示意圖（各點間距離關係並不正確）：左側鉛直線為準線，由上而下有 A′、F′、B′ 三點；拋物線 Γ 在準線右側，開口向右。A 在 Γ 的右上方，B 在 Γ 的下方，線段 AB 為實線，焦點 F 在線段 AB 上、位於 Γ 的開口內。水平虛線分別連接 A′ 與 A、F′ 與 F、B′ 與 B，另有虛線連接 F′ 與 A、F′ 與 B。圖上標出五個角：1 是 F′ 處 F′A′ 與 F′A 的夾角，2 是 F′ 處 F′A 與 F′F 的夾角，3 是 A 處 AA′ 與 AF 的夾角，4 是 F 處 FF′ 與 FB 的夾角，5 是 F′ 處 F′F 與 F′B 的夾角。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           378,
+           143,
+           532,
+           336
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-111/f7.png",
+         "width": 415,
+         "height": 529
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "conics",
+         "trigonometry"
+        ]
+       },
+       "stats": {
+        "P": 0.41,
+        "Ph": 0.63,
+        "Pl": 0.2,
+        "D": 0.43,
+        "T": 0.2,
+        "options": {
+         "1": 0.25,
+         "2": 0.27,
+         "3": 0.62,
+         "4": 0.46,
+         "5": 0.68
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "假設兩數列$\\langle a_{n}\\rangle$、$\\langle b_{n}\\rangle$，對所有正整數$n$都滿足$b_{n}+\\frac{4n-1}{n}<a_{n}<3b_{n}$。已知$\\lim_{n\\to \\infty}a_{n}=6$，試選出正確的選項。",
+       "options": {
+        "1": "$b_{n}<6-\\frac{4n-1}{n}$",
+        "2": "$b_{n}>\\frac{4n-1}{2n}$",
+        "3": "數列$\\langle b_{n}\\rangle$有可能發散",
+        "4": "$a_{10000}<6.1$",
+        "5": "$a_{10000}>5.9$"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series"
+        ]
+       },
+       "stats": {
+        "P": 0.19,
+        "Ph": 0.25,
+        "Pl": 0.14,
+        "D": 0.11,
+        "T": 0.04,
+        "options": {
+         "1": 0.64,
+         "2": 0.58,
+         "3": 0.3,
+         "4": 0.64,
+         "5": 0.48
+        },
+        "omit": 0.01
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：第9題至第11題，每題6分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "fill",
+       "stem": "大吉百貨春節期間準備許多紅包讓顧客抽籤得紅包，並宣稱活動會一直持續到送出所有的紅包。抽籤的籤筒內有5支籤、其中只有1支籤有標示「大吉」，且每支籤被抽中的機會均等。每位顧客從籤筒中抽取一支籤記錄後，將籤放回籤筒再抽下一回，最多抽取3回。當抽取過程中出現連續兩回抽中「大吉」，則該顧客停止抽籤並得到紅包。我們可將每位顧客抽籤是否得到紅包視為一次伯努力試驗。設整個活動第一個得到紅包的顧客是第$X$位抽籤的顧客，並以$E(X)$表示隨機變數$X$的期望值，則[[FILL]]。（四捨五入到整數位）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "template": "E(X)=[[9-1]][[9-2]]",
+        "answer_cells": {
+         "9-1": "1",
+         "9-2": "4"
+        },
+        "answer_latex": "E(X)=14"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometric_dist",
+         "probability",
+         "random_variable"
+        ]
+       },
+       "stats": {
+        "P": 0.33,
+        "Ph": 0.65,
+        "Pl": 0.06,
+        "D": 0.59
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "fill",
+       "stem": "老師要求班上學藝安排在下週一、二、三、四這$4$天，發完國、英、數、社、自共$5$張複習卷，每天至少發其中一科的卷子給同學帶回家練習，隔天繳交。由於週二有國、英兩門課，國文老師要求國文的卷子一定要在週一發出以便檢討；而英文老師因為當天另有指派作業，所以要求英文的卷子不要在週二發出。依此要求，學藝共有[[FILL]]種安排方式。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "template": "[[10-1]][[10-2]]",
+        "answer_cells": {
+         "10-1": "4",
+         "10-2": "2"
+        },
+        "answer_latex": "42"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "stats": {
+        "P": 0.14,
+        "Ph": 0.29,
+        "Pl": 0.03,
+        "D": 0.26
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "fill",
+       "stem": "在複數平面上，複數$z$在第一象限且滿足$|z|=1$以及$\\left|\\frac{-3+4i}{5}-z^{3}\\right|=\\left|\\frac{-3+4i}{5}-z\\right|$，其中$i=\\sqrt{-1}$。若$z$的實部為$a$、虛部為$b$，則[[FILL]]。（化為最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3",
+         "11-4",
+         "11-5"
+        ],
+        "template": "a=\\frac{\\sqrt{[[11-1]]}}{[[11-2]]},\\ b=\\frac{[[11-3]]\\sqrt{[[11-4]]}}{[[11-5]]}",
+        "answer_cells": {
+         "11-1": "5",
+         "11-2": "5",
+         "11-3": "2",
+         "11-4": "5",
+         "11-5": "5"
+        },
+        "answer_latex": "a=\\frac{\\sqrt{5}}{5},\\ b=\\frac{2\\sqrt{5}}{5}"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "stats": {
+        "P": 0.16,
+        "Ph": 0.41,
+        "Pl": 0.01,
+        "D": 0.4
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "instructions": "說明︰本部分共有2題組，選填題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。選填題與「非選擇題作圖部分」使用 2B 鉛筆作答，更正時，應以橡皮擦擦拭，切勿使用修正液（帶）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "12-14題為題組",
+     "stem": "有一積木（如圖），其中$ACFD$和$ABED$是兩個全等的等腰梯形，$BCFE$是一個矩形。設$A$點在直線$BC$的投影為$M$且在平面$BCFE$的投影為$P$。已知$\\overline{AD}=30$、$\\overline{CF}=40$、$\\overline{AP}=15$且$\\overline{BC}=10$。將平面$BCFE$置於水平桌面上，且將與$BCFE$平行的平面稱為水平面。試回答下列問題。",
+     "figures": [
+      {
+       "id": "f12",
+       "kind": "diagram",
+       "alt": "積木 ABC−DEF 的立體示意圖：上方是一條稜 DA（D 在左、A 在右）；底面是四邊形 BCFE，F 在左前、C 在右前、B 在右後、E 在左後。稜 DF、AC、AB、FC、CB 為實線，被遮住的稜 DE、EF、EB 為虛線。M 是線段 BC 上標出的一點。圖上沒有標示長度，也沒有畫出點 P。",
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         378,
+         234,
+         528,
+         318
+        ]
+       },
+       "file": "data/exams/figures-math/ast-matha-111/f12.png",
+       "width": 385,
+       "height": 216
+      }
+     ],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "fill",
+       "stem": "利用$\\overline{AD}$在平面$BCFE$的投影長為30，可得[[FILL]]。（選填題，2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "fill": {
+        "cells": [
+         "12-1"
+        ],
+        "official_cells": [
+         "12"
+        ],
+        "template": "\\tan \\angle AMP=[[12-1]]",
+        "answer_cells": {
+         "12-1": "3"
+        },
+        "answer_latex": "\\tan \\angle AMP=3"
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometry",
+         "trigonometry",
+         "space_line_plane"
+        ]
+       },
+       "stats": {
+        "P": 0.82,
+        "Ph": 0.97,
+        "Pl": 0.59,
+        "D": 0.38
+       }
+      },
+      {
+       "no": 13,
+       "label": "13",
+       "type": "constructed",
+       "stem": "令$Q$為$\\overline{FC}$上一點，滿足$\\overrightarrow{AQ}$與$\\overrightarrow{DF}$平行。利用$\\Delta ABC$、$\\Delta ACQ$為全等三角形，證明若水平面$W$介於$A,P$之間且與$A$的距離為$x$，則$W$與此積木所截的矩形區域之面積為$20x+\\frac{4}{9}x^{2}$。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometry",
+         "space_line_plane"
+        ]
+       }
+      },
+      {
+       "no": 14,
+       "label": "14",
+       "type": "constructed",
+       "stem": "將線段$\\overline{AP}$的$n$等分點沿著向量$\\overrightarrow{AP}$的方向依序設為$A=P_{0},P_{1},\\ldots,P_{n-1},P_{n}=P$。在每一個分段$\\overline{P_{k-1}P_{k}}$，考慮以通過$P_{k}$的水平面與此積木所截的矩形為底、$\\overline{P_{k-1}P_{k}}$為高，所形成的長方體。請利用此切片方法寫下估計此積木體積的黎曼和（不需化簡），且以定積分形式表示此積木的體積並求其值。（非選擇題，6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "integral_apps"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    },
+    {
+     "id": "s4g2",
+     "group_label": "15-17題為題組",
+     "stem": "考慮坐標平面上之向量$\\overrightarrow{a}$、$\\overrightarrow{b}$滿足$|\\overrightarrow{a}|+|\\overrightarrow{b}|=9$以及$|\\overrightarrow{a}-\\overrightarrow{b}|=7$。若令$|\\overrightarrow{a}|=x$，其中$1<x<8$，且令$\\overrightarrow{a}$、$\\overrightarrow{b}$的夾角為$\\theta$，則利用向量$\\overrightarrow{a}$、$\\overrightarrow{b}$、$\\overrightarrow{a}-\\overrightarrow{b}$所形成的三角形，可將$\\cos \\theta$以$x$表示成$\\frac{c}{9x-x^{2}}+d$，其中$c$、$d$為常數且$c>0$。令此表示式為$f(x)$，且其定義域為$\\{x\\mid 1<x<8\\}$。試回答下列問題。",
+     "figures": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "constructed",
+       "stem": "求$f(x)$及其導函數。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "vector_plane",
+         "trigonometry"
+        ]
+       }
+      },
+      {
+       "no": 16,
+       "label": "16",
+       "type": "constructed",
+       "stem": "說明$f(x)$在定義域中遞增、遞減的情況。並說明$x$為多少時$\\overrightarrow{a}$、$\\overrightarrow{b}$的夾角$\\theta$最大。（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps",
+         "trigonometry"
+        ]
+       }
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "constructed",
+       "stem": "利用$f(x)$的一次估計（一次近似），求當$x=4.96$時，$\\cos \\theta$約為多少？（非選擇題，4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps"
+        ]
+       }
+      }
+     ],
+     "tables": []
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [
+  "1. 首項為$a$，公差為$d$的等差數列前$n$項之和為$S=\\frac{n(2a+(n-1)d)}{2}$",
+  "首項為$a$，公比為$r\\ (r\\ne 1)$的等比數列前$n$項之和為$S=\\frac{a(1-r^{n})}{1-r}$",
+  "2. 級數和：$\\sum_{k=1}^{n} k^{2}=\\frac{n(n+1)(2n+1)}{6}$；$\\sum_{k=1}^{n} k^{3}=\\left(\\frac{n(n+1)}{2} \\right)^{2}$",
+  "3. 三角函數的和角公式：$\\sin (A+B)=\\sin A\\cos B+\\cos A\\sin B$",
+  "$\\cos (A+B)=\\cos A\\cos B-\\sin A\\sin B$",
+  "$\\tan (A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}$",
+  "4. $\\Delta ABC$的正弦定理：$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$（$R$為$\\Delta ABC$外接圓半徑）",
+  "$\\Delta ABC$的餘弦定理：$c^{2}=a^{2}+b^{2}-2ab\\cos C$",
+  "5. 一維數據$X:x_{1},x_{2},\\cdots,x_{n}$，",
+  "算術平均數$\\mu_{X}=\\frac{1}{n}\\sum_{i=1}^{n} x_{i}$；標準差$\\sigma_{X}=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu_{X})^{2}}=\\sqrt{\\frac{1}{n}(\\sum_{i=1}^{n} x_{i}^{2}-n\\mu_{X}^{2})}$",
+  "6. 二維數據$(X,Y):(x_{1},y_{1}),(x_{2},y_{2}),\\cdots,(x_{n},y_{n})$，",
+  "相關係數$r_{X,Y}=\\frac{\\sum_{i=1}^{n} (x_{i}-\\mu_{X})(y_{i}-\\mu_{Y})}{n\\sigma_{X}\\sigma_{Y}}$",
+  "最適直線（迴歸直線）方程式$y-\\mu_{Y}=r_{X,Y}\\frac{\\sigma_{Y}}{\\sigma_{X}}(x-\\mu_{X})$",
+  "7. 參考數值：$\\sqrt{2}\\approx 1.414,\\ \\sqrt{3}\\approx 1.732,\\ \\sqrt{5}\\approx 2.236,\\ \\sqrt{6}\\approx 2.449,\\ \\pi \\approx 3.142$",
+  "$\\sin 23^{\\circ}\\approx 0.40,\\ \\sin 37^{\\circ}\\approx 0.60,\\ \\sin 53^{\\circ}\\approx 0.80,\\ \\cos 23^{\\circ}\\approx 0.92,\\ \\cos 37^{\\circ}\\approx 0.80,\\ \\cos 53^{\\circ}\\approx 0.60$",
+  "8. 對數值：$\\log 2\\approx 0.3010,\\ \\log 3\\approx 0.4771,\\ \\log 5\\approx 0.6990,\\ \\log 7\\approx 0.8451$",
+  "9. 若$X\\sim B(n,p)$為二項分布，則期望值$E(X)=np$，變異數$Var(X)=np(1-p)$；",
+  "若$X\\sim G(p)$為幾何分布，則期望值$E(X)=\\frac{1}{p}$，變異數$Var(X)=\\frac{1-p}{p^{2}}$。"
+ ],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（Word 版題本，MathType→LaTeX）產生骨架，答案取自 answer.pdf（pdftotext）；逐題以 pdftoppm 頁面影像人工校對",
+  "issues": [],
+  "verified_by": "visual-check",
+  "corrections": []
+ }
+}
