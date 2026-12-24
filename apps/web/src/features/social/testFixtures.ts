@@ -49,6 +49,6 @@ export const MINI_SOCIAL: SocialPaper = {
 export const MINI_SOCIAL_INDEX: SocialIndex = {
   version: 'test', count: 1,
   papers: [
-    { id: 'gsat-social-115', subject: 'social', year: 115, session: 'regular', title: MINI_SOCIAL.title, time_minutes: 110, full_score: 12, question_count: 5, single_count: 4, constructed_count: 1, auto_max: 8, manual_max: 4, has_stats: true, subjects: { history: 2, geography: 2, civics: 1 }, sections: [] },
+    { id: 'gsat-social-115', subject: 'social', year: 115, session: 'regular', title: MINI_SOCIAL.title, time_minutes: 110, full_score: 12, question_count: 5, single_count: 4, constructed_count: 1, auto_max: 8, manual_max: 4, has_stats: true, solution_count: 0, subjects: { history: 2, geography: 2, civics: 1 }, sections: [] },
   ],
 };

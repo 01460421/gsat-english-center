@@ -141,6 +141,7 @@
 
 - `data/social/index.json`：每份卷子的摘要（題數、三個分科的題數、單選滿分）。
 - `data/social/{id}.json`：去掉 `sources`、`extraction`、圖的 `source` 與 `rights_check`；`file` 換成相對 `/data/` 的路徑。
+- `data/social/solutions/{id}.json`、`data/social/units.json`：本站詳解與單元清單，格式見 [social-solutions-guide.md](social-solutions-guide.md)。
 - `data/social/figures/{id}/…`：圖檔原樣複製；`removed` 的圖不複製，輸出的 `file` 是空字串（步驟見 [design/social.md](design/social.md)「下架一張圖」）。
 
 型別、型別檢查與批改在 `packages/shared/src/social-exam.ts`。

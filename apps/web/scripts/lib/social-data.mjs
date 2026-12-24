@@ -4,11 +4,15 @@
  *
  *   social/index.json              每份卷子的摘要（年度、題數、三個分科的題數、單選滿分）
  *   social/{id}.json               一份卷子（去掉 sources、extraction；圖去掉 PDF 座標，file 換成相對 /data/ 的路徑）
+ *   social/solutions/{id}.json     本站詳解（data/exams/social-solutions/{id}.json；沒有詳解檔時 items 是空的）
+ *   social/units.json              詳解用的單元清單（data/exams/social-units.json）
  *   social/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-social/ 原樣複製；照片是 .jpg）
  *
  * 官方非選擇題參考答案、評分原則、評分標準不輸出：試題檔本來就不收（tools/validate_social_exam.py 擋），這裡輸出前再檢查一次。
  * 圖的 rights_check（要確認出處）只給維護者看，不輸出；清單在 data/exams/parsed-social-todo.json。
- * 前端型別在 packages/shared/src/social-exam.ts。
+ * 詳解（gsat-social-solutions/v1，docs/social-solutions-guide.md，tools/validate_social_solutions.py 檢查）只輸出複核過的題目，
+ * 去掉 check、flags；其他的略過並印出警告，不讓建置失敗。
+ * 前端型別在 packages/shared/src/social-exam.ts、social-solutions.ts。
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -27,6 +31,19 @@ const ITEM_TYPES = new Set(['single', 'constructed']);
 const FIGURE_EXTENSIONS = new Set(['.png', '.jpg']);
 /** 不能公開的欄位（官方的非選擇題參考答案、評分標準）。 */
 const BANNED_KEYS = new Set(['scoring_notes', 'reference_answer', 'official_answer', 'rubric', 'scoring_criteria', 'solution_official']);
+
+export const SOCIAL_SOLUTIONS_SCHEMA = 'gsat-social-solutions/v1';
+export const SOCIAL_UNITS_SCHEMA = 'gsat-social-units/v1';
+/** 詳解輸出的欄位；check、flags 只給維護者看。 */
+const SOLUTION_FIELDS = [
+  'no', 'type', 'subject', 'units', 'tested', 'reading', 'reasoning', 'wrong_options', 'answer_display',
+  'model_answer', 'self_check', 'takeaway', 'common_mistake', 'time_sensitive',
+];
+/** 複核過、可以公開的 check.status。 */
+const PUBLISHED_STATUS = new Set(['passed', 'resolved']);
+/** 還沒解決的 flag：不管 status 寫什麼都不公開。 */
+const WITHHOLD_SEVERITIES = new Set(['needs_check', 'owner_review']);
+const BANNED_SOLUTION_WORDS = ['大考中心', '大學入學考試中心', 'CEEC', '評分原則', '參考答案'];
 
 /** @typedef {Record<string, unknown>} JsonObject */
 /** @typedef {{ repoRoot: string, assets: Map<string, string>, relative: (f: string) => string }} Context */
@@ -137,8 +154,66 @@ export function socialPaperDetail(raw, file, ctx) {
   };
 }
 
-/** @param {ReturnType<typeof socialPaperDetail>} d */
-export function socialPaperSummary(d) {
+/**
+ * 單元清單。
+ * @param {unknown} raw @param {string} at
+ */
+export function socialUnits(raw, at) {
+  check(isObject(raw) && raw.schema === SOCIAL_UNITS_SCHEMA && Array.isArray(raw.units), `${at}：schema 應該是 ${SOCIAL_UNITS_SCHEMA}，並且有 units`);
+  const seen = new Set();
+  return raw.units.map((u) => {
+    check(isObject(u) && ['id', 'theme', 'name'].every((k) => typeof u[k] === 'string' && u[k] !== ''), `${at}：單元缺 id、theme 或 name`);
+    check(SUBJECTS.includes(String(u.subject)) && ['senior', 'junior'].includes(String(u.stage)), `${at} ${u.id}：subject 或 stage 不對`);
+    check(!seen.has(u.id), `${at}：單元 ${u.id} 重複`);
+    seen.add(u.id);
+    return { id: u.id, subject: u.subject, stage: u.stage, theme: u.theme, name: u.name };
+  });
+}
+
+/**
+ * 一卷的詳解 → 前端的詳解（依題號）。不能公開或格式不對的題目記在 skipped。
+ * @param {unknown} raw @param {ReturnType<typeof socialPaperDetail>} paper @param {Set<unknown>} unitIds @param {string} at
+ */
+export function socialSolutions(raw, paper, unitIds, at) {
+  check(isObject(raw) && raw.schema === SOCIAL_SOLUTIONS_SCHEMA && Array.isArray(raw.items), `${at}：schema 應該是 ${SOCIAL_SOLUTIONS_SCHEMA}，並且有 items`);
+  check(raw.paper_id === paper.id, `${at}：paper_id 應該是 ${paper.id}`);
+  const itemByNo = new Map(
+    paper.sections.flatMap((s) => s.groups.flatMap((g) => g.items.map((it) => /** @type {[unknown, JsonObject]} */ ([/** @type {JsonObject} */ (it).no, it])))),
+  );
+  /** @type {Record<string, JsonObject>} */
+  const items = {};
+  /** @type {string[]} */
+  const skipped = [];
+  for (const x of raw.items) {
+    const item = isObject(x) ? itemByNo.get(x.no) : undefined;
+    if (!isObject(x) || !item) {
+      skipped.push(`題號 ${isObject(x) ? String(x.no) : '（格式不對）'} 不在卷子裡`);
+      continue;
+    }
+    const reason = solutionProblem(x, item, unitIds) ?? (items[String(x.no)] ? '重複' : null);
+    if (reason) skipped.push(`第 ${String(x.no)} 題${reason}`);
+    else items[String(x.no)] = Object.fromEntries(SOLUTION_FIELDS.map((k) => [k, x[k]]));
+  }
+  return { items, skipped };
+}
+
+/** 這題詳解不能公開的原因；可以公開回傳 null。 @param {JsonObject} x @param {JsonObject} item @param {Set<unknown>} unitIds */
+function solutionProblem(x, item, unitIds) {
+  if (!isObject(x.check) || !PUBLISHED_STATUS.has(String(x.check.status))) return '還沒複核';
+  if (!Array.isArray(x.flags) || x.flags.some((f) => !isObject(f) || WITHHOLD_SEVERITIES.has(String(f.severity)))) return '還有待確認的 flag';
+  const missing = SOLUTION_FIELDS.filter((k) => x[k] === undefined);
+  if (missing.length > 0) return `缺欄位 ${missing.join('、')}`;
+  if (x.type !== item.type || x.subject !== item.subject) return '的 type 或 subject 和試題不同';
+  if (item.type === 'single' && x.answer_display !== item.answer) return '的答案和官方答案不同';
+  if (item.type === 'constructed' && !isObject(x.model_answer)) return '沒有 model_answer';
+  if (!Array.isArray(x.units) || x.units.length === 0 || !x.units.every((u) => unitIds.has(u))) return '的單元不在清單裡';
+  const text = JSON.stringify(SOLUTION_FIELDS.map((k) => x[k]));
+  const banned = BANNED_SOLUTION_WORDS.find((w) => text.includes(w));
+  return banned ? `含禁止字詞「${banned}」` : null;
+}
+
+/** @param {ReturnType<typeof socialPaperDetail>} d @param {number} [solutionCount] */
+export function socialPaperSummary(d, solutionCount = 0) {
   let singleCount = 0;
   let constructedCount = 0;
   let autoMax = 0;
@@ -175,34 +250,54 @@ export function socialPaperSummary(d) {
     auto_max: autoMax,
     manual_max: manualMax,
     has_stats: hasStats,
+    solution_count: solutionCount,
     subjects,
     sections,
   };
 }
 
+/** @param {string} file @param {(f: string) => string} relative @returns {unknown} */
+function readJson(file, relative) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (err) {
+    throw new SocialDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+/** @param {string} dir */
+function listJson(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+}
+
 /**
- * 讀全部卷子，產生要輸出的檔案（新的年度在前）。
- * @param {{ parsedDir: string, repoRoot: string, relative: (f: string) => string }} opts
+ * 讀全部卷子與詳解，產生要輸出的檔案（新的年度在前）。詳解目錄可以不存在。
+ * @param {{ parsedDir: string, solutionsDir: string, unitsFile: string, repoRoot: string, relative: (f: string) => string }} opts
  */
-export function buildSocialData({ parsedDir, repoRoot, relative }) {
+export function buildSocialData({ parsedDir, solutionsDir, unitsFile, repoRoot, relative }) {
   /** @type {Map<string, string>} 輸出路徑 → 來源圖檔 */
   const assets = new Map();
-  const inputs = existsSync(parsedDir)
-    ? readdirSync(parsedDir)
-        .filter((f) => f.endsWith('.json'))
-        .sort()
-        .map((f) => path.join(parsedDir, f))
-    : [];
-  const papers = inputs.map((file) => {
-    /** @type {unknown} */
-    let raw;
-    try {
-      raw = JSON.parse(readFileSync(file, 'utf8'));
-    } catch (err) {
-      throw new SocialDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
-    }
-    return socialPaperDetail(raw, file, { repoRoot, assets, relative });
-  });
+  /** @type {string[]} */
+  const warnings = [];
+  const units = socialUnits(readJson(unitsFile, relative), relative(unitsFile));
+  const unitIds = new Set(units.map((u) => u.id));
+  const inputs = listJson(parsedDir).map((f) => path.join(parsedDir, f));
+  const papers = inputs.map((file) => socialPaperDetail(readJson(file, relative), file, { repoRoot, assets, relative }));
   papers.sort((a, b) => Number(b.year) - Number(a.year));
-  return { inputs, papers, summaries: papers.map(socialPaperSummary), assets };
+  inputs.push(unitsFile);
+  const solutions = papers.map((d) => {
+    const file = path.join(solutionsDir, `${d.id}.json`);
+    if (!existsSync(file)) return { id: d.id, count: 0, items: {} };
+    inputs.push(file);
+    const { items, skipped } = socialSolutions(readJson(file, relative), d, unitIds, relative(file));
+    for (const s of skipped) warnings.push(`${relative(file)}：${s}（不輸出）`);
+    return { id: d.id, count: Object.keys(items).length, items };
+  });
+  for (const name of listJson(solutionsDir)) {
+    if (!papers.some((d) => `${d.id}.json` === name)) warnings.push(`${relative(path.join(solutionsDir, name))}：檔名對不到卷子（不輸出）`);
+  }
+  return { inputs, papers, summaries: papers.map((d, i) => socialPaperSummary(d, solutions[i]?.count)), units, solutions, assets, warnings };
 }
