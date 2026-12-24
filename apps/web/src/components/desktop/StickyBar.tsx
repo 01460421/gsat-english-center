@@ -1,6 +1,6 @@
 /**
  * 列表頁的 sticky 篩選列（docs/design/desktop-ui.md §3.3、§4.7）：篩選膠囊、頁內跳轉、筆數放在這裡，捲動後仍看得到。
- * 只在 ≥ lg 黏住（全部樣式帶 lg: 前綴），撐滿內容區（page-bar），並把自己的高度寫進 <html> 的 --sticky-bar-h，給：
+ * 只在 ≥ lg 黏住（全部樣式帶 lg: 前綴），底色鋪滿 main、內容對齊頁面左右緣（page-bar），並把自己的高度寫進 <html> 的 --sticky-bar-h，給：
  *   - html 的 scroll-padding-top：Tab、錨點跳轉時內容不會被篩選列蓋住（WCAG 2.4.11）；
  *   - DataTable 的 sticky 表頭的 top；/words 篩選欄的 top 與 max-h。
  *
@@ -16,7 +16,7 @@ import { useCallback, useRef, type ReactNode, type RefObject } from 'react';
 import { useIsDesktop } from '../../lib/media';
 import { useStickyHeightVar } from './scroll';
 
-const STICKY_BAR_BASE = 'lg:sticky lg:z-10 lg:page-bar lg:border-b lg:border-line lg:bg-bg/95 lg:py-2 lg:backdrop-blur';
+const STICKY_BAR_BASE = 'lg:sticky lg:z-10 lg:page-bar lg:bg-bg/95 lg:py-2 lg:backdrop-blur';
 export const STICKY_BAR_CLASS = `lg:top-0 ${STICKY_BAR_BASE}`;
 const COLLAPSING_TOP = 'lg:top-[calc(-1*var(--sticky-bar-hide,0px))] lg:has-[[data-bar-head]_:focus-visible]:top-0';
 

@@ -370,7 +370,7 @@ export default function BankMockSection() {
       ref={sectionRef}
       id="bank-mock"
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 space-y-5 border-t border-line pt-6 pb-2 lg:max-w-[60rem]"
+      className="scroll-mt-20 space-y-5 border-t border-line pt-6 pb-2"
     >
       <div className="space-y-1">
         <h2 ref={headingRef} id={`${id}-title`} tabIndex={-1} className="text-section font-bold">
@@ -386,7 +386,7 @@ export default function BankMockSection() {
 
       <fieldset className="min-w-0">
         <legend className="mb-2 font-semibold">難度</legend>
-        <div className={`${choiceListCls} max-w-xl`}>
+        <div className={`${choiceListCls} max-w-xl lg:max-w-none`}>
           {tiers.map(({ tier: t, unavailable, estimate }) => (
             <label
               key={t}

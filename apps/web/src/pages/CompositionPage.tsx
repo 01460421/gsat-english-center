@@ -113,11 +113,10 @@ export default function CompositionPage() {
   if (isDesktop) {
     return (
       <article>
-        <PageHeader page={page} className="lg:bleed lg:[&>p]:max-w-3xl" />
-        {/* 整塊放寬；沒放寬的說明區塊（InfoSection）維持 944px，但靠左對齊放寬的欄，和列表、頁尾同一條左緣（§16.7）。 */}
-        <div className="bleed grid grid-cols-1 gap-4 [&>section]:max-w-[59rem]">
+        <PageHeader page={page} />
+        <div className="grid grid-cols-1 gap-4">
           {/* sticky 篩選列和列表在同一個區塊裡（grid 的項目裡的 sticky 只在自己那一格作用）。 */}
-          <div className="space-y-8 [&_footer]:max-w-3xl [&_p]:max-w-3xl">
+          <div className="space-y-8 max-lg:[&_footer]:max-w-3xl max-lg:[&_p]:max-w-3xl">
             <ListJumpBar
               links={[
                 { href: '#bank-questions', label: '本站仿真題' },

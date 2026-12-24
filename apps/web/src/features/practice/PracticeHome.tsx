@@ -10,7 +10,7 @@
  *   - lg 起選單改成「題型 × 難度」矩陣表格（useMediaQuery 二選一，R3），每格兩行：難度、「25 組」或「已做 3／25・72%」；
  *     連結的可存取名稱一字不改（「詞彙題・穩定基礎：25 組，已做 3 組」，答對率放 aria-describedby），沒有題組的格仍是
  *     role="group"、名稱「…：出題中」（tests/practice.spec.ts、overview.spec.ts 用這些名稱）；
- *   - main ≥ ws（58.5rem）放寬（bleed）成兩欄：左邊選單、寫作與進度，右欄（不 sticky）是「三種難度給誰」、「AI 題目怎麼來的」與
+ *   - main ≥ ws（58.5rem）排成兩欄：左邊選單、寫作與進度，右欄（不 sticky）是「三種難度給誰」、「AI 題目怎麼來的」與
  *     本站仿真中譯英、作文的連結。這一頁沒有輸入框，依 useMainTier 換樹沒有焦點問題（R4）。
  */
 import { ChevronRight } from 'lucide-react';
@@ -396,9 +396,9 @@ export default function PracticeHome() {
     </>
   );
   if (ws) {
-    // 桌機 ws 寬度：放寬成兩欄，DOM 順序是頁首 → 選單、寫作、進度 → 右欄。
+    // 桌機 ws 寬度：兩欄，DOM 順序是頁首 → 選單、寫作、進度 → 右欄。
     return (
-      <article className="bleed">
+      <article>
         <PageHeader page={getPage('/practice')} />
         <div className="grid grid-cols-[minmax(0,1fr)_18rem] items-start gap-12">
           <div className="min-w-0 space-y-6">{main}</div>

@@ -51,9 +51,9 @@ export default function EssayListPage() {
   const isDesktop = useIsDesktop();
   const [slot, slotRef] = useSlotTarget();
   if (isDesktop) {
-    // 桌機（docs/design/desktop-ui.md §5.6）：返回連結、標題、來源分頁與篩選收成一列 sticky 篩選列；整頁放寬，段落限寬。
+    // 桌機（docs/design/desktop-ui.md §5.6）：返回連結、標題、來源分頁與篩選收成一列 sticky 篩選列；段落限寬。
     return (
-      <article className="bleed [&_footer]:max-w-3xl [&_p]:max-w-3xl">
+      <article className="max-lg:[&_footer]:max-w-3xl max-lg:[&_p]:max-w-3xl">
         <title>{`英文作文題目｜${APP_NAME}`}</title>
         <WritingListBar title="英文作文題目" kind="essay" current="exam" slotRef={slotRef} />
         <p className="mt-4 text-muted">{INTRO}</p>

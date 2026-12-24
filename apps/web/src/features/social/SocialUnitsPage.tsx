@@ -220,7 +220,7 @@ function UnitPractice({ promise }: { promise: Promise<SocialUnitPractice | null>
         <p className={calloutCls}>111–115 學年度的學測沒有考這個單元。</p>
       ) : (
         <AttemptContext value={store}>
-          <div key={round} className="space-y-8 lg:max-w-3xl">
+          <div key={round} className="space-y-8">
             <PracticeBody practice={practice} onReset={reset} />
           </div>
         </AttemptContext>

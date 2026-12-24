@@ -13,7 +13,7 @@ import { BackendStatus } from '../components/BackendStatus';
 import { AI_NOTE_TEXT } from '../components/ui/AiNote';
 import { btn } from '../components/ui/buttons';
 import { signedIn, useMe } from '../lib/api';
-import { useIsDesktop, useMainTier } from '../lib/media';
+import { useIsDesktop } from '../lib/media';
 import { AskBox } from '../features/home/AskBox';
 import { documentTitle, getPage } from '../modules';
 
@@ -97,7 +97,6 @@ function ListPlaceholder() {
 const headingCls = 'text-section font-bold';
 
 export default function HomePage() {
-  const { ws } = useMainTier();
   const isDesktop = useIsDesktop();
   const { me } = useMe();
   const name = signedIn(me)?.user.display_name;
@@ -106,10 +105,10 @@ export default function HomePage() {
   const [text, setText] = useState('');
   const ask = <AskBox text={text} onText={setText} docked={!isDesktop} />;
   return (
-    <div className={ws ? 'bleed' : ''}>
+    <div>
       <title>{documentTitle(home)}</title>
       {/* 手機內容不夠長時也撐到停靠列上緣，頁尾的線不會貼在停靠列上面變成兩條。 */}
-      <div className="min-h-[calc(100dvh-6.5rem-var(--bottom-nav-h))] max-w-230 lg:min-h-0 lg:pt-3">
+      <div className="min-h-[calc(100dvh-6.5rem-var(--bottom-nav-h))] max-w-230 lg:min-h-0 lg:max-w-none lg:pt-3">
         {/* 一律佔一行：/api/me 回來之後只換字，不把下面往下推。 */}
         <p className="flex text-muted lg:text-[1.0625rem]">
           {name && <span className="truncate">{name}</span>}

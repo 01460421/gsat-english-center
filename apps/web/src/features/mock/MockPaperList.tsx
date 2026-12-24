@@ -238,7 +238,6 @@ function HistoryList({ history }: { history: readonly MockHistoryEntry[] }) {
   return (
     <Section
       title="作答紀錄"
-      className="lg:max-w-[60rem]"
       note={
         <>
           只存在這台裝置的瀏覽器（最多 {HISTORY_LIMIT} 筆）；換裝置或清除網站資料就沒有了。
@@ -305,7 +304,7 @@ export function MockPaperList({ note }: { note?: ReactNode }) {
           extra={<Remaining record={resume} />}
         />
       )}
-      <section aria-labelledby={listId} className="lg:max-w-[60rem]">
+      <section aria-labelledby={listId}>
         {note}
         <h2 className={`${rowsGroupCls} mt-2`}>
           <span id={listId}>卷別</span>・{MOCK_DURATION_MIN} 分鐘

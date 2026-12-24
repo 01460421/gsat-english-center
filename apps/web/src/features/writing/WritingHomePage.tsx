@@ -12,7 +12,7 @@
  *     （ExemplarsEntryCard；關著時 render null，畫面和沒有作文範文時完全相同）。
  * 後端沒部署（features 全關）時這一頁不打任何 API。
  *
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.5）：整頁放寬（bleed），main ≥ ws（58.5rem）時兩欄（container query，一棵樹）：
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.5）：main ≥ ws（58.5rem）時兩欄（container query，一棵樹）：
  * 左欄是入口、「我的寫作紀錄」（表格），右欄（不 sticky）是 AI 點數或開通說明，和收起來的「兩種批改方式」。
  */
 import { AI_TASK_POINTS } from '@gsat/shared';
@@ -111,7 +111,7 @@ export default function WritingHomePage() {
   if (isDesktop) {
     return (
       // text-pretty：右欄窄，段落最後一行不要只剩一兩個字（「批／改。」）。
-      <article className="bleed text-pretty">
+      <article className="text-pretty">
         <PageHeader page={page} />
         <div className="grid grid-cols-1 gap-8 @ws/main:grid-cols-[minmax(0,1fr)_20rem] @ws/main:items-start @ws/main:gap-12">
           <div className="grid min-w-0 grid-cols-1 gap-6">

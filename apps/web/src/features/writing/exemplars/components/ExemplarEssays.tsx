@@ -196,7 +196,7 @@ export function ExemplarEssayCard({
 }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="max-w-3xl space-y-5" data-exemplar-level={essay.level}>
+    <section aria-labelledby={id} className="max-w-3xl lg:max-w-none space-y-5" data-exemplar-level={essay.level}>
       <CardHeader essay={essay} headingId={id} headingLevel={3} />
       <EssayLines essay={essay} highlights={highlights} />
       {essay.text !== null && <Criteria essay={essay} headingLevel={4} />}
@@ -294,7 +294,7 @@ export function ExemplarParagraphCompare({ view, highlights }: { view: ExemplarS
   return (
     <div className="space-y-8" data-exemplar-paragraphs="">
       {Array.from({ length: count }, (_, p) => (
-        <section key={p} aria-labelledby={`exemplar-para-${p + 1}`} className="max-w-3xl space-y-5 border-t border-line pt-5">
+        <section key={p} aria-labelledby={`exemplar-para-${p + 1}`} className="max-w-3xl lg:max-w-none space-y-5 border-t border-line pt-5">
           <h3 id={`exemplar-para-${p + 1}`} className="text-section font-bold">
             第 {p + 1} 段
           </h3>

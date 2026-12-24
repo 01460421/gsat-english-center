@@ -43,7 +43,7 @@ export function ModelTextView({ model }: { model: ModelText }) {
           />
         );
       })}
-      <div className="max-w-3xl rounded-control bg-surface-2 p-4 text-meta">
+      <div className="max-w-3xl lg:max-w-none rounded-control bg-surface-2 p-4 text-meta">
         <p className="font-semibold tabular-nums">本站標的分數：{total}／20</p>
         <p className="mt-0.5 tabular-nums text-muted">{ESSAY_CRITERIA.map((c) => `${ESSAY_CRITERION_LABELS[c]} ${model.self_assessment.scores[c]}`).join('・')}</p>
         <p className="mt-1">{model.self_assessment.explanation_zh}</p>

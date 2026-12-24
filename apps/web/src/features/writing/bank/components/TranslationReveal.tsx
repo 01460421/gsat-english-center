@@ -65,7 +65,7 @@ function Highlighted({ text, words }: { text: string; words: readonly Translatio
 function Collapsible({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Disclosure summary={title}>
-      <div className="max-w-3xl space-y-2 pb-3">{children}</div>
+      <div className="max-w-3xl lg:max-w-none space-y-2 pb-3">{children}</div>
     </Disclosure>
   );
 }
@@ -100,7 +100,7 @@ function SentenceReveal({
       {prompt && <p className="mt-2 max-w-3xl">{prompt.stem}</p>}
       <div>
         <p className="text-meta font-semibold">你的譯文</p>
-        <p lang="en" className="mt-1 max-w-3xl rounded-control bg-surface-2 px-4 py-3 font-exam text-lg whitespace-pre-wrap break-words">
+        <p lang="en" className="mt-1 max-w-3xl lg:max-w-none rounded-control bg-surface-2 px-4 py-3 font-exam text-lg whitespace-pre-wrap break-words">
           {text.trim() === '' ? <span className="text-muted">（沒有作答）</span> : text}
         </p>
       </div>
@@ -109,7 +109,7 @@ function SentenceReveal({
         <p className="text-meta font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
         <ul className="mt-1 space-y-2">
           {answer.references.map((r) => (
-            <li key={r} lang="en" className="max-w-3xl rounded-control bg-ok-soft px-4 py-3 font-exam text-lg break-words">
+            <li key={r} lang="en" className="max-w-3xl lg:max-w-none rounded-control bg-ok-soft px-4 py-3 font-exam text-lg break-words">
               <Highlighted text={r} words={answer.target_words} />
             </li>
           ))}
@@ -154,7 +154,7 @@ function SentenceReveal({
                 </dl>
                 {part.common_errors.length > 0 && (
                   <Disclosure variant="inline" summary={`常見錯誤（${part.common_errors.length}）`} className="text-meta">
-                    <ul className="max-w-3xl space-y-1.5">
+                    <ul className="max-w-3xl lg:max-w-none space-y-1.5">
                       {part.common_errors.map((ce) => (
                         <li key={ce.wrong} className="rounded-control bg-surface-2 px-4 py-3">
                           <p lang="en" className="break-words">

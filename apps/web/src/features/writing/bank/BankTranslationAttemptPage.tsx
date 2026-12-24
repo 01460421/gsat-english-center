@@ -57,7 +57,7 @@ function BankTranslationLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>

@@ -59,7 +59,7 @@ export function Workspace({
   const gridCls = splitOn ? `${SPLIT_COLUMNS[layout]} ${rail ? RAIL_COLUMNS[layout] : ''} ${SPLIT_HEIGHT}` : '';
   return (
     <WorkspaceSplitContext value={splitOn}>
-      <div data-workspace={layout} data-split={split} className="lg:bleed">
+      <div data-workspace={layout} data-split={split}>
         <div ref={headRef} className="pb-3">
           {header}
         </div>
@@ -88,7 +88,7 @@ export function Pane({ id, label, fill = false, children }: { id: string; label:
   const split = useContext(WorkspaceSplitContext);
   const a11y = usePaneA11y(label);
   const splitCls = split
-    ? `lg:@ws/main:min-h-0 lg:@ws/main:overflow-y-auto lg:@ws/main:p-1.5 ${fill ? 'lg:@ws/main:flex lg:@ws/main:flex-col' : ''}`
+    ? `lg:@ws/main:min-h-0 lg:@ws/main:overflow-y-auto lg:@ws/main:-mx-1.5 lg:@ws/main:p-1.5 ${fill ? 'lg:@ws/main:flex lg:@ws/main:flex-col' : ''}`
     : '';
   return (
     <div id={id} data-pane="" className={`min-w-0 ${splitCls}`} {...a11y}>

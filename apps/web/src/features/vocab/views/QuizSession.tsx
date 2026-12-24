@@ -405,7 +405,7 @@ function Results({
   const message =
     ratio === 1 ? '全對，太厲害了！' : ratio >= 0.8 ? '很不錯！把錯的字再看一次就更穩了。' : ratio >= 0.5 ? '還可以，錯題再練一次會更熟。' : '這些字還不熟，先到每日學習多看幾次。';
   return (
-    <section className="max-w-3xl space-y-6" aria-labelledby="quiz-result-title">
+    <section className="max-w-3xl lg:max-w-none space-y-6" aria-labelledby="quiz-result-title">
       <div>
         <h2 id="quiz-result-title" ref={headingRef} tabIndex={-1} className="scroll-mt-20 text-meta text-muted focus:outline-none">
           測驗結果（{quizModeLabel(config.mode)}）
@@ -559,7 +559,7 @@ export function QuizSession({
 
   const isLast = index === questions.length - 1;
   return (
-    <section className="max-w-3xl space-y-4" aria-labelledby="quiz-question-title">
+    <section className="max-w-3xl lg:max-w-none space-y-4" aria-labelledby="quiz-question-title">
       <div className="flex items-center justify-between gap-2">
         <h2 id="quiz-question-title" ref={headingRef} tabIndex={-1} className="scroll-mt-20 text-card font-bold tabular-nums focus:outline-none">
           第 {index + 1} 題<span className="font-normal text-muted">／共 {questions.length} 題</span>

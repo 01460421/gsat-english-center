@@ -20,6 +20,9 @@ import {
   adminUserRow,
   fakeAssist,
   fakeBackend,
+  fakeChat,
+  fakeExemplars,
+  FEATURES_ZH_EXEMPLAR_ON,
   fakeReports,
   ok,
   type FakeBackend,
@@ -454,6 +457,16 @@ const STATIC: Static[] = [
   ['20-ai-apply-not-applied', '/ai/apply', 'student-none', 'AI 申請表單（還沒申請）'],
   ['20-ai-apply-approved', '/ai/apply', 'student', 'AI 申請頁：已核准'],
   ['21-admin', '/admin', 'admin', '管理後台：3 位待審核、健康檢查、用量摘要'],
+  ['24-math-list', '/math', 'anon', '歷屆試題：數學分頁'],
+  ['24-social-list', '/social', 'anon', '歷屆試題：社會分頁'],
+  ['24-science-list', '/science', 'anon', '歷屆試題：自然分頁'],
+  ['24-math-units', '/math/units', 'anon', '數學依單元練習'],
+  ['24-social-units', '/social/units', 'anon', '社會依單元練習'],
+  ['24-math-start', '/math/gsat-matha-113', 'anon', '數學考卷：開始作答前'],
+  ['24-social-start', '/social/gsat-social-113', 'anon', '社會考卷：開始作答前'],
+  ['24-science-start', '/science/gsat-nat-115', 'anon', '自然考卷：開始作答前'],
+  ['25-papers', '/assistant/papers', 'student', '加強卷'],
+  ['25-chat-anon', '/chat', 'anon', '學習聊天，未登入'],
   ['22-not-found', '/no-such-page', 'anon', '404 找不到頁面', true],
 ];
 
@@ -480,7 +493,7 @@ test('00-shell', async ({ page }, testInfo) => {
     await aside.getByRole('button', { name: '小明（帳號選單）' }).click();
   }
   await expect(page.getByRole('link', { name: '我的帳號' }).filter({ visible: true })).toHaveCount(0);
-  await aside.getByRole('button', { name: '鍵盤快捷鍵' }).click();
+  await page.locator('footer').getByRole('button', { name: '鍵盤快捷鍵' }).click();
   await expect(page.locator('dialog[open]')).toBeVisible();
   await c.shot('00-shell-shortcut-help', '鍵盤快捷鍵說明對話框（首頁）', { full: false, dark: true });
   await page.keyboard.press('Escape');
@@ -531,6 +544,48 @@ test('history-flow', async ({ page }, testInfo) => {
   await c.shot('17-assistant-mistakes', '學習助手：錯題與疑點（有詞彙題與歷屆試題的錯題）', { dark: true });
   await open(c, '/');
   await c.shot('01-home-student-history', '首頁儀表板，已登入且有學習紀錄（繼續學習、學習進度、AI 點數、最近寫作紀錄）', { dark: true });
+});
+
+// ───────────────────────── 數學、社會、自然的作答與成績；聊天、國寫範文、作文範文（功能打開） ─────────────────────────
+
+for (const [name, url] of [
+  ['24-math', '/math/gsat-matha-113'],
+  ['24-social', '/social/gsat-social-113'],
+  ['24-science', '/science/gsat-nat-115'],
+] as const) {
+  test(`${name}-flow`, async ({ page }, testInfo) => {
+    const c = await setup(page, testInfo, 'anon');
+    await open(c, url);
+    await page.getByRole('button', { name: '開始作答' }).click();
+    await expect(page.locator('[data-attempt-bar]')).toBeVisible();
+    await chooseOption(page.locator('[id^="q-"]').getByRole('radio').first());
+    await c.shot(`${name}-session`, `${url} 作答中`, { full: false, dark: true });
+    await page.getByRole('button', { name: '交卷', exact: true }).click();
+    await page.getByRole('button', { name: '確定交卷' }).click();
+    await expect(page.getByRole('button', { name: '交卷', exact: true })).toHaveCount(0);
+    await settle(page);
+    await c.shot(`${name}-result`, `${url} 交卷後`, { full: false });
+  });
+}
+
+test('26-features-on', async ({ page }, testInfo) => {
+  darkGate(testInfo, false);
+  const c = await setup(page, testInfo, 'student');
+  fakeChat(c.backend);
+  fakeExemplars(c.backend);
+  c.backend.features = { ...FEATURES_ZH_EXEMPLAR_ON, chat: true, essayExemplars: true, customEssay: true };
+  await open(c, '/chat');
+  await c.shot('26-chat-student', '學習聊天，已登入', { full: false });
+  await page.getByRole('textbox').first().fill('abandon 的意思？');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1500);
+  await c.shot('26-chat-thread', '學習聊天：問了一題', { full: false });
+  await open(c, '/zh-writing');
+  await c.shot('26-zh-writing', '國寫範文');
+  await open(c, '/zh-writing?prompt=zh-111-2');
+  await c.shot('26-zh-writing-prompt', '國寫範文：選了一題');
+  await open(c, `/writing/essay/exemplars?group=${encodeURIComponent('gsat-115.s8g1@1')}`);
+  await c.shot('26-exemplars-home', '作文範文：選了歷屆題目');
 });
 
 // ───────────────────────── words: quiz question ─────────────────────────

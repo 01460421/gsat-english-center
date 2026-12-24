@@ -182,7 +182,7 @@ export function TranslationResult({
             {grading.corrected[i] && (
               <>
                 <h3 className="mt-4 text-meta font-semibold text-muted">保留你原意的修正版</h3>
-                <p lang="en" className="mt-1 max-w-3xl rounded-control bg-ok-soft px-4 py-3 font-exam text-lg break-words">
+                <p lang="en" className="mt-1 max-w-3xl lg:max-w-none rounded-control bg-ok-soft px-4 py-3 font-exam text-lg break-words">
                   {grading.corrected[i]}
                 </p>
               </>
@@ -209,7 +209,7 @@ export function TranslationResult({
           <p className="max-w-3xl text-muted">
             每句 {TRANSLATION_SENTENCE_MAX} 分、切成 4 個語意單位，每個錯誤扣 0.5 分、同樣的錯誤只扣一次；句首大寫與標點由程式判定、整句只扣一次。
           </p>
-          <div className="mt-3 max-w-3xl overflow-x-auto" role="region" aria-label="各評分者分數" tabIndex={0}>
+          <div className="mt-3 max-w-3xl lg:max-w-none overflow-x-auto" role="region" aria-label="各評分者分數" tabIndex={0}>
             <table className="w-full min-w-[18rem] border-collapse text-meta">
               <thead>
                 <tr className="text-left text-muted">

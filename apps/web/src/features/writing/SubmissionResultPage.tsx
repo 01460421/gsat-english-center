@@ -91,7 +91,7 @@ export default function SubmissionResultPage() {
   const { me, loading } = useMe();
   const location = useLocation();
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <title>{`批改結果｜${APP_NAME}`}</title>
       <BackLink to="/writing">寫作練習</BackLink>
       {loading ? (

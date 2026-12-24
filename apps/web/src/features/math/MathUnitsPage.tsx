@@ -395,7 +395,7 @@ function UnitPractice({ promise, unit }: { promise: Promise<MathUnitIndex>; unit
         <p className={calloutCls}>本站收錄的卷子還沒有考過這個單元。</p>
       ) : (
         <AttemptContext value={store}>
-          <div key={round} className="space-y-8 lg:max-w-3xl">
+          <div key={round} className="space-y-8">
             <PracticeBody unit={unit} all={all} nextUnit={nextUnit} onReset={reset} />
           </div>
         </AttemptContext>

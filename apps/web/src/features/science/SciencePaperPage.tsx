@@ -37,7 +37,7 @@ function Structure({ paper }: { paper: SciencePaper }) {
   const manual = items.filter((i) => i.type === 'constructed');
   return (
     <Section title="卷子結構">
-      <Rows className="max-w-xl">
+      <Rows className="max-w-xl lg:max-w-none">
         {paper.sections.map((s) => (
           <li key={s.id} className="flex justify-between gap-3 py-2">
             <span>{s.title}</span>

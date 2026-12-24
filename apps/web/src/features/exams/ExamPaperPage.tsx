@@ -243,10 +243,13 @@ function ExamSession({ exam }: { exam: Exam }) {
     return (
       <div className="space-y-6">
         <ExamHeader exam={exam} />
-        <SetupPanel exam={exam} onStart={start} />
-        <Section title="大題結構">
-          <SectionStructure exam={exam} />
-        </Section>
+        {/* 桌機：左邊選作答方式，右邊大題結構（和模擬考的開考前相同）。 */}
+        <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 lg:space-y-0">
+          <SetupPanel exam={exam} onStart={start} />
+          <Section title="大題結構" className="lg:border-t-0 lg:pt-0">
+            <SectionStructure exam={exam} />
+          </Section>
+        </div>
         {/* 考試格式 PDF（docs/design/mock-exam-pdf.md）；PDF_DOWNLOAD_ENABLED 為 false 時不顯示。 */}
         <ExamPdfDownload exam={exam} />
         <ExamSourceNote exam={exam} />

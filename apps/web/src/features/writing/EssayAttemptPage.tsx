@@ -49,7 +49,7 @@ export default function EssayAttemptPage() {
   // 從英文作文題型頁（/composition）的列表點進來的，返回那一頁。
   const back = listOriginBack(useLocation().state, { to: '/writing/essay', label: '英文作文題目' });
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>

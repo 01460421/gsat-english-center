@@ -187,7 +187,7 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
           <p className="text-meta text-muted">{limit === null ? '練習模式' : `限時 ${Math.round(limit / 60)} 分鐘`}</p>
         </div>
       </div>
-      <table className={`mt-6 max-w-md ${tableCls}`}>
+      <table className={`mt-6 max-w-md lg:max-w-none ${tableCls}`}>
         <caption className="sr-only">各分科單選題成績</caption>
         <thead>
           <tr>

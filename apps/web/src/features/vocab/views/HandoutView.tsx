@@ -297,7 +297,7 @@ function TypePicker({ kind, onChange, disabled }: { kind: VocabHandoutKind; onCh
   return (
     <fieldset className="min-w-0" disabled={disabled}>
       <legend className={sectionTitleCls}>講義類型</legend>
-      <div className={`mt-2 ${choiceListCls} max-w-xl`}>
+      <div className={`mt-2 ${choiceListCls} max-w-xl lg:max-w-none`}>
         {HANDOUT_KINDS.map((k) => (
           <Check
             key={k}

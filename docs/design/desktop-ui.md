@@ -106,6 +106,8 @@
 
 ### 2.3 內容寬度：預設維持原寬，改版的區塊才放寬
 
+> **2026-12-24：本節由 [desktop-polish.md](desktop-polish.md) §9 取代**（置中、三種寬度，沒有 `bleed`）。
+
 `desktopWidthMode(pathname)` 回傳下列之一，Layout 把對應的 class 加在內容容器上（實作另有整頁放寬的列表頁用的 `list`，頁尾跟著放寬，見 §16.7）：
 
 | 模式 | ≥ lg 的 class（基底仍是 `max-w-5xl px-4`） | 路由 |

@@ -3,10 +3,10 @@
  *   作答中  沒答 外框｜已答 塗滿墨色｜目前一題 加外圈（可以同時已答）｜標記 右上角旗號
  *   交卷後  對 綠色塗滿＋勾｜錯 紅色塗滿＋叉｜部分給分 綠框淡底＋橫線｜未作答 虛線外框
  * 狀態也寫在可存取名稱裡（「第 12 題，已答，目前這一題」），不只靠顏色。
- * 一排放不下時橫向捲動，目前一題自動捲進來；題數多（整份考卷）時放進 Sheet，用 wrap 折成多行。
+ * 一排放不下時橫向捲動，目前一題自動捲進來；桌機只露出完整的圓圈，兩端有滑鼠用的箭頭（鍵盤按 Tab 就會捲，不多佔兩站）；題數多（整份考卷）時放進 Sheet，用 wrap 折成多行。
  */
-import { Check, Flag, Minus, X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { Check, ChevronLeft, ChevronRight, Flag, Minus, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type QuestionStripState = 'empty' | 'answered' | 'correct' | 'wrong' | 'partial' | 'unanswered';
 
@@ -55,6 +55,9 @@ const STATE_MARK: Partial<Record<QuestionStripState, { Icon: typeof Check; cls: 
 
 export function QuestionStrip({ items, currentId = null, onSelect, label = '題號', wrap = false, className }: QuestionStripProps) {
   const listRef = useRef<HTMLOListElement>(null);
+  // 桌機兩端的箭頭：放不下才出現，捲到底的那一端變淡。
+  const [more, setMore] = useState<{ left: boolean; right: boolean } | null>(null);
+  const overflowing = more !== null;
   useEffect(() => {
     const list = listRef.current;
     const current = list?.querySelector<HTMLElement>('[aria-current]');
@@ -63,10 +66,55 @@ export function QuestionStrip({ items, currentId = null, onSelect, label = '題�
     const a = list.getBoundingClientRect();
     const b = current.getBoundingClientRect();
     if (b.left < a.left || b.right > a.right) list.scrollLeft += b.left - a.left - a.width / 2 + b.width / 2;
-  }, [currentId, wrap]);
+    // 出現箭頭之後清單變窄，再捲一次。
+  }, [currentId, wrap, overflowing]);
+  const measure = useCallback(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const max = list.scrollWidth - list.clientWidth;
+    const next = max > 1 ? { left: list.scrollLeft > 1, right: list.scrollLeft < max - 1 } : null;
+    setMore((prev) => (prev?.left === next?.left && prev?.right === next?.right ? prev : next));
+  }, []);
+  useEffect(() => {
+    const list = listRef.current;
+    if (wrap || !list || typeof ResizeObserver === 'undefined') return;
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [wrap, measure, items.length]);
+  const page = (dir: -1 | 1) => {
+    const list = listRef.current;
+    if (list) list.scrollLeft += dir * list.clientWidth;
+  };
+  const arrow = (dir: -1 | 1) => {
+    if (wrap || !more) return null;
+    const Icon = dir < 0 ? ChevronLeft : ChevronRight;
+    const on = dir < 0 ? more.left : more.right;
+    return (
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={() => page(dir)}
+        className={`hidden h-10 w-6 shrink-0 items-center justify-center rounded-nav lg:inline-flex ${on ? 'text-fg hover:bg-surface-2' : 'text-line-strong opacity-40'}`}
+      >
+        <Icon className="size-4" />
+      </button>
+    );
+  };
   return (
-    <nav aria-label={label} className={`min-w-0${className ? ` ${className}` : ''}`}>
-      <ol ref={listRef} className={wrap ? '-ml-1.5 flex flex-wrap gap-1 lg:-ml-1' : '-ml-1.5 flex overflow-x-auto lg:-ml-1 [scrollbar-width:none]'}>
+    <nav aria-label={label} className={`min-w-0${wrap ? '' : ' lg:flex lg:items-center'}${className ? ` ${className}` : ''}`}>
+      {arrow(-1)}
+      <ol
+        ref={listRef}
+        onScroll={wrap ? undefined : measure}
+        className={
+          wrap
+            ? '-ml-1.5 flex flex-wrap gap-1 lg:-ml-1'
+            : `-ml-1.5 flex overflow-x-auto [scrollbar-width:none] lg:min-w-0 lg:snap-x lg:snap-mandatory lg:[&>li]:snap-start ${more ? 'lg:ml-0 lg:w-[round(down,100%-3rem,2.5rem)]' : 'lg:-ml-1'}`
+        }
+      >
         {items.map((item) => {
           const current = item.id === currentId;
           const mark = STATE_MARK[item.state];
@@ -101,6 +149,7 @@ export function QuestionStrip({ items, currentId = null, onSelect, label = '題�
           );
         })}
       </ol>
+      {arrow(1)}
     </nav>
   );
 }

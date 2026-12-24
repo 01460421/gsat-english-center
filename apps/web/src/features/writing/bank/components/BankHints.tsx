@@ -26,7 +26,7 @@ export function BankHints({
   return (
     <div className="mt-2 text-meta">
       {shown > 0 && (
-        <ol id={listId} aria-label={label} className="mb-1 max-w-3xl space-y-1.5 rounded-control bg-surface-2 px-4 py-3 text-base">
+        <ol id={listId} aria-label={label} className="mb-1 max-w-3xl lg:max-w-none space-y-1.5 rounded-control bg-surface-2 px-4 py-3 text-base">
           {hints.slice(0, shown).map((h, i) => (
             <li key={i} className="flex gap-2">
               <span className="shrink-0 font-bold tabular-nums">{i + 1}.</span>

@@ -91,7 +91,7 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
             actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？清除後無法復原。`} />}
           />
         )}
-        <div className="space-y-8 lg:max-w-3xl">
+        <div className="space-y-8">
           <ReferenceBlock reference={set.reference} />
           {canFilter && <FilterBar items={items} filter={filter} onChange={setFilter} shown={shown} submitted={submitted} byUnit={set.kind === 'paper'} />}
           {shown === 0 ? (

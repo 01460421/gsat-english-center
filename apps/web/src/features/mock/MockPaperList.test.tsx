@@ -51,22 +51,10 @@ describe('MockExamPage（桌機）', () => {
     expect(notice).toHaveAttribute('title', ref?.reuseNotice);
     const aside = screen.getByRole('complementary', { name: '考前準備' });
     expect(within(aside).getByRole('heading', { name: '考前節奏建議' })).toBeInTheDocument();
-    // wide 寬度的右欄只有 20rem：配分是一部分一段的清單（名稱＋配分一行、內容下一行），不是會擠斷的三欄表格。
+    // 說明區塊並排成兩欄：配分是一部分一段的清單（名稱＋配分一行、內容下一行），不是會擠斷的三欄表格。
     expect(within(aside).queryByRole('table')).not.toBeInTheDocument();
     const parts = within(aside).getAllByRole('term');
     expect(parts.map((dt) => dt.textContent)).toEqual(['第壹部分 選擇題', '第貳部分 混合題', '第參部分 非選擇題']);
     expect(within(aside).getAllByRole('definition').map((dd) => dd.textContent)).toContain('62 分');
-  });
-
-  it('不到 wide（1366）：配分仍是表格（說明排在卷別下面，寬度夠）', () => {
-    setDesktopViewport(1366, 640);
-    render(
-      <MemoryRouter>
-        <MockExamPage />
-      </MemoryRouter>,
-    );
-    const aside = screen.getByRole('complementary', { name: '考前準備' });
-    expect(within(aside).getByRole('table')).toBeInTheDocument();
-    expect(within(aside).getByRole('rowheader', { name: '第壹部分 選擇題' })).toBeInTheDocument();
   });
 });

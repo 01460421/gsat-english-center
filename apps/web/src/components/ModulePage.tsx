@@ -70,7 +70,7 @@ export function PageHeader({
           </h1>
           {isDevPage(page) && <DevBadge />}
           {(long || folded) && (
-            <button type="button" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen((v) => !v)} className={`inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg ${folded ? 'lg:hidden' : ''}`}>
+            <button type="button" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen((v) => !v)} className={`inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg lg:min-h-0 lg:py-1 ${folded ? 'lg:hidden' : ''}`}>
               說明
               <ChevronDown aria-hidden="true" className={`size-3.5 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>

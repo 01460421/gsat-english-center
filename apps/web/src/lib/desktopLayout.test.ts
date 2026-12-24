@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import appSource from '../App.tsx?raw';
-import { PAGES } from '../modules';
+import { EXAM_TABS, PAGES, SIDEBAR_NAV } from '../modules';
 import {
   DEFAULT_MODE_ROUTES,
   ROUTE_MODES,
@@ -22,7 +22,7 @@ function appRoutePaths(): string[] {
 describe('desktopWidthMode', () => {
   const classified = new Set([...ROUTE_MODES.map(([pattern]) => pattern), ...DEFAULT_MODE_ROUTES]);
 
-  it('App.tsx 的每一條路由與 PAGES 的每個路徑都在對照表裡（或確定走 default）', () => {
+  it('App.tsx 的每一條路由與 PAGES 的每個路徑都在對照表裡（或確定走 standard）', () => {
     const routes = appRoutePaths();
     expect(routes.length).toBeGreaterThan(15);
     for (const path of [...routes, ...PAGES.map((p) => p.path)]) {
@@ -30,46 +30,36 @@ describe('desktopWidthMode', () => {
     }
   });
 
-  it('依 §2.3 的對照表分成窄版、一般、放寬的列表頁（§16.7）、工作區', () => {
-    for (const path of ['/privacy', '/terms', '/about', '/settings', '/account', '/account/welcome', '/ai/apply']) {
-      expect(desktopWidthMode(path)).toBe('narrow');
+  it('三種寬度（docs/design/desktop-polish.md §9.1）', () => {
+    for (const path of ['/math/gsat-matha-113', '/math/gsat-matha-113/results', '/math/units', '/social/gsat-social-113', '/social/units', '/science/gsat-nat-115', '/science/units/physics/x']) {
+      expect(desktopWidthMode(path), path).toBe('reading');
     }
-    for (const path of ['/words', '/admin', '/no-such-page']) {
-      expect(desktopWidthMode(path)).toBe('default');
+    for (const path of ['/', '/words', '/chat', '/settings', '/about', '/account', '/privacy', '/admin', '/assistant', '/mock/report/x', '/no-such-page']) {
+      expect(desktopWidthMode(path), path).toBe('standard');
     }
-    for (const path of ['/', '/practice', '/translation', '/composition', '/writing', '/writing/translation', '/writing/essay', '/exams', '/mock']) {
-      expect(desktopWidthMode(path)).toBe('list');
-    }
-    for (const path of [
-      '/vocabulary',
-      '/cloze',
-      '/word-bank',
-      '/structure',
-      '/reading',
-      '/mixed',
-      '/practice/reading/basic',
-      '/exams/gsat-115',
-      '/mock/gsat-115',
-      '/writing/translation/gsat-115',
-      '/writing/essay/gsat-115',
-      '/writing/essay/custom',
-      '/writing/submissions/sub-1',
-    ]) {
-      expect(desktopWidthMode(path)).toBe('workspace');
+    for (const path of ['/exams/gsat-115', '/mock/gsat-115', '/practice/reading/basic', '/assistant/case/case-1']) {
+      expect(desktopWidthMode(path), path).toBe('wide');
     }
   });
 
-  it('靜態段優先：本站仿真列表是列表頁、成績單是一般寬度，本站仿真作答頁是工作區', () => {
-    expect(desktopWidthMode('/writing/translation/ai')).toBe('list');
-    expect(desktopWidthMode('/writing/translation/ai/1d423d')).toBe('workspace');
-    expect(desktopWidthMode('/writing/essay/ai')).toBe('list');
-    expect(desktopWidthMode('/writing/essay/ai/0e89ae')).toBe('workspace');
-    expect(desktopWidthMode('/mock/report/00000000-0000-4000-8000-000000000001')).toBe('default');
+  it('同一組的頁寬度相同，換頁時左右緣不動', () => {
+    const groups = [
+      EXAM_TABS.map((t) => t.path),
+      ['/practice', '/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed', '/practice/cloze/top'],
+      ['/writing', '/translation', '/composition', '/zh-writing', '/writing/translation', '/writing/essay/ai', '/writing/essay/gsat-115', '/writing/essay/custom', '/writing/submissions/sub-1'],
+    ];
+    for (const paths of groups) expect(new Set(paths.map(desktopWidthMode)).size, paths.join(' ')).toBe(1);
   });
 
-  it('作文範文：兩條規則在 :examId 之前（首頁是一般寬度、結果頁是工作區；docs/design/model-essays.md §8.3）', () => {
-    expect(desktopWidthMode('/writing/essay/exemplars')).toBe('default');
-    expect(desktopWidthMode('/writing/essay/exemplars/x')).toBe('workspace');
+  it('側邊欄「歷屆試題」和頁面上的分頁同一個順序', () => {
+    const group = SIDEBAR_NAV.find((item) => item.children?.some((c) => c.path === '/exams'));
+    expect(group?.children?.map((c) => c.path)).toEqual(['/exams', '/math', '/social', '/science', '/mock']);
+    expect(EXAM_TABS.map((t) => t.path)).toEqual(['/exams', '/math', '/social', '/science', '/mock']);
+  });
+
+  it('作文範文：兩條規則在 :examId 之前（結果頁是工作區；docs/design/model-essays.md §8.3）', () => {
+    expect(desktopWidthMode('/writing/essay/exemplars')).toBe('standard');
+    expect(isWorkspaceRoute('/writing/essay/exemplars/x')).toBe(true);
     expect(isWorkspaceRoute('/writing/essay/exemplars')).toBe(false);
     const order = ROUTE_MODES.map(([pattern]) => pattern);
     expect(order.indexOf('/writing/essay/exemplars')).toBeLessThan(order.indexOf('/writing/essay/:examId'));

@@ -22,7 +22,7 @@ import {
 } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import { OnboardingRedirect } from '../features/account/RequireAccount';
-import { FOOTER_MODE_CLASSES, MODE_CLASSES, desktopWidthMode, resolveSidebarState, sidebarActivePath, type WidthMode } from '../lib/desktopLayout';
+import { WIDTH_CLASSES, contentClasses, desktopWidthMode, isWorkspaceRoute, resolveSidebarState, sidebarActivePath } from '../lib/desktopLayout';
 import { useDesktopPref, type SidebarPref } from '../lib/desktopPrefs';
 import { useHotkeys, type HotkeyDef } from '../lib/hotkeys';
 import { TimedSessionContext, createTimedSessionRegistry } from '../lib/timedSession';
@@ -55,7 +55,7 @@ const ShortcutHelp = lazy(() => import('./desktop/ShortcutHelp'));
  */
 function useSidebarState(pathname: string, isDesktop: boolean, pointerFine: boolean) {
   const [pref, setPref] = useDesktopPref<SidebarPref>('sidebar', null);
-  const workspace = desktopWidthMode(pathname) === 'workspace';
+  const workspace = isWorkspaceRoute(pathname);
   const narrowForWorkspace = useViewportNarrowerThan(SIDEBAR_AUTO_COLLAPSE_BELOW, isDesktop && pointerFine && workspace && pref === null);
   const state = resolveSidebarState({ pref, desktop: isDesktop, pointerFine, workspace, narrowForWorkspace });
   const toggle = useCallback(() => {
@@ -69,17 +69,16 @@ function useSidebarState(pathname: string, isDesktop: boolean, pointerFine: bool
 
 /**
  * 每頁底部的條款連結：Google 登入的品牌審查會檢查首頁有沒有連到隱私權政策。
- * 桌機（≥ lg）：寬度與左右內距和內容容器相同、框線移到裡面的 nav，左右和內容卡片對齊；另外多一個「鍵盤快捷鍵」。
- * 放寬的列表頁（mode 'list'）：nav 用 bleed，和頁面放寬的區塊同寬、同一條左緣。
+ * 桌機（≥ lg）：寬度與左右留白和內容容器相同、框線移到裡面的 nav，左右緣和內容對齊；另外多一個「鍵盤快捷鍵」。
  */
-function SiteFooter({ mode, onOpenHelp, onLinkClickCapture }: { mode: WidthMode; onOpenHelp: () => void; onLinkClickCapture: (e: MouseEvent) => void }) {
+function SiteFooter({ pathname, onOpenHelp, onLinkClickCapture }: { pathname: string; onOpenHelp: () => void; onLinkClickCapture: (e: MouseEvent) => void }) {
   const linkCls = 'inline-flex min-h-11 items-center underline hover:text-fg';
   return (
     <footer
       onClickCapture={onLinkClickCapture}
-      className={`mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${FOOTER_MODE_CLASSES[mode]}`}
+      className={`mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${WIDTH_CLASSES[desktopWidthMode(pathname)]}`}
     >
-      <nav aria-label="網站資訊" className={`flex flex-wrap gap-x-5 lg:border-t lg:border-line ${mode === 'list' ? 'lg:bleed' : ''}`}>
+      <nav aria-label="網站資訊" className="flex flex-wrap gap-x-5 lg:border-t lg:border-line">
         <Link to="/privacy" className={linkCls}>
           隱私權說明
         </Link>
@@ -207,7 +206,6 @@ export function Layout() {
   const [topBarSlot, setTopBarSlot] = useState<HTMLElement | null>(null);
   const isDesktop = useIsDesktop();
   const pointerFine = useMediaQuery(MQ.pointerFine);
-  const mode = desktopWidthMode(location.pathname);
   const sidebar = useSidebarState(location.pathname, isDesktop, pointerFine);
   // 收合只在有滑鼠或觸控板的裝置提供（iPad 橫向也是 1024，但沒有 hover，收合後只剩看不懂的圖示）。
   const canCollapse = isDesktop && pointerFine;
@@ -304,7 +302,7 @@ export function Layout() {
           className={`flex min-h-dvh flex-col pb-(--bottom-nav-h) lg:pb-0 ${sidebar.state === 'collapsed' ? 'lg:pl-16' : 'lg:pl-64'} lg:@container/main`}
         >
           <MainWidthProvider mainRef={mainRef} sidebar={sidebar.state}>
-            <div className={`mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-8 lg:px-(--page-px) ${MODE_CLASSES[mode]}`}>
+            <div data-page-content="" className={`mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-8 lg:px-(--page-px) ${contentClasses(location.pathname)}`}>
               {/* key：換頁時重設錯誤邊界，上一頁的錯誤不會卡在下一頁。 */}
               <RouteErrorBoundary key={location.pathname}>
                 <Suspense fallback={<PageLoading />}>
@@ -318,7 +316,7 @@ export function Layout() {
                 </Suspense>
               </RouteErrorBoundary>
             </div>
-            <SiteFooter mode={mode} onOpenHelp={openHelp} onLinkClickCapture={interceptLeave} />
+            <SiteFooter pathname={location.pathname} onOpenHelp={openHelp} onLinkClickCapture={interceptLeave} />
           </MainWidthProvider>
         </main>
         <BottomNav pathname={location.pathname} activePath={activePath} />

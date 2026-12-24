@@ -31,6 +31,27 @@ export function questionAnchorId(label: string): string {
 /** 一題：題與題之間一條線，第一題上面沒有（外層已經有標題或分隔線）。 */
 export const cardClass = 'scroll-mt-16 lg:scroll-mt-2 border-t border-line py-5 first:border-t-0 first:pt-1 lg:py-6 lg:first:pt-1';
 
+/**
+ * 沒有選文的題目在左右對照的考卷裡（columns）：桌機左邊題幹、右邊選項或作答框，中線和選文｜題目那一種對齊，
+ * 工具列、題目與選文的左右緣才會是同一組。手機由上往下，和原本一樣。
+ */
+function QuestionColumns({ columns, stem, children }: { columns: boolean; stem: ReactNode; children: ReactNode }) {
+  if (!columns) {
+    return (
+      <>
+        {stem}
+        {children}
+      </>
+    );
+  }
+  return (
+    <div className="lg:grid lg:grid-cols-2">
+      <div className="min-w-0 lg:pr-8">{stem}</div>
+      <div className="min-w-0 lg:pl-8 lg:[&>:first-child]:mt-0">{children}</div>
+    </div>
+  );
+}
+
 /** 題幹：18px 襯線；有選文的題目加粗，和選文分得開。 */
 const stemCls = 'mt-2 block text-lg leading-relaxed break-words';
 
@@ -107,6 +128,7 @@ export function ChoiceQuestionBlock({
   options,
   highlighted = false,
   strongStem = false,
+  columns = false,
 }: {
   q: AutoScoredQuestion;
   options: OptionMap | null;
@@ -114,6 +136,8 @@ export function ChoiceQuestionBlock({
   highlighted?: boolean;
   /** 有選文的題組：題幹加粗。 */
   strongStem?: boolean;
+  /** 桌機左題幹、右選項（QuestionColumns）。 */
+  columns?: boolean;
 }) {
   const store = useAttemptStore();
   const exam = useExam();
@@ -140,48 +164,56 @@ export function ChoiceQuestionBlock({
   const stemId = `${name}-stem`;
   return (
     <div id={questionAnchorId(q.label)} data-question={q.label} className={`${cardClass} ${highlighted ? '-mx-3 rounded-control border-transparent bg-surface-2 px-3' : ''}`}>
-      <QuestionHeading
-        id={titleId}
-        title={questionTitle(q.label)}
-        points={q.points}
-        labels={[q.label]}
-        extra={multi ? <span className={badgeCls('neutral')}>多選</span> : null}
-      />
-      {q.stem && (
-        <div id={stemId} className={`${stemCls} ${strongStem ? 'font-semibold' : ''}`}>
-          <RichText text={q.stem} variant="inline" lang="en" />
-        </div>
-      )}
-      <ErratumNote text={questionErratum(exam.id, q.label)} />
-      {multi && (
-        <p className="mt-1 text-meta text-muted">
-          至少有一個正確選項，每個選項獨立判定；答錯 k 個選項得 (n − 2k)/n 題分（本題 n = {letters.length}）。
-        </p>
-      )}
-      <OptionList type={multi ? 'checkbox' : 'radio'} labelledBy={q.stem ? `${titleId} ${stemId}` : titleId} className="mt-3 max-w-3xl">
-        {letters.map((letter) => {
-          const checked = chosen.includes(letter);
-          return (
-            <OptionRow
-              key={letter}
-              type={multi ? 'checkbox' : 'radio'}
-              name={name}
-              value={letter}
-              letter={letter}
-              checked={checked}
-              disabled={locked}
-              onChange={(next) => onChange(letter, next)}
-              result={showFeedback ? optionResult(correct.includes(letter), checked) : undefined}
-            >
-              {/* wrap-anywhere：「Middle East→Greece→England…」這種不能斷行的長字串不撐開版面（gsat-101）。 */}
-              <RichText text={options?.[letter] ?? ''} variant="inline" className="inline wrap-anywhere" lang="en" />
-            </OptionRow>
-          );
-        })}
-      </OptionList>
-      <RevealButton labels={[q.label]} />
-      {!showFeedback && extras?.renderWhileAnswering?.(q)}
-      {showFeedback && <ChoiceFeedback q={q} answer={answer} options={options} inOptions />}
+      <QuestionColumns
+        columns={columns}
+        stem={
+          <>
+            <QuestionHeading
+              id={titleId}
+              title={questionTitle(q.label)}
+              points={q.points}
+              labels={[q.label]}
+              extra={multi ? <span className={badgeCls('neutral')}>多選</span> : null}
+            />
+            {q.stem && (
+              <div id={stemId} className={`${stemCls} ${strongStem ? 'font-semibold' : ''}`}>
+                <RichText text={q.stem} variant="inline" lang="en" />
+              </div>
+            )}
+            <ErratumNote text={questionErratum(exam.id, q.label)} />
+            {multi && (
+              <p className="mt-1 text-meta text-muted">
+                至少有一個正確選項，每個選項獨立判定；答錯 k 個選項得 (n − 2k)/n 題分（本題 n = {letters.length}）。
+              </p>
+            )}
+          </>
+        }
+      >
+        <OptionList type={multi ? 'checkbox' : 'radio'} labelledBy={q.stem ? `${titleId} ${stemId}` : titleId} className="mt-3 max-w-3xl lg:max-w-none">
+          {letters.map((letter) => {
+            const checked = chosen.includes(letter);
+            return (
+              <OptionRow
+                key={letter}
+                type={multi ? 'checkbox' : 'radio'}
+                name={name}
+                value={letter}
+                letter={letter}
+                checked={checked}
+                disabled={locked}
+                onChange={(next) => onChange(letter, next)}
+                result={showFeedback ? optionResult(correct.includes(letter), checked) : undefined}
+              >
+                {/* wrap-anywhere：「Middle East→Greece→England…」這種不能斷行的長字串不撐開版面（gsat-101）。 */}
+                <RichText text={options?.[letter] ?? ''} variant="inline" className="inline wrap-anywhere" lang="en" />
+              </OptionRow>
+            );
+          })}
+        </OptionList>
+        <RevealButton labels={[q.label]} />
+        {!showFeedback && extras?.renderWhileAnswering?.(q)}
+        {showFeedback && <ChoiceFeedback q={q} answer={answer} options={options} inOptions />}
+      </QuestionColumns>
     </div>
   );
 }
@@ -287,7 +319,7 @@ export function FillClusterBlock({ stem, questions }: { stem: string; questions:
 }
 
 /** 單行（填充、簡答）或多行（中譯英）的文字作答。 */
-export function TextAnswerBlock({ q, multiline }: { q: Question; multiline: boolean }) {
+export function TextAnswerBlock({ q, multiline, columns = false }: { q: Question; multiline: boolean; columns?: boolean }) {
   const store = useAttemptStore();
   const extras = useQuestionExtras();
   const { answer, showFeedback, locked } = useQuestionState(q.label);
@@ -297,40 +329,48 @@ export function TextAnswerBlock({ q, multiline }: { q: Question; multiline: bool
   const aiOpen = useAiGradingOpen();
   return (
     <div id={questionAnchorId(q.label)} data-question={q.label} className={cardClass}>
-      <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
-      {q.stem && (
-        <div className={stemCls}>
-          <RichText text={q.stem} lang="en" />
-        </div>
-      )}
-      <label htmlFor={id} className="mt-4 block text-meta font-semibold">
-        {translation ? '英文譯文' : '你的答案'}
-      </label>
-      {multiline ? (
-        <textarea id={id} rows={3} value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`} {...englishInputProps} />
-      ) : (
-        <input id={id} type="text" value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam ${fieldCls}`} {...englishInputProps} />
-      )}
-      {q.mode === 'fill_in_blank' && <MultiWordWarning questions={[q]} />}
-      <p className="mt-2 text-meta text-muted">
-        {translation
-          ? `答案只存在這台裝置；${aiOpen ? '想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。'}`
-          : extras?.openAnswerNote
-            ? extras.openAnswerNote(q)
-            : '非選擇題不自動計分，看參考答案後自行對照。'}
-      </p>
-      {!showFeedback && !translation && extras?.renderWhileAnswering?.(q)}
-      {/* 中譯英不顯示官方參考譯文（D8），按鈕只帶出評分原則的連結，不叫「看參考答案」以免誤會。 */}
-      <RevealButton labels={[q.label]}>{translation ? '看說明' : '看參考答案'}</RevealButton>
-      {showFeedback &&
-        (!translation && extras?.renderOpenFeedback ? extras.renderOpenFeedback(q, answer) : <OpenFeedback q={q} answer={answer} />)}
-      {showFeedback && !translation && extras?.renderAfterOpenFeedback?.(q, answer)}
+      <QuestionColumns
+        columns={columns}
+        stem={
+          <>
+            <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
+            {q.stem && (
+              <div className={stemCls}>
+                <RichText text={q.stem} lang="en" />
+              </div>
+            )}
+          </>
+        }
+      >
+        <label htmlFor={id} className="mt-4 block text-meta font-semibold">
+          {translation ? '英文譯文' : '你的答案'}
+        </label>
+        {multiline ? (
+          <textarea id={id} rows={3} value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`} {...englishInputProps} />
+        ) : (
+          <input id={id} type="text" value={value} disabled={locked} onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)} className={`mt-1 font-exam ${fieldCls}`} {...englishInputProps} />
+        )}
+        {q.mode === 'fill_in_blank' && <MultiWordWarning questions={[q]} />}
+        <p className="mt-2 text-meta text-muted">
+          {translation
+            ? `答案只存在這台裝置；${aiOpen ? '想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。'}`
+            : extras?.openAnswerNote
+              ? extras.openAnswerNote(q)
+              : '非選擇題不自動計分，看參考答案後自行對照。'}
+        </p>
+        {!showFeedback && !translation && extras?.renderWhileAnswering?.(q)}
+        {/* 中譯英不顯示官方參考譯文（D8），按鈕只帶出評分原則的連結，不叫「看參考答案」以免誤會。 */}
+        <RevealButton labels={[q.label]}>{translation ? '看說明' : '看參考答案'}</RevealButton>
+        {showFeedback &&
+          (!translation && extras?.renderOpenFeedback ? extras.renderOpenFeedback(q, answer) : <OpenFeedback q={q} answer={answer} />)}
+        {showFeedback && !translation && extras?.renderAfterOpenFeedback?.(q, answer)}
+      </QuestionColumns>
     </div>
   );
 }
 
 /** 英文作文：題目、字數與段數統計。 */
-export function CompositionBlock({ q }: { q: Question }) {
+export function CompositionBlock({ q, columns = false }: { q: Question; columns?: boolean }) {
   const store = useAttemptStore();
   const { answer, showFeedback, locked } = useQuestionState(q.label);
   const id = useId();
@@ -343,38 +383,46 @@ export function CompositionBlock({ q }: { q: Question }) {
   const aiOpen = useAiGradingOpen();
   return (
     <div id={questionAnchorId(q.label)} data-question={q.label} className={cardClass}>
-      <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
-      {q.stem && (
-        <div className={stemCls}>
-          <RichText text={q.stem} lang="en" />
-        </div>
-      )}
-      {(requirement || q.tags.paragraphs) && (
-        <p className="mt-2 text-sm text-muted">
-          要求：{[requirement, q.tags.paragraphs ? `${q.tags.paragraphs} 段` : null].filter(Boolean).join('、')}
+      <QuestionColumns
+        columns={columns}
+        stem={
+          <>
+            <QuestionHeading title={questionTitle(q.label)} points={q.points} labels={[q.label]} />
+            {q.stem && (
+              <div className={stemCls}>
+                <RichText text={q.stem} lang="en" />
+              </div>
+            )}
+            {(requirement || q.tags.paragraphs) && (
+              <p className="mt-2 text-sm text-muted">
+                要求：{[requirement, q.tags.paragraphs ? `${q.tags.paragraphs} 段` : null].filter(Boolean).join('、')}
+              </p>
+            )}
+          </>
+        }
+      >
+        <label htmlFor={id} className="mt-4 block text-meta font-semibold">
+          你的作文（段落之間空一行）
+        </label>
+        <textarea
+          id={id}
+          rows={14}
+          value={value}
+          disabled={locked}
+          aria-describedby={countId}
+          onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)}
+          className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`}
+          {...englishInputProps}
+        />
+        <p id={countId} className="mt-1 text-sm text-muted tabular-nums">
+          <span className={minWords !== null && words < minWords ? 'text-bad' : ''}>{words} 個單詞</span>・{paragraphs} 段
         </p>
-      )}
-      <label htmlFor={id} className="mt-4 block text-meta font-semibold">
-        你的作文（段落之間空一行）
-      </label>
-      <textarea
-        id={id}
-        rows={14}
-        value={value}
-        disabled={locked}
-        aria-describedby={countId}
-        onChange={(e) => store.setAnswer(q.label, e.currentTarget.value)}
-        className={`mt-1 font-exam text-lg leading-relaxed ${textInputClass}`}
-        {...englishInputProps}
-      />
-      <p id={countId} className="mt-1 text-sm text-muted tabular-nums">
-        <span className={minWords !== null && words < minWords ? 'text-bad' : ''}>{words} 個單詞</span>・{paragraphs} 段
-      </p>
-      <p className="mt-2 text-meta text-muted">
-        {aiOpen ? '作文只存在這台裝置，不會上傳；想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。作文目前只存在這台裝置，不會上傳。'}
-      </p>
-      <RevealButton labels={[q.label]}>看說明</RevealButton>
-      {showFeedback && <OpenFeedback q={q} answer={answer} />}
+        <p className="mt-2 text-meta text-muted">
+          {aiOpen ? '作文只存在這台裝置，不會上傳；想請 AI 批改，可以到「寫作練習」作答送出。' : 'AI 批改即將推出。作文目前只存在這台裝置，不會上傳。'}
+        </p>
+        <RevealButton labels={[q.label]}>看說明</RevealButton>
+        {showFeedback && <OpenFeedback q={q} answer={answer} />}
+      </QuestionColumns>
     </div>
   );
 }

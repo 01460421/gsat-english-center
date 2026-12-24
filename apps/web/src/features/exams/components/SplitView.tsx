@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 
 export function SplitView({ passage, children }: { passage: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-1 lg:bleed lg:grid-cols-2">
+    <div className="grid grid-cols-1 lg:grid-cols-2">
       {/* 可捲動的區域要能用鍵盤聚焦，才能用方向鍵捲（WCAG 2.1.1）。 */}
       <div
         tabIndex={0}

@@ -10,7 +10,7 @@
  *   5. 鍵盤快捷鍵說明：? 開、Esc 關、焦點回原處、開著時背景不捲動也不接快捷鍵；輸入框裡的 ? 不開；
  *      在 /words 每日學習開著說明按 1，背後的卡片沒有被評分。
  *   6. 寬度：非工作區路由（含寫作題目列表）上的 p、li 都不超過 60rem；每條路由在 1024、1366、1920 沒有水平捲動；
- *      /privacy 內文不超過 65 字元；/exams 的表格放寬、沒放寬的說明區塊維持 944px。
+ *      /privacy 內文不超過 65 字元；/exams 的表格與說明區塊都是 944px（置中與三種寬度的量測在 desktop-layout.spec.ts）。
  *   7. 目前位置：/writing/translation/… 亮「中譯英」。回到頂端按鈕。
  *   8. 頁面（PR A2，§5）：首頁儀表板、/practice 矩陣、題型頁的難度切換在頁首右邊、/exams 資料表（每列一個連結、篩選帶進作答頁再回來、
  *      Shift+Tab 時焦點不會停在 sticky 篩選列與表頭底下）、題目列表的 sticky 篩選列、/mock 列式卡片對齊、/writing 右欄、設定頁。
@@ -318,7 +318,7 @@ test.describe('頁尾與版面寬度', () => {
       else expect(docHeight).toBeGreaterThanOrEqual(size.height);
       expect(Math.round(bottom)).toBe(docHeight);
     }
-    // 頁尾的框線（在 nav 上）和內容卡片同寬：/settings 是窄版（max-w-4xl，左右 --page-px 2.5rem）。
+    // 頁尾的框線（在 nav 上）和內容卡片同寬：/settings 是 944px、置中。
     const [navBox, card] = await Promise.all([
       page.getByRole('navigation', { name: '網站資訊' }).boundingBox(),
       page.locator('main section').first().boundingBox(),
@@ -379,7 +379,7 @@ test.describe('頁尾與版面寬度', () => {
     expect(errors).toEqual([]);
   });
 
-  test('/privacy 內文不超過 65 字元；/exams 的表格在 1440 放寬（> 944px），沒放寬的說明區塊維持 944px', async ({ page }) => {
+  test('/privacy 內文不超過 65 字元；/exams 的表格與 /translation 的說明區塊在 1440 都是 944px', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.setViewportSize({ width: 1440, height: 800 });
@@ -402,7 +402,7 @@ test.describe('頁尾與版面寬度', () => {
     await page.goto('/exams');
     const table = page.getByRole('table', { name: '歷屆試題' });
     await expect(table).toBeVisible();
-    expect((await table.boundingBox())?.width).toBeGreaterThan(944);
+    expect(Math.round((await table.boundingBox())?.width ?? 0)).toBe(944);
     await page.goto('/translation');
     const info = page.getByRole('region', { name: '學測怎麼考' });
     await expect(info).toBeVisible();
@@ -667,7 +667,7 @@ test.describe('首頁與列表頁（桌機）', () => {
     expect((headingBox?.y ?? 0) >= (barBox?.y ?? 0) + (barBox?.height ?? 0)).toBe(true);
   });
 
-  test('/mock（1920）：6 張列式卡片，每列的動作欄左右對齊；考前節奏建議在右欄', async ({ page }) => {
+  test('/mock（1920）：6 張列式卡片，每列的動作欄左右對齊；考前節奏建議排在下面', async ({ page }) => {
     onlyDesktopUi();
     await page.setViewportSize({ width: 1920, height: 960 });
     await fakeBackend(page);
@@ -849,7 +849,7 @@ test.describe('審查修正：版面', () => {
     await expect(focused).toBeInViewport();
   });
 
-  test('1920 寬：放寬的列表頁，頁尾和頁首、沒放寬的說明區塊同一條左緣', async ({ page }) => {
+  test('1920 寬：頁尾和頁首、說明區塊同一條左緣', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
     await page.setViewportSize({ width: 1920, height: 960 });
@@ -861,7 +861,7 @@ test.describe('審查修正：版面', () => {
       const [headerBox, footerBox] = await Promise.all([header.boundingBox(), page.getByRole('navigation', { name: '網站資訊' }).boundingBox()]);
       expect(Math.round(footerBox?.x ?? 0), path).toBe(Math.round(headerBox?.x ?? -1));
     }
-    // /translation：InfoSection 維持 944px，但靠左對齊放寬的欄。
+    // /translation：InfoSection 和頁面同寬。
     await page.goto('/translation');
     const info = page.getByRole('region', { name: '學測怎麼考' });
     const [infoBox, headerBox] = await Promise.all([info.boundingBox(), page.locator('main header').first().boundingBox()]);

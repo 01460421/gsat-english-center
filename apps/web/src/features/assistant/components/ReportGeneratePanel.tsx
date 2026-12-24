@@ -223,7 +223,7 @@ export function ReportGeneratePanel({
       aria-labelledby={headingId}
       // 必填的檢查自己做（每週時間沒選時在欄位下面說明），不用瀏覽器的原生提示。
       noValidate
-      className="max-w-3xl space-y-6"
+      className="max-w-3xl lg:max-w-none space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();

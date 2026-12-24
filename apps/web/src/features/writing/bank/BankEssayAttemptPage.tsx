@@ -67,7 +67,7 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
@@ -93,7 +93,7 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
 function EssayPromptSection({ prompt }: { prompt: BankEssayPromptFile }) {
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-labelledby="bank-prompt-h" className="max-w-3xl space-y-3">
+    <section aria-labelledby="bank-prompt-h" className="max-w-3xl lg:max-w-none space-y-3">
       <h2 id="bank-prompt-h" className="text-section font-bold">
         題目
       </h2>

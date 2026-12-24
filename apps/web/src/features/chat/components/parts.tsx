@@ -16,7 +16,7 @@ import { RichText } from './RichText';
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
     <div className="flex justify-end">
-      <p className="max-w-[86%] rounded-[14px] rounded-br-sm bg-primary-soft px-4 py-2 text-body break-words whitespace-pre-wrap">
+      <p className="max-w-[86%] lg:max-w-[40rem] rounded-[14px] rounded-br-sm bg-primary-soft px-4 py-2 text-body break-words whitespace-pre-wrap">
         <span className="sr-only">你問：</span>
         {children}
       </p>

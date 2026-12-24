@@ -18,7 +18,7 @@ import { calloutCls } from '../../../components/ui/Card';
 /** 考卷的大題結構（開始畫面與列表卡片用）。 */
 export function SectionStructure({ exam }: { exam: Pick<Exam, 'sections'> }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-1">
       {exam.sections.map((s) => {
         const count = s.groups.reduce((acc, g) => acc + g.questions.length, 0);
         return (
@@ -67,7 +67,7 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
       >
         <fieldset>
           <legend className="sr-only">作答方式</legend>
-          <div className={`${choiceListCls} max-w-xl`}>
+          <div className={`${choiceListCls} max-w-xl lg:max-w-none`}>
             {options.map((opt) => (
               <label
                 key={opt.value}
@@ -142,12 +142,13 @@ export function ResultSummary({
 
   return (
     <section aria-labelledby={titleId} className="pb-2">
-      <div className="rounded-card bg-surface-2 px-4 py-5 lg:px-6">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-16">
+      <div className="rounded-card bg-surface-2 px-4 py-5 lg:self-start lg:px-6">
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
           交卷結果
         </h2>
         {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
-        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 lg:flex lg:gap-x-14">
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
           <div className="col-span-2">
             <dt className="text-meta text-muted">選擇題得分</dt>
             <dd>
@@ -172,7 +173,7 @@ export function ResultSummary({
             </dd>
           </div>
           {score.manualMax > 0 && (
-            <div className="col-span-2 lg:max-w-xs">
+            <div className="col-span-2">
               <dt className="text-meta text-muted">非選擇題（不自動計分）</dt>
               <dd className="text-section font-bold tabular-nums">
                 {formatPoints(score.manualMax)} 分
@@ -185,7 +186,7 @@ export function ResultSummary({
         </dl>
       </div>
 
-      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="各大題得分">
+      <div className="mt-4 overflow-x-auto lg:mt-0" tabIndex={0} role="region" aria-label="各大題得分">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">各大題得分</caption>
           <thead>
@@ -221,6 +222,7 @@ export function ResultSummary({
             ))}
           </tbody>
         </table>
+      </div>
       </div>
 
       <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">

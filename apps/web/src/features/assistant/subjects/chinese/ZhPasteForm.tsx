@@ -188,7 +188,7 @@ export function ZhPasteForm({
   return (
     <form
       noValidate
-      className="max-w-3xl space-y-6"
+      className="max-w-3xl lg:max-w-none space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();

@@ -112,7 +112,7 @@ export function LevelCard({
           : '，已經達到頂標。'}
       </p>
       <StandardsScale level={info.level} scale={scale} />
-      <ul className={`mt-3 max-w-md ${rowsCls}`}>
+      <ul className={`mt-3 max-w-md lg:max-w-none ${rowsCls}`}>
         {standards.map((s) => (
           <li key={s.name} className="flex items-baseline justify-between gap-3 py-2">
             <span>

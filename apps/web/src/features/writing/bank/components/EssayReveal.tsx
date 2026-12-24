@@ -90,7 +90,7 @@ export function EssayReveal({
         <EssayRubric answers={answers} />
         {answers.explanation && (
           <Disclosure summary="審題重點" className="border-t border-line pt-2">
-            <div className="max-w-3xl space-y-1 pb-2">
+            <div className="max-w-3xl lg:max-w-none space-y-1 pb-2">
               <p>{answers.explanation.explanation_zh}</p>
               {answers.explanation.strategy_zh && <p className="text-muted">策略：{answers.explanation.strategy_zh}</p>}
             </div>

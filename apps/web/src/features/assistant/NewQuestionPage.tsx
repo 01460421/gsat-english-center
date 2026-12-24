@@ -179,7 +179,7 @@ function PasteForm({ prefill = null }: { prefill?: string | null }) {
   return (
     <form
       noValidate
-      className="max-w-3xl space-y-6"
+      className="max-w-3xl lg:max-w-none space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
@@ -578,7 +578,7 @@ function PhotoFlow({ caseId, subject, open }: { caseId: string | null; subject: 
   // 國文轉錄判定是別科（other_subject）：照英文的規則退點、刪照片，請學生換科目再拍（第一版不做跨科重轉；§6.5）。
   const otherSubject = zh && failure !== null && lastOcr?.detected_subject !== undefined && lastOcr.detected_subject !== 'chinese' ? lastOcr.detected_subject : null;
   return (
-    <section className="max-w-3xl space-y-5" aria-label="拍照">
+    <section className="max-w-3xl lg:max-w-none space-y-5" aria-label="拍照">
       {failure !== null && (
         <div role="alert" className="space-y-2 rounded-control bg-bad-soft px-4 py-3 text-meta">
           <p className="text-bad">

@@ -90,7 +90,7 @@ export function ThreadList({ list, currentId, onDeleted }: { list: ReturnType<ty
 
   return (
     <div ref={boxRef} tabIndex={-1} className="space-y-1">
-      {list.threads.length === 0 && !list.loading && list.error === null && <p className="text-meta text-muted">還沒有對話。</p>}
+      {list.threads.length === 0 && !list.loading && list.error === null && <p className="text-meta text-muted lg:px-3">還沒有對話。</p>}
       <ul className="-mx-3 space-y-0.5 lg:mx-0">
         {list.threads.map((t) => (
           <li key={t.id} className={`flex items-center rounded-nav transition-colors duration-150 motion-reduce:transition-none ${t.id === currentId ? 'bg-primary-soft' : 'hover:bg-surface-2'}`}>

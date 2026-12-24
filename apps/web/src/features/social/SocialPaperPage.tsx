@@ -30,7 +30,7 @@ function Structure({ paper }: { paper: SocialPaper }) {
   const items = socialItems(paper);
   return (
     <Section title="卷子結構">
-      <Rows className="max-w-xl">
+      <Rows className="max-w-xl lg:max-w-none">
         {paper.sections.map((s) => (
           <li key={s.id} className="flex justify-between gap-3 py-2">
             <span>{s.title}</span>
@@ -118,7 +118,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
           actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />}
         />
       )}
-      <div className="space-y-8 lg:max-w-3xl">
+      <div className="space-y-8">
         {canFilter && <FilterBar filter={filter} onChange={setFilter} shown={shown} total={items.length} />}
         {shown === 0 ? (
           <div className={calloutCls}>

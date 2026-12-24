@@ -148,7 +148,7 @@ function PromptDetail({
   const triggerLabel = lastFailed ? ZH_EXEMPLAR_COPY.retry(points) : done > 0 ? ZH_EXEMPLAR_COPY.again(points) : ZH_EXEMPLAR_COPY.button(points);
 
   return (
-    <article aria-labelledby={`${promptId}-h`} className="max-w-3xl space-y-5" data-zh-prompt-detail={prompt.id}>
+    <article aria-labelledby={`${promptId}-h`} className="max-w-3xl lg:max-w-none space-y-5" data-zh-prompt-detail={prompt.id}>
       <button type="button" onClick={onBack} className="inline-flex min-h-11 items-center gap-1 text-meta text-muted underline">
         <ChevronLeft aria-hidden="true" className="size-4" />
         {ZH_WRITING_COPY.pastBack}

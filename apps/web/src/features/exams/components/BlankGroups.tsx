@@ -579,7 +579,7 @@ export function BankGroup({ group }: { group: QuestionGroup }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-6 lg:@wide/main:grid-cols-2 lg:@wide/main:gap-8">
         <div className="min-w-0 break-words lg:pr-2">{stimulus}</div>
         <div className="border-t border-line pt-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-11rem)] lg:self-start lg:overflow-y-auto lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 [scrollbar-width:thin]">
           <h4 className="text-card font-bold">選項</h4>

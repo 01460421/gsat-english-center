@@ -153,7 +153,7 @@ export function EssayResult({
         >
           <Rows as="ol">
             {grading.top_improvements.map((t, i) => (
-              <li key={i} className="flex max-w-3xl items-baseline gap-4 py-3 text-lg">
+              <li key={i} className="flex max-w-3xl lg:max-w-none items-baseline gap-4 py-3 text-lg">
                 <span aria-hidden="true" className="font-bold tabular-nums">
                   {i + 1}
                 </span>
@@ -180,7 +180,7 @@ export function EssayResult({
                   {selfScores ? `（自評 ${selfScores[c]}）` : ''}
                 </span>
               </dt>
-              <dd className="mt-0.5 max-w-3xl lg:mt-0">{grading.criteria[c].explanation_zh}</dd>
+              <dd className="mt-0.5 max-w-3xl lg:max-w-none lg:mt-0">{grading.criteria[c].explanation_zh}</dd>
             </div>
           ))}
         </dl>
@@ -196,7 +196,7 @@ export function EssayResult({
             {[...grading.paragraph_advice]
               .sort((a, b) => a.paragraph_index - b.paragraph_index)
               .map((p) => (
-                <li key={p.paragraph_index} className="max-w-3xl py-3">
+                <li key={p.paragraph_index} className="max-w-3xl lg:max-w-none py-3">
                   <span className="font-semibold">第 {p.paragraph_index + 1} 段：</span>
                   {p.advice_zh}
                 </li>
@@ -266,7 +266,7 @@ export function EssayResult({
         <p className="max-w-3xl text-muted">
           兩位 AI 評分者各自評分，最後分數取平均{grading.third_rater_used ? '；兩位差距過大，加了第三位，取最接近的兩個平均' : ''}。
         </p>
-        <div className="mt-3 max-w-3xl overflow-x-auto" role="region" aria-label="各評分者分數" tabIndex={0}>
+        <div className="mt-3 max-w-3xl lg:max-w-none overflow-x-auto" role="region" aria-label="各評分者分數" tabIndex={0}>
           <table className="w-full min-w-[22rem] border-collapse text-meta">
             <thead>
               <tr className="text-left text-muted">
@@ -316,7 +316,7 @@ export function EssayResult({
           {raters
             .filter((r) => r.comment_zh)
             .map((r) => (
-              <li key={r.role} className="max-w-3xl">
+              <li key={r.role} className="max-w-3xl lg:max-w-none">
                 <span className="font-semibold">{RATER_LABELS[r.role]}：</span>
                 {r.comment_zh}
               </li>

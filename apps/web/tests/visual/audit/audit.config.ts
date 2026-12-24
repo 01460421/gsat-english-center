@@ -10,7 +10,7 @@
  *   AUDIT_OUT       截圖輸出資料夾（必須在 repo 外）；預設 ${TMPDIR:-/tmp}/gsat-visual/audit
  *   AUDIT_META      每張圖的紀錄（給 make-index.mjs）；預設 <AUDIT_OUT>/_meta
  *   AUDIT_PORT      vite preview 的連接埠；預設 E2E_PORT，再沒有就 4681
- *   AUDIT_PROJECTS  只跑哪些視窗（逗號分隔）：1366x768、1440x900、1920x1080、1440x900-dark；
+ *   AUDIT_PROJECTS  只跑哪些視窗（逗號分隔）：1366x768、1440x900、1536x864、1920x1080、1440x900-dark；
  *                   另有 375x812（手機），只截標了 mobile 的狀態（改到手機的修正，給站主看差異），要明確指定才會跑
  */
 import { existsSync } from 'node:fs';
@@ -51,6 +51,7 @@ const executablePath = chromiumExecutablePath();
 const VIEWPORTS = [
   { name: '1366x768', width: 1366, height: 768, dark: false, mobile: false },
   { name: '1440x900', width: 1440, height: 900, dark: false, mobile: false },
+  { name: '1536x864', width: 1536, height: 864, dark: false, mobile: false },
   { name: '1920x1080', width: 1920, height: 1080, dark: false, mobile: false },
   { name: '1440x900-dark', width: 1440, height: 900, dark: true, mobile: false },
   { name: '375x812', width: 375, height: 812, dark: false, mobile: true },
