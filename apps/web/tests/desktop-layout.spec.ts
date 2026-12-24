@@ -156,8 +156,8 @@ for (const [url, start] of SESSIONS) {
       if (strip.shown < strip.total && strip.spare > 40 + 28) problems.push(`${url} @${width}：題號列只露出 ${strip.shown}／${strip.total}，右邊還空 ${strip.spare}px`);
     }
     await page.setViewportSize({ width: 1536, height: 900 });
-    const radio = page.locator('[id^="q-"]').getByRole('radio').first();
-    if (await radio.count()) await chooseOption(radio);
+    const radio = page.locator('main').getByRole('radio').first();
+    await chooseOption(radio);
     // 捲到後面：題號列跟著捲到目前這一題。
     await page.mouse.move(900, 500);
     await page.mouse.wheel(0, 4000);
@@ -174,6 +174,8 @@ for (const [url, start] of SESSIONS) {
     await expect(page.getByRole('button', { name: '交卷', exact: true })).toHaveCount(0);
     await expect(page.locator('main h1').first()).toBeVisible();
     await page.waitForLoadState('networkidle');
+    // 有的科目交卷後換到成績頁（另外下載的程式）：等內容真的畫出來再量。
+    await expect.poll(async () => Number.isFinite((await measureLayout(page)).content.left)).toBe(true);
     problems.push(...(await problemsAt(page, `${url} 交卷後`)));
     expect(problems).toEqual([]);
   });

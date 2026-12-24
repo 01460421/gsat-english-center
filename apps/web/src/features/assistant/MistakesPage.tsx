@@ -133,7 +133,7 @@ function DesktopTable({ ranked, asked, clusters }: { ranked: RankedRow[]; asked:
       ),
     },
     { id: 'source', header: '來源', cell: ({ row }) => SOURCE_LABELS[row.source], sortValue: ({ row }) => SOURCE_LABELS[row.source], className: 'whitespace-nowrap' },
-    { id: 'summary', header: '狀態', cell: ({ row }) => rowSummary(row) || '—' },
+    { id: 'summary', header: '狀態', cell: ({ row }) => <span className="inline-block min-w-18">{rowSummary(row) || '—'}</span> },
     { id: 'date', header: '日期', cell: ({ row }) => (row.at > 0 ? DATE.format(new Date(row.at)) : '—'), sortValue: ({ row }) => row.at, align: 'end' },
     {
       id: 'actions',

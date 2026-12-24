@@ -558,7 +558,7 @@ for (const [name, url] of [
     await open(c, url);
     await page.getByRole('button', { name: '開始作答' }).click();
     await expect(page.locator('[data-attempt-bar]')).toBeVisible();
-    await chooseOption(page.locator('[id^="q-"]').getByRole('radio').first());
+    await chooseOption(page.locator('main').getByRole('radio').first());
     await c.shot(`${name}-session`, `${url} 作答中`, { full: false, dark: true });
     await page.getByRole('button', { name: '交卷', exact: true }).click();
     await page.getByRole('button', { name: '確定交卷' }).click();

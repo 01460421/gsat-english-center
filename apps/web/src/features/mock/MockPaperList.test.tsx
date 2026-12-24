@@ -1,6 +1,6 @@
 /**
  * /mock 在桌機的列式卡片（docs/design/desktop-ui.md §5.8）：仍是 region「卷別」裡的 6 個 article；狀態欄多了最佳成績與最近一次、
- * ref-115 的沿用題標章（全文放 title）；考前節奏建議與配分在右欄（wide 寬度，CSS 決定），右欄裡的配分是清單。
+ * ref-115 的沿用題標章（全文放 title）；考前節奏建議與配分在卷別下面並排，配分是清單。
  */
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';

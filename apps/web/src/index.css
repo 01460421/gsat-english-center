@@ -570,5 +570,8 @@
       max-width: min(46em, 48rem);
       text-wrap: pretty;
     }
+    :where([data-page-content] li) {
+      text-wrap: pretty;
+    }
   }
 }

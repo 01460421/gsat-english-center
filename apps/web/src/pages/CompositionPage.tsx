@@ -10,7 +10,7 @@
  *      那裡加了新的題目，這裡也會跟著出現。
  * 都包在 ListOrigin 裡：點一題（或自訂題目）到作答頁，作答頁的返回連結回到這一頁。下面是作答與批改方式、學測怎麼考、
  * 拍照上傳手寫稿的流程與照片隱私。
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.4）：版面同中譯英題型頁（頁首與列表放寬、sticky 篩選列、wide 寬度三欄卡片）。
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.4）：版面同中譯英題型頁（寬度見 desktop-polish.md §9）。
  * 說明要對得上實際功能：
  *   - 本站仿真題的鷹架、提示與對照：bank/components/BankScaffold.tsx（構思圖、大綱、句型開頭、規劃檢核表）、BankHints.tsx、
  *     EssayReveal.tsx（本題評分重點、自評四項、兩篇範文）；

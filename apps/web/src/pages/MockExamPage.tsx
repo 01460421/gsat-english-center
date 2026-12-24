@@ -61,7 +61,7 @@ export default function MockExamPage() {
   if (isDesktop) {
     const rhythm = <Rhythm pdfVisible={pdfVisible} partsAsList />;
     return (
-      // text-pretty：清單與右欄的欄寬窄，段落最後一行不要只剩一兩個字。
+      // text-pretty：清單排成兩欄時欄寬窄，段落最後一行不要只剩一兩個字。
       <article className="text-pretty">
         <PageHeader page={page} />
         <div className="grid grid-cols-1 gap-6">

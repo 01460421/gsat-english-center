@@ -562,7 +562,7 @@ export function CustomPromptForm({
         </div>
       </Disclosure>
 
-      <p className="flex items-start gap-1.5 text-meta text-muted">
+      <p className="flex items-start gap-1.5 text-meta lg:max-w-[46em] text-muted">
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         {privacyNote}
       </p>

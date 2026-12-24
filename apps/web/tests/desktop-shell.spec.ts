@@ -394,9 +394,9 @@ test.describe('頁尾與版面寬度', () => {
         .map((el) => el.textContent?.slice(0, 20)),
     );
     expect(overLimit).toEqual([]);
-    // 65ch：中文一行約 36–40 字（設計文件 §2.4）。
+    // 65ch（656px）：中文一行約 40 字（設計文件 §2.4）。
     const fullText = page.getByRole('region', { name: '全文' }).locator('p').first();
-    expect((await fullText.boundingBox())?.width).toBeLessThanOrEqual(640);
+    expect((await fullText.boundingBox())?.width).toBeLessThanOrEqual(657);
     await expect(page.locator('#s-1')).toHaveCount(1);
 
     await page.goto('/exams');
