@@ -112,6 +112,8 @@ const MathPaperPage = lazy(() => import('./features/math/MathPaperPage'));
 const MathResultsPage = lazy(() => import('./features/math/MathResultsPage'));
 /** 社會歷屆試題的卷子頁（/social/:paperId）：作答與成績同一頁。 */
 const SocialPaperPage = lazy(() => import('./features/social/SocialPaperPage'));
+/** 社會依單元練習（/social/units）：跨年度，同一個單元的題目放在一起。 */
+const SocialUnitsPage = lazy(() => import('./features/social/SocialUnitsPage'));
 
 export function App() {
   return (
@@ -158,6 +160,7 @@ export function App() {
         <Route path="zh-writing/:id" element={<ZhWritingResultPage />} />
         <Route path="math/:paperId" element={<MathPaperPage />} />
         <Route path="math/:paperId/results" element={<MathResultsPage />} />
+        <Route path="social/units" element={<SocialUnitsPage />} />
         <Route path="social/:paperId" element={<SocialPaperPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

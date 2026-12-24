@@ -22,6 +22,8 @@
  *   data/exams/math-solutions/{id}.json    數學本站詳解（另一條流程產生；可以不存在＝該卷顯示「詳解準備中」）
  *   data/exams/math-manifest.json          數學官方檔案清單（試題、答案、答題卷的官方網址）
  *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
+ *   data/exams/social-solutions/{id}.json  社會科本站詳解（gsat-social-solutions/v1，docs/social-solutions-guide.md；可以不存在）
+ *   data/exams/social-units.json           社會科詳解的單元清單
  *   （新增輸入路徑時，根目錄 vercel.json 的 ignoreCommand 要一起加，否則只改那個路徑的提交不會重新建置；
  *    Vercel 限制 ignoreCommand 最多 256 字，超過時部署一建立就失敗，路徑太多就改列上層目錄）
  *
@@ -53,8 +55,8 @@
  *   math/index.json、math/{id}.json、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        學測數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
- *   social/index.json、social/{id}.json、social/figures/{id}/*
- *                        學測社會科歷屆試題：卷子摘要、卷子內容與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
+ *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/unit-items.json、social/figures/{id}/*
+ *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單、每題的單元與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *
@@ -167,6 +169,9 @@ const MATH_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'math-solutions');
 const MATH_MANIFEST_FILE = path.join(DATA_DIR, 'exams', 'math-manifest.json');
 /** 學測社會科歷屆試題（docs/social-exam-json-schema.md）。 */
 const SOCIAL_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-social');
+/** 社會科本站詳解（陸續寫入，可以不存在）與單元清單（docs/social-solutions-guide.md）。 */
+const SOCIAL_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'social-solutions');
+const SOCIAL_UNITS_FILE = path.join(DATA_DIR, 'exams', 'social-units.json');
 /** 寫作題庫的 SVG 清理（版本雜湊用：清理規則改了，輸出就可能改變）。 */
 const SVG_SANITIZE_SCRIPT = path.join(REPO_ROOT, 'packages', 'shared', 'scripts', 'svg-sanitize.mjs');
 /** PDF 字型的缺字檢查（版本雜湊用：自組模擬考的組卷池依它判斷題本缺字的題組）。 */
@@ -1105,7 +1110,13 @@ function main() {
     relative,
   });
   check(math.papers.length > 0, `${relative(MATH_PARSED_DIR)} 裡沒有任何數學試題檔`);
-  const social = buildSocialData({ parsedDir: SOCIAL_PARSED_DIR, repoRoot: REPO_ROOT, relative });
+  const social = buildSocialData({
+    parsedDir: SOCIAL_PARSED_DIR,
+    solutionsDir: SOCIAL_SOLUTIONS_DIR,
+    unitsFile: SOCIAL_UNITS_FILE,
+    repoRoot: REPO_ROOT,
+    relative,
+  });
   check(social.papers.length > 0, `${relative(SOCIAL_PARSED_DIR)} 裡沒有任何社會科試題檔`);
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
@@ -1188,6 +1199,10 @@ function main() {
   // 學測社會科歷屆試題（scripts/lib/social-data.mjs）：摘要、每卷內容、圖檔。
   emit('social/index.json', { version, count: social.summaries.length, papers: social.summaries });
   for (const d of social.papers) emit(`social/${d.id}.json`, d);
+  emit('social/units.json', { version, count: social.units.length, units: social.units });
+  emit('social/unit-items.json', { version, count: social.unitItems.length, items: social.unitItems });
+  for (const s of social.solutions) emit(`social/solutions/${s.id}.json`, { version, id: s.id, count: s.count, items: s.items });
+  for (const w of social.warnings) console.warn(`[build-data] 注意：${w}`);
   for (const [rel, source] of social.assets) assetOutputs.set(rel, source);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
@@ -1286,10 +1301,10 @@ function main() {
     `[build-data] 數學：${math.summaries.length} 份卷子（${math.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${solved} 題、圖 ${math.assets.size} 張；math/{id}.json 合計 ${formatBytes(mathFiles.bytes)}（gzip ${formatBytes(mathFiles.gzip)}）`,
   );
-  const socialFiles = sum((rel) => rel.startsWith('social/') && rel !== 'social/index.json');
+  const socialFiles = sum((rel) => rel.startsWith('social/') && !rel.startsWith('social/solutions/') && rel !== 'social/index.json' && rel !== 'social/units.json' && rel !== 'social/unit-items.json');
   console.log(
     `[build-data] 社會：${social.summaries.length} 份卷子（${social.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
-      `圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,
+      `本站詳解 ${social.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,
   );
   console.log(`[build-data] 完成，用時 ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }

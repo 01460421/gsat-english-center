@@ -1,9 +1,11 @@
 /**
  * 社會歷屆試題（/social）的端對端測試，桌機與手機各跑一次；用建置後的真實資料（public/data/social/）：
- *   1. 列表：五份卷子、照實寫沒有詳解；
- *   2. 練習模式：看答案、篩選寫進網址、放大圖、非選擇題說明；
- *   3. 考試模式：整份作答、交卷、成績與列表進度；
- *   4. 五份卷子：每張圖都讀得到、圖載入不推動版面、按鈕夠大、320px 不水平捲動、深色模式圖是白底。
+ *   1. 列表：五份卷子、詳解題數、依單元練習的入口；
+ *   2. 練習模式：看答案與詳解（看了才下載）、篩選寫進網址、放大圖、非選擇題的自我檢查；
+ *   3. 考試模式：整份作答、交卷、成績與詳解、列表進度；
+ *   4. 依單元練習：清單、跨年度作答、進度；
+ *   5. 五份卷子：全部詳解都打得開、不水平捲動；
+ *   6. 五份卷子：每張圖都讀得到、圖載入不推動版面、按鈕夠大、320px 不水平捲動、深色模式圖是白底。
  * 設環境變數 SOCIAL_SHOTS_DIR 時另外存截圖（手動檢查用，不進版控）。
  */
 import { readFileSync } from 'node:fs';
@@ -29,6 +31,20 @@ function rawItems(id: string): RawItem[] {
   return paper.sections.flatMap((s) => s.groups.flatMap((g) => g.items));
 }
 const items = rawItems(ID);
+
+interface RawSolution {
+  no: number;
+  units: string[];
+  tested: string;
+  takeaway: string;
+  self_check: string[];
+  check: { status: string };
+}
+const rawSolutions = (id: string) =>
+  (JSON.parse(readFileSync(path.join(ROOT, 'data', 'exams', 'social-solutions', `${id}.json`), 'utf8')) as { items: RawSolution[] }).items;
+const published = (s: RawSolution) => s.check.status === 'passed' || s.check.status === 'resolved';
+const TOTAL = YEARS.reduce((n, y) => n + rawItems(`gsat-social-${y}`).length, 0);
+const SOLVED = YEARS.reduce((n, y) => n + rawSolutions(`gsat-social-${y}`).filter(published).length, 0);
 
 const card = (page: Page, label: string) => page.locator(`#sq-${label}`);
 
@@ -68,29 +84,41 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/features', (route) => route.fulfill({ json: { auth: false, ai: false, ocr: false, aiPaused: false } }));
 });
 
-test('列表：五份卷子，照實寫目前沒有詳解', async ({ page }, testInfo) => {
+test('列表：五份卷子、詳解題數與依單元練習的入口', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   await page.goto('/social');
   await expect(page.getByRole('heading', { level: 1, name: '社會歷屆試題' })).toBeVisible();
   await expect(page.locator('main a[href^="/social/gsat-social-"]')).toHaveCount(5);
-  await expect(page.getByText('目前還沒有詳解。', { exact: true })).toBeVisible();
+  await expect(page.getByText(`詳解 ${SOLVED}／${TOTAL} 題`)).toBeVisible();
+  await expect(page.locator('main a[href="/social/units"]')).toBeVisible();
   await expectNoHorizontalOverflow(page);
   expect(await smallTargets(page)).toEqual([]);
   await shot(page, testInfo, 'landing', true);
   expect(errors).toEqual([]);
 });
 
-test('練習模式：看答案、篩選（重新整理還在）、放大圖、非選擇題紙上作答', async ({ page }) => {
+test('練習模式：看答案與詳解、篩選（重新整理還在）、放大圖、非選擇題自我檢查', async ({ page }) => {
   const errors = collectErrors(page);
+  const solutionRequests: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('/social/solutions/')) solutionRequests.push(path.basename(r.url()));
+  });
   await page.goto(`/social/${ID}`);
   await page.getByRole('button', { name: '開始作答' }).click();
   const first = items[0] as RawItem;
   const q1 = card(page, first.label);
   await chooseOption(q1.getByRole('radio', { name: new RegExp(`^${first.answer}`) }));
   await expect(q1).not.toContainText('答對率');
-  await q1.getByRole('button', { name: '看答案' }).click();
+  expect(solutionRequests).toEqual([]);
+  await q1.getByRole('button', { name: '看答案與詳解' }).click();
   await expect(q1.getByText('答對', { exact: true })).toBeVisible();
   await expect(q1).toContainText(`全國答對率 ${Math.round((first.stats?.P ?? 0) * 100)}%（官方統計）`);
+  const sol1 = rawSolutions(ID).find((s) => String(s.no) === first.label) as RawSolution;
+  await expect(q1.getByText('AI 撰寫・已獨立解題核對')).toBeVisible();
+  await expect(q1.getByText(sol1.takeaway)).toBeVisible();
+  await q1.getByText(/回報詳解錯誤/).click();
+  await expect(q1.getByText(/線上回報即將開放/)).toBeVisible();
+  expect(solutionRequests).toEqual([`${ID}.json`]);
 
   // 手機的篩選收在「篩選」按鈕後面，桌機直接看得到。
   const filterButton = page.getByRole('button', { name: '篩選', exact: true });
@@ -115,7 +143,14 @@ test('練習模式：看答案、篩選（重新整理還在）、放大圖、�
 
   const paperOnly = items.find((i) => i.type === 'constructed') as RawItem;
   await expect(card(page, paperOnly.label).getByText('請在紙上作答', { exact: true })).toBeVisible();
-  await expect(card(page, paperOnly.label).getByRole('button', { name: '看答案' })).toHaveCount(0);
+  await card(page, paperOnly.label).getByRole('button', { name: '看示範答案與自我檢查' }).click();
+  const check = card(page, paperOnly.label).getByRole('group', { name: '自我檢查' });
+  const points = rawSolutions(ID).find((s) => String(s.no) === paperOnly.label)?.self_check ?? [];
+  await expect(check.getByRole('checkbox')).toHaveCount(points.length);
+  await check.getByRole('checkbox').first().check();
+  await expect(check.getByText(`做到 1／${points.length} 點`)).toBeVisible();
+  await page.reload();
+  await expect(check.getByRole('checkbox').first()).toBeChecked();
   expect(errors).toEqual([]);
 });
 
@@ -126,7 +161,7 @@ test('考試模式：整份作答、交卷看成績，列表顯示分數', async
   await page.getByRole('radio', { name: /考試模式/ }).check();
   await page.getByRole('button', { name: '開始作答' }).click();
   await expect(page.getByRole('timer')).toHaveAccessibleName(/剩餘時間/);
-  await expect(page.getByRole('button', { name: '看答案' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^看(答案|示範)/ })).toHaveCount(0);
   const singles = items.filter((i) => i.type === 'single');
   const max = singles.reduce((n, i) => n + i.points, 0);
   for (const [n, item] of singles.entries()) {
@@ -144,11 +179,88 @@ test('考試模式：整份作答、交卷看成績，列表顯示分數', async
   await expect(page.locator('section', { has: heading })).toContainText(`${earned}／${max}`);
   await expect(card(page, singles[0]?.label ?? '').getByText('答錯', { exact: true })).toBeVisible();
   await expectNoHorizontalOverflow(page);
+  // 答錯的詳解直接打開，答對的收起來。
+  await expect(card(page, singles[0]?.label ?? '').getByRole('heading', { name: '推理步驟' })).toBeVisible();
+  await expect(card(page, singles[1]?.label ?? '').getByText('本站詳解')).toBeVisible();
+  await expect(card(page, singles[1]?.label ?? '').getByRole('heading', { name: '推理步驟' })).toBeHidden();
   await shot(page, testInfo, 'results');
   await page.goto('/social');
   await expect(page.getByRole('link', { name: /^115 社會/ })).toContainText(`已交卷・單選 ${earned}／${max}`);
   expect(errors).toEqual([]);
 });
+
+test('依單元練習：選單元、跨年度作答、進度回到清單', async ({ page }, testInfo) => {
+  const errors = collectErrors(page);
+  await page.goto('/social');
+  await page.locator('main a[href="/social/units"]').click();
+  await expect(page.getByRole('heading', { level: 1, name: '社會：依單元練習' })).toBeVisible();
+  await page.getByText('地理', { exact: true }).click();
+  await expect(page).toHaveURL(/\/social\/units\?subject=geography/);
+  expect(await smallTargets(page)).toEqual([]);
+  await expectNoHorizontalOverflow(page);
+  await shot(page, testInfo, 'units', true);
+
+  const unit = 'geo.Bf';
+  const expected = YEARS.map((y) => ({ year: y, nos: rawSolutions(`gsat-social-${y}`).filter((s) => s.units.includes(unit)).map((s) => s.no) }));
+  const total = expected.reduce((n, e) => n + e.nos.length, 0);
+  const row = page.locator(`main a[href="/social/units?unit=${unit}"]`);
+  await expect(row).toContainText(`${total} 題`);
+  await row.click();
+  await expect(page.getByText(`列出全部 ${total} 題`)).toBeVisible();
+  await expect(page.locator('[id^="sq-"]')).toHaveCount(total);
+  for (const { year, nos } of expected) for (const no of nos) await expect(card(page, `${year}-${no}`)).toHaveCount(1);
+  await expectNoHorizontalOverflow(page);
+  expect(await smallTargets(page)).toEqual([]);
+
+  // 兩個年度各做一題單選，詳解各讀各的。
+  const picks = expected.flatMap(({ year, nos }) => {
+    const item = rawItems(`gsat-social-${year}`).find((i) => i.type === 'single' && nos.includes(Number(i.label)));
+    return item ? [{ year, item }] : [];
+  });
+  for (const { year, item } of picks.slice(0, 2)) {
+    const q = card(page, `${year}-${item.label}`);
+    await chooseOption(q.getByRole('radio', { name: new RegExp(`^${item.answer}`) }));
+    await q.getByRole('button', { name: '看答案與詳解' }).click();
+    const sol = rawSolutions(`gsat-social-${year}`).find((s) => String(s.no) === item.label) as RawSolution;
+    await expect(q.getByText(sol.takeaway)).toBeVisible();
+  }
+  await expect(page.getByText(`看過答案 2／${total} 題・單選答對 2／2 題`)).toBeVisible();
+  await page.getByText('113', { exact: true }).click();
+  await expect(page.locator('[id^="sq-"]')).toHaveCount(expected.find((e) => e.year === 113)?.nos.length ?? 0);
+  await page.getByRole('link', { name: '全部單元' }).click();
+  await expect(page).toHaveURL(/subject=geography/);
+  await expect(row).toContainText(`看過 2／${total} 題`);
+  expect(errors).toEqual([]);
+});
+
+for (const year of YEARS) {
+  test(`${year} 詳解：公開的每一題都顯示、還在確認的照實寫，320px 不左右超出`, async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
+    const id = `gsat-social-${year}`;
+    const errors = collectErrors(page);
+    // 直接放一筆已交卷、全部沒作答的紀錄：每題的詳解都打開。
+    await page.addInitScript((examId) => {
+      const at = '2026-01-01T00:00:00.000Z';
+      const state = { v: 1, examId, mode: 'practice', answers: {}, revealed: [], timeLimitSec: null, elapsedSec: 1, startedAt: at, updatedAt: at, submittedAt: at, submitReason: 'manual', result: { earned: 0, autoMax: 1 } };
+      localStorage.setItem(`gsat-social-attempt:v1:${examId}`, JSON.stringify(state));
+    }, id);
+    await page.goto(`/social/${id}`);
+    const solutions = rawSolutions(id);
+    const open = solutions.filter(published);
+    await expect(page.getByRole('heading', { name: '推理步驟' })).toHaveCount(open.length);
+    await expect(page.getByText('這一題的詳解還在確認，確認好才會放上來。')).toHaveCount(rawItems(id).length - open.length);
+    for (const s of open) await expect(card(page, String(s.no)).getByText(s.tested, { exact: true })).toBeVisible();
+    // 「怎麼讀資料」都對得到圖號、表號。
+    await expect(page.getByText('資料：', { exact: true })).toHaveCount(0);
+    expect(await smallTargets(page)).toEqual([]);
+    await expectNoHorizontalOverflow(page);
+    if (testInfo.project.name === 'mobile') {
+      await page.setViewportSize({ width: 320, height: 667 });
+      await expectNoHorizontalOverflow(page);
+    }
+    expect(errors).toEqual([]);
+  });
+}
 
 test('寬表格：手機上提示可以左右捲動，桌機放得下就不提示', async ({ page }, testInfo) => {
   await page.goto('/social/gsat-social-113');

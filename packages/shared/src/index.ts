@@ -49,3 +49,5 @@ export * from './chat';
 export * from './chat-teach';
 // 學測社會科歷屆試題：型別、題文標記、單選批改（gsat-social-exam/v1）。
 export * from './social-exam';
+// 學測社會科本站詳解：型別與檢查（gsat-social-solutions/v1）。
+export * from './social-solutions';

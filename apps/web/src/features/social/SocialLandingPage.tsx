@@ -2,7 +2,7 @@
 import { SOCIAL_SUBJECTS, type SocialPaperSummary } from '@gsat/shared';
 import { Suspense, use, useMemo, useState } from 'react';
 import { PageHeader } from '../../components/ModulePage';
-import { Rows, Section, rowsGroupCls } from '../../components/ui/Card';
+import { Row, Rows, Section, rowsGroupCls } from '../../components/ui/Card';
 import { forgetFailedLoads } from '../../data/client';
 import { getPage } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -38,12 +38,19 @@ function latestInProgress(papers: readonly SocialPaperSummary[]) {
 
 function PaperList({ indexPromise }: { indexPromise: Promise<SocialIndex> }) {
   const index = use(indexPromise);
+  const solved = index.papers.reduce((n, p) => n + p.solution_count, 0);
+  const total = index.papers.reduce((n, p) => n + p.question_count, 0);
   const resume = latestInProgress(index.papers);
   return (
     <div className="space-y-5">
       {resume && <ResumePaper name={`${resume.paper.year} 社會`} to={`/social/${resume.paper.id}`} answered={resume.answered} total={resume.paper.single_count} />}
+      <Rows>
+        <Row to="/social/units" title="依單元練習" note="把五年考過同一個單元的題目放在一起寫，寫完看詳解。" />
+      </Rows>
       <div>
-        <p className={rowsGroupCls}>共 {index.papers.length} 份卷子・{[...new Set(index.papers.map((p) => p.time_minutes))].join('／')} 分鐘</p>
+        <p className={rowsGroupCls}>
+          共 {index.papers.length} 份卷子・{[...new Set(index.papers.map((p) => p.time_minutes))].join('／')} 分鐘・詳解 {solved}／{total} 題
+        </p>
         <Rows>
           {index.papers.map((p) => (
             <PaperRow
@@ -95,14 +102,16 @@ export default function SocialLandingPage() {
       <Section title="怎麼作答" className="mt-8">
         <ul className="ml-5 list-disc space-y-1.5">
           <li>
-            <strong>練習模式</strong>：可以依分科、難度挑題，每題寫完就看答案與全國答對率。
+            <strong>練習模式</strong>：可以依分科、難度挑題，每題寫完就看答案與詳解。
           </li>
           <li>
-            <strong>考試模式</strong>：整份倒數計時，交卷後看成績。
+            <strong>考試模式</strong>：整份倒數計時，交卷後看成績與每題詳解。
           </li>
-          <li>非選擇題請在紙上作答，本站不給分，也不提供官方參考答案。</li>
           <li>
-            <strong>目前還沒有詳解。</strong>
+            <strong>非選擇題</strong>：在紙上作答，再對照本站寫的示範答案與自我檢查；本站不給分，也不提供官方參考答案。
+          </li>
+          <li>
+            <strong>詳解</strong>由 AI 撰寫，再獨立解題核對過；還在確認的題目會照實寫。
           </li>
           <li>進度自動存在這台裝置。</li>
         </ul>

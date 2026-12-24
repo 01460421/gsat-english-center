@@ -85,12 +85,50 @@ function write(rel: string, value: unknown) {
   writeFileSync(file, typeof value === 'string' ? value : JSON.stringify(value));
 }
 
-const build = () => buildSocialData({ parsedDir: path.join(root, 'data/exams/parsed-social'), repoRoot: root, relative: (f: string) => path.relative(root, f) });
+const build = () =>
+  buildSocialData({
+    parsedDir: path.join(root, 'data/exams/parsed-social'),
+    solutionsDir: path.join(root, 'data/exams/social-solutions'),
+    unitsFile: path.join(root, 'data/exams/social-units.json'),
+    repoRoot: root,
+    relative: (f: string) => path.relative(root, f),
+  });
+
+const unit = (id: string, subject: string) => ({ id, subject, stage: 'senior', theme: '主題', name: '項目' });
+
+const solution = (no: number, over: Record<string, unknown> = {}) => ({
+  no,
+  type: 'single',
+  subject: 'geography',
+  units: ['geo.Ac'],
+  tested: '判讀地圖',
+  reading: [{ ref: 'group.f1', how: '先看圖例' }],
+  reasoning: ['第一步', '第二步'],
+  wrong_options: [{ option: 'B', why: '和圖不符' }],
+  answer_display: 'A',
+  model_answer: null,
+  self_check: [],
+  takeaway: '先看圖例',
+  common_mistake: '沒看圖例',
+  time_sensitive: [],
+  check: { official: 'A', solver_a: 'A', solver_b: 'A', status: 'passed', note: null },
+  flags: [],
+  ...over,
+});
+
+const solutionFile = (items: unknown[], over: Record<string, unknown> = {}) => ({
+  schema: 'gsat-social-solutions/v1',
+  paper_id: 'gsat-social-115',
+  status: 'partial',
+  items,
+  ...over,
+});
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), 'social-data-'));
   write('data/exams/figures-social/gsat-social-115/f1.png', 'x');
   write('data/exams/figures-social/gsat-social-115/f2a.jpg', 'x');
+  write('data/exams/social-units.json', { schema: 'gsat-social-units/v1', units: [unit('geo.Ac', 'geography'), unit('his.Ba', 'history')] });
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -169,5 +207,85 @@ describe('buildSocialData', () => {
     expect(build).toThrow(/找不到圖檔/);
     write('data/exams/parsed-social/gsat-social-115.json', paper(114));
     expect(build).toThrow(/檔名/);
+  });
+});
+
+describe('本站詳解', () => {
+  const SOLUTIONS = 'data/exams/social-solutions/gsat-social-115.json';
+  beforeEach(() => write('data/exams/parsed-social/gsat-social-115.json', paper()));
+
+  it('沒有詳解檔：items 是空的，單元清單照常輸出', () => {
+    const out = build();
+    expect(out.solutions).toEqual([{ id: 'gsat-social-115', count: 0, items: {} }]);
+    expect(out.summaries[0]?.solution_count).toBe(0);
+    expect(out.units.map((u) => u.id)).toEqual(['geo.Ac', 'his.Ba']);
+    expect(out.warnings).toEqual([]);
+  });
+
+  it('輸出複核過的題目，去掉 check 與 flags；詳解檔與單元清單算進資料版本', () => {
+    const parts = [{ label: '理由', kind: 'text', lead_in: null, text: '示範', limit: null, points: 4 }];
+    write(
+      SOLUTIONS,
+      solutionFile([
+        solution(1),
+        solution(3, {
+          type: 'constructed',
+          subject: 'history',
+          units: ['his.Ba', 'geo.Ac'],
+          answer_display: '示範',
+          model_answer: { parts },
+          check: { official: null, solver_a: '甲', solver_b: '乙', status: 'resolved', note: null },
+          flags: [{ severity: 'resolved', detail: '重新解題後一致' }],
+        }),
+      ]),
+    );
+    const out = build();
+    expect(out.warnings).toEqual([]);
+    expect(Object.keys(out.solutions[0]!.items)).toEqual(['1', '3']);
+    expect(out.solutions[0]!.items['3']).toMatchObject({ model_answer: { parts }, units: ['his.Ba', 'geo.Ac'] });
+    expect(JSON.stringify(out.solutions)).not.toMatch(/"check"|"flags"|solver_a/);
+    expect(out.summaries[0]?.solution_count).toBe(2);
+    expect(out.inputs.map((f) => path.relative(root, f))).toEqual(expect.arrayContaining([SOLUTIONS, 'data/exams/social-units.json']));
+  });
+
+  it('每題的單元：還沒公開的詳解也列，只有單元、沒有答案；單元不在清單就不列', () => {
+    write(
+      SOLUTIONS,
+      solutionFile([solution(1), solution(2, { units: ['geo.Zz'] }), solution(3, { units: ['his.Ba', 'geo.Ac'], check: { status: 'pending', note: '兩人答案不同' } })]),
+    );
+    expect(build().unitItems).toEqual([
+      { paper: 'gsat-social-115', year: 115, label: '1', units: ['geo.Ac'] },
+      { paper: 'gsat-social-115', year: 115, label: '3', units: ['his.Ba', 'geo.Ac'] },
+    ]);
+  });
+
+  it.each([
+    ['待複核', { check: { status: 'pending' } }, '還沒複核'],
+    ['沒有 check', { check: undefined }, '還沒複核'],
+    ['待站主決定', { flags: [{ severity: 'owner_review', detail: 'x' }] }, '待確認'],
+    ['內容待確認', { flags: [{ severity: 'needs_check', detail: 'x' }] }, '待確認'],
+    ['答案不同', { answer_display: 'B' }, '官方答案不同'],
+    ['分科不同', { subject: 'civics' }, 'type 或 subject'],
+    ['單元不在清單', { units: ['geo.Zz'] }, '單元不在清單'],
+    ['缺欄位', { takeaway: undefined }, 'takeaway'],
+    ['禁止字詞', { takeaway: '依評分原則' }, '禁止字詞'],
+  ])('%s 的題目不輸出，印出原因', (_name, over, reason) => {
+    write(SOLUTIONS, solutionFile([solution(1, over)]));
+    const out = build();
+    expect(out.solutions[0]).toMatchObject({ count: 0, items: {} });
+    expect(out.warnings).toEqual([expect.stringContaining(reason)]);
+  });
+
+  it('題號不在卷子裡、重複、檔名對不到卷子只警告；schema、paper_id、單元清單不對就停止', () => {
+    write(SOLUTIONS, solutionFile([solution(99), solution(1), solution(1), 'x']));
+    write('data/exams/social-solutions/gsat-social-120.json', {});
+    expect(build().warnings).toHaveLength(4);
+    write(SOLUTIONS, solutionFile([], { paper_id: 'gsat-social-114' }));
+    expect(build).toThrow(SocialDataError);
+    write(SOLUTIONS, solutionFile([], { schema: 'x' }));
+    expect(build).toThrow(SocialDataError);
+    rmSync(path.join(root, SOLUTIONS));
+    write('data/exams/social-units.json', { schema: 'gsat-social-units/v1', units: [unit('geo.Ac', 'geography'), unit('geo.Ac', 'geography')] });
+    expect(build).toThrow('重複');
   });
 });

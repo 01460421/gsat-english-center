@@ -153,6 +153,8 @@ export interface SocialPaperSummary {
   auto_max: number;
   manual_max: number;
   has_stats: boolean;
+  /** 已公開的本站詳解題數。 */
+  solution_count: number;
   subjects: Record<SocialSubject, number>;
   sections: { id: string; type: SocialSectionType; title: string; question_count: number; points_total: number }[];
 }
