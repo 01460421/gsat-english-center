@@ -1,0 +1,442 @@
+{
+  "schema": "gsat-math-solutions/v1",
+  "paper_id": "ast-matha-115",
+  "note": "本站自撰詳解。solver_a：17 題全部由題目與圖手解並先存檔，之後才看官方答案，第一次比對即全部一致。solver_b：同一位撰寫者另寫程式由題目條件計算（SymPy、窮舉與數值方法；第 6 題的 (1)(2) 依定義判斷，(3)(4)(5) 另以符合表格條件的實例驗算），不是第二位解題者。非選擇題官方不公布答案，只比對手解與程式結果。第 12–14、16、17 題的難度是本站估計。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "unit": "橢圓與雙曲線",
+      "unit_tags": [
+        "conics"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.65,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：先從圖上讀出 $a$、$b$ 的大小，再看雙曲線的「開口方向」和「頂點」。開口方向決定哪一項是正的，頂點決定那一項的分母。\n\n**詳解**\n\n1. 橢圓 $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ 與 $x$ 軸交於 $(\\pm a,0)$、與 $y$ 軸交於 $(0,\\pm b)$。由圖讀得 $a\\approx2.2$、$b\\approx4.2$。\n2. 粗黑線是左右開口的雙曲線，與 $x$ 軸相交、與 $y$ 軸不相交，所以方程式是 $\\dfrac{x^2}{p^2}-\\dfrac{y^2}{q^2}=1$ 的形式，頂點是 $(\\pm p,0)$。\n3. 圖中頂點約在 $x=\\pm4.2$，和橢圓的 $b$ 一樣大，所以 $p=b$。只有選項 (4) 符合。\n4. 再用另一個點確認分母 $a^2$：把 $x=10$ 代入 $\\dfrac{x^2}{b^2}-\\dfrac{y^2}{a^2}=1$，得 $y=\\pm a\\sqrt{\\dfrac{100}{b^2}-1}\\approx\\pm2.2\\times2.16\\approx\\pm4.7$，和圖上右端的高度相符。\n\n其他選項為什麼不行：\n\n- (1) 是橢圓，不是雙曲線。\n- (2) 是左右開口，但頂點在 $(\\pm a,0)$，約 $\\pm2.2$，會碰到橢圓。\n- (3)、(5) 等號右邊是 $-1$，改寫後 $y^2$ 項為正，是上下開口。\n\n**答案**：(4)\n\n**常見錯誤**：看到左右開口就選 (2)。(2) 和 (4) 都是左右開口，差別在頂點。黑線的頂點明顯在橢圓外面，不是橢圓與 $x$ 軸的交點。",
+      "answer_display": "(4)",
+      "check": {
+        "official": "4",
+        "solver_a": "4",
+        "solver_b": "4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "unit": "無窮等比級數",
+      "unit_tags": [
+        "limits_series",
+        "sequence"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.52,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：兩個級數都是等比級數，第一個公比 $r$，第二個公比 $r^2$。收斂的條件是 $|r|<1$，最後一定要拿來篩選答案。\n\n**詳解**\n\n1. 第一個級數：$1+r+r^2+\\cdots=\\dfrac1{1-r}$，條件是 $|r|<1$。\n2. 第二個級數：$a_1+a_3+a_5+\\cdots=1+r^2+r^4+\\cdots=\\dfrac1{1-r^2}$，條件也是 $|r|<1$。\n3. 乘積為 $1$：$(1-r)(1-r^2)=1$。\n4. 展開：$1-r-r^2+r^3=1$，所以 $r(r^2-r-1)=0$。\n5. $r\\ne0$，得 $r^2-r-1=0$，$r=\\dfrac{1\\pm\\sqrt5}2$。\n6. $\\dfrac{1+\\sqrt5}2\\approx1.618>1$，級數發散，不合。$\\dfrac{1-\\sqrt5}2\\approx-0.618$，符合 $|r|<1$。\n\n**答案**：(4)\n\n**另解（刪選項）**：先用 $|r|<1$ 刪掉 (3)（約 $1.366$）和 (5)。剩下的代入 $(1-r)(1-r^2)$：(1) 得 $\\dfrac32\\cdot\\dfrac34=\\dfrac98$；(2) 的 $r\\approx-0.366$，得約 $1.366\\times0.866\\approx1.18$；(4) 的 $r\\approx-0.618$，得約 $1.618\\times0.618\\approx1$。答案是 (4)。\n\n**常見錯誤**：把第二個級數的公比也寫成 $r$。奇數項每次跳兩項，公比是 $r^2$。另一種錯誤是解出兩個根後，忘了檢查 $|r|<1$ 而選 (5)。",
+      "answer_display": "(4)",
+      "check": {
+        "official": "4",
+        "solver_a": "4",
+        "solver_b": "4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "unit": "三角函數（和角公式與疊合）",
+      "unit_tags": [
+        "trigonometry"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.6,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：三項的角度不同，不能把各項的最大值相加。先用和角公式把 $\\sin\\left(x+\\dfrac\\pi3\\right)$ 拆開，合併成 $a\\sin x+b\\cos x$，最大值就是 $\\sqrt{a^2+b^2}$。\n\n**詳解**\n\n1. $\\sin\\left(x+\\dfrac\\pi3\\right)=\\sin x\\cos\\dfrac\\pi3+\\cos x\\sin\\dfrac\\pi3=\\dfrac12\\sin x+\\dfrac{\\sqrt3}2\\cos x$。\n2. 代回並合併：$f(x)=\\left(\\dfrac12+1\\right)\\sin x+\\left(\\dfrac{\\sqrt3}2-\\sqrt3\\right)\\cos x=\\dfrac32\\sin x-\\dfrac{\\sqrt3}2\\cos x$。\n3. 振幅 $=\\sqrt{\\left(\\dfrac32\\right)^2+\\left(\\dfrac{\\sqrt3}2\\right)^2}=\\sqrt{\\dfrac94+\\dfrac34}=\\sqrt3$。\n4. 疊合得 $f(x)=\\sqrt3\\left(\\sin x\\cdot\\dfrac{\\sqrt3}2-\\cos x\\cdot\\dfrac12\\right)=\\sqrt3\\sin\\left(x-\\dfrac\\pi6\\right)$。$x$ 是任意實數，所以當 $x=\\dfrac{2\\pi}3$ 時取到最大值 $\\sqrt3$。\n\n**答案**：(3)\n\n**常見錯誤**：把後兩項疊合成 $2\\sin\\left(x-\\dfrac\\pi3\\right)$ 之後，直接說最大值是 $1+2=3$；或把 $\\sin x$ 的最大值 $1$ 和某一項的 $\\sqrt3$ 相加，選了 (5)。各項不會在同一個 $x$ 同時達到最大值，必須先合併成一個正弦函數。",
+      "answer_display": "(3)",
+      "check": {
+        "official": "3",
+        "solver_a": "3",
+        "solver_b": "3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "multi",
+      "unit": "機率、期望值與數列",
+      "unit_tags": [
+        "probability",
+        "random_variable",
+        "sequence"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.46,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：令總球數 $N=n_1+n_2+n_3$，則 $p_k=\\dfrac{n_k}N$，而且 $p_1+p_2+p_3=1$。每個選項都用這兩個式子檢查。\n\n**詳解**\n\n1. $p_1,p_2,p_3$ 就是 $n_1,n_2,n_3$ 同除以 $N$，三個數的比例不變。\n2. $p_1+p_2+p_3=1$，這可以用來化簡期望值。\n\n**選項分析**\n\n- (1) 對：「不是 $1$ 號球」的機率是 $1-p_1$。「是 $2$ 號球」本來就包含在「不是 $1$ 號球」裡，所以條件機率是 $\\dfrac{p_2}{1-p_1}$。\n- (2) 對：期望值 $=p_1+2p_2+3p_3=2(p_1+p_2+p_3)+p_3-p_1=2+p_3-p_1$。\n- (3) 對：$n_1+n_3=2n_2$ 兩邊同除以 $N$，得 $p_1+p_3=2p_2$。\n- (4) 錯：$n_2^2=n_1n_3$，由算幾不等式 $n_1+n_3\\ge2\\sqrt{n_1n_3}=2n_2$，所以 $N\\ge3n_2$，$p_2\\le\\dfrac13$，方向相反。例如 $1,2,4$，$p_2=\\dfrac27<\\dfrac13$。\n- (5) 對：$p_k<\\dfrac12$ 就是 $n_k<\\dfrac N2$，即 $2n_k<n_1+n_2+n_3$，也就是每一個 $n_k$ 都小於另外兩個的和，正是三角形的條件。\n\n**答案**：(1)(2)(3)(5)\n\n**快速判斷**：(4) 直接代 $1,2,4$ 就能推翻。(5) 的「任一邊小於周長的一半」和「任兩邊之和大於第三邊」是同一件事。\n\n**常見錯誤**：(5) 看到機率和三角形放在一起就以為無關。把 $p_k<\\dfrac12$ 換成 $n_k$ 的不等式就看得出來。(4) 只試公比為 $1$ 的情形（$p_2=\\dfrac13$）會誤以為成立。",
+      "answer_display": "(1)(2)(3)(5)",
+      "check": {
+        "official": "1,2,3,5",
+        "solver_a": "1,2,3,5",
+        "solver_b": "1,2,3,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "multi",
+      "unit": "複數的四則運算與複數平面",
+      "unit_tags": [
+        "complex_numbers"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.47,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：先把分母化為實數，寫成 $z=(\\text{實部})+(\\text{虛部})i$，每個選項都從實部、虛部看。\n\n**詳解**\n\n1. 分子、分母同乘 $1-2i$：分母 $=(1+2i)(1-2i)=1+4=5$。\n2. 分子 $=(a-2i)(1-2i)=a-2ai-2i+4i^2=(a-4)-(2a+2)i$。\n3. $z=\\dfrac{a-4}5-\\dfrac{2(a+1)}5i$。\n\n**選項分析**\n\n- (1) 對：實部是 $\\dfrac{a-4}5$。\n- (2) 錯：$\\overline z=z$ 表示 $z$ 是實數，虛部為 $0$，得 $a=-1$，不是 $1$。\n- (3) 對：$|z|^2=\\dfrac{|a-2i|^2}{|1+2i|^2}=\\dfrac{a^2+4}5\\ge\\dfrac45$。\n- (4) 對：$a=0$ 時 $z=-\\dfrac45-\\dfrac25i$，在第三象限。主輻角的範圍是 $0\\le\\theta<2\\pi$，第三象限的主輻角介於 $\\pi$ 與 $\\dfrac{3\\pi}2$ 之間，大於 $\\pi$。\n- (5) 對：要在第一象限必須實部、虛部都為正，即 $a>4$ 且 $a<-1$，兩者不可能同時成立。\n\n**答案**：(1)(3)(4)(5)\n\n**快速算法**：(3) 不必用 $z$ 的實部、虛部平方相加，商的絕對值等於絕對值的商，直接得 $\\dfrac{a^2+4}5$。\n\n**常見錯誤**：乘開時把 $(-2i)(-2i)=4i^2$ 寫成 $+4$，實部變成 $a+4$。$i^2=-1$，所以是 $-4$。(4) 則要記得主輻角取 $0$ 到 $2\\pi$，不是 $-\\pi$ 到 $\\pi$。",
+      "answer_display": "(1)(3)(4)(5)",
+      "check": {
+        "official": "1,3,4,5",
+        "solver_a": "1,3,4,5",
+        "solver_b": "1,3,4,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "multi",
+      "unit": "導函數與圖形、黎曼和",
+      "unit_tags": [
+        "derivative_apps",
+        "integrals"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.45,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：$f'$ 的正負決定增減，也決定左端點和、右端點和比積分大還是小。$f''$ 的正負決定凹向，也決定梯形和比積分大還是小。$f$ 本身的正負不影響這些大小關係。\n\n**詳解**\n\n1. 遞增時，每一段的左端點最低、右端點最高，所以 $M<\\displaystyle\\int f<N$。遞減時相反，$N<\\displaystyle\\int f<M$。\n2. $\\dfrac12(M+N)$ 是把每一段的左、右端點連成線段所得的梯形和。凹口向上時弦在圖形上方，梯形和大於積分；凹口向下時弦在圖形下方，梯形和小於積分。\n\n**選項分析**\n\n- (1) 錯：在 $(4,5)$ 上 $f'>0$ 是遞增，但 $f''<0$，凹口向下。\n- (2) 對：$f''$ 在 $(4,5)$ 為負、在 $(6,7)$ 為正。$f''$ 是多項式，是連續函數，所以在 $[5,6]$ 上一定有某一點使 $f''=0$ 且兩側由負變正，那一點就是反曲點。\n- (3) 對：在 $(2,3)$ 上 $f'<0$，遞減，左端點和偏大，$\\displaystyle\\int_2^3f(x)\\,dx<M_2^3(f)$。\n- (4) 錯：在 $(4,5)$ 上 $f'>0$，遞增，右端點和偏大，應是 $\\displaystyle\\int_4^5f(x)\\,dx<N_4^5(f)$。這裡 $f<0$，但「每一段的右端點函數值最大」仍然成立。\n- (5) 錯：在 $(6,7)$ 上 $f''>0$，凹口向上，弦在圖形上方，應是 $\\displaystyle\\int_6^7f(x)\\,dx<\\dfrac12\\left(M_6^7(f)+N_6^7(f)\\right)$。\n\n**答案**：(2)(3)\n\n**快速判斷**：在草稿上只畫三小段圖：遞減且凹口向下、遞增且凹口向下、遞減且凹口向上。畫出左、右端點的長方形和弦，(1)(3)(4)(5) 一眼就能看出來。\n\n**常見錯誤**：(4)、(5) 因為 $f(x)<0$ 就把不等號反過來。比較的是函數值的大小，例如 $-3<-2$，不是到 $x$ 軸的距離，所以 $f$ 是負的也不用反向。",
+      "answer_display": "(2)(3)",
+      "check": {
+        "official": "2,3",
+        "solver_a": "2,3",
+        "solver_b": "2,3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "multi",
+      "unit": "對數函數、反函數與圖形",
+      "unit_tags": [
+        "exp_log",
+        "functions"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.3,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：先求定義域 $-1<x<1$。要判斷兩個圖形是否對稱於 $y=x$，就把 $x$、$y$ 互換，看解出來的式子是否相同。\n\n**詳解**\n\n1. 真數要大於 $0$：$\\dfrac{1+x}{1-x}>0$，等價於 $(1+x)(1-x)>0$，所以 $-1<x<1$。\n2. 在 $-1<x<1$ 中，$\\dfrac{1+x}{1-x}=-1+\\dfrac2{1-x}$，隨 $x$ 增加從接近 $0$ 一路增加到任意大，所以取遍所有正數，$f(x)$ 取遍所有實數。\n\n**選項分析**\n\n- (1) 錯：例如 $x=-2$ 時，$\\dfrac{1+x}{1-x}=-\\dfrac13<0$，沒有意義。\n- (2) 對：$f(-x)=\\log\\dfrac{1-x}{1+x}=\\log\\left(\\dfrac{1+x}{1-x}\\right)^{-1}=-f(x)$。\n- (3) 對：$f(x)>0$ 表示 $\\dfrac{1+x}{1-x}>1$。定義域內 $1-x>0$，所以 $1+x>1-x$，即 $x>0$。\n- (4) 對：解 $\\dfrac{1+a}{1-a}=10^{-100}$，得 $a=\\dfrac{10^{-100}-1}{10^{-100}+1}$，它在 $-1$ 與 $0$ 之間，符合定義域。\n- (5) 錯：$f(0)=\\log1=0$，圖形通過 $(0,0)$，對 $y=x$ 對稱後還是 $(0,0)$；但 $y=10^{\\frac{1+x}{1-x}}$ 在 $x=0$ 時是 $10$，不通過原點。\n\n**答案**：(2)(3)(4)\n\n**補充（真正的反函數）**：把 $y=\\log\\dfrac{1+x}{1-x}$ 改寫成 $10^y=\\dfrac{1+x}{1-x}$，解得 $x=\\dfrac{10^y-1}{10^y+1}$。所以與 $f$ 的圖形對稱於 $y=x$ 的是 $y=\\dfrac{10^x-1}{10^x+1}$。\n\n**常見錯誤**：選 (5)。$y=\\log x$ 與 $y=10^x$ 對稱於 $y=x$，不代表 $y=\\log g(x)$ 與 $y=10^{g(x)}$ 也對稱。最快的檢查是代一個點，這裡代 $x=0$ 就夠了。",
+      "answer_display": "(2)(3)(4)",
+      "check": {
+        "official": "2,3,4",
+        "solver_a": "2,3,4",
+        "solver_b": "2,3,4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "multi",
+      "unit": "平面向量（內積、面積）",
+      "unit_tags": [
+        "vector_plane"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.25,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：把 $\\overrightarrow u=\\overrightarrow v+(2,2)$ 代入，就知道 $\\overrightarrow v$ 的終點在一個圓上。令 $\\overrightarrow w=\\overrightarrow v+(1,1)$，則 $\\overrightarrow u=\\overrightarrow w+(1,1)$、$\\overrightarrow v=\\overrightarrow w-(1,1)$，圖形和計算都變簡單。\n\n**詳解**\n\n1. $\\overrightarrow u+\\overrightarrow v=2\\overrightarrow v+(2,2)=2\\left(\\overrightarrow v+(1,1)\\right)=2\\overrightarrow w$，長度為 $2$，所以 $|\\overrightarrow w|=1$。\n2. 以原點為起點時，$\\overrightarrow v$ 的終點在以 $(-1,-1)$ 為圓心、半徑 $1$ 的圓上，圓上每一點都可以取到。\n3. $|\\overrightarrow u-\\overrightarrow v|=2\\sqrt2$。\n\n**選項分析**\n\n- (1) 對：就是第 1 步的 $|\\overrightarrow w|=1$。\n- (2) 對：$|\\overrightarrow u+\\overrightarrow v|^2-|\\overrightarrow u-\\overrightarrow v|^2=4\\,\\overrightarrow u\\cdot\\overrightarrow v$，所以 $\\overrightarrow u\\cdot\\overrightarrow v=\\dfrac{4-8}4=-1$。\n- (3) 錯：原點到圓心 $(-1,-1)$ 的距離是 $\\sqrt2$，所以 $|\\overrightarrow v|$ 的最大值是 $\\sqrt2+1\\approx2.414>2$。\n- (4) 錯：取 $\\overrightarrow w=\\left(\\dfrac1{\\sqrt2},\\dfrac1{\\sqrt2}\\right)$，則 $\\overrightarrow u$、$\\overrightarrow v$ 都是 $(1,1)$ 的倍數，兩者平行（方向相反）。\n- (5) 對：$|\\overrightarrow u||\\overrightarrow v|\\sin\\theta$ 是 $\\overrightarrow u,\\overrightarrow v$ 所張平行四邊形的面積。它的兩條對角線是 $\\overrightarrow u+\\overrightarrow v$ 與 $\\overrightarrow u-\\overrightarrow v$，長度為 $2$ 與 $2\\sqrt2$。設對角線夾角為 $\\varphi$，面積 $=\\dfrac12\\cdot2\\cdot2\\sqrt2\\sin\\varphi=2\\sqrt2\\sin\\varphi\\le2\\sqrt2$。\n\n**答案**：(1)(2)(5)\n\n**另解（(5) 用行列式）**：設 $\\overrightarrow w=(\\cos t,\\sin t)$，則 $\\overrightarrow u=(\\cos t+1,\\sin t+1)$、$\\overrightarrow v=(\\cos t-1,\\sin t-1)$。面積是 $\\left|(\\cos t+1)(\\sin t-1)-(\\sin t+1)(\\cos t-1)\\right|=2|\\sin t-\\cos t|\\le2\\sqrt2$。\n\n**常見錯誤**：(4) 看到 $\\overrightarrow u-\\overrightarrow v=(2,2)$ 就覺得兩向量不會平行。平行也包含方向相反，而且內積 $-1$ 是負的，正好容許反向。(3) 則是只算圓心的距離 $\\sqrt2$，忘了再加半徑。",
+      "answer_display": "(1)(2)(5)",
+      "check": {
+        "official": "1,2,5",
+        "solver_a": "1,2,5",
+        "solver_b": "1,2,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "fill",
+      "unit": "線性方程組與高斯消去法",
+      "unit_tags": [
+        "linear_system"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.7,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：照題意列出三個方程式。增廣矩陣第二列的 $x$ 係數是 $0$，$y$ 係數是 $8$，表示用第一列消去 $x$ 後再約分。\n\n**詳解**\n\n1. 列式。總重量：$x+y+z=\\dfrac{23}2$；總花費：$110x+190y+160z=1945$；草莓比葡萄多 $2$ 斤：$y-z=2$。\n2. 花費的式子減去 $110$ 倍的第一式：$80y+50z=1945-1265=680$。\n3. 同除以 $10$：$8y+5z=68$。和第二列 $(0,\\,8,\\,a\\mid68)$ 對照，常數 $68$ 相符，所以 $a=5$。\n4. 第三列 $(0,\\,0,\\,1\\mid b)$ 表示 $z=b$。把 $y=z+2$ 代入 $8y+5z=68$：$8z+16+5z=68$，$13z=52$，$z=4$，所以 $b=4$。\n5. 驗算：$y=6$、$x=\\dfrac32$，總花費 $165+1140+640=1945$，正確。\n\n**答案**：$a=5$、$b=4$（9-1 填 $5$，9-2 填 $4$）\n\n**常見錯誤**：把 $b$ 當成消去過程中的常數。第三列已經化成 $z$ 的係數為 $1$，所以 $b$ 就是 $z$ 的值，也就是葡萄買的斤數。另外要注意第二列的 $y$ 係數是 $8$，不是 $80$，記得同除以 $10$。",
+      "answer_display": "$a=5$、$b=4$",
+      "check": {
+        "official": {
+          "9-1": "5",
+          "9-2": "4"
+        },
+        "solver_a": {
+          "9-1": "5",
+          "9-2": "4"
+        },
+        "solver_b": {
+          "9-1": "5",
+          "9-2": "4"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "fill",
+      "unit": "圓與直線（點到直線的距離、切線斜率）",
+      "unit_tags": [
+        "circle",
+        "coordinate_line"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.15,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：圓與直線不相交時，圓上的點到直線的最短距離是「圓心到直線的距離減半徑」。用 $d_1=3d_2$ 找出半徑與圓心距離的比例，就能求切線斜率。\n\n**詳解**\n\n1. 設圓心 $(h,0)$、半徑 $r$。圓與兩線都不相交，而兩線都過原點，所以 $h\\ne0$。\n2. $L_1:4x-3y=0$，圓心到 $L_1$ 的距離為 $\\dfrac{4|h|}5$，$d_1=\\dfrac{4|h|}5-r$。\n3. $L_2:3x+4y=0$，圓心到 $L_2$ 的距離為 $\\dfrac{3|h|}5$，$d_2=\\dfrac{3|h|}5-r$。\n4. 由 $d_1=3d_2$：$\\dfrac{4|h|}5-r=\\dfrac{9|h|}5-3r$，得 $2r=|h|$，$r=\\dfrac{|h|}2$。因為 $\\dfrac{|h|}2<\\dfrac{3|h|}5$，圓確實與兩線都不相交。\n5. 設切線 $y=mx$，即 $mx-y=0$。圓心到切線的距離等於半徑：$\\dfrac{|mh|}{\\sqrt{m^2+1}}=\\dfrac{|h|}2$。\n6. 約去 $|h|$ 再平方：$4m^2=m^2+1$，$m^2=\\dfrac13$，$m=\\pm\\dfrac{\\sqrt3}3$。\n\n**答案**：$\\pm\\dfrac{\\sqrt3}3$（10-1 填 $\\pm$，10-2 填 $3$，10-3 填 $3$）\n\n**另解（直角三角形）**：由 $r=\\dfrac{|h|}2$，原點、圓心、切點構成直角三角形，斜邊 $|h|$、對邊 $r$。設切線與 $x$ 軸的夾角為 $\\alpha$，$\\sin\\alpha=\\dfrac12$，所以 $\\alpha=30^\\circ$，斜率為 $\\pm\\tan30^\\circ=\\pm\\dfrac{\\sqrt3}3$。\n\n**常見錯誤**：把 $d_1$、$d_2$ 當成圓心到直線的距離，忘了減半徑。那樣會得到 $\\dfrac{4|h|}5=\\dfrac{9|h|}5$，沒有解。另外，過圓外一點有兩條切線，圓心在 $x$ 軸上，兩條對稱於 $x$ 軸，要寫 $\\pm$。",
+      "answer_display": "$\\pm\\frac{\\sqrt{3}}{3}$",
+      "check": {
+        "official": {
+          "10-1": "±",
+          "10-2": "3",
+          "10-3": "3"
+        },
+        "solver_a": {
+          "10-1": "±",
+          "10-2": "3",
+          "10-3": "3"
+        },
+        "solver_b": {
+          "10-1": "±",
+          "10-2": "3",
+          "10-3": "3"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "fill",
+      "unit": "二項分布、條件機率",
+      "unit_tags": [
+        "binomial",
+        "probability"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.22,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：$X$、$Y$ 都是二項分布。獲獎有 $(X,Y)=(3,2),(4,3),(5,4)$ 三種情形，條件機率就是「第一種占三種總和的比例」。\n\n**詳解**\n\n1. 點數大於 $4$ 只有 $5$、$6$，每次機率 $\\dfrac13$，所以 $X\\sim B\\left(5,\\dfrac13\\right)$。$P(X=3)=\\mathrm C^5_3\\left(\\dfrac13\\right)^3\\left(\\dfrac23\\right)^2=\\dfrac{40}{243}$；$P(X=4)=\\mathrm C^5_4\\left(\\dfrac13\\right)^4\\left(\\dfrac23\\right)=\\dfrac{10}{243}$；$P(X=5)=\\left(\\dfrac13\\right)^5=\\dfrac1{243}$。\n2. 偶數點每次機率 $\\dfrac12$，所以 $Y\\sim B\\left(5,\\dfrac12\\right)$：$P(Y=2)=\\dfrac{10}{32}$、$P(Y=3)=\\dfrac{10}{32}$、$P(Y=4)=\\dfrac5{32}$。\n3. 兩階段的投擲互相獨立，三種獲獎情形的機率，公分母都是 $243\\times32$，只看分子：$X=3,Y=2$ 是 $40\\times10=400$；$X=4,Y=3$ 是 $10\\times10=100$；$X=5,Y=4$ 是 $1\\times5=5$。\n4. 所求 $=\\dfrac{400}{400+100+5}=\\dfrac{400}{505}=\\dfrac{80}{101}$。\n\n**答案**：$\\dfrac{80}{101}$（11-1 填 $8$，11-2 填 $0$，11-3 填 $1$，11-4 填 $0$，11-5 填 $1$）\n\n**快速算法**：條件機率只看比例，共同的分母不必算。$X$ 的比是 $40:10:1$，$Y$ 的比是 $10:10:5=2:2:1$，相乘得 $80:20:1$，所以答案是 $\\dfrac{80}{80+20+1}$。\n\n**常見錯誤**：只用第一階段算 $\\dfrac{40}{40+10+1}=\\dfrac{40}{51}$，忘了「獲獎」還要乘上 $Y=X-1$ 的機率。另一種錯誤是把「大於 $4$」當成包含 $4$，誤用機率 $\\dfrac12$。",
+      "answer_display": "$\\frac{80}{101}$",
+      "check": {
+        "official": {
+          "11-1": "8",
+          "11-2": "0",
+          "11-3": "1",
+          "11-4": "0",
+          "11-5": "1"
+        },
+        "solver_a": {
+          "11-1": "8",
+          "11-2": "0",
+          "11-3": "1",
+          "11-4": "0",
+          "11-5": "1"
+        },
+        "solver_b": {
+          "11-1": "8",
+          "11-2": "0",
+          "11-3": "1",
+          "11-4": "0",
+          "11-5": "1"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "constructed",
+      "unit": "定積分的性質、多項式",
+      "unit_tags": [
+        "polynomial",
+        "integrals"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：題目給的等式對所有 $x$ 都成立，所以可以代入特別的 $x$。代 $x=1$ 使積分的上、下限相同，代 $x=0$ 使前面的 $x$ 變成 $0$。\n\n**詳解**\n\n1. 代入 $x=1$：$[q(1)]^2=1\\cdot\\displaystyle\\int_1^1p(t)\\,dt=0$，所以 $q(1)=0$。\n2. 代入 $x=0$：$[q(0)]^2=0\\cdot\\displaystyle\\int_1^0p(t)\\,dt=0$。$p(t)$ 是多項式，$\\displaystyle\\int_1^0p(t)\\,dt$ 是一個確定的實數，乘以 $0$ 等於 $0$。所以 $q(0)=0$。\n3. 因此 $q(0)=0=q(1)$，得證。\n\n**答案**：$q(0)=q(1)=0$，所以 $q(0)=q(1)$。\n\n**評分重點（本站整理）**\n\n- 代入 $x=1$，用上、下限相同時定積分為 $0$，得到 $q(1)=0$。\n- 代入 $x=0$，得到 $q(0)=0$，並寫出兩者相等的結論。\n\n**常見錯誤**：想先求出 $p(x)$ 再證明，但這時還不知道 $p(x)$。題目給的是恆等式，代入特別值就夠了。",
+      "answer_display": "$q(0)=q(1)=0$，得證",
+      "check": {
+        "official": null,
+        "solver_a": "x=1、x=0 代入得 q(1)=q(0)=0，故相等",
+        "solver_b": "設 q=x²+Bx+C，由 x 整除 q²、且商在 x=1 為 0，解得 B=−1、C=0，q(0)=q(1)=0",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "constructed",
+      "unit": "微積分基本定理、多項式",
+      "unit_tags": [
+        "polynomial",
+        "integrals",
+        "derivatives"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：由第 12 題知道 $q(x)$ 的兩個根是 $0$ 和 $1$，而且首項係數是 $1$，所以 $q(x)$ 已經確定。再用微積分基本定理，把積分式微分得到 $p(x)$。\n\n**詳解**\n\n1. $q(x)$ 是首項係數為 $1$ 的二次式，且 $q(0)=q(1)=0$，所以 $q(x)=x(x-1)$。\n2. 代入已知式：$x^2(x-1)^2=x\\displaystyle\\int_1^xp(t)\\,dt$。\n3. $x\\ne0$ 時兩邊同除以 $x$：$\\displaystyle\\int_1^xp(t)\\,dt=x(x-1)^2$。兩邊都是多項式，對所有 $x\\ne0$ 都相等，所以對所有實數 $x$ 都相等。\n4. $x(x-1)^2=x^3-2x^2+x$。兩邊對 $x$ 微分，由微積分基本定理得 $p(x)=3x^2-4x+1$。\n5. 驗算：$\\displaystyle\\int_1^x(3t^2-4t+1)\\,dt=\\Bigl[t^3-2t^2+t\\Bigr]_1^x=x^3-2x^2+x-0=x(x-1)^2$，正確。\n\n**答案**：$p(x)=3x^2-4x+1$\n\n**評分重點（本站整理）**\n\n- 由兩根與首項係數寫出 $q(x)=x(x-1)$。\n- 約去 $x$，得到 $\\displaystyle\\int_1^xp(t)\\,dt=x(x-1)^2$。\n- 用微積分基本定理微分，正確展開得到 $p(x)$。\n\n**常見錯誤**：還沒約去 $x$ 就把右邊微分成 $x\\,p(x)$。右邊是 $x$ 與積分兩個函數的乘積，直接微分要用乘法公式，得 $\\displaystyle\\int_1^xp(t)\\,dt+x\\,p(x)$。先約去 $x$ 比較簡單。",
+      "answer_display": "$p(x)=3x^2-4x+1$",
+      "check": {
+        "official": null,
+        "solver_a": "p(x)=3x²−4x+1",
+        "solver_b": "p(x)=3x²−4x+1",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "constructed",
+      "unit": "定積分、函數的最大值與最小值",
+      "unit_tags": [
+        "integrals",
+        "derivative_apps"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：令 $G(x)=\\displaystyle\\int_1^x\\left(p(t)-q(t)\\right)dt$，它的導函數就是 $p(x)-q(x)$。在閉區間上求最大、最小值，要比較「導函數為 $0$ 的點」和「兩個端點」的函數值。\n\n**詳解**\n\n1. 由前兩題，$p(t)-q(t)=(3t^2-4t+1)-(t^2-t)=2t^2-3t+1$。\n2. $G'(x)=2x^2-3x+1=(2x-1)(x-1)$，$G'(x)=0$ 的解是 $x=\\dfrac12$ 和 $x=1$。\n3. 增減情形：$\\dfrac12<x<1$ 時 $G'(x)<0$，遞減；$1<x<3$ 時 $G'(x)>0$，遞增。所以最小值在 $x=1$，最大值在 $x=\\dfrac12$ 或 $x=3$。\n4. 求 $G(x)$：$G(x)=\\left[\\dfrac23t^3-\\dfrac32t^2+t\\right]_1^x=\\dfrac23x^3-\\dfrac32x^2+x-\\dfrac16$。\n5. 計算函數值：$G(1)=0$（上、下限相同）；$G\\left(\\dfrac12\\right)=\\dfrac1{12}-\\dfrac38+\\dfrac12-\\dfrac16=\\dfrac1{24}$；$G(3)=18-\\dfrac{27}2+3-\\dfrac16=\\dfrac{22}3$。\n6. 比較得最大值 $\\dfrac{22}3$，最小值 $0$。\n\n**答案**：在 $x=3$ 時有最大值 $\\dfrac{22}3$，在 $x=1$ 時有最小值 $0$。\n\n**另解（因式分解）**：$G(x)=\\dfrac{4x^3-9x^2+6x-1}6=\\dfrac{(x-1)^2(4x-1)}6$。在 $\\left[\\dfrac12,3\\right]$ 上 $4x-1>0$，所以 $G(x)\\ge0$，等號在 $x=1$ 成立，最小值是 $0$。端點用這個式子計算也快：$G(3)=\\dfrac{4\\cdot11}6=\\dfrac{22}3$、$G\\left(\\dfrac12\\right)=\\dfrac{\\frac14\\cdot1}6=\\dfrac1{24}$。\n\n**評分重點（本站整理）**\n\n- 正確求出 $p(x)-q(x)=2x^2-3x+1$，並找到 $x=\\dfrac12$、$x=1$。\n- 說明增減情形，或把端點與導函數為 $0$ 的點全部拿來比較。\n- 正確算出 $G(1)=0$ 與 $G(3)=\\dfrac{22}3$，寫出最大值與最小值。\n\n**常見錯誤**：只代 $x=\\dfrac12$ 和 $x=1$，把 $\\dfrac1{24}$ 當成最大值，忘了端點 $x=3$。另一種錯誤是積分後沒有減去下限 $1$ 的值，少了 $-\\dfrac16$。",
+      "answer_display": "最大值 $\\frac{22}{3}$，最小值 $0$",
+      "check": {
+        "official": null,
+        "solver_a": "最大值 22/3（x=3），最小值 0（x=1）",
+        "solver_b": "最大值 22/3，最小值 0",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "fill",
+      "unit": "點到平面的距離",
+      "unit_tags": [
+        "space_line_plane"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.71,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：直接用點到平面的距離公式，記得先把常數項移到左邊，寫成 $x+y+2z-2=0$。\n\n**詳解**\n\n1. $E_1:x+y+2z-2=0$，法向量 $(1,1,2)$，長度 $\\sqrt{1^2+1^2+2^2}=\\sqrt6$。\n2. 距離 $=\\dfrac{|1+0+0-2|}{\\sqrt6}=\\dfrac1{\\sqrt6}=\\dfrac{\\sqrt6}6$。\n\n**答案**：$\\dfrac{\\sqrt6}6$（15-1 填 $6$，15-2 填 $6$）\n\n**常見錯誤**：忘了減去常數 $2$，分子算成 $|1|$ 剛好也是 $1$，答案碰巧相同，但換一個點就會錯。分母要有理化才能填入格子。",
+      "answer_display": "$\\frac{\\sqrt{6}}{6}$",
+      "check": {
+        "official": {
+          "15-1": "6",
+          "15-2": "6"
+        },
+        "solver_a": {
+          "15-1": "6",
+          "15-2": "6"
+        },
+        "solver_b": {
+          "15-1": "6",
+          "15-2": "6"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "constructed",
+      "unit": "空間中的平面與直線、外積",
+      "unit_tags": [
+        "space_line_plane",
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：求平面需要一個法向量和一個點。$E_3$ 與 $L$ 平行，又包含已知直線，所以 $E_3$ 的法向量同時垂直 $L$ 的方向向量和已知直線的方向向量，可以用外積求。\n\n**詳解**\n\n1. $L$ 是 $E_1$、$E_2$ 的交線，方向向量同時垂直兩平面的法向量：$(1,1,2)\\times(2,-1,1)=(3,3,-3)$，取 $\\overrightarrow d=(1,1,-1)$。\n2. 已知直線的方向向量是 $(1,-1,3)$，通過點 $(3,-2,2)$（取 $t=0$）。\n3. $E_3$ 的法向量：$(1,1,-1)\\times(1,-1,3)=(2,-4,-2)$，取 $(1,-2,-1)$。\n4. $E_3$ 通過 $(3,-2,2)$：$1(x-3)-2(y+2)-1(z-2)=0$，即 $x-2y-z=5$。\n5. 驗算：把直線代入，$(3+t)-2(-2-t)-(2+3t)=5$，對所有 $t$ 成立。$L$ 上的點 $(1,1,0)$ 代入左邊得 $-1\\ne5$，所以 $L$ 不在 $E_3$ 上，確實與 $E_3$ 平行。\n\n**答案**：$x-2y-z=5$\n\n**另解（不用外積）**：$E_3$ 與 $L$ 平行，它的法向量垂直 $L$，所以可以寫成 $E_1$、$E_2$ 法向量的組合 $(1,1,2)+k(2,-1,1)=(1+2k,\\,1-k,\\,2+k)$。它又垂直 $(1,-1,3)$：$(1+2k)-(1-k)+3(2+k)=6+6k=0$，$k=-1$，法向量為 $(-1,2,1)$，同樣得到 $x-2y-z=5$。\n\n**評分重點（本站整理）**\n\n- 求出 $L$ 的方向向量 $(1,1,-1)$（或它的非零倍數）。\n- 用兩個方向向量求出 $E_3$ 的法向量。\n- 代入直線上的一點，寫出正確的平面方程式。\n\n**常見錯誤**：把 $L$ 的方向向量直接當成 $E_3$ 的法向量。平面和直線「平行」時，法向量與直線的方向向量是垂直的。",
+      "answer_display": "$x-2y-z=5$",
+      "check": {
+        "official": null,
+        "solver_a": "x−2y−z=5",
+        "solver_b": "x−2y−z=5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "constructed",
+      "unit": "空間中的平面、兩面角與距離",
+      "unit_tags": [
+        "space_line_plane",
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：$E$ 垂直三個平面，所以三條交線在 $E$ 上的夾角，就等於三個平面兩兩的夾角。邊長則從「正三角形的高」求：高就是 $L$ 到 $E_3$ 的距離。\n\n**詳解**\n\n1. **平面的方向**：三個平面的法向量是 $\\overrightarrow{n_1}=(1,1,2)$、$\\overrightarrow{n_2}=(2,-1,1)$、$\\overrightarrow{n_3}=(1,-2,-1)$。它們都垂直 $\\overrightarrow d=(1,1,-1)$（$L$ 的方向向量），所以 $E$ 的法向量是 $\\overrightarrow d$，$E$ 與 $L$ 垂直。\n2. **三條交線的夾角**：$\\overrightarrow{n_1},\\overrightarrow{n_2},\\overrightarrow{n_3}$ 都垂直 $\\overrightarrow d$，都平行於 $E$，而且在 $E$ 上分別垂直三條交線。所以兩條交線的夾角等於對應法向量所在直線的夾角。\n3. 三個法向量的長度都是 $\\sqrt6$，內積 $\\overrightarrow{n_1}\\cdot\\overrightarrow{n_2}=2-1+2=3$、$\\overrightarrow{n_2}\\cdot\\overrightarrow{n_3}=2+2-1=3$、$\\overrightarrow{n_1}\\cdot\\overrightarrow{n_3}=1-2-2=-3$。兩兩夾角的餘弦依序是 $\\dfrac12$、$\\dfrac12$、$-\\dfrac12$，所以任兩條交線的夾角都是 $60^\\circ$（另一個角是 $120^\\circ$）。\n4. **證明是正三角形**：三條交線兩兩不平行；又 $L$ 與 $E_3$ 平行且不在 $E_3$ 上，三線不共點，所以確實圍成三角形。$\\Gamma$ 的每個內角是 $60^\\circ$ 或 $120^\\circ$。三個內角的和是 $180^\\circ$，只要有一個是 $120^\\circ$，總和至少是 $120^\\circ+60^\\circ+60^\\circ=240^\\circ$，不可能。所以三個內角都是 $60^\\circ$，$\\Gamma$ 是正三角形。\n5. **求高**：$\\Gamma$ 有一個頂點是 $E_1,E_2,E$ 的交點，它在 $L$ 上；對邊是 $E$ 與 $E_3$ 的交線。因為 $E\\perp E_3$，頂點到對邊的距離就等於頂點到 $E_3$ 的距離。$L$ 與 $E_3$ 平行，可以改用 $L$ 上任一點計算，取 $(1,1,0)$：高 $=\\dfrac{|1-2-0-5|}{\\sqrt6}=\\dfrac6{\\sqrt6}=\\sqrt6$。\n6. **求邊長**：設邊長 $s$，$\\dfrac{\\sqrt3}2s=\\sqrt6$，$s=\\dfrac{2\\sqrt6}{\\sqrt3}=2\\sqrt2$。\n\n**答案**：$\\Gamma$ 的三個內角都是 $60^\\circ$，為正三角形；邊長 $2\\sqrt2$。\n\n**另解（直接求頂點）**：$E$ 沿 $L$ 的方向平移時，三角形只是跟著平移，大小不變，所以取 $E:x+y-z=0$。分別與兩個平面聯立，三個頂點是 $A\\left(\\dfrac13,\\dfrac13,\\dfrac23\\right)$（在 $E_1,E_2$ 上）、$B\\left(\\dfrac13,-\\dfrac53,-\\dfrac43\\right)$（在 $E_2,E_3$ 上）、$C\\left(\\dfrac73,-\\dfrac53,\\dfrac23\\right)$（在 $E_1,E_3$ 上）。$\\overrightarrow{AB}=(0,-2,-2)$、$\\overrightarrow{BC}=(2,0,2)$、$\\overrightarrow{CA}=(-2,2,0)$，長度都是 $2\\sqrt2$，一次證明正三角形並求出邊長。\n\n**評分重點（本站整理）**\n\n- 說明 $E$ 的法向量平行 $L$，交線的夾角等於平面的夾角。\n- 算出三個夾角都是 $60^\\circ$，並說明為什麼內角不會是 $120^\\circ$；或直接證明三邊等長。\n- 求出高 $\\sqrt6$（或頂點坐標），得到邊長 $2\\sqrt2$。\n- 用另解時，要說明為什麼可以選特定的 $E$。\n\n**常見錯誤**：看到 $\\overrightarrow{n_1}\\cdot\\overrightarrow{n_3}<0$ 就說有一個內角是 $120^\\circ$。法向量可以取相反方向，兩直線的夾角有 $60^\\circ$ 與 $120^\\circ$ 兩個，要用內角和決定。另一種錯誤是把高 $\\sqrt6$ 當成邊長。",
+      "answer_display": "$\\Gamma$ 為正三角形（已證明），邊長 $2\\sqrt{2}$",
+      "check": {
+        "official": null,
+        "solver_a": "三內角皆 60°；高 √6，邊長 2√2",
+        "solver_b": "取 E: x+y−z=0 求三頂點，三邊長皆 2√2",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}
