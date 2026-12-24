@@ -2,7 +2,7 @@
  * 數學卷子的成績頁（/math/:paperId/results）：交卷後的自動批改分數、各大題與逐題對錯、官方答對率（有公布時），
  * 以及每題的本站詳解（docs/design/math.md §5、§6）。
  *
- * 成績單把「自動批改分數（選擇＋選填，滿分 88；111 數B 是 90）」和「非選擇題」分開：非選擇題不自動給分，
+ * 成績單把「自動批改分數（選擇＋選填，滿分 88；111 數B 是 90；分科測驗 78）」和「非選擇題」分開：非選擇題不自動給分，
  * 學生看詳解後可以自評（0～配分，存在這台裝置），合計另外列，不混進自動批改分數。拍照 AI 批改是之後的步驟，這裡只有預告。
  */
 import { MATH_ITEM_TYPE_LABELS, choiceAnswerText, iterateMathItems, mathCorrectRate, scoreMathPaper, type MathItem } from '@gsat/shared';
@@ -11,10 +11,9 @@ import { Suspense, use, useEffect, useId, useMemo, useRef, useState, type RefObj
 import { Link, useNavigate, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { calloutCls } from '../../components/ui/Card';
-import { Select } from '../../components/ui/Field';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
-import { loadMathPaper, mathShortName, type MathPaper } from '../../data/math';
+import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import type { AttemptStore } from '../exams/attempt';
@@ -26,9 +25,10 @@ import { mathItemAnchorId } from './components/MathItem';
 import { Tex } from './components/MathText';
 import { formatDuration } from './components/PaperToolbar';
 import { ClearControl } from './components/ClearControl';
+import { SelfAssess } from './components/SelfAssess';
 import { MathSourceNote, PaperHeader, PaperSections, ReferenceFormulas, goToMathItem, sectionAnchorId } from './components/PaperParts';
 import { SolutionsProvider } from './solutions';
-import { subjectSearch } from './nav';
+import { listLinkFor, subjectSearch } from './nav';
 import './math.css';
 
 function fmt(x: number): string {
@@ -220,32 +220,6 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
   );
 }
 
-function SelfAssess({ item, value, onChange }: { item: MathItem; value: number | undefined; onChange: (v: number | undefined) => void }) {
-  const id = useId();
-  return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <label htmlFor={id} className="font-semibold">
-        自評分數
-      </label>
-      <Select
-        compact
-        wrapperClassName="w-24"
-        id={id}
-        value={value === undefined ? '' : String(value)}
-        onChange={(e) => onChange(e.currentTarget.value === '' ? undefined : Number(e.currentTarget.value))}
-      >
-        <option value="">未評</option>
-        {Array.from({ length: item.points + 1 }, (_, k) => (
-          <option key={k} value={k}>
-            {k} 分
-          </option>
-        ))}
-      </Select>
-      <span className="text-meta text-muted">／{item.points} 分：看完詳解後，依自己的計算過程與答案給分（只存在這台裝置，不列入自動批改）。</span>
-    </div>
-  );
-}
-
 function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   const navigate = useNavigate();
   const [selfScores, setSelfScores] = useState<SelfScores>(() => loadSelfScores(paper.id));
@@ -298,7 +272,7 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
   });
   return (
     <>
-      <title>{`${mathShortName(paper)} 成績與詳解｜學測數學｜${APP_NAME}`}</title>
+      <title>{`${mathShortName(paper)} 成績與詳解｜${mathExamName(paper)}｜${APP_NAME}`}</title>
       <PaperHeader paper={paper} subtitle="成績與詳解" />
       {store ? (
         <Results paper={paper} store={store} />
@@ -336,8 +310,8 @@ export default function MathResultsPage() {
             <section className="py-6">
               <title>{`找不到這份卷子｜${APP_NAME}`}</title>
               <h1 className="text-title">找不到這份卷子</h1>
-              <Link to="/math" className={btn('primary', 'md', 'mt-5')}>
-                回到學測數學
+              <Link to={`/math${listLinkFor(paperId).search}`} className={btn('primary', 'md', 'mt-5')}>
+                回到{listLinkFor(paperId).name}
               </Link>
             </section>
           ) : null

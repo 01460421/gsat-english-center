@@ -159,11 +159,13 @@ export interface DataMeta {
     bank_groups: number;
     /** 本站仿真中譯英與作文的題組數（/data/writing/bank/index.json）。 */
     writing_bank_groups: number;
-    /** 學測數學歷屆試題的卷數與題數（/data/math/index.json）。 */
+    /** 數學歷屆試題（學測、分科測驗）的卷數與題數（/data/math/index.json）。 */
     math_papers: number;
     math_items: number;
+    /** 社會歷屆試題的卷數與題數（/data/social/index.json）。 */
     social_papers: number;
     social_items: number;
+    /** 自然歷屆試題的卷數與題數（/data/science/index.json）。 */
     science_papers: number;
     science_items: number;
   };

@@ -1,0 +1,481 @@
+{
+  "schema": "gsat-math-solutions/v1",
+  "paper_id": "ast-matha-111",
+  "note": "本站自撰詳解。solver_a：撰寫者只看題目與圖手解並先存檔的答案，存檔前沒有打開官方答案，但第 9、10 題解題前已由校對紀錄看到答案。solver_b：第二位解題者在另一個工作階段手解並先存檔的答案，存檔前未看詳解與 solver_a；第 1–8 題存檔前也未看官方答案，第 9–12 題與第 14 題的體積解題前已看到答案（見各題 flags）。存檔後才與官方答案比對；撰寫時另以程式由題目條件計算、窮舉或以坐標與反例檢驗過（SymPy 與數值方法）。非選擇題官方不公布答案，只比對 solver_a 與 solver_b。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "unit": "對數（換底公式）、等比數列",
+      "unit_tags": [
+        "exp_log",
+        "sequence"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.75,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：先把數列寫出來：$a_n=10^n$。底數和真數都是 $10$ 的次方，用換底公式全部改成以 $10$ 為底，就變成簡單的分數。\n\n**詳解**\n\n1. 首項 $10$、公比 $10$，所以 $a_1=10$、$a_2=10^2$、$a_3=10^3$、$a_4=10^4$。\n2. 換底：$\\log_{a_n}a_{n+1}=\\dfrac{\\log a_{n+1}}{\\log a_n}=\\dfrac{\\log10^{n+1}}{\\log10^n}=\\dfrac{n+1}{n}$。\n3. $b=\\dfrac21+\\dfrac32+\\dfrac43=\\dfrac{12+9+8}{6}=\\dfrac{29}6\\approx4.83$。\n4. 所以 $4<b\\le5$。\n\n**答案**：(3)\n\n**另解（只估範圍，不用通分）**：每一項都是 $\\dfrac{n+1}n=1+\\dfrac1n$，所以 $b=3+\\left(1+\\dfrac12+\\dfrac13\\right)$。括號裡大於 $1$、小於 $2$，馬上知道 $4<b<5$。\n\n**常見錯誤**：把連加看成連乘，用連鎖律 $\\log_{a_1}a_2\\cdot\\log_{a_2}a_3\\cdot\\log_{a_3}a_4=\\log_{a_1}a_4=4$，選成 (2)。連鎖律只能用在「相乘」，題目的 $\\sum$ 是「相加」。",
+      "answer_display": "(3)",
+      "check": {
+        "official": "3",
+        "solver_a": "3",
+        "solver_b": "3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "unit": "線性方程組（無解的條件）",
+      "unit_tags": [
+        "linear_system"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.53,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：第一式和第三式的 $x$、$y$ 係數成比例，相減一次就能只剩下 $z$。接著看哪個 $c$ 會產生矛盾。\n\n**詳解**\n\n1. 第三式減去第一式的 $3$ 倍：$(c-3)z=0$。\n2. 若 $c\\ne3$，則 $z=0$。代回第一式得 $x=y$，再代入第二式：$2x+cx=1$，即 $(c+2)x=1$。 ① $c=-2$ 時變成 $0\\cdot x=1$，矛盾，**無解**。 ② $c\\ne-2$ 時 $x=y=\\dfrac1{c+2}$，恰有一組解。\n3. 若 $c=3$，第三式就是第一式的 $3$ 倍，等於只剩兩個方程式：$x-y+z=0$ 與 $2x+3y+3z=1$。把 $x=y-z$ 代入第二式得 $5y+z=1$，$y$ 可以任意取，有**無限多組解**，不是無解。\n4. 所以 $c=-2$。\n\n**答案**：(2)\n\n**另解（行列式）**：係數行列式 $\\Delta=\\begin{vmatrix}1&-1&1\\\\2&c&3\\\\3&-3&c\\end{vmatrix}=(c+2)(c-3)$。無解時一定有 $\\Delta=0$，只剩 $c=-2$ 和 $c=3$ 要檢查，把這兩個值代回去判斷即可。\n\n**常見錯誤**：算出 $\\Delta=0$ 的兩個值就隨便選 $c=3$。$\\Delta=0$ 只表示「不是恰有一組解」，可能無解，也可能無限多組解，一定要代回原方程組再判斷。",
+      "answer_display": "(2)",
+      "check": {
+        "official": "2",
+        "solver_a": "2",
+        "solver_b": "2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "unit": "空間坐標（點到坐標軸的距離）",
+      "unit_tags": [
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.56,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：設 $P(x,y,z)$，把三個條件翻成坐標的式子。點到 $y$ 軸的距離和 $y$ 無關，是 $\\sqrt{x^2+z^2}$。\n\n**詳解**\n\n1. $P$ 在第一卦限，$x,y,z$ 都是正數，且 $\\overline{OP}=1$。\n2. 直線 $OP$ 與 $x$ 軸的夾角是 $45^\\circ$，又 $x>0$，所以 $\\overline{OP}$ 與 $x$ 軸正向的夾角就是 $45^\\circ$，得 $x=\\overline{OP}\\cos45^\\circ=\\dfrac{\\sqrt2}2$，$x^2=\\dfrac12$。\n3. $P$ 到 $y$ 軸的投影點是 $(0,y,0)$，距離為 $\\sqrt{x^2+z^2}=\\dfrac{\\sqrt6}3$，所以 $x^2+z^2=\\dfrac69=\\dfrac23$。\n4. $z^2=\\dfrac23-\\dfrac12=\\dfrac16$，又 $z>0$，得 $z=\\dfrac1{\\sqrt6}=\\dfrac{\\sqrt6}6$。\n\n**答案**：(4)\n\n**驗算**：$y^2=1-x^2-z^2=1-\\dfrac12-\\dfrac16=\\dfrac13>0$，這樣的 $P$ 確實存在。\n\n**常見錯誤**：把「到 $y$ 軸的距離」寫成 $\\sqrt{x^2+y^2}$，會得到 $z^2=1-\\dfrac23=\\dfrac13$，選成 (3)。記法：到哪一軸的距離，根號裡就**少**哪一個坐標。",
+      "answer_display": "(4)",
+      "check": {
+        "official": "4",
+        "solver_a": "4",
+        "solver_b": "4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "multi",
+      "unit": "多項式（因式分解）、實係數方程式的虛根",
+      "unit_tags": [
+        "polynomial",
+        "equation_roots",
+        "complex_numbers"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.59,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：$g(x)$ 整除 $f(x)$，所以 $f(x)=g(x)\\times$（一次式）。比較最高次項與常數項，一次式一定是 $x+k$。\n\n**詳解**\n\n1. 設 $x^3+2x^2-2x+k=(x^2+ax+1)(x+k)$。\n2. 右邊展開是 $x^3+(a+k)x^2+(ak+1)x+k$。比較係數： ① $x^2$ 項：$a+k=2$。 ② $x$ 項：$ak+1=-2$，即 $ak=-3$。\n3. 和為 $2$、積為 $-3$ 的兩數是 $3$ 和 $-1$，所以 $(a,k)=(-1,3)$ 或 $(3,-1)$。\n4. $g(x)=0$ 有虛根，判別式 $a^2-4<0$，所以 $a=-1$、$k=3$。（$a=3$ 時判別式 $5>0$，是實根，不合。）\n5. $f(x)=(x^2-x+1)(x+3)$，三個根是 $-3$ 與 $\\dfrac{1\\pm\\sqrt{-3}}2$。\n\n**選項分析**\n\n- (1) 對：$x+3=0$ 的根是 $-3$。\n- (2) 錯：$f(0)=k=3\\ne0$。\n- (3) 錯：$f(1)=1+2-2+3=4\\ne0$。\n- (4) 對：$x^2-x+1=0$ 的兩根是 $\\dfrac{1\\pm\\sqrt{-3}}2$，這是其中一個。\n- (5) 錯：三個根都已經找到，不含 $\\dfrac{3+\\sqrt{-5}}2$。\n\n**答案**：(1)(4)\n\n**另解（根與係數）**：$g(x)=0$ 的兩虛根共軛，設為 $\\alpha$、$\\overline{\\alpha}$，則 $\\alpha\\overline{\\alpha}=1$；設兩根的和 $\\alpha+\\overline{\\alpha}=s$，$f(x)=0$ 的第三個根是 $r$。於是 $f(x)=(x^2-sx+1)(x-r)$，展開後比較係數：$x^2$ 項 $-(s+r)=2$，$x$ 項 $1+sr=-2$，即 $s+r=-2$、$sr=-3$。所以 $s$、$r$ 是 $1$ 和 $-3$。虛根要求 $s^2-4<0$，只能 $s=1$、$r=-3$，兩虛根是 $x^2-x+1=0$ 的根 $\\dfrac{1\\pm\\sqrt{-3}}2$。另外，(5) 與它的共軛相乘是 $\\dfrac{9+5}4=\\dfrac72\\ne1$，可以直接刪掉。\n\n**常見錯誤**：解出 $a$、$k$ 後忘了檢查虛根條件，取成 $a=3$、$k=-1$，就會誤選 (3)（這時 $f(x)$ 的一次因式是 $x-1$）。",
+      "answer_display": "(1)(4)",
+      "check": {
+        "official": "1,4",
+        "solver_a": "1,4",
+        "solver_b": "1,4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "multi",
+      "unit": "圓與圓上的點、極坐標、旋轉變換",
+      "unit_tags": [
+        "circle",
+        "trigonometry",
+        "matrix"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.46,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：圓心 $K(1,1)$、半徑 $\\sqrt{101}\\approx10.05$。原點到圓心的距離是 $\\sqrt2$，比半徑小，所以原點在圓的內部。畫個簡圖，各選項都從圓心和半徑去想。\n\n**詳解**：先把圓心、半徑記好，再逐項判斷。\n\n**選項分析**\n\n- (1) 對：令 $y=0$，$(x-1)^2=100$，$x=11$ 或 $-9$；令 $x=0$，同理 $y=11$ 或 $-9$。與兩軸負向的交點是 $(-9,0)$、$(0,-9)$。\n- (2) 錯：$x$ 坐標最大的點在圓心正右方，是 $(1+\\sqrt{101},\\,1)$。$(11,0)$ 只是圓和 $x$ 軸正向的交點，而 $1+\\sqrt{101}>11$。\n- (3) 對：從原點通過圓心再走到圓上最遠，最大距離是 $\\overline{OK}+r=\\sqrt2+\\sqrt{101}$。\n- (4) 錯：$[9,\\theta]$ 表示到原點的距離是 $9$。圓的方程式展開是 $x^2+y^2-2x-2y=99$；若 $x^2+y^2=81$，則 $x+y=-9$，兩邊平方得 $81+2xy=81$，$xy=0$，點一定在坐標軸上。所以第三象限內的點，沒有一個到原點的距離是 $9$。\n- (5) 對：繞原點旋轉不改變形狀和大小，圖形還是半徑 $\\sqrt{101}$ 的圓，只有圓心換位置。圓的方程式 $(x-h)^2+(y-k)^2=101$ 沒有 $xy$ 項。\n\n**答案**：(1)(3)(5)\n\n**常見錯誤**：在 (4) 看到兩個交點 $(-9,0)$、$(0,-9)$ 到原點的距離都是 $9$，就以為中間那段弧也都是 $9$。圓心不在原點，圓上各點到原點的距離會改變：正對圓心反方向（$\\theta=\\dfrac54\\pi$）的那一點，距離只有 $\\sqrt{101}-\\sqrt2\\approx8.64$。",
+      "answer_display": "(1)(3)(5)",
+      "check": {
+        "official": "1,3,5",
+        "solver_a": "1,3,5",
+        "solver_b": "1,3,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "multi",
+      "unit": "矩陣的線性變換（旋轉與伸縮）",
+      "unit_tags": [
+        "matrix",
+        "vector_plane"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.43,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：$A(1,0)$ 的像是矩陣的第一行，$B(0,1)$ 的像是第二行。寫出矩陣後提出 $2\\sqrt3$，就看得出是「旋轉 $30^\\circ$ 再放大 $2\\sqrt3$ 倍」。\n\n**詳解**\n\n1. 矩陣是 $\\begin{bmatrix}3&-\\sqrt3\\\\\\sqrt3&3\\end{bmatrix}$。\n2. $\\overline{OA'}=\\sqrt{9+3}=2\\sqrt3$，提出來：$2\\sqrt3\\begin{bmatrix}\\frac{\\sqrt3}2&-\\frac12\\\\\\frac12&\\frac{\\sqrt3}2\\end{bmatrix}=2\\sqrt3\\begin{bmatrix}\\cos30^\\circ&-\\sin30^\\circ\\\\\\sin30^\\circ&\\cos30^\\circ\\end{bmatrix}$。\n3. 所以每個點都是繞原點逆時針轉 $30^\\circ$，再把到原點的距離放大成 $2\\sqrt3$ 倍。坐標式是 $x'=3x-\\sqrt3y$、$y'=\\sqrt3x+3y$。\n\n**選項分析**\n\n- (1) 錯：行列式 $=3\\times3-(-\\sqrt3)(\\sqrt3)=9+3=12$。\n- (2) 對：$\\overline{OC}=1$，放大後 $\\overline{OC'}=2\\sqrt3$。\n- (3) 錯：夾角是旋轉的角度 $30^\\circ$。\n- (4) 對：$y'=y$ 就是 $\\sqrt3x+3y=y$，即 $y=-\\dfrac{\\sqrt3}2x$。這是過原點的直線，一定和單位圓相交，例如 $C\\left(\\dfrac2{\\sqrt7},-\\dfrac{\\sqrt3}{\\sqrt7}\\right)$。\n- (5) 錯：取 $C\\left(-\\dfrac{\\sqrt3}2,-\\dfrac12\\right)$（在 $210^\\circ$ 方向），有 $x<y$。轉到 $240^\\circ$ 並放大後 $C'(-\\sqrt3,-3)$，變成 $x'>y'$。\n\n**答案**：(2)(4)\n\n**另解（用圖想 (5)）**：$x<y$ 表示 $C$ 在直線 $y=x$ 的左上方，也就是方向角在 $45^\\circ$ 到 $225^\\circ$ 之間。再轉 $30^\\circ$，原本在 $195^\\circ$ 到 $225^\\circ$ 之間的點會超過 $225^\\circ$，跑到直線的另一側，所以 (5) 不一定成立。\n\n**常見錯誤**：(5) 只用 $C=B(0,1)$ 這類點試，發現成立就選。要說「一定成立」得對所有的點都對；只要找到一個反例就是錯。",
+      "answer_display": "(2)(4)",
+      "check": {
+        "official": "2,4",
+        "solver_a": "2,4",
+        "solver_b": "2,4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "multi",
+      "unit": "拋物線的定義、直角三角形的三角比",
+      "unit_tags": [
+        "conics",
+        "trigonometry"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.41,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：拋物線上的點到焦點的距離等於到準線的距離，所以 $\\overline{A'A}=\\overline{AF}$、$\\overline{B'B}=\\overline{BF}$。再利用三條水平線互相平行搬動角度。\n\n**詳解**\n\n1. $\\overline{A'A}$、$\\overline{F'F}$、$\\overline{B'B}$ 都垂直準線，互相平行。\n2. 從 $F$ 作 $\\overline{A'A}$ 的垂線，這段長度等於 $\\overline{A'F'}$。它是 $\\overline{AF}$ 在鉛直方向的長，所以 $\\overline{A'F'}=\\overline{AF}\\sin\\angle3$。\n3. 因為 $\\overline{A'A}=\\overline{AF}$，得 $\\dfrac{\\overline{A'F'}}{\\overline{A'A}}=\\sin\\angle3$。\n4. $\\angle4$ 與 $\\angle3$ 是同位角（$\\overline{A'A}\\parallel\\overline{F'F}$，截線是直線 $AB$），所以 $\\angle4=\\angle3$。\n5. 同樣對 $B$ 做一次：$\\overline{F'B'}=\\overline{BF}\\sin\\angle4$，而 $\\overline{B'B}=\\overline{BF}$，所以 $\\dfrac{\\overline{F'B'}}{\\overline{B'B}}=\\sin\\angle4=\\sin\\angle3$。\n\n**選項分析**\n\n- (1) 錯：直角三角形 $A'F'A$ 的直角在 $A'$，$\\tan\\angle1=\\dfrac{\\overline{A'A}}{\\overline{A'F'}}$，剛好是倒數。\n- (2) 錯：$\\angle2=\\angle F'AA'$（內錯角），所以 $\\tan\\angle2=\\dfrac{\\overline{A'F'}}{\\overline{A'A}}$ 才對；$\\sin\\angle2$ 的分母是斜邊 $\\overline{F'A}$，比 $\\overline{A'A}$ 長，值比較小。\n- (3) 對：第 3 步。\n- (4) 錯：$\\angle4=\\angle3$，所求等於 $\\sin\\angle4$，一般不等於 $\\cos\\angle4$。\n- (5) 對：$\\angle5=\\angle F'BB'$（內錯角），$\\tan\\angle5=\\dfrac{\\overline{F'B'}}{\\overline{B'B}}$，由第 5 步等於所求。\n\n**答案**：(3)(5)\n\n**另解（代一個例子刪選項）**：取 $y^2=4x$，焦點 $F(1,0)$，準線 $x=-1$，$F'(-1,0)$。通過 $F$ 的一條弦是 $A(4,4)$、$B\\left(\\dfrac14,-1\\right)$，所求 $=\\dfrac45$。\n- $\\tan\\angle1=\\dfrac54$；$\\sin\\angle2=\\dfrac4{\\sqrt{41}}$；$\\sin\\angle3=\\dfrac45$。\n- $\\cos\\angle4=\\dfrac35$；$\\tan\\angle5=\\dfrac1{5/4}=\\dfrac45$。\n\n不等於 $\\dfrac45$ 的 (1)(2)(4) 立刻刪掉。\n\n**常見錯誤**：在示意圖上量長度或猜角度。題目已經說明圖中的距離關係不正確，只能用拋物線的定義和平行線推。另外，$\\angle4$ 雖然等於 $\\angle3$，選項用的卻是 $\\cos$，要看清楚三角函數的名稱。",
+      "answer_display": "(3)(5)",
+      "check": {
+        "official": "3,5",
+        "solver_a": "3,5",
+        "solver_b": "3,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "multi",
+      "unit": "數列的極限（夾擠定理）",
+      "unit_tags": [
+        "limits_series"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.19,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：把 $b_n+\\dfrac{4n-1}n<a_n<3b_n$ 拆開用。「對所有 $n$ 都成立的不等式」可以推出每一項的範圍；「極限是 $6$」只說 $n$ 很大時的趨勢，不能保證某一項有多接近 $6$。\n\n**詳解**\n\n1. $\\dfrac{4n-1}n=4-\\dfrac1n$，條件是 $b_n+4-\\dfrac1n<a_n<3b_n$。\n2. 頭尾相比：$b_n+4-\\dfrac1n<3b_n$，所以 $b_n>\\dfrac12\\left(4-\\dfrac1n\\right)=2-\\dfrac1{2n}$。\n3. 代回左半：$a_n>b_n+4-\\dfrac1n>6-\\dfrac3{2n}$。這是每一項都成立的下界。\n4. 解出 $b_n$ 的範圍：$\\dfrac{a_n}3<b_n<a_n-4+\\dfrac1n$。\n\n**選項分析**\n\n- (1) 錯：由條件只能得到 $b_n<a_n-\\dfrac{4n-1}n$，但 $a_n$ 可以比 $6$ 大。反例：$a_n=6+\\dfrac2n$、$b_n=2+\\dfrac2n$，這時 $b_n+4-\\dfrac1n=6+\\dfrac1n<a_n<6+\\dfrac6n=3b_n$，條件成立且 $a_n\\to6$；但 $6-\\dfrac{4n-1}n=2+\\dfrac1n<b_n$。\n- (2) 對：第 2 步，$b_n>\\dfrac{4n-1}{2n}$。\n- (3) 錯：第 4 步的左右兩邊極限分別是 $\\dfrac63=2$ 與 $6-4+0=2$，由夾擠定理 $b_n\\to2$，一定收斂。\n- (4) 錯：極限不受有限項影響。把 (1) 的反例只在第 $10000$ 項改成 $a_{10000}=100$、$b_{10000}=50$，因為 $50+3.9999<100<150$，條件仍成立，極限仍是 $6$，但 $a_{10000}>6.1$。\n- (5) 對：第 3 步取 $n=10000$，$a_{10000}>6-\\dfrac3{20000}=5.99985>5.9$。\n\n**答案**：(2)(5)\n\n**常見錯誤**：以為 $n=10000$ 夠大，$a_{10000}$ 就一定很接近 $6$，把 (4)(5) 一起選或一起不選。(5) 會對，不是因為極限，而是因為不等式給了 $a_n$ 的下界；條件沒有給固定的上界，所以 (4) 不成立。",
+      "answer_display": "(2)(5)",
+      "check": {
+        "official": "2,5",
+        "solver_a": "2,5",
+        "solver_b": "2,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "fill",
+      "unit": "幾何分布（期望值）、機率",
+      "unit_tags": [
+        "geometric_dist",
+        "probability",
+        "random_variable"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.33,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：分兩層想。第一層，先算「一位顧客得到紅包」的機率 $p$；第二層，$X$ 是第一次成功的次序，屬於幾何分布，$E(X)=\\dfrac1p$。\n\n**詳解**\n\n1. 每一回抽中「大吉」的機率是 $\\dfrac15$，沒抽中是 $\\dfrac45$，而且抽完放回，各回獨立。\n2. 一位顧客得到紅包，只有兩種互斥的情形： ① 第 1、2 回都中（馬上停止）：$\\dfrac15\\times\\dfrac15=\\dfrac1{25}$。 ② 第 1 回沒中，第 2、3 回都中：$\\dfrac45\\times\\dfrac15\\times\\dfrac15=\\dfrac4{125}$。\n3. $p=\\dfrac5{125}+\\dfrac4{125}=\\dfrac9{125}$。\n4. $E(X)=\\dfrac1p=\\dfrac{125}9\\approx13.9$，四捨五入得 $14$。\n\n**答案**：$E(X)=14$（9-1 填 $1$，9-2 填 $4$）\n\n**另解（用取捨原理求機率）**：假想每人都抽滿 3 回，「第 1、2 回都中」和「第 2、3 回都中」的機率都是 $\\dfrac1{25}$，兩者同時發生就是三回全中 $\\dfrac1{125}$，所以 $p=\\dfrac1{25}+\\dfrac1{25}-\\dfrac1{125}=\\dfrac9{125}$。\n\n**常見錯誤**：把兩種情形都算成 $\\dfrac1{25}$ 直接相加，得 $p=\\dfrac2{25}$、$E(X)=12.5$，填成 $13$。這樣「三回全中」被重複算了一次。另外，「中、沒中、中」不是連續兩回，不算得獎。",
+      "answer_display": "$14$",
+      "check": {
+        "official": {
+          "9-1": "1",
+          "9-2": "4"
+        },
+        "solver_a": {
+          "9-1": "1",
+          "9-2": "4"
+        },
+        "solver_b": {
+          "9-1": "1",
+          "9-2": "4"
+        },
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "兩位解題者解題前都已看到答案（solver_a 由前一階段的校對紀錄，solver_b 由派工資料與題目資料的答案格），所以這一題沒有「未看答案」的解題。兩人都從題目條件重新推導，並以程式計算或窮舉核對，結果與官方答案一致。",
+          "not_blind": [
+            "solver_a",
+            "solver_b"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "type": "fill",
+      "unit": "排列組合（分類討論）",
+      "unit_tags": [
+        "counting"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.14,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：5 張卷子分到 4 天、每天至少 1 張，所以剛好有一天發 2 張，其他天各 1 張。國文固定在週一，就依「週一發 1 張還是 2 張」分類。\n\n**詳解**\n\n1. **週一只發國文**：剩下英、數、社、自 4 張分到週二、三、四，有一天發 2 張。 ① 先不管英文的限制：選 2 張放在一起有 $C^4_2=6$ 種，三份排到三天有 $3!=6$ 種，共 $36$ 種。 ② 三天的地位相同，英文在週二、三、四的情形各占 $\\dfrac13$，所以英文不在週二的有 $36\\times\\dfrac23=24$ 種。\n2. **週一發國文和英文**：數、社、自排到週二、三、四，每天 1 張，有 $3!=6$ 種。\n3. **週一發國文和數、社、自其中一張**：選哪一張有 $3$ 種。剩下英文和另外 2 張排到三天，英文只能在週三或週四，有 $2$ 種，另外 2 張排剩下兩天有 $2!=2$ 種，共 $3\\times2\\times2=12$ 種。\n4. 合計 $24+6+12=42$ 種。\n\n**答案**：$42$ 種（10-1 填 $4$，10-2 填 $2$）\n\n**另解（全部減去不合）**：只要求國文在週一時，週一只發國文有 $36$ 種，週一發 2 張有 $4\\times3!=24$ 種，共 $60$ 種。其中英文在週二的：\n- 週一只發國文：$36\\times\\dfrac13=12$ 種。\n- 週一發國文和數、社、自其中一張：$3\\times2!=6$ 種。\n\n所以 $60-12-6=42$ 種。\n\n**常見錯誤**：以為國文放週一後，週一就排完了，只算出 $24$ 種。題目說「至少發其中一科」，週一還可以再發另一張，第 2、3 步的 $18$ 種也要加進來。",
+      "answer_display": "$42$",
+      "check": {
+        "official": {
+          "10-1": "4",
+          "10-2": "2"
+        },
+        "solver_a": {
+          "10-1": "4",
+          "10-2": "2"
+        },
+        "solver_b": {
+          "10-1": "4",
+          "10-2": "2"
+        },
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "兩位解題者解題前都已看到答案（solver_a 由前一階段的校對紀錄，solver_b 由派工資料與題目資料的答案格），所以這一題沒有「未看答案」的解題。兩人都從題目條件重新推導，並以程式計算或窮舉核對，結果與官方答案一致。",
+          "not_blind": [
+            "solver_a",
+            "solver_b"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "type": "fill",
+      "unit": "複數平面、棣美弗定理",
+      "unit_tags": [
+        "complex_numbers"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": 0.16,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：令 $w=\\dfrac{-3+4i}5$，則 $|w|=1$。$z$、$z^3$、$w$ 都在單位圓上，條件的意思是「$z$ 和 $z^3$ 到 $w$ 一樣遠」。在圓上弦長相等，圓心角就相等，所以用輻角處理。\n\n**詳解**\n\n1. 設 $z=\\cos\\theta+i\\sin\\theta$，$0^\\circ<\\theta<90^\\circ$；設 $w=\\cos\\varphi+i\\sin\\varphi$，其中 $\\cos\\varphi=-\\dfrac35$、$\\sin\\varphi=\\dfrac45$，所以 $90^\\circ<\\varphi<180^\\circ$。\n2. 由棣美弗定理，$z^3$ 的輻角是 $3\\theta$。$z$ 與 $z^3$ 到 $w$ 等距，只有兩種可能： ① $z^3=z$，即 $z^2=1$，$z=\\pm1$，不在第一象限，不合。 ② $z^3$ 與 $z$ 分在 $w$ 的兩側、角度差相同，即 $3\\theta-\\varphi=\\varphi-\\theta+360^\\circ k$（$k$ 為整數）。\n3. 第二種得 $\\theta=\\dfrac\\varphi2+90^\\circ k$。因為 $45^\\circ<\\dfrac\\varphi2<90^\\circ$，要在第一象限只有 $k=0$，所以 $\\theta=\\dfrac\\varphi2$，也就是 $\\varphi=2\\theta$。\n4. 用二倍角公式：$\\cos2\\theta=2a^2-1=-\\dfrac35$，得 $a^2=\\dfrac15$，$b^2=1-a^2=\\dfrac45$。\n5. $a,b>0$，所以 $a=\\dfrac{\\sqrt5}5$、$b=\\dfrac{2\\sqrt5}5$。\n\n**答案**：$a=\\dfrac{\\sqrt5}5$、$b=\\dfrac{2\\sqrt5}5$（11-1 填 $5$，11-2 填 $5$，11-3 填 $2$，11-4 填 $5$，11-5 填 $5$）\n\n**另解（用中間的那個次方，較快）**：$z,z^2,z^3$ 的輻角是 $\\theta,2\\theta,3\\theta$，$z^2$ 正好在 $z$ 和 $z^3$ 的正中間。所以到 $z$、$z^3$ 等距的 $w$ 只能是 $z^2$ 或它的對面 $-z^2$。$\\theta$ 在第一象限時 $z^2$ 的虛部 $\\sin2\\theta>0$，$w$ 的虛部也是正的，所以 $z^2=w$。比較 $(a+bi)^2=\\dfrac{-3+4i}5$ 的實部 $a^2-b^2=-\\dfrac35$，配合 $a^2+b^2=1$ 就得到答案。\n\n**驗算**：$\\left(\\dfrac{1+2i}{\\sqrt5}\\right)^2=\\dfrac{1-4+4i}5=\\dfrac{-3+4i}5$，正確。\n\n**常見錯誤**：直接把 $z=a+bi$ 代進去展開 $z^3$，算式太長而算錯。看到 $|z|=1$ 和 $z^3$，先想輻角。另外 $\\theta=\\dfrac\\varphi2>45^\\circ$，所以 $b>a$，可以用來檢查有沒有把 $a$、$b$ 寫反。",
+      "answer_display": "$a=\\dfrac{\\sqrt5}5,\\ b=\\dfrac{2\\sqrt5}5$",
+      "check": {
+        "official": {
+          "11-1": "5",
+          "11-2": "5",
+          "11-3": "2",
+          "11-4": "5",
+          "11-5": "5"
+        },
+        "solver_a": {
+          "11-1": "5",
+          "11-2": "5",
+          "11-3": "2",
+          "11-4": "5",
+          "11-5": "5"
+        },
+        "solver_b": {
+          "11-1": "5",
+          "11-2": "5",
+          "11-3": "2",
+          "11-4": "5",
+          "11-5": "5"
+        },
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）讀題時，題目資料裡的官方答案格一併顯示出來，所以這一題的第二次解題不是「未看答案」。推導仍從題目條件重新做，結果與 solver_a、官方答案一致。",
+          "not_blind": [
+            "solver_b"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "type": "fill",
+      "unit": "空間圖形、三角比",
+      "unit_tags": [
+        "geometry",
+        "trigonometry",
+        "space_line_plane"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.82,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：$\\Delta APM$ 的直角在 $P$，$\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}$。$\\overline{AP}=15$ 已知，只要求 $\\overline{MP}$。\n\n**詳解**\n\n1. $\\overline{AD}\\parallel\\overline{CF}$，所以 $\\overline{AD}$ 與底面平行，它在底面的投影長也是 $30$，而且與 $\\overline{CF}$ 平行。$\\overline{CF}=40$ 比投影多出 $10$。\n2. 這多出的 $10$ 平分在兩端。在等腰梯形 $ACFD$ 中，作 $\\overline{AH}\\perp\\overline{CF}$ 於 $H$，由左右對稱得 $\\overline{CH}=\\dfrac{40-30}2=5$。\n3. $\\overline{AP}$ 垂直底面，且 $\\overline{AM}\\perp\\overline{BC}$、$\\overline{AH}\\perp\\overline{CF}$，由三垂線定理得 $\\overline{PM}\\perp\\overline{BC}$、$\\overline{PH}\\perp\\overline{CF}$。又 $\\overline{BC}\\perp\\overline{CF}$，所以 $PMCH$ 是矩形，$\\overline{MP}=\\overline{CH}=5$。\n4. $\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}=\\dfrac{15}5=3$。\n\n**答案**：$\\tan\\angle AMP=3$（⑫ 填 $3$）\n\n**常見錯誤**：把 $\\overline{MP}$ 當成 $40-30=10$，算成 $\\dfrac{15}{10}$，忘了多出來的 $10$ 要平分給兩端。",
+      "answer_display": "$3$",
+      "check": {
+        "official": {
+          "12-1": "3"
+        },
+        "solver_a": {
+          "12-1": "3"
+        },
+        "solver_b": {
+          "12-1": "3"
+        },
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）讀題時，題目資料裡的官方答案格一併顯示出來，所以這一題的第二次解題不是「未看答案」。推導仍從題目條件重新做，結果與 solver_a、官方答案一致。",
+          "not_blind": [
+            "solver_b"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "type": "constructed",
+      "unit": "空間圖形（平行截面與相似形）",
+      "unit_tags": [
+        "geometry",
+        "space_line_plane"
+      ],
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：水平面 $W$ 截出的矩形，一邊平行 $\\overline{BC}$，另一邊平行 $\\overline{CF}$。前者用 $\\Delta ABC$ 的相似形求；後者用 $\\overline{AQ}$ 切成兩段，一段固定是 $30$，另一段用 $\\Delta ACQ$ 求。\n\n**詳解**\n\n1. **先找平行四邊形。** $\\overline{AD}\\parallel\\overline{FC}$ 且 $\\overline{AQ}\\parallel\\overline{DF}$，所以 $AQFD$ 是平行四邊形，$\\overline{FQ}=\\overline{AD}=30$，$\\overline{AQ}=\\overline{DF}$。因此 $\\overline{QC}=40-30=10=\\overline{BC}$。\n2. **兩個三角形全等。** 等腰梯形的兩腰相等，$\\overline{DF}=\\overline{AC}$；兩梯形全等，$\\overline{AB}=\\overline{AC}$。所以 $\\overline{AB}=\\overline{AC}=\\overline{AQ}$，再加上 $\\overline{BC}=\\overline{QC}$，三邊對應相等，$\\Delta ABC$ 與 $\\Delta ACQ$ 全等。\n3. **找出截面。** 設 $W$ 與 $\\overline{AB},\\overline{AC},\\overline{AQ},\\overline{DF},\\overline{DE}$ 分別交於 $B_1,C_1,Q_1,F_1,E_1$。$W$ 與底面平行，所以截線 $\\overline{B_1C_1}\\parallel\\overline{BC}$、$\\overline{C_1F_1}\\parallel\\overline{CF}$、$\\overline{F_1E_1}\\parallel\\overline{FE}$、$\\overline{E_1B_1}\\parallel\\overline{EB}$。$BCFE$ 是矩形，所以截面 $B_1C_1F_1E_1$ 也是矩形。\n4. **求比例。** 設 $W$ 與 $\\overline{AP}$ 交於 $P_1$，則 $\\overline{AP_1}=x$，而 $\\overline{AP}=15$。$W$ 與底面平行，所以 $\\overline{P_1C_1}\\parallel\\overline{PC}$，$\\Delta AP_1C_1\\sim\\Delta APC$，得 $\\dfrac{\\overline{AC_1}}{\\overline{AC}}=\\dfrac x{15}$。$B_1$、$Q_1$ 同理，所以 $\\dfrac{\\overline{AC_1}}{\\overline{AC}}=\\dfrac{\\overline{AB_1}}{\\overline{AB}}=\\dfrac{\\overline{AQ_1}}{\\overline{AQ}}=\\dfrac x{15}$。\n5. **矩形的一邊。** $\\Delta AB_1C_1\\sim\\Delta ABC$，$\\overline{B_1C_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$。\n6. **矩形的另一邊。** $\\Delta AC_1Q_1\\sim\\Delta ACQ$，$\\overline{C_1Q_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$；又 $\\overline{Q_1F_1}\\parallel\\overline{AD}$、$\\overline{AQ_1}\\parallel\\overline{DF_1}$，$AQ_1F_1D$ 是平行四邊形，$\\overline{Q_1F_1}=\\overline{AD}=30$。$Q_1$ 在 $\\overline{C_1F_1}$ 上，所以 $\\overline{C_1F_1}=30+\\dfrac23x$。\n7. **面積。** $\\dfrac23x\\left(30+\\dfrac23x\\right)=20x+\\dfrac49x^2$，得證。\n\n**答案**：截面兩邊長為 $\\dfrac23x$ 與 $30+\\dfrac23x$，面積 $=20x+\\dfrac49x^2$，得證。\n\n**驗算**：$x=15$ 時截面就是底面，$20\\times15+\\dfrac49\\times225=300+100=400=40\\times10$，符合。\n\n**常見錯誤**：把長邊也用比例算成 $40\\cdot\\dfrac x{15}$。這條邊在 $x=0$ 時是 $\\overline{AD}=30$，不是 $0$，只有比 $30$ 多出來的部分才和 $x$ 成正比。\n\n**評分重點（本站整理）**\n\n- 說明 $AQFD$ 是平行四邊形，得到 $\\overline{FQ}=30$、$\\overline{QC}=10$。\n- 說明 $\\Delta ABC$ 與 $\\Delta ACQ$ 全等的理由。\n- 由平行截面得到比例 $\\dfrac x{15}$，求出矩形的兩邊長 $\\dfrac23x$ 與 $30+\\dfrac23x$。\n- 相乘得到面積，過程要有理由，不能只寫結果。",
+      "answer_display": "截面是兩邊長 $\\dfrac23x$ 與 $30+\\dfrac23x$ 的矩形，面積 $20x+\\dfrac49x^2$（證明見詳解）",
+      "check": {
+        "official": null,
+        "solver_a": "截面兩邊長 2x/3 與 30+2x/3，面積 20x+(4/9)x²，證明完成",
+        "solver_b": "截面兩邊長 2x/3 與 30+2x/3，面積 20x+(4/9)x²",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "constructed",
+      "unit": "定積分（黎曼和、立體體積）",
+      "unit_tags": [
+        "integrals",
+        "integral_apps"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：體積約等於「每一片的底面積 $\\times$ 厚度」相加。厚度是 $\\dfrac{15}n$，第 $k$ 片的底在與 $A$ 距離 $x_k=\\dfrac{15k}n$ 的地方，底面積直接用第 13 題的公式。\n\n**詳解**\n\n1. $\\overline{AP}=15$，分成 $n$ 等分，每段長 $\\overline{P_{k-1}P_k}=\\dfrac{15}n$，$P_k$ 與 $A$ 的距離是 $x_k=\\dfrac{15k}n$。\n2. 通過 $P_k$ 的水平面截出的矩形，面積是 $20x_k+\\dfrac49x_k^2$。\n3. 第 $k$ 個長方體的體積是 $\\left(20x_k+\\dfrac49x_k^2\\right)\\cdot\\dfrac{15}n$，全部相加得黎曼和 $$\\sum_{k=1}^{n}\\left[20\\left(\\frac{15k}n\\right)+\\frac49\\left(\\frac{15k}n\\right)^2\\right]\\cdot\\frac{15}n$$\n4. 讓 $n\\to\\infty$，黎曼和的極限就是定積分，積木的體積為 $$V=\\int_0^{15}\\left(20x+\\frac49x^2\\right)dx$$\n5. 計算：$V=\\left[10x^2+\\dfrac4{27}x^3\\right]_0^{15}=10\\times225+\\dfrac4{27}\\times3375=2250+500=2750$。\n\n**答案**：黎曼和為 $\\displaystyle\\sum_{k=1}^{n}\\left[20\\left(\\frac{15k}n\\right)+\\frac49\\left(\\frac{15k}n\\right)^2\\right]\\frac{15}n$；體積 $\\displaystyle\\int_0^{15}\\left(20x+\\frac49x^2\\right)dx=2750$。\n\n**驗算（切成熟悉的立體）**：在 $A$、$D$ 兩端各作一個垂直 $\\overline{AD}$ 的平面，把積木切成三塊。\n- 中間是三角柱：底是底邊 $10$、高 $15$ 的三角形，長 $30$，體積 $\\dfrac12\\times10\\times15\\times30=2250$。\n- 兩端合起來是底面 $10\\times10$、高 $15$ 的四角錐，體積 $\\dfrac13\\times100\\times15=500$。\n\n合計 $2750$，與積分相同。\n\n**常見錯誤**：黎曼和漏乘厚度 $\\dfrac{15}n$，或把 $x_k$ 寫成 $\\dfrac kn$（忘了全長是 $15$）。也不要把 $\\Sigma$ 的結果直接寫成等於體積：有限個長方體只是估計，取極限後才等於體積。\n\n**評分重點（本站整理）**\n\n- 寫出厚度 $\\dfrac{15}n$ 與 $x_k=\\dfrac{15k}n$。\n- 黎曼和的形式完整：被加項、上下限、厚度都要有。\n- 定積分的上下限（$0$ 到 $15$）與被積函數正確。\n- 求出反導函數並代入上下限，得 $2750$。",
+      "answer_display": "黎曼和 $\\displaystyle\\sum_{k=1}^{n}\\left[20\\cdot\\frac{15k}{n}+\\frac49\\left(\\frac{15k}{n}\\right)^2\\right]\\cdot\\frac{15}{n}$；體積 $\\displaystyle\\int_0^{15}\\left(20x+\\frac49x^2\\right)dx=2750$",
+      "check": {
+        "official": null,
+        "solver_a": "黎曼和 Σ[20(15k/n)+(4/9)(15k/n)²]·(15/n)；體積 2750",
+        "solver_b": "黎曼和 Σ[20(15k/n)+(4/9)(15k/n)²]·(15/n)；體積 2250+500＝2750",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）解題前已在派工資料看到體積 2750，所以體積這一部分不是「未看答案」的解題；黎曼和與定積分的式子事前沒有看到。推導仍從第 13 題的面積公式重新做，結果與 solver_a 一致。",
+          "not_blind": [
+            "solver_b"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "type": "constructed",
+      "unit": "微分（商的微分）、餘弦定理",
+      "unit_tags": [
+        "derivatives",
+        "vector_plane",
+        "trigonometry"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：三角形的三邊長是 $|\\overrightarrow a|=x$、$|\\overrightarrow b|=9-x$、$|\\overrightarrow a-\\overrightarrow b|=7$，而 $\\theta$ 是長度 $7$ 那一邊的對角，用餘弦定理。\n\n**詳解**\n\n1. 餘弦定理：$7^2=x^2+(9-x)^2-2x(9-x)\\cos\\theta$。\n2. 整理： $$\\cos\\theta=\\frac{x^2+(9-x)^2-49}{2x(9-x)}=\\frac{2x^2-18x+32}{2(9x-x^2)}=\\frac{x^2-9x+16}{9x-x^2}$$\n3. 拆成題目要的形式：分子 $=16-(9x-x^2)$，所以 $$f(x)=\\frac{16}{9x-x^2}-1\\quad(c=16,\\ d=-1)$$\n4. 微分。把 $f(x)$ 看成 $16(9x-x^2)^{-1}-1$： $$f'(x)=-\\frac{16(9-2x)}{(9x-x^2)^2}=\\frac{16(2x-9)}{(9x-x^2)^2}\\quad(1<x<8)$$\n\n**答案**：$f(x)=\\dfrac{16}{9x-x^2}-1$，$f'(x)=\\dfrac{16(2x-9)}{(9x-x^2)^2}$\n\n**另解（用內積，少展開一次）**：$|\\overrightarrow a-\\overrightarrow b|^2=\\left(|\\overrightarrow a|+|\\overrightarrow b|\\right)^2-2|\\overrightarrow a||\\overrightarrow b|-2|\\overrightarrow a||\\overrightarrow b|\\cos\\theta$，所以 $49=81-2x(9-x)(1+\\cos\\theta)$，直接得到 $1+\\cos\\theta=\\dfrac{16}{9x-x^2}$。\n\n**常見錯誤**：微分時漏掉內層的 $(9-2x)$，或漏掉負號。$\\dfrac1{u}$ 的導函數是 $-\\dfrac{u'}{u^2}$，兩個都要寫。\n\n**評分重點（本站整理）**\n\n- 用餘弦定理（或內積）列出含 $x$ 的正確等式。\n- 化成 $\\dfrac c{9x-x^2}+d$，得 $c=16$、$d=-1$。\n- 正確求出 $f'(x)$，形式不必和上面完全一樣，等價即可。",
+      "answer_display": "$f(x)=\\dfrac{16}{9x-x^2}-1$，$f'(x)=\\dfrac{16(2x-9)}{(9x-x^2)^2}$",
+      "check": {
+        "official": null,
+        "solver_a": "f(x)=16/(9x−x²)−1；f′(x)=16(2x−9)/(9x−x²)²",
+        "solver_b": "f(x)=16/(9x−x²)−1；f′(x)=16(2x−9)/(9x−x²)²",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "constructed",
+      "unit": "微分的應用（單調性與極值）",
+      "unit_tags": [
+        "derivative_apps",
+        "trigonometry"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：$f'(x)$ 的分母是平方，恆為正，所以正負只看分子 $2x-9$。最後要記得 $f(x)$ 是 $\\cos\\theta$，$\\cos\\theta$ **越小**，夾角 $\\theta$ **越大**。\n\n**詳解**\n\n1. $f'(x)=\\dfrac{16(2x-9)}{(9x-x^2)^2}$。在 $1<x<8$ 時 $9x-x^2=x(9-x)>0$，分母為正。\n2. 正負情形： ① $1<x<\\dfrac92$：$f'(x)<0$，$f(x)$ 遞減。 ② $x=\\dfrac92$：$f'(x)=0$。 ③ $\\dfrac92<x<8$：$f'(x)>0$，$f(x)$ 遞增。\n3. 先減後增，所以 $f(x)=\\cos\\theta$ 在 $x=\\dfrac92$ 有最小值。\n4. $\\theta$ 介於 $0$ 與 $\\pi$ 之間，這時 $\\cos\\theta$ 是遞減函數，$\\cos\\theta$ 最小時 $\\theta$ 最大。\n5. 所以 $x=\\dfrac92$ 時夾角 $\\theta$ 最大，此時 $\\cos\\theta=\\dfrac{16}{81/4}-1=-\\dfrac{17}{81}$。\n\n**答案**：$f(x)$ 在 $1<x\\le\\dfrac92$ 遞減，在 $\\dfrac92\\le x<8$ 遞增；$x=\\dfrac92$ 時 $\\theta$ 最大。\n\n**另解（不微分，用來檢查）**：$9x-x^2=\\dfrac{81}4-\\left(x-\\dfrac92\\right)^2$，在 $x=\\dfrac92$ 最大，且越靠近 $\\dfrac92$ 越大。它在分母，所以 $f(x)$ 先遞減後遞增，在 $x=\\dfrac92$ 最小。這時 $|\\overrightarrow a|=|\\overrightarrow b|=\\dfrac92$，是等腰三角形。\n\n**常見錯誤**：看到「夾角最大」就去找 $f(x)$ 的最大值。$f(x)$ 是 $\\cos\\theta$，不是 $\\theta$，兩者的增減方向相反。\n\n**評分重點（本站整理）**\n\n- 說明 $f'(x)$ 的正負由 $2x-9$ 決定，並列出遞減、遞增的範圍。\n- 得到 $f(x)$ 在 $x=\\dfrac92$ 有最小值。\n- 說明 $0<\\theta<\\pi$ 時 $\\cos\\theta$ 越小 $\\theta$ 越大，因此 $x=\\dfrac92$ 時夾角最大。",
+      "answer_display": "$1<x\\le\\dfrac92$ 遞減，$\\dfrac92\\le x<8$ 遞增；$x=\\dfrac92$ 時 $\\theta$ 最大",
+      "check": {
+        "official": null,
+        "solver_a": "(1, 9/2] 遞減、[9/2, 8) 遞增；x=9/2 時 θ 最大",
+        "solver_b": "(1, 9/2] 遞減、[9/2, 8) 遞增；x=9/2 時 θ 最大，cosθ=−17/81",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "constructed",
+      "unit": "微分的應用（一次估計）",
+      "unit_tags": [
+        "derivative_apps"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：一次估計就是用切線代替曲線：$f(x)\\approx f(a)+f'(a)(x-a)$。取離 $4.96$ 很近、又好算的 $a=5$。\n\n**詳解**\n\n1. $x=5$ 時 $9x-x^2=45-25=20$。\n2. $f(5)=\\dfrac{16}{20}-1=-0.2$。\n3. $f'(5)=\\dfrac{16(2\\times5-9)}{20^2}=\\dfrac{16}{400}=0.04$。\n4. 切線的估計式：$f(x)\\approx-0.2+0.04(x-5)$。\n5. 代入 $x=4.96$：$f(4.96)\\approx-0.2+0.04\\times(-0.04)=-0.2-0.0016=-0.2016$。\n\n**答案**：$\\cos\\theta\\approx-0.2016$\n\n**驗算**：直接代入 $f(4.96)=\\dfrac{16}{20.0384}-1\\approx-0.20153$，和估計值只差不到 $0.0001$。\n\n**常見錯誤**：把 $x-5$ 寫成 $+0.04$，得到 $-0.1984$。$4.96$ 比 $5$ 小，$x-5=-0.04$；而且 $f(x)$ 在 $5$ 附近遞增，往左一點函數值應該更小，可以用來檢查方向。\n\n**評分重點（本站整理）**\n\n- 選在 $x=5$ 處作切線，算出 $f(5)=-0.2$、$f'(5)=0.04$。\n- 寫出一次估計式 $f(x)\\approx f(5)+f'(5)(x-5)$。\n- 代入 $x=4.96$ 得 $-0.2016$；題目指定用一次估計，直接代入原函數不符合要求。",
+      "answer_display": "$-0.2016$",
+      "check": {
+        "official": null,
+        "solver_a": "−0.2016",
+        "solver_b": "取 x=5 作切線，−0.2016",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

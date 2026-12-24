@@ -23,11 +23,18 @@ describe('parseMarkdownBlocks', () => {
     expect(parseMarkdownBlocks(md)).toEqual([
       { kind: 'heading', text: '考點' },
       { kind: 'p', text: '機率' },
-      { kind: 'ol', items: ['第一步', '第二步 接續'] },
+      { kind: 'ol', items: ['第一步', '第二步 接續'], start: 1 },
       { kind: 'ul', items: ['甲', '乙'] },
       { kind: 'quote', text: '注意' },
       { kind: 'math', tex: '\\frac{1}{2}' },
       { kind: 'math', tex: 'x=1' },
+    ]);
+  });
+  it('步驟中間隔了獨立公式，後面接著原本的號碼', () => {
+    expect(parseMarkdownBlocks('1. 甲\n\n$$x$$\n\n2. 乙\n3. 丙')).toEqual([
+      { kind: 'ol', items: ['甲'], start: 1 },
+      { kind: 'math', tex: 'x' },
+      { kind: 'ol', items: ['乙', '丙'], start: 2 },
     ]);
   });
   it('段內換行保留在同一段；Windows 換行也可以', () => {

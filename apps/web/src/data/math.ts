@@ -1,19 +1,17 @@
 /**
- * 學測數學歷屆試題資料：型別與載入函式。
+ * 數學歷屆試題資料（學測數學、分科測驗數學甲與數學乙）：型別與載入函式。
  *
  * 資料檔（scripts/build-data.mjs → scripts/lib/math-data.mjs 產生，來源是 data/exams/parsed-math/*.json）：
  *   /data/math/index.json            MathIndex      每份卷子的摘要（列表用）
+ *   /data/math/units.json            MathUnitIndex  每一題的單元、答對率、難度（依單元練習用）
  *   /data/math/{id}.json             MathPaper      一份卷子（gsat-math-exam/v1，去掉 sources、extraction；圖的 file 是相對 /data/ 的網址）
  *   /data/math/solutions/{id}.json   MathSolutions  本站詳解（沒有詳解的題目不在 items 裡，畫面顯示「詳解準備中」）
  *   /data/math/figures/{id}/*.png    圖檔
  *
  * 卷子內容的型別直接用 @gsat/shared 的 MathPaperBase（批改程式也在那裡），這裡只補前端檔多出來的欄位。
  */
-import type { MathEra, MathPaperBase, MathSectionType, MathSolution, MathSubject } from '@gsat/shared';
+import { MATH_PAPER_ID_PATTERN, mathExamKind, type MathEra, type MathPaperBase, type MathSectionType, type MathSolution, type MathSubject, type MathUnitItem } from '@gsat/shared';
 import { DATA_BASE_URL, DataLoadError, fetchDataFile, isRecord, memoizeAsync } from './client';
-
-/** 卷子 id：數A／數B gsat-matha-115、gsat-mathb-115；舊課綱 gsat-math-100…110。 */
-export const MATH_PAPER_ID_PATTERN = /^gsat-math[ab]?-\d{2,3}$/;
 
 export interface MathOfficialFile {
   subkind: string;
@@ -77,6 +75,17 @@ export interface MathSolutions {
   items: Record<string, MathSolution>;
 }
 
+export interface MathUnitIndex {
+  version: string;
+  count: number;
+  /** 依考科、年度（新到舊）、題號排列。 */
+  items: MathUnitItem[];
+}
+
+function isMathUnitIndex(body: unknown): body is MathUnitIndex {
+  return isRecord(body) && typeof body.version === 'string' && Array.isArray(body.items);
+}
+
 function isMathIndex(body: unknown): body is MathIndex {
   return isRecord(body) && typeof body.version === 'string' && Array.isArray(body.papers);
 }
@@ -90,6 +99,8 @@ function isMathSolutions(body: unknown, id: string): body is MathSolutions {
 }
 
 const indexLoader = memoizeAsync((_key: 'index') => fetchDataFile('math/index.json', isMathIndex));
+
+const unitsLoader = memoizeAsync((_key: 'units') => fetchDataFile('math/units.json', isMathUnitIndex));
 
 function rejectBadId(path: string): Promise<never> {
   return Promise.reject(new DataLoadError('not_found', `${DATA_BASE_URL}${path}`, null));
@@ -110,6 +121,10 @@ export function loadMathIndex(): Promise<MathIndex> {
   return indexLoader('index');
 }
 
+export function loadMathUnits(): Promise<MathUnitIndex> {
+  return unitsLoader('units');
+}
+
 export function loadMathPaper(id: string): Promise<MathPaper> {
   return paperLoader(id);
 }
@@ -124,8 +139,14 @@ export function mathFigureUrl(file: string): string {
   return `${DATA_BASE_URL}${file}`;
 }
 
-/** 卷子的短名稱：「115 數A」「105 學測數學」。 */
+const SHORT_NAMES: Record<MathSubject, string> = { math_a: '數A', math_b: '數B', math: '學測數學', ast_math_a: '數甲', ast_math_b: '數乙' };
+
+/** 卷子的短名稱：「115 數A」「105 學測數學」「115 數甲」。 */
 export function mathShortName(p: Pick<MathPaperSummary, 'year' | 'subject'>): string {
-  const subject = p.subject === 'math_a' ? '數A' : p.subject === 'math_b' ? '數B' : '學測數學';
-  return `${p.year} ${subject}`;
+  return `${p.year} ${SHORT_NAMES[p.subject]}`;
+}
+
+/** 卷子是哪一種考試的數學（頁面標題用）：學測數學、分科測驗數學。 */
+export function mathExamName(p: Pick<MathPaperSummary, 'subject'>): string {
+  return mathExamKind(p.subject) === 'ast' ? '分科測驗數學' : '學測數學';
 }

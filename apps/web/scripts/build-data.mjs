@@ -18,7 +18,7 @@
  *   data/sources.json                      題目來源登記（本站題庫與出版社的出處句、授權範圍、到期日；可以不存在＝只有本站題庫）
  *   data/publisher/{來源}/v1/…             出版社模考的正規化檔（gsat-pub/v1；可以不存在，docs/design/weak-paper.md §8.4）
  *   data/zh-writing/prompts.json           國寫範文獨立頁的歷屆國寫題目（111–115 每年知性、情意各一；gsat-zh-writing-prompts/v1）
- *   data/exams/parsed-math/*.json          學測數學A／數學B 歷屆試題（gsat-math-exam/v1，docs/math-exam-json-schema.md）；圖在 data/exams/figures-math/
+ *   data/exams/parsed-math/*.json          數學歷屆試題（學測、分科測驗）（gsat-math-exam/v1，docs/math-exam-json-schema.md）；圖在 data/exams/figures-math/
  *   data/exams/math-solutions/{id}.json    數學本站詳解（另一條流程產生；可以不存在＝該卷顯示「詳解準備中」）
  *   data/exams/math-manifest.json          數學官方檔案清單（試題、答案、答題卷的官方網址）
  *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
@@ -54,8 +54,8 @@
  *                        規則在 scripts/lib/item-sources.mjs（docs/design/weak-paper.md §8.3、§7.6）
  *   teach/english.json   聊天教學的候選索引：可以在對話裡當場作答的英文單選題（題號代號、技能、考的字、答對率；不含題目文字），
  *                        規則在 scripts/lib/teach-index.mjs（docs/design/chat-teaching.md），型別在 packages/shared/src/chat-teach.ts
- *   math/index.json、math/{id}.json、math/solutions/{id}.json、math/figures/{id}/*.png
- *                        學測數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
+ *   math/index.json、math/{id}.json、math/units.json（依單元練習的題目索引）、math/solutions/{id}.json、math/figures/{id}/*.png
+ *                        數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
  *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/unit-items.json、social/figures/{id}/*
  *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單、每題的單元與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
@@ -1204,6 +1204,7 @@ function main() {
   emit('zh-writing/prompts.json', { ...buildZhWritingPrompts(), version });
   // 學測數學歷屆試題（scripts/lib/math-data.mjs）：摘要、每卷內容、本站詳解（沒有詳解檔時 items 是空的）、圖檔。
   emit('math/index.json', { version, count: math.summaries.length, papers: math.summaries });
+  emit('math/units.json', { version, count: math.unitItems.length, items: math.unitItems });
   for (const d of math.papers) emit(`math/${String(d.id)}.json`, d);
   for (const s of math.solutions) emit(`math/solutions/${s.id}.json`, { version, id: s.id, count: s.count, items: s.items });
   for (const [rel, source] of math.assets) assetOutputs.set(rel, source);
@@ -1314,7 +1315,7 @@ function main() {
   logSources(sources, publisher, registry.exists);
   logWritingBank(writingBank);
   logMockPool(mockPool);
-  const mathFiles = sum((rel) => rel.startsWith('math/') && !rel.startsWith('math/solutions/') && rel !== 'math/index.json');
+  const mathFiles = sum((rel) => rel.startsWith('math/') && !rel.startsWith('math/solutions/') && rel !== 'math/index.json' && rel !== 'math/units.json');
   const solved = math.solutions.reduce((n, s) => n + s.count, 0);
   console.log(
     `[build-data] 數學：${math.summaries.length} 份卷子（${math.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +

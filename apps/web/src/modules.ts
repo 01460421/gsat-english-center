@@ -221,12 +221,13 @@ export const PAGES = [
     feature: 'assistant',
   },
   {
-    // 學測數學（docs/design/math.md P2）：數A／數B 與舊課綱學測數學的歷屆卷子。子頁 /math/:paperId（作答）與 /math/:paperId/results（成績與詳解）
+    // 數學（docs/design/math.md P2）：學測（數A／數B、舊課綱）與分科測驗（數學甲／數學乙）的歷屆卷子；切到分科測驗時頁首換成分科測驗數學。
+    // 子頁 /math/units（依單元練習）、/math/:paperId（作答）與 /math/:paperId/results（成績與詳解）
     // 不在這份清單裡，路由在 App.tsx。說明不能含其他學習模組的標題（modules.test.ts；例如「歷屆試題」「混合題」「模擬考」）。
     path: '/math',
     title: '學測數學',
     navLabel: '數學',
-    summary: '數學A、數學B 111–115 與舊課綱 100–110 學年度學測整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，交卷後看逐題對錯與本站詳解。',
+    summary: '學測數學A、數學B 與舊課綱 100–115 學年度，加上分科測驗數學甲、數學乙：整份作答或依單元練習，選擇題與選填題依官方計分方式自動批改，每題都有本站詳解與全國答對率。',
     icon: 'math',
     status: 'ready',
   },

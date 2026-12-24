@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-export const CONTRACT_PARTS = /** @type {const} */ (['meta', 'vocab', 'exams', 'bank', 'writing', 'writingBank', 'mockPool', 'paperSkills', 'sources', 'teach']);
+export const CONTRACT_PARTS = /** @type {const} */ (['meta', 'vocab', 'exams', 'bank', 'math', 'writing', 'writingBank', 'mockPool', 'paperSkills', 'sources', 'teach']);
 /** @typedef {(typeof CONTRACT_PARTS)[number]} ContractPart */
 
 /**
@@ -99,6 +99,18 @@ export function contractSource({ dataDir, srcDir, parts = CONTRACT_PARTS }) {
     lines.push(`export const bankIndex: BankIndex = ${JSON.stringify(read('bank/index.json'))};`);
     for (const f of groupFiles) lines.push(`export const bank_${ident(f)}: PracticeGroupFile = ${JSON.stringify(read(`bank/groups/${f}`))};`);
     summary.push('題庫索引', `${groupFiles.length} 個 AI 題組`);
+  }
+  if (parts.includes('math')) {
+    // 數學歷屆試題（scripts/lib/math-data.mjs）：卷子摘要、依單元練習的題目索引、每一卷與它的詳解。
+    const papers = readdirSync(path.join(dataDir, 'math')).filter((f) => /-\d+\.json$/.test(f)).sort();
+    lines.push(`import type { MathIndex, MathPaper, MathSolutions, MathUnitIndex } from ${JSON.stringify(path.join(srcDir, 'math'))};`);
+    lines.push(`export const mathIndex: MathIndex = ${JSON.stringify(read('math/index.json'))};`);
+    lines.push(`export const mathUnits: MathUnitIndex = ${JSON.stringify(read('math/units.json'))};`);
+    for (const f of papers) {
+      lines.push(`export const math_${ident(f)}: MathPaper = ${JSON.stringify(read(`math/${f}`))};`);
+      lines.push(`export const mathSolutions_${ident(f)}: MathSolutions = ${JSON.stringify(read(`math/solutions/${f}`))};`);
+    }
+    summary.push('數學的 2 個索引', `${papers.length} 份數學卷與詳解`);
   }
   if (parts.includes('writing')) {
     // 寫作練習的索引（build-data.mjs 的 buildWriting）；型別放在功能資料夾裡，因為只有寫作頁會用到。

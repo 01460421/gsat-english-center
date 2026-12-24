@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-學測數學A／數學B（108 課綱）與舊課綱學測數學（100–110）題本 → `gsat-math-exam/v1`
+學測數學A／數學B、分科測驗數學甲／數學乙（108 課綱）與舊課綱學測數學（100–110）題本 → `gsat-math-exam/v1`
 JSON 骨架（docs/math-exam-json-schema.md）。
 
 輸入：官方 Word 版題本（經 tools/docx_math_draft.py 轉成草稿）＋選擇（填）題答案 PDF。
@@ -14,6 +14,14 @@ JSON 骨架（docs/math-exam-json-schema.md）。
 用法（讀不可信檔案，請用 -I）：
   python3 -I tools/build_math_exam.py --subject a --year 115 [--out PATH] [--force]
   python3 -I tools/build_math_exam.py --subject old --year 110 [--docx PATH]
+  python3 -I tools/build_math_exam.py --subject ast-a --year 115   # 分科測驗數學甲（111 起）
+  python3 -I tools/build_math_exam.py --subject ast-b --year 115   # 分科測驗數學乙（114 起）
+
+分科測驗（id ast-matha-*、ast-mathb-*）：骨架把題本的作答格換成 `[[FILL]]`，看得出的答案版面放在
+`fill.template` 當草稿（格子寫成 `[[?]]`）。看過 PDF 後用 `apply_cell_template()` 填入正式的 template。
+只有一格的選填題（題本把格子印成題號的圈號，答案檔也只寫題號，例如 111 數學甲第 12 題）在
+`fill.official_cells` 記題號，網站就照題本顯示⑫。骨架的題型與配分會和
+tools/math_exam_spec.py 登記的卷面結構比對，不符就停下來。
 
 舊課綱（--subject old，id gsat-math-{學年度}）：第貳部分是選填題 A、B、C…，答案卡列號
 （⑭⑮…）全卷連號。骨架裡選填題的 `fill.official_cells` 與 template 留空，全卷的選填
@@ -36,16 +44,19 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import docx_math_draft as dd  # noqa: E402
+import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "exams", "math-manifest.json")
 OUT_DIR = os.path.join(ROOT, "data", "exams", "parsed-math")
-SCHEMA = "gsat-math-exam/v1"
+SCHEMA = spec.SCHEMA
+# --subject 的代號 → subject
+CLI_SUBJECTS = {"a": "math_a", "b": "math_b", "old": "math", "ast-a": "ast_math_a", "ast-b": "ast_math_b"}
 
 CN_NUM = "一二三四五六七八九十"
 
 
-def manifest_sources(exam, year):
+def manifest_sources(exam, year, stats_exam="gsat-matha"):
     with open(MANIFEST, encoding="utf-8") as f:
         items = [it for it in json.load(f)["items"]
                  if it["exam"] == exam and it["year"] == year and it["session"] == "regular"]
@@ -63,10 +74,10 @@ def manifest_sources(exam, year):
             src["answer_sheet"].append(p)
         elif sub == "scoring":
             src["scoring_not_stored"].append(p)
-    # 統計檔是各科合併檔，只掛在 gsat-matha 下
+    # 統計檔是各科合併檔，只掛在 stats_exam（學測 gsat-matha、分科測驗 ast-matha）下
     with open(MANIFEST, encoding="utf-8") as f:
         for it in json.load(f)["items"]:
-            if it["kind"] == "stats" and it["year"] == year and it["exam"] == "gsat-matha":
+            if it["kind"] == "stats" and it["year"] == year and it["exam"] == stats_exam:
                 src["stats"].append(it["local_path"])
     return src
 
@@ -96,8 +107,10 @@ ITEM_RX = re.compile(r"^((?:\[\[(?:IMG|TXBX) [^\]]*\]\]\s*)*)(\d{1,2})\.\s*\t?(.
 LEAD_MARK_RX = re.compile(r"\[\[(IMG|TXBX) ([^\]]*)\]\]")
 OPT_RX = re.compile(r"\((\d)\)\s*")
 GROUP_RX = re.compile(r"^(\d{1,2})\s*[-－至~]\s*(\d{1,2})\s*題為題組")
+PAGE_NOTE_RX = re.compile(r"\[\[TXBX (?:背面還有試題|[-\d| ]+)\]\]")
 EACH_RX = re.compile(r"每題\s*(\d+)\s*分")
 MIXED_TAG_RX = re.compile(r"[（(]\s*(單選題|多選題|選填題|非選擇題)\s*[，,]\s*(\d+)\s*分\s*[）)]\s*$")
+AST_TAG_RX = re.compile(MIXED_TAG_RX.pattern.replace(r"\s*$", ""))
 
 SEC_TYPE = {"單選題": "single", "多選題": "multi", "選填題": "fill", "混合題": "mixed",
             "非選擇題": "mixed"}
@@ -171,22 +184,72 @@ def clean(s):
     return s.strip()
 
 
+BOX_RX = re.compile(r"\$?\[\[BOX[^\]]*\]\]\$?")
+
+
+def boxes_to_fill(stem):
+    """題幹裡 Word 版的作答格 [[BOX …]] → 一個 [[FILL]]；回傳 (stem, template 草稿)。
+
+    草稿的格子寫成 [[?]]：Word 版一個外框可能是好幾格，格數與版面要看 PDF 決定。
+    """
+    boxes = list(BOX_RX.finditer(stem))
+    if not boxes:
+        return stem, None
+    a, b = boxes[0].start(), boxes[-1].end()
+    # 作答格若在一段公式裡（例如 $x-[[BOX]]y+[[BOX]]z=[[BOX]]$），整段公式都算格式
+    if stem[:a].count("$") % 2:
+        a = stem.rfind("$", 0, a)
+    if stem[b:].count("$") % 2:
+        b = stem.find("$", b) + 1
+    guess = BOX_RX.sub("[[?]]", stem[a:b]).replace("$", "")
+    return stem[:a] + "[[FILL]]" + stem[b:], guess
+
+
+def apply_cell_template(item, tpl):
+    """108 課綱的選填題：看過 PDF 後寫的 template（格子 [[題號-格號]]）→ template 與 answer_latex。
+
+    格子要和答案檔的格子（骨架的 fill.cells）順序、數目完全相同，否則 ValueError。
+    """
+    fill = item["fill"]
+    cells = re.findall(r"\[\[(\d+-\d+)\]\]", tpl)
+    if cells != fill["cells"]:
+        raise ValueError(f"第{item['no']}題：template 的格子 {cells} 與答案檔 {fill['cells']} 不同")
+    latex = tpl
+    for c in cells:
+        latex = latex.replace(f"[[{c}]]", fill["answer_cells"][c])
+    fill["template"], fill["answer_latex"] = tpl, latex
+
+
 def build(subject, year):
-    exam = {"a": "gsat-matha", "b": "gsat-mathb"}[subject]
-    letter = subject.upper()
-    src = manifest_sources(exam, year)
+    cfg = spec.SUBJECTS[CLI_SUBJECTS[subject]]
+    exam = cfg["prefix"]
+    is_ast = cfg["exam"] == "ast"
+    if year < cfg["year_min"]:
+        raise SystemExit(f"{cfg['label']}從 {cfg['year_min']} 學年度才有")
+    src = manifest_sources(exam, year, cfg["stats_exam"])
+    if not src["paper"] or not src["paper_word"] or not src["answer"]:
+        raise SystemExit(f"manifest 沒有 {exam} {year} 的題本、Word 版或答案"
+                         "（先跑 tools/fetch_ceec_math.py discover／fetch）")
     docx = os.path.join(ROOT, src["paper_word"][0])
     text, stats, warns = dd.draft(docx)
     lines = text.split("\n")
+    if is_ast:  # 部分年度把大題說明排在一格表格裡
+        lines = _unwrap_instruction_tables(lines)
     key = parse_answer_key(os.path.join(ROOT, src["answer"][0]))
 
     m = re.search(r"考試時間[：:]\s*(\d+)\s*分鐘", text)
     time_minutes = int(m.group(1)) if m else None
     rules = {}
-    for ln in lines:
+    for n_ln, ln in enumerate(lines):
         mm = re.match(r"^[˙․・]\s*(單選題|多選題|選填題)[：:]?(.*)$", ln)
         if mm:
-            rules[ITEM_TYPE[mm.group(1)]] = clean(mm.group(2))
+            rule = mm.group(2)
+            if is_ast:  # 封面的一條說明可能被手動斷行切開
+                for more in lines[n_ln + 1:]:
+                    if rule.rstrip().endswith("。") or re.match(r"^[˙․・※]|^第[壹貳]部分", more):
+                        break
+                    rule += more.strip()
+            rules[ITEM_TYPE[mm.group(1)]] = clean(rule)
 
     parts, sections = [], []
     cur_part = cur_sec = cur_group = cur_item = None
@@ -202,13 +265,21 @@ def build(subject, year):
         item_lines, tables = extract_tables(item_lines)
         if tables:
             cur_item["tables"] = tables
+        if is_ast:  # 換頁處的「背面還有試題」文字方塊會落在題尾，擋住配分標示
+            item_lines = [x for x in item_lines if not PAGE_NOTE_RX.fullmatch(x.strip())]
         stem_lines, opts = split_options(item_lines)
         stem = clean(" ".join(stem_lines))
-        mt = MIXED_TAG_RX.search(stem)
+        # 分科測驗的配分標示後面可能還有「（註：…）」，不一定在題尾
+        mt = AST_TAG_RX.search(clean(" ".join(item_lines))) if is_ast else MIXED_TAG_RX.search(stem)
+        if is_ast and opts and (ITEM_TYPE[mt.group(1)] if mt else cur_item["type"]) in ("fill", "constructed"):
+            # 選填、非選擇題題幹裡的 (1)(2) 是條件或步驟，不是選項
+            stem, opts = clean(" ".join(item_lines)), {}
         if mt:
             cur_item["type"] = ITEM_TYPE[mt.group(1)]
             cur_item["points"] = int(mt.group(2))
             cur_item["type_label_raw"] = mt.group(0).strip()
+        if is_ast:
+            stem, cur_item["_template_guess"] = boxes_to_fill(stem)
         cur_item["stem"] = stem
         cur_item["options"] = {k: clean(v) for k, v in opts.items()} or None
         cur_group["items"].append(cur_item)
@@ -313,14 +384,20 @@ def build(subject, year):
         for g in sec["groups"]:
             for it in g["items"]:
                 n = str(it["no"])
+                guess = it.pop("_template_guess", None)
                 cells = sorted((k for k in key if k.startswith(n + "-")),
                                key=lambda k: int(k.split("-")[1]))
                 if it["type"] == "fill" or (cells and n not in key):
                     it["type"] = "fill"
                     it["answer"] = None
-                    it["fill"] = {"cells": cells, "template": None,
-                                  "answer_cells": {c: key[c] for c in cells},
-                                  "answer_latex": None}
+                    if is_ast and not cells and n in key and key[n] != "／":
+                        # 只有一格的選填題：題本與答案檔都用題號當列號
+                        it["fill"] = {"cells": [f"{n}-1"], "official_cells": [n], "template": guess,
+                                      "answer_cells": {f"{n}-1": key[n]}, "answer_latex": None}
+                    else:
+                        it["fill"] = {"cells": cells, "template": guess,
+                                      "answer_cells": {c: key[c] for c in cells},
+                                      "answer_latex": None}
                 elif key.get(n) == "／":
                     it["type"] = "constructed"
                     it["answer"] = None
@@ -339,12 +416,12 @@ def build(subject, year):
     doc = {
         "schema": SCHEMA,
         "id": f"{exam}-{year}",
-        "exam": "gsat",
-        "subject": f"math_{subject}",
-        "era": "108課綱",
+        "exam": cfg["exam"],
+        "subject": CLI_SUBJECTS[subject],
+        "era": cfg["era"],
         "year": year,
         "session": "regular",
-        "title": f"{year}學年度學科能力測驗數學{letter}考科",
+        "title": cfg["title"].format(year=year),
         "time_minutes": time_minutes,
         "full_score": 100,
         "sources": {k: v for k, v in src.items() if v},
@@ -361,7 +438,30 @@ def build(subject, year):
     }
     for sec in doc["sections"]:
         sec.pop("points_each", None)
+    if is_ast:
+        for sec in doc["sections"]:
+            for g in sec["groups"]:
+                g.setdefault("tables", [])
+                for it in g["items"]:
+                    it.setdefault("figures", [])
+                    it.setdefault("tables", [])
+                    it["tags"] = {"units": []}  # 由轉錄者標；validator 不接受空的
+                    if it["type"] == "constructed":
+                        it["constructed"]["has_drawing"] = None  # 看題目決定 true／false
+        check_ast_structure(doc)
     return doc, stats, warns
+
+
+def check_ast_structure(doc):
+    """分科測驗：骨架的題號、題型、配分要和 math_exam_spec 登記的卷面結構一致（抓漏題、錯切）。"""
+    want = spec.expected_ast_items(doc["id"])
+    if want is None:
+        raise ValueError(f"{doc['id']}: 先看題本，把第貳部分的題型與配分補進 tools/math_exam_spec.py 的 AST_MIXED")
+    got = [(it["no"], it["type"], it["points"]) for s in doc["sections"] for g in s["groups"]
+           for it in g["items"]]
+    if got != want:
+        diff = [f"{g} ≠ {w}" for g, w in zip(got, want) if g != w]
+        raise ValueError(f"{doc['id']}: 骨架結構與題本不符（{len(got)}／{len(want)} 題）：{diff}")
 
 
 # ---------------------------------------------------------------------------
@@ -370,7 +470,6 @@ def build(subject, year):
 OLD_ANS_RX = re.compile(r"(?<![\d,])(\d{1,2})[ \t]+([1-5](?:,?[1-5])*|[0-9]|－|–|−|-|±)(?=[ \t]|$)", re.M)
 OLD_FILL_RX = re.compile(r"^((?:\[\[(?:IMG|TXBX) [^\]]*\]\]\s*)*)([A-Z])[.．]\s*\t?(.*)$")
 OLD_POINTS_RX = re.compile(r"答對(?:者)?[，,]?\s*(?:得|給)\s*(\d+)\s*分")
-BOX_RX = re.compile(r"\$?\[\[BOX[^\]]*\]\]\$?")
 
 
 def parse_answer_key_old(pdf_path, n_mc):
@@ -452,8 +551,8 @@ def _unwrap_instruction_tables(lines):
             while j < len(lines) and lines[j].strip() != "[[/TABLE]]":
                 j += 1
             body = lines[i + 1:j]
-            if len(body) == 1 and body[0].strip().startswith("說明"):
-                out += [x.strip() for x in body[0].split(" / ")]
+            if body and body[0].strip().startswith("說明") and not any("｜" in x for x in body):
+                out += [x.strip() for ln in body for x in ln.split(" / ")]
                 i = j + 1
                 continue
         out.append(lines[i])
@@ -489,17 +588,7 @@ def build_old(year, docx=None):
             cur_item["tables"] = tables
         if cur_item["type"] == "fill":
             stem = clean(" ".join(item_lines))
-            boxes = list(BOX_RX.finditer(stem))
-            guess = None
-            if boxes:
-                a, b = boxes[0].start(), boxes[-1].end()
-                # 作答格若在一段公式裡（例如 $x-[[BOX]]y+[[BOX]]z=[[BOX]]$），整段公式都算格式
-                if stem[:a].count("$") % 2:
-                    a = stem.rfind("$", 0, a)
-                if stem[b:].count("$") % 2:
-                    b = stem.find("$", b) + 1
-                guess = BOX_RX.sub("[[?]]", stem[a:b]).replace("$", "")
-                stem = stem[:a] + "[[FILL]]" + stem[b:]
+            stem, guess = boxes_to_fill(stem)
             cur_item["stem"] = stem
             cur_item["options"] = None
             cur_item["fill"] = {"cells": [], "official_cells": [], "template": guess,
@@ -648,8 +737,9 @@ def build_old(year, docx=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--subject", choices=["a", "b", "old"], required=True,
-                    help="a＝數學A、b＝數學B（111 起）；old＝舊課綱學測數學（100–110）")
+    ap.add_argument("--subject", choices=list(CLI_SUBJECTS), required=True,
+                    help="a＝數學A、b＝數學B（111 起）；old＝舊課綱學測數學（100–110）；"
+                         "ast-a＝分科測驗數學甲（111 起）、ast-b＝數學乙（114 起）")
     ap.add_argument("--docx", help="舊課綱：改用這個 .docx（例如由官方 .doc 轉出）")
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--out")

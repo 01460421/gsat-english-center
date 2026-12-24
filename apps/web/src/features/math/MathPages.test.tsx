@@ -4,7 +4,7 @@
  */
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearDataCache } from '../../data/client';
 import { loadMathAttempt, mathAttemptPersistence } from './attempt';
@@ -12,8 +12,13 @@ import { AttemptStore, createAttempt } from '../exams/attempt';
 import MathLandingPage from './MathLandingPage';
 import MathPaperPage from './MathPaperPage';
 import MathResultsPage from './MathResultsPage';
-import { MINI_MATH, MINI_MATH_INDEX, MINI_SOLUTIONS, jsonResponse } from './testFixtures';
+import { MINI_AST, MINI_INDEX_WITH_AST, MINI_MATH, MINI_MATH_INDEX, MINI_SOLUTIONS, jsonResponse } from './testFixtures';
 import { prepareMathDom } from './testSetup';
+
+function Where() {
+  const { pathname, search } = useLocation();
+  return <output data-testid="where">{pathname + search}</output>;
+}
 
 async function renderAt(path: string) {
   await act(async () => {
@@ -24,6 +29,7 @@ async function renderAt(path: string) {
           <Route path="/math/:paperId" element={<MathPaperPage />} />
           <Route path="/math/:paperId/results" element={<MathResultsPage />} />
         </Routes>
+        <Where />
       </MemoryRouter>,
     );
   });
@@ -36,6 +42,7 @@ function card(label: string): HTMLElement {
 }
 
 let solutionsRequested = 0;
+let index = MINI_MATH_INDEX;
 
 /**
  * 等詳解出現的逾時：詳解區用 Suspense，資料到了之後 React 至少隔 300ms（FALLBACK_THROTTLE_MS）才換掉「詳解載入中…」，
@@ -47,10 +54,12 @@ beforeAll(prepareMathDom);
 
 beforeEach(() => {
   solutionsRequested = 0;
+  index = MINI_MATH_INDEX;
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string) => {
-      if (url.endsWith('/math/index.json')) return jsonResponse(MINI_MATH_INDEX);
+      if (url.endsWith('/math/index.json')) return jsonResponse(index);
+      if (url.endsWith('/math/ast-matha-111.json')) return jsonResponse(MINI_AST);
       if (url.endsWith('/math/gsat-matha-115.json')) return jsonResponse(MINI_MATH);
       if (url.endsWith('/math/solutions/gsat-matha-115.json')) {
         solutionsRequested += 1;
@@ -170,5 +179,53 @@ describe('作答頁', () => {
   it('卷子代號不對：找不到這份卷子（不發請求）', async () => {
     await renderAt('/math/gsat-matha-1x5');
     expect(await screen.findByRole('heading', { name: '找不到這份卷子' })).toBeInTheDocument();
+  });
+});
+
+describe('分科測驗（數學甲、數學乙）', () => {
+  it('沒有分科測驗卷子時，入口不出現「分科測驗」', async () => {
+    await renderAt('/math');
+    await screen.findByRole('link', { name: /^115 數A/ });
+    expect(screen.queryByRole('radio', { name: '分科測驗' })).toBeNull();
+  });
+
+  it('有卷子時可切到分科測驗：分頁換成數學甲／數學乙，寫進網址，切回學測恢復原樣', async () => {
+    index = MINI_INDEX_WITH_AST;
+    const user = userEvent.setup();
+    await renderAt('/math');
+    await user.click(await screen.findByRole('radio', { name: '分科測驗' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/math?subject=ast-a');
+    expect(screen.getByRole('radio', { name: /數學甲/ })).toBeChecked();
+    expect(screen.queryByRole('radio', { name: /數學A/ })).toBeNull();
+    expect(screen.getByRole('link', { name: /^111 數甲/ })).toHaveAttribute('href', '/math/ast-matha-111');
+    expect(screen.getByRole('heading', { level: 1, name: /分科測驗數學/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: /數學乙/ }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/math?subject=ast-b');
+    await user.click(screen.getByRole('radio', { name: '學測' }));
+    expect(screen.getByRole('radio', { name: /數學A/ })).toBeChecked();
+    expect(screen.getByTestId('where')).toHaveTextContent(/^\/math$/);
+  });
+
+  it('作答與成績：8 分多選部分給分顯示 4.8，單格選填用題號圈號，回到數學甲列表', async () => {
+    const user = userEvent.setup();
+    await renderAt('/math/ast-matha-111');
+    expect(await screen.findByRole('heading', { level: 1, name: MINI_AST.title })).toBeInTheDocument();
+    expect(document.title).toContain('111 數甲｜分科測驗數學');
+    expect(screen.getByRole('link', { name: /分科測驗數學列表/ })).toHaveAttribute('href', '/math?subject=ast-a');
+    expect(screen.getByText(/每題 8 分就是 4\.8 分、1\.6 分/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '開始作答' }));
+    await user.click(within(card('4')).getByRole('checkbox', { name: /^1/ }));
+    await user.click(within(card('4')).getByRole('button', { name: '看答案與詳解' }));
+    expect(within(card('4')).getByText('得分 4.8／8')).toBeInTheDocument();
+    await user.click(within(within(card('12')).getByRole('group', { name: /第 12 題第 12 列/ })).getByRole('radio', { name: '3' }));
+    await user.click(screen.getByRole('button', { name: '交卷' }));
+    await act(async () => {
+      await user.click(within(screen.getByRole('group', { name: '確認交卷' })).getByRole('button', { name: '確定交卷' }));
+    });
+    const summary = (await screen.findByRole('heading', { name: '交卷結果' })).closest('section')!;
+    expect(within(summary).getByText('6.8')).toBeInTheDocument();
+    expect(within(summary).getByText('／10')).toBeInTheDocument();
+    expect(loadMathAttempt('ast-matha-111')?.answers['12']).toEqual(['3']);
+    expect(window.localStorage.getItem('gsat-math-attempt:v1:ast-matha-111')).not.toBeNull();
   });
 });

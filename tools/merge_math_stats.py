@@ -7,7 +7,8 @@
   python3 -I tools/merge_math_stats.py gsat-math-110 [gsat-matha-115 ...]
   python3 -I tools/merge_math_stats.py --old          # 全部舊課綱（gsat-math-*）
   python3 -I tools/merge_math_stats.py --new          # 全部 108 課綱（gsat-matha-*、gsat-mathb-*）
-  python3 -I tools/merge_math_stats.py --all          # 兩者
+  python3 -I tools/merge_math_stats.py --ast          # 全部分科測驗（ast-matha-*、ast-mathb-*）
+  python3 -I tools/merge_math_stats.py --all          # 以上全部
 
 來源：data/exams/math-manifest.json 中的 stats 檔（各科合併的 .xls）。讀檔前比對 manifest 的 sha256；
 只用 xlrd 讀儲存格，不執行任何內容。
@@ -17,9 +18,11 @@
 | gsat-math-{100..110}（舊課綱） | gsat-math | 數學 |
 | gsat-matha-{111..}（數學A） | gsat-matha | 數學A |
 | gsat-mathb-{111..}（數學B） | gsat-matha（數A、數B 合併檔只掛在 gsat-matha 下一次） | 數學B |
+| ast-matha-{111..}（分科數學甲） | ast-matha | 數學甲 |
+| ast-mathb-{114..}（分科數學乙） | ast-matha（合併檔只掛在 ast-matha 下一次） | 數學乙 |
 
-兩種版面相同（題號、P、Ph、Pl、…、T、D；選項分析每題 T／H／L 三列、正確選項前加「*」），
-只差在 108 課綱的表只列選擇（填）題：非選擇題（constructed，每卷第 19、20 題）不在表上，也不寫 stats。
+各考科版面相同（題號、P、Ph、Pl、…、T、D；選項分析每題 T／H／L 三列、正確選項前加「*」），
+只差在 108 課綱的表只列選擇（填）題：非選擇題（constructed）不在表上，也不寫 stats。
 P 欄與詳解檔 data/exams/math-solutions/ 的 difficulty.official_p 來自同一個 pd_table（stats-1.xls），
 兩邊一致由 tools/validate_math_solutions.py 檢查。
 
@@ -38,6 +41,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "exams", "math-manifest.json")
@@ -67,11 +73,7 @@ def stats_files(exam, year):
 
 
 # subject → (manifest 的 exam, 工作表名稱)
-SOURCES = {
-    "math": ("gsat-math", "數學"),
-    "math_a": ("gsat-matha", "數學A"),
-    "math_b": ("gsat-matha", "數學B"),
-}
+SOURCES = {s: (c["stats_exam"], c["stats_sheet"]) for s, c in spec.SUBJECTS.items()}
 
 
 def math_sheet(path, sheet="數學"):
@@ -181,13 +183,16 @@ def main(argv=None):
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--old", action="store_true", help="全部 gsat-math-*（舊課綱）")
     ap.add_argument("--new", action="store_true", help="全部 gsat-matha-*、gsat-mathb-*（108 課綱）")
-    ap.add_argument("--all", action="store_true", help="--old 與 --new")
+    ap.add_argument("--all", action="store_true", help="--old、--new 與 --ast")
+    ap.add_argument("--ast", action="store_true", help="全部 ast-matha-*、ast-mathb-*（分科測驗）")
     a = ap.parse_args(argv)
     ids = list(a.ids)
     if a.old or a.all:
         ids += sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(PARSED, "gsat-math-*.json")))
     if a.new or a.all:
         ids += sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(PARSED, "gsat-math[ab]-*.json")))
+    if a.ast or a.all:
+        ids += sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(PARSED, "ast-math[ab]-*.json")))
     for i in ids:
         merge(i)
     return 0

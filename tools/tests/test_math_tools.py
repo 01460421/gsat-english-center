@@ -17,6 +17,7 @@ import docx_math_draft as dd  # noqa: E402
 import mathtype_latex as ml  # noqa: E402
 import merge_math_stats as mms  # noqa: E402
 import validate_math_exam as vme  # noqa: E402
+import validate_math_solutions as vms  # noqa: E402
 
 
 def eqn_native(mtef_body: bytes) -> bytes:
@@ -162,6 +163,50 @@ class ValidatorTest(unittest.TestCase):
             p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
             r = vme.validate(str(p), [])
         self.assertTrue(any("era" in e for e in r.errors))
+
+
+class SolutionsValidatorTest(unittest.TestCase):
+    """詳解檔的檢查：選填格的圈號、curriculum_108、not_blind、成對的 **。"""
+
+    def check(self, pid, change=None):
+        d = json.loads((TOOLS.parent / "data" / "exams" / "math-solutions" / f"{pid}.json").read_text(encoding="utf-8"))
+        if change:
+            change(d["items"])
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / f"{pid}.json"
+            p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+            return vms.validate(str(p), [])
+
+    def assertError(self, r, text):
+        self.assertTrue(any(text in e for e in r.errors), r.errors)
+
+    def test_circled(self):
+        self.assertEqual([vms.circled(n) for n in (1, 20, 21, 35, 36, 50, 51)], ["①", "⑳", "㉑", "㉟", "㊱", "㊿", None])
+
+    def test_circled_cells_accepted(self):
+        r = self.check("gsat-math-110")
+        self.assertEqual((r.errors, r.warnings), ([], []))
+
+    def test_missing_cell_still_reported(self):
+        def drop(items):
+            items[13]["solution_md"] = items[13]["solution_md"].replace("⑭", "")
+        self.assertTrue(any("⑭" in w for w in self.check("gsat-math-110", drop).warnings))
+
+    def test_scope(self):
+        self.assertError(self.check("gsat-math-110", lambda x: x[0].pop("curriculum_108")), "curriculum_108")
+        self.assertError(self.check("gsat-math-110", lambda x: x[0].update(curriculum_108={"gsat_scope": "out", "outside_topic": None})), "outside_topic")
+        self.assertError(self.check("gsat-matha-115", lambda x: x[0].update(curriculum_108={"gsat_scope": "in", "outside_topic": None})), "舊課綱")
+
+    def test_not_blind(self):
+        flag = {"severity": "resolved", "detail": "第二位解題者的解題不是「未看答案」。"}
+        self.assertError(self.check("gsat-matha-115", lambda x: x[0].update(flags=[flag])), "not_blind")
+        self.assertError(self.check("gsat-matha-115", lambda x: x[0].update(flags=[{**flag, "not_blind": ["x"]}])), "not_blind")
+        self.assertEqual(self.check("gsat-matha-115", lambda x: x[0].update(flags=[{**flag, "not_blind": ["solver_b"]}])).errors, [])
+
+    def test_unpaired_bold(self):
+        def add(items):
+            items[0]["solution_md"] += "\n\n**沒有收尾"
+        self.assertError(self.check("gsat-matha-115", add), "不成對")
 
 
 class MergeStatsTest(unittest.TestCase):
