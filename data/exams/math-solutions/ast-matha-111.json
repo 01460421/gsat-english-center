@@ -1,7 +1,7 @@
 {
   "schema": "gsat-math-solutions/v1",
   "paper_id": "ast-matha-111",
-  "note": "本站自撰詳解。solver_a：只看題目與圖手解並先存檔的答案；存檔前沒有打開官方答案，但第 9、10 題在解題前已由前一階段的校對紀錄看到答案，雖由題目條件重新推導，不算盲解。solver_b：程式由題目條件直接計算、窮舉或以坐標與反例檢驗（SymPy 與數值方法），不是第二位解題者。兩者完成後才與官方答案比對；非選擇題官方不公布答案，只比對 solver_a 與 solver_b。",
+  "note": "本站自撰詳解。solver_a：撰寫者只看題目與圖手解並先存檔的答案，存檔前沒有打開官方答案，但第 9、10 題解題前已由校對紀錄看到答案。solver_b：第二位解題者在另一個工作階段手解並先存檔的答案，存檔前未看詳解與 solver_a；第 1–8 題存檔前也未看官方答案，第 9–12 題與第 14 題的體積解題前已看到答案（見各題 flags）。存檔後才與官方答案比對；撰寫時另以程式由題目條件計算、窮舉或以坐標與反例檢驗過（SymPy 與數值方法）。非選擇題官方不公布答案，只比對 solver_a 與 solver_b。",
   "items": [
     {
       "no": 1,
@@ -60,7 +60,7 @@
         "official_p": 0.56,
         "basis": "官方答對率"
       },
-      "solution_md": "**解題關鍵**：設 $P(x,y,z)$，把三個條件翻成坐標的式子。點到 $y$ 軸的距離和 $y$ 無關，是 $\\sqrt{x^2+z^2}$。\n\n**詳解**\n\n1. $P$ 在第一卦限，$x,y,z$ 都是正數，且 $\\overline{OP}=1$。\n2. $\\overline{OP}$ 與 $x$ 軸夾 $45^\\circ$，所以 $x=\\overline{OP}\\cos45^\\circ=\\dfrac{\\sqrt2}2$，$x^2=\\dfrac12$。\n3. $P$ 到 $y$ 軸的投影點是 $(0,y,0)$，距離為 $\\sqrt{x^2+z^2}=\\dfrac{\\sqrt6}3$，所以 $x^2+z^2=\\dfrac69=\\dfrac23$。\n4. $z^2=\\dfrac23-\\dfrac12=\\dfrac16$，又 $z>0$，得 $z=\\dfrac1{\\sqrt6}=\\dfrac{\\sqrt6}6$。\n\n**答案**：(4)\n\n**驗算**：$y^2=1-x^2-z^2=1-\\dfrac12-\\dfrac16=\\dfrac13>0$，這樣的 $P$ 確實存在。\n\n**常見錯誤**：把「到 $y$ 軸的距離」寫成 $\\sqrt{x^2+y^2}$，會得到 $z^2=1-\\dfrac23=\\dfrac13$，選成 (3)。記法：到哪一軸的距離，根號裡就**少**哪一個坐標。",
+      "solution_md": "**解題關鍵**：設 $P(x,y,z)$，把三個條件翻成坐標的式子。點到 $y$ 軸的距離和 $y$ 無關，是 $\\sqrt{x^2+z^2}$。\n\n**詳解**\n\n1. $P$ 在第一卦限，$x,y,z$ 都是正數，且 $\\overline{OP}=1$。\n2. 直線 $OP$ 與 $x$ 軸的夾角是 $45^\\circ$，又 $x>0$，所以 $\\overline{OP}$ 與 $x$ 軸正向的夾角就是 $45^\\circ$，得 $x=\\overline{OP}\\cos45^\\circ=\\dfrac{\\sqrt2}2$，$x^2=\\dfrac12$。\n3. $P$ 到 $y$ 軸的投影點是 $(0,y,0)$，距離為 $\\sqrt{x^2+z^2}=\\dfrac{\\sqrt6}3$，所以 $x^2+z^2=\\dfrac69=\\dfrac23$。\n4. $z^2=\\dfrac23-\\dfrac12=\\dfrac16$，又 $z>0$，得 $z=\\dfrac1{\\sqrt6}=\\dfrac{\\sqrt6}6$。\n\n**答案**：(4)\n\n**驗算**：$y^2=1-x^2-z^2=1-\\dfrac12-\\dfrac16=\\dfrac13>0$，這樣的 $P$ 確實存在。\n\n**常見錯誤**：把「到 $y$ 軸的距離」寫成 $\\sqrt{x^2+y^2}$，會得到 $z^2=1-\\dfrac23=\\dfrac13$，選成 (3)。記法：到哪一軸的距離，根號裡就**少**哪一個坐標。",
       "answer_display": "(4)",
       "check": {
         "official": "4",
@@ -84,7 +84,7 @@
         "official_p": 0.59,
         "basis": "官方得分率（多選）"
       },
-      "solution_md": "**解題關鍵**：$g(x)$ 整除 $f(x)$，所以 $f(x)=g(x)\\times$（一次式）。比較最高次項與常數項，一次式一定是 $x+k$。\n\n**詳解**\n\n1. 設 $x^3+2x^2-2x+k=(x^2+ax+1)(x+k)$。\n2. 右邊展開是 $x^3+(a+k)x^2+(ak+1)x+k$。比較係數： ① $x^2$ 項：$a+k=2$。 ② $x$ 項：$ak+1=-2$，即 $ak=-3$。\n3. 和為 $2$、積為 $-3$ 的兩數是 $3$ 和 $-1$，所以 $(a,k)=(-1,3)$ 或 $(3,-1)$。\n4. $g(x)=0$ 有虛根，判別式 $a^2-4<0$，所以 $a=-1$、$k=3$。（$a=3$ 時判別式 $5>0$，是實根，不合。）\n5. $f(x)=(x^2-x+1)(x+3)$，三個根是 $-3$ 與 $\\dfrac{1\\pm\\sqrt{-3}}2$。\n\n**選項分析**\n\n- (1) 對：$x+3=0$ 的根是 $-3$。\n- (2) 錯：$f(0)=k=3\\ne0$。\n- (3) 錯：$f(1)=1+2-2+3=4\\ne0$。\n- (4) 對：$x^2-x+1=0$ 的兩根是 $\\dfrac{1\\pm\\sqrt{-3}}2$，這是其中一個。\n- (5) 錯：三個根都已經找到，不含 $\\dfrac{3+\\sqrt{-5}}2$。\n\n**答案**：(1)(4)\n\n**另解（根與係數，較快）**：$g(x)=0$ 的兩虛根共軛，兩根的積是 $1$。(4) 與它的共軛相乘得 $\\dfrac{1+3}4=1$，符合；(5) 與它的共軛相乘得 $\\dfrac{9+5}4=\\dfrac72$，不符合。接著由 (4) 得兩虛根的和是 $1$，而 $f(x)=0$ 三根的和是 $-2$，所以第三個根是 $-2-1=-3$。\n\n**常見錯誤**：解出 $a$、$k$ 後忘了檢查虛根條件，取成 $a=3$、$k=-1$，就會誤選 (3)（這時 $f(x)$ 的一次因式是 $x-1$）。",
+      "solution_md": "**解題關鍵**：$g(x)$ 整除 $f(x)$，所以 $f(x)=g(x)\\times$（一次式）。比較最高次項與常數項，一次式一定是 $x+k$。\n\n**詳解**\n\n1. 設 $x^3+2x^2-2x+k=(x^2+ax+1)(x+k)$。\n2. 右邊展開是 $x^3+(a+k)x^2+(ak+1)x+k$。比較係數： ① $x^2$ 項：$a+k=2$。 ② $x$ 項：$ak+1=-2$，即 $ak=-3$。\n3. 和為 $2$、積為 $-3$ 的兩數是 $3$ 和 $-1$，所以 $(a,k)=(-1,3)$ 或 $(3,-1)$。\n4. $g(x)=0$ 有虛根，判別式 $a^2-4<0$，所以 $a=-1$、$k=3$。（$a=3$ 時判別式 $5>0$，是實根，不合。）\n5. $f(x)=(x^2-x+1)(x+3)$，三個根是 $-3$ 與 $\\dfrac{1\\pm\\sqrt{-3}}2$。\n\n**選項分析**\n\n- (1) 對：$x+3=0$ 的根是 $-3$。\n- (2) 錯：$f(0)=k=3\\ne0$。\n- (3) 錯：$f(1)=1+2-2+3=4\\ne0$。\n- (4) 對：$x^2-x+1=0$ 的兩根是 $\\dfrac{1\\pm\\sqrt{-3}}2$，這是其中一個。\n- (5) 錯：三個根都已經找到，不含 $\\dfrac{3+\\sqrt{-5}}2$。\n\n**答案**：(1)(4)\n\n**另解（根與係數）**：$g(x)=0$ 的兩虛根共軛，設為 $\\alpha$、$\\overline{\\alpha}$，則 $\\alpha\\overline{\\alpha}=1$；設兩根的和 $\\alpha+\\overline{\\alpha}=s$，$f(x)=0$ 的第三個根是 $r$。於是 $f(x)=(x^2-sx+1)(x-r)$，展開後比較係數：$x^2$ 項 $-(s+r)=2$，$x$ 項 $1+sr=-2$，即 $s+r=-2$、$sr=-3$。所以 $s$、$r$ 是 $1$ 和 $-3$。虛根要求 $s^2-4<0$，只能 $s=1$、$r=-3$，兩虛根是 $x^2-x+1=0$ 的根 $\\dfrac{1\\pm\\sqrt{-3}}2$。另外，(5) 與它的共軛相乘是 $\\dfrac{9+5}4=\\dfrac72\\ne1$，可以直接刪掉。\n\n**常見錯誤**：解出 $a$、$k$ 後忘了檢查虛根條件，取成 $a=3$、$k=-1$，就會誤選 (3)（這時 $f(x)$ 的一次因式是 $x-1$）。",
       "answer_display": "(1)(4)",
       "check": {
         "official": "1,4",
@@ -217,7 +217,12 @@
         },
         "agree": true
       },
-      "flags": []
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "兩位解題者解題前都已看到答案（solver_a 由前一階段的校對紀錄，solver_b 由派工資料與題目資料的答案格），所以這一題沒有「未看答案」的解題。兩人都從題目條件重新推導，並以程式計算或窮舉核對，結果與官方答案一致。"
+        }
+      ]
     },
     {
       "no": 10,
@@ -248,7 +253,12 @@
         },
         "agree": true
       },
-      "flags": []
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "兩位解題者解題前都已看到答案（solver_a 由前一階段的校對紀錄，solver_b 由派工資料與題目資料的答案格），所以這一題沒有「未看答案」的解題。兩人都從題目條件重新推導，並以程式計算或窮舉核對，結果與官方答案一致。"
+        }
+      ]
     },
     {
       "no": 11,
@@ -288,7 +298,12 @@
         },
         "agree": true
       },
-      "flags": []
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）讀題時，題目資料裡的官方答案格一併顯示出來，所以這一題的第二次解題不是「未看答案」。推導仍從題目條件重新做，結果與 solver_a、官方答案一致。"
+        }
+      ]
     },
     {
       "no": 12,
@@ -304,7 +319,7 @@
         "official_p": 0.82,
         "basis": "官方答對率"
       },
-      "solution_md": "**解題關鍵**：$\\Delta APM$ 的直角在 $P$，$\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}$。$\\overline{AP}=15$ 已知，只要求 $\\overline{MP}$。\n\n**詳解**\n\n1. 設 $D$ 在平面 $BCFE$ 的投影為 $P'$。$\\overline{AD}$ 與底面平行，所以投影 $\\overline{PP'}$ 的長也是 $30$，而且與 $\\overline{CF}$ 平行。\n2. $A$ 端和 $D$ 端的形狀相同（都是全等的等腰梯形的腰），所以沿著 $\\overline{CF}$ 的方向看，投影 $\\overline{PP'}$ 位在正中間，兩邊剩下的長度相等。\n3. $P$ 到直線 $BC$ 的距離是 $\\overline{MP}=\\dfrac{40-30}2=5$。\n4. $\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}=\\dfrac{15}5=3$。\n\n**答案**：$\\tan\\angle AMP=3$（⑫ 填 $3$）\n\n**補充（為什麼可以用這段長度）**：$\\overline{AP}$ 垂直底面，$\\overline{AM}\\perp\\overline{BC}$，由三垂線定理得 $\\overline{PM}\\perp\\overline{BC}$。所以 $\\overline{MP}$ 就是 $P$ 到直線 $BC$ 的距離，而且和 $\\overline{CF}$ 平行。\n\n**常見錯誤**：把 $\\overline{MP}$ 當成 $40-30=10$，算成 $\\dfrac{15}{10}$，忘了多出來的 $10$ 要平分給兩端。",
+      "solution_md": "**解題關鍵**：$\\Delta APM$ 的直角在 $P$，$\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}$。$\\overline{AP}=15$ 已知，只要求 $\\overline{MP}$。\n\n**詳解**\n\n1. $\\overline{AD}\\parallel\\overline{CF}$，所以 $\\overline{AD}$ 與底面平行，它在底面的投影長也是 $30$，而且與 $\\overline{CF}$ 平行。$\\overline{CF}=40$ 比投影多出 $10$。\n2. 這多出的 $10$ 平分在兩端。在等腰梯形 $ACFD$ 中，作 $\\overline{AH}\\perp\\overline{CF}$ 於 $H$，由左右對稱得 $\\overline{CH}=\\dfrac{40-30}2=5$。\n3. $\\overline{AP}$ 垂直底面，且 $\\overline{AM}\\perp\\overline{BC}$、$\\overline{AH}\\perp\\overline{CF}$，由三垂線定理得 $\\overline{PM}\\perp\\overline{BC}$、$\\overline{PH}\\perp\\overline{CF}$。又 $\\overline{BC}\\perp\\overline{CF}$，所以 $PMCH$ 是矩形，$\\overline{MP}=\\overline{CH}=5$。\n4. $\\tan\\angle AMP=\\dfrac{\\overline{AP}}{\\overline{MP}}=\\dfrac{15}5=3$。\n\n**答案**：$\\tan\\angle AMP=3$（⑫ 填 $3$）\n\n**常見錯誤**：把 $\\overline{MP}$ 當成 $40-30=10$，算成 $\\dfrac{15}{10}$，忘了多出來的 $10$ 要平分給兩端。",
       "answer_display": "$3$",
       "check": {
         "official": {
@@ -318,7 +333,12 @@
         },
         "agree": true
       },
-      "flags": []
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）讀題時，題目資料裡的官方答案格一併顯示出來，所以這一題的第二次解題不是「未看答案」。推導仍從題目條件重新做，結果與 solver_a、官方答案一致。"
+        }
+      ]
     },
     {
       "no": 13,
@@ -333,12 +353,12 @@
         "official_p": null,
         "basis": "本站估計"
       },
-      "solution_md": "**解題關鍵**：水平面 $W$ 截出的矩形，一邊平行 $\\overline{BC}$，另一邊平行 $\\overline{CF}$。前者用 $\\Delta ABC$ 的相似形求；後者用 $\\overline{AQ}$ 切成兩段，一段固定是 $30$，另一段用 $\\Delta ACQ$ 求。\n\n**詳解**\n\n1. **先找平行四邊形。** $\\overline{AD}\\parallel\\overline{FC}$ 且 $\\overline{AQ}\\parallel\\overline{DF}$，所以 $AQFD$ 是平行四邊形，$\\overline{FQ}=\\overline{AD}=30$，$\\overline{AQ}=\\overline{DF}$。因此 $\\overline{QC}=40-30=10=\\overline{BC}$。\n2. **兩個三角形全等。** 等腰梯形的兩腰相等，$\\overline{DF}=\\overline{AC}$；兩梯形全等，$\\overline{AB}=\\overline{AC}$。所以 $\\overline{AB}=\\overline{AC}=\\overline{AQ}$，再加上 $\\overline{BC}=\\overline{QC}$，三邊對應相等，$\\Delta ABC$ 與 $\\Delta ACQ$ 全等。\n3. **找出截面。** 設 $W$ 與 $\\overline{AB},\\overline{AC},\\overline{AQ},\\overline{DF},\\overline{DE}$ 分別交於 $B_1,C_1,Q_1,F_1,E_1$。$W$ 與底面平行，所以截線 $\\overline{B_1C_1}\\parallel\\overline{BC}$、$\\overline{C_1F_1}\\parallel\\overline{CF}$、$\\overline{F_1E_1}\\parallel\\overline{FE}$、$\\overline{E_1B_1}\\parallel\\overline{EB}$。$BCFE$ 是矩形，所以截面 $B_1C_1F_1E_1$ 也是矩形。\n4. **求比例。** $W$ 與 $A$ 的距離是 $x$，底面與 $A$ 的距離是 $\\overline{AP}=15$，所以 $\\dfrac{\\overline{AC_1}}{\\overline{AC}}=\\dfrac{\\overline{AB_1}}{\\overline{AB}}=\\dfrac{\\overline{AQ_1}}{\\overline{AQ}}=\\dfrac x{15}$。\n5. **矩形的一邊。** $\\Delta AB_1C_1\\sim\\Delta ABC$，$\\overline{B_1C_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$。\n6. **矩形的另一邊。** $\\Delta AC_1Q_1\\sim\\Delta ACQ$，$\\overline{C_1Q_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$；又 $AQ_1F_1D$ 是平行四邊形，$\\overline{Q_1F_1}=\\overline{AD}=30$。所以 $\\overline{C_1F_1}=30+\\dfrac23x$。\n7. **面積。** $\\dfrac23x\\left(30+\\dfrac23x\\right)=20x+\\dfrac49x^2$，得證。\n\n**答案**：截面兩邊長為 $\\dfrac23x$ 與 $30+\\dfrac23x$，面積 $=20x+\\dfrac49x^2$，得證。\n\n**驗算**：$x=15$ 時截面就是底面，$20\\times15+\\dfrac49\\times225=300+100=400=40\\times10$，符合。\n\n**常見錯誤**：把長邊也用比例算成 $40\\cdot\\dfrac x{15}$。這條邊在 $x=0$ 時是 $\\overline{AD}=30$，不是 $0$，只有比 $30$ 多出來的部分才和 $x$ 成正比。\n\n**評分重點（本站整理）**\n\n- 說明 $AQFD$ 是平行四邊形，得到 $\\overline{FQ}=30$、$\\overline{QC}=10$。\n- 說明 $\\Delta ABC$ 與 $\\Delta ACQ$ 全等的理由。\n- 由平行截面得到比例 $\\dfrac x{15}$，求出矩形的兩邊長 $\\dfrac23x$ 與 $30+\\dfrac23x$。\n- 相乘得到面積，過程要有理由，不能只寫結果。",
+      "solution_md": "**解題關鍵**：水平面 $W$ 截出的矩形，一邊平行 $\\overline{BC}$，另一邊平行 $\\overline{CF}$。前者用 $\\Delta ABC$ 的相似形求；後者用 $\\overline{AQ}$ 切成兩段，一段固定是 $30$，另一段用 $\\Delta ACQ$ 求。\n\n**詳解**\n\n1. **先找平行四邊形。** $\\overline{AD}\\parallel\\overline{FC}$ 且 $\\overline{AQ}\\parallel\\overline{DF}$，所以 $AQFD$ 是平行四邊形，$\\overline{FQ}=\\overline{AD}=30$，$\\overline{AQ}=\\overline{DF}$。因此 $\\overline{QC}=40-30=10=\\overline{BC}$。\n2. **兩個三角形全等。** 等腰梯形的兩腰相等，$\\overline{DF}=\\overline{AC}$；兩梯形全等，$\\overline{AB}=\\overline{AC}$。所以 $\\overline{AB}=\\overline{AC}=\\overline{AQ}$，再加上 $\\overline{BC}=\\overline{QC}$，三邊對應相等，$\\Delta ABC$ 與 $\\Delta ACQ$ 全等。\n3. **找出截面。** 設 $W$ 與 $\\overline{AB},\\overline{AC},\\overline{AQ},\\overline{DF},\\overline{DE}$ 分別交於 $B_1,C_1,Q_1,F_1,E_1$。$W$ 與底面平行，所以截線 $\\overline{B_1C_1}\\parallel\\overline{BC}$、$\\overline{C_1F_1}\\parallel\\overline{CF}$、$\\overline{F_1E_1}\\parallel\\overline{FE}$、$\\overline{E_1B_1}\\parallel\\overline{EB}$。$BCFE$ 是矩形，所以截面 $B_1C_1F_1E_1$ 也是矩形。\n4. **求比例。** 設 $W$ 與 $\\overline{AP}$ 交於 $P_1$，則 $\\overline{AP_1}=x$，而 $\\overline{AP}=15$。$W$ 與底面平行，所以 $\\overline{P_1C_1}\\parallel\\overline{PC}$，$\\Delta AP_1C_1\\sim\\Delta APC$，得 $\\dfrac{\\overline{AC_1}}{\\overline{AC}}=\\dfrac x{15}$。$B_1$、$Q_1$ 同理，所以 $\\dfrac{\\overline{AC_1}}{\\overline{AC}}=\\dfrac{\\overline{AB_1}}{\\overline{AB}}=\\dfrac{\\overline{AQ_1}}{\\overline{AQ}}=\\dfrac x{15}$。\n5. **矩形的一邊。** $\\Delta AB_1C_1\\sim\\Delta ABC$，$\\overline{B_1C_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$。\n6. **矩形的另一邊。** $\\Delta AC_1Q_1\\sim\\Delta ACQ$，$\\overline{C_1Q_1}=10\\cdot\\dfrac x{15}=\\dfrac23x$；又 $\\overline{Q_1F_1}\\parallel\\overline{AD}$、$\\overline{AQ_1}\\parallel\\overline{DF_1}$，$AQ_1F_1D$ 是平行四邊形，$\\overline{Q_1F_1}=\\overline{AD}=30$。$Q_1$ 在 $\\overline{C_1F_1}$ 上，所以 $\\overline{C_1F_1}=30+\\dfrac23x$。\n7. **面積。** $\\dfrac23x\\left(30+\\dfrac23x\\right)=20x+\\dfrac49x^2$，得證。\n\n**答案**：截面兩邊長為 $\\dfrac23x$ 與 $30+\\dfrac23x$，面積 $=20x+\\dfrac49x^2$，得證。\n\n**驗算**：$x=15$ 時截面就是底面，$20\\times15+\\dfrac49\\times225=300+100=400=40\\times10$，符合。\n\n**常見錯誤**：把長邊也用比例算成 $40\\cdot\\dfrac x{15}$。這條邊在 $x=0$ 時是 $\\overline{AD}=30$，不是 $0$，只有比 $30$ 多出來的部分才和 $x$ 成正比。\n\n**評分重點（本站整理）**\n\n- 說明 $AQFD$ 是平行四邊形，得到 $\\overline{FQ}=30$、$\\overline{QC}=10$。\n- 說明 $\\Delta ABC$ 與 $\\Delta ACQ$ 全等的理由。\n- 由平行截面得到比例 $\\dfrac x{15}$，求出矩形的兩邊長 $\\dfrac23x$ 與 $30+\\dfrac23x$。\n- 相乘得到面積，過程要有理由，不能只寫結果。",
       "answer_display": "截面是兩邊長 $\\dfrac23x$ 與 $30+\\dfrac23x$ 的矩形，面積 $20x+\\dfrac49x^2$（證明見詳解）",
       "check": {
         "official": null,
         "solver_a": "截面兩邊長 2x/3 與 30+2x/3，面積 20x+(4/9)x²，證明完成",
-        "solver_b": "由頂點坐標求平行截面：矩形，面積 20x+(4/9)x²",
+        "solver_b": "截面兩邊長 2x/3 與 30+2x/3，面積 20x+(4/9)x²",
         "agree": true
       },
       "flags": []
@@ -361,10 +381,15 @@
       "check": {
         "official": null,
         "solver_a": "黎曼和 Σ[20(15k/n)+(4/9)(15k/n)²]·(15/n)；體積 2750",
-        "solver_b": "同一黎曼和的極限＝2750；定積分＝2750；由頂點坐標切成四面體求體積＝2750",
+        "solver_b": "黎曼和 Σ[20(15k/n)+(4/9)(15k/n)²]·(15/n)；體積 2250+500＝2750",
         "agree": true
       },
-      "flags": []
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者（solver_b）解題前已在派工資料看到體積 2750，所以體積這一部分不是「未看答案」的解題；黎曼和與定積分的式子事前沒有看到。推導仍從第 13 題的面積公式重新做，結果與 solver_a 一致。"
+        }
+      ]
     },
     {
       "no": 15,
@@ -385,7 +410,7 @@
       "check": {
         "official": null,
         "solver_a": "f(x)=16/(9x−x²)−1；f′(x)=16(2x−9)/(9x−x²)²",
-        "solver_b": "同左（符號運算相等）",
+        "solver_b": "f(x)=16/(9x−x²)−1；f′(x)=16(2x−9)/(9x−x²)²",
         "agree": true
       },
       "flags": []
@@ -408,7 +433,7 @@
       "check": {
         "official": null,
         "solver_a": "(1, 9/2] 遞減、[9/2, 8) 遞增；x=9/2 時 θ 最大",
-        "solver_b": "f′(x)=0 只有 x=9/2；f(9/2)=−17/81，兩端極限都是 1",
+        "solver_b": "(1, 9/2] 遞減、[9/2, 8) 遞增；x=9/2 時 θ 最大，cosθ=−17/81",
         "agree": true
       },
       "flags": []
@@ -425,12 +450,12 @@
         "official_p": null,
         "basis": "本站估計"
       },
-      "solution_md": "**解題關鍵**：一次估計就是用切線代替曲線：$f(x)\\approx f(a)+f'(a)(x-a)$。取離 $4.96$ 很近、又好算的 $a=5$。\n\n**詳解**\n\n1. $x=5$ 時 $9x-x^2=45-25=20$。\n2. $f(5)=\\dfrac{16}{20}-1=-0.2$。\n3. $f'(5)=\\dfrac{16(2\\times5-9)}{20^2}=\\dfrac{16}{400}=0.04$。\n4. 切線的估計式：$f(x)\\approx-0.2+0.04(x-5)$。\n5. 代入 $x=4.96$：$f(4.96)\\approx-0.2+0.04\\times(-0.04)=-0.2-0.0016=-0.2016$。\n\n**答案**：$\\cos\\theta\\approx-0.2016$\n\n**驗算**：直接代入 $f(4.96)=\\dfrac{16}{20.0384}-1\\approx-0.20153$，和估計值只差不到 $0.0001$。\n\n**常見錯誤**：把 $x-5$ 寫成 $+0.04$，得到 $-0.1984$。$4.96$ 比 $5$ 小，$x-5=-0.04$；而且 $f(x)$ 在 $5$ 附近遞增，往左一點函數值應該更小，可以用來檢查方向。\n\n**評分重點（本站整理）**\n\n- 選 $x=5$ 作為切點，算出 $f(5)=-0.2$、$f'(5)=0.04$。\n- 寫出一次估計式 $f(x)\\approx f(5)+f'(5)(x-5)$。\n- 代入 $x=4.96$ 得 $-0.2016$；題目指定用一次估計，直接代入原函數不符合要求。",
+      "solution_md": "**解題關鍵**：一次估計就是用切線代替曲線：$f(x)\\approx f(a)+f'(a)(x-a)$。取離 $4.96$ 很近、又好算的 $a=5$。\n\n**詳解**\n\n1. $x=5$ 時 $9x-x^2=45-25=20$。\n2. $f(5)=\\dfrac{16}{20}-1=-0.2$。\n3. $f'(5)=\\dfrac{16(2\\times5-9)}{20^2}=\\dfrac{16}{400}=0.04$。\n4. 切線的估計式：$f(x)\\approx-0.2+0.04(x-5)$。\n5. 代入 $x=4.96$：$f(4.96)\\approx-0.2+0.04\\times(-0.04)=-0.2-0.0016=-0.2016$。\n\n**答案**：$\\cos\\theta\\approx-0.2016$\n\n**驗算**：直接代入 $f(4.96)=\\dfrac{16}{20.0384}-1\\approx-0.20153$，和估計值只差不到 $0.0001$。\n\n**常見錯誤**：把 $x-5$ 寫成 $+0.04$，得到 $-0.1984$。$4.96$ 比 $5$ 小，$x-5=-0.04$；而且 $f(x)$ 在 $5$ 附近遞增，往左一點函數值應該更小，可以用來檢查方向。\n\n**評分重點（本站整理）**\n\n- 選在 $x=5$ 處作切線，算出 $f(5)=-0.2$、$f'(5)=0.04$。\n- 寫出一次估計式 $f(x)\\approx f(5)+f'(5)(x-5)$。\n- 代入 $x=4.96$ 得 $-0.2016$；題目指定用一次估計，直接代入原函數不符合要求。",
       "answer_display": "$-0.2016$",
       "check": {
         "official": null,
         "solver_a": "−0.2016",
-        "solver_b": "−126/625＝−0.2016（實際值約 −0.20153）",
+        "solver_b": "取 x=5 作切線，−0.2016",
         "agree": true
       },
       "flags": []
