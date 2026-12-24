@@ -107,6 +107,8 @@ describe('findFeature', () => {
     ['數學歷屆試題在哪裡', ['math']],
     ['哪裡可以練社會歷屆試題', ['social']],
     ['社會科考古題在哪裡', ['social']],
+    ['哪裡可以練自然歷屆試題', ['science']],
+    ['學測自然考古題在哪裡', ['science']],
     ['哪裡可以練閱讀和混合題', ['reading', 'mixed']],
     ['我要去哪裡練閱讀', ['reading']],
     ['閱讀練習哪裡有', ['reading']],
@@ -117,6 +119,12 @@ describe('findFeature', () => {
     expect(findFeature('哪裡有歷屆試題', 'social')).toEqual(['social']);
     expect(findFeature('我想做英文歷屆試題', 'social')).toEqual(['exams']);
     for (const t of ['社會歷屆試題怎麼準備', '社會科要怎麼練', '學測社會考什麼']) expect(findFeature(t, 'social'), t).toBeNull();
+  });
+
+  it('科目是自然時同樣：歷屆試題指到自然，寫明英文還是英文，問準備方法不攔', () => {
+    expect(findFeature('哪裡有歷屆試題', 'science')).toEqual(['science']);
+    expect(findFeature('我想做英文歷屆試題', 'science')).toEqual(['exams']);
+    for (const t of ['自然歷屆試題怎麼準備', '自然科要怎麼練', '大自然的題目']) expect(findFeature(t, 'science'), t).toBeNull();
   });
 
   it.each([
@@ -149,7 +157,7 @@ describe('findFeature', () => {
   it.each([
     ['我想練作文', 'chinese'],
     ['我想練閱讀測驗', 'chinese'],
-    ['我想做歷屆試題', 'science'],
+    ['我想做歷屆試題', 'chinese'],
     ['做模擬考', 'math'],
     ['貼上題目', 'science'],
   ] as const)('只有英文版的功能，選了別科就不攔：%s（%s）', (text, subject) => expect(findFeature(text, subject)).toBeNull());

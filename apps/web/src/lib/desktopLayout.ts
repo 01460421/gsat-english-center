@@ -109,6 +109,10 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/social', 'list'],
   ['/social/units', 'default'],
   ['/social/:paperId', 'default'],
+  // 自然科歷屆試題：同數學。
+  ['/science', 'list'],
+  ['/science/:paperId', 'default'],
+  ['/science/units/:subject/:unit', 'default'],
 ];
 
 /**

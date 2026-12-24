@@ -7,13 +7,16 @@
  */
 import type { SocialFigure, SocialTable } from '@gsat/shared';
 import { ZoomIn, ZoomOut } from 'lucide-react';
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { btn } from '../../../components/ui/buttons';
 import { isRemovedFigure, socialFigureUrl } from '../data';
 import { InlineText } from './InlineText';
 
+/** 圖框要用的欄位（自然科的圖種類不同，共用這個圖框）。 */
+export type FrameFigure = Pick<SocialFigure, 'label' | 'alt' | 'file' | 'width' | 'height'> & { removed?: boolean };
+
 /** 只有圖框；放大狀態由外面決定（選項的圖要放在 <label> 裡，按鈕在外面）。 */
-export function FigureFrame({ figure, zoomed, id }: { figure: SocialFigure; zoomed: boolean; id?: string }) {
+export function FigureFrame({ figure, zoomed, id }: { figure: FrameFigure; zoomed: boolean; id?: string }) {
   const [failed, setFailed] = useState(false);
   // 原圖是 200 dpi：縮成約題本上的大小；很小的圖至少顯示 240 px（不超過原圖）。
   const inline = Math.max(Math.round(figure.width / 1.6), Math.min(figure.width, 240));
@@ -98,7 +101,10 @@ export function tableCells(table: Pick<SocialTable, 'rows' | 'merges'>): Cell[][
   );
 }
 
-export function SocialTableView({ table }: { table: SocialTable }) {
+const renderInline = (text: string): ReactNode => <InlineText text={text} />;
+
+/** renderText：格子裡的文字怎麼畫（自然科的格子有公式）。 */
+export function SocialTableView({ table, renderText = renderInline }: { table: SocialTable; renderText?: (text: string) => ReactNode }) {
   // 手機上切齊欄界時看不出右邊還有欄位：真的超出表格框才提示可以捲動。
   const frameRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState(false);
@@ -135,7 +141,7 @@ export function SocialTableView({ table }: { table: SocialTable }) {
                     const Tag = cell.text === '' ? 'td' : 'th';
                     return (
                       <Tag key={cell.col} scope={Tag === 'td' ? undefined : cell.colSpan > 1 ? 'colgroup' : 'col'} rowSpan={cell.rowSpan} colSpan={cell.colSpan} className={`${cellCls} font-semibold`}>
-                        <InlineText text={cell.text} />
+                        {renderText(cell.text)}
                       </Tag>
                     );
                   })}
@@ -151,7 +157,7 @@ export function SocialTableView({ table }: { table: SocialTable }) {
                   const Tag = head ? 'th' : 'td';
                   return (
                     <Tag key={cell.col} scope={head ? 'row' : undefined} rowSpan={cell.rowSpan} colSpan={cell.colSpan} className={`${cellCls} ${head ? 'bg-surface-2 font-semibold' : ''} ${form && cell.text === '' ? 'h-11' : ''}`}>
-                      <InlineText text={cell.text} />
+                      {renderText(cell.text)}
                     </Tag>
                   );
                 })}
@@ -161,7 +167,7 @@ export function SocialTableView({ table }: { table: SocialTable }) {
         </table>
       </div>
       {overflow && <p className="text-meta text-muted">表格比畫面寬，可以左右捲動。</p>}
-      {table.note && <p className="text-meta text-muted">註：{table.note}</p>}
+      {table.note && <p className="text-meta text-muted">註：{renderText(table.note)}</p>}
     </div>
   );
 }

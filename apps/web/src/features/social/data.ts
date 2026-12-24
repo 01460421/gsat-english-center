@@ -11,7 +11,6 @@ import {
   isSocialSolutions,
   isSocialUnitItems,
   isSocialUnits,
-  type SocialFigure,
   type SocialPaperBase,
   type SocialPaperSummary,
   type SocialSolutions,
@@ -101,7 +100,7 @@ export function loadSocialPaper(id: string): Promise<SocialPaper> {
 }
 
 /** 已下架的圖（資料的 removed: true）：沒有圖檔，畫面改顯示文字說明（docs/design/social.md「下架一張圖」）。 */
-export function isRemovedFigure(figure: SocialFigure & { removed?: boolean }): boolean {
+export function isRemovedFigure(figure: { file: string; removed?: boolean }): boolean {
   return figure.removed === true;
 }
 

@@ -11,6 +11,7 @@ import type { LocalLinkCode } from './links';
 const FEATURES: ReadonlyArray<readonly [RegExp, LocalLinkCode]> = [
   [/(?:學測)?數學(?:考科)?(?:的)?(?:歷屆試題|歷屆考題|歷屆|考古題|試題|題目|題)/, 'math'],
   [/(?:學測)?社會(?:科|考科)?(?:的)?(?:歷屆試題|歷屆考題|歷屆|考古題|試題|題目|題)/, 'social'],
+  [/(?:學測)?自然(?:科|考科)?(?:的)?(?:歷屆試題|歷屆考題|歷屆|考古題|試題|題目|題)/, 'science'],
   [/每日單字|單字複習|複習單字|背單字/, 'words_daily'],
   [/查單字|單字卡|單字庫|單字表|字典|單字/, 'words'],
   [/詞彙題|詞彙測驗/, 'vocabulary'],
@@ -62,7 +63,7 @@ export function findFeature(text: string, subject: ChatSubject = 'english'): Loc
     if (next === rest) continue;
     rest = next;
     // 歷屆試題每一科各有一頁：沒寫明英文時跟著選的科目。
-    const resolved = code === 'exams' && !namesEnglish && (subject === 'math' || subject === 'social') ? subject : code;
+    const resolved = code === 'exams' && !namesEnglish && (subject === 'math' || subject === 'social' || subject === 'science') ? subject : code;
     if (!codes.includes(resolved)) codes.push(resolved);
   }
   if (codes.length === 0 || codes.length > CHAT_LIMITS.linksMax) return null;
