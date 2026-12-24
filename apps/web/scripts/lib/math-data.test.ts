@@ -48,6 +48,7 @@ function paper(over: Record<string, unknown> = {}) {
                 answer: '2',
                 points: 5,
                 tags: { units: ['functions'] },
+                type_label_raw: '（單選題，5分）',
                 figures: [{ id: 'f1', kind: 'graph', alt: '一條直線的函數圖形示意', source: { page: 2, bbox_pt: [0, 0, 1, 1] }, file: 'data/exams/figures-math/gsat-matha-115/f1.png', width: 10, height: 10 }],
                 tables: [],
               },
@@ -109,6 +110,7 @@ describe('buildMathData', () => {
     expect(d).not.toHaveProperty('sources');
     expect(d).not.toHaveProperty('extraction');
     expect(d).toMatchObject({ era: '108課綱', verified: true });
+    expect(JSON.stringify(d)).not.toContain('type_label_raw');
     const fig = (d as { sections: { groups: { items: { figures: Record<string, unknown>[] }[] }[] }[] }).sections[0]?.groups[0]?.items[0]?.figures[0];
     expect(fig).toEqual({ id: 'f1', kind: 'graph', alt: '一條直線的函數圖形示意', width: 10, height: 10, file: 'math/figures/gsat-matha-115/f1.png' });
     expect([...out.assets.keys()]).toEqual(['math/figures/gsat-matha-115/f1.png']);

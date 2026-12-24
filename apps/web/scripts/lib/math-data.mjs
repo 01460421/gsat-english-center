@@ -196,6 +196,8 @@ export function mathPaperDetail(raw, file, ctx) {
             const where = `${at} 第 ${it.label} 題`;
             /** @type {JsonObject} */
             const out = { ...it, figures: outFigures(it.figures ?? [], id, where, ctx) };
+            // 轉錄工具留下的題型原文（「（非選擇題，6分）」），題型與配分已經有欄位。
+            delete out.type_label_raw;
             if (isObject(it.options_figures)) {
               out.options_figures = Object.fromEntries(Object.entries(it.options_figures).map(([k, f]) => [k, outFigure(f, id, `${where}(${k})`, ctx)]));
             }

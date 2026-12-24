@@ -13,6 +13,11 @@
   margin: 0.25em 0;
 }
 /* 可以橫向捲動的長公式：預留一點上下空間，根號、上標不會被裁掉。 */
+/* 行內公式換行時，上一行的分母和下一行的分子之間留一點空隙（不然手機上會碰在一起）。 */
+.math-inline .katex-html > .base,
+.math-long .katex-html > .base {
+  margin-block: 0.2em;
+}
 .math-long {
   padding-block: 0.15em;
 }
