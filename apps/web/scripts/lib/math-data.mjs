@@ -1,13 +1,13 @@
 // @ts-check
 /**
- * 學測數學歷屆試題（/math）的資料輸出：data/exams/parsed-math/*.json（gsat-math-exam/v1）→ public/data/math/。
+ * 學測數學與分科測驗數學甲、數學乙歷屆試題（/math）的資料輸出：data/exams/parsed-math/*.json（gsat-math-exam/v1）→ public/data/math/。
  *
  *   math/index.json            每份卷子的摘要（考科、課綱、年度、題數、自動批改滿分、詳解題數、單元統計）
  *   math/{id}.json             一份卷子（去掉 sources、extraction；圖的 file 換成相對 /data/ 的網址；官方檔案連結）
  *   math/solutions/{id}.json   本站詳解（data/exams/math-solutions/{id}.json；沒有詳解檔時 items 是空的，畫面顯示「詳解準備中」）
  *   math/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-math/ 原樣複製）
  *
- * 課綱（era）：卷子有 era 就用，否則依考科判斷（math_a／math_b＝108課綱，math＝舊課綱）。100–110 的舊課綱卷子
+ * 課綱（era）：卷子有 era 就用，否則依考科判斷（math＝舊課綱，其他＝108課綱）。100–110 的舊課綱卷子
  * （id gsat-math-{year}、subject math）在列表的「舊課綱」分頁。
  *
  * D8（docs/design/math.md 開頭）：官方的非選擇題參考答案、評分原則、解析不輸出——試題檔本來就不收（validator 擋），
@@ -31,7 +31,15 @@ export const MATH_DATA_SCRIPT = fileURLToPath(import.meta.url);
 export class MathDataError extends Error {}
 
 export const MATH_SCHEMA = 'gsat-math-exam/v1';
-const SUBJECTS = new Set(['math_a', 'math_b', 'math']);
+/** 考科 → id 的開頭、exam。順序就是列表的順序。 */
+const SUBJECT_IDS = {
+  math_a: { prefix: 'gsat-matha', exam: 'gsat' },
+  math_b: { prefix: 'gsat-mathb', exam: 'gsat' },
+  math: { prefix: 'gsat-math', exam: 'gsat' },
+  ast_math_a: { prefix: 'ast-matha', exam: 'ast' },
+  ast_math_b: { prefix: 'ast-mathb', exam: 'ast' },
+};
+const SUBJECTS = new Set(Object.keys(SUBJECT_IDS));
 const ERAS = new Set(['108課綱', '舊課綱']);
 const ITEM_TYPES = new Set(['single', 'multi', 'fill', 'constructed']);
 const SECTION_TYPES = new Set(['single', 'multi', 'fill', 'mixed']);
@@ -56,8 +64,8 @@ const FILE_LABELS = {
 /** 列出的官方檔案種類（成績標準、級分對照是各科合併檔，和這份卷子的作答無關，不列）。 */
 const LISTED_SUBKINDS = new Set(Object.keys(FILE_LABELS));
 
-/** 卷子的 id：數A／數B gsat-matha-115、gsat-mathb-115；舊課綱 gsat-math-105。 */
-export const MATH_PAPER_ID_PATTERN = /^gsat-math[ab]?-\d{2,3}$/;
+/** 卷子的 id：學測 gsat-matha-115、gsat-mathb-115、gsat-math-105（舊課綱）；分科測驗 ast-matha-115、ast-mathb-115（同 packages/shared 的 MATH_PAPER_ID_PATTERN）。 */
+export const MATH_PAPER_ID_PATTERN = /^(?:gsat-math[ab]?|ast-math[ab])-\d{2,3}$/;
 
 /** @typedef {Record<string, unknown>} JsonObject */
 
@@ -167,6 +175,8 @@ export function mathPaperDetail(raw, file, ctx) {
   check(typeof raw.id === 'string' && MATH_PAPER_ID_PATTERN.test(raw.id), `${at}：id 格式不對`);
   check(path.basename(file) === `${raw.id}.json`, `${at}：檔名要和 id 相同`);
   check(typeof raw.subject === 'string' && SUBJECTS.has(raw.subject), `${at}：subject 不對`);
+  const subjectId = SUBJECT_IDS[/** @type {keyof typeof SUBJECT_IDS} */ (raw.subject)];
+  check(raw.id.replace(/-\d+$/, '') === subjectId.prefix && raw.exam === subjectId.exam, `${at}：id、exam 與 subject 不一致`);
   check(Array.isArray(raw.sections) && Array.isArray(raw.parts), `${at}：缺 sections 或 parts`);
   const found = bannedKeys(raw);
   check(found.length === 0, `${at} 含有不能公開的欄位：${[...new Set(found)].join('、')}`);
@@ -348,7 +358,7 @@ export function mathPaperSummary(d, solutionCount) {
   };
 }
 
-const SUBJECT_ORDER = { math_a: 0, math_b: 1, math: 2 };
+const SUBJECT_ORDER = Object.fromEntries(Object.keys(SUBJECT_IDS).map((s, i) => [s, i]));
 
 /**
  * 讀全部卷子與詳解，產生要輸出的檔案。
@@ -402,7 +412,7 @@ export function buildMathData(opts) {
     .map((d) => mathPaperSummary(d, countById.get(String(d.id)) ?? 0))
     .sort(
       (a, b) =>
-        SUBJECT_ORDER[/** @type {keyof typeof SUBJECT_ORDER} */ (a.subject)] - SUBJECT_ORDER[/** @type {keyof typeof SUBJECT_ORDER} */ (b.subject)] ||
+        Number(SUBJECT_ORDER[String(a.subject)]) - Number(SUBJECT_ORDER[String(b.subject)]) ||
         Number(b.year) - Number(a.year) ||
         String(a.id).localeCompare(String(b.id)),
     );

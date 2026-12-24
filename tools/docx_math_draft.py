@@ -85,7 +85,7 @@ def load_numbering(z):
     return nums, abstracts
 
 
-SYM_MAP = {("MT Extra", "F086"): "→", ("Symbol", "F0AE"): "→", ("Symbol", "F0BE"): "¯",
+SYM_MAP = {("MT Extra", "F086"): "→", ("MT Extra", "0086"): "→", ("Symbol", "F0AE"): "→", ("Symbol", "F0BE"): "¯",
            ("MT Extra", "F03F"): "¯", ("Symbol", "F0B0"): "°", ("Symbol", "F0B4"): "×",
            ("Symbol", "F0A3"): "≤", ("Symbol", "F0B3"): "≥", ("Symbol", "F0B9"): "≠",
            ("Symbol", "F02D"): "−", ("Symbol", "F0D0"): "∠", ("Symbol", "F044"): "Δ",
@@ -301,6 +301,10 @@ class Walker:
                     fs[-1]["instr"].append(node.text or "")
                 elif tag == W + "sym":
                     fs[-1]["instr"].append(sym_char(node.get(W + "font"), node.get(W + "char")))
+                elif tag == "{%s}OLEObject" % NS["o"]:
+                    # 欄位碼裡夾著 MathType 物件（例如 EQ \\o(→,[OC'])）：欄位會自己加 $，這裡只放公式本體
+                    if (node.get("ProgID") or "").startswith("Equation"):
+                        fs[-1]["instr"].append(self.eq(node.get(R_ID)).strip("$"))
                 continue
             if tag == W + "sym":
                 out.append(sym_char(node.get(W + "font"), node.get(W + "char")))

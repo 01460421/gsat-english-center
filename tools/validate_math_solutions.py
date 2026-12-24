@@ -10,7 +10,8 @@
 
 檢查項目：
 - 題目齊全：每一題（依 data/exams/parsed-math/{paper-id}.json）都有詳解，題號與題型一致，沒有多餘的題。
-  --all 時 108 課綱每一卷都要有詳解檔；舊課綱（era「舊課綱」，100–110）的詳解另排，沒有檔案只列出、不算 error
+  --all 時學測 108 課綱每一卷都要有詳解檔；舊課綱（era「舊課綱」，100–110）與分科測驗（ast-*）的詳解另排，
+  沒有檔案只列出、不算 error
   （網站該卷顯示「詳解準備中」）。
 - difficulty.official_p 等於試題 JSON 的 stats.P（兩者都取自官方答對率及鑑別度表，
   stats 由 tools/merge_math_stats.py 併入）；沒有 stats 的題目 official_p 必須是 null。
@@ -32,6 +33,9 @@ import re
 import shutil
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARSED = os.path.join(ROOT, "data", "exams", "parsed-math")
@@ -250,20 +254,22 @@ def main(argv=None):
     a = ap.parse_args(argv)
     files = list(a.files)
     n_err = 0
-    pending = []
+    pending = {"舊課綱": [], "分科測驗": []}
     if a.all:
         for p in sorted(glob.glob(os.path.join(PARSED, "*.json"))):
             sp = os.path.join(SOLS, os.path.basename(p))
             if os.path.exists(sp):
                 files.append(sp)
+            elif (spec.parse_id(os.path.basename(p)[:-5]) or ("",))[0] in spec.AST_SUBJECTS:
+                pending["分科測驗"].append(os.path.basename(p)[:-5])
             elif json.load(open(p, encoding="utf-8")).get("era") == "舊課綱":
-                pending.append(os.path.basename(p)[:-5])
+                pending["舊課綱"].append(os.path.basename(p)[:-5])
             else:
                 print(f"ERROR 缺詳解檔 {os.path.relpath(sp, ROOT)}")
                 n_err += 1
-        if pending:
-            print(f"[pending] 舊課綱 {len(pending)} 卷尚無詳解檔（另排）：{pending[0]} … {pending[-1]}",
-                  file=sys.stderr)
+        for name, ids in pending.items():
+            if ids:
+                print(f"[pending] {name} {len(ids)} 卷尚無詳解檔（另排）：{ids[0]} … {ids[-1]}", file=sys.stderr)
     jobs = []
     reps = [validate(f, jobs) for f in files]
     kdir = a.katex or next((d for d in KATEX_DIRS if os.path.isdir(d)), None)

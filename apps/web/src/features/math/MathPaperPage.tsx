@@ -3,7 +3,7 @@
  *
  * 和英文歷屆試題同樣的流程與本機續作（features/math/attempt.ts）：
  *   練習模式  不限時；每題可以「看答案與詳解」（看了就鎖住這一題），也可以整份交卷看成績。
- *   考試模式  依題本時間倒數（預設 100 分鐘），交卷後才顯示答案與分數；時間到自動交卷。
+ *   考試模式  依題本時間倒數（學測 100 分鐘、分科測驗 80 分鐘），交卷後才顯示答案與分數；時間到自動交卷。
  * KaTeX 在進頁面時就開始下載（和卷子 JSON 同時），第一次畫公式時不必再等。
  */
 import { ChevronLeft } from 'lucide-react';
@@ -13,7 +13,7 @@ import { btn } from '../../components/ui/buttons';
 import { Alert } from '../../components/ui/Alert';
 import { Rows, Section, calloutCls } from '../../components/ui/Card';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
-import { loadMathPaper, mathShortName, type MathPaper } from '../../data/math';
+import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
 import { APP_NAME } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
@@ -24,13 +24,14 @@ import { MathToolbar } from './components/MathToolbar';
 import { ClearControl } from './components/ClearControl';
 import { MathSourceNote, PaperHeader, PaperSections, ReferenceFormulas } from './components/PaperParts';
 import { SetupPanel } from './components/SetupPanel';
-import { listSearchFrom } from './nav';
+import { listLinkFor, listSearchFrom } from './nav';
 import { SolutionsProvider } from './solutions';
 import './math.css';
 
 /** 卷子結構與計分方式（開始畫面）。 */
 function Structure({ paper }: { paper: MathPaper }) {
   const old = paper.era === '舊課綱';
+  const multiPoints = paper.sections.find((s) => s.type === 'multi')?.groups[0]?.items[0]?.points ?? 5;
   const hasConstructed = paper.sections.some((s) => s.groups.some((g) => g.items.some((i) => i.type === 'constructed')));
   return (
     <Section title="卷子結構">
@@ -53,7 +54,7 @@ function Structure({ paper }: { paper: MathPaper }) {
         {old ? (
           <li>多選題：每個選項獨立判定；全對得 5 分，答錯 1 個選項得 3 分，答錯 2 個選項得 1 分，其餘或全未作答以零分計。</li>
         ) : (
-          <li>多選題：每個選項獨立判定；全對得全部分數，答錯 k 個選項得 (n − 2k)/n 的分數（5 個選項時錯 1 個得 3/5、錯 2 個得 1/5），低於零分或全未作答以零分計。</li>
+          <li>多選題：每個選項獨立判定；全對得全部分數，答錯 k 個選項得 (n − 2k)/n 的分數（5 個選項時錯 1 個得 3/5、錯 2 個得 1/5{multiPoints !== 5 && `；每題 ${multiPoints} 分就是 ${(multiPoints * 3) / 5} 分、${multiPoints / 5} 分`}），低於零分或全未作答以零分計。</li>
         )}
         <li>
           選填題：每一格都答對才給分，答錯不倒扣。作答方式仿答題卷：每一格點選 0–9、−、±。
@@ -65,24 +66,26 @@ function Structure({ paper }: { paper: MathPaper }) {
   );
 }
 
-function PaperNotFound() {
+function PaperNotFound({ paperId }: { paperId: string }) {
+  const list = listLinkFor(paperId);
   return (
     <section className="py-6">
       <title>{`找不到這份卷子｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這份卷子</h1>
       <p className="mt-2 text-muted">網址裡的卷子代號可能打錯了，或是這份卷子已經改名。</p>
-      <Link to="/math" className={btn('primary', 'md', 'mt-5')}>
-        回到學測數學
+      <Link to={`/math${list.search}`} className={btn('primary', 'md', 'mt-5')}>
+        回到{list.name}
       </Link>
     </section>
   );
 }
 
-function Loading() {
+function Loading({ paperId }: { paperId: string }) {
+  const { name } = listLinkFor(paperId);
   return (
     <div className="min-h-dvh py-10 text-center">
-      <title>{`學測數學｜${APP_NAME}`}</title>
-      <h1 className="sr-only">學測數學</h1>
+      <title>{`${name}｜${APP_NAME}`}</title>
+      <h1 className="sr-only">{name}</h1>
       <p role="status" className="text-muted">
         卷子載入中…
       </p>
@@ -149,7 +152,7 @@ function PaperSession({ paper }: { paper: MathPaper }) {
     setSession({ store: null, resumed: false });
     window.scrollTo({ top: 0 });
   };
-  const title = <title>{`${mathShortName(paper)}｜學測數學｜${APP_NAME}`}</title>;
+  const title = <title>{`${mathShortName(paper)}｜${mathExamName(paper)}｜${APP_NAME}`}</title>;
   if (!session.store) {
     return (
       <div className="space-y-8">
@@ -187,6 +190,7 @@ function PaperLoader({ promise }: { promise: Promise<MathPaper> }) {
 export default function MathPaperPage() {
   const { paperId = '' } = useParams();
   const location = useLocation();
+  const list = listLinkFor(paperId);
   const [retry, setRetry] = useState(0);
   const promise = useMemo(() => loadMathPaper(paperId), [paperId, retry]);
   useEffect(() => {
@@ -199,16 +203,16 @@ export default function MathPaperPage() {
   };
   return (
     <article>
-      <Link to={`/math${listSearchFrom(location.state)}`} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={`/math${listSearchFrom(location.state) || list.search}`} className={btn('link', 'sm', 'mb-2')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
-        學測數學列表
+        {list.name}列表
       </Link>
       <DataErrorBoundary
         key={`${paperId}:${retry}`}
         onRetry={handleRetry}
-        renderError={(error) => (error instanceof DataLoadError && error.kind === 'not_found' ? <PaperNotFound /> : null)}
+        renderError={(error) => (error instanceof DataLoadError && error.kind === 'not_found' ? <PaperNotFound paperId={paperId} /> : null)}
       >
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<Loading paperId={paperId} />}>
           <PaperLoader promise={promise} />
         </Suspense>
       </DataErrorBoundary>

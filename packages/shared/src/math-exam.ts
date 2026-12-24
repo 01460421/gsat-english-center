@@ -1,10 +1,11 @@
 /**
- * 學測數學歷屆試題（gsat-math-exam/v1，格式見 docs/math-exam-json-schema.md）：型別、常數與共用純函式。
+ * 學測數學與分科測驗數學甲、數學乙歷屆試題（gsat-math-exam/v1，格式見 docs/math-exam-json-schema.md）：型別、常數與共用純函式。
  *
  * 前端（apps/web 的 /math）與之後可能紀錄成績的 Worker 用同一份批改程式（docs/design/math.md §5）：
  *   - 單選：答案相同得全分，否則 0（含未答）。
  *   - 多選：n 個選項逐一判定；全未作答得 0；答錯 k 個（該選未選、不該選卻選都算錯）得 points × (n − 2k)/n，低於 0 以 0 計。
  *     舊課綱（100–110）的「全對 5、錯 1 個 3、錯 2 個 1、其餘 0」在 5 分題、5 個選項時與這條公式結果相同。
+ *     分科測驗的多選題是 8 分：錯 0／1／2 個得 8／4.8／1.6 分，其餘 0。
  *   - 選填：每一格都和 answer_cells 相同才得全分；否則 0，不倒扣。
  *   - 非選擇題（constructed）：不自動給分，只列配分（學生看本站詳解自評；之後再接拍照批改）。
  *
@@ -20,21 +21,36 @@
 
 export const MATH_EXAM_SCHEMA_ID = 'gsat-math-exam/v1';
 
-/** math_a＝數學A、math_b＝數學B（108 課綱，111 起）；math＝舊課綱學測數學（100–110）。 */
-export const MATH_SUBJECTS = ['math_a', 'math_b', 'math'] as const;
+/**
+ * math_a＝學測數學A、math_b＝學測數學B（108 課綱，111 起）；math＝舊課綱學測數學（100–110）；
+ * ast_math_a＝分科測驗數學甲（111 起）、ast_math_b＝分科測驗數學乙（114 起）。
+ */
+export const MATH_SUBJECTS = ['math_a', 'math_b', 'math', 'ast_math_a', 'ast_math_b'] as const;
 export type MathSubject = (typeof MATH_SUBJECTS)[number];
 
 export const MATH_SUBJECT_LABELS: Record<MathSubject, string> = {
   math_a: '數學A',
   math_b: '數學B',
   math: '學測數學',
+  ast_math_a: '數學甲',
+  ast_math_b: '數學乙',
 };
+
+/** 卷子屬於哪一種考試：gsat＝學測、ast＝分科測驗。 */
+export type MathExamKind = 'gsat' | 'ast';
+
+export function mathExamKind(subject: MathSubject): MathExamKind {
+  return subject === 'ast_math_a' || subject === 'ast_math_b' ? 'ast' : 'gsat';
+}
+
+/** 卷子 id：gsat-matha-115、gsat-mathb-115、gsat-math-105（舊課綱）、ast-matha-115、ast-mathb-115。 */
+export const MATH_PAPER_ID_PATTERN = /^(?:gsat-math[ab]?|ast-math[ab])-\d{2,3}$/;
 
 /** 課綱。舊課綱（100–110）的卷子標「舊課綱」，不混進數A／數B。 */
 export const MATH_ERAS = ['108課綱', '舊課綱'] as const;
 export type MathEra = (typeof MATH_ERAS)[number];
 
-/** 卷子屬於哪個課綱：資料有 era 就用（資料都有寫），否則依考科判斷（math_a／math_b＝108 課綱，math＝舊課綱）。 */
+/** 卷子屬於哪個課綱：資料有 era 就用（資料都有寫），否則依考科判斷（math＝舊課綱，其他都是 108 課綱）。 */
 export function mathEraOf(paper: { subject: string; era?: unknown }): MathEra {
   if (typeof paper.era === 'string' && (MATH_ERAS as readonly string[]).includes(paper.era)) return paper.era as MathEra;
   return paper.subject === 'math' ? '舊課綱' : '108課綱';
@@ -73,6 +89,7 @@ export function isFillCellValue(v: unknown): v is FillCellValue {
 
 /**
  * 一格在畫面上的名稱：舊課綱用題本的列號圈號（⑭），108 課綱用「題號-格號」（13-1）。
+ * 分科測驗偶爾有只有一格的選填題，題本就印題號的圈號（111 數學甲第 12 題的⑫），資料同樣寫在 official_cells。
  * 圈號只有到 50（㊿）；超過或資料不一致時退回 cells 的寫法。
  */
 export function fillCellLabel(fill: Pick<MathFill, 'cells' | 'official_cells'>, id: string): string {
@@ -118,6 +135,19 @@ export const MATH_UNITS = [
   'functions',
   'logic_set',
   'data_modeling',
+  // 12 年級加深加廣選修：只用在分科測驗（MATH_GRADE12_UNITS）
+  'complex_numbers',
+  'equation_roots',
+  'limits_series',
+  'limits_continuity',
+  'derivatives',
+  'derivative_apps',
+  'integrals',
+  'integral_apps',
+  'random_variable',
+  'binomial',
+  'geometric_dist',
+  'linear_programming',
 ] as const;
 export type MathUnit = (typeof MATH_UNITS)[number];
 
@@ -143,7 +173,51 @@ export const MATH_UNIT_LABELS: Record<MathUnit, string> = {
   functions: '函數',
   logic_set: '邏輯與集合',
   data_modeling: '數學建模',
+  complex_numbers: '複數',
+  equation_roots: '多項式方程式的根',
+  limits_series: '數列極限與無窮級數',
+  limits_continuity: '函數的極限與連續',
+  derivatives: '微分',
+  derivative_apps: '微分的應用',
+  integrals: '積分',
+  integral_apps: '積分的應用',
+  random_variable: '離散型隨機變數',
+  binomial: '二項分布',
+  geometric_dist: '幾何分布',
+  linear_programming: '線性規劃',
 };
+
+/** 12 年級選修單元（數學甲、數學乙），學測卷不會有。 */
+export const MATH_GRADE12_UNITS = [
+  'complex_numbers',
+  'equation_roots',
+  'limits_series',
+  'limits_continuity',
+  'derivatives',
+  'derivative_apps',
+  'integrals',
+  'integral_apps',
+  'random_variable',
+  'binomial',
+  'geometric_dist',
+  'linear_programming',
+] as const satisfies readonly MathUnit[];
+
+/** 分科測驗用不到的單元（不在測驗範圍，或已改用更精確的標籤；理由見 docs/math-exam-json-schema.md §tags.units）。 */
+const AST_EXCLUDED_UNITS: Record<'ast_math_a' | 'ast_math_b', readonly MathUnit[]> = {
+  ast_math_a: ['inequality_lp', 'linear_programming'],
+  ast_math_b: ['inequality_lp', 'conics', 'geometric_dist', 'space_line_plane'],
+};
+
+/** 一個考科可以用的單元，依 MATH_UNITS 的順序。 */
+export function mathUnitsFor(subject: MathSubject): MathUnit[] {
+  if (subject === 'ast_math_a' || subject === 'ast_math_b') {
+    const excluded = AST_EXCLUDED_UNITS[subject];
+    return MATH_UNITS.filter((u) => !excluded.includes(u));
+  }
+  const grade12: readonly MathUnit[] = MATH_GRADE12_UNITS;
+  return MATH_UNITS.filter((u) => !grade12.includes(u));
+}
 
 export function mathUnitLabel(unit: string): string {
   return (MATH_UNIT_LABELS as Record<string, string>)[unit] ?? unit;
@@ -174,7 +248,7 @@ export interface MathFill {
   cells: string[];
   /**
    * 舊課綱（100–110）才有：每一格在題本與答案卡上的列號（⑭⑮… → ["14","15"]），與 cells 一一對應。
-   * 畫面上用圈號標格子（fillCellLabel），和題本一致。
+   * 畫面上用圈號標格子（fillCellLabel），和題本一致。分科測驗只有「單獨一格、題本印題號圈號」的題目才有（["12"]）。
    */
   official_cells?: string[];
   /** LaTeX，格子寫成 [[題號-格號]]。 */
@@ -391,7 +465,7 @@ export function gradeSingle(item: Pick<MathItem, 'answer' | 'points'>, answer: M
 
 /**
  * 多選：n 個選項逐一判定，答錯 k 個得 points × (n − 2k)/n，低於 0 以 0 計；全未作答得 0。
- * 分數四捨五入到小數點後兩位（n＝5 時都是整數；之後若有 n＝4 的題目，避免 0.30000000000000004 這種顯示）。
+ * 分數四捨五入到小數點後兩位（5 分題、n＝5 時都是整數；分科測驗的 8 分題是 4.8、1.6，避免 4.800000000000001 這種值）。
  */
 export function gradeMulti(item: Pick<MathItem, 'answer' | 'points' | 'options'>, answer: MathAnswer | undefined): MathAutoOutcome {
   const options = Object.keys(item.options ?? {});

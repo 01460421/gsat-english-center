@@ -14,11 +14,13 @@ import {
   MATH_ITEM_TYPES,
   MATH_SECTION_TYPES,
   MATH_SUBJECTS,
-  MATH_UNITS,
+  MATH_PAPER_ID_PATTERN,
   fillCellLabel,
   isFillCellValue,
   mathCorrectRate,
   mathEraOf,
+  mathExamKind,
+  mathUnitsFor,
   iterateMathItems,
   parseFillTemplate,
   referencedTables,
@@ -45,7 +47,10 @@ describe.skipIf(files.length === 0)('data/exams/parsed-math', () => {
     expect(paper.schema).toBe('gsat-math-exam/v1');
     expect(`${paper.id}.json`).toBe(name);
     expect(MATH_SUBJECTS).toContain(paper.subject);
+    expect(paper.id).toMatch(MATH_PAPER_ID_PATTERN);
+    expect(paper.exam).toBe(mathExamKind(paper.subject));
     expect(Number.isInteger(paper.year)).toBe(true);
+    const units: readonly string[] = mathUnitsFor(paper.subject);
     // 課綱：資料明寫 era，而且和考科一致（舊課綱＝subject math）。
     expect(paper.era).toBe(paper.subject === 'math' ? '舊課綱' : '108課綱');
     expect(mathEraOf(paper)).toBe(paper.era);
@@ -60,7 +65,7 @@ describe.skipIf(files.length === 0)('data/exams/parsed-math', () => {
       const at = `${paper.id} 第 ${item.label} 題`;
       expect(MATH_ITEM_TYPES, at).toContain(item.type);
       expect(item.points, at).toBeGreaterThan(0);
-      for (const u of item.tags.units) expect(MATH_UNITS, at).toContain(u);
+      for (const u of item.tags.units) expect(units, at).toContain(u);
       const fills = splitMathStem(item.stem).filter((t) => t.kind === 'fill').length;
       expect(fills, at).toBe(item.type === 'fill' ? 1 : 0);
       for (const k of referencedTables(item.stem)) expect(k, at).toBeLessThanOrEqual(item.tables.length);
@@ -84,6 +89,10 @@ describe.skipIf(files.length === 0)('data/exams/parsed-math', () => {
             // 舊課綱的格子用題本列號的圈號標示（⑭），每一格都要換得出圈號。
             expect(fill.official_cells?.length, at).toBe(fill.cells.length);
             for (const id of fill.cells) expect(fillCellLabel(fill, id), `${at} ${id}`).toMatch(/^[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf]$/u);
+          } else if (paper.exam === 'ast' && fill.official_cells) {
+            // 分科測驗：只有單獨一格、題本印題號圈號的選填題才記 official_cells。
+            expect(fill.official_cells, at).toEqual([String(item.no)]);
+            expect(fill.cells, at).toHaveLength(1);
           } else expect(fill.official_cells, at).toBeUndefined();
           break;
         }

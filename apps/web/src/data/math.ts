@@ -1,5 +1,5 @@
 /**
- * 學測數學歷屆試題資料：型別與載入函式。
+ * 數學歷屆試題資料（學測數學、分科測驗數學甲與數學乙）：型別與載入函式。
  *
  * 資料檔（scripts/build-data.mjs → scripts/lib/math-data.mjs 產生，來源是 data/exams/parsed-math/*.json）：
  *   /data/math/index.json            MathIndex      每份卷子的摘要（列表用）
@@ -9,11 +9,8 @@
  *
  * 卷子內容的型別直接用 @gsat/shared 的 MathPaperBase（批改程式也在那裡），這裡只補前端檔多出來的欄位。
  */
-import type { MathEra, MathPaperBase, MathSectionType, MathSolution, MathSubject } from '@gsat/shared';
+import { MATH_PAPER_ID_PATTERN, mathExamKind, type MathEra, type MathPaperBase, type MathSectionType, type MathSolution, type MathSubject } from '@gsat/shared';
 import { DATA_BASE_URL, DataLoadError, fetchDataFile, isRecord, memoizeAsync } from './client';
-
-/** 卷子 id：數A／數B gsat-matha-115、gsat-mathb-115；舊課綱 gsat-math-100…110。 */
-export const MATH_PAPER_ID_PATTERN = /^gsat-math[ab]?-\d{2,3}$/;
 
 export interface MathOfficialFile {
   subkind: string;
@@ -124,8 +121,14 @@ export function mathFigureUrl(file: string): string {
   return `${DATA_BASE_URL}${file}`;
 }
 
-/** 卷子的短名稱：「115 數A」「105 學測數學」。 */
+const SHORT_NAMES: Record<MathSubject, string> = { math_a: '數A', math_b: '數B', math: '學測數學', ast_math_a: '數甲', ast_math_b: '數乙' };
+
+/** 卷子的短名稱：「115 數A」「105 學測數學」「115 數甲」。 */
 export function mathShortName(p: Pick<MathPaperSummary, 'year' | 'subject'>): string {
-  const subject = p.subject === 'math_a' ? '數A' : p.subject === 'math_b' ? '數B' : '學測數學';
-  return `${p.year} ${subject}`;
+  return `${p.year} ${SHORT_NAMES[p.subject]}`;
+}
+
+/** 卷子是哪一種考試的數學（頁面標題用）：學測數學、分科測驗數學。 */
+export function mathExamName(p: Pick<MathPaperSummary, 'subject'>): string {
+  return mathExamKind(p.subject) === 'ast' ? '分科測驗數學' : '學測數學';
 }

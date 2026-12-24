@@ -137,6 +137,28 @@ describe('buildMathData', () => {
     ]);
   });
 
+  it('分科測驗的卷子排在學測後面、保留 exam', () => {
+    write('data/exams/parsed-math/gsat-math-105.json', paper({ id: 'gsat-math-105', subject: 'math', year: 105 }));
+    write('data/exams/parsed-math/ast-mathb-115.json', paper({ id: 'ast-mathb-115', exam: 'ast', subject: 'ast_math_b', era: '108課綱' }));
+    write('data/exams/parsed-math/ast-matha-114.json', paper({ id: 'ast-matha-114', exam: 'ast', subject: 'ast_math_a', era: '108課綱', year: 114 }));
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'ast', subject: 'ast_math_a', era: '108課綱' }));
+    const out = build();
+    expect(out.summaries.map((s) => [s.id, s.era])).toEqual([
+      ['gsat-math-105', '舊課綱'],
+      ['ast-matha-115', '108課綱'],
+      ['ast-matha-114', '108課綱'],
+      ['ast-mathb-115', '108課綱'],
+    ]);
+    expect(out.papers.find((p) => p.id === 'ast-mathb-115')).toMatchObject({ exam: 'ast', subject: 'ast_math_b' });
+  });
+
+  it('id、exam 與 subject 不一致時建置失敗', () => {
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'gsat', subject: 'ast_math_a' }));
+    expect(() => build()).toThrow(/不一致/);
+    write('data/exams/parsed-math/ast-matha-115.json', paper({ id: 'ast-matha-115', exam: 'ast', subject: 'math_a' }));
+    expect(() => build()).toThrow(/不一致/);
+  });
+
   it('有不能公開的欄位（官方評分原則）時建置失敗', () => {
     const p = paper();
     (p.sections[1] as { groups: { items: Record<string, unknown>[] }[] }).groups[0]!.items[0]!['scoring_notes'] = '…';

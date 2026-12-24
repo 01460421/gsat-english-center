@@ -3,6 +3,8 @@
 """
 檢查 data/exams/parsed-math/*.json 是否符合 `gsat-math-exam/v1`
 （docs/math-exam-json-schema.md）。有 error 以 1 結束。
+學測（gsat-math*）與分科測驗（ast-matha-*、ast-mathb-*）用同一個檢查程式；分科測驗另外核對
+tools/math_exam_spec.py 登記的卷面結構（80 分鐘、各部分配分、逐題題型與配分）與測驗範圍內的單元。
 
   python3 tools/validate_math_exam.py --all
   python3 tools/validate_math_exam.py data/exams/parsed-math/gsat-matha-115.json
@@ -23,18 +25,16 @@ import subprocess
 import sys
 import unicodedata
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math_exam_spec as spec  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARSED = os.path.join(ROOT, "data", "exams", "parsed-math")
-SCHEMA = "gsat-math-exam/v1"
+SCHEMA = spec.SCHEMA
 
 ITEM_TYPES = {"single", "multi", "fill", "constructed"}
 SECTION_TYPES = {"single", "multi", "fill", "mixed"}
-UNITS = {
-    "real_numbers", "polynomial", "exp_log", "sequence", "counting", "probability",
-    "statistics", "trigonometry", "coordinate_line", "circle", "conics", "vector_plane",
-    "vector_space", "space_line_plane", "matrix", "linear_system", "inequality_lp",
-    "geometry", "functions", "logic_set", "data_modeling",
-}
+UNITS = set(spec.UNITS)
 ERAS = {"108課綱", "舊課綱"}
 STATS_KEYS = {"P", "Ph", "Pl", "D", "T", "options", "omit"}
 FIG_KINDS = {"diagram", "graph", "chart", "table_image", "photo", "illustration", "other"}
@@ -104,23 +104,31 @@ def validate(path, katex_jobs):
         return r
     if d.get("schema") != SCHEMA:
         r.err(f"schema 應為 {SCHEMA}")
-    m = re.fullmatch(r"gsat-math([ab]?)-(\d{3})", d.get("id", ""))
+    parsed = spec.parse_id(d.get("id"))
+    subject, year = parsed or (None, None)
+    cfg = spec.SUBJECTS.get(subject)
+    ast = bool(cfg) and cfg["exam"] == "ast"
     old = d.get("era") == "舊課綱"
     if d.get("era") not in ERAS:
         r.err(f"era 應為 {sorted(ERAS)} 之一")
-    if not m:
-        r.err("id 格式應為 gsat-math{a|b}-{學年度}（108 課綱）或 gsat-math-{學年度}（舊課綱）")
+    if not cfg:
+        r.err("id 格式應為 gsat-math{a|b}-{學年度}（108 課綱）、gsat-math-{學年度}（舊課綱）"
+              "或 ast-math{a|b}-{學年度}（分科測驗）")
     else:
-        if d.get("subject") != (f"math_{m.group(1)}" if m.group(1) else "math"):
+        if d.get("subject") != subject:
             r.err("subject 與 id 不符")
-        if d.get("year") != int(m.group(2)):
+        if d.get("exam") != cfg["exam"]:
+            r.err(f"exam 與 id 不符（應為 {cfg['exam']}）")
+        if d.get("year") != year:
             r.err("year 與 id 不符")
         if os.path.basename(path) != d["id"] + ".json":
             r.err("檔名與 id 不符")
-        if bool(m.group(1)) == old:
-            r.err("era 與 id 不符：gsat-math{a|b}-* 為 108課綱，gsat-math-* 為舊課綱")
-        if (int(m.group(2)) >= 111) == old:
+        if (cfg["era"] == "舊課綱") != old:
+            r.err("era 與 id 不符：gsat-math-* 為舊課綱，其他（gsat-math{a|b}-*、ast-math{a|b}-*）為 108課綱")
+        if (year >= 111) == old:
             r.err("era 與 year 不符：111 起為 108課綱，110 以前為舊課綱")
+        if ast and year < cfg["year_min"]:
+            r.err(f"{cfg['label']}從 {cfg['year_min']} 學年度才有")
     for k in d:
         if k.startswith("_"):
             r.err(f"頂層欄位 {k} 是建置過程的暫存資料，完成前要刪除")
@@ -226,6 +234,11 @@ def validate(path, katex_jobs):
                             r.err(f"{where}: 舊課綱選填題要有 fill.official_cells（答案卡列號，與 cells 一一對應）")
                         else:
                             fill_rows += [int(x) for x in oc]
+                    elif ast and oc is not None:
+                        # 題本把唯一的一格印成題號的圈號（例如 111 數學甲第 12 題的⑫）
+                        if oc != [str(no)] or len((it.get("fill") or {}).get("cells") or []) != 1:
+                            r.err(f"{where}: 分科測驗的 fill.official_cells 只用於「只有一格、題本印題號圈號」"
+                                  f"的選填題，值為 [\"{no}\"]")
                     elif oc is not None:
                         r.err(f"{where}: fill.official_cells 只用於舊課綱")
                 elif t == "constructed":
@@ -242,16 +255,16 @@ def validate(path, katex_jobs):
                     check_table(r, tb, where, katex_jobs)
                 if "stats" in it:
                     check_stats(r, it, where)
-                units = (it.get("tags") or {}).get("units")
-                if not units:
-                    r.warn(f"{where}: 沒有 tags.units")
-                elif any(u not in UNITS for u in units):
-                    r.err(f"{where}: 未知單元 {[u for u in units if u not in UNITS]}")
+                check_units(r, it, where, subject, ast)
+                if ast:
+                    check_ast_item(r, it, where)
         if ssum != s.get("points_total"):
             r.err(f"{s['id']}: 小題配分合計 {ssum} ≠ points_total {s.get('points_total')}")
         total += ssum
     if total != 100:
         r.err(f"全卷配分合計 {total} ≠ 100")
+    if ast:
+        check_ast_structure(r, d, subject)
     if nos != list(range(1, len(nos) + 1)):
         r.err(f"題號不連續：{nos}")
     if old:
@@ -275,6 +288,64 @@ def validate(path, katex_jobs):
     if not isinstance(ex.get("issues"), list):
         r.err("extraction.issues 應為陣列")
     return r
+
+
+def check_units(r, it, where, subject, ast):
+    units = (it.get("tags") or {}).get("units")
+    if not units:
+        (r.err if ast else r.warn)(f"{where}: 沒有 tags.units")
+        return
+    unknown = [u for u in units if u not in UNITS]
+    if unknown:
+        r.err(f"{where}: 未知單元 {unknown}")
+    allowed = spec.allowed_units(subject)
+    reasons = spec.UNITS_OUT_OF_SCOPE.get(subject, {})
+    for u in units:
+        if u in UNITS and u not in allowed:
+            r.err(f"{where}: 單元 {u} 不能用在這個考科：{reasons.get(u, '12 年級單元只用於分科測驗')}")
+    if len(set(units)) != len(units):
+        r.err(f"{where}: tags.units 重複")
+
+
+def check_ast_item(r, it, where):
+    """分科測驗逐題：5 個選項、作圖欄位由人工填過、草稿標記清乾淨。"""
+    if it.get("type") in ("single", "multi") and len(it.get("options") or {}) != spec.AST_OPTION_COUNT:
+        r.err(f"{where}: 分科測驗的選擇題應有 {spec.AST_OPTION_COUNT} 個選項")
+    if it.get("type") == "constructed" and not isinstance((it.get("constructed") or {}).get("has_drawing"), bool):
+        r.err(f"{where}: constructed.has_drawing 應為 true／false（看題目是否要求作圖）")
+    for k in ("figures", "tables"):
+        if not isinstance(it.get(k), list):
+            r.err(f"{where}: {k} 應為陣列（沒有就寫 []）")
+
+
+def check_ast_structure(r, d, subject):
+    """整份分科測驗卷與題本結構一致：抓漏題、題型或配分抄錯。"""
+    lay = spec.AST_LAYOUT[subject]
+    if d.get("time_minutes") != spec.AST_TIME_MINUTES:
+        r.err(f"time_minutes 應為 {spec.AST_TIME_MINUTES}（分科測驗數學考試時間）")
+    if tuple(p.get("points") for p in d.get("parts", [])) != lay["part_points"]:
+        r.err(f"兩個部分的配分應為 {lay['part_points']}")
+    types = [s.get("type") for s in d.get("sections", [])]
+    if types != ["single", "multi", "fill", "mixed"]:
+        r.err(f"大題應依序為單選、多選、選填、第貳部分：{types}")
+    else:
+        groups = tuple(tuple(it.get("no") for it in g.get("items", [])) for g in d["sections"][3]["groups"])
+        if groups != lay["groups"]:
+            r.err(f"第貳部分的題組應為 {lay['groups']}：{groups}")
+        for g, nos in zip(d["sections"][3]["groups"], lay["groups"]):
+            if not (g.get("group_label") or "").startswith(f"{nos[0]}-{nos[-1]}"):
+                r.err(f"{g.get('id')}: group_label 應照題本寫「{nos[0]}-{nos[-1]}題為題組」")
+    want = spec.expected_ast_items(d["id"])
+    if want is None:
+        r.err("tools/math_exam_spec.py 的 AST_MIXED 還沒有這份卷子第貳部分的題型與配分，請先看題本補上")
+        return
+    got = [(it.get("no"), it.get("type"), it.get("points")) for s in d.get("sections", [])
+           for g in s.get("groups", []) for it in g.get("items", [])]
+    if len(got) != len(want):
+        r.err(f"題數 {len(got)} ≠ 題本 {len(want)}")
+    for g, w in zip(got, want):
+        if g != w:
+            r.err(f"第{w[0]}題: 題號／題型／配分 {g} 與題本 {w} 不符")
 
 
 def check_fill(r, it, where, katex_jobs):

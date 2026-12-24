@@ -42,6 +42,7 @@ P2 是最小可用版本：有題目、能作答批改、有可信的詳解。P3
 - 結構化：`data/exams/parsed-math/gsat-math{a,b}-{111..115}.json`、圖 `data/exams/figures-math/`。格式 `gsat-math-exam/v1`。官方答對率／鑑別度與選項分析由 `merge_math_stats.py --all` 併入每題 `stats`（111–115 只有選擇（填）題，非選擇題官方不列；併入時核對選項分析的正確選項＝我們的答案，129 題單選／多選全部一致）。
 - 工具鏈：`docx_math_draft.py`（Word 版題本的 MathType→LaTeX、EQ 欄位、自動編號）→ `build_math_exam.py`（骨架）→ 人工對照 PDF 影像校對 → `crop_math_figures.py`（依 bbox 裁圖）→ `validate_math_exam.py`（含 KaTeX）。
 - **舊課綱 100–110**（站主決定：上線，標示「舊課綱」，§12 問題 2）：`data/exams/parsed-math/gsat-math-{100..110}.json`，`era: "舊課綱"`、`subject: "math"`；11 卷 220 題（單選、多選、選填 A、B…，沒有非選擇題，滿分全由機器計分）、37 張圖、13 個表。選填格另存答案卡列號 `fill.official_cells`；官方答對率／鑑別度與選項分析已由 `merge_math_stats.py` 併入每題 `stats`（併入時同時核對答案）。100–102 的官方 Word 檔是舊版 .doc，以 LibreOffice 轉檔後同樣走 MathType→LaTeX；無法轉換的 Equation 3.0 物件依 PDF 補打並記在 `extraction.corrections`。
+- **分科測驗數學甲、數學乙**（格式與工具已備妥，卷子另行轉錄）：同一個 schema，`exam: "ast"`、`subject: "ast_math_a"／"ast_math_b"`，id `ast-matha-{111..}`、`ast-mathb-{114..}`；80 分鐘，機器計分 78 分、非選擇題 22 分，多選每題 8 分（4.8／1.6 部分給分）。`/math` 有這類卷子時才出現「學測｜分科測驗」與「數學甲｜數學乙」；學測的網址、作答紀錄鍵值都不變。規格見 `math-exam-json-schema.md` §分科測驗，轉錄步驟見 `docs/ast-math-transcription-guide.md`。
 - **P2 要加的**：
   - `packages/shared/src/mathExam.ts`：TypeScript 型別與共用函式（批改、`fill.template` 解析、`[[FILL]]`／`[[TABLE:k]]` 切分），`npm run test:data` 用實際 JSON 檢查型別（比照英文 `exam.ts`）。
   - `apps/web/scripts/build-data.mjs` 輸出 `public/data/math/{id}.json`（題目）與 `public/data/math/index.json`（列表、單元統計）；圖檔複製到 `public/data/math/figures/`。
