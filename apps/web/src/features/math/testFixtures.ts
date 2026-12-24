@@ -66,7 +66,7 @@ export const MINI_SOLUTIONS: MathSolutions = {
   version: 'test',
   id: 'gsat-matha-115',
   count: 1,
-  items: { '1': { no: 1, unit: 'real_numbers', difficulty: '穩定基礎', solution_md: '**關鍵**：$1+1=2$。\n\n- 所以選 (2)', answer_display: '(2)', checked: true } },
+  items: { '1': { no: 1, unit: 'real_numbers', difficulty: '穩定基礎', solution_md: '**關鍵**：$1+1=2$。\n\n- 所以選 (2)', answer_display: '(2)', checked: true, independent: true, scope: null } },
 };
 
 /** 分科測驗（數學甲）的迷你卷：8 分多選、題本印題號圈號的單格選填、非選擇題。 */

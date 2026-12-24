@@ -20,13 +20,15 @@ import { btn } from '../../../components/ui/buttons';
 import { calloutCls } from '../../../components/ui/Card';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
+import { mathItemKey, useMathItemScope } from '../itemScope';
 import { SolutionView } from '../solutions';
 import { FillInput, fillAnswerLatex } from './FillInput';
 import { MathFigureView, MathTableView } from './Figures';
 import { MathText, Tex } from './MathText';
 
-export function mathItemAnchorId(label: string): string {
-  return `mq-${label}`;
+/** key：卷子頁是題號，依單元練習加卷子 id（itemScope.ts）。 */
+export function mathItemAnchorId(key: string): string {
+  return `mq-${key}`;
 }
 
 function formatPoints(x: number): string {
@@ -98,7 +100,8 @@ function fillFormatInline(item: MathItem): string {
 function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked: boolean; showFeedback: boolean }) {
   const store = useAttemptStore();
   const name = useId();
-  const answer = useAttemptSelector((s) => s.answers[item.label]);
+  const key = mathItemKey(useMathItemScope(), item.label);
+  const answer = useAttemptSelector((s) => s.answers[key]);
   const chosen = asList(answer);
   const multi = item.type === 'multi';
   const correct = asList(item.answer ?? undefined);
@@ -106,13 +109,13 @@ function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked:
 
   const onChange = (letter: string, checked: boolean) => {
     if (!multi) {
-      store.setAnswer(item.label, letter);
+      store.setAnswer(key, letter);
       return;
     }
     const next = new Set(chosen);
     if (checked) next.add(letter);
     else next.delete(letter);
-    store.setAnswer(item.label, [...next].sort());
+    store.setAnswer(key, [...next].sort());
   };
 
   const resultOf = (letter: string): OptionResult | undefined => {
@@ -153,14 +156,15 @@ function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked:
 
 function FillArea({ item, locked, showFeedback }: { item: MathItem; locked: boolean; showFeedback: boolean }) {
   const store = useAttemptStore();
-  const answer = useAttemptSelector((s) => s.answers[item.label]);
+  const key = mathItemKey(useMathItemScope(), item.label);
+  const answer = useAttemptSelector((s) => s.answers[key]);
   if (!item.fill) return null;
   return (
     <FillInput
       label={item.label}
       fill={item.fill}
       values={asList(answer)}
-      onChange={(next) => store.setAnswer(item.label, next.every((v) => v === '') ? null : next)}
+      onChange={(next) => store.setAnswer(key, next.every((v) => v === '') ? null : next)}
       disabled={locked}
       showFeedback={showFeedback}
     />
@@ -194,7 +198,8 @@ const STATUS_TEXT: Record<MathAutoOutcome['status'], string> = { correct: '答�
 const STATUS_TONE: Record<MathAutoOutcome['status'], string> = { correct: 'text-ok', partial: 'text-fg', wrong: 'text-bad', unanswered: 'text-muted' };
 
 function Feedback({ item }: { item: MathItem }) {
-  const answer = useAttemptSelector((s) => s.answers[item.label]);
+  const key = mathItemKey(useMathItemScope(), item.label);
+  const answer = useAttemptSelector((s) => s.answers[key]);
   const outcome = gradeMathItem(item, answer);
   const rate = mathCorrectRate(item);
   const full = item.type === 'multi' ? item.stats?.T : null;
@@ -234,14 +239,14 @@ function Feedback({ item }: { item: MathItem }) {
 }
 
 /** 練習模式的「看答案」：看了就鎖住這一題（同英文歷屆試題）。 */
-function RevealButton({ label }: { label: string }) {
+function RevealButton({ itemKey }: { itemKey: string }) {
   const store = useAttemptStore();
-  const visible = useAttemptSelector((s) => s.mode === 'practice' && s.submittedAt === null && !s.revealed.includes(label));
+  const visible = useAttemptSelector((s) => s.mode === 'practice' && s.submittedAt === null && !s.revealed.includes(itemKey));
   if (!visible) return null;
   return (
     <button
       type="button"
-      onClick={() => store.reveal([label])}
+      onClick={() => store.reveal([itemKey])}
       className={btn('secondary', 'sm', 'mt-4')}
     >
       看答案與詳解
@@ -250,16 +255,21 @@ function RevealButton({ label }: { label: string }) {
 }
 
 export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?: ReactNode }) {
-  const { showFeedback, locked } = useQuestionState(item.label);
+  const scope = useMathItemScope();
+  const key = mathItemKey(scope, item.label);
+  const { showFeedback, locked } = useQuestionState(key);
   const headingId = useId();
+  const note = scope?.note(item.label);
+  // 依單元練習的頁面沒有大題標題，題目直接在頁面標題下面一層。
+  const Heading = scope ? 'h2' : 'h3';
   return (
-    <article id={mathItemAnchorId(item.label)} aria-labelledby={headingId} tabIndex={-1} className="scroll-mt-16 lg:scroll-mt-2 border-t border-line pt-5 pb-9">
+    <article id={mathItemAnchorId(key)} aria-labelledby={headingId} tabIndex={-1} className="scroll-mt-16 lg:scroll-mt-2 border-t border-line pt-5 pb-9">
       <header className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h3 id={headingId} className="text-card font-bold">
-          第 {item.label} 題
-        </h3>
+        <Heading id={headingId} className="text-card font-bold">
+          {scope && `${scope.paperName} `}第 {item.label} 題
+        </Heading>
         <span className="text-meta text-muted">
-          {MATH_ITEM_TYPE_LABELS[item.type]}・{formatPoints(item.points)} 分
+          {MATH_ITEM_TYPE_LABELS[item.type]}・{formatPoints(item.points)} 分{note && `・${note}`}
         </span>
       </header>
       <Stem item={item} />
@@ -274,7 +284,7 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
       {(item.type === 'single' || item.type === 'multi') && <ChoiceOptions item={item} locked={locked} showFeedback={showFeedback} />}
       {item.type === 'fill' && <FillArea item={item} locked={locked} showFeedback={showFeedback} />}
       {item.type === 'constructed' && <ConstructedNote item={item} showFeedback={showFeedback} />}
-      <RevealButton label={item.label} />
+      <RevealButton itemKey={key} />
       {showFeedback && <Feedback item={item} />}
       {showFeedback && selfAssess}
       {showFeedback && <SolutionView item={item} />}
@@ -282,15 +292,21 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
   );
 }
 
-/** 題組：共用文字、圖、表在上方，小題逐一列出。 */
-export function MathGroupView({ group, renderSelfAssess }: { group: MathGroup; renderSelfAssess?: (item: MathItem) => ReactNode }) {
+/** 題組：共用文字、圖、表在上方，小題逐一列出。note 接在題組說明後面（依單元練習只列出部分小題時）。 */
+export function MathGroupView({ group, note, renderSelfAssess }: { group: MathGroup; note?: ReactNode; renderSelfAssess?: (item: MathItem) => ReactNode }) {
+  const scope = useMathItemScope();
   const hasStimulus = group.stem !== null || group.figures.length > 0 || group.tables.length > 0;
   const items = group.items.map((item) => <MathItemCard key={item.label} item={item} selfAssess={renderSelfAssess?.(item)} />);
   if (!hasStimulus) return <>{items}</>;
   return (
     <div>
       <div className={`mb-6 ${calloutCls} lg:p-5`}>
-        {group.group_label && <p className="mb-2 text-meta font-bold">{group.group_label}</p>}
+        {group.group_label && (
+          <p className="mb-2 text-meta font-bold">
+            {scope && `${scope.paperName} `}
+            {group.group_label}
+          </p>
+        )}
         {group.stem && (
           <p className="leading-relaxed break-words">
             <MathText text={group.stem} />
@@ -302,6 +318,7 @@ export function MathGroupView({ group, renderSelfAssess }: { group: MathGroup; r
         {group.tables.map((t, i) => (
           <MathTableView key={i} table={t} index={i + 1} />
         ))}
+        {note && <p className="mt-3 text-meta text-muted">{note}</p>}
       </div>
       {items}
     </div>

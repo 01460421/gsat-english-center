@@ -8,7 +8,7 @@
 import { Suspense, use, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { PageHeader } from '../../components/ModulePage';
-import { Rows, Section, calloutCls, rowsGroupCls } from '../../components/ui/Card';
+import { Row, Rows, Section, calloutCls, rowsGroupCls } from '../../components/ui/Card';
 import { ChoiceChip, chipRowCls, segmentCls, segmentedTrackCls } from '../../components/ui/Tabs';
 import { forgetFailedLoads } from '../../data/client';
 import { loadMathIndex, mathShortName, type MathIndex, type MathPaperSummary } from '../../data/math';
@@ -17,19 +17,7 @@ import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { loadMathAttempt, mathProgress } from './attempt';
 import { ProgressBadge } from './components/Badges';
 import { PaperRow, ResumePaper } from './components/PaperList';
-
-export const SUBJECT_TABS = [
-  { exam: 'gsat', value: 'a', label: '數學A', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.subject === 'math_a' && p.era === '108課綱' },
-  { exam: 'gsat', value: 'b', label: '數學B', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.subject === 'math_b' && p.era === '108課綱' },
-  { exam: 'gsat', value: 'old', label: '舊課綱', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.era === '舊課綱' },
-  { exam: 'ast', value: 'ast-a', label: '數學甲', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.subject === 'ast_math_a' },
-  { exam: 'ast', value: 'ast-b', label: '數學乙', match: (p: Pick<MathPaperSummary, 'subject' | 'era'>) => p.subject === 'ast_math_b' },
-] as const;
-export type SubjectTab = (typeof SUBJECT_TABS)[number]['value'];
-
-export function parseSubjectTab(value: string | null): SubjectTab {
-  return SUBJECT_TABS.some((t) => t.value === value) ? (value as SubjectTab) : 'a';
-}
+import { SUBJECT_TABS, parseSubjectTab, type SubjectTab } from './subjects';
 
 /** 考試（學測／分科測驗）：選了就到那個考試的第一個考科。 */
 const EXAM_CHOICES = [
@@ -44,7 +32,7 @@ function examOfTab(tab: SubjectTab): 'gsat' | 'ast' {
 const SUBJECT_NOTES: Record<SubjectTab, string> = {
   a: '數學A：高一與高二 A 類課程（含空間向量、矩陣、線性方程組），偏重代數與幾何的連結；理工、醫藥、商管等校系常採計。',
   b: '數學B：高一與高二 B 類課程（含圓錐曲線、球面與數學建模），情境題多；人文、社會、藝術等校系常採計。',
-  old: '舊課綱學測數學（100–110 學年度）：只有單選、多選與選填題（滿分 100 全部自動批改），選填格照題本標列號（⑭⑮…）。部分內容（例如複數平面、轉移矩陣）不在現行課綱，詳解陸續補上。',
+  old: '舊課綱學測數學（100–110 學年度）：只有單選、多選與選填題（滿分 100 全部自動批改），選填格照題本標列號（⑭⑮…）。部分內容（例如二次曲線的方程式、複數平面）不在現行學測範圍，詳解裡會註明。',
   'ast-a': '數學甲：高一、高二 A 類與高三選修數學甲（極限與微積分、複數、二次曲線、離散型隨機變數）。80 分鐘，多選每題 8 分，第貳部分有證明與計算題；理工、醫藥、資訊等校系常採計。',
   'ast-b': '數學乙：高一、高二 A、B 類都有的內容與高三選修數學乙（線性規劃、多項式函數的微積分、二項分布）。114 學年度開始有這一科，80 分鐘；商管、社會科學等校系常採計。',
 };
@@ -145,6 +133,11 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
         </fieldset>
         {tab && <p className="mt-3 text-meta text-muted">{SUBJECT_NOTES[tab.value]}</p>}
       </div>
+      {tab && (
+        <Rows className="border-y border-line">
+          <Row to={`/math/units?subject=${tab.value}`} title="依單元練習" note="把各年度同一個單元的題目放在一起寫，可以依難度與學年度挑題" />
+        </Rows>
+      )}
       {papers.length === 0 ? (
         <p className={calloutCls}>這個考科還沒有卷子。</p>
       ) : (
@@ -163,7 +156,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
   );
 }
 
-const AST_SUMMARY = '分科測驗數學甲（111 學年度起）、數學乙（114 學年度起）整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，交卷後看逐題對錯與本站詳解。';
+const AST_SUMMARY = '分科測驗數學甲（111 學年度起）、數學乙（114 學年度起）整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，每題都有本站詳解；也可以依單元練習。';
 
 export default function MathLandingPage() {
   const [params] = useSearchParams();
@@ -202,6 +195,9 @@ export default function MathLandingPage() {
           </li>
           <li>選填題仿答題卷的劃記格作答（每格 0–9、−、±），依官方計分方式自動批改。</li>
           <li>非選擇題請在紙上寫，交卷後對照詳解自評（拍照 AI 批改即將推出）。</li>
+          <li>
+            <strong>依單元練習</strong>：挑一個單元，跨年度、跨考科練習，作答和整份卷子分開記錄。
+          </li>
           <li>進度會自動存在這台裝置。</li>
         </ul>
       </Section>

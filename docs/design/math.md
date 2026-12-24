@@ -209,7 +209,7 @@ P2 是最小可用版本：有題目、能作答批改、有可信的詳解。P3
 ## 12. 待站主決定
 
 1. **先上數A 還是兩科同時**？建議同時（資料與元件共用，多做的只有詳解數量）。
-2. ~~**舊課綱學測數學（100–110，11 卷約 220 題）**要不要結構化並上線~~ → **已決定上線，標示「舊課綱」**（不算數A／數B）。資料與網頁已完成（§2、§14）；詳解另排（目前顯示「詳解準備中」）。
+2. ~~**舊課綱學測數學（100–110，11 卷約 220 題）**要不要結構化並上線~~ → **已決定上線，標示「舊課綱」**（不算數A／數B）。資料與網頁已完成（§2、§14）；詳解已完成（220 題，§15）。
 3. **非選擇題**只提供「看詳解自評」可以嗎？還是 P3 就要「拍照上傳、AI 回饋」（扣點）？
 4. **詳解審核**：上線前全部人工審，或「驗算全通過＋抽審 20%＋難題全審」即可？審核人是誰？
 5. **收費或廣告計畫**：若有，考試說明等「非營利」聲明的文件要避免使用，試題仍可用（研究 §7）。
@@ -225,7 +225,7 @@ P2 是最小可用版本：有題目、能作答批改、有可信的詳解。P3
 
 ## 13. 不做（本設計範圍外）
 
-- 分科測驗數學甲、數學乙（不是學測；之後若要做，資料工具可沿用）。
+- ~~分科測驗數學甲、數學乙~~ → **已上線**（111–115 數學甲、114–115 數學乙，§15）。
 - 線上手寫或數學式編輯器作答非選擇題。
 - 重新散布官方 PDF 檔（只連結到官方列表頁）。
 - 使用官方評分原則做 AI 批改的評分依據。
@@ -237,11 +237,25 @@ P2 是最小可用版本：有題目、能作答批改、有可信的詳解。P3
 1. **檔案**：共用型別與批改 `packages/shared/src/math-exam.ts`（`gradeSingle`／`gradeMulti`／`gradeFill`、`scoreMathPaper`、`splitMathStem`、`parseFillTemplate`）；資料輸出 `apps/web/scripts/lib/math-data.mjs`（`math/index.json`、`math/{id}.json`、`math/solutions/{id}.json`、`math/figures/{id}/*.png`）；前端 `apps/web/src/data/math.ts`、`apps/web/src/features/math/`。
 2. **路由**：`/math`（數A／數B 分頁，網址 `?subject=b`；有 `era: "舊課綱"` 的卷子時自動多一個「舊課綱」分頁）、`/math/:paperId`（練習模式／考試模式）、`/math/:paperId/results`（成績與詳解）。側邊欄多一個「數學」群組；首頁卡片與手機「更多」面板跟著 `modules.ts` 自動列出。
 3. **課綱**：卷子的 `era` 由資料的 `era` 欄位決定，沒有時依 `subject`（`math_a`／`math_b`＝108課綱，`math`＝舊課綱）。100–110 的 11 卷在「舊課綱」分頁（`?subject=old`），沿用同一套作答與批改（多選題的 5／3／1／0 級距在 5 分題、5 個選項時與 (n−2k)/n 相同；開始畫面的計分說明照題本寫級距）。選填格用 `fill.official_cells` 標題本與答案卡的列號圈號（⑭⑮…，`fillCellLabel`；螢幕報讀唸「第 14 列」）；101 第 D 題、109 第 G 題這種兩格之間夾文字的 template，題幹的作答格與「作答格式」都照 template 排出整句。
-4. **詳解**：`data/exams/math-solutions/{id}.json`（`gsat-math-solutions/v1`，見 `math-solutions-report.md` §4；111–115 共 200 題）。輸出時取 `difficulty.level` 顯示難度分級；`check.agree` 為 true，或不一致但 flags 全是 `resolved` 且解題者 A 的答案等於官方時標「AI 撰寫・已獨立驗算」；flag 的 severity 是 `owner_review`（待站主裁決）、或文字含機構名稱或「評分原則」的題目不輸出。本文已有「**答案**」段落時不另列答案。沒有檔案或沒有那一題時顯示「詳解準備中」（目前是舊課綱 100–110）。詳解在看答案或交卷後才下載。`validate_math_solutions.py` 另檢查 `difficulty.official_p` 等於試題的 `stats.P`。
+4. **詳解**：`data/exams/math-solutions/{id}.json`（`gsat-math-solutions/v1`，見 `math-solutions-report.md` §4；111–115 共 200 題）。輸出時取 `difficulty.level` 顯示難度分級；`check.agree` 為 true，或不一致但 flags 全是 `resolved` 且解題者 A 的答案等於官方時標「AI 撰寫・已獨立驗算」；flag 的 severity 是 `owner_review`（待站主裁決）、或文字含機構名稱或「評分原則」的題目不輸出。本文已有「**答案**」段落時不另列答案。沒有檔案或沒有那一題時顯示「詳解準備中」（目前 28 卷 541 題都有詳解）。「已獨立驗算」的條件後來收緊，見 §15。詳解在看答案或交卷後才下載。`validate_math_solutions.py` 另檢查 `difficulty.official_p` 等於試題的 `stats.P`。
 5. **選填輸入**：§4.3 的「`\htmlId` 覆蓋按鈕」沒有做，採用文件裡的退路：題幹的 `[[FILL]]` 位置畫空方框，下方 KaTeX 排「作答格式」（每格標格號）與即時的「你的答案」，每一格一列 12 個劃記（原生 radio，透明蓋滿圓圈；手機兩排各 6 顆、36px）。焦點在某一列時直接按數字或減號就劃記並跳到下一列，Backspace 清除。
 6. **KaTeX**：`import('katex')`＋CSS 獨立 chunk（JS 259 KB／gzip 77.5 KB、CSS 28.8 KB），只在卷子頁與成績頁載入；入口頁不載（e2e 驗）。用 `katex.render` 排進 `<span>`（不經 innerHTML，`source-scan.test.ts` 的規則）。主程式 352.32 → 353.72 KB（gzip 112.92 → 113.40），增加的只有路由與模組清單。
 7. **非選擇題**：卷子頁顯示紙上作答說明與「拍照 AI 批改即將推出」（不是按鈕、不呼叫 API）；成績頁可以自評 0～配分（存在本機 `gsat-math-self:v1:{id}`），自評合計另列，不混進自動批改分數。作答紀錄存在 `gsat-math-attempt:v1:{id}`，沿用英文的 `AttemptStore`。
 8. **出處**：頁尾與入口照英文歷屆試題寫「試題來源：大學入學考試中心…」（§12 問題 6 待站主確認）；其他文案一律「官方」，`features/math/copy.test.ts` 檢查。
 9. **側邊欄高度**：多了「數學」群組（約 50px），1366×640 未登入與 1280×600 會出現淡出遮罩（`desktop-shell.spec.ts` 已改）；desktop-ui.md §16.5 的高度預算需要設計者重新決定。
 10. **官方統計**：看答案後與成績頁逐題表顯示「全國答對率」（`stats.P`；多選題寫「得分率」並附全對率 `T`）；非選擇題官方沒有公布。
-11. **還沒做**：舊課綱 100–110 的詳解；詳解人工審核（`review` 欄位）；依單元篩題；混合題組文字在手機收合；PDF（P3）；級分估計（P3）。
+11. **還沒做**：詳解人工審核（`review` 欄位）；混合題組文字在手機收合；PDF（P3）；級分估計（P3）。
+
+## 15. 分科測驗與依單元練習（2026-12-24）
+
+1. **分科測驗**：`/math` 上方多一組「學測｜分科測驗」，分科測驗底下是「數學甲｜數學乙」（`?subject=ast-a`、`?subject=ast-b`）。原本的網址（`/math`、`?subject=b`、`?subject=old`、`/math/:paperId`）與本機作答紀錄的鍵都沒有改。
+2. **依單元練習** `/math/units`：
+   - 單元清單（33 個，依 `MATH_UNIT_THEMES` 分 6 組），附題數、平均全國答對率、看過幾題；`?subject=` 只看一個考科。考科範圍內但還沒考過的單元也列出來，寫「還沒有考過」。
+   - 練習頁 `?unit=trigonometry`，可再加 `subject`、`year`（三位數學年度）、`level`（`basic`｜`advanced`｜`top`）。題目由新到舊，每頁約 15 題，同一卷不拆成兩頁。
+   - 題目用和整卷相同的元件（`MathItem.tsx`）；`itemScope.ts` 提供卷名與「卷子 id:題號」的鍵，兩卷題號相同也不會混在一起。
+   - 作答存在 `gsat-math-attempt:v1:math-units`、自評存在 `gsat-math-self:v1:math-units`，所有單元共用，和整卷作答分開。「重做這個單元」只清這個單元的題目。
+3. **資料** `math/units.json`（建置時由 `math-data.mjs` 的 `mathUnitItems` 產生，76 KB／gzip 5 KB）：每題的卷子、題號、題型、單元、答對率、難度、是否超出現行學測範圍。清單頁只下載這一個檔。
+4. **難度**：有官方答對率的題目依答對率分級（`mathLevelOf`：60%、30%）；非選擇題用詳解檔的本站估計，畫面上會標明。
+5. **詳解標示**：「AI 撰寫・已獨立驗算」只給第二位解題者沒看過答案的題目；看過的標「AI 撰寫・已重新驗算」。依據是 flag 的 `not_blind`（`math-solutions-report.md` §7）。
+6. **超出現行範圍**：舊課綱詳解的 `curriculum_108` 會在詳解前面顯示一行說明，依單元練習的題號旁邊也有標示。
+7. **沒做**：這裡的單元標籤還沒有對照到各科單元複習頁的單元代碼；單元複習的內容由那邊負責，這裡只列歷屆題。

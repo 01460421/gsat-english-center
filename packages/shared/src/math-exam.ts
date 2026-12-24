@@ -219,6 +219,32 @@ export function mathUnitsFor(subject: MathSubject): MathUnit[] {
   return MATH_UNITS.filter((u) => !grade12.includes(u));
 }
 
+/**
+ * 依單元練習的分組（/math/units）：每個單元只在一組。前四組是高一、高二，後兩組是高三選修（MATH_GRADE12_UNITS，只有分科測驗的卷子會標）。
+ * 100–110 舊課綱卷子裡現在移到高三的題目（虛根、無窮等比級數…）仍標在原本的單元，由 MathScope 說明。
+ */
+export const MATH_UNIT_THEMES = [
+  { label: '數、式與函數', units: ['real_numbers', 'polynomial', 'exp_log', 'functions', 'data_modeling'] },
+  { label: '數列、計數與統計', units: ['sequence', 'logic_set', 'counting', 'probability', 'statistics'] },
+  { label: '坐標、三角與幾何', units: ['coordinate_line', 'inequality_lp', 'circle', 'trigonometry', 'geometry', 'conics'] },
+  { label: '向量、空間與矩陣', units: ['vector_plane', 'vector_space', 'space_line_plane', 'linear_system', 'matrix'] },
+  { label: '高三選修：極限與微積分', units: ['limits_series', 'limits_continuity', 'derivatives', 'derivative_apps', 'integrals', 'integral_apps'] },
+  { label: '高三選修：其他單元', units: ['complex_numbers', 'equation_roots', 'random_variable', 'binomial', 'geometric_dist', 'linear_programming'] },
+] as const satisfies readonly { label: string; units: readonly MathUnit[] }[];
+
+/** 難度分級，和詳解的 difficulty.level 同一組字：依全國答對率（多選題是得分率）60% 以上、30–59%、未滿 30%。 */
+export const MATH_LEVELS = ['穩定基礎', '進階練習', '超越頂標'] as const;
+export type MathLevel = (typeof MATH_LEVELS)[number];
+export const MATH_LEVEL_RANGES: Record<MathLevel, string> = { 穩定基礎: '60% 以上', 進階練習: '30–59%', 超越頂標: '未滿 30%' };
+
+export function isMathLevel(v: unknown): v is MathLevel {
+  return typeof v === 'string' && (MATH_LEVELS as readonly string[]).includes(v);
+}
+
+export function mathLevelOf(rate: number): MathLevel {
+  return rate >= 0.6 ? '穩定基礎' : rate >= 0.3 ? '進階練習' : '超越頂標';
+}
+
 export function mathUnitLabel(unit: string): string {
   return (MATH_UNIT_LABELS as Record<string, string>)[unit] ?? unit;
 }
@@ -600,6 +626,40 @@ export interface MathSolution {
   solution_md: string;
   /** 最終答案的顯示文字（可含 $…$）。 */
   answer_display: string | null;
-  /** 是否通過獨立驗算（詳解檔的 check）。 */
+  /** 第二位解題者（或複核）的結果與詳解、官方答案一致（詳解檔的 check）。 */
   checked: boolean;
+  /** 而且第二位解題者解題前沒有看過答案。畫面上只有這種才寫「已獨立驗算」。 */
+  independent: boolean;
+  /** 舊課綱卷（100–110）才有：這一題超出現行學測範圍的情形；在範圍內或 108 課綱卷是 null。 */
+  scope: MathScope | null;
+}
+
+/** 舊課綱的題目在 108 課綱學測的範圍：partial＝部分內容或選項超出、out＝主題超出。topic 說明超出的是什麼（可含 $…$）。 */
+export interface MathScope {
+  level: 'partial' | 'out';
+  topic: string;
+}
+
+// ---------------------------------------------------------------------------
+// 依單元練習（/math/units）：全部卷子的題目索引
+// ---------------------------------------------------------------------------
+
+export interface MathUnitItem {
+  /** 卷子 id。 */
+  paper: string;
+  no: number;
+  label: string;
+  type: MathItemType;
+  units: MathUnit[];
+  /** 官方答對率（多選題是得分率），0–1；非選擇題沒有公布，是 null。 */
+  rate: number | null;
+  /** 難度分級；有答對率的依答對率，非選擇題是詳解裡的本站估計。 */
+  level: MathLevel | null;
+  /** 舊課綱的題目部分或全部超出現行學測範圍；其他是 null。 */
+  scope: MathScope['level'] | null;
+}
+
+/** 依單元練習的作答鍵：各卷題號會重複，前面加卷子 id（「gsat-matha-115:3」）。 */
+export function mathUnitItemKey(paperId: string, label: string): string {
+  return `${paperId}:${label}`;
 }

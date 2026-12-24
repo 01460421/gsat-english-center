@@ -9,25 +9,23 @@ import type { MathFigure as Figure, MathTable } from '@gsat/shared';
 import { mathFigureUrl } from '../../../data/math';
 import { MathText } from './MathText';
 
+/** compact：選項裡的圖。整列都是作答的點擊範圍，所以不做成連結（點圖是選這個選項，不是開原圖）。 */
 export function MathFigureView({ figure, compact = false }: { figure: Figure; compact?: boolean }) {
   const src = mathFigureUrl(figure.file);
   // 原圖是 200 dpi 裁切：直接以像素寬顯示太大，縮成約一半（約等於題本上的大小），手機上不超過容器寬。
   const cssWidth = Math.round(figure.width / (compact ? 2.2 : 1.6));
+  const frame = 'inline-block max-w-full rounded-nav bg-paper p-1 ring-1 ring-line';
+  const img = <img src={src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" style={{ width: `${cssWidth}px` }} className="h-auto max-w-full" />;
   return (
     <figure className="my-2 max-w-full">
-      <a href={src} target="_blank" rel="noopener noreferrer" className="inline-block max-w-full rounded-nav bg-paper p-1 ring-1 ring-line" title="開新分頁看原圖">
-        <img
-          src={src}
-          alt={figure.alt}
-          width={figure.width}
-          height={figure.height}
-          loading="lazy"
-          decoding="async"
-          style={{ width: `${cssWidth}px` }}
-          className="h-auto max-w-full"
-        />
-        <span className="sr-only">（開新分頁看原圖）</span>
-      </a>
+      {compact ? (
+        <span className={frame}>{img}</span>
+      ) : (
+        <a href={src} target="_blank" rel="noopener noreferrer" className={frame} title="開新分頁看原圖">
+          {img}
+          <span className="sr-only">（開新分頁看原圖）</span>
+        </a>
+      )}
     </figure>
   );
 }

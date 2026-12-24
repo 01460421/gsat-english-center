@@ -105,11 +105,12 @@ const AssistantPapersPage = lazy(() => import('./features/assistant/papers/Paper
  */
 const ZhWritingResultPage = lazy(() => import('./features/assistant/zhWriting/ZhWritingResultPage'));
 /**
- * 學測數學（docs/design/math.md P2）的子頁：作答頁 /math/:paperId 與成績頁 /math/:paperId/results。
- * KaTeX 只在這兩頁載入（features/math/katex.ts 的動態匯入），英文頁面與主程式不受影響。
+ * 數學（docs/design/math.md P2、§15）的子頁：作答頁 /math/:paperId、成績頁 /math/:paperId/results、依單元練習 /math/units。
+ * KaTeX 只在有題目的頁載入（features/math/katex.ts 的動態匯入），英文頁面與主程式不受影響。
  */
 const MathPaperPage = lazy(() => import('./features/math/MathPaperPage'));
 const MathResultsPage = lazy(() => import('./features/math/MathResultsPage'));
+const MathUnitsPage = lazy(() => import('./features/math/MathUnitsPage'));
 /** 社會歷屆試題的卷子頁（/social/:paperId）：作答與成績同一頁。 */
 const SocialPaperPage = lazy(() => import('./features/social/SocialPaperPage'));
 
@@ -156,6 +157,7 @@ export function App() {
         <Route path="assistant/report" element={<AssistantReportPage />} />
         <Route path="assistant/report/:version" element={<AssistantReportPage />} />
         <Route path="zh-writing/:id" element={<ZhWritingResultPage />} />
+        <Route path="math/units" element={<MathUnitsPage />} />
         <Route path="math/:paperId" element={<MathPaperPage />} />
         <Route path="math/:paperId/results" element={<MathResultsPage />} />
         <Route path="social/:paperId" element={<SocialPaperPage />} />

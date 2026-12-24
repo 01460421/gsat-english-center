@@ -103,6 +103,7 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   // 學測數學（docs/design/math.md P2）：入口是放寬的列表頁；作答頁與成績頁預設寬度（作答頁在 ≥ lg 自己排右側的題號一覽，
   // 不必收合側邊欄）。成績頁的靜態段 results 在 :paperId 後面，matchPath 要求整段相符，順序不影響。
   ['/math', 'list'],
+  ['/math/units', 'default'],
   ['/math/:paperId', 'default'],
   ['/math/:paperId/results', 'default'],
   // 社會歷屆試題：同數學。

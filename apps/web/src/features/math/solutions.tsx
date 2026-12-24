@@ -1,20 +1,22 @@
 /**
- * 本站詳解（docs/design/math.md §6）：看答案（練習模式）或交卷後才下載 /data/math/solutions/{id}.json。
+ * 本站詳解（docs/design/math.md §6）：看答案（練習模式）或交卷後才下載 /data/math/solutions/{id}.json。依單元練習只下載看過答案的那幾卷。
  * 還沒有詳解的題目顯示「詳解準備中」；詳解檔載入失敗只影響詳解區，題目與批改照常。
  */
-import { mathUnitLabel, type MathItem } from '@gsat/shared';
+import { mathUnitItemKey, mathUnitLabel, type MathItem, type MathSolution } from '@gsat/shared';
 import { Component, createContext, Suspense, use, useMemo, type ReactNode } from 'react';
 import { loadMathSolutions, type MathSolutions } from '../../data/math';
 import { calloutCls } from '../../components/ui/Card';
 import { useAttemptSelector } from '../exams/AttemptContext';
 import { MathMarkdown } from './components/MathMarkdown';
 import { MathText } from './components/MathText';
+import { useMathItemScope } from './itemScope';
 
 const SolutionsContext = createContext<Promise<MathSolutions> | null>(null);
 
 /** 需要時（看過任何一題的答案，或已交卷）才開始下載詳解。 */
 export function SolutionsProvider({ paperId, children }: { paperId: string; children: ReactNode }) {
-  const needed = useAttemptSelector((s) => s.submittedAt !== null || s.revealed.length > 0);
+  const mixed = useMathItemScope() !== null;
+  const needed = useAttemptSelector((s) => s.submittedAt !== null || (mixed ? s.revealed.some((k) => k.startsWith(mathUnitItemKey(paperId, ''))) : s.revealed.length > 0));
   const promise = useMemo(() => (needed ? loadMathSolutions(paperId) : null), [needed, paperId]);
   return <SolutionsContext value={promise}>{children}</SolutionsContext>;
 }
@@ -28,6 +30,21 @@ class SolutionBoundary extends Component<{ children: ReactNode }, { failed: bool
     if (!this.state.failed) return this.props.children;
     return <p className="text-meta text-muted">詳解暫時載入失敗，請重新整理頁面再試一次。</p>;
   }
+}
+
+/** 「已獨立驗算」只給第二位解題者沒看過答案就解出相同結果的題目。 */
+function reviewLabel(sol: MathSolution): string {
+  if (!sol.checked) return 'AI 撰寫';
+  return sol.independent ? 'AI 撰寫・已獨立驗算' : 'AI 撰寫・已重新驗算';
+}
+
+/** 舊課綱的題目超出現行學測範圍時，先說明再看詳解。 */
+function ScopeNote({ scope }: { scope: NonNullable<MathSolution['scope']> }) {
+  return (
+    <p className="text-meta">
+      <strong className="font-semibold">{scope.level === 'out' ? '現行學測不考這個主題' : '部分內容超出現行學測範圍'}</strong>：<MathText text={scope.topic} />。
+    </p>
+  );
 }
 
 function SolutionBody({ promise, item }: { promise: Promise<MathSolutions>; item: MathItem }) {
@@ -44,10 +61,11 @@ function SolutionBody({ promise, item }: { promise: Promise<MathSolutions>; item
     <div className="space-y-2">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta text-muted">
         <span className="font-semibold text-fg">本站詳解</span>
-        <span>{sol.checked ? 'AI 撰寫・已獨立驗算' : 'AI 撰寫'}</span>
+        <span>{reviewLabel(sol)}</span>
         {sol.unit && <span>單元：{mathUnitLabel(sol.unit)}</span>}
         {sol.difficulty && <span>{sol.difficulty}</span>}
       </p>
+      {sol.scope && <ScopeNote scope={sol.scope} />}
       <MathMarkdown md={sol.solution_md} />
       {/* 詳解本文已經有「答案」段落時不再重複。 */}
       {sol.answer_display && !sol.solution_md.includes('**答案**') && (
@@ -63,9 +81,11 @@ function SolutionBody({ promise, item }: { promise: Promise<MathSolutions>; item
 /** 一題的詳解區。 */
 export function SolutionView({ item }: { item: MathItem }) {
   const promise = use(SolutionsContext);
+  const scope = useMathItemScope();
+  const Heading = scope ? 'h3' : 'h4';
   return (
-    <section aria-label={`第 ${item.label} 題詳解`} className={`mt-4 ${calloutCls} lg:p-5`}>
-      <h4 className="sr-only">詳解</h4>
+    <section aria-label={`${scope ? `${scope.paperName} ` : ''}第 ${item.label} 題詳解`} className={`mt-4 ${calloutCls} lg:p-5`}>
+      <Heading className="sr-only">詳解</Heading>
       {promise === null ? (
         <p className="text-meta text-muted">看答案或交卷後顯示。</p>
       ) : (

@@ -11,7 +11,6 @@ import { Suspense, use, useEffect, useId, useMemo, useRef, useState, type RefObj
 import { Link, useNavigate, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { calloutCls } from '../../components/ui/Card';
-import { Select } from '../../components/ui/Field';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
@@ -26,6 +25,7 @@ import { mathItemAnchorId } from './components/MathItem';
 import { Tex } from './components/MathText';
 import { formatDuration } from './components/PaperToolbar';
 import { ClearControl } from './components/ClearControl';
+import { SelfAssess } from './components/SelfAssess';
 import { MathSourceNote, PaperHeader, PaperSections, ReferenceFormulas, goToMathItem, sectionAnchorId } from './components/PaperParts';
 import { SolutionsProvider } from './solutions';
 import { listLinkFor, subjectSearch } from './nav';
@@ -217,32 +217,6 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
         <li>{hasStats ? '全國答對率取自官方統計（多選題是得分率；非選擇題官方沒有公布）。' : '這份卷子的官方答對率尚未整理進來。'}每題的本站詳解在下方，往下捲動即可檢討。</li>
       </ul>
     </section>
-  );
-}
-
-function SelfAssess({ item, value, onChange }: { item: MathItem; value: number | undefined; onChange: (v: number | undefined) => void }) {
-  const id = useId();
-  return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <label htmlFor={id} className="font-semibold">
-        自評分數
-      </label>
-      <Select
-        compact
-        wrapperClassName="w-24"
-        id={id}
-        value={value === undefined ? '' : String(value)}
-        onChange={(e) => onChange(e.currentTarget.value === '' ? undefined : Number(e.currentTarget.value))}
-      >
-        <option value="">未評</option>
-        {Array.from({ length: item.points + 1 }, (_, k) => (
-          <option key={k} value={k}>
-            {k} 分
-          </option>
-        ))}
-      </Select>
-      <span className="text-meta text-muted">／{item.points} 分：看完詳解後，依自己的計算過程與答案給分（只存在這台裝置，不列入自動批改）。</span>
-    </div>
   );
 }
 

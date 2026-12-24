@@ -78,6 +78,8 @@ const ROUTES: Array<[string, string, Who, boolean?]> = [
   ['31-writing-essay-custom', '/writing/essay/custom', 'student'],
   ['31-writing-exemplars', '/writing/essay/exemplars', 'student'],
   ['32-math', '/math', 'anon'],
+  ['32-math-units', '/math/units', 'anon'],
+  ['32-math-units-practice', '/math/units?unit=trigonometry', 'anon'],
   ['32-math-paper', '/math/gsat-matha-115', 'anon'],
   ['32-math-results-none', '/math/gsat-matha-115/results', 'anon'],
   ['33-social', '/social', 'anon'],

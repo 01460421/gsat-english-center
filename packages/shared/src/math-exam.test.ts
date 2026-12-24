@@ -6,7 +6,9 @@ import {
   FILL_CELL_VALUES,
   MATH_GRADE12_UNITS,
   MATH_PAPER_ID_PATTERN,
+  MATH_LEVELS,
   MATH_SUBJECT_LABELS,
+  MATH_UNIT_THEMES,
   MATH_UNIT_LABELS,
   MATH_UNITS,
   choiceAnswerText,
@@ -20,9 +22,12 @@ import {
   gradeSingle,
   isFillCellValue,
   isMathAnswered,
+  isMathLevel,
   mathCorrectRate,
   mathEraOf,
   mathExamKind,
+  mathLevelOf,
+  mathUnitItemKey,
   mathUnitsFor,
   parseFillTemplate,
   referencedTables,
@@ -191,6 +196,21 @@ describe('分科測驗的考科與單元', () => {
     expect(a).toContain('conics');
     expect(b).not.toContain('conics');
   });
+});
+
+describe('依單元練習', () => {
+  it('每個單元剛好在一個主題裡；高三選修的兩組就是 MATH_GRADE12_UNITS', () => {
+    const listed = MATH_UNIT_THEMES.flatMap((t) => [...t.units]);
+    expect([...listed].sort()).toEqual([...MATH_UNITS].sort());
+    const grade12 = MATH_UNIT_THEMES.filter((t) => t.label.startsWith('高三')).flatMap((t) => [...t.units]);
+    expect(grade12.sort()).toEqual([...MATH_GRADE12_UNITS].sort());
+  });
+  it('難度的界線：60%、30%', () => {
+    expect([1, 0.6, 0.59, 0.3, 0.29, 0].map(mathLevelOf)).toEqual(['穩定基礎', '穩定基礎', '進階練習', '進階練習', '超越頂標', '超越頂標']);
+    expect(MATH_LEVELS.every(isMathLevel)).toBe(true);
+    expect(isMathLevel('難')).toBe(false);
+  });
+  it('不同卷的同一個題號不會撞在一起', () => expect(mathUnitItemKey('gsat-matha-115', '3')).not.toBe(mathUnitItemKey('gsat-mathb-115', '3')));
 });
 
 describe('題幹與 template 切分', () => {

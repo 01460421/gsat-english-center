@@ -3,6 +3,7 @@
  * 學測數學與分科測驗數學甲、數學乙歷屆試題（/math）的資料輸出：data/exams/parsed-math/*.json（gsat-math-exam/v1）→ public/data/math/。
  *
  *   math/index.json            每份卷子的摘要（考科、課綱、年度、題數、自動批改滿分、詳解題數、單元統計）
+ *   math/units.json            每一題的單元、題型、答對率、難度（依單元練習用，不必先下載各卷）
  *   math/{id}.json             一份卷子（去掉 sources、extraction；圖的 file 換成相對 /data/ 的網址；官方檔案連結）
  *   math/solutions/{id}.json   本站詳解（data/exams/math-solutions/{id}.json；沒有詳解檔時 items 是空的，畫面顯示「詳解準備中」）
  *   math/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-math/ 原樣複製）
@@ -18,7 +19,7 @@
  * { items: [{ no, solution_md, unit, difficulty: { level, official_p, basis }, answer_display,
  *             check: { official, solver_a, solver_b, agree }, flags: [{ severity, detail }] }] }。
  * 這裡另外寬鬆接受舊的草稿寫法（最上層是陣列、{ items: { "13": {...} } }、difficulty 是字串、flags 是字串、check 是 "pass"）。
- * 舊課綱（100–110）的詳解另排：沒有詳解檔時該卷每題顯示「詳解準備中」。
+ * 沒有詳解檔的卷子，每題顯示「詳解準備中」。
  * 前端型別在 packages/shared/src/math-exam.ts（MathSolution）與 src/data/math.ts。
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -250,6 +251,27 @@ function checkPassed(check, flags = []) {
   return false;
 }
 
+/**
+ * 第二位解題者解題前有沒有看過答案：兩人與官方一致，而且沒有 flag 在 not_blind 列出 solver_b。
+ * @param {unknown} check
+ * @param {unknown[]} flags
+ */
+function solvedBlind(check, flags) {
+  if (!isObject(check) || check.agree !== true) return false;
+  return !flags.some((f) => isObject(f) && Array.isArray(f.not_blind) && f.not_blind.includes('solver_b'));
+}
+
+/**
+ * 舊課綱卷的 curriculum_108 → 畫面用的範圍說明；在範圍內是 null。
+ * @param {unknown} raw
+ * @returns {{ level: 'partial' | 'out', topic: string } | null}
+ */
+function scopeOf(raw) {
+  if (!isObject(raw) || (raw.gsat_scope !== 'partial' && raw.gsat_scope !== 'out')) return null;
+  const topic = optString(raw.outside_topic);
+  return topic === null ? null : { level: raw.gsat_scope, topic: topic.replace(/。$/, '') };
+}
+
 /** @param {unknown} v */
 function optString(v) {
   if (typeof v === 'string' && v.trim() !== '') return v.trim();
@@ -270,7 +292,7 @@ export function normalizeSolutions(raw, itemNos, at) {
   else if (isObject(raw) && Array.isArray(raw.items)) list = raw.items;
   else if (isObject(raw) && isObject(raw.items)) list = Object.entries(raw.items).map(([no, v]) => (isObject(v) && v.no === undefined ? { ...v, no } : v));
   else throw new MathDataError(`${at}：詳解檔要是陣列或 { items }`);
-  /** @type {Record<string, { no: number, unit: string | null, difficulty: string | null, solution_md: string, answer_display: string | null, checked: boolean }>} */
+  /** @type {Record<string, { no: number, unit: string | null, difficulty: string | null, solution_md: string, answer_display: string | null, checked: boolean, independent: boolean, scope: ReturnType<typeof scopeOf> }>} */
   const items = {};
   /** @type {string[]} */
   const skipped = [];
@@ -307,6 +329,8 @@ export function normalizeSolutions(raw, itemNos, at) {
       solution_md: md,
       answer_display: display,
       checked: checkPassed(entry.check, flags),
+      independent: solvedBlind(entry.check, flags),
+      scope: scopeOf(entry.curriculum_108),
     };
   }
   return { items, skipped };
@@ -356,6 +380,38 @@ export function mathPaperSummary(d, solutionCount) {
     sections,
     units,
   };
+}
+
+/** 難度分級的界線（同 packages/shared 的 mathLevelOf）。 @param {number} rate */
+function levelOfRate(rate) {
+  return rate >= 0.6 ? '穩定基礎' : rate >= 0.3 ? '進階練習' : '超越頂標';
+}
+
+/**
+ * 依單元練習的題目索引：一題一列。
+ * @param {JsonObject} d  mathPaperDetail 的結果
+ * @param {JsonObject} solutions  題號 → 詳解
+ */
+export function mathUnitItems(d, solutions) {
+  return /** @type {JsonObject[]} */ (d.sections).flatMap((s) =>
+    /** @type {JsonObject[]} */ (s.groups).flatMap((g) =>
+      /** @type {JsonObject[]} */ (g.items).map((it) => {
+        const rate = isObject(it.stats) && typeof it.stats.P === 'number' ? it.stats.P : null;
+        const solution = solutions[String(it.no)];
+        const written = isObject(solution) && typeof solution.difficulty === 'string' ? solution.difficulty : null;
+        return {
+          paper: d.id,
+          no: it.no,
+          label: it.label,
+          type: it.type,
+          units: isObject(it.tags) && Array.isArray(it.tags.units) ? it.tags.units : [],
+          rate,
+          level: rate === null ? written : levelOfRate(rate),
+          scope: isObject(solution) && isObject(solution.scope) ? solution.scope.level : null,
+        };
+      }),
+    ),
+  );
 }
 
 const SUBJECT_ORDER = Object.fromEntries(Object.keys(SUBJECT_IDS).map((s, i) => [s, i]));
@@ -416,6 +472,9 @@ export function buildMathData(opts) {
         Number(b.year) - Number(a.year) ||
         String(a.id).localeCompare(String(b.id)),
     );
+  const solutionsById = new Map(solutions.map((s) => [s.id, s.items]));
+  const detailById = new Map(papers.map((d) => [d.id, d]));
+  const unitItems = summaries.flatMap((s) => mathUnitItems(/** @type {JsonObject} */ (detailById.get(s.id)), solutionsById.get(String(s.id)) ?? {}));
   for (const [, source] of assets) inputs.push(source);
-  return { inputs, papers, summaries, solutions, assets, warnings };
+  return { inputs, papers, summaries, unitItems, solutions, assets, warnings };
 }
