@@ -195,7 +195,7 @@ export function DataTable<T>({
           <tbody key={group.key || 'all'}>
             {groupBy && (
               <tr>
-                <th scope="rowgroup" colSpan={columns.length} className={`border-b border-line px-3 py-1.5 text-left ${groupRowCls}`}>
+                <th scope="rowgroup" colSpan={columns.length} className={`border-b border-line px-3 py-1.5 text-left lg:bg-transparent lg:px-0 lg:pt-6 lg:text-muted ${groupRowCls}`}>
                   {groupLabel ? groupLabel(group.key) : group.key}
                 </th>
               </tr>
@@ -205,7 +205,7 @@ export function DataTable<T>({
               return (
                 <tr key={rowKey(row)} onClick={link ? onRowClick : undefined} className={link ? 'cursor-pointer hover:bg-surface-2' : ''}>
                   {columns.map((c, i) => (
-                    <td key={c.id} className={`border-b border-line-subtle px-3 py-2 align-middle ${alignCls(c)} ${c.className ?? ''}`}>
+                    <td key={c.id} className={`border-b border-line-subtle px-3 py-2 align-middle lg:first:pl-0 lg:last:pr-0 ${alignCls(c)} ${c.className ?? ''}`}>
                       {i === 0 && link ? (
                         <>
                           <Link

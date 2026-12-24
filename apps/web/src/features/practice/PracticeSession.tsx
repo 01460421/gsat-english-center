@@ -469,7 +469,7 @@ export function GroupSession({
                   </h1>
                 </>
               )}
-              <div className="lg:flex lg:flex-wrap lg:items-baseline lg:gap-x-4">
+              <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-4">
               <div className="flex flex-wrap items-center gap-x-3">
                 <GroupSourceBadge file={file} />
                 <button

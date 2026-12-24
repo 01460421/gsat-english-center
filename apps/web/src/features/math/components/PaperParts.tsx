@@ -46,7 +46,7 @@ export function PaperHeader({ paper, subtitle, compact = false }: { paper: MathP
 export function ReferenceFormulas({ paper }: { paper: MathPaper }) {
   if (paper.reference_formulas.length === 0) return null;
   return (
-    <Disclosure summary="參考公式及可能用到的數值" className="border-y border-line py-1">
+    <Disclosure summary="參考公式及可能用到的數值" className="border-y border-line py-1 lg:border-t-0 lg:pt-0">
       <ul className="space-y-1.5 pb-4 leading-relaxed break-words">
         {paper.reference_formulas.map((f, i) => (
           <li key={i}>
