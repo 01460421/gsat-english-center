@@ -18,6 +18,8 @@
       exam = gsat-math
   分科測驗（108 課綱）：數學甲 111 學年度起、數學乙 114 學年度起
       exam = ast-matha / ast-mathb
+  指定科目考試（舊課綱，分科測驗的前身）：數學甲、數學乙 101–110（不含補考）
+      exam = ast-matha / ast-mathb；非選擇題參考答案只列網址，不下載
   參考資料：學測參考試卷、考試說明、110 試辦考試中的數學檔
       exam = reference-math
   每一年收：試題（PDF＋官方 Word 版）、選擇（填）題答案、答題卷、
@@ -55,6 +57,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_ceec as fc  # noqa: E402  共用函式
+import math_exam_spec as spec  # noqa: E402
 
 PROJECT_ROOT = fc.PROJECT_ROOT
 DEFAULT_MANIFEST = os.path.join(PROJECT_ROOT, "data", "exams", "math-manifest.json")
@@ -65,6 +68,9 @@ AST = fc.SITES["ast"]
 TIER1_MIN = 111
 TIER2_MIN_DEFAULT = 100
 TIER2_MAX = 110
+AST_OLD_MIN = 101  # 指定科目考試（舊課綱）數學甲／乙收錄的最早學年度；101–110
+# 不下載的答案檔（exam, year）：這份卷子的答案只能由解題得到，見 math_exam_spec.AST_KEY_MISSING。
+HELD_ANSWERS = {tuple([k.rsplit("-", 1)[0], int(k.rsplit("-", 1)[1])]) for k in spec.AST_KEY_MISSING}
 
 EXAM_ORDER = {"gsat-matha": 0, "gsat-mathb": 1, "gsat-math": 2, "ast-matha": 3, "ast-mathb": 4,
               "reference-math": 5}
@@ -90,8 +96,13 @@ def exam_key(letter: str) -> str:
 
 
 def ast_exam_of(title: str):
-    """列表標題「115學年度分科測驗－數學甲」→ 'ast-matha'；指考與其他科目回 None。"""
-    m = re.fullmatch(r"\s*\d{3}學年度分科測驗.*－\s*數學\s*([甲乙])\s*", title)
+    """列表標題「115學年度分科測驗－數學甲」「110學年度指定科目考試－數學甲」→ 'ast-matha'。
+
+    110 以前是指定科目考試（舊課綱），用同一組 id。補考（109、93）與其他科目回 None：數學不收補考卷。
+    """
+    if "補考" in title or "補救" in title:
+        return None
+    m = re.fullmatch(r"\s*\d{2,3}學年度(?:分科測驗|指定科目考試).*－\s*數學\s*([甲乙])\s*", title)
     return AST_EXAMS[m.group(1)] if m else None
 
 
@@ -102,6 +113,8 @@ def classify_math_file(label: str, fmt: str):
         return "other", "cover"
     if "答題卷" in label:
         return "other", "answer_sheet"
+    if "非選擇題" in label:  # 指考的「非選擇題參考答案」「非選擇題評分標準說明」：不可以歸到 answer
+        return "scoring", "scoring"
     if "答案" in label:
         return "answer", "answer"
     if "評分" in label:
@@ -229,24 +242,28 @@ def discover_ast():
     for row in fc.crawl_xmfile(AST["papers"]):
         exam = ast_exam_of(row["title"])
         year = fc._roc_year(row["title"])
-        if exam is None or year is None or year < TIER1_MIN:
+        if exam is None or year is None or year < AST_OLD_MIN:
             continue
-        session = "makeup" if ("補考" in row["title"] or "補救" in row["title"]) else "regular"
+        session = "regular"
         for f in row["files"]:
             kind, sub = classify_math_file(f["label"], fc._ext(f["url"]))
             notes = []
             if sub == "paper_word":
                 notes.append("官方提供之 Word 版試題")
             if sub == "scoring":
-                notes.append("非選擇題評分原則：只供內部參考，不得轉載或在網站顯示")
+                notes.append("非選擇題評分原則：只供內部參考，不得轉載或在網站顯示" if year >= TIER1_MIN else
+                             f"{f['label']}：含非選擇題參考答案，不下載、不開啟、不轉載")
+            if sub == "answer" and (exam, year) in HELD_ANSWERS:
+                notes.append("本卷答案只由解題得到：不下載、不開啟（見 docs/ast-math-old-guide.md）")
             items.append(_item(
                 exam=exam, year=year, session=session, kind=kind, subkind=sub,
                 title=f"{row['title']}｜{f['label']}", label=f["label"], url=f["url"],
-                source_page=row["page_url"], note="；".join(notes), list_date=row["date"], tier=1))
+                source_page=row["page_url"], note="；".join(notes), list_date=row["date"],
+                tier=1 if year >= TIER1_MIN else 2))
     fc.log("[discover] 分科測驗統計資料（各科合併檔）")
     for e in fc.crawl_xmdoc_list(AST["stats"]):
         year = fc._roc_year(e["title"])
-        if year is None or year < TIER1_MIN or "分科" not in e["title"]:
+        if year is None or year < AST_OLD_MIN or not re.search("分科|指定科目", e["title"]):
             continue
         _, files = fc.parse_cont_files(fc.get_html(e["url"]))
         for f in files:
@@ -256,8 +273,9 @@ def discover_ast():
                         exam="ast-matha", year=year, kind="stats", subkind=sub,
                         title=f"{e['title']}｜{f['label']}", label=f["label"], url=f["url"],
                         source_page=e["url"],
-                        note=desc + "；各科合併檔，數學甲（114 起另有數學乙）為其中的工作表"
-                                    "（只掛在 ast-matha 下一次）", tier=1))
+                        note=desc + "；各科合併檔，數學甲與數學乙（111–113 沒有數學乙）為其中的工作表"
+                                    "（只掛在 ast-matha 下一次）",
+                        tier=1 if year >= TIER1_MIN else 2))
                     break
     return items
 
@@ -331,7 +349,7 @@ def build_manifest(items):
     return {
         "generated_at": _dt.date.today().isoformat(),
         "description": "大考中心數學考科下載清單：108 課綱學測數學A、數學B（111 起）、分科測驗數學甲"
-                       "（111 起）與數學乙（114 起）、舊課綱學測數學（第二層，100–110），含試題、選擇（填）題答案、答題卷、非選擇題評分原則"
+                       "（111 起）與數學乙（114 起）、指定科目考試數學甲／乙（101–110）、舊課綱學測數學（第二層，100–110），含試題、選擇（填）題答案、答題卷、非選擇題評分原則"
                        "（只供內部參考）與試題統計；另收參考試卷、試辦考試與考試說明中的數學檔。",
         "source_site": fc.BASE,
         "tool": "tools/fetch_ceec_math.py",
@@ -339,10 +357,10 @@ def build_manifest(items):
                      "（data/raw 不進版控）",
         "fields": {
             "exam": "gsat-matha=學測數學A；gsat-mathb=學測數學B；gsat-math=舊課綱學測數學；"
-                    "ast-matha=分科測驗數學甲；ast-mathb=分科測驗數學乙；"
+                    "ast-matha=分科測驗數學甲（110 以前為指定科目考試）；ast-mathb=分科測驗數學乙（同左）；"
                     "reference-math=參考試卷／試辦考試／考試說明",
             "year": "民國學年度；reference-math 為適用／施測學年度",
-            "tier": "1=108 課綱數A／數B、分科數甲／數乙（111 起，要結構化）；2=舊學測數學（100–110，只下載）；"
+            "tier": "1=108 課綱數A／數B、分科數甲／數乙（111 起，要結構化）；2=舊課綱（學測數學 100–110、指考數學甲／乙 101–110）；"
                     "3=參考資料",
             "session": "regular 或 makeup",
             "kind": "paper|answer|scoring|stats|other",
@@ -434,6 +452,14 @@ def _select(items, args):
         if args.kind and it["kind"] not in args.kind:
             continue
         if args.year and it["year"] not in args.year:
+            continue
+        # 非選擇題參考答案、評分原則、解析：要明講 --kind scoring 才會選到
+        if it.get("subkind") in NO_REPUBLISH_SUBKINDS and it["kind"] not in (args.kind or ()):
+            continue
+        # 指考（101–110）的非選擇題參考答案與保留不開的答案檔：任何情況都不下載
+        if it["exam"] in AST_EXAMS.values() and it["year"] < TIER1_MIN and (
+                it["kind"] == "scoring" or
+                (it["kind"] == "answer" and (it["exam"], it["year"]) in HELD_ANSWERS)):
             continue
         out.append(it)
     return out[: args.limit] if args.limit else out

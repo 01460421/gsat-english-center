@@ -51,8 +51,9 @@ describe.skipIf(files.length === 0)('data/exams/parsed-math', () => {
     expect(paper.exam).toBe(mathExamKind(paper.subject));
     expect(Number.isInteger(paper.year)).toBe(true);
     const units: readonly string[] = mathUnitsFor(paper.subject);
-    // 課綱：資料明寫 era，而且和考科一致（舊課綱＝subject math）。
-    expect(paper.era).toBe(paper.subject === 'math' ? '舊課綱' : '108課綱');
+    // 課綱：資料明寫 era，110 學年度以前是舊課綱（學測數學、指定科目考試數學甲與數學乙）。
+    expect(paper.era).toBe(paper.year <= 110 ? '舊課綱' : '108課綱');
+    const oldAst = paper.exam === 'ast' && paper.year <= 110;
     expect(mathEraOf(paper)).toBe(paper.era);
     for (const section of paper.sections) {
       expect(MATH_SECTION_TYPES).toContain(section.type);
@@ -65,7 +66,10 @@ describe.skipIf(files.length === 0)('data/exams/parsed-math', () => {
       const at = `${paper.id} 第 ${item.label} 題`;
       expect(MATH_ITEM_TYPES, at).toContain(item.type);
       expect(item.points, at).toBeGreaterThan(0);
-      for (const u of item.tags.units) expect(units, at).toContain(u);
+      // 指定科目考試的題目超出現行範圍時（syllabus），可以標現行考科沒有的單元。
+      if (oldAst) expect(['in', 'partial', 'out'], at).toContain(item.syllabus?.scope);
+      else expect(item.syllabus, at).toBeUndefined();
+      if (!oldAst || item.syllabus?.scope === 'in') for (const u of item.tags.units) expect(units, at).toContain(u);
       const fills = splitMathStem(item.stem).filter((t) => t.kind === 'fill').length;
       expect(fills, at).toBe(item.type === 'fill' ? 1 : 0);
       for (const k of referencedTables(item.stem)) expect(k, at).toBeLessThanOrEqual(item.tables.length);

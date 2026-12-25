@@ -9,8 +9,10 @@ import { PaperToolbar } from './PaperToolbar';
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */
 export function submitMathAttempt(store: AttemptStore, paper: MathPaper, reason: 'manual' | 'timeout'): void {
-  const score = scoreMathPaper(paper, store.getState().answers);
-  store.submit(reason, { earned: score.earned, autoMax: score.autoMax });
+  store.submit(reason, (answers) => {
+    const score = scoreMathPaper(paper, answers);
+    return { earned: score.earned, autoMax: score.autoMax };
+  });
 }
 
 export function MathToolbar({ paper, onSubmitted }: { paper: MathPaper; onSubmitted: () => void }) {

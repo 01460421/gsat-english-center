@@ -1,0 +1,1253 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "composition",
+ "overview": "這個單元教你看懂題目要什麼，再用兩段英文把話說清楚。作文 20 分，占全卷五分之一，是單一題目裡最重的一題。它不需要很多難字，需要的是回答每個任務、寫出具體的事、句子寫對。每一步都可以分開練習，不必每次都寫完整篇。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①每年一題，20 分，至少 120 個單詞，五年都附圖片、都指定「文分兩段」。②第一段多半描述圖片或說明現象，第二段每年不同：111 年理想公園與理由、112 年誤會的經驗與化解方法、113 年機器人幫手的特質與分工、114 年對颱風假的看法與經驗、115 年養寵物現象的原因與影響。③112、114、115 年的提示都提到自己或親友的經驗（115 年寫「經驗或觀察」）。④主題都是學生熟悉的生活議題，不需要專門知識。⑤分數：到考者中，拿到 10 分以上的占 36.8% 到 44.2%，15 分以上占 5.3% 到 8.3%；每年約一成是 0 分。⑥圖表題在這五年沒有出過，但 103、108 年指考和 111 年起適用的參考試卷有出；連環圖故事最後一次在 106 年學測，信件在 101 年。",
+ "prerequisites": [
+  "會寫有主詞和動詞的完整句子；不熟的話，先看「句子結構」單元",
+  "分得出現在式、過去式和現在完成式的用法；不熟的話，先看「時態與語態」單元",
+  "會用 because、although、however 連接句子；不熟的話，先看「轉折詞與連貫」單元",
+  "能把一句中文換成正確的英文句子；不熟的話，先看「中譯英」單元"
+ ],
+ "skills": [
+  {
+   "id": "read_prompt",
+   "name": "審題：把提示拆成任務"
+  },
+  {
+   "id": "plan",
+   "name": "構思與兩段大綱"
+  },
+  {
+   "id": "describe",
+   "name": "描述與比較圖片"
+  },
+  {
+   "id": "chart",
+   "name": "描述圖表數據"
+  },
+  {
+   "id": "topic_sentence",
+   "name": "主題句與結尾句"
+  },
+  {
+   "id": "support",
+   "name": "具體細節與例子"
+  },
+  {
+   "id": "experience",
+   "name": "寫一次親身經驗"
+  },
+  {
+   "id": "opinion",
+   "name": "看法、原因、影響與做法"
+  },
+  {
+   "id": "imagine",
+   "name": "想像與理想設計"
+  },
+  {
+   "id": "coherence",
+   "name": "句子之間的連貫"
+  },
+  {
+   "id": "style",
+   "name": "句型變化與用字"
+  },
+  {
+   "id": "edit",
+   "name": "檢查與修改"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先審題：提示裡有幾個任務，文章就要回答幾件事",
+   "body": "動筆前，把提示中的動作詞圈出來：描述、說明、舉例、比較、提出。每圈一個，就是一個任務。英文再好，漏掉一個任務，內容就不完整。",
+   "points": [
+    "看清楚哪個任務在第一段，哪個在第二段。放錯段落，讀者會以為你沒寫。",
+    "數量也是要求。「一至二例」寫一個就可以；「二個面向」就要寫兩個。",
+    "「你或親友的經驗」表示一定要有一件發生過的事，只講道理不算。",
+    "「可能的影響」用 may、might、can；「你的看法」要有明確的立場。",
+    "進階：看任務之間怎麼連。115 年先描述現象，再談原因和影響；第一段選來描述的重點，最好就是第二段要解釋的東西。"
+   ],
+   "skill": "read_prompt",
+   "figure": {
+    "src": "figures/composition/split.svg",
+    "alt": "把一則修理物品的作文提示拆成四個任務，第一段兩個、第二段兩個"
+   },
+   "table": {
+    "head": [
+     "學年度",
+     "第一段要做什麼",
+     "第二段要做什麼"
+    ],
+    "rows": [
+     [
+      "111 公園",
+      "描述兩張圖中公園的特色",
+      "理想公園的樣貌＋理由"
+     ],
+     [
+      "112 表情符號",
+      "為什麼受歡迎＋舉例說明功能",
+      "親友或自己的誤會經驗＋化解方法"
+     ],
+     [
+      "113 青少年困擾",
+      "選一個最想解決的問題＋原因",
+      "機器人幫手的特質＋怎麼分工"
+     ],
+     [
+      "114 颱風假",
+      "描述對比圖的兩種情景",
+      "對放颱風假的看法＋經驗"
+     ],
+     [
+      "115 養寵物",
+      "描述圖片呈現的現象",
+      "原因＋可能的影響"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看懂分數從哪裡來：四個面向",
+   "body": "本站的作文自評分成內容、組織、文法句構、字彙拼字四個面向，每個 0 到 5 分，加起來 20 分。先把最容易補的那一項補起來，比背十個難字有用。",
+   "points": [
+    "內容：每個任務都有回答，而且有具體的例子。",
+    "組織：照要求分兩段，每段只談一件大事，句子接得起來。",
+    "文法句構：先求動詞時態、單複數、句子完整都正確，再求句型有變化。",
+    "字彙拼字：用你確定會拼、確定會用的字，避免同一個字一直出現。",
+    "進階：四項會互相影響。內容具體，用字自然會變多；句子都能連起來，句型也自然會有變化。"
+   ],
+   "skill": "edit",
+   "figure": {
+    "src": "figures/composition/exam.svg",
+    "alt": "111 到 115 學年度英文作文 10 分以上與 15 分以上考生比例的長條圖"
+   },
+   "table": {
+    "head": [
+     "現在的程度",
+     "先做這件事"
+    ],
+    "rows": [
+     [
+      "寫不滿 120 字",
+      "每個任務寫滿 3 到 4 句，先不管句型；沒話說就回答「誰、哪裡、什麼時候、做了什麼」"
+     ],
+     [
+      "寫得滿，但錯很多",
+      "句子寫短一點，寫完逐句檢查動詞"
+     ],
+     [
+      "錯很少，但很平淡",
+      "每段加一個看得見的細節，再檢查結尾的想法是不是從你寫的那件事來的"
+     ],
+     [
+      "內容和文法都穩",
+      "修主題句、結尾句，合併太短的句子"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時間：先想 8 分鐘，再寫 17 分鐘",
+   "body": "英文考科一共 100 分鐘，還有選擇題、混合題和中譯英。平常練習時，把作文控制在 30 分鐘，包含審題和檢查。這是本站建議的分配，可以依自己的速度調整。",
+   "points": [
+    "審題 3 分鐘：圈任務、看圖。",
+    "大綱 5 分鐘：每個任務寫下 2 到 3 個英文單字或片語。",
+    "寫作 17 分鐘：照大綱造句，卡住時換一個簡單的說法。",
+    "檢查 5 分鐘：看動詞、單複數和拼字，不要在這時候重寫整段。",
+    "時間快不夠時，先補沒回答的任務，再補結尾。兩段都有內容，比第一段寫得很漂亮重要。"
+   ],
+   "skill": "plan",
+   "figure": {
+    "src": "figures/composition/time.svg",
+    "alt": "30 分鐘的時間軸：審題 3 分鐘、大綱 5 分鐘、寫作 17 分鐘、檢查 5 分鐘"
+   },
+   "table": null
+  },
+  {
+   "title": "大綱：兩段、十個格子",
+   "body": "一段大約五到八句：主題句、重點、細節、另一個重點、細節或結尾。先把格子填滿，寫的時候就不會離題，也不會寫到一半沒話說。",
+   "points": [
+    "主題句放在段落開頭，告訴讀者這一段要說什麼。例：There are two main reasons why people now wear earphones almost everywhere.",
+    "主題句的範圍要剛好。Earphones are popular. 太寬；My earphones are white. 太窄，後面沒東西可寫。",
+    "結尾句回答題目最後問的事，不要突然談起新的話題。",
+    "字數的算法：10 到 12 句、每句 12 到 15 個字，大約就是 120 到 180 個字。",
+    "進階：第二段通常要寫的東西比較多。如果第一段已經寫了八句，就該收尾了。"
+   ],
+   "skill": "plan",
+   "figure": {
+    "src": "figures/composition/outline.svg",
+    "alt": "兩段式大綱圖，每一段有五個格子，標出每一句的工作"
+   },
+   "table": null
+  },
+  {
+   "title": "描述圖片：先說全景，再說最重要的動作",
+   "body": "讀者看不到圖，所以第一句要說這是什麼地方、發生什麼事。接著挑兩、三個和主題有關的細節，不用把每個東西都列出來。",
+   "points": [
+    "圖裡正在做的動作用現在進行式：Four students **are sitting** at a table. 狀態用現在式：Their phones **are** in a basket.",
+    "There is／are 後面已經有動詞了，人的動作要用 V-ing：There **are** two boys **waiting** outside.",
+    "比較兩張圖，先說共同點，再說不同點，最後說不同點代表什麼。只寫「圖 A 有……，圖 B 有……」是兩張清單，不是比較。",
+    "看不出來的事，用 seem 或 may 表示推測：They **seem** to be bored.",
+    "圖有三張以上時，不要一張寫一句地唸過去。先找共同點，用一句話說出整個現象，再挑兩張當例子。提示要你「選一個」時，就只寫那一個。",
+    "進階：把推測寫在看得到的證據後面。Their food is untouched, **which suggests that** they care more about their screens."
+   ],
+   "skill": "describe",
+   "figure": null,
+   "table": {
+    "head": [
+     "要說什麼",
+     "可以用的句子"
+    ],
+    "rows": [
+     [
+      "整張圖",
+      "The picture shows a group of students having lunch."
+     ],
+     [
+      "位置",
+      "In the background, …／On the left, …／Next to the window, …"
+     ],
+     [
+      "兩圖相同",
+      "Both pictures show four students sharing a table."
+     ],
+     [
+      "兩圖不同",
+      "In Picture A, no one is talking. In Picture B, **by contrast**, everyone is chatting."
+     ],
+     [
+      "以前和現在不同",
+      "People **used to** eat at home on weekdays, **but now** many families buy dinner on the way back."
+     ],
+     [
+      "合成一句",
+      "**While** the students in Picture A look at their phones, those in Picture B talk to one another."
+     ],
+     [
+      "推測",
+      "It seems that …／They appear to be …"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "具體細節：把形容詞換成看得見的事",
+   "body": "kind、happy、interesting 只是結論。讀者要看到動作、東西、數字或一句話，才會相信你的結論。",
+   "points": [
+    "寫完一句，問自己：誰？什麼時候？在哪裡？怎麼做？挑一個答案，寫成下一句。",
+    "一個例子講清楚，勝過三個例子只提名字。",
+    "數字要合理。可以寫 I waited for forty minutes，不要編 According to a survey, 90% of students …。沒看過的調查不要寫。",
+    "一句對話或一個小動作，就能讓經驗變真實：She had tried to tell me twice, but I had only nodded at my screen.",
+    "進階：選和主題有關的細節。寫外婆很慷慨，要寫她把傘借給別人，不必寫她穿什麼顏色的衣服。"
+   ],
+   "skill": "support",
+   "figure": {
+    "src": "figures/composition/ladder.svg",
+    "alt": "四階的階梯圖，從 My grandmother is kind 一路變成有雨傘和店門口的具體句子"
+   },
+   "table": null
+  },
+  {
+   "title": "寫一次經驗：背景、經過、轉折、現在",
+   "body": "題目要「經驗」時，寫一次特定的事件，不要寫每天的習慣。四步就夠：什麼時候在哪裡、發生什麼、哪一刻改變了、現在怎麼想。",
+   "points": [
+    "開頭用時間把讀者帶進去：Last spring, …／One afternoon in tenth grade, …。中文的「有一次」可以說 once 或 one day。",
+    "事件用過去式。比那件事更早發生的，用過去完成式：I learned that her grandfather **had been** in the hospital for weeks.",
+    "過去的習慣用 used to 或 always＋過去式，要和「那一次」分開。",
+    "結尾從事件走到想法：Since then, …／This experience taught me that …。",
+    "進階：想法要從事件長出來。寫的是朋友難過、自己沒發現，結論就談聽別人說話，不要突然談到保護環境。"
+   ],
+   "skill": "experience",
+   "figure": {
+    "src": "figures/composition/tense.svg",
+    "alt": "四種內容對應的時態：圖片用現在式、經驗用過去式、持續到現在用現在完成式、想像用 would"
+   },
+   "table": {
+    "head": [
+     "步驟",
+     "例句"
+    ],
+    "rows": [
+     [
+      "背景",
+      "In tenth grade, I spent every lunch break watching short videos next to my friend Mia."
+     ],
+     [
+      "經過",
+      "One afternoon, she suddenly burst into tears."
+     ],
+     [
+      "轉折",
+      "Only then did I learn that her grandfather had been in the hospital for weeks."
+     ],
+     [
+      "現在",
+      "Since then, we have kept our phones in our bags until we finish eating."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "原因、影響、看法、做法：說了主張，就要有支持",
+   "body": "抽象的題目，每個重點照「主張、解釋、例子」寫三句。只寫主張，段落會像口號。",
+   "points": [
+    "原因和影響不要混在一起。原因在現象之前，影響在現象之後。寫之前先畫一條線：原因 → 現象 → 影響。",
+    "看法要選邊。可以承認另一邊有道理，但最後要回到自己的立場：Admittedly, …. Still, ….",
+    "提出做法時，說清楚誰、做什麼、怎麼做。We should solve this problem. 沒有說出任何做法。",
+    "把話說準：不是每個人都這樣，就用 many、some、often、may，少用 everyone、always。",
+    "進階：影響可以分對象寫，例如對自己、對別人，或分成好處和壞處，兩句就有不同的角度。"
+   ],
+   "skill": "opinion",
+   "figure": null,
+   "table": {
+    "head": [
+     "任務",
+     "句子框架",
+     "例句"
+    ],
+    "rows": [
+     [
+      "原因",
+      "One reason why … is that …",
+      "One reason why people wear earphones is that public places are noisy."
+     ],
+     [
+      "影響",
+      "… lead to …／As a result, …",
+      "This habit can lead to accidents on busy streets."
+     ],
+     [
+      "看法",
+      "I believe that …, because …",
+      "I believe that students should plan their own trips, because they remember what they choose."
+     ],
+     [
+      "讓步",
+      "Admittedly, …. Still, …",
+      "Admittedly, some plans fail. Still, we learn from them."
+     ],
+     [
+      "做法",
+      "by＋V-ing／so that",
+      "Drivers could help **by announcing** each stop twice **so that** no one misses it."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "想像題：用 would，每個設計都配一個理由",
+   "body": "111 年的理想公園、113 年的機器人幫手，都要你想像還不存在的東西。寫三個特色，每個特色後面馬上說為什麼需要它。",
+   "points": [
+    "現在不存在的東西，用 would：My ideal bus stop **would have** a roof wide enough for ten people.",
+    "條件句：If I **could** redesign the stop, I **would** … 。if 子句裡不放 would。",
+    "理由要從問題來。先說現在哪裡不好，再說你的設計怎麼解決。",
+    "整段的 would 要前後一致。不要第一句用 would，第二句突然變成 will。",
+    "題目問「怎麼分工」時，兩邊都要寫：它做什麼、我做什麼。只寫機器人很厲害，等於漏掉一半。用 while 可以一句說完。",
+    "進階：把特色照重要性或使用順序排列，讀者才不會覺得在看購物清單。"
+   ],
+   "skill": "imagine",
+   "figure": null,
+   "table": {
+    "head": [
+     "現在的問題",
+     "我的設計",
+     "合成句子"
+    ],
+    "rows": [
+     [
+      "下雨會淋濕",
+      "寬屋頂",
+      "A wide roof would keep passengers dry, because the present one covers only two people."
+     ],
+     [
+      "老人坐下後不好起身",
+      "有扶手的椅子",
+      "There would be seats with arms so that older people could stand up easily."
+     ],
+     [
+      "看不到站牌",
+      "按鈕語音",
+      "By pressing a button, blind passengers would hear which bus was coming."
+     ],
+     [
+      "常常忘記交作業",
+      "會提醒的機器人",
+      "The robot **would remind** me of each deadline, **while I would** still do the work myself."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "連貫：讓下一句接住上一句",
+   "body": "連貫主要靠「說到的東西接得起來」，不只靠轉折詞。每一句開頭最好是前一句提過的人或事。",
+   "points": [
+    "用代名詞或 this＋名詞接回去：We missed one bus. **This mistake** taught us to check the schedule.",
+    "列舉時，先預告再分點：There are two reasons. First, …. Second, ….",
+    "全篇轉折詞四到六個就夠（本站建議）。每一句都用 Moreover、Therefore 開頭，讀起來反而一頓一頓的。",
+    "第二段開頭要回頭看第一段：I would choose the lunchtime in Picture B …。",
+    "進階：換字也能連貫。argue 換成 this argument，late 換成 the delay，把前一句的動詞或形容詞變成名詞。"
+   ],
+   "skill": "coherence",
+   "figure": null,
+   "table": {
+    "head": [
+     "關係",
+     "可以用的字"
+    ],
+    "rows": [
+     [
+      "補充",
+      "also、in addition、besides"
+     ],
+     [
+      "對比",
+      "however、by contrast、while"
+     ],
+     [
+      "因果",
+      "so、therefore、as a result"
+     ],
+     [
+      "舉例",
+      "for example、such as"
+     ],
+     [
+      "時間",
+      "at first、after that、since then"
+     ],
+     [
+      "讓步",
+      "although、admittedly、still"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "句型變化：把短句合起來，不是硬塞難句型",
+   "body": "一篇裡有短句也有長句，讀起來最舒服。最實用的四招是：副詞子句、關係子句、分詞構句、with 片語。",
+   "points": [
+    "先寫對，再合併。合併以後動詞沒把握，就保留兩個短句。",
+    "倒裝和強調句一篇一次就好，用在真的要強調的地方：Not until that afternoon did I notice her tears.",
+    "分詞構句的主詞要和主要子句相同。Walking home, **the rain** started. 錯，因為走路的不是雨；要寫 While I was walking home, the rain started.",
+    "句首換花樣：時間、地點、副詞子句、主詞，輪流用。",
+    "分詞構句就是主詞相同時，把其中一個動詞改成 V-ing，少寫一次主詞：He sat by the window. ＋ He read a comic. → He sat by the window, **reading** a comic.",
+    "進階：最重要的一句故意寫短。長句之後接 I felt terrible.，效果更強。"
+   ],
+   "skill": "style",
+   "figure": null,
+   "table": {
+    "head": [
+     "方法",
+     "原來的兩句",
+     "合併以後"
+    ],
+    "rows": [
+     [
+      "副詞子句",
+      "It was raining. We kept walking.",
+      "Although it was raining, we kept walking."
+     ],
+     [
+      "關係子句",
+      "I have a cousin. She repairs bicycles.",
+      "I have a cousin who repairs bicycles."
+     ],
+     [
+      "分詞構句",
+      "He sat by the window. He read a comic.",
+      "He sat by the window, reading a comic."
+     ],
+     [
+      "with＋名詞＋分詞／介系詞片語",
+      "She listened. Her eyes were closed.",
+      "She listened with her eyes closed."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "用字：先準確，再豐富",
+   "body": "會用的常見字，比不確定的難字安全。同一個字出現第三次時，再找替換的說法。",
+   "points": [
+    "good、bad、very、thing 可以換成更準的字：a **useful** app、a **noisy** street、**exhausted**。",
+    "搭配詞要整組記：**make** a decision、**do** homework、**take** responsibility、**play** a role、**raise** awareness。",
+    "不會寫的字，換個方法說：它是哪一類＋做什麼用。",
+    "不要逐字翻譯中文。「看手機」是 look at one's phone；「開燈」是 turn on the light，不是 open the light。",
+    "進階：換字時看對象和程度。famous 是有名，notorious 是惡名昭彰；不是每個同義字都能互換。"
+   ],
+   "skill": "style",
+   "figure": null,
+   "table": {
+    "head": [
+     "不會寫的字",
+     "換個說法"
+    ],
+    "rows": [
+     [
+      "販賣機 vending machine",
+      "a machine that sells drinks"
+     ],
+     [
+      "輪椅 wheelchair",
+      "a chair with wheels for people who cannot walk"
+     ],
+     [
+      "拖延 procrastinate",
+      "keep putting things off"
+     ],
+     [
+      "同理心 empathy",
+      "the ability to understand how others feel"
+     ],
+     [
+      "斑馬線 crosswalk",
+      "the place where people cross the street"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "其他題型：圖表、信件、看圖說故事",
+   "body": "111 到 115 年每年都是「圖片＋兩段」。圖表題在 103、108 年指考和 111 年起適用的參考試卷出現過；信件和連環圖是更早的學測題型。學會規則，遇到就不會慌。",
+   "points": [
+    "圖表：先說圖表的主題，再說最高、最低和一個明顯的差距，不要照順序唸完每個數字。",
+    "百分比的寫法：38 percent **of the students** ask a classmate. percent 後面不加 s。",
+    "信件：有稱呼、目的、內容和署名。題目給了假名，就用題目給的名字，不要寫自己的真名。",
+    "故事：用過去式，先決定結局，再回頭寫前三張圖。結局要用到前面出現過的人或東西。",
+    "進階：圖表題的第二段常問「你自己和圖表有什麼不同」，第一段就先選好等一下要拿來比較的那一項。"
+   ],
+   "skill": "chart",
+   "figure": null,
+   "table": {
+    "head": [
+     "題型",
+     "開頭可以這樣寫",
+     "時態"
+    ],
+    "rows": [
+     [
+      "圖表",
+      "The chart shows how students …",
+      "現在式（沒有過去年份時）"
+     ],
+     [
+      "信件",
+      "Dear Ken, I am writing to …",
+      "看內容決定"
+     ],
+     [
+      "故事",
+      "It was already dark when Amy got on the bus.",
+      "過去式"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "檢查：一次只看一種錯",
+   "body": "從頭讀到尾，什麼都想看，就什麼都看不到。用五分鐘分幾輪，每輪只找一種。",
+   "points": [
+    "第一輪，任務：提示裡圈出來的動作詞，每個都找得到對應的句子嗎？",
+    "第二輪，動詞：每一句都有一個主要動詞嗎？時態對嗎？第三人稱單數有沒有加 s？",
+    "第三輪，名詞：可數名詞單數前面有沒有 a、the 或 my？複數有沒有加 s？",
+    "第四輪，標點與大寫：兩個完整句之間不能只有逗號；because 開頭的子句不能自己成一句。",
+    "第五輪，拼字：只看你自己常錯的字。平常就把它們記在一張清單上。",
+    "進階：從最後一句往前讀，比較不會被內容帶走，容易看到文法錯。"
+   ],
+   "skill": "edit",
+   "figure": null,
+   "table": {
+    "head": [
+     "常見的錯",
+     "改成"
+    ],
+    "rows": [
+     [
+      "There are many people like it.",
+      "Many people like it."
+     ],
+     [
+      "Because it is cheap.（自成一句）",
+      "I chose it because it is cheap."
+     ],
+     [
+      "It was late, we went home.",
+      "It was late, so we went home."
+     ],
+     [
+      "He suggested me to go.",
+      "He suggested that I go."
+     ],
+     [
+      "I am agree with you.",
+      "I agree with you."
+     ],
+     [
+      "It let me happy.",
+      "It makes me happy."
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "The picture shows ＋ 名詞 ＋ V-ing",
+   "formula": null,
+   "meaning": "圖片中有人正在做某事。例：The picture shows an old man **feeding** pigeons in a park. 中譯：圖中有位老先生正在公園餵鴿子。",
+   "condition": "shows 後面是名詞；要接完整句子時，用 The picture shows **that** …。V-ing 指動詞加 ing；後面各條的 S 指主詞，to V 指 to 加原形動詞，p.p. 指過去分詞"
+  },
+  {
+   "term": "There is／are ＋ 名詞 ＋ V-ing",
+   "formula": null,
+   "meaning": "有人正在做某事。例：There are two children **flying** a kite. 中譯：有兩個小孩正在放風箏。",
+   "condition": "動詞已經是 is／are，不可以再寫 There are two children fly"
+  },
+  {
+   "term": "in the foreground／background",
+   "formula": null,
+   "meaning": "在前景／背景。例：**In the background**, a bus is leaving. 中譯：背景裡有一輛公車正要離開。",
+   "condition": "in 不能換成 on；左右邊用 on the left／right"
+  },
+  {
+   "term": "while／by contrast",
+   "formula": null,
+   "meaning": "對比兩邊。例：Tom drives to work, **while** his sister cycles. 中譯：Tom 開車上班，他的姊姊則騎腳踏車。",
+   "condition": "while 連接兩個子句；by contrast 是副詞，前面要先斷句或用分號"
+  },
+  {
+   "term": "seem to V／It seems that …",
+   "formula": null,
+   "meaning": "似乎。例：The girl **seems to be** lost. 中譯：那個女孩好像迷路了。",
+   "condition": "用在推測；圖片裡看得到的事實不用加 seem"
+  },
+  {
+   "term": "One reason why … is that …",
+   "formula": null,
+   "meaning": "其中一個原因是……。例：**One reason why** I like this shop **is that** the owner remembers my name. 中譯：我喜歡這家店的一個原因是老闆記得我的名字。",
+   "condition": "is 後面用 that，不要用 because"
+  },
+  {
+   "term": "lead to／result in ＋ 名詞或 V-ing",
+   "formula": null,
+   "meaning": "導致。例：Too little sleep can **lead to** poor memory. 中譯：睡太少會導致記憶力變差。",
+   "condition": "主詞是原因，後面是結果；result from 的方向相反"
+  },
+  {
+   "term": "affect（動詞）／effect（名詞）",
+   "formula": null,
+   "meaning": "影響。例：Noise **affects** our sleep. Noise has an **effect on** our sleep. 中譯：噪音影響我們的睡眠。（兩句意思相同）",
+   "condition": "have an effect 後面接 on"
+  },
+  {
+   "term": "a growing number of ＋ 複數名詞",
+   "formula": null,
+   "meaning": "愈來愈多的。例：**A growing number of** families **are** growing vegetables on their roofs. 中譯：愈來愈多家庭在屋頂種菜。",
+   "condition": "動詞用複數；the number of … 的動詞才用單數"
+  },
+  {
+   "term": "… percent of ＋ 名詞",
+   "formula": null,
+   "meaning": "百分之……的。例：Twelve **percent of the students** ask a teacher. 中譯：百分之十二的學生會問老師。",
+   "condition": "動詞看 of 後面的名詞；句子開頭的數字要拼出來"
+  },
+  {
+   "term": "used to ＋ 原形動詞",
+   "formula": null,
+   "meaning": "以前常常（現在不會了）。例：I **used to skip** breakfast. 中譯：我以前常常不吃早餐。",
+   "condition": "be used to＋V-ing 是「習慣於」，意思不同"
+  },
+  {
+   "term": "It was not until … that …",
+   "formula": null,
+   "meaning": "直到……才……。例：**It was not until** the bell rang **that** I noticed the time. 中譯：直到鐘響，我才注意到時間。",
+   "condition": "that 後面用肯定句，不要再加 not"
+  },
+  {
+   "term": "Since then, S ＋ have p.p.",
+   "formula": null,
+   "meaning": "從那時起到現在。例：**Since then**, I **have** always **checked** the stove before leaving. 中譯：從那時起，我出門前一定會檢查瓦斯爐。",
+   "condition": "搭配現在完成式；敘述到現在還持續的改變"
+  },
+  {
+   "term": "This experience taught me that …",
+   "formula": null,
+   "meaning": "這次經驗讓我學到……。例：**This experience taught me that** asking for help is not a weakness. 中譯：這次經驗讓我學到，開口求助並不是軟弱。",
+   "condition": "that 後面寫具體的想法，不要只寫 a lot"
+  },
+  {
+   "term": "make ＋ 受詞 ＋ 形容詞／原形動詞",
+   "formula": null,
+   "meaning": "使……。例：The joke **made** everyone **laugh**. The news **made** me **nervous**. 中譯：那個笑話讓大家都笑了。那個消息讓我很緊張。",
+   "condition": "不可以寫 let me nervous；let 是「允許、讓」，後面接原形動詞"
+  },
+  {
+   "term": "人 ＋ -ed／事物 ＋ -ing",
+   "formula": null,
+   "meaning": "感到……的／令人……的。例：The game was **exciting**, and we were **excited**. 中譯：比賽很刺激，我們都很興奮。",
+   "condition": "scary 是「可怕的」，形容讓人害怕的事物；人害怕用 scared 或 afraid"
+  },
+  {
+   "term": "Admittedly, …. Still, ….",
+   "formula": null,
+   "meaning": "的確……；不過……。例：**Admittedly**, trains are slow. **Still**, they let me rest. 中譯：火車的確慢；不過，它讓我可以休息。",
+   "condition": "先承認對方的道理，再回到自己的立場；重點在後句"
+  },
+  {
+   "term": "If I could …, I would …",
+   "formula": null,
+   "meaning": "如果我可以……，我會……。例：**If I could** change one rule, **I would** let students choose their seats. 中譯：如果我能改一條規定，我會讓學生自己選座位。",
+   "condition": "和現在事實相反；if 子句裡用 could，不用 would"
+  },
+  {
+   "term": "so that ＋ S ＋ can／could／would",
+   "formula": null,
+   "meaning": "以便、為了讓。例：We left early **so that** we **could** get good seats. 中譯：我們提早出發，這樣才能坐到好位子。",
+   "condition": "so … that … 是「如此……以致於」，不要弄混"
+  },
+  {
+   "term": "by ＋ V-ing",
+   "formula": null,
+   "meaning": "藉由……。例：We can save water **by taking** shorter showers. 中譯：洗澡洗快一點，就可以省水。",
+   "condition": "寫做法時最好用；through 後面多接名詞"
+  },
+  {
+   "term": "with ＋ 名詞 ＋ 分詞／形容詞／介系詞片語",
+   "formula": null,
+   "meaning": "附帶的樣子。例：He waited **with his hands in his pockets**. 中譯：他雙手插在口袋裡等著。",
+   "condition": "with 片語裡沒有主要動詞，不能寫 with his hands are …"
+  },
+  {
+   "term": "What … most is that …",
+   "formula": null,
+   "meaning": "最……的是……。例：**What surprised me most was that** nobody complained. 中譯：最讓我驚訝的是，沒有人抱怨。",
+   "condition": "What 引導的子句當主詞，動詞通常用單數"
+  },
+  {
+   "term": "The more …, the more …",
+   "formula": null,
+   "meaning": "愈……愈……。例：**The more** I practiced, **the more** relaxed I felt. 中譯：我練習得愈多，就覺得愈放鬆。",
+   "condition": "兩邊都要有 the＋比較級；形容詞要跟著移到前面"
+  },
+  {
+   "term": "spend ＋ 時間／錢 ＋ V-ing",
+   "formula": null,
+   "meaning": "花……做……。例：She **spent** two hours **painting** the door. 中譯：她花了兩個小時油漆那扇門。",
+   "condition": "主詞是人；It took her two hours **to paint** the door."
+  },
+  {
+   "term": "remind ＋ 人 ＋ of ＋ 名詞／that 子句",
+   "formula": null,
+   "meaning": "使某人想起；提醒。例：The smell **reminds me of** my grandfather's kitchen. 中譯：這個味道讓我想起爺爺的廚房。",
+   "condition": "提醒做某事用 remind me to V"
+  },
+  {
+   "term": "have trouble ＋ V-ing",
+   "formula": null,
+   "meaning": "做……有困難。例：Many students **have trouble falling** asleep before exams. 中譯：很多學生在考試前很難入睡。",
+   "condition": "trouble 在這裡不可數，不寫 troubles"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "審題練習：東西壞了，有人馬上買新的，也有人送修或自己動手修。請寫一篇英文作文，文分兩段。第一段說明人們為什麼常常不修理而直接買新的，並舉一至二例；第二段描述你或親友修理物品的經驗，並說明你從中得到的想法。\n請列出任務，並做一個簡單的大綱。",
+   "figure": null,
+   "steps": [
+    "圈動作詞：說明（為什麼）、舉（例）、描述（經驗）、說明（想法），一共四個任務。",
+    "分段：前兩個在第一段，後兩個在第二段。",
+    "第一段填單字：takes time, costs almost as much → cousin's earphones, NT$600 to fix, NT$690 new。",
+    "第二段選一件事：grandfather, old fan, one loose screw, ten minutes。",
+    "想法要從這件事來：many things we throw away need only a small repair。",
+    "檢查：第一段談「為什麼不修」，不要寫成修理的好處，那是第二段的事。"
+   ],
+   "answer": "大綱\n第一段：① 修理花時間，有時和買新的差不多貴 ② 表姊的耳機，修理 600 元，新的 690 元。\n第二段：③ 爺爺修好我們要丟的電風扇，只是一顆螺絲鬆了 ④ 很多被丟掉的東西，只需要小小的修理。\n第一段開頭：Many people buy a new product as soon as the old one breaks, because repairing it often takes more time and sometimes costs almost as much. For example, when my cousin's earphones stopped working, the shop asked for NT$600 to fix them, while a new pair cost NT$690.",
+   "takeaway": "每個任務先寫下英文單字，再造句。大綱上有四個東西，就不會漏寫。",
+   "skill": "read_prompt"
+  },
+  {
+   "stem": "具體化練習：把下面三句空泛的話改寫成 2 到 3 句，讓讀者看得見。\nMy grandmother is kind. She helps many people. I love her.",
+   "figure": null,
+   "steps": [
+    "kind 是結論。問自己：她做過什麼事，讓我覺得她很好心？",
+    "選一個東西：雨傘。選一個地方：她的麵店門口。",
+    "加上動作：下雨時借給等公車的人。",
+    "加上一個別人不會想到的細節：她從來沒有開口要回來，傘卻總會回來。",
+    "檢查動詞：這是她的習慣，用現在式；到現在為止沒有要過，用現在完成式。"
+   ],
+   "answer": "My grandmother keeps a spare umbrella by the door of her noodle shop. Whenever it rains, she lends it to someone waiting for the bus. She has never asked anyone to return it, but somehow it always comes back.",
+   "takeaway": "不用寫 kind，讀者自己會得到這個結論。",
+   "skill": "support"
+  },
+  {
+   "stem": "起步練習：題目要你介紹學校裡你最喜歡的地方，但你只想得到兩句：I like the library. It is quiet.\n請先寫出主題句，再回答四個問題（在哪裡？平常做什麼？有哪一次？為什麼？），寫成一段。",
+   "figure": null,
+   "steps": [
+    "主題句把題目的字放進去：題目問最喜歡的地方，就寫 My favorite place at school is the library.",
+    "在哪裡：三樓，離操場很遠。這一句同時說明了為什麼安靜，不必再寫 quiet。",
+    "平常做什麼：午餐後坐在窗邊看書。這是習慣，用現在式。",
+    "有哪一次：上個月數學考不好。這是過去的事，改用過去式：failed、did not want、sat、asked。",
+    "為什麼：回到主題句，說這個地方對我的意義。That is why … 是「這就是……的原因」。",
+    "檢查：每一句都和圖書館有關嗎？無關的句子就刪掉。"
+   ],
+   "answer": "My favorite place at school is the library. It is on the third floor, far from the noisy playground. I usually sit by the window and read after lunch. Last month, I failed a math test and did not want to talk to anyone. I sat there for twenty minutes, and nobody asked me any questions. When the bell rang, I felt much better. That is why the library is special to me.",
+   "takeaway": "原本兩句 7 個字，回答四個問題以後有七句、73 個字。寫不滿時，不要重複同一個意思，多回答一個問題。",
+   "skill": "topic_sentence"
+  },
+  {
+   "stem": "合併句子：把下面五個短句改寫成一到兩句。\nThere is a park near my house. It is small. It has an old tree. Many elderly people sit under the tree. They play chess.",
+   "figure": null,
+   "steps": [
+    "找主角：公園。small 和 near my house 都是描述公園，直接放進主詞：The small park near my house。",
+    "主要動詞用 has：The small park near my house has an old tree。",
+    "第二次提到 tree，用關係詞接。原句說 under the tree，所以用 under which；只寫 where 也對，但少了「樹下」的意思。",
+    "sit 和 play 都是同一群人，第二個動作改成分詞：sit …, playing chess。",
+    "放在一起讀一遍，每個動詞的主詞都清楚就可以了。"
+   ],
+   "answer": "The small park near my house has an old tree under which many elderly people sit, playing chess.\n比較簡單的版本：There is a small park near my house. Many elderly people sit under its old tree and play chess.",
+   "takeaway": "兩個版本都正確。沒有把握時，用簡單的版本，不要冒險。",
+   "skill": "style"
+  },
+  {
+   "stem": "題目：午餐時間原本是同學聊天、休息的時刻，現在卻有不少人邊吃邊看手機。請參照圖 A 和圖 B，寫一篇英文作文，文分兩段，至少 120 個單詞。第一段描述兩張圖中學生午餐時的情形有何不同；第二段根據你的經驗，說明你比較喜歡哪一種午餐時間，並解釋理由。\n先寫第一段。",
+   "figure": {
+    "src": "figures/composition/lunch.svg",
+    "alt": "上下兩格圖，圖 A 和圖 B 各有四個學生並排坐在餐桌前，桌上有便當盒，圖 B 桌角有一個籃子"
+   },
+   "steps": [
+    "看圖找共同點：四個學生、同一張桌子、都是午餐。",
+    "找不同點：低頭看手機／抬頭聊天；便當全滿／吃了一半；手機在手上／在籃子裡。",
+    "用時態：畫面用現在進行式和現在式。",
+    "主題句先說「很不一樣」，再先 A 後 B。轉到 B 時，用 However 或 by contrast。",
+    "只寫和「怎麼吃午餐」有關的東西，衣服顏色不用寫。"
+   ],
+   "answer": "The two pictures show students having lunch in very different ways. In Picture A, four students are sitting at the same table, but no one is talking. They are all looking down at their phones, and their lunch boxes are still full. In Picture B, four students are also sharing a table. However, they are smiling and chatting while they eat, and their phones are in a basket.",
+   "takeaway": "這段 68 個字。主題句一句，每張圖各兩句，任務就完成了。",
+   "skill": "describe"
+  },
+  {
+   "stem": "接上一題，完成整篇作文。先寫出一篇穩健、不容易錯的版本。",
+   "figure": {
+    "src": "figures/composition/lunch.svg",
+    "alt": "上下兩格圖，圖 A 和圖 B 各有四個學生並排坐在餐桌前，桌上有便當盒，圖 B 桌角有一個籃子"
+   },
+   "steps": [
+    "第二段有兩個任務：說出喜歡哪一種、用經驗解釋理由。第一句就先表態。",
+    "經驗選一次事件：朋友哭了，我才知道她家裡出事。",
+    "時態分開：以前的習慣用過去式（always watched）；更早就發生的事用過去完成式（had been in the hospital）。",
+    "感受用短句：I felt terrible.",
+    "結尾回到題目問的午餐時間：the best part of my day。",
+    "算字數，檢查兩段、三個任務（描述不同、說出喜歡哪一種、解釋理由）、每句的動詞。"
+   ],
+   "answer": "The two pictures show students having lunch in very different ways. In Picture A, four students are sitting at the same table, but no one is talking. They are all looking down at their phones, and their lunch boxes are still full. In Picture B, four students are also sharing a table. However, they are smiling and chatting while they eat, and their phones are in a basket.\n\nI prefer the lunchtime in Picture B. Last year, my friend Mia and I always watched videos during lunch. One day, she suddenly started to cry. Her grandfather had been in the hospital for weeks, but I had not noticed anything. I felt terrible. After that, we decided to put our phones away until we finished eating. Now we talk about our classes, our families, and even our problems. Lunch lasts only thirty minutes, but it has become the best part of my day.",
+   "takeaway": "全文 152 個字，平均每句約 12 個字，幾乎都是簡單句型。內容具體、錯誤少，就已經是一篇完整的作文。",
+   "skill": "experience"
+  },
+  {
+   "stem": "同一題，同一個故事，再寫一篇給想拿高分的人。比較兩篇，找出改了哪些地方。",
+   "figure": {
+    "src": "figures/composition/lunch.svg",
+    "alt": "上下兩格圖，圖 A 和圖 B 各有四個學生並排坐在餐桌前，桌上有便當盒，圖 B 桌角有一個籃子"
+   },
+   "steps": [
+    "主題句不只說「不同」，還點出是氣氛不同：the mood could hardly be more different。",
+    "描述加上解讀：side by side, yet each of them seems to be alone。",
+    "兩段扣在一起：I used to live in Picture A，把圖片變成自己的經驗。",
+    "故事加一個關鍵細節：She had tried to tell me twice, but I had only nodded at my screen.",
+    "加一句讓步，立場更可信：Admittedly, …. Still, ….",
+    "結尾用前面出現過的 twice，接到 a third time，前後呼應。",
+    "看用字：難字很少，靠的是細節和句子之間的關係。"
+   ],
+   "answer": "Although both pictures show four students sharing a table at lunch, the mood could hardly be more different. In Picture A, the students sit side by side, yet each of them seems to be alone. With their heads down and their eyes fixed on their phones, they have not touched their food. In Picture B, by contrast, the phones have been left in a basket at the end of the table. The students are chatting and laughing, and their lunch boxes are already half empty.\n\nI would choose the lunchtime in Picture B without hesitation, because I used to live in Picture A. In tenth grade, I spent every lunch break watching short videos next to my friend Mia. It was not until she burst into tears one afternoon that I learned her grandfather had been in the hospital for weeks. She had tried to tell me twice, but I had only nodded at my screen. Since then, the two of us have kept our phones in our bags until we finish eating. Admittedly, there are days when I just want to be left alone with a funny video. Still, a video can wait until I get home, while a friend who needs to talk may not ask a third time.",
+   "takeaway": "全文 211 個字。比前一篇多的是解讀、細節和讓步，不是難字。It was not until … that … 一篇只用一次。 字詞：could hardly be more different 是「差得不能再多」；burst into tears 是「突然哭出來」；without hesitation 是「毫不猶豫」。",
+   "skill": "style"
+  },
+  {
+   "stem": "原因與影響：愈來愈多人在路上、車上都戴著耳機。寫一段，說明這個現象的原因和可能的影響。",
+   "figure": null,
+   "steps": [
+    "先畫線：原因（手機內容多、環境吵）→ 現象（到處戴耳機）→ 影響（危險、聽不到別人說話）。",
+    "主題句先談原因：There are two main reasons why …。",
+    "每個原因配一個解釋或例子：爸爸在上班路上聽日語課。",
+    "從原因轉到影響，要有一句交代：This habit, however, has a price.",
+    "影響還沒發生在每個人身上，用 may。",
+    "結尾用一個看到的小場景，不要用 We should be careful. 這種口號。"
+   ],
+   "answer": "There are two main reasons why people now wear earphones almost everywhere. First, a phone can hold a whole world of music, podcasts, and lessons. My father, for example, listens to a Japanese course on his way to work every morning. Second, trains and streets are noisy, and earphones give people a little space of their own. This habit, however, has a price. People who cannot hear what is around them may step in front of a scooter without noticing its horn. They may also miss small moments of kindness. Last week, an old man asked three passengers for directions before one of them finally heard him.",
+   "takeaway": "這段 107 個字。原因兩個、影響兩個，各有支持。實際考試可以刪掉一個例子。",
+   "skill": "opinion"
+  },
+  {
+   "stem": "圖表描述：下圖是一所假設的高中，400 名學生遇到不會的題目時，第一個會做的事。寫一段描述這張圖表。",
+   "figure": {
+    "src": "figures/composition/chart.svg",
+    "alt": "橫條圖，五種做法由上到下依百分比遞減排列，每條標出百分比"
+   },
+   "steps": [
+    "第一句說主題：誰、在什麼情況、做什麼。不要抄標題。",
+    "最高：問同學 38%。第二：上網查 27%。",
+    "分組：38＋27＝65，接近三分之二，用 nearly two thirds。",
+    "最低：跳過不做 7%。問老師 12%。",
+    "找一個值得說的比較：38 是 12 的三倍多，用 more than three times as often as。",
+    "16% 的「重讀課本」沒有寫也可以。挑重點，不必全部唸完。",
+    "檢查：沒有過去的年份，用現在式。"
+   ],
+   "answer": "The chart shows what the students at one high school do first when they cannot answer a question. Asking a classmate is the most common choice, reported by 38 percent of the students. Another 27 percent search online. Together, these two groups make up nearly two thirds of the total. In contrast, only 12 percent ask a teacher, and 7 percent simply skip the question. What stands out is that classmates are chosen more than three times as often as teachers.",
+   "takeaway": "最高、最低、分組、一個倍數比較，五到六句就完整。每個數字都要回圖上核對。",
+   "skill": "chart"
+  },
+  {
+   "stem": "想像題：如果可以重新設計學校附近的公車站，你希望它是什麼樣子？寫一段，說明特色和理由。",
+   "figure": null,
+   "steps": [
+    "先列問題：屋頂太小、老人站不起來、視障的鄰居不知道哪班車來了。",
+    "每個問題配一個設計：寬屋頂、有扶手的椅子、語音按鈕。",
+    "開頭用條件句：If I could redesign …, I would start with the roof.",
+    "現在的事實用現在式：The present one covers only two people。想像的部分用 would。",
+    "理由換著寫：so、so that、because，不要每句都 because。",
+    "結尾說整體的感覺，不再加新設備。"
+   ],
+   "answer": "If I could redesign the bus stop near my school, I would start with the roof. The present one covers only two people, so everyone else gets wet when it rains. My ideal stop would have a roof wide enough for ten people. Under it, there would be a row of seats with arms, so that older passengers could stand up easily. I would also add a button that reads the bus numbers and arrival times aloud, because my neighbor, who is blind, often has to ask strangers which bus is coming. Finally, one wall would be covered with students' drawings. Waiting would still take time, but it would no longer feel like a waste of time.",
+   "takeaway": "這段 117 個字。從問題出發，理由就不會空。",
+   "skill": "imagine"
+  },
+  {
+   "stem": "看法題：校外教學應不應該讓學生自己規劃？寫一段，說出你的看法，並用經驗支持。",
+   "figure": null,
+   "steps": [
+    "第一句選邊：I believe that students should be allowed to ….",
+    "承認反方的擔心，用一句就好：Some teachers worry that ….",
+    "回應：This concern is understandable, but ….",
+    "經驗用數字和動作：called three restaurants、ate lunch at two o'clock。",
+    "寫出缺點也沒關係，反而可信；接著用 Nevertheless 回到立場。",
+    "結尾用對比說明理由：自己規劃的記得，別人規劃的忘了。"
+   ],
+   "answer": "I believe that students should be allowed to plan their own field trips. Some teachers worry that we would only choose amusement parks. This concern is understandable, but it does not match my experience. Last spring, our class was asked to plan a one-day trip to Tainan. We compared train schedules, called three restaurants, and even argued about how much time an old fort deserved. The day was far from perfect: we missed one bus and ate lunch at two o'clock. Nevertheless, I still remember every stop, while I can hardly recall anything about the trips that were planned for us.",
+   "takeaway": "讓步一句，回應一句，經驗三到四句，回到立場。照這個順序，立場不會搖擺。",
+   "skill": "opinion"
+  },
+  {
+   "stem": "改錯：下面這段有 12 個地方要改，請找出來。\nLast summer I very like swimming. My father teach me in a pool near my house. In the first day, I was very scary because the water is deep. My father told me don't be afraid. After practiced for two weeks, I can swim 25 meters. I was so exciting. There are many people say swimming is boring, but I think it let me become more brave.",
+   "figure": null,
+   "steps": [
+    "I very like swimming：very 不能直接修飾動詞。可以說 I really liked swimming；這裡寫的是開始喜歡，所以改成 I fell in love with swimming。",
+    "My father teach：去年夏天的事，用 taught。",
+    "In the first day：某一天用 on。",
+    "I was very scary：變成「我很可怕」。人害怕用 scared。",
+    "the water is deep：前後都是過去，用 was。",
+    "told me don't be afraid：改成 told me **not to be** afraid。",
+    "After practiced：after 當介系詞，後面用 practicing。",
+    "I can swim：當時會了，用 could。",
+    "I was so exciting：人感到興奮用 excited。",
+    "There are many people say：兩個動詞。改成 Many people say that …。",
+    "it let me become：「使我變得……」用 make＋受詞＋形容詞，不用 let。影響持續到現在，改成 it has made me …。",
+    "more brave：brave 是短的形容詞，比較級通常寫 braver。"
+   ],
+   "answer": "改正：Last summer, I fell in love with swimming. My father taught me in a pool near my house. On the first day, I was very scared because the water was deep. My father told me not to be afraid. After practicing for two weeks, I could swim 25 meters. I was so excited. Many people say that swimming is boring, but I think it has made me braver.\n\n改正之後再加細節：Last summer, I fell in love with swimming, thanks to my father, who taught me in a pool near our house. On the first day, the water looked so deep that I would not let go of the wall. “Just float,” he said. Two weeks later, I swam 25 meters without stopping. Many people say that swimming is boring, but it has made me braver.",
+   "takeaway": "先改對，再改好。這 12 個錯都很常見，檢查時照著找。",
+   "skill": "edit"
+  },
+  {
+   "stem": "診斷：文法都對，為什麼還是很平淡？題目是第一個例題的「修理物品」：第一段說明人們為什麼常常不修理而直接買新的，並舉一至二例；第二段描述你或親友修理物品的經驗，並說明你從中得到的想法。\n下面是某一篇的第二段（為練習而寫）。先找出問題，再寫成完整的兩段作文。\nI also have an experience of repairing things. One day, my fan was broken. My grandfather repaired it. I was very happy, and I thanked him. Repairing things is very important. It can protect the earth and save money. We should all learn to repair things and cherish everything we have.",
+   "figure": null,
+   "steps": [
+    "看任務：經驗、想法都有寫，所以問題不是漏寫。",
+    "看經驗：怎麼壞的？爺爺做了什麼？花了多久？都沒有說。「修好了」是結論，過程才是經驗。",
+    "看想法：前面沒有提到環境或錢，後面突然談保護地球。這三句換到任何一篇都能用，表示它不是從這件事來的。",
+    "看連貫：七句幾乎都是各說各的，repair 出現四次，卻沒有一句說出新的東西。",
+    "修經驗：加上三個動作（拆開外殼、用手電筒照、指出鬆掉的螺絲）和一個數字（十分鐘）。",
+    "修想法：回到故事裡問「我那時候沒做什麼？」答案是：我們連看都沒看，就想丟掉。想法就從這裡長出來。",
+    "接兩段：第一段是很快就買新的表姊，第二段用 however 帶出看法不同的爺爺。",
+    "結尾保留分寸：有些東西真的修不好，所以不說「什麼都應該修」。"
+   ],
+   "answer": "Many people buy a new product as soon as the old one breaks, because repairing it often takes more time and sometimes costs almost as much. For example, when my cousin's earphones stopped working, the shop asked for NT$600 to fix them, while a new pair cost NT$690. The repair would also have taken two weeks. It is hardly surprising that she bought the new pair and left the old one in a drawer.\n\nMy grandfather, however, sees broken things differently. Last summer, our old electric fan stopped turning, and my mother was about to throw it away. He asked her to wait, took off the cover, shone a flashlight inside, and pointed to a loose screw. Tightening it took ten minutes and cost nothing. What struck me most was not the money we had saved but how quickly we had given up: none of us had even looked inside. Since then, I have made it a rule to look for the cause before I look for a replacement. Some things really are beyond repair, but now I want to find that out for myself.",
+   "takeaway": "全文 185 個字。句子都對卻很平淡時，先問兩件事：過程看得見嗎？想法是從這件事來的嗎？字詞：What struck me most was not A but B 是「最讓我有感觸的不是 A，而是 B」；beyond repair 是「修不好了」。",
+   "skill": "coherence"
+  },
+  {
+   "stem": "看圖說故事（較早的題型）：① 晚上，女孩上公車，發現旁邊座位有一支手機。② 手機響了，螢幕顯示「Dad」，她接起來。③ 她帶著手機到終點站。④ 結局由你決定。寫成兩段的故事。",
+   "figure": null,
+   "steps": [
+    "先決定結局：失主是每週在她下課時來上小提琴課的男孩，所以他剛下車，她就上車。",
+    "回頭埋線索：女孩剛上完鋼琴課。這個線索放在第一句。",
+    "事件用過去式；接電話前發生的事用過去完成式（what had happened）。",
+    "用 as、before、when 帶出順序，不要每句都 and then。",
+    "圖 1 到圖 3 都要寫到，結局不要突然出現沒提過的東西，也不要寫成「原來是一場夢」。"
+   ],
+   "answer": "It was already dark when Amy got on the bus after her piano lesson. As she sat down, she noticed a phone on the seat next to hers. Before she could hand it to the driver, it rang, and the word “Dad” appeared on the screen. Amy answered it, explained what had happened, and promised to bring the phone to the last stop.\n\nWhen she arrived, a tall boy was standing there beside his father. He had hurried off the bus just before Amy got on, and his father had driven him to the last stop to meet her. He thanked Amy again and again, and his father bought her a hot drink. As she held the warm cup, she realized that the boy looked familiar. He was the student whose violin lesson began every week just as hers ended.",
+   "takeaway": "結局用到第一句的線索，故事就完整。寫故事時，先想第四格。",
+   "skill": "plan"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "背一篇範文，不管題目問什麼都套進去。",
+   "why": "覺得背好的句子比較安全。",
+   "right": "背句型框架可以，內容一定要回答這一次的任務。把套語拿掉後，還剩下和題目有關的句子，才算有內容。"
+  },
+  {
+   "wrong": "第一段把圖片寫得很仔細，第二段只剩兩句。",
+   "why": "圖看得到，比較好寫；沒有先分配時間。",
+   "right": "先做大綱，第一段五到六句就收尾。第二段常有兩個任務，要留更多空間。"
+  },
+  {
+   "wrong": "經驗題只寫 I often help my family. It is good.",
+   "why": "把「習慣」當成「經驗」。",
+   "right": "選一次事件，寫出時間、動作和結果：One evening last winter, I cooked dinner for the first time …"
+  },
+  {
+   "wrong": "每段最後都寫 So we should cherish everything we have.",
+   "why": "想不到結尾，就用萬用的道理。",
+   "right": "結尾回答題目最後問的那件事，用你文章裡出現過的人或東西。"
+  },
+  {
+   "wrong": "There are many people like this app.",
+   "why": "中文「有很多人喜歡」直接換成英文。",
+   "right": "Many people like this app. 或 There are many people **who** like this app. 一個子句只能有一個主要動詞。"
+  },
+  {
+   "wrong": "Because the food is cheap. So many students go there.",
+   "why": "中文「因為……所以……」一起用，又切成兩句。",
+   "right": "Because the food is cheap, many students go there. because 和 so 只留一個，because 子句要連著主要子句。"
+  },
+  {
+   "wrong": "The bus was late, I missed the test.",
+   "why": "中文可以一直用逗號往下接。",
+   "right": "兩個完整句之間要有連接詞或句號：The bus was late, **so** I missed the test."
+  },
+  {
+   "wrong": "寫經驗時一下過去式、一下現在式：I went to the shop and see my teacher.",
+   "why": "中文動詞不變形，寫快了就忘記。",
+   "right": "先問這件事是不是已經結束。結束的事整段用過去式：I went to the shop and **saw** my teacher."
+  },
+  {
+   "wrong": "The news let me very surprised. I was boring in class.",
+   "why": "「讓」一律用 let；-ing 和 -ed 分不清楚。",
+   "right": "The news **surprised** me. I was **bored** in class. 使人產生感覺，用 make 或直接用情緒動詞。"
+  },
+  {
+   "wrong": "According to a survey, 95% of students are unhappy.（自己編的）",
+   "why": "以為有數字比較有說服力。",
+   "right": "沒看過的資料不要寫。改寫自己看到的：In my class of thirty-two, more than half skip breakfast."
+  },
+  {
+   "wrong": "每句都用 I think、In my opinion 開頭。",
+   "why": "想表達這是自己的看法。",
+   "right": "說一次立場就夠，後面直接講理由和例子。讀者知道這是你的文章。"
+  },
+  {
+   "wrong": "為了顯得程度高，硬用 plethora、ubiquitous 這類字，搭配卻不對。",
+   "why": "把難字和高分畫上等號。",
+   "right": "用確定的字寫清楚。Many people use it every day. 寫對了，就比用錯的 ubiquitous 好；要加分，先加細節。"
+  },
+  {
+   "wrong": "Nowadays, with the development of technology, … 每篇都這樣開頭。",
+   "why": "開頭不知道寫什麼。",
+   "right": "第一句直接進題目：The two pictures show … 或 There are two main reasons why …。"
+  },
+  {
+   "wrong": "描述圖表時，把五個數字由上到下全部唸一遍。",
+   "why": "怕漏掉資料。",
+   "right": "說最高、最低和一個明顯的差距，再把相近的合在一起。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "提示寫「說明原因，並提出可以化解的方法」，這裡有幾個任務？",
+   "a": "兩個：原因、方法。",
+   "why": "一個動作詞算一個任務。只寫原因，就少了一半。",
+   "skill": "read_prompt"
+  },
+  {
+   "q": "提示要你寫「親友的經驗」。寫 People should be honest. 算完成嗎？",
+   "a": "不算。",
+   "why": "這是道理，沒有誰、什麼時候、發生什麼事。",
+   "skill": "read_prompt"
+  },
+  {
+   "q": "115 年第二段要寫原因和影響。「很多人不生小孩」和「公園裡多了寵物推車」，哪個比較適合當養寵物變多的影響？",
+   "a": "公園裡多了寵物推車",
+   "why": "影響發生在現象之後。不生小孩比較像原因。",
+   "skill": "read_prompt"
+  },
+  {
+   "q": "學測英文作文的字數要求是多少？",
+   "a": "至少 120 個單詞",
+   "why": "111 到 115 年都這樣寫。這是下限，不是目標。",
+   "skill": "plan"
+  },
+  {
+   "q": "只剩五分鐘，第二段還沒寫。應該把第一段的句子改漂亮，還是先寫第二段？",
+   "a": "先寫第二段",
+   "why": "沒回答的任務要先補，兩、三句也好。",
+   "skill": "plan"
+  },
+  {
+   "q": "改錯：There are three boys play basketball.",
+   "a": "There are three boys **playing** basketball.",
+   "why": "句子已經有 are，後面的動作用 V-ing。",
+   "skill": "describe"
+  },
+  {
+   "q": "描述圖片時，「在背景裡」的英文是什麼？",
+   "a": "in the background",
+   "why": "介系詞用 in；「在左邊」是 on the left。",
+   "skill": "describe"
+  },
+  {
+   "q": "圖裡一個女孩皺著眉頭看地圖。要說「她好像迷路了」，怎麼寫？",
+   "a": "She seems to be lost.",
+   "why": "迷路是推測，用 seem；看地圖是事實，用 is looking at。",
+   "skill": "describe"
+  },
+  {
+   "q": "圖表上 A 是 45%，B 是 15%。用倍數寫：A is … as common as B.",
+   "a": "three times",
+   "why": "45 ÷ 15 ＝ 3。寫成 A is three times as common as B.",
+   "skill": "chart"
+  },
+  {
+   "q": "改錯：Sixty percents of the students walks to school.",
+   "a": "Sixty **percent** of the students **walk** to school.",
+   "why": "percent 前面有數字時不加 s；動詞看 students，用複數。",
+   "skill": "chart"
+  },
+  {
+   "q": "哪一句適合當段落的主題句？(1) My brother is seventeen. (2) My brother has changed the way I see failure.",
+   "a": "(2)",
+   "why": "(2) 有可以往下說明的重點，(1) 只是一個事實。",
+   "skill": "topic_sentence"
+  },
+  {
+   "q": "主題句是 Cycling saves money. 下一句寫 Cycling is also good for health. 有什麼問題？",
+   "a": "還沒支持「省錢」，就跳到另一個重點。",
+   "why": "應該先寫省了多少、怎麼省，再談健康。",
+   "skill": "topic_sentence"
+  },
+  {
+   "q": "把 The room was dirty. 改得看得見，可以加什麼？",
+   "a": "例如 Empty cups covered the desk, and socks hung from the lamp.",
+   "why": "用東西和位置代替形容詞。",
+   "skill": "support"
+  },
+  {
+   "q": "According to a report, 87% of teenagers … 但你沒看過這份報告。可以寫嗎？",
+   "a": "不要寫。",
+   "why": "編造的數字不是證據。改寫自己的觀察。",
+   "skill": "support"
+  },
+  {
+   "q": "填空：When I got home, I found that my sister ____ (eat) all the cake.",
+   "a": "had eaten",
+   "why": "吃蛋糕發生在 found 之前，用過去完成式。",
+   "skill": "experience"
+  },
+  {
+   "q": "I used to get up early. 和 I am used to getting up early. 意思一樣嗎？",
+   "a": "不一樣",
+   "why": "前者是以前常早起，現在不了；後者是習慣早起。",
+   "skill": "experience"
+  },
+  {
+   "q": "Since then, I ____ (keep) a small notebook in my bag.",
+   "a": "have kept",
+   "why": "Since then 說到現在為止的情形，用現在完成式。",
+   "skill": "experience"
+  },
+  {
+   "q": "改錯：The reason why I like it is because it is quiet.",
+   "a": "The reason why I like it is **that** it is quiet.",
+   "why": "正式寫作中，reason 和 because 意思重複，用 that。",
+   "skill": "opinion"
+  },
+  {
+   "q": "affect 還是 effect？Lack of sleep has a bad ____ on memory.",
+   "a": "effect",
+   "why": "前面有 a bad，需要名詞。have an effect on。",
+   "skill": "opinion"
+  },
+  {
+   "q": "We should protect the environment. 要怎麼改，才算提出做法？",
+   "a": "例如 Our school could save paper by sending notices online.",
+   "why": "說出誰、做什麼、怎麼做。",
+   "skill": "opinion"
+  },
+  {
+   "q": "改錯：If I would have a robot, I would ask it to wake me up.",
+   "a": "If I **had** a robot, I would ask it to wake me up.",
+   "why": "和現在事實相反，if 子句用過去式，不放 would。",
+   "skill": "imagine"
+  },
+  {
+   "q": "填空：Our class lost the game. ____ (This defeat／These defeats) brought us closer.",
+   "a": "This defeat",
+   "why": "輸了一場比賽，用單數的 this＋名詞接回前句。",
+   "skill": "coherence"
+  },
+  {
+   "q": "一段五句，每句都用轉折詞開頭，好不好？",
+   "a": "不好",
+   "why": "關係清楚時不需要。代名詞和重複的關鍵字就能連貫。",
+   "skill": "coherence"
+  },
+  {
+   "q": "合併：I met a baker. He bakes bread for the homeless.",
+   "a": "I met a baker who bakes bread for the homeless.",
+   "why": "he 就是 baker，用關係代名詞 who 代替。",
+   "skill": "style"
+  },
+  {
+   "q": "Walking into the room, the lights went out. 哪裡不對？",
+   "a": "走進房間的不是燈。",
+   "why": "分詞的主詞要和後面相同。改成 As I walked into the room, the lights went out.",
+   "skill": "style"
+  },
+  {
+   "q": "忘了 dentist 怎麼寫，可以怎麼說？",
+   "a": "a doctor who takes care of people's teeth",
+   "why": "先說類別，再說做什麼。",
+   "skill": "style"
+  },
+  {
+   "q": "scared 還是 scary？The children were too ____ to open the door.",
+   "a": "scared",
+   "why": "人感到害怕用 scared；scary 形容可怕的東西。",
+   "skill": "edit"
+  },
+  {
+   "q": "Although he was tired, but he kept working. 要刪掉哪個字？",
+   "a": "but（或刪掉 Although）",
+   "why": "兩個連接詞只能留一個。",
+   "skill": "edit"
+  },
+  {
+   "q": "檢查時，為什麼要一次只看一種錯？",
+   "a": "注意力集中，比較容易看到。",
+   "why": "全部一起看，常會只看內容，漏掉動詞和單複數。",
+   "skill": "edit"
+  }
+ ],
+ "last_minute": [
+  "圈出提示裡的動作詞，數一數有幾個任務，寫完一個打一個勾。",
+  "先做大綱再動筆，兩段都要有內容，至少 120 個單詞。",
+  "圖片用現在式和進行式，經驗用過去式，想像用 would。",
+  "每段至少一個看得見的細節：一個動作、一個東西或一個數字。",
+  "There are＋名詞＋V-ing；because 和 so 只留一個；兩個完整句不能只用逗號。",
+  "人的感覺用 -ed：scared、excited、bored。「使人……」用 make。",
+  "不會的字換個說法：哪一類的東西＋做什麼用。",
+  "留五分鐘檢查，先看動詞，再看單複數和拼字。結尾回到題目問的事。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題與官方公布的分數分布（比例由本站計算，分母為到考人數）；97 至 110 學年度學測、指考英文作文題目與 111 年起適用的參考試卷題目（用來確認題型）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）；本站句型與連接詞清單 data/curriculum/grammar-patterns.json",
+  "本站作文自評的四個面向（本站撰寫）",
+  "Purdue OWL, On Paragraphs（已開啟頁面核對）： https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/",
+  "Purdue OWL, Independent and Dependent Clauses（已開啟頁面核對）： https://owl.purdue.edu/owl/general_writing/punctuation/independent_and_dependent_clauses/index.html",
+  "British Council LearnEnglish Teens, Writing about a bar chart（以搜尋摘要核對）： https://learnenglishteens.britishcouncil.org/skills/writing/b2-writing/writing-about-bar-chart",
+  "Merriam-Webster, by/in contrast（以搜尋摘要核對）： https://www.merriam-webster.com/dictionary/by%20contrast"
+ ]
+}

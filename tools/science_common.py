@@ -26,7 +26,9 @@ SOLUTIONS_SCHEMA = "gsat-science-solutions/v1"
 FIELDS = ("physics", "chemistry", "biology", "earth_science")
 FIELD_LABELS = {"physics": "物理", "chemistry": "化學", "biology": "生物", "earth_science": "地球科學"}
 SUBJECT_BY_CODE = {"nat": "science", "phy": "physics", "chem": "chemistry", "bio": "biology"}
-PAPER_ID = re.compile(r"(gsat-nat|ast-(?:phy|chem|bio))-(\d{3})")
+# 結尾的 r 是補考（目前只有 109 學年度指定科目考試）
+PAPER_ID = re.compile(r"(gsat-nat|ast-(?:phy|chem|bio))-(\d{3})(r?)")
+OLD = "pre108"  # papers.json 的 curriculum：110 學年度以前、舊課程的考卷
 FIG_KINDS = {"chart", "diagram", "apparatus", "circuit", "structure", "map", "photo", "illustration", "table_image"}
 RESPONSES = {"check", "fill", "formula", "calculate", "explain", "draw"}
 
@@ -54,16 +56,27 @@ def dump(value):
 class Config:
     """tools/science_import 的設定；測試可以直接給值。"""
 
-    def __init__(self, papers=None, keys=None, stats=None, units=None):
+    def __init__(self, papers=None, keys=None, stats=None, units=None, notes=None):
         self.papers = papers if papers is not None else read_json(os.path.join(CONFIG, "papers.json"))["papers"]
         self.keys = keys if keys is not None else read_json(os.path.join(CONFIG, "answer-keys.json"))["keys"]
         self.stats = stats if stats is not None else read_json(os.path.join(CONFIG, "stats.json"))["stats"]
         units = units if units is not None else read_json(os.path.join(CONFIG, "units.json"))["fields"]
         self.unit_field = {u: field for field, us in units.items() for u in us}
+        if notes is None:  # 直接給 keys 的測試沒有 notes
+            notes = {} if keys is not None else read_json(os.path.join(CONFIG, "answer-keys.json")).get("notes") or {}
+        self.notes = notes  # {考卷: {題號: 官方對「都給分」「無答案」的說明}}
 
     def key(self, pid):
-        """{題號: "C"／"BE"／"／"}"""
+        """{題號: "C"／"BE"／"／"}；「A|B」是兩種答案都給分，「*」是官方公布無答案、一律給分。"""
         return dict(enumerate(self.keys[pid].split(), 1))
+
+    def old(self, pid):
+        """是不是舊課程的考卷（110 學年度以前）。"""
+        return (self.papers.get(pid) or {}).get("curriculum") == OLD
+
+    def constructed(self, pid):
+        """{題號: {no, label, points}}：非選擇題各子題的題本編號與配分；只有舊課程考卷有登記。"""
+        return {i["no"]: i for s in (self.papers.get(pid) or {}).get("sections", []) for i in s.get("items") or []}
 
 
 def paper_meta(pid):
@@ -73,6 +86,21 @@ def paper_meta(pid):
         return None
     exam, code = m.group(1).split("-")
     return exam, SUBJECT_BY_CODE[code], int(m.group(2))
+
+
+def paper_session(pid):
+    """regular 或 makeup（補考）。"""
+    return "makeup" if str(pid).endswith("r") else "regular"
+
+
+def item_key(item):
+    """題目資料 → answer-keys.json 的寫法：「C」「BE」「A|B」「*」「／」。"""
+    g = item.get("grading") or {}
+    if g.get("void"):
+        return "*"
+    if g.get("accepted"):
+        return "|".join("".join(a) for a in g["accepted"])
+    return "".join(item["answer"]) if item.get("answer") else "／"
 
 
 def split_math(text):

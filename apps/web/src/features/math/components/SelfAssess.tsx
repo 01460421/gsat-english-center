@@ -1,4 +1,4 @@
-/** 非選擇題的自評分數（成績頁與依單元練習共用）：0～配分，看完詳解後自己選。 */
+/** 非選擇題的自評分數（成績頁與依主題挑歷屆題共用）：0～配分，看完詳解後自己選。 */
 import type { MathItem } from '@gsat/shared';
 import { useId } from 'react';
 import { Select } from '../../../components/ui/Field';

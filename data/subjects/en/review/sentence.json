@@ -1,0 +1,1153 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "sentence",
+ "overview": "這個單元教你看懂和寫對一個完整的英文句子：誰是主詞、哪個是主要動詞、其他部分在修飾誰。學會以後，再長的句子也能先縮成五、六個字的骨架；寫翻譯和作文時，也能避開沒有動詞、兩句黏在一起、主詞動詞不一致這三種常見的結構錯誤。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。學測沒有獨立的文法大題，句子結構藏在各大題裡。①綜合測驗：112 年第 18 題考「句子缺主要動詞」，還要配合全文的現在式，答對率只有 22%；114 年第 18 題考用 don’t 代替前面的動詞，答對率 40%，選 aren’t 的反而有 43%。②文意選填：113 年第 27 題（render＋受詞＋形容詞，44%）、114 年第 23 題（逗號後沒有連接詞，要填 V-ing，22%）、第 29 題（fall 後面接形容詞，48%）都要先看懂結構。③混合題填空：113 年第 48 題、114 年第 47 題都要看 and 或 as well as 兩邊的字形；114 年第 48 題要看出後面的 will lose 才是主要動詞，空格只是修飾前面的名詞。④閱讀測驗：句子平均約 19 個字，超過四成在 20 字以上；112 到 115 年每年都考 it、this、them 這類指涉題，答對率從 27% 到 72% 都有；它指的可能是一個名詞，也可能是前面一整件事。⑤中譯英：每年兩句，每句 4 分，先搭對骨架才談得上用字。⑥倒裝：這五年的綜合測驗沒有直接考，但 110 年試辦考試考過 nor should it 這種倒裝，寫作文時也用得到。",
+ "prerequisites": [
+  "分得出名詞、動詞、形容詞、副詞；不熟的話，先看「詞性與字形變化」單元",
+  "知道現在式第三人稱單數要加 s，並認得常用動詞的過去式和過去分詞；不熟的話，先看「時態與語態」單元",
+  "能認出 who、which、that、because、when 這類帶出子句的字；細節在「子句與關係詞」單元，這裡只要認得出來"
+ ],
+ "skills": [
+  {
+   "id": "skeleton",
+   "name": "找出主詞和主要動詞"
+  },
+  {
+   "id": "patterns",
+   "name": "基本句型與動詞用法"
+  },
+  {
+   "id": "complement",
+   "name": "受詞後面的補語"
+  },
+  {
+   "id": "boundary",
+   "name": "連接兩個句子"
+  },
+  {
+   "id": "agreement",
+   "name": "主詞與動詞一致"
+  },
+  {
+   "id": "parallel",
+   "name": "對等結構"
+  },
+  {
+   "id": "dummy",
+   "name": "虛主詞 it 與 There be"
+  },
+  {
+   "id": "inversion",
+   "name": "倒裝句"
+  },
+  {
+   "id": "emphasis",
+   "name": "強調句"
+  },
+  {
+   "id": "substitution",
+   "name": "省略、替代與指涉"
+  },
+  {
+   "id": "order",
+   "name": "詞序與中英轉換"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先抓骨架：誰，做了什麼",
+   "body": "除了祈使句會省略主詞，一個句子不管多長，都有主詞和主要動詞。先找這兩個，再看動詞後面有沒有受詞（動作的對象）或補語（說明主詞或受詞「是什麼、怎麼樣」的字）；其他的多半是修飾語，可以先放一邊。",
+   "points": [
+    "第一步，把這四種東西用括號收起來：介系詞片語（of、in、with…）、子句（自己有主詞和動詞的一組字，常由 who、which、that、because 帶頭）、逗號之間的插入語、V-ing 或過去分詞帶頭的片語。",
+    "第二步，剩下的字裡，找能隨時態改變的動詞，那就是主要動詞。built by local fishermen 的 built 不能換成現在式的 build，所以它不是主要動詞。",
+    "助動詞和後面的動詞合起來算一個：is waiting、has been built、can win 都只算一個主要動詞。waiting 前面沒有 be，就不能當主要動詞。",
+    "測試法：先收起子句（子句裡的動詞也會變時態），再把句子改成昨天發生，剩下的字裡跟著變的就是主要動詞。The lighthouse guides boats. → The lighthouse guided boats.",
+    "進階：句首的名詞不一定是主詞。In winter the lake freezes. 的主詞是 the lake，因為 winter 在介系詞 in 後面。"
+   ],
+   "skill": "skeleton",
+   "figure": {
+    "src": "figures/sentence/skeleton.svg",
+    "alt": "一個長句拆成主詞、主要動詞、受詞和三段修飾語，下方只留下骨架"
+   },
+   "table": null
+  },
+  {
+   "title": "動詞決定後面接什麼",
+   "body": "背動詞時，只背中文意思不夠，還要記它後面的結構。中文說「討論關於」，英文的 discuss 卻直接接受詞。",
+   "points": [
+    "問自己：這個動詞後面要不要受詞？要幾個？受詞後面還要不要再說明？答案就是圖裡的五種基本句型。",
+    "兩個受詞可以對調，但中間要加 to 或 for：The guide showed us the map. ＝ The guide showed the map to us.",
+    "不是每個「給人東西」的動詞都能這樣用：explain the rule **to me**（不能說 explain me the rule）、provide victims **with** food。",
+    "進階：同一個動詞可以屬於不同句型。She found the box easily.（她很容易就找到盒子）／She found the box heavy.（她覺得盒子很重）"
+   ],
+   "skill": "patterns",
+   "figure": {
+    "src": "figures/sentence/patterns.svg",
+    "alt": "五種基本句型各配一個例句，用顏色標出主詞、動詞、受詞和補語"
+   },
+   "table": {
+    "head": [
+     "常寫錯的動詞",
+     "正確用法",
+     "錯在哪裡"
+    ],
+    "rows": [
+     [
+      "discuss、mention、marry、contact",
+      "discuss the problem",
+      "後面直接接受詞，不加 about、with 等介系詞"
+     ],
+     [
+      "listen、reply、object、contribute",
+      "reply **to** the letter",
+      "後面要先接 to，才能接對象；這個 to 是介系詞，再接動作要用 V-ing：object to **paying** more"
+     ],
+     [
+      "rise／raise",
+      "Prices **rise**. / They **raise** prices.",
+      "rise 自己上升，沒有受詞；raise 把東西提高，要有受詞"
+     ],
+     [
+      "lie／lay",
+      "The cat **lies** on the sofa. / She **lays** the plates on the table.",
+      "lie 是躺，沒有受詞；lay 是放，要有受詞"
+     ],
+     [
+      "happen、occur、appear、disappear",
+      "The accident happened at noon.",
+      "沒有受詞，也不能用被動 was happened"
+     ],
+     [
+      "look、sound、taste、become、fall、stay",
+      "The soup tastes **good**. / The hall fell **silent**.",
+      "後面的字在說明主詞，用形容詞，不用副詞 well、silently。114 年文意選填第 29 題就考 fall＋形容詞"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "受詞後面還有一個字：補語說明受詞",
+   "body": "make、keep、see、enable 這類動詞，受詞後面還要接一個部分，說明受詞「怎麼樣」或「做什麼」。這個部分的形式由前面的動詞決定。",
+   "points": [
+    "檢查法：把受詞當主詞，和補語連成一句，意思要通。The noise kept us awake. → We were awake. / Her jokes made us laugh. → We laughed.",
+    "render＋受詞＋形容詞是「使……變得」，和 make 同一個結構，113 年文意選填就考過。",
+    "make 改成被動時，to 會跑出來：We were made **to** wait outside.",
+    "進階：have 和 get 用過去分詞，表示「受詞被做」：I had my bike **repaired**.（找人修腳踏車）；要對方做，說 have him **repair** it 或 get him **to repair** it。"
+   ],
+   "skill": "complement",
+   "figure": null,
+   "table": {
+    "head": [
+     "動詞",
+     "受詞後面接",
+     "例子"
+    ],
+    "rows": [
+     [
+      "make、let、have",
+      "原形動詞（受詞主動做）",
+      "Her jokes made us **laugh**."
+     ],
+     [
+      "see、hear、watch、notice",
+      "原形（看到全程）或 V-ing（正在做）",
+      "I saw a man **climbing** the wall."
+     ],
+     [
+      "enable、allow、encourage、ask、cause",
+      "to＋原形動詞",
+      "The grant allowed them **to stay** open."
+     ],
+     [
+      "help",
+      "原形或 to＋原形動詞",
+      "The app helps users (to) **save** energy."
+     ],
+     [
+      "make、keep、find、leave、render",
+      "形容詞",
+      "The flood left the road **impassable**."
+     ],
+     [
+      "have、get、see",
+      "過去分詞（受詞被做）",
+      "She had her hair **cut**."
+     ],
+     [
+      "make、call、elect、consider",
+      "名詞",
+      "They elected him **captain**."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "多一個主要動詞，就要多一個連接",
+   "body": "一個句子原則上只有一個主要動詞。想再放一個，就要有連接詞、關係詞或分號把它接起來。",
+   "points": [
+    "連接詞有兩類：and、but、or、so 連接兩個地位相同的句子；because、although、when、if 帶出從屬子句，不能自己成為一句。關係詞（who、which）和 that、what 也有連接的作用。",
+    "數一數：有時態的動詞（子句裡的也算，助動詞＋動詞算一個）的數目＝連接詞的數目＋1。省略的 that 也算，分號也可以算一個。bread and milk 的 and 只連名詞，不算；三個以上的動詞並列時，A, B, and C 只要一個 and。直接問句開頭的 what、when 不算。",
+    "逗號沒有連接的力量。只用逗號接兩個完整句，叫做「逗號連句」，寫作時很常見。",
+    "however、therefore、then 是副詞，不是連接詞。要寫成 It was late; however, we kept working.，或用句號分開。",
+    "反過來，Because the road was closed. 帶了連接詞卻只有一個子句，是「碎句」，要再接一個主要子句。中文成對的「雖然……但是」，英文用了 although 就不用 but；用了 because 就不用 so。",
+    "進階：不想加連接詞，就把第二個動詞改成 V-ing（主動）或過去分詞（被動）。兩邊主詞不同時，把第二個主詞留著：The flat has three rooms, each **facing** the sea. 加了 and，才用有時態的動詞：…, and each **faces** the sea. 114 年文意選填第 23 題考的就是前一種。"
+   ],
+   "skill": "boundary",
+   "figure": {
+    "src": "figures/sentence/boundary.svg",
+    "alt": "一個逗號連句的錯誤，以及加連接詞、改附屬子句、用句號、減少動詞四種改法"
+   },
+   "table": {
+    "head": [
+     "空格要填動詞時，先看位置",
+     "填什麼",
+     "例子"
+    ],
+    "rows": [
+     [
+      "句子還沒有主要動詞",
+      "有時態的動詞",
+      "The tea grown on these hills **sells** well abroad."
+     ],
+     [
+      "已有主要動詞，前面只有逗號",
+      "V-ing 或過去分詞",
+      "He sat by the window, **watching** the rain."
+     ],
+     [
+      "有連接詞，後面是新的主詞",
+      "有時態的動詞",
+      "He sat down, and the dog **lay** beside him."
+     ],
+     [
+      "有 and、or，後面沒有新主詞",
+      "和前面排在一起的字同形",
+      "He sat down and **opened** the letter."
+     ],
+     [
+      "緊接在名詞後面，後方已有主要動詞",
+      "修飾名詞的 V-ing 或過去分詞",
+      "The boats **tied** to the pier belong to my uncle."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞跟著核心名詞走",
+   "body": "主詞很長時，動詞要配合核心名詞，不是配合離動詞最近的名詞。",
+   "points": [
+    "做法：從動詞往回看，把介系詞片語和子句收起來，剩下的第一個核心名詞就是主詞。",
+    "A, as well as B、A, along with B、A, together with B：動詞看 A。The coach, as well as the players, **is** nervous.",
+    "動名詞、不定詞或 that 子句當主詞，動詞用單數：Collecting stamps **takes** patience.",
+    "進階：關係子句的動詞看先行詞（關係詞代替的那個名詞）。one of the shops that **sell** old books，賣舊書的是 shops，所以用 sell；the only one of the shops that **sells** old books，只有一家在賣，才用 sells。"
+   ],
+   "skill": "agreement",
+   "figure": {
+    "src": "figures/sentence/agreement.svg",
+    "alt": "主詞的核心名詞 The color 用箭頭連到動詞 changes，中間兩個介系詞片語是灰色"
+   },
+   "table": null
+  },
+  {
+   "title": "單數還是複數：容易猶豫的主詞",
+   "body": "多數情況看核心名詞就夠了，下面這幾種要另外記。",
+   "points": [
+    "a number of 的意思是「一些」，重點在後面的複數名詞；the number of 的核心是 number（數目），只有一個，用單數。",
+    "or、nor 連接兩個主詞時，看靠近動詞的那個。把複數放後面，句子通常比較順。",
+    "all、most、some、half、分數、百分比加 of 時，看 of 後面的名詞：Half of the water **is** gone. / Half of the bottles **are** empty.",
+    "進階：段落裡用代名詞接下去時，單複數也要一致。The number of visitors is rising, and **it** may double next year."
+   ],
+   "skill": "agreement",
+   "figure": null,
+   "table": {
+    "head": [
+     "主詞",
+     "動詞",
+     "例子"
+    ],
+    "rows": [
+     [
+      "each、every、everyone",
+      "單數",
+      "Each of the rooms **has** a balcony."
+     ],
+     [
+      "the number of＋複數名詞",
+      "單數",
+      "The number of bees **is** falling."
+     ],
+     [
+      "a number of＋複數名詞",
+      "複數",
+      "A number of bees **were** found dead."
+     ],
+     [
+      "either A or B、neither A nor B、not only A but also B",
+      "看 B",
+      "Neither the manager nor the clerks **were** there."
+     ],
+     [
+      "both A and B",
+      "複數",
+      "Both the soup and the bread **are** free."
+     ],
+     [
+      "一筆錢、一段距離或時間（看成一個整體）",
+      "單數",
+      "Ten kilometers **is** too far to walk."
+     ],
+     [
+      "news、physics、mathematics",
+      "單數",
+      "The news **was** a shock."
+     ],
+     [
+      "the police、the elderly",
+      "複數",
+      "The police **are** looking for him."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "對等連接：兩邊要長得一樣",
+   "body": "and、or、but 連接的項目，字形和結構要相同。看到 and 後面有空格，就往前找它跟誰排成一排。",
+   "points": [
+    "檢查法：把每一項單獨接回前面的起點。taught us to **find** clean water 說得通，所以第三項用 find。",
+    "成對的連接詞也一樣：both … and、not only … but also、either … or、not … but、rather than、as well as。not only 緊接什麼詞性，but also 就緊接什麼詞性。",
+    "比較的兩邊也要對等：**Swimming** in the sea is harder than **swimming** in a pool.",
+    "進階：and 前面可能有好幾個動詞，要靠意思判斷接哪一個。The app helps visitors find trails and **report** rare birds. 是訪客在回報，report 和 find 排在一起。"
+   ],
+   "skill": "parallel",
+   "figure": {
+    "src": "figures/sentence/parallel.svg",
+    "alt": "一個起點分出三個箭頭，指向三個字形相同的動詞片語"
+   },
+   "table": null
+  },
+  {
+   "title": "it 和 there：先站好位置的字",
+   "body": "除了祈使句，英文句子不能沒有主詞。真正的內容太長時，先放 it 占位；要說「有某個東西存在」時，用 There be。",
+   "points": [
+    "it 沒有意思，真主詞是後面的 to V 或 that 子句：It is dangerous **to swim here**. ＝ To swim here is dangerous.",
+    "it 也能占受詞的位置：The app makes **it** easier **to compare prices**. 這裡的 it 不能省略。",
+    "It is＋形容詞＋for 人＋to V 說事情對人怎樣；＋of 人＋to V 是在評論人：It was kind **of you** to wait.",
+    "There be 已經有動詞。後面的名詞若還要帶動作，用 V-ing、過去分詞或關係子句：There are many people **waiting** outside.",
+    "進階：There be 的動詞看後面的名詞；「有」不一定是 there be，某人擁有東西用 have。"
+   ],
+   "skill": "dummy",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "英文",
+     "常見的錯"
+    ],
+    "rows": [
+     [
+      "學會一種樂器需要時間。",
+      "It takes time to learn an instrument.",
+      "Learn an instrument needs time.（原形動詞不能當主詞）"
+     ],
+     [
+      "很多人住在這裡。",
+      "Many people live here.",
+      "There are many people live here.（兩個主要動詞）"
+     ],
+     [
+      "我覺得很難拒絕他。",
+      "I find it hard to say no to him.",
+      "I find hard to say no to him.（少了 it）"
+     ],
+     [
+      "這座城市有三座機場。",
+      "The city has three airports.",
+      "The city there are three airports.（把中文的「有」直接套上去）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "否定詞在句首，後面用問句的語序",
+   "body": "never、rarely、not only、not until、only＋時間或方法，搬到句首表示強調時，助動詞要放到主詞前面。",
+   "points": [
+    "兩步驟：否定詞放句首，再把後面寫成 yes／no 問句的語序。沒有助動詞就補 do、does、did，動詞改回原形。",
+    "Not until、Only after 帶子句時，倒裝的是**後面的主要子句**：Not until the lights went out **did we notice** the stars.",
+    "only 或 not only 修飾主詞時不倒裝：Only Lily knows the code.（只有 Lily 知道密碼）/ Not only the players but also the coach **was** late.",
+    "沒有否定意思的時間片語放句首，不用倒裝：In 2010 the shop closed.",
+    "進階：句首有 no 或 not 也不一定倒裝。In no time the room was full. 的 in no time 是「很快」，沒有否定的意思。"
+   ],
+   "skill": "inversion",
+   "figure": {
+    "src": "figures/sentence/inversion.svg",
+    "alt": "把否定詞搬到句首的前後對照：有助動詞時直接對調，沒有助動詞時補 does"
+   },
+   "table": {
+    "head": [
+     "句首的字",
+     "例子"
+    ],
+    "rows": [
+     [
+      "Never、Seldom、Rarely、Hardly、Little",
+      "Little **did he know** that the shop was closing."
+     ],
+     [
+      "Not only",
+      "Not only **does the park** provide shade, but it also cools the street."
+     ],
+     [
+      "Not until＋時間或子句",
+      "Not until midnight **did the rain** stop."
+     ],
+     [
+      "Only＋副詞、介系詞片語或子句",
+      "Only by working together **can we** finish on time."
+     ],
+     [
+      "Under no circumstances、By no means",
+      "Under no circumstances **should you** open the box."
+     ],
+     [
+      "No sooner … than、Hardly … when",
+      "No sooner **had we** sat down than the phone rang."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "其他倒裝：地點、So／Nor、As",
+   "body": "這些倒裝多半是為了把長的、新的資訊留到句尾，或和前一句相呼應。",
+   "points": [
+    "地點片語在句首、動詞是 be、stand、lie、come 等，且主詞是名詞時，可以整個動詞搬到主詞前面，不補 do：On the hill **stands** an old temple.",
+    "主詞是代名詞就不倒裝：Here comes the bus. / Here **it comes**.",
+    "「……也是」用 so，「……也不」用 neither 或 nor，助動詞配合前一句：I missed the bus, and **so did** Amy.",
+    "nor 本身就是連接詞，前面不用再加 and；neither 是副詞，接兩個句子時要加 and 或用分號。",
+    "進階：So I do. 不倒裝，意思是「我的確是」；So do I. 才是「我也是」。",
+    "進階：Had I known …、Were I you … 是省略 if 的倒裝，放在「比較與假設語氣」單元。"
+   ],
+   "skill": "inversion",
+   "figure": null,
+   "table": {
+    "head": [
+     "類型",
+     "例子",
+     "不倒裝的說法"
+    ],
+    "rows": [
+     [
+      "地點片語",
+      "Beside the gate **stood two guards**.",
+      "Two guards stood beside the gate."
+     ],
+     [
+      "so … that",
+      "So loud **was the thunder** that the baby woke up.",
+      "The thunder was so loud that the baby woke up."
+     ],
+     [
+      "so／neither／nor",
+      "He didn’t call, **nor did he** write.",
+      "He didn’t call, and he didn’t write, either."
+     ],
+     [
+      "as（正如）",
+      "The museum is free, **as is the garden**.",
+      "The museum is free, and the garden is, too."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "三種強調句型",
+   "body": "想讓讀者注意句中某一部分，可以用 It is … that、What … is 或 do＋原形動詞。",
+   "points": [
+    "It is／was ＋要強調的部分＋that＋其他部分。強調人可以用 who；強調時間、地點、原因，用 that 最保險。",
+    "分辨強調句和虛主詞：拿掉 It is 和 that。把強調的部分放回原位，能還原成完整句子，就是強調句。It was the key that Emma found. → Emma found the key.",
+    "It is clear that he lied. 拿掉後，clear 在 he lied 裡找不到位置，所以是虛主詞。",
+    "What we need **is** more time. 主詞是整個 what 子句，後面只再接一個 be 動詞。",
+    "進階：「直到……才」有兩種寫法。It was not until midnight **that the rain stopped**. 不倒裝；Not until midnight **did the rain stop**. 要倒裝，兩種不能混用。"
+   ],
+   "skill": "emphasis",
+   "figure": null,
+   "table": {
+    "head": [
+     "強調哪裡",
+     "例子（原句：Emma found the key in the garden yesterday.）"
+    ],
+    "rows": [
+     [
+      "主詞",
+      "It was **Emma** that／who found the key in the garden yesterday."
+     ],
+     [
+      "受詞",
+      "It was **the key** that Emma found in the garden yesterday."
+     ],
+     [
+      "地點",
+      "It was **in the garden** that Emma found the key yesterday."
+     ],
+     [
+      "時間",
+      "It was **yesterday** that Emma found the key in the garden."
+     ],
+     [
+      "動詞",
+      "Emma **did find** the key in the garden yesterday."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "省略和替代：把它代表的字找回來",
+   "body": "英文不喜歡重複，常用 do、so、one、that、it、this 代替前面說過的內容。讀不懂時，把原來的字填回去。",
+   "points": [
+    "do、does、did 代替一般動詞；前面若用 be、have 或 can，就用同一類助動詞，形式配合新的主詞。She sings better than I **do**. / He can’t swim, but I **can**.",
+    "前面有兩個動詞時，找地位對等的那個，不是最近的那個。114 年第 18 題，前一句的動詞是 detects，它後面的 that 子句裡還有 is moving；正解接 detects，用 don’t，卻有 43% 的人選了 aren’t。",
+    "have 當「擁有」時是一般動詞，用 do 代替：I have a spare key, and my sister **does**, too.",
+    "one 代替同類中的一個；it 是前面那一個。that／those of 常在比較句裡代替前面的名詞。",
+    "This 或 which 可能代表前面一整件事，不一定是一個名詞。遇到這種題，先用一句話說出前一句在講什麼事。",
+    "進階：代名詞不一定指最近的名詞。先看單複數，再把候選名詞填回去讀一遍。115 年閱讀第 40 題的 them 指 stairs，卻有 32% 的人選了 attackers。"
+   ],
+   "skill": "substitution",
+   "figure": null,
+   "table": {
+    "head": [
+     "替代的字",
+     "例子",
+     "填回去"
+    ],
+    "rows": [
+     [
+      "助動詞",
+      "Most shops close at nine, but this one **doesn’t**.",
+      "doesn’t close at nine"
+     ],
+     [
+      "one／ones",
+      "My umbrella broke. I need a new **one**.",
+      "a new umbrella"
+     ],
+     [
+      "that／those",
+      "The winters here are colder than **those** in Tainan.",
+      "the winters in Tainan"
+     ],
+     [
+      "so／not",
+      "Will it rain? I hope **not**.",
+      "that it will not rain"
+     ],
+     [
+      "省略主詞和 be",
+      "**When asked** about it, he smiled.",
+      "When he was asked about it"
+     ],
+     [
+      "If so",
+      "Are you free? **If so**, join us.",
+      "If you are free"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "修飾語要靠近它修飾的對象",
+   "body": "修飾語放錯位置，文法看起來沒事，意思卻變了。",
+   "points": [
+    "句首的 V-ing 或過去分詞，動作的人就是主要子句的主詞。Walking home, my phone rang. 變成手機在走路回家，要改成 While I was walking home, my phone rang.",
+    "動詞和受詞原則上不拆開（受詞很長時例外）：speak English **very well**，不說 speak very well English。",
+    "頻率副詞放在一般動詞前、be 動詞和第一個助動詞後：She **often** skips breakfast. / She is **often** late.",
+    "only 盡量緊靠它修飾的字：He eats **only** vegetables. 是「只吃蔬菜」。口語常說 He only eats vegetables.，寫作時緊靠比較清楚。",
+    "進階：幾個副詞放在一起，常用順序是方式、地點、時間：The children played **quietly in the yard all afternoon**."
+   ],
+   "skill": "order",
+   "figure": null,
+   "table": {
+    "head": [
+     "位置不同",
+     "意思"
+    ],
+    "rows": [
+     [
+      "Only Kevin lent me 100 dollars.",
+      "只有 Kevin 借我錢，別人沒有"
+     ],
+     [
+      "Kevin lent only me 100 dollars.",
+      "Kevin 只借給我，沒借給別人"
+     ],
+     [
+      "Kevin lent me only 100 dollars.",
+      "Kevin 只借我 100 元，沒有更多"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "從中文到英文：先搭骨架，再掛修飾語",
+   "body": "中文可以沒有主詞，也可以一路用逗號說下去；英文除了祈使句，每句都要有主詞和主要動詞，而且修飾語的位置不同。",
+   "points": [
+    "翻譯四步驟：找主詞；找主要動詞；決定句型；最後把修飾語掛上去。",
+    "中文「……的」是長修飾語時，英文通常放在名詞後面：昨天來的客人 → the guests **who came yesterday**。",
+    "中文沒說主詞時，要補出來：下雨了 → **It** is raining.；應該多運動 → **We** should exercise more.",
+    "中文「這本書我看過了」把受詞提到前面，英文多半放回動詞後：I have read this book.",
+    "進階：間接問句不用問句語序。「我不知道他住哪裡」是 I don’t know where **he lives**。"
+   ],
+   "skill": "order",
+   "figure": {
+    "src": "figures/sentence/word_order.svg",
+    "alt": "中文句子的五個部分用顏色對應到英文句子中的新位置"
+   },
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "主要動詞",
+   "formula": null,
+   "meaning": "能隨時態變化、和主詞搭配的動詞。例：The shop **opens** at ten.",
+   "condition": "V-ing 前面沒有 be、過去分詞前面沒有 be 或 have，就不是主要動詞；to V 也不是。is waiting、can win 這種「助動詞＋動詞」合起來算一個"
+  },
+  {
+   "term": "discuss＋受詞",
+   "formula": null,
+   "meaning": "討論某事。例：We **discussed** the plan.",
+   "condition": "不加 about；talk about the plan 才有 about"
+  },
+  {
+   "term": "look／sound／taste／become／fall＋形容詞",
+   "formula": null,
+   "meaning": "看起來、聽起來、嚐起來、變得……。例：The plan **sounds** perfect.",
+   "condition": "形容詞說明主詞，不用 -ly 副詞；look **carefully** at the map 的 look 是「看」這個動作，才用副詞"
+  },
+  {
+   "term": "make＋受詞＋原形動詞／形容詞",
+   "formula": null,
+   "meaning": "使某人做、使某人變得。例：The smell made me **hungry**.",
+   "condition": "被動要加 to：He was made **to** apologize."
+  },
+  {
+   "term": "allow／enable＋受詞＋to V",
+   "formula": null,
+   "meaning": "讓某人能做。例：The ramp enables visitors **to enter** easily.",
+   "condition": "let 不加 to：let them **enter**"
+  },
+  {
+   "term": "keep／leave／render＋受詞＋形容詞",
+   "formula": null,
+   "meaning": "使保持、使處在某種狀態。例：Keep the door **closed**.",
+   "condition": "不接 -ly 副詞；但 on、off、open 可以：leave the light **on**"
+  },
+  {
+   "term": "名詞＋of＋名詞當主詞",
+   "formula": null,
+   "meaning": "動詞看第一個名詞。例：The **quality** of these apples **is** good.",
+   "condition": "most、some、half、分數和百分比要看 of 後面的名詞"
+  },
+  {
+   "term": "the number of／a number of",
+   "formula": null,
+   "meaning": "前者「……的數目」，用單數動詞；後者「一些」，用複數動詞。",
+   "condition": "兩者後面的名詞都用複數"
+  },
+  {
+   "term": "either A or B／neither A nor B",
+   "formula": null,
+   "meaning": "兩者之一／兩者都不。動詞看靠近的主詞。",
+   "condition": "both A and B 一律用複數"
+  },
+  {
+   "term": "完整句, 名詞＋V-ing／過去分詞",
+   "formula": null,
+   "meaning": "補充說明，兩邊主詞不同。例：They sat in a circle, each **holding** a candle.",
+   "condition": "前面沒有連接詞才這樣用；有 and 就要用有時態的動詞：and each **held** a candle"
+  },
+  {
+   "term": "not only A but also B",
+   "formula": null,
+   "meaning": "不只 A，還有 B。例：The bridge is not only **safe** but also **beautiful**.",
+   "condition": "A 和 B 的詞性要相同；當主詞時動詞看 B；not only 放句首、後面接子句時要倒裝"
+  },
+  {
+   "term": "It is＋形容詞＋to V／that 子句",
+   "formula": null,
+   "meaning": "it 占主詞的位置，真主詞在後面。例：It is essential to keep records.",
+   "condition": "事情對人怎樣用 for 人；評論人的個性用 of 人"
+  },
+  {
+   "term": "find／make／think＋it＋形容詞＋to V",
+   "formula": null,
+   "meaning": "it 占受詞的位置。例：We found **it** impossible **to park** there.",
+   "condition": "it 不可以省略"
+  },
+  {
+   "term": "There＋be＋名詞",
+   "formula": null,
+   "meaning": "有某物存在。例：There **are** two ways to solve it.",
+   "condition": "名詞後面不能再接主要動詞，要用 V-ing、過去分詞或關係子句"
+  },
+  {
+   "term": "否定詞＋助動詞＋主詞＋動詞",
+   "formula": null,
+   "meaning": "強調否定的倒裝。例：Never **have I seen** such courage.",
+   "condition": "沒有助動詞時補 do、does、did，動詞用原形"
+  },
+  {
+   "term": "Only＋副詞語＋助動詞＋主詞",
+   "formula": null,
+   "meaning": "只有……才……。例：Only then **did she understand**.",
+   "condition": "only 修飾主詞時不倒裝：Only two people came."
+  },
+  {
+   "term": "It is／was … that …",
+   "formula": null,
+   "meaning": "強調句。例：It was **last night** that the fire started.",
+   "condition": "拿掉 It is 和 that，把強調的部分放回原位，要能還原成完整句子"
+  },
+  {
+   "term": "so／neither／nor＋助動詞＋主詞",
+   "formula": null,
+   "meaning": "也是／也不。例：I can’t drive, and neither **can** my sister.",
+   "condition": "助動詞跟著前一句，單複數和人稱跟著後面的主詞"
+  },
+  {
+   "term": "that of／those of",
+   "formula": null,
+   "meaning": "代替比較句裡重複的名詞。例：The population of India is larger than **that of** Japan.",
+   "condition": "代替單數或不可數用 that，代替複數用 those"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "找出每一句的主詞核心和主要動詞。\n(1) The small bakery behind the train station sells fresh bread all day.\n(2) A photo taken by a passing hiker helped the police find the missing boy.\n(3) What surprised the judges most was the way the youngest dancer moved.",
+   "figure": null,
+   "steps": [
+    "(1) 收起 behind the train station（介系詞片語）和 all day。剩下 The small bakery sells fresh bread. 主詞核心 bakery，主要動詞 sells。",
+    "(2) taken by a passing hiker 是過去分詞片語，說明 photo。剩下 A photo helped the police find the missing boy. 主要動詞是 helped；find 是受詞 the police 的補語。",
+    "(3) What surprised the judges most 是一整個子句，當主詞。surprised 是子句裡的動詞；整句的主要動詞是 was。the youngest dancer moved 說明 the way，moved 也不是整句的主要動詞。",
+    "驗證：先收起子句和修飾語，再換時態：(1) sells → sold，(2) helped → helps，(3) was → is。(3) 的 surprised 和 moved 也能換時態，但它們在子句裡，所以一定要先收起子句才能這樣測。"
+   ],
+   "answer": "(1) bakery／sells　(2) photo／helped　(3) What surprised the judges most／was",
+   "takeaway": "句中有好幾個像動詞的字時，先問它屬於哪一個主詞。",
+   "skill": "skeleton"
+  },
+  {
+   "stem": "The glass panels on the roof of the library, installed by local engineers in 2019, ______ enough electricity to light the whole building.\n(A) generate　(B) generating　(C) to generate　(D) generates",
+   "figure": null,
+   "steps": [
+    "收起 on the roof of the library 和 installed by local engineers in 2019，剩下 The glass panels ______ enough electricity.",
+    "installed 是過去分詞，表示「被安裝」，不是主要動詞。句子還缺主要動詞，刪 (B)、(C)。",
+    "核心名詞是 panels，複數，動詞不加 s，選 (A)。",
+    "(B) 的錯：看到 installed 就以為句子已經有主要動詞，把空格當成修飾語。",
+    "(C) 的錯：想成「用來發電」，但這樣整句沒有主要動詞。to light 也不是，它說明電夠做什麼用。",
+    "(D) 的錯：跟著離空格比較近的 roof 或 library 用了單數。"
+   ],
+   "answer": "(A) generate",
+   "takeaway": "先判斷缺不缺主要動詞，再判斷單複數。112 年綜合測驗第 18 題也要先看出句子缺主要動詞。",
+   "skill": "skeleton"
+  },
+  {
+   "stem": "The long drought left thousands of farmers ______ on food aid from the government.\n(A) depend　(B) dependent　(C) depends　(D) dependence",
+   "figure": null,
+   "steps": [
+    "left 後面有受詞 thousands of farmers，空格要說明農民處在什麼狀態。",
+    "leave＋受詞＋形容詞：使某人處於某種狀態。填形容詞 dependent，be dependent on 是「依賴」。",
+    "檢查：Farmers were dependent on food aid. 意思通。",
+    "(A) 的錯：把 leave 當成 make，用了「受詞＋原形動詞」。make farmers depend on 可以，leave 不行。",
+    "(C) 的錯：以為 farmers 後面缺主要動詞，但整句的主要動詞是 left，中間也沒有連接詞。",
+    "(D) 的錯：只認出「依賴」，沒看出這裡在說明農民的狀態；名詞 dependence 會變成「農民是依賴」。"
+   ],
+   "answer": "(B) dependent",
+   "takeaway": "受詞後面接什麼，由前面的動詞決定。",
+   "skill": "complement"
+  },
+  {
+   "stem": "用括號裡的動詞填空。(1)、(2) 各填一個字，(3) 填兩個字，(3) 用現在式。\n(1) Many street cats in the harbor look healthy, ______ (feed) by volunteers every evening.\n(2) The old market has about forty stalls, each ______ (run) by a different family.\n(3) The old market has about forty stalls, and each ______ (run) by a different family.",
+   "figure": null,
+   "steps": [
+    "每一句先問兩件事：前面有沒有主要動詞？兩部分之間有沒有連接詞？",
+    "(1) 主要動詞是 look，逗號後面沒有連接詞，不能再放主要動詞。貓是「被餵」，用過去分詞 fed。",
+    "(2) 主要動詞是 has，逗號後面也沒有連接詞。each 看起來像新句子的主詞，但沒有連接詞，後面只能用分詞。攤位是「被經營」，用過去分詞；run 的過去分詞還是 run。",
+    "(3) 多了 and，後面就是另一個完整句，需要有時態的動詞。each 是單數，又是被動，用 is run。",
+    "常見錯誤：(2) 填 is run，變成兩個完整句只用逗號連接；填 running，變成攤位去經營別人，和 by a different family 接不起來。(1) 填 are fed，錯的原因和 (2) 填 is run 一樣。",
+    "驗算：數動詞。(2) 只有 has 一個，零個連接詞；(3) 有 has 和 is run 兩個，一個連接詞 and。都符合「動詞數＝連接詞數＋1」。"
+   ],
+   "answer": "(1) fed　(2) run　(3) is run",
+   "takeaway": "只差一個 and，答案就不同。填動詞前，先看逗號後面有沒有連接詞。",
+   "skill": "boundary"
+  },
+  {
+   "stem": "找錯改錯：每句恰好有一處結構錯誤，改成正確的句子（改法不只一種）。\n(1) There are many tourists visit the night market on weekends.\n(2) Although the trail was steep, but we enjoyed the view.\n(3) The price of these running shoes are too high for students.\n(4) The bus broke down, we walked home in the rain.\n(5) We turned back. Because the bridge was closed.",
+   "figure": null,
+   "steps": [
+    "(1) are 和 visit 是兩個主要動詞，沒有連接。刪掉 There are，或把 visit 改成 visiting。",
+    "(2) 兩個子句只要一個連接詞。although 和 but 留一個。",
+    "(3) 核心名詞是 price，不是 shoes，動詞用 is。",
+    "(4) broke 和 walked 是兩個主要動詞，只有逗號。加 so，或用句號分開。",
+    "(5) Because 帶的子句不能自己成為一句，要接到前一句。"
+   ],
+   "answer": "(1) Many tourists visit the night market on weekends.　(2) Although the trail was steep, we enjoyed the view.　(3) The price of these running shoes is too high for students.　(4) The bus broke down, so we walked home in the rain.　(5) We turned back because the bridge was closed.",
+   "takeaway": "寫完作文，每句檢查三件事：有沒有主要動詞、動詞和連接詞的數目對不對、動詞和核心名詞合不合。",
+   "skill": "boundary"
+  },
+  {
+   "stem": "The new app helps visitors find quiet trails, avoid crowded spots, and ______ rare birds to park rangers.\n(A) reporting　(B) reported　(C) report　(D) reports",
+   "figure": null,
+   "steps": [
+    "and 前面有兩項：find quiet trails、avoid crowded spots。兩項都是 helps visitors 後面的原形動詞。",
+    "空格是第三項，也用原形：report。檢查：helps visitors report rare birds，意思通。",
+    "(A) 的錯：聽過 avoid 後面接 V-ing，就把空格接到 avoid。但 avoid 的受詞已經是 crowded spots。",
+    "(B) 的錯：看到最後一項在 and 後面，就當成已完成的動作，沒有和前兩項比字形。",
+    "(D) 的錯：想和 helps 對等。這樣 find 和 avoid 之間就少了 and，而且向巡查員回報的是訪客，不是 app。"
+   ],
+   "answer": "(C) report",
+   "takeaway": "三個項目要能分別接回同一個起點。",
+   "skill": "parallel"
+  },
+  {
+   "stem": "Last winter, nearly every pond in the valley froze. The one beside the hot spring ______, so the ducks still had a place to feed.\n(A) wasn’t　(B) didn’t　(C) hasn’t　(D) doesn’t",
+   "figure": null,
+   "steps": [
+    "空格後面沒有動詞，表示和前面重複的部分省略了。把它找回來：the one beside the hot spring ______ freeze.",
+    "前一句的動詞是 froze，一般動詞過去式，否定的助動詞用 did，選 (B)。",
+    "(A) 的錯：憑中文「不是」選 be 動詞。wasn’t 後面要能接回 V-ing、過去分詞或形容詞，但前一句的動詞是 froze，前面沒有 be。",
+    "(C) 的錯：想成「還沒結冰」。但 last winter 是已經結束的時間，前一句也不是 have frozen。",
+    "(D) 的錯：知道要用 do，卻只看 the one 是單數，忘了整件事發生在去年冬天。"
+   ],
+   "answer": "(B) didn’t",
+   "takeaway": "選助動詞時，把省略的動詞填回去，再看它的形式。",
+   "skill": "substitution"
+  },
+  {
+   "stem": "Only after the storm had passed ______ how badly the bridge was damaged.\n(A) the villagers realized　(B) realized the villagers　(C) the villagers did realize　(D) did the villagers realize",
+   "figure": null,
+   "steps": [
+    "Only after the storm had passed 是「only＋時間子句」，放在句首，後面的主要子句要倒裝。",
+    "原句是 The villagers realized how badly …，沒有助動詞。補 did，動詞改回原形：did the villagers realize，選 (D)。",
+    "(A) 的錯：把 only after 當成一般的 after，沒有倒裝。After the storm had passed, the villagers realized … 才是這個語序。",
+    "(B) 的錯：知道要倒裝，卻把一般動詞直接搬到主詞前。整個動詞搬動是地點倒裝的做法。",
+    "(C) 的錯：知道要補 did，卻沒把它放到主詞前面。"
+   ],
+   "answer": "(D) did the villagers realize",
+   "takeaway": "only 或 not until 帶子句時，子句本身不動，倒裝的是後面那一句。",
+   "skill": "inversion"
+  },
+  {
+   "stem": "Farmers in the hills once stored their apples in stone rooms dug into the slopes. Thick walls kept the rooms cool in summer, and heavy doors shut out the winter wind. When the families moved to the city, they sealed the entrances to keep animals out. Today, hikers still come across **them**, half hidden under moss, and wonder what lies behind.\nWhat does “them” refer to?\n(A) The families　(B) The animals　(C) The sealed entrances　(D) The apples",
+   "figure": null,
+   "steps": [
+    "them 是複數，指「東西」或「人」都可以。四個選項都是複數，單複數篩不掉，要靠意思判斷。",
+    "把每一個填回去讀：half hidden under moss（半藏在苔蘚下）、what lies behind（後面有什麼）。後面有空間的，只有被封起來的入口，選 (C)。",
+    "(A) 的錯：看到前一句的 they 指 families，就以為 them 也一樣，但家庭已經搬到城市。",
+    "(B) 的錯：在前一句抓離 them 最近的複數名詞，沒有填回去檢查「後面有什麼」。",
+    "(D) 的錯：抓第一句最具體的東西，但蘋果和「後面有什麼」連不起來。"
+   ],
+   "answer": "(C) The sealed entrances",
+   "takeaway": "指涉題兩步驟：先用單複數篩選，再把答案填回原句，連後面的描述一起讀。",
+   "skill": "substitution"
+  },
+  {
+   "stem": "中譯英：住在海邊的居民逐漸發現，減少塑膠垃圾比清理沙灘更重要。",
+   "figure": null,
+   "steps": [
+    "找主詞：居民 residents。「住在海邊的」是長修飾語，放到名詞後面：Residents living by the sea，或 who live by the sea。",
+    "找主要動詞：「逐漸發現」到現在已有結果，用 have gradually realized。",
+    "「發現」後面是一整件事，用 that 子句。",
+    "子句的主詞是「減少塑膠垃圾」這件事，動詞當主詞要改成 V-ing：reducing plastic waste；一件事，動詞用 is。",
+    "than 兩邊對等，都用 V-ing：reducing … than cleaning up …。",
+    "常見錯誤：Live by the sea residents（照中文順序）；reduce plastic waste is（原形動詞當主詞）；than clean up（兩邊字形不同）。"
+   ],
+   "answer": "Residents living by the sea have gradually realized that reducing plastic waste is more important than cleaning up beaches.（living 也可寫成 who live；have gradually realized 也可寫成 are gradually realizing）",
+   "takeaway": "先寫骨架 Residents have realized that reducing … is more important，再把修飾語掛上去。",
+   "skill": "order"
+  },
+  {
+   "stem": "中譯英：直到河水變乾淨，居民才明白這條河對他們的生活有多重要。\n請用兩種句型寫。",
+   "figure": null,
+   "steps": [
+    "「直到……才」可以用 not … until、Not until 倒裝，或 It was not until … that。三種只能選一種語序，不能混用。",
+    "寫法一（強調句）：It was not until the river became clean that ＋一般語序：the residents realized …。",
+    "寫法二（倒裝）：Not until the river became clean ＋問句語序：did the residents realize …。",
+    "「有多重要」是間接問句，用 how important＋主詞＋動詞：how important it was to their lives。",
+    "常見錯誤：It was not until … that did the residents realize（兩種句型混用）；how important was it（用了問句語序）；Until the river became clean, the residents realized（漏掉 not，意思變成「在那之前都明白」）。"
+   ],
+   "answer": "It was not until the river became clean that the residents realized how important it was to their lives.　／　Not until the river became clean did the residents realize how important it was to their lives.",
+   "takeaway": "有 that 就不倒裝；沒有 that、Not until 在句首，才倒裝。",
+   "skill": "emphasis"
+  },
+  {
+   "stem": "閱讀下面的句子，回答問題。\nThe claim that the tower, which had stood empty for decades before the city bought it, was unsafe turned out to rest on a single report written by an engineer who had never been inside.\n(1) 寫出整句的主詞核心和主要動詞。\n(2) What does the sentence tell us about the claim?\n(A) It was made by the city before the tower was bought.\n(B) It was based on weak evidence.\n(C) It came from an engineer who used to work in the tower.\n(D) It turned out to be true.",
+   "figure": null,
+   "steps": [
+    "先收最裡面的：兩個逗號之間的 which … bought it 說明 tower，整段收起來，剩下 The claim that the tower was unsafe turned out to rest on a single report …。",
+    "that the tower was unsafe 說出 claim 的內容（塔不安全），也收起來。剩下 The claim turned out to rest on a single report. 主詞核心是 claim，主要動詞是 turned out。",
+    "驗算：有時態的動詞有 had stood、bought、was、turned out、had never been 五個；連接的字有 that、which、before、who 四個，4＋1＝5。written 是過去分詞，不算。",
+    "(2) rest on 是「以……為根據」。根據只有一份報告，寫的人又從沒進過塔裡，可見證據薄弱，選 (B)。",
+    "(A) 的錯：before the city bought it 說的是塔空了多久，不是誰在何時提出說法。",
+    "(C) 的錯：把 had never been inside（從沒進去過）讀反了。",
+    "(D) 的錯：看到 turned out 就補成「結果是真的」。後面接的是 to rest on，要讀完才能判斷。"
+   ],
+   "answer": "(1) claim／turned out　(2) (B) It was based on weak evidence.",
+   "takeaway": "was unsafe turned out 這種兩個動詞相連的地方，表示前一個子句在這裡結束，後一個動詞屬於外層的主詞。",
+   "skill": "skeleton"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "看到 V-ing 或 -ed，就認定句子已經有主要動詞。",
+   "why": "它們來自動詞，外形也像動詞；過去式和過去分詞又常長得一樣。",
+   "right": "看它能不能隨時態變化。a bridge built in 1920 的 built 是「被建造的」，不是主要動詞，後面還要找。112 年綜合測驗第 18 題，有 43% 的人選了 V-ing 或 being＋過去分詞，句子就沒有主要動詞了。"
+  },
+  {
+   "wrong": "動詞跟最近的名詞一致，寫成 The taste of these mangoes are great.",
+   "why": "讀到動詞時，腦中最新的名詞是 mangoes，又剛好是複數。",
+   "right": "收起 of these mangoes，核心名詞是 taste：The taste of these mangoes **is** great."
+  },
+  {
+   "wrong": "用逗號一路接下去：I was tired, I went to bed early.",
+   "why": "中文可以用逗號連接好幾個句子，直接搬到英文就錯了。",
+   "right": "加連接詞或用句號：I was tired, **so** I went to bed early."
+  },
+  {
+   "wrong": "看到 each 就替它配一個主要動詞：The box holds twelve cups, each has a number.",
+   "why": "each 看起來像新句子的主詞，後面自然想接動詞，忘了前面只有逗號。114 年文意選填第 23 題就是這種結構，答對率只有 22%。",
+   "right": "沒有連接詞就用分詞：…, each **carrying** a number. 想用 has，要加 and：…, and each **has** a number."
+  },
+  {
+   "wrong": "把 however 當成 but 用：It was cold, however we went swimming.",
+   "why": "兩個字中文都翻「但是／然而」。",
+   "right": "however 是副詞，不能連接兩句。寫成 It was cold; however, we went swimming.，或直接用 but。"
+  },
+  {
+   "wrong": "「有很多人喜歡這家店」寫成 There are many people like this shop.",
+   "why": "把中文的「有」逐字翻成 there are，後面又寫了動詞 like。",
+   "right": "直接說 Many people like this shop.，或改用關係子句 There are many people **who** like this shop."
+  },
+  {
+   "wrong": "Although … but …、Because … so … 成對使用。",
+   "why": "中文的「雖然……但是」「因為……所以」是成對的。",
+   "right": "英文兩個子句只要一個連接詞，留下一個就好。"
+  },
+  {
+   "wrong": "Not until 的子句也跟著倒裝：Not until did the rain stop we left.",
+   "why": "記得「看到 not until 就要倒裝」，卻不知道倒裝哪一段。",
+   "right": "until 帶的子句照原本語序，倒裝後面的主要子句：Not until the rain stopped **did we leave**."
+  },
+  {
+   "wrong": "倒裝後動詞沒有改回原形：Rarely does he complains.",
+   "why": "補了 does，卻忘了 s 已經在 does 上。",
+   "right": "助動詞和動詞合起來只標一次時態：Rarely does he **complain**."
+  },
+  {
+   "wrong": "看到 It is … that 就當成強調句。",
+   "why": "強調句和虛主詞句開頭相同，外形很像。",
+   "right": "拿掉 It is 和 that，試著還原。It is a pity that he left. 的 a pity 在 he left 裡找不到位置，所以是虛主詞。"
+  },
+  {
+   "wrong": "省略句的助動詞跟著最近的動詞：Grandpa says the soup is too salty, but Grandma isn’t.",
+   "why": "前一句有 says 和 is 兩個動詞，眼睛只看到離空格近的 is。",
+   "right": "先問誰和誰相對：Grandpa says，Grandma 不這麼說，所以是 Grandma **doesn’t**。寫 isn’t，意思會變成「奶奶本人沒有太鹹」。"
+  },
+  {
+   "wrong": "代名詞一律指前面最近的名詞。",
+   "why": "多數句子這樣猜會對，所以養成習慣。",
+   "right": "先看單複數，再填回去讀。this、which 還可能代表前面整件事。"
+  },
+  {
+   "wrong": "比較時拿不同類的東西相比：The air here is cleaner than the city.",
+   "why": "中文說「比城市乾淨」，聽的人自己會補上「的空氣」。",
+   "right": "空氣要和空氣比：The air here is cleaner than **that in** the city."
+  },
+  {
+   "wrong": "「他英文說得很好」寫成 He speaks very well English.",
+   "why": "照中文「說得很好」的順序，把副詞放到動詞旁邊。",
+   "right": "動詞和受詞放在一起，副詞往後：He speaks English very well."
+  }
+ ],
+ "self_check": [
+  {
+   "q": "The students in the back row of the classroom were whispering. 主詞的核心是哪個字？",
+   "a": "students",
+   "why": "in the back row、of the classroom 都是介系詞片語，收起來就剩 The students were whispering。",
+   "skill": "skeleton"
+  },
+  {
+   "q": "The song written for the school play ______ everyone cry. 要填 made 還是 making？",
+   "a": "made",
+   "why": "written 是過去分詞，句子還缺主要動詞。",
+   "skill": "skeleton"
+  },
+  {
+   "q": "During the summer, the river that runs through the town dries up. 主要動詞是 runs 還是 dries？",
+   "a": "dries",
+   "why": "runs 在 that 子句裡，說明是哪條河；整句說的是河會乾掉。",
+   "skill": "skeleton"
+  },
+  {
+   "q": "The new schedule sounds ______. 要填 reasonable 還是 reasonably？",
+   "a": "reasonable",
+   "why": "sound 後面的字說明主詞 schedule 怎麼樣，用形容詞。",
+   "skill": "patterns"
+  },
+  {
+   "q": "The government plans to ______ the bus fare. 要 rise 還是 raise？",
+   "a": "raise",
+   "why": "後面有受詞 the bus fare，要用「把……提高」的 raise。",
+   "skill": "patterns"
+  },
+  {
+   "q": "Could you explain me this word? 怎麼改？",
+   "a": "Could you explain this word to me?",
+   "why": "explain 後面接要解釋的事，人放在 to 後面。",
+   "skill": "patterns"
+  },
+  {
+   "q": "The heavy fog forced the pilot ______ (land) at another airport.",
+   "a": "to land",
+   "why": "force＋受詞＋to V，和 allow、enable 同一類。",
+   "skill": "complement"
+  },
+  {
+   "q": "I heard someone ______ (knock) on the door, but nobody was there when I opened it. 寫一種正確字形。",
+   "a": "knock 或 knocking",
+   "why": "hear＋受詞＋原形或 V-ing 都可以；knock 說聽到整個動作，knocking 說動作正在進行。",
+   "skill": "complement"
+  },
+  {
+   "q": "She got her watch ______ (repair) at the shop on the corner.",
+   "a": "repaired",
+   "why": "手錶是「被修理」，受詞後面用過去分詞。",
+   "skill": "complement"
+  },
+  {
+   "q": "The museum has six halls, each ______ (show) a different period. 填一個字。",
+   "a": "showing",
+   "why": "has 已經是主要動詞，逗號後面沒有連接詞，所以用 V-ing；展廳是主動「展示」。加了 and 才寫 and each shows。",
+   "skill": "boundary"
+  },
+  {
+   "q": "The museum was closed; ______, we took some pictures outside. 要 but 還是 however？",
+   "a": "however",
+   "why": "分號已經隔開兩個完整句，後面又有逗號，要用副詞 however。",
+   "skill": "boundary"
+  },
+  {
+   "q": "The number of electric scooters ______ (have) doubled. 用現在完成式。",
+   "a": "has",
+   "why": "核心是 number（數目），單數。若主詞是 a number of，才用 have。",
+   "skill": "agreement"
+  },
+  {
+   "q": "Either the twins or their brother ______ (be) going to feed the dog tonight.",
+   "a": "is",
+   "why": "either A or B 看靠近動詞的 B，their brother 是單數。",
+   "skill": "agreement"
+  },
+  {
+   "q": "Growing vegetables on rooftops ______ (help) cool the city. 用現在式。",
+   "a": "helps",
+   "why": "主詞是「種菜」這件事，當成單數。不要被 vegetables、rooftops 影響。",
+   "skill": "agreement"
+  },
+  {
+   "q": "She is good at drawing, singing, and ______ (tell) jokes.",
+   "a": "telling",
+   "why": "三項都接在 at 後面，都用 V-ing。",
+   "skill": "parallel"
+  },
+  {
+   "q": "The plan will not only save money but also ______ (protect) the river.",
+   "a": "protect",
+   "why": "not only 後面是原形動詞 save，but also 後面也用原形，兩個都接在 will 後面。",
+   "skill": "parallel"
+  },
+  {
+   "q": "I find ______ difficult to fall asleep in a bright room. 空格填什麼？",
+   "a": "it",
+   "why": "真正的受詞 to fall asleep 在後面，前面用 it 占位。",
+   "skill": "dummy"
+  },
+  {
+   "q": "There is a girl stands at the gate. 怎麼改？",
+   "a": "There is a girl standing at the gate.",
+   "why": "is 已經是主要動詞，stand 要改成 V-ing，或寫 who is standing。",
+   "skill": "dummy"
+  },
+  {
+   "q": "把 I have never tasted such sweet corn. 改成 Never 開頭。",
+   "a": "Never have I tasted such sweet corn.",
+   "why": "否定詞放句首，助動詞 have 移到主詞前。",
+   "skill": "inversion"
+  },
+  {
+   "q": "把 He didn’t speak until the end of the meeting. 改成 Not until 開頭。",
+   "a": "Not until the end of the meeting did he speak.",
+   "why": "原句的 did 移到主詞 he 前面，speak 用原形。",
+   "skill": "inversion"
+  },
+  {
+   "q": "Only two students answered the question. 需要倒裝嗎？",
+   "a": "不需要",
+   "why": "only 修飾主詞 two students。only 修飾時間、方法等副詞語並放在句首，才倒裝。",
+   "skill": "inversion"
+  },
+  {
+   "q": "It was the noise that woke the baby. 是強調句，還是虛主詞句？",
+   "a": "強調句",
+   "why": "拿掉 It was 和 that，剩下 The noise woke the baby.，是完整句子。",
+   "skill": "emphasis"
+  },
+  {
+   "q": "用 do 加強語氣：I locked the door.",
+   "a": "I did lock the door.",
+   "why": "過去式放在 did 上，lock 改回原形，意思是「我真的有鎖門」。",
+   "skill": "emphasis"
+  },
+  {
+   "q": "The road sign says the bridge is open, but the map app ______. 填一個否定的助動詞。",
+   "a": "doesn’t",
+   "why": "和 app 相對的是 The road sign，動詞是 says，不是 is。填回去是 the map app doesn’t say so。",
+   "skill": "substitution"
+  },
+  {
+   "q": "The furniture in this café is much older than ______ in the shop next door. 填 that 還是 those？",
+   "a": "that",
+   "why": "代替的是 the furniture。furniture 不可數，當單數看，用 that；前面如果是複數名詞（the chairs），才用 those。",
+   "skill": "substitution"
+  },
+  {
+   "q": "I wonder where is he. 怎麼改？",
+   "a": "I wonder where he is.",
+   "why": "間接問句用一般語序：主詞在動詞前面。",
+   "skill": "order"
+  },
+  {
+   "q": "Opening the window, a cold wind rushed in. 為什麼奇怪？",
+   "a": "變成「冷風打開了窗戶」。可改成 When I opened the window, a cold wind rushed in.",
+   "why": "句首 V-ing 的動作者，會被當成主要子句的主詞。",
+   "skill": "order"
+  }
+ ],
+ "last_minute": [
+  "先收起介系詞片語、關係子句、插入語和分詞片語，剩下的就是骨架。",
+  "有時態的動詞（子句裡的也算）的數目＝連接詞的數目＋1；逗號不算。已有主要動詞、又沒有連接詞，就填 V-ing 或過去分詞。",
+  "動詞看核心名詞。of、as well as、along with 後面的名詞不算；or、nor 看靠近的那個。",
+  "and 後面的空格，往前找排在一起的字，字形要相同。",
+  "受詞後面：let、make 接原形；allow、enable 接 to V；keep、leave、render 接形容詞。",
+  "否定詞或 only＋副詞語在句首，後面用問句語序；有 It was … that 就不倒裝。",
+  "只剩助動詞時，接的是地位對等的動詞，不是最近的；看到 it、them、this，把答案填回去讀一遍。",
+  "翻譯順序：主詞、主要動詞、句型，最後才掛修飾語。一個句子只留一個 although 或 but。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題、選擇題答案與官方公布的答對率；110 年試辦考試英文考科試題（題型與句長由本站整理計算）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）；本站句型清單 data/curriculum/grammar-patterns.json",
+  "Purdue OWL, Making Subjects and Verbs Agree： https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html",
+  "Purdue OWL, Parallel Structure： https://owl.purdue.edu/owl/general_writing/mechanics/parallel_structure.html",
+  "Purdue OWL, Dangling Modifiers（以搜尋摘要核對）： https://owl.purdue.edu/owl/general_writing/mechanics/dangling_modifiers_and_how_to_correct_them.html",
+  "British Council LearnEnglish, Inversion after negative adverbials（以搜尋摘要核對）： https://learnenglish.britishcouncil.org/free-resources/grammar/c1/inversion-after-negative-adverbials"
+ ]
+}

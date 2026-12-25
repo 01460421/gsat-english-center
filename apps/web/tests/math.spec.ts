@@ -6,12 +6,12 @@
  *   4. 版面：手機 360 px 與 320 px 不水平捲動；KaTeX 只在卷子頁載入（入口頁沒有 .katex，也沒有下載 KaTeX 的 chunk）。
  *   5. 舊課綱（100–110）：分頁、選填格用題本列號（⑭⑮）、整份作答交卷得滿分、本站詳解。
  *   6. 分科測驗：數學甲／數學乙分頁、整份作答交卷，非選擇題自評；
- *   7. 依單元練習（/math/units）：清單、篩選、跨卷作答、重新整理後還在、只用鍵盤、深色 320 px。
+ *   7. 依主題挑歷屆題（/math/units）：清單、篩選、跨卷作答、重新整理後還在、只用鍵盤、深色 320 px。
  *
  * 用的是建置產生的真實資料（public/data/math/），答案直接讀 data/exams/parsed-math/gsat-matha-115.json。
  * 設環境變數 MATH_SHOTS_DIR 時另外存截圖（手動檢查用，不進版控）。
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
@@ -84,7 +84,7 @@ test('入口：數A／數B 分頁與卷子列表；不載入 KaTeX', async ({ pa
   await expect(page.getByRole('radio', { name: /數學A/ })).toBeChecked();
   await expect(page.locator('main a[href^="/math/gsat-matha-"]')).toHaveCount(5);
   await expect(page.getByText(/^108課綱・共 5 份卷子/)).toBeVisible();
-  await page.getByText(/^數學B/).click();
+  await page.locator('label').filter({ hasText: /^數學B/ }).click();
   await expect(page).toHaveURL(/\?subject=b$/);
   await expect(page.locator('main a[href^="/math/gsat-mathb-"]')).toHaveCount(5);
   await page.waitForLoadState('networkidle');
@@ -306,16 +306,19 @@ test('舊課綱：分頁、選填格標題本列號、整份作答交卷滿分�
 
 // ───────────── 分科測驗 ─────────────
 
+/** 已收錄的卷數：指定科目考試（101–110）一卷一卷加進來，不寫死數字。 */
+const paperCount = (prefix: string) => readdirSync(path.join(ROOT, 'data', 'exams', 'parsed-math')).filter((n) => n.startsWith(prefix)).length;
+
 test('分科測驗：學測／分科切換、數學甲與數學乙分頁；數學乙整份作答交卷並自評', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   const errors = collectErrors(page);
   await page.goto('/math');
   await chooseOption(page.getByRole('radio', { name: '分科測驗' }));
   await expect(page).toHaveURL(/\?subject=ast-a$/);
-  await expect(page.locator('main a[href^="/math/ast-matha-"]')).toHaveCount(5);
+  await expect(page.locator('main a[href^="/math/ast-matha-"]')).toHaveCount(paperCount('ast-matha-'));
   await page.getByText(/^數學乙/).click();
   await expect(page).toHaveURL(/\?subject=ast-b$/);
-  await expect(page.locator('main a[href^="/math/ast-mathb-"]')).toHaveCount(2);
+  await expect(page.locator('main a[href^="/math/ast-mathb-"]')).toHaveCount(paperCount('ast-mathb-'));
   await expectNoHorizontalOverflow(page);
   await shot(page, testInfo, 'ast-landing');
 
@@ -350,14 +353,14 @@ test('分科測驗：學測／分科切換、數學甲與數學乙分頁；數�
   expect(errors).toEqual([]);
 });
 
-// ───────────── 依單元練習 ─────────────
+// ───────────── 依主題挑歷屆題 ─────────────
 
 const unitCard = (page: Page, name: string) => page.getByRole('article', { name, exact: true });
 
-test('依單元練習：從分頁進入、篩選、跨卷作答、重新整理後還在、重做', async ({ page }, testInfo) => {
+test('依主題挑歷屆題：從分頁進入、篩選、跨卷作答、重新整理後還在、重做', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   await page.goto('/math?subject=ast-a');
-  await page.getByRole('link', { name: /^依單元練習/ }).click();
+  await page.getByRole('link', { name: /^依主題挑歷屆題/ }).click();
   await expect(page).toHaveURL(/\/math\/units\?subject=ast-a$/);
   await expect(page.getByRole('radio', { name: '數學甲' })).toBeChecked();
   await expect(page.getByRole('link', { name: /^積分的應用/ })).toBeVisible();
@@ -372,7 +375,7 @@ test('依單元練習：從分頁進入、篩選、跨卷作答、重新整理�
   await chooseOption(q1.getByRole('radio', { name: /^2/ }));
   await q1.getByRole('button', { name: '看答案與詳解' }).click();
   await expect(q1.getByText('解題關鍵').first()).toBeVisible();
-  await expect(page.getByText(/這個單元看過 1／\d+ 題；選擇（填）題 1 題中答對 1 題/)).toBeVisible();
+  await expect(page.getByText(/這個主題的歷屆題看過 1／\d+ 題；選擇（填）題 1 題中答對 1 題/)).toBeVisible();
 
   // 篩選寫進網址；重新整理後條件與作答都還在，整份卷子的作答沒有被動到。
   await page.getByRole('combobox', { name: '考科' }).selectOption('a');
@@ -385,13 +388,13 @@ test('依單元練習：從分頁進入、篩選、跨卷作答、重新整理�
   await expectNoHorizontalOverflow(page);
   await shot(page, testInfo, 'unit-practice');
 
-  await page.getByRole('button', { name: '重做這個單元' }).click();
+  await page.getByRole('button', { name: '重做這個主題' }).click();
   await page.getByRole('button', { name: '確定清除' }).click();
   await expect(unitCard(page, '115 數A 第 1 題').getByRole('button', { name: '看答案與詳解' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test('依單元練習：只用鍵盤作答、看答案、再列出一頁', async ({ page }) => {
+test('依主題挑歷屆題：只用鍵盤作答、看答案、再列出一頁', async ({ page }) => {
   await page.goto('/math/units?unit=probability');
   const q1 = unitCard(page, '115 數A 第 1 題');
   await q1.getByRole('radio').first().focus();
@@ -411,7 +414,7 @@ test('依單元練習：只用鍵盤作答、看答案、再列出一頁', async
   await expect(second.getByRole('article').first()).toBeVisible();
 });
 
-test('依單元練習：深色、320 px 時全部單元的題目都不超出畫面', async ({ page }, testInfo) => {
+test('依主題挑歷屆題：深色、320 px 時全部主題的題目都不超出畫面', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', '只在手機尺寸檢查');
   test.setTimeout(180_000);
   const errors = collectErrors(page);
@@ -430,4 +433,38 @@ test('依單元練習：深色、320 px 時全部單元的題目都不超出畫�
   }
   await shot(page, testInfo, 'unit-320-dark');
   expect(errors).toEqual([]);
+});
+
+test('依主題挑歷屆題：只列現行範圍，主題已經不考的舊課綱題目不列', async ({ page }) => {
+  const errors = collectErrors(page);
+  // 102 學測數學：第 10 題只有部分選項超出，第 11 題整題超出。
+  await page.goto('/math/units?unit=conics&year=102');
+  await expect(unitCard(page, '102 學測數學 第 11 題')).toContainText('現行學測不考');
+  await chooseOption(page.getByRole('radio', { name: /^只列現行範圍/ }));
+  await expect(page).toHaveURL(/unit=conics&year=102&scope=in$/);
+  await expect(unitCard(page, '102 學測數學 第 11 題')).toHaveCount(0);
+  await expect(unitCard(page, '102 學測數學 第 10 題')).toContainText('部分超出現行學測範圍');
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
+
+test('數乙題組的表格畫在題文裡原本的位置；101 數乙的成績頁寫 4 個選項的計分方式；主題名稱的公式有排版', async ({ page }) => {
+  for (const id of ['ast-mathb-104', 'ast-mathb-105', 'ast-mathb-110']) {
+    await page.goto(`/math/${id}`);
+    await page.getByRole('button', { name: '開始作答' }).click();
+    await expect(page.locator('main table').first()).toBeVisible();
+    expect(await page.locator('main').innerText()).not.toMatch(/\[\[(?:TABLE|FILL|FIG)/);
+    await expectNoHorizontalOverflow(page);
+  }
+  await page.goto('/math/ast-mathb-101');
+  await page.getByRole('button', { name: '開始作答' }).click();
+  await page.getByRole('button', { name: '交卷', exact: true }).click();
+  await page.getByRole('button', { name: '確定交卷' }).click();
+  await expect(page.locator('main')).toContainText('多選全對得 8 分，答錯 1 個選項得 4 分，其餘或全未作答以零分計');
+  await page.goto('/math/ast-mathb-107');
+  await page.getByRole('button', { name: '開始作答' }).click();
+  await page.getByRole('button', { name: '交卷', exact: true }).click();
+  await page.getByRole('button', { name: '確定交卷' }).click();
+  await expect(page.getByText(/主題：二次函數/).first()).toBeVisible();
+  expect(await page.locator('main').innerText()).not.toContain('$');
 });

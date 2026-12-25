@@ -1,0 +1,1040 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "tense_voice",
+ "overview": "英文動詞要同時交代兩件事：這件事在什麼時候（時態），主詞是做的人還是被做的對象（語態）。中文常靠「了、已經、被」或上下文帶過，英文卻要寫在動詞的形式上，所以動詞是中文母語者最容易出錯的地方。這個單元教你從時間線索判斷時態、從主詞和動詞的關係判斷主動或被動；綜合測驗、中譯英和作文都用得到。先認得三個說法：**p.p.** 是過去分詞，也就是動詞三態的第三個（write–wrote–**written**）；**V-ing** 是動詞加 -ing；**原形**是沒有任何變化的動詞。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①綜合測驗：五年共 50 題，直接考動詞時態、助動詞或語態的有 7 題（111 年第 12、17 題，112 年第 18 題，113 年第 16 題，114 年第 11、18 題，115 年第 17 題），每年 1 或 2 題。答對率從 22% 到 73%，其中 5 題不到五成。②選項長相：同一個動詞換四種形式（spring／sprang／had sprung／have been springing），或四種助動詞組合（must be using／could have used／had hardly used／were mostly using）。線索常不在空格旁，要看整句甚至整段。③語態很少單獨考，多半和時態、詞性混在一起：混合題填字要自己把動詞改成 p.p.（115 年第 48 題的 are … blended）；文意選填的字形已經給好，但要看得出 be 後面這一格該放 p.p.。④中譯英：動詞要自己寫。115 年第 1 題的「已經增加」、114 年第 2 題的「正逐一成真」，都要先把中文的時間線索換成英文時態。",
+ "prerequisites": [
+  "能找出句子的主詞和主要動詞，會分辨一句話有幾個子句；不熟的話，先看「句子結構」單元",
+  "會動詞三態（write–wrote–written）；背不熟的話，先背本單元必背清單裡列出的不規則動詞",
+  "知道 be、have、do 和 will、can 這類助動詞怎麼造否定句與問句",
+  "知道及物動詞後面要接受詞，不及物動詞後面不直接接受詞（受詞是動作的對象：fix **the bike** 可以，不能說 happen something）"
+ ],
+ "skills": [
+  {
+   "id": "time_clue",
+   "name": "從時間詞與上下文定時態"
+  },
+  {
+   "id": "simple_prog",
+   "name": "簡單式與進行式"
+  },
+  {
+   "id": "pres_perfect",
+   "name": "現在完成式與過去式的分界"
+  },
+  {
+   "id": "perfect_prog",
+   "name": "完成進行式"
+  },
+  {
+   "id": "past_perfect",
+   "name": "過去完成式"
+  },
+  {
+   "id": "future_past",
+   "name": "未來的說法與過去的未來"
+  },
+  {
+   "id": "modal_perfect",
+   "name": "情態助動詞＋have p.p."
+  },
+  {
+   "id": "passive_form",
+   "name": "被動語態的寫法"
+  },
+  {
+   "id": "active_passive",
+   "name": "判斷主動或被動"
+  },
+  {
+   "id": "special_passive",
+   "name": "特殊的被動句型"
+  },
+  {
+   "id": "tense_writing",
+   "name": "中譯英與作文的時態"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "動詞空格先過三關",
+   "body": "四個選項都是同一個動詞時，不要逐一代進去念念看。照順序問三個問題，通常問到第二個就能刪掉一半。",
+   "points": [
+    "第一關，要不要帶時態：先數這句話有幾個主詞和動詞。句子還缺主要動詞，V-ing、to V 和單獨的 p.p. 就不能選。112 年綜合測驗第 18 題，有 43% 的人選了 redistributing 或 being redistributed，兩個都不能當主要動詞，用這一關就能刪掉。",
+    "第二關，主動或被動：主詞自己做，用主動；主詞被做，用 be＋p.p.。",
+    "第三關，什麼時候：由近到遠找線索。先看句內的 since、last year、by the time，再看前後句的動詞，最後想兩件事誰先誰後。",
+    "進階：句內沒有時間詞時，線索就是**前後句的時態**。一段話用現在式講一般現象，中間通常不會無故跳到過去式。112 年綜合測驗第 18 題就是這樣考，過了第一關的人，選過去式的（35%）還是比選現在式的（22%）多。"
+   ],
+   "skill": "time_clue",
+   "figure": {
+    "src": "figures/tense_voice/three_steps.svg",
+    "alt": "解動詞空格的三個步驟：先看要不要帶時態，再看主動或被動，最後看時間"
+   },
+   "table": null
+  },
+  {
+   "title": "時態＝時間＋樣子",
+   "body": "英文時態由兩部分組成：時間（現在、過去、未來）加上動作的樣子（簡單、進行、完成、完成進行）。3 乘 4 就是 12 種，不必當成 12 個不相干的公式來背。",
+   "points": [
+    "**簡單式**：把動作當成一個整體，只說它發生或存在。",
+    "**進行式** be＋V-ing：鏡頭拉近，看到動作進行到一半。",
+    "**完成式** have＋p.p.：站在一個**基準點**往回看，之前的事對那時候有影響。基準點就是說話時對準的那個時間：現在完成式對準現在，過去完成式對準過去的某一刻。",
+    "**完成進行式** have been＋V-ing：往回看，而且強調動作一直在做。",
+    "只有**第一個動詞**會隨時間和主詞改變：has been waiting → had been waiting → will have been waiting，been waiting 都不動。（will 後面接原形，所以是 have，不是 has 或 had。）",
+    "學測真正常用的是表中現在、過去兩列；未來完成進行式認得就好。"
+   ],
+   "skill": "simple_prog",
+   "figure": null,
+   "table": {
+    "head": [
+     "",
+     "簡單",
+     "進行",
+     "完成",
+     "完成進行"
+    ],
+    "rows": [
+     [
+      "現在",
+      "writes",
+      "is writing",
+      "has written",
+      "has been writing"
+     ],
+     [
+      "過去",
+      "wrote",
+      "was writing",
+      "had written",
+      "had been writing"
+     ],
+     [
+      "未來",
+      "will write",
+      "will be writing",
+      "will have written",
+      "will have been writing"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "現在式：平常如此，還是正在變化",
+   "body": "現在簡單式說的不是「此刻」，而是習慣、事實和不變的道理。真正「此刻正在做」或「最近正在改變」，才用現在進行式。",
+   "points": [
+    "習慣與事實用簡單式：The museum **opens** at nine. Water **expands** when it freezes.",
+    "進行中的趨勢用進行式：More and more farmers **are growing** crops indoors.",
+    "狀態動詞說的是「處在什麼狀態」，不是做一個動作，通常不用進行式：know、believe、own、belong、contain、need、resemble。不說 I am knowing the answer.",
+    "同一個字當狀態和當動作時不同：I **think** you’re right.（認為）／I**’m thinking** about changing jobs.（正在考慮）；She **has** two dogs.（擁有）／She**’s having** lunch.（正在吃）",
+    "代替前面動詞的助動詞，跟著**前面那個動詞**走：Some birds fly south in winter, but others **don’t**.（代替 don’t fly，所以不用 aren’t）。114 年第 18 題考的就是這個，有 43% 的人選了 aren’t，很可能是被旁邊的 is moving 影響。"
+   ],
+   "skill": "simple_prog",
+   "figure": null,
+   "table": {
+    "head": [
+     "句子",
+     "時態",
+     "為什麼"
+    ],
+    "rows": [
+     [
+      "My sister **plays** the drums.",
+      "現在簡單",
+      "平常會做的事"
+     ],
+     [
+      "My sister **is playing** the drums.",
+      "現在進行",
+      "此刻正在打"
+     ],
+     [
+      "The population **is aging** quickly.",
+      "現在進行",
+      "正在發生的趨勢"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "過去式與過去進行式：事件與背景",
+   "body": "過去簡單式推動故事往前走，過去進行式描述當時的背景。一長一短兩個動作碰在一起時，長的用進行式，短的用簡單式。",
+   "points": [
+    "I **was taking** a shower when the phone **rang**. 洗澡是背景，電話響是插進來的事件。",
+    "when 不一定配進行式。When the phone rang, I **answered** it. 先響、再接，是接連發生，兩個都用簡單式。",
+    "看到 yesterday、in 2019、two weeks ago、last month 這類**已經結束的時間**，就用過去式，不用現在完成式。只說發生了什麼，用過去簡單式；說那一刻正在做什麼，用過去進行式。",
+    "**used to＋原形動詞**：以前常這樣，現在不這樣了。The building **used to be** a cinema. 否定是 didn’t **use to**（有 did，use 就用原形）。",
+    "進階：be used to＋**V-ing** 是「習慣於」（He is used to working at night.）；be used to＋**原形**是「被用來」（This room is used to store old maps.）。三個長得像，意思完全不同。"
+   ],
+   "skill": "simple_prog",
+   "figure": {
+    "src": "figures/tense_voice/interrupted.svg",
+    "alt": "時間軸：洗澡從七點到七點二十分，電話在七點十二分響起"
+   },
+   "table": null
+  },
+  {
+   "title": "現在完成式與過去式：有沒有連到現在",
+   "body": "兩者說的都是以前的事。過去式把那件事留在過去；現在完成式把它拉到現在，重點是「到現在為止」或「現在的結果」。",
+   "points": [
+    "持續到現在：I **have lived** in Tainan since 2019.（現在還住）",
+    "到現在為止的經驗：She **has been** to Iceland twice.（去過，人已經回來）比較：She **has gone** to Iceland.（去了，人還沒回來）",
+    "剛完成，結果還在：Someone **has broken** the window.（現在窗戶是破的）",
+    "since 後面放**起點**，for 後面放**長度**：since 2019、since I moved here、for six years。主要子句用完成式，since 後面說起點的子句通常用過去式。",
+    "有明確的過去時間，就不能用現在完成式：不說 I have seen him yesterday.",
+    "for 不一定配完成式。He **lived** in Japan **for** ten years, but now he is back in Taiwan. 那十年已經結束，用過去式。",
+    "進階：last year 是已結束的時間，用過去式；**over the last year**（過去這一年來）算到現在為止，用完成式。"
+   ],
+   "skill": "pres_perfect",
+   "figure": {
+    "src": "figures/tense_voice/past_perfect_now.svg",
+    "alt": "兩條時間軸：上面 2019 年搬家是一個點，下面從 2019 年住到現在是一條線"
+   },
+   "table": {
+    "head": [
+     "線索",
+     "用哪個"
+    ],
+    "rows": [
+     [
+      "yesterday、last night、in 1998、three days ago、when I was ten",
+      "過去式"
+     ],
+     [
+      "since＋起點、so far、in recent years、over the past decade、yet",
+      "現在完成式"
+     ],
+     [
+      "today、this week、recently、already、for＋一段時間",
+      "都有可能，看這段時間結束了沒、和現在有沒有關係"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "完成進行式：一直在做，或剛做完還看得出來",
+   "body": "現在完成進行式把「從以前到現在」和「一直在做」合在一起，寫成 have／has been＋V-ing。",
+   "points": [
+    "還在持續：We **have been waiting** for the bus for forty minutes.",
+    "剛停下來，痕跡還在：Your hands are dirty. **Have** you **been gardening**?",
+    "說**成果或次數**用完成式，說**過程**用完成進行式：I **have written** three pages.／I **have been writing** all morning.",
+    "狀態動詞不用進行式，所以說 I **have known** her for years，不說 have been knowing。",
+    "新現象不斷出現時也用它：New cafés **have been opening** all over the city. 111 年第 12 題 have been springing up 就是這個用法。有 28% 的人選了 had sprung，但那段用 Since the 1970s 一路算到現在，沒有過去的基準點，不能用 had。",
+    "進階：基準點換到過去，就用 had been＋V-ing。Her eyes were red because she **had been crying**. 眼睛紅的那一刻是過去，哭在它之前。",
+    "live、work、study 用哪一個都可以，意思差不多。"
+   ],
+   "skill": "perfect_prog",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "過去完成式：比過去更早",
+   "body": "過去完成式 had＋p.p. 的任務，是告訴讀者這件事比另一個**過去**的時間點更早。沒有第二個過去的時間點，就不要用。（假設語氣也會用到 had p.p.，那是另一種用法，見「比較與假設語氣」單元。）",
+   "points": [
+    "When we arrived, the movie **had** already **started**. 先開演，後抵達。",
+    "比較：When we arrived, the movie **started**. 我們一到，電影才開演。",
+    "**by the time** 後面用過去式時，主要子句常用 had p.p.：By the time the rain **stopped**, the field **had turned** into a lake. 主要子句若只是說當時的狀態，用過去式也對：By the time we got home, it **was** dark.",
+    "有 before、after 說清楚先後時，用過去式也可以：She **locked** the door before she left.",
+    "「一……就……」的 no sooner … than、hardly … when，前半用 had p.p.，後半用過去式：She **had** hardly **sat** down when the bell **rang**. 倒裝寫法見「句子結構」單元。",
+    "故事照順序一件一件說時，全部用過去式：He opened the box, took out a letter, and read it aloud.",
+    "進階：**have／has yet to＋原形**是「到現在還沒」，**had yet to＋原形**是「到當時還沒」。had yet to 看起來是肯定句，意思卻是否定；115 年第 17 題考的就是它。"
+   ],
+   "skill": "past_perfect",
+   "figure": {
+    "src": "figures/tense_voice/past_perfect.svg",
+    "alt": "時間軸：電影七點開演，我們七點二十分抵達，兩件事都在過去"
+   },
+   "table": null
+  },
+  {
+   "title": "未來怎麼說",
+   "body": "英文沒有一種固定的「未來式」。用哪個說法，看你有多確定、是不是已經安排好。",
+   "points": [
+    "**時間和條件子句裡，用現在式代替未來式**：I’ll text you when I **get** home. If it **rains**, we’ll stay in.",
+    "適用的連接詞：when、before、after、until、as soon as、once、if、unless。",
+    "要強調「先做完」，子句裡用現在完成式，一樣不用 will：Call me when you **have finished** your homework.",
+    "例外：when 或 if 帶出**名詞子句**（「何時」「是否」），該用 will 就用 will。I don’t know when he **will come**. 判斷法：這個子句是 know、ask、wonder 的受詞。",
+    "**will have p.p.**：到未來某個時間點之前會做完。By 2030, the city **will have built** two more stations."
+   ],
+   "skill": "future_past",
+   "figure": null,
+   "table": {
+    "head": [
+     "說法",
+     "用在",
+     "例子"
+    ],
+    "rows": [
+     [
+      "will＋原形",
+      "預測、當下決定、承諾",
+      "I**’ll carry** that for you."
+     ],
+     [
+      "be going to＋原形",
+      "已有打算，或看得出快發生",
+      "Look at those clouds. It**’s going to rain**."
+     ],
+     [
+      "be＋V-ing",
+      "已經約好的安排",
+      "We**’re meeting** the coach at five."
+     ],
+     [
+      "現在簡單式",
+      "時刻表、節目表",
+      "The last train **leaves** at 11:40."
+     ],
+     [
+      "be about to＋原形",
+      "馬上就要",
+      "The concert **is about to begin**."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "過去的未來：用 would",
+   "body": "說故事時，站在過去的時間點往前看，will 要跟著退一步變成 would。這裡的 would 和假設語氣無關。",
+   "points": [
+    "In 1998, she had no idea that her tiny shop **would become** a tourist attraction.",
+    "題目常給的暗號：had no idea、did not know、could not have guessed、never imagined、said、promised，後面接「後來才發生」的事。",
+    "也可以用 was／were going to、was／were about to：I **was about to leave** when it started to rain.",
+    "先後順序決定選哪個：比基準點**早**用 had p.p.，比基準點**晚**用 would＋原形。",
+    "would have p.p. 最常說的是**沒有成真**的事，例如 I **would have called**, but my phone was dead. 句子只是說「後來真的發生了」，就用 would＋原形。114 年第 11 題有 20% 的人多加了 have。"
+   ],
+   "skill": "future_past",
+   "figure": {
+    "src": "figures/tense_voice/future_past.svg",
+    "alt": "時間軸：1998 年她還不知道，2008 年小店成為景點，兩者都在現在之前"
+   },
+   "table": null
+  },
+  {
+   "title": "情態助動詞＋have p.p.：回頭看過去",
+   "body": "要對過去的事做推測，或說「當時應該、當時本來可以」，就在 must、should、could 這類情態助動詞後面加 have＋p.p.。選哪一個，看上下文給的是證據、後悔，還是可能性。",
+   "points": [
+    "有證據、很有把握：All the desks are covered in dust. This room **must have been** empty for months.",
+    "說「過去不可能……」用 **can’t have p.p.**（或 couldn’t have p.p.），它是 must have p.p.「一定……了」的反面。美式英文也有 must not have p.p.，語氣是「想必沒有」：He **must not have heard** me. 它不是「不可以」。",
+    "該做卻沒做：I **should have saved** the file before the computer crashed. 常帶責備或後悔。",
+    "**could have p.p.** 有兩種意思：可能（It could have been a mistake.）；當時有條件做（They could have taken a taxi, but they walked.）。",
+    "113 年第 16 題選 could have used，就是第二種：當時已經有鬧鐘，人們本來可以用。最多人選的錯誤答案是 had hardly used（42%），很可能是看到後面有 had been invented，就跟著選 had。解這種題要問兩件事：說的是過去還是現在？實際上做了沒有？",
+    "**had better＋原形**看起來有 had，說的卻是現在或未來的建議，不是過去完成式：You **had better see** a doctor."
+   ],
+   "skill": "modal_perfect",
+   "figure": null,
+   "table": {
+    "head": [
+     "形式",
+     "意思",
+     "例句"
+    ],
+    "rows": [
+     [
+      "must have p.p.",
+      "過去一定…了",
+      "She **must have left** already."
+     ],
+     [
+      "may／might have p.p.",
+      "過去可能…了",
+      "He **might have missed** the bus."
+     ],
+     [
+      "can’t have p.p.",
+      "過去不可能…",
+      "They **can’t have finished** so soon."
+     ],
+     [
+      "should have p.p.",
+      "當時應該…（卻沒有）",
+      "I **should have brought** a coat."
+     ],
+     [
+      "shouldn’t have p.p.",
+      "當時不該…（卻做了）",
+      "You **shouldn’t have lied**."
+     ],
+     [
+      "could have p.p.",
+      "當時本來可以…；也可能…",
+      "We **could have stayed** longer."
+     ],
+     [
+      "needn’t have p.p.",
+      "其實不必…（卻做了）",
+      "You **needn’t have paid** for me."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "被動語態：be 帶時態，後面接 p.p.",
+   "body": "被動語態的基本公式只有一個：be＋p.p.。所有時態變化都由 be 承擔，p.p. 永遠不變。",
+   "points": [
+    "換法：先看主動的動詞是什麼時態，把 **be** 寫成那個時態，再接 p.p.。",
+    "is repairing → is **being** repaired；has repaired → has **been** repaired。being 表示「正在被」，been 表示「已經被」。",
+    "助動詞後面用原形 be：can **be seen**、must **be protected**、should not **be ignored**。",
+    "by 只在「誰做的」有必要說時才寫。Rice **is grown** in this area. 不必加 by farmers。",
+    "口語常用 get＋p.p.，多半說突然或不好的事：My bike **got stolen**. 作文建議用 be。",
+    "現在完成進行式很少改成被動，不要寫 has been being built，改說 has been under construction。"
+   ],
+   "skill": "passive_form",
+   "figure": {
+    "src": "figures/tense_voice/passive_build.svg",
+    "alt": "把 The city is repairing the bridge 改成被動句，受詞移到主詞，be 接手時態"
+   },
+   "table": {
+    "head": [
+     "時態",
+     "主動",
+     "被動"
+    ],
+    "rows": [
+     [
+      "現在簡單",
+      "cleans",
+      "is **cleaned**"
+     ],
+     [
+      "過去簡單",
+      "cleaned",
+      "was **cleaned**"
+     ],
+     [
+      "現在進行",
+      "is cleaning",
+      "is being **cleaned**"
+     ],
+     [
+      "過去進行",
+      "was cleaning",
+      "was being **cleaned**"
+     ],
+     [
+      "現在完成",
+      "has cleaned",
+      "has been **cleaned**"
+     ],
+     [
+      "過去完成",
+      "had cleaned",
+      "had been **cleaned**"
+     ],
+     [
+      "未來、助動詞",
+      "will／can clean",
+      "will／can be **cleaned**"
+     ],
+     [
+      "未來完成",
+      "will have cleaned",
+      "will have been **cleaned**"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "主動還是被動？問動詞，不要問中文",
+   "body": "中文的被動常常沒有「被」字：「房子蓋好了」「作業寫完了」。反過來，中文覺得像被動的，英文可能用主動。要看主詞和動詞的關係。",
+   "points": [
+    "第一問：這個動詞後面能不能接受詞？不能，就沒有被動。The accident **happened** at night. 不說 was happened。",
+    "第二問：主詞是做的人，還是動作的對象？The house **was built** in 1920. 房子不會自己蓋。",
+    "第三問：空格後面還有沒有受詞？有受詞，通常是主動；沒有受詞，而且動詞是及物動詞，多半是被動。這一問只是快速檢查，最後還是要回到第二問的意思。",
+    "例外：give、offer、send、teach 有兩個受詞，被動後面還會留一個：She **was offered** a job.",
+    "進階：有些動詞用主動說明主詞的特性：The book **sells** well.／This shirt **washes** easily.",
+    "也有些動詞兩種都行：The door **opened**.（門開了）／The door **was opened** by a guard.（有人打開）"
+   ],
+   "skill": "active_passive",
+   "figure": null,
+   "table": {
+    "head": [
+     "沒有被動的動詞",
+     "正確寫法"
+    ],
+    "rows": [
+     [
+      "happen、occur、take place、break out",
+      "The meeting **took place** online."
+     ],
+     [
+      "appear、disappear、arrive、exist、remain",
+      "The key **has disappeared**."
+     ],
+     [
+      "belong to、consist of、result from",
+      "The team **consists of** six students."
+     ],
+     [
+      "look、sound、taste、become、seem",
+      "The soup **tastes** salty."
+     ],
+     [
+      "have、lack、cost、last、resemble（在這些意思時）",
+      "The tour **lasts** two hours."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "四種要特別記的被動",
+   "body": "基本公式不變，但多了一些零件。這幾種在閱讀和翻譯都常見。",
+   "points": [
+    "**片語動詞**：介系詞或副詞不能丟。The trip was **put off**. She was **looked after** by her aunt.",
+    "**據說、被認為**：It is said that the tower leans. ＝ The tower **is said to** lean. 說的是更早的事，用 to have p.p.：The tower is said **to have been built** in 1350.",
+    "**感官與使役動詞**：make、see、hear 主動時可以接原形，改成被動要補 to。They made her wait outside. → She **was made to** wait outside. 看到動作正在進行則用 V-ing：He **was seen leaving** the building.",
+    "**have／get＋物＋p.p.**：請人做，或遭遇不好的事。I **had** my hair **cut**. She **had** her wallet **stolen**. 受詞和動詞是被動關係，所以用 p.p.。",
+    "let 很少用被動，改用 be allowed to：We **were allowed to** bring snacks."
+   ],
+   "skill": "special_passive",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "寫作時，時態要一路管到底",
+   "body": "選擇題只看一格，翻譯和作文要自己管理每一個動詞。先決定全文站在哪個時間，要換時態一定要有理由。",
+   "points": [
+    "說故事：主線用過去式；更早的事用 had p.p.；當時的背景用過去進行式。",
+    "說看法、描述圖表的一般現象：主線用現在式；舉過去的例子時才換過去式，說完再換回來。",
+    "轉述時，said、told 是過去式，後面的動詞通常退一步：She said she **was** tired. 現在仍成立的事實可以維持現在式：The teacher explained that light **travels** faster than sound.",
+    "中文的「了」不等於過去式。「他長高了」是 He **has grown** taller；「他昨天哭了」是 He **cried** yesterday。",
+    "寫完只看動詞檢查一遍：每個都問「什麼時候、誰做的、單數還是複數」。"
+   ],
+   "skill": "tense_writing",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文線索",
+     "先考慮",
+     "例子"
+    ],
+    "rows": [
+     [
+      "已經、一直、近年來、自從…以來",
+      "現在完成式",
+      "近年來改變了：**has changed** in recent years"
+     ],
+     [
+      "正在、逐漸、越來越",
+      "現在進行式",
+      "越來越受歡迎：**is becoming** more popular"
+     ],
+     [
+      "總是、每逢、通常",
+      "現在簡單式",
+      "每逢週末都擠滿人：**is** crowded every weekend"
+     ],
+     [
+      "…年前、當時、小時候",
+      "過去式",
+      "三年前開幕：**opened** three years ago"
+     ],
+     [
+      "曾經、過去常",
+      "過去式、used to 或完成式",
+      "過去是工廠：**used to be** a factory"
+     ],
+     [
+      "即將、將會、預計",
+      "will、be going to、is expected to",
+      "預計明年完工：**is expected to** be completed next year"
+     ],
+     [
+      "受到、獲得、由…、可以看到",
+      "考慮被動",
+      "深受遊客喜愛：**is** well **loved** by tourists"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "現在簡單式",
+   "formula": null,
+   "meaning": "（S 是主詞，V 是動詞，O 是受詞，以下都一樣）S＋V(s/es)：習慣、事實、時刻表。例：The shop **closes** at ten.",
+   "condition": "主詞第三人稱單數，動詞加 s 或 es；時間、條件子句用它代替未來式"
+  },
+  {
+   "term": "現在進行式",
+   "formula": null,
+   "meaning": "S＋am/is/are＋V-ing：此刻正在做、近來的趨勢、約好的安排。例：Prices **are rising**.",
+   "condition": "know、own、belong 等狀態動詞通常不用"
+  },
+  {
+   "term": "過去簡單式",
+   "formula": null,
+   "meaning": "S＋V-ed：已結束的時間裡發生的事。例：They **met** in 2015.",
+   "condition": "有 yesterday、ago、in＋過去年份時用它，不用現在完成式"
+  },
+  {
+   "term": "過去進行式",
+   "formula": null,
+   "meaning": "S＋was/were＋V-ing：過去某一刻正在做的事。例：At eight last night, I **was reading**.",
+   "condition": "常和 when＋過去簡單式搭配"
+  },
+  {
+   "term": "現在完成式",
+   "formula": null,
+   "meaning": "S＋have/has＋p.p.：到現在為止的持續、經驗或結果。例：Prices **have doubled** since 2020.",
+   "condition": "不和明確的過去時間連用"
+  },
+  {
+   "term": "現在完成進行式",
+   "formula": null,
+   "meaning": "S＋have/has been＋V-ing：從以前一直做到現在，強調過程。例：It **has been snowing** all day.",
+   "condition": "說次數、數量時改用現在完成式"
+  },
+  {
+   "term": "過去完成式",
+   "formula": null,
+   "meaning": "S＋had＋p.p.：比過去某個時間點更早。例：The bus **had left** before I got there.",
+   "condition": "要有一個過去的基準點，寫出來或看得出來都可以"
+  },
+  {
+   "term": "未來完成式",
+   "formula": null,
+   "meaning": "S＋will have＋p.p.：到未來某時會完成。例：By June, we **will have finished** the course.",
+   "condition": "常和 by＋未來時間、by the time＋現在式連用"
+  },
+  {
+   "term": "過去的未來",
+   "formula": null,
+   "meaning": "S＋would＋V：從過去的時間點看後來。例：He promised that he **would write** every week.",
+   "condition": "would have p.p. 多半說沒有成真的事，不要多加 have"
+  },
+  {
+   "term": "have yet to",
+   "formula": null,
+   "meaning": "have/has yet to＋V：到現在還沒做。例：The winner **has yet to be announced**.",
+   "condition": "意思是否定的，不再加 not；過去用 had yet to"
+  },
+  {
+   "term": "被動語態",
+   "formula": null,
+   "meaning": "S＋be＋p.p. (+ by …)：主詞是動作的對象。例：The road **was closed** by the police.",
+   "condition": "動詞要有受詞才能改被動"
+  },
+  {
+   "term": "進行式被動",
+   "formula": null,
+   "meaning": "S＋be being＋p.p.：正在被做。例：The pool **is being cleaned**.",
+   "condition": "being 不能省；is cleaned 說的是平常會清"
+  },
+  {
+   "term": "完成式被動",
+   "formula": null,
+   "meaning": "S＋have/has been＋p.p.：已經被做。例：The files **have been deleted**.",
+   "condition": "過去更早的事用 had been p.p."
+  },
+  {
+   "term": "據說、被認為",
+   "formula": null,
+   "meaning": "S＋be said/believed＋to V／to have p.p.：說大家怎麼看主詞。例：He **is believed to be** abroad. 他被認為在國外。",
+   "condition": "比主要動詞更早的事，用 to have p.p."
+  },
+  {
+   "term": "have＋物＋p.p.",
+   "formula": null,
+   "meaning": "S＋have/get＋O＋p.p.：請人做，或遭遇某事。例：We **had** the roof **repaired**.",
+   "condition": "受詞是做事的人時：have him **repair** the roof，或 get him **to repair** the roof"
+  },
+  {
+   "term": "used to 三兄弟",
+   "formula": null,
+   "meaning": "used to V／be used to V-ing／be used to V：過去常常／習慣於／被用來。例：We **used to** live by the sea.",
+   "condition": "看有沒有 be，再看 to 後面是 V-ing 還是原形"
+  },
+  {
+   "term": "第一次、最…的一次",
+   "formula": null,
+   "meaning": "It is the first time (that)＋S＋have/has p.p.：這是某人第一次做。例：This is the first time I **have tried** durian.",
+   "condition": "前面是 was，後面改用 had p.p.；the best … I **have ever** p.p. 也是同一個道理"
+  },
+  {
+   "term": "lie 和 lay",
+   "formula": null,
+   "meaning": "lie–lay–lain／lay–laid–laid：lie 是「躺、位於」，沒有受詞；lay 是「放置、下蛋」，要有受詞。lie 的過去式剛好也是 lay。",
+   "condition": "lie「說謊」是規則變化：lied–lied"
+  },
+  {
+   "term": "rise 和 raise",
+   "formula": null,
+   "meaning": "rise–rose–risen／raise–raised–raised：rise「上升」沒有受詞，所以沒有被動；raise「舉起、提高」有受詞。例：Prices **rose**. The shop **raised** its prices.",
+   "condition": "主詞自己上升用 rise；有人把它提高用 raise，或 be raised"
+  },
+  {
+   "term": "i–a–u 型不規則動詞",
+   "formula": null,
+   "meaning": "begin–began–begun、drink–drank–drunk、ring–rang–rung、sing–sang–sung、sink–sank–sunk、spring–sprang–sprung、swim–swam–swum。",
+   "condition": "have 後面用第三個：have begun，不是 have began"
+  },
+  {
+   "term": "三態同形，和頭尾同形的動詞",
+   "formula": null,
+   "meaning": "cost、cut、hit、hurt、let、put、set、shut、spread。另有一組是第一個和第三個同形：become–became–become、come–came–come、run–ran–run。",
+   "condition": "三態同形的字，看 have、be 或時間詞判斷是過去式還是 p.p."
+  },
+  {
+   "term": "容易寫錯的 p.p.",
+   "formula": null,
+   "meaning": "break–broken、choose–chosen、fall–fallen、freeze–frozen、hide–hidden、steal–stolen、tear–torn、throw–thrown、wear–worn。還有常用的 do–done、give–given、go–gone、grow–grown、know–known、see–seen、take–taken、write–written。",
+   "condition": "被動和完成式都要用 p.p.，不能用過去式：was stolen，不是 was stole"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "The night market near our school ______ more popular since a travel blogger wrote about it last year.\n(A) became　(B) has become　(C) becomes　(D) is becoming",
+   "figure": null,
+   "steps": [
+    "找時間詞：since 後面是起點（去年部落客寫文章），主要子句說的是從那時到現在的變化。",
+    "從過去連到現在，用現在完成式：has become。",
+    "(A) 的錯：看到 last year 就選過去式。last year 在 since 子句裡，說的是「寫文章」的時間，不是「變熱門」的時間。",
+    "(C) 的錯：想成「平常很熱門」，但現在簡單式不能表示「從去年以來」的變化。",
+    "(D) 的錯：現在確實越來越熱門，但現在進行式只說眼前的變化，不能和 since 這個起點搭配。"
+   ],
+   "answer": "(B) has become",
+   "takeaway": "時間詞要先看它屬於哪個子句，再決定它管哪個動詞。",
+   "skill": "pres_perfect"
+  },
+  {
+   "stem": "When the earthquake struck, most of the students ______ lunch in the cafeteria. They left their half-eaten meals on the tables and hurried outside.\n(A) have had　(B) had had　(C) were having　(D) would have",
+   "figure": null,
+   "steps": [
+    "地震是突然插進來的短動作，用過去式 struck。",
+    "下一句說餐點只吃了一半，所以當時正在吃：過去進行式 were having。這裡的 have 是「吃」，是動作，可以用進行式。",
+    "(A) 的錯：把 have had 當成過去的事，但現在完成式的基準點是現在，和 struck 對不上。",
+    "(B) 的錯：覺得吃飯發生在前，就用過去完成式。had had 表示已經吃完，和 half-eaten 矛盾。",
+    "(D) 的錯：would have 是「將會吃」或「過去常吃」，不能表示那一刻正在做。"
+   ],
+   "answer": "(C) were having",
+   "takeaway": "選完要用下一句檢查。half-eaten 就是「動作還沒做完」的證據。",
+   "skill": "simple_prog"
+  },
+  {
+   "stem": "By the time the firefighters ______ the top floor, all the residents ______ out safely.\n(A) reached … had got　(B) had reached … got　(C) reached … have got　(D) reach … had got",
+   "figure": null,
+   "steps": [
+    "by the time 是「到……的時候」，後面的動作是基準點，主要子句說在那之前已經完成的事。",
+    "基準點是過去：reached。住戶更早就出來了：had got。",
+    "(B) 的錯：先後顛倒，變成消防員先到、住戶才出來，把 had p.p. 放在較晚發生的事上。",
+    "(C) 的錯：知道要用完成式，但基準點是過去，have 要退一步變成 had。",
+    "(D) 的錯：reach 是現在式，後面卻是 had got，兩個時間接不起來。如果說未來，要寫 By the time they reach …, … will have got …。"
+   ],
+   "answer": "(A) reached … had got",
+   "takeaway": "主要子句說「已經做完的動作」時：by the time＋過去式配 had p.p.；by the time＋現在式配 will have p.p.。",
+   "skill": "past_perfect"
+  },
+  {
+   "stem": "The bridge is closed to traffic this month because it ______. Drivers have to take the longer road along the river until the work is finished.\n(A) is repairing　(B) has been repaired　(C) is being repaired　(D) repairs",
+   "figure": null,
+   "steps": [
+    "空格前的主詞 it 是橋。橋不會自己修，是被修，先刪掉主動的 (A) 和 (D)。",
+    "剩下兩個被動，看時間：until the work is finished 表示工程還沒做完。",
+    "正在被修：is being repaired。",
+    "(A) 的錯：只想到「正在」，忘了主詞是被修的東西。",
+    "(B) 的錯：主被動對了，但 has been repaired 是已經修好，修好就不必封橋。",
+    "(D) 的錯：直接照中文「因為橋維修」翻，既沒有被動，也沒有「正在」。"
+   ],
+   "answer": "(C) is being repaired",
+   "takeaway": "先用主被動刪一半，再用時間刪剩下的。being 是「正在被」，been 是「已經被」。",
+   "skill": "passive_form"
+  },
+  {
+   "stem": "The fire ______ in the kitchen shortly after midnight, but fortunately no one was hurt.\n(A) was broken out　(B) broke out　(C) has broken out　(D) had been broken out",
+   "figure": null,
+   "steps": [
+    "break out 是「（火災、戰爭、疾病）突然發生」，不及物，沒有被動，刪 (A) 和 (D)。",
+    "shortly after midnight 是明確的過去時間，用過去式 broke out。",
+    "(A) 的錯：覺得火是「被引起」的。要表達被引起，可以說 was caused by …，但 break out 不能改被動。",
+    "(C) 的錯：想到「已經發生了」就用完成式，但有明確的過去時間，不能用現在完成式。",
+    "(D) 的錯：被動和過去完成都用錯；前後也沒有另一件更晚的事當基準點。"
+   ],
+   "answer": "(B) broke out",
+   "takeaway": "happen、occur、take place、break out 都是「發生」，一律用主動。",
+   "skill": "active_passive"
+  },
+  {
+   "stem": "The hikers ______ the weather forecast before setting out. Instead, they relied on the clear morning sky and got caught in a thunderstorm without raincoats.\n(A) must have checked　(B) should have checked　(C) could check　(D) had checked",
+   "figure": null,
+   "steps": [
+    "Instead 是關鍵：他們實際上沒查，只憑早上的晴空判斷。",
+    "「當時應該查卻沒有查」用 should have p.p.。",
+    "(A) 的錯：把 must 當成「必須」。must have p.p. 是「一定查過了」，和 Instead 矛盾。",
+    "(C) 的錯：could check 只說當時有能力查，沒有說出「沒做到」，和下一句的 Instead 接不起來。",
+    "(D) 的錯：看到 before 就選更早發生的 had p.p.，但這樣等於說他們真的查了。"
+   ],
+   "answer": "(B) should have checked",
+   "takeaway": "選情態助動詞不能只看一句。先弄清楚這件事實際上有沒有發生。",
+   "skill": "modal_perfect"
+  },
+  {
+   "stem": "When the first lighthouse keeper moved to the island in 1902, he could not have guessed that his diary ______ scientists study climate change more than a century later.\n(A) has helped　(B) would help　(C) had helped　(D) helps",
+   "figure": null,
+   "steps": [
+    "基準點是 1902 年，他搬到島上的時候。",
+    "日記幫助科學家，是一百多年後的事。站在過去看後來，用 would help。",
+    "(A) 的錯：想到日記到現在仍有幫助，就選現在完成式。但整句從 1902 年往後看，基準點不是現在。",
+    "(C) 的錯：看到前面有 have guessed 就跟著選完成式。had p.p. 是比 1902 年更早，方向相反。",
+    "(D) 的錯：把 that 後面當成現在的事實。他在 1902 年猜的，是當時的未來。"
+   ],
+   "answer": "(B) would help",
+   "takeaway": "先找基準點，再問這件事在它之前還是之後：之前用 had p.p.，之後用 would。",
+   "skill": "future_past"
+  },
+  {
+   "stem": "The temple is believed ______ in the early 1700s by a group of fishermen who had survived a terrible storm.\n(A) to build　(B) to be built　(C) to have built　(D) to have been built",
+   "figure": null,
+   "steps": [
+    "兩個問題分開問。主被動：廟是被蓋的，刪 (A)、(C)。",
+    "先後：「被認為」是現在（is），「建造」是 1700 年代初，比主要動詞早，用 to have p.p.。",
+    "兩個條件合起來：to have been built。",
+    "(A) 的錯：只記得 be believed to V，沒檢查主被動和先後。",
+    "(B) 的錯：被動對了，但 to be built 和 is believed 同時或更晚，不能說三百年前的事。",
+    "(C) 的錯：先後對了，但意思變成廟去蓋別的東西；後面又有 by，更看得出要被動。"
+   ],
+   "answer": "(D) to have been built",
+   "takeaway": "to have p.p. 不是新的時態，只是告訴你「比前面的動詞早」。",
+   "skill": "special_passive"
+  },
+  {
+   "stem": "短文綜合練習：選出最適當的答案。\nThe public library in Riverside has a room with no books in it. Instead, its shelves (1) ______ with tools, from drills to sewing machines. The idea came from a retired carpenter. In 2015, he noticed that many of his neighbors (2) ______ a ladder, used it once, and never touched it again. He asked the library to lend out his own tools, and within a week everything (3) ______. Since then, the collection (4) ______ to more than six hundred items. The most popular one is an electric drill. Regular borrowers (5) ______ drills of their own years ago, since a cheap one costs less than a dinner out. None of them did, though, because most people need a drill for only a few minutes. Every tool is checked when it comes back, and anything broken (6) ______ by volunteers the same evening, so the shelves never stay empty for long.\n(1) (A) pack　(B) are packing　(C) have packed　(D) are packed\n(2) (A) have bought　(B) had bought　(C) are buying　(D) would buy\n(3) (A) borrowed　(B) had borrowed　(C) had been borrowed　(D) has been borrowed\n(4) (A) has grown　(B) grew　(C) was grown　(D) had grown\n(5) (A) must have bought　(B) have bought　(C) could have bought　(D) had bought\n(6) (A) repairs　(B) is repaired　(C) repairing　(D) was repaired",
+   "figure": null,
+   "steps": [
+    "先看整段：開頭用現在式介紹現況；從 2015 年起講過去；Since then 回到現在；中間插進一句「當年本來可以……」；最後又回到現在的做法。",
+    "(1) 架子是被工具擺滿，要被動；整段在介紹現況，用 are packed。選 (A)、(B)、(C) 都讓架子自己去裝東西。",
+    "(2) 他注意到（noticed）時，鄰居早就買了梯子，也用過了，比 noticed 更早：had bought。後面的 used、touched 也接在 had 後面。(A) 的基準點是現在；(C) 是正在買，和「用過一次」矛盾；(D) 是後來會買，方向相反。",
+    "(3) everything 指工具，是被借走，刪主動的 (A)、(B)。within a week 是他提議後一週之內，基準點在過去，用 had been borrowed。(D) 的基準點是現在。",
+    "(4) Since then 從那時到現在，用現在完成式；grow to＋數字是「增加到」，不及物，所以是 has grown。(B) 忽略 Since then；(C) 多了被動；(D) 的基準點是過去，但這裡一路算到現在。",
+    "(5) 線索在下一句：None of them did，實際上沒有人買；再加上電鑽很便宜，所以是「當年本來可以買」：could have bought。(A) 是「一定買了」，(D) 是「早就買了」，都和下一句矛盾；(B) 也說買了，而且現在完成式不能和 years ago 連用。",
+    "(6) 句子缺主要動詞，先刪 (C)。壞掉的東西是被修，後面又有 by volunteers，刪 (A)。剩下看時間：這句沒有過去的時間點，the same evening 說的是「歸還的當天晚上」，每次都如此；前面 is checked、後面 never stay 都是現在式，所以用 is repaired。(D) 是看到 the same evening 就以為在說過去的某一晚。"
+   ],
+   "answer": "(1) D　(2) B　(3) C　(4) A　(5) C　(6) B",
+   "takeaway": "先把整段分成幾塊時間，再替每一格找基準點。第 (5)、(6) 格的關鍵都在空格外面：一個看下一句「實際上做了沒有」，一個看前後的動詞。",
+   "skill": "time_clue"
+  },
+  {
+   "stem": "中譯英：自從這條自行車道啟用以來，已經有超過一萬名遊客造訪這個小鎮。",
+   "figure": null,
+   "steps": [
+    "找時間線索：「自從……以來」和「已經」，主要子句用現在完成式。",
+    "「啟用」是起點，用過去式：since the bike path opened。open 可以不及物，was opened 也可以。",
+    "「超過一萬名遊客」：more than ten thousand tourists。前面有確切數字，thousand 不加 s。",
+    "「有……造訪」不要逐字翻成 There have more than … visit，直接用遊客當主詞：more than ten thousand tourists have visited。",
+    "常見錯誤：tourists visited（漏了「以來」）、has visited（主詞是複數）、visited to this town（visit 後面直接接受詞）。"
+   ],
+   "answer": "Since the bike path opened, more than ten thousand tourists have visited this small town.（參考寫法，其他正確寫法也可以）",
+   "takeaway": "「自從……以來」：since 後面過去式，另一邊現在完成式。先把這個骨架寫下來，再填內容。",
+   "skill": "tense_writing"
+  },
+  {
+   "stem": "中譯英：這座老車站目前正在整修，預計明年春天重新開放。",
+   "figure": null,
+   "steps": [
+    "兩個動作，同一個主詞：The old train station。",
+    "「正在整修」：車站是被整修，而且正在進行，is being renovated。",
+    "「預計」：主詞是車站，用 is expected to。",
+    "「重新開放」：reopen 可以不及物，所以寫 to reopen；寫 to be reopened 也可以。",
+    "常見錯誤：is renovating（主被動錯）、is been renovated（being 和 been 混淆）、is expect to（漏了 p.p. 的 ed）。"
+   ],
+   "answer": "The old train station is being renovated and is expected to reopen next spring.（參考寫法，其他正確寫法也可以）",
+   "takeaway": "中文沒有「被」字，也要問主詞是不是動作的對象。",
+   "skill": "tense_writing"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "看到「了」或 already 就用過去式或過去完成式。",
+   "why": "中文的「了」不分過去和現在，學生把它直接對應到某個英文時態。",
+   "right": "先問有沒有連到現在。現在的結果用現在完成式：I have already eaten. 有明確的過去時間才用過去式：I ate at six."
+  },
+  {
+   "wrong": "寫成 I have finished my report yesterday.",
+   "why": "覺得「做完了」就要用完成式，沒注意 yesterday 是已經結束的時間。",
+   "right": "有 yesterday、ago、in 2020 這類時間，用過去式：I finished my report yesterday."
+  },
+  {
+   "wrong": "看到 for 就一定選現在完成式。",
+   "why": "課堂上 for 和 since 常一起教，就以為兩者用法相同。",
+   "right": "for 只表示長度。結束了用過去式（She taught there for ten years before she retired.），還在持續才用完成式。"
+  },
+  {
+   "wrong": "句子裡有兩個過去的動作，就把其中一個寫成 had p.p.。",
+   "why": "把過去完成式當成「比較久以前」的過去式。",
+   "right": "照順序說的事全用過去式：She got up, washed her face, and left. 跳回去補充更早的事，或需要讓讀者知道先後時，才用 had p.p.。"
+  },
+  {
+   "wrong": "寫成 I will call you when I will arrive.",
+   "why": "中文兩邊都是未來的事，就兩邊都加 will。",
+   "right": "時間和條件子句用現在式：I will call you when I arrive."
+  },
+  {
+   "wrong": "寫成 The accident was happened last night.",
+   "why": "中文說「被發生」不通，但學生覺得意外不是自己做的，就加 be；也可能看到句子說過去的事就補上 was。",
+   "right": "happen 不及物，沒有被動：The accident happened last night."
+  },
+  {
+   "wrong": "寫成 The house built in 1950.，以為 built 就是被動。",
+   "why": "只寫了 p.p.，漏了 be。讀起來變成「房子建造了……」，沒有受詞。",
+   "right": "被動要有 be：The house was built in 1950. 只有當修飾語時才省略：the house built in 1950。"
+  },
+  {
+   "wrong": "分不清 being 和 been，寫成 The road is been repaired.",
+   "why": "兩個字發音和拼法都接近，又都出現在被動句。",
+   "right": "be 動詞後面用 being（正在被），have 後面用 been（已經被）：is being repaired／has been repaired。"
+  },
+  {
+   "wrong": "把 must have p.p. 理解成「必須做完」。",
+   "why": "先學到的 must 是「必須」，看到完成式就直接加上去。",
+   "right": "must have p.p. 是對過去的推測「一定……了」。「當時必須」要說 had to。"
+  },
+  {
+   "wrong": "前面有 had，就跟著選 had。",
+   "why": "用長相配對，沒有比較兩件事的先後。113 年第 16 題有 42% 的人選了 had hardly used，很可能就是這樣來的。",
+   "right": "had p.p. 是為了表示「更早」。先畫時間軸，確定空格這件事比基準點早，再選它。那一題的下一句說新鬧鐘「還是貴又不可靠」，是在解釋為什麼買得到卻沒有普遍使用，所以要選「本來可以用」。"
+  },
+  {
+   "wrong": "作文寫到一半，從過去式跳成現在式：We walked into the hall and see a long line.",
+   "why": "專心想內容時，動詞容易寫成原形。中文動詞不變化，自己也不容易發現。",
+   "right": "決定主線時態後，寫完單獨檢查動詞：We walked into the hall and saw a long line."
+  }
+ ],
+ "self_check": [
+  {
+   "q": "I ______ my keys, so I can’t get into the house. 用 lose 的哪個形式最能連到現在？",
+   "a": "have lost",
+   "why": "重點是現在的結果：現在進不了門。美式口語也常說 I lost my keys；但有明確時間時一定用過去式，例如 I lost my keys yesterday。",
+   "skill": "pres_perfect"
+  },
+  {
+   "q": "She ______ in Paris for three years, but now she lives in Rome. 用 live 的哪個形式？",
+   "a": "lived",
+   "why": "那三年已經結束，現在住羅馬。看到 for 不能直接選完成式。",
+   "skill": "pres_perfect"
+  },
+  {
+   "q": "We’ll start the meeting as soon as everyone ______. 用 arrive 的哪個形式？",
+   "a": "arrives",
+   "why": "as soon as 帶的是時間子句，用現在式代替未來式。everyone 當單數，要加 s。也可以用 has arrived。",
+   "skill": "future_past"
+  },
+  {
+   "q": "Do you know when the store ______ tomorrow? 填 opens、will open，還是兩個都可以？",
+   "a": "兩個都可以",
+   "why": "when 子句是 know 的受詞，是名詞子句，不是時間子句，所以可以用 will；opens 則是時刻表用法。",
+   "skill": "future_past"
+  },
+  {
+   "q": "This valley is famous for its butterflies. Every spring, thousands of them ______ through it, filling the air with color. 用 pass 的哪個形式？",
+   "a": "pass",
+   "why": "前一句用現在式介紹山谷，Every spring 又說每年如此，用現在簡單式。filling 不是主要動詞，所以空格不能填 passing。",
+   "skill": "time_clue"
+  },
+  {
+   "q": "My brother believes that the old house is haunted, but I ______. 填 don’t 還是 am not？",
+   "a": "don’t",
+   "why": "代替的是 believes 這個一般動詞，所以用 do。旁邊的 is haunted 只是 that 子句裡的內容；選 am not 會變成「我沒有鬧鬼」。",
+   "skill": "simple_prog"
+  },
+  {
+   "q": "I ______ this movie three times. 填 have watched 還是 have been watching？",
+   "a": "have watched",
+   "why": "說次數用現在完成式；完成進行式強調過程，不和次數一起用。",
+   "skill": "perfect_prog"
+  },
+  {
+   "q": "My hands are covered in paint because I ______ the fence. It is only half done. 填 have painted 還是 have been painting？",
+   "a": "have been painting",
+   "why": "漆只刷了一半，手上的漆是過程留下的痕跡，用完成進行式。have painted the fence 是已經漆完，和 half done 矛盾。",
+   "skill": "perfect_prog"
+  },
+  {
+   "q": "The scientists have yet to find the cause. 找到原因了嗎？",
+   "a": "還沒找到",
+   "why": "have yet to＋原形是「到現在還沒」，雖然沒有 not，意思是否定的。",
+   "skill": "past_perfect"
+  },
+  {
+   "q": "When I got to the station, the train had left. 我搭上那班車了嗎？",
+   "a": "沒有",
+   "why": "had left 比 got 更早，我到的時候車已經開走。",
+   "skill": "past_perfect"
+  },
+  {
+   "q": "He told us that he ______ back in ten minutes. 填 will be 還是 would be？",
+   "a": "would be",
+   "why": "基準點是過去的 told，當時的未來用 would。除非說話的此刻十分鐘還沒過完，才可能保留 will。",
+   "skill": "future_past"
+  },
+  {
+   "q": "The lights are off. They ______ to bed. 填 must go 還是 must have gone？",
+   "a": "must have gone",
+   "why": "用現在的證據推測已經發生的事，用 must have p.p.。must go 是「必須去」。",
+   "skill": "modal_perfect"
+  },
+  {
+   "q": "You shouldn’t have bought so much food. 對方買了嗎？",
+   "a": "買了，而且買太多",
+   "why": "shouldn’t have p.p. 是「不該做卻做了」。",
+   "skill": "modal_perfect"
+  },
+  {
+   "q": "把 Someone has stolen my bike. 改成被動。",
+   "a": "My bike has been stolen.",
+   "why": "has 不動，中間加 been，steal 用 p.p. stolen。someone 沒有提供資訊，不必寫 by someone。",
+   "skill": "passive_form"
+  },
+  {
+   "q": "把 They are testing the new system. 改成被動。",
+   "a": "The new system is being tested.",
+   "why": "主詞換成單數的 system，所以 are 要改成 is；進行式的 -ing 移到 be 上。",
+   "skill": "passive_form"
+  },
+  {
+   "q": "改錯：This jacket is belonged to my brother.",
+   "a": "This jacket belongs to my brother.",
+   "why": "belong to 沒有被動，又是狀態動詞，用現在簡單式。",
+   "skill": "active_passive"
+  },
+  {
+   "q": "The price of rice has ______ again. 填 risen 還是 raised？",
+   "a": "risen",
+   "why": "價格自己上升，後面沒有受詞，用 rise 的 p.p.。用 raise 要寫 has been raised。",
+   "skill": "active_passive"
+  },
+  {
+   "q": "The students were made ______ the classroom. 填 clean 還是 to clean？",
+   "a": "to clean",
+   "why": "主動是 make them clean；改被動時要把 to 補回來。",
+   "skill": "special_passive"
+  },
+  {
+   "q": "I need to have my glasses ______. 填 repair 還是 repaired？",
+   "a": "repaired",
+   "why": "要從受詞和動詞的關係看：眼鏡是被修，have＋物＋p.p.。",
+   "skill": "special_passive"
+  },
+  {
+   "q": "「近年來，越來越多人在家工作。」動詞用 work 的哪個形式最貼切？",
+   "a": "have been working（have worked 也可以）",
+   "why": "「近年來」從過去到現在，用完成式；強調持續的趨勢，完成進行式更貼切：In recent years, more and more people have been working from home.",
+   "skill": "tense_writing"
+  }
+ ],
+ "last_minute": [
+  "動詞空格三關：缺不缺主要動詞 → 主動或被動 → 什麼時間。句內沒有時間詞，就看前後句的時態。",
+  "有明確的過去時間（yesterday、ago、in 2019）：過去式。since、so far、in recent years：現在完成式。",
+  "had p.p. 要有過去的基準點；比基準點早用 had p.p.，比基準點晚用 would。",
+  "when、if、until、as soon as 帶時間或條件子句：用現在式代替未來式。",
+  "must have p.p. 一定做了；should have p.p. 該做沒做；could have p.p. 本來可以。",
+  "被動＝be＋p.p.。is being p.p. 正在被；has been p.p. 已經被。",
+  "happen、occur、take place、belong to、consist of 沒有被動。",
+  "中譯英和作文寫完，只看動詞檢查一遍：時間、主被動、單複數、拼字。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題、選擇題答案與官方公布的選項選答率（題號、題數與百分比由本站整理）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）",
+  "本站文法句型清單 data/curriculum/grammar-patterns.json（核對範圍）",
+  "Cambridge Dictionary, English Grammar Today：https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect 、 https://dictionary.cambridge.org/grammar/british-grammar/since 、 https://dictionary.cambridge.org/grammar/british-grammar/yet 、 https://dictionary.cambridge.org/grammar/british-grammar/future-in-the-past 、 https://dictionary.cambridge.org/grammar/british-grammar/passive-forms 、 https://dictionary.cambridge.org/grammar/british-grammar/get-passive"
+ ]
+}

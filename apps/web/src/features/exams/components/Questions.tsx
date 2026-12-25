@@ -22,6 +22,7 @@ import { btn } from '../../../components/ui/buttons';
 import { fieldCls, textareaCls } from '../../../components/ui/fields';
 import { badgeCls } from '../../../components/ui/Badge';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
+import { QuestionColumns } from './SplitView';
 
 /** 題目區塊的 DOM id：綜合測驗的空格按鈕、結果頁的「檢討」連結都靠它捲動過去。 */
 export function questionAnchorId(label: string): string {
@@ -30,27 +31,6 @@ export function questionAnchorId(label: string): string {
 
 /** 一題：題與題之間一條線，第一題上面沒有（外層已經有標題或分隔線）。 */
 export const cardClass = 'scroll-mt-16 lg:scroll-mt-2 border-t border-line py-5 first:border-t-0 first:pt-1 lg:py-6 lg:first:pt-1';
-
-/**
- * 沒有選文的題目在左右對照的考卷裡（columns）：桌機左邊題幹、右邊選項或作答框，中線和選文｜題目那一種對齊，
- * 工具列、題目與選文的左右緣才會是同一組。手機由上往下，和原本一樣。
- */
-function QuestionColumns({ columns, stem, children }: { columns: boolean; stem: ReactNode; children: ReactNode }) {
-  if (!columns) {
-    return (
-      <>
-        {stem}
-        {children}
-      </>
-    );
-  }
-  return (
-    <div className="lg:grid lg:grid-cols-2">
-      <div className="min-w-0 lg:pr-8">{stem}</div>
-      <div className="min-w-0 lg:pl-8 lg:[&>:first-child]:mt-0">{children}</div>
-    </div>
-  );
-}
 
 /** 題幹：18px 襯線；有選文的題目加粗，和選文分得開。 */
 const stemCls = 'mt-2 block text-lg leading-relaxed break-words';

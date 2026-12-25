@@ -1,0 +1,1425 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "translation",
+ "overview": "中譯英是把一句中文的意思，用一句正確、自然的英文說出來。難的通常不是單字，而是中英文搭句子的方式不同：中文可以沒有主詞、動詞不變形、修飾語放在前面，英文剛好相反。這個單元教你一套固定的做法：切成四段、找主詞和動詞、決定時態、把修飾語掛到對的位置，最後逐項檢查。這套做法練熟以後，寫英文作文也會少錯很多。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①題型固定：非選擇題第一大題，兩句中文，每句 4 分，共 8 分；兩句談同一件事，常可看成一小段話。②長度：每句中文 18 到 28 個字，譯成英文大約 12 到 19 個字（英文字數是本站試譯後數的）。③主題：養寵物、戰爭與和平、選舉與廟宇、科技與想像力、英文課堂，都是高中生熟悉的事，用字大多不難。④考點：（依本站判斷）10 句裡有 8 句帶著要移到名詞後面的修飾語（修飾語就是說明名詞的字詞，多半帶「的」），例如「過去在科幻電影中出現的神奇物件」；5 句要用到把兩件事接起來的句型，例如「並非……而是……」、「每逢」、「除了……也……」；3 句的主詞要自己處理，例如「總會看到政治人物造訪」沒寫是誰看到；3 句要從「已經」、「一再」、「正逐一」判斷時態。⑤以上每一項都可能在同一句裡一起出現，所以要按步驟做，不要從第一個字開始逐字翻。⑥得分：兩句合計拿到 6 分以上的考生，每年約占到考人數的 5% 到 18%；0 分約占 11% 到 18%。先求每一段都有寫、寫對，就已經拉開差距。時間上，本站建議兩句合計用 8 到 10 分鐘。",
+ "prerequisites": [
+  "能找出英文句子的主詞和主要動詞，知道一個句子不能有兩個沒接好的主要動詞；不熟的話，先看「句子結構」單元",
+  "會寫現在式、過去式、現在完成式和被動語態；不熟的話，先看「時態與語態」單元",
+  "知道 who、which、that 引導的子句要放在名詞後面；不熟的話，先看「子句與關係詞」單元",
+  "常用動詞和名詞能拼對；見到認得、寫不出來的字，要另外練默寫"
+ ],
+ "skills": [
+  {
+   "id": "segment",
+   "name": "切分語意，不漏譯"
+  },
+  {
+   "id": "subject",
+   "name": "找主詞、補主詞"
+  },
+  {
+   "id": "tense",
+   "name": "從中文線索定時態與語態"
+  },
+  {
+   "id": "modifier",
+   "name": "把「……的」移到名詞後面"
+  },
+  {
+   "id": "linking",
+   "name": "連接兩件事"
+  },
+  {
+   "id": "verb_frame",
+   "name": "動詞後面的結構"
+  },
+  {
+   "id": "noun_form",
+   "name": "冠詞與單複數"
+  },
+  {
+   "id": "natural",
+   "name": "把中式英文改自然"
+  },
+  {
+   "id": "paraphrase",
+   "name": "不會的字換句話說"
+  },
+  {
+   "id": "fixed",
+   "name": "比較、數量與固定句型"
+  },
+  {
+   "id": "proofread",
+   "name": "交卷前檢查"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先看懂這一題要你做什麼",
+   "body": "它要的不是華麗的英文，而是意思完整、文法正確。常用字寫對，比難字寫錯划算。",
+   "points": [
+    "官方說明只有三個要求：**正確、通順、達意**。達意是中文的每個意思都有寫到，正確是文法和拼字沒錯，通順是英文讀起來像一句話。",
+    "每句 4 分。練習時照本站的自評規則：一句切成四部分，每部分 1 分，每個錯誤扣 0.5 分，同樣的錯只扣一次。所以一句話錯三個小地方，就只剩 2.5 分。",
+    "從圖中可以看出，**修飾語**（說明名詞的字詞，例如「窗邊的女孩」裡的「窗邊的」）的位置是出現最多次的難點，先練這一項最划算。",
+    "進階：兩句通常是同一段話。第二句的「他們、它、這」指誰，要回第一句找。代名詞的單複數要跟第一句你寫的名詞一致。"
+   ],
+   "skill": "segment",
+   "figure": {
+    "src": "figures/translation/exam.svg",
+    "alt": "111 到 115 年十句中譯英的考點表，欄位是修飾語後移、處理主詞、連接句型、時態線索"
+   },
+   "table": null
+  },
+  {
+   "title": "五個步驟，不要逐字翻",
+   "body": "從第一個字開始一路翻下去，很容易寫到一半接不起來。先花半分鐘排好骨架，寫起來反而快。",
+   "points": [
+    "第一步**切**：用斜線把中文切成四段左右，每段是一個完整的小意思。短句可能只有三段，長句可能有五段。",
+    "第二步**骨架**：圈出誰（主詞）做了什麼（動詞）。中文沒寫主詞，就要自己補。",
+    "第三步**時態**：看「已經、正在、當時、每逢」這些字，決定動詞的形式。",
+    "第四步**掛上去**：把「……的」、地點、時間放到英文的位置。",
+    "第五步**檢查**：先數每一段都在不在，再看動詞、名詞和標點。",
+    "示範：「這家餐廳的老闆／每天早上／親自／到市場挑選新鮮的魚。」骨架是 The owner chooses fish；完整的句子是 The owner of this restaurant **personally chooses** fresh fish at the market **every morning**.",
+    "這個單元用的符號：S 是主詞、V 是動詞、O 是受詞；V-ing 是動詞加 ing；p.p. 是過去分詞（例如 made、written）；to V 是 to 加原形動詞。"
+   ],
+   "skill": "segment",
+   "figure": {
+    "src": "figures/translation/steps.svg",
+    "alt": "中譯英的五個步驟由上到下排列，右側用同一句中文示範每一步做出的結果"
+   },
+   "table": null
+  },
+  {
+   "title": "切成四段，每段都要在英文裡找得到",
+   "body": "漏掉一個小詞也算意思不完整。中文的「也、都、逐漸、只、往往」很短，最容易被忘記。",
+   "points": [
+    "切的位置通常在：時間、地點和主詞之間；「的」字修飾語和名詞之間；連接兩件事的地方。",
+    "寫完後做一次**對號**：每段中文指得出對應的英文。指不出來，就是漏譯。",
+    "英文的順序可以和中文不同，但意思不能多，也不能少。中文沒說「非常」，就不要自己加 very。",
+    "中文為了順口而重複的字，不必翻兩次：「進行討論」是 discuss，「做出決定」是 decide，「造成的影響」就是 effect。"
+   ],
+   "skill": "segment",
+   "figure": {
+    "src": "figures/translation/segment.svg",
+    "alt": "一句中文切成四段，用四種顏色連到英文句子裡的位置，順序與中文不同"
+   },
+   "table": {
+    "head": [
+     "容易漏掉的字",
+     "英文",
+     "例子"
+    ],
+    "rows": [
+     [
+      "也、還",
+      "also",
+      "She **also** speaks Thai."
+     ],
+     [
+      "都",
+      "all、both、every",
+      "**All** my cousins came."
+     ],
+     [
+      "逐漸",
+      "gradually、slowly",
+      "The sky **gradually** cleared."
+     ],
+     [
+      "只、僅",
+      "only、just",
+      "We have **only** two days left."
+     ],
+     [
+      "往往、通常",
+      "often、usually",
+      "Small habits **often** make a big difference."
+     ],
+     [
+      "甚至",
+      "even",
+      "He **even** cooked dinner."
+     ],
+     [
+      "卻、反而",
+      "but、however",
+      "It is old **but** still useful."
+     ],
+     [
+      "至少、最多",
+      "at least、at most",
+      "Sleep **at least** seven hours."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "每句英文都要有主詞",
+   "body": "中文常省略主詞，或把話題放在句首。寫英文前先問：到底是誰，或什麼東西，做了這個動作？",
+   "points": [
+    "**補人**：泛指大家用 we、people 或 you。全句選一個用到底，不要前半 people、後半 you。",
+    "**改被動**：做的人不重要，就讓受詞當主詞。",
+    "**用 There be**：中文說「某地有某物」，不要寫 The park has many people，改成 There are many people in the park.",
+    "**動作當主詞**：動詞要改成 V-ing，而且當成單數。「騎車上學」是 **Cycling** to school **is** …，也可以寫 It is … to cycle to school.",
+    "**兩個動作一起當主詞**：用 and 連接，兩邊都寫 V-ing；當成兩件事時，動詞用複數。「吃得好和睡得飽同樣重要」是 **Eating** well **and sleeping** enough **are** equally important.",
+    "**句首的話題不一定是主詞**：「這首歌我聽了一百遍」的主詞是我：I have listened to this song a hundred times.",
+    "進階：「在這裡工作讓我學到很多」可以寫 Working here has taught me a lot. 不要寫成 In here work let me learn a lot，因為 in 開頭的片語不能當主詞。"
+   ],
+   "skill": "subject",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "怎麼處理",
+     "英文"
+    ],
+    "rows": [
+     [
+      "教室裡不准吃東西。",
+      "改被動",
+      "Eating **is not allowed** in the classroom."
+     ],
+     [
+      "遇到困難時，應該向人求助。",
+      "補主詞 we",
+      "When **we** face difficulties, **we** should ask for help."
+     ],
+     [
+      "樓上住著一對老夫婦。",
+      "There be",
+      "**There is** an old couple living upstairs."
+     ],
+     [
+      "早睡對皮膚很好。",
+      "動作當主詞",
+      "**Going** to bed early **is** good for your skin."
+     ],
+     [
+      "要說服他不容易。",
+      "虛主詞 it",
+      "**It** is not easy to persuade him."
+     ],
+     [
+      "外面很冷，還下著雨。",
+      "天氣用 it",
+      "**It** is cold and rainy outside."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時態藏在中文的小詞裡",
+   "body": "中文動詞不變形，時間寫在「已經、正在、了、過、會」這些字裡。翻譯前先把它們圈起來。",
+   "points": [
+    "「了」不等於過去式。「昨天下雨了」說過去：It rained yesterday.；「她瘦了」說現在的結果：She has lost weight.；「我們到了」指此刻：Here we are.",
+    "「會」不一定用 will。說平常如此，用現在簡單式：「這裡冬天會下雪」是 It snows here in winter.",
+    "「一再、屢次、近年來、自從」都是從以前說到現在，先想**現在完成式**：Studies **have** repeatedly **shown** that …",
+    "when、if、until 帶出的時間或條件子句說未來，仍用**現在式**：I will call you when I **arrive**.",
+    "整句沒有任何時間字，而且說的是道理或事實，就用**現在簡單式**。",
+    "進階：一句話裡有兩個時間，就用兩種時態。「小時候常爬的那棵樹，現在還在」：The tree I often **climbed** as a child **is** still there."
+   ],
+   "skill": "tense",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文線索",
+     "先考慮",
+     "例子"
+    ],
+    "rows": [
+     [
+      "已經、近年來、一再",
+      "have／has＋p.p.",
+      "The village **has** already **changed**."
+     ],
+     [
+      "正在、日漸、正逐漸",
+      "be＋V-ing",
+      "Prices **are** gradually **rising**."
+     ],
+     [
+      "每逢、總是、通常",
+      "現在簡單式",
+      "The street **is** crowded every holiday."
+     ],
+     [
+      "當年、小時候、曾在 2015 年",
+      "過去簡單式",
+      "The school **opened** in 2015."
+     ],
+     [
+      "過去是（現在不是）",
+      "used to V",
+      "This parking lot **used to be** a pond."
+     ],
+     [
+      "將、即將、預計",
+      "will、be expected to",
+      "The bridge **is expected to** open next month."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "沒有「被」，也可能是被動",
+   "body": "中文很少把「被」寫出來。判斷時不要找「被」字，要問主詞是做動作的，還是受動作的。",
+   "points": [
+    "「這本書**賣**完了」：書被賣，The book **is sold out**.「房子**蓋**好了」：The house **has been built**.",
+    "「受到、獲得、由……、深受」後面多半是被動：深受學生喜愛 is loved by students；由志工管理 is run by volunteers。",
+    "「可以看到、據說、被認為」常用固定寫法：can be seen、be said to、be considered。",
+    "反過來，發生（happen）、出現（appear）、消失（disappear）、存在（exist）這些動詞沒有受詞，**不能**寫被動：An accident **happened**，不是 was happened。",
+    "被動當主要動詞時一定有 be，而且 be 帶時態：is made、was made、has been made、must be made。寫完看一眼 p.p. 前面有沒有 be。（放在名詞後面當修飾語的 p.p. 不加 be：a cake **made** by my aunt。）",
+    "進階：能用主動就不必硬改被動。Volunteers run the library. 和 The library is run by volunteers. 都對；選你比較不會寫錯的那一種。"
+   ],
+   "skill": "tense",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "主詞是受動作的嗎",
+     "英文"
+    ],
+    "rows": [
+     [
+      "垃圾必須分類。",
+      "是，垃圾被分類",
+      "Garbage **must be sorted**."
+     ],
+     [
+      "這座橋建於 1950 年。",
+      "是，橋被建造",
+      "The bridge **was built** in 1950."
+     ],
+     [
+      "演唱會延到下週。",
+      "是，演唱會被延後",
+      "The concert **has been put off** until next week."
+     ],
+     [
+      "奇蹟發生了。",
+      "不是，happen 沒有受詞",
+      "A miracle **happened**."
+     ],
+     [
+      "天氣變冷了。",
+      "不是，天氣自己變",
+      "It **has become** colder."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看到「的」，先找後面的名詞",
+   "body": "這是這一題最常見的難點。中文把長長的說明放在名詞**前面**，英文放在**後面**。先寫名詞，再把說明掛上去。",
+   "points": [
+    "短的形容詞留在前面：安靜的街道 a quiet street。",
+    "一個片語以上，就移到後面。照長短選：**介系詞片語** → **V-ing 或 p.p.** → **關係子句**。",
+    "選 V-ing 還是 p.p.，看名詞是做動作的，還是受動作的：等公車的人 people **waiting** for the bus；手寫的信 a letter **written** by hand。",
+    "關係子句裡不要再寫一次那個名詞：我昨天買的鞋 the shoes I bought yesterday，不是 the shoes I bought them。",
+    "**兩個「的」**連在一起，先寫最後的名詞，再一層一層往後掛：「住在山上的孩子的夢想」先寫 the dreams，再寫 of the children，最後寫 living in the mountains。",
+    "**「對……的＋名詞」**：先寫名詞，再接它固定的介系詞。對長輩的尊重 respect **for** older people、對音樂的興趣 an interest **in** music、對失敗的態度 one’s attitude **toward** failure、對問題的解決方法 a solution **to** the problem。",
+    "進階：「的」不一定要翻。「他的努力」his efforts、「重要的是」What matters is …、「是值得的」is worth it，各有自己的寫法。"
+   ],
+   "skill": "modifier",
+   "figure": {
+    "src": "figures/translation/modifier.svg",
+    "alt": "三組中英對照：說明在中文裡放在名詞前面，在英文裡移到名詞後面"
+   },
+   "table": {
+    "head": [
+     "「的」的長度",
+     "用什麼",
+     "例子"
+    ],
+    "rows": [
+     [
+      "一個形容詞",
+      "放名詞前",
+      "fresh air"
+     ],
+     [
+      "地點、關係",
+      "名詞＋of／in／for …",
+      "the smell **of** coffee、the shops **near** the school"
+     ],
+     [
+      "名詞自己做動作",
+      "名詞＋V-ing",
+      "the girl **sitting** by the window"
+     ],
+     [
+      "名詞受動作",
+      "名詞＋p.p.",
+      "bread **made** this morning"
+     ],
+     [
+      "有自己的主詞或時間",
+      "名詞＋（that）＋S＋V",
+      "the bread **my father made** this morning"
+     ],
+     [
+      "說明一個地方，後面句子已完整",
+      "名詞＋where＋S＋V",
+      "the park **where we first met**"
+     ],
+     [
+      "目的、方法、能力",
+      "名詞＋to V",
+      "a way **to save** water"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "一個逗號接不起兩句話",
+   "body": "中文可以用逗號一路說下去，英文不行。兩個主要動詞之間要有連接詞，或把其中一個改成別的形式。",
+   "points": [
+    "最安全的做法是用 and、but、so、because。It rained, we stayed home. 是錯的；It rained, **so** we stayed home. 才對。",
+    "**一組只用一個**：寫了 although 就不寫 but，寫了 because 就不寫 so。",
+    "however、therefore 不是連接詞，不能只用逗號接兩句。另起一句：It rained. **Therefore**, we stayed home.",
+    "後半句說結果，主詞又相同或指整件事，可以用 V-ing：The road was closed, **making** many people late.",
+    "and 兩邊的形式要一樣：She wants to travel **and (to) learn**，不寫 to travel and learning。",
+    "介系詞後面接名詞或 V-ing：despite **the rain**、without **saying** goodbye、in addition to **singing**。",
+    "進階：while、when 後面直接接 V-ing 時，做動作的人要和主要主詞相同。While **walking** home, **I** saw a rainbow. 不能寫 While walking home, a rainbow appeared."
+   ],
+   "skill": "linking",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文關係",
+     "接句子",
+     "接名詞或 V-ing"
+    ],
+    "rows": [
+     [
+      "因為",
+      "because S V",
+      "because of the noise"
+     ],
+     [
+      "雖然、儘管",
+      "although S V",
+      "despite the noise"
+     ],
+     [
+      "除了……還……",
+      "（不接句子）",
+      "besides／in addition to singing"
+     ],
+     [
+      "為了、以便",
+      "so that S can V",
+      "to V、in order to V"
+     ],
+     [
+      "在……的時候",
+      "when／while S V",
+      "during the meeting"
+     ],
+     [
+      "直到……才",
+      "not … until S V",
+      "not … until midnight"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞後面接什麼，要和動詞一起背",
+   "body": "主詞和動詞都對了，錯誤常出在動詞後面：少一個 to、多一個 about，或把「讓」寫成 let 卻接錯形式。",
+   "points": [
+    "「讓」有三種寫法：let、make＋人＋**原形**；allow、enable＋人＋**to V**；make＋受詞＋**形容詞**。",
+    "「幫助」：help＋人＋（to）V；「幫助某人的功課」是 help me **with** my homework。",
+    "「學會、決定、希望、打算」接 to V；「避免、享受、考慮、不斷」接 V-ing：avoid **eating** late、keep **trying**。",
+    "「提供」有兩種：provide people **with** food；provide food **for** people。",
+    "「增加」要分清楚：increase 是數字變大。「增加了兩間教室」是 **add** two classrooms；「增加了學生人數」才是 increase **the number of** students。",
+    "「建議」suggest 後面不能接「人＋to V」。寫 suggest that he **rest**，that 後面的動詞用原形，所以 rest 不加 s；想用 to V 就改用 advise him **to rest**。",
+    "進階：look forward **to**、be used **to**、when it comes **to** 的 to 是介系詞，後面接 V-ing：I look forward to **hearing** from you."
+   ],
+   "skill": "verb_frame",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "容易寫錯",
+     "正確"
+    ],
+    "rows": [
+     [
+      "鼓勵他嘗試",
+      "encourage him trying",
+      "encourage him **to try**"
+     ],
+     [
+      "討論這個計畫",
+      "discuss about the plan",
+      "**discuss** the plan"
+     ],
+     [
+      "缺乏信心",
+      "are lack of confidence",
+      "**lack** confidence"
+     ],
+     [
+      "參加社團",
+      "join in the club",
+      "**join** the club"
+     ],
+     [
+      "防止食物壞掉",
+      "prevent food to go bad",
+      "prevent food **from going** bad"
+     ],
+     [
+      "依賴手機",
+      "rely the phone",
+      "rely **on** the phone"
+     ],
+     [
+      "帶來好處",
+      "bring people for benefits",
+      "bring **benefits to** people"
+     ],
+     [
+      "建議他休息",
+      "suggest him to rest",
+      "suggest (that) he **rest**"
+     ],
+     [
+      "把水果分成三堆",
+      "separate the fruit to three piles",
+      "**divide** the fruit **into** three piles"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "每寫一個名詞，問三個問題",
+   "body": "中文的名詞沒有單複數，也沒有 a 和 the，所以寫的時候很容易忘記。",
+   "points": [
+    "第一問：**可數嗎？** information、advice、knowledge、homework、equipment、pollution、traffic 不可數，不加 s，也不用 a。",
+    "第二問：**一個還是很多？** 單數的可數名詞不能單獨出現。寫 Book is useful. 是錯的，要寫 A book is useful. 或 Books are useful.",
+    "第三問：**讀的人知道是哪一個嗎？** 知道就用 the。後面有 of 或子句指明了，多半也用 the：**the** price of rice。",
+    "泛指一整類，最穩的寫法是**複數不加冠詞**：Dogs need exercise. 不可數名詞也不加：Water is precious.",
+    "有了 my、this、every、each，就不再加 a 或 the；every、each 後面用單數（every student）。只有後面接數字時例外：every three **students** 是「每三個學生」。",
+    "one of、many、various、different kinds of 後面的可數名詞用複數：one of the best **ways**、various **activities**。",
+    "進階：the number of … 的核心是 number，動詞用單數；a number of ＝ many，動詞用複數。The number of visitors **is** falling. / A number of visitors **are** waiting."
+   ],
+   "skill": "noun_form",
+   "figure": {
+    "src": "figures/translation/article.svg",
+    "alt": "名詞寫法對照圖：不可數、一個、很多三列，分成泛指與指明兩欄，各有例子"
+   },
+   "table": null
+  },
+  {
+   "title": "把中文搭配換成英文搭配",
+   "body": "每個字都對，合起來卻不像英文，問題在搭配。平常背「一組字」，考試就不用現場發明。",
+   "points": [
+    "先想「英文裡這個名詞配什麼」，不要直接換掉中文的動詞或形容詞。",
+    "價格用 high、low，不用 expensive；交通用 heavy，不用 crowded；人口用 large，不用 many。",
+    "中文的「很」常常只是讓句子順口，不必每次都寫 very。",
+    "「人」要放對位置：「我很方便」不是 I am convenient，而是 It is convenient for me.；「他很可能遲到」是 He is likely to be late.",
+    "想不起搭配時，改用簡單的動詞說。「取得平衡」一時忘了 strike a balance，寫 balance work and play 就很好。"
+   ],
+   "skill": "natural",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "直譯（不自然或錯誤）",
+     "自然的英文"
+    ],
+    "rows": [
+     [
+      "價格很貴",
+      "The price is expensive.",
+      "The price is **high**."
+     ],
+     [
+      "車流量很大",
+      "The traffic is crowded.",
+      "The traffic is **heavy**."
+     ],
+     [
+      "壓力很大",
+      "My pressure is big.",
+      "I am **under a lot of pressure**."
+     ],
+     [
+      "增廣見聞",
+      "open my eyesight",
+      "**broaden my horizons**"
+     ],
+     [
+      "重視家庭",
+      "see family very heavy",
+      "**value** family"
+     ],
+     [
+      "養成習慣",
+      "raise a habit",
+      "**develop** a habit"
+     ],
+     [
+      "玩手機",
+      "play my phone",
+      "**use** my phone"
+     ],
+     [
+      "受益良多",
+      "get many benefits",
+      "**benefit a lot** from it"
+     ],
+     [
+      "人來人往",
+      "people come people go",
+      "The place is **busy**."
+     ],
+     [
+      "跟上時代",
+      "follow the time",
+      "**keep up with** the times"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "不會的字，換一種說法",
+   "body": "考場上想不起某個字很正常。空著不寫，照自評規則，那一段就是 0 分；用簡單的字把意思說出來，還有機會拿到。",
+   "points": [
+    "**說它是做什麼的**：除濕機 → a machine that keeps the air dry。",
+    "**用大一點的類別**：藍莓 → a kind of small blue fruit。只寫 fruit 會少掉意思，要補上特徵。",
+    "**用反義加 not**：吝嗇 → not willing to spend money；陌生 → not familiar。",
+    "**成語先翻成白話中文**：「半途而廢」＝「還沒做完就放棄」→ give up halfway。照字面翻 stop on the half road，外國讀者看不懂。",
+    "試題常會幫忙：專有名詞有時附上英文，例如 108 年的高鐵、106 年的玉山。附了就**照抄**，大小寫也照抄。",
+    "進階：換說法後再讀一次中文，確定程度沒變。「幾乎消失」不能寫成 disappeared，要有 almost。"
+   ],
+   "skill": "paraphrase",
+   "figure": {
+    "src": "figures/translation/paraphrase.svg",
+    "alt": "想不起一個字時的四種換說法，各舉一個中文詞和對應的英文說法"
+   },
+   "table": null
+  },
+  {
+   "title": "比較、倍數、比例：先背好整個框架",
+   "body": "這類句子只要框架對了，剩下的是填空。框架記錯，整段都會錯。",
+   "points": [
+    "比較的兩邊要同類：台南的天氣比台北溫暖 → The weather in Tainan is warmer than **that in** Taipei.",
+    "more 和 -er 只能選一個：easier、more useful，沒有 more easier。加強語氣用 much 或 far：**much** easier。",
+    "「越來越」＝比較級 and 比較級；「越……越……」＝ the 比較級 …, the 比較級 …。",
+    "「增加**了**兩成」用 by：rise **by** 20 percent；「增加**到**兩成」用 to：rise **to** 20 percent。",
+    "「每五個人就有一個」：**one in every five** people，動詞用單數最穩。",
+    "進階：倍數放在比較框架前面。「這個袋子的重量是那個的三倍」：This bag is **three times as heavy as** that one. 只有兩倍說 twice，不必說 two times。"
+   ],
+   "skill": "fixed",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "框架",
+     "例子"
+    ],
+    "rows": [
+     [
+      "不如",
+      "not as … as",
+      "The sequel is **not as** funny **as** the first film."
+     ],
+     [
+      "最……之一",
+      "one of the＋最高級＋複數",
+      "**one of the oldest temples** in town"
+     ],
+     [
+      "比……多三成",
+      "… percent more than",
+      "We sold **30 percent more** tickets **than** last year."
+     ],
+     [
+      "不到一半",
+      "less than half (of) the …",
+      "**less than half of the** class"
+     ],
+     [
+      "與其……不如……",
+      "instead of V-ing, …",
+      "**Instead of waiting**, let’s walk."
+     ],
+     [
+      "不是……而是……",
+      "not A but B",
+      "What he needs is **not money but time**."
+     ],
+     [
+      "越……越……",
+      "the＋比較級, the＋比較級",
+      "**The more** you practice, **the easier** it gets."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "交卷前的檢查順序",
+   "body": "檢查時不要從頭「讀一讀」，因為自己寫的句子怎麼讀都順。要一次只找一種錯，照重要性來。",
+   "points": [
+    "整體的東西先看，拼字最後看。如果只剩一點時間，先做前三項。",
+    "把**每個動詞**圈起來，問：主詞是誰？單數還是複數？什麼時候？主動還是被動？",
+    "寫了子句，就確認主要子句自己有動詞。**Although it was raining.** 不是完整的一句。",
+    "縮寫 don’t、can’t 在口語沒有錯，但這是正式文字，寫 do not、cannot 較合適。",
+    "兩種寫法拿不定主意時，選你確定會寫的那一種。只寫一個答案，不要用斜線或括號列出兩個。",
+    "平常練習時，記下自己最常錯的三種，檢查時優先看這三種。"
+   ],
+   "skill": "proofread",
+   "figure": null,
+   "table": {
+    "head": [
+     "順序",
+     "看什麼",
+     "自問"
+    ],
+    "rows": [
+     [
+      "1",
+      "意思",
+      "每一段都在嗎？有沒有漏掉也、都、只？"
+     ],
+     [
+      "2",
+      "骨架",
+      "主詞、主要動詞各在哪裡？兩句有連接詞嗎？"
+     ],
+     [
+      "3",
+      "動詞",
+      "時態、單複數、be＋p.p. 對嗎？"
+     ],
+     [
+      "4",
+      "名詞",
+      "要不要 s、a、the？"
+     ],
+     [
+      "5",
+      "小詞",
+      "介系詞、to、V-ing 對嗎？"
+     ],
+     [
+      "6",
+      "外觀",
+      "句首大寫、句尾句點、專有名詞大寫、拼字"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "雖然……（但是）……",
+   "formula": null,
+   "meaning": "although S V, S V。例：**Although** the shop is small, it sells almost everything.",
+   "condition": "不再寫 but。後面接名詞時改用 despite：despite its small size"
+  },
+  {
+   "term": "除了……，還……",
+   "formula": null,
+   "meaning": "besides／in addition to＋名詞或 V-ing。例：**In addition to** teaching, she writes novels.",
+   "condition": "「還」可加 also。意思是「除了……以外都」時用 except：everyone except Tom"
+  },
+  {
+   "term": "不僅……，也……",
+   "formula": null,
+   "meaning": "not only A but (also) B。例：The app is **not only** free **but also** easy to use.",
+   "condition": "A 和 B 的形式要相同；主詞寫 not only A but also B 時，動詞跟 B"
+  },
+  {
+   "term": "不是……，而是……",
+   "formula": null,
+   "meaning": "not A but B。例：Success is **not** a gift **but** a choice.",
+   "condition": "A 和 B 的形式要相同"
+  },
+  {
+   "term": "為了、以便",
+   "formula": null,
+   "meaning": "to V／in order to V／so that S can V。例：We left early **so that** we **could** get good seats.",
+   "condition": "兩個動作的人不同時，用 so that 最清楚"
+  },
+  {
+   "term": "因此",
+   "formula": null,
+   "meaning": "…, so S V；或 Therefore, S V。例：The river rose quickly. **Therefore**, the bridge was closed.",
+   "condition": "therefore 是副詞，不能只用逗號接兩句"
+  },
+  {
+   "term": "由於、因為",
+   "formula": null,
+   "meaning": "because S V；because of＋名詞。例：The game was canceled **because of** the storm.",
+   "condition": "寫了 because 就不寫 so"
+  },
+  {
+   "term": "隨著……",
+   "formula": null,
+   "meaning": "as S V；with＋名詞。例：**As** children grow up, they need more privacy.",
+   "condition": "as 後面是句子，with 後面是名詞：with the growth of tourism"
+  },
+  {
+   "term": "自從……以來",
+   "formula": null,
+   "meaning": "since＋起點，主要子句用現在完成式。例：**Since** the library opened, it **has held** many events.",
+   "condition": "since 子句說起點，通常用過去式"
+  },
+  {
+   "term": "只要……就……",
+   "formula": null,
+   "meaning": "as long as S V。例：**As long as** you have a ticket, you can enter.",
+   "condition": "說未來時，as long as 子句仍用現在式"
+  },
+  {
+   "term": "一……就……",
+   "formula": null,
+   "meaning": "as soon as S V。例：**As soon as** the bell rang, the students ran out.",
+   "condition": "不再加 then"
+  },
+  {
+   "term": "直到……才……",
+   "formula": null,
+   "meaning": "not … until …。例：He **did not** notice the mistake **until** the teacher pointed it out.",
+   "condition": "until 前面要有否定；Not until 放句首時，主要子句要倒裝"
+  },
+  {
+   "term": "無論多麼……",
+   "formula": null,
+   "meaning": "no matter how＋形容詞／副詞＋S V。例：**No matter how busy** she is, she always calls her parents.",
+   "condition": "形容詞緊跟在 how 後面；也可用 however busy she is"
+  },
+  {
+   "term": "與其……，不如……",
+   "formula": null,
+   "meaning": "instead of V-ing, …。例：**Instead of complaining**, try to find a solution.",
+   "condition": "「還不如」帶有無奈的語氣，可用 might as well＋原形"
+  },
+  {
+   "term": "越來越多的……",
+   "formula": null,
+   "meaning": "more and more＋名詞。例：**More and more** people work from home.",
+   "condition": "名詞可數就用複數"
+  },
+  {
+   "term": "越來越……",
+   "formula": null,
+   "meaning": "比較級 and 比較級。例：The days are getting **shorter and shorter**.",
+   "condition": "長的形容詞用 more and more：more and more popular"
+  },
+  {
+   "term": "最……之一",
+   "formula": null,
+   "meaning": "one of the＋最高級＋複數名詞。例：It is **one of the most beautiful islands** in Asia.",
+   "condition": "當主詞時，動詞用單數"
+  },
+  {
+   "term": "和……相比",
+   "formula": null,
+   "meaning": "compared with＋名詞。例：**Compared with** last summer, this summer is cooler.",
+   "condition": "主詞要和被比的東西同類：今年夏天要和去年夏天（last summer）比，不寫 last year"
+  },
+  {
+   "term": "……的三倍",
+   "formula": null,
+   "meaning": "three times as＋形容詞＋as。例：Their garden is **three times as large as** ours.",
+   "condition": "兩倍用 twice as … as"
+  },
+  {
+   "term": "增加（到／了）……",
+   "formula": null,
+   "meaning": "increase／rise to＋結果；by＋差距。例：The price rose **by** 10 dollars **to** 60 dollars.",
+   "condition": "increase 可加受詞，rise 不可以"
+  },
+  {
+   "term": "每……就有一……",
+   "formula": null,
+   "meaning": "one in every＋數字＋複數名詞。例：**One in every ten** visitors **comes** from Japan.",
+   "condition": "正式寫作用單數動詞最穩；也看得到複數動詞的用法"
+  },
+  {
+   "term": "讓（使）……",
+   "formula": null,
+   "meaning": "let／make O V；allow／enable O to V；make O＋形容詞。例：The ramp **enables** wheelchair users **to enter** easily.",
+   "condition": "let 很少寫成被動，「被允許」用 be allowed to"
+  },
+  {
+   "term": "花（時間）做……",
+   "formula": null,
+   "meaning": "人＋spend＋時間＋V-ing；It takes＋人＋時間＋to V。例：It **took** us two hours **to clean** the room.",
+   "condition": "spend 的主詞是人，take 的主詞是 it 或事情"
+  },
+  {
+   "term": "把……視為……",
+   "formula": null,
+   "meaning": "regard／see／view A as B。例：Many people **regard** pets **as** family members.",
+   "condition": "consider A (to be) B，通常不加 as"
+  },
+  {
+   "term": "被認為是……",
+   "formula": null,
+   "meaning": "be considered (to be)／be regarded as。例：The dish **is considered** a local treasure.",
+   "condition": "事情可寫 It is believed that S V"
+  },
+  {
+   "term": "防止、阻止……",
+   "formula": null,
+   "meaning": "prevent／stop O from V-ing。例：The fence **prevents** dogs **from getting** out.",
+   "condition": "不寫 prevent O to V"
+  },
+  {
+   "term": "對……有影響",
+   "formula": null,
+   "meaning": "have a(n)＋形容詞＋effect／influence on。例：Music **has a calming effect on** babies.",
+   "condition": "動詞是 affect：Noise affects sleep."
+  },
+  {
+   "term": "有助於……",
+   "formula": null,
+   "meaning": "help (to) V；be helpful to＋人；contribute to＋名詞／V-ing。例：Walking **helps reduce** stress.",
+   "condition": "contribute to 的 to 是介系詞"
+  },
+  {
+   "term": "學習如何……",
+   "formula": null,
+   "meaning": "learn how to V。例：Everyone should **learn how to swim**.",
+   "condition": "how to 後面用原形，不寫 how to swimming"
+  },
+  {
+   "term": "做……有困難",
+   "formula": null,
+   "meaning": "have difficulty／trouble (in) V-ing；It is hard for＋人＋to V。例：He **has difficulty falling** asleep.",
+   "condition": "difficulty、trouble 在這裡不加 s"
+  },
+  {
+   "term": "很可能……",
+   "formula": null,
+   "meaning": "be likely to V；It is likely that S V。例：The team **is likely to** win.",
+   "condition": "不寫 The team is possible to win；要用 possible 就寫 It is possible that the team will win"
+  },
+  {
+   "term": "值得……",
+   "formula": null,
+   "meaning": "be worth V-ing；deserve＋名詞。例：The exhibition **is worth visiting**.",
+   "condition": "worth 後面用主動的 V-ing"
+  },
+  {
+   "term": "負起……的責任",
+   "formula": null,
+   "meaning": "take responsibility for＋名詞／V-ing。例：We must **take responsibility for** our words.",
+   "condition": "「有責任去做」用 have a responsibility to V"
+  },
+  {
+   "term": "據說……",
+   "formula": null,
+   "meaning": "It is said that S V；S be said to V。例：The tea **is said to** help digestion.",
+   "condition": "已經發生的事用 be said to have p.p."
+  },
+  {
+   "term": "……的方法、能力、機會",
+   "formula": null,
+   "meaning": "a way／the ability／an opportunity＋to V。例：It is a good **way to make** friends.",
+   "condition": "「……的解決方法」是 a solution **to** the problem，to 後面接名詞"
+  },
+  {
+   "term": "……的人",
+   "formula": null,
+   "meaning": "people who V；those who V。例：**Those who** exercise regularly sleep better.",
+   "condition": "who 後面的動詞用複數"
+  },
+  {
+   "term": "根據……",
+   "formula": null,
+   "meaning": "according to＋來源。例：**According to** the report, sales are falling.",
+   "condition": "不說 according to me；要說 in my opinion"
+  },
+  {
+   "term": "不可數名詞（不加 s）",
+   "formula": null,
+   "meaning": "information、advice、knowledge、homework、equipment、furniture、traffic、pollution、progress、luggage、evidence。例：She gave me some useful **advice**.",
+   "condition": "要數的時候加單位：a piece of advice"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "中譯英：我妹妹每天放學後都花半小時練習吉他。",
+   "figure": null,
+   "steps": [
+    "切：我妹妹／每天放學後／花半小時／練習吉他。",
+    "骨架：主詞 My younger sister，動詞是「花」。人花時間，用 spend＋時間＋V-ing。",
+    "時態：「每天」是習慣，用現在簡單式；主詞是單數，寫 spends。",
+    "掛上去：時間放句尾，after school every day。樂器前面加 the：the guitar。",
+    "常見錯誤：spend half an hour **to practice**（spend 後面用 V-ing）；My sister **spend**（漏了 s）；after **the** school（指「放學」時不加 the）。"
+   ],
+   "answer": "My younger sister spends half an hour practicing the guitar after school every day.",
+   "takeaway": "先認出動詞要用哪個框架，再填字。用 It takes 也可以：It takes … half an hour to practice，但意思偏向「需要花」，這裡用 spend 較準。",
+   "skill": "verb_frame"
+  },
+  {
+   "stem": "中譯英：每年春天，在這座公園裡可以看到各種野鳥。",
+   "figure": null,
+   "steps": [
+    "切：每年春天／在這座公園裡／可以看到／各種野鳥。",
+    "骨架：「可以看到」沒有主詞。做法一，補 we；做法二，讓野鳥當主詞，寫被動 can be seen。",
+    "時態：「每年」是常態，用現在的 can，不用 could。can 後面接原形：主動是 can see，被動是 can be seen。",
+    "名詞：「各種」後面用複數，various kinds of wild **birds**。",
+    "常見錯誤：In this park can see many birds（in this park 不能當主詞）；Wild birds can **see** in this park（變成鳥看得到東西）。"
+   ],
+   "answer": "Every spring, various kinds of wild birds can be seen in this park.　／　We can see various kinds of wild birds in this park every spring.",
+   "takeaway": "中文沒主詞時，補 we 或改被動都對，選一種寫完整。",
+   "skill": "subject"
+  },
+  {
+   "stem": "中譯英：這位退休老師捐出的舊書，幫助許多山區的孩子愛上閱讀。",
+   "figure": null,
+   "steps": [
+    "切：這位退休老師捐出的／舊書／幫助許多山區的孩子／愛上閱讀。",
+    "骨架：主詞的核心是「書」，不是「老師」。The old books … helped children …",
+    "「這位退休老師捐出的」移到 books 後面。書是被捐的，用 p.p.：donated by this retired teacher；也可以用子句 (that) this retired teacher donated。想不起 donate，寫 given away 也說得通。",
+    "「山區的孩子」：children in the mountains。",
+    "動詞框架：help＋人＋原形，help … fall in love with reading。",
+    "時態：句子沒有時間詞，結果到現在還在，用 have helped 最合適；單純敘述過去，用 helped 也可以。",
+    "常見錯誤：This retired teacher donated the old books helped …（donated 和 helped 兩個主要動詞撞在一起）；the old books this teacher donated **them**（多了 them）。"
+   ],
+   "answer": "The old books donated by this retired teacher have helped many children in the mountains fall in love with reading.",
+   "takeaway": "先寫「的」後面的名詞，再掛說明。寫完把說明蓋住，剩下的 The old books have helped many children 要能獨立成句。",
+   "skill": "modifier"
+  },
+  {
+   "stem": "中譯英：養成規律運動的習慣，比偶爾激烈運動更有益健康。",
+   "figure": null,
+   "steps": [
+    "切：養成規律運動的習慣／比／偶爾激烈運動／更有益健康。",
+    "骨架：主詞是一個動作「養成習慣」，要用 V-ing：Developing the habit of exercising regularly。它是一件事，動詞用單數 is。",
+    "「有益健康」：be good for your health；比較級是 better，不是 more good，也不是 more better。",
+    "比較的兩邊要同類：Developing … is better than **exercising** …，兩邊都用 V-ing。",
+    "「偶爾」：once in a while 或 occasionally；「激烈運動」：exercise hard。"
+   ],
+   "answer": "Developing the habit of exercising regularly is better for your health than exercising hard once in a while.",
+   "takeaway": "動作當主詞用 V-ing；than 後面的動作也跟著用 V-ing。",
+   "skill": "subject"
+  },
+  {
+   "stem": "中譯英：雖然這家小書店曾經差點倒閉，它現在已經成為居民聚會的地方。",
+   "figure": null,
+   "steps": [
+    "切：雖然這家小書店／曾經差點倒閉／它現在已經成為／居民聚會的地方。",
+    "連接：寫了 Although，後面就不寫 but。",
+    "兩個時間，兩種時態：「曾經差點」是過去，用過去式 almost went out of business；「現在已經成為」用現在完成式 has become。",
+    "「差點」不能漏。只寫 went out of business，就變成真的倒了。",
+    "「居民聚會的地方」：a place **where** residents gather。gather 後面不缺受詞，所以用 where，不用 which。「居民」想不起 residents，寫 people in the neighborhood。",
+    "「倒閉」不會寫時，可以說 almost had to close。"
+   ],
+   "answer": "Although this small bookstore once almost went out of business, it has now become a place where residents gather.",
+   "takeaway": "一句話裡有「曾經」和「現在已經」，就要有兩種時態。",
+   "skill": "tense"
+  },
+  {
+   "stem": "中譯英：這座舊火車站被改建成博物館後，吸引了許多對鐵路歷史有興趣的遊客。",
+   "figure": null,
+   "steps": [
+    "切：這座舊火車站被改建成博物館後／吸引了／許多遊客／對鐵路歷史有興趣的。",
+    "骨架：前後兩個動作的主詞都是火車站，只要寫一次全名，第二次用 it。",
+    "語態：改建是被動，was turned into a museum；吸引是主動，has attracted 或 attracted。中文只在前面寫「被」，不要把後面也寫成被動。",
+    "「對……有興趣的遊客」：visitors **who are interested in** railway history。人感到有興趣用 interested，不用 interesting。",
+    "時態：改建是過去的一個時間點，之後一直吸引到現在。用 Since＋過去式，主要子句用 has attracted，兩段時間都說清楚。若用 After，主要子句寫過去式 attracted 較自然。"
+   ],
+   "answer": "Since this old train station was turned into a museum, it has attracted many visitors who are interested in railway history.",
+   "takeaway": "每個動詞都分開問一次「主動還是被動」。",
+   "skill": "tense"
+  },
+  {
+   "stem": "中譯英：根據這項調查，每三名受訪學生中就有一名每晚睡不到六小時。",
+   "figure": null,
+   "steps": [
+    "切：根據這項調查／每三名受訪學生中就有一名／每晚／睡不到六小時。",
+    "「根據」：According to the survey，後面加逗號。不要再寫 the survey shows，兩個只選一個。",
+    "「每三名就有一名」：one in every three students。核心是 one，動詞用單數 sleeps。",
+    "「受訪的」：學生被調查，用 p.p. 放在後面：students **surveyed**。",
+    "「不到六小時」：less than six hours。數的是一段時間的總長，用 less than 很自然。",
+    "常見錯誤：three students have one（照字面翻）；one in every three **student**（every three 後面仍用複數）。"
+   ],
+   "answer": "According to the survey, one in every three students surveyed sleeps less than six hours a night.",
+   "takeaway": "數字的句子先寫框架，再填數字和名詞，最後核對動詞的單複數。",
+   "skill": "fixed"
+  },
+  {
+   "stem": "批改練習：請找出譯文的錯誤，估算得分，再改正。\n中文：近年來，這座城市增加了許多自行車道，讓居民通勤更加安全。\n學生的譯文：In recent years, this city increased many bike lane, let residents commute more safer.",
+   "figure": null,
+   "steps": [
+    "第一部分「近年來」：In recent years 正確，1 分。",
+    "第二部分「這座城市增加了」有兩個錯。近年來要配現在完成式，用 has …；increase 是讓數字變大，「增設」車道要用 add 或 build。扣 1 分，剩 0 分。",
+    "第三部分「許多自行車道」：many 後面要用複數 lane**s**。扣 0.5 分，剩 0.5 分。",
+    "第四部分「讓居民通勤更加安全」有兩個錯。前面已有主要動詞，不能用逗號再接 let，要改成 making；修飾動詞 commute 要用副詞，而且 more 和 -er 不能一起用，應寫 more safely。下面的改正改用 make it safer for … to …，讀起來更順。扣 1 分，剩 0 分。",
+    "合計 1＋0＋0.5＋0＝1.5 分。這是照本站自評規則估的分數。",
+    "讀起來「大概看得懂」，卻只拿 1.5 分。五個錯都屬於檢查表上的項目，花一分鐘就能找回來。「通勤」不會寫 commute 時，可用 travel to work or school。"
+   ],
+   "answer": "估計 1.5 分。改正：In recent years, this city has added many bike lanes, making it safer for residents to commute.",
+   "takeaway": "逗號後面接第二個動詞時，馬上停下來檢查：有連接詞嗎？沒有，就改成 V-ing 或加 and。",
+   "skill": "proofread"
+  },
+  {
+   "stem": "中譯英：人們在網路上分享的資訊未必正確，因此轉傳之前應該先查證來源。",
+   "figure": null,
+   "steps": [
+    "切：人們在網路上分享的資訊／未必正確／因此轉傳之前／應該先查證來源。",
+    "骨架：主詞是「資訊」。information 不可數，動詞用 is，不加 s。",
+    "「人們在網路上分享的」移到後面：The information (that) people share online。",
+    "「未必」是「不一定」，不是「一定不」：is **not always** correct 或 is **not necessarily** correct。寫 is always not correct，就變成「一定不正確」，意思不同了。",
+    "後半句沒有主詞，補 we：so we should check its source before passing it on。its 和 it 都指 information，用單數。",
+    "「轉傳」想不起 forward 時，寫 share it again 或 pass it on 都可以。"
+   ],
+   "answer": "The information people share online is not always correct, so we should check its source before passing it on.",
+   "takeaway": "否定詞的位置會改變意思：not always 是「不一定」，不要照中文順序寫。",
+   "skill": "linking"
+  },
+  {
+   "stem": "中譯英：三分鐘熱度的人很難學好任何一種樂器。",
+   "figure": null,
+   "steps": [
+    "切：三分鐘熱度的人／很難／學好／任何一種樂器。",
+    "「三分鐘熱度」先翻成白話中文：很快就失去興趣。英文就是 lose interest quickly。",
+    "「……的人」：people who lose interest quickly。",
+    "骨架：人當主詞用 find it hard to V；事情當主詞用 It is hard for … to V。不能寫 People are hard to learn，那是說「人很難被學會」。",
+    "「學好」：learn … **well**，用副詞，不用 good。any 後面接單數可數名詞：any musical instrument。",
+    "常見錯誤：three-minute hot people（照字面翻，讀者看不懂）。"
+   ],
+   "answer": "People who lose interest quickly find it hard to learn any musical instrument well.",
+   "takeaway": "遇到成語，先用自己的話說一次中文，再翻那句白話。",
+   "skill": "paraphrase"
+  },
+  {
+   "stem": "中譯英：許多年輕人選擇回到家鄉，並非因為找不到工作，而是出於對這片土地的感情。",
+   "figure": null,
+   "steps": [
+    "切：許多年輕人選擇回到家鄉／並非因為找不到工作／而是／出於對這片土地的感情。",
+    "骨架：Many young people choose to return to their hometowns。choose 後面接 to V；很多人各有家鄉，用複數 hometowns。",
+    "框架：「並非因為 A，而是因為 B」是 not because … but because …，放在主要子句後面，兩邊都接完整的句子。中文第二、三段沒寫主詞，兩邊都要補 they。",
+    "**not 的位置**：中文否定的是「原因」，不是「選擇」。寫成 Many young people **do not choose** to return …，讀的人會先以為他們不回去。not 要緊貼在 because 前面。",
+    "「對這片土地的感情」照字面找「感情」，容易寫成 feeling to this land。把名詞還原成動作「他們愛這片土地」，寫 they love this land，又短又不會錯。",
+    "想保留名詞也可以：out of their love **for** this land。「出於」是 out of，love 配 for。",
+    "時態：說的是一種普遍現象，用現在簡單式 choose、cannot find、love。",
+    "常見錯誤：not because of they cannot find jobs（because of 後面不能接句子）；not because …, is because …（「而是」不是 is，要用 but）。"
+   ],
+   "answer": "Many young people choose to return to their hometowns not because they cannot find jobs but because they love this land.　／　…, not because they cannot find jobs but out of their love for this land.",
+   "takeaway": "中文的抽象名詞（感情、尊重、影響）找不到合適的搭配時，把它還原成動詞，再補上主詞。",
+   "skill": "natural"
+  },
+  {
+   "stem": "仿學測題組（兩句一組，每句 4 分）\n1. 越來越多社區設置共享冰箱，讓居民分享吃不完的食物。\n2. 這種做法不僅減少了浪費，也讓原本互不相識的鄰居熟悉起來。",
+   "figure": null,
+   "steps": [
+    "第 1 句，切：越來越多社區／設置共享冰箱／讓居民分享／吃不完的食物。",
+    "第 1 句，骨架：More and more communities have set up shared refrigerators。「越來越多」配現在完成式，表示到現在的變化；寫 are setting up 也對。",
+    "第 1 句，連接：「讓居民分享」的「讓」可以用 so that residents can share …，或 where residents can share …，不可以用逗號直接接 let。",
+    "第 1 句，「吃不完的食物」：食物吃不完，food (that) they cannot finish；子句裡不再寫 it。",
+    "第 2 句，「這種做法」指第 1 句整件事，用 This practice，單數。",
+    "第 2 句，not only … but also 兩邊形式要一樣：reduces waste／helps neighbors …，都有 s。waste 不可數。",
+    "第 2 句，「原本互不相識的鄰居」：neighbors who used to be strangers。「熟悉起來」是 get to know each other，help 後面用原形 get。",
+    "整組檢查：第 1 句用 communities，第 2 句的 This practice 指做法，不指社區，所以用單數沒有矛盾。"
+   ],
+   "answer": "1. More and more communities have set up shared refrigerators so that residents can share food they cannot finish.\n2. This practice not only reduces waste but also helps neighbors who used to be strangers get to know each other.",
+   "takeaway": "兩句當成一段話來翻：第 2 句的「這、它、他們」先確定指什麼，再決定單複數。",
+   "skill": "linking"
+  },
+  {
+   "stem": "中譯英：真正困難的不是開始，而是在看不到成果時仍然堅持下去。",
+   "figure": null,
+   "steps": [
+    "切：真正困難的／不是開始／而是仍然堅持下去／在看不到成果時。",
+    "「真正困難的」後面沒有名詞，用 What 帶出名詞子句：What is truly difficult，當主詞，動詞用 is。",
+    "框架：not A but B，兩邊同形：not **getting started** but **keeping going**。「開始」寫 getting started，比只寫 starting 清楚，因為 is not starting 容易被讀成「沒有正在開始」。兩邊都改用 to V 也對：not to start but to keep going。",
+    "「在看不到成果時」：when 子句要有主詞，寫 when you cannot see any results。放句尾，才不會切斷 not A but B。",
+    "「堅持下去」不必找難字，keep going 就好；用 carrying on 也對。",
+    "常見錯誤：The really difficult is …（形容詞不能單獨當主詞核心）；not start but keeping going（兩邊形式不同）。"
+   ],
+   "answer": "What is truly difficult is not getting started but keeping going when you cannot see any results.",
+   "takeaway": "「……的」後面沒有名詞時，想 What＋S V 或 What＋V。",
+   "skill": "modifier"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "照中文的順序一個字一個字翻，寫出 In my school’s library have many old books.",
+   "why": "中文的地點可以放在「有」前面，看起來像主詞。",
+   "right": "地點片語不能當主詞。用 There be：**There are** many old books in my school’s library."
+  },
+  {
+   "wrong": "寫 Although he was tired, **but** he kept working.",
+   "why": "中文「雖然……但是……」成對出現，少一個會覺得沒說完。",
+   "right": "英文只留一個：**Although** he was tired, he kept working. 或 He was tired, **but** he kept working."
+  },
+  {
+   "wrong": "動作直接當主詞：**Read** books can reduce stress.",
+   "why": "中文的動詞不變形，「閱讀」當主詞和當動詞長得一樣。",
+   "right": "改成 V-ing，動詞用單數：**Reading** books **reduces** stress."
+  },
+  {
+   "wrong": "主要動詞前多寫 be：I **am agree** with you.",
+   "why": "把 be 當成中文的「是」，或以為每句都要有 be。",
+   "right": "agree 自己就是動詞：I **agree** with you. be 後面只能接名詞、形容詞、V-ing、p.p. 等。"
+  },
+  {
+   "wrong": "長修飾語留在名詞前面：the **near the station** restaurant。",
+   "why": "中文「車站附近的餐廳」是先說明、後名詞。",
+   "right": "片語移到後面：the restaurant **near the station**。"
+  },
+  {
+   "wrong": "把「了」都寫成過去式：「台灣的人口已經老化了」寫 Taiwan’s population aged.",
+   "why": "以為「了」等於 -ed。",
+   "right": "看它有沒有連到現在。有「已經」，結果還在，用 Taiwan’s population **has aged**."
+  },
+  {
+   "wrong": "「很多人喜歡」寫成 There are many people **like** it.",
+   "why": "想先說「有很多人」，再說「喜歡」，結果一句有兩個主要動詞。",
+   "right": "直接用人當主詞：**Many people like** it. 真要用 There are，就加 who：There are many people **who** like it."
+  },
+  {
+   "wrong": "人當主詞寫 **I am very convenient** to take the MRT.",
+   "why": "中文說「我搭捷運很方便」，把「我」和「方便」連在一起。",
+   "right": "方便的是這件事：It is convenient **for me** to take the MRT."
+  },
+  {
+   "wrong": "為了讓老師印象深刻，用了沒把握的難字，拼錯或用錯場合。",
+   "why": "以為分數看用字難度。",
+   "right": "先求正確。important 用對，比 indispensable 拼錯好。難字確定會寫、搭配也對，才用。"
+  },
+  {
+   "wrong": "想不起一個字，就把整段空著，或直接寫中文。",
+   "why": "覺得不會關鍵字就沒辦法寫。",
+   "right": "用說明代替：想不起 vet，就寫 an animal doctor。句子完整，其他部分的分數還在。"
+  },
+  {
+   "wrong": "只翻了大意，漏掉「逐漸、也、甚至」這些小字。",
+   "why": "讀懂意思以後，腦中只剩下主要內容。",
+   "right": "寫完回到切好的段落，每段指出對應的英文字。"
+  },
+  {
+   "wrong": "「使用手機的時間」寫成 the time of use phone。",
+   "why": "遇到「的」就用 of，又忘了介系詞後面要變形、可數名詞要加冠詞或複數。",
+   "right": "說明時間花在哪裡，用 the time (that) people **spend on their phones**。of 後面真的要接動詞時，用 V-ing。"
+  },
+  {
+   "wrong": "the environment 寫成 environment，the Internet 忘了 the；school、nature 前面卻多了 the。",
+   "why": "中文沒有冠詞，所以憑感覺加。",
+   "right": "常用的整組背：protect **the environment**、on **the Internet**、go to **school**、in **nature**（自然界）。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "「這間老屋逐漸被人遺忘。」應該對號的小詞有哪些？",
+   "a": "逐漸（gradually）和被（被動）",
+   "why": "小詞最容易漏。This old house is gradually being forgotten.",
+   "skill": "segment"
+  },
+  {
+   "q": "「我們進行了熱烈的討論。」的主要動詞可以只用哪一個字？",
+   "a": "discussed（或 had a … discussion）",
+   "why": "「進行」只是中文順口用的字，不必翻成 proceed。",
+   "skill": "segment"
+  },
+  {
+   "q": "把「這家店賣的麵包很便宜」的主詞核心用一個英文字寫出來。",
+   "a": "bread",
+   "why": "「這家店賣的」只是說明麵包：The bread this store sells is cheap.",
+   "skill": "modifier"
+  },
+  {
+   "q": "「游泳是很好的運動」，主詞寫 Swim 還是 Swimming？",
+   "a": "Swimming",
+   "why": "動作當主詞用 V-ing，動詞用單數 is。",
+   "skill": "subject"
+  },
+  {
+   "q": "「夜市裡有很多攤販。」句子怎麼開頭？",
+   "a": "There are",
+   "why": "某地有某物，用 There be；攤販是複數，用 are。",
+   "skill": "subject"
+  },
+  {
+   "q": "「這部電影我看過三次。」英文的主詞是誰？",
+   "a": "I",
+   "why": "電影是話題，看的人是我：I have seen this movie three times.",
+   "skill": "subject"
+  },
+  {
+   "q": "「近年來，咖啡店的數量大幅增加。」動詞寫 increased 還是 has increased？",
+   "a": "has increased",
+   "why": "近年來連到現在；核心是 number，單數。The number of coffee shops has increased greatly in recent years.",
+   "skill": "tense"
+  },
+  {
+   "q": "「你到家時，我會打給你。」when 後面寫 get 還是 will get？",
+   "a": "get",
+   "why": "說未來的時間子句用現在式：I will call you when you get home.",
+   "skill": "tense"
+  },
+  {
+   "q": "「貓會洗自己的臉。」要用 will 嗎？",
+   "a": "不用",
+   "why": "這是平常的事實，用現在簡單式：Cats wash their own faces.",
+   "skill": "tense"
+  },
+  {
+   "q": "「這些照片拍攝於 1930 年。」動詞怎麼寫？",
+   "a": "were taken",
+   "why": "照片被拍，過去、複數：These photos were taken in 1930.",
+   "skill": "tense"
+  },
+  {
+   "q": "The accident was happened last night. 錯在哪裡？",
+   "a": "多了 was",
+   "why": "happen 沒有受詞，不能用被動：The accident happened last night.",
+   "skill": "tense"
+  },
+  {
+   "q": "「站在門口的男孩」怎麼寫？",
+   "a": "the boy standing at the door",
+   "why": "男孩自己站，用 V-ing，放在名詞後面。",
+   "skill": "modifier"
+  },
+  {
+   "q": "「用竹子做的椅子」怎麼寫？",
+   "a": "a chair made of bamboo",
+   "why": "椅子被做，用 p.p.，放在名詞後面。",
+   "skill": "modifier"
+  },
+  {
+   "q": "the cake my mom made it 多了哪個字？",
+   "a": "it",
+   "why": "cake 就是 made 的受詞，已經移到前面，不能再寫一次。",
+   "skill": "modifier"
+  },
+  {
+   "q": "「重要的是態度。」開頭用哪一個字？",
+   "a": "What",
+   "why": "「的」後面沒有名詞：What matters is attitude.",
+   "skill": "modifier"
+  },
+  {
+   "q": "It was late, we went home. 怎麼改最快？",
+   "a": "加 so：It was late, so we went home.",
+   "why": "兩個完整的句子不能只用逗號接。",
+   "skill": "linking"
+  },
+  {
+   "q": "「儘管下大雨」用 despite，後面接什麼？",
+   "a": "the heavy rain",
+   "why": "despite 後面接名詞或 V-ing；接句子用 although。",
+   "skill": "linking"
+  },
+  {
+   "q": "「他想賺錢和幫助別人。」He wants to make money and ______ others.",
+   "a": "help（或 to help）",
+   "why": "and 兩邊形式相同，都接在 wants to 後面。",
+   "skill": "linking"
+  },
+  {
+   "q": "「這個軟體讓老人能輕鬆購物。」This app enables older people ______ easily.",
+   "a": "to shop",
+   "why": "enable＋人＋to V；用 let 才接原形 shop。",
+   "skill": "verb_frame"
+  },
+  {
+   "q": "「避免熬夜」是 avoid to stay up 還是 avoid staying up？",
+   "a": "avoid staying up",
+   "why": "avoid 後面接 V-ing。",
+   "skill": "verb_frame"
+  },
+  {
+   "q": "「學校增加了三間教室。」用 increase 還是 add？",
+   "a": "add",
+   "why": "增設東西用 add：The school has added three classrooms. increase 接數量、比例。",
+   "skill": "verb_frame"
+  },
+  {
+   "q": "She gave me many useful advices. 怎麼改？",
+   "a": "much useful advice（或 a lot of useful advice）",
+   "why": "advice 不可數，不加 s，也不用 many。",
+   "skill": "noun_form"
+  },
+  {
+   "q": "Dog is a loyal animal. 少了什麼？",
+   "a": "A（A dog is a loyal animal.）",
+   "why": "可數單數名詞不能單獨出現；也可寫 Dogs are loyal animals.",
+   "skill": "noun_form"
+  },
+  {
+   "q": "one of the most popular ______（運動）in Taiwan，空格的名詞用單數還是複數？",
+   "a": "複數：sports",
+   "why": "在很多項目裡挑一個，所以用複數。",
+   "skill": "noun_form"
+  },
+  {
+   "q": "「房價很高」是 House prices are expensive 還是 House prices are high？",
+   "a": "House prices are high.",
+   "why": "貴的是房子，價格只有高低。",
+   "skill": "natural"
+  },
+  {
+   "q": "「我很方便星期五見面」怎麼改成自然的英文？",
+   "a": "It is convenient for me to meet on Friday.",
+   "why": "convenient 說的是事情或時間，不是人；「見面」也要譯出來。",
+   "skill": "natural"
+  },
+  {
+   "q": "想不起「牙醫」的英文，可以怎麼說？",
+   "a": "a tooth doctor，或 a doctor who takes care of teeth",
+   "why": "用簡單字說明他做什麼。正確的字是 dentist。",
+   "skill": "paraphrase"
+  },
+  {
+   "q": "「堅持到最後一刻」一時不會寫，可以先換成哪句白話？",
+   "a": "一直努力到最後，沒有放棄：kept trying until the very end",
+   "why": "先把中文改簡單，再翻譯。不要寫 did not give up until the end，那是「到最後才放棄」，意思相反。",
+   "skill": "paraphrase"
+  },
+  {
+   "q": "「價格漲了 10%」和「漲到 10 元」，各用哪個介系詞？",
+   "a": "by 10 percent；to 10 dollars",
+   "why": "by 是差距，to 是結果。",
+   "skill": "fixed"
+  },
+  {
+   "q": "「越早開始越好」怎麼寫？",
+   "a": "The earlier you start, the better.",
+   "why": "The＋比較級, the＋比較級。",
+   "skill": "fixed"
+  },
+  {
+   "q": "「高雄的夏天比台北長」為什麼不能寫 longer than Taipei？",
+   "a": "夏天要和夏天比：Summer in Kaohsiung is longer than that in Taipei.",
+   "why": "比較的兩邊要同類。",
+   "skill": "fixed"
+  },
+  {
+   "q": "The number of tourists visiting the island have doubled. 哪個字要改？",
+   "a": "have 改成 has",
+   "why": "核心是 number，不是離動詞最近的 tourists 或 island。檢查動詞時，先找回真正的主詞。",
+   "skill": "proofread"
+  }
+ ],
+ "last_minute": [
+  "先切成四段左右再寫，寫完每段都要指得出英文。",
+  "先寫骨架：誰、做什麼。中文沒主詞，就補 we、改被動，或用 There be。",
+  "看到「的」，先寫後面的名詞，再把說明掛到名詞後面。",
+  "動作當主詞用 V-ing，動詞用單數。",
+  "近年來、已經、一再，先想 have＋p.p.；沒有「被」字也可能是被動。",
+  "兩句之間要有連接詞；although 不配 but，because 不配 so。",
+  "名詞三問：可數嗎？一個還是很多？知道是哪一個嗎？",
+  "不會的字用簡單的話說明，不要留空；最後看句首大寫和句尾句點。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題，中譯英題目與作答說明（考點與字數由本站整理計算）；106、108 學年度試題中附英文的專有名詞；各年得分比例依試卷資料所附的英文科非選擇題分數人數統計表計算，以到考人數為分母",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）；本站句型清單 data/curriculum/grammar-patterns.json",
+  "Purdue OWL, Count and Noncount Nouns（已開啟頁面核對可數、不可數的分法）： https://owl.purdue.edu/owl/general_writing/grammar/count_and_noncount_nouns/plurals_articles_and_quantity_words.html",
+  "The Editor’s Manual, Is One in a Number Singular or Plural?（已開啟頁面核對 one in five 的動詞：正式寫作用單數，複數也可接受）： https://editorsmanual.com/?p=8611"
+ ]
+}

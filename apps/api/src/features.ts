@@ -55,6 +55,9 @@ export async function computeFeatures(env: Env): Promise<FeaturesResponse> {
     ...(ai && config.ai.essayExemplars === 'on' ? { essayExemplars: true } : {}),
     // 學習聊天：同上，只在對所有人開放（on）時出現；和學習助手的開關互不影響。
     ...(ai && config.ai.chat === 'on' ? { chat: true } : {}),
+    // AI 家教（docs/design/tutor.md §8、§9）：同上，只在對所有人開放（on）時出現。tutor 是聊天讀單元題，所以聊天也要開；tutorSync 不看 AI。
+    ...(tutorAccess(config, null).enabled ? { tutor: true } : {}),
+    ...(tutorSyncAccess(config, null).enabled ? { tutorSync: true } : {}),
     // 學習助手英文以外的科目：只在對所有人開放（on）時出現；關著或 admin 時回應和沒有這個功能時逐字相同。
     ...(ai && publicSubjects(config).length > 0 ? { assistantSubjects: publicSubjects(config) } : {}),
   };
@@ -154,6 +157,25 @@ export function chatAccess(config: AppConfig, role: UserRole | null): { enabled:
 /** /api/me 的 chat_preview：學習聊天是 admin 模式、這位是管理員、AI 已設定時才是 true（on 時前端看 /api/features）。 */
 export function chatPreview(config: AppConfig, role: UserRole): boolean {
   return role === 'admin' && config.ai.chat === 'admin' && chatAccess(config, role).enabled;
+}
+
+/** 聊天讀單元題（docs/design/tutor.md §9）對這位使用者開不開：學習聊天對他開放，而且 AI_TUTOR 是 on，或 admin 而這位是管理員。role 是 null＝沒登入。 */
+export function tutorAccess(config: AppConfig, role: UserRole | null): { enabled: boolean } {
+  const mode = config.ai.tutor;
+  return { enabled: chatAccess(config, role).enabled && (mode === 'on' || (mode === 'admin' && role === 'admin')) };
+}
+
+/** 家教進度存到帳號（docs/design/tutor.md §8）對這位使用者開不開。只要登入：不看 AI 的設定、核准與暫停。 */
+export function tutorSyncAccess(config: AppConfig, role: UserRole | null): { enabled: boolean } {
+  return { enabled: config.auth.configured && (config.tutorSync === 'on' || (config.tutorSync === 'admin' && role === 'admin')) };
+}
+
+/** /api/me 的 tutor_preview、tutor_sync_preview：這位管理員能用、但沒有對所有人開放時才是 true（on 時前端看 /api/features）。 */
+export function tutorPreviews(config: AppConfig, role: UserRole): { tutor_preview?: true; tutor_sync_preview?: true } {
+  return {
+    ...(role === 'admin' && tutorAccess(config, role).enabled && !tutorAccess(config, null).enabled ? { tutor_preview: true as const } : {}),
+    ...(role === 'admin' && tutorSyncAccess(config, role).enabled && !tutorSyncAccess(config, null).enabled ? { tutor_sync_preview: true as const } : {}),
+  };
 }
 
 export const featureRoutes = new Hono<AppEnv>();

@@ -1,0 +1,904 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-103",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 103,
+ "session": "regular",
+ "title": "103學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/103/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/103/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/103/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/103/stats-1.xls",
+   "data/raw/ceec/ast-matha/103/stats-2.xls",
+   "data/raw/ceec/ast-matha/103/stats-3.xls",
+   "data/raw/ceec/ast-matha/103/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/103/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 6,
+  "answer_card_rows": [
+   10,
+   13
+  ],
+  "constructed_points": [
+   [
+    3,
+    7
+   ],
+   [
+    2,
+    4,
+    8
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、…），同時必須寫出演算過程或理由，否則將予扣分甚至給零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占24分）",
+   "instructions": "說明：第1題至第4題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "在坐標平面上，圓$x^{2}+y^{2}+2x-2y+1=0$與$y=|2x+1|$的圖形有幾個交點？",
+       "options": {
+        "1": "$1$個",
+        "2": "$2$個",
+        "3": "$3$個",
+        "4": "$4$個",
+        "5": "$0$個"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line",
+         "functions"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.36,
+        "Ph": 0.65,
+        "Pl": 0.1,
+        "D": 0.55,
+        "options": {
+         "1": 0.05,
+         "2": 0.31,
+         "3": 0.26,
+         "4": 0.36,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "在地面某定點測得數公里外高塔塔尖的仰角為$\\theta_{1}$，朝高塔方向沿直線前進$100$公尺之後，重新測得塔尖仰角為$\\theta_{2}$，再沿同一直線繼續前進$100$公尺後，測得仰角為$\\theta_{3}$。請問下列哪一個選項的數值依序成等差數列？",
+       "options": {
+        "1": "$\\theta_{1},\\theta_{2},\\theta_{3}$",
+        "2": "$\\sin \\theta_{1},\\sin \\theta_{2},\\sin \\theta_{3}$",
+        "3": "$\\cos \\theta_{1},\\cos \\theta_{2},\\cos \\theta_{3}$",
+        "4": "$\\tan \\theta_{1},\\tan \\theta_{2},\\tan \\theta_{3}$",
+        "5": "$\\cot \\theta_{1},\\cot \\theta_{2},\\cot \\theta_{3}$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "選項(5)用到餘切cot，現行範圍不考；知道cot是tan的倒數，其餘觀念仍可練"
+       },
+       "stats": {
+        "P": 0.73,
+        "Ph": 0.96,
+        "Pl": 0.39,
+        "D": 0.57,
+        "options": {
+         "1": 0.04,
+         "2": 0.05,
+         "3": 0.1,
+         "4": 0.09,
+         "5": 0.73
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "請問指數方程式$2^{10^{x}}=10^{6}$的解$x$最接近下列哪一個選項？\n（$\\log 2\\approx 0.3010$、$\\log 3\\approx 0.4771$、$\\log 7\\approx 0.8451$）",
+       "options": {
+        "1": "$1.1$",
+        "2": "$1.2$",
+        "3": "$1.3$",
+        "4": "$1.4$",
+        "5": "$1.5$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.76,
+        "Ph": 0.96,
+        "Pl": 0.46,
+        "D": 0.5,
+        "options": {
+         "1": 0.04,
+         "2": 0.09,
+         "3": 0.76,
+         "4": 0.06,
+         "5": 0.05
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "stem": "令多項式$2(x+1)^{n}$除以$(3x-2)^{n}$所得餘式的常數項為$r_{n}$。請問極限$\\lim_{n\\to \\infty}r_{n}$為下列哪一選項？",
+       "options": {
+        "1": "$0$",
+        "2": "$\\frac{3}{2}$",
+        "3": "$2$",
+        "4": "$3$",
+        "5": "不存在"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.18,
+        "Ph": 0.27,
+        "Pl": 0.14,
+        "D": 0.13,
+        "options": {
+         "1": 0.29,
+         "2": 0.12,
+         "3": 0.18,
+         "4": 0.04,
+         "5": 0.37
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第5題至第9題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "給定向量$\\overrightarrow{u}=(2,2,1)$，請選出正確的選項：",
+       "options": {
+        "1": "可找到向量$\\overrightarrow{v}$使得$\\overrightarrow{u}\\cdot\\overrightarrow{v}=\\sqrt{2}$",
+        "2": "可找到向量$\\overrightarrow{v}$使得$\\overrightarrow{u}\\times\\overrightarrow{v}=(1,3,4)$",
+        "3": "若非零向量$\\overrightarrow{v}$滿足$|\\overrightarrow{u}\\cdot\\overrightarrow{v}|=2|\\overrightarrow{v}|$，則$\\overrightarrow{u}\\times\\overrightarrow{v}=\\overrightarrow{0}$",
+        "4": "若非零向量$\\overrightarrow{v}$滿足$|\\overrightarrow{u}\\times\\overrightarrow{v}|=3|\\overrightarrow{v}|$，則$\\overrightarrow{u}\\cdot\\overrightarrow{v}=0$",
+        "5": "若向量$\\overrightarrow{v}$滿足$\\overrightarrow{u}\\cdot\\overrightarrow{v}=0$且$\\overrightarrow{u}\\times\\overrightarrow{v}=\\overrightarrow{0}$，則$\\overrightarrow{v}=\\overrightarrow{0}$"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.6,
+        "Pl": 0.21,
+        "D": 0.39,
+        "T": 0.16,
+        "options": {
+         "1": 0.87,
+         "2": 0.39,
+         "3": 0.35,
+         "4": 0.42,
+         "5": 0.79
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "考慮多項式函數$f(x)=4x^{3}-11x^{2}+6x$。請選出正確的選項：",
+       "options": {
+        "1": "函數$f$的圖形在點$(1,-1)$的切線斜率為正",
+        "2": "函數$f$的圖形與直線$y=1$交於三點",
+        "3": "函數$f$的唯一相對極小值為$\\frac{-9}{4}$",
+        "4": "$f(\\pi)>0$",
+        "5": "$f(\\cos \\frac{4\\pi}{7})>0$"
+       },
+       "answer": [
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "derivatives",
+         "derivative_apps",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.62,
+        "Ph": 0.85,
+        "Pl": 0.34,
+        "D": 0.51,
+        "T": 0.41,
+        "options": {
+         "1": 0.13,
+         "2": 0.32,
+         "3": 0.74,
+         "4": 0.93,
+         "5": 0.26
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "職業棒球季後賽第一輪採五戰三勝制，當參賽甲、乙兩隊中有一隊贏得三場比賽時，就由該隊晉級而賽事結束。每場比賽皆須分出勝負，且每場比賽的勝負皆不受之前已賽結果影響。假設甲隊在任一場贏球的機率為定值$p$，以$f(p)$表實際比賽場數的期望值（其中$0\\le p\\le 1$），請選出正確的選項：",
+       "options": {
+        "1": "只須比賽$3$場就產生晉級球隊的機率為$p^{3}+(1-p)^{3}$",
+        "2": "$f(p)$是$p$的$5$次多項式",
+        "3": "$f(p)$的常數項等於$3$",
+        "4": "函數$f(p)$在$p=\\frac{1}{2}$時有最大值",
+        "5": "$f(\\frac{1}{4})<f(\\frac{4}{5})$"
+       },
+       "answer": [
+        "1",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable",
+         "polynomial",
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.28,
+        "Ph": 0.4,
+        "Pl": 0.21,
+        "D": 0.19,
+        "T": 0.09,
+        "options": {
+         "1": 0.71,
+         "2": 0.65,
+         "3": 0.45,
+         "4": 0.71,
+         "5": 0.39
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "考慮$x,y,z$的方程組$\\begin{cases}2^{x}-3^{y}+5^{z}=-1 \\\\ 2^{x+1}+3^{y}-5^{z}=4 \\\\ 2^{x+1}+3^{y+1}+a5^{z}=8\\end{cases}$，其中$a$為實數。請選出正確的選項：",
+       "options": {
+        "1": "若$(x,y,z)$為此方程組的解，則$x=0$",
+        "2": "若$(x,y,z)$為此方程組的解，則$y>0$",
+        "3": "若$(x,y,z)$為此方程組的解，則$y<z$",
+        "4": "當$a\\ne -3$時，恰有一組$(x,y,z)$滿足此方程組",
+        "5": "當$a=-3$時，滿足此方程組的所有解$(x,y,z)$會在一條直線上"
+       },
+       "answer": [
+        "1",
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_system",
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.28,
+        "Ph": 0.39,
+        "Pl": 0.17,
+        "D": 0.22,
+        "T": 0.08,
+        "options": {
+         "1": 0.68,
+         "2": 0.72,
+         "3": 0.28,
+         "4": 0.64,
+         "5": 0.6
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "multi",
+       "stem": "在（凸）四邊形$ABCD$中，已知$\\overline{AB}=3$，$\\overline{BC}=4$，$\\overline{CD}=3$，$\\overline{DA}=x$，且對角線$\\overline{AC}=4$。請選出正確的選項：",
+       "options": {
+        "1": "$\\cos \\angle ABC\\ge \\frac{3}{7}$",
+        "2": "$\\cos \\angle BAD>\\cos \\angle ABC$",
+        "3": "$x$可能為$1$",
+        "4": "$x<\\frac{13}{2}$",
+        "5": "若$A$、$B$、$C$、$D$四點共圓，則$x=\\frac{7}{4}$"
+       },
+       "answer": [
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.5,
+        "Ph": 0.69,
+        "Pl": 0.29,
+        "D": 0.4,
+        "T": 0.24,
+        "options": {
+         "1": 0.18,
+         "2": 0.52,
+         "3": 0.21,
+         "4": 0.76,
+         "5": 0.78
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占12分）",
+   "instructions": "說明：1.第A與B題，請將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號(10–13)。 2.每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 12,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "A",
+       "type": "fill",
+       "stem": "如圖，設$ABCD-EFGH$為空間中長、寬、高分別為$2$、$3$、$5$的長方體。已知$\\overline{AB}=2$、$\\overline{AD}=\\overline{BC}=3$，且$\\overline{DH}=5$，則內積$\\overrightarrow{AH}\\cdot \\overrightarrow{AC}$之值為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [
+        {
+         "id": "q10",
+         "kind": "diagram",
+         "alt": "長方體ABCD−EFGH示意圖。上底面四個頂點依序為A、B、C、D：A在後左、B在前左、C在前右、D在後右；下底面四個頂點依序為E、F、G、H，分別在A、B、C、D的正下方。稜AE、EF、EH被遮住，以虛線表示，其餘各稜為實線。圖上沒有標示長度。",
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           397,
+           549,
+           519,
+           698
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-103/q10.png",
+         "width": 332,
+         "height": 402
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1"
+        ],
+        "official_cells": [
+         "10"
+        ],
+        "template": "[[10-1]]",
+        "answer_cells": {
+         "10-1": "9"
+        },
+        "answer_latex": "9"
+       },
+       "stats": {
+        "P": 0.8,
+        "Ph": 0.97,
+        "Pl": 0.52,
+        "D": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "B",
+       "type": "fill",
+       "stem": "在遊戲中，阿玲拿到如右的數字卡。主持人隨機從1至$9$號球中同時取出三球，若這三球的號碼中任兩個都不在卡片上的同一行也不在卡片上的同一列時就得獎，則阿玲得獎的機率為[[FILL]]。（化成最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [
+        {
+         "id": "q11",
+         "kind": "diagram",
+         "alt": "數字卡：三列三行的方格，每格一個數字。由上而下，第一列由左到右是1、2、3；第二列由左到右是8、9、4；第三列由左到右是7、6、5。",
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           423,
+           90,
+           537,
+           204
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-103/q11.png",
+         "width": 310,
+         "height": 309
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3"
+        ],
+        "official_cells": [
+         "11",
+         "12",
+         "13"
+        ],
+        "template": "\\frac{[[11-1]]}{[[11-2]][[11-3]]}",
+        "answer_cells": {
+         "11-1": "1",
+         "11-2": "1",
+         "11-3": "4"
+        },
+        "answer_latex": "\\frac{1}{14}"
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.74,
+        "Pl": 0.19,
+        "D": 0.55
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、…），同時必須寫出演算過程或理由，否則將予扣分甚至給零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "在坐標平面上以$\\Omega$表曲線$y=x-x^{2}$與直線$y=0$所圍的有界區域。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "試求$\\Omega$的面積。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integral_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "若直線$y=cx$將$\\Omega$分成面積相等的兩塊區域，試求$c$之值。（7分）",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integral_apps",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "對於正整數$n$，設$(1+i)^{n}=a_{n}+ib_{n}$，其中$i=\\sqrt{-1}$且$a_{n}$、$b_{n}$為實數。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試求$a_{4}^{2}+b_{4}^{2}$之值。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "從恆等式$(1+i)^{n+1}=(1+i)^{n}(1+i)$可推得$a_{n}$、$b_{n}$會滿足矩陣乘法$\\begin{bmatrix}a_{n+1} \\\\ b_{n+1}\\end{bmatrix}=T\\begin{bmatrix}a_{n} \\\\ b_{n}\\end{bmatrix}$，試求矩陣$T$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers",
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "令$P$、$Q$為坐標平面上異於原點$O$的兩點，若矩陣$T$在平面上定義的線性變換將$P$、$Q$分別映射到點$P'$、$Q'$，試證$\\frac{\\overline{OP'}}{\\overline{OP}}=\\frac{\\overline{OQ'}}{\\overline{OQ}}$且$\\angle POQ=\\angle P'OQ'$。（8分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "vector_plane",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第2、3、5、8題：Word 轉檔在逗號與小數點旁多出空距 → 依 PDF 刪去；第3題提供的對數值依 PDF 另起一行",
+   "第5題選項(3)、(4)：絕對值與向量長度的直線落在公式外 → 併入公式",
+   "第8題方程組：改用 cases 排版，內容不變",
+   "第9題選項(5)：A、B、C、D 依 PDF 改為斜體數學符號",
+   "選填A題：Word 轉檔的向量 AH 遺失箭頭 → 依 PDF 補成向量 AH·AC；作答格（圈號10）依 PDF 補上；長方體圖由 PDF 裁切",
+   "選填B題：作答格（圈號11／12、13）依 PDF 補上；數字卡在題本是嵌入的圖，沒有表頭，網站的表格會把第一列與第一欄當表頭，所以裁成圖，數字全部寫在 alt",
+   "二(3) stem：線段比的分母多出反斜線，公式無法排版 → 依 PDF 改成 OP'／OP＝OQ'／OQ（均有上橫線）"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

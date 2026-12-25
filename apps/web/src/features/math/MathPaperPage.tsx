@@ -6,6 +6,7 @@
  *   考試模式  依題本時間倒數（學測 100 分鐘、分科測驗 80 分鐘），交卷後才顯示答案與分數；時間到自動交卷。
  * KaTeX 在進頁面時就開始下載（和卷子 JSON 同時），第一次畫公式時不必再等。
  */
+import { scoreMathPaper } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -18,13 +19,16 @@ import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
-import type { AttemptMode, AttemptStore } from '../exams/attempt';
+import { hasProgress, type AttemptMode, type AttemptStore } from '../exams/attempt';
+import { switchView } from '../exams/startView';
+import { PastPaper } from '../study/PastPaper';
 import { clearMathAttempt, loadMathAttempt, resumeMathAttempt, startMathAttempt } from './attempt';
 import { loadKatex } from './katex';
 import { MathToolbar } from './components/MathToolbar';
 import { ClearControl } from './components/ClearControl';
 import { MathSourceNote, PaperHeader, PaperSections, ReferenceFormulas } from './components/PaperParts';
 import { SetupPanel } from './components/SetupPanel';
+import { multiRule } from './multiRule';
 import { listLinkFor, listSearchFrom } from './nav';
 import { SolutionsProvider } from './solutions';
 import './math.css';
@@ -32,7 +36,8 @@ import './math.css';
 /** 卷子結構與計分方式（開始畫面）。 */
 function Structure({ paper }: { paper: MathPaper }) {
   const old = paper.era === '舊課綱';
-  const multiPoints = paper.sections.find((s) => s.type === 'multi')?.groups[0]?.items[0]?.points ?? 5;
+  const multi = paper.sections.find((s) => s.type === 'multi')?.groups[0]?.items[0];
+  const multiPoints = multi?.points ?? 5;
   const hasConstructed = paper.sections.some((s) => s.groups.some((g) => g.items.some((i) => i.type === 'constructed')));
   return (
     <Section title="卷子結構">
@@ -53,13 +58,13 @@ function Structure({ paper }: { paper: MathPaper }) {
       <ul className="mt-2 ml-5 list-disc space-y-1.5">
         <li>單選題：答對得該題分數；答錯、未作答或劃記多於一個選項以零分計。</li>
         {old ? (
-          <li>多選題：每個選項獨立判定；全對得 5 分，答錯 1 個選項得 3 分，答錯 2 個選項得 1 分，其餘或全未作答以零分計。</li>
+          <li>多選題：每個選項獨立判定；{multiRule(paper).replace('多選', '')}。</li>
         ) : (
           <li>多選題：每個選項獨立判定；全對得全部分數，答錯 k 個選項得 (n − 2k)/n 的分數（5 個選項時錯 1 個得 3/5、錯 2 個得 1/5{multiPoints !== 5 && `；每題 ${multiPoints} 分就是 ${(multiPoints * 3) / 5} 分、${multiPoints / 5} 分`}），低於零分或全未作答以零分計。</li>
         )}
         <li>
           選填題：每一格都答對才給分，答錯不倒扣。作答方式仿答題卷：每一格點選 0–9、−、±。
-          {old && '格子照題本標示答案卡的列號（⑭⑮…）。'}
+          {old && '格子照題本標示答案卡的列號（圈號）。'}
         </li>
         {hasConstructed && <li>非選擇題：請在紙上作答，交卷後對照本站詳解自評（不列入自動批改分數）。拍照 AI 批改即將推出。</li>}
       </ul>
@@ -119,6 +124,7 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
         </Alert>
       )}
       <MathToolbar paper={paper} onSubmitted={goResults} />
+      <PastPaper paper={paper.id} score={(answers) => scoreMathPaper(paper, answers).items} />
       {submitted && (
         <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${calloutCls}`}>
           <span className="font-semibold">這份卷子已經交卷。</span>
@@ -145,15 +151,18 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
 }
 
 function PaperSession({ paper }: { paper: MathPaper }) {
-  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean }>(() => {
+  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadMathAttempt(paper.id);
-    return { store: saved ? resumeMathAttempt(saved) : null, resumed: saved !== null };
+    return { store: saved ? resumeMathAttempt(saved) : null, resumed: saved !== null, round: 0 };
   });
-  const start = (mode: AttemptMode, limit: number | null) => setSession({ store: startMathAttempt(paper.id, mode, limit), resumed: false });
+  const start = (mode: AttemptMode, limit: number | null) => {
+    const store = startMathAttempt(paper.id, mode, limit);
+    switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
+  };
   const clear = () => {
-    clearMathAttempt(paper.id);
-    setSession({ store: null, resumed: false });
-    window.scrollTo({ top: 0 });
+    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
+    const other = clearMathAttempt(paper.id, session.store?.getState().startedAt) ? null : loadMathAttempt(paper.id);
+    switchView(() => setSession((s) => ({ store: other && resumeMathAttempt(other), resumed: other !== null, round: s.round + 1 })));
   };
   const title = <title>{`${mathShortName(paper)}｜${mathExamName(paper)}｜${APP_NAME}`}</title>;
   if (!session.store) {
@@ -178,7 +187,7 @@ function PaperSession({ paper }: { paper: MathPaper }) {
     <AttemptContext value={session.store}>
       {title}
       <PaperHeader paper={paper} compact />
-      <ActiveSession paper={paper} store={session.store} resumed={session.resumed} onClear={clear} />
+      <ActiveSession key={session.round} paper={paper} store={session.store} resumed={session.resumed} onClear={clear} />
     </AttemptContext>
   );
 }

@@ -8,13 +8,34 @@
  * 用 Record<PagePath, …> 對照 modules.ts：在 PAGES 新增頁面卻忘了在這裡掛元件，tsc 會直接報錯。
  */
 import { lazy, type ComponentType } from 'react';
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { Layout } from './components/Layout';
+import { lessonPath, MIXED_PATH, PLAN_PATH, practicePath, REVIEW_PATH, START_PATH, TODAY_PATH, unitPath } from './features/tutor/paths';
 import { PAGES, type PagePath } from './modules';
 import HomePage from './pages/HomePage';
 
 /** 學習聊天（docs/design/chat.md §3）：/chat（新對話）與 /chat/:id 是同一頁。 */
 const ChatPage = lazy(() => import('./features/chat/ChatPage'));
+
+/**
+ * 預覽時用過的舊網址（docs/design/one-study.md §1.3）：換成新的，查詢字串、hash 與 location.state 都留著。
+ * 從來沒有上線過，留一個版本週期就可以刪。
+ */
+function Moved({ to }: { to: string }) {
+  const { search, hash, state } = useLocation();
+  return <Navigate replace to={{ pathname: to, search, hash }} state={state} />;
+}
+/** /tutor/:subject/:unit：?view=notes 是單元頁，?view=write 是練習頁的寫一寫，其他是上課。 */
+function MovedUnit() {
+  const { subject = '', unit = '' } = useParams();
+  const { search, hash, state } = useLocation();
+  const view = new URLSearchParams(search).get('view');
+  const to = view === 'notes' ? unitPath(subject, unit) : view === 'write' ? practicePath(subject, unit, 'write=1') : lessonPath(subject, unit);
+  return <Navigate replace to={`${to}${hash}`} state={state} />;
+}
+
+/** 基礎能力還沒開放時的說明；/foundation 底下的網址都是這一頁。 */
+const FoundationSoonPage = lazy(() => import('./features/study/FoundationSoonPage'));
 
 const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/': HomePage,
@@ -35,11 +56,24 @@ const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/assistant': lazy(() => import('./features/assistant/AssistantHomePage')),
   '/zh-writing': lazy(() => import('./features/assistant/zhWriting/ZhWritingPage')),
   '/math': lazy(() => import('./features/math/MathLandingPage')),
+  '/chinese': lazy(() => import('./features/chinese/ChineseLandingPage')),
   '/social': lazy(() => import('./features/social/SocialLandingPage')),
   '/science': lazy(() => import('./features/science/ScienceLandingPage')),
+  '/review/today': lazy(() => import('./features/study/TodayPage')),
+  '/foundation': FoundationSoonPage,
+  '/review': lazy(() => import('./features/review/ReviewIndexPage')),
   '/settings': lazy(() => import('./pages/SettingsPage')),
   '/about': lazy(() => import('./pages/AboutPage')),
 };
+
+/**
+ * 單元複習底下整站共用的幾頁（docs/design/one-study.md §1.2）：都在瀏覽器裡跑，不登入也能用。還沒開放的（features/study/open.ts）
+ * 路由仍然在，頁面自己說還沒開放。固定的兩段網址不會和三段的 /review/:subject/:unit 相撞。
+ */
+const StudyStartPage = lazy(() => import('./features/tutor/StartPage'));
+const StudyPlanPage = lazy(() => import('./features/tutor/PlanPage'));
+const StudyMixedPage = lazy(() => import('./features/tutor/MixedPage'));
+const LessonPage = lazy(() => import('./features/tutor/UnitPage'));
 
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 /** 歷屆試題的作答頁（/exams/:examId）。不在 modules.ts 的 PAGES 裡：它是列表頁的子頁，不出現在導覽列。 */
@@ -106,19 +140,26 @@ const AssistantPapersPage = lazy(() => import('./features/assistant/papers/Paper
  */
 const ZhWritingResultPage = lazy(() => import('./features/assistant/zhWriting/ZhWritingResultPage'));
 /**
- * 數學（docs/design/math.md P2、§15）的子頁：作答頁 /math/:paperId、成績頁 /math/:paperId/results、依單元練習 /math/units。
+ * 數學（docs/design/math.md P2、§15）的子頁：作答頁 /math/:paperId、成績頁 /math/:paperId/results、依主題挑歷屆題 /math/units。
  * KaTeX 只在有題目的頁載入（features/math/katex.ts 的動態匯入），英文頁面與主程式不受影響。
  */
 const MathPaperPage = lazy(() => import('./features/math/MathPaperPage'));
 const MathResultsPage = lazy(() => import('./features/math/MathResultsPage'));
 const MathUnitsPage = lazy(() => import('./features/math/MathUnitsPage'));
+/** 國綜歷屆試題的卷子頁（/chinese/:paperId）與主題題組（/chinese/units/:unit）：作答與成績同一頁。 */
+const ChinesePaperPage = lazy(() => import('./features/chinese/ChinesePaperPage'));
+const ChineseUnitPage = lazy(() => import('./features/chinese/ChineseUnitPage'));
 /** 社會歷屆試題的卷子頁（/social/:paperId）：作答與成績同一頁。 */
 const SocialPaperPage = lazy(() => import('./features/social/SocialPaperPage'));
-/** 社會依單元練習（/social/units）：跨年度，同一個單元的題目放在一起。 */
+/** 社會依主題挑歷屆題（/social/units）：跨年度，同一個主題的題目放在一起。 */
 const SocialUnitsPage = lazy(() => import('./features/social/SocialUnitsPage'));
-/** 自然科歷屆試題的卷子頁（/science/:paperId）與單元題組（/science/units/:subject/:unit）：作答與成績同一頁。 */
+/** 自然科歷屆試題的卷子頁（/science/:paperId）與主題題組（/science/units/:subject/:unit）：作答與成績同一頁。 */
 const SciencePaperPage = lazy(() => import('./features/science/SciencePaperPage'));
 const ScienceUnitPage = lazy(() => import('./features/science/ScienceUnitPage'));
+/** 單元複習的子頁：一個單元的重點（/review/:subject/:unit）與題庫練習（…/practice）。 */
+const LastPage = lazy(() => import('./features/review/LastPage'));
+const ReviewUnitPage = lazy(() => import('./features/review/ReviewUnitPage'));
+const ReviewPracticePage = lazy(() => import('./features/review/ReviewPracticePage'));
 
 export function App() {
   return (
@@ -133,6 +174,14 @@ export function App() {
           );
         })}
         <Route path="chat/:id" element={<ChatPage />} />
+        <Route path="tutor" element={<Moved to={REVIEW_PATH} />} />
+        <Route path="tutor/start" element={<Moved to={START_PATH} />} />
+        <Route path="tutor/review" element={<Moved to={TODAY_PATH} />} />
+        <Route path="tutor/plan" element={<Moved to={PLAN_PATH} />} />
+        <Route path="tutor/mixed" element={<Moved to={MIXED_PATH} />} />
+        <Route path="tutor/:subject/:unit" element={<MovedUnit />} />
+        <Route path="foundation/today" element={<Moved to={TODAY_PATH} />} />
+        <Route path="foundation/*" element={<FoundationSoonPage />} />
         <Route path="exams/:examId" element={<ExamPaperPage />} />
         <Route path="mock/report/:attemptId" element={<MockReportPage />} />
         <Route path="mock/:paperId" element={<MockSessionPage />} />
@@ -167,9 +216,18 @@ export function App() {
         <Route path="math/:paperId" element={<MathPaperPage />} />
         <Route path="math/:paperId/results" element={<MathResultsPage />} />
         <Route path="social/units" element={<SocialUnitsPage />} />
+        <Route path="chinese/:paperId" element={<ChinesePaperPage />} />
+        <Route path="chinese/units/:unit" element={<ChineseUnitPage />} />
         <Route path="social/:paperId" element={<SocialPaperPage />} />
         <Route path="science/:paperId" element={<SciencePaperPage />} />
         <Route path="science/units/:subject/:unit" element={<ScienceUnitPage />} />
+        <Route path="review/last" element={<LastPage />} />
+        <Route path="review/plan" element={<StudyPlanPage />} />
+        <Route path="review/start" element={<StudyStartPage />} />
+        <Route path="review/mixed" element={<StudyMixedPage />} />
+        <Route path="review/:subject/:unit" element={<ReviewUnitPage />} />
+        <Route path="review/:subject/:unit/lesson" element={<LessonPage />} />
+        <Route path="review/:subject/:unit/practice" element={<ReviewPracticePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

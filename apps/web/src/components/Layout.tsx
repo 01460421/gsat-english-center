@@ -21,6 +21,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router';
+import { HashJump } from './HashJump';
 import { OnboardingRedirect } from '../features/account/RequireAccount';
 import { ContentWidthContext } from '../lib/contentWidth';
 import { WIDTH_CLASSES, contentClasses, desktopWidthMode, isWorkspaceRoute, resolveSidebarState, sidebarActivePath, type WidthMode } from '../lib/desktopLayout';
@@ -71,13 +72,14 @@ function useSidebarState(pathname: string, isDesktop: boolean, pointerFine: bool
 /**
  * 每頁底部的條款連結：Google 登入的品牌審查會檢查首頁有沒有連到隱私權政策。
  * 桌機（≥ lg）：寬度與左右留白和內容容器相同、框線移到裡面的 nav，左右緣和內容對齊；另外多一個「鍵盤快捷鍵」。
+ * 頁尾在 <main> 裡，可以列印的頁（[data-report-print]）用 report-screen-only 不印它。
  */
 function SiteFooter({ width, onOpenHelp, onLinkClickCapture }: { width: WidthMode; onOpenHelp: () => void; onLinkClickCapture: (e: MouseEvent) => void }) {
   const linkCls = 'inline-flex min-h-11 items-center underline hover:text-fg';
   return (
     <footer
       onClickCapture={onLinkClickCapture}
-      className={`mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${WIDTH_CLASSES[width]}`}
+      className={`report-screen-only mx-auto w-full max-w-5xl border-t border-line px-4 py-2 text-sm text-muted lg:border-t-0 lg:px-(--page-px) lg:pt-0 ${WIDTH_CLASSES[width]}`}
     >
       <nav aria-label="網站資訊" className="flex flex-wrap gap-x-5 lg:border-t lg:border-line">
         <Link to="/privacy" className={linkCls}>
@@ -315,6 +317,7 @@ export function Layout() {
                   <OpenShortcutHelpContext.Provider value={openHelp}>
                     <TimedSessionContext value={timedSessions}>
                       <TopBarSlotContext value={topBarSlot}>
+                        <HashJump />
                         <Outlet />
                       </TopBarSlotContext>
                     </TimedSessionContext>

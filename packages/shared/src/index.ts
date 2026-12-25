@@ -43,10 +43,17 @@ export * from './skill-aliases';
 export * from './item-source';
 // 學測數學歷屆試題（gsat-math-exam/v1）：型別、選填 template 與題幹標記的切分、官方計分方式的批改（docs/design/math.md §5）。
 export * from './math-exam';
+// 學測國綜歷屆試題：型別、文字標記、段落指稱、著作權登記、批改，與本站詳解的型別。
+export * from './chinese-exam';
 // 學習聊天：上限、站內連結代碼與 API 型別（docs/design/chat.md）。
 export * from './chat';
 // 聊天教學：站內題目的代號與候選索引（docs/design/chat-teaching.md）。
 export * from './chat-teach';
+// AI 家教：科目、單元與題目格式、批改、提示檢查；單元課、複習、計畫的規則與紀錄（docs/design/tutor.md）。
+export * from './tutor-items';
+export * from './answer';
+export * from './notes';
+export * from './tutor';
 // 學測社會科歷屆試題：型別、題文標記、單選批改（gsat-social-exam/v1）。
 export * from './social-exam';
 // 學測社會科本站詳解：型別與檢查（gsat-social-solutions/v1）。

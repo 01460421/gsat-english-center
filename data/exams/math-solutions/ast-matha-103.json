@@ -1,0 +1,394 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-103",
+ "note": "本站自撰詳解。solver_a：撰寫者只看題本（逐頁影像）手解並先存檔的答案。solver_b：第二位解題者只看題本另行解題並先存檔的答案，存檔前未看詳解、solver_a 與官方答案。兩份存檔後才與官方選擇（填）題答案比對，全部一致。非選擇題只比對 solver_a 與 solver_b；「本站示範作答」與「評分重點」都是本站自己寫的，難度為本站估計。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "圓與直線的交點（含絕對值函數）",
+   "unit_tags": [
+    "circle",
+    "coordinate_line",
+    "functions"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.36,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$y=|2x+1|$ 是一個 V 字形，由兩條射線組成。以 $x=-\\dfrac12$ 為界拆成兩段，各自和圓聯立，再檢查解有沒有落在那一段裡。\n\n**詳解**\n\n1. 圓配方：$(x+1)^2+(y-1)^2=1$，圓心 $(-1,1)$、半徑 $1$。\n2. **右邊那一段**（$x\\ge-\\dfrac12$）：$y=2x+1$，代入得 $(x+1)^2+(2x)^2=1$，即 $5x^2+2x=0$，$x=0$ 或 $x=-\\dfrac25$。兩個都 $\\ge-\\dfrac12$，都合，交點是 $(0,1)$ 和 $\\left(-\\dfrac25,\\dfrac15\\right)$。\n3. **左邊那一段**（$x<-\\dfrac12$）：$y=-2x-1$，代入得 $(x+1)^2+(-2x-2)^2=1$，即 $5(x+1)^2=1$，$x=-1\\pm\\dfrac1{\\sqrt5}$，約為 $-0.553$ 和 $-1.447$。兩個都 $<-\\dfrac12$，都合。\n4. 四個 $x$ 坐標都不同，共有 $2+2=4$ 個交點。\n\n**答案**：(4)\n\n**選項分析**\n\n- (1)(3)(5) 錯：兩段各有 $2$ 個交點，加起來不可能是 $1$、$3$ 或 $0$ 個。\n- (2) 錯：只算了 V 字形的其中一邊。\n- (4) 對：右邊 $2$ 個、左邊 $2$ 個。\n\n**常見錯誤**：憑草圖覺得右邊那條射線只碰到圓一次，或和圓相切，選成 (3)。右邊的兩個交點 $(0,1)$ 和 $\\left(-\\dfrac25,\\dfrac15\\right)$ 很容易畫不清楚；圓心到直線 $2x-y+1=0$ 的距離是 $\\dfrac2{\\sqrt5}\\approx0.894$，只比半徑 $1$ 小一點，要用算的才準。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "仰角與三角比、等差數列",
+   "unit_tags": [
+    "trigonometry",
+    "sequence"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.73,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：每次前進 $100$ 公尺，所以成等差的是「到塔底的水平距離」。把水平距離用仰角寫出來，看是哪一個三角比。\n\n**需要的觀念**：餘切 $\\cot\\theta=\\dfrac1{\\tan\\theta}=\\dfrac{\\text{鄰邊}}{\\text{對邊}}$，就是正切的倒數（$\\theta$ 為銳角）。現行課程不考這個記號，知道是倒數就能做。\n\n**詳解**\n\n1. 設塔高 $h$ 公尺，三個測量點到塔底的水平距離依序是 $d$、$d-100$、$d-200$。塔在數公里外，所以三個都是正數。\n2. $\\tan\\theta_1=\\dfrac hd$，兩邊取倒數得 $\\cot\\theta_1=\\dfrac dh$。同理 $\\cot\\theta_2=\\dfrac{d-100}h$、$\\cot\\theta_3=\\dfrac{d-200}h$。\n3. 後項減前項都是 $-\\dfrac{100}h$，所以 $\\cot\\theta_1,\\cot\\theta_2,\\cot\\theta_3$ 成等差數列。\n\n**答案**：(5)\n\n**選項分析**：用一組好算的數檢查，取 $h=100$、水平距離 $300$、$200$、$100$（只為了看規律，不必是數公里）。\n\n- (1) 錯：三個角約為 $18.4^\\circ$、$26.6^\\circ$、$45^\\circ$，差是 $8.1^\\circ$ 和 $18.4^\\circ$。\n- (2) 錯：正弦約為 $0.316$、$0.447$、$0.707$，不等差。\n- (3) 錯：餘弦約為 $0.949$、$0.894$、$0.707$，不等差。\n- (4) 錯：正切是 $\\dfrac13$、$\\dfrac12$、$1$。它們的倒數才等差。\n- (5) 對：餘切是 $3$、$2$、$1$。一般情形見第 3 步。\n\n**常見錯誤**：看到仰角就想到正切，選 (4)。正切是 $\\dfrac{h}{\\text{水平距離}}$，等差的水平距離在分母，所以要取倒數。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "指數與對數（取兩次對數）",
+   "unit_tags": [
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.76,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：未知數在「指數的指數」上，要取兩次常用對數，一次脫掉一層。\n\n**詳解**\n\n1. $2^{10^x}=10^6$，兩邊取 $\\log$：$10^x\\cdot\\log2=6$。\n2. $10^x=\\dfrac6{\\log2}\\approx\\dfrac6{0.3010}\\approx19.93$。\n3. 再取一次 $\\log$：$x\\approx\\log19.93$，非常接近 $\\log20=1+\\log2\\approx1.3010$。\n4. 所以 $x\\approx1.30$，最接近 $1.3$。\n\n**答案**：(3)\n\n**選項分析**：把選項換成 $10^x$ 的值，和 $19.93$ 比較。\n\n- (1) 錯：$10^{1.1}\\approx12.6$，太小。\n- (2) 錯：$10^{1.2}\\approx15.8$，太小。\n- (3) 對：$10^{1.3}\\approx19.95$，幾乎相同。\n- (4) 錯：$10^{1.4}\\approx25.1$，太大。\n- (5) 錯：$10^{1.5}\\approx31.6$，太大。\n\n**常見錯誤**：把 $2^{10^x}$ 看成 $\\left(2^{10}\\right)^x$，寫成 $10x\\log2=6$，得到 $x\\approx2$，沒有選項可以選。$2^{10^x}$ 是先算上面的 $10^x$，再當成 $2$ 的指數。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "多項式的除法原理、等比數列的極限",
+   "unit_tags": [
+    "polynomial",
+    "limits_series"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.18,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：被除式和除式都是 $n$ 次，所以商是一個常數，看首項係數就知道。知道商以後，餘式＝被除式－除式×商，代 $x=0$ 就是餘式的常數項。\n\n**詳解**\n\n1. $2(x+1)^n$ 的首項係數是 $2$，$(3x-2)^n$ 的首項係數是 $3^n$，商為常數 $\\dfrac2{3^n}$。\n2. 餘式 $R(x)=2(x+1)^n-\\dfrac2{3^n}(3x-2)^n$。\n3. 常數項 $r_n=R(0)=2-\\dfrac2{3^n}\\cdot(-2)^n=2-2\\left(-\\dfrac23\\right)^n$。\n4. 因為 $\\left|-\\dfrac23\\right|<1$，$\\left(-\\dfrac23\\right)^n\\to0$，所以 $\\displaystyle\\lim_{n\\to\\infty}r_n=2$。\n\n**答案**：(3)\n\n**驗算**：$n=1$ 時，$2x+2$ 除以 $3x-2$，代 $x=\\dfrac23$ 得餘式 $\\dfrac{10}3$；公式給 $2+\\dfrac43=\\dfrac{10}3$，相同。\n\n**選項分析**\n\n- (1) 錯：趨近 $0$ 的是 $\\left(-\\dfrac23\\right)^n$ 這一項，不是整個 $r_n$，前面還有常數 $2$。\n- (2) 錯：$r_n$ 的極限就是 $2$，不會是 $\\dfrac32$。題目裡的 $2$ 和 $3$ 不能直接相除：商是 $\\dfrac2{3^n}$，而且還要代回第 2 步才得到餘式。\n- (3) 對：見第 4 步。\n- (4) 錯：$3$ 是除式裡 $x$ 的係數，和極限值無關。\n- (5) 錯：$\\left(-\\dfrac23\\right)^n$ 雖然一正一負，但絕對值愈來愈小，仍然收斂到 $0$。\n\n**常見錯誤**：想用餘式定理代 $x=\\dfrac23$。除式是 $(3x-2)^n$，$n\\ge2$ 時餘式不一定是常數，代 $x=\\dfrac23$ 只得到 $R\\left(\\dfrac23\\right)$，不是常數項 $R(0)$。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "空間向量的內積與外積",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.4,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：設兩向量夾角為 $\\theta$，$|\\overrightarrow u|=\\sqrt{4+4+1}=3$，所以 $|\\overrightarrow u\\cdot\\overrightarrow v|=3|\\overrightarrow v||\\cos\\theta|$、$|\\overrightarrow u\\times\\overrightarrow v|=3|\\overrightarrow v|\\sin\\theta$。另外，外積一定和原來的兩個向量都垂直。\n\n**詳解**\n\n1. $\\overrightarrow v\\ne\\overrightarrow0$ 時，內積的條件決定 $|\\cos\\theta|$，外積的條件決定 $\\sin\\theta$。\n2. $\\overrightarrow u\\cdot\\overrightarrow v=0$ 表示垂直（$\\cos\\theta=0$），$\\overrightarrow u\\times\\overrightarrow v=\\overrightarrow0$ 表示平行（$\\sin\\theta=0$）。\n3. 用這兩點逐項檢查。\n\n**選項分析**\n\n- (1) 對：內積可以是任何實數。例如 $\\overrightarrow v=\\left(\\dfrac{\\sqrt2}2,0,0\\right)$，內積就是 $\\sqrt2$。\n- (2) 錯：外積要和 $\\overrightarrow u$ 垂直，但 $(2,2,1)\\cdot(1,3,4)=2+6+4=12\\ne0$，所以找不到這樣的 $\\overrightarrow v$。\n- (3) 錯：條件化成 $3|\\cos\\theta|=2$，$|\\cos\\theta|=\\dfrac23$，不是平行。反例：$\\overrightarrow v=(1,0,0)$，$|\\overrightarrow u\\cdot\\overrightarrow v|=2=2|\\overrightarrow v|$，但 $\\overrightarrow u\\times\\overrightarrow v=(0,1,-2)\\ne\\overrightarrow0$。\n- (4) 對：條件化成 $3\\sin\\theta=3$，$\\sin\\theta=1$，$\\theta=90^\\circ$，所以內積為 $0$。\n- (5) 對：若 $\\overrightarrow v\\ne\\overrightarrow0$，$\\cos\\theta=0$ 和 $\\sin\\theta=0$ 不可能同時成立，所以 $\\overrightarrow v=\\overrightarrow0$。\n\n**答案**：(1)(4)(5)\n\n**另解**：用恆等式 $|\\overrightarrow u\\cdot\\overrightarrow v|^2+|\\overrightarrow u\\times\\overrightarrow v|^2=|\\overrightarrow u|^2|\\overrightarrow v|^2=9|\\overrightarrow v|^2$。(3) 剩下 $|\\overrightarrow u\\times\\overrightarrow v|^2=5|\\overrightarrow v|^2\\ne0$；(4) 剩下內積的平方為 $0$；(5) 兩項都是 $0$，所以 $|\\overrightarrow v|=0$。\n\n**常見錯誤**\n\n- (2) 直接設 $\\overrightarrow v=(x,y,z)$ 解聯立，花很多時間。先檢查「是否和 $\\overrightarrow u$ 垂直」就能判斷。\n- (3) 和 (4) 看起來對稱就一起選。(3) 的係數是 $2$，要是 $3$ 才會平行。",
+   "answer_display": "(1)(4)(5)",
+   "check": {
+    "official": "1,4,5",
+    "solver_a": "1,4,5",
+    "solver_b": "1,4,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "三次函數的圖形、導函數與極值",
+   "unit_tags": [
+    "polynomial",
+    "derivatives",
+    "derivative_apps",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.62,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：先因式分解找出 $f$ 的正負，再微分找極大、極小值。五個選項都能從這張「圖形草圖」讀出來。\n\n**詳解**\n\n1. $f(x)=x(4x^2-11x+6)=x(4x-3)(x-2)$，根是 $0$、$\\dfrac34$、$2$。首項係數為正，所以 $x<0$ 時 $f(x)<0$，$0<x<\\dfrac34$ 時為正，$\\dfrac34<x<2$ 時為負，$x>2$ 時為正。\n2. $f'(x)=12x^2-22x+6=2(3x-1)(2x-3)$，臨界點是 $x=\\dfrac13$ 和 $x=\\dfrac32$。\n3. $f'$ 在 $x=\\dfrac13$ 由正變負，極大值 $f\\left(\\dfrac13\\right)=\\dfrac4{27}-\\dfrac{11}9+2=\\dfrac{25}{27}$。\n4. $f'$ 在 $x=\\dfrac32$ 由負變正，極小值 $f\\left(\\dfrac32\\right)=\\dfrac{27}2-\\dfrac{99}4+9=-\\dfrac94$。\n\n**選項分析**\n\n- (1) 錯：$f'(1)=12-22+6=-4<0$，切線斜率為負。\n- (2) 錯：極大值 $\\dfrac{25}{27}<1$，水平線 $y=1$ 在極大值的上方，只和圖形最右邊遞增的那一段交於一點。\n- (3) 對：只有 $x=\\dfrac32$ 一個相對極小點，極小值為 $-\\dfrac94$。\n- (4) 對：$\\pi>2$，在最大的根右邊，$f(\\pi)>0$。\n- (5) 錯：$\\dfrac{4\\pi}7$ 在 $\\dfrac\\pi2$ 和 $\\pi$ 之間，$\\cos\\dfrac{4\\pi}7<0$，而 $x<0$ 時 $f(x)<0$。\n\n**答案**：(3)(4)\n\n**常見錯誤**\n\n- (2) 看到三次函數有極大、極小值就認為水平線一定交三點。水平線的高度要介於極小值和極大值之間才行。\n- (4)(5) 真的把 $\\pi$ 或餘弦值代進去算。題目只問正負，看它落在哪兩個根之間就好。",
+   "answer_display": "(3)(4)",
+   "check": {
+    "official": "3,4",
+    "solver_a": "3,4",
+    "solver_b": "3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "離散型隨機變數的期望值、獨立事件",
+   "unit_tags": [
+    "probability",
+    "random_variable",
+    "polynomial",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.28,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：比賽結束的那一場，一定是晉級隊贏。比 $k$ 場結束，就是「前 $k-1$ 場剛好贏 $2$ 場，第 $k$ 場再贏」。令 $q=1-p$、$t=pq$ 可以把式子化得很簡單。\n\n**詳解**\n\n1. 比 $3$ 場：$p^3+q^3$。比 $4$ 場：$C^3_2p^2q\\cdot p+C^3_2q^2p\\cdot q=3p^3q+3pq^3$。比 $5$ 場：前 $4$ 場 $2$ 勝 $2$ 敗，$C^4_2p^2q^2=6p^2q^2$。\n2. 因為 $p+q=1$，所以 $p^3+q^3=1-3t$、$p^2+q^2=1-2t$。三個機率是 $1-3t$、$3t(1-2t)=3t-6t^2$、$6t^2$，相加為 $1$。\n3. 期望值 $f(p)=3(1-3t)+4(3t-6t^2)+5\\cdot6t^2=3+3t+6t^2$，其中 $t=p(1-p)$。\n4. $0\\le p\\le1$ 時，$t=p-p^2=\\dfrac14-\\left(p-\\dfrac12\\right)^2$，範圍是 $0\\le t\\le\\dfrac14$；而 $3+3t+6t^2$ 在 $t\\ge0$ 時隨 $t$ 遞增。\n\n**選項分析**\n\n- (1) 對：$3$ 場就結束，是甲三連勝或乙三連勝，機率 $p^3+(1-p)^3$。\n- (2) 錯：$f(p)=3+3p(1-p)+6p^2(1-p)^2$，最高次項是 $6p^4$，是 $4$ 次多項式。\n- (3) 對：常數項是 $f(0)=3$。也可以直接想：$p=0$ 時乙隊必定三連勝，一定只比 $3$ 場。\n- (4) 對：$t$ 在 $p=\\dfrac12$ 時最大，所以 $f$ 也最大，$f\\left(\\dfrac12\\right)=3+\\dfrac34+\\dfrac38=\\dfrac{33}8$。\n- (5) 錯：$p=\\dfrac14$ 時 $t=\\dfrac3{16}=0.1875$；$p=\\dfrac45$ 時 $t=\\dfrac4{25}=0.16$。$t$ 大的期望值大，所以 $f\\left(\\dfrac14\\right)>f\\left(\\dfrac45\\right)$。\n\n**答案**：(1)(3)(4)\n\n**常見錯誤**\n\n- (2) 看到「比 $5$ 場」就認為是 $5$ 次。$5$ 場的機率 $6p^3q^2+6p^2q^3=6p^2q^2(p+q)$，$p+q=1$，合併後只剩 $4$ 次。\n- 比 $4$ 場的機率寫成 $C^4_3p^3q$。這會把「前三場就三連勝」也算進去，那時第 $4$ 場根本不會比。\n- (5) 只看 $\\dfrac14<\\dfrac45$ 就認為期望值也比較小。$f$ 對 $p=\\dfrac12$ 對稱，要比誰離 $\\dfrac12$ 近，離得愈近比賽愈容易拖長。",
+   "answer_display": "(1)(3)(4)",
+   "check": {
+    "official": "1,3,4",
+    "solver_a": "1,3,4",
+    "solver_b": "1,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "指數方程組（代換成三元一次方程組）",
+   "unit_tags": [
+    "linear_system",
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.28,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：令 $X=2^x$、$Y=3^y$、$Z=5^z$，變成三元一次方程組。但不要忘記 $X$、$Y$、$Z$ **都必須是正數**，這題的陷阱都在這裡。\n\n**詳解**\n\n1. 方程組變成 $$\\begin{cases}X-Y+Z=-1\\\\2X+Y-Z=4\\\\2X+3Y+aZ=8\\end{cases}$$\n2. 第一、二式相加：$3X=3$，$X=1$，所以 $x=0$。\n3. 代回第一式：$Y=Z+2$。\n4. 代入第三式：$2+3(Z+2)+aZ=8$，整理得 $(a+3)Z=0$。\n5. 因為 $Z=5^z>0$，所以只有 $a=-3$ 時才有解。這時 $Z$ 可以是任何正數，解滿足 $x=0$、$3^y=5^z+2$，有無限多組。\n\n**選項分析**\n\n- (1) 對：由第 2 步，只要有解就有 $x=0$。（$a\\ne-3$ 時沒有解，也就沒有反例，敘述仍然成立；(2) 也一樣。）\n- (2) 對：$3^y=Z+2>2>1$，所以 $y>0$。\n- (3) 錯：反例是 $a=-3$ 時的解 $(0,1,0)$（$3^1=5^0+2$），$y=1>z=0$。\n- (4) 錯：$a\\ne-3$ 時只能是 $Z=0$，但 $5^z$ 不可能是 $0$，所以**無解**。\n- (5) 錯：$a=-3$ 時，$(0,1,0)$、$(0,\\log_37,1)$、$(0,3,2)$ 都是解。$z$ 由 $0$ 到 $1$ 再到 $2$，$y$ 由 $1$ 到約 $1.77$ 再到 $3$，增加量不同，三點不共線。\n\n**答案**：(1)(2)\n\n**常見錯誤**\n\n- (4) 把 $X,Y,Z$ 的方程組恰有一解 $(1,2,0)$，直接當成 $x,y,z$ 恰有一解。$Z=0$ 換不回 $z$。\n- (5) $X,Y,Z$ 的解確實在一條直線上（$X=1$、$Y=Z+2$），但換回 $x,y,z$ 要取對數，直線就變成曲線 $3^y=5^z+2$。",
+   "answer_display": "(1)(2)",
+   "check": {
+    "official": "1,2",
+    "solver_a": "1,2",
+    "solver_b": "1,2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "multi",
+   "unit": "餘弦定理、四邊形的邊角關係",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.5,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：對角線 $\\overline{AC}$ 把四邊形分成兩個三角形。$\\triangle ABC$ 三邊 $3$、$4$、$4$ 已經固定（而且是等腰三角形）；$\\triangle ACD$ 的兩邊是 $4$、$3$，只有 $x$ 會變。凸四邊形的每個內角都小於 $180^\\circ$，會限制 $x$。\n\n**詳解**\n\n1. $\\triangle ABC$：$\\cos\\angle ABC=\\dfrac{3^2+4^2-4^2}{2\\cdot3\\cdot4}=\\dfrac38$。因為 $\\overline{CA}=\\overline{CB}=4$，所以 $\\angle BAC=\\angle ABC$。\n2. $\\cos\\angle BCA=\\dfrac{4^2+4^2-3^2}{2\\cdot4\\cdot4}=\\dfrac{23}{32}$。\n3. $\\triangle ACD$ 要存在：$4-3<x<4+3$，即 $1<x<7$。\n4. 凸四邊形在 $C$ 的內角：$\\angle BCA+\\angle ACD<180^\\circ$，所以 $\\angle ACD<180^\\circ-\\angle BCA$，$\\cos\\angle ACD>-\\dfrac{23}{32}$。\n5. $x^2=4^2+3^2-2\\cdot4\\cdot3\\cos\\angle ACD<25+24\\cdot\\dfrac{23}{32}=\\dfrac{169}4$，所以 $x<\\dfrac{13}2$。\n\n**選項分析**\n\n- (1) 錯：$\\cos\\angle ABC=\\dfrac38<\\dfrac37$。分子相同，分母大的比較小。\n- (2) 錯：$\\angle BAD=\\angle BAC+\\angle CAD>\\angle BAC=\\angle ABC$。在 $0^\\circ$ 到 $180^\\circ$ 之間角愈大餘弦愈小，所以 $\\cos\\angle BAD<\\cos\\angle ABC$。\n- (3) 錯：$x=1$ 時 $1+3=4$，$A$、$D$、$C$ 三點共線，不成三角形。$x$ 要大於 $1$。\n- (4) 對：見第 4、5 步。\n- (5) 對：四點共圓時對角互補，$\\cos\\angle ADC=-\\cos\\angle ABC=-\\dfrac38$。由餘弦定理 $16=9+x^2+\\dfrac94x$，即 $4x^2+9x-28=0$，$(4x-7)(x+4)=0$，取正得 $x=\\dfrac74$。\n\n**答案**：(4)(5)\n\n**驗算 (4) 的界線**：$x$ 剛好是 $\\dfrac{13}2$ 時，$B$、$C$、$D$ 在一直線上，$\\overline{BD}=7$。這時 $\\cos B=\\dfrac{9+49-\\frac{169}4}{2\\cdot3\\cdot7}=\\dfrac{63/4}{42}=\\dfrac38$，和第 1 步相同。\n\n**常見錯誤**：(4) 只用三角形兩邊之和，得到 $x<7$，就認為 $x<\\dfrac{13}2$ 不一定成立。題目寫了「凸」四邊形，$C$ 的內角小於 $180^\\circ$ 這個條件一定要用到。",
+   "answer_display": "(4)(5)",
+   "check": {
+    "official": "4,5",
+    "solver_a": "4,5",
+    "solver_b": "4,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "空間向量的內積（長方體）",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.8,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把兩個向量都拆成沿著稜的向量。長方體的稜互相垂直，不同方向的內積都是 $0$，只剩下共同的方向 $\\overrightarrow{AD}$。\n\n**詳解**\n\n1. $\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{DH}$，$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AB}+\\overrightarrow{AD}$。\n2. $\\overrightarrow{AH}\\cdot\\overrightarrow{AC}=(\\overrightarrow{AD}+\\overrightarrow{DH})\\cdot(\\overrightarrow{AB}+\\overrightarrow{AD})$。\n3. $\\overrightarrow{AB}$、$\\overrightarrow{AD}$、$\\overrightarrow{DH}$ 兩兩垂直，展開後只剩 $|\\overrightarrow{AD}|^2=3^2=9$。\n\n**答案**：$9$（⑩ 填 $9$）\n\n**另解（坐標）**：以 $A$ 為原點，$\\overrightarrow{AB}$、$\\overrightarrow{AD}$、$\\overrightarrow{AE}$ 為三個坐標軸的方向，$C(2,3,0)$、$H(0,3,5)$，內積 $=0+9+0=9$。\n\n**另解（正射影）**：$\\overline{CD}$ 垂直平面 $ADHE$，所以 $\\overrightarrow{AC}$ 在這個平面上的正射影是 $\\overrightarrow{AD}$，$\\overrightarrow{AH}\\cdot\\overrightarrow{AC}=\\overrightarrow{AH}\\cdot\\overrightarrow{AD}=9$。\n\n**常見錯誤**：看錯頂點，把 $H$ 當成 $A$ 正下方的點，算出 $0$。$H$ 在 $D$ 的正下方，題目給的 $\\overline{DH}=5$ 就是提示。",
+   "answer_display": "$9$",
+   "check": {
+    "official": {
+     "10-1": "9"
+    },
+    "solver_a": {
+     "10-1": "9"
+    },
+    "solver_b": {
+     "10-1": "9"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "排列組合與古典機率",
+   "unit_tags": [
+    "counting",
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.46,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：三球同時取出，不分順序。三個號碼不同行也不同列，就是每一列各取一個、而且三個的行都不同。\n\n**詳解**\n\n1. 全部取法：$C^9_3=84$ 種。\n2. 得獎的取法：三個號碼在三個不同的列，所以每一列剛好一個。第一列有 $3$ 個位置可選，第二列要避開已用的行，剩 $2$ 個，第三列剩 $1$ 個，共 $3\\times2\\times1=6$ 種。\n3. 機率 $=\\dfrac6{84}=\\dfrac1{14}$。\n\n**答案**：$\\dfrac1{14}$（⑪ 填 $1$，⑫ 填 $1$，⑬ 填 $4$）\n\n**驗算（列出來）**：依卡片的位置，得獎的是 $\\{1,9,5\\}$、$\\{1,4,6\\}$、$\\{2,8,5\\}$、$\\{2,4,7\\}$、$\\{3,8,6\\}$、$\\{3,9,7\\}$，剛好 $6$ 種。\n\n**另解（一個一個取）**：第一個任意取。第二個從剩下 $8$ 個中，要和第一個不同行不同列，有 $4$ 個；第三個從剩下 $7$ 個中只剩 $1$ 個。機率 $=\\dfrac48\\times\\dfrac17=\\dfrac1{14}$。\n\n**常見錯誤**\n\n- 分子不分順序、分母分順序（或相反），例如 $\\dfrac6{9\\times8\\times7}$。兩邊的算法要一致。\n- 照平常的習慣以為卡片第二列是 $4$、$5$、$6$。這張卡的數字是繞圈排的，驗算列舉時要看圖。",
+   "answer_display": "$\\dfrac1{14}$",
+   "check": {
+    "official": {
+     "11-1": "1",
+     "11-2": "1",
+     "11-3": "4"
+    },
+    "solver_a": {
+     "11-1": "1",
+     "11-2": "1",
+     "11-3": "4"
+    },
+    "solver_b": {
+     "11-1": "1",
+     "11-2": "1",
+     "11-3": "4"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "定積分求面積",
+   "unit_tags": [
+    "integral_apps"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：先求曲線和 $x$ 軸的交點當積分範圍，再確認這一段曲線在 $x$ 軸上方。\n\n**詳解**\n\n1. $x-x^2=0$，$x(1-x)=0$，交點在 $x=0$ 和 $x=1$。\n2. $0<x<1$ 時 $x-x^2=x(1-x)>0$，曲線在 $x$ 軸上方。\n3. 面積 $\\displaystyle=\\int_0^1(x-x^2)\\,dx=\\left[\\dfrac{x^2}2-\\dfrac{x^3}3\\right]_0^1=\\dfrac12-\\dfrac13=\\dfrac16$。\n\n**答案**：$\\dfrac16$\n\n**本站示範作答**：令 $x-x^2=0$，得 $x=0$ 或 $1$。當 $0\\le x\\le1$ 時 $x-x^2\\ge0$，故 $\\Omega$ 的面積為 $\\displaystyle\\int_0^1(x-x^2)\\,dx=\\dfrac12-\\dfrac13=\\dfrac16$。\n\n**常見錯誤**：反導函數寫錯，例如把 $x^2$ 積成 $x^3$，忘了除以 $3$。寫完可以微分回去檢查。\n\n**評分重點（本站整理）**\n\n- 求出積分範圍 $0$ 到 $1$。\n- 列出正確的定積分，並說明曲線在 $x$ 軸上方。\n- 算出 $\\dfrac16$。",
+   "answer_display": "$\\dfrac16$",
+   "check": {
+    "official": null,
+    "solver_a": "1/6",
+    "solver_b": "1/6",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "定積分求兩曲線間的面積",
+   "unit_tags": [
+    "integral_apps",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：直線 $y=cx$ 過原點，切下來的上半塊是「拋物線和直線圍成」的區域，形狀單純，只要讓它等於 $\\Omega$ 面積的一半。\n\n**詳解**\n\n1. 求交點：$x-x^2=cx$，$x(1-c-x)=0$，$x=0$ 或 $x=1-c$。\n2. 決定 $c$ 的範圍：直線要穿過 $\\Omega$ 的內部，另一個交點要在 $0$ 和 $1$ 之間，即 $0<1-c<1$，所以 $0<c<1$。若 $c\\le0$ 或 $c\\ge1$，直線不會通過 $\\Omega$ 的內部，不能把它分成兩塊。\n3. $0<x<1-c$ 時，$(x-x^2)-cx=x(1-c-x)>0$，拋物線在直線上方。\n4. 上半塊的面積：令 $k=1-c$，$$\\int_0^k(kx-x^2)\\,dx=\\dfrac{k^3}2-\\dfrac{k^3}3=\\dfrac{k^3}6=\\dfrac{(1-c)^3}6$$\n5. 它等於 $\\Omega$ 的一半：$\\dfrac{(1-c)^3}6=\\dfrac12\\times\\dfrac16$，所以 $(1-c)^3=\\dfrac12$。\n6. $c$ 是實數，$1-c=\\dfrac1{\\sqrt[3]2}$，$c=1-\\dfrac1{\\sqrt[3]2}=1-\\dfrac{\\sqrt[3]4}2\\approx0.206$，符合 $0<c<1$。\n\n**答案**：$c=1-\\dfrac1{\\sqrt[3]2}=1-\\dfrac{\\sqrt[3]4}2$\n\n**本站示範作答**：由 $x-x^2=cx$ 得交點 $x=0$、$x=1-c$。直線要分割 $\\Omega$，故 $0<c<1$。在 $0\\le x\\le1-c$ 上 $x-x^2\\ge cx$，直線上方那一塊的面積為 $\\displaystyle\\int_0^{1-c}\\left[(1-c)x-x^2\\right]dx=\\dfrac{(1-c)^3}6$。由題意 $\\dfrac{(1-c)^3}6=\\dfrac1{12}$，$(1-c)^3=\\dfrac12$，故 $c=1-\\dfrac1{\\sqrt[3]2}$。\n\n**常見錯誤**\n\n- 積分上限寫成 $1$。直線和拋物線在 $x=1-c$ 就相交，超過以後直線在上面。\n- 改算直線下方那一塊時，只算到 $x=1-c$ 的三角形，漏掉 $1-c$ 到 $1$ 之間拋物線下方的部分。\n- 得到 $1-c=\\dfrac1{\\sqrt[3]2}$ 就當成答案，忘了求 $c$。\n\n**評分重點（本站整理）**\n\n- 求出直線與曲線的交點 $x=0$、$x=1-c$，並說明 $0<c<1$。\n- 說明拋物線在直線上方，列出其中一塊區域的定積分。\n- 算出面積 $\\dfrac{(1-c)^3}6$，並列出等於 $\\dfrac1{12}$ 的方程式。\n- 解出 $c$，寫成 $1-\\dfrac1{\\sqrt[3]2}$ 或 $1-\\dfrac{\\sqrt[3]4}2$ 都可以。",
+   "answer_display": "$c=1-\\dfrac1{\\sqrt[3]2}=1-\\dfrac{\\sqrt[3]4}2$",
+   "check": {
+    "official": null,
+    "solver_a": "c=1−1/∛2=1−∛4/2",
+    "solver_b": "c = 1 − 1/∛2 = 1 − ∛4/2 ≈ 0.2063",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "複數的乘方與絕對值",
+   "unit_tags": [
+    "complex_numbers"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$a_4^2+b_4^2$ 就是複數 $(1+i)^4$ 的絕對值的平方。直接把 $(1+i)^4$ 算出來也很快。\n\n**詳解**\n\n1. $(1+i)^2=1+2i+i^2=2i$。\n2. $(1+i)^4=(2i)^2=-4$，所以 $a_4=-4$、$b_4=0$。\n3. $a_4^2+b_4^2=16+0=16$。\n\n**答案**：$16$\n\n**另解（絕對值）**：$a_4^2+b_4^2=\\left|(1+i)^4\\right|^2=\\left(|1+i|^2\\right)^4=2^4=16$。\n\n**本站示範作答**：$(1+i)^2=2i$，$(1+i)^4=(2i)^2=-4$，故 $a_4=-4$、$b_4=0$，$a_4^2+b_4^2=16$。\n\n**常見錯誤**：把 $(1+i)^4$ 寫成 $1+i^4=2$，次方不能分開乘。\n\n**評分重點（本站整理）**\n\n- 正確算出 $(1+i)^4=-4$，或說明所求是 $(1+i)^4$ 絕對值的平方。\n- 得到 $16$。",
+   "answer_display": "$16$",
+   "check": {
+    "official": null,
+    "solver_a": "16",
+    "solver_b": "16",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "複數的乘法與矩陣",
+   "unit_tags": [
+    "complex_numbers",
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：把 $(1+i)^n=a_n+ib_n$ 代進恆等式，乘開後比較實部和虛部，再把兩條式子寫成矩陣。\n\n**詳解**\n\n1. $a_{n+1}+ib_{n+1}=(a_n+ib_n)(1+i)=a_n+ia_n+ib_n+i^2b_n$。\n2. 因為 $i^2=-1$，右邊 $=(a_n-b_n)+i(a_n+b_n)$。\n3. $a_n$、$b_n$ 都是實數，比較實部、虛部：$a_{n+1}=a_n-b_n$、$b_{n+1}=a_n+b_n$。\n4. 寫成矩陣：$$\\begin{bmatrix}a_{n+1}\\\\b_{n+1}\\end{bmatrix}=\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}\\begin{bmatrix}a_n\\\\b_n\\end{bmatrix}$$\n\n**答案**：$T=\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}$\n\n**驗算**：$1+i$ 對應 $(1,1)$，乘上 $T$ 得 $(0,2)$，正是 $(1+i)^2=2i$；再乘一次得 $(-2,2)$，正是 $(1+i)^3=-2+2i$。\n\n**本站示範作答**：$a_{n+1}+ib_{n+1}=(a_n+ib_n)(1+i)=(a_n-b_n)+i(a_n+b_n)$，比較實部與虛部得 $a_{n+1}=a_n-b_n$、$b_{n+1}=a_n+b_n$，故 $T=\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}$。\n\n**常見錯誤**：把兩條式子的係數直著排，寫成 $\\begin{bmatrix}1&1\\\\-1&1\\end{bmatrix}$。第一列要放 $a_{n+1}$ 的係數 $1$、$-1$，第二列放 $b_{n+1}$ 的係數 $1$、$1$。\n\n**評分重點（本站整理）**\n\n- 把 $(a_n+ib_n)(1+i)$ 正確展開並用到 $i^2=-1$。\n- 比較實部、虛部，得到兩條遞迴式。\n- 寫出 $T$，列與行的位置正確。",
+   "answer_display": "$T=\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}$",
+   "check": {
+    "official": null,
+    "solver_a": "T=[[1,−1],[1,1]]",
+    "solver_b": "T = [[1, −1], [1, 1]]",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "線性變換（旋轉與伸縮）、內積與夾角",
+   "unit_tags": [
+    "matrix",
+    "vector_plane",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：設坐標直接算。長度的比用距離公式；角度用內積求餘弦，只要證明兩個角的餘弦相等，因為夾角都在 $0^\\circ$ 到 $180^\\circ$ 之間，餘弦相等角就相等。\n\n**詳解**\n\n1. 設 $P(p_1,p_2)$、$Q(q_1,q_2)$，都不是原點。由 $T=\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}$ 得 $P'(p_1-p_2,\\ p_1+p_2)$、$Q'(q_1-q_2,\\ q_1+q_2)$。\n2. **長度**：$\\overline{OP'}^2=(p_1-p_2)^2+(p_1+p_2)^2=2(p_1^2+p_2^2)=2\\,\\overline{OP}^2$，所以 $\\overline{OP'}=\\sqrt2\\,\\overline{OP}$。同理 $\\overline{OQ'}=\\sqrt2\\,\\overline{OQ}$。\n3. $\\overline{OP}$、$\\overline{OQ}$ 都不是 $0$，所以 $\\dfrac{\\overline{OP'}}{\\overline{OP}}=\\sqrt2=\\dfrac{\\overline{OQ'}}{\\overline{OQ}}$。這也表示 $P'$、$Q'$ 都不是原點，$\\angle P'OQ'$ 有意義。\n4. **內積**：$$\\begin{aligned}\\overrightarrow{OP'}\\cdot\\overrightarrow{OQ'}&=(p_1-p_2)(q_1-q_2)+(p_1+p_2)(q_1+q_2)\\\\&=2(p_1q_1+p_2q_2)=2\\,\\overrightarrow{OP}\\cdot\\overrightarrow{OQ}\\end{aligned}$$\n5. **角度**：$$\\cos\\angle P'OQ'=\\dfrac{\\overrightarrow{OP'}\\cdot\\overrightarrow{OQ'}}{\\overline{OP'}\\cdot\\overline{OQ'}}=\\dfrac{2\\,\\overrightarrow{OP}\\cdot\\overrightarrow{OQ}}{\\sqrt2\\,\\overline{OP}\\cdot\\sqrt2\\,\\overline{OQ}}=\\cos\\angle POQ$$\n6. 兩個角都在 $0^\\circ$ 到 $180^\\circ$ 之間，餘弦在這個範圍內遞減，餘弦相等則角相等，所以 $\\angle POQ=\\angle P'OQ'$。\n\n**答案**：兩個比值都是 $\\sqrt2$，且 $\\angle POQ=\\angle P'OQ'$，得證。\n\n**另解（看出旋轉與伸縮）**：$$T=\\sqrt2\\begin{bmatrix}\\cos45^\\circ&-\\sin45^\\circ\\\\\\sin45^\\circ&\\cos45^\\circ\\end{bmatrix}$$ 所以 $T$ 是「繞原點逆時針旋轉 $45^\\circ$，再以原點為中心放大 $\\sqrt2$ 倍」。旋轉不改變到原點的距離，也不改變兩射線的夾角；放大使距離都變成 $\\sqrt2$ 倍，射線方向不變。因此兩個比值都是 $\\sqrt2$，夾角不變。\n\n**本站示範作答**：設 $P(p_1,p_2)$、$Q(q_1,q_2)$，則 $P'(p_1-p_2,p_1+p_2)$、$Q'(q_1-q_2,q_1+q_2)$。$\\overline{OP'}^2=2(p_1^2+p_2^2)$，故 $\\overline{OP'}=\\sqrt2\\,\\overline{OP}$；同理 $\\overline{OQ'}=\\sqrt2\\,\\overline{OQ}$，兩比值都等於 $\\sqrt2$。又 $\\overrightarrow{OP'}\\cdot\\overrightarrow{OQ'}=2(p_1q_1+p_2q_2)=2\\,\\overrightarrow{OP}\\cdot\\overrightarrow{OQ}$，故 $\\cos\\angle P'OQ'=\\cos\\angle POQ$。兩角皆介於 $0^\\circ$ 與 $180^\\circ$ 之間，所以 $\\angle POQ=\\angle P'OQ'$。\n\n**常見錯誤**\n\n- 取特別的點，例如 $P(1,0)$、$Q(0,1)$，算一次就說得證。題目是任意兩點，要用一般的坐標。\n- 只證了長度的比相等，就說 $\\triangle POQ$ 和 $\\triangle P'OQ'$ 相似，再推出角相等。這是把要證的角拿來用；要另外算內積，或證明 $\\overline{P'Q'}=\\sqrt2\\,\\overline{PQ}$。\n- 最後沒有說明兩角都在 $0^\\circ$ 到 $180^\\circ$ 之間，就由餘弦相等得到角相等。\n\n**評分重點（本站整理）**\n\n- 用一般的坐標寫出 $P'$、$Q'$。\n- 證明 $\\overline{OP'}=\\sqrt2\\,\\overline{OP}$、$\\overline{OQ'}=\\sqrt2\\,\\overline{OQ}$，得到比值相等。\n- 算出內積變成 $2$ 倍，推出兩個夾角的餘弦相等；或說明 $T$ 是旋轉 $45^\\circ$ 再放大 $\\sqrt2$ 倍。\n- 說明夾角的範圍，得到角相等的結論。",
+   "answer_display": "證明：$\\dfrac{\\overline{OP'}}{\\overline{OP}}=\\dfrac{\\overline{OQ'}}{\\overline{OQ}}=\\sqrt2$，且 $\\cos\\angle P'OQ'=\\cos\\angle POQ$，所以兩角相等",
+   "check": {
+    "official": null,
+    "solver_a": "已證：OP'/OP=OQ'/OQ=√2，內積變為 2 倍，夾角的餘弦相等，故夾角相等",
+    "solver_b": "證明題：TᵀT = 2I，故 OP'/OP = OQ'/OQ = √2，且夾角餘弦不變，∠POQ = ∠P'OQ'",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

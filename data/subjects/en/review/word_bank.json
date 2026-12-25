@@ -1,0 +1,838 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "word_bank",
+ "overview": "文意選填是一篇三百字左右的文章挖十個空，下面給十個選項，每個選項剛好用一次。它同時考三件事：詞性與句型、單字與搭配、前後文的意思。好處是可以互相幫忙：填對一格，其他格就少一個選項；壞處是填錯一格，會把別格的答案也擠掉。這個單元教你用固定的順序解題，把已經會的單字和文法換成分數。",
+ "exam_focus": "看過 111–115 年試卷：每年一篇，第 21–30 題，每題 1 分，共 10 分。文章約 280–320 字，三到四段，題材有特技演員、喝水、風之電話亭、巴黎聖母院的鐘、午睡。十個空格配 (A)–(J) 十個選項，沒有多餘的選項，五年都是每個選項各用一次；字形已經變化好，照填即可。五年 50 個答案中，動詞（含片語）19 個、名詞 17 個、形容詞 14 個，沒有副詞；兩個字的片語動詞共 8 個（111、112、113、115 年各兩個，114 年沒有）。每年十題的平均答對率在 40%–56% 之間。最難的一題是 112 年第 23 題（even 當動詞），只有 14% 答對。",
+ "prerequisites": [
+  "能從字尾和位置判斷名詞、動詞、形容詞（不熟先看「詞性與字形變化」單元）",
+  "能找出句子的主詞和主要動詞，知道哪裡還缺一個動詞（不熟先看「句子結構」單元）",
+  "知道「先預測、再看選項」和對比、因果、舉例等線索（不熟先看「從上下文判斷字義」單元）",
+  "認得第 1–4 級常用單字和常見片語動詞（不熟先看「搭配詞與片語」單元）"
+ ],
+ "skills": [
+  {
+   "id": "sort_pos",
+   "name": "先把十個選項分詞性"
+  },
+  {
+   "id": "dual_pos",
+   "name": "認出一字多詞性與熟字新義"
+  },
+  {
+   "id": "slot",
+   "name": "判斷空格要的詞性與字形"
+  },
+  {
+   "id": "verb_right",
+   "name": "看右邊選動詞"
+  },
+  {
+   "id": "phrase",
+   "name": "用片語與固定搭配鎖定答案"
+  },
+  {
+   "id": "clue",
+   "name": "用前後句的線索預測"
+  },
+  {
+   "id": "direction",
+   "name": "用轉折與否定定方向"
+  },
+  {
+   "id": "order",
+   "name": "從最有把握的空格開始"
+  },
+  {
+   "id": "cross_check",
+   "name": "比較互相競爭的空格"
+  },
+  {
+   "id": "review_fill",
+   "name": "代回檢查與補救"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "解題六步驟",
+   "body": "文意選填不是十題單字題，而是一題要一起解的拼圖。**先整理選項，再填有把握的，最後處理剩下的。**照題號一格一格硬填，前面猜錯，後面就跟著錯。",
+   "points": [
+    "第 1 步很短，只讀第一段，知道主題和語氣就好。",
+    "第 2、3 步靠文法，單字量不夠的人也做得到，不要跳過。",
+    "整張英文卷考 100 分鐘，這一大題可以先抓 8–10 分鐘，再依自己的速度調整。"
+   ],
+   "skill": "order",
+   "figure": {
+    "src": "figures/word_bank/steps.svg",
+    "alt": "流程圖：先讀第一段、選項分詞性、看空格決定詞性與字形、先填有把握的、回頭解剩下的、代回檢查，共六步"
+   },
+   "table": null
+  },
+  {
+   "title": "知己知彼：十個答案的詞性很固定",
+   "body": "近五年每年都是動詞 3–5 個、名詞 3–4 個、形容詞 2–3 個。所以分完詞性，每一格通常只剩兩到五個選項，不是十個。",
+   "points": [
+    "分完發現某一類特別多或特別少，很可能是有一個字有兩種詞性，回去再看一次。",
+    "五年都沒有以副詞當答案，但不能保證以後不考；看到 -ly 的選項，照樣歸到副詞那一類。"
+   ],
+   "skill": "sort_pos",
+   "figure": {
+    "src": "figures/word_bank/exam.svg",
+    "alt": "長條圖：111 到 115 年文意選填十個答案中動詞、名詞、形容詞的數量，以及每年平均答對率"
+   },
+   "table": null
+  },
+  {
+   "title": "分詞性：把選項抄成三欄",
+   "body": "詞性是最便宜的線索。把 111–115 年選錯的人加起來看，**大約六成選到的字，和正解的詞性不一樣**。也就是說，很多分數不是輸在單字，而是輸在沒有先分類。",
+   "points": [
+    "在選項旁邊寫 n、v、adj 就好，不用真的抄。",
+    "動詞再多看一眼字形：原形、過去式、-ing。-ed 結尾的字除了過去式，還可能是過去分詞，拿來當形容詞用。114 年的 noted（著名的）、113 年的 departed（已故的）都是這樣考。",
+    "不認識的字看字尾：-tion、-ment、-ity 多是名詞；-ful、-al、-ive、-able 多是形容詞。"
+   ],
+   "skill": "sort_pos",
+   "figure": null,
+   "table": {
+    "head": [
+     "欄位",
+     "怎麼認",
+     "例子"
+    ],
+    "rows": [
+     [
+      "名詞 n",
+      "-tion、-ment、-ity、-ness；前面能放 a / the",
+      "decision、treatment、safety"
+     ],
+     [
+      "動詞 v",
+      "有過去式或 -ing；片語動詞也算",
+      "replaced、carrying、run out of"
+     ],
+     [
+      "形容詞 adj",
+      "-ful、-al、-ive、-able；能放在 be 後面",
+      "harmful、active、reliable"
+     ],
+     [
+      "兩種都行",
+      "兩邊都寫，最後才決定",
+      "rise（v／n）、last（v／adj）、treasure（n／v）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "最危險的是「一個字兩種詞性」",
+   "body": "熟字換了詞性，是這個大題最難的地方。112 年第 23 題的正解是 even，但把它當副詞「甚至」的人找不到地方放：只有 14% 答對，選 combat 的反而有 28%。",
+   "points": [
+    "下表前八個都是 111–115 年真的考過的用法，例句是另外寫的。",
+    "看到簡單的字卻放不進任何一格，先問：**它能不能當動詞？能不能當名詞？**",
+    "「the＋形容詞」指某一類人，後面沒有名詞也對，例如 the elderly（年長者）。"
+   ],
+   "skill": "dual_pos",
+   "figure": null,
+   "table": {
+    "head": [
+     "字",
+     "熟悉的意思",
+     "在文意選填裡的用法與例句"
+    ],
+    "rows": [
+     [
+      "even",
+      "甚至（adv）",
+      "使平均（v）：One more goal would **even** the score."
+     ],
+     [
+      "alert",
+      "警覺的（adj）",
+      "提醒、警告（v）：A loud beep **alerts** the driver when a door is open."
+     ],
+     [
+      "combat",
+      "戰鬥（n）",
+      "對抗（v）：The city planted trees to **combat** air pollution."
+     ],
+     [
+      "cost",
+      "花費",
+      "使失去（v）：One careless pass **cost** the team the game."
+     ],
+     [
+      "house",
+      "房子（n）",
+      "容納、裡面有（v）：The old station now **houses** a small library."
+     ],
+     [
+      "bear",
+      "熊（n）／忍受（v）",
+      "帶有（名字、記號）（v）：Every cup **bears** the maker’s name."
+     ],
+     [
+      "faithful",
+      "忠實的（adj）",
+      "the faithful＝信徒（n）；同類用法：The bus is free for **the elderly**."
+     ],
+     [
+      "noted",
+      "注意到（v，note 的過去式）",
+      "著名的（adj）：Her uncle is a **noted** chef."
+     ],
+     [
+      "weather",
+      "天氣（n）",
+      "撐過（難關）（v）：The small shop **weathered** two bad years."
+     ],
+     [
+      "last",
+      "最後的（adj）",
+      "持續（v）：The meeting **lasted** three hours."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看空格左右，決定詞性",
+   "body": "空格需要什麼詞性，看左右兩邊就知道。**先寫詞性，再看意思。**",
+   "points": [
+    "冠詞、所有格、形容詞的右邊，最後一定要有名詞；中間可以是形容詞。",
+    "a 後面的名詞原則上是單數可數名詞。答案若是不可數（patience）或複數（instructions），就放不進去。",
+    "數一數動詞：整句還沒有主要動詞，空格就是動詞；已經有了，又沒有連接詞，空格多半是 V-ing 或過去分詞。"
+   ],
+   "skill": "slot",
+   "figure": null,
+   "table": {
+    "head": [
+     "空格的位置",
+     "要填什麼",
+     "例句"
+    ],
+    "rows": [
+     [
+      "a / the / its ＿＿ ＋動詞或介系詞",
+      "名詞",
+      "The **cause** of the fire is unknown."
+     ],
+     [
+      "a / the ＿＿ ＋名詞",
+      "形容詞（有時是名詞）",
+      "She gave a **brief** answer."
+     ],
+     [
+      "be / look / become ＿＿",
+      "形容詞（be 後面也可能是名詞、V-ing 或過去分詞）",
+      "The soup looks **delicious**."
+     ],
+     [
+      "to / can / will / help ＿＿",
+      "動詞原形（但 be exposed to、familiar to 的 to 是介系詞，後面接名詞）",
+      "This app can **translate** signs."
+     ],
+     [
+      "主詞＋＿＿＋受詞",
+      "主要動詞（注意時態、單複數）",
+      "The flood **destroyed** the bridge."
+     ],
+     [
+      "…, 主詞＋＿＿＋受詞（沒有連接詞）",
+      "V-ing",
+      "She painted all evening, her cat **watching** every move."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞要看右邊",
+   "body": "動詞選項有三到五個，中文常常都通。這時不要一直翻譯，**看空格右邊接什麼**，常能刪掉一半以上。",
+   "points": [
+    "選項已經帶了介系詞（depend on、point to），空格右邊就會直接是名詞，不會再有一個 on 或 to。",
+    "consist of、vanish、happen、result in 不用被動。看到 be 就要小心。",
+    "cost 可以接兩個受詞：cost sb. sth.（使某人失去某物）。右邊連著一個人和一個東西時，想到它。"
+   ],
+   "skill": "verb_right",
+   "figure": {
+    "src": "figures/word_bank/verb_right.svg",
+    "alt": "五張卡片：空格右邊是名詞、句點或時間、子句，或左邊是 be 時，分別要選哪一種動詞，各附例句"
+   },
+   "table": null
+  },
+  {
+   "title": "片語動詞：抓第二個字，也抓情境",
+   "body": "兩個字的選項看起來很難，其實有兩個優點：多半當動詞用，而且搭配很固定。五年共考過 8 個：called for、tried out、reach for、pass through、passed on、brought forth、depend on、point to。",
+   "points": [
+    "照字面想一想常有幫助：point to 是「指向」，引申為「指出、顯示」；reach for 是「伸手去拿」。",
+    "它在句子裡就等於一個動詞，用同樣的方法檢查主詞和受詞。",
+    "try out、pass on、bring forth 的第二個字其實是副詞，所以受詞可以放中間：try it out、pass the news on。文意選填把兩個字印在一起，仍然照「右邊有沒有受詞」來判斷。"
+   ],
+   "skill": "phrase",
+   "figure": null,
+   "table": {
+    "head": [
+     "片語",
+     "意思",
+     "例句"
+    ],
+    "rows": [
+     [
+      "call for",
+      "需要、要求",
+      "This recipe **calls for** three eggs."
+     ],
+     [
+      "bring about",
+      "帶來、造成",
+      "The new law **brought about** real change."
+     ],
+     [
+      "result in",
+      "導致（後面是結果）",
+      "The storm **resulted in** heavy losses."
+     ],
+     [
+      "get by on",
+      "靠（很少的東西）過活",
+      "He **got by on** noodles for a week."
+     ],
+     [
+      "do away with",
+      "廢除、去掉",
+      "The school **did away with** morning tests."
+     ],
+     [
+      "run out of",
+      "用完",
+      "We **ran out of** paper."
+     ],
+     [
+      "hand down",
+      "傳下去",
+      "The ring was **handed down** to her."
+     ],
+     [
+      "make up for",
+      "彌補",
+      "I worked late to **make up for** lost time."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "不要照題號，從最有把握的開始",
+   "body": "五年來，第 21 題的平均答對率是 43%，第 28、29 題大約是 51%。**第一格不一定簡單，後面也不一定難。**卡住超過半分鐘就先跳過，因為填好別格之後，這一格的選項會變少。",
+   "points": [
+    "先填三種：固定搭配（known for）、詞性唯一的格子、旁邊就有解釋的格子。",
+    "填好就在選項上劃掉，並把題號寫在旁邊，要對調時才找得到。",
+    "不確定的寫小小的「？」，最後回頭檢查只看這幾格。"
+   ],
+   "skill": "order",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "一格錯，會推倒下一格",
+   "body": "文意選填和詞彙題最大的不同，就是答案會互相影響。從 114 年的選答率可以看出痕跡：很多人把 noted 放到第 23 題，21 題就少了 noted；選 familiar 補上，26 題又少了 familiar。這是由選答率推測的，不是每個人都這樣錯，但道理一樣：**發現一格放不進去，錯的可能是別格。**",
+   "points": [
+    "兩格互換也很常見。111 年第 22、30 題的常見錯誤答案，剛好就是對方的正解。",
+    "所以剩下兩個字怎麼放都怪時，不要硬塞，去找前面標「？」的那一格。"
+   ],
+   "skill": "cross_check",
+   "figure": {
+    "src": "figures/word_bank/domino.svg",
+    "alt": "長條圖：114 年第 23、21、26、27 題正解與常見誤選的選答率，以及 111 年第 22、30 題互換的情形"
+   },
+   "table": null
+  },
+  {
+   "title": "同詞性的格子放在一起比",
+   "body": "兩格都想要同一個字時，問：**哪一格沒有它就不行？**先給那一格。\n\n看這段短文，選項是 chance、challenge、process、skill，全部是名詞：\nLearning to ride a unicycle is a real （1）______. Beginners fall dozens of times before they can move even a few meters, so most people give up within a week. Those who stay, however, gain more than a new （2）______. They learn that falling is simply part of the （3）______, and that every fall offers a （4）______ to find out what went wrong.",
+   "points": [
+    "空格 4 後面是 to find out，前面是 offers a，只有 chance（機會）能放。",
+    "空格 2 前面是 gain … a new ＿＿，gain（得到）的可以是機會或技能，不會是挑戰。chance 用掉了，就只剩 skill（技能）。",
+    "skill 用掉了，空格 1 剩 challenge 和 process。下一句說初學者摔很多次、多數人放棄，是在講「難」，所以是 challenge（挑戰）。最後空格 3 是 process（過程）。",
+    "填的順序是 4→2→1→3。如果從空格 1 開始猜 skill，空格 2 就會放不進正確的字。",
+    "短文大意：學騎單輪車很難，多數人一週內就放棄；撐下來的人學到的不只是技能，還知道跌倒是過程的一部分，每次跌倒都是找出問題的機會。"
+   ],
+   "skill": "cross_check",
+   "figure": {
+    "src": "figures/word_bank/grid.svg",
+    "alt": "四乘四表格：四個空格各自可能放的選項，並標出解題的先後順序"
+   },
+   "table": null
+  },
+  {
+   "title": "線索常在下一句",
+   "body": "文法刪到剩兩三個時，才用意思決定。先用中文填一個詞，再找選項。文章比單句長，**線索常常在空格後面、下一句，甚至另一段**。",
+   "points": [
+    "空格前後找不到線索，就看同一個主題在別處怎麼說。",
+    "第一段第一句通常定下主題；最後一段常呼應開頭，語氣也常和全文一致。"
+   ],
+   "skill": "clue",
+   "figure": null,
+   "table": {
+    "head": [
+     "線索",
+     "看到什麼",
+     "例句（粗體是答案）"
+    ],
+    "rows": [
+     [
+      "解釋",
+      "冒號、破折號、下一句",
+      "The town is **isolated**: only one road leads to it."
+     ],
+     [
+      "對比",
+      "however、while、compared with",
+      "Unlike the old engine, which was noisy, the new one is **silent**."
+     ],
+     [
+      "因果",
+      "so、because、as a result",
+      "The rice was **scarce**, so each family received only one bowl."
+     ],
+     [
+      "換句話說",
+      "同一件事講兩次",
+      "The tradition has **survived**. Three hundred years later, people still follow it."
+     ],
+     [
+      "舉例",
+      "such as、including、列出例子",
+      "The market sells local **products**, such as honey, tea, and pottery."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "轉折和否定：先定方向",
+   "body": "anything but、far from、by no means 都是「一點也不」，not … until、few、hardly 也帶否定。漏看這幾個字，會選到方向相反的答案。115 年第 21 題的空格前面就是 by no means。",
+   "points": [
+    "The exam was by no means **easy**. 考試一點也不簡單。",
+    "The old elevator is far from **safe**. 那部舊電梯一點也不安全。",
+    "too … to 也是否定：The box is too **heavy** to lift. 箱子太重，搬不動。",
+    "however 不只在句首。夾在兩個逗號中間時，也表示和前一句相反。"
+   ],
+   "skill": "direction",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "代回去檢查，剩兩個怎麼辦",
+   "body": "全部填完，把整篇從頭讀一遍，只問三件事：**詞性對嗎？搭配對嗎？和前後句同方向嗎？**",
+   "points": [
+    "剩兩格兩個字：兩種放法都念一次，選「兩格都過得去」的那一種，不選「一格很好、一格很怪」的。",
+    "真的不會：把還沒用的同詞性選項填上去。這一大題答錯和空白一樣是 0 分，所以不要空白，也不要重複使用同一個選項。",
+    "改答案時要改一整串：動了一格，它原來的字要有新的位置。",
+    "訂正時別只抄答案，替每個錯格寫一個原因：**詞性沒分**、**不知道另一種用法**、**搭配不熟**、**漏看線索**，還是**被別格擠掉**。做兩三篇後，看哪個原因最多，就先補那一個重點。"
+   ],
+   "skill": "review_fill",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "be known / noted for",
+   "formula": null,
+   "meaning": "以……聞名；空格右邊是 for＋特色",
+   "condition": "known as 後面接身分或名稱：She is known as a poet."
+  },
+  {
+   "term": "be familiar to / with",
+   "formula": null,
+   "meaning": "familiar to＋人（某人覺得眼熟）；人＋be familiar with＋事物（熟悉）",
+   "condition": "不接 for，所以不能放在「以……聞名」的位置"
+  },
+  {
+   "term": "the＋形容詞",
+   "formula": null,
+   "meaning": "指一類人：the elderly 年長者、the sick 病人",
+   "condition": "指人時當複數看，動詞用複數：The young learn fast. 指抽象的事則當單數：The unknown is often frightening."
+  },
+  {
+   "term": "cost sb. sth.",
+   "formula": null,
+   "meaning": "使某人失去某物：The delay cost him the job.",
+   "condition": "過去式也是 cost；不只能談錢"
+  },
+  {
+   "term": "make sth. V",
+   "formula": null,
+   "meaning": "使某物做某動作，後面用原形：make the dough rise",
+   "condition": "被動要加 to：He was made to apologize."
+  },
+  {
+   "term": "a / an＋單數可數名詞",
+   "formula": null,
+   "meaning": "a 後面原則上不接複數，也不接不可數名詞",
+   "condition": "a few、a lot of 是固定用法，不受此限。以母音開頭的音前面用 an；冠詞是 an 時可以多刪幾個選項"
+  },
+  {
+   "term": "so … that / too … to",
+   "formula": null,
+   "meaning": "如此……以至於／太……以致不能",
+   "condition": "空格在中間時，要形容詞或副詞；用後面的結果倒推"
+  },
+  {
+   "term": "anything but / far from / by no means",
+   "formula": null,
+   "meaning": "一點也不",
+   "condition": "空格的意思要和作者真正想說的相反；nothing but 則是「只有」"
+  },
+  {
+   "term": "compared with",
+   "formula": null,
+   "meaning": "和……相比；前後兩項不同",
+   "condition": "空格常是另一項的相反"
+  },
+  {
+   "term": "rely on / depend on",
+   "formula": null,
+   "meaning": "兩個都是「依靠」；depend on 還有「取決於」的意思",
+   "condition": "「取決於」用 depend on：It depends on the weather."
+  },
+  {
+   "term": "run out of",
+   "formula": null,
+   "meaning": "用完；主詞是人或使用者：We ran out of milk.",
+   "condition": "東西當主詞時用 run out：The milk ran out."
+  },
+  {
+   "term": "result in / result from",
+   "formula": null,
+   "meaning": "導致（後接結果）／由……造成（後接原因）",
+   "condition": "兩個都不用被動"
+  },
+  {
+   "term": "consist of",
+   "formula": null,
+   "meaning": "由……組成：The team consists of five players.",
+   "condition": "不說 be consisted of；可以說 be made up of"
+  },
+  {
+   "term": "be exposed to",
+   "formula": null,
+   "meaning": "暴露於、接觸到：exposed to noise",
+   "condition": "to 是介系詞，後面接名詞或 V-ing"
+  },
+  {
+   "term": "on duty / off duty",
+   "formula": null,
+   "meaning": "值班中／下班",
+   "condition": "duty 前面不加冠詞"
+  },
+  {
+   "term": "replace A with B",
+   "formula": null,
+   "meaning": "用 B 取代 A",
+   "condition": "看到右邊有 with，就檢查前面的動詞是不是 replace、provide、fill 這一類"
+  },
+  {
+   "term": "a taste of",
+   "formula": null,
+   "meaning": "……的滋味、稍微體驗一下",
+   "condition": "不一定和食物有關：a taste of city life"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "【入門：先分詞性】下面短文為假設情境。先把五個選項分成名詞、動詞、形容詞，再填空，每個選項用一次。\n\nLast spring, our school turned its empty rooftop into a garden. At first, many students （1）______ that anything could grow up there, because the sun was strong and the wind never stopped. To （2）______ the young plants, the gardening club put up a low bamboo fence. The science teacher also showed us how to （3）______ kitchen waste by turning it into fertilizer. By June, the tomatoes were finally （4）______, and the whole school shared the first （5）______.\n\n(A) harvest　(B) doubted　(C) ripe　(D) make use of　(E) protect",
+   "figure": null,
+   "steps": [
+    "分詞性：動詞 doubted、protect、make use of；形容詞 ripe；harvest 名詞、動詞都行。",
+    "（1）students ＿＿ that 子句，要能接 that 的動詞，又在講 last spring 的事，用過去式：doubted（懷疑）。後面的「太陽大、風不停」就是懷疑的理由。",
+    "（4）were finally ＿＿：be 後面要形容詞，只有 ripe（成熟的）。",
+    "（5）the first ＿＿ 後面是句點，要名詞：harvest（收成）。",
+    "（2）（3）都是 to＋原形。竹籬是用來擋風的，所以（2）是 protect（保護）。廚餘變成肥料，是利用它：（3）make use of。",
+    "常見錯誤：把 harvest 當成動詞填進（2）。「為了採收小苗而架籬笆」不合理，而且（5）會沒有名詞可以填。",
+    "短文大意：學校把空屋頂改成菜園。起初很多學生不相信種得活，後來架籬笆擋風、用廚餘做肥料，六月番茄成熟，全校一起分享收成。"
+   ],
+   "answer": "（1）(B) doubted　（2）(E) protect　（3）(D) make use of　（4）(C) ripe　（5）(A) harvest",
+   "takeaway": "有兩種詞性的字先不急著填，看哪一格沒有它就不行。",
+   "skill": "sort_pos"
+  },
+  {
+   "stem": "【基礎：看右邊選動詞】短文為假設情境，每個選項用一次。\n\nThe Moonlight Bookstore began as a tiny stall that （1）______ two shelves and a folding table. Ten years ago, the owner, Ms. Ho, （2）______ a small loan and moved into an empty bakery. The move （3）______ higher sales, but it also brought a problem: customers’ umbrellas kept disappearing. Tired of complaints, she （4）______ the umbrella stand at the door with numbered lockers. Since then, not a single umbrella has （5）______.\n\n(A) resulted in　(B) vanished　(C) applied for　(D) replaced　(E) consisted of",
+   "figure": null,
+   "steps": [
+    "五個選項全是動詞，所以分詞性幫不上忙，要看右邊接什麼。",
+    "（5）has ＿＿ 後面是句點，沒有受詞。五個字裡只有 vanished（消失）不需要受詞。前面的 kept disappearing 也是同一個意思。",
+    "（4）＿＿ the umbrella stand … **with** numbered lockers：replace A with B（用置物櫃取代傘架）。",
+    "（2）右邊是 a small loan（貸款），apply for a loan 是固定搭配。",
+    "（1）＿＿ two shelves and a folding table：攤子「由……組成」，consisted of。",
+    "（3）搬家是原因，銷售變好是結果：resulted in（導致）。",
+    "常見錯誤：（1）選 resulted in，因為中文覺得「結果有兩個書架」也通。但攤子不會「造成」書架；而且（3）就沒有字可以填了。",
+    "短文大意：書店從一個小攤子起家，貸款搬進空的麵包店後生意變好，可是客人的雨傘常不見。改用有編號的置物櫃後，再也沒有雨傘失蹤。"
+   ],
+   "answer": "（1）(E) consisted of　（2）(C) applied for　（3）(A) resulted in　（4）(D) replaced　（5）(B) vanished",
+   "takeaway": "動詞題先看右邊：有沒有受詞、有沒有 with、受詞是哪一種東西。",
+   "skill": "verb_right"
+  },
+  {
+   "stem": "【基礎：全是形容詞，靠線索】短文為假設情境，每個選項用一次。\n\nTwo cafés stand side by side near our school. The first is so （1）______ at noon that customers often eat standing up. Its owner is （2）______ and jokes with everyone, even when the orders pile up. The second café is always （3）______; you can hear the clock ticking on the wall. Its coffee costs twice as much, but regular guests say the price is （4）______, for every cup is made by hand and refills are free. Strangely, the two owners are far from （5）______ to each other: they are brothers who have lunch together every day.\n\n(A) quiet　(B) hostile　(C) crowded　(D) reasonable　(E) cheerful",
+   "figure": null,
+   "steps": [
+    "五格都要形容詞，所以比的是線索。",
+    "（1）so ＿＿ that customers often eat standing up：多到沒位子坐，crowded（擁擠的）。",
+    "（2）下半句說他和每個人開玩笑：cheerful（開朗的）。",
+    "（3）分號後面：聽得到時鐘的滴答聲，所以很 quiet（安靜的）。",
+    "（4）前面說貴一倍，but 轉折；for 在這裡是「因為」，後面說手工沖泡、免費續杯，所以價格 reasonable（合理的）。",
+    "（5）far from ＿＿ 是「一點也不」。冒號後面說他們是每天一起吃飯的兄弟，所以是「一點也不敵對」：hostile（有敵意的）。",
+    "常見錯誤：（5）看到兄弟感情好就選 cheerful，漏看 far from，意思變成「一點也不開朗」。",
+    "短文大意：兩間咖啡館相鄰，一間擁擠、老闆開朗；另一間安靜、價格貴但合理。兩位老闆其實是感情很好的兄弟。"
+   ],
+   "answer": "（1）(C) crowded　（2）(E) cheerful　（3）(A) quiet　（4）(D) reasonable　（5）(B) hostile",
+   "takeaway": "詞性都一樣時，每一格都要指得出是哪幾個字支持你的答案。",
+   "skill": "direction"
+  },
+  {
+   "stem": "【進階：一字兩用】短文為假設情境，每個選項用一次。\n\nEvery August, the harbor town of Liwan holds its boat festival. The event is （1）______ for its dragon-shaped lanterns, which look （2）______ to anyone who has collected the town’s old stamps. Few visitors, however, realize where the （3）______ of the lanterns came from. It was drawn in 1962 by a ten-year-old girl. Now in her seventies, she is still a （4）______ at the festival, walking at the head of the parade every year and always （5）______ the very first lantern ever made.\n\n(A) carrying　(B) familiar　(C) regular　(D) known　(E) design",
+   "figure": null,
+   "steps": [
+    "分詞性：carrying 是 V-ing；familiar、known 是形容詞；design 名詞、動詞都行；regular 多數人只寫形容詞，先留著。",
+    "（1）is ＿＿ for its lanterns：以……聞名，known for。填 familiar 的人是把「大家很熟悉」直接翻過來，但 familiar 不接 for。",
+    "（2）look ＿＿ to anyone：讓某人覺得眼熟，familiar to。",
+    "（5）句子已經有主要動詞 is，and 前面是 walking，所以這裡也要 V-ing：carrying。",
+    "（3）where the ＿＿ of the lanterns came from，下一句說 It was drawn（畫出來的），所以是 design（設計）。",
+    "（4）she is still a ＿＿ at the festival：a 後面沒有別的名詞，要填單數名詞，而且指人。剩下的 regular 當名詞是「常客」，後面說她每年都走在最前面，完全符合。",
+    "常見錯誤：（4）認定 regular 只是形容詞「規律的」，就把 design 塞進來。可是「她是一個設計」說不通。",
+    "短文大意：小鎮的船節以龍形燈籠聞名。燈籠的設計出自 1962 年一位十歲女孩之手，現在七十多歲的她仍每年提著第一盞燈籠走在隊伍最前面。"
+   ],
+   "answer": "（1）(D) known　（2）(B) familiar　（3）(E) design　（4）(C) regular　（5）(A) carrying",
+   "takeaway": "剩下的字詞性好像不對時，先懷疑它有另一種詞性，不要急著推翻前面。",
+   "skill": "dual_pos"
+  },
+  {
+   "stem": "【進階：找出填錯的地方】短文為假設情境。小安的答案是（1）remember（2）reaction（4）stumble（5）note，最後剩 host 要填（3），他覺得很怪。哪一格錯了？正確答案是什麼？\n\nEmma had always been nervous about speaking in public. When her teacher asked her to （1）______ the school’s music night, her first （2）______ was to say no. Her best friend, however, offered to practice with her every day after class. By the night of the show, Emma could （3）______ every line without looking at her cards. She did （4）______ over one singer’s name, but the audience laughed kindly and clapped. She still keeps the thank-you （5）______ that the singers wrote to her.\n\n(A) remember　(B) note　(C) host　(D) stumble　(E) reaction",
+   "figure": null,
+   "steps": [
+    "（3）could ＿＿ every line without looking at her cards：不看小抄就能「主持」每一句台詞？不通。這裡要的是「記得」，也就是 remember。",
+    "remember 已經用在（1），所以錯的是（1），不是（3）。",
+    "把兩格對調：（1）asked her to **host** the school’s music night（主持音樂會）；（3）could **remember** every line。兩格都通。",
+    "再確認其他格：（2）first reaction 是第一個反應；（4）did 後面用原形，stumble over 是「念得結結巴巴」；（5）wrote 的受詞是 note（短信）。都不用動。",
+    "他為什麼會錯：只知道 host 是名詞「主持人」，所以看到 to ＿＿ 時沒有考慮它。而 remember the music night 單看也不算錯，就先填了。",
+    "短文大意：Emma 怕上台說話，老師請她主持音樂會，她第一個反應是拒絕。朋友天天陪她練習，當晚她不看小抄就記得每一句，只在一個名字上結巴。"
+   ],
+   "answer": "（1）(C) host　（2）(E) reaction　（3）(A) remember　（4）(D) stumble　（5）(B) note（錯在第 1 格，和第 3 格對調）",
+   "takeaway": "最後一格很怪時，問：「這一格真正想要哪個字？那個字現在在哪裡？」",
+   "skill": "review_fill"
+  },
+  {
+   "stem": "【完整一回：十格】建議先自己做，限時 8 分鐘，再看步驟。\n\nLong before yeast was sold in small paper packets, bakers had to （1）______ something far less predictable: a living mixture of flour and water known as a sourdough starter. When the two ingredients are left in a jar at room temperature, wild yeast and helpful bacteria already present in the flour begin to multiply. Within a week or two, the mixture is full of bubbles and ready to use. The yeast gives off gas, which makes the dough （2）______, while the bacteria produce acids, which give the bread the （3）______ sour taste that sets it apart from ordinary loaves.\nKeeping a starter is a bit like keeping a pet. It has to be “fed” with fresh flour and water on a regular basis. If the owner forgets, the yeast will soon （4）______ food and stop working. For this reason, some bakers who are about to go on vacation even leave their jar with a neighbor, along with detailed （5）______.\nCared for properly, however, a starter can （6）______ for decades. Some families have treated the same starter as a （7）______, handing it down from one generation to the next. They may even give it a name of its own and tell visitors stories about the grandmother who mixed the first batch.\nMaking bread this way does demand （8）______. No machine or app can hurry the process along. The dough may need most of a day before it is ready for the oven, compared with a couple of hours for bread made with （9）______ yeast. Even so, many people have come to enjoy the slow pace. In a world where almost everything can be delivered overnight, waiting for dough can be a （10）______ change.\n\n(A) commercial　(B) instructions　(C) last　(D) patience　(E) rely on　(F) welcome　(G) rise　(H) treasure　(I) distinctive　(J) run out of",
+   "figure": null,
+   "steps": [
+    "分詞性。動詞：rely on、run out of、rise（也可當名詞）、last（也可當形容詞）。名詞：instructions、patience、treasure（也可當動詞）。形容詞：commercial、distinctive、welcome（也可當動詞）。",
+    "先填有把握的。（4）主人忘了餵，酵母很快就會＿＿食物，然後停止工作：run out of（用完）。",
+    "（5）detailed ＿＿，把罐子交給鄰居時附上：instructions（說明）。形容詞後面要名詞，patience 不能說 detailed。",
+    "（1）had to ＿＿ something：以前沒有現成的酵母，只能「依靠」別的東西，rely on。",
+    "（2）makes the dough ＿＿：make＋受詞＋原形。酵母放出氣體，麵團會膨脹：rise。填 last 的人想成「讓麵團放得久」，但前面的線索是氣體。",
+    "（6）can ＿＿ for decades：can 後面要原形，for decades 是一段時間，last（持續）。如果（2）用掉 last，這裡就剩 rise，「膨脹幾十年」不通，可以回頭發現錯誤。",
+    "（7）as a ＿＿：a 後面要單數可數名詞。一代傳一代，當成 treasure（寶貝）。instructions 是複數、patience 不可數，都不能接在 a 後面。",
+    "（8）demand ＿＿：後兩句說沒有機器能讓它變快、要等大半天，所以需要 patience（耐心）。",
+    "剩三個形容詞。（9）的 yeast 和自己養的相比，只要兩三個小時，是市面上賣的 commercial yeast（商業酵母）；第一句的 sold in small paper packets 也在講它。（3）the ＿＿ sour taste that sets it apart：set … apart 是「使它和別的不同」，所以是 distinctive（獨特的）。",
+    "（10）a ＿＿ change：welcome 當形容詞是「令人開心的」，a welcome change 是固定搭配。選 distinctive 的人想成「很特別的改變」，但英文很少這樣搭配，而且（3）旁邊的 sets it apart 正是 distinctive 的解釋。",
+    "全文大意：在沒有現成酵母的年代，人們靠自己養的酸種做麵包。它要定期餵養，能傳好幾代；做起來很花時間，但這種慢，現在反而讓人享受。"
+   ],
+   "answer": "（1）(E) rely on　（2）(G) rise　（3）(I) distinctive　（4）(J) run out of　（5）(B) instructions　（6）(C) last　（7）(H) treasure　（8）(D) patience　（9）(A) commercial　（10）(F) welcome",
+   "takeaway": "rise、last、treasure、welcome 都有兩種詞性。放不進去時，換一種詞性再試。",
+   "skill": "cross_check"
+  },
+  {
+   "stem": "【挑戰：十格，熟字新義較多】\n\nBefore satellites began to guide ships across the ocean, sailors in the dark had few friends more （1）______ than a lighthouse. Night after night, its steady beam warned them of hidden rocks and told them how close they were to land.\nBehind that beam stood a keeper, and the job was not for the （2）______. Many towers were built on tiny islands, where waves could crash against the windows. When storms cut off the supply boats, keepers had to （3）______ whatever food was left, sometimes for weeks. They also （4）______ a heavy responsibility: if the light went out for even an hour, lives could be lost. Many of them climbed long, winding stairs several times a night just to make sure that the lamp was still burning.\nTechnology gradually changed this way of life. Electric lamps （5）______ the need for oil, and automatic equipment could turn the light on at sunset and report a problem by radio. One after another, the keepers packed their bags. By the end of the twentieth century, most lighthouses were operating with no one on （6）______.\nToday, with satellite navigation on nearly every large ship, some people （7）______ whether the old towers are still worth the cost. After all, repairing a building （8）______ to salt and wind all year round is anything but cheap. Still, few coastal towns are willing to see their lighthouse disappear. Some towers have found a second life as small museums or guesthouses, giving visitors a （9）______ of a keeper’s nights above the waves. Guests can read old logbooks and fall asleep to the sound of the sea. For many captains, too, the light remains a useful （10）______ in case their screens suddenly go dark.\n\n(A) backup　(B) did away with　(C) duty　(D) exposed　(E) get by on　(F) question　(G) reliable　(H) shouldered　(I) taste　(J) timid",
+   "figure": null,
+   "steps": [
+    "分詞性。動詞：did away with（過去式）、get by on（原形）、shouldered（過去式）、question（也可當名詞）。名詞：backup、duty、taste（也可當動詞）。形容詞：exposed、reliable、timid。",
+    "（3）had to ＿＿：要原形。右邊是 whatever food was left（剩下的食物），get by on（靠……撐過去）。",
+    "（7）some people ＿＿ whether …：能接 whether 子句的動詞只有 question（質疑）。把它只當名詞「問題」的人，會找不到地方放。",
+    "（8）a building ＿＿ to salt and wind：整句的動詞是 is，所以這裡是修飾 building 的過去分詞；be exposed to（暴露在……中）。",
+    "（6）on ＿＿：守燈人都離開了，沒有人 on duty（值班）。",
+    "（4）＿＿ a heavy responsibility：責任用「扛」的，shouldered（承擔）。冒號後面說燈一熄就可能出人命，說明責任有多重。看到 shoulder 只想到「肩膀」的人會漏掉它。",
+    "（5）Electric lamps ＿＿ the need for oil：有了電燈就不需要油，did away with（去除）。如果和（4）對調，「去除了重責大任」和冒號後面矛盾。",
+    "（2）the job was not for the ＿＿：後面沒有名詞，用 the＋形容詞指一類人。海浪拍窗、斷糧，不適合「膽小的人」：the timid。",
+    "（1）few friends more ＿＿ than a lighthouse：燈塔每晚都亮，是最 reliable（可靠的）朋友。few … more … than 是「很少有比它更……的」。",
+    "（9）（10）剩 taste 和 backup。giving visitors a ＿＿ of：a taste of（體驗一下）。in case their screens go dark：萬一螢幕壞了可以用，所以是 backup（備援）。",
+    "全文大意：燈塔曾是水手最可靠的朋友，守燈人生活艱苦、責任重大。後來電燈和自動設備取代了人力。雖然有人質疑維護的花費，燈塔仍以博物館、民宿或備援的身分留了下來。"
+   ],
+   "answer": "（1）(G) reliable　（2）(J) timid　（3）(E) get by on　（4）(H) shouldered　（5）(B) did away with　（6）(C) duty　（7）(F) question　（8）(D) exposed　（9）(I) taste　（10）(A) backup",
+   "takeaway": "題目難，通常不是因為字很難，而是熟字用了不熟的意思：question、shoulder、taste 都是。",
+   "skill": "dual_pos"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "照題號一格一格填，第 21 題想很久。",
+   "why": "以為前面的一定比較簡單，或覺得跳著寫會亂。",
+   "right": "先填有把握的。近五年第 21 題的平均答對率只有 43%，比第 28、29 題還低。"
+  },
+  {
+   "wrong": "沒有分詞性，直接把十個中文意思套進去。",
+   "why": "趕時間，覺得分類很浪費。",
+   "right": "花一分鐘寫 n、v、adj。近五年選錯的人，大約六成選到詞性不同的字。"
+  },
+  {
+   "wrong": "112 年第 23 題想不到 even，就填 combat。",
+   "why": "even 只背過「甚至」，看它放不進動詞的位置，就先排除。這題選 combat 的有 28%，答對的只有 14%。",
+   "right": "簡單的字放不進任何一格時，先想它能不能當動詞或名詞。even things out 是「使平衡」。"
+  },
+  {
+   "wrong": "看到「有名」就填 familiar。",
+   "why": "中文「大家很熟悉」和「很有名」很像。114 年第 21 題有兩成的人選 familiar。",
+   "right": "看介系詞。空格右邊是 for，要用 known 或 noted；familiar 後面接 to 或 with。"
+  },
+  {
+   "wrong": "a 後面填了複數或不可數名詞。",
+   "why": "只看「要名詞」，沒看是哪一種名詞。",
+   "right": "有 a / an 就要單數可數名詞。a patience、an instructions 都不行。"
+  },
+  {
+   "wrong": "the 後面沒有名詞，就認定空格一定是一般名詞。",
+   "why": "沒想到形容詞也可以站在這裡。114 年第 27 題的 the faithful 只有 26% 答對。",
+   "right": "主詞或受詞是人的時候，想到「the＋形容詞」表示一類人。"
+  },
+  {
+   "wrong": "最後剩一個字，怪怪的也照填。",
+   "why": "覺得前面都對了，剩下的一定是它。",
+   "right": "很怪就代表前面有錯。問這一格真正想要哪個字，再去找它被用在哪裡。"
+  },
+  {
+   "wrong": "同一個選項填了兩格，想說至少對一格。",
+   "why": "兩格都想要同一個字，做不了決定。",
+   "right": "五年來都是每個選項用一次。比較兩格，先給「沒有它就不行」的那一格。"
+  },
+  {
+   "wrong": "漏看 by no means、far from、however，選了相反的字。",
+   "why": "眼睛只看名詞和動詞。",
+   "right": "讀文章時把否定和轉折圈起來，填空前先決定方向。"
+  },
+  {
+   "wrong": "改答案時只改一格。",
+   "why": "忘了十格是連在一起的。",
+   "right": "改一格，原本的字就空出來了，一定還有另一格要一起改。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "文意選填有幾格、幾個選項？選項可以重複用嗎？",
+   "a": "十格、十個選項；近五年都是各用一次。",
+   "why": "所以填一個就劃掉一個，也可以用「剩下的字」回頭檢查。",
+   "skill": "order"
+  },
+  {
+   "q": "第一步應該直接看第 21 題嗎？",
+   "a": "不是。先讀第一段抓主題，再把十個選項分詞性。",
+   "why": "有主題和分類，每一格只要比兩到五個選項。",
+   "skill": "order"
+  },
+  {
+   "q": "把 approach、fragile、donate、shelter 分詞性，哪兩個有兩種詞性？",
+   "a": "approach 和 shelter，都可當名詞或動詞。fragile 是形容詞，donate 是動詞。",
+   "why": "有兩種詞性的字，兩欄都要寫。",
+   "skill": "sort_pos"
+  },
+  {
+   "q": "The museum now ______ over two hundred old maps. (houses / consists)",
+   "a": "houses（收藏、容納）",
+   "why": "house 當動詞是「容納、裡面有」，直接接受詞；consist 要加 of 才能接名詞。",
+   "skill": "dual_pos"
+  },
+  {
+   "q": "The storm ______ the farmer half of his crops. (cost / lost)",
+   "a": "cost",
+   "why": "cost sb. sth. 是「使某人失去某物」。lose 不這樣接兩個受詞。",
+   "skill": "dual_pos"
+  },
+  {
+   "q": "The new law is meant to protect the ______. (poor / poverty)",
+   "a": "poor",
+   "why": "the poor＝窮人。要保護的是人，不是貧窮（poverty）。",
+   "skill": "dual_pos"
+  },
+  {
+   "q": "The witness gave a ______ of the thief. 空格要什麼詞性？",
+   "a": "單數可數名詞，例如 description（描述）。",
+   "why": "a 和 of 中間要一個名詞。",
+   "skill": "slot"
+  },
+  {
+   "q": "The children lined up, each ______ a small flag. (holds / holding)",
+   "a": "holding",
+   "why": "前面已有主要動詞 lined up，又沒有連接詞，所以用 V-ing。",
+   "skill": "slot"
+  },
+  {
+   "q": "The noise suddenly ______. (stopped / removed)",
+   "a": "stopped",
+   "why": "後面沒有受詞。remove（移除）一定要說移除什麼。",
+   "skill": "verb_right"
+  },
+  {
+   "q": "Many experts ______ whether the plan will work. (question / discuss about)",
+   "a": "question（質疑）",
+   "why": "question 可以接 whether 子句；discuss 是及物動詞，後面不加 about。",
+   "skill": "verb_right"
+  },
+  {
+   "q": "The town is ______ for its hot springs. (familiar / known)",
+   "a": "known",
+   "why": "be known for＝以……聞名；familiar 不接 for。",
+   "skill": "phrase"
+  },
+  {
+   "q": "We have ______ milk. Can you buy some? (run out of / run out)",
+   "a": "run out of",
+   "why": "右邊有受詞 milk，要有 of。",
+   "skill": "phrase"
+  },
+  {
+   "q": "The coat is ______: it kept me warm even on a snowy mountain. 空格是「很薄」還是「很保暖」？",
+   "a": "很保暖，例如 thick（厚的）。",
+   "why": "冒號後面是在解釋空格。",
+   "skill": "clue"
+  },
+  {
+   "q": "The film is anything but ______; half of the audience fell asleep. (boring / exciting)",
+   "a": "exciting",
+   "why": "anything but 是「一點也不」。觀眾睡著了，所以是一點也不刺激。",
+   "skill": "direction"
+  },
+  {
+   "q": "Her first book sold well. Her second, however, was a ______. (success / failure)",
+   "a": "failure（失敗之作）",
+   "why": "however 表示和「賣得好」相反。",
+   "skill": "direction"
+  },
+  {
+   "q": "兩格都能放 effort，怎麼決定？",
+   "a": "看哪一格沒有 effort 就不行，先給那一格。",
+   "why": "另一格通常還有別的字可以用。",
+   "skill": "cross_check"
+  },
+  {
+   "q": "最後剩一格一個字，但是放進去很怪，該怎麼做？",
+   "a": "找出這一格真正想要的字，看它被用在哪裡，兩格一起重想。",
+   "why": "一格怪，代表前面至少有一格也錯了。",
+   "skill": "review_fill"
+  },
+  {
+   "q": "時間快到了，還有三格不會，怎麼辦？",
+   "a": "把沒用過的選項照詞性填進去，不要空白。",
+   "why": "答錯和空白一樣是 0 分；詞性對的猜測，機會又比亂填高。",
+   "skill": "review_fill"
+  }
+ ],
+ "last_minute": [
+  "先讀第一段，再把十個選項標上 n、v、adj；兩種都行的就標兩個。",
+  "不照題號。先填固定搭配、詞性唯一、旁邊有解釋的格子。",
+  "動詞看右邊：有沒有受詞、哪個介系詞、是不是子句。",
+  "a 後面要單數可數名詞；the 後面沒有名詞時，想到「the＋形容詞」指一類人。",
+  "簡單的字放不進去，換一種詞性想：even、house、cost、question 當動詞，noted 當形容詞。",
+  "圈出 however、far from、by no means、anything but，先定方向。",
+  "填一個劃一個。最後一格很怪，就去找和它對調的那一格。"
+ ],
+ "sources": [
+  "111–115 學年度學科能力測驗英文考科試題、選擇題答案與各選項選答率（官方公布）；詞性分類與加總為本站整理",
+  "十二年國民基本教育課程綱要語文領域－英語文，附錄（常用字詞、基礎文法句構）",
+  "高中英文參考詞彙表（字彙級別核對）"
+ ]
+}

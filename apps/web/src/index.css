@@ -85,6 +85,8 @@
   --scrim: rgb(0 0 0 / 0.4);
   --scrim-strong: rgb(0 0 0 / 0.5);
   --paper: #ffffff;
+  /* 教材圖的底色：線與字是深色，深色主題也要淺底，但不刺眼。 */
+  --figure: #ffffff;
 }
 
 /* 深色主題：bg 最深、surface 浮層略亮、surface-2 淡底再亮一點；頁面內容直接放在 bg 上，不靠卡片分層。 */
@@ -122,6 +124,7 @@
     --chart-6: #008300;
     --chart-7: #9085e9;
     --chart-8: #e66767;
+    --figure: #d6d9dc;
   }
 }
 
@@ -158,10 +161,12 @@
   --chart-6: #008300;
   --chart-7: #9085e9;
   --chart-8: #e66767;
+  --figure: #d6d9dc;
 }
 
 /* inline：產生的工具類別直接寫 var(--surface)，執行期切換 data-theme 就會生效。 */
 @theme inline {
+  --color-figure: var(--figure);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -502,6 +507,11 @@
 
   :root:has([data-report-print]) .report-avoid-break {
     break-inside: avoid;
+  }
+
+  /* 標題不單獨留在一頁的最後面。 */
+  :root:has([data-report-print]) :is(h2, h3, h4) {
+    break-after: avoid;
   }
 }
 

@@ -1,0 +1,1135 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "nonfinite",
+ "overview": "英文一個子句只能有一組主要動詞，其他動詞要換成 to V、V-ing 或過去分詞（p.p.），這些沒有時態的形式合稱非限定動詞（make、let 等字後面用的原形也算）。這個單元練習判斷什麼時候要換、換成哪一種。學會以後，長句能很快找到骨架，翻譯和作文也能把兩三個動作寫進同一句，不會把動詞疊在一起。",
+ "exam_focus": "以下看過 108 到 115 學年度的學測試卷。①綜合測驗：把原形、V-ing、過去分詞、to V 等字形放在一起選，108 年第 17、22 題，109 年第 24 題，110 年第 20、28 題，112 年第 18 題都是；111 年以後變少，五年裡只有 112 年這一題，其他文法題多考時態、助動詞或關係詞。另有片語題藏著這個單元的結構：110 年第 30 題的 left unchecked（放著不管），113 年第 17 題以 Equipped with 開頭的分詞構句。②混合題填空是現在最直接的考法：111 到 115 年共十格，從空格前後判斷，其中五格要用 V-ing 或過去分詞，例如 111 年 dream of 後面、113 年和 114 年與前面 V-ing 並列的空格。③閱讀與其他選文：111 到 115 年，每年都有句尾的「逗號＋V-ing」和分詞開頭的句子，讀不懂就找不到主詞和動詞。④中譯英和作文：to V 表目的、動名詞當主詞、分詞構句都是實用的寫法，用錯則會影響整句的正確。",
+ "prerequisites": [
+  "能找出簡單句的主詞和動詞；不熟的話，先看「句子結構」單元",
+  "知道主動和被動的差別，例如 The dog bit him. 和 He was bitten by the dog.；不熟的話，先看「時態與語態」單元",
+  "會常用不規則動詞的過去分詞，例如 build–built–built、write–wrote–written、grow–grew–grown"
+ ],
+ "skills": [
+  {
+   "id": "main_verb",
+   "name": "先找主要動詞"
+  },
+  {
+   "id": "to_inf",
+   "name": "不定詞：目的、結果與修飾"
+  },
+  {
+   "id": "gerund",
+   "name": "動名詞：主詞、受詞與介系詞後"
+  },
+  {
+   "id": "to_prep",
+   "name": "分清介系詞 to 與不定詞 to"
+  },
+  {
+   "id": "verb_pattern",
+   "name": "動詞後面接 to V 還是 V-ing"
+  },
+  {
+   "id": "meaning_shift",
+   "name": "兩種都能接，意思不同"
+  },
+  {
+   "id": "obj_comp",
+   "name": "動詞＋受詞後面的字形"
+  },
+  {
+   "id": "participle_mod",
+   "name": "分詞修飾名詞"
+  },
+  {
+   "id": "participle_clause",
+   "name": "分詞構句與主詞一致"
+  },
+  {
+   "id": "form_time_voice",
+   "name": "非限定動詞的完成式與被動式"
+  },
+  {
+   "id": "with_obj",
+   "name": "with＋受詞＋分詞"
+  },
+  {
+   "id": "nf_writing",
+   "name": "在混合題、翻譯與作文中運用"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "一個子句只有一組主要動詞",
+   "body": "中文可以一句放好幾個動詞，例如「我去圖書館借書」。英文的子句（有主詞和動詞的一組字）只能有一組帶時態的動詞，其他動詞要換成 to V（to＋原形）、V-ing 或 p.p.；make him laugh 這類句型則用原形。怎麼認出帶時態的動詞？把時間改成昨天，或把主詞改成 he，形式會跟著變的就是它。",
+   "points": [
+    "看到動詞空格，先問：這個子句有帶時態的動詞了嗎？沒有，空格就是主要動詞；有了，才進入 to V、V-ing、p.p. 的選擇。空格左邊若是 can、will 等助動詞，或是 be、have，空格就和它合成主要動詞，做法見「時態與語態」單元。",
+    "V-ing 前面沒有 be 動詞，就不是主要動詞：The man **standing** there **owns** the shop. 主要動詞是 owns。",
+    "-ed 的字要再確認：The bread **baked** this morning **sold** out by noon. baked 是「被烤的」，sold 才是主要動詞。",
+    "and、but、or 可以再接一個主要動詞：She **opened** the box and **found** a letter. 對等的動詞要用相同的形式。",
+    "子句已有主要動詞，缺的是主詞，空格就用 V-ing：**Collecting** stamps **is** my hobby.",
+    "There is／are 句的主要動詞就是 is／are，後面的動作要用分詞：There is a man **waiting** outside. 不寫 There is a man waits outside.",
+    "because、when、which 會帶出新的子句，那個子句要有自己的主要動詞。"
+   ],
+   "skill": "main_verb",
+   "figure": {
+    "src": "figures/nonfinite/decide.svg",
+    "alt": "判斷動詞空格的流程圖，依序檢查主要動詞、主詞、介系詞、動詞的規定、修飾名詞與目的"
+   },
+   "table": {
+    "head": [
+     "句子",
+     "主要動詞",
+     "其他動詞的形式"
+    ],
+    "rows": [
+     [
+      "I went to the library **to borrow** a book.",
+      "went",
+      "to V：說明目的"
+     ],
+     [
+      "**Swimming** every day **keeps** her healthy.",
+      "keeps",
+      "V-ing：當主詞"
+     ],
+     [
+      "The bridge **built** in 1980 **needs** repairs.",
+      "needs",
+      "p.p.：說明是哪座橋"
+     ],
+     [
+      "He sat by the door, **waiting** for the mail.",
+      "sat",
+      "V-ing：補充同時的動作"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "三種形式，各做什麼工作",
+   "body": "非限定動詞沒有時態，不隨主詞變化。它們在句子裡改當名詞、形容詞或副詞。",
+   "points": [
+    "動名詞和現在分詞都長成 V-ing。當名詞用的是動名詞，當形容詞或副詞用的是現在分詞。解題時不必背名稱，看它做什麼工作就好。",
+    "否定時，not 放在最前面：**not to go**、**not going**、**not knowing** what to do。",
+    "動名詞片語或不定詞片語當主詞，動詞用單數：**Raising** two dogs **costs** a lot. 不要被前面的 dogs 騙了。",
+    "用虛主詞 It 可以把長主詞往後放：It is hard **to learn** a language alone.（= To learn a language alone is hard.）"
+   ],
+   "skill": "gerund",
+   "figure": null,
+   "table": {
+    "head": [
+     "形式",
+     "當名詞",
+     "當形容詞",
+     "當副詞"
+    ],
+    "rows": [
+     [
+      "to V",
+      "Her dream is **to open** a bakery.",
+      "a chance **to win**",
+      "He came **to help**.（目的）"
+     ],
+     [
+      "V-ing",
+      "**Cooking** relaxes me.",
+      "the man **cooking** noodles",
+      "She sat there **reading**.（同時的動作）"
+     ],
+     [
+      "p.p.",
+      "（一般不行）",
+      "the noodles **cooked** by him",
+      "**Tired** of waiting, he left.（原因）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "介系詞後面放 V-ing，to 要先分清楚",
+   "body": "in、by、without、instead of 是介系詞，後面的動詞改 V-ing。麻煩的是 to，它有時是介系詞，有時是不定詞的記號。",
+   "points": [
+    "名詞測試：在 to 後面放一個名詞。We look forward to **the trip**. 說得通，to 是介系詞，所以寫 look forward to **going**。",
+    "I want to the trip. 說不通，to 是不定詞的記號，所以寫 want to **go**。",
+    "分清三個 used：used to **V**（過去常常）；be／get used to **V-ing**（習慣）；be used to **V**（被用來）。",
+    "例外：but、except 前面是「沒有別的選擇」這類說法時接 to V：We had no choice but **to wait**. 前面有動詞 do 時則常用原形：He did nothing but **complain**。",
+    "on／upon V-ing 是「一……就」：On **hearing** the news, she called home."
+   ],
+   "skill": "to_prep",
+   "figure": null,
+   "table": {
+    "head": [
+     "to 是介系詞，接 V-ing",
+     "中文"
+    ],
+    "rows": [
+     [
+      "look forward to **meeting** you",
+      "期待"
+     ],
+     [
+      "be used to **working** at night",
+      "習慣"
+     ],
+     [
+      "be devoted to **protecting** birds、devote time to **reading**",
+      "致力於、把時間用在"
+     ],
+     [
+      "object to **paying** more",
+      "反對"
+     ],
+     [
+      "lead to **losing** friends、contribute to **making** the city safer",
+      "導致、有助於"
+     ],
+     [
+      "adapt to **living** abroad",
+      "適應"
+     ],
+     [
+      "when it comes to **fixing** bikes",
+      "說到"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "前面的動詞，決定後面接什麼",
+   "body": "這裡要背，但可以先抓方向：to V 多半是還沒做的事（想、打算、答應），V-ing 多半是真的在做、做過，或拿來考慮的事（喜歡、避免、完成）。",
+   "points": [
+    "方向只是幫助記憶。suggest（建議）和 consider（考慮）說的也是未來，卻接 V-ing，要另外記。",
+    "suggest 後面不能接「人＋to V」。要寫 suggest **going**，或 suggest that we **go**。recommend 照這樣寫也最安全。",
+    "advise、allow、permit、forbid 有兩種寫法：沒有受詞接 V-ing（They don’t allow **smoking** here.）；有受詞接 to V（They don’t allow us **to smoke** here.）。",
+    "like、love、hate、start、begin、continue 兩種都能接，意思差不多。would like、would love 後面只接 to V。",
+    "背的時候用整個搭配唸，例如 avoid making mistakes、manage to finish，不要只背中文。"
+   ],
+   "skill": "verb_pattern",
+   "figure": null,
+   "table": {
+    "head": [
+     "後面接",
+     "常見動詞"
+    ],
+    "rows": [
+     [
+      "to V",
+      "want、hope、plan、decide、agree、promise、refuse、manage、fail、afford、pretend、learn、offer、tend、hesitate"
+     ],
+     [
+      "V-ing",
+      "enjoy、avoid、finish、practice、consider、suggest、deny、admit、mind、quit、keep、imagine、postpone／put off、give up、risk"
+     ],
+     [
+      "受詞＋to V",
+      "ask、allow、encourage、enable、expect、persuade、warn、remind、force、invite、cause"
+     ],
+     [
+      "固定接 V-ing 的句型",
+      "can’t help、feel like、be worth、be busy、spend time、have trouble、It is no use"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "兩種都能接，意思卻不同",
+   "body": "remember、forget、regret、stop、try、mean、go on 接哪一種，要看想說的意思。多數可以用時間判斷：V-ing 往回看，to V 往前看。",
+   "points": [
+    "stop 後面的 to V 是目的，不是受詞：He stopped **to smoke**. 是「停下來抽菸」；He stopped **smoking**. 是「戒菸」或「不抽了」。",
+    "regret to V 幾乎只用在通知壞消息：We regret **to inform** you that …（很遺憾通知您）。",
+    "need 接 V-ing 時，V-ing 有被動的意思：The bike needs **repairing**. = The bike needs **to be repaired**.",
+    "108 到 115 年的綜合測驗沒有直接拿這一組來選字形。它多半影響你讀不讀得懂句子，和翻譯、作文寫得對不對。判斷時不要只憑語感，先問「這件事做了沒」。"
+   ],
+   "skill": "meaning_shift",
+   "figure": {
+    "src": "figures/nonfinite/time_arrow.svg",
+    "alt": "時間軸：remember 和 stop 後面接 V-ing 時動作在前，接 to V 時動作在後"
+   },
+   "table": {
+    "head": [
+     "動詞",
+     "＋V-ing",
+     "＋to V"
+    ],
+    "rows": [
+     [
+      "remember",
+      "記得做過：I remember **meeting** him once.",
+      "記得要做：Remember **to call** me."
+     ],
+     [
+      "forget",
+      "忘了做過（常用 never forget）：I’ll never forget **seeing** snow for the first time.",
+      "忘了要做：I forgot **to bring** my key."
+     ],
+     [
+      "stop",
+      "停止做這件事：Stop **talking**.",
+      "停下來去做另一件事：We stopped **to rest**."
+     ],
+     [
+      "regret",
+      "後悔做過：She regretted **quitting**.",
+      "很遺憾要說：I regret **to say** …"
+     ],
+     [
+      "try",
+      "試試看有沒有用：Try **turning** it off and on.",
+      "努力想做到：She tried **to open** the lid, but it was stuck."
+     ],
+     [
+      "mean",
+      "意味著：Success means **working** hard.",
+      "打算、故意：I didn’t mean **to hurt** you."
+     ],
+     [
+      "go on",
+      "繼續做同一件事：He went on **talking**.",
+      "接著做另一件事：He went on **to become** a doctor."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞＋受詞＋？：先看動詞，再看受詞",
+   "body": "make、have、get、see、keep 後面有受詞時，受詞和後面那個動詞有「誰做」的關係。受詞做動作，還是被做，決定字形。",
+   "points": [
+    "受詞「被」做，make、have、get、keep、find 後面用 p.p.：I had my hair **cut**.（頭髮被剪）；She found the window **broken**.（窗戶被打破）。have 也可以說遭遇：He had his bike **stolen**.（腳踏車被偷了）",
+    "受詞「做」動作，就看前面動詞的規定：make him **leave**、get him **to leave**、keep him **waiting**。",
+    "help 兩種都可以：help me **carry** the box、help me **to carry** the box。",
+    "例外：let 後面要用 **be p.p.**，allow、enable、encourage 後面要用 **to be p.p.**，不能只放 p.p.：Don’t let the food **be wasted**.",
+    "改成被動時，make 和感官動詞後面的原形要把 to 補回來：He was made **to apologize**. She was seen **to enter** the room.",
+    "let 很少這樣改被動，通常換成 allow：We were allowed **to leave** early."
+   ],
+   "skill": "obj_comp",
+   "figure": null,
+   "table": {
+    "head": [
+     "動詞",
+     "受詞做動作",
+     "受詞被做"
+    ],
+    "rows": [
+     [
+      "make",
+      "make him **laugh**",
+      "make yourself **understood**"
+     ],
+     [
+      "have（請、叫）",
+      "have the clerk **check** it",
+      "have the car **washed**"
+     ],
+     [
+      "get（說服、設法）",
+      "get him **to join** us",
+      "get the work **done**"
+     ],
+     [
+      "let",
+      "let me **try**",
+      "let the food **be wasted**"
+     ],
+     [
+      "allow、enable、encourage",
+      "allow water **to pass**",
+      "allow the photos **to be used**"
+     ],
+     [
+      "keep、leave、find、catch",
+      "keep us **waiting**",
+      "leave the door **unlocked**"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "感官動詞：看到全程，還是一段",
+   "body": "see、watch、hear、notice、feel 後面，受詞做動作時可以接原形或 V-ing。原形強調看到整件事，V-ing 強調當時正在進行。",
+   "points": [
+    "I saw him **cross** the road. 從頭看到他走到對面。I saw him **crossing** the road. 看到他時，他正走在路上。",
+    "受詞被做，用 p.p.：We heard our names **called**.",
+    "單選題如果同時有原形和 V-ing，題目會給線索，例如 when I passed by（我經過時）表示只看到一段，選 V-ing。",
+    "感官動詞後面不接 to V；只有改成被動時才出現 to：He was heard **to shout**. 原本是 V-ing 的，改被動後仍是 V-ing：He was heard **shouting**."
+   ],
+   "skill": "obj_comp",
+   "figure": {
+    "src": "figures/nonfinite/perceive.svg",
+    "alt": "兩條時間條：saw him cross 涵蓋過馬路的全程，saw him crossing 只涵蓋中間一段"
+   },
+   "table": null
+  },
+  {
+   "title": "分詞修飾名詞：做動作用 V-ing，被做用 p.p.",
+   "body": "分詞片語放在名詞後面，是省略後的關係子句：the girl (who is) **singing**、the song (which was) **sung** by her。 V-ing 在這裡只表示主動，不一定是「正在」：a box **containing** old letters（＝which contains）。",
+   "points": [
+    "判斷時把名詞和動詞連成一句中文。「女孩唱」是主動；「歌被唱」是被動。",
+    "看空格後面有沒有受詞，也能幫忙：a sign **saying** “No Entry” 有受詞，用 V-ing；a sign **written** in Thai 沒有受詞，用 p.p.。但 live、arrive 這類不及物動詞（後面不直接接受詞）本來就沒有受詞，還是要回到意思。",
+    "單獨一個分詞通常放名詞前（a **broken** cup），帶著其他字的分詞片語放名詞後（a cup **broken** by the cat）。",
+    "還沒發生的事改用 to V：the bridge **to be built** next year（明年要蓋的橋）。",
+    "進階：動作是過去做完的一次動作，而且名詞是做的人，不要用 V-ing，改用關係子句：The boy **who broke** the window ran away."
+   ],
+   "skill": "participle_mod",
+   "figure": {
+    "src": "figures/nonfinite/active_passive.svg",
+    "alt": "女孩做唱歌的動作，用 V-ing；歌被唱，用 p.p."
+   },
+   "table": {
+    "head": [
+     "名詞和動詞的關係",
+     "字形",
+     "例子"
+    ],
+    "rows": [
+     [
+      "人住在那裡（主動）",
+      "V-ing",
+      "people **living** near the airport"
+     ],
+     [
+      "信用英文寫成（被動）",
+      "p.p.",
+      "a letter **written** in English"
+     ],
+     [
+      "橋正在被修（被動＋正在進行）",
+      "being p.p.",
+      "the bridge **being repaired** now"
+     ],
+     [
+      "規則將被公布（未來）",
+      "to V／to be p.p.",
+      "the rules **to be announced** tomorrow"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "沒有被動的動詞，不能硬用 p.p.",
+   "body": "happen、occur、exist、remain、last、consist of、belong to 這些動詞沒有「被做」的用法。它們當分詞修飾名詞時，不能因為動作已發生就改 p.p.。",
+   "points": [
+    "「剩下的食物」是 the **remaining** food 或 the food **left**，不是 the remained food。",
+    "「昨天發生的事故」寫 the accident **that happened** yesterday，不寫 the accident happened yesterday 來修飾名詞，否則 happened 會變成主要動詞。",
+    "「由三部分組成的考試」：an exam **consisting of** three parts，或 an exam **made up of** three parts。",
+    "「位於」是另一組陷阱：locate 的意思是「把……設在」，所以房子要用 **located** in；lie 本身就是「位於」，用 **lying** in。",
+    "少數不及物動詞的 p.p. 可以放名詞前，表示已經完成：**fallen** leaves（落葉）、a **retired** teacher（退休老師）。這是固定用法，看到就記。"
+   ],
+   "skill": "participle_mod",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "正確",
+     "學生常寫錯"
+    ],
+    "rows": [
+     [
+      "剩下的錢",
+      "the **remaining** money",
+      "the remained money"
+     ],
+     [
+      "失蹤的狗",
+      "the **missing** dog",
+      "the missed dog（變成被錯過的）"
+     ],
+     [
+      "現有的問題",
+      "the **existing** problems",
+      "the existed problems"
+     ],
+     [
+      "坐落在山邊的學校",
+      "a school **located** near the hills",
+      "a school locating near the hills"
+     ],
+     [
+      "坐在前排的學生",
+      "the students **sitting**／**seated** in the front row",
+      "the students seating in the front row"
+     ],
+     [
+      "穿制服的人",
+      "a man **wearing**／**dressed in** a uniform",
+      "a man dressing a uniform"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "分詞構句：主詞相同，才能省略",
+   "body": "分詞構句把 when、because、and 等連起來的子句縮短。它沒有自己的主詞，讀者會自動把主要子句的主詞當成做動作的人。",
+   "points": [
+    "步驟：①確認兩邊主詞相同；②去掉連接詞；③去掉重複的主詞；④動詞改分詞，主動用 V-ing，被動用 p.p.。",
+    "放在句尾很常見，表示同時發生或結果：The storm knocked down several trees, **blocking** the road. 111 到 115 年的學測選文，每年都有這種「逗號＋V-ing」。",
+    "為了讓意思清楚，可以留下連接詞：**While cleaning** my room, I found an old photo. **When asked** about it, he smiled. if 也一樣：**If left** in the sun, chocolate melts.（巧克力是被放著的，用 p.p.）",
+    "主詞不同就不能省略。Walking home, **the rain** started. 會變成雨在走路。改寫成 While **I was walking** home, the rain started.",
+    "p.p. 開頭多半省略 being：**Located** near the station, the hotel is always full. 形容詞開頭也是同樣的省略：**Afraid** of the dark, the boy kept a light on.",
+    "例外是說話者的角度，不必和主詞相同：**Generally speaking**、**Judging from** his accent、**Considering** its price、**Given** the weather。"
+   ],
+   "skill": "participle_clause",
+   "figure": {
+    "src": "figures/nonfinite/clause_steps.svg",
+    "alt": "兩個例子：刪去連接詞與相同的主詞，主動改 V-ing，被動留下 p.p."
+   },
+   "table": null
+  },
+  {
+   "title": "比主要動詞更早？被做？加上完成式和被動式",
+   "body": "基本形不夠用時，問兩件事：這個動作比主要動詞早嗎？主詞是被做的嗎？",
+   "points": [
+    "have 表示「更早」，be 表示「被動」，兩個都要就用 have been：**having been p.p.**、**to have been p.p.**。",
+    "兩個動作緊接著發生，用基本形就好：**Opening** the door, he saw a cat. 要強調「做完才……」，或時間明顯較早，用 having p.p.：**Having finished** his homework, he went out.",
+    "110 年第 28 題：冰河已縮小 85%。shrink 在那裡是「自己縮小」，沒有被動，所以答案是 Having；24% 的人多選了 been。",
+    "seem、be said、claim 後面也看時間：She seems **to know** him.（現在認識）／She seems **to have known** him before.（以前認識）",
+    "介系詞後面也有被動：He is afraid of **being laughed** at."
+   ],
+   "skill": "form_time_voice",
+   "figure": null,
+   "table": {
+    "head": [
+     "",
+     "主動",
+     "被動"
+    ],
+    "rows": [
+     [
+      "V-ing，基本形",
+      "**hearing** the news",
+      "**being asked** a question"
+     ],
+     [
+      "V-ing，更早發生",
+      "**having read** the book",
+      "**having been warned** twice"
+     ],
+     [
+      "to V，基本形",
+      "hope **to win**",
+      "hope **to be chosen**"
+     ],
+     [
+      "to V，更早發生",
+      "seem **to have lost** weight",
+      "seem **to have been moved**"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "with＋受詞＋分詞：替主要的畫面加背景",
+   "body": "「with＋受詞＋V-ing／p.p.」說明當時的狀況。受詞做動作用 V-ing，被做用 p.p.。",
+   "points": [
+    "With exams **approaching**, the library is full every night.（考試自己接近，用 V-ing）",
+    "He sat there with his arms **folded**.（手臂被交叉，用 p.p.）",
+    "with 是介系詞，後面不能放帶時態的動詞：with his eyes **were closed** 是錯的，要寫 with his eyes **closed**。",
+    "受詞後面也可以是形容詞、副詞或介系詞片語：with the window **open**、with the lights **on**、with a book **in her hand**。",
+    "寫作文描述圖片時很好用：A boy is sitting on a bench, with his dog **lying** beside him."
+   ],
+   "skill": "with_obj",
+   "figure": null,
+   "table": {
+    "head": [
+     "受詞和動詞的關係",
+     "字形",
+     "例子"
+    ],
+    "rows": [
+     [
+      "樹葉落下（主動）",
+      "V-ing",
+      "with leaves **falling** around them"
+     ],
+     [
+      "門被鎖上（被動）",
+      "p.p.",
+      "with the door **locked**"
+     ],
+     [
+      "燈開著（狀態）",
+      "副詞／形容詞",
+      "with the lights **on**"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "to V 的五個常考句型",
+   "body": "to V 除了接在動詞後，還常表示目的、結果，或修飾名詞和形容詞。",
+   "points": [
+    "目的可以放句首，也可以放後面：**To save** time, we took the train. 否定寫 **in order not to** be late 或 **so as not to** be late，考試寫作避免 to not，也不寫 for not。",
+    "用 to V 表目的，不用 for V-ing：I went there **to buy** milk. 不寫 for buying milk。",
+    "「容易使用」是 easy **to use**，不寫 easy to be used。主詞雖然是被使用的東西，這個句型仍用主動。",
+    "修飾名詞時別漏掉介系詞：a chair **to sit on**、someone **to talk to**、a house **to live in**。",
+    "the first、the last、the only 後面常接 to V：She was the first **to arrive**.",
+    "有些名詞接 to V（attempt、decision、ability、chance），有些接 of V-ing（idea、habit、risk、possibility）：the ability **to read**、the habit **of reading**。"
+   ],
+   "skill": "to_inf",
+   "figure": null,
+   "table": {
+    "head": [
+     "句型",
+     "意思",
+     "例子"
+    ],
+    "rows": [
+     [
+      "(in order) to V、so as to V",
+      "為了",
+      "He whispered **so as not to wake** the baby."
+     ],
+     [
+      "too … to V",
+      "太……而不能",
+      "The soup is **too** hot **to eat**."
+     ],
+     [
+      "… enough to V",
+      "夠……可以",
+      "She is old **enough to vote**."
+     ],
+     [
+      "only to V",
+      "結果卻（出乎意料）",
+      "I ran to the store, **only to find** it closed."
+     ],
+     [
+      "疑問詞＋to V",
+      "該怎麼／該做什麼",
+      "Nobody told me **what to do**."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "真題最常錯在哪裡",
+   "body": "108 到 115 年直接考字形的綜合測驗有六題。答對率最低的兩題，空格都是主要動詞：很多人還沒數主要動詞，就先選了 V-ing，或沒看時態。",
+   "points": [
+    "112 年第 18 題和 108 年第 17 題：句中已有 V-ing 片語，很多人以為動詞有了，其實主要動詞還缺著。108 年那題有 56% 的人選了 continuing；112 年那題選 redistributing 或 being redistributed 的共 43%。",
+    "112 年第 18 題還要看時態：全段用現在式說明一般現象，所以用 redistribute。有 35% 的人選了過去式 redistributed，是最多人選的錯誤選項。",
+    "省時間的做法：先把選項分成「帶時態」和「不帶時態」兩堆，確定骨架缺不缺主要動詞，就能先劃掉一堆。112 年第 18 題缺主要動詞，劃掉 redistributing 和 being redistributed，只剩現在式和過去式要比。-ed 的字兩堆都可能，要放回句子裡看。",
+    "108 年第 22 題和 110 年第 20 題：名詞後面缺分詞，襯衫是被織的、餵鳥器是被裝的，都要 p.p.。",
+    "109 年第 24 題：allow＋受詞＋to V。考的是動詞的規定。",
+    "110 年第 30 題只有 17% 的人答對。if greenhouse gases are left unchecked 是 leave＋受詞＋p.p. 改成的被動，意思是「放著沒人管」；52% 的人選了 kept balanced，結構說得通，但「保持平衡」和前後文的警告相反。結構都對時，就要比意思。",
+    "混合題規定每格只填一個單詞，所以不會是 to V 或 having p.p.。空格要動詞時，只要比原形、帶時態的形式、V-ing、p.p.。",
+    "詞彙題不直接考字形，句子裡卻常有這些結構，例如 111 年第 1 題的 has it delivered（請人送來）、112 年第 4 題的 only to find、114 年第 6 題以 Left 開頭的分詞構句。看不懂結構，就會讀錯意思。"
+   ],
+   "skill": "main_verb",
+   "figure": {
+    "src": "figures/nonfinite/exam_rates.svg",
+    "alt": "六題學測綜合測驗的答對率，和最多人選的錯誤選項所占的比率"
+   },
+   "table": {
+    "head": [
+     "題目",
+     "空格前後的結構",
+     "判斷"
+    ],
+    "rows": [
+     [
+      "112 年第 18 題",
+      "主詞 ___, shifting …",
+      "shifting 是分詞，空格要主要動詞"
+     ],
+     [
+      "108 年第 17 題",
+      "主詞, either refusing … or not having heard …, ___ to V",
+      "兩個逗號之間是補充，空格要主要動詞"
+     ],
+     [
+      "110 年第 28 題",
+      "___ already shrunk by 85% …, 主詞＋will",
+      "縮小在前，又是主動，用 Having p.p."
+     ],
+     [
+      "108 年第 22 題",
+      "observed a … shirt ___ together with …",
+      "襯衫被織，用 p.p."
+     ],
+     [
+      "110 年第 20 題",
+      "in 40 bird feeders ___ throughout the city",
+      "餵鳥器被安裝，用 p.p."
+     ],
+     [
+      "109 年第 24 題",
+      "allowed the water ___ into the air",
+      "allow＋受詞＋to V"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "主要動詞與非限定動詞",
+   "formula": null,
+   "meaning": "主要動詞帶時態，隨主詞和時間改變；to V、V-ing、p.p. 沒有時態。例：The boy **wearing** glasses **is** my brother.",
+   "condition": "be＋V-ing、be＋p.p.、have＋p.p. 合起來才是主要動詞"
+  },
+  {
+   "term": "動名詞當主詞",
+   "formula": null,
+   "meaning": "V-ing 片語當主詞，動詞用單數。例：**Keeping** three cats **takes** time.",
+   "condition": "兩件不同的事用 and 連接時用複數：Reading and swimming **are** my hobbies."
+  },
+  {
+   "term": "虛主詞 it",
+   "formula": null,
+   "meaning": "把 to V 往後放。例：It is important **to sleep** well. It took me an hour **to fix** the bike.",
+   "condition": "評論人的個性用 of：It was careless **of** him to leave the door open. 說明對誰困難用 for：It is hard **for** me to wake up early."
+  },
+  {
+   "term": "虛受詞 it",
+   "formula": null,
+   "meaning": "find／make／think／consider＋it＋形容詞＋to V。例：Smartphones make it easy **to stay** in touch.",
+   "condition": "it 不能省：不寫 make easy to stay"
+  },
+  {
+   "term": "spend 與 take",
+   "formula": null,
+   "meaning": "人 spend 時間／錢 V-ing；事情 take 人 時間 to V。例：I spent two hours **cleaning**. It took me two hours **to clean** the room.",
+   "condition": "spend 後面不接 to V"
+  },
+  {
+   "term": "have trouble／difficulty／fun V-ing",
+   "formula": null,
+   "meaning": "做某事有困難、很開心。例：She had trouble **finding** a seat.",
+   "condition": "中間原本有 in，可以省略，所以用 V-ing"
+  },
+  {
+   "term": "can’t help V-ing",
+   "formula": null,
+   "meaning": "忍不住。例：I couldn’t help **laughing**.",
+   "condition": "can’t help **but** 後面接原形：couldn’t help but **laugh**"
+  },
+  {
+   "term": "be worth V-ing",
+   "formula": null,
+   "meaning": "值得做。例：The museum is worth **visiting**.",
+   "condition": "不寫 worth to visit，也不寫 worth being visited；worthwhile 才說 It is worthwhile **to visit** it."
+  },
+  {
+   "term": "It is no use V-ing／There is no V-ing",
+   "formula": null,
+   "meaning": "做了也沒用／不可能做到。例：It is no use **blaming** others. There is no **telling** what will happen.",
+   "condition": "there is no point (in) V-ing 是「沒有意義」"
+  },
+  {
+   "term": "prevent／stop／keep … from V-ing",
+   "formula": null,
+   "meaning": "阻止……做。例：The fence keeps dogs from **getting** in.",
+   "condition": "keep sb V-ing 沒有 from，意思相反，是「讓人一直做」"
+  },
+  {
+   "term": "used to 三兄弟",
+   "formula": null,
+   "meaning": "used to V 過去常常；be used to V-ing 習慣；be used to V 被用來。例：This knife is used to **cut** bread.",
+   "condition": "看 used 前面有沒有 be，再看主詞是人還是工具"
+  },
+  {
+   "term": "prefer",
+   "formula": null,
+   "meaning": "prefer V-ing to V-ing；would rather V than V。例：I prefer **walking** to **driving**. I would rather **walk** than **drive**.",
+   "condition": "prefer A to B 的 to 是介系詞"
+  },
+  {
+   "term": "使役動詞",
+   "formula": null,
+   "meaning": "make／have／let＋受詞＋原形；get＋受詞＋to V；受詞被做用 p.p.。例：had the printer **fixed**。",
+   "condition": "let 的受詞被做時用 be p.p.：let it **be repaired**；make 的被動要補 to：be made **to wait**"
+  },
+  {
+   "term": "having p.p.",
+   "formula": null,
+   "meaning": "動作比主要動詞更早。例：**Having missed** the last bus, we walked home.",
+   "condition": "兩件事緊接著發生時，V-ing 就夠了；「不」放最前面：**Not having eaten**, he felt weak."
+  },
+  {
+   "term": "情緒分詞",
+   "formula": null,
+   "meaning": "引起感覺的用 -ing，有感覺的用 -ed。例：a **tiring** trip、**tired** passengers。",
+   "condition": "詳細練習在「詞性與字形變化」單元"
+  },
+  {
+   "term": "獨立分詞構句",
+   "formula": null,
+   "meaning": "兩邊主詞不同時，把主詞留下。例：**Weather permitting**, we will camp by the lake.",
+   "condition": "多用於書面；寫作時用 with＋受詞＋分詞或副詞子句較安全"
+  },
+  {
+   "term": "所有格＋動名詞",
+   "formula": null,
+   "meaning": "說明動名詞是誰做的。例：I appreciate **your helping** me.",
+   "condition": "口語也常用受格：Do you mind **me** opening the window?"
+  },
+  {
+   "term": "平行結構",
+   "formula": null,
+   "meaning": "and、or、than、as well as 兩邊用同一種字形。例：She enjoys **singing** and **dancing**.",
+   "condition": "to V and (to) V 的第二個 to 可以省略：to eat and **drink**"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "把括號裡的動詞改成適當的字形。\n(1) She spent the whole afternoon ______ (look) for her lost key.\n(2) Remember ______ (lock) the door when you leave tonight.\n(3) My sister made us ______ (wait) outside her room.\n(4) We are looking forward to ______ (see) the new gym.\n(5) The boy ______ (sit) by the window is my cousin.",
+   "figure": null,
+   "steps": [
+    "五句都已經有主要動詞：spent、Remember、made、are looking、is。所以空格都要用沒有時態的形式。",
+    "(1) spend＋時間＋V-ing：looking。寫 to look 的人把它和 take 混在一起了。",
+    "(2) 今晚離開時才要鎖，還沒發生，用 to lock。寫 locking 會變成「記得鎖過了」。",
+    "(3) make＋受詞＋原形，我們自己等，用 wait。寫 to wait 的人把 make 當成 ask。",
+    "(4) look forward to 後面可以放名詞（the trip），to 是介系詞，用 seeing。",
+    "(5) 男孩做「坐」的動作，用 sitting。寫 sits，句子就有兩個主要動詞。"
+   ],
+   "answer": "(1) looking　(2) to lock　(3) wait　(4) seeing　(5) sitting",
+   "takeaway": "先確認主要動詞有了，再看空格左邊的字有什麼規定。",
+   "skill": "verb_pattern"
+  },
+  {
+   "stem": "The old library, ______ in 1932, still attracts hundreds of visitors every week.\n(A) building　(B) built　(C) was built　(D) to build",
+   "figure": null,
+   "steps": [
+    "主要動詞是 attracts。兩個逗號之間只是補充 library 的資料，空格不能再帶時態。",
+    "圖書館和 build 的關係是「被蓋」，用 p.p.，選 built。原本是 (which was) built in 1932。",
+    "(A) 的錯：想到「進行補充用 V-ing」，沒檢查圖書館不會自己蓋東西。",
+    "(C) 的錯：被動的概念對了，但 was built 是主要動詞，一個子句就有了兩組。前面有 which 才可以這樣寫。",
+    "(D) 的錯：把 to V 當成萬用形式。to V 多半指目的或還沒做的事，和 1932 年已蓋好不合，也缺了被動。"
+   ],
+   "answer": "(B) built",
+   "takeaway": "先數主要動詞，再問名詞是做還是被做。兩步就能選出答案。",
+   "skill": "participle_mod"
+  },
+  {
+   "stem": "Halfway up the trail, we stopped ______ some water because everyone was thirsty.\n(A) drinking　(B) to drink　(C) drink　(D) drank",
+   "figure": null,
+   "steps": [
+    "stopped 是主要動詞。空格表示停下來之後要做的事，也就是目的，用 to drink。",
+    "線索是 because everyone was thirsty：大家口渴，所以停下來喝水。",
+    "(A) 的錯：背了「stop 接 V-ing」就直接選。stopped drinking 是「不喝了」，和口渴矛盾。",
+    "(C) 的錯：照中文「停下來喝水」把兩個動詞直接連在一起。",
+    "(D) 的錯：知道事情在過去，就把兩個動詞都改過去式，忘了中間沒有 and。"
+   ],
+   "answer": "(B) to drink",
+   "takeaway": "stop V-ing 停掉這件事；stop to V 停下來去做這件事。用句中的線索決定。",
+   "skill": "meaning_shift"
+  },
+  {
+   "stem": "Villagers living along the river, having lost their homes in two floods, finally ______ to move to higher ground last spring.\n(A) deciding　(B) having decided　(C) decide　(D) decided",
+   "figure": null,
+   "steps": [
+    "先把補充資料括起來：Villagers (living along the river), (having lost their homes in two floods), finally ______ …",
+    "剩下的骨架是 Villagers finally ______ to move。living 和 having lost 都不是主要動詞，空格就是主要動詞。先劃掉不帶時態的 (A) 和 (B)。",
+    "剩下 decide 和 decided，比時態。句尾的 last spring 是過去時間，用 decided。",
+    "(A) 的錯：看到前面有 living，想跟著用 V-ing，整句就沒有主要動詞了。這和 108 年第 17 題最多人犯的錯一樣。",
+    "(B) 的錯：想和 having lost 對齊，但空格前沒有 and，而且這樣仍然沒有主要動詞。",
+    "(C) 的錯：知道缺主要動詞，主詞 Villagers 是複數也注意到了，卻沒讀到句尾的 last spring。112 年第 18 題也是這樣，找到主要動詞後還要看時態。"
+   ],
+   "answer": "(D) decided",
+   "takeaway": "主詞和動詞離得越遠，越要先括掉中間的分詞片語；找到缺的是主要動詞後，再看時態。",
+   "skill": "main_verb"
+  },
+  {
+   "stem": "Exhausted after the twelve-hour flight, ______.\n(A) the hotel bed looked like heaven to us\n(B) it was hard for us to keep our eyes open\n(C) we fell asleep as soon as we reached the hotel\n(D) our luggage was left in the hotel lobby",
+   "figure": null,
+   "steps": [
+    "開頭的 Exhausted 沒有主詞，會用後面主要子句的主詞。先問：誰累壞了？是我們。",
+    "所以逗號後面的主詞必須是 we，選 (C)。",
+    "(A) 的錯：意思讀起來很順，但主詞是 the hotel bed，變成床累壞了。",
+    "(B) 的錯：看到句中有 for us 就覺得可以。主詞是 it，不是 us。",
+    "(D) 的錯：只看情節合理。主詞是 our luggage，變成行李累壞了；所有格 our 也不能算主詞。"
+   ],
+   "answer": "(C) we fell asleep as soon as we reached the hotel",
+   "takeaway": "看到分詞開頭，就檢查逗號後面的第一個名詞是不是做（或被做）那個動作的人。",
+   "skill": "participle_clause"
+  },
+  {
+   "stem": "______ twice by the same publisher, the young writer decided to print the book herself.\n(A) Rejecting　(B) Having rejected　(C) Having been rejected　(D) To be rejected",
+   "figure": null,
+   "steps": [
+    "主要子句有 decided，空格是分詞構句。主詞是 the young writer。",
+    "作家和 reject 的關係：by the same publisher 說明她「被」退稿，要被動。",
+    "退稿發生在決定自己印書之前，要完成式。兩個合起來：Having been rejected。",
+    "(A) 的錯：只記得分詞構句用 V-ing，沒看 by，意思變成作家拒絕別人。",
+    "(B) 的錯：時間對了，漏了被動。空格後面沒有受詞，也看得出不對。",
+    "(D) 的錯：想到被動，卻用了表示目的的 to V，變成「為了被退稿」。",
+    "補充：寫成 Rejected twice by the same publisher, … 也正確，而且更常見。"
+   ],
+   "answer": "(C) Having been rejected",
+   "takeaway": "分開問兩件事：比較早嗎？加 have。被做嗎？加 be。",
+   "skill": "form_time_voice"
+  },
+  {
+   "stem": "綜合測驗練習（故事為虛構）：依文意選出最適當的答案。\nWhen Lin Mei-ling returned to her hometown, the old night market was dying, with most of the stalls (1) ______ in dust. Friends warned her that, if (2) ______ unchanged, the market would close within a few years. Instead of giving up, she visited the remaining sellers one by one and listened to their ideas. The sellers who agreed to stay, encouraged by her energy, (3) ______ their menus and painted their carts in bright colors. Within a year, the market was crowded again, (4) ______ visitors from cities hours away.\n(1) (A) cover　(B) covering　(C) covered　(D) were covered\n(2) (A) leaving　(B) was left　(C) to leave　(D) left\n(3) (A) updating　(B) updated　(C) having updated　(D) to update\n(4) (A) attracted　(B) attracts　(C) attracting　(D) to be attracted",
+   "figure": null,
+   "steps": [
+    "(1) with＋受詞＋分詞。攤位「被」灰塵蓋住，用 covered。(D) 的錯：中文「攤位被蓋住」是完整的句子，就寫了 were；with 後面不能放主要動詞。(B) 弄反主動和被動。(A) 用了原形，和 let 的句型混在一起。",
+    "(2) if 後面沒有主詞，因為它和後面的 the market 相同，已經省略。沒有主詞，就不能放帶時態的動詞。補回來是 if (it was) left unchanged，市場「被」放著不改變，用 left。(B) 知道是被動，卻留下 was 而沒有主詞；(A) 變成市場自己離開或放著別人，leave 後面也少了受詞；(C) 想到「將要」，但 if 後面不能直接接 to V 表示條件。",
+    "(3) 括掉 who agreed to stay 和 encouraged by her energy，骨架是 The sellers ______ their menus and painted their carts。缺主要動詞，又和 painted 對等，用 updated。(A) 和 (C) 被中間的分詞片語帶走；(D) 想表達目的，但句子沒有主要動詞，也不能和 painted 對等。",
+    "(4) was 是主要動詞，逗號後沒有 and，要用分詞補充結果。市場「吸引」遊客，主動，用 attracting。(A) 變成市場被吸引，而且後面還有受詞 visitors；(B) 多了一個主要動詞；(D) 被動和後面的受詞衝突，也不是目的。"
+   ],
+   "answer": "(1) C　(2) D　(3) B　(4) C",
+   "takeaway": "四格都先看結構：with 後面、if 後面缺主詞、缺主要動詞、逗號後的補充。讀懂骨架，不必靠語感。",
+   "skill": "with_obj"
+  },
+  {
+   "stem": "混合題練習（內容為虛構）：從短文找出最適當的單詞填入摘要，並視需要改變字形。每格限填一個單詞。\nThree years ago, the rooftop of Greenfield High School was nothing but bare concrete. Then the biology club asked for permission to grow vegetables there. Students carried soil up five floors and collected rainwater in large barrels. The first summer was a failure, for strong winds destroyed most of the crops. The members did not quit, however. They put up a fence to protect the garden, switched to tougher varieties, and tried again. Today the school kitchen receives fresh vegetables from the roof twice a week.\n摘要：Twice a week, the school kitchen receives fresh vegetables (1) ______ on the rooftop by the club members. The club succeeded by learning from its failure and by (2) ______ the garden from strong winds with a fence.",
+   "figure": null,
+   "steps": [
+    "(1) 句中已有主要動詞 receives，空格在 vegetables 後面，用分詞。by the club members 說明蔬菜是「被」社員種的，要 p.p.。",
+    "文章說的是 grow vegetables there，grow 的 p.p. 是 grown。",
+    "(1) 常見錯誤：照抄 grow；寫 growing，是沒看到後面的 by，把蔬菜當成自己做動作；寫 grew，是把過去式當成過去分詞，句子會有兩個主要動詞。",
+    "(2) 空格左邊就是介系詞 by，用 V-ing；它也和前面的 by learning … 並列。",
+    "用圍籬擋風，文章用的字是 protect，寫 protecting。常見錯誤：照抄 protect；寫 protected，是只想到事情已經發生。"
+   ],
+   "answer": "(1) grown　(2) protecting",
+   "takeaway": "混合題先用空格前後決定字形，再回文章找字。看到 and，就找它和誰並列。",
+   "skill": "nf_writing"
+  },
+  {
+   "stem": "中譯英：為了減少塑膠垃圾，這家咖啡店鼓勵顧客自備杯子，並提供折扣給願意這麼做的人。",
+   "figure": null,
+   "steps": [
+    "先找主要動詞：「鼓勵」encourages。其他動詞都要換形式，或用 and 連接。",
+    "「為了減少」表目的，用 To reduce plastic waste。寫 For reducing 是照「為了」直接翻成 for。",
+    "「鼓勵顧客自備」：encourage＋受詞＋to V，encourages customers to bring their own cups。",
+    "「並提供折扣」：可以寫 and offers a discount，也可以用分詞 offering a discount。逗號後直接寫 offers 而沒有 and，就會有兩個主要動詞。",
+    "「願意這麼做的人」：those willing to do so，也可以寫 those who are willing to do so。",
+    "最後檢查開頭 To reduce 的主詞：誰要減少垃圾？是 the coffee shop，和主要子句的主詞相同。"
+   ],
+   "answer": "To reduce plastic waste, the coffee shop encourages customers to bring their own cups, offering a discount to those willing to do so.（參考寫法，用 and offers 也正確）",
+   "takeaway": "先決定哪個中文動詞當主要動詞，剩下的再分配 to V、V-ing 或 and。",
+   "skill": "nf_writing"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "句子裡已經有 V-ing，所以動詞有了，空格再填一個 V-ing 或 p.p.。",
+   "why": "沒分清楚「帶時態的動詞」和分詞。108 年第 17 題有 56% 的人這樣錯。",
+   "right": "V-ing 前面沒有 be，就不是主要動詞。把分詞片語括起來，再看骨架缺不缺動詞。"
+  },
+  {
+   "wrong": "看到 to 就接原形：look forward to see you。",
+   "why": "先學到的 to 幾乎都是不定詞。",
+   "right": "用名詞測試。look forward to the party 說得通，to 是介系詞，要寫 seeing。"
+  },
+  {
+   "wrong": "動作發生在過去，所以分詞用 p.p.：The girl sat by the door is my sister.",
+   "why": "把 p.p. 當成過去式。p.p. 說的主要是「被做」，不是「過去」。",
+   "right": "女孩自己坐，用 sitting：The girl **sitting** by the door is my sister."
+  },
+  {
+   "wrong": "Walking into the room, the lights went out.",
+   "why": "中文可以省略主詞，讀者會自己猜是誰；英文會把 the lights 當成走路的人。",
+   "right": "讓主詞一致，或把主詞寫出來：When **I walked** into the room, the lights went out."
+  },
+  {
+   "wrong": "stop 後面一律接 V-ing。",
+   "why": "只背了 stop V-ing 的規則。",
+   "right": "先看意思。「停下來買水」是 stop **to buy** water，to V 表目的。"
+  },
+  {
+   "wrong": "為了＝for，所以寫 He studied hard for passing the exam.",
+   "why": "中文「為了」逐字翻成 for。",
+   "right": "說明人做某事的目的，用 to V：He studied hard **to pass** the exam. for＋V-ing 常用來說東西的用途：a knife for **cutting** bread。"
+  },
+  {
+   "wrong": "My teacher suggested me to join the club.",
+   "why": "套用 ask、tell、advise 的句型。",
+   "right": "suggest 後面不接「人＋to V」。寫 suggested **joining** 或 suggested that I **join**。"
+  },
+  {
+   "wrong": "This app is easy to be used.",
+   "why": "想到 app 是「被使用」的，就加上被動。",
+   "right": "「主詞＋be＋形容詞＋to V」用主動：This app is easy **to use**."
+  },
+  {
+   "wrong": "The hotel locating near the beach is expensive.",
+   "why": "中文「位於」聽起來是主動。",
+   "right": "locate 是「把……設在」，旅館用 **located** near the beach；或用 **lying** near the beach。"
+  },
+  {
+   "wrong": "Being tired, so he went to bed early.",
+   "why": "照中文「因為……所以」兩邊都放連接的字。",
+   "right": "分詞構句已經含有原因，不能再加 so 或 and：**Being tired**, he went to bed early. 也可以只寫 Tired, he …"
+  },
+  {
+   "wrong": "He was made apologize.",
+   "why": "記得 make 後面接原形，改被動時照用。",
+   "right": "改成被動要補 to：He was made **to apologize**."
+  },
+  {
+   "wrong": "Having p.p. 看起來比較高級，所以分詞構句都用它。",
+   "why": "沒有想過時間先後。",
+   "right": "只有動作較早，而且需要強調先後時才用。同時發生就用 V-ing：**Smiling**, she waved to us."
+  },
+  {
+   "wrong": "Collect stamps is my hobby.",
+   "why": "中文「集郵是我的嗜好」，動詞不用變就能當主詞。",
+   "right": "動詞當主詞要改形式：**Collecting** stamps is my hobby."
+  }
+ ],
+ "self_check": [
+  {
+   "q": "She avoided ______ (answer) my question.",
+   "a": "answering",
+   "why": "avoid 後面接 V-ing。寫 to answer 的人常把它和 refuse 混在一起。",
+   "skill": "verb_pattern"
+  },
+  {
+   "q": "They finally managed ______ (open) the window.",
+   "a": "to open",
+   "why": "manage to V 是「設法做到」，和 fail to V 相對。",
+   "skill": "verb_pattern"
+  },
+  {
+   "q": "I’m not used to ______ (sleep) with the light on. 要填什麼？",
+   "a": "sleeping",
+   "why": "be used to 是「習慣」，to 是介系詞。可以換成名詞：I’m not used to the noise.",
+   "skill": "to_prep"
+  },
+  {
+   "q": "My father used to ______ (smoke), but he quit last year. 要填什麼？",
+   "a": "smoke",
+   "why": "used 前面沒有 be，是「過去常常」，接原形。",
+   "skill": "to_prep"
+  },
+  {
+   "q": "“I remember to post the letter” 和 “I remember posting the letter”，哪一句表示信已經寄了？",
+   "a": "remember posting",
+   "why": "V-ing 往回看，是記得做過。remember to post 是記得要去做。",
+   "skill": "meaning_shift"
+  },
+  {
+   "q": "The man ______ (arrest) by the police is a former actor. 用哪個字形？",
+   "a": "arrested",
+   "why": "主要動詞是 is，空格修飾 man。by the police 說明他被逮捕，用 p.p.。",
+   "skill": "participle_mod"
+  },
+  {
+   "q": "The man ______ (stand) at the gate is a former actor. 用哪個字形？",
+   "a": "standing",
+   "why": "男人自己站著，主動用 V-ing。寫 stood 會多一個主要動詞。",
+   "skill": "participle_mod"
+  },
+  {
+   "q": "I need to have my computer ______ (repair).",
+   "a": "repaired",
+   "why": "電腦是被修的。have＋受詞＋p.p. 是「請人做」。",
+   "skill": "obj_comp"
+  },
+  {
+   "q": "The noise kept me ______ (wonder) what was going on.",
+   "a": "wondering",
+   "why": "keep＋受詞＋V-ing，是讓人一直處在某個動作中。",
+   "skill": "obj_comp"
+  },
+  {
+   "q": "When I passed the gym, I heard someone ______ (sing). 選 sing 還是 singing 比較合適？",
+   "a": "singing",
+   "why": "經過時只聽到一段，強調正在進行。hear 後面也可以接原形，但那表示聽完全程。",
+   "skill": "obj_comp"
+  },
+  {
+   "q": "______ (not know) what to say, he kept silent. 怎麼寫？",
+   "a": "Not knowing",
+   "why": "他「不知道」，主動，用 V-ing；not 放最前面，不寫 Knowing not。",
+   "skill": "participle_clause"
+  },
+  {
+   "q": "Seen from the top, the houses look like toys. 為什麼用 Seen，不用 Seeing？",
+   "a": "主詞是 the houses，房子是被看的。",
+   "why": "分詞構句的主動或被動，看主要子句的主詞。若主詞換成 we，就寫 Seeing the houses from the top, we …",
+   "skill": "participle_clause"
+  },
+  {
+   "q": "Riding my bike to school, a dog ran in front of me. 哪裡錯了？",
+   "a": "分詞的主詞會變成 a dog，成了狗在騎車。",
+   "why": "改成 While I was riding my bike to school, a dog ran in front of me.",
+   "skill": "participle_clause"
+  },
+  {
+   "q": "With the deadline ______ (approach), everyone worked late.",
+   "a": "approaching",
+   "why": "期限自己接近，主動，用 V-ing。寫 was approaching 就會在 with 後面放了主要動詞。",
+   "skill": "with_obj"
+  },
+  {
+   "q": "The nurse worked all night with her hair ______ (tie) back.",
+   "a": "tied",
+   "why": "頭髮是被綁起來的，用 p.p.。寫 tying，就變成頭髮在綁東西。",
+   "skill": "with_obj"
+  },
+  {
+   "q": "「剩下的學生」是 the remained students 還是 the remaining students？",
+   "a": "the remaining students",
+   "why": "remain 沒有被動用法，修飾名詞用 remaining。",
+   "skill": "participle_mod"
+  },
+  {
+   "q": "Learning new words ______ (be) easier with pictures. 現在式要填 is 還是 are？",
+   "a": "is",
+   "why": "主詞是「學新單字」這件事，不是 words，用單數。",
+   "skill": "gerund"
+  },
+  {
+   "q": "The print is ______ small for my grandpa ______ read. 兩格各填一個字。",
+   "a": "too、to",
+   "why": "too … to V 是「太……而不能」。後面不必再加 it，因為主詞 the print 就是被讀的東西。",
+   "skill": "to_inf"
+  },
+  {
+   "q": "I opened the gift box, only ______ (discover) that it was empty. 要填什麼？",
+   "a": "to discover",
+   "why": "only to V 表示出乎意料的結果。112 年第 4 題的題幹就用了 only to find。",
+   "skill": "to_inf"
+  },
+  {
+   "q": "He is said ______ (live) in Spain when he was a child. 用 to live 還是 to have lived？",
+   "a": "to have lived",
+   "why": "住在西班牙是小時候，比「據說」更早，用 to have p.p.。",
+   "skill": "form_time_voice"
+  },
+  {
+   "q": "No one likes ______ (treat) unfairly. 被動要怎麼寫？",
+   "a": "being treated 或 to be treated",
+   "why": "人是被對待的，要被動。like 兩種形式都能接，寫 treating 就變成對待別人。",
+   "skill": "form_time_voice"
+  },
+  {
+   "q": "The plan is aimed at both cutting waste and ______ (create) jobs. 要填什麼？",
+   "a": "creating",
+   "why": "both … and 連接 cutting 和空格，兩個都接在介系詞 at 後面，都用 V-ing。寫 creates 的人把它當成主要動詞。",
+   "skill": "nf_writing"
+  },
+  {
+   "q": "The volcano, which has been quiet for decades, ______ (show) signs of life last week. 要填什麼？",
+   "a": "showed",
+   "why": "括掉 which 子句，The volcano 還缺主要動詞；last week 用過去式。",
+   "skill": "main_verb"
+  },
+  {
+   "q": "We regret ______ (inform) you that the concert has been canceled.",
+   "a": "to inform",
+   "why": "通知壞消息的固定說法。regret informing 是「後悔通知過」。",
+   "skill": "meaning_shift"
+  }
+ ],
+ "last_minute": [
+  "動詞空格第一步：這個子句有主要動詞了嗎？沒有，就填帶時態的動詞。",
+  "V-ing 前面沒有 be，就不是主要動詞。先把分詞片語括起來。",
+  "介系詞後面用 V-ing；to 後面能放名詞，它就是介系詞。",
+  "修飾名詞：做動作用 V-ing，被做用 p.p.。p.p. 不等於過去。",
+  "分詞開頭的句子，檢查逗號後的主詞是不是做（或被做）那個動作的人。",
+  "stop、remember、forget：做過的用 V-ing，要去做的用 to V。",
+  "make／have／let＋人＋原形；受詞被做，make／have 用 p.p.，let 用 be p.p.。",
+  "看到 and，先找它和誰並列，字形要一樣。"
+ ],
+ "sources": [
+  "108 至 115 學年度學科能力測驗英文試卷與官方公布的選擇題答對率、選項選答率（站內整理資料，2026-12-24 核對）",
+  "十二年國民基本教育課程綱要語文領域－英語文，文法結構範圍（站內整理的句型清單）",
+  "通行的高中英文文法教材內容；例句、例題與短文皆為自行撰寫"
+ ]
+}

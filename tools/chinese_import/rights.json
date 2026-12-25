@@ -1,0 +1,1013 @@
+{
+ "description": "題本選文的著作權登記：作者權利還在，或還不能確定的，每一筆分開列，站主可以單筆決定或下架。",
+ "fields": {
+  "id": "登記編號",
+  "targets": "篇章 id（p9a、q28a）、篇章的一段（p9a:2）或選項（q28:D）",
+  "authors": "題本印的作者、譯者",
+  "work": "作品；沒有印是 null",
+  "printed": "題本印的出處，照抄、去掉外層括號；沒有印是 null",
+  "status": "protected（作者在世，或過世未滿保護年限）｜confirm（沒有印出處、譯者不明或年限要再查）",
+  "decision": "undecided（還沒決定，照常顯示）｜keep（站主決定保留）｜remove（下架，重跑匯入就會移除內容）",
+  "note": "補充"
+ },
+ "papers": {
+  "gsat-chinese-111": [
+   {
+    "id": "r111-01",
+    "targets": [
+     "q4a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "學者甲、學者乙兩段引文沒有署名，也沒有印出處"
+   },
+   {
+    "id": "r111-02",
+    "targets": [
+     "q5a"
+    ],
+    "authors": [
+     {
+      "name": "王夢鷗",
+      "role": "作者"
+     }
+    ],
+    "work": "《傳統文學論衡‧自序》",
+    "printed": "改寫自王夢鷗《傳統文學論衡‧自序》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r111-03",
+    "targets": [
+     "p9a"
+    ],
+    "authors": [
+     {
+      "name": "簡媜",
+      "role": "作者"
+     }
+    ],
+    "work": "〈迷霧中，呼喚我的名字〉",
+    "printed": "改寫自簡媜〈迷霧中，呼喚我的名字〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r111-04",
+    "targets": [
+     "p14a"
+    ],
+    "authors": [
+     {
+      "name": "張李德和",
+      "role": "作者"
+     }
+    ],
+    "work": "〈畫菊自序〉",
+    "printed": "張李德和〈畫菊自序〉",
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "作者1893–1972年。以過世後50年計，2022年底屆滿；如果保護期改為70年，就還沒屆滿"
+   },
+   {
+    "id": "r111-05",
+    "targets": [
+     "p20a"
+    ],
+    "authors": [],
+    "work": "國定古蹟鄭崇和墓介紹",
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "題本沒有印出處，可能是命題自撰或改寫自公開資料"
+   },
+   {
+    "id": "r111-06",
+    "targets": [
+     "q28a"
+    ],
+    "authors": [
+     {
+      "name": "林語堂",
+      "role": "作者"
+     }
+    ],
+    "work": "〈孤崖一枝花〉",
+    "printed": "改寫自林語堂〈孤崖一枝花〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "作者1976年過世。以過世後50年計，2026年12月31日屆滿，2027年起要重新判斷"
+   },
+   {
+    "id": "r111-07",
+    "targets": [
+     "p35a"
+    ],
+    "authors": [
+     {
+      "name": "強納森‧法蘭岑",
+      "role": "作者"
+     }
+    ],
+    "work": "〈倘若我們不再假裝〉",
+    "printed": "改寫自強納森‧法蘭岑〈倘若我們不再假裝〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "外國作者；中文譯者題本沒有印，要另外確認"
+   }
+  ],
+  "gsat-chinese-112": [
+   {
+    "id": "r112-01",
+    "targets": [
+     "p8a"
+    ],
+    "authors": [],
+    "work": "〈「改變美國自然生態的狼英雄」是事實還是神話？〉",
+    "printed": "改寫自〈「改變美國自然生態的狼英雄」是事實還是神話？〉",
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "題本只印篇名，沒有印作者"
+   },
+   {
+    "id": "r112-02",
+    "targets": [
+     "p10a"
+    ],
+    "authors": [
+     {
+      "name": "歐陽亮",
+      "role": "作者"
+     }
+    ],
+    "work": "〈都是星星惹的禍？木星合土星——歲星犯填星〉",
+    "printed": "改寫自歐陽亮〈都是星星惹的禍？木星合土星——歲星犯填星〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-03",
+    "targets": [
+     "p13a"
+    ],
+    "authors": [
+     {
+      "name": "林文月",
+      "role": "作者"
+     }
+    ],
+    "work": "〈京都的庭園〉",
+    "printed": "改寫自林文月〈京都的庭園〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-04",
+    "targets": [
+     "p21a"
+    ],
+    "authors": [
+     {
+      "name": "葉嘉瑩",
+      "role": "作者"
+     }
+    ],
+    "work": "《論語百則‧前言》",
+    "printed": "改寫自葉嘉瑩《論語百則‧前言》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-05",
+    "targets": [
+     "p23a"
+    ],
+    "authors": [
+     {
+      "name": "黃楷元",
+      "role": "作者"
+     }
+    ],
+    "work": "〈陪蘇東坡一起吃檳榔〉",
+    "printed": "改寫自黃楷元〈陪蘇東坡一起吃檳榔〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-06",
+    "targets": [
+     "p23b"
+    ],
+    "authors": [
+     {
+      "name": "焦桐",
+      "role": "作者"
+     }
+    ],
+    "work": "〈禁忌的親密關係〉",
+    "printed": "改寫自焦桐〈禁忌的親密關係〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-07",
+    "targets": [
+     "q28a"
+    ],
+    "authors": [
+     {
+      "name": "胡晴舫",
+      "role": "作者"
+     }
+    ],
+    "work": "〈祕密〉",
+    "printed": "改寫自胡晴舫〈祕密〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-08",
+    "targets": [
+     "q30a"
+    ],
+    "authors": [
+     {
+      "name": "洪崇傑",
+      "role": "作者"
+     }
+    ],
+    "work": "〈稱仔的彼端——致賴和〉",
+    "printed": "洪崇傑〈稱仔的彼端——致賴和〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "現代詩節錄"
+   },
+   {
+    "id": "r112-09",
+    "targets": [
+     "q30b"
+    ],
+    "authors": [
+     {
+      "name": "解昆樺",
+      "role": "作者"
+     }
+    ],
+    "work": "〈在囚獄中獲致潔淨的光〉",
+    "printed": "解昆樺〈在囚獄中獲致潔淨的光〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "現代詩節錄"
+   },
+   {
+    "id": "r112-10",
+    "targets": [
+     "p31c"
+    ],
+    "authors": [
+     {
+      "name": "徐平",
+      "role": "作者"
+     }
+    ],
+    "work": "〈一個屈原，各自表述——政大廖棟樑揭開屈原的百變面紗〉",
+    "printed": "改寫自徐平〈一個屈原，各自表述——政大廖棟樑揭開屈原的百變面紗〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-11",
+    "targets": [
+     "p33a"
+    ],
+    "authors": [
+     {
+      "name": "陳芳明",
+      "role": "作者"
+     }
+    ],
+    "work": "〈古典是永遠的現代〉",
+    "printed": "改寫自陳芳明〈古典是永遠的現代〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r112-12",
+    "targets": [
+     "p33b"
+    ],
+    "authors": [
+     {
+      "name": "齋藤孝",
+      "role": "作者"
+     },
+     {
+      "name": "莊雅琇",
+      "role": "譯者"
+     }
+    ],
+    "work": "《古典力》",
+    "printed": "改寫自齋藤孝著，莊雅琇譯《古典力》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "原作與中文翻譯是兩份權利"
+   },
+   {
+    "id": "r112-13",
+    "targets": [
+     "p36a"
+    ],
+    "authors": [
+     {
+      "name": "亞當‧格蘭特",
+      "role": "作者"
+     },
+     {
+      "name": "黃翫",
+      "role": "譯者"
+     }
+    ],
+    "work": "《作個原創者》",
+    "printed": "改寫自亞當‧格蘭特著，黃翫譯《作個原創者》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "原作與中文翻譯是兩份權利；同頁的《獅子王》插圖與「創意技能金字塔」另記在圖的 rights_note"
+   }
+  ],
+  "gsat-chinese-113": [
+   {
+    "id": "r113-01",
+    "targets": [
+     "q3a"
+    ],
+    "authors": [
+     {
+      "name": "中島敦",
+      "role": "作者"
+     }
+    ],
+    "work": "〈弟子〉",
+    "printed": "改寫自中島敦〈弟子〉",
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "原作者1942年過世；中文譯者題本沒有印，翻譯的權利要另外確認"
+   },
+   {
+    "id": "r113-02",
+    "targets": [
+     "p6a"
+    ],
+    "authors": [
+     {
+      "name": "鄭至慧",
+      "role": "作者"
+     },
+     {
+      "name": "劉斐玟",
+      "role": "作者"
+     }
+    ],
+    "work": null,
+    "printed": "改寫自鄭至慧、劉斐玟等相關研究報告",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "題本沒有印篇名"
+   },
+   {
+    "id": "r113-03",
+    "targets": [
+     "p9a"
+    ],
+    "authors": [
+     {
+      "name": "柯志杰",
+      "role": "作者"
+     },
+     {
+      "name": "蘇煒翔",
+      "role": "作者"
+     }
+    ],
+    "work": "《字型散步》",
+    "printed": "改寫自柯志杰、蘇煒翔《字型散步》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-04",
+    "targets": [
+     "p11a"
+    ],
+    "authors": [
+     {
+      "name": "單德興",
+      "role": "作者"
+     }
+    ],
+    "work": "〈瘟疫的文學再現與生命反思〉",
+    "printed": "改寫自單德興〈瘟疫的文學再現與生命反思〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-05",
+    "targets": [
+     "p13a"
+    ],
+    "authors": [
+     {
+      "name": "羅景文",
+      "role": "作者"
+     }
+    ],
+    "work": "〈周處傳說探究〉",
+    "printed": "改寫自羅景文〈周處傳說探究〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-06",
+    "targets": [
+     "q15a"
+    ],
+    "authors": [],
+    "work": "電影《周處除三害》簡介",
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "題本沒有印簡介的作者或出處"
+   },
+   {
+    "id": "r113-07",
+    "targets": [
+     "p16a"
+    ],
+    "authors": [
+     {
+      "name": "李渝",
+      "role": "作者"
+     }
+    ],
+    "work": "〈賈政不做夢〉",
+    "printed": "改寫自李渝〈賈政不做夢〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-08",
+    "targets": [
+     "p18a"
+    ],
+    "authors": [
+     {
+      "name": "保羅‧艾克曼",
+      "role": "作者"
+     }
+    ],
+    "work": "《心理學家的面相術》",
+    "printed": "改寫自保羅‧艾克曼《心理學家的面相術》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "外國作者；中文譯者題本沒有印，要另外確認"
+   },
+   {
+    "id": "r113-09",
+    "targets": [
+     "p23a"
+    ],
+    "authors": [
+     {
+      "name": "傅璇琮",
+      "role": "作者"
+     }
+    ],
+    "work": "《唐代科舉與文學》",
+    "printed": "改寫自傅璇琮《唐代科舉與文學》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-10",
+    "targets": [
+     "q28a"
+    ],
+    "authors": [
+     {
+      "name": "戴寶村",
+      "role": "作者"
+     }
+    ],
+    "work": "《臺灣的海洋歷史文化》",
+    "printed": "改寫自戴寶村《臺灣的海洋歷史文化》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r113-11",
+    "targets": [
+     "q29a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "硃砂的多格資料：公告、中醫師說法、古籍、巴寡婦等並列，沒有全部印出處"
+   },
+   {
+    "id": "r113-12",
+    "targets": [
+     "p32a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "甲文（回憶與文學）題本沒有印出處"
+   },
+   {
+    "id": "r113-13",
+    "targets": [
+     "q32a"
+    ],
+    "authors": [
+     {
+      "name": "琦君",
+      "role": "作者"
+     }
+    ],
+    "work": "〈髻〉",
+    "printed": "琦君的〈髻〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "散文首段節錄，出處寫在題幹裡"
+   },
+   {
+    "id": "r113-14",
+    "targets": [
+     "p32b"
+    ],
+    "authors": [
+     {
+      "name": "戴安‧艾克曼",
+      "role": "作者"
+     }
+    ],
+    "work": "《氣味、記憶與愛欲》",
+    "printed": "改寫自戴安‧艾克曼《氣味、記憶與愛欲》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "外國作者；中文譯者題本沒有印，要另外確認"
+   }
+  ],
+  "gsat-chinese-114": [
+   {
+    "id": "r114-01",
+    "targets": [
+     "q3a"
+    ],
+    "authors": [
+     {
+      "name": "聶華苓",
+      "role": "作者"
+     }
+    ],
+    "work": "〈月光‧枯井‧三腳貓〉",
+    "printed": "聶華苓〈月光‧枯井‧三腳貓〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "小說節錄"
+   },
+   {
+    "id": "r114-02",
+    "targets": [
+     "q4a"
+    ],
+    "authors": [
+     {
+      "name": "丘成桐",
+      "role": "作者"
+     }
+    ],
+    "work": "〈數學和中國文學的比較〉",
+    "printed": "改寫自丘成桐〈數學和中國文學的比較〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r114-03",
+    "targets": [
+     "p6a"
+    ],
+    "authors": [
+     {
+      "name": "林文月",
+      "role": "作者"
+     }
+    ],
+    "work": "〈山笑〉",
+    "printed": "改寫自林文月〈山笑〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r114-04",
+    "targets": [
+     "p9a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "甘蔗一文題本沒有印整篇的出處；文中引用的作品分開登記"
+   },
+   {
+    "id": "r114-05",
+    "targets": [
+     "p9a:2"
+    ],
+    "authors": [
+     {
+      "name": "焦桐",
+      "role": "作者"
+     }
+    ],
+    "work": null,
+    "printed": "焦桐",
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "只引一個說法，題本沒有印篇名"
+   },
+   {
+    "id": "r114-06",
+    "targets": [
+     "p9a:2"
+    ],
+    "authors": [
+     {
+      "name": "余光中",
+      "role": "作者"
+     }
+    ],
+    "work": "〈埔里甘蔗〉",
+    "printed": "余光中〈埔里甘蔗〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "現代詩節錄，夾在第二段"
+   },
+   {
+    "id": "r114-07",
+    "targets": [
+     "p9a:3"
+    ],
+    "authors": [
+     {
+      "name": "洪愛珠",
+      "role": "作者"
+     }
+    ],
+    "work": "〈蘆洲老區涼水兩味〉",
+    "printed": "洪愛珠在〈蘆洲老區涼水兩味〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "散文引句，夾在第三段"
+   },
+   {
+    "id": "r114-08",
+    "targets": [
+     "p13a",
+     "p13b",
+     "p13c"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "MBTI 對話與表格，題本沒有印出處，可能是命題自撰"
+   },
+   {
+    "id": "r114-09",
+    "targets": [
+     "p15a"
+    ],
+    "authors": [
+     {
+      "name": "田曉菲",
+      "role": "作者"
+     }
+    ],
+    "work": "《赤壁之戟》",
+    "printed": "改寫自田曉菲《赤壁之戟》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r114-10",
+    "targets": [
+     "p22a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "錢乙與五臟五行的介紹，題本沒有印出處"
+   },
+   {
+    "id": "r114-11",
+    "targets": [
+     "q27a"
+    ],
+    "authors": [
+     {
+      "name": "廖世璋",
+      "role": "作者"
+     },
+     {
+      "name": "徐夢可",
+      "role": "作者"
+     }
+    ],
+    "work": "〈博物館的社會不平等〉、〈博物館觀眾身分的雙重屬性〉",
+    "printed": "改寫自廖世璋〈博物館的社會不平等〉、徐夢可〈博物館觀眾身分的雙重屬性〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "兩篇文章合寫"
+   },
+   {
+    "id": "r114-12",
+    "targets": [
+     "q28a"
+    ],
+    "authors": [
+     {
+      "name": "石守謙",
+      "role": "作者"
+     }
+    ],
+    "work": "〈移動的桃花源——桃花源意象的形塑與在東亞的傳布〉",
+    "printed": "改寫自石守謙〈移動的桃花源——桃花源意象的形塑與在東亞的傳布〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r114-13",
+    "targets": [
+     "p30a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "甲文（晚明文人遊西湖）題本沒有印出處"
+   },
+   {
+    "id": "r114-14",
+    "targets": [
+     "p32a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "三人聊天的情境，題本沒有印出處，可能是命題自撰；引用的〈虯髯客傳〉是唐代作品"
+   }
+  ],
+  "gsat-chinese-115": [
+   {
+    "id": "r115-01",
+    "targets": [
+     "p6a"
+    ],
+    "authors": [
+     {
+      "name": "游旨价",
+      "role": "作者"
+     }
+    ],
+    "work": "《通往世界的植物——臺灣高山植物的時空旅史》",
+    "printed": "改寫自游旨价《通往世界的植物——臺灣高山植物的時空旅史》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r115-02",
+    "targets": [
+     "q8a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "學術論文摘要，題本沒有印作者與篇名"
+   },
+   {
+    "id": "r115-03",
+    "targets": [
+     "p9a"
+    ],
+    "authors": [
+     {
+      "name": "馬丁‧費德",
+      "role": "作者"
+     },
+     {
+      "name": "柯清心",
+      "role": "譯者"
+     }
+    ],
+    "work": "《柯南‧道爾所不知道的福爾摩斯》",
+    "printed": "改寫自馬丁‧費德著，柯清心譯《柯南‧道爾所不知道的福爾摩斯》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "原作與中文翻譯是兩份權利"
+   },
+   {
+    "id": "r115-04",
+    "targets": [
+     "p11a"
+    ],
+    "authors": [
+     {
+      "name": "余英時",
+      "role": "作者"
+     }
+    ],
+    "work": "〈俠與中國文化〉",
+    "printed": "改寫自余英時〈俠與中國文化〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r115-05",
+    "targets": [
+     "p14a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "量詞分類表，題本沒有印出處"
+   },
+   {
+    "id": "r115-06",
+    "targets": [
+     "p16a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "肥皂一文題本沒有印出處；引用的古籍已屆滿"
+   },
+   {
+    "id": "r115-07",
+    "targets": [
+     "p19a"
+    ],
+    "authors": [
+     {
+      "name": "盧慧紋",
+      "role": "作者"
+     }
+    ],
+    "work": "〈興風作浪的浪漫〉",
+    "printed": "改寫自盧慧紋〈興風作浪的浪漫〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r115-08",
+    "targets": [
+     "q28:D"
+    ],
+    "authors": [
+     {
+      "name": "張李德和",
+      "role": "作者"
+     }
+    ],
+    "work": null,
+    "printed": "張李德和",
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "選項引用兩句駢文。作者1893–1972年，以過世後50年計已屆滿；如果保護期改為70年，就還沒屆滿"
+   },
+   {
+    "id": "r115-09",
+    "targets": [
+     "p30a"
+    ],
+    "authors": [
+     {
+      "name": "柯慶明",
+      "role": "作者"
+     }
+    ],
+    "work": "〈「表」、「奏」作為文學類型之美感特質的研究〉",
+    "printed": "改寫自柯慶明〈「表」、「奏」作為文學類型之美感特質的研究〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r115-10",
+    "targets": [
+     "p32a",
+     "p32b"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "「聽見她的聲音」引言與歸有光自述的情境，題本沒有印出處，可能是命題自撰；引用的歸有光文句已屆滿"
+   },
+   {
+    "id": "r115-11",
+    "targets": [
+     "p32d"
+    ],
+    "authors": [
+     {
+      "name": "李欣倫",
+      "role": "作者"
+     }
+    ],
+    "work": "〈水面下〉",
+    "printed": "改寫自李欣倫〈水面下〉",
+    "status": "protected",
+    "decision": "undecided",
+    "note": null
+   },
+   {
+    "id": "r115-12",
+    "targets": [
+     "p32e"
+    ],
+    "authors": [
+     {
+      "name": "曾秋美",
+      "role": "訪問整理"
+     },
+     {
+      "name": "曾林阿珠",
+      "role": "受訪者"
+     }
+    ],
+    "work": "《消失中的台灣阿嬤‧將女兒送養的阿母——曾林阿珠》",
+    "printed": "改寫自曾秋美訪問整理《消失中的台灣阿嬤‧將女兒送養的阿母——曾林阿珠》",
+    "status": "protected",
+    "decision": "undecided",
+    "note": "口述紀錄，內容涉及受訪者的家庭私事"
+   },
+   {
+    "id": "r115-13",
+    "targets": [
+     "q3a"
+    ],
+    "authors": [],
+    "work": null,
+    "printed": null,
+    "status": "confirm",
+    "decision": "undecided",
+    "note": "第3題資料甲（鄭用錫、林占梅的姻親關係），題本沒有印出處，可能是命題自撰"
+   }
+  ]
+ }
+}

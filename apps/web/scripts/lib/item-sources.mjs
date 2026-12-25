@@ -27,6 +27,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊。 */
 export const ITEM_SOURCES_SCRIPT = fileURLToPath(import.meta.url);
@@ -247,7 +248,7 @@ export function readSourceRegistry(file, at = 'data/sources.json') {
   try {
     raw = JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new ItemSourcesError(`${at} 不是合法的 JSON（${err instanceof Error ? err.message : String(err)}）`);
+    throw new ItemSourcesError(`${at} 不是合法的 JSON（${jsonProblem(err)}）`);
   }
   return { exists: true, sources: parseSourceRegistry(raw, at) };
 }

@@ -1,0 +1,477 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-108",
+ "note": "本站自撰詳解。solver_a：只看試題卷解題、全部存檔後才開啟官方選擇（填）題答案。solver_b：第二位解題者在另一個工作階段只看試題卷解題並先存檔，存檔前沒有看詳解、solver_a 與官方答案。第 1–11 題兩份答案都與官方相同。第 12–19 題（非選擇題）官方不公布答案，只比對兩位解題者，全部一致。第 7 題 (1) 的 a 為負是由示意圖兩側的高低判斷，兩位解題者與比對時都另以圖上的曲線做三次擬合核對。比對時另依題本影像逐題核對過題目與詳解。非選擇題的難度是本站估計；「評分重點」由本站依解題步驟整理。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "期望值（離散型隨機變數）",
+   "unit_tags": [
+    "probability",
+    "random_variable"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.8,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：第二次擲銅板是「兩個正面」時額外得到的機會。先算擲一次的期望值，再加上「有機會再擲」帶來的部分。\n\n**詳解**\n\n1. 擲兩枚均勻銅板一次：兩反的機率是 $\\dfrac14$，一正一反是 $\\dfrac12$，兩正是 $\\dfrac14$。\n2. 只看一次投擲拿到的獎金，期望值是$$400\\times\\frac14+800\\times\\frac12+800\\times\\frac14=100+400+200=700$$\n3. 有 $\\dfrac14$ 的機率可以再擲一次。第二次的獎金規則相同，期望值也是 $700$ 元，而且不會有第三次。\n4. 全部獎金的期望值是 $700+\\dfrac14\\times700=700+175=875$ 元。\n\n**答案**：(2)\n\n**驗算（列出所有結果）**：$400$ 元的機率 $\\dfrac14$；$800$ 元的機率 $\\dfrac12$；兩正再兩反得 $1200$ 元，機率 $\\dfrac1{16}$；兩正後不是兩反得 $1600$ 元，機率 $\\dfrac14\\times\\dfrac34=\\dfrac3{16}$。$$100+400+75+300=875$$\n\n**常見錯誤**\n\n- 兩正時只算第二次的獎金，漏掉第一次已經拿到的 $800$ 元。題目寫的是「可得獎金 $800$ 元**並且**獲得再擲一次的機會」。\n- 把一正一反的機率當成 $\\dfrac13$。正反與反正是兩種情形，機率是 $\\dfrac12$。\n- 以為可以一直擲下去，列出 $E=700+\\dfrac14E$，得到約 $933$ 元。題目限制最多擲兩次。",
+   "answer_display": "$875$ 元，選 (2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "指數與對數（位數估計）",
+   "unit_tags": [
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.56,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：指數很大時，分子、分母的 $+1$ 對位數幾乎沒有影響，$\\dfrac{F_{13}}{F_{12}}$ 約等於兩個 $2$ 的次方相除。再取常用對數求位數。\n\n**詳解**\n\n1. 令 $M=2^{(2^{12})}=2^{4096}$。因為 $2^{13}=2\\times2^{12}$，所以 $2^{(2^{13})}=M^2$，$F_{13}=M^2+1$，$F_{12}=M+1$。\n2. 相除：$$\\frac{M^2+1}{M+1}=M-1+\\frac2{M+1}$$ 最後一項在 $0$ 與 $1$ 之間，所以整數部分是 $M-1$。\n3. $\\log M=4096\\log2\\approx4096\\times0.3010\\approx1232.9$，所以 $M$ 約有 $1233$ 位。$M$ 是 $2$ 的次方，不會是 $10$ 的次方，減 $1$ 不會讓位數變少。\n4. 選項中最接近的是 $1200$。\n\n**答案**：(5)\n\n**補充**：用題目給的近似值 $0.3010$ 算出約 $1233$ 位；用更精確的 $\\log2\\approx0.30103$，$4096\\log2\\approx1233.02$，實際是 $1234$ 位。題目問「最接近」，兩者都選 $1200$。\n\n**常見錯誤**\n\n- 把 $2^{(2^{13})}\\div2^{(2^{12})}$ 的指數相除，或寫成 $2^{13-12}$。同底數相除是指數**相減**：$2^{13}-2^{12}=8192-4096=4096$。\n- 把 $2^{(2^{12})}$ 看成 $(2^2)^{12}=2^{24}$。括號在指數上，要先算 $2^{12}=4096$。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "仰角的測量、直角三角形斜邊上的高",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.63,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：塔高固定，離塔底愈近，仰角愈大。仰角最大的 $C$ 就是塔底到線段 $\\overline{AB}$ 的垂足。\n\n**詳解**\n\n1. 設塔底為 $O$，塔高為 $h$。$\\cot\\theta$ 是 $\\tan\\theta$ 的倒數，由 $\\tan14^\\circ=\\dfrac h{\\overline{OA}}$ 得 $\\overline{OA}=h\\cot14^\\circ\\approx4.01h$；同理 $\\overline{OB}=h\\cot18^\\circ30'\\approx2.99h$。\n2. $A$ 在正南方、$B$ 在正東方，所以 $\\angle AOB=90^\\circ$。由畢氏定理，$(4.01h)^2+(2.99h)^2=65^2$。$4.01^2+2.99^2\\approx25.02$，開根號約 $5.00$，所以 $h\\approx13.0$。\n3. 在地面上的 $C$ 點，仰角的正切是 $\\dfrac h{\\overline{OC}}$。$\\overline{OC}$ 最小時仰角最大，所以 $\\overline{OC}\\perp\\overline{AB}$。直角三角形斜邊上的垂足一定落在斜邊內，符合「在線段上」。\n4. 用面積求斜邊上的高：$$\\overline{OC}=\\frac{\\overline{OA}\\times\\overline{OB}}{\\overline{AB}}\\approx\\frac{4.01\\times2.99\\times13.0^2}{65}\\approx31.2$$\n\n**答案**：(3)\n\n**快速估算**：$4.01:2.99$ 很接近 $4:3$，所以三角形接近 $3:4:5$。斜邊 $65$ 時兩股約 $52$ 和 $39$，斜邊上的高是 $\\dfrac{52\\times39}{65}=31.2$。\n\n**常見錯誤**\n\n- 算出 $\\overline{AB}$ 中點到塔底的距離 $\\dfrac{65}2=32.5$，選了 (4)。直角三角形斜邊上最近的點是垂足，只有等腰時才是中點。\n- 把 $\\cot$ 當成 $\\tan$，寫成 $\\overline{OA}=\\dfrac h{4.01}$。仰角小表示離塔遠，$\\overline{OA}$ 應該比 $h$ 長。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "multi",
+   "unit": "圓的方程式、弦的中垂線",
+   "unit_tags": [
+    "circle",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.31,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：通過兩定點的圓有無限多個，圓心都在兩點連線段的中垂線上。把圓心用一個參數表示，五個選項就能逐一檢查。\n\n**詳解**\n\n1. 設 $P(7,0)$、$Q\\left(0,\\dfrac72\\right)$。中點是 $\\left(\\dfrac72,\\dfrac74\\right)$，直線 $PQ$ 的斜率是 $-\\dfrac12$，所以中垂線斜率是 $2$：$$y=2x-\\frac{21}4$$\n2. 圓心寫成 $\\left(t,\\,2t-\\dfrac{21}4\\right)$，$t$ 是任意實數，半徑 $R$ 滿足$$R^2=(t-7)^2+\\left(2t-\\frac{21}4\\right)^2$$\n3. $\\overline{PQ}=\\sqrt{49+\\dfrac{49}4}=\\dfrac{7\\sqrt5}2$。弦長不超過直徑，所以 $R$ 最小是 $\\dfrac{7\\sqrt5}4\\approx3.91$，這時 $\\overline{PQ}$ 是直徑。\n\n**選項分析**\n\n- (1) 錯：最小半徑約 $3.91$，小於 $5$。\n- (2) 對：半徑最小時 $\\overline{PQ}$ 是直徑。原點 $O$ 滿足 $\\angle POQ=90^\\circ$，直徑所對的圓周角是直角，所以圓通過原點。\n- (3) 錯：直線 $PQ$ 是 $x+2y=7$，和 $x+2y=6$ 平行。圓心往右上方移得夠遠時，圓在直線 $PQ$ 左下方只剩很薄的一片，碰不到 $x+2y=6$。例如圓心 $\\left(\\dfrac{27}2,\\dfrac{87}4\\right)$（$t=\\dfrac{27}2$）：$R=\\sqrt{515.3125}\\approx22.70$，圓心到直線 $x+2y=6$ 的距離是 $\\dfrac{51}{\\sqrt5}\\approx22.81>R$，沒有交點。\n- (4) 錯：取 $t=1$，圓心是 $\\left(1,-\\dfrac{13}4\\right)$，在第四象限。\n- (5) 對：圓心在第三象限時 $t<0$，所以 $(t-7)^2>49$，$\\left(2t-\\dfrac{21}4\\right)^2>\\dfrac{441}{16}$。$$R^2>49+\\frac{441}{16}=\\frac{1225}{16}=\\left(\\frac{35}4\\right)^2$$ $R>8.75>8$。\n\n**答案**：(2)(5)\n\n**常見錯誤**\n\n- 選了 (3) 的考生超過七成。只畫半徑小的圓，會覺得弦旁邊的平行線一定被切到。「一定有交點」這類敘述，要試圓心在很遠處的極端情形。\n- (4) 只畫一條往右上方的中垂線，沒有往左下延伸。它的 $y$ 截距是 $-\\dfrac{21}4$，會經過第一、四、三象限。",
+   "answer_display": "(2)(5)",
+   "check": {
+    "official": "2,5",
+    "solver_a": "2,5",
+    "solver_b": "2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "古典機率、獨立事件與互斥事件",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.5,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：把 $6$ 顆球看成都不同，任何一顆球出現在第一個、第二個位置的機會都相等。「獨立」看機率相乘，「互斥」看能不能同時發生，兩個觀念不要混在一起。\n\n**詳解**\n\n1. 設 $A$ 為第一顆是紅球，$B$ 為第二顆是紅球。$P(A)=\\dfrac26=\\dfrac13$。\n2. 分第一顆是不是紅球：$P(B)=\\dfrac26\\times\\dfrac15+\\dfrac46\\times\\dfrac25=\\dfrac{10}{30}=\\dfrac13$。\n3. $P(A\\cap B)=\\dfrac26\\times\\dfrac15=\\dfrac1{15}$。\n\n**選項分析**\n\n- (1) 對：$P(A)=P(B)=\\dfrac13$。\n- (2) 錯：$P(A)P(B)=\\dfrac19\\ne\\dfrac1{15}=P(A\\cap B)$，不獨立。\n- (3) 錯：第一顆是紅球、第二顆是白球或藍球，兩件事可以同時發生，機率是 $\\dfrac26\\times\\dfrac45=\\dfrac4{15}>0$，不互斥。\n- (4) 錯：前兩顆都是紅球的機率是 $\\dfrac1{15}$，都是白球的機率是 $\\dfrac36\\times\\dfrac25=\\dfrac15$。\n- (5) 對：前三顆都是白球的機率是 $\\dfrac36\\times\\dfrac25\\times\\dfrac14=\\dfrac1{20}$。三顆顏色都不同就是紅、白、藍各一，有 $3!$ 種順序，機率是 $3!\\times\\dfrac{2\\times3\\times1}{6\\times5\\times4}=\\dfrac3{10}$，$\\dfrac1{20}<\\dfrac3{10}$。\n\n**答案**：(1)(5)\n\n**常見錯誤**\n\n- (1) 覺得第一顆取走後袋中的球變了，第二顆的機率就不同。在不知道第一顆結果的情況下，第二顆是紅球的機率仍是 $\\dfrac13$，和抽籤的先後不影響機會一樣。\n- (2) 由 (1) 的機率相等就推論獨立。獨立要檢查 $P(A\\cap B)=P(A)P(B)$；取後不放回，第一顆是紅球時，第二顆是紅球的機率降為 $\\dfrac15$。\n- (3) 「紅球」和「白球或藍球」要是同一次取球才互斥，這裡是不同的兩次。",
+   "answer_display": "(1)(5)",
+   "check": {
+    "official": "1,5",
+    "solver_a": "1,5",
+    "solver_b": "1,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "數列的極限（夾擠定理）",
+   "unit_tags": [
+    "limits_series",
+    "sequence"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.34,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：把不等式連起來：$a_1<b_1^2<a_2<b_2^2<a_3<\\cdots$。整串愈來愈大，並且趨近 $4$。注意題目控制的是 $b_n^2$，沒有控制 $b_n$ 的正負。\n\n**詳解**\n\n1. 由 $a_n<b_n^2<a_{n+1}$ 得 $a_n<a_{n+1}$，$\\langle a_n\\rangle$ 遞增。\n2. 遞增數列趨近 $4$，每一項都小於 $4$。因為如果某一項 $a_k\\ge4$，則 $a_{k+1}>4$，後面各項都不小於 $a_{k+1}$，極限就會大於 $4$，矛盾。\n3. $\\displaystyle\\lim_{n\\to\\infty}a_n=\\lim_{n\\to\\infty}a_{n+1}=4$，$b_n^2$ 夾在中間，由夾擠定理得 $\\displaystyle\\lim_{n\\to\\infty}b_n^2=4$。\n\n**選項分析**\n\n- (1) 錯：前面幾項可以很小。取 $a_n=4-\\dfrac4n$、$b_n=\\sqrt{4-\\dfrac4{n+\\frac12}}$，條件都成立，但 $a_1=0$、$a_2=2$，都不大於 $3$。\n- (2) 錯：由步驟 2，所有項都小於 $4$。\n- (3) 對：$b_n^2<a_{n+1}<b_{n+1}^2$。\n- (4) 對：由步驟 3。\n- (5) 錯：把 (1) 的例子改成 $b_n=(-1)^n\\sqrt{4-\\dfrac4{n+\\frac12}}$，$b_n^2$ 不變，條件仍成立。但 $b_n$ 在接近 $2$ 與接近 $-2$ 之間來回，極限不存在。\n\n**答案**：(3)(4)\n\n**常見錯誤**\n\n- 有一半的考生選了 (5)。由 $b_n^2\\to4$ 只能推得 $|b_n|\\to2$，$b_n$ 每一項的正負可以自由選。\n- (1) 把「極限是 $4$」想成「每一項都接近 $4$」。極限只說明 $n$ 很大以後的情形。",
+   "answer_display": "(3)(4)",
+   "check": {
+    "official": "3,4",
+    "solver_a": "3,4",
+    "solver_b": "3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "三次函數的圖形（極值與反曲點）",
+   "unit_tags": [
+    "polynomial",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.61,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$x=0$ 附近的圖形直接告訴我們 $c$ 和 $b$ 的正負：$c=f'(0)$ 是切線斜率，$2b=f''(0)$ 決定開口方向。$a$ 的正負則看最低點左右兩側哪邊比較陡。\n\n**詳解**\n\n1. $f'(x)=3ax^2+2bx+c$，$f''(x)=6ax+2b$，所以 $f'(0)=c$，$f''(0)=2b$。\n2. 圖形在 $x=0$ 處正在上升，所以 $c>0$；在這附近開口向上，所以 $b>0$。\n3. 設最低點在 $x=x_0$，由圖 $-2<x_0<0$，最低點的 $y$ 坐標 $m>0$。因為 $f'(x_0)=0$，以 $x_0$ 為中心展開沒有一次項：$$f(x_0+t)=at^3+pt^2+m$$ 往右 $t$ 與往左 $t$ 的高度差是 $f(x_0+t)-f(x_0-t)=2at^3$。\n4. 由圖，$x_0$ 約在 $-0.4$ 到 $-0.5$ 之間，離 $x=-2$ 和 $x=1$ 差不多遠，但左端明顯比右端高，表示左側比較陡。在圖上取離最低點**同樣遠**的左右兩點來量（例如各約 $1.4$ 單位），也是左邊那點較高。所以 $2at^3<0$，$a<0$。\n\n**選項分析**\n\n- (1) 錯：由步驟 4，$a<0$。\n- (2) 對：$b>0$。\n- (3) 對：$c>0$。\n- (4) 錯：$x_0$ 是局部極小點，極小值 $m>0$。三次函數的極大值比極小值大，兩個極值都是正的，圖形只穿過 $x$ 軸一次，$f(x)=0$ 只有一個實根。\n- (5) 對：反曲點在極大點與極小點的正中間，高度也是極大值與極小值的平均。兩個極值都是正的，所以反曲點的 $y$ 坐標為正。\n\n**答案**：(2)(3)(5)\n\n**補充**：$a<0$ 時，圖形從左上往下，經過圖中的最低點後上升到右邊的極大點，再往下走。唯一的實根在圖示範圍的右邊。反曲點的 $x$ 坐標是 $-\\dfrac b{3a}>0$，圖示範圍內圖形一直向上彎，所以反曲點不在圖中間。\n\n**常見錯誤**\n\n- (1) 看到圖形開口向上、右端往上，就以為 $a>0$。三次函數只畫出一段時，不能用這一段的走向判斷最高次項係數，$x$ 往左右無限延伸的部分沒有畫出來。\n- 把 $f(0)=2$ 當成最低點。圖形的最低點在 $y$ 軸左側，$x=0$ 時已經在上升，所以 $c>0$ 而不是 $c=0$。",
+   "answer_display": "(2)(3)(5)",
+   "check": {
+    "official": "2,3,5",
+    "solver_a": "2,3,5",
+    "solver_b": "2,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "平面向量的內積、長度與夾角",
+   "unit_tags": [
+    "vector_plane",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.31,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：把一個向量移到等號右邊再平方，就能用長度都是 $1$ 求出另外兩個向量的內積。單位向量的內積就是夾角的餘弦。\n\n**詳解**\n\n1. 移項：$2\\overrightarrow{OA}+3\\overrightarrow{OB}=-4\\overrightarrow{OC}$。兩邊取長度平方：$4+9+12\\,\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=16$，得 $\\cos\\angle AOB=\\dfrac14$。\n2. $3\\overrightarrow{OB}+4\\overrightarrow{OC}=-2\\overrightarrow{OA}$：$9+16+24\\cos\\angle BOC=4$，得 $\\cos\\angle BOC=-\\dfrac78$。\n3. $2\\overrightarrow{OA}+4\\overrightarrow{OC}=-3\\overrightarrow{OB}$：$4+16+16\\cos\\angle AOC=9$，得 $\\cos\\angle AOC=-\\dfrac{11}{16}$。\n\n**選項分析**\n\n- (1) 對：$\\left|2\\overrightarrow{OA}+3\\overrightarrow{OB}\\right|=\\left|-4\\overrightarrow{OC}\\right|=4$。\n- (2) 錯：$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\dfrac14>0$。\n- (3) 錯：在 $0^\\circ$ 到 $180^\\circ$ 之間，餘弦愈小角愈大。$-\\dfrac78<-\\dfrac{11}{16}<\\dfrac14$，所以 $\\angle BOC$ 最大，$\\angle AOB$ 最小。\n- (4) 錯：$\\overline{AB}^2=1+1-2\\times\\dfrac14=\\dfrac32$，$\\overline{AB}=\\sqrt{\\dfrac32}\\approx1.22<\\dfrac32$。\n- (5) 對：$\\sin\\angle AOB=\\sqrt{1-\\dfrac1{16}}=\\dfrac{\\sqrt{15}}4$，$\\sin\\angle AOC=\\sqrt{1-\\dfrac{121}{256}}=\\dfrac{3\\sqrt{15}}{16}$。兩邊都是 $\\dfrac{3\\sqrt{15}}4$。\n\n**答案**：(1)(5)\n\n**另解（(5) 看 $y$ 坐標）**：$A(1,0)$ 的 $y$ 坐標是 $0$，所以 $3y_B+4y_C=0$，$3|y_B|=4|y_C|$。在單位圓上，$|y_B|=\\sin\\angle AOB$，$|y_C|=\\sin\\angle AOC$，馬上得到 (5)。\n\n**常見錯誤**\n\n- (3) 看到 $\\overrightarrow{OB}$、$\\overrightarrow{OC}$ 的係數比較大，就以為兩者靠得近。三個向量的和要是零向量，係數大的兩個反而要接近反方向，才能互相抵消。\n- (4) 把 $\\overline{AB}^2=\\dfrac32$ 看成 $\\overline{AB}=\\dfrac32$，忘了開根號。",
+   "answer_display": "(1)(5)",
+   "check": {
+    "official": "1,5",
+    "solver_a": "1,5",
+    "solver_b": "1,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "矩陣的運算（坐標變換）",
+   "unit_tags": [
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.84,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把舊坐標 $\\begin{bmatrix}r\\\\s\\end{bmatrix}$ 和新坐標 $\\begin{bmatrix}1\\\\-2\\end{bmatrix}$ 代入，矩陣乘開後就是二元一次方程組。\n\n**詳解**\n\n1. 代入：$$\\begin{bmatrix}1\\\\-2\\end{bmatrix}=\\begin{bmatrix}1&0\\\\-1&2\\end{bmatrix}\\begin{bmatrix}r\\\\s\\end{bmatrix}+\\begin{bmatrix}-2\\\\3\\end{bmatrix}=\\begin{bmatrix}r-2\\\\-r+2s+3\\end{bmatrix}$$\n2. 第一列：$r-2=1$，$r=3$。\n3. 第二列：$-3+2s+3=-2$，$s=-1$。\n\n**答案**：$(r,s)=(3,-1)$（⑨ 填 $3$，⑩ 填 $-$，⑪ 填 $1$）\n\n**驗算**：$r-2=1$；$-r+2s+3=-3-2+3=-2$，正確。\n\n**常見錯誤**\n\n- 把新、舊坐標弄反，用 $(1,-2)$ 當舊坐標代進去，得到 $(-1,-2)$。題目給的 $(1,-2)$ 是變換**後**的結果。\n- 用反矩陣解題時忘了先減去 $\\begin{bmatrix}-2\\\\3\\end{bmatrix}$。",
+   "answer_display": "$(3,-1)$",
+   "check": {
+    "official": {
+     "9-1": "3",
+     "9-2": "-",
+     "9-3": "1"
+    },
+    "solver_a": {
+     "9-1": "3",
+     "9-2": "-",
+     "9-3": "1"
+    },
+    "solver_b": {
+     "9-1": "3",
+     "9-2": "-",
+     "9-3": "1"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "對數的運算、直線的斜率",
+   "unit_tags": [
+    "exp_log",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.51,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：斜率是 $2$、長度是 $\\sqrt5$，可以先求出兩點的水平差和鉛直差，再用對數把鉛直差換成 $\\dfrac ba$ 的倍數。\n\n**詳解**\n\n1. 設水平差 $b-a=d>0$。斜率是 $2$，所以鉛直差 $s-r=2d$。\n2. $\\overline{AB}=\\sqrt{d^2+(2d)^2}=\\sqrt5\\,d=\\sqrt5$，所以 $d=1$，即 $b-a=1$，$s-r=2$。\n3. $s-r=\\log_2b-\\log_2a=\\log_2\\dfrac ba=2$，所以 $\\dfrac ba=4$，$b=4a$。\n4. 代入 $b-a=1$：$3a=1$，$a=\\dfrac13$，$b=\\dfrac43$。\n\n**答案**：$(a,b)=\\left(\\dfrac13,\\dfrac43\\right)$（⑫ 填 $1$，⑬ 填 $3$，⑭ 填 $4$，⑮ 填 $3$）\n\n**驗算**：$a<b$，兩數都是正數，真數條件成立；$\\log_2\\dfrac43-\\log_2\\dfrac13=\\log_24=2$，斜率是 $\\dfrac21=2$。\n\n**常見錯誤**\n\n- 把 $\\log_2b-\\log_2a$ 寫成 $\\log_2(b-a)$。對數相減是真數**相除**。\n- 由 $\\log_2\\dfrac ba=2$ 得到 $\\dfrac ba=2$。要用 $2^2=4$。",
+   "answer_display": "$(a,b)=\\left(\\dfrac13,\\dfrac43\\right)$",
+   "check": {
+    "official": {
+     "10-1": "1",
+     "10-2": "3",
+     "10-3": "4",
+     "10-4": "3"
+    },
+    "solver_a": {
+     "10-1": "1",
+     "10-2": "3",
+     "10-3": "4",
+     "10-4": "3"
+    },
+    "solver_b": {
+     "10-1": "1",
+     "10-2": "3",
+     "10-3": "4",
+     "10-4": "3"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "複數的極式（旋轉）與複數平面",
+   "unit_tags": [
+    "complex_numbers"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.09,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$0$ 是中間的頂點，它和左右兩個頂點的距離相等，夾角是正六邊形的內角 $120^\\circ$。所以第三個頂點可以由 $z$ 繞原點旋轉 $120^\\circ$ 得到。旋轉方向由「順時針」這個條件決定。\n\n**詳解**\n\n1. 設 $w=z+5-2\\sqrt3\\,i$。正六邊形邊長相等，$|z|=|w|$；內角是 $120^\\circ$，所以 $w$ 是 $z$ 繞原點旋轉 $120^\\circ$ 或 $-120^\\circ$。\n2. 判斷方向：順時針繞行時，六邊形的內部在行進方向的**右手邊**。由 $z$ 走到 $0$ 再走到 $w$，站在 $0$ 看，內角從 $w$ 的方向順時針轉到 $z$ 的方向。所以由 $z$ 的方向**逆時針**轉 $120^\\circ$ 是 $w$ 的方向。可以用簡單的位置檢查：若 $z$ 在原點左方，由左往右走到 $0$，內部在下方，$w$ 要在右下方；由 $180^\\circ$ 逆時針轉 $120^\\circ$ 是 $300^\\circ$，正是右下方。\n3. 所以$$z+5-2\\sqrt3\\,i=z(\\cos120^\\circ+i\\sin120^\\circ)=z\\left(-\\frac12+\\frac{\\sqrt3}2i\\right)$$\n4. 移項：$z\\left(-\\dfrac32+\\dfrac{\\sqrt3}2i\\right)=5-2\\sqrt3\\,i$。\n5. 分子、分母同乘共軛複數。分母是 $\\left(\\dfrac32\\right)^2+\\left(\\dfrac{\\sqrt3}2\\right)^2=3$：$$z=\\frac{(5-2\\sqrt3\\,i)\\left(-\\frac32-\\frac{\\sqrt3}2i\\right)}3$$\n6. 分子的實部是 $5\\times\\left(-\\dfrac32\\right)-(-2\\sqrt3)\\times\\left(-\\dfrac{\\sqrt3}2\\right)=-\\dfrac{15}2-3=-\\dfrac{21}2$，所以 $z$ 的實部是 $-\\dfrac{21}2\\div3=-\\dfrac72$。\n\n**答案**：$-\\dfrac72$（⑯ 填 $-$，⑰ 填 $7$，⑱ 填 $2$）\n\n**驗算**：虛部是 $\\dfrac13\\left(-\\dfrac{5\\sqrt3}2+3\\sqrt3\\right)=\\dfrac{\\sqrt3}6$，所以 $z=-\\dfrac72+\\dfrac{\\sqrt3}6i$，$w=\\dfrac32-\\dfrac{11\\sqrt3}6i$。$|z|^2=\\dfrac{49}4+\\dfrac1{12}=\\dfrac{37}3$，$|w|^2=\\dfrac94+\\dfrac{121}{12}=\\dfrac{37}3$，長度相等。$z$ 在原點左方、$w$ 在右下方，符合順時針的順序。\n\n**常見錯誤**\n\n- 看到「順時針」就乘上 $-120^\\circ$ 的旋轉，得到實部 $-\\dfrac32$。這個答案也剛好填得進格子，不會發現錯誤，一定要畫圖判斷。順時針是指**頂點的繞行順序**，和「站在 $0$ 從 $z$ 轉到 $w$」的方向相反。\n- 旋轉角用成 $60^\\circ$。$60^\\circ$ 是外角或中心角，這裡 $0$ 是頂點，不是中心，要用內角 $120^\\circ$。",
+   "answer_display": "$-\\dfrac72$",
+   "check": {
+    "official": {
+     "11-1": "-",
+     "11-2": "7",
+     "11-3": "2"
+    },
+    "solver_a": {
+     "11-1": "-",
+     "11-2": "7",
+     "11-3": "2"
+    },
+    "solver_b": {
+     "11-1": "-",
+     "11-2": "7",
+     "11-3": "2"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "空間向量的內積",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：內積等於兩向量長度的乘積再乘上夾角的餘弦。\n\n**詳解**\n\n1. $|\\overrightarrow{OA}|=\\sqrt{1^2+(\\sqrt2)^2+1^2}=\\sqrt4=2$。\n2. $\\overrightarrow{OA}\\cdot\\overrightarrow{OP}=|\\overrightarrow{OA}||\\overrightarrow{OP}|\\cos60^\\circ=2\\times2\\times\\dfrac12=2$。\n\n**答案**：$2$\n\n**常見錯誤**\n\n- 忘了把 $\\sqrt2$ 平方，把 $|\\overrightarrow{OA}|$ 算成 $\\sqrt{2+\\sqrt2}$。\n- 想先求出 $P$ 的坐標再算內積。$P$ 有無限多個，但內積只要長度和夾角就能求出。\n\n**評分重點（本站整理）**\n\n- 求出 $|\\overrightarrow{OA}|=2$。\n- 用內積定義得到 $\\overrightarrow{OA}\\cdot\\overrightarrow{OP}=2$。",
+   "answer_display": "$2$",
+   "check": {
+    "official": null,
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "平面方程式",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：把 $P$ 的坐標設成 $(x,y,z)$，第 (1) 小題的內積寫成坐標，就是一個三元一次方程式，也就是平面。\n\n**詳解**\n\n1. 設 $P(x,y,z)$，則 $\\overrightarrow{OP}=(x,y,z)$。\n2. 由 (1)，$\\overrightarrow{OA}\\cdot\\overrightarrow{OP}=2$，即 $1\\cdot x+\\sqrt2\\cdot y+1\\cdot z=2$。\n3. 這是法向量為 $\\overrightarrow{OA}=(1,\\sqrt2,1)$ 的平面。滿足條件的 $P$ 都在這個平面上。\n\n**答案**：$E:x+\\sqrt2\\,y+z=2$\n\n**補充**：滿足條件的 $P$ 還要符合 $|\\overrightarrow{OP}|=2$，所以這些點形成平面 $E$ 上的一個圓，不是整個平面。圓上有不共線的三點，因此 $E$ 只有一個。\n\n**常見錯誤**\n\n- 寫成 $x+\\sqrt2\\,y+z=0$。這是過原點、垂直 $\\overrightarrow{OA}$ 的平面，代表夾角是 $90^\\circ$。\n- 把 $x^2+y^2+z^2=4$ 當成答案。那是長度條件，圖形是球面，不是平面。\n\n**評分重點（本站整理）**\n\n- 設 $P(x,y,z)$，把 (1) 的內積寫成坐標式。\n- 得到 $x+\\sqrt2\\,y+z=2$（或等價的方程式）。",
+   "answer_display": "$x+\\sqrt2\\,y+z=2$",
+   "check": {
+    "official": null,
+    "solver_a": "x+√2y+z=2",
+    "solver_b": "x+√2y+z=2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "空間中的直線（兩平面的交線）",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$Q$ 和 $\\overrightarrow{OA}$、$\\overrightarrow{OB}$ 的夾角各給出一個平面，兩個平面的交線就是 $L$。\n\n**詳解**\n\n1. 設 $Q(x,y,z)$。和 (1)、(2) 相同，$\\overrightarrow{OQ}$ 與 $\\overrightarrow{OA}$ 夾 $60^\\circ$，得 $x+\\sqrt2\\,y+z=2$。\n2. $|\\overrightarrow{OB}|=2$，所以 $\\overrightarrow{OB}\\cdot\\overrightarrow{OQ}=2\\times2\\times\\dfrac12=2$，即 $2x=2$，$x=1$。\n3. $L$ 是這兩個平面的交線。把 $x=1$ 代入第一式，得 $\\sqrt2\\,y+z=1$。令 $y=t$，$z=1-\\sqrt2\\,t$，所以$$L:\\begin{cases}x=1\\\\y=t\\\\z=1-\\sqrt2\\,t\\end{cases}\\quad(t\\text{ 為實數})$$\n4. 方向向量是 $(0,1,-\\sqrt2)$。\n\n**答案**：$(0,1,-\\sqrt2)$（任何非零實數倍都可以）\n\n**另解（外積）**：$L$ 同時垂直兩個法向量，方向向量可以取$$(1,\\sqrt2,1)\\times(1,0,0)=(0,1,-\\sqrt2)$$\n\n**常見錯誤**\n\n- 直接用 $\\overrightarrow{OA}+\\overrightarrow{OB}$ 當方向。這個向量在兩向量所張的平面上，而 $L$ 和兩個法向量都**垂直**。\n- 外積的 $y$ 分量正負號寫錯。可以用內積檢查：$(0,1,-\\sqrt2)\\cdot(1,\\sqrt2,1)=\\sqrt2-\\sqrt2=0$。\n\n**評分重點（本站整理）**\n\n- 由與 $\\overrightarrow{OB}$ 的夾角得到 $x=1$。\n- 說明 $L$ 是 $x+\\sqrt2\\,y+z=2$ 與 $x=1$ 的交線。\n- 用參數式或外積求出方向向量 $(0,1,-\\sqrt2)$（或其非零實數倍）。",
+   "answer_display": "$(0,1,-\\sqrt2)$（或其非零實數倍）",
+   "check": {
+    "official": null,
+    "solver_a": "(0,1,−√2)",
+    "solver_b": "(0,1,−√2)（或其非零倍數）",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "直線的參數式與向量長度",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$L$ 上的點只滿足兩個內積條件，還要加上 $|\\overrightarrow{OQ}|=2$，才是真正的 $Q$。\n\n**詳解**\n\n1. 由 (3)，設 $Q(1,t,1-\\sqrt2\\,t)$。\n2. $|\\overrightarrow{OQ}|=2$，所以 $1+t^2+(1-\\sqrt2\\,t)^2=4$。\n3. 展開整理：$1+t^2+1-2\\sqrt2\\,t+2t^2=4$，$3t^2-2\\sqrt2\\,t-2=0$。\n4. 用公式解：判別式是 $(2\\sqrt2)^2+24=32$，$$t=\\frac{2\\sqrt2\\pm4\\sqrt2}6=\\sqrt2\\ \\text{或}\\ -\\frac{\\sqrt2}3$$\n5. $t=\\sqrt2$ 時 $z=1-2=-1$；$t=-\\dfrac{\\sqrt2}3$ 時 $z=1+\\dfrac23=\\dfrac53$。\n\n**答案**：$Q$ 是 $(1,\\sqrt2,-1)$ 或 $\\left(1,-\\dfrac{\\sqrt2}3,\\dfrac53\\right)$\n\n**驗算**：長度平方分別是 $1+2+1=4$ 與 $1+\\dfrac29+\\dfrac{25}9=4$。與 $\\overrightarrow{OA}$ 的內積分別是 $1+2-1=2$ 與 $1-\\dfrac23+\\dfrac53=2$，與 $\\overrightarrow{OB}$ 的內積都是 $2$，夾角都是 $60^\\circ$。\n\n**常見錯誤**\n\n- 展開 $(1-\\sqrt2\\,t)^2$ 時漏掉中間項 $-2\\sqrt2\\,t$。\n- 只寫出一個點。二次方程式有兩個解，都符合條件，題目要的是**所有** $Q$ 點。\n\n**評分重點（本站整理）**\n\n- 用 $L$ 的參數式表示 $Q$，列出 $|\\overrightarrow{OQ}|=2$ 的方程式。\n- 正確化簡並解出兩個參數值。\n- 寫出兩個 $Q$ 點的坐標。",
+   "answer_display": "$(1,\\sqrt2,-1)$、$\\left(1,-\\dfrac{\\sqrt2}3,\\dfrac53\\right)$",
+   "check": {
+    "official": null,
+    "solver_a": "(1,√2,−1)、(1,−√2/3,5/3)",
+    "solver_b": "(1,√2,−1)、(1,−√2/3,5/3)",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "定積分的性質",
+   "unit_tags": [
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：令 $x=1$，積分的上、下限相同，積分值是 $0$。\n\n**詳解**\n\n1. 把 $x=1$ 代入等式：$$1\\cdot f(1)=3-2+1+\\int_1^1f(t)\\,dt$$\n2. $\\displaystyle\\int_1^1f(t)\\,dt=0$，所以 $f(1)=2$。\n\n**答案**：$f(1)=2$\n\n**常見錯誤**\n\n- 代入 $x=0$ 想消去左邊。等式只說在 $x\\ge1$ 時成立，而且代 $x=0$ 會留下 $\\displaystyle\\int_1^0f(t)\\,dt$，得不到 $f(1)$。\n\n**評分重點（本站整理）**\n\n- 代入 $x=1$，並知道 $\\displaystyle\\int_1^1f(t)\\,dt=0$。\n- 得到 $f(1)=2$。",
+   "answer_display": "$2$",
+   "check": {
+    "official": null,
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "微積分基本定理、乘法的導函數",
+   "unit_tags": [
+    "derivatives",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：等式裡有上限是 $x$ 的積分，兩邊微分就能去掉積分符號。左邊是 $x$ 和 $f(x)$ 相乘，要用乘法的微分公式。\n\n**詳解**\n\n1. 左邊微分：$\\left[xf(x)\\right]'=f(x)+xf'(x)$。\n2. 右邊微分：由微積分基本定理，$\\left[\\displaystyle\\int_1^xf(t)\\,dt\\right]'=f(x)$，所以右邊是 $12x^3-6x^2+2x+f(x)$。\n3. 兩邊消去 $f(x)$：$xf'(x)=12x^3-6x^2+2x$。\n4. 對 $x>1$，$x\\ne0$，兩邊除以 $x$：$f'(x)=12x^2-6x+2$。\n5. $f'(x)$ 和 $12x^2-6x+2$ 都是多項式，在 $x>1$ 的無限多個點上相等，所以對所有實數 $x$ 都相等。\n\n**答案**：$f'(x)=12x^2-6x+2$\n\n**常見錯誤**\n\n- 左邊只寫成 $xf'(x)$ 或 $f'(x)$，漏掉乘法微分公式的 $f(x)$。\n- 把積分的導函數寫成 $f(x)-f(1)$。下限是常數，微分後只有 $f(x)$。\n\n**評分重點（本站整理）**\n\n- 左邊用乘法的微分公式得到 $f(x)+xf'(x)$。\n- 右邊用微積分基本定理得到 $f(x)$。\n- 消去後得到 $f'(x)=12x^2-6x+2$。",
+   "answer_display": "$f'(x)=12x^2-6x+2$",
+   "check": {
+    "official": null,
+    "solver_a": "12x²−6x+2",
+    "solver_b": "12x²−6x+2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "constructed",
+   "unit": "多項式的反導函數",
+   "unit_tags": [
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：由 $f'(x)$ 求反導函數會多一個常數，用第 (1) 小題的 $f(1)=2$ 決定它。\n\n**詳解**\n\n1. $f'(x)=12x^2-6x+2$，所以 $f(x)=4x^3-3x^2+2x+C$。\n2. $f(1)=4-3+2+C=3+C=2$，得 $C=-1$。\n\n**答案**：$f(x)=4x^3-3x^2+2x-1$\n\n**驗算**：左邊 $xf(x)=4x^4-3x^3+2x^2-x$。右邊的積分是 $\\left[t^4-t^3+t^2-t\\right]_1^x=x^4-x^3+x^2-x$，加上 $3x^4-2x^3+x^2$ 得 $4x^4-3x^3+2x^2-x$，兩邊相等。\n\n**常見錯誤**\n\n- 忘了常數 $C$，寫成 $4x^3-3x^2+2x$。這個函數在 $x=1$ 的值是 $3$，和 (1) 不合。\n\n**評分重點（本站整理）**\n\n- 積分得到 $4x^3-3x^2+2x+C$。\n- 用 $f(1)=2$ 求出 $C=-1$，寫出 $f(x)$。",
+   "answer_display": "$f(x)=4x^3-3x^2+2x-1$",
+   "check": {
+    "official": null,
+    "solver_a": "4x³−3x²+2x−1",
+    "solver_b": "4x³−3x²+2x−1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "constructed",
+   "unit": "定積分、勘根定理與函數的遞增",
+   "unit_tags": [
+    "integrals",
+    "limits_continuity",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：「恰有一個」要分兩件事證明：**存在**用勘根定理（連續函數的中間值），**唯一**用遞增。\n\n**詳解**\n\n1. 令 $F(a)=\\displaystyle\\int_0^af(x)\\,dx=\\left[x^4-x^3+x^2-x\\right]_0^a=a^4-a^3+a^2-a$。\n2. **存在**：$F(1)=1-1+1-1=0<1$，$F(2)=16-8+4-2=10>1$。$F$ 是多項式函數，處處連續，所以在 $1$ 與 $2$ 之間至少有一個 $a$ 使 $F(a)=1$。\n3. **唯一**：$F'(a)=f(a)$。先看 $f$ 在 $a>1$ 的正負。$f'(x)=12x^2-6x+2$ 的判別式是 $36-96=-60<0$，首項係數為正，所以 $f'(x)>0$ 恆成立，$f$ 遞增。\n4. 因此 $a>1$ 時 $f(a)>f(1)=2>0$，即 $F'(a)>0$，$F$ 在 $a\\ge1$ 時嚴格遞增，$F(a)=1$ 在 $a>1$ 最多只有一個解。\n5. 由 2、4，恰有一個大於 $1$ 的實數 $a$ 滿足 $\\displaystyle\\int_0^af(x)\\,dx=1$。\n\n**答案**：如上，得證。\n\n**另解（不用微分證明唯一）**：$F(a)=a(a-1)(a^2+1)$。$a>1$ 時，$a$、$a-1$、$a^2+1$ 都是正數，而且都隨 $a$ 增大而增大，所以乘積 $F(a)$ 嚴格遞增。\n\n**常見錯誤**\n\n- 只證明 $F(1)<1<F(2)$ 就下結論。這只說明**至少**有一個解，還要說明遞增才能得到恰有一個。\n- 把 $f$ 的遞增直接當成 $F$ 的遞增。$F$ 遞增要看 $F'=f$ 是不是**正的**，所以要用到 $f(1)=2>0$。\n- 想把 $a$ 解出來。$a^4-a^3+a^2-a-1=0$ 沒有有理數解，題目也只要求證明。\n\n**評分重點（本站整理）**\n\n- 正確求出 $F(a)=a^4-a^3+a^2-a$。\n- 用 $F(1)<1$、$F(2)>1$（或其他適當的點）與連續性說明至少有一解。\n- 說明 $a>1$ 時 $F'(a)=f(a)>0$，$F$ 遞增。\n- 結合兩者，得到恰有一個 $a$。",
+   "answer_display": "證明題：$\\displaystyle\\int_0^af(x)\\,dx=1$ 在 $a>1$ 恰有一解",
+   "check": {
+    "official": null,
+    "solver_a": "F(a)=a⁴−a³+a²−a；F(1)=0<1<F(2)=10，且 a>1 時 F'(a)=f(a)>0，由勘根定理與遞增得恰有一個",
+    "solver_b": "證明題：F(a)=a⁴−a³+a²−a，F(1)=0<1<F(2)=10，且 F′=f>0 於 x≥1，故恰一解（a≈1.2906）",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

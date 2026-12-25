@@ -104,8 +104,10 @@ const WORD = encodeURIComponent('abandon|v.|4');
 const ROUTES: readonly (readonly [who: Who, urls: readonly string[]])[] = [
   ['anon', ['/', '/words', '/words?tab=study', '/words?tab=quiz', '/words?tab=mistakes', `/words?word=${WORD}`, '/words?handout=1']],
   ['anon', ['/practice', '/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed', '/practice/reading/basic', '/practice/vocabulary/basic', '/practice/word-bank/advanced']],
-  ['anon', ['/exams', '/exams?year=115', '/math', '/social', '/science', '/mock']],
-  ['anon', ['/exams/gsat-115', '/mock/gsat-115', '/math/gsat-matha-113', '/social/gsat-social-113', '/science/gsat-nat-115', '/math/units', '/social/units', '/math/units?unit=real_numbers', '/science/units/science/phy_newton', '/exams/no-such-exam']],
+  ['anon', ['/exams', '/exams?year=115', '/math', '/chinese', '/social', '/science', '/mock']],
+  ['anon', ['/exams/gsat-115', '/mock/gsat-115', '/math/gsat-matha-113', '/social/gsat-social-113', '/science/gsat-nat-115', '/math/units', '/social/units', '/math/units?unit=real_numbers', '/science/units/science/phy_newton', '/chinese/gsat-chinese-115', '/exams/no-such-exam']],
+  // 單元複習：清單、單元頁、考前重點、練習、今天的複習與還沒開放的頁。
+  ['anon', ['/review', '/review?s=ch', '/review/ma/exp_log', '/review/zh/classical_core', '/review/ma/exp_log/practice', '/review/ma/exp_log/practice?tier=basic&test=1', '/review/last', '/review/today', '/review/plan', '/review/ma/exp_log/lesson', '/foundation']],
   ['anon', ['/writing', '/translation', '/composition', '/zh-writing', '/writing/translation', '/writing/essay', '/writing/translation/ai', '/writing/essay/ai', '/writing/essay/gsat-115', '/writing/translation/gsat-115']],
   ['anon', ['/settings', '/about', '/privacy', '/terms', '/chat', '/account', '/assistant', '/ai/apply', '/no-such-page']],
   ['student', ['/', '/writing', '/zh-writing', '/writing/essay/gsat-115', '/writing/translation/gsat-115', `/writing/essay/ai/${BANK_CP_CODE}`, `/writing/translation/ai/${BANK_TR_CODE}`, '/writing/essay/custom', '/writing/essay/exemplars', '/zh-writing/nope', '/writing/essay/exemplars/nope']],
@@ -115,7 +117,7 @@ const ROUTES: readonly (readonly [who: Who, urls: readonly string[]])[] = [
 ];
 
 /** 只有一兩句話和一個按鈕的頁（文意選填的右欄是短單字）：右邊本來就沒有東西，只檢查置中、頁尾與左緣。 */
-const SHORT = new Set(['/assistant/mistakes', '/practice/word-bank/advanced', '/zh-writing/nope', '/writing/essay/exemplars/nope', '/account/welcome', '/exams/no-such-exam', '/no-such-page', '/account', '/chat']);
+const SHORT = new Set(['/review/today', '/review/plan', '/review/ma/exp_log/lesson', '/review/ma/exp_log/practice', '/foundation', '/assistant/mistakes', '/practice/word-bank/advanced', '/zh-writing/nope', '/writing/essay/exemplars/nope', '/account/welcome', '/exams/no-such-exam', '/no-such-page', '/account', '/chat']);
 
 test.beforeEach(({ page: _page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-ui', '測試自己指定視窗');
@@ -128,6 +130,8 @@ for (const [who, urls] of ROUTES) {
     const problems: string[] = [];
     for (const url of urls) {
       await open(page, url);
+      // 單元頁：收合的重點、必背、例題也要量。
+      if (/^\/review\/\w+\/\w+$/.test(url)) await page.locator('main details').evaluateAll((all) => all.forEach((d) => ((d as HTMLDetailsElement).open = true)));
       problems.push(...(await problemsAt(page, url, SHORT.has(url) && !(url === '/chat' && who !== 'anon'))));
     }
     expect(problems).toEqual([]);
@@ -232,6 +236,7 @@ const SESSIONS: readonly (readonly [url: string, start: string | null])[] = [
   ['/math/gsat-matha-113', '開始作答'],
   ['/social/gsat-social-113', '開始作答'],
   ['/science/gsat-nat-115', '開始作答'],
+  ['/chinese/gsat-chinese-115', '開始作答'],
   ['/practice/reading/basic', null],
   ['/practice/vocabulary/basic', null],
 ];
@@ -284,7 +289,7 @@ for (const [url, start] of SESSIONS) {
 }
 
 const GROUPS: readonly (readonly [name: string, urls: readonly string[]])[] = [
-  ['歷屆試題', ['/exams', '/math', '/social', '/science', '/mock']],
+  ['歷屆試題', ['/exams', '/math', '/chinese', '/social', '/science', '/mock']],
   ['題型練習', ['/practice', '/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed']],
   ['英文作文的三個來源', ['/writing/essay', '/writing/essay/ai', '/writing/essay/custom']],
   ['中譯英的兩個來源', ['/writing/translation', '/writing/translation/ai']],
@@ -310,10 +315,10 @@ for (const [name, urls] of GROUPS) {
   });
 }
 
-test('歷屆試題：側邊欄的順序和頁面上的分頁相同（英文、數學、社會、自然、模擬考）', async ({ page }) => {
+test('歷屆試題：側邊欄的順序和頁面上的分頁相同（英文、數學、國文、社會、自然、模擬考）', async ({ page }) => {
   await backendFor(page, 'anon');
   await open(page, '/exams');
-  const order = ['/exams', '/math', '/social', '/science', '/mock'];
+  const order = ['/exams', '/math', '/chinese', '/social', '/science', '/mock'];
   const hrefs = (scope: string) => page.locator(scope).evaluateAll((as, want) => as.map((a) => a.getAttribute('href') ?? '').filter((h) => want.includes(h)), order);
   expect(await hrefs('aside[data-sidebar] a')).toEqual(order);
   expect(await hrefs('main nav a')).toEqual(order);

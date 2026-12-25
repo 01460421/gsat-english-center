@@ -1,0 +1,1427 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-phy-105",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "兩種波走的距離相同，時間差來自波速不同。把時間差寫成距離的式子就能解。",
+   "steps": [
+    "設距離為$d$。P波需時$\\frac{d}{9000}$秒，S波需時$\\frac{d}{5000}$秒。",
+    "S波晚12秒到：$\\frac{d}{5000}-\\frac{d}{9000}=12$。",
+    "左邊通分得$\\frac{4d}{45000}$，所以$d=\\frac{12\\times45000}{4}=1.35\\times10^{5}\\ \\mathrm{m}=135\\ \\mathrm{km}$。",
+    "驗算：P波走15秒、S波走27秒，剛好差12秒。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。8 km只會造成約0.7秒的時間差。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。60 km是把12秒當成S波的行進時間，$5000\\times12$。但12秒是兩波的時間差。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。90 km造成的時間差是$18-10=8$秒，不是12秒。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。135 km時兩波各需15秒與27秒，差12秒。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。255 km造成的時間差約22.7秒。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把速度差直接乘以時間，算成$(9000-5000)\\times12=48\\ \\mathrm{km}$。兩波走的時間不同，不能這樣乘，要先各自寫出時間再相減。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "兩端固定的弦，相鄰兩節點的距離是半個波長。有幾個腹點，弦長就是幾個半波長。",
+   "steps": [
+    "兩端固定，所以兩端都是節點。",
+    "相鄰兩節點之間有一個腹點，長度是$\\frac{\\lambda}{2}$。",
+    "三個腹點代表弦上有三段：$L=3\\times\\frac{\\lambda}{2}$。",
+    "解得$\\lambda=\\frac{2}{3}L$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$\\frac{1}{3}L$是一段的長度，也就是半個波長，還要乘以2。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。三段共長$L$，每段$\\frac{\\lambda}{2}=\\frac{L}{3}$，所以$\\lambda=\\frac{2}{3}L$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$\\lambda=L$時弦上有兩段，只有兩個腹點。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。把$L=\\frac{3}{2}\\lambda$顛倒了。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$\\lambda=3L$時半波長是$1.5L$，比弦還長，弦上連一段都放不下。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把一段的長度當成一個波長，算成$\\frac{1}{3}L$。駐波的一段只有半個波長。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "聲速的單位是公尺／秒。先看$k$與$m$能組出什麼單位，再補上長度$d$。",
+   "steps": [
+    "力常數$k$的單位是$\\mathrm{N/m}=\\mathrm{kg/s^2}$。",
+    "$\\frac{k}{m}$的單位是$\\mathrm{1/s^2}$，所以$\\sqrt{\\frac{k}{m}}$的單位是$\\mathrm{1/s}$。",
+    "乘以間距$d$（公尺），$d\\sqrt{\\frac{k}{m}}$的單位就是$\\mathrm{m/s}$，和速度相同。",
+    "因次分析只能判斷「可能」的形式，不能決定前面沒有單位的係數。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。單位是$\\mathrm{m\\times\\frac{1}{s}=m/s}$，和速度相同。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$\\sqrt{mk}$的單位是$\\mathrm{kg/s}$，乘以$d$是$\\mathrm{kg\\cdot m/s}$，那是動量的單位。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$\\frac{dm}{k}$的單位是$\\mathrm{m\\cdot s^2}$，開根號後不是速度。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。單位是$\\mathrm{m/s^2}$，那是加速度。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。單位是$\\mathrm{kg^2/(m\\cdot s^2)}$，還留有質量，不是速度。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "漏掉根號選(D)。$\\frac{k}{m}$帶有「秒平方」，要開根號才會剩下「秒」。也可以用物理想：彈簧越硬、質量越小，波傳得越快。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "平均速度等於總位移除以總時間，位移就是$v$–$t$圖下的面積。",
+   "steps": [
+    "圖形是梯形，下底為$T$，上底為等速段$\\frac{T}{2}-\\frac{T}{4}=\\frac{T}{4}$，高為$V$。",
+    "面積（總位移）$=\\frac{1}{2}\\left(T+\\frac{T}{4}\\right)V=\\frac{5}{8}VT$。",
+    "平均速度$=\\frac{5VT/8}{T}=\\frac{5}{8}V$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。位移要是$\\frac{1}{3}VT$才會是這個值，比圖形面積小很多。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。只有圖形是三角形（沒有等速段）時才是$\\frac{V}{2}$。這裡有一段等速，會比$\\frac{V}{2}$大。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。梯形面積$\\frac{5}{8}VT$除以全程時間$T$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。把上底誤看成$\\frac{T}{2}$時會得到$\\frac{3V}{4}$。上底是由$\\frac{T}{4}$到$\\frac{T}{2}$，只有$\\frac{T}{4}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。位移要是$\\frac{4}{5}VT$才會是這個值。圖中的梯形面積只有$\\frac{5}{8}VT$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把三段的平均速度$\\frac{V}{2}$、$V$、$\\frac{V}{2}$直接相加除以3，得$\\frac{2V}{3}$。三段花的時間不一樣，要用總位移除以總時間。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "損耗的力學能等於初態的總力學能減去末態的總力學能。以地面為位能零點最方便。",
+   "steps": [
+    "質量換成$0.600\\ \\mathrm{kg}$，以地面為位能零點。",
+    "初態：位能$0.600\\times10\\times100=600\\ \\mathrm{J}$，動能$\\frac{1}{2}\\times0.600\\times10^2=30\\ \\mathrm{J}$，共630 J。",
+    "落地前瞬間：位能0，動能$\\frac{1}{2}\\times0.600\\times40^2=480\\ \\mathrm{J}$。",
+    "損耗$630-480=150\\ \\mathrm{J}$，是空氣阻力作負功造成的。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。只損耗80 J時，落地動能是550 J，速率約43 m/s，比測得的40 m/s快。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$630-480=150\\ \\mathrm{J}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。損耗220 J時，落地動能剩410 J，速率約37 m/s，和測得的40 m/s不合。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。損耗300 J時，落地動能剩330 J，速率約33 m/s，和測得的40 m/s不合。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。損耗的能量不可能比原有的630 J還多。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "忘記一開始已有30 J的動能，算成$600-480=120\\ \\mathrm{J}$。拋出時雖然是水平方向，仍然有動能。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "萬有引力提供向心力。先把速率、加速度、週期、面積速率都寫成軌道半徑$r$的式子，再比大小。",
+   "steps": [
+    "由$\\frac{GMm}{r^2}=\\frac{mv^2}{r}$得$v=\\sqrt{\\frac{GM}{r}}$，$r$大則$v$小。",
+    "向心加速度$a=\\frac{GM}{r^2}$，$r$大則$a$小。",
+    "單位時間掃過的面積是$\\frac{\\pi r^2}{T}=\\frac{1}{2}rv=\\frac{1}{2}\\sqrt{GMr}$，$r$大則面積大。",
+    "甲的軌道半徑較大，所以速率較小、加速度較小、單位時間掃過的面積較大。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$v=\\sqrt{\\frac{GM}{r}}$，甲的半徑大，速率較小。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$a=\\frac{GM}{r^2}$，甲的半徑大，加速度較小。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。同步衛星的週期和地球的「自轉」週期相同，約一天；公轉週期是一年。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。單位時間掃過的面積是$\\frac{1}{2}\\sqrt{GMr}$，半徑大的甲較大。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。等面積定律說的是「同一顆」衛星在相同時間掃過相同面積，不同軌道的衛星不相等。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「掃過面積」就想到等面積定律而選(E)。這個定律只比較同一個軌道上的不同時刻，不能拿來比較兩顆衛星。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "平均作用力等於動量變化除以接觸時間。球反向飛出，速度變化是兩個速率相加。",
+   "steps": [
+    "以飛出方向為正：初速$-80\\ \\mathrm{km/h}$，末速$+100\\ \\mathrm{km/h}$。",
+    "速度變化$100-(-80)=180\\ \\mathrm{km/h}=\\frac{180}{3.6}=50\\ \\mathrm{m/s}$。",
+    "動量變化$0.050\\times50=2.5\\ \\mathrm{kg\\cdot m/s}$。",
+    "平均作用力$\\frac{2.5}{0.10}=25\\ \\mathrm{N}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。是正確值的2倍，速度變化要有$100\\ \\mathrm{m/s}=360\\ \\mathrm{km/h}$才行。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。40 N需要速度變化$80\\ \\mathrm{m/s}=288\\ \\mathrm{km/h}$，但這裡只有180 km/h。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。35 N需要速度變化$70\\ \\mathrm{m/s}=252\\ \\mathrm{km/h}$，但這裡只有180 km/h。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。30 N需要速度變化$60\\ \\mathrm{m/s}=216\\ \\mathrm{km/h}$，但這裡只有180 km/h。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$\\frac{0.050\\times50}{0.10}=25\\ \\mathrm{N}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把速度變化算成$100-80=20\\ \\mathrm{km/h}$，只得到約2.8 N。球的方向相反，速度的正負號也相反，相減後變成相加。另外別忘了時速要除以3.6換成公尺／秒。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "等速上升時，馬達多供應的電功率等於顧客重力位能增加的功率。只有鉛直方向的速度會增加位能。",
+   "steps": [
+    "顧客重量$55\\times10=550\\ \\mathrm{N}$。",
+    "手扶梯沿斜面的速率是0.40 m/s，鉛直分速$0.40\\times\\sin30^\\circ=0.20\\ \\mathrm{m/s}$。",
+    "每秒增加的位能$550\\times0.20=110\\ \\mathrm{W}$。",
+    "由$P=IV$，增加的電流至少$\\frac{110}{220}=0.50\\ \\mathrm{A}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。只夠供應22 W，不足110 W。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。只夠供應66 W，不足110 W。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$\\frac{110\\ \\mathrm{W}}{220\\ \\mathrm{V}}=0.50\\ \\mathrm{A}$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。對應154 W，比至少需要的110 W多。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。對應198 W。若誤用$\\cos30^\\circ$會得到約0.87 A，看起來接近這個選項。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "漏乘$\\sin30^\\circ$會得到1.0 A，誤用$\\cos30^\\circ$會得到約0.87 A。重力只在鉛直方向作用，要用鉛直分速。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "保守力等於位能曲線斜率的負值：$F=-\\frac{\\Delta U}{\\Delta x}$。拋物線的斜率是$x$的一次函數，所以力是直線。",
+   "steps": [
+    "拋物線可寫成$U=\\frac{1}{2}k(x-x_0)^2+U_0$，其中$k>0$。",
+    "力是斜率的負值：$F=-k(x-x_0)$，是斜率為負的直線。",
+    "$x<x_0$時曲線往下降、斜率為負，所以$F>0$；$x>x_0$時$F<0$；$x=x_0$時$F=0$。",
+    "力永遠把質點推回最低點$x_0$，就像彈簧的回復力，圖形是(A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。左正右負、在$x_0$為零的直線，符合$F=-k(x-x_0)$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這是斜率本身，漏了負號。照這張圖，質點會被推離$x_0$，但$x_0$是位能最低點，應該被推回來。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。只畫出力的量值，右半邊的方向錯了。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。把位能的形狀照抄成力。拋物線的斜率是直線，不是拋物線。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。力在左右兩邊都是負的，左半邊的方向錯了，形狀也不是直線。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "忘了負號而選(B)。檢查方法：位能像山谷，把球放在谷的左側，它會往右滾，所以左側的力要是正的。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "物體有向上的加速度，繩張力大於物體的重量。張力作用在內軸上，力臂是內軸半徑$r$。",
+   "steps": [
+    "對物體列式：$T-mg=m(0.2g)$，得$T=1.2mg$。",
+    "懸掛物體的繩子繞在內軸上，張力對$O$點的力臂是$r=\\frac{R}{2}$。",
+    "力矩$=Tr=1.2mg\\times\\frac{R}{2}=0.6mgR$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。張力的作用線沒有通過$O$點，力矩不是零。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$1.2mg\\times\\frac{R}{2}=0.6mgR$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。把力臂當成外輪半徑$R$。懸掛物體的繩子繞在內軸上。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。力臂是$\\frac{R}{2}$，力矩要到$1.6mgR$，張力得是$3.2mg$，但張力只有$1.2mg$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。力臂是$\\frac{R}{2}$，力矩要到$2.0mgR$，張力得是$4mg$，但張力只有$1.2mg$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "兩個地方容易出錯：把張力直接當成$mg$，會得到$0.5mgR$；把力臂當成$R$，會選(C)。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "黏在一起的碰撞動量守恆，但動能有損失。損失的動能全部用來熔化冰和雪。",
+   "steps": [
+    "動量守恆：$0.200\\times30=(0.200+0.300)v$，得$v=12\\ \\mathrm{m/s}$。",
+    "碰撞前動能$\\frac{1}{2}\\times0.200\\times30^2=90\\ \\mathrm{J}$，碰撞後動能$\\frac{1}{2}\\times0.500\\times12^2=36\\ \\mathrm{J}$。",
+    "損失$90-36=54\\ \\mathrm{J}$。",
+    "溫度一直是0℃，熱量全部用於熔化：$\\frac{54}{336}\\approx0.16\\ \\mathrm{g}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。只需約4.7 J，遠小於損失的54 J。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$\\frac{54\\ \\mathrm{J}}{336\\ \\mathrm{J/g}}\\approx0.16\\ \\mathrm{g}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。需要約806 J，比原有的動能90 J還多，不可能。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。需要約1411 J，比原有的動能還多，不可能。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。需要約2554 J，比原有的動能還多，不可能。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把碰撞前的動能90 J全部當成熱，會得到約0.27 g。黏在一起後兩球仍以12 m/s前進，還留有36 J的動能。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "single",
+   "key_idea": "串聯電阻相加，並聯電阻的倒數相加。設每個電阻都是$R$，算出四個等效電阻再排序。",
+   "steps": [
+    "甲：一個電阻串聯「兩個並聯」，$R+\\frac{R}{2}=\\frac{3}{2}R$。",
+    "乙：「兩個串聯」再和一個並聯，$\\frac{2R\\times R}{2R+R}=\\frac{2}{3}R$。",
+    "丙：三個串聯，$3R$。",
+    "丁：三個並聯，$\\frac{R}{3}$。",
+    "所以丙＞甲＞乙＞丁。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。$3R>\\frac{3}{2}R>\\frac{2}{3}R>\\frac{1}{3}R$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。甲是$\\frac{3}{2}R$、乙是$\\frac{2}{3}R$，甲比乙大。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。丙全部串聯，電阻最大，甲不會比丙大。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。丙應該最大，丁應該最小。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。大小次序不對，丁全部並聯，電阻最小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把甲和乙看反。可以先用想的：全部串聯最大、全部並聯最小；甲至少有一個$R$擋在主線上，一定大於$R$；乙有一條只有$R$的支路，一定小於$R$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "single",
+   "key_idea": "先用右手定則找出導線甲在乙各處的磁場方向，再用右手開掌定則求乙左、右兩半的受力。",
+   "steps": [
+    "甲的電流在圖中朝上。用右手定則，甲右側的磁場垂直穿入紙面，左側的磁場垂直穿出紙面。",
+    "乙的電流向右。右半段的磁場穿入紙面，受力在紙面上朝圖的上方；左半段的磁場穿出紙面，受力朝圖的下方。",
+    "左右對稱，兩半的力大小相等、方向相反，淨力為零。",
+    "右半向上、左半向下，合起來使乙有逆時鐘轉動的傾向，所以受一逆時鐘方向的力矩。",
+    "乙在甲正下方的那一點，磁場和乙的電流反向平行，不受力，不影響結果。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。左右兩半受力大小相等、方向相反，淨力為零。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。左右兩半受力大小相等、方向相反，淨力為零。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。右半受力朝上、左半受力朝下，力矩是逆時鐘方向。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。方向反了。要讓乙轉到和甲的電流同向，應該是逆時鐘轉。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。淨力是零，但兩個相反的力不在同一點作用，力矩不是零。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出淨力為零就選(E)。大小相等、方向相反的兩個力若作用線不同，仍然有力矩。快速檢查：兩條電流會傾向轉成同方向平行，乙由「向右」轉到「向上」就是逆時鐘。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "single",
+   "key_idea": "甲棒切割磁力線像一個電池；乙棒開始動之後，也會產生方向相反的感應電動勢，抵消一部分。",
+   "steps": [
+    "甲棒以速率$u$向左移動，磁場穿入紙面，感應電動勢為$Blu$。甲棒內的正電荷受力朝圖的下方，所以電流在甲棒中向下，經下方軌道到$Q$，再由乙棒的$Q$流向$P$。",
+    "$t=0$時乙棒靜止，兩棒的電阻串聯：$I=\\frac{Blu}{2R}$。",
+    "乙棒受磁力向左加速，設速率為$v$，它的電動勢$Blv$和甲棒的在迴路中相抵，$I=\\frac{Bl(u-v)}{2R}$。",
+    "$v$逐漸接近$u$，所以電流方向不變、量值逐漸減小，最後趨近於零。",
+    "$P$、$Q$間的電位差是$Blu-IR=\\frac{Bl(u+v)}{2}$，由$\\frac{1}{2}Blu$逐漸增加到$Blu$，不會變成零。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲棒在$t=0$時已有速率$u$，電流是$\\frac{Blu}{2R}$，不是零。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。方向正確，但總電阻是$R+R=2R$，不是$3R$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。方向錯，總電阻也不是$3R$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。電位差$\\frac{Bl(u+v)}{2}$一直增加，不會減小到零。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$I=\\frac{Bl(u-v)}{2R}$，隨著乙棒追上甲棒而減小，最後趨近於零。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為電流趨近於零，$P$、$Q$間的電位差也會是零。電流為零是因為兩棒的電動勢互相抵消，每根棒子兩端仍有電位差$Blu$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "single",
+   "key_idea": "感應電流的磁力總是使兩棒的相對運動變小。甲棒向左走，乙棒就會被「拉」著跟上去，速率越來越接近甲棒。",
+   "steps": [
+    "由上一題，乙棒的電流由$Q$流向$P$（圖中朝上），磁場穿入紙面，磁力方向向左。",
+    "磁力$F=IlB=\\frac{B^2l^2(u-v)}{2R}$，$v$小於$u$時一直向左，所以乙棒的速率持續增加。",
+    "$v$越接近$u$，磁力越小，加速度也越小。",
+    "最後$v$趨近於$u$，迴路的磁通量不再改變，電流與磁力都趨近於零，乙棒和甲棒等速前進。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。磁力向左，不是向右；而且加速度會越來越小。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。磁力不會反向，乙棒不會減速。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。速率的變化對，但方向錯，磁力是向左的。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。向左加速，加速度漸減，速率趨近於$u$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。磁力不會反向，乙棒不會停下來再反向。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為乙棒會往右，好像要「抵抗」甲棒。冷次定律抵抗的是磁通量的增加：甲棒往左使迴路變大，乙棒也往左才能讓迴路不要變大。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "single",
+   "key_idea": "光進入另一種介質時頻率不變。折射率越大，光速越慢，波長也越短。",
+   "steps": [
+    "頻率由光源決定，在界面兩側相同。",
+    "光速$v=\\frac{c}{n}$，$n_2>n_1$，所以光速變小。",
+    "波長$\\lambda=\\frac{v}{f}$，$f$不變、$v$變小，所以波長也變小。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$n$變大，波長變短。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。頻率不變。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$v=\\frac{c}{n}$，光速變小。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。波長變小是對的，但頻率不變。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。光速和波長都變成原來的$\\frac{n_1}{n_2}$倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為光變慢，頻率也會跟著變。界面兩側每秒通過的波數一定相同，所以頻率不變，改變的是波長。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "single",
+   "key_idea": "光由空氣進入水中會偏向法線。從圓心進入後，光沿半徑走，到圓弧界面時垂直射出，不再偏折。",
+   "steps": [
+    "在$O$點，法線是鉛直線。由空氣進入水，折射角小於入射角，光線要比$PO$的延長線（乙）更靠近鉛直線。",
+    "甲在乙的上方，是偏離法線；乙沒有偏折；丙在水中的部分雖然比乙靠近法線，但出水時又偏折。",
+    "光由圓心$O$出發，沿半徑到達圓弧，在那裡入射角是$0^\\circ$，射出時方向不變。",
+    "偏向法線而且出水時不偏折的只有丁。",
+    "用圖檢查：入射角約$60^\\circ$，水的折射率約1.33，折射角約$41^\\circ$，也就是水平線下方約$49^\\circ$，和圖中丁的方向相符。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲偏離法線，那是由水進入空氣才會有的情形。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。乙完全沒有偏折。斜向進入水中一定會偏折。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。丙在圓弧界面有偏折，但光沿半徑射出時入射角是$0^\\circ$，不會偏折。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。在$O$點偏向法線，在圓弧處沿半徑直直射出。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。戊在圓弧界面有偏折，和沿半徑射出的情形不符。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為出水時一定要再偏折一次，而選戊。是否偏折要看入射角；從圓心出發的光都沿著半徑，垂直射出圓弧。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "single",
+   "key_idea": "雙狹縫的亮帶寬度是$\\frac{\\lambda L}{d}$，單狹縫的中央亮帶寬度是$\\frac{2\\lambda L}{a}$，多一個2倍。",
+   "steps": [
+    "設雙狹縫的縫距為$d$、單狹縫的縫寬為$a$，屏幕距離$L$與波長$\\lambda$都不變。",
+    "雙狹縫每一條亮帶的寬度（相鄰暗紋的距離）是$\\frac{\\lambda L}{d}$。",
+    "單狹縫的中央亮帶在兩側第一暗紋之間，寬度是$\\frac{2\\lambda L}{a}$。",
+    "依題意$\\frac{2\\lambda L}{a}=8\\times\\frac{\\lambda L}{d}$，得$a=\\frac{d}{4}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。縫越窄，亮帶才會越寬。亮帶變寬，$a$應該比$d$小。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。把比例顛倒了，$\\frac{d}{a}=4$，所以$\\frac{a}{d}=\\frac{1}{4}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。亮帶變寬，$a$應該比$d$小。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$a=\\frac{d}{2}$時，中央亮帶只有雙狹縫亮帶的4倍寬。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。由$\\frac{2}{a}=\\frac{8}{d}$得$\\frac{a}{d}=\\frac{1}{4}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "忘了中央亮帶是兩倍寬，用$\\frac{\\lambda L}{a}=8\\frac{\\lambda L}{d}$，算成$\\frac{1}{8}$（選項裡沒有）。也有人把比例顛倒，選成(B)。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "single",
+   "key_idea": "光子能量$E=hf=\\frac{hc}{\\lambda}$，注意奈米要換成公尺。",
+   "steps": [
+    "$\\lambda=200\\ \\mathrm{nm}=2.00\\times10^{-7}\\ \\mathrm{m}$。",
+    "$E=\\frac{hc}{\\lambda}=\\frac{6.6\\times10^{-34}\\times3.0\\times10^{8}}{2.00\\times10^{-7}}\\approx9.9\\times10^{-19}\\ \\mathrm{J}$。",
+    "約為$1.0\\times10^{-18}\\ \\mathrm{J}$。功率3.0 W和單一光子的能量無關，這題用不到。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。大了一萬倍。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。大了一百倍。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$9.9\\times10^{-19}\\ \\mathrm{J}\\approx1.0\\times10^{-18}\\ \\mathrm{J}$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。小了一百倍。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。小了一萬倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "指數算錯。可用另一種方法檢查：$E(\\mathrm{eV})\\approx\\frac{1240}{\\lambda(\\mathrm{nm})}=6.2\\ \\mathrm{eV}$，乘以$1.6\\times10^{-19}$約為$1.0\\times10^{-18}\\ \\mathrm{J}$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "single",
+   "key_idea": "力等於動量的時間變化率。光被完全吸收時，每秒傳給物體的動量是「每秒的能量除以光速」。",
+   "steps": [
+    "每個光子的動量$P=\\frac{E}{c}$。設每秒有$N$個光子被吸收，光的功率是$NE$。",
+    "每秒傳給物體的動量$F=NP=\\frac{NE}{c}=\\frac{\\text{功率}}{c}$。",
+    "$F=\\frac{3.0}{3.0\\times10^{8}}=1.0\\times10^{-8}\\ \\mathrm{N}$。",
+    "這個結果和波長無關，不必先算每秒有幾個光子。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。$\\frac{3.0\\ \\mathrm{W}}{3.0\\times10^{8}\\ \\mathrm{m/s}}=1.0\\times10^{-8}\\ \\mathrm{N}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。大了一百倍。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。大了一萬倍。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。大了一百萬倍。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。大了一億倍。忘了除以光速會得到3.0，數量級也落在這裡。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把這題和「完全反射」弄混。完全吸收時光子末動量為零，動量變化是$P$；垂直入射又完全反射回來時，動量變化才是$2P$，力是兩倍。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 21,
+   "type": "multi",
+   "key_idea": "光子能量等於能階差。能量可以相加，波長不行，因為波長和能量成反比。單電子離子的基態游離能是$13.6Z^2$電子伏特。",
+   "steps": [
+    "能階差可以相加：$E_{31}=E_3-E_1=(E_3-E_2)+(E_2-E_1)=E_{32}+E_{21}$。",
+    "由$E=\\frac{hc}{\\lambda}$，相加的是波長的倒數：$\\frac{1}{\\lambda_{31}}=\\frac{1}{\\lambda_{21}}+\\frac{1}{\\lambda_{32}}$。",
+    "鋰的原子序$Z=3$，只剩一個電子時，$E_n=-13.6\\times\\frac{3^2}{n^2}\\ \\mathrm{eV}$，基態為$-122.4\\ \\mathrm{eV}$，游離能是122.4 eV。",
+    "波長9 nm的光子能量$\\frac{6.63\\times10^{-34}\\times3.0\\times10^{8}}{9\\times10^{-9}\\times1.6\\times10^{-19}}\\approx138\\ \\mathrm{eV}$，大於122.4 eV，可以游離。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。相加的是波長的倒數，不是波長。$\\lambda_{31}$其實比$\\lambda_{21}$還短。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$E_3-E_1=(E_3-E_2)+(E_2-E_1)$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。電子可以由$n=3$直接躍遷到$n=1$，放出波長$\\lambda_{31}$的光子。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。光子能量剛好等於$E_3-E_2$時，可被$n=2$的電子吸收而躍遷到$n=3$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。光子能量約138 eV，大於基態的游離能122.4 eV，多出的約16 eV成為電子的動能。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "(E)誤用氫原子的13.6 eV雖然也會判斷成可以游離，但理由不對。鋰離子的核電荷是3，游離能要乘以$3^2=9$。例如波長12 nm的光子約104 eV，能游離氫原子，卻不能游離這個離子。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BDE",
+    "solver_a": "BDE",
+    "solver_b": "BDE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 22,
+   "type": "multi",
+   "key_idea": "碰撞中總動量守恆，再加上題目給的相對速度，就能解出兩個末速度。是不是彈性碰撞，要看相對速率有沒有改變。",
+   "steps": [
+    "設碰撞後甲、乙的速度為$v_1$、$v_2$。動量守恆：$3mv=3mv_1+mv_2$。",
+    "乙相對於甲的速度：$v_2-v_1=0.6v$。",
+    "代入得$3v=4v_1+0.6v$，所以$v_1=0.6v$，$v_2=1.2v$。",
+    "碰撞前動能$\\frac{1}{2}(3m)v^2=1.50mv^2$；碰撞後$\\frac{1}{2}(3m)(0.6v)^2+\\frac{1}{2}m(1.2v)^2=0.54mv^2+0.72mv^2=1.26mv^2$。",
+    "動能減少$1.50mv^2-1.26mv^2=0.24mv^2$，是非彈性碰撞。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。彈性碰撞後的相對速率應該等於碰撞前的$v$，這裡只有$0.6v$，動能也減少了。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。地面光滑，兩木塊在水平方向不受外力，總動量守恆。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。由動量守恆與相對速度解得$v_1=0.6v$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。乙的速率是$0.6v+0.6v=1.2v$，不是$1.0v$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$1.50mv^2-1.26mv^2=0.24mv^2$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「相對於甲的速度$0.6v$」當成乙對地面的速度。相對速度要寫成$v_2-v_1$，再和動量守恆聯立。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCE",
+    "solver_a": "BCE",
+    "solver_b": "BCE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "multi",
+   "key_idea": "由$PV=nRT$，曲線的位置由乘積$nT$決定。方均根速率則只看溫度和分子量，和莫耳數無關。",
+   "steps": [
+    "曲線乙：$n=1$、$T=300\\ \\mathrm{K}$，圖中通過$(V_0,P_0)$，所以$PV=P_0V_0$。",
+    "X：$n=1$、$T=600\\ \\mathrm{K}$，$PV$變成2倍，等於$2P_0V_0$。",
+    "Y：$n=2$、$T=300\\ \\mathrm{K}$，$PV$也變成2倍，等於$2P_0V_0$。",
+    "圖中曲線丙通過$(V_0,2P_0)$與$(2V_0,P_0)$，$PV=2P_0V_0$，所以X、Y都是丙。",
+    "方均根速率$\\sqrt{\\frac{3RT}{M}}$，同一種氣體的比是$\\sqrt{600}:\\sqrt{300}=\\sqrt{2}:1$。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。X、Y的$PV$都是乙的2倍，都是曲線丙。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。甲的$PV$比乙小，不可能是升溫後的曲線；X與Y應該是同一條。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。X與Y的$nT$相同，應該是同一條曲線，都是丙。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。方均根速率和$\\sqrt{T}$成正比，$\\sqrt{600}:\\sqrt{300}=\\sqrt{2}:1$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。漏了開根號。2:1是絕對溫度的比，也是分子平均動能的比。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "X與Y是同一條$PV$曲線，就以為分子速率也相同。同一條曲線只代表$nT$相同，溫度仍然不同：X的分子較快但較少，Y的分子較慢但較多。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AD",
+    "solver_a": "AD",
+    "solver_b": "AD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 24,
+   "type": "multi",
+   "key_idea": "電子在板間作類似平拋的運動，離開後直線前進。先把$y$寫成$E$與$v$的式子，再用$E=\\frac{V}{d}$看板距的影響。",
+   "steps": [
+    "電子在板間的加速度$a=\\frac{eE}{m}$，通過時間$t=\\frac{L}{v}$，出板時的偏移$y_1=\\frac{1}{2}at^2=\\frac{eEL^2}{2mv^2}$。",
+    "出板時的垂直分速$v_y=at=\\frac{eEL}{mv}$，再飛行$\\frac{D}{v}$，偏移$y_2=\\frac{eELD}{mv^2}$。",
+    "總偏移$y=\\frac{eEL}{mv^2}\\left(\\frac{L}{2}+D\\right)$，所以$y$和$E$成正比，和$v^2$成反比。",
+    "開關接通，電池電壓$V$不變，$E=\\frac{V}{d}$，板距和電場成反比。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。$y$和$v^2$成反比，$v$減半，$y$變為4倍。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。電壓不變時$E=\\frac{V}{d}$，$d$變2倍，$E$變為$\\frac{1}{2}$倍。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$d$減半，$E=\\frac{V}{d}$變為2倍。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$E$變為$\\frac{1}{2}$倍，$y$也變為$\\frac{1}{2}$倍。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$E$變為2倍，$y$和$E$成正比，也變為2倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「接著電池」和「充電後切斷電池」弄混。接著電池時電壓不變，$E=\\frac{V}{d}$隨板距改變；切斷電池後是電量不變，改變板距時$E$不變。題目要的電壓不變是前一種。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ACE",
+    "solver_a": "ACE",
+    "solver_b": "ACE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 25,
+   "type": "constructed",
+   "key_idea": "滑車、車上的槽碼與懸掛的槽碼一起加速，可以看成一個系統。拉動整個系統的力只有懸掛槽碼的重量$mg$。",
+   "steps": [
+    "對懸掛的槽碼（質量$m$，加速度向下）：$mg-T=ma$。",
+    "對滑車與車上5個槽碼（質量$M+5m$，加速度向右）：$T=(M+5m)a$。",
+    "兩式相加消去$T$：$mg=(M+6m)a$。",
+    "得$a=\\frac{mg}{M+6m}$，方向水平向右（朝定滑輪）。",
+    "用表一檢查：$M=0.50\\ \\mathrm{kg}$、$m=0.10\\ \\mathrm{kg}$、$g=9.8\\ \\mathrm{m/s^2}$時，$a=\\frac{0.98}{1.10}\\approx0.89\\ \\mathrm{m/s^2}$，和表中的數據相符。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "設細繩張力為$T$、加速度量值為$a$。懸掛的槽碼：$mg-T=ma$。滑車與車上的5個槽碼：$T=(M+5m)a$。兩式相加得$mg=(M+6m)a$，所以$a=\\frac{mg}{M+6m}$，方向向右。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "對懸掛的槽碼列出$mg-T=ma$，或說明整個系統所受的淨力是$mg$"
+      },
+      {
+       "points": 1,
+       "text": "對滑車與車上槽碼列出$T=(M+5m)a$，或說明系統總質量是$M+6m$"
+      },
+      {
+       "points": 1,
+       "text": "得到$a=\\frac{mg}{M+6m}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把細繩張力直接當成$mg$，寫成$a=\\frac{mg}{M+5m}$。懸掛的槽碼也在加速往下，張力要小於$mg$，總質量也要把它算進去。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$a=\\frac{mg}{M+6m}$，向右",
+    "solver_b": "$a=\\frac{mg}{M+6m}$，向右",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "「成反比」畫成$a$對$M_t$的圖是曲線，用眼睛分不出是不是反比。改畫$a$對$\\frac{1}{M_t}$，反比就變成通過原點的直線，才能明確驗證。",
+   "steps": [
+    "懸掛的槽碼不變，拉動整個系統的淨力$F=mg$固定（這是槽碼的重量，不是細繩的張力）。若$a=\\frac{F}{M_t}$，那麼$a$和$\\frac{1}{M_t}$成正比。",
+    "依表一由左到右算出$\\frac{1}{M_t}$（單位$\\mathrm{kg^{-1}}$）：0.909、1.00、1.11、1.25、1.43、1.67。",
+    "對應的$a$（單位$\\mathrm{m/s^2}$）：0.89、0.98、1.09、1.22、1.40、1.63。",
+    "橫軸取$\\frac{1}{M_t}$（0到1.8），縱軸取$a$（0到1.8），描出六點，畫一條最接近各點的直線並往左下延長，直線會通過原點。",
+    "斜率約$\\frac{1.63}{1.67}\\approx0.98\\ \\mathrm{N}$，等於懸掛槽碼的重量$mg=0.10\\times9.8=0.98\\ \\mathrm{N}$。",
+    "另外檢查$aM_t$：六組分別是0.979、0.980、0.981、0.976、0.980、0.978，幾乎是定值。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 5,
+     "answer": "作圖（本站示範，用文字描述）：橫軸為$\\frac{1}{M_t}\\ (\\mathrm{kg^{-1}})$，縱軸為$a\\ (\\mathrm{m/s^2})$，兩軸都由0開始。描出六點$\\left(\\frac{1}{M_t},a\\right)$：$(0.909,0.89)$、$(1.00,0.98)$、$(1.11,1.09)$、$(1.25,1.22)$、$(1.43,1.40)$、$(1.67,1.63)$，畫出最接近六點的直線並延長到原點。說明：六點落在同一條通過原點的直線上，斜率約$0.98\\ \\mathrm{N}$，表示$a$和$\\frac{1}{M_t}$成正比，也就是在系統所受淨力$mg$不變時，加速度$a$和質量$M_t$成反比。（也可以畫$\\frac{1}{a}$對$M_t$的圖，六點落在通過原點、斜率約$1.02\\ \\mathrm{N^{-1}}$的直線上；或畫$aM_t$對$M_t$的圖，六點落在高度約0.98 N的水平線上。這兩種圖線同樣可以驗證反比。）",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "選對要畫的量，把反比化成直線：以$\\frac{1}{M_t}$和$a$作圖，並算出六組$\\frac{1}{M_t}$；或改用$\\frac{1}{a}$對$M_t$、$aM_t$對$M_t$，算出對應的六組數值"
+      },
+      {
+       "points": 1,
+       "text": "兩軸標出物理量、單位與適當刻度"
+      },
+      {
+       "points": 1,
+       "text": "六個數據點描點正確"
+      },
+      {
+       "points": 1,
+       "text": "畫出最接近各點的直線，不是折線；$a$對$\\frac{1}{M_t}$或$\\frac{1}{a}$對$M_t$的直線延長後要通過原點（$aM_t$對$M_t$則是水平線）"
+      },
+      {
+       "points": 1,
+       "text": "說明圖線的意義：$a$和$\\frac{1}{M_t}$成正比（或$\\frac{1}{a}$和$M_t$成正比、$aM_t$是定值），所以$a$和$M_t$成反比。若寫出斜率，$a$對$\\frac{1}{M_t}$的手畫直線在0.93 N到1.03 N之間都合理"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "直接畫$a$對$M_t$的圖，看到曲線往右下降就說是反比。往右下降的曲線有很多種，不一定是反比；題目強調「明確」驗證，就是要把圖畫成直線。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "作$a$對$\\frac{1}{M_t}$的圖，得通過原點、斜率約0.98 N的直線",
+    "solver_b": "作$a$對$\\frac{1}{M_t}$的圖，六點落在通過原點、斜率約0.98 N的直線上",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原給分點第一項接受其他能化成直線的作圖，後面兩項卻只寫$a$對$\\frac{1}{M_t}$的情形，已補齊，並加上手畫斜率的合理範圍。用最小平方法算六點，通過原點的斜率約0.979 N、不限制通過原點時約0.976 N。範圍是本站自訂。"
+    }
+   ]
+  },
+  {
+   "no": 27,
+   "type": "constructed",
+   "key_idea": "要改變作用力，又要讓系統的總質量不變。做法是把槽碼在「車上」和「繩下」之間移動，不增加也不拿走。",
+   "steps": [
+    "加速的是整個系統：滑車、車上的槽碼、懸掛的槽碼。所以「質量不變」指的是這個總質量不變。",
+    "系統所受的淨力$F$是懸掛槽碼的總重量，不是細繩的張力（槽碼往下加速時，張力小於重量）。掛1個時$F=mg$，掛2個時$F=2mg$，依此類推。",
+    "如果直接多掛新的槽碼，力變大，總質量也變大，就不符合「質量不變」。",
+    "所以每次從滑車上取下1個槽碼，改掛到繩子下端。總質量一直是$M+6m$，$F$依次為$mg$、$2mg$、$3mg$……。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "（A）滑車上先放5個槽碼、細繩下端掛1個槽碼，之後每次由滑車上取下1個槽碼，改掛到細繩下端，使系統的總質量$M+6m$保持不變，而作用力$F$（懸掛槽碼的總重量）依次為$mg$、$2mg$、$3mg$……。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明把滑車上的槽碼逐次移掛到細繩下端，用懸掛的槽碼數改變作用力$F$"
+      },
+      {
+       "points": 1,
+       "text": "說明這樣做可使系統的總質量保持不變"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只寫「增加懸掛的槽碼」。如果槽碼是另外拿來的，總質量也會跟著增加，同時改變了兩個變因，就不能驗證$F$和$a$的關係。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "把滑車上的槽碼逐一移掛到繩下端，總質量不變，$F$依序為$mg$、$2mg$、$3mg$",
+    "solver_b": "把滑車上的槽碼逐次改掛到細繩下端，系統總質量不變，作用力$F=nmg$依序改變",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 28,
+   "type": "constructed",
+   "key_idea": "軌道只能往圓心方向推小球。最難通過的是最高點，在那裡重力剛好提供全部向心力時，就是最小速率。",
+   "steps": [
+    "設最高點的速率為$v$，軌道對小球的正向力為$N$（向下）：$Mg+N=\\frac{Mv^2}{R}$。",
+    "小球不脫離軌道要$N\\geq0$，所以$v^2\\geq gR$。",
+    "軌道光滑，力學能守恆。$P$點高度是$R$，最高點高度是$2R$，上升$R$：$\\frac{1}{2}MV^2=\\frac{1}{2}Mv^2+MgR$。",
+    "取最小的$v^2=gR$，得$V^2=gR+2gR=3gR$。",
+    "最小初速$V=\\sqrt{3gR}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "在最高點，$Mg+N=\\frac{Mv^2}{R}$，不脫離軌道須$N\\geq0$，故$v^2\\geq gR$。由$P$點到最高點，力學能守恆：$\\frac{1}{2}MV^2=\\frac{1}{2}Mv^2+MgR$。所以$V^2=v^2+2gR\\geq3gR$，初速至少為$V=\\sqrt{3gR}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出最高點的條件：正向力為零時$Mg=\\frac{Mv^2}{R}$，$v^2=gR$"
+      },
+      {
+       "points": 1,
+       "text": "用力學能守恆連結$P$點與最高點，高度差是$R$"
+      },
+      {
+       "points": 1,
+       "text": "得到$V=\\sqrt{3gR}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "以為到最高點的速率可以是零，得到$\\sqrt{2gR}$。那樣小球還沒到最高點就會離開軌道。另一種錯是把高度差當成$2R$，得到由最低點出發的$\\sqrt{5gR}$；這題是從高度$R$的$P$點出發。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$V=\\sqrt{3gR}$",
+    "solver_b": "$V=\\sqrt{3gR}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 29,
+   "type": "constructed",
+   "key_idea": "小球帶正電，向下的均勻電場給它向下的固定力$QE$。這和重力變大一樣，可以用等效重力加速度$g+\\frac{QE}{M}$代替$g$。",
+   "steps": [
+    "小球受到固定向下的合力$Mg+QE$（不含正向力）。",
+    "最高點剛好不脫離軌道：$Mg+QE=\\frac{Mv^2}{R}$，得$v^2=\\left(g+\\frac{QE}{M}\\right)R$。",
+    "由$P$點上升到最高點，重力作功$-MgR$，靜電力作功$-QER$：$\\frac{1}{2}MV^2=\\frac{1}{2}Mv^2+(Mg+QE)R$。",
+    "代入得$V^2=3\\left(g+\\frac{QE}{M}\\right)R$。",
+    "最小初速$V=\\sqrt{3R\\left(g+\\frac{QE}{M}\\right)}$。當$E=0$時變回第1小題的$\\sqrt{3gR}$，結果合理。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 4,
+     "answer": "小球帶正電，靜電力$QE$向下。最高點正向力為零時速率最小：$Mg+QE=\\frac{Mv^2}{R}$，即$v^2=\\frac{(Mg+QE)R}{M}$。由$P$點到最高點，重力與靜電力都作負功：$\\frac{1}{2}MV^2=\\frac{1}{2}Mv^2+(Mg+QE)R$。所以$V^2=\\frac{3(Mg+QE)R}{M}$，初速至少為$V=\\sqrt{\\frac{3(Mg+QE)R}{M}}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明靜電力是$QE$、方向向下，和重力同方向"
+      },
+      {
+       "points": 1,
+       "text": "寫出最高點的條件$Mg+QE=\\frac{Mv^2}{R}$"
+      },
+      {
+       "points": 1,
+       "text": "能量關係中同時算入重力和靜電力作的功，$\\frac{1}{2}MV^2=\\frac{1}{2}Mv^2+(Mg+QE)R$"
+      },
+      {
+       "points": 1,
+       "text": "得到$V=\\sqrt{\\frac{3(Mg+QE)R}{M}}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只在能量式加入電位能，最高點的向心力仍用$Mg$；或反過來只改向心力。電場在整個軌道區域都有，兩個式子都要加上$QE$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$V=\\sqrt{3R\\left(g+\\frac{QE}{M}\\right)}$",
+    "solver_b": "$V=\\sqrt{3R\\left(g+\\frac{QE}{M}\\right)}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 30,
+   "type": "constructed",
+   "key_idea": "磁力的方向永遠和速度垂直，所以磁力不作功，不能改變小球的動能。",
+   "steps": [
+    "磁力$\\vec{F}=Q\\vec{v}\\times\\vec{B}$，方向同時垂直於$\\vec{v}$和$\\vec{B}$。",
+    "小球每一瞬間的位移方向就是速度方向，磁力和位移的夾角一直是$90^\\circ$。",
+    "每一小段作功$F\\Delta s\\cos90^\\circ=0$，全部加起來仍是0。",
+    "小球的動能會增加，那是重力作功$MgR$造成的，和磁場無關。磁力只會改變軌道對小球的正向力。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "磁場對小球所作的功為0。因為磁力$\\vec{F}=Q\\vec{v}\\times\\vec{B}$恆與小球的速度（也就是瞬時位移的方向）垂直，在每一小段路徑上作的功都是零，所以全程作功為零。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出作功為0"
+      },
+      {
+       "points": 2,
+       "text": "說明理由：磁力恆與速度（位移）方向垂直"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "用「磁力乘以路徑長」算成$QV_0B\\times\\frac{\\pi R}{2}$。作功要看力在位移方向的分量，磁力沒有這個分量。也不要因為小球變快就認為磁力作了功，那是重力作的功。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "0；磁力恆與速度垂直",
+    "solver_b": "0；磁力恆與速度垂直，只改變方向，不作功",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

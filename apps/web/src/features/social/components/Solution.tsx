@@ -1,5 +1,5 @@
 /**
- * 一題的本站詳解：看答案（練習模式、依單元練習）或交卷後才畫出來，那時才下載那一卷的 /data/social/solutions/{id}.json。
+ * 一題的本站詳解：看答案（練習模式、依主題挑歷屆題）或交卷後才畫出來，那時才下載那一卷的 /data/social/solutions/{id}.json。
  *
  * 單選題：考什麼 → 怎麼讀資料 → 推理 → 其他選項錯在哪（先列學生選的那個）→ 帶走的重點與常見錯誤。
  * 非選擇題：先放示範答案與自我檢查，再放推理。自我檢查是本站列的重點，不是官方的給分標準，不換算成分數。
@@ -133,13 +133,13 @@ function TimeSensitive({ facts }: { facts: readonly SocialTimeSensitiveFact[] })
   );
 }
 
-/** 單元名稱連到「依單元練習」。清單沒讀到時不顯示，詳解照常。 */
+/** 主題名稱連到「依主題挑歷屆題」。清單沒讀到時不顯示，詳解照常。 */
 function UnitLinks({ ids }: { ids: readonly string[] }) {
   const { units } = use(loadSocialUnitList());
   const found = ids.flatMap((id) => units.find((u) => u.id === id) ?? []);
   return (
     <p className="flex flex-wrap items-center gap-x-3 text-meta">
-      <span className="text-muted">練同單元的題目：</span>
+      <span className="text-muted">練同主題的題目：</span>
       {found.map((u) => (
         <Link key={u.id} to={`/social/units?unit=${u.id}`} className={btn('link', 'sm', 'min-h-11! text-left whitespace-normal! lg:min-h-9!')}>
           {u.name}

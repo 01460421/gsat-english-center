@@ -87,3 +87,11 @@ describe('isFeaturesResponse', () => {
     expect(Object.isFrozen(FEATURES_OFF)).toBe(true);
   });
 });
+
+it('tutor、tutorSync 選填；有的話必須是布林', () => {
+  const base = { auth: true, ai: false, ocr: false, aiPaused: false };
+  expect(isFeaturesResponse({ ...base, tutor: true })).toBe(true);
+  expect(isFeaturesResponse({ ...base, tutor: 'on' })).toBe(false);
+  expect(isFeaturesResponse({ ...base, tutorSync: true })).toBe(true);
+  expect(isFeaturesResponse({ ...base, tutorSync: 1 })).toBe(false);
+});

@@ -72,6 +72,34 @@ describe('buildScienceData', () => {
     expect(out.solutions[0]?.items['2']).toMatchObject({ checked: false });
   });
 
+  it('重解結論和官方不同、還沒定論的選項標成 disputed；已釐清的與非選擇題的待辦不標', () => {
+    writePaper(paper());
+    const open = [{ severity: 'owner_review', detail: '內部' }];
+    const multi = (check: Obj, flags: Obj[]) => solution(2, { type: 'multi', check: { official: 'A', ...check }, flags });
+    const run = (items: Obj[]) => {
+      write('data/exams/science-solutions/gsat-nat-115.json', solutions(items));
+      return build().solutions[0]?.items ?? {};
+    };
+    expect(run([multi({ solver_a: 'AB', solver_b: 'A', agree: false }, open)])['2']).toMatchObject({ disputed: ['B'], checked: false });
+    expect(run([multi({ solver_a: 'AB', solver_b: 'A', agree: false }, [{ severity: 'resolved', detail: 'x' }])])['2']).not.toHaveProperty('disputed');
+    expect(run([solution(3, { type: 'constructed', options: null, parts: [], check: { official: null, solver_a: 'A', solver_b: 'B', agree: false }, flags: open })])['3']).not.toHaveProperty('disputed');
+  });
+
+  it('「已獨立驗算」：有待確認的事或解題者事先看過結論就不標；沒有爭議選項的待確認另外標 pending', () => {
+    writePaper(paper());
+    const run = (over: Obj) => {
+      write('data/exams/science-solutions/gsat-nat-115.json', solutions([solution(3, { type: 'constructed', options: null, parts: [], ...over })]));
+      return build().solutions[0]?.items['3'];
+    };
+    const check = { official: null, solver_a: 'A', solver_b: 'A', agree: true };
+    const resolved = { severity: 'resolved', detail: 'x' };
+    expect(run({ check, flags: [resolved] })).toMatchObject({ checked: true });
+    expect(run({ check, flags: [resolved] })).not.toHaveProperty('pending');
+    expect(run({ check, flags: [resolved, { severity: 'owner_review', detail: '內部' }] })).toMatchObject({ checked: false, pending: true });
+    expect(run({ check: { ...check, verified: false }, flags: [resolved] })).toMatchObject({ checked: false });
+    expect(run({ check: { ...check, agree: false }, flags: [] })).toMatchObject({ checked: false });
+  });
+
   it('沒有詳解也能輸出；分科卷子排在學測自然後面，同一科新的在前', () => {
     const plain = [item(1)];
     writePaper(paper('gsat-nat-114', {}, plain, []));
@@ -81,6 +109,30 @@ describe('buildScienceData', () => {
     const out = build();
     expect(out.summaries.map((s) => [s.id, s.solution_count])).toEqual([['gsat-nat-115', 0], ['gsat-nat-114', 0], ['ast-phy-115', 0], ['ast-bio-115', 0]]);
     expect(out.solutions.every((s) => s.count === 0)).toBe(true);
+  });
+
+  it('101–110 與補考：109r 排在 109 後面；非選擇題以「一、1」為鍵；超出現行課程的不算進單元；disputed 照詳解檔', () => {
+    const over = { exam: 'ast', subject: 'physics', curriculum: 'pre108' };
+    const old = [
+      item(1, { options_figures: undefined }),
+      item(2, { label: '一、1', type: 'constructed', options: null, answer: null, stats: undefined }),
+      item(3, { label: '一、2', type: 'constructed', options: null, answer: null, stats: undefined, out_of_syllabus: '現行課程不教' }),
+    ];
+    writePaper(paper('ast-phy-109r', { ...over, year: 109, session: 'makeup' }, old, []));
+    writePaper(paper('ast-phy-109', over, old, []));
+    writePaper(paper('ast-phy-110', over, old, []));
+    const written = (no: number) => solution(no, { type: 'constructed', options: null, parts: [] });
+    write('data/exams/science-solutions/ast-phy-109r.json', solutions([solution(1, { disputed: ['B'], flags: [{ severity: 'owner_review', detail: 'x' }] }), written(2), written(3)], 'ast-phy-109r'));
+    const out = build();
+    expect(out.summaries.map((s) => [s.id, s.session, s.curriculum, s.units])).toEqual([
+      ['ast-phy-110', 'regular', 'pre108', { phy_newton: 2 }],
+      ['ast-phy-109', 'regular', 'pre108', { phy_newton: 2 }],
+      ['ast-phy-109r', 'makeup', 'pre108', { phy_newton: 2 }],
+    ]);
+    const makeup = out.solutions.find((s) => s.id === 'ast-phy-109r');
+    expect(Object.keys(makeup?.items ?? {})).toEqual(['1', '一、1', '一、2']);
+    expect(makeup?.items['1']).toMatchObject({ disputed: ['B'], checked: false });
+    expect(JSON.stringify(out.papers.find((p) => p.id === 'ast-phy-109r')).match(/"level":"進階練習"/g)).toHaveLength(3);
   });
 
   it('下架的圖：不輸出圖檔，保留文字說明，原檔不在也建得起來', () => {
@@ -93,6 +145,7 @@ describe('buildScienceData', () => {
   it.each<[string, () => void, RegExp]>([
     ['非選擇題的官方參考答案', () => writePaper(paper('gsat-nat-115', {}, [item(1, { reference_answer: 'x' })])), /不能公開的欄位：reference_answer/],
     ['考科與代號不一致', () => writePaper(paper('ast-phy-115')), /subject 不一致/],
+    ['補考的代號沒有 r', () => writePaper(paper('ast-phy-109', { exam: 'ast', subject: 'physics', session: 'makeup' })), /subject 不一致/],
     ['沒有單元', () => writePaper(paper('gsat-nat-115', {}, [item(1, { tags: { units: [] } })])), /沒有單元/],
     ['缺圖檔', () => writePaper(paper('gsat-nat-115', {}, [item(1)], [figure('nope')])), /找不到圖檔/],
     ['替代文字太短', () => writePaper(paper('gsat-nat-115', {}, [item(1)], [figure('f1', 'png', { alt: '圖' })])), /alt 太短/],

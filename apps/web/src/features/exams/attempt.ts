@@ -11,6 +11,10 @@
  *
  * localStorage 在無痕模式、被封鎖的網站資料或某些內嵌瀏覽器裡會丟例外，讀寫一律包 try/catch：
  * 存不進去仍然可以作答，只是重新整理後無法續作。
+ *
+ * 同一份卷子可能開在兩個分頁：每個分頁各有一份記憶體裡的狀態，直接整筆寫回會蓋掉另一個分頁的作答與交卷。
+ * 所以 localStorage 裡的那一筆才是準的：每次修改都先讀最新的一筆，把這次的修改套上去再寫回（AttemptStore.sync）；
+ * 別的分頁寫入時（storage 事件）這個分頁的畫面跟著更新。英文、數學、社會、自然、國文都用這一個 store。
  */
 import type { AnswerValue } from './scoring';
 
@@ -97,31 +101,69 @@ export function parseAttempt(raw: unknown, examId: string): AttemptState | null 
   };
 }
 
+/**
+ * 作答狀態存到哪裡。預設是歷屆試題的 localStorage 鍵（gsat-exam-attempt:v1:{examId}）；
+ * 模擬考用自己的鍵（features/mock/），同一份考卷在歷屆試題與模擬考的作答才不會互相覆蓋。
+ * save 回傳是否成功（無痕模式、空間滿時 false）。
+ * 有 key 與 load 時，AttemptStore 會和其他分頁同步（見檔頭）；模擬考有自己的多分頁規則（mock/session.ts，只有一個分頁能寫），不給。
+ */
+export interface AttemptPersistence {
+  save(state: AttemptState): boolean;
+  key?(examId: string): string;
+  load?(examId: string): AttemptState | null;
+}
+
+/** 存在 localStorage 的一種作答紀錄（英文、數學、社會、自然、國文只有鍵不同）。讀寫失敗不丟例外，理由見檔頭。 */
+export function localAttemptPersistence(key: (examId: string) => string): Required<AttemptPersistence> {
+  return {
+    key,
+    load(examId) {
+      try {
+        const text = window.localStorage.getItem(key(examId));
+        return text === null ? null : parseAttempt(JSON.parse(text), examId);
+      } catch {
+        return null;
+      }
+    },
+    save(state) {
+      try {
+        window.localStorage.setItem(key(state.examId), JSON.stringify(state));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
+}
+
+export const examAttemptPersistence = localAttemptPersistence(attemptStorageKey);
+
 export function loadAttempt(examId: string): AttemptState | null {
-  try {
-    const text = window.localStorage.getItem(attemptStorageKey(examId));
-    return text === null ? null : parseAttempt(JSON.parse(text), examId);
-  } catch {
-    return null;
-  }
+  return examAttemptPersistence.load(examId);
 }
 
 /** 存檔；存不進去（無痕模式、空間滿）回傳 false，呼叫端可以提示「無法續作」。 */
 export function saveAttempt(state: AttemptState): boolean {
-  try {
-    window.localStorage.setItem(attemptStorageKey(state.examId), JSON.stringify(state));
-    return true;
-  } catch {
-    return false;
-  }
+  return examAttemptPersistence.save(state);
 }
 
-export function clearAttempt(examId: string): void {
+/**
+ * 清除一次作答，extra 是跟著清的其他鍵（自評）。shown 是畫面上那一次的 startedAt：
+ * 別的分頁已經清除並重新開始時，儲存裡是另一次作答，不能刪，回傳 false；呼叫端接到那一次。
+ */
+export function clearStoredAttempt(persistence: Required<AttemptPersistence>, id: string, shown?: string, extra: readonly string[] = []): boolean {
+  const stored = shown === undefined ? null : persistence.load(id);
+  if (stored && stored.startedAt !== shown) return false;
   try {
-    window.localStorage.removeItem(attemptStorageKey(examId));
+    for (const key of [persistence.key(id), ...extra]) window.localStorage.removeItem(key);
   } catch {
     // 刪不掉也無妨：畫面已經回到開始畫面，下次開始作答會整筆覆寫。
   }
+  return true;
+}
+
+export function clearAttempt(examId: string, shown?: string): boolean {
+  return clearStoredAttempt(examAttemptPersistence, examId, shown);
 }
 
 export function createAttempt(examId: string, mode: AttemptMode, timeLimitSec: number | null, now = new Date()): AttemptState {
@@ -148,19 +190,29 @@ export function isEmptyAnswer(value: AnswerValue): boolean {
   return value.every((v) => v === '');
 }
 
-/**
- * 作答狀態存到哪裡。預設是歷屆試題的 localStorage 鍵（gsat-exam-attempt:v1:{examId}）；
- * 模擬考用自己的鍵（features/mock/），同一份考卷在歷屆試題與模擬考的作答才不會互相覆蓋。
- * save 回傳是否成功（無痕模式、空間滿時 false）。
- */
-export interface AttemptPersistence {
-  save(state: AttemptState): boolean;
+/** 已經動過：有作答、看過答案，或已交卷。 */
+export function hasProgress(s: AttemptState): boolean {
+  return s.submittedAt !== null || s.revealed.length > 0 || Object.keys(s.answers).length > 0;
 }
 
-export const examAttemptPersistence: AttemptPersistence = { save: saveAttempt };
+const same = (a: unknown, b: unknown): boolean => a === b || JSON.stringify(a) === JSON.stringify(b);
 
 /**
- * 一次作答的 store：改值 → 寫 localStorage → 通知訂閱者，一次做完。
+ * 換成從儲存讀回來的狀態。內容沒變的部分沿用舊的物件，沒改到的題目才不會重繪；完全相同就回傳原本的狀態。
+ * 同一次作答、還沒交卷時，用時取較大的：這裡的計時可能比那邊存的多。
+ */
+function adopt(prev: AttemptState, stored: AttemptState): AttemptState {
+  const ahead = stored.startedAt === prev.startedAt && stored.submittedAt === null && prev.elapsedSec > stored.elapsedSec;
+  const next = ahead ? { ...stored, elapsedSec: prev.elapsedSec } : stored;
+  if (same(prev, next)) return prev;
+  const answers = same(prev.answers, next.answers)
+    ? prev.answers
+    : Object.fromEntries(Object.entries(next.answers).map(([label, v]) => [label, same(prev.answers[label], v) ? (prev.answers[label] as AnswerValue) : v]));
+  return { ...next, answers, revealed: same(prev.revealed, next.revealed) ? prev.revealed : next.revealed, result: same(prev.result, next.result) ? prev.result : next.result };
+}
+
+/**
+ * 一次作答的 store：讀最新的紀錄 → 改值 → 寫 localStorage → 通知訂閱者，一次做完。
  * 鎖定規則也集中在這裡（交卷後全部鎖、練習模式看過答案的題目鎖），元件不必各自判斷能不能改。
  */
 export class AttemptStore {
@@ -169,6 +221,15 @@ export class AttemptStore {
   private readonly persistence: AttemptPersistence;
   /** 最近一次存檔是否成功；false 時畫面提示「這台裝置無法儲存進度」。 */
   persisted: boolean;
+  /** 這筆紀錄曾經在儲存裡。之後讀不到，就是在別的分頁清除了。 */
+  private stored: boolean;
+  /** 是在這個分頁交卷的（不是別的分頁交卷後同步過來）：交卷後只該做一次的事（記錯題）看這個。 */
+  submittedHere = false;
+  /**
+   * 在這個分頁看了答案（新看的那幾題）或交卷（null）之後呼叫一次；別的分頁同步過來的不叫。
+   * 歷屆題記到單元用（features/study/PastPaper.tsx）。
+   */
+  onGraded: ((seen: readonly string[] | null) => void) | null = null;
 
   /**
    * 用既有的狀態建立 store（例如從 localStorage 讀回來的紀錄）。建構時不寫入：
@@ -178,10 +239,16 @@ export class AttemptStore {
     this.state = initial;
     this.persisted = persisted;
     this.persistence = persistence;
+    this.stored = persisted && (persistence.load?.(initial.examId) ?? null) !== null;
   }
 
-  /** 開始新的一次作答並立刻存檔：還沒作答就重新整理，也能接回原本選的模式與計時。 */
+  /**
+   * 開始新的一次作答並立刻存檔：還沒作答就重新整理，也能接回原本選的模式與計時。
+   * 停在開始畫面時，別的分頁可能已經開始寫同一份：有寫過的就接續那一次，不蓋掉。
+   */
   static start(examId: string, mode: AttemptMode, timeLimitSec: number | null, persistence: AttemptPersistence = examAttemptPersistence): AttemptStore {
+    const other = persistence.load?.(examId) ?? null;
+    if (other && hasProgress(other)) return new AttemptStore(other, true, persistence);
     const state = createAttempt(examId, mode, timeLimitSec);
     return new AttemptStore(state, persistence.save(state), persistence);
   }
@@ -189,14 +256,54 @@ export class AttemptStore {
   getState = (): AttemptState => this.state;
 
   subscribe = (listener: () => void): (() => void) => {
+    if (this.listeners.size === 0 && this.persistence.load) window.addEventListener('storage', this.onStorage);
     this.listeners.add(listener);
-    return () => this.listeners.delete(listener);
+    return () => {
+      this.listeners.delete(listener);
+      if (this.listeners.size === 0) window.removeEventListener('storage', this.onStorage);
+    };
   };
 
+  private readonly onStorage = (e: StorageEvent): void => {
+    if (e.key === null || e.key === this.persistence.key?.(this.state.examId)) this.sync();
+  };
+
+  /**
+   * 讀儲存裡最新的一筆（別的分頁可能改過），回傳目前的狀態。
+   *   存檔失敗過                    不讀：儲存裡的是舊的，這裡的內容才完整。
+   *   讀不到                        別的分頁清除了：這裡的畫面留著，不替學生丟掉看得到的答案。
+   *   這裡已經交卷、那邊是新的一次  正在看成績：不換掉。
+   */
+  sync(): AttemptState {
+    const latest = this.latest();
+    if (latest) {
+      this.stored = true;
+      const other = latest.startedAt !== this.state.startedAt;
+      if (!(other && this.state.submittedAt !== null)) this.set(adopt(this.state, latest));
+    }
+    return this.state;
+  }
+
+  private latest(): AttemptState | null {
+    return this.persisted ? (this.persistence.load?.(this.state.examId) ?? null) : null;
+  }
+
+  private set(next: AttemptState): void {
+    if (next === this.state) return;
+    this.state = next;
+    this.notify();
+  }
+
+  private notify(): void {
+    for (const listener of [...this.listeners]) listener();
+  }
+
+  /** 呼叫前要先 sync()，next 從最新的狀態改出來。 */
   private commit(next: AttemptState): void {
     this.state = next;
     this.persisted = this.persistence.save(next);
-    for (const listener of this.listeners) listener();
+    if (this.persisted) this.stored = true;
+    this.notify();
   }
 
   isLocked(label: string): boolean {
@@ -206,6 +313,7 @@ export class AttemptStore {
 
   /** 設定一題的答案；null 或空值代表清除。被鎖住的題目直接忽略。 */
   setAnswer(label: string, value: AnswerValue | null): void {
+    this.sync();
     if (this.isLocked(label)) return;
     const current = this.state.answers[label];
     if (value === null || isEmptyAnswer(value)) {
@@ -221,26 +329,44 @@ export class AttemptStore {
 
   /** 練習模式：看答案（同時鎖住這些題目）。考試模式要交卷後才能看，這裡直接忽略。 */
   reveal(labels: readonly string[]): void {
-    const s = this.state;
+    const s = this.sync();
     if (s.mode !== 'practice' || s.submittedAt !== null) return;
     const fresh = labels.filter((l) => !s.revealed.includes(l));
     if (fresh.length === 0) return;
     this.commit({ ...s, revealed: [...s.revealed, ...fresh], updatedAt: new Date().toISOString() });
+    this.onGraded?.(fresh);
   }
 
-  /** 記錄用時（計時器每秒呼叫）。值沒變就不寫，避免無謂的存檔。 */
-  setElapsed(sec: number): void {
-    const s = this.state;
+  /** 練習模式：重做這幾題，清掉作答與看過答案的紀錄（依主題挑歷屆題）；其他題目不動。 */
+  reset(labels: readonly string[]): void {
+    const s = this.sync();
+    if (s.mode !== 'practice' || s.submittedAt !== null) return;
+    const drop = new Set(labels);
+    const answers = Object.fromEntries(Object.entries(s.answers).filter(([l]) => !drop.has(l)));
+    this.commit({ ...s, answers, revealed: s.revealed.filter((l) => !drop.has(l)), updatedAt: new Date().toISOString() });
+  }
+
+  /**
+   * 記錄用時（計時器每秒呼叫）。用時只會變多：兩個分頁同時開著時各自計時，取大的，不重複寫。
+   * attempt 是開始計時那一次作答的 startedAt：別的分頁已經清除重來時，舊的用時不能算進新的一次。
+   */
+  setElapsed(sec: number, attempt?: string): void {
+    const s = this.sync();
     const next = Math.max(0, Math.floor(sec));
-    if (s.submittedAt !== null || next === s.elapsedSec) return;
-    this.commit({ ...s, elapsedSec: next });
+    if ((attempt !== undefined && s.startedAt !== attempt) || s.submittedAt !== null || next <= s.elapsedSec) return;
+    // 紀錄已經清除：只更新畫面上的用時，不把清掉的作答寫回去。
+    if (this.stored && this.persisted && this.persistence.load?.(s.examId) === null) this.set({ ...s, elapsedSec: next });
+    else this.commit({ ...s, elapsedSec: next });
   }
 
-  submit(reason: 'manual' | 'timeout', result: AttemptResult): void {
-    const s = this.state;
+  /** 交卷。計分要用接上另一個分頁之後的作答，所以歷屆試題傳函式進來算；只有一個分頁能寫的模擬考直接給分數。 */
+  submit(reason: 'manual' | 'timeout', grade: AttemptResult | ((answers: AttemptState['answers']) => AttemptResult)): void {
+    const s = this.sync();
     if (s.submittedAt !== null) return;
     const iso = new Date().toISOString();
-    this.commit({ ...s, submittedAt: iso, submitReason: reason, result, updatedAt: iso });
+    this.submittedHere = true;
+    this.commit({ ...s, submittedAt: iso, submitReason: reason, result: typeof grade === 'function' ? grade(s.answers) : grade, updatedAt: iso });
+    this.onGraded?.(null);
   }
 }
 

@@ -1,0 +1,1548 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-chem-110",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對：24 題中 22 題兩人都和官方相同；第 8、18 題兩人的答案相同，但都和官方不同，原因寫在該題的 flags。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "波長最短就是能量差最大。氫原子的 $\\Delta E\\propto\\frac{1}{n_\\text{低}^2}-\\frac{1}{n_\\text{高}^2}$。",
+   "steps": [
+    "光子能量 $E=\\frac{hc}{\\lambda}$，能量差越大，波長越短。",
+    "各選項的 $\\frac{1}{n_\\text{低}^2}-\\frac{1}{n_\\text{高}^2}$：(A) $\\frac14-\\frac1{16}=0.188$；(B) $1-\\frac19=0.889$；(C) $\\frac19-\\frac1{16}=0.049$；(D) $\\frac14-\\frac19=0.139$；(E) $1-\\frac14=0.750$。",
+    "(B) 最大，所以波長最短。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "數值是 $0.188$，屬於可見光，波長約 $486\\ \\mathrm{nm}$。"
+    },
+    "B": {
+     "select": true,
+     "reason": "數值是 $0.889$，五個之中最大，波長約 $103\\ \\mathrm{nm}$，最短。"
+    },
+    "C": {
+     "select": false,
+     "reason": "數值是 $0.049$，能量差最小，波長反而最長，在紅外光區。"
+    },
+    "D": {
+     "select": false,
+     "reason": "數值是 $0.139$，波長約 $656\\ \\mathrm{nm}$ 的紅光。"
+    },
+    "E": {
+     "select": false,
+     "reason": "數值是 $0.750$，也回到 $n=1$，但比 $3\\rightarrow1$ 小，波長約 $122\\ \\mathrm{nm}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只看 $n$ 差幾層，把 $4\\rightarrow2$ 和 $3\\rightarrow1$ 當成一樣。能階越往上越密，跳回 $n=1$ 的能量差最大。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "反滴定時把所有加入的酸和所有加入的鹼各自加總，終點時兩邊的莫耳數相等。",
+   "steps": [
+    "加入的 NaOH 共 $48.0+0.20=48.2\\ \\mathrm{mL}$，莫耳數是 $0.100\\times48.2=4.82\\ \\mathrm{mmol}$。",
+    "後來加入的鹽酸是 $0.100\\times1.80=0.180\\ \\mathrm{mmol}$。",
+    "終點時：甲的 HCl $+0.180=4.82$，甲有 $4.64\\ \\mathrm{mmol}$ 的 HCl。",
+    "甲的濃度 $=\\frac{4.64}{50.0}=0.0928\\approx0.093\\ \\mathrm{M}$。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "$\\frac{0.100\\times(48.0+0.20-1.80)}{50.0}=0.0928$，取到小數第三位是 $0.093$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "比 NaOH 還濃。NaOH 只用了不到 $50\\ \\mathrm{mL}$，甲的濃度一定小於 $0.100\\ \\mathrm{M}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "大於 $0.100\\ \\mathrm{M}$，和用掉的 NaOH 體積不合。"
+    },
+    "D": {
+     "select": false,
+     "reason": "大約是正確值的 $2$ 倍。HCl 和 NaOH 都是一元，不用乘 $2$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "大於 $0.100\\ \\mathrm{M}$，和用掉的 NaOH 體積不合。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $1.80\\ \\mathrm{mL}$ 鹽酸加上去而不是扣掉。這些酸是另外加的，不屬於甲，要從 NaOH 的總量中扣除。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "鹵素原子越大，H－X 的鍵越長、鍵能越小。",
+   "steps": [
+    "鹵素原子的半徑：F＜Cl＜Br＜I，所以鍵長 HF＜HCl＜HBr＜HI。",
+    "鍵越長，原子核對共用電子對的吸引越弱，鍵能越小：HF＞HCl＞HBr＞HI。",
+    "圖1中，丁的鍵最短、鍵能最大，是 HF；接著依序是丙 HCl、乙 HBr、甲 HI。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "甲的鍵最長、鍵能最小是 HI；乙是 HBr；丙是 HCl；丁的鍵最短、鍵能最大是 HF，全部符合。"
+    },
+    "B": {
+     "select": false,
+     "reason": "順序剛好顛倒。甲的鍵最長，不可能是 HF。"
+    },
+    "C": {
+     "select": false,
+     "reason": "甲的鍵最長，應該是 HI，不是 HCl。"
+    },
+    "D": {
+     "select": false,
+     "reason": "丙和丁對調了。HF 的鍵比 HCl 短，丁才是 HF。"
+    },
+    "E": {
+     "select": false,
+     "reason": "甲的鍵最長，不可能是 HF；丁的鍵最短，也不會是 HCl。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "HF 的沸點高是因為分子間有氫鍵，和這題的鍵能無關。這題比的是分子內 H－X 共價鍵的強弱。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "放射性衰變是一級反應，剩餘比例是 $\\left(\\frac12\\right)^{t/t_{1/2}}$。產率 $70\\%$ 要另外乘上。",
+   "steps": [
+    "合成之後，錯合物中的 Es-253 有 $0.20\\times70\\%=0.14\\ \\mathrm{mg}$。",
+    "經過 $10$ 天，是 $\\frac{10}{20.5}\\approx0.49$ 個半生期，大約半個。",
+    "剩餘比例 $\\left(\\frac12\\right)^{0.49}\\approx\\frac{1}{\\sqrt2}\\approx0.71$。",
+    "剩下 $0.14\\times0.71\\approx0.10\\ \\mathrm{mg}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "比合成後的 $0.14\\ \\mathrm{mg}$ 還多，不可能。"
+    },
+    "B": {
+     "select": false,
+     "reason": "比合成後的 $0.14\\ \\mathrm{mg}$ 還多，不可能。"
+    },
+    "C": {
+     "select": false,
+     "reason": "這是只乘產率或只算衰變的結果。兩個都要考慮。"
+    },
+    "D": {
+     "select": false,
+     "reason": "只減少約 $14\\%$。經過半個半生期，實際上會減少約 $29\\%$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$0.20\\times0.70\\times\\left(\\frac12\\right)^{10/20.5}=0.0998\\ \\mathrm{mg}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為半個半生期會剩下 $75\\%$，也就是把衰變當成等速減少。那樣會得到 $0.105$，雖然這題仍選得到 (E)，但方法不對；正確的比例是 $\\frac1{\\sqrt2}\\approx0.71$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "定溫定壓下，氣體體積比等於莫耳數比。反應物不一定剛好用完，剩下的氣體也要算進總體積。",
+   "steps": [
+    "設 $\\mathrm{X_2}$ 有 $1\\ \\mathrm{mol}$、$\\mathrm{Y_2}$ 有 $2\\ \\mathrm{mol}$，共 $3\\ \\mathrm{mol}$。反應後要變成 $1.5\\ \\mathrm{mol}$。",
+    "(E)：$\\mathrm{X_2+\\frac32Y_2\\rightarrow X_2Y_3}$。$\\mathrm{X_2}$ 用完，$\\mathrm{Y_2}$ 用掉 $1.5$、剩 $0.5$，生成 $\\mathrm{X_2Y_3}$ $1\\ \\mathrm{mol}$，總共 $1.5\\ \\mathrm{mol}$，符合。",
+    "其他選項用同樣方法算出的總莫耳數分別是：$\\mathrm{X_2Y}$ $2.5$、$\\mathrm{XY}$ $3$、$\\mathrm{XY_2}$ $2$、$\\mathrm{X_3Y_2}$ $2$，都不是 $1.5$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$\\mathrm{X_2+\\frac12Y_2\\rightarrow X_2Y}$：生成 $1$、剩 $\\mathrm{Y_2}$ $1.5$，共 $2.5\\ \\mathrm{mol}$，體積是原來的 $\\frac56$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$\\mathrm{X_2+Y_2\\rightarrow2XY}$：生成 $2$、剩 $\\mathrm{Y_2}$ $1$，共 $3\\ \\mathrm{mol}$，體積不變。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$\\mathrm{X_2+2Y_2\\rightarrow2XY_2}$：恰好用完，生成 $2\\ \\mathrm{mol}$，體積是原來的 $\\frac23$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$\\mathrm{X_2+\\frac23Y_2\\rightarrow\\frac23X_3Y_2}$：生成 $\\frac23$、剩 $\\mathrm{Y_2}$ $\\frac43$，共 $2\\ \\mathrm{mol}$，體積是原來的 $\\frac23$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$\\mathrm{X_2+\\frac32Y_2\\rightarrow X_2Y_3}$：生成 $1$、剩 $\\mathrm{Y_2}$ $0.5$，共 $1.5\\ \\mathrm{mol}$，正好是原來的一半。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到莫耳數比是 $1:2$，就認為產物一定是 $\\mathrm{XY_2}$。題目沒說兩者恰好反應完，要檢查體積是不是一半。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "分子間作用力是分子和分子之間的吸引力，和分子內的共價鍵、離子鍵不同。先判斷分子有沒有極性。",
+   "steps": [
+    "Xe 是單原子分子，沒有永久偶極，只有分散力。",
+    "$\\mathrm{BF_3}$、$\\mathrm{H_2}$、$\\mathrm{C_2H_4}$ 都是非極性分子，分子間也只有分散力。",
+    "HCl 是極性分子，分子間有偶極－偶極力和分散力，沒有離子鍵。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$\\mathrm{BF_3}$ 是平面三角形，三個鍵的偶極互相抵消，是非極性分子，分子間是分散力。"
+    },
+    "B": {
+     "select": true,
+     "reason": "Xe 是鈍氣，沒有永久偶極，分子間只有分散力。"
+    },
+    "C": {
+     "select": false,
+     "reason": "氫鍵需要 H 接在 F、O、N 上。$\\mathrm{H_2}$ 是非極性分子，只有分散力。"
+    },
+    "D": {
+     "select": false,
+     "reason": "共價鍵是分子內碳與碳、碳與氫之間的鍵；乙烯分子之間是分散力。"
+    },
+    "E": {
+     "select": false,
+     "reason": "HCl 是共價分子，分子間是偶極－偶極力和分散力，沒有離子鍵。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到分子裡有 H 就說有氫鍵，或把分子內的共價鍵當成分子間作用力。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "逐項檢查實驗安全：怎麼裝液體、怎麼稀釋濃硫酸、藥品能不能倒回、廢液怎麼處理。",
+   "steps": [
+    "甲：滴定管口很細，用燒杯直接倒容易灑出，要用漏斗。",
+    "乙：稀釋濃硫酸要把酸慢慢倒入水中。把水倒入濃硫酸，放出的熱會使水沸騰，酸液噴濺。",
+    "丙：取出的藥品不可倒回原瓶，以免污染整瓶。",
+    "丁：強鹼廢液先中和，再依規定排放，做法正確。",
+    "戊：不同藥品混合可能放熱、起火或產生毒氣，要分類回收。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。應該用漏斗把溶液加入滴定管，避免灑出，加完還要把漏斗拿開。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。順序相反。應該是濃硫酸沿玻棒慢慢倒入水中並攪拌。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。看起來乾淨的藥品也可能已經受污染，不可倒回原瓶。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。氫氧化鈉廢液以酸中和後，腐蝕性大幅降低，可以排放。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。使用過的藥品要分類倒入各自的廢液桶，不可先混在一起。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "覺得「倒回原瓶比較不浪費」。正確做法是一開始就只取需要的量。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "$\\mathrm{Cl_2}$ 溶於水會自身氧化還原：$\\mathrm{Cl_2+H_2O\\rightleftharpoons HOCl+H^++Cl^-}$。先寫出這個反應式，再看每個敘述。",
+   "steps": [
+    "$\\mathrm{Cl_2}$ 中 Cl 的氧化數是 $0$。產物 HOCl 中是 $+1$，$\\mathrm{Cl^-}$ 是 $-1$，一半被氧化、一半被還原。",
+    "所以每消失 $1\\ \\mathrm{mol}$ 的 $\\mathrm{Cl_2}$，只生成 $1\\ \\mathrm{mol}$ 的 HOCl，另一個 Cl 變成 $\\mathrm{Cl^-}$。說「全部轉化成 HOCl」不對。",
+    "圖2只畫了 $\\mathrm{Cl_2}$、HOCl、$\\mathrm{OCl^-}$ 三種，沒有畫出 $\\mathrm{Cl^-}$，但 $\\mathrm{Cl^-}$ 確實存在。",
+    "(C) 在 pH＝2 時，圖上看不出 $\\mathrm{OCl^-}$，但 HOCl 是弱酸，仍會極少量解離。用交點 $\\mathrm{p}K_\\mathrm{a}\\approx7.5$ 估計，$\\frac{[\\mathrm{OCl^-}]}{[\\mathrm{HOCl}]}\\approx10^{-5.5}$，量很少但不是零。",
+    "(C) 和 (D) 有爭議。只看圖2，pH＝2 時 $\\mathrm{OCl^-}$ 是 $0\\%$，把「會生成」讀成「圖上看得到的量」時，(C) 就是錯的，選 (C) 說得通；本站四次獨立解題，三次選 (C)、一次選 (D)。但 (D) 說「全部」，在計量上一定不成立，計分以 (D) 為準。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "這句正確，不選。$\\mathrm{Cl_2}$ 可以溶於 pH＝5 的水溶液，只是溶入後幾乎都變成 HOCl。"
+    },
+    "B": {
+     "select": false,
+     "reason": "這句正確，不選。$\\mathrm{Cl_2}$ 和水反應，除了 HOCl，還生成 $\\mathrm{Cl^-}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "這句可以成立，不選。生成的 HOCl 會解離出極少量的 $\\mathrm{OCl^-}$，大約只有 HOCl 的百萬分之三，所以圖上看起來是 $0\\%$。只照圖判斷會認為這句錯，所以有爭議。"
+    },
+    "D": {
+     "select": true,
+     "reason": "這句錯誤，要選。消失的 $\\mathrm{Cl_2}$ 有一半的氯原子變成 $\\mathrm{Cl^-}$，不是全部變成 HOCl。"
+    },
+    "E": {
+     "select": false,
+     "reason": "這句正確，不選。同一種物質的 Cl 由 $0$ 變成 $+1$ 和 $-1$，$\\mathrm{Cl_2}$ 既是還原劑也是氧化劑。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只看圖2，見到 pH＝2 時只有 $\\mathrm{Cl_2}$ 和 HOCl，就認為 (D) 對、(C) 錯。圖上沒畫 $\\mathrm{Cl^-}$，要靠反應式補上。(B)、(E) 兩個敘述也都在提醒你有 $\\mathrm{Cl^-}$ 生成。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": false
+   },
+   "disputed": [
+    "C",
+    "D"
+   ],
+   "flags": [
+    {
+     "severity": "owner_review",
+     "detail": "四位解題者只看題本獨立作答：依序答 C、C、C、D，官方是 D；四位都註明另一項也可視為錯。依反應式，(D) 的「全部轉化成 HOCl」在計量上一定錯；(C) 因 HOCl 微量解離（$\\frac{[\\mathrm{OCl^-}]}{[\\mathrm{HOCl}]}\\approx10^{-5.5}$）可以成立，但圖上看到的是 $0\\%$。官方答案可以接受。計分照官方答案；爭議已寫在詳解與該選項的理由，並標在題目旁（disputed）。官方答案有沒有更正空間由站主決定要不要去函詢問，本站不改答案。"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "弱酸和共軛鹼濃度相等時，$\\mathrm{pH}=\\mathrm{p}K_\\mathrm{a}$。圖2的 HOCl 與 $\\mathrm{OCl^-}$ 兩條曲線的交點就是答案。",
+   "steps": [
+    "$\\mathrm{HOCl\\rightleftharpoons H^++OCl^-}$，$\\mathrm{pH}=\\mathrm{p}K_\\mathrm{a}+\\log\\frac{[\\mathrm{OCl^-}]}{[\\mathrm{HOCl}]}$。",
+    "圖2中，HOCl 與 $\\mathrm{OCl^-}$ 各占 $50\\%$ 的位置，pH 約在 $7$ 和 $8$ 的中間，所以 $\\mathrm{p}K_\\mathrm{a}\\approx7.5$。",
+    "兩個半反應的 $E^\\circ$ 都是正值，HOCl 與 $\\mathrm{OCl^-}$ 都容易得到電子，是氧化劑，不能用「還原力強」來描述。",
+    "(A) 可以直接由圖得到，是最適當的選項，計分以 (A) 為準。(E) 有爭議：圖2在 pH 低於 $5$ 時 $\\mathrm{Cl_2}$ 的含量開始上升，照圖選 (E) 也說得通，見下面的說明。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。HOCl 與 $\\mathrm{OCl^-}$ 含量相等時，pH 約 $7.5$，就是 $\\mathrm{p}K_\\mathrm{a}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。NaOCl 溶液呈鹼性又有強氧化力，會刺激、傷害皮膚，一般用來消毒環境和物品，不建議用來洗手。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。HOCl 是弱酸。NaOCl 是強鹼弱酸鹽，水溶液才呈鹼性。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。兩者都是氧化劑。HOCl 的還原電位比較高，是「氧化力」較強，不是還原力。"
+    },
+    "E": {
+     "select": false,
+     "reason": "官方不選，但有爭議。加酸後 $\\mathrm{OCl^-}$ 先變成 HOCl；要再變成 $\\mathrm{Cl_2}$，還需要 $\\mathrm{Cl^-}$：$\\mathrm{HOCl+H^++Cl^-\\rightleftharpoons Cl_2+H_2O}$。選項沒有說溶液中有沒有 $\\mathrm{Cl^-}$，不一定成立。但市售漂白水含有 $\\mathrm{Cl^-}$，遇酸真的會放出有毒的氯氣，千萬不要和酸性清潔劑混用。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到 $E^\\circ$ 大就說還原力強。還原電位越大，越容易「被還原」，是氧化力越強。如果你是因為圖2在 pH 低於 $5$ 時有 $\\mathrm{Cl_2}$ 而猶豫 (E)，想法有道理；單選題要選最不需要額外條件的 (A)。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "disputed": [
+    "E"
+   ],
+   "flags": [
+    {
+     "severity": "owner_review",
+     "detail": "四位解題者只看題本獨立作答：四位都答 A，和官方相同，但四位都註明 (E) 也能由圖2 讀出來：pH 低於約 5 時 $\\mathrm{Cl_2}$ 含量上升，市售漂白水又含有 $\\mathrm{Cl^-}$。(E) 沒有寫明是否含 $\\mathrm{Cl^-}$，本站以「不一定成立」解釋。因為前兩位的答案和官方相同，由 check 推不出爭議選項，要靠 disputed 欄位顯示。計分照官方答案；爭議已寫在詳解與該選項的理由，並標在題目旁（disputed）。官方答案有沒有更正空間由站主決定要不要去函詢問，本站不改答案。"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "電池電壓 $E^\\circ=E^\\circ_\\text{正極}-E^\\circ_\\text{負極}$。還原電位較大的一方是正極（陰極）。",
+   "steps": [
+    "$0.57=0.34-(-0.23)$，所以 $0.57\\ \\mathrm{V}$ 的電池是銅和鎳組成的，銅的還原電位大，是正極。",
+    "鎳鋅電池：鎳 $-0.23$ 大於鋅 $-0.76$，鎳是陰極，鋅是陽極。",
+    "鎳鉛電池：$-0.13-(-0.23)=0.10\\ \\mathrm{V}$。",
+    "鹽橋靠離子移動維持兩杯的電中性，銅線只能傳電子。負極的金屬是反應物，也不能隨意換成石墨。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。只有銅與鎳相差 $0.57\\ \\mathrm{V}$，銅片的還原電位較大，是正極。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。鋅比鎳容易氧化，鋅片是陽極，鎳片是陰極。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。標準電壓是 $0.10\\ \\mathrm{V}$。$0.36$ 是把 $0.23$ 和 $0.13$ 相加的結果，應該相減。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。銅線不能讓離子通過，兩杯溶液無法維持電中性，不能代替鹽橋。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。負極要靠金屬本身氧化放出電子，例如 $\\mathrm{Ni\\rightarrow Ni^{2+}+2e^-}$。換成石墨後溶液裡只有 $\\mathrm{Ni^{2+}}$，沒有可以氧化的鎳。如果只把正極換成石墨，電池仍可運作，但選項沒有說只換正極，不能說一定可以。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為石墨是惰性電極，放在哪一極都可以。正極只需要導電，負極的金屬卻要參加反應。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "兩位解題者都答 (A)，和官方相同。第二位指出 (E) 若只換正極，電池仍可運作，選項的措辭不夠精確。比對後在 (E) 的理由補上這個條件；(A) 沒有疑問，答案不受影響。"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "看羰基的碳接了什麼：羰基接 －O－R 就是酯。",
+   "steps": [
+    "圖4中，苯環相鄰的兩個碳各接一個 $\\mathrm{-CO-O-CH_2-}$。",
+    "羰基碳的一邊接苯環，另一邊接的氧又連到烷基，這是酯基 －COOR。",
+    "分子有兩個酯基，屬於酯類。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "酮的羰基兩邊都接碳。這裡的羰基有一邊接氧。"
+    },
+    "B": {
+     "select": false,
+     "reason": "醛的羰基要接 H。這裡沒有 －CHO。"
+    },
+    "C": {
+     "select": true,
+     "reason": "兩個官能基都是 －COOR，是酯類。"
+    },
+    "D": {
+     "select": false,
+     "reason": "酚要有 －OH 直接接在苯環上，這個分子沒有 －OH。"
+    },
+    "E": {
+     "select": false,
+     "reason": "醚的氧兩邊都接烴基。這裡的氧有一邊接羰基，要看成酯。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把酯基拆開看，見到 C＝O 就說酮，見到 C－O－C 就說醚。官能基要整組一起看。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "single",
+   "key_idea": "由酯的結構推性質：沒有 －OH、沒有 －CHO；水解得到羧酸和醇。",
+   "steps": [
+    "$\\mathrm{sp^2}$ 的碳：苯環 $6$ 個，加上兩個羰基碳，共 $8$ 個。",
+    "分子中沒有 O－H、N－H，彼此之間沒有氫鍵。也沒有醛基，和斐林試液、多侖試劑都不反應。",
+    "酯水解時，羰基那邊得到羧酸，氧的另一邊得到醇。羧酸是鄰苯二甲酸。",
+    "醇是 －O－ 接的那段：第 1 個碳接 －OH，第 2 個碳有乙基支鏈，最長的鏈有 $6$ 個碳，是2-乙基-1-己醇。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。漏算了兩個羰基碳，$\\mathrm{sp^2}$ 的碳有 $8$ 個。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。分子中沒有接在 O 或 N 上的 H，不能當氫鍵的提供者。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。斐林試液檢驗醛類，酯沒有這個反應。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。銀鏡反應檢驗醛基，這個分子沒有。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。一個 DEHP 水解得到 $1$ 個鄰苯二甲酸和 $2$ 個2-乙基-1-己醇。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只數苯環的 $6$ 個碳而選 (A)。有雙鍵的羰基碳也是 $\\mathrm{sp^2}$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "single",
+   "key_idea": "莫耳數看質量除以分子量；平均動能只由溫度決定。",
+   "steps": [
+    "$\\mathrm{N_2}$：$\\frac{3.0}{28.0}=0.107\\ \\mathrm{mol}$；$\\mathrm{Cl_2}$：$\\frac{6.0}{71.0}=0.085\\ \\mathrm{mol}$，兩者不相等。",
+    "兩種都是雙原子分子，分子數、原子數的比和莫耳數比相同，都不是 $1:1$。",
+    "同一容器內溫度相同，平均動能 $\\frac32kT$ 相同，比是 $1:1$。",
+    "動能相同而質量不同，速率就不同：$\\frac{v_{\\mathrm{N_2}}}{v_{\\mathrm{Cl_2}}}=\\sqrt{\\frac{71}{28}}\\approx1.6$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。原子數比是 $0.107\\times2:0.085\\times2\\approx1.27:1$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。分子數比約 $1.27:1$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。莫耳數比約 $1.27:1$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。氮分子較輕，平均速率約是氯分子的 $1.6$ 倍。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。平均動能只和絕對溫度有關，同溫就相同。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「平均動能相同」說成「平均速率相同」。分子越輕，在同一溫度下跑得越快。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "single",
+   "key_idea": "三杯的 $\\mathrm{CH_3COOH}$ 混合後都是 $0.050\\ \\mathrm{M}$，差別在它又消耗了多少：自己解離一點點，或把質子交給 $\\mathrm{HCOO^-}$。",
+   "steps": [
+    "甲（醋酸＋醋酸鈉）：$\\mathrm{CH_3COO^-}$ 抑制解離，$[\\mathrm{H^+}]\\approx1.8\\times10^{-5}$，只消耗約 $1.8\\times10^{-5}\\ \\mathrm{M}$。",
+    "乙（醋酸＋甲酸）：甲酸較強，$[\\mathrm{H^+}]\\approx\\sqrt{0.050\\times1.8\\times10^{-4}}\\approx3\\times10^{-3}$。醋酸解離出 $\\frac{1.8\\times10^{-5}\\times0.050}{3\\times10^{-3}}\\approx3\\times10^{-4}\\ \\mathrm{M}$，比甲多。",
+    "丙（醋酸＋甲酸鈉）：$\\mathrm{CH_3COOH+HCOO^-\\rightleftharpoons CH_3COO^-+HCOOH}$，$K=\\frac{1.8\\times10^{-5}}{1.8\\times10^{-4}}=0.10$。",
+    "設反應 $x$：$\\frac{x^2}{(0.050-x)^2}=0.10$，$\\frac{x}{0.050-x}=0.316$，$x\\approx0.012$，剩約 $0.038\\ \\mathrm{M}$。",
+    "所以 $[\\mathrm{CH_3COOH}]$：丙（$0.038$）＜乙（$0.0497$）＜甲（$0.04998$）。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "丙消耗得最多，濃度最小，不會排在最大。"
+    },
+    "B": {
+     "select": false,
+     "reason": "丙應該最小；乙雖然小於甲，但丙的位置錯了。"
+    },
+    "C": {
+     "select": true,
+     "reason": "丙有明顯的質子轉移，最小；乙沒有共同的醋酸根，解離比甲多，居中；甲最大。"
+    },
+    "D": {
+     "select": false,
+     "reason": "甲的解離受到醋酸根抑制，消耗最少，應該最大。"
+    },
+    "E": {
+     "select": false,
+     "reason": "丙最小是對的，但甲和乙的順序相反。甲的共同離子效應比較強。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為甲和乙差不多就隨便排。乙的 $[\\mathrm{H^+}]$ 是甲的一百多倍，但比較的是解離掉的醋酸：甲中有大量 $\\mathrm{CH_3COO^-}$，解離更少。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "single",
+   "key_idea": "找主鏈上的肽鍵 $\\mathrm{-CO-NH-}$。直鏈胜肽的胺基酸數是肽鍵數加 $1$。",
+   "steps": [
+    "從左端的 $\\mathrm{H_2N-}$ 走到右端的 －COOH，主鏈上有兩個 $\\mathrm{-CO-NH-}$，所以有 $3$ 個胺基酸。",
+    "也可以數 $\\alpha$ 碳：接在 $\\mathrm{H_2N-}$ 旁的一個、中間一個、右端接 －COOH 的一個，共 $3$ 個。",
+    "右下方的 $\\mathrm{-CO-NH_2}$ 在側鏈上，是第三個胺基酸原本的側鏈，不是肽鍵。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "主鏈有 $2$ 個肽鍵、$3$ 個 $\\alpha$ 碳，由 $3$ 個胺基酸縮合而成。"
+    },
+    "B": {
+     "select": false,
+     "reason": "可能把側鏈的 $\\mathrm{-CO-NH_2}$ 也算成肽鍵。它的 N 沒有再接下一個胺基酸。"
+    },
+    "C": {
+     "select": false,
+     "reason": "主鏈只有 $2$ 個肽鍵，$5$ 個胺基酸需要 $4$ 個。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$6$ 個胺基酸需要 $5$ 個肽鍵，和圖不合。"
+    },
+    "E": {
+     "select": false,
+     "reason": "$7$ 個胺基酸需要 $6$ 個肽鍵，和圖不合。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "數 N 原子或數 －COOH 的個數。側鏈也可以有胺基、羧基和醯胺基，要沿著主鏈數。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "single",
+   "key_idea": "先算不飽和度。只有不飽和度至少是 $1$ 的化合物，才可能有雙鍵或環。",
+   "steps": [
+    "不飽和度 $=\\frac{2\\times\\mathrm{C}+2+\\mathrm{N}-\\mathrm{H}-\\text{鹵素}}{2}$，O 不影響。",
+    "甲 $\\frac{14-14}{2}=0$；乙 $\\frac{14-14}{2}=0$；戊 $\\frac{14-14}{2}=0$。這三種沒有雙鍵也沒有環。",
+    "丙 $\\frac{15-13}{2}=1$；丁 $\\frac{14-12}{2}=1$；己 $\\frac{14-12}{2}=1$。這三種各有一個雙鍵或一個環。",
+    "題目說其中有一種具有雙鍵，剩下的兩種就是環狀。所以環狀的是 $2$ 種，不是 $3$ 種，(C) 不正確。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "這句正確，不選。甲、戊的不飽和度是 $0$，只含 C、H 和鹵素，是鹵烷。"
+    },
+    "B": {
+     "select": false,
+     "reason": "這句正確，不選。乙飽和而且有一個 O，可能是含氯的醚，也可能是含氯的醇。"
+    },
+    "C": {
+     "select": true,
+     "reason": "這句不正確，要選。丙、丁、己之中已有一種是雙鍵，環狀的只剩 $2$ 種。"
+    },
+    "D": {
+     "select": false,
+     "reason": "這句正確，不選。若己是有雙鍵的那一種，雙鍵可以是 C＝O，就可能是醛或酮。"
+    },
+    "E": {
+     "select": false,
+     "reason": "這句正確，不選。環烷不會使過錳酸鉀褪色；丁若能使它褪色，就有 C＝C，是烯類。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出丙、丁、己都可能成環，就認為 (C) 對。題目已經給了「有一種具有雙鍵」的條件，要扣掉一種。「可能有 $3$ 種」要看成三種同時是環狀，不是「各自都有可能是環狀」。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "兩位解題者都答 (C)，和官方相同。第二位指出，如果把 (C) 讀成「丙、丁、己各自都可能是環狀」，(C) 會變成對的。題目已給「有一種具有雙鍵」，三種不可能同時是環狀，其他四個敘述也都合理，所以 (C) 是唯一答案；已在常見錯誤補上這個讀法的說明。"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "type": "multi",
+   "key_idea": "寫出反應式 $\\mathrm{2Al+Fe_2O_3\\rightarrow Al_2O_3+2Fe}$，再看氧化數的變化。",
+   "steps": [
+    "Al 由 $0$ 變 $+3$，失去電子，被氧化，是還原劑。",
+    "$\\mathrm{Fe_2O_3}$ 中的 Fe 由 $+3$ 變 $0$，得到電子，被還原，$\\mathrm{Fe_2O_3}$ 是氧化劑。",
+    "反應放出大量的熱，生成的鐵才會是熔融態。開頭的加熱只是提供活化能。",
+    "氧原子來自氧化鐵，反應式中沒有氧氣。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。放出的熱足以使鐵熔化。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。反應物只有 Al 和 $\\mathrm{Fe_2O_3}$，不需要 $\\mathrm{O_2}$。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。Al 和 Fe 的氧化數都改變了。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。鋁的活性比鐵大，較易失去電子，所以能把鐵從氧化物中還原出來。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。剛好相反：鋁是還原劑，氧化鐵是氧化劑。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到要用火焰槍加熱，就以為是吸熱反應。引發反應需要能量，和整個反應放熱並不衝突。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ACD",
+    "solver_a": "ACD",
+    "solver_b": "ACD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "multi",
+   "key_idea": "畫出乙醯柳酸的結構：柳酸的酚羥基變成 －O－CO－$\\mathrm{CH_3}$，羧基不變。再逐項檢查。",
+   "steps": [
+    "乙醯柳酸的分子式是 $\\mathrm{C_9H_8O_4}$。$\\pi$ 鍵：苯環 $3$ 個、兩個 C＝O 各 $1$ 個，共 $5$ 個。",
+    "$\\sigma$ 鍵：分子有 $21$ 個原子、$1$ 個環，$\\sigma$ 鍵數 $=21-1+1=21$ 個，不是 $17$ 個。",
+    "柳酸的 －OH 和醋酸的 －COOH 脫水成酯，是酯化反應。實際製備常用乙酐加濃硫酸催化，產率較好。",
+    "分子內氫鍵：柳酸的 －OH 和鄰位羧基的 C＝O 靠得很近，可以形成。乙醯柳酸的 －OH 只剩羧基上的那一個，它若轉向鄰位的酯氧，也能圍成包含 H 的六員環。這是本站推測 (B) 列為正確的依據，官方沒有說明理由。",
+    "官方答案是 (B)(D)(E)，計分以這個為準。(D)(E) 很明確；(B) 有爭議，因為乙醯柳酸的酚羥基已經變成酯，羧基主要是在兩個分子之間互相形成氫鍵。只選 (D)(E) 也說得通，本站四次獨立解題都是這個答案。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。分子有苯環和酯基，極性部分不多，常溫下只微溶於水。"
+    },
+    "B": {
+     "select": true,
+     "reason": "官方列為正確。柳酸的分子內氫鍵很明確；乙醯柳酸的羧基 H 和鄰位酯基的 O 位置相近，結構上可以形成，但不是主要的形式。這一項有爭議。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$\\pi$ 鍵 $5$ 個是對的，但 $\\sigma$ 鍵有 $21$ 個。苯環上還有 $4$ 個沒畫出來的 C－H，漏算它們就會得到 $17$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。酚羥基和羧基脫水形成酯基，屬於酯化反應。直接用醋酸的產率不高，但反應的類型沒有錯。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。柳酸和乙酐在濃硫酸催化下反應，得到乙醯柳酸和醋酸。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算 $\\sigma$ 鍵時漏掉 C－H 鍵。每個雙鍵裡也都有 $1$ 個 $\\sigma$ 鍵。用「原子數 $-1+$ 環數」檢查最快。如果你因為「酚羥基已經變成酯」而沒有選 (B)，觀念有道理，只是和官方答案不同。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BDE",
+    "solver_a": "DE",
+    "solver_b": "DE",
+    "agree": false
+   },
+   "disputed": [
+    "B"
+   ],
+   "flags": [
+    {
+     "severity": "owner_review",
+     "detail": "四位解題者只看題本獨立作答：四位都答 DE，官方是 BDE，差在 (B)。羧基的 H 轉向鄰位的酯氧，幾何上可以圍成六員環，官方說法有結構上的依據；但這不是主要的形式，「均有」偏強，本站無法由題目嚴格推出 (B)。計分照官方答案；爭議已寫在詳解與該選項的理由，並標在題目旁（disputed）。官方答案有沒有更正空間由站主決定要不要去函詢問，本站不改答案。"
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "type": "multi",
+   "key_idea": "沉澱量隨乙增加時，乙是限量試劑；沉澱量不再增加時，甲是限量試劑。",
+   "steps": [
+    "實驗一到三：每 $4\\ \\mathrm{mL}$ 乙得到 $0.30\\ \\mathrm{g}$，也就是每 $1\\ \\mathrm{mL}$（$1\\ \\mathrm{mmol}$）乙得到 $0.075\\ \\mathrm{g}$ 丙。",
+    "最多 $1.00\\ \\mathrm{g}$，需要乙 $\\frac{1.00}{0.075}=\\frac{40}{3}\\ \\mathrm{mL}$，也就是 $\\frac{40}{3}\\ \\mathrm{mmol}$。",
+    "甲有 $2\\times20=40\\ \\mathrm{mmol}$，所以莫耳數比 甲：乙 $=40:\\frac{40}{3}=3:1$。",
+    "改用 $0.3\\ \\mathrm{M}$ 甲 $50\\ \\mathrm{mL}$，有 $15\\ \\mathrm{mmol}$，需要乙 $5\\ \\mathrm{mmol}$，體積是 $\\frac{5}{0.25}=20\\ \\mathrm{mL}$，得到丙 $5\\times0.075=0.375\\ \\mathrm{g}$。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。乙加越多，沉澱越多，表示甲還有剩。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。恰好反應只需 $\\frac{40}{3}\\approx13.3\\ \\mathrm{mL}$，實驗四加了 $16\\ \\mathrm{mL}$，乙已經過量。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$\\frac{1.00}{0.075}=\\frac{40}{3}\\ \\mathrm{mL}$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。需要 $20\\ \\mathrm{mL}$，不是 $30\\ \\mathrm{mL}$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$15\\ \\mathrm{mmol}$ 甲對應 $5\\ \\mathrm{mmol}$ 乙，得到 $0.375\\ \\mathrm{g}$ 丙。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把實驗四的 $16\\ \\mathrm{mL}$ 當成恰好反應的量。$1.00\\ \\mathrm{g}$ 不在 $0.30$、$0.60$、$0.90$ 的等差規律上（下一個應是 $1.20$），表示中途甲已經用完。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ACE",
+    "solver_a": "ACE",
+    "solver_b": "ACE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "multi",
+   "key_idea": "由反應式知道維他命C和碘以 $1:1$ 反應。算整顆藥片時，別忘了只取了 $\\frac{20}{100}$。",
+   "steps": [
+    "碘的莫耳數：$0.10\\times12=1.2\\ \\mathrm{mmol}$，所以 $20\\ \\mathrm{mL}$ 中有維他命C $1.2\\ \\mathrm{mmol}$。",
+    "整顆：$1.2\\times\\frac{100}{20}=6.0\\ \\mathrm{mmol}$，質量 $6.0\\times176=1056\\ \\mathrm{mg}$。",
+    "$\\mathrm{I_2}$ 變成 $\\mathrm{I^-}$，得到電子，是氧化劑。每 $1\\ \\mathrm{mol}$ $\\mathrm{I_2}$ 得到 $2\\ \\mathrm{mol}$ 電子，由 $1\\ \\mathrm{mol}$ 維他命C提供。",
+    "反應生成 $\\mathrm{H^+}$，溶液的 pH 下降。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。反應生成 $\\mathrm{H^+}$，pH 下降。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。碘的氧化數由 $0$ 變 $-1$，被還原，是氧化劑。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$\\mathrm{C_6H_8O_6}$ 失去 $2$ 個 H 變成 $\\mathrm{C_6H_6O_6}$，每莫耳放出 $2$ 莫耳電子。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。維他命C用完後，多出的碘和澱粉形成藍色，就不再消失。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。整顆約有 $1056\\ \\mathrm{mg}$，約是 $500\\ \\mathrm{mg}$ 的兩倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出 $1.2\\times176\\approx211\\ \\mathrm{mg}$ 就停下來。那只是 $20\\ \\mathrm{mL}$ 中的量，整顆要再乘 $5$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCD",
+    "solver_a": "BCD",
+    "solver_b": "BCD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 21,
+   "type": "multi",
+   "key_idea": "方括號外的 Cl 是 $\\mathrm{Cl^-}$，由它推出 Ru 的價數；由 L 上兩個 N 的位置看出它是雙牙基。",
+   "steps": [
+    "$\\mathrm{[RuL_3]Cl_2}$ 解離出 $2$ 個 $\\mathrm{Cl^-}$，錯離子是 $\\mathrm{[RuL_3]^{2+}}$。L 是電中性，所以 Ru 是 $+2$ 價。",
+    "L 的兩個 N 都有孤對電子，而且位置相鄰，可以同時接在同一個 Ru 上，是雙牙基。$3$ 個 L 接 $6$ 個位置，配位數是 $6$。",
+    "圖7的每個 L：中間三個稠合的環共有 $14$ 個 $\\mathrm{sp^2}$ 原子，$7$ 個雙鍵；兩個苯環各 $3$ 個雙鍵，共 $13$ 個。整個錯合物有 $13\\times3=39$ 個。",
+    "外界的 $\\mathrm{Cl^-}$ 可以和 $\\mathrm{Ag^+}$ 生成 AgCl 沉澱。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。兩個 $\\mathrm{Cl^-}$ 和電中性的 L，使 Ru 是 $+2$ 價。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。L 用兩個 N 配位，是雙牙基。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$3$ 個雙牙基占 $6$ 個配位位置。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。每個 L 有 $13$ 個雙鍵，三個共 $39$ 個。$21$ 是只算中間稠環的 $7\\times3$，漏了接在兩側的苯環。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$\\mathrm{Cl^-}$ 在錯離子外，能和 $\\mathrm{Ag^+}$ 生成 AgCl 白色沉澱。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到 $\\mathrm{RuL_3}$ 就以為配位數是 $3$。配位數數的是接在金屬上的原子（這裡是 N），不是配位基的個數。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ACE",
+    "solver_a": "ACE",
+    "solver_b": "ACE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 22,
+   "type": "multi",
+   "key_idea": "聚乳酸的重複單位是 $\\mathrm{-O-CH(CH_3)-CO-}$（式量 $72$）。比較兩種單體各含幾個重複單位，以及聚合時有沒有脫水。",
+   "steps": [
+    "聚乳酸的鏈由 $\\mathrm{-CO-O-}$ 相連，是聚酯，不易溶於水。",
+    "單體甲是乳酸（分子量 $90$），聚合時每個分子脫去 $1$ 個 $\\mathrm{H_2O}$，留下 $72$。",
+    "單體乙是兩個乳酸脫去兩個水形成的環狀酯（分子量 $144$），聚合時開環相連，沒有脫水，留下 $144$。",
+    "等莫耳：$72:144=1:2$。等重量，例如各 $1\\ \\mathrm{g}$：甲得到 $\\frac{72}{90}=0.80\\ \\mathrm{g}$，乙得到 $1.0\\ \\mathrm{g}$，乙較重。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。鏈上是酯基 $\\mathrm{-CO-O-}$，是聚酯。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。長鏈以酯基相連，又有甲基，不易溶於水。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。單體乙沒有 －OH 和 －COOH，不能脫水縮合，而是開環聚合。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。乙的一個分子含兩個重複單位，等莫耳時得到的重量是甲的 $2$ 倍。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。甲會失去水的重量，乙不會，所以乙得到的聚合物較重。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到結構裡有 C－O－C 就說是聚醚。氧的一邊是羰基，要看成酯。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BE",
+    "solver_a": "BE",
+    "solver_b": "BE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "multi",
+   "key_idea": "先寫出發酵 $\\mathrm{C_6H_{12}O_6\\rightarrow2C_2H_5OH+2CO_2}$，再用生成熱算反應熱。",
+   "steps": [
+    "產物甲是 $\\mathrm{CO_2}$，和乙醇的莫耳數比是 $1:1$。",
+    "發酵：$\\Delta H=2(-277.7)+2(-393.5)-(-1260)=-82.4\\ \\mathrm{kJ}$，放熱。",
+    "葡萄糖燃燒：$\\Delta H=6(-393.5)+6(-285.8)-(-1260)=-2815.8\\ \\mathrm{kJ/mol}$。",
+    "乙醇燃燒：$\\Delta H=2(-393.5)+3(-285.8)-(-277.7)=-1366.7\\ \\mathrm{kJ/mol}$，$2\\ \\mathrm{mol}$ 是 $-2733.4\\ \\mathrm{kJ}$。",
+    "$2815.8-2733.4=82.4$，正好是發酵已經放出的熱，符合赫斯定律。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。產物甲是二氧化碳：$\\mathrm{C_6H_{12}O_6\\rightarrow2C_2H_5OH+2CO_2}$，發酵沒有生成水。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$\\Delta H=-82.4\\ \\mathrm{kJ}$，是放熱反應。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。澱粉和纖維素都是葡萄糖的聚合物，要水解才會變成葡萄糖。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。每莫耳葡萄糖生成 $2\\ \\mathrm{mol}$ 乙醇和 $2\\ \\mathrm{mol}$ $\\mathrm{CO_2}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。同樣 $1\\ \\mathrm{mol}$ 葡萄糖，先發酵再燃燒乙醇放出 $2733.4\\ \\mathrm{kJ}$，比直接燃燒的 $2815.8\\ \\mathrm{kJ}$ 少。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "拿 $1\\ \\mathrm{mol}$ 乙醇和 $1\\ \\mathrm{mol}$ 葡萄糖比，沒有乘 $2$。也可以不計算：發酵已經放出一部分熱，剩下的一定比較少。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCD",
+    "solver_a": "BCD",
+    "solver_b": "BCD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 24,
+   "type": "multi",
+   "key_idea": "核酸的單體是核苷酸：含氮鹼基＋五碳糖＋磷酸。DNA 和 RNA 差在糖和其中一種鹼基。",
+   "steps": [
+    "DNA 的鹼基是 A、T、G、C；RNA 是 A、U、G、C，相同的只有 A、G、C 三種。",
+    "DNA 的糖是去氧核糖，是五碳糖。",
+    "兩股之間靠 A 與 T、G 與 C 的氫鍵結合，形成雙股螺旋。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。DNA 的立體結構是雙股螺旋。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。相同的只有 A、G、C $3$ 種；DNA 用 T，RNA 用 U。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。許多核苷酸以磷酸酯鍵連成長鏈，就是 DNA。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。DNA 中的去氧核糖含有 $5$ 個碳。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。鹼基配對的氫鍵使兩股結合，是形成雙股螺旋的重要因素。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「去氧核糖」想成和葡萄糖一樣有 $6$ 個碳。核糖和去氧核糖都是五碳糖，差別是第 2 個碳上少了一個 O。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ACE",
+    "solver_a": "ACE",
+    "solver_b": "ACE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 25,
+   "type": "constructed",
+   "key_idea": "等莫耳混合時，質量比就是分子量比。再用生活中的線索找出分子量比 $7:8$ 的兩種氣體。",
+   "steps": [
+    "莫耳數相同，$M_\\mathrm{X}:M_\\mathrm{Y}=7:8$。",
+    "液態的 X 可以當冷劑，空氣中無色無味無毒的是液態氮；重症患者需要的 Y 是氧氣。",
+    "檢查：$28:32=7:8$，符合。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "X 是 $\\mathrm{N_2}$，Y 是 $\\mathrm{O_2}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 X 是 $\\mathrm{N_2}$"
+      },
+      {
+       "points": 1,
+       "text": "寫出 Y 是 $\\mathrm{O_2}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "寫成 N 和 O。題目要的是分子式，氮氣和氧氣都是雙原子分子，下標不能漏。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "X 是 $\\mathrm{N_2}$，Y 是 $\\mathrm{O_2}$",
+    "solver_b": "X 是 $\\mathrm{N_2}$，Y 是 $\\mathrm{O_2}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "和上一小題類比：分子量比仍是 $7:8$。瓦斯燃燒不完全會產生 CO，由它推出 Q 的分子量。",
+   "steps": [
+    "瓦斯燃燒不完全時產生的有毒氣體是一氧化碳，P 是 CO，分子量 $28$。",
+    "$28:M_\\mathrm{Q}=7:8$，$M_\\mathrm{Q}=32$。",
+    "分子量 $32$ 的醇是甲醇 $\\mathrm{CH_3OH}$：$12+4\\times1+16=32$。甲醇的沸點約 65℃，在 80℃ 是氣體，降到室溫會變成液體，也有毒，都符合。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "P 是 CO，Q 是 $\\mathrm{CH_3OH}$（分子式也可寫 $\\mathrm{CH_4O}$）。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 P 是 CO"
+      },
+      {
+       "points": 1,
+       "text": "寫出 Q 是甲醇 $\\mathrm{CH_3OH}$（寫成 $\\mathrm{CH_4O}$ 也可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "看到「醇類」就寫乙醇。乙醇的分子量是 $46$，和 CO 的比不是 $7:8$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "P 是 CO，Q 是 $\\mathrm{CH_3OH}$",
+    "solver_b": "P 是 CO，Q 是 $\\mathrm{CH_3OH}$（$\\mathrm{CH_4O}$）",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 27,
+   "type": "constructed",
+   "key_idea": "由 $\\mathrm{CO_2}$ 算出 C，由 $\\mathrm{H_2O}$ 算出 H，剩下的質量是 O。",
+   "steps": [
+    "C：$26.4\\times\\frac{12}{44}=7.2\\ \\mathrm{mg}$，是 $0.60\\ \\mathrm{mmol}$。",
+    "H：$14.4\\times\\frac{2}{18}=1.6\\ \\mathrm{mg}$，是 $1.6\\ \\mathrm{mmol}$。",
+    "O：$12.0-7.2-1.6=3.2\\ \\mathrm{mg}$，是 $0.20\\ \\mathrm{mmol}$。",
+    "$\\mathrm{C:H:O}=0.60:1.6:0.20=3:8:1$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "C：$26.4\\times\\frac{12}{44}=7.2\\ \\mathrm{mg}$；H：$14.4\\times\\frac{2}{18}=1.6\\ \\mathrm{mg}$；O：$12.0-7.2-1.6=3.2\\ \\mathrm{mg}$。莫耳數比 $\\frac{7.2}{12}:\\frac{1.6}{1}:\\frac{3.2}{16}=3:8:1$。實驗式是 $\\mathrm{C_3H_8O}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "正確求出 C、H、O 的質量或莫耳數（直接用莫耳數求比例也可以）"
+      },
+      {
+       "points": 1,
+       "text": "求出比例 $3:8:1$，寫出實驗式 $\\mathrm{C_3H_8O}$（元素的排列順序不影響自評）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "算 H 時忘了一個 $\\mathrm{H_2O}$ 有 $2$ 個 H，H 的質量少了一半，連帶使用減法算出的 O 也錯。另一個錯是把燃燒用掉的氧氣也算進化合物的氧。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\mathrm{C_3H_8O}$",
+    "solver_b": "$\\mathrm{C_3H_8O}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 28,
+   "type": "constructed",
+   "key_idea": "完全氣化後用理想氣體方程式：$M=\\frac{wRT}{PV}$，溫度要換成絕對溫度。",
+   "steps": [
+    "$T=127+273=400\\ \\mathrm{K}$。",
+    "$n=\\frac{PV}{RT}=\\frac{6.56\\times1.0}{0.0820\\times400}=0.20\\ \\mathrm{mol}$。",
+    "$M=\\frac{12.0}{0.20}=60\\ \\mathrm{g/mol}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$M=\\frac{wRT}{PV}=\\frac{12.0\\times0.0820\\times400}{6.56\\times1.0}=60$。分子量是 $60$（莫耳質量 $60\\ \\mathrm{g/mol}$）。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "用 $PV=nRT$ 列式，溫度代入 $400\\ \\mathrm{K}$"
+      },
+      {
+       "points": 1,
+       "text": "算出分子量 $60$（得到 $59.9$ 到 $60.1$，或寫成 $60\\ \\mathrm{g/mol}$ 都可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "溫度直接代 $127$，會得到約 $19$。氣體公式都要用絕對溫度。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$60$",
+    "solver_b": "$60$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 29,
+   "type": "constructed",
+   "key_idea": "先用分子量和實驗式的式量求分子式，再依 O 的位置分成醇和醚兩類，有系統地列出異構物。",
+   "steps": [
+    "實驗式 $\\mathrm{C_3H_8O}$ 的式量是 $36+8+16=60$，等於分子量，所以分子式就是 $\\mathrm{C_3H_8O}$。",
+    "不飽和度 $=\\frac{2\\times3+2-8}{2}=0$，沒有雙鍵也沒有環，只能是醇或醚。",
+    "醇：－OH 接在端點的碳，是1-丙醇；接在中間的碳，是2-丙醇。",
+    "醚：$3$ 個碳分在 O 的兩邊，只有 $1+2$ 一種分法，是甲乙醚。",
+    "共 $3$ 種。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 4,
+     "answer": "分子式是 $\\mathrm{C_3H_8O}$。結構異構物有三種：① 1-丙醇 $\\mathrm{CH_3-CH_2-CH_2-OH}$；② 2-丙醇 $\\mathrm{CH_3-CH(OH)-CH_3}$（－OH 接在中間的碳上）；③ 甲乙醚 $\\mathrm{CH_3-O-CH_2-CH_3}$。作答時要把結構畫出來，中間的 －OH 要畫在第二個碳上。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "由分子量 $60$ 寫出分子式 $\\mathrm{C_3H_8O}$（題目要求寫出分子式，不能只寫 $60$）"
+      },
+      {
+       "points": 1,
+       "text": "畫出1-丙醇（結構式、示性式或鍵線式都可以）"
+      },
+      {
+       "points": 1,
+       "text": "畫出2-丙醇（結構式、示性式或鍵線式都可以）"
+      },
+      {
+       "points": 1,
+       "text": "畫出甲乙醚（也叫甲氧基乙烷；結構式、示性式或鍵線式都可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只畫兩種醇，漏掉醚。另一個錯是把同一個分子左右翻轉後當成新的異構物，例如 －OH 畫在左端和右端都是1-丙醇。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "分子式 $\\mathrm{C_3H_8O}$；1-丙醇、2-丙醇、甲乙醚（甲氧基乙烷），共 $3$ 種",
+    "solver_b": "分子式 $\\mathrm{C_3H_8O}$；1-丙醇、2-丙醇、甲乙醚，共 $3$ 種",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 30,
+   "type": "constructed",
+   "key_idea": "追蹤陰極各種氣體的去向：誰留下、誰變成離子穿過薄膜。",
+   "steps": [
+    "空氣主要是 $\\mathrm{N_2}$ 和 $\\mathrm{O_2}$。$\\mathrm{O_2}$ 在陰極得到電子變成 $\\mathrm{O^{2-}}$，穿過薄膜到陽極；$\\mathrm{N_2}$ 不反應，留在陰極。",
+    "水蒸氣在陰極變成 $\\mathrm{H_2}$ 和 $\\mathrm{O^{2-}}$，$\\mathrm{H_2}$ 留在陰極。",
+    "所以甲主要是 $\\mathrm{N_2}$、$\\mathrm{H_2}$ 和沒反應的水蒸氣。這也正好是哈柏法的原料。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$\\mathrm{N_2}$ 和 $\\mathrm{H_2}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 $\\mathrm{N_2}$"
+      },
+      {
+       "points": 1,
+       "text": "寫出 $\\mathrm{H_2}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "寫成 $\\mathrm{H_2}$ 和 $\\mathrm{O_2}$。一般電解水的產物是這兩種，但這裡的氧以 $\\mathrm{O^{2-}}$ 穿過薄膜，在陽極才變成 $\\mathrm{O_2}$，屬於乙。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\mathrm{N_2}$、$\\mathrm{H_2}$",
+    "solver_b": "$\\mathrm{N_2}$、$\\mathrm{H_2}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 31,
+   "type": "constructed",
+   "key_idea": "想實驗室常用的乾燥劑，而且要是化合物，寫化學式。",
+   "steps": [
+    "常用的乾燥劑有無水氯化鈣、濃硫酸、五氧化二磷、氧化鈣等。",
+    "題目要兩種化合物的化學式，任選兩種寫出即可。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$\\mathrm{CaCl_2}$（無水氯化鈣）和 $\\mathrm{H_2SO_4}$（濃硫酸）。寫 $\\mathrm{P_4O_{10}}$（也可寫 $\\mathrm{P_2O_5}$）、CaO、無水的 $\\mathrm{CaSO_4}$ 或 $\\mathrm{MgSO_4}$ 等常用乾燥劑也合理。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出第一種常用乾燥劑的正確化學式（$\\mathrm{CaCl_2}$、$\\mathrm{H_2SO_4}$、$\\mathrm{P_4O_{10}}$、CaO、$\\mathrm{CaSO_4}$、$\\mathrm{MgSO_4}$ 任一種）"
+      },
+      {
+       "points": 1,
+       "text": "寫出第二種常用乾燥劑的正確化學式（同一種物質寫兩次只算一種）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只寫中文名稱，或化學式寫錯，例如把氯化鈣寫成 CaCl。鈣離子是 $+2$ 價，要寫 $\\mathrm{CaCl_2}$。無水 $\\mathrm{CuSO_4}$ 遇水變藍，主要用來檢驗水，不是典型的乾燥劑。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\mathrm{CaCl_2}$、$\\mathrm{P_4O_{10}}$（或濃 $\\mathrm{H_2SO_4}$ 等，任兩種）",
+    "solver_b": "任兩種，例如 $\\mathrm{CaCl_2}$、$\\mathrm{P_4O_{10}}$；濃 $\\mathrm{H_2SO_4}$、無水 $\\mathrm{CaSO_4}$、$\\mathrm{MgSO_4}$ 也可以",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 32,
+   "type": "constructed",
+   "key_idea": "陽極發生氧化反應。穿過薄膜到陽極的是 $\\mathrm{O^{2-}}$，它失去電子變成 $\\mathrm{O_2}$。",
+   "steps": [
+    "反應物是 $\\mathrm{O^{2-}}$，產物是 $\\mathrm{O_2}$。兩個 O 需要 $2$ 個 $\\mathrm{O^{2-}}$。",
+    "每個 $\\mathrm{O^{2-}}$ 失去 $2$ 個電子，共 $4$ 個。",
+    "$\\mathrm{2O^{2-}\\rightarrow O_2+4e^-}$。檢查電荷：左邊 $-4$，右邊 $-4$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$\\mathrm{2O^{2-}\\rightarrow O_2+4e^-}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "反應物 $\\mathrm{O^{2-}}$、產物 $\\mathrm{O_2}$ 正確，電子寫在右邊"
+      },
+      {
+       "points": 1,
+       "text": "原子數與電荷都均衡（寫成 $\\mathrm{O^{2-}\\rightarrow\\frac12O_2+2e^-}$ 也可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "套用水溶液電解的 $\\mathrm{2H_2O\\rightarrow O_2+4H^++4e^-}$。這裡的電解質是固態的氧離子導體，到陽極的是 $\\mathrm{O^{2-}}$，沒有水，也沒有 $\\mathrm{H^+}$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\mathrm{2O^{2-}\\rightarrow O_2+4e^-}$",
+    "solver_b": "$\\mathrm{2O^{2-}\\rightarrow O_2+4e^-}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 33,
+   "type": "constructed",
+   "key_idea": "哈柏法需要 $\\mathrm{N_2:H_2}=1:3$。用空氣中氮氣的比例和 $80\\%$ 的效率，算出甲中兩種氣體的莫耳數。",
+   "steps": [
+    "哈柏法：$\\mathrm{N_2+3H_2\\rightleftharpoons2NH_3}$，原料的莫耳數比應是 $1:3$。",
+    "設通入空氣 $1\\ \\mathrm{mol}$、水蒸氣 $3\\ \\mathrm{mol}$。空氣中約 $80\\%$ 是 $\\mathrm{N_2}$，有 $0.8\\ \\mathrm{mol}$。題目沒有給這個比例，要用自己的常識；用 $78\\%$ 算，最後的比約是 $1:3.1$，也接近 $1:3$。",
+    "水蒸氣有 $80\\%$ 被電解，$\\mathrm{H_2O+2e^-\\rightarrow H_2+O^{2-}}$，得到 $\\mathrm{H_2}$ $3\\times0.80=2.4\\ \\mathrm{mol}$。",
+    "$\\mathrm{N_2:H_2}=0.8:2.4=1:3$，剛好符合。這裡把空氣中的 $\\mathrm{O_2}$ 看成全部變成 $\\mathrm{O^{2-}}$ 移到陽極，沒反應的水蒸氣再由除水裝置去除。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "哈柏法 $\\mathrm{N_2+3H_2\\rightleftharpoons2NH_3}$ 需要 $\\mathrm{N_2:H_2}=1:3$。通入 $1\\ \\mathrm{mol}$ 空氣時，含 $\\mathrm{N_2}$ 約 $0.8\\ \\mathrm{mol}$；通入 $3\\ \\mathrm{mol}$ 水蒸氣，$80\\%$ 電解，得到 $\\mathrm{H_2}$ $3\\times0.8=2.4\\ \\mathrm{mol}$。$0.8:2.4=1:3$，正好是合成氨的計量比，所以空氣和水蒸氣要以 $1:3$ 通入。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "指出哈柏法需要 $\\mathrm{N_2:H_2}=1:3$"
+      },
+      {
+       "points": 1,
+       "text": "用空氣約含 $80\\%$ 的 $\\mathrm{N_2}$ 和電解效率 $80\\%$，算出 $0.8:2.4=1:3$（$\\mathrm{N_2}$ 用 $78\\%$ 或 $\\frac45$ 也可以，說明結果約為 $1:3$）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "直接說「因為空氣就是氮氣，水就是氫氣，所以是 $1:3$」。空氣只有約 $80\\%$ 是氮氣，水也只電解 $80\\%$，兩個 $80\\%$ 剛好相消，這才是理由的關鍵。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "空氣 $1\\ \\mathrm{mol}$ 含 $\\mathrm{N_2}$ 約 $0.8\\ \\mathrm{mol}$，水 $3\\ \\mathrm{mol}$ 電解 $80\\%$ 得 $\\mathrm{H_2}$ $2.4\\ \\mathrm{mol}$，比是 $1:3$，符合哈柏法",
+    "solver_b": "空氣 $1\\ \\mathrm{mol}$ 約含 $\\mathrm{N_2}$ $0.8\\ \\mathrm{mol}$，水蒸氣 $3\\ \\mathrm{mol}$ 電解 $80\\%$ 得 $\\mathrm{H_2}$ $2.4\\ \\mathrm{mol}$，比是 $1:3$，恰為哈柏法的計量比",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

@@ -189,9 +189,9 @@ describe('設定（src/config.ts）', () => {
     expect(bad.find((c) => c.id === 'workspaces_vs_tier')?.ok).toBe(false);
   });
 
-  it('wrangler.toml 的 [vars] 與 CONFIG_DEFAULTS 一致（避免兩邊預設值走鐘；AI_CUSTOM_ESSAY、AI_ASSISTANT、AI_ASSISTANT_PHOTO、AI_ESSAY_EXEMPLARS、AI_ASSISTANT_SUBJECTS、AI_ASSISTANT_SUBJECTS_PHOTO、AI_ZH_EXEMPLAR、AI_CHAT 例外，見下面的測試）', () => {
+  it('wrangler.toml 的 [vars] 與 CONFIG_DEFAULTS 一致（避免兩邊預設值走鐘；AI_CUSTOM_ESSAY、AI_ASSISTANT、AI_ASSISTANT_PHOTO、AI_ESSAY_EXEMPLARS、AI_ASSISTANT_SUBJECTS、AI_ASSISTANT_SUBJECTS_PHOTO、AI_ZH_EXEMPLAR、AI_CHAT、AI_TUTOR、TUTOR_SYNC 例外，見下面的測試）', () => {
     const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-    const exceptions = ['AI_CUSTOM_ESSAY', 'AI_ASSISTANT', 'AI_ASSISTANT_PHOTO', 'AI_ESSAY_EXEMPLARS', 'AI_ASSISTANT_SUBJECTS', 'AI_ASSISTANT_SUBJECTS_PHOTO', 'AI_ZH_EXEMPLAR', 'AI_CHAT'];
+    const exceptions = ['AI_CUSTOM_ESSAY', 'AI_ASSISTANT', 'AI_ASSISTANT_PHOTO', 'AI_ESSAY_EXEMPLARS', 'AI_ASSISTANT_SUBJECTS', 'AI_ASSISTANT_SUBJECTS_PHOTO', 'AI_ZH_EXEMPLAR', 'AI_CHAT', 'AI_TUTOR', 'TUTOR_SYNC'];
     for (const [name, value] of Object.entries(CONFIG_DEFAULTS)) {
       if (exceptions.includes(name)) continue;
       const m = toml.match(new RegExp(`^${name}\\s*=\\s*"([^"]*)"`, 'm'));
@@ -303,6 +303,24 @@ describe('設定（src/config.ts）', () => {
     }
     expect(loadConfig({ ...baseEnv, AI_CHAT: 'on' }).ai.assistant).toBe('off');
     expect(loadConfig({ ...baseEnv, AI_ASSISTANT: 'on' }).ai.chat).toBe('off');
+  });
+
+  it('AI_TUTOR、TUTOR_SYNC：程式預設固定是 off；wrangler.toml 明確寫 "off"、"admin" 或 "on"（docs/design/tutor.md §8、§9）；fail closed，彼此與 AI_CHAT 互不影響', () => {
+    const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+    const read = { AI_TUTOR: (v?: string) => loadConfig({ ...baseEnv, AI_TUTOR: v }).ai.tutor, TUTOR_SYNC: (v?: string) => loadConfig({ ...baseEnv, TUTOR_SYNC: v }).tutorSync };
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      for (const name of ['AI_TUTOR', 'TUTOR_SYNC'] as const) {
+        expect(CONFIG_DEFAULTS[name]).toBe('off');
+        expect(toml.match(new RegExp(`^${name}\\s*=\\s*"([^"]*)"`, 'm'))?.[1], name).toMatch(/^(off|admin|on)$/);
+        expect([undefined, '', 'off', ' ON ', 'Admin', 'true', 'onn'].map((v) => read[name](v))).toEqual(['off', 'off', 'off', 'on', 'admin', 'off', 'off']);
+      }
+    } finally {
+      console.warn = warn;
+    }
+    const mixed = loadConfig({ ...baseEnv, AI_TUTOR: 'on' });
+    expect([mixed.ai.chat, mixed.tutorSync]).toEqual(['off', 'off']);
   });
 
   it('AI_EFFORT_ZH_EXEMPLAR：國寫範文自己的 effort（2026-10-31 起和解析的 AI_EFFORT_ASSIST 分開）；兩邊都是 high；不合法的值用預設值', () => {

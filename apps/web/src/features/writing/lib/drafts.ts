@@ -40,6 +40,7 @@ export function promptEditDraftKey(submissionId: string): string {
 /**
  * 清掉這台裝置上所有寫作暫存（作答草稿、辨識文字的修改、自評、學習助手的疑問與追問草稿）。登出與刪除帳號時呼叫：
  * 學校電腦教室的下一位使用者不該看到上一位的作文全文。localStorage 不能用時安靜略過。
+ * 學習紀錄（單元、錯題、做到一半的練習）不在這裡：什麼時候可以清看 features/study/leave.ts。
  */
 export function clearLocalWritingData(): void {
   try {

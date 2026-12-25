@@ -16,6 +16,7 @@
  *   /api/chat/*       學習聊天（src/chat/routes.ts；docs/design/chat.md §1）：和學習助手共用兩張表，但只認 source='chat' 的案例
  *   /api/exemplars/*  作文範文（src/exemplars/routes.ts；docs/design/model-essays.md §7.1）：網站題目只送題組 id（題目由 Worker 從
  *                     題目庫取），自訂題經 checkCustomPrompt 與 D8；產生走 Queue（consumer 在 src/exemplars/consumer.ts）
+ *   /api/tutor/*      家教進度存到帳號（src/tutor/routes.ts；docs/design/tutor.md §8）：只要登入，沒有任何 AI 呼叫
  *   /api/admin/*      後台（src/admin/routes.ts、src/admin/ai.ts）。不用 /admin/*：過渡期 Vercel 只轉送 /api 與 /auth，
  *                     SPA 的 catch-all 會吞掉 /admin/*（ARCHITECTURE §12）
  *   /auth/*           Google OAuth 與 session cookie（src/auth/routes.ts）
@@ -47,6 +48,7 @@ import { featureRoutes } from './features';
 import { housekeeping } from './ai/housekeeping';
 import { corsMiddleware, noStore, originGuard } from './security';
 import { submissionRoutes } from './submissions/routes';
+import { tutorRoutes } from './tutor/routes';
 
 /** 與 wrangler.toml 的 name 相同。 */
 export const SERVICE_NAME = 'gsat-english-api';
@@ -85,6 +87,7 @@ app.use('/api/chat/*', withSiteData);
 app.route('/api/assist', assistRoutes);
 app.route('/api/chat', chatRoutes);
 app.route('/api/exemplars', exemplarRoutes);
+app.route('/api/tutor', tutorRoutes);
 app.route('/api/admin', adminRoutes);
 app.route('/api/admin', adminAiRoutes);
 app.route('/auth', authRoutes);

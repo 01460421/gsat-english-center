@@ -24,6 +24,7 @@ import { PRACTICE_SECTION_TYPES, groupKey, loadPracticeIndex, type BankIndex, ty
 import { forgetFailedLoads } from '../../data/client';
 import { useIsDesktop, useMainTier } from '../../lib/media';
 import { getPage, practiceHubGroups, type PagePath } from '../../modules';
+import { foundationOpen, lessonOpen } from '../study/open';
 import { usePageFeatureFlags } from '../assistant/lib/useAssistantEnabled';
 import { loadAttempt } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -37,8 +38,11 @@ import { practiceAttemptIdForKey } from './practiceExam';
 
 type HubItem = ReturnType<typeof practiceHubGroups>[number]['items'][number];
 
-/** 寫作那一組每一列的說明。 */
-const WRITING_NOTES: Partial<Record<PagePath, string>> = {
+/** 單元與基礎、寫作那兩組每一列的說明。還沒開放的不寫進去。 */
+const HUB_NOTES: Partial<Record<PagePath, string>> = {
+  '/review/today': `到期的題${foundationOpen() ? '與基礎能力' : ''}，做到你選的分鐘數`,
+  '/review': `每一科、每一個單元的重點、${lessonOpen() ? '上課' : '例題'}與練習`,
+  '/foundation': '從卡住的地方補起，一次 5 到 15 分鐘',
   '/translation': '歷屆與本站仿真的翻譯題',
   '/composition': '歷屆與本站仿真的作文題',
   '/writing': '寫過的答案、分數與評語',
@@ -327,7 +331,7 @@ function WritingGroup({ label, items }: { label: string; items: readonly HubItem
     <Section title={label}>
       <Rows className="lg:grid lg:grid-cols-2 lg:gap-x-10 lg:divide-y-0">
         {items.map((item) => (
-          <Row key={item.path} to={item.path} title={item.label} note={WRITING_NOTES[item.path]} />
+          <Row key={item.path} to={item.path} title={item.label} note={HUB_NOTES[item.path]} />
         ))}
       </Rows>
     </Section>
@@ -361,6 +365,12 @@ export default function PracticeHome() {
   };
   const main = (
     <>
+      {/* 單元與基礎是各科共用的，放在英文題型的上面。 */}
+      <Rows aria-label="單元與基礎">
+        {(groups.find((g) => g.id === 'review')?.items ?? []).map((item) => (
+          <Row key={item.path} to={item.path} title={item.label} note={HUB_NOTES[item.path]} />
+        ))}
+      </Rows>
       <DataErrorBoundary
         key={retry}
         onRetry={handleRetry}
@@ -386,7 +396,7 @@ export default function PracticeHome() {
         </Suspense>
       </DataErrorBoundary>
       {groups
-        .filter((g) => g.id !== 'types')
+        .filter((g) => g.id === 'writing')
         .map((g) => (
           <WritingGroup key={g.id} label={g.label} items={g.items} />
         ))}

@@ -1,0 +1,1456 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-109r",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題三方全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "所有運動中的粒子都有物質波，波長$\\lambda=\\frac hp$，和帶不帶電無關。能不能觀察到，要看波長和狹縫、晶格間距相比夠不夠大。",
+      "steps": [
+        "物質波波長$\\lambda=\\frac hp$，只和動量有關。電子、中子、原子都適用。",
+        "棒球質量約$0.15\\ \\mathrm{kg}$、速率約$42\\ \\mathrm{m/s}$，$\\lambda=\\frac{6.63\\times10^{-34}}{0.15\\times42}\\approx1\\times10^{-34}\\ \\mathrm{m}$，遠小於任何狹縫，看不到波動性質。",
+        "電子束穿過金屬晶格得到繞射圖案，圖案和用$\\frac hp$算出的波長相符，這就是電子具有波動性的證據。",
+        "讓電子一個一個通過雙狹縫，每個電子只留下一個亮點（粒子性），累積很多次後，亮點的分布出現亮暗條紋（波動性）。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。運動中的基本粒子都有物質波，波長$\\lambda=\\frac hp$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。棒球的動量太大，波長約$10^{-34}\\ \\mathrm{m}$，波動性質完全觀察不到。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。繞射圖案是波動才有的現象，而且能用$\\lambda=\\frac hp$算出圖案的角度，足以證明電子有波的性質。庫侖力不能取代這個解釋。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。物質波和電性無關。電子帶電，一樣有繞射與干涉；中子繞射只是另一個例子。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。單一電子落點隨機，但大量累積後呈現干涉條紋，同時表現粒子性與波動性。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為要有「一大群電子互相干涉」才會有條紋。實驗中電子一次只通過一個，累積後仍然有條紋，可見條紋來自每個電子自己的波動性。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "弦上的波速由張力和線密度決定，$v=\\sqrt{\\frac{T}{\\mu}}$。兩端固定時，駐波波長由弦長決定。弦長不變、張力變大，頻率就變大。",
+      "steps": [
+        "兩固定端距離$L$不變，第$n$諧音的波長$\\lambda=\\frac{2L}{n}$，也不變。",
+        "把弦拉緊，張力$T$變大，波速$v=\\sqrt{\\frac{T}{\\mu}}$變大（弦稍微變細，線密度$\\mu$略減，也會讓波速變大）。",
+        "頻率$f=\\frac{v}{\\lambda}$，$v$變大而$\\lambda$不變，所以$f$變大，音調變高。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。波長$\\lambda=\\frac{2L}{n}$由弦長決定，弦長沒變，波長就不變。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。波速變大、波長不變，頻率變大，這就是調音的原理。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。張力變大，波速會變大。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。振幅由撥弦的力道決定，和調音沒有必然關係。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。共鳴程度要看弦的頻率和音箱的自然頻率是否接近。頻率改變後，共鳴可能變強，也可能變弱。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「頻率變大」直接接到「波長變小」。只有在波速不變時才能這樣推；這題波速改變，波長反而是固定的。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "核反應式兩邊的質量數要相等，電荷數也要相等。用這兩個條件就能判斷未知粒子X。",
+      "steps": [
+        "反應式：$^{99}_{42}\\mathrm{Mo}\\to{}^{99m}_{43}\\mathrm{Tc}+\\mathrm X+\\bar\\nu$。",
+        "質量數：$99=99+A$，所以X的質量數$A=0$。",
+        "電荷數：$42=43+Z$，所以X的電荷數$Z=-1$。",
+        "質量數0、電荷數$-1$的粒子是電子，也就是$\\beta$粒子。伴隨反微中子放出，正是$\\beta$衰變的特徵。",
+        "$\\gamma$射線是能量很高的電磁波（光子），不是電子，也不是中子。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\gamma$射線的光子能量確實高於紫外線，但它是電磁波，不是電子。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$\\gamma$射線是電磁波，不是中子。$^{99m}\\mathrm{Tc}$放出$\\gamma$後質量數不變，也可看出沒有中子跑掉。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。X的質量數0、電荷數$-1$，是$\\beta$粒子（電子）。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\alpha$粒子是氦核，放出後質量數要減4、電荷數要減2，和反應式不合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\gamma$不帶電，放出後電荷數不會由42變成43。$\\gamma$是下一步$^{99m}\\mathrm{Tc}\\to{}^{99}\\mathrm{Tc}$才放出的。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到電荷數由42變成43，以為放出的粒子帶正電。電荷要守恆，原子核多了1個正電荷，放出的粒子就要帶1個負電荷。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "雷射功率等於每秒光子數乘以每個光子的能量，$P=n\\frac{hc}{\\lambda}$，所以每秒光子數$n\\propto P\\lambda$。",
+      "steps": [
+        "每個光子的能量$E=\\frac{hc}{\\lambda}$，每秒光子數$n=\\frac{P}{E}=\\frac{P\\lambda}{hc}$。",
+        "$\\frac{n_{\\text{藍}}}{n_{\\text{紅}}}=\\frac{P_{\\text{藍}}\\lambda_{\\text{藍}}}{P_{\\text{紅}}\\lambda_{\\text{紅}}}=\\frac{15\\times4.5}{5.0\\times6.3}$",
+        "$=3\\times0.714\\approx2.1$"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$4.2=3\\times\\frac{6.3}{4.5}$，把波長的比例乘反了。藍光光子能量較大，同樣功率下光子數應該較少。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這只考慮功率是3倍，沒有考慮藍光每個光子的能量較大。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$\\frac{15\\times4.5}{5.0\\times6.3}\\approx2.1$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$0.47$是$2.1$的倒數，算成紅光是藍光的幾倍了。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$0.24$是$4.2$的倒數，波長的比例和藍、紅的順序都弄反了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為光子數和波長成反比。功率固定時，波長越長、每個光子能量越小，需要的光子反而越多。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "先算週期$T=2\\pi\\sqrt{\\frac mk}$。簡諧運動經過半個週期，位移和速度都會變成原來的相反值。",
+      "steps": [
+        "$T=2\\pi\\sqrt{\\frac{1.00}{1.00}}=2\\pi\\ \\mathrm{s}$，所以$t=\\pi\\ \\mathrm{s}$剛好是半個週期。",
+        "設$x(t)=A\\sin(\\omega t+\\phi)$，半週期後相位增加$\\pi$，$x(t+\\frac T2)=-x(t)$，速度也是$v(t+\\frac T2)=-v(t)$。",
+        "$t=0$時$x=0.02\\ \\mathrm m$，朝伸長方向（$+x$）運動。",
+        "所以$t=\\pi\\ \\mathrm{s}$時$x=-0.02\\ \\mathrm m$，朝壓縮方向（$-x$）運動。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。過半個週期，位移和速度都反號。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。速度方向對，但位移也要反號，應是$-0.02\\ \\mathrm m$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$t=\\pi\\ \\mathrm s$時質點在$x=-0.02\\ \\mathrm m$，不在平衡點。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。位置在$x=-0.02\\ \\mathrm m$，不在平衡點，而且正朝壓縮方向運動。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。速度大小相同但方向相反，動量是向量，所以和$t=0$時不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為半個週期就回到原位。回到相同位置且速度也相同，要經過一整個週期；半個週期是到對稱的另一側。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "沿斜面方向，下滑力是重力分量$mg\\sin\\theta$，動摩擦力是$\\mu mg\\cos\\theta$，兩者方向相反。先由長度和高度求出角度的三角函數值。",
+      "steps": [
+        "斜面長$10.0\\ \\mathrm m$、高$6.0\\ \\mathrm m$，$\\sin\\theta=0.6$，$\\cos\\theta=0.8$。",
+        "正向力$N=mg\\cos\\theta=50.0\\times10\\times0.8=400\\ \\mathrm N$，動摩擦力$f=0.25\\times400=100\\ \\mathrm N$，沿斜面向上。",
+        "沿斜面：$mg\\sin\\theta-f=ma$，$300-100=50.0a$。",
+        "$a=4.0\\ \\mathrm{m/s^2}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$a=1.0\\ \\mathrm{m/s^2}$時動摩擦力要有$250\\ \\mathrm N$，但實際只有$100\\ \\mathrm N$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$2.0\\ \\mathrm{m/s^2}$只是摩擦力造成的減少量$\\mu g\\cos\\theta$，還沒有和重力分量相減。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$a=g(\\sin\\theta-\\mu\\cos\\theta)=10(0.6-0.2)=4.0\\ \\mathrm{m/s^2}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$6.0\\ \\mathrm{m/s^2}$是沒有摩擦力時的加速度。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$8.0\\ \\mathrm{m/s^2}$是把摩擦力加上去的結果。下滑時動摩擦力沿斜面向上，要用減的。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把正向力寫成$mg$。在斜面上，正向力只等於重力垂直斜面的分量$mg\\cos\\theta$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "衛星貼近地面繞行時，重力就是向心力，向心加速度等於$g$。由$g=\\frac{4\\pi^2R}{T^2}$可求週期。",
+      "steps": [
+        "$mg=m\\frac{4\\pi^2R}{T^2}$，得$T=2\\pi\\sqrt{\\frac Rg}$。",
+        "代入$R=6.4\\times10^6\\ \\mathrm m$：$T=2\\pi\\sqrt{\\frac{6.4\\times10^6}{10}}=2\\pi\\times800\\ \\mathrm s$。",
+        "$T\\approx5.0\\times10^3\\ \\mathrm s\\approx84\\ \\mathrm{min}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。60 s繞完約$4\\times10^4\\ \\mathrm{km}$的圓周，速率要約$670\\ \\mathrm{km/s}$，遠大於實際的$8\\ \\mathrm{km/s}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。84的數字對，但單位要是分鐘，不是秒。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。6 min對應的速率約$110\\ \\mathrm{km/s}$，重力不夠提供這麼大的向心力。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。60 min時所需的向心加速度約$19.5\\ \\mathrm{m/s^2}$，大於$g$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$T=2\\pi\\sqrt{\\frac Rg}\\approx5027\\ \\mathrm s\\approx84\\ \\mathrm{min}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "地球半徑忘了由$\\mathrm{km}$換成$\\mathrm m$。直接用$6.4\\times10^3$算會得到約$159\\ \\mathrm s$，和正確值差很多。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "波往右傳，繩上的質點只上下運動。脈波的「前緣」（右側斜邊）先到P點，讓P上升；「後緣」（左側斜邊）後到，讓P下降。",
+      "steps": [
+        "脈波還沒到P點時，P靜止，$u=0$。",
+        "右側斜邊通過P點時，P由平衡位置升到最高點。斜邊是直線，所以P等速上升，$u$是固定的正值。",
+        "最高點通過後，左側斜邊通過P點，P等速下降，$u$是固定的負值。",
+        "脈波離開後，P回到平衡位置並靜止，$u=0$。所以$u$–$t$圖是先正後負的兩段水平線。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這是P點的「位移」對時間的圖形，不是速度。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。只有正值，表示P一直上升、不再下來，和脈波通過後回到原位不合。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。只有負值，表示P一直下降，但P一開始就要先上升。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。先等速上升（正值），再等速下降（負值）。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。先負後正表示先下降再上升，那是倒三角形脈波，或把時間順序看反了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把圖2的波形由左往右讀，直接當成時間先後。波向右傳時，右邊的部分先到P點，時間順序和圖上由左到右相反。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "兩個完全相同的金屬球接觸後，電荷平均分配。距離不變時，庫侖力和兩球電量的乘積成正比。",
+      "steps": [
+        "原來：$F=\\frac{kQ\\cdot\\frac12Q}{r^2}=\\frac{kQ^2}{2r^2}$。",
+        "接觸後，總電量$\\frac32Q$平分，每球帶$\\frac34Q$。",
+        "$F'=\\frac{k(\\frac34Q)^2}{r^2}=\\frac{9}{16}\\frac{kQ^2}{r^2}$",
+        "$\\frac{F'}{F}=\\frac{9/16}{1/2}=\\frac98$，所以$F'=\\frac98F$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\frac32$是總電量的倍數，不是力的倍數。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$(\\frac34)^2\\div\\frac12=\\frac98$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。電量乘積由$\\frac12Q^2$變成$\\frac9{16}Q^2$，比值是$\\frac98$，不是$\\frac54$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\frac34$是接觸後每個球的電量倍數，還要平方再和原來的乘積相比。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。比值大於1。兩數的和固定時，平均分配的乘積最大，所以同性電荷接觸後的力不會變小。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算出$\\frac9{16}$就停下來。$\\frac9{16}$是和$\\frac{kQ^2}{r^2}$相比，題目的$F$是$\\frac12\\frac{kQ^2}{r^2}$，還要除以$\\frac12$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "電橋平衡的條件是相對的兩臂電阻乘積相等：$R_1R_\\mathrm x=R_2R_3$。把檢流計和電池對調，相對的兩臂還是同樣兩組，條件不變。",
+      "steps": [
+        "原電路平衡：檢流計兩端等電位，$\\frac{R_1}{R_2}=\\frac{R_3}{R_\\mathrm x}$，即$R_1R_\\mathrm x=R_2R_3$。",
+        "對調後，電池接在左、右兩點，檢流計接在上、下兩點。上面一路是$R_1$、$R_3$串聯，下面一路是$R_2$、$R_\\mathrm x$串聯。",
+        "上、下兩點等電位的條件：$\\frac{R_1}{R_3}=\\frac{R_2}{R_\\mathrm x}$，整理後也是$R_1R_\\mathrm x=R_2R_3$。",
+        "所以電阻都不變時，對調後仍然平衡，$R_\\mathrm x=\\frac{R_3R_2}{R_1}$。",
+        "若再交換電阻，就看交換後「相對兩臂的乘積」是否仍相等。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。交換$R_1$、$R_2$後，平衡要$R_2R_\\mathrm x=R_1R_3$，一般不成立（只有$R_1=R_2$時才行）。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。交換$R_1$、$R_3$後，平衡要$R_3R_\\mathrm x=R_1R_2$，一般不成立（只有$R_1=R_3$時才行）。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。交換$R_\\mathrm x$、$R_3$後，平衡要$R_1R_3=R_2R_\\mathrm x$，一般不成立（只有$R_\\mathrm x=R_3$時才行）。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。檢流計和電池對調，平衡條件仍是$R_1R_\\mathrm x=R_2R_3$，待測電阻值的公式不變。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。兩組同時交換後，平衡條件是$R_2R_3=R_1R_\\mathrm x$，和原來相同，所以仍然平衡，也能求出待測電阻。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "背「左比右」的公式，換了接法就不會用。記「相對兩臂的乘積相等」比較不會錯，電池和檢流計對調也適用。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "圓環的應電動勢等於面積乘以磁場時變率，再除以圓環的電阻得到應電流。電阻等於單位長度電阻乘以圓周長。",
+      "steps": [
+        "第4圈半徑$r_4=(2\\times4-1)\\times1.0\\ \\mathrm{cm}=7.0\\ \\mathrm{cm}=0.070\\ \\mathrm m$。",
+        "最大應電動勢$\\varepsilon=\\pi r_4^2\\left(\\frac{\\Delta B}{\\Delta t}\\right)_{\\text{最大}}=100\\pi r_4^2$。",
+        "圓環電阻$R=R_0\\times2\\pi r_4=0.5\\times2\\pi r_4=\\pi r_4$。",
+        "最大電流$I=\\frac{100\\pi r_4^2}{\\pi r_4}=100r_4=7.0\\ \\mathrm A$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$I=100r_4=100\\times0.070=7\\ \\mathrm A$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。6 A對應半徑$6\\ \\mathrm{cm}$，題目的圓環沒有這個半徑。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。5 A是第3圈（$r_3=5\\ \\mathrm{cm}$）的結果。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。3 A是第2圈（$r_2=3\\ \\mathrm{cm}$）的結果。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。1 A是最內圈（$r_1=1\\ \\mathrm{cm}$）的結果。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把$r_4$當成$4\\ \\mathrm{cm}$，或忘了把$\\mathrm{cm}$換成$\\mathrm m$。先由$r_n=(2n-1)r_1$算半徑，再換單位。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "把功率寫成半徑的函數，再看次方。電動勢和面積成正比（$r^2$），電阻和周長成正比（$r$）。",
+      "steps": [
+        "應電動勢$\\varepsilon_n=\\pi r_n^2\\frac{\\Delta B}{\\Delta t}\\propto r_n^2$。",
+        "電阻$R_n=2\\pi r_nR_0\\propto r_n$。",
+        "$P_n=\\frac{\\varepsilon_n^2}{R_n}\\propto\\frac{r_n^4}{r_n}=r_n^3$，所以$a=3$。",
+        "用另一條路檢查：$I_n\\propto r_n$，$P_n=I_n^2R_n\\propto r_n^2\\cdot r_n=r_n^3$，結果相同。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。1是電流（或電阻）和半徑的次方。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。電動勢平方是4次方，除以電阻的1次方，結果是3次方，不會出現$\\frac32$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。2是電動勢（或面積）的次方，還沒有算到功率。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。各量的次方都是整數，相乘除後不會出現$\\frac52$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$P=\\frac{\\varepsilon^2}{R}\\propto\\frac{r^4}{r}=r^3$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用$P=I^2R$時忘了電阻也和半徑成正比，只得到2次方。每一圈的周長不同，電阻就不同。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "single",
+      "key_idea": "先寫出金屬棒受的磁力，得到「減速度和速度成正比」。這個比例常數的倒數就是時間常數$\\tau$。也可以用因次檢查選項。",
+      "steps": [
+        "棒速為$v$時，應電動勢$\\varepsilon=Blv$，應電流$I=\\frac{Blv}{R}$。",
+        "磁力和運動方向相反，大小$F=IlB=\\frac{B^2l^2v}{R}$。",
+        "加速度$a=-\\frac{B^2l^2}{mR}v$，可寫成$a=-\\frac v\\tau$，所以$\\tau=\\frac{mR}{l^2B^2}$，和初速無關。",
+        "因次檢查：$\\frac{B^2l^2}{R}\\times$速度是力，所以$\\frac{B^2l^2}{R}$的單位是$\\mathrm{kg/s}$，$m$除以它剛好是$\\mathrm s$。",
+        "補充：速度按$v\\,e^{-t/\\tau}$減小，減半需要$t=\\tau\\ln2\\approx0.69\\tau$，和題目相符。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。單位是$\\frac{\\mathrm{kg}}{\\mathrm{kg/s}}=\\mathrm s$，也和受力推導的結果相同。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。和正確式相比多了$m$、多了$l$的一次方，單位不是秒。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$B$、$R$的位置都不對。磁場越強，阻力越大，$\\tau$應該越小，不會和$B$成正比。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$B^2$放在分子，表示磁場越強越慢停下來，和實際相反，單位也不是秒。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。質量在分母，表示越重的棒越快減速，和實際相反；單位也不是秒。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只記得要用因次，卻不知道怎麼拆$B$的單位。可由$F=IlB$看出$B^2l^2$除以$R$再乘以速度是力，不必把$B$拆成基本單位。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "single",
+      "key_idea": "單狹縫兩邊緣到P點的光程差是波長的整數倍時，P點是暗紋。光程差$a\\sin\\theta=3\\lambda$，再用$\\sin\\theta\\approx\\frac yL$求距離。",
+      "steps": [
+        "$a\\sin\\theta=3\\lambda$，P是第三暗紋。",
+        "角度很小，$\\sin\\theta\\approx\\tan\\theta=\\frac yL$，所以$y=\\frac{3\\lambda L}{a}$。",
+        "$y=\\frac{3\\times640\\times10^{-9}\\times1.0}{0.060\\times10^{-3}}=3.2\\times10^{-2}\\ \\mathrm m=3.2\\ \\mathrm{cm}$。",
+        "$\\frac yL=0.032$，確實很小，近似合理。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$0.36\\ \\mathrm{cm}$對應的光程差只有約$0.34\\lambda$，不是三個波長。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$6.0\\ \\mathrm{cm}$對應的光程差約$5.6\\lambda$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$y=\\frac{3\\lambda L}{a}=3.2\\ \\mathrm{cm}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$6.4\\ \\mathrm{cm}$是中央亮帶兩側的第三暗紋之間的距離，題目要的是到中心線的距離，只有一半。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$64\\ \\mathrm{cm}$對應的光程差約是$50\\lambda$，不合題意，多半是單位換算錯誤。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把單狹縫和雙狹縫的條件弄混。雙狹縫光程差為整數倍波長是亮紋；單狹縫兩「邊緣」的光程差為整數倍波長是暗紋。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "single",
+      "key_idea": "光照在負極板，光電子離開負極時的最大動能是$h\\nu-W$。電子帶負電，由負極飛向正極時被電場加速，再增加$eV$。",
+      "steps": [
+        "光子能量$h\\nu=\\frac{hc}{\\lambda}=\\frac{6.63\\times10^{-34}\\times3.0\\times10^8}{400\\times10^{-9}}\\approx4.97\\times10^{-19}\\ \\mathrm J\\approx3.1\\ \\mathrm{eV}$。",
+        "離開負極板的最大動能：$3.1-2.3=0.8\\ \\mathrm{eV}$。",
+        "電子帶負電，由負極到正極，電位升高$3.0\\ \\mathrm V$，動能增加$3.0\\ \\mathrm{eV}$。",
+        "到達正極板的最大動能：$0.8+3.0=3.8\\ \\mathrm{eV}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$5.4\\approx3.1+2.3$，把功函數加上去了。電子離開金屬要「付出」功函數，要用減的。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$3.1-2.3+3.0=3.8\\ \\mathrm{eV}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$3.1\\ \\mathrm{eV}$是光子的能量，還要減去功函數，再加上電場做的功。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$2.3\\ \\mathrm{eV}$是鈉的功函數，不是光電子的動能。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$0.8\\ \\mathrm{eV}$是剛離開負極板時的最大動能，還沒有加上電場加速的$3.0\\ \\mathrm{eV}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "想到「外加電壓」就用減的。要先看照哪一極：照正極板時電子受阻，外加電壓可用來量截止電壓；照負極板時電子是被加速的。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題幹說「通常將光照射在正極板上」，這是量截止電壓時的接法（反向電壓）。這題照射負極板，電子由負極飛向正極，是加速。兩極板都是鈉，不必考慮兩種金屬功函數不同的影響。"
+        }
+      ]
+    },
+    {
+      "no": 16,
+      "type": "single",
+      "key_idea": "一次一次處理碰撞。一維彈性碰撞、目標靜止時，$v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$，$v_2'=\\frac{2m_1}{m_1+m_2}v_1$。最後檢查每顆珠子還會不會再相撞。",
+      "steps": [
+        "取向右為正，左起第1至4顆的質量是$M$、$2M$、$2M$、$4M$。",
+        "第一次（第3顆撞第4顆）：$v_3=\\frac{2-4}{6}\\times1.5=-0.5\\ \\mathrm{m/s}$，$v_4=\\frac{4}{6}\\times1.5=+1.0\\ \\mathrm{m/s}$。第3顆反彈向左。",
+        "第二次（第3顆撞第2顆）：質量相同，速度交換，$v_3=0$，$v_2=-0.5\\ \\mathrm{m/s}$。",
+        "第三次（第2顆撞第1顆）：$v_2=\\frac{2-1}{3}\\times(-0.5)=-\\frac16\\ \\mathrm{m/s}$，$v_1=\\frac43\\times(-0.5)=-\\frac23\\ \\mathrm{m/s}$。",
+        "最後由左至右的速度是$-\\frac23$、$-\\frac16$、$0$、$+1.0\\ \\mathrm{m/s}$，右邊的珠子都不會追上或撞向左邊的珠子，相鄰兩顆的距離只增不減，沒有下一次碰撞。",
+        "動量檢查：$-\\frac23M-\\frac13M+0+4M=3M$，等於最初的$2M\\times1.5$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。總共3次：第3顆和第4顆、第3顆和第2顆、第2顆和第1顆。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。第3顆和第2顆質量相同，碰撞後速度交換，第3顆最後靜止。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。第2顆最後以$\\frac16\\ \\mathrm{m/s}$向左，但第3顆靜止，不是兩顆都向左。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$M$以$\\frac23\\ \\mathrm{m/s}$向左，$4M$以$1.0\\ \\mathrm{m/s}$向右，方向相反。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$M$的速率$\\frac23\\ \\mathrm{m/s}$排第二快。最慢的是靜止的第3顆。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "第三次碰撞後以為第2顆也會停下來。只有質量相等的兩球做彈性碰撞才會交換速度；$2M$撞$M$時，$2M$會繼續同方向前進，只是變慢。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "single",
+      "key_idea": "向上的力要大於重量，物體才會離地；沒有位移，力就不做功。平均功率是總功除以全部時間10秒。",
+      "steps": [
+        "物體重量$W=1\\times10=10\\ \\mathrm N$。",
+        "0到8秒：$F$最大只有$9\\ \\mathrm N$，小於重量，物體不動，$F$做功為0。",
+        "8到10秒：$F=18\\ \\mathrm N$，加速度$a=\\frac{18-10}{1}=8\\ \\mathrm{m/s^2}$，由靜止開始。",
+        "位移$s=\\frac12\\times8\\times2^2=16\\ \\mathrm m$。",
+        "$F$做的功$=18\\times16=288\\ \\mathrm J$，平均功率$=\\frac{288}{10}=28.8\\ \\mathrm W$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。總功要有$1620\\ \\mathrm J$才會是$162\\ \\mathrm W$，但物體只在最後2秒移動，總功只有$288\\ \\mathrm J$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$144\\ \\mathrm W=\\frac{288}{2}$，只除以最後2秒。題目問的是0到10秒。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。總功要有$945\\ \\mathrm J$，和實際的$288\\ \\mathrm J$不合。0到8秒物體沒有移動，不能算進功。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。總功要有$324\\ \\mathrm J$，相當於位移$18\\ \\mathrm m$，但實際位移是$16\\ \\mathrm m$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$\\frac{18\\times16}{10}=28.8\\ \\mathrm W$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "一看到力就開始算加速度，沒有先和重量比較。前8秒向上的力不到$10\\ \\mathrm N$，地面還會給正向力，物體不會動。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "key_idea": "水平拋射可拆成兩個方向：水平等速，鉛直自由落下。先用水平方向求時間，再用時間求落下的距離。",
+      "steps": [
+        "水平方向：$t=\\frac{2}{20}=0.1\\ \\mathrm s$。",
+        "鉛直方向初速為0：$y=\\frac12gt^2=\\frac12\\times10\\times0.1^2=0.05\\ \\mathrm m$。",
+        "飛鏢瞄準X點水平射出，所以$\\overline{XY}$就是落下的距離$0.05\\ \\mathrm m$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。落下$0.5\\ \\mathrm m$約需$0.32\\ \\mathrm s$，但飛鏢$0.1\\ \\mathrm s$就到靶面。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。落下$0.2\\ \\mathrm m$需要$0.2\\ \\mathrm s$，是實際飛行時間的2倍。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$0.1$是用$gt^2$算，少乘了$\\frac12$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$\\frac12\\times10\\times(0.1)^2=0.05\\ \\mathrm m$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。落下$0.02\\ \\mathrm m$約只需$0.063\\ \\mathrm s$，比實際飛行時間短。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用$20\\ \\mathrm{m/s}$當成鉛直方向的初速。水平射出時，鉛直初速是0，$20\\ \\mathrm{m/s}$只用在水平方向。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "石塊剛要脫離圓形軌跡時，繩子張力為0，重力沿半徑的分量剛好提供向心力。再配合力學能守恆求出角度。",
+      "steps": [
+        "石塊在水平線上方、角度$\\theta$處，重力指向圓心的分量是$mg\\sin\\theta$。",
+        "剛要脫離時張力$T=0$：$mg\\sin\\theta=\\frac{mv^2}{R}$，得$v^2=Rg\\sin\\theta$。",
+        "由最低點到此處上升$R+R\\sin\\theta$，力學能守恆：$\\frac12m\\cdot\\frac{7Rg}{2}=\\frac12mv^2+mgR(1+\\sin\\theta)$。",
+        "整理：$v^2=\\frac72Rg-2Rg(1+\\sin\\theta)=\\frac32Rg-2Rg\\sin\\theta$。",
+        "聯立：$\\sin\\theta=\\frac32-2\\sin\\theta$，$\\sin\\theta=\\frac12$，$\\theta=30^\\circ$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$\\sin\\theta=\\frac12$時，$v^2=\\frac12Rg$，重力分量剛好等於所需的向心力，張力為0。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。若轉到$37^\\circ$，由能量得$v^2=0.3Rg$，但重力分量對應$0.6Rg$，所需向心力比重力分量小，早就脫離圓周了。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$45^\\circ$時由能量得$v^2\\approx0.09Rg$，遠小於$Rg\\sin45^\\circ$，已經脫離。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\sin53^\\circ=0.8$，由能量得$v^2=-0.1Rg$，是負值，速率不夠到這個高度。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$60^\\circ$比$53^\\circ$更高，由能量算出的$v^2$也是負值，到不了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為要到速率變成0才會脫離。繩子只能拉不能推，張力先變成0，石塊就離開圓周改做斜拋，這時速率還不是0。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "single",
+      "key_idea": "分三段處理：甲擺下來（力學能守恆）、碰撞（等質量彈性碰撞，速度交換）、乙滑行（摩擦力做功把動能用完）。",
+      "steps": [
+        "甲下降的高度$h=L(1-\\cos37^\\circ)=L(1-0.8)=0.2L$。",
+        "到最低點時的動能$\\frac12mv^2=mgh=0.2mgL$。",
+        "質量相同的正向彈性碰撞，甲停下、乙得到同樣的速度，所以乙的動能也是$0.2mgL$。",
+        "乙滑行$L$後停下：$\\mu_kmgL=0.2mgL$，$\\mu_k=0.2$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\mu_k=0.1$時乙會滑行$2L$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\mu_k=1-\\cos37^\\circ=0.2$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\mu_k=0.3$時乙只滑行約$0.67L$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\mu_k=0.4$時乙只滑行$0.5L$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\mu_k=0.5$時乙只滑行$0.4L$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把下降高度寫成$L\\cos37^\\circ$。那是釋放時甲在懸點下方的距離；下降的高度要用繩長去減，是$L-L\\cos37^\\circ$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "multi",
+      "key_idea": "光從折射率大的液體射向空氣。入射角小於臨界角時，折射光偏離法線，同時有部分反射；入射角大於臨界角時全反射，沒有折射光。",
+      "steps": [
+        "臨界角：$\\sin\\theta_c=\\frac{1}{5/4}=0.8$，$\\theta_c\\approx53^\\circ$。",
+        "未全反射時，$\\frac54\\sin\\theta_1=\\sin\\theta_2$。圖中參考圓的半徑相同（約6格），光線端點大約落在圓上，端點到法線的水平格數就和正弦值成正比，折射光的格數要約是入射光的$\\frac54$倍。",
+        "(C)：入射光端點到法線約4格，折射光約5格，比值約$\\frac54$，而且偏離法線；反射光約4格，和入射光對稱。",
+        "(D)：入射光端點到法線約5.6格，$\\sin\\theta_1\\approx0.94$，大於$0.8$，會全反射，只有反射光。",
+        "(A)、(B)的入射光約3格，折射光應該約3.75格；(E)的入射角大於臨界角，不該有折射光。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。折射光約3格，和入射光相同，等於沒有偏折。液體與空氣的折射率不同，斜射時一定會偏折。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。折射光約1格，偏向法線。光由液體進入空氣，應該偏離法線。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。入射約4格、折射約5格，符合$\\frac54\\sin\\theta_1=\\sin\\theta_2$，也有對稱的部分反射。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。入射角約$70^\\circ$，大於臨界角$53^\\circ$，發生全反射，沒有折射光。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。入射角和(D)相同，已超過臨界角，不可能再有折射光進入空氣。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到(D)沒有折射光就以為圖畫漏了。先算臨界角再判斷：超過臨界角時，沒有折射光才是對的。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CD",
+        "solver_a": "CD",
+        "solver_b": "CD",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "本題由題本圖上的格子讀數判斷，格數是放大題本圖後讀出的近似值，不影響判斷。"
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "冰和水的性質比較特別：冰熔化時體積變小，所以加壓使熔點降低；水在$0$到$4\\ ^\\circ\\mathrm C$之間會熱縮。沸點則隨外界氣壓變大而升高。",
+      "steps": [
+        "熔點：冰熔化成水體積變小，加壓有利於變成體積較小的水，所以熔點降低。",
+        "沸點：液體的飽和蒸氣壓等於外界氣壓時沸騰。高山氣壓低，水在較低溫度就沸騰。",
+        "沸騰時，供給的熱主要用來汽化（汽化熱），水溫幾乎不變。湯煮久變濃，沸點會略微升高，但影響很小，所以題目說「不太會」。",
+        "水在$4\\ ^\\circ\\mathrm C$密度最大，由$0\\ ^\\circ\\mathrm C$升到$4\\ ^\\circ\\mathrm C$時體積變小，$4\\ ^\\circ\\mathrm C$以上才隨溫度升高而變大。",
+        "厚玻璃導熱慢，內壁先熱、先膨脹，外壁還是冷的，內外膨脹不均勻就容易破裂。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。一般物質加壓後熔點升高，但冰相反，壓力變大時熔點略為降低。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。高度越高、氣壓越低，水的沸點降低，煮飯的溫度不夠高，就不易煮熟。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。沸騰時加入的熱幾乎都用在汽化，所以溫度不太會再上升。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$0$到$4\\ ^\\circ\\mathrm C$之間，溫度升高體積反而變小。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。內外壁溫差大，膨脹程度不同，產生的應力使玻璃破裂；薄玻璃杯內外溫度較快一致，反而較不易破。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把一般物質的規律直接套到水。水有兩個例外要記：冰的熔點隨壓力增加而降低，以及$0$到$4\\ ^\\circ\\mathrm C$的反常膨脹。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "宇宙膨脹使遠方星系遠離地球，距離越遠、遠離得越快（哈伯定律）。遠離越快，光的紅移越大：波長變長、頻率變小。",
+      "steps": [
+        "哈伯定律：遠離速率$v=H_0d$。$v_{\\text{甲}}>v_{\\text{乙}}$，所以甲星系較遠。",
+        "氫原子由$E_n$躍遷到$E_m$，放出的光子頻率$f_0=\\frac{E_n-E_m}{h}$，波長$\\lambda_0=\\frac{hc}{E_n-E_m}$，兩星系上都相同。",
+        "電磁波在真空中的速率都是$c$，和光源的運動無關。",
+        "傳到地球時，兩個星系的光都有紅移：測得的頻率小於$f_0$，波長大於$\\lambda_0$。",
+        "甲遠離得較快，紅移較大，所以測得的頻率：甲＜乙＜$f_0$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。由哈伯定律，遠離速率越大的星系距離越遠。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。電磁波在真空中的速率是$c$，和星系的運動無關。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac{E_n-E_m}{h}$是放出時的頻率。甲星系遠離地球，地球測得的頻率較小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。乙星系也在遠離，光有紅移，測得的波長大於$\\frac{hc}{E_n-E_m}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。甲的遠離速率較大，紅移較多，測得的頻率較小。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為星系遠離時光速會變慢。改變的是頻率和波長，兩者的乘積仍然是$c$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "物體靜止，水平和鉛直方向的合力都要分別為零。水平方向是外力和正向力平衡，鉛直方向是重量和靜摩擦力平衡。",
+      "steps": [
+        "水平方向：外力$F$把物體壓向牆，牆給的正向力$N$向外，$N=F$。",
+        "鉛直方向：重量$W$向下，牆給的靜摩擦力$f$向上，$f=W$。",
+        "靜止的條件是所需的摩擦力不超過最大靜摩擦力：$W\\le\\mu_sN=\\mu_sF$，所以只要$F\\ge\\frac{W}{\\mu_s}$就可以，不必$F=W$。",
+        "$F$增大時，$N$跟著增大，最大靜摩擦力也增大，但實際的靜摩擦力仍等於$W$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$W$和$F$方向互相垂直，不會互相抵消。只要$F\\ge\\frac{W}{\\mu_s}$就能靜止。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。水平方向只有$F$和正向力，兩者平衡，量值相等。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。鉛直方向確實是摩擦力，但它和重量$W$相等，不是和$F$相等。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。鉛直方向只有重量和摩擦力，兩者量值相等才能平衡。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。正向力$N=F$跟著變大；靜摩擦力由平衡條件決定，仍然等於$W$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到正向力變大，就用$f=\\mu N$說摩擦力也變大。$\\mu_sN$是靜摩擦力的「上限」；物體靜止時，實際的靜摩擦力由平衡條件決定。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "波峰與波谷重疊處互相抵消，水面幾乎不動，光影是灰暗模糊的一條帶；同相疊加處振動最大，光影明暗對比最強。",
+      "steps": [
+        "用燈由上往下照，水波的波峰像凸透鏡，在底下形成亮紋；波谷像凹透鏡，形成暗紋。",
+        "腹線上兩波同相，波峰更高、波谷更低，所以沿著腹線看，亮暗交替而且對比鮮明。",
+        "節線上兩波反相，水面幾乎不振動，不會有明顯的亮暗，看起來是一條連續的灰色帶，亮紋和暗紋在此中斷。",
+        "對照圖11：b、d、f沿著明暗對比最強的位置；a、c、e、g沿著亮暗紋中斷的灰色帶。",
+        "檢查：d在兩波源連線的中垂線上，波程差為0；圖上d的明暗對比很強，表示兩波源同相，所以d是腹線。由d往兩側，節線與腹線交替出現：c、e是節線，b、f是腹線，a、g是節線，和圖上看到的一致。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "節線：a、c、e、g。腹線：b、d、f。\n判斷方法：水波的波峰會聚光線形成亮紋，波谷發散光線形成暗紋。腹線是兩波同相、相長干涉的位置，振幅最大，沿線可看到明暗交替且對比最鮮明的條紋；節線是兩波反相、相消干涉的位置，水面幾乎不振動，沿線沒有明顯的明暗變化，呈灰色模糊的帶狀，兩側的亮暗條紋在此中斷。所以在圖中，沿著明暗對比最強處連線得到腹線，沿著灰色不清楚處連線得到節線。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "節線寫出a、c、e、g，全部正確"
+            },
+            {
+              "points": 1,
+              "text": "腹線寫出b、d、f，全部正確"
+            },
+            {
+              "points": 1,
+              "text": "說明節線的找法：沿線沒有明顯亮暗變化（灰色模糊），因為兩波相消、水面幾乎不振動"
+            },
+            {
+              "points": 1,
+              "text": "說明腹線的找法：沿線亮暗交替且對比最強，因為兩波相長、振幅最大"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把「暗紋」當成節線、「亮紋」當成腹線。亮紋、暗紋分別是波峰、波谷的影子，兩者都出現在腹線上；節線是灰色、沒有明暗變化的地方。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "節線a、c、e、g；腹線b、d、f。節線沿灰色模糊、無明暗變化處；腹線沿明暗對比最強處",
+        "solver_b": "節線a、c、e、g；腹線b、d、f。沿線明暗交替且對比最強的是腹線，沿線幾乎無明暗變化、呈灰色的是節線",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "節線的條件是兩波的波程差等於半波長的奇數倍。要驗證，就量出波長和波程差，看兩者是否符合$|r_1-r_2|=(n-\\frac12)\\lambda$。",
+      "steps": [
+        "要量的量：水波波長$\\lambda$，以及節線上某點P到兩波源的距離$r_1$、$r_2$。遠處的點也可改量兩波源的間距$d$和節線與中垂線的夾角$\\theta$。",
+        "量波長：在離波源較遠處，沿一條腹線（例如中垂線d），量出相隔$k$個波長的亮紋間的距離，除以$k$得到$\\lambda$。量多個再平均，誤差較小。太靠近波源的地方，亮紋間距會比$\\lambda$大一點。也可以由振源頻率$f$和波速$v$算出$\\lambda=\\frac vf$。",
+        "光影比實際的水波放大，所以$\\lambda$、$r_1$、$r_2$（或$d$）要在同一張投影圖上量，或都換算成實際長度。",
+        "驗證：第$n$條節線上的點，$|r_1-r_2|=(n-\\frac12)\\lambda$。",
+        "P點很遠時，$|r_1-r_2|\\approx d\\sin\\theta$，條件變成$d\\sin\\theta=(n-\\frac12)\\lambda$。",
+        "試算：在題本圖11上量，c線和中垂線約夾$12^\\circ$，a線約夾$40^\\circ$，$\\sin40^\\circ\\div\\sin12^\\circ\\approx3$，符合第一、第二節線$\\frac12\\lambda:\\frac32\\lambda=1:3$。",
+        "注意：圖11下方標示「波源」的兩個黑點只是示意。兩點的間距比圖上的波長還小，照這個間距不可能出現a、g這組第二節線。實際驗證時，$d$、$r_1$、$r_2$要用真正的波源位置來量，不能用這兩個黑點。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "須測量的物理量：水波的波長$\\lambda$、節線上任一點P到兩波源的距離$r_1$和$r_2$。\n測量方法：在投影圖上離波源較遠處，用直尺沿中央腹線量出多個相鄰亮紋的總距離，除以間隔數，求得波長$\\lambda$。在要驗證的節線上取一點P，用直尺量出P到兩波源的距離$r_1$、$r_2$。所有長度都在同一張投影圖上測量，放大率相同，可直接比較。在同一條節線上再取幾個點，並對不同的節線重複測量。\n驗證原理：兩波源同相，P點在節線上時兩波相消，波程差應為半波長的奇數倍，即$|r_1-r_2|=(n-\\frac12)\\lambda$，$n=1,2,3,\\ldots$。把量得的$r_1$、$r_2$、$\\lambda$代入，中垂線兩側第一條節線應得$\\frac12\\lambda$，第二條應得$\\frac32\\lambda$。若在誤差範圍內相符，就驗證了節線的位置。\n（另一種寫法：量兩波源間距$d$、波長$\\lambda$，用量角器量遠處節線與中垂線的夾角$\\theta$，驗證$d\\sin\\theta=(n-\\frac12)\\lambda$。）",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出要量的物理量：波長，以及節線上的點到兩波源的距離（或兩波源間距與夾角）"
+            },
+            {
+              "points": 1,
+              "text": "說明波長的量法，例如量多個亮紋的總距離再平均，或由頻率和波速用$\\lambda=\\frac vf$計算"
+            },
+            {
+              "points": 1,
+              "text": "說明波程差的量法：量$r_1$、$r_2$，或量$d$和$\\theta$（量$d$、節線到中垂線的距離和到波源的距離也可以）"
+            },
+            {
+              "points": 1,
+              "text": "寫出驗證原理：同相波源的節線滿足波程差$=(n-\\frac12)\\lambda$，並和測量值比較"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫公式，沒有說怎麼量。題目問了三件事：量什麼、怎麼量、用什麼原理驗證，三件都要寫。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "量λ、節線上點到兩波源距離r1、r2（或d與θ）；驗證波程差＝(n−1/2)λ",
+        "solver_b": "量d、λ與節線上點到兩波源的距離（或夾角θ）；驗證|PS1−PS2|＝(n−1/2)λ，遠處即d sinθ＝(n−1/2)λ",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題本圖11下方的兩個「波源」黑點不是照比例畫的：放大後兩點間距約是波長的0.6倍，但第二節線需要兩波源間距至少$\\frac32\\lambda$；由影像上的圓弧看，真正的波源間距約是波長的2倍多。這不影響本題和前後小題的答案，詳解已提醒不要用黑點位置來量。"
+        }
+      ]
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "水深不變時波速不變，頻率變成2倍，波長就變成一半。節線的位置由$\\frac{\\lambda}{d}$決定，波長減半，節線間距也減半。",
+      "steps": [
+        "同一水槽、水深不變，波速$v$不變。$\\lambda=\\frac vf$，$f$變2倍，$\\lambda$變成$\\frac12$倍。",
+        "節線條件$d\\sin\\theta=(n-\\frac12)\\lambda$。角度不大時，距波源$L$處，節線到中垂線的距離$y\\approx L\\sin\\theta=\\frac{(n-\\frac12)\\lambda L}{d}$。",
+        "相鄰兩節線的間距$\\Delta y=\\frac{\\lambda L}{d}$，和波長成正比。",
+        "所以間距變成原來的$\\frac12$倍。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "變為原來的$\\frac12$倍。\n原因：水槽的水深不變，水波波速$v$不變，由$v=f\\lambda$，頻率變為2倍時，波長變為$\\frac12$倍。在距離波源$L$處，相鄰兩節線的間距$\\Delta y=\\frac{\\lambda L}{d}$（$d$為兩波源間距），$L$、$d$不變時，$\\Delta y$和$\\lambda$成正比，所以間距也變為原來的$\\frac12$倍。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出間距變為$\\frac12$倍，並說明波速不變、波長減半"
+            },
+            {
+              "points": 1,
+              "text": "用$\\Delta y=\\frac{\\lambda L}{d}$（或$\\sin\\theta$的節線條件）說明間距和波長成正比；說明相鄰節線的$\\sin\\theta$差為$\\frac{\\lambda}{d}$、隨波長減半也可以"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「頻率和間距成反比」就結束。要先說明波速不變、波長減半，再連到節線間距，理由才完整。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "1/2 倍；波速不變，頻率加倍則波長減半，間距Δy＝λL/d 與波長成正比",
+        "solver_b": "1/2 倍；波速不變，頻率加倍則波長減半，間距Δx≈Lλ/d減半",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "$\\Delta y=\\frac{\\lambda L}{d}$是角度不大時的近似。嚴格地說，減半的是相鄰節線$\\sin\\theta$的差。題目沒有另外說明，本站依高中課本的做法回答$\\frac12$倍，並假設水波波速不隨頻率改變。"
+        }
+      ]
+    },
+    {
+      "no": 28,
+      "type": "constructed",
+      "key_idea": "離子要直直通過平行板，電力和磁力必須大小相等、方向相反。兩個力都和電荷成正比，所以只和速度有關，這就是速度選擇器。",
+      "steps": [
+        "離子帶正電、向上運動。電場向右，電力$qE$向右。",
+        "磁場$B_2$進入紙面，由右手定則，磁力$qvB_2$向左。",
+        "直線通過時兩力平衡：$qE=qvB_2$，得$E=vB_2$，即$v=\\frac{E}{B_2}$。",
+        "速度較大的離子向左偏，較小的向右偏，都無法通過，所以通過的離子速度相同，和質量、電量無關。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "離子向上直線通過平行板間時，受到向右的電力$qE$和向左的磁力$qvB_2$，兩力要平衡：\n$qE=qvB_2$\n得$E=vB_2$（即$v=\\frac{E}{B_2}$）。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出電力和磁力大小相等、方向相反，$qE=qvB_2$"
+            },
+            {
+              "points": 1,
+              "text": "得到$E=vB_2$或$v=\\frac{E}{B_2}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把上方分析器的$B_1$代進來。選擇速度的是平行板間的$B_2$，$B_1$只負責讓離子轉彎。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "qE＝qvB2，故 E＝vB2（v＝E/B2）",
+        "solver_b": "qE＝qvB2，v＝E/B2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "constructed",
+      "key_idea": "離子在均勻磁場中做等速圓周運動，磁力就是向心力。走半個圓周後，離子源到偵測器的距離$L$是直徑，不是半徑。",
+      "steps": [
+        "磁力提供向心力：$qvB_1=\\frac{mv^2}{r}$，所以$r=\\frac{mv}{qB_1}$。",
+        "離子走半個圓周進入偵測器，$L=2r$，$r=\\frac L2$。",
+        "代入：$m=\\frac{qB_1r}{v}=\\frac{qB_1L}{2v}$。",
+        "方向檢查：$B_1$射出紙面、正離子向上運動，磁力向右，和圖12向右轉彎相符。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "離子在磁場$B_1$中做等速圓周運動，磁力提供向心力：\n$qvB_1=\\frac{mv^2}{r}$，得$m=\\frac{qB_1r}{v}$。\n離子經過半個圓周到達偵測器，所以$L=2r$，$r=\\frac L2$。\n代入得$m=\\frac{qB_1L}{2v}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出磁力提供向心力：$qvB_1=\\frac{mv^2}{r}$"
+            },
+            {
+              "points": 1,
+              "text": "說明$L$是圓的直徑，$r=\\frac L2$"
+            },
+            {
+              "points": 1,
+              "text": "正確代入並整理"
+            },
+            {
+              "points": 1,
+              "text": "得到$m=\\frac{qB_1L}{2v}$，只用題目指定的符號表示"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把$L$當成半徑，答案少了分母的2。看圖12，離子走的是半圓，起點和終點的距離是直徑。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "磁力＝向心力，r＝L/2，故 m＝qB1L/(2v)",
+        "solver_b": "m＝qB1L/(2v)",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "constructed",
+      "key_idea": "$q$、$B_1$、$L$固定時，$m$和$v$成反比，也就是$mv$是定值。用這個關係比較有誤差和沒有誤差的情形。",
+      "steps": [
+        "由上一小題，$m=\\frac{qB_1L}{2v}$，所以$mv=\\frac{qB_1L}{2}$是定值。",
+        "速率為$v+\\Delta v$時，質量為$m+\\Delta m$：$(m+\\Delta m)(v+\\Delta v)=mv$。",
+        "兩邊同除以$mv$：$1+\\frac{\\Delta m}{m}=\\frac{v}{v+\\Delta v}$。",
+        "$\\frac{\\Delta m}{m}=\\frac{v}{v+\\Delta v}-1=-\\frac{\\Delta v}{v+\\Delta v}$。",
+        "$|\\Delta v|$遠小於$v$時，$\\frac{\\Delta m}{m}\\approx-\\frac{\\Delta v}{v}$。負號表示速率偏大時，得到的質量偏小。",
+        "代數字檢查：速率多$1\\%$，$\\frac{\\Delta m}{m}=-\\frac{0.01}{1.01}\\approx-0.99\\%$，和$-1\\%$很接近。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "由$m=\\frac{qB_1L}{2v}$，$q$、$B_1$、$L$為定值。速率為$v+\\Delta v$時：\n$m+\\Delta m=\\frac{qB_1L}{2(v+\\Delta v)}$\n兩式相除：$1+\\frac{\\Delta m}{m}=\\frac{v}{v+\\Delta v}$\n所以$\\frac{\\Delta m}{m}=\\frac{v}{v+\\Delta v}-1=-\\frac{\\Delta v}{v+\\Delta v}$。\n當$|\\Delta v|$遠小於$v$時，$\\frac{\\Delta m}{m}\\approx-\\frac{\\Delta v}{v}$，負號表示速率偏大時質量偏小，誤差比率的大小約為$\\frac{\\Delta v}{v}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出$m+\\Delta m=\\frac{qB_1L}{2(v+\\Delta v)}$，或指出$mv$為定值"
+            },
+            {
+              "points": 1,
+              "text": "和$m=\\frac{qB_1L}{2v}$相除，消去$q$、$B_1$、$L$"
+            },
+            {
+              "points": 1,
+              "text": "整理出$\\frac{\\Delta m}{m}=-\\frac{\\Delta v}{v+\\Delta v}$，或寫明$|\\Delta v|$遠小於$v$的近似"
+            },
+            {
+              "points": 1,
+              "text": "結果只用$v$、$\\Delta v$表示，並正確處理負號的意義；若只寫大小$\\frac{\\Delta v}{v}$，要說明速率偏大時質量偏小"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "看到成反比就寫$\\frac{\\Delta m}{m}=\\frac{v}{\\Delta v}$。成反比是$m$和$v$的關係；誤差比率之間的關係是大小大約相等、正負相反。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "Δm/m＝−Δv/(v＋Δv)，|Δv|≪v 時約為 −Δv/v",
+        "solver_b": "Δm/m＝−Δv/(v＋Δv)≈−Δv/v（量值約Δv/v）",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題目沒有說$\\Delta v$是否很小。本站的示範作答同時寫出精確式$-\\frac{\\Delta v}{v+\\Delta v}$和近似式$-\\frac{\\Delta v}{v}$，兩者在誤差很小時一致。"
+        }
+      ]
+    }
+  ]
+}

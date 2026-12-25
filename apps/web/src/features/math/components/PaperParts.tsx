@@ -124,7 +124,7 @@ export function MathSourceNote({ paper }: { paper: MathPaper }) {
     <footer className="space-y-2 border-t border-line pt-4 text-meta text-muted">
       <p className="font-medium text-fg">試題來源：大學入學考試中心 {paper.title}（{paper.year} 學年度）</p>
       <p>
-        本站依官方題本整理成文字與公式，圖從官方題本裁切並附文字描述；選擇（填）題答案取自官方公布的答案。非選擇題不轉載官方參考答案與評分原則，詳解為本站撰寫、不是官方解答。內容如有出入，以官方檔案為準。
+        本站依官方題本整理成文字與公式，圖從官方題本裁切並附文字描述；{paper.answer_key?.status === 'solved' ? '這一卷的選擇（填）題答案由本站解題得到，不是官方公布的答案' : '選擇（填）題答案取自官方公布的答案'}。非選擇題不轉載官方參考答案與評分原則，詳解為本站撰寫、不是官方解答。內容如有出入，以官方檔案為準。
       </p>
       {paper.official_files.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1">

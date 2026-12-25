@@ -14,7 +14,7 @@ const read = (dir: string, name: string): unknown => JSON.parse(readFileSync(joi
 
 describe('data/exams/parsed-science', () => {
   it('檔名是認得的考卷', () => {
-    for (const name of list('parsed-science')) expect(name).toMatch(/^(gsat-nat|ast-(phy|chem|bio))-\d{3}\.json$/);
+    for (const name of list('parsed-science')) expect(name).toMatch(/^(gsat-nat|ast-(phy|chem|bio))-\d{3}r?\.json$/);
   });
 
   for (const name of list('parsed-science')) {

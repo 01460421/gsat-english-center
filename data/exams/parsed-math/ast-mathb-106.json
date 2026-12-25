@@ -1,0 +1,781 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-106",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 106,
+ "session": "regular",
+ "title": "106學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/106/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/106/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/106/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/106/stats-1.xls",
+   "data/raw/ceec/ast-matha/106/stats-2.xls",
+   "data/raw/ceec/ast-matha/106/stats-3.xls",
+   "data/raw/ceec/ast-matha/106/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/106/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   74,
+   26
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   14
+  ],
+  "constructed_points": [
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    8
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號(一、二)與子題號((1)、(2))，同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占74分）",
+   "points": 74,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占26分）",
+   "points": 26,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "設$f(x)=x^{3}+ax^{2}+bx+c$為實係數多項式函數。若$f(1)=f(2)=0$且$f(3)=4$，則$a+2b+c$的值是下列哪一個選項？",
+       "options": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.82,
+        "Ph": 0.97,
+        "Pl": 0.59,
+        "D": 0.38,
+        "options": {
+         "1": 0.03,
+         "2": 0.07,
+         "3": 0.06,
+         "4": 0.82,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "下列哪一個選項的值最大？",
+       "options": {
+        "1": "$\\log_{2}3$",
+        "2": "$\\log_{4}6$",
+        "3": "$\\log_{8}12$",
+        "4": "$\\log_{16}24$",
+        "5": "$\\log_{32}48$"
+       },
+       "answer": "1",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.68,
+        "Ph": 0.92,
+        "Pl": 0.41,
+        "D": 0.51,
+        "options": {
+         "1": 0.68,
+         "2": 0.05,
+         "3": 0.07,
+         "4": 0.04,
+         "5": 0.16
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "有一個不公正的骰子，投擲一次出現1點的機率與出現3點的機率之和是0.2，出現2點的機率與出現4點的機率之和是0.4，出現5點的機率與出現6點的機率之和是0.4。試選出正確的選項。",
+       "options": {
+        "1": "出現1點的機率是0.1",
+        "2": "出現4點的機率大於出現3點的機率",
+        "3": "出現偶數點的機率是0.5",
+        "4": "出現奇數點的機率小於0.5",
+        "5": "投擲點數的期望值至少是3"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.93,
+        "Pl": 0.24,
+        "D": 0.69,
+        "options": {
+         "1": 0.04,
+         "2": 0.11,
+         "3": 0.06,
+         "4": 0.19,
+         "5": 0.61
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占32分）",
+   "instructions": "說明：第4題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "考慮實數$a,b,c$，其中$a\\ne 0$。令$\\Gamma$為$y=ax^{2}+bx+c$的圖形。試選出正確的選項。",
+       "options": {
+        "1": "若$a>0$，則$\\Gamma$會通過第一象限",
+        "2": "若$a<0$，則$\\Gamma$會通過第一象限",
+        "3": "若$b^{2}-4ac>0$，則$\\Gamma$會通過第一象限",
+        "4": "若$c>0$，則$\\Gamma$會通過第一象限",
+        "5": "若$c<0$，則$\\Gamma$會通過第一象限"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.87,
+        "Pl": 0.31,
+        "D": 0.56,
+        "T": 0.38,
+        "options": {
+         "1": 0.84,
+         "2": 0.11,
+         "3": 0.48,
+         "4": 0.8,
+         "5": 0.17
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "設$a_{1},a_{2},\\cdots,a_{n},\\cdots$是一公比為$\\frac{1}{2}$的無窮等比數列且$a_{1}=1$。試問以下哪些數列會收斂？",
+       "options": {
+        "1": "$-a_{1},-a_{2},\\cdots,-a_{n},\\cdots$",
+        "2": "$a_{1}^{2},a_{2}^{2},\\cdots,a_{n}^{2},\\cdots$",
+        "3": "$\\sqrt{a_{1}},\\sqrt{a_{2}},\\cdots,\\sqrt{a_{n}},\\cdots$",
+        "4": "$\\frac{1}{a_{1}},\\frac{1}{a_{2}},\\cdots,\\frac{1}{a_{n}},\\cdots$",
+        "5": "$\\log a_{1},\\log a_{2},\\cdots,\\log a_{n},\\cdots$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "sequence",
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "一般數列的收斂與發散，領綱列在數學甲，數學乙只列無窮等比級數；等比數列與對數的部分仍可練"
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.92,
+        "Pl": 0.32,
+        "D": 0.6,
+        "T": 0.5,
+        "options": {
+         "1": 0.82,
+         "2": 0.88,
+         "3": 0.78,
+         "4": 0.16,
+         "5": 0.3
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "坐標平面上，$\\Gamma_{1}$為$y=\\log_{2}x$的圖形，$\\Gamma_{2}$為$y=\\log_{\\frac{1}{2}}x$的圖形。下列關於$\\Gamma_{1}$與$\\Gamma_{2}$的敘述，試選出正確的選項。",
+       "options": {
+        "1": "$\\Gamma_{1}$的圖形凹口向下",
+        "2": "$\\Gamma_{2}$的圖形凹口向下",
+        "3": "$\\Gamma_{1}$的圖形均在$x$軸的上方",
+        "4": "$\\Gamma_{2}$的圖形均在$y$軸的右方",
+        "5": "$\\Gamma_{1}$與$\\Gamma_{2}$恰交於一點"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.62,
+        "Ph": 0.94,
+        "Pl": 0.21,
+        "D": 0.73,
+        "T": 0.54,
+        "options": {
+         "1": 0.7,
+         "2": 0.28,
+         "3": 0.29,
+         "4": 0.78,
+         "5": 0.83
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "小明參加某次國文、英文、數學、自然、社會五個科目的測驗，每一科的分數均為0~100分。已知小明國英數三科的分數分別為75, 80, 85分。試問下列哪些選項會讓小明五科成績的平均不低於80分且五科標準差不大於5分？（註：標準差$\\sigma=\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n} (x_{i}-\\mu)^{2}}$，其中$\\mu$為平均數。）",
+       "options": {
+        "1": "自然75分，社會80分",
+        "2": "自然與社會兩科皆80分",
+        "3": "自然與社會的平均85分",
+        "4": "自然與社會兩科之和不低於160分且兩科差距不超過10分",
+        "5": "自然與社會兩科的分數都介於80與82分之間"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.57,
+        "Ph": 0.75,
+        "Pl": 0.41,
+        "D": 0.34,
+        "T": 0.27,
+        "options": {
+         "1": 0.07,
+         "2": 0.93,
+         "3": 0.39,
+         "4": 0.48,
+         "5": 0.88
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：第A至C題為選填題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (8-14)。每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "平面向量$\\overrightarrow{u}$和向量$\\overrightarrow{v}$互相垂直，且$\\overrightarrow{u}-\\overrightarrow{v}=(4,-7)$。若$\\overrightarrow{u}$的長度為6，則$\\overrightarrow{v}$的長度為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2"
+        ],
+        "official_cells": [
+         "8",
+         "9"
+        ],
+        "template": "\\sqrt{[[8-1]][[8-2]]}",
+        "answer_cells": {
+         "8-1": "2",
+         "8-2": "9"
+        },
+        "answer_latex": "\\sqrt{29}"
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.9,
+        "Pl": 0.12,
+        "D": 0.78
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "不等式$x+y\\le 47$的所有非負整數解中，滿足$x\\ge y$的解共有[[FILL]]組。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "10",
+         "11",
+         "12"
+        ],
+        "template": "[[9-1]][[9-2]][[9-3]]",
+        "answer_cells": {
+         "9-1": "6",
+         "9-2": "0",
+         "9-3": "0"
+        },
+        "answer_latex": "600"
+       },
+       "stats": {
+        "P": 0.29,
+        "Ph": 0.64,
+        "Pl": 0.04,
+        "D": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "坐標平面上，有兩點$A(4,-1)$與$B(-2,2)$。已知點$C(x,y)$滿足聯立不等式$x+2y\\ge 2$、$x-y\\ge-4$、$y\\le 8$以及$3x+y\\le 23$，則當$C$點坐標為([[FILL]])時，$\\Delta ABC$有最大的面積。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "official_cells": [
+         "13",
+         "14"
+        ],
+        "template": "[[10-1]],[[10-2]]",
+        "answer_cells": {
+         "10-1": "5",
+         "10-2": "8"
+        },
+        "answer_latex": "5,8"
+       },
+       "stats": {
+        "P": 0.57,
+        "Ph": 0.88,
+        "Pl": 0.26,
+        "D": 0.62
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占26分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號(一、二)與子題號((1)、(2))，同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 26,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "某縣縣政府每週五對全縣居民發放甲、乙兩種彩券，每位居民均可憑身分證免費選擇領取甲券一張或乙券一張。根據長期統計，上週選擇甲券的民眾會有85%在本週維持選擇甲券、15%改選乙券；而選擇乙券的民眾會有35%在本週改選甲券、65%維持乙券。所謂穩定狀態，係指領取甲券及乙券的民眾比例在每週均保持不變。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "試寫出描述上述現象的轉移矩陣。（5分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "out",
+        "reason": "轉移矩陣只在數學甲範圍，現行數學乙不考"
+       }
+      },
+      {
+       "no": 12,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "試問領取甲券和乙券民眾各占全縣居民百分比多少時，會形成穩定狀態？（8分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "linear_system"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "題目用轉移矩陣描述，現行數學乙不考；由「比例不變」列聯立方程式仍可練"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "袋中有紅色代幣4枚、綠色代幣9枚、以及藍色代幣若干枚。每一枚紅色、綠色、藍色代幣分別可兌換50元、20元及10元。現從袋中取出代幣，每一枚代幣被取出的機率均等。設隨機變數$X$代表取出1枚代幣可兌換的金額（單位：元）；隨機變數$Y$代表一次取出2枚代幣可兌換的金額（單位：元）。已知$X$的期望值為20。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試問藍色代幣有多少枚？（5分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試問$Y\\le 50$的機率$P(Y\\le 50)$為何？（8分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability",
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第5題 stem、選項(1)–(5)：數列各項之間多餘的 LaTeX 間隔「\\quad」刪除（PDF 沒有額外間隔）；選項(4)第n項前後的逗號位置一併整理",
+   "第7題 stem：Word 版的平均數符號公式轉換失敗 → 依 PDF 補上 μ；「？」與「（註」之間因換行產生的空格刪除",
+   "第A、B、C題：Word 版骨架沒有答案格式 → 依 PDF 補上（√⑧⑨；⑩⑪⑫；⑬,⑭，C 題括號印在格子外、留在題幹）"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

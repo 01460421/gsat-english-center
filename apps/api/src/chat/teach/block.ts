@@ -71,7 +71,8 @@ function clip(text: string, max: number): string {
 
 const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
-function wrap(tag: string, lines: readonly string[]): string {
+/** 一個資料標籤：內容整段中和過結構標籤。 */
+export function wrap(tag: string, lines: readonly string[]): string {
   return `<${tag}>\n${neutralizeTags(lines.join('\n'))}\n</${tag}>`;
 }
 

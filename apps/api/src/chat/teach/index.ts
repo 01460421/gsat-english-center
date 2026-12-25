@@ -10,12 +10,14 @@ import { teachBlock, type TeachAbout } from './block';
 import { EMPTY_INTENT, isEmptyIntent, parseTeachIntent, type TeachHistory, type TeachIntent } from './intent';
 import { loadCandidate, type TeachCandidate } from './load';
 import { pickCandidates } from './pick';
+import { isUnitRef, loadUnitItem, unitBlock, type UnitAbout } from './unit';
 import { loadVocabEntries } from './words';
 
 export * from './block';
 export * from './intent';
 export * from './load';
 export { pickCandidates, resolveItemRef, effectiveTier, type PickOptions } from './pick';
+export { isUnitRef, loadUnitItem, unitBlock, type UnitAbout } from './unit';
 export { findVocabEntries, loadVocabEntries, TEACH_VOCAB_MAX } from './words';
 
 export interface PrepareTeachInput {
@@ -42,6 +44,8 @@ export interface PreparedTeach {
    * 呼叫端要在扣點之前拒絕。
    */
   about: TeachAbout | null;
+  /** 學生正在問的是單元題（docs/design/tutor.md §9）時才有；這時沒有 about、候選題與單字。區塊是空字串表示放不下。 */
+  unit?: UnitAbout;
   intent: TeachIntent;
 }
 
@@ -98,9 +102,31 @@ async function candidatesFor(siteData: SiteData, intent: TeachIntent, input: Pre
   }
 }
 
+/**
+ * 題目代號的來源 → 怎麼讀那一題、怎麼組成區塊。每一科都從這裡接：單元題（unit:，12 科）讀單元題庫檔；歷屆與英文題庫（exam:、bank:）
+ * 照原本的讀法。送出前的檢查（readableAbout）與處理時（prepareTeach）用同一份，不會一邊讀得到、一邊讀不到。
+ */
+async function unitAbout(siteData: SiteData, about: ChatAbout): Promise<UnitAbout | null> {
+  const item = await loadUnitItem(siteData, about.ref);
+  // 題目改過了：學生看到的不是這一版，不拿他的選擇去對新的答案。
+  return item && (about.rev === undefined || about.rev === item.rev) ? { item, about } : null;
+}
+
+/** 學生附的題目現在能不能用：gone＝讀不到；too_long＝題幹、選項、答案與步驟放不進額度，不能只給一半。 */
+export async function readableAbout(siteData: SiteData, about: ChatAbout): Promise<'ok' | 'gone' | 'too_long'> {
+  if (!isUnitRef(about.ref)) return (await loadCandidate(siteData, about.ref)) ? 'ok' : 'gone';
+  const unit = await unitAbout(siteData, about);
+  return !unit ? 'gone' : unitBlock(unit) === '' ? 'too_long' : 'ok';
+}
+
 /** 看懂學生的話 → 找題目與單字 → 組出區塊。不丟錯。 */
 export async function prepareTeach(siteData: SiteData, input: PrepareTeachInput): Promise<PreparedTeach> {
   try {
+    if (input.about && isUnitRef(input.about.ref)) {
+      // 單元題只講這一題：索引裡的候選是英文題，附在數學題下面只會讓學生分心；同類的題在題目卡上按就有。
+      const unit = await unitAbout(siteData, input.about);
+      return { block: unit ? unitBlock(unit) : '', candidates: [], about: null, ...(unit ? { unit } : {}), intent: { ...EMPTY_INTENT, skills: [], words: [], years: [] } };
+    }
     const nowMs = input.nowMs ?? Date.now();
     const weak = input.weak ?? [];
     const intent = withWeakest(parseTeachIntent(input.text, input.history, input.subject, weak.length > 0), weak);

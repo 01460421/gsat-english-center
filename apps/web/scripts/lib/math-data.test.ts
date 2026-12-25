@@ -116,6 +116,24 @@ describe('buildMathData', () => {
     expect([...out.assets.keys()]).toEqual(['math/figures/gsat-matha-115/f1.png']);
   });
 
+  it('指定科目考試（101–110）：syllabus 變成詳解與單元索引的範圍，輸出 answer_key，不收 curriculum_108', () => {
+    const base = paper();
+    const [first, second] = base.sections;
+    const items = [first?.groups[0]?.items[0], second?.groups[0]?.items[0]] as Record<string, unknown>[];
+    Object.assign(items[0] ?? {}, { figures: [], syllabus: { scope: 'in', reason: null } });
+    Object.assign(items[1] ?? {}, { label: '一(1)', syllabus: { scope: 'out', reason: '反矩陣的列運算' } });
+    Object.assign(second ?? {}, { type: 'constructed' });
+    write('data/exams/parsed-math/ast-matha-107.json', {
+      ...base, id: 'ast-matha-107', exam: 'ast', subject: 'ast_math_a', era: '舊課綱', year: 107, answer_key: { status: 'solved', note: '只由解題得到' },
+    });
+    write('data/exams/math-solutions/ast-matha-107.json', { items: [{ no: 1, solution_md: 'a' }, { no: 2, solution_md: 'b' }] });
+    const out = build();
+    expect(out.papers[0]).toMatchObject({ era: '舊課綱', answer_key: { status: 'solved' } });
+    expect(out.unitItems.map((i) => [i.label, i.scope])).toEqual([['1', null], ['一(1)', 'out']]);
+    const solutions = out.solutions[0]?.items as Record<string, { scope: unknown }>;
+    expect([solutions['1']?.scope, solutions['2']?.scope]).toEqual([null, { level: 'out', topic: '反矩陣的列運算' }]);
+  });
+
   it('官方檔案只列試題與答案，不列評分原則（republish:false）', () => {
     write('data/exams/parsed-math/gsat-matha-115.json', paper());
     const d = build().papers[0] as { official_files: { subkind: string }[] };
@@ -183,7 +201,7 @@ describe('buildMathData', () => {
   });
 });
 
-describe('依單元練習的題目索引', () => {
+describe('依主題挑歷屆題的題目索引', () => {
   it('一題一列：難度依答對率，沒有答對率時用詳解的估計', () => {
     const raw = paper();
     Object.assign(raw.sections[0]!.groups[0]!.items[0]!, { stats: { P: 0.6 } });

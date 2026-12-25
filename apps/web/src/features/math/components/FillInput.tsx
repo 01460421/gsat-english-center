@@ -9,7 +9,7 @@
  * 格號：108 課綱寫「13-1」；舊課綱（fill.official_cells）與分科測驗只有一格的選填，用題本的圈號「⑭」（fillCellLabel）。
  * 手機：12 個劃記排成兩排各 6 個（可以點的範圍 44 px 高），320 px 寬也放得下；lg 以上排成一排。
  */
-import { fillCellDisplay, fillCellLabel, fillCellLatex, fillTemplateLatex, FILL_CELL_VALUES, type MathFill } from '@gsat/shared';
+import { fillCellDisplay, fillCellLabel, fillCellLatex, fillExpectedCells, fillTemplateLatex, FILL_CELL_VALUES, type MathFill } from '@gsat/shared';
 import { useId, useRef, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { btn } from '../../../components/ui/buttons';
@@ -59,6 +59,7 @@ export function FillInput({
   const base = useId();
   const rowsRef = useRef<HTMLDivElement>(null);
   const valueAt = (i: number) => values[i] ?? '';
+  const expectedCells = fillExpectedCells(fill, values);
 
   const set = (i: number, v: string) => {
     const next = fill.cells.map((_, k) => valueAt(k));
@@ -103,7 +104,7 @@ export function FillInput({
       <div ref={rowsRef} className="space-y-2">
         {fill.cells.map((cell, i) => {
           const value = valueAt(i);
-          const expected = fill.answer_cells[cell] ?? '';
+          const expected = expectedCells[cell] ?? '';
           const ok = value === expected;
           return (
             <fieldset key={cell} data-fill-row onKeyDown={onRowKeyDown(i)} className="min-w-0" disabled={disabled}>

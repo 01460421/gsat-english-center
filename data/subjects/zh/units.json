@@ -1,0 +1,584 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "zh",
+ "name": "學測國綜",
+ "units": [
+  {
+   "code": "glyph_sound",
+   "name": "字音字形字義",
+   "order": 1,
+   "skills": [
+    {
+     "id": "xingsheng_sound",
+     "name": "形聲字辨音（有邊讀邊會錯在哪）"
+    },
+    {
+     "id": "polyphone",
+     "name": "多音字：據意思與詞性定音"
+    },
+    {
+     "id": "sound_in_text",
+     "name": "課文與文言難字讀音"
+    },
+    {
+     "id": "homophone_typo",
+     "name": "同音、近音錯別字"
+    },
+    {
+     "id": "shape_typo",
+     "name": "形近字與部首辨字"
+    },
+    {
+     "id": "context_meaning",
+     "name": "依上下文判斷一字多義"
+    },
+    {
+     "id": "function_words",
+     "name": "虛詞的意義與用法"
+    },
+    {
+     "id": "pos_shift",
+     "name": "用詞性分辨字義"
+    },
+    {
+     "id": "tongjia",
+     "name": "通假字與古今字"
+    },
+    {
+     "id": "ancient_modern",
+     "name": "古今異義"
+    },
+    {
+     "id": "char_structure",
+     "name": "造字方法與部首表意"
+    }
+   ]
+  },
+  {
+   "code": "words_idioms",
+   "name": "詞語、成語與應用",
+   "order": 2,
+   "skills": [
+    {
+     "id": "meaning",
+     "name": "成語本義與典故"
+    },
+    {
+     "id": "target",
+     "name": "適用對象與敬謙身分"
+    },
+    {
+     "id": "polarity",
+     "name": "褒貶色彩"
+    },
+    {
+     "id": "literal",
+     "name": "破解望文生義與古今異義"
+    },
+    {
+     "id": "logic",
+     "name": "檢查輕重與語意矛盾"
+    },
+    {
+     "id": "near_syn",
+     "name": "近義詞辨析"
+    },
+    {
+     "id": "cloze",
+     "name": "依上下文選填詞語"
+    },
+    {
+     "id": "redup",
+     "name": "疊字與狀態詞"
+    },
+    {
+     "id": "measure",
+     "name": "量詞的用法與效果"
+    },
+    {
+     "id": "metonym",
+     "name": "代稱與年齡稱謂"
+    },
+    {
+     "id": "proverb",
+     "name": "俗諺與成語對應"
+    },
+    {
+     "id": "revise",
+     "name": "修改誤用並說明理由"
+    }
+   ]
+  },
+  {
+   "code": "grammar_rhetoric",
+   "name": "語法、修辭與文意銜接",
+   "order": 3,
+   "skills": [
+    {
+     "id": "word_class",
+     "name": "詞性判斷與詞類活用"
+    },
+    {
+     "id": "function_word",
+     "name": "虛詞用法辨析"
+    },
+    {
+     "id": "word_order",
+     "name": "文言句式：倒裝、被動、省略"
+    },
+    {
+     "id": "clause_logic",
+     "name": "句子之間的邏輯關係"
+    },
+    {
+     "id": "rule_apply",
+     "name": "依題目給的定義判斷例句"
+    },
+    {
+     "id": "rhetoric_id",
+     "name": "修辭辨識"
+    },
+    {
+     "id": "rhetoric_effect",
+     "name": "寫作手法與表達效果"
+    },
+    {
+     "id": "mood_punct",
+     "name": "標點與語氣"
+    },
+    {
+     "id": "sentence_order",
+     "name": "文句排序"
+    },
+    {
+     "id": "cohesion_fill",
+     "name": "填入詞語或文句"
+    },
+    {
+     "id": "sentence_fix",
+     "name": "語病與歧義"
+    }
+   ]
+  },
+  {
+   "code": "classical_core",
+   "name": "文言推薦選文",
+   "order": 4,
+   "skills": [
+    {
+     "id": "authors_works",
+     "name": "作者、出處與文體"
+    },
+    {
+     "id": "key_words",
+     "name": "關鍵實詞與一字多義"
+    },
+    {
+     "id": "ancient_modern",
+     "name": "古今異義"
+    },
+    {
+     "id": "function_words",
+     "name": "虛詞用法（之、於、以、而、其、乃）"
+    },
+    {
+     "id": "sentence_patterns",
+     "name": "句式與省略（倒裝、被動、假設、主詞）"
+    },
+    {
+     "id": "plot_detail",
+     "name": "情節與文意細節"
+    },
+    {
+     "id": "argument",
+     "name": "論點與說服方法"
+    },
+    {
+     "id": "theme",
+     "name": "主旨與作者心志"
+    },
+    {
+     "id": "technique",
+     "name": "寫作手法、修辭與用典"
+    },
+    {
+     "id": "cross_text",
+     "name": "跨文比較"
+    },
+    {
+     "id": "culture_terms",
+     "name": "文化常識（座次、時辰、器物、地理）"
+    },
+    {
+     "id": "transfer",
+     "name": "把古文的道理用到新情境"
+    }
+   ]
+  },
+  {
+   "code": "classical_unseen",
+   "name": "課外文言",
+   "order": 5,
+   "skills": [
+    {
+     "id": "word_meaning",
+     "name": "從上下文推斷字詞義"
+    },
+    {
+     "id": "function_words",
+     "name": "判讀虛詞"
+    },
+    {
+     "id": "ellipsis_ref",
+     "name": "補出省略的主詞與代詞"
+    },
+    {
+     "id": "sentence_pattern",
+     "name": "拆解反問、否定與特殊句式"
+    },
+    {
+     "id": "punctuation",
+     "name": "斷句與文句排序"
+    },
+    {
+     "id": "detail_match",
+     "name": "選項與原文逐句比對"
+    },
+    {
+     "id": "gist",
+     "name": "把握主旨與言外之意"
+    },
+    {
+     "id": "inference",
+     "name": "推論原因、用意與應用"
+    },
+    {
+     "id": "argument",
+     "name": "看懂論證、比喻與寫法"
+    },
+    {
+     "id": "compare",
+     "name": "多篇文章的比較"
+    },
+    {
+     "id": "text_visual",
+     "name": "結合圖表與今日知識"
+    }
+   ]
+  },
+  {
+   "code": "poetry_classical",
+   "name": "古典詩詞曲",
+   "order": 6,
+   "skills": [
+    {
+     "id": "form",
+     "name": "詩詞曲體製辨識"
+    },
+    {
+     "id": "prosody",
+     "name": "平仄、押韻與對仗"
+    },
+    {
+     "id": "literal",
+     "name": "詩句疏通與語序還原"
+    },
+    {
+     "id": "imagery",
+     "name": "意象與情感"
+    },
+    {
+     "id": "technique",
+     "name": "寫作手法判斷"
+    },
+    {
+     "id": "allusion",
+     "name": "典故與詠史懷古"
+    },
+    {
+     "id": "theme",
+     "name": "題材與主旨"
+    },
+    {
+     "id": "context",
+     "name": "作者處境與創作情境"
+    },
+    {
+     "id": "critic",
+     "name": "運用評論文字讀詩"
+    },
+    {
+     "id": "compare",
+     "name": "多首作品比較"
+    }
+   ]
+  },
+  {
+   "code": "prose_fiction",
+   "name": "白話散文與小說",
+   "order": 7,
+   "skills": [
+    {
+     "id": "gist",
+     "name": "掌握主旨與段落重點"
+    },
+    {
+     "id": "detail",
+     "name": "核對細節、排除誤讀"
+    },
+    {
+     "id": "inference",
+     "name": "依文意推論原因與動機"
+    },
+    {
+     "id": "narrator",
+     "name": "分辨敘述者與視角"
+    },
+    {
+     "id": "character",
+     "name": "從言行細節讀人物"
+    },
+    {
+     "id": "plot",
+     "name": "看懂情節安排與時間順序"
+    },
+    {
+     "id": "imagery",
+     "name": "解讀意象、比喻與象徵"
+    },
+    {
+     "id": "technique",
+     "name": "判斷寫作手法與效果"
+    },
+    {
+     "id": "tone",
+     "name": "讀出語氣、反諷與情感"
+    },
+    {
+     "id": "coherence",
+     "name": "填詞填句與文意銜接"
+    },
+    {
+     "id": "compare",
+     "name": "比較文本、用觀點讀作品"
+    },
+    {
+     "id": "evidence",
+     "name": "用文句研判敘述是否成立"
+    }
+   ]
+  },
+  {
+   "code": "poetry_modern",
+   "name": "現代詩",
+   "order": 8,
+   "skills": [
+    {
+     "id": "image_symbol",
+     "name": "讀懂意象與象徵"
+    },
+    {
+     "id": "figurative_senses",
+     "name": "辨認比喻、擬人與感官轉換"
+    },
+    {
+     "id": "speaker_tone",
+     "name": "判斷說話者、對象與語氣"
+    },
+    {
+     "id": "form_rhythm",
+     "name": "看懂分行、反覆與節奏"
+    },
+    {
+     "id": "theme_inference",
+     "name": "由詩句推論主旨與情感"
+    },
+    {
+     "id": "compare_poems",
+     "name": "比較兩首詩的異同"
+    },
+    {
+     "id": "context_intertext",
+     "name": "運用背景與典故解詩"
+    },
+    {
+     "id": "cohesion_order",
+     "name": "詩句填空與排序"
+    },
+    {
+     "id": "poetry_history",
+     "name": "掌握新詩流派與常識"
+    },
+    {
+     "id": "evidence",
+     "name": "用詩句當證據作答"
+    }
+   ]
+  },
+  {
+   "code": "info_text",
+   "name": "知識性文本與圖表",
+   "order": 9,
+   "skills": [
+    {
+     "id": "locate",
+     "name": "擷取訊息、核對細節"
+    },
+    {
+     "id": "gist",
+     "name": "掌握主旨與主張"
+    },
+    {
+     "id": "structure",
+     "name": "看懂結構與材料安排"
+    },
+    {
+     "id": "logic",
+     "name": "釐清因果、條件與推論"
+    },
+    {
+     "id": "judge",
+     "name": "研判符合、不符合、無法判斷"
+    },
+    {
+     "id": "blank",
+     "name": "文句填空與銜接"
+    },
+    {
+     "id": "term",
+     "name": "運用定義與分類判斷新例"
+    },
+    {
+     "id": "graph",
+     "name": "判讀圖表的軸、單位與趨勢"
+    },
+    {
+     "id": "ratio",
+     "name": "分辨數量、比率與基準"
+    },
+    {
+     "id": "diagram",
+     "name": "示意圖、流程圖與文字對照"
+    },
+    {
+     "id": "compare",
+     "name": "比較、整合兩份以上的資料"
+    },
+    {
+     "id": "critique",
+     "name": "評估論據、例子與寫作手法"
+    }
+   ]
+  },
+  {
+   "code": "culture_practical",
+   "name": "文化常識與應用文",
+   "order": 10,
+   "skills": [
+    {
+     "id": "kin_address",
+     "name": "稱謂：家、舍、令、先與姻親"
+    },
+    {
+     "id": "letter_terms",
+     "name": "書信與信封用語"
+    },
+    {
+     "id": "invite_notice",
+     "name": "請帖與訃聞用語"
+    },
+    {
+     "id": "inscription",
+     "name": "題辭的對象與場合"
+    },
+    {
+     "id": "couplet",
+     "name": "對聯的格律與處所"
+    },
+    {
+     "id": "calendar",
+     "name": "干支、時辰與月相"
+    },
+    {
+     "id": "festival",
+     "name": "節日與節氣"
+    },
+    {
+     "id": "life_rites",
+     "name": "生命禮儀與年齡代稱"
+    },
+    {
+     "id": "name_title",
+     "name": "名、字、號與自稱"
+    },
+    {
+     "id": "exam_system",
+     "name": "科舉與功名"
+    },
+    {
+     "id": "schools_books",
+     "name": "諸子學派與四部分類"
+    },
+    {
+     "id": "doc_reading",
+     "name": "應用文讀解（公文、報帖、信函）"
+    }
+   ]
+  },
+  {
+   "code": "mixed_short",
+   "name": "混合題與簡答",
+   "order": 11,
+   "skills": [
+    {
+     "id": "parse_task",
+     "name": "拆解題目：問什麼、幾個重點、幾個字"
+    },
+    {
+     "id": "locate",
+     "name": "回到文章找依據"
+    },
+    {
+     "id": "quote_exact",
+     "name": "抄錄原文"
+    },
+    {
+     "id": "paraphrase",
+     "name": "用自己的話改寫"
+    },
+    {
+     "id": "infer_premise",
+     "name": "推論原因、前提與言外之意"
+    },
+    {
+     "id": "classical_read",
+     "name": "讀懂文言與詩歌材料"
+    },
+    {
+     "id": "compare_texts",
+     "name": "跨文比較與互相印證"
+    },
+    {
+     "id": "concept_apply",
+     "name": "用一文的概念解釋另一文"
+    },
+    {
+     "id": "visual_table",
+     "name": "圖表判讀與表格作答"
+    },
+    {
+     "id": "judge_statement",
+     "name": "①②研判與選項查核"
+    },
+    {
+     "id": "concise",
+     "name": "字數控制與精簡表達"
+    },
+    {
+     "id": "self_grade",
+     "name": "檢查並修改自己的答案"
+    }
+   ]
+  }
+ ]
+}

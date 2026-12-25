@@ -9,6 +9,7 @@ import { Download, Trash2 } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { SideSection } from '../../components/ui/SideSection';
 import { apiDelete, apiGet, useMe } from '../../lib/api';
+import { eraseAfterDelete } from '../study/leave';
 import { clearLocalWritingData } from '../writing/lib/drafts';
 import { errorCode, errorMessage } from '../../lib/apiErrors';
 import { btnDanger, btnSecondary, fieldCls, labelCls } from './styles';
@@ -101,9 +102,10 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
       setState(errorCode(err) === 'reauth_required' ? { kind: 'reauth' } : { kind: 'error', message: errorMessage(err) });
       return;
     }
-    // 這台裝置上的寫作草稿（作文全文、辨識文字的修改、自評）也一起清掉。
+    // 這台裝置上的寫作草稿（作文全文、辨識文字的修改、自評）與學習紀錄也一起清掉。
     clearLocalWritingData();
-    onDeleted('你的帳號與資料已刪除，所有裝置都已登出，這台裝置上的寫作草稿也已清除。謝謝你使用本站。');
+    eraseAfterDelete();
+    onDeleted('你的帳號與資料已刪除，所有裝置都已登出，這台裝置上的寫作草稿與學習紀錄也已清除。謝謝你使用本站。');
     applyMe({ user: null });
     void refresh();
   }
@@ -111,7 +113,7 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
   return (
     <SideSection title="刪除帳號">
       <p>
-        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿也會清除。需要的話，請先匯出資料。
+        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿與學習紀錄（單元進度、錯題）也會清除。需要的話，請先匯出資料。
       </p>
       <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <form onSubmit={onSubmit} className="mt-3 space-y-3">

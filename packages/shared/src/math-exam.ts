@@ -5,8 +5,9 @@
  *   - 單選：答案相同得全分，否則 0（含未答）。
  *   - 多選：n 個選項逐一判定；全未作答得 0；答錯 k 個（該選未選、不該選卻選都算錯）得 points × (n − 2k)/n，低於 0 以 0 計。
  *     舊課綱（100–110）的「全對 5、錯 1 個 3、錯 2 個 1、其餘 0」在 5 分題、5 個選項時與這條公式結果相同。
- *     分科測驗的多選題是 8 分：錯 0／1／2 個得 8／4.8／1.6 分，其餘 0。
- *   - 選填：每一格都和 answer_cells 相同才得全分；否則 0，不倒扣。
+ *     分科測驗與指定科目考試（101–110）的多選題是 8 分：錯 0／1／2 個得 8／4.8／1.6 分，其餘 0；
+ *     101 數學乙的多選題只有 4 個選項：8／4／0 分。
+ *   - 選填：每一格都和 answer_cells（或 alt_answer_cells 的其中一組）相同才得全分；否則 0，不倒扣。
  *   - 非選擇題（constructed）：不自動給分，只列配分（學生看本站詳解自評；之後再接拍照批改）。
  *
  * 作答值（MathAnswer）的形狀：
@@ -23,7 +24,8 @@ export const MATH_EXAM_SCHEMA_ID = 'gsat-math-exam/v1';
 
 /**
  * math_a＝學測數學A、math_b＝學測數學B（108 課綱，111 起）；math＝舊課綱學測數學（100–110）；
- * ast_math_a＝分科測驗數學甲（111 起）、ast_math_b＝分科測驗數學乙（114 起）。
+ * ast_math_a＝分科測驗數學甲（111 起）、ast_math_b＝分科測驗數學乙（114 起）；
+ * 101–110 的數學甲、數學乙是指定科目考試（分科測驗的前身，舊課綱），用同一個 subject 與 id 開頭，era 是舊課綱。
  */
 export const MATH_SUBJECTS = ['math_a', 'math_b', 'math', 'ast_math_a', 'ast_math_b'] as const;
 export type MathSubject = (typeof MATH_SUBJECTS)[number];
@@ -46,7 +48,7 @@ export function mathExamKind(subject: MathSubject): MathExamKind {
 /** 卷子 id：gsat-matha-115、gsat-mathb-115、gsat-math-105（舊課綱）、ast-matha-115、ast-mathb-115。 */
 export const MATH_PAPER_ID_PATTERN = /^(?:gsat-math[ab]?|ast-math[ab])-\d{2,3}$/;
 
-/** 課綱。舊課綱（100–110）的卷子標「舊課綱」，不混進數A／數B。 */
+/** 課綱。舊課綱（110 以前）的卷子標「舊課綱」，不混進數A／數B。 */
 export const MATH_ERAS = ['108課綱', '舊課綱'] as const;
 export type MathEra = (typeof MATH_ERAS)[number];
 
@@ -56,7 +58,8 @@ export function mathEraOf(paper: { subject: string; era?: unknown }): MathEra {
   return paper.subject === 'math' ? '舊課綱' : '108課綱';
 }
 
-export const MATH_SECTION_TYPES = ['single', 'multi', 'fill', 'mixed'] as const;
+/** mixed＝108 課綱的混合題或非選擇題；constructed＝指定科目考試（101–110）第貳部分，全部是非選擇題。 */
+export const MATH_SECTION_TYPES = ['single', 'multi', 'fill', 'mixed', 'constructed'] as const;
 export type MathSectionType = (typeof MATH_SECTION_TYPES)[number];
 
 export const MATH_ITEM_TYPES = ['single', 'multi', 'fill', 'constructed'] as const;
@@ -74,6 +77,7 @@ export const MATH_SECTION_TYPE_LABELS: Record<MathSectionType, string> = {
   multi: '多選題',
   fill: '選填題',
   mixed: '混合題組',
+  constructed: '非選擇題',
 };
 
 /**
@@ -220,7 +224,7 @@ export function mathUnitsFor(subject: MathSubject): MathUnit[] {
 }
 
 /**
- * 依單元練習的分組（/math/units）：每個單元只在一組。前四組是高一、高二，後兩組是高三選修（MATH_GRADE12_UNITS，只有分科測驗的卷子會標）。
+ * 依主題挑歷屆題的分組（/math/units）：每個單元只在一組。前四組是高一、高二，後兩組是高三選修（MATH_GRADE12_UNITS，只有分科測驗的卷子會標）。
  * 100–110 舊課綱卷子裡現在移到高三的題目（虛根、無窮等比級數…）仍標在原本的單元，由 MathScope 說明。
  */
 export const MATH_UNIT_THEMES = [
@@ -280,6 +284,8 @@ export interface MathFill {
   /** LaTeX，格子寫成 [[題號-格號]]。 */
   template: string;
   answer_cells: Record<string, string>;
+  /** 官方答案檔註明也算正確的其他答案（106 數學甲第 D 題），每一組的鍵同 cells。 */
+  alt_answer_cells?: Record<string, string>[];
   answer_latex: string;
 }
 
@@ -324,6 +330,8 @@ export interface MathItem {
   options_figures?: Record<string, MathFigure>;
   tags: { units: string[] };
   stats?: MathItemStats | null;
+  /** 指定科目考試（101–110）才有：這一題在不在現行分科測驗同一科的範圍；partial、out 的 reason 說明超出的是什麼。 */
+  syllabus?: { scope: 'in' | 'partial' | 'out'; reason: string | null };
 }
 
 export interface MathGroup {
@@ -363,6 +371,8 @@ export interface MathPaperBase {
   full_score: number;
   era?: MathEra;
   scoring_rules?: Record<string, string> | null;
+  /** 指定科目考試（101–110）才有。solved＝選擇（填）題答案由本站解題得到，不是官方公布的答案（107 數學甲）。 */
+  answer_key?: { status: 'official' | 'solved'; note: string | null } | null;
   parts: MathPart[];
   sections: MathSection[];
   reference_formulas?: string[];
@@ -506,16 +516,22 @@ export function gradeMulti(item: Pick<MathItem, 'answer' | 'points' | 'options'>
   return { kind: 'auto', max: item.points, earned, status, wrong: k };
 }
 
-/** 選填：每一格都和 answer_cells 相同才得全分，否則 0（不倒扣）；每一格都沒劃記算未作答。 */
+/** 對答案時用的那一組：作答和其他正確答案（alt_answer_cells）完全相同時用那一組，否則用 answer_cells。 */
+export function fillExpectedCells(fill: Pick<MathFill, 'cells' | 'answer_cells' | 'alt_answer_cells'>, values: readonly string[]): Record<string, string> {
+  return fill.alt_answer_cells?.find((alt) => fill.cells.every((id, i) => (values[i] ?? '') === alt[id])) ?? fill.answer_cells;
+}
+
+/** 選填：每一格都和答案（answer_cells 或官方列的其他正確答案）相同才得全分，否則 0（不倒扣）；每一格都沒劃記算未作答。 */
 export function gradeFill(item: Pick<MathItem, 'fill' | 'points'>, answer: MathAnswer | undefined): MathAutoOutcome {
   const cells = item.fill?.cells ?? [];
   const values = asList(answer);
   if (cells.length === 0 || values.every((v) => v === '')) {
     return { kind: 'auto', max: item.points, earned: 0, status: 'unanswered', wrong: null };
   }
+  const expected = item.fill ? fillExpectedCells(item.fill, values) : {};
   let wrong = 0;
   cells.forEach((id, i) => {
-    if ((values[i] ?? '') !== item.fill?.answer_cells[id]) wrong += 1;
+    if ((values[i] ?? '') !== expected[id]) wrong += 1;
   });
   const ok = wrong === 0;
   return { kind: 'auto', max: item.points, earned: ok ? item.points : 0, status: ok ? 'correct' : 'wrong', wrong };
@@ -630,18 +646,18 @@ export interface MathSolution {
   checked: boolean;
   /** 而且第二位解題者解題前沒有看過答案。畫面上只有這種才寫「已獨立驗算」。 */
   independent: boolean;
-  /** 舊課綱卷（100–110）才有：這一題超出現行學測範圍的情形；在範圍內或 108 課綱卷是 null。 */
+  /** 舊課綱卷才有：這一題超出現行考試（學測，或分科測驗同一科）範圍的情形；在範圍內或 108 課綱卷是 null。 */
   scope: MathScope | null;
 }
 
-/** 舊課綱的題目在 108 課綱學測的範圍：partial＝部分內容或選項超出、out＝主題超出。topic 說明超出的是什麼（可含 $…$）。 */
+/** 舊課綱的題目在現行考試的範圍（學測卷對 108 課綱學測，指定科目考試對分科測驗同一科）：partial＝部分內容或選項超出、out＝主題超出。topic 說明超出的是什麼（可含 $…$）。 */
 export interface MathScope {
   level: 'partial' | 'out';
   topic: string;
 }
 
 // ---------------------------------------------------------------------------
-// 依單元練習（/math/units）：全部卷子的題目索引
+// 依主題挑歷屆題（/math/units）：全部卷子的題目索引
 // ---------------------------------------------------------------------------
 
 export interface MathUnitItem {
@@ -655,11 +671,11 @@ export interface MathUnitItem {
   rate: number | null;
   /** 難度分級；有答對率的依答對率，非選擇題是詳解裡的本站估計。 */
   level: MathLevel | null;
-  /** 舊課綱的題目部分或全部超出現行學測範圍；其他是 null。 */
+  /** 舊課綱的題目部分或全部超出現行考試範圍；其他是 null。 */
   scope: MathScope['level'] | null;
 }
 
-/** 依單元練習的作答鍵：各卷題號會重複，前面加卷子 id（「gsat-matha-115:3」）。 */
+/** 依主題挑歷屆題的作答鍵：各卷題號會重複，前面加卷子 id（「gsat-matha-115:3」）。 */
 export function mathUnitItemKey(paperId: string, label: string): string {
   return `${paperId}:${label}`;
 }

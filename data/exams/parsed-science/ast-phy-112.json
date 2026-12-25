@@ -1,0 +1,1457 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-phy-112",
+ "exam": "ast",
+ "subject": "physics",
+ "year": 112,
+ "session": "regular",
+ "title": "112學年度分科測驗物理考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "phy/112-paper.pdf",
+   "sha256": "f9e7322bef7dca8a3c44ce0b762f88ff31e050407b9d4e7fe8f9bcb7ab5a547f"
+  },
+  "answer": {
+   "name": "phy/112-answer.pdf",
+   "sha256": "0243515a8b1339e9b594dd4b7f4e0e810d63529ae5c0a44ebfa47a1966ca44cb"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": null,
+ "parts": [
+  {
+   "title": "第壹部分、選擇題（占69分）",
+   "points": 69,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占31分）",
+   "points": 31,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第13題，每題3分。",
+   "points_total": 39,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "physics",
+       "stem": "下列選項的因次何者與能量因次<u><b>不同</b></u>？",
+       "options": {
+        "A": "質量乘以速率平方",
+        "B": "力矩乘以角度",
+        "C": "壓力乘以體積",
+        "D": "衝量乘以時間",
+        "E": "電量乘以電壓"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_measurement",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "physics",
+       "stem": "下列關於電磁波的敘述，何者正確？",
+       "options": {
+        "A": "電磁波為縱波",
+        "B": "可見光是電磁波，在真空中與介質中均以相同速率傳播",
+        "C": "電磁波與力學波一樣都有反射、折射、干涉與繞射現象",
+        "D": "相同強度的電磁波頻率越高，在真空中傳播的速率越快",
+        "E": "只要電場和磁場同時存在，便會產生交互作用而形成電磁波"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "physics",
+       "stem": "珠寶商使用最小刻度為1 mg的電子秤測量金飾質量5次，求得平均值為$m_\\mathrm{AV}$，標準差為SD。若以$u_\\mathrm{A}$、$u_\\mathrm{B}$與$u_\\mathrm{C}$分別代表標準的A類、B類與組合不確定度，且已知分析過程計算機顯示$m_\\mathrm{AV}$為95.367823 g、$u_\\mathrm{C}$為0.35686524 mg，則下列選項何者正確？",
+       "options": {
+        "A": "$u_\\mathrm{A}=\\mathrm{SD}/4$",
+        "B": "$u_\\mathrm{B}=1\\ \\mathrm{mg}$",
+        "C": "$u_\\mathrm{C}=(u_\\mathrm{A}+u_\\mathrm{B})/2$",
+        "D": "金飾質量的報告應為$m_\\mathrm{AV}=95.4\\ \\mathrm{g}$，$u_\\mathrm{C}=0.4\\ \\mathrm{mg}$",
+        "E": "金飾質量的報告應為$m_\\mathrm{AV}=95.36782\\ \\mathrm{g}$，$u_\\mathrm{C}=0.36\\ \\mathrm{mg}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_measurement"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "physics",
+       "stem": "空間中有相距$2d$的兩靜止點電荷，已知將此兩點電荷緩慢移近至相距$d$靜止，需作功$W$。若再將兩點電荷緩慢移近至相距$d/5$靜止，則需再作多少功？",
+       "options": {
+        "A": "$10W$",
+        "B": "$8W$",
+        "C": "$5W$",
+        "D": "$4W$",
+        "E": "$W$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_electrostatics",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "physics",
+       "stem": "某生設計了一個不需使用計時器而可量測重力加速度的實驗。他選用了一個彈力常數為$k$、自然長度為$l$、繫有質量為$m$之質點的彈簧，使其作水平面之簡諧運動。再以一個擺長為$L$、擺錘不計體積、質量為$M$的單擺，調整其擺長$L$，使兩個系統之簡諧運動的週期相同，則其所測得的重力加速度量值為何？",
+       "options": {
+        "A": "$lM/k$",
+        "B": "$Lm/k$",
+        "C": "$LM/k$",
+        "D": "$lk/M$",
+        "E": "$Lk/m$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "physics",
+       "stem": "某一雜技表演者用五顆相同的小球做單手拋球表演，由同一高度依次將各球略微偏離鉛直方向、向上拋出，當球回到原本被拋出的高度時，以同一隻手將球接住，然後水平移動到拋出點，再拋出，如圖1所示的逆時針軌跡。每次拋球的時間間隔固定為$\\tau$，初速的鉛直分量皆為$v_0$，各球的運動軌跡相同，形成連續的循環。過程中，在空中而不在手中的球至少有四顆。假設重力加速度的量值為$g$，且空氣阻力可忽略，則下列選項何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$v_0$可以是$g\\tau/2$",
+        "B": "$v_0$可以是$g\\tau$",
+        "C": "每一小球在空中的時間可以是$3\\tau$",
+        "D": "小球在最高點時離拋出點的鉛直距離可以是$g\\tau^2/2$",
+        "E": "小球在最高點時離拋出點的鉛直距離一定大於$2g\\tau^2$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f6a",
+         "label": "圖1",
+         "kind": "diagram",
+         "alt": "小球的運動軌跡：一條開口向下的狹長拋物線，兩個底端在同一高度，由一條水平線連接，左底端有向下的箭頭。軌跡上有五個黑點代表小球：右底端一個，右側往上約全高的一半處一個，右側靠近最高點處一個，左側約全高的五分之四處一個，左側約全高的四分之一處一個。",
+         "file": "data/exams/figures-science/ast-phy-112/f6a.png",
+         "width": 215,
+         "height": 357,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           458,
+           616,
+           530,
+           721
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "physics",
+       "stem": "在光電效應實驗中，若入射光頻率固定，僅增加光的強度，而其餘條件不變，則增加的是下列光子的哪個物理量？",
+       "options": {
+        "A": "單一光子的能量",
+        "B": "單位時間入射的光子總數",
+        "C": "單一光子的動量",
+        "D": "光子速度",
+        "E": "光子質量"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": "8-9題為題組",
+     "stem": "一質量為$m$的小木塊，前方繫有一理想彈簧，如圖2所示。此系統由光滑斜面頂端自靜止滑下，進入光滑水平面後正向撞上鉛直牆面，彈簧因被壓縮而使木塊減速，並將木塊原本的動能轉換為彈簧位能，之後木塊在某一瞬間停止不動，定義此為終點。木塊自初始靜止至終點的整個過程，木塊下降的鉛直高度為$h$，令重力加速度為$g$，且過程中力學能守恆、系統到達最大速率前尚未撞上牆面，回答下列問題。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g8a",
+       "label": "圖2",
+       "kind": "diagram",
+       "alt": "左上方是一段向右下傾斜的直線斜面，底部以平滑曲線接到右邊的水平面，水平面右端有一道鉛直牆面。一個木塊在斜面頂端，朝下坡的一側繫著彈簧。同一木塊另畫在水平面右端，彈簧在木塊與牆面之間，被壓縮得很緊。從斜面頂端木塊的高度畫一條水平虛線，虛線到水平面上木塊高度的鉛直距離標示為$h$。",
+       "file": "data/exams/figures-science/ast-phy-112/g8a.png",
+       "width": 507,
+       "height": 190,
+       "source": {
+        "page": 3,
+        "bbox_pt": [
+         384,
+         256,
+         532,
+         312
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "physics",
+       "stem": "下列敘述何者正確？",
+       "options": {
+        "A": "木塊所達到的最大動能為$mgh$",
+        "B": "整個過程中，彈簧對木塊所作的功為正值，且等於$mgh$",
+        "C": "彈簧的彈性位能在終點時比在初始靜止時增加$mgh/2$",
+        "D": "木塊在終點的瞬間，彈簧對牆面的水平作用力量值必小於$mg$",
+        "E": "彈簧被壓縮的過程中，木塊進行等加速運動"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_energy",
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "physics",
+       "stem": "考慮木塊的速率$v$對時間$t$的變化，下列圖形何者正確？",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "B",
+       "options_figures": {
+        "A": {
+         "id": "o9a",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為速率$v$，橫軸為時間$t$，原點標示0。圖線由三段直線組成：從原點附近斜直線上升，轉折後為一段水平線，再轉折後斜直線下降到橫軸。兩個轉折處都是尖角。",
+         "file": "data/exams/figures-science/ast-phy-112/o9a.png",
+         "width": 444,
+         "height": 297,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           90,
+           512.5,
+           222,
+           601
+          ]
+         }
+        },
+        "B": {
+         "id": "o9b",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為速率$v$，橫軸為時間$t$，原點標示0。圖線從原點以斜直線上升，接近最高處時平滑彎成一段水平線，之後平滑彎下，下降段越來越陡，最後降到橫軸。",
+         "file": "data/exams/figures-science/ast-phy-112/o9b.png",
+         "width": 484,
+         "height": 297,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           237,
+           512.5,
+           380,
+           601
+          ]
+         }
+        },
+        "C": {
+         "id": "o9c",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為速率$v$，橫軸為時間$t$，原點標示0。圖線從原點以斜直線上升，接近最高處時平滑彎成一段水平線，之後在尖角處突然轉為下降，下降段一開始很陡，之後越來越平緩，最後到達橫軸。",
+         "file": "data/exams/figures-science/ast-phy-112/o9c.png",
+         "width": 443,
+         "height": 297,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           386,
+           512.5,
+           522,
+           601
+          ]
+         }
+        },
+        "D": {
+         "id": "o9d",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為速率$v$，橫軸為時間$t$，原點標示0。圖線從原點以接近直線的方式上升，接近最高處時平滑彎成一段水平線，之後在尖角處轉為斜直線下降到橫軸。",
+         "file": "data/exams/figures-science/ast-phy-112/o9d.png",
+         "width": 446,
+         "height": 298,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           90,
+           620.5,
+           222,
+           711
+          ]
+         }
+        },
+        "E": {
+         "id": "o9e",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為速率$v$，橫軸為時間$t$，原點標示0。圖線從原點上升，先較平緩，再越來越陡，到達最高處後為一段水平線，之後在尖角處突然轉為下降，下降段一開始很陡，之後越來越平緩，最後到達橫軸。",
+         "file": "data/exams/figures-science/ast-phy-112/o9e.png",
+         "width": 484,
+         "height": 300,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           237,
+           620.5,
+           380,
+           711
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "physics",
+       "stem": "當物質顆粒或材料結構在奈米尺度時，會表現出有別於傳統材料的新穎物理性質。同學查閱奈米科技相關文獻時發現：如圖3所示，黃金的熔點會隨粒徑變小而減小，將展現新穎的物理性質。下列同學對此圖的解讀與推論，何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "粒徑變小趨近於零時，熔點亦趨近於零",
+        "B": "材料變為奈米尺度時不存在固液氣三態",
+        "C": "粒徑變小時之熔點變化是由於量測困難所造成",
+        "D": "當粒徑小於5奈米時，粒子的熔點急遽變小",
+        "E": "當粒徑大於20奈米時，粒子的熔點急遽變大"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_thermal",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f10a",
+         "label": "圖3",
+         "kind": "chart",
+         "alt": "坐標圖，橫軸為粒徑D（nm），標示0、5、10、15、20；縱軸為熔點溫度T（K），從300開始，標示300、500、700、1000、1300。許多數據點散布在一條曲線附近。曲線約從粒徑1.6 nm、300 K處開始，經過約（2.5，800）、（5，1100）、（10，1220）、（20，1280），延伸到約22 nm。粒徑約2到3 nm處的數據點較分散，約在680到900 K之間。",
+         "file": "data/exams/figures-science/ast-phy-112/f10a.png",
+         "width": 719,
+         "height": 425,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           190,
+           142,
+           405,
+           267
+          ]
+         },
+         "rights_check": true
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "physics",
+       "stem": "機車在排放廢氣時，常伴隨很大的噪音。利用干涉型消音器可以減低此類噪音，其設計概念如圖4所示。當聲波抵達甲點時使其分為兩股不同路徑，分別行經上方虛線與下方點線，最後在排氣管的乙點會合。假設某機車排氣管內的主要噪音波長為1.0公尺，則下列選項中，兩路徑的長度相差為多少公尺時可以最有效減低噪音？\n[[FIG:1]]",
+       "options": {
+        "A": "2.0",
+        "B": "1.0",
+        "C": "0.75",
+        "D": "0.50",
+        "E": "0.25"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_waves"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f11a",
+         "label": "圖4",
+         "kind": "diagram",
+         "alt": "消音器的剖面示意圖。排氣管水平橫放，中段上方有一個較大的長方形空腔，下方有一個較小的長方形凹槽，中央有一片T形隔板。聲波由左邊沿實線箭頭到達甲點後分成兩條路徑：虛線路徑向上，再向左、向上，沿上方空腔向右越過隔板頂部，再向下、向左、向下到乙點；點線路徑由甲點向下，在下方凹槽向右繞過隔板下端，再向上到乙點。兩條路徑在乙點會合後，沿實線箭頭向右離開。圖上沒有標示長度。",
+         "file": "data/exams/figures-science/ast-phy-112/f11a.png",
+         "width": 595,
+         "height": 288,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           347,
+           405,
+           520,
+           490
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g11",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "field": "physics",
+       "stem": "1868年法國天文學者發現來自太陽的光譜有幾道特殊的暗紋，推斷是新元素的特性光譜，這個新元素就以太陽的希臘文命名為氦。已知太陽光譜會出現上述暗紋的原因，是因為氦原子會吸收特定頻率的入射光子所造成的，則下列敘述何者正確？",
+       "options": {
+        "A": "某元素光譜的暗紋頻率和氦原子光譜的暗紋頻率相同，則此元素一定是氦",
+        "B": "會出現暗紋是因為氦原子會將特定頻率光子繞射到不同的方向",
+        "C": "氦原子光譜的暗紋頻率和氫原子光譜的暗紋頻率完全相同",
+        "D": "氦原子光譜的暗紋頻率和氖原子光譜的暗紋頻率完全相同",
+        "E": "會出現暗紋其實就是因為氦原子會被入射光游離"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g12",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "field": "physics",
+       "stem": "甲、乙兩顆大小相同但質量不同的均勻小球，自同一高度以不同的初速水平拋出，落在平坦的地面上。已知甲球的質量為乙球的4倍，但甲球的初速為乙球的一半。若不計空氣阻力，則下列敘述何者<u><b>錯誤</b></u>？",
+       "options": {
+        "A": "乙球的水平射程較大",
+        "B": "兩球在空中的飛行時間相等",
+        "C": "落地前瞬間，乙球的動能較大",
+        "D": "落地前瞬間，兩球的加速度相等",
+        "E": "落地前瞬間，兩球速度的鉛直分量相等"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第14題至第19題，每題5分。",
+   "points_total": 30,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "multi",
+       "field": "physics",
+       "stem": "某生練習紙牌魔術，將一疊紙牌水平整齊放置在桌面上，用右手食指以量值為$N$的正向力向下壓，然後向前水平推動，除了最上方數來第一張紙牌向前水平滑出之外，其他的紙牌皆不動、維持在原來的位置上。假設每一張紙牌的質量皆為$m$，紙牌與紙牌之間的靜摩擦係數與動摩擦係數分別為$\\mu_\\mathrm{s}$與$\\mu_\\mathrm{k}$，第一張紙牌與第二張紙牌之間作用力的水平分量量值為$F_{12}$，第二張紙牌與第三張紙牌之間作用力的水平分量量值為$F_{23}$，以此類推。令重力加速度為$g$，且只考慮摩擦力、重力與手指下壓的力，則下列關於第一張紙牌滑出之過程中的選項哪些正確？",
+       "options": {
+        "A": "$F_{12}=F_{23}$",
+        "B": "$F_{12}=\\mu_\\mathrm{k}(N+2mg)$",
+        "C": "$F_{23}=\\mu_\\mathrm{k}(N+2mg)$",
+        "D": "$F_{23}\\leq\\mu_\\mathrm{s}(N+2mg)$",
+        "E": "$F_{12}=\\mu_\\mathrm{k}(N+mg)$"
+       },
+       "answer": [
+        "A",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "multi",
+       "field": "physics",
+       "stem": "某生查得太陽系中行星的基本資料如表1所示。\n[[TABLE:1]]\n表1中的平均距離、質量、公轉週期、自轉週期等數值，皆是以地球的值設為1時的比值。假設這些行星皆繞太陽作等速率圓周運動，則下列有關表中行星數據的觀察或推論，哪些正確？",
+       "options": {
+        "A": "離太陽越遠的行星，其公轉角速率越小",
+        "B": "離太陽越遠的行星，其自轉角速率越小",
+        "C": "離太陽越遠的行星，其繞日運行的速率越小",
+        "D": "離太陽越遠的行星，其繞日的角動量量值越小",
+        "E": "離太陽越遠的行星，其所受太陽的重力量值越小"
+       },
+       "answer": [
+        "A",
+        "C"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_gravitation",
+         "phy_momentum",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表1",
+         "kind": "data",
+         "header_rows": 1,
+         "rows": [
+          [
+           "行星名稱",
+           "水星",
+           "金星",
+           "地球",
+           "火星",
+           "木星",
+           "土星",
+           "天王星",
+           "海王星"
+          ],
+          [
+           "與太陽的平均距離",
+           "0.39",
+           "0.72",
+           "1.0",
+           "1.52",
+           "5.20",
+           "9.57",
+           "19.17",
+           "30.18"
+          ],
+          [
+           "質量",
+           "0.055",
+           "0.82",
+           "1.0",
+           "0.11",
+           "317.8",
+           "95.2",
+           "14.5",
+           "17.1"
+          ],
+          [
+           "公轉週期",
+           "0.241",
+           "0.615",
+           "1.0",
+           "1.88",
+           "11.9",
+           "29.4",
+           "83.7",
+           "164"
+          ],
+          [
+           "自轉週期",
+           "58.8",
+           "244",
+           "1.0",
+           "1.03",
+           "0.415",
+           "0.445",
+           "0.720",
+           "0.673"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "multi",
+       "field": "physics",
+       "stem": "有一環繞地球、原本保持圓周運動的人造衛星，因故失去可微調軌道使保持固定速率的動力，現受空氣阻力影響造成其離地高度逐漸變小。假設人造衛星的質量始終不變，在其失去動力後，下列敘述哪些正確？",
+       "options": {
+        "A": "動量量值始終不變",
+        "B": "角動量量值逐漸變小",
+        "C": "總力學能逐漸變小",
+        "D": "重力位能逐漸變大",
+        "E": "重力位能逐漸變小"
+       },
+       "answer": [
+        "B",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_gravitation",
+         "phy_energy",
+         "phy_momentum"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "multi",
+       "field": "physics",
+       "stem": "下列關於電子或中子行經雙狹縫而在屏幕上產生干涉條紋現象之敘述，哪些正確？",
+       "options": {
+        "A": "電子通過雙狹縫而使屏幕上出現干涉條紋，證明運動中的電子具有波動性",
+        "B": "把雙狹縫的其中之一縫封住時，電子的干涉條紋不可能發生變化",
+        "C": "要使越高能的電子造成干涉條紋，所需雙狹縫的間距越小",
+        "D": "電子是因為帶有電荷，所以才會產生干涉",
+        "E": "以不帶電的中子入射，一定不會產生干涉"
+       },
+       "answer": [
+        "A",
+        "C"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_optics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "multi",
+       "field": "physics",
+       "stem": "據新聞報導：在烈日下，置於汽車內的塑膠瓶裝滿水如同凸透鏡，能夠會聚光線而引起火災。同學們為探討此一現象，假設塑膠瓶為瓶壁很薄可以忽略的圓柱形，橫截面如圖5所示，其中O為圓心，F為焦點。陽光可視為平行光射入水中，其中一條光線從空氣（a）射入水（w）中時，入射角為$\\theta_\\mathrm{a}$，折射角為$\\theta_\\mathrm{w}$。表2所示為同學們約定的光波性質符號。\n[[FIG:1]]\n[[TABLE:1]]\n下列關於光波性質的關係，哪些正確？",
+       "options": {
+        "A": "$T_\\mathrm{a}>T_\\mathrm{w}$",
+        "B": "$T_\\mathrm{a}=T_\\mathrm{w}$",
+        "C": "$v_\\mathrm{a}\\cos\\theta_\\mathrm{a}=v_\\mathrm{w}\\cos\\theta_\\mathrm{w}$",
+        "D": "$v_\\mathrm{a}\\sin\\theta_\\mathrm{w}=v_\\mathrm{w}\\sin\\theta_\\mathrm{a}$",
+        "E": "$\\lambda_\\mathrm{a}\\sin\\theta_\\mathrm{a}=\\lambda_\\mathrm{w}\\sin\\theta_\\mathrm{w}$"
+       },
+       "answer": [
+        "B",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_optics",
+         "phy_waves"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f18a",
+         "label": "圖5",
+         "kind": "diagram",
+         "alt": "塑膠瓶橫截面是一個圓，圓心為O，半徑標示為$R$。陽光以多條水平的平行光線由左向右射來，一條水平虛線通過圓心O並延伸到右側圓外的F點。其中一條在虛線上方的光線水平射到圓的左上方，從O通過入射點的虛線向圓外延長；光線與這條虛線在圓外的夾角標示為$\\theta_\\mathrm{a}$，進入圓內後的光線與這條虛線的夾角標示為$\\theta_\\mathrm{w}$。圓內的光線向右下方行進，由圓的右側射出後，再向下偏折，到達水平虛線上的F點。",
+         "file": "data/exams/figures-science/ast-phy-112/f18a.png",
+         "width": 541,
+         "height": 277,
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           84,
+           177,
+           243,
+           259
+          ]
+         }
+        }
+       ],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表2",
+         "kind": "data",
+         "header_rows": 1,
+         "rows": [
+          [
+           "光波性質",
+           "週期",
+           "波速",
+           "波長"
+          ],
+          [
+           "空氣（a）",
+           "$T_\\mathrm{a}$",
+           "$v_\\mathrm{a}$",
+           "$\\lambda_\\mathrm{a}$"
+          ],
+          [
+           "水（w）",
+           "$T_\\mathrm{w}$",
+           "$v_\\mathrm{w}$",
+           "$\\lambda_\\mathrm{w}$"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "multi",
+       "field": "physics",
+       "stem": "水波槽在亮度不變的穩定光源照射下，其下方的白屏幕呈現交錯的亮紋與暗紋，因而可用來觀察水波的傳播。關於兩個具有同頻率且同相、同振幅的點波源，在水波槽中進行干涉實驗，下列敘述哪些正確？",
+       "options": {
+        "A": "增加波源間距可增加兩波源間的節線數目",
+        "B": "水波波長越長則兩波源間的腹線數目越多",
+        "C": "兩波源間的節線數目和腹線數目必定相同",
+        "D": "白屏幕上對應節線的某固定點亮度幾乎不隨時間改變",
+        "E": "白屏幕上對應腹線的某固定點亮度幾乎不隨時間改變"
+       },
+       "answer": [
+        "A",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題",
+   "instructions": "本部分共有3題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。\n選擇題與「非選擇題作圖部分」使用2B鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 31,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "20-21題為題組",
+     "stem": "太陽是地球能量的主要來源，太陽發光發熱的能量來源主要是經由4個質子的核融合反應，反應過程可簡化表示成：$\\mathrm{4p^+\\rightarrow He^{2+}+2e^++2\\nu_e}+\\text{能量}$，其中$\\mathrm{p^+}$為質子，$\\mathrm{He^{2+}}$為氦原子核，$\\mathrm{e^+}$為正電子，$\\mathrm{\\nu_e}$為微中子，前述反應過程為$\\beta$衰變的一種。太陽的能量主要以光的形式到達地球，由於光具有粒子性，故光可視為許多光子的組成，並以光速$c$行進。光也具有波動性，故光也可視為以光速$c$行進的電磁波。若電磁波的頻率為$f$，其組成的光子具有能量$E=hf$，其中$h$為普朗克常數。依據以上資料，回答以下問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 20,
+       "label": "20",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "上述產生微中子的反應屬於四大基本交互作用的哪一種？（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "phy_particles"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 21,
+       "label": "21",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "請以光子動量$p$與波長的關係出發，就如同物質波的動量與波長的關係。試適當選用前述所提及的物理量符號（$E,h,f,c$），表示光子動量$p$。（需有演算過程）（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "formula",
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "22-23題為題組",
+     "stem": "某生自製水銀氣壓計來進行實驗。他將裝滿水銀的圓柱形平底長玻璃試管垂直倒立沒入水銀槽內，並以外力使閉口端高出水銀槽液面$H$公分，閉口端的玻璃厚度可忽略。當到達靜態平衡時，液體中同一水平高度上的各點壓力必相等，此時試管內水銀液面和水銀槽液面的高度差為$h$公分，如圖6所示。假設若發生$H>h$的情況時，試管內的水銀面上方始終為真空。已知1個標準大氣壓等於76公分水銀柱高，記為76 cm-Hg。試依據上述資訊與圖6，回答以下問題。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g22a",
+       "label": "圖6",
+       "kind": "apparatus",
+       "alt": "水銀槽內盛有水銀，一支試管閉口端朝上、開口端朝下，鉛直插入槽中水銀液面以下。試管內的水銀面高於槽中液面，低於試管閉口端，管內水銀面與閉口端之間沒有水銀。試管左側的雙箭頭從槽中液面到閉口端，標示$H$；右側的雙箭頭從槽中液面到管內水銀面，標示$h$。",
+       "file": "data/exams/figures-science/ast-phy-112/g22a.png",
+       "width": 290,
+       "height": 303,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         449,
+         127,
+         534,
+         215
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "physics",
+       "stem": "若水銀槽上方的氣壓等於1個標準大氣壓，並施以外力使$H-h=5$且保持靜止，下列敘述哪些正確？（多選）（4分）",
+       "options": {
+        "A": "$H<76$",
+        "B": "$h=76$",
+        "C": "$H=76$",
+        "D": "當外力拉高試管使$H$從原本的初始值增加10時，則$h$也會同時增加10",
+        "E": "當外力降低試管使$H$從原本的初始值減少10之後，此時$H=h$"
+       },
+       "answer": [
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 23,
+       "label": "23",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "今將水銀槽上方的外界空氣始終保持在1個標準大氣壓，初始時$H=70$，接著改變外力上拉試管，使$H$增加為80。計算外力在上拉試管10 cm的前後，水銀的位能變化為何？假設試管的截面積為$5\\ \\mathrm{cm^2}$，試管的重量可忽略，水銀槽液面的高度變化可忽略，水銀密度為$13.6\\ \\mathrm{g/cm^3}$，重力加速度為$10\\ \\mathrm{m/s^2}$。（6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "tags": {
+        "units": [
+         "phy_energy"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 6,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": "24-26題為題組",
+     "stem": "圖7為交流軸向磁場機械的剖面圖，常被用於發電機或電動機的裝置。圖7中位於最上方與最下方是兩個與轉軸連體且可轉動的磁鐵盤，其下方磁極分布的俯視圖如圖8所示，每一磁區的均勻磁場量值為$B$，方向垂直於盤面，且與轉軸平行。圖7中位於中間的是固定線圈盤，由八個扇形的單一線圈組成，如圖9的八個虛線扇形框所示，每個扇形線圈面積分別與上下八個磁極的面積相同，且扇形外半徑為$r_\\mathrm{O}$，扇形內半徑為$r_\\mathrm{I}$。線圈盤上的每一個線圈面與磁極面重疊時，其中之一如圖8中扇形虛線框所示。本題組只考慮每個扇形的單一線圈為單匝線圈，其電阻值為$R$。依據以上資料，回答以下問題。\n[[FIG:1]]\n[[FIG:2]]\n[[FIG:3]]",
+     "figures": [
+      {
+       "id": "g24a",
+       "label": "圖7",
+       "kind": "diagram",
+       "alt": "機械的側面剖面圖。中央有一根鉛直的轉軸，上、下各有一個與轉軸相連的長方形轉動磁鐵盤，兩盤中間隔著一個水平的固定線圈盤。上磁鐵盤的下表面左邊是S極、右邊是N極；下磁鐵盤的上表面左邊是N極、右邊是S極。左邊的磁場$\\overrightarrow{B}$箭頭向上，由下盤的N極穿過線圈盤到上盤的S極；右邊的$\\overrightarrow{B}$箭頭向下，由上盤的N極穿過線圈盤到下盤的S極。從轉軸中心到磁極內緣的距離標示$r_\\mathrm{I}$，到磁極外緣的距離標示$r_\\mathrm{O}$。",
+       "file": "data/exams/figures-science/ast-phy-112/g24a.png",
+       "width": 523,
+       "height": 485,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         107,
+         561,
+         260,
+         702
+        ]
+       }
+      },
+      {
+       "id": "g24b",
+       "label": "圖8",
+       "kind": "diagram",
+       "alt": "磁極分布的俯視圖，為一圓環，內半徑標示$r_\\mathrm{I}$，外半徑標示$r_\\mathrm{O}$。圓環分成八個相同的扇形磁極，從正上方起依順時針方向為N、S、N、S、N、S、N、S。從正上方起順時針的第二個磁極（S極）上，有一個灰色的扇形虛線框，與這個磁極完全重疊。",
+       "file": "data/exams/figures-science/ast-phy-112/g24b.png",
+       "width": 249,
+       "height": 319,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         299,
+         582,
+         373,
+         676
+        ]
+       }
+      },
+      {
+       "id": "g24c",
+       "label": "圖9",
+       "kind": "diagram",
+       "alt": "固定線圈盤的俯視圖，為一個以虛線畫出的圓環，內半徑標示$r_\\mathrm{I}$，外半徑標示$r_\\mathrm{O}$，由八條徑向虛線分成八個相同的扇形框，分界線在正上方、右上方、正右方、右下方、正下方、左下方、正左方與左上方。",
+       "file": "data/exams/figures-science/ast-phy-112/g24c.png",
+       "width": 250,
+       "height": 318,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         414,
+         586,
+         490,
+         679
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "multi",
+       "field": "physics",
+       "stem": "此機械作為電動汽車或飛機的馬達時，單一線圈內的電流與磁場之間的作用力可以推動磁鐵盤旋轉，帶動車輪或螺旋槳運轉。假設下磁鐵盤上方的單一線圈恰位於兩磁極之間，如圖10虛線扇形框所示，箭號為電流方向。圖10中的$\\hat{r}$代表徑向（輻射向外）的單位向量。若此時該線圈受磁場作用的合力為$\\overrightarrow{F}$，且磁鐵盤受$\\overrightarrow{F}$的作用由靜止開始轉動。則下列選項哪些正確？（多選）（4分）\n[[FIG:1]]",
+       "options": {
+        "A": "$\\overrightarrow{F}=0$",
+        "B": "$\\overrightarrow{F}$平行於$\\hat{r}$",
+        "C": "$\\overrightarrow{F}$垂直於$\\hat{r}$",
+        "D": "磁鐵盤作逆時針方向轉動",
+        "E": "磁鐵盤作順時針方向轉動"
+       },
+       "answer": [
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_magnetism"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f24a",
+         "label": "圖10",
+         "kind": "diagram",
+         "alt": "下磁鐵盤的俯視圖，為一圓環，分成八個相同的扇形磁極，從正上方起依順時針方向為N、S、N、S、N、S、N、S。一個標示「單一線圈」的扇形虛線框，大小與一個磁極相同，位在圓環右上方，跨在第一個N極與它順時針方向相鄰的S極之間，兩極的交界線通過虛線框中央。虛線框的外側弧線上，電流箭頭在靠N極的一端，由S極那一側指向N極那一側；內側弧線上，電流箭頭在靠S極的一端，由N極那一側指向S極那一側。圓環正上方另有一個向上、離開圓心的箭頭，標示$\\hat{r}$。",
+         "file": "data/exams/figures-science/ast-phy-112/f24a.png",
+         "width": 434,
+         "height": 458,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           392,
+           129,
+           519,
+           262
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 25,
+       "label": "25",
+       "type": "single",
+       "field": "physics",
+       "stem": "此機械作為發電機時，可用水、風或核能等來推動磁鐵盤，使通過線圈中的磁通量發生變化，進而產生應電流。若磁鐵盤以逆時針方向的等角速率$\\omega$旋轉，當$t=0$時，線圈涵蓋下磁鐵盤的N極及S極面積恰相等，如圖11虛線扇形框所示。則通過單一線圈磁通量$\\Phi$隨時間$t$變化的關係圖最接近下列何者？（單選）（3分）\n[[FIG:1]]",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "A",
+       "options_figures": {
+        "A": {
+         "id": "o25a",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為磁通量$\\Phi$，橫軸為時間$t$，縱軸標示0。橫軸刻度依序為$\\frac{\\pi}{8\\omega}$、$\\frac{\\pi}{4\\omega}$、$\\frac{3\\pi}{8\\omega}$、$\\frac{\\pi}{2\\omega}$。圖線由直線段組成，從0開始下降，在$\\frac{\\pi}{8\\omega}$到達負的最低點後立即折返上升，在$\\frac{\\pi}{4\\omega}$通過0，在$\\frac{3\\pi}{8\\omega}$到達正的最高點後立即折返下降，在$\\frac{\\pi}{2\\omega}$再通過0，並繼續下降。",
+         "file": "data/exams/figures-science/ast-phy-112/o25a.png",
+         "width": 419,
+         "height": 353,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           92,
+           466,
+           216,
+           570
+          ]
+         }
+        },
+        "B": {
+         "id": "o25b",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為磁通量$\\Phi$，橫軸為時間$t$，縱軸標示0。橫軸刻度依序為$\\frac{\\pi}{4\\omega}$、$\\frac{\\pi}{2\\omega}$、$\\frac{3\\pi}{4\\omega}$、$\\frac{\\pi}{\\omega}$。圖線由直線段組成，從0開始下降，在$\\frac{\\pi}{4\\omega}$到達負的最低點後立即折返上升，在$\\frac{\\pi}{2\\omega}$通過0，在$\\frac{3\\pi}{4\\omega}$到達正的最高點後立即折返下降，在$\\frac{\\pi}{\\omega}$再通過0，並繼續下降。",
+         "file": "data/exams/figures-science/ast-phy-112/o25b.png",
+         "width": 419,
+         "height": 367,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           238,
+           466,
+           362,
+           574
+          ]
+         }
+        },
+        "C": {
+         "id": "o25c",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為磁通量$\\Phi$，橫軸為時間$t$，縱軸標示0。橫軸刻度依序為$\\frac{\\pi}{8\\omega}$、$\\frac{\\pi}{4\\omega}$、$\\frac{3\\pi}{8\\omega}$、$\\frac{\\pi}{2\\omega}$。圖線由直線段組成，從$t=0$到$\\frac{\\pi}{8\\omega}$為負的水平線，接著斜直線上升，在$\\frac{\\pi}{4\\omega}$通過0，到$\\frac{3\\pi}{8\\omega}$後為正的水平線，直到$\\frac{\\pi}{2\\omega}$，再斜直線下降，通過0後繼續下降。",
+         "file": "data/exams/figures-science/ast-phy-112/o25c.png",
+         "width": 420,
+         "height": 370,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           384,
+           466,
+           510,
+           575
+          ]
+         }
+        },
+        "D": {
+         "id": "o25d",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為磁通量$\\Phi$，橫軸為時間$t$，縱軸標示0。橫軸刻度依序為$\\frac{\\pi}{4\\omega}$、$\\frac{\\pi}{2\\omega}$、$\\frac{3\\pi}{4\\omega}$、$\\frac{\\pi}{\\omega}$。圖線由直線段組成，從$t=0$到$\\frac{\\pi}{4\\omega}$為負的水平線，接著斜直線上升，在$\\frac{\\pi}{2\\omega}$通過0，到$\\frac{3\\pi}{4\\omega}$後為正的水平線，直到$\\frac{\\pi}{\\omega}$，再斜直線下降，通過0後繼續下降。",
+         "file": "data/exams/figures-science/ast-phy-112/o25d.png",
+         "width": 419,
+         "height": 313,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           92,
+           594,
+           216,
+           689
+          ]
+         }
+        },
+        "E": {
+         "id": "o25e",
+         "label": null,
+         "kind": "chart",
+         "alt": "坐標圖，縱軸為磁通量$\\Phi$，橫軸為時間$t$，縱軸標示0。橫軸刻度依序為$\\frac{\\pi}{8\\omega}$、$\\frac{\\pi}{4\\omega}$、$\\frac{3\\pi}{8\\omega}$、$\\frac{\\pi}{2\\omega}$。圖線由水平線段組成，從$t=0$到$\\frac{\\pi}{4\\omega}$為負的定值，在$\\frac{\\pi}{4\\omega}$突然變為正的定值，維持到$\\frac{\\pi}{2\\omega}$，再突然變回負的定值。突然改變處以鉛直虛線相連。",
+         "file": "data/exams/figures-science/ast-phy-112/o25e.png",
+         "width": 420,
+         "height": 313,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           238,
+           594,
+           362,
+           689
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f25a",
+         "label": "圖11",
+         "kind": "diagram",
+         "alt": "下磁鐵盤的俯視圖，為一圓環，分成八個相同的扇形磁極，從正上方起依順時針方向為N、S、N、S、N、S、N、S。一個標示「單一線圈」的扇形虛線框，大小與一個磁極相同，位在圓環右上方，跨在第一個N極與它順時針方向相鄰的S極之間，兩極的交界線通過虛線框中央。圖上沒有標示電流方向。",
+         "file": "data/exams/figures-science/ast-phy-112/f25a.png",
+         "width": 423,
+         "height": 327,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           395,
+           322,
+           519,
+           417
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 26,
+       "label": "26",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "承第25題，試選用適當的參數$\\omega$、$r_\\mathrm{O}$、$r_\\mathrm{I}$、$B$、$R$與常數，來表示下列物理量。\n（a）計算單一線圈磁通量最大量值$\\Phi_\\mathrm{M}$為何？（2分）\n（b）計算單一線圈感應電動勢的最大量值$\\varepsilon_\\mathrm{M}$為何？（3分）\n（c）計算此單一線圈發電可達到最大功率$P_\\mathrm{M}$為何？（3分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_circuits"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": "a",
+          "points": 2,
+          "response": [
+           "formula",
+           "calculate"
+          ]
+         },
+         {
+          "label": "b",
+          "points": 3,
+          "response": [
+           "formula",
+           "calculate"
+          ]
+         },
+         {
+          "label": "c",
+          "points": 3,
+          "response": [
+           "formula",
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

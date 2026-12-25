@@ -12,10 +12,14 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { useFeatures } from '../../lib/api';
+import { lessonOpen } from '../study/open';
 
 export const ASK_EXAMPLES = ['abandon 的意思？', '哪裡可以練閱讀測驗？', '我想做歷屆試題'] as const;
 /** 聊天的 AI 開放時的範例；要請 AI 講解的到聊天頁只填進輸入框，不會自動送出。 */
 export const ASK_AI_EXAMPLES = ['abandon 的意思？', 'that 和 which 怎麼選？', '出一題詞彙題給我做'] as const;
+
+/** 單元家教開放時：出題不用登入，也不請 AI（docs/design/tutor.md §6）。 */
+export const ASK_TUTOR_EXAMPLES = ['abandon 的意思？', '出一題詞彙題給我做', '哪裡可以練閱讀測驗？'] as const;
 
 const exampleCls =
   'inline-flex min-h-11 shrink-0 items-center text-control text-muted underline decoration-line-strong underline-offset-[5px] hover:text-fg';
@@ -55,7 +59,7 @@ export function AskBox({ text, onText, docked }: AskBoxProps) {
       onMouseDown={keepFocus}
       className={docked ? 'hidden [scrollbar-width:none] gap-6 overflow-x-auto px-1 group-has-[input:focus]/ask:flex' : 'mt-1 flex flex-wrap gap-x-7'}
     >
-      {(ai ? ASK_AI_EXAMPLES : ASK_EXAMPLES).map((question) => (
+      {(ai ? ASK_AI_EXAMPLES : lessonOpen() ? ASK_TUTOR_EXAMPLES : ASK_EXAMPLES).map((question) => (
         <button key={question} type="button" onClick={() => ask(question)} className={exampleCls}>
           {question}
         </button>

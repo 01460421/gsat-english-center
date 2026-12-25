@@ -1,0 +1,2495 @@
+{
+ "schema": "gsat-bank-src/v1",
+ "subject": "ma",
+ "unit": "trig",
+ "groups": [
+  {
+   "key": "b01",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "某時鐘的分針長 $12$ 公分。試問從 3 點 10 分到 3 點 35 分，分針針尖移動的路徑長為多少公分？",
+     "options": {
+      "1": "$5\\pi$",
+      "2": "$10\\pi$",
+      "3": "$20\\pi$",
+      "4": "$60\\pi$",
+      "5": "$1800$"
+     },
+     "answer": "2",
+     "skills": [
+      "radian"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "25 分鐘是一圈的 $\\dfrac{25}{60}=\\dfrac5{12}$，轉過的角是 $2\\pi\\times\\dfrac5{12}=\\dfrac{5\\pi}6$。",
+      "弧長 $s=r\\theta=12\\times\\dfrac{5\\pi}6=10\\pi$（公分）。"
+     ],
+     "option_notes": {
+      "1": "把扇形面積公式的 $\\dfrac12$ 帶進弧長，算成 $\\dfrac12r\\theta$。",
+      "2": "正確：$\\theta=\\dfrac{5\\pi}6$，弧長 $r\\theta=12\\times\\dfrac{5\\pi}6=10\\pi$。",
+      "3": "把直徑 $24$ 當成半徑代入 $r\\theta$。",
+      "4": "這是分針掃過的扇形面積 $\\dfrac12r^2\\theta$，不是針尖走的長度。",
+      "5": "直接用 $12\\times150$，忘了 $s=r\\theta$ 的 $\\theta$ 要用弧度。"
+     },
+     "mistake": "角度用 $150$ 代入 $s=r\\theta$；公式裡的 $\\theta$ 一定是弧度。",
+     "hints": [
+      "針尖走的是圓弧，先求分針轉了多少角。",
+      "先求分針 25 分鐘轉過的弧度：60 分鐘轉 $2\\pi$。",
+      "代入 $s=r\\theta$，$r=12$。"
+     ],
+     "check": "第二種算法：圓周長 $24\\pi$ 乘上 $\\dfrac{25}{60}$，得 $10\\pi$。"
+    }
+   ]
+  },
+  {
+   "key": "b02",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，標準位置角 $\\theta$ 的終邊通過點 $P(5,-12)$。試選出正確的選項。",
+     "options": {
+      "1": "$\\sin\\theta=-\\dfrac{12}{13}$",
+      "2": "$\\cos\\theta<0$",
+      "3": "$\\tan\\theta=-\\dfrac5{12}$",
+      "4": "$\\sin(-\\theta)=\\dfrac{12}{13}$",
+      "5": "$\\cos(180^\\circ-\\theta)=-\\dfrac5{13}$"
+     },
+     "answer": [
+      "1",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "general_angle"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "$r=\\overline{OP}=\\sqrt{5^2+(-12)^2}=13$。",
+      "$\\sin\\theta=\\dfrac yr=-\\dfrac{12}{13}$、$\\cos\\theta=\\dfrac xr=\\dfrac5{13}$、$\\tan\\theta=\\dfrac yx=-\\dfrac{12}5$，所以 (1) 對，(2)(3) 錯。",
+      "$-\\theta$ 的終邊過 $(5,12)$，得 $\\sin(-\\theta)=\\dfrac{12}{13}$，(4) 對。",
+      "$180^\\circ-\\theta$ 的終邊過 $(-5,-12)$，得 $\\cos(180^\\circ-\\theta)=-\\dfrac5{13}$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對。$r=\\sqrt{25+144}=13$，$\\sin\\theta=\\dfrac yr=-\\dfrac{12}{13}$。",
+      "2": "錯。終邊在第四象限，$x=5>0$，所以 $\\cos\\theta=\\dfrac5{13}>0$。",
+      "3": "錯。把 $\\dfrac yx$ 寫成 $\\dfrac xy$；$\\tan\\theta=-\\dfrac{12}5$。",
+      "4": "對。$\\sin(-\\theta)=-\\sin\\theta=\\dfrac{12}{13}$，終邊對 $x$ 軸對稱後 $y$ 坐標變號。",
+      "5": "對。$\\cos(180^\\circ-\\theta)=-\\cos\\theta=-\\dfrac5{13}$，終邊對 $y$ 軸對稱後 $x$ 坐標變號。"
+     },
+     "mistake": "把 $\\dfrac5{13}$、$\\dfrac{12}{13}$ 都當成正數，最後忘了依象限放正負號。",
+     "hints": [
+      "先畫出 $P$ 在第幾象限，並算出 $r$。",
+      "$\\sin=\\dfrac yr$、$\\cos=\\dfrac xr$、$\\tan=\\dfrac yx$，坐標的正負直接帶進去。",
+      "$-\\theta$ 是對 $x$ 軸對稱，$180^\\circ-\\theta$ 是對 $y$ 軸對稱，寫出對稱後的點再算。"
+     ],
+     "check": "用程式取 $\\theta=\\text{atan2}(-12,5)$，逐一代入五個選項的數值比對。"
+    }
+   ]
+  },
+  {
+   "key": "b03",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "下列哪一個選項的值與 $\\sin200^\\circ$ 相等？",
+     "options": {
+      "1": "$\\sin20^\\circ$",
+      "2": "$\\cos160^\\circ$",
+      "3": "$\\sin70^\\circ$",
+      "4": "$\\cos110^\\circ$",
+      "5": "$\\tan(-20^\\circ)$"
+     },
+     "answer": "4",
+     "skills": [
+      "general_angle"
+     ],
+     "est_p": 0.64,
+     "steps": [
+      "$200^\\circ=180^\\circ+20^\\circ$，在第三象限，$\\sin200^\\circ=-\\sin20^\\circ$。",
+      "看選項 (4)：$110^\\circ=90^\\circ+20^\\circ$，在單位圓上把 $20^\\circ$ 的點轉 $90^\\circ$，$(x,y)$ 變成 $(-y,x)$，所以 $\\cos110^\\circ=-\\sin20^\\circ$。",
+      "兩者都等於 $-\\sin20^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "參考角找對了，但 $200^\\circ$ 在第三象限，$\\sin200^\\circ$ 是負的。",
+      "2": "$\\cos160^\\circ=-\\cos20^\\circ$，負號對了，但函數不同，數值約 $-0.94$。",
+      "3": "把參考角（終邊和 $x$ 軸所夾的銳角）算成 $270^\\circ-200^\\circ=70^\\circ$；應該和 $x$ 軸比，是 $20^\\circ$。",
+      "4": "正確：$\\cos110^\\circ=\\cos(90^\\circ+20^\\circ)=-\\sin20^\\circ=\\sin200^\\circ$。",
+      "5": "$\\tan(-20^\\circ)=-\\tan20^\\circ\\approx-0.36$，而 $\\sin200^\\circ\\approx-0.34$，接近但不相等。"
+     },
+     "mistake": "只看參考角，沒有判斷正負號，選了 $\\sin20^\\circ$。",
+     "hints": [
+      "先把 $200^\\circ$ 化成銳角的三角比。",
+      "看 $\\sin200^\\circ$ 是正是負，再把每個選項也化成同一個銳角的三角比。",
+      "把 $160^\\circ$ 寫成 $180^\\circ-20^\\circ$、$110^\\circ$ 寫成 $90^\\circ+20^\\circ$，在單位圓上看坐標怎麼變。"
+     ],
+     "check": "數值比對：$\\sin200^\\circ\\approx-0.3420$，$\\cos110^\\circ\\approx-0.3420$，其他四個都不同。"
+    }
+   ]
+  },
+  {
+   "key": "b04",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/trig/b04.svg",
+     "alt": "一面鉛直牆與水平地面，兩把等長的梯子靠在牆上，與地面的夾角分別為 60 度與 45 度，梯頂分別為 B 與 B'。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "一把長 $4$ 公尺的直梯 $AB$ 斜靠在鉛直的牆上，梯子與水平地面的夾角為 $60^\\circ$。後來梯腳向外滑，梯子到達 $A'B'$ 的位置，與地面的夾角變成 $45^\\circ$，如圖所示。[[FIG:1]] 試問梯頂下降了多少公尺？",
+     "options": {
+      "1": "$\\sqrt6-\\sqrt2$",
+      "2": "$2\\sqrt2-2$",
+      "3": "$2\\sqrt3-2\\sqrt2$",
+      "4": "$2\\sqrt3-2$",
+      "5": "$4\\sqrt3-4$"
+     },
+     "answer": "3",
+     "skills": [
+      "trig_ratio"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "梯長是斜邊，牆上的高度是對邊，所以高度 $=4\\sin(\\text{夾角})$。",
+      "原來的高度 $4\\sin60^\\circ=2\\sqrt3$，後來的高度 $4\\sin45^\\circ=2\\sqrt2$。",
+      "下降 $2\\sqrt3-2\\sqrt2$ 公尺（約 $0.64$ 公尺）。"
+     ],
+     "option_notes": {
+      "1": "用角度差 $15^\\circ$ 算 $4\\sin15^\\circ$；高度的差不等於角度差的高度。",
+      "2": "這是梯腳向外移動的距離，用成 $4\\cos45^\\circ-4\\cos60^\\circ$。",
+      "3": "正確：$4\\sin60^\\circ-4\\sin45^\\circ=2\\sqrt3-2\\sqrt2$。",
+      "4": "第二個高度用了 $4\\cos60^\\circ=2$，不是 $4\\sin45^\\circ$。",
+      "5": "用 $4\\tan60^\\circ-4\\tan45^\\circ$，把梯長當成地面上的鄰邊。"
+     },
+     "mistake": "以為夾角少了 $15^\\circ$，高度就少 $4\\sin15^\\circ$；$\\sin60^\\circ-\\sin45^\\circ\\ne\\sin15^\\circ$。",
+     "hints": [
+      "梯子長度沒有變，它在兩個直角三角形裡都是斜邊。",
+      "高度是夾角的對邊，用 $\\sin$。",
+      "分別用 $60^\\circ$ 和 $45^\\circ$ 求兩次梯頂的高度，再相減。"
+     ],
+     "check": "用坐標畫出兩個位置再量 $B$、$B'$ 的高度差：$3.464-2.828=0.636$，與 $2\\sqrt3-2\\sqrt2$ 相同。"
+    }
+   ]
+  },
+  {
+   "key": "b05",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=5$、$\\overline{AC}=7$，且 $\\cos A=\\dfrac17$。試問 $\\overline{BC}$ 的長為何？",
+     "options": {
+      "1": "$2$",
+      "2": "$\\sqrt{69}$",
+      "3": "$\\sqrt{74}$",
+      "4": "$2\\sqrt{21}$",
+      "5": "$8$"
+     },
+     "answer": "5",
+     "skills": [
+      "law_cosines"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "已知兩邊和夾角，用餘弦定理。",
+      "$\\overline{BC}^2=5^2+7^2-2\\cdot5\\cdot7\\cdot\\dfrac17=74-10=64$。",
+      "$\\overline{BC}=8$。"
+     ],
+     "option_notes": {
+      "1": "把 $\\cos A$ 的 $\\dfrac17$ 漏掉，算成 $\\sqrt{74-70}$。",
+      "2": "漏了公式裡的 2，只減 $bc\\cos A=5$。",
+      "3": "用畢氏定理算；$\\cos A\\ne0$，角 $A$ 不是直角。",
+      "4": "把減號寫成加號，算成 $\\sqrt{74+10}$。",
+      "5": "正確：$\\overline{BC}^2=25+49-2\\cdot5\\cdot7\\cdot\\dfrac17=64$。"
+     },
+     "mistake": "漏掉 $2bc\\cos A$ 裡的 2。",
+     "hints": [
+      "兩邊夾一角，要用哪個定理？",
+      "$a^2=b^2+c^2-2bc\\cos A$。",
+      "把 $\\overline{AB}$、$\\overline{AC}$ 與 $\\cos A$ 代入右邊，算出後開根號。"
+     ],
+     "check": "反過來驗：三邊 $5,7,8$，$\\cos A=\\dfrac{25+49-64}{70}=\\dfrac17$，吻合。"
+    }
+   ]
+  },
+  {
+   "key": "b06",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在 $\\triangle ABC$ 中，$\\angle A=45^\\circ$、$\\angle B=60^\\circ$、$\\overline{AC}=6$，則 $\\overline{BC}=$＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "6"
+      ]
+     },
+     "skills": [
+      "law_sines"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "$\\overline{BC}$ 是 $\\angle A$ 的對邊，$\\overline{AC}$ 是 $\\angle B$ 的對邊。",
+      "正弦定理：$\\dfrac{\\overline{BC}}{\\sin45^\\circ}=\\dfrac6{\\sin60^\\circ}$。",
+      "$\\overline{BC}=6\\times\\dfrac{\\sqrt2/2}{\\sqrt3/2}=\\dfrac{6\\sqrt2}{\\sqrt3}=2\\sqrt6$。"
+     ],
+     "mistake": "邊和角配錯，把 $\\overline{AC}$ 配 $\\angle A$，算出 $3\\sqrt6$。",
+     "hints": [
+      "已知兩角一邊，用正弦定理。",
+      "每一條邊配它**對面**的角：$\\overline{BC}$ 配 $\\angle A$，$\\overline{AC}$ 配 $\\angle B$。",
+      "列出兩組「邊除以對角正弦」相等的式子，解出 $\\overline{BC}$ 後把分母有理化。"
+     ],
+     "check": "第二種算法：從 $C$ 向 $\\overline{AB}$ 作高，$h=6\\sin45^\\circ=3\\sqrt2$，又 $h=\\overline{BC}\\sin60^\\circ$，得 $\\overline{BC}=2\\sqrt6$。"
+    }
+   ]
+  },
+  {
+   "key": "b07",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{CA}=5$、$\\overline{CB}=7$，且 $\\cos C=-\\dfrac35$，則 $\\triangle ABC$ 的面積為＿＿＿。",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "1",
+       "4"
+      ]
+     },
+     "skills": [
+      "triangle_area",
+      "general_angle"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "面積 $=\\dfrac12\\cdot\\overline{CA}\\cdot\\overline{CB}\\cdot\\sin C$，所以要先求 $\\sin C$。",
+      "$C$ 是三角形的內角，$\\sin C>0$，$\\sin C=\\sqrt{1-\\dfrac9{25}}=\\dfrac45$。",
+      "面積 $=\\dfrac12\\cdot5\\cdot7\\cdot\\dfrac45=14$。"
+     ],
+     "mistake": "看到 $\\cos C$ 是負的，就把 $\\sin C$ 也寫成負的；三角形內角的正弦永遠是正的。",
+     "hints": [
+      "有兩邊與夾角，面積公式需要 $\\sin C$。",
+      "由 $\\sin^2C+\\cos^2C=1$ 求 $\\sin C$；$C$ 是三角形的內角，正弦是正還是負？",
+      "先求出 $\\sin C$，再和兩邊相乘，別忘了公式前面的 $\\dfrac12$。"
+     ],
+     "check": "用坐標驗算：$C(0,0)$、$B(7,0)$、$A(-3,4)$，底 $7$、高 $4$，面積 $14$。"
+    }
+   ]
+  },
+  {
+   "key": "b08",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $\\alpha$ 為銳角且 $\\cos\\alpha=\\dfrac35$，試問 $\\cos(\\alpha+60^\\circ)$ 的值為何？",
+     "options": {
+      "1": "$\\dfrac{3-4\\sqrt3}{10}$",
+      "2": "$\\dfrac{3+4\\sqrt3}{10}$",
+      "3": "$\\dfrac{3\\sqrt3-4}{10}$",
+      "4": "$\\dfrac{4+3\\sqrt3}{10}$",
+      "5": "$\\dfrac{11}{10}$"
+     },
+     "answer": "1",
+     "skills": [
+      "sum_diff"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "$\\alpha$ 為銳角，$\\sin\\alpha=\\sqrt{1-\\dfrac9{25}}=\\dfrac45$。",
+      "$\\cos(\\alpha+60^\\circ)=\\cos\\alpha\\cos60^\\circ-\\sin\\alpha\\sin60^\\circ$。",
+      "$=\\dfrac35\\cdot\\dfrac12-\\dfrac45\\cdot\\dfrac{\\sqrt3}2=\\dfrac{3-4\\sqrt3}{10}$。"
+     ],
+     "option_notes": {
+      "1": "正確：$\\dfrac35\\cdot\\dfrac12-\\dfrac45\\cdot\\dfrac{\\sqrt3}2=\\dfrac{3-4\\sqrt3}{10}$。",
+      "2": "中間用了加號；$\\cos$ 的和角公式中間是減號，這是 $\\cos(\\alpha-60^\\circ)$。",
+      "3": "把 $\\cos60^\\circ$ 和 $\\sin60^\\circ$ 的值對調了。",
+      "4": "套成 $\\sin(\\alpha+60^\\circ)$ 的公式。",
+      "5": "直接算 $\\cos\\alpha+\\cos60^\\circ$；而且答案大於 1，餘弦值不可能。"
+     },
+     "mistake": "把 $\\cos(\\alpha+\\beta)$ 的中間寫成加號；餘弦的和角公式要「變號」。",
+     "hints": [
+      "本題用和角公式（數學A 內容），先補齊 $\\sin\\alpha$。",
+      "$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$。",
+      "先由 $\\cos\\alpha$ 與銳角的條件求 $\\sin\\alpha$，再代入和角公式。"
+     ],
+     "check": "$\\alpha\\approx53.13^\\circ$，$\\cos113.13^\\circ\\approx-0.393$，而 $\\dfrac{3-4\\sqrt3}{10}\\approx-0.393$。"
+    }
+   ]
+  },
+  {
+   "key": "b09",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "已知 $90^\\circ<\\theta<180^\\circ$ 且 $\\sin\\theta=\\dfrac13$，試選出正確的選項。",
+     "options": {
+      "1": "$\\cos\\theta=\\dfrac{2\\sqrt2}3$",
+      "2": "$\\tan\\theta=-\\dfrac{\\sqrt2}4$",
+      "3": "$\\sin2\\theta=\\dfrac23$",
+      "4": "$\\cos2\\theta=\\dfrac79$",
+      "5": "$\\cos\\dfrac\\theta2>0$"
+     },
+     "answer": [
+      "2",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "double_half",
+      "general_angle"
+     ],
+     "est_p": 0.62,
+     "steps": [
+      "第二象限 $\\cos\\theta<0$：$\\cos\\theta=-\\sqrt{1-\\dfrac19}=-\\dfrac{2\\sqrt2}3$，(1) 錯。",
+      "$\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}=-\\dfrac{\\sqrt2}4$，(2) 對。",
+      "$\\sin2\\theta=2\\sin\\theta\\cos\\theta=-\\dfrac{4\\sqrt2}9$，(3) 錯；$\\cos2\\theta=1-2\\sin^2\\theta=\\dfrac79$，(4) 對。",
+      "$45^\\circ<\\dfrac\\theta2<90^\\circ$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "錯。$\\theta$ 在第二象限，$\\cos\\theta$ 是負的。",
+      "2": "對。$\\dfrac{1/3}{-2\\sqrt2/3}=-\\dfrac1{2\\sqrt2}=-\\dfrac{\\sqrt2}4$。",
+      "3": "錯。$\\sin2\\theta$ 不等於 $2\\sin\\theta$；它是 $2\\sin\\theta\\cos\\theta=-\\dfrac{4\\sqrt2}9$。",
+      "4": "對。$1-2\\sin^2\\theta=1-\\dfrac29=\\dfrac79$。",
+      "5": "對。$45^\\circ<\\dfrac\\theta2<90^\\circ$，在第一象限。"
+     },
+     "mistake": "把 $\\sin2\\theta$ 當成 $2\\sin\\theta$。",
+     "hints": [
+      "先依象限決定 $\\cos\\theta$ 的正負。",
+      "倍角公式（數學A 內容）：$\\sin2\\theta=2\\sin\\theta\\cos\\theta$，$\\cos2\\theta=1-2\\sin^2\\theta$。",
+      "$\\dfrac\\theta2$ 的範圍由 $90^\\circ<\\theta<180^\\circ$ 除以 2 得到。"
+     ],
+     "check": "取 $\\theta=180^\\circ-19.471^\\circ=160.529^\\circ$，用程式算出五個值逐一比對。"
+    }
+   ]
+  },
+  {
+   "key": "b10",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/trig/b10.svg",
+     "alt": "一條波浪狀的週期函數圖形，通過 (0,1)；在 x=π/4 與 x=5π/4 處高度為 3，在 x=3π/4 處高度為 -1。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "下圖為某函數 $y=f(x)$ 的部分圖形，圖上標出相鄰的最高點與最低點。[[FIG:1]] 試問 $f(x)$ 可能為下列哪一個選項？",
+     "options": {
+      "1": "$2\\sin\\dfrac x2+1$",
+      "2": "$4\\sin2x+1$",
+      "3": "$2\\sin2x+1$",
+      "4": "$3\\sin2x$",
+      "5": "$2\\cos2x+1$"
+     },
+     "answer": "3",
+     "skills": [
+      "trig_graph"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "最高 $3$、最低 $-1$：中線 $y=\\dfrac{3+(-1)}2=1$，振幅 $\\dfrac{3-(-1)}2=2$。",
+      "相鄰兩個最高點的橫坐標差 $\\dfrac{5\\pi}4-\\dfrac\\pi4=\\pi$，週期為 $\\pi$，$x$ 的係數為 $\\dfrac{2\\pi}\\pi=2$。",
+      "$x=0$ 時 $y=1$ 在中線上而且圖形上升，用 $\\sin$：$f(x)=2\\sin2x+1$。"
+     ],
+     "option_notes": {
+      "1": "週期 $\\pi$ 時 $x$ 的係數是 $\\dfrac{2\\pi}\\pi=2$；寫成 $\\dfrac12$ 週期會變 $4\\pi$。",
+      "2": "把最高減最低的 $4$ 當成振幅；振幅是它的一半。",
+      "3": "正確：振幅 2、中線 $y=1$、週期 $\\pi$，且 $x=0$ 時在中線上往上走。",
+      "4": "只看最高點是 $3$；這樣最低點會是 $-3$，不是 $-1$。",
+      "5": "振幅、週期、中線都對，但 $x=0$ 時會在最高點，圖上卻在中線。"
+     },
+     "mistake": "把週期 $\\pi$ 直接寫成 $x$ 的係數或寫成 $\\dfrac12$；係數是 $2\\pi$ 除以週期。",
+     "hints": [
+      "由最高與最低讀出中線（最高、最低正中間的水平線）和振幅（中線到最高點的距離）。",
+      "兩個相鄰最高點的距離就是週期，係數 $=\\dfrac{2\\pi}{\\text{週期}}$。",
+      "最後看 $x=0$ 時圖形在哪裡，決定用 $\\sin$ 還是 $\\cos$。"
+     ],
+     "check": "代點：$f\\left(\\dfrac\\pi4\\right)=3$、$f\\left(\\dfrac{3\\pi}4\\right)=-1$、$f(0)=1$，三點都和圖相符，其餘選項至少有一點不符。"
+    }
+   ]
+  },
+  {
+   "key": "b11",
+   "tier": "basic",
+   "stem": "假設某港口某日的水深 $h$（公尺）與時間 $t$（小時）的關係為 $h(t)=4+1.5\\cos\\left(\\dfrac\\pi6t\\right)$，其中 $t=0$ 為當天的一次滿潮時刻。根據上述，試回答下列問題。（本題組用到餘弦函數的圖形，為數學A 內容）",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "試問從最近一次滿潮（水深最大）到下一次乾潮（水深最小），需經過多少小時？",
+     "options": {
+      "1": "$3$",
+      "2": "$4$",
+      "3": "$6$",
+      "4": "$12$",
+      "5": "$\\dfrac\\pi6$"
+     },
+     "answer": "3",
+     "skills": [
+      "trig_graph"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "週期 $=\\dfrac{2\\pi}{\\pi/6}=12$（小時）。",
+      "餘弦函數從最大到最小走半個週期，所以是 $6$ 小時。"
+     ],
+     "option_notes": {
+      "1": "這是滿潮到水深等於 $4$ 公尺的時間，只走了四分之一個週期。",
+      "2": "把平均水深 $4$ 公尺當成時間。",
+      "3": "正確：週期 $12$ 小時，最高到最低是半個週期。",
+      "4": "這是一整個週期，也就是滿潮到下一次滿潮。",
+      "5": "這是 $t$ 的係數，不是週期。"
+     },
+     "mistake": "算出週期 $12$ 就停下來，沒有注意最大到最小只有半個週期。",
+     "hints": [
+      "看 $t$ 的係數，先求餘弦函數的週期。",
+      "滿潮在圖形的最高點，乾潮在最低點；兩者之間隔了週期的幾分之幾？",
+      "用 $2\\pi$ 除以 $\\dfrac\\pi6$ 求出週期，再乘上這個比例。"
+     ],
+     "check": "代入：$h(0)=5.5$ 是最大值，$h(6)=4+1.5\\cos\\pi=2.5$ 是最小值。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "某船需要水深至少 $4.75$ 公尺才能進出港。在 $0\\le t\\le12$ 這段期間，可以進出港的時間合計為＿＿＿小時。",
+     "fill": {
+      "template": "\\square",
+      "cells": [
+       "4"
+      ]
+     },
+     "skills": [
+      "trig_eq",
+      "trig_graph"
+     ],
+     "est_p": 0.61,
+     "steps": [
+      "解 $4+1.5\\cos\\left(\\dfrac\\pi6t\\right)\\ge4.75$，得 $\\cos\\left(\\dfrac\\pi6t\\right)\\ge\\dfrac12$。",
+      "令 $u=\\dfrac\\pi6t$，$0\\le u\\le2\\pi$，$\\cos u\\ge\\dfrac12$ 的範圍是 $0\\le u\\le\\dfrac\\pi3$ 或 $\\dfrac{5\\pi}3\\le u\\le2\\pi$。",
+      "換回時間：$0\\le t\\le2$ 或 $10\\le t\\le12$，合計 $4$ 小時。"
+     ],
+     "mistake": "只算 $0\\le t\\le2$，漏掉下一次滿潮前的 $10\\le t\\le12$。",
+     "hints": [
+      "把水深代入，化成 $\\cos(\\ )\\ge\\dfrac12$。",
+      "$\\cos u=\\dfrac12$ 在一圈內有兩個角：$\\dfrac\\pi3$ 與 $\\dfrac{5\\pi}3$。",
+      "在圖上看哪兩段高於 $\\dfrac12$，把兩段都換回 $t$。"
+     ],
+     "check": "用程式把 $0\\le t\\le12$ 切成十二萬等分數值計算，符合條件的時間約為 $4.000$ 小時。"
+    }
+   ]
+  },
+  {
+   "key": "b12",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "試問 $\\sqrt3\\sin x-\\cos x$ 可化為下列哪一個選項？",
+     "options": {
+      "1": "$2\\sin\\left(x+\\dfrac\\pi6\\right)$",
+      "2": "$2\\sin\\left(x-\\dfrac\\pi3\\right)$",
+      "3": "$4\\sin\\left(x-\\dfrac\\pi6\\right)$",
+      "4": "$2\\sin\\left(x-\\dfrac\\pi6\\right)$",
+      "5": "$(\\sqrt3-1)\\sin\\left(x-\\dfrac\\pi4\\right)$"
+     },
+     "answer": "4",
+     "skills": [
+      "superpose"
+     ],
+     "est_p": 0.68,
+     "steps": [
+      "振幅 $\\sqrt{(\\sqrt3)^2+(-1)^2}=2$，先提出來：$2\\left(\\dfrac{\\sqrt3}2\\sin x-\\dfrac12\\cos x\\right)$。",
+      "$\\dfrac{\\sqrt3}2=\\cos\\dfrac\\pi6$、$\\dfrac12=\\sin\\dfrac\\pi6$。",
+      "括號內是差角公式 $\\sin\\left(x-\\dfrac\\pi6\\right)$，所以原式 $=2\\sin\\left(x-\\dfrac\\pi6\\right)$。"
+     ],
+     "option_notes": {
+      "1": "沒注意 $\\cos x$ 前面是負號；這個展開是 $\\sqrt3\\sin x+\\cos x$。",
+      "2": "把 $\\sqrt3$ 和 $1$ 的角色對調；這個展開是 $\\sin x-\\sqrt3\\cos x$。",
+      "3": "振幅忘了開根號：應是 $\\sqrt{3+1}=2$。",
+      "4": "正確：提出 $2$ 後是 $\\sin x\\cos\\dfrac\\pi6-\\cos x\\sin\\dfrac\\pi6$。",
+      "5": "把兩個係數直接相減當振幅；兩個波的最高點不同時出現，不能這樣加減。"
+     },
+     "mistake": "把 $\\dfrac\\pi6$ 和 $\\dfrac\\pi3$ 弄混：和 $\\sin x$ 相乘的那個係數要對應 $\\cos\\varphi$。",
+     "hints": [
+      "疊合（數學A 內容）的第一步：提出 $\\sqrt{a^2+b^2}$。",
+      "括號內 $\\sin x$ 的係數是 $\\cos\\varphi$，$\\cos x$ 的係數大小是 $\\sin\\varphi$。",
+      "哪一個銳角的餘弦是 $\\dfrac{\\sqrt3}2$、正弦是 $\\dfrac12$？再看中間的減號對應和角還是差角公式。"
+     ],
+     "check": "代 $x=0$：原式 $=-1$，$2\\sin\\left(-\\dfrac\\pi6\\right)=-1$；代 $x=\\dfrac\\pi6$：原式 $=0$，也吻合；其他選項至少有一處不合。"
+    }
+   ]
+  },
+  {
+   "key": "b13",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在極坐標平面上，$O$ 為極點，$A$、$B$ 兩點的極坐標分別為 $[4,\\,30^\\circ]$、$[6,\\,90^\\circ]$，則 $\\overline{AB}=$＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "7"
+      ]
+     },
+     "skills": [
+      "general_angle",
+      "law_cosines"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "極坐標 $[r,\\theta]$ 表示到 $O$ 的距離和方向角，所以 $\\overline{OA}=4$、$\\overline{OB}=6$、$\\angle AOB=90^\\circ-30^\\circ=60^\\circ$。",
+      "餘弦定理：$\\overline{AB}^2=16+36-2\\cdot4\\cdot6\\cdot\\dfrac12=28$。",
+      "$\\overline{AB}=2\\sqrt7$。"
+     ],
+     "mistake": "把極坐標當成直角坐標，算 $\\sqrt{(6-4)^2+(90-30)^2}$。",
+     "hints": [
+      "極坐標的第一個數是到 $O$ 的距離，第二個是方向角。",
+      "$\\triangle OAB$ 中，兩邊是 $4$、$6$，夾角是 $60^\\circ$。",
+      "對 $\\triangle OAB$ 用餘弦定理，代入兩邊與夾角。"
+     ],
+     "check": "化成直角坐標：$A(2\\sqrt3,2)$、$B(0,6)$，距離 $\\sqrt{12+16}=\\sqrt{28}=2\\sqrt7$。"
+    }
+   ]
+  },
+  {
+   "key": "b14",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "下列各式中的角若沒有標示度的符號，單位都是弧度。試選出正確的選項。",
+     "options": {
+      "1": "$\\sin1>\\sin1^\\circ$",
+      "2": "$\\sin3>0$",
+      "3": "$\\cos1>\\sin1$",
+      "4": "$\\cos2<0$",
+      "5": "$\\tan4<0$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "4"
+     ],
+     "skills": [
+      "radian",
+      "general_angle"
+     ],
+     "est_p": 0.61,
+     "steps": [
+      "把界線換成小數：$\\dfrac\\pi4\\approx0.79$、$\\dfrac\\pi2\\approx1.57$、$\\pi\\approx3.14$、$\\dfrac{3\\pi}2\\approx4.71$。",
+      "$1$ 在 $\\dfrac\\pi4$ 與 $\\dfrac\\pi2$ 之間：$\\sin1>\\cos1$，且遠大於 $\\sin1^\\circ$，所以 (1) 對、(3) 錯。",
+      "$2$ 與 $3$ 都在第二象限：$\\sin3>0$、$\\cos2<0$，(2)(4) 對。",
+      "$4$ 在第三象限，$\\tan4>0$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對。$1$ 弧度約 $57.3^\\circ$，比 $1^\\circ$ 大，兩者都是銳角，$\\sin$ 也比較大。",
+      "2": "對。$3<\\pi\\approx3.14$，$3$ 弧度約 $172^\\circ$，還在第二象限。",
+      "3": "錯。$1>\\dfrac\\pi4\\approx0.785$，過了 $45^\\circ$ 之後 $\\sin$ 比 $\\cos$ 大。",
+      "4": "對。$2>\\dfrac\\pi2\\approx1.57$，在第二象限。",
+      "5": "錯。$\\pi<4<\\dfrac{3\\pi}2\\approx4.71$，在第三象限，$\\tan$ 為正。"
+     },
+     "mistake": "把 $1,2,3,4$ 當成度數，以為都是很小的銳角。",
+     "hints": [
+      "先記住 $1$ 弧度大約 $57.3^\\circ$。",
+      "用 $\\dfrac\\pi2\\approx1.57$、$\\pi\\approx3.14$、$\\dfrac{3\\pi}2\\approx4.71$ 判斷象限。",
+      "(3) 要和 $\\dfrac\\pi4\\approx0.785$ 比。"
+     ],
+     "check": "程式數值：$\\sin1\\approx0.841$、$\\sin1^\\circ\\approx0.017$、$\\sin3\\approx0.141$、$\\cos1\\approx0.540$、$\\cos2\\approx-0.416$、$\\tan4\\approx1.158$。"
+    }
+   ]
+  },
+  {
+   "key": "b15",
+   "tier": "basic",
+   "stem": "某森林遊樂區內有 $A$、$B$、$C$ 三處景點，兩兩之間有筆直的道路，已測得 $\\overline{AB}=300$ 公尺、$\\angle CAB=75^\\circ$、$\\angle ABC=60^\\circ$，如圖所示。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/trig/b15.svg",
+     "alt": "三角形 ABC，底邊 AB 標示 300，角 A 標示 75 度，角 B 標示 60 度，C 在上方。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "試問 $A$、$C$ 兩處的距離為多少公尺？",
+     "options": {
+      "1": "$100\\sqrt6$",
+      "2": "$150\\sqrt6$",
+      "3": "$150\\sqrt3$",
+      "4": "$300\\sqrt2$",
+      "5": "$300\\sqrt3$"
+     },
+     "answer": "2",
+     "skills": [
+      "law_sines",
+      "trig_ratio"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "$\\angle C=180^\\circ-75^\\circ-60^\\circ=45^\\circ$。",
+      "$\\overline{AC}$ 對 $\\angle B$、$\\overline{AB}$ 對 $\\angle C$：$\\dfrac{\\overline{AC}}{\\sin60^\\circ}=\\dfrac{300}{\\sin45^\\circ}$。",
+      "$\\overline{AC}=300\\cdot\\dfrac{\\sqrt3/2}{\\sqrt2/2}=\\dfrac{300\\sqrt3}{\\sqrt2}=150\\sqrt6$。"
+     ],
+     "option_notes": {
+      "1": "正弦定理的比例寫反，算成 $\\dfrac{300\\sin45^\\circ}{\\sin60^\\circ}$。",
+      "2": "正確：$\\dfrac{300\\sin60^\\circ}{\\sin45^\\circ}=150\\sqrt6$。",
+      "3": "把 $\\angle C$ 當成 $90^\\circ$，直接算 $300\\sin60^\\circ$。",
+      "4": "漏乘 $\\sin60^\\circ$，算成 $\\dfrac{300}{\\sin45^\\circ}$。",
+      "5": "把 $\\angle C$ 算成 $30^\\circ$，得到 $\\dfrac{300\\sin60^\\circ}{1/2}$。"
+     },
+     "mistake": "直接用題目給的 $75^\\circ$ 去配 $300$；$\\overline{AB}$ 對面的角是 $\\angle C$，要先算出來。",
+     "hints": [
+      "先求第三個角。",
+      "$\\overline{AB}$ 的對角是 $\\angle C=45^\\circ$，$\\overline{AC}$ 的對角是 $\\angle B=60^\\circ$。",
+      "把兩組邊與對角正弦的比列成等式，解出 $\\overline{AC}$，再化簡根式。"
+     ],
+     "check": "用坐標求兩條射線的交點，再算到 $A$ 的距離約 $367.4$，等於 $150\\sqrt6$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "今計畫從 $A$ 處修一條最短的步道通往道路 $\\overline{BC}$，則此步道長為＿＿＿公尺。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\square\\square\\sqrt{\\square}",
+      "cells": [
+       "1",
+       "5",
+       "0",
+       "3"
+      ]
+     },
+     "skills": [
+      "trig_ratio"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "最短的步道與 $\\overline{BC}$ 垂直，設垂足為 $D$。",
+      "在直角三角形 $ABD$ 中，斜邊 $\\overline{AB}=300$、$\\angle B=60^\\circ$。",
+      "$\\overline{AD}=300\\sin60^\\circ=150\\sqrt3$（公尺）。因 $\\angle B$、$\\angle C$ 都是銳角，$D$ 確實在 $\\overline{BC}$ 上。"
+     ],
+     "mistake": "用 $300\\cos60^\\circ=150$，那是 $\\overline{BD}$ 的長。",
+     "hints": [
+      "點到直線的最短距離是垂直距離。",
+      "垂足和 $A$、$B$ 形成直角三角形，斜邊是 $\\overline{AB}$。",
+      "高是 $60^\\circ$ 的對邊，用 $\\sin$。"
+     ],
+     "check": "從另一邊算：$\\overline{AC}\\sin45^\\circ=150\\sqrt6\\cdot\\dfrac{\\sqrt2}2=150\\sqrt3$，相同。"
+    }
+   ]
+  },
+  {
+   "key": "b16",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $0\\le x<4\\pi$ 的範圍內，方程式 $\\sin x=-\\dfrac13$ 有幾個相異實數解？",
+     "options": {
+      "1": "$1$ 個",
+      "2": "$2$ 個",
+      "3": "$3$ 個",
+      "4": "$4$ 個",
+      "5": "$0$ 個"
+     },
+     "answer": "4",
+     "skills": [
+      "trig_eq",
+      "trig_graph"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "畫 $y=\\sin x$ 和水平線 $y=-\\dfrac13$。",
+      "因為 $-1<-\\dfrac13<0$，每一圈的下半部（第三、第四象限）各有一個交點，一圈 $2$ 個。",
+      "$0\\le x<4\\pi$ 是兩圈，共 $4$ 個。"
+     ],
+     "option_notes": {
+      "1": "只取反正弦鍵按出來的那個角；它是負的，而且還有其他解。",
+      "2": "只算第一圈 $0\\le x<2\\pi$，忘了範圍有兩圈。",
+      "3": "數圖形時漏了一個交點；每一圈的下半部都有左右兩個交點。",
+      "4": "正確：每一圈在第三、第四象限各一個，兩圈共 $4$ 個。",
+      "5": "以為 $x\\ge0$ 時 $\\sin x$ 不會是負的；$\\pi<x<2\\pi$ 時 $\\sin x<0$。"
+     },
+     "mistake": "以為算不出特別角就沒有解；題目只問個數，看圖就夠了。",
+     "hints": [
+      "不必算出 $x$，畫圖數交點。",
+      "一圈內，水平線 $y=-\\dfrac13$ 和正弦圖形交幾次？",
+      "$0\\le x<4\\pi$ 包含兩個週期。"
+     ],
+     "check": "用程式檢查 $\\sin x+\\dfrac13$ 在 $[0,4\\pi)$ 變號 4 次，解約為 $3.481,5.943,9.765,12.227$。"
+    }
+   ]
+  },
+  {
+   "key": "a01",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=8$、$\\overline{AC}=5$，且 $\\triangle ABC$ 的面積為 $10\\sqrt3$。試選出正確的選項。",
+     "options": {
+      "1": "$\\sin A=\\dfrac{\\sqrt3}2$",
+      "2": "$\\angle A$ 必為 $60^\\circ$",
+      "3": "$\\overline{BC}$ 可能為 $7$",
+      "4": "$\\overline{BC}$ 可能為 $\\sqrt{129}$",
+      "5": "$\\triangle ABC$ 的外接圓半徑只有一種可能的值"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "triangle_area",
+      "law_cosines"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "面積公式：$\\dfrac12\\cdot8\\cdot5\\cdot\\sin A=10\\sqrt3$，得 $\\sin A=\\dfrac{\\sqrt3}2$，(1) 對。",
+      "內角的正弦為 $\\dfrac{\\sqrt3}2$，$\\angle A=60^\\circ$ 或 $120^\\circ$，兩邊夾角一定畫得出三角形，(2) 錯。",
+      "餘弦定理：$60^\\circ$ 時 $\\overline{BC}=7$，$120^\\circ$ 時 $\\overline{BC}=\\sqrt{129}$，(3)(4) 對。",
+      "$R=\\dfrac{\\overline{BC}}{2\\sin A}=\\dfrac{\\overline{BC}}{\\sqrt3}$，有兩個值，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對。$\\dfrac12\\cdot8\\cdot5\\sin A=10\\sqrt3$，$\\sin A=\\dfrac{\\sqrt3}2$。",
+      "2": "錯。$\\angle A=120^\\circ$ 時正弦值也是 $\\dfrac{\\sqrt3}2$，而且三角形存在。",
+      "3": "對。$\\angle A=60^\\circ$ 時 $\\overline{BC}^2=64+25-40=49$。",
+      "4": "對。$\\angle A=120^\\circ$ 時 $\\overline{BC}^2=64+25+40=129$。",
+      "5": "錯。$2R=\\dfrac{\\overline{BC}}{\\sin A}$，$\\overline{BC}$ 有兩種可能，$R$ 也有兩種。"
+     },
+     "mistake": "由 $\\sin A=\\dfrac{\\sqrt3}2$ 只寫 $60^\\circ$，漏掉鈍角。",
+     "hints": [
+      "兩邊和面積都知道，可以求夾角的正弦。",
+      "內角的正弦值 $s$（$0<s<1$）對應兩個角：銳角 $\\alpha$ 與 $180^\\circ-\\alpha$。",
+      "由 $\\sin A$ 找出 $\\angle A$ 所有可能的角，每個角都用餘弦定理算一次 $\\overline{BC}$；(5) 再看 $2R=\\dfrac{\\overline{BC}}{\\sin A}$。"
+     ],
+     "check": "放坐標 $A(0,0)$、$B(8,0)$、$C(5\\cos A,5\\sin A)$，兩種角度分別算面積、$\\overline{BC}$、$R$，與選項比對。"
+    }
+   ]
+  },
+  {
+   "key": "a02",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $\\triangle ABC$ 中，$\\angle A=30^\\circ$、$\\overline{AB}=10$、$\\overline{BC}=k$，其中 $k$ 為正整數。若滿足條件的三角形恰有兩種（全等的算同一種），試問 $k$ 有幾種可能的值？",
+     "options": {
+      "1": "$1$",
+      "2": "$4$",
+      "3": "$5$",
+      "4": "$6$",
+      "5": "$9$"
+     },
+     "answer": "2",
+     "skills": [
+      "law_sines",
+      "trig_ratio"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "固定 $A$、$B$ 和射線 $AC$，再以 $B$ 為圓心、$k$ 為半徑畫圓，看它與射線 $AC$ 有幾個交點。",
+      "$B$ 到直線 $AC$ 的距離是 $10\\sin30^\\circ=5$。要有兩個交點，先要 $k>5$。",
+      "兩個交點都要在射線上（不含 $A$），還要 $k<\\overline{AB}=10$。$k\\ge10$ 時只剩一個。",
+      "$5<k<10$，$k=6,7,8,9$，共 $4$ 個。"
+     ],
+     "option_notes": {
+      "1": "把 $B$ 到直線 $AC$ 的距離算成 $10\\cos30^\\circ\\approx8.66$，只剩 $k=9$。",
+      "2": "正確：$5<k<10$，$k=6,7,8,9$。",
+      "3": "多算了一個端點：$k=5$ 時是直角三角形，只有一種；$k=10$ 時也只有一種。",
+      "4": "兩個端點 $k=5$、$k=10$ 都算進去了。",
+      "5": "只想到 $k<10$，忘了 $k<5$ 時根本連不到直線 $AC$。"
+     },
+     "mistake": "只用 $\\sin C=\\dfrac{10\\sin30^\\circ}k\\le1$ 得 $k\\ge5$，沒有檢查鈍角解是否放得進三角形。",
+     "hints": [
+      "先把 $\\angle A$ 和 $\\overline{AB}$ 畫好，再讓 $\\overline{BC}$ 擺動。",
+      "最短要超過 $B$ 到射線 $AC$ 的距離 $10\\sin30^\\circ$。",
+      "$k$ 若不小於 $\\overline{AB}$，左邊的交點會跑到 $A$ 或 $A$ 的另一側。"
+     ],
+     "check": "用餘弦定理 $k^2=100+x^2-10\\sqrt3x$ 解 $x=\\overline{AC}$，程式逐一檢查 $k=1\\sim20$，恰有兩個正根的是 $6,7,8,9$。"
+    }
+   ]
+  },
+  {
+   "key": "a03",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "圓內接四邊形 $ABCD$ 中，$\\overline{AB}=6$、$\\overline{BC}=9$、$\\overline{CD}=6$、$\\overline{DA}=5$，則四邊形 $ABCD$ 的面積為＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "8",
+       "2"
+      ]
+     },
+     "skills": [
+      "law_cosines",
+      "triangle_area"
+     ],
+     "est_p": 0.33,
+     "steps": [
+      "連 $\\overline{AC}$，令 $\\angle B=\\theta$。圓內接四邊形對角互補，$\\angle D=180^\\circ-\\theta$，$\\cos D=-\\cos\\theta$、$\\sin D=\\sin\\theta$。",
+      "對兩個三角形用餘弦定理：$\\overline{AC}^2=36+81-108\\cos\\theta=36+25+60\\cos\\theta$。",
+      "解得 $56=168\\cos\\theta$，$\\cos\\theta=\\dfrac13$，$\\sin\\theta=\\dfrac{2\\sqrt2}3$（這時 $\\overline{AC}=9$）。",
+      "面積 $=\\dfrac12\\cdot6\\cdot9\\sin\\theta+\\dfrac12\\cdot6\\cdot5\\sin\\theta=42\\cdot\\dfrac{2\\sqrt2}3=28\\sqrt2$。"
+     ],
+     "mistake": "把 $\\angle B$、$\\angle D$ 當成相等，沒有用對角互補，$\\cos D$ 的正負號錯。",
+     "hints": [
+      "把四邊形切成兩個三角形，它們共用一條對角線。",
+      "圓內接四邊形的對角互補：$\\cos D=-\\cos B$、$\\sin D=\\sin B$。",
+      "令兩個 $\\overline{AC}^2$ 的式子相等，解出 $\\cos B$，再求 $\\sin B$，把兩塊面積相加。"
+     ],
+     "check": "用圓內接四邊形面積公式驗算：半周長 $13$，$\\sqrt{(13-6)(13-9)(13-6)(13-5)}=\\sqrt{7\\cdot4\\cdot7\\cdot8}=28\\sqrt2$。"
+    }
+   ]
+  },
+  {
+   "key": "a04",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/trig/a04.svg",
+     "alt": "立體示意圖：地面上三點 O、A、B，鐵塔 OT 由 O 點垂直向上，A、B 各與塔頂 T 相連，A 與 B 之間也有連線；左上角標出地面上的東、北兩個方向。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，一座鐵塔 $\\overline{OT}$ 垂直立在水平地面上，$O$ 為塔底、$T$ 為塔頂。地面上 $A$ 點在 $O$ 的西南方，$B$ 點在 $O$ 的正東方。[[FIG:1]] 已知從 $A$ 測得塔頂的仰角為 $45^\\circ$，從 $B$ 測得塔頂的仰角為 $\\beta$，其中 $\\tan\\beta=\\dfrac{\\sqrt2}2$，且 $\\overline{AB}=50\\sqrt5$ 公尺。試問塔高為多少公尺？",
+     "options": {
+      "1": "$\\dfrac{50\\sqrt{15}}3$",
+      "2": "$50\\sqrt5(\\sqrt2-1)$",
+      "3": "$50\\sqrt5$",
+      "4": "$50\\sqrt2$",
+      "5": "$50$"
+     },
+     "answer": "5",
+     "skills": [
+      "trig_ratio",
+      "law_cosines"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "設塔高 $h$。塔和地面垂直，$\\triangle OAT$、$\\triangle OBT$ 都是直角三角形。",
+      "$\\overline{OA}=\\dfrac h{\\tan45^\\circ}=h$，$\\overline{OB}=\\dfrac h{\\tan\\beta}=\\sqrt2h$。",
+      "西南方和正東方的夾角是 $180^\\circ-45^\\circ=135^\\circ$。",
+      "地面 $\\triangle OAB$ 用餘弦定理：$\\overline{AB}^2=h^2+2h^2-2\\cdot h\\cdot\\sqrt2h\\cdot\\left(-\\dfrac{\\sqrt2}2\\right)=5h^2$。",
+      "$5h^2=(50\\sqrt5)^2=12500$，$h=50$。"
+     ],
+     "option_notes": {
+      "1": "把 $\\angle AOB$ 當成直角，算成 $h^2+2h^2=\\overline{AB}^2$。",
+      "2": "把 $A$、$O$、$B$ 當成在同一條直線上，算成 $h+\\sqrt2h=\\overline{AB}$。",
+      "3": "把 $\\angle AOB$ 當成 $45^\\circ$，得到 $\\overline{AB}^2=h^2+2h^2-2h^2=h^2$。",
+      "4": "把 $\\overline{OB}$ 寫成 $h\\tan\\beta=\\dfrac{\\sqrt2}2h$；應該是 $h\\div\\tan\\beta$。",
+      "5": "正確：$\\overline{OA}=h$、$\\overline{OB}=\\sqrt2h$、$\\angle AOB=135^\\circ$，得 $5h^2=12500$。"
+     },
+     "mistake": "看立體圖就憑感覺判斷 $\\angle AOB$；方向角要另外畫俯視圖來看。",
+     "hints": [
+      "把塔高設為 $h$，先用兩個仰角把 $\\overline{OA}$、$\\overline{OB}$ 寫成 $h$ 的倍數。",
+      "畫地面的俯視圖：西南方與正東方夾 $135^\\circ$。",
+      "在 $\\triangle OAB$ 用餘弦定理列出 $h$ 的方程式；鈍角的 $\\cos$ 值是負的，那一項會變成加。"
+     ],
+     "check": "用坐標驗算：$O$ 為原點，$h=50$，$A(-25\\sqrt2,-25\\sqrt2)$、$B(50\\sqrt2,0)$，$\\overline{AB}^2=(75\\sqrt2)^2+(25\\sqrt2)^2=12500$。"
+    }
+   ]
+  },
+  {
+   "key": "a05",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "令 $f(x)=2\\sin\\left(\\dfrac{\\pi x}3+\\dfrac\\pi6\\right)$。試選出正確的選項。",
+     "options": {
+      "1": "$f(x)$ 的週期為 $6$",
+      "2": "$y=f(x)$ 的圖形可由 $y=2\\sin\\dfrac{\\pi x}3$ 的圖形向左平移 $\\dfrac\\pi6$ 單位得到",
+      "3": "直線 $x=1$ 為 $y=f(x)$ 圖形的對稱軸",
+      "4": "$f(0)=f(4)$",
+      "5": "方程式 $f(x)=1$ 在 $0\\le x\\le6$ 的範圍內恰有 $3$ 個實數解"
+     },
+     "answer": [
+      "1",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "trig_graph",
+      "trig_eq"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "週期 $=\\dfrac{2\\pi}{\\pi/3}=6$，(1) 對。",
+      "$\\dfrac{\\pi x}3+\\dfrac\\pi6=\\dfrac\\pi3\\left(x+\\dfrac12\\right)$，向左平移 $\\dfrac12$，(2) 錯。",
+      "$x=1$ 時角是 $\\dfrac\\pi2$，圖形在最高點，(3) 對。",
+      "$f(0)=2\\sin\\dfrac\\pi6=1$，$f(4)=2\\sin\\dfrac{3\\pi}2=-2$，(4) 錯。",
+      "$f(x)=1$ 即 $\\sin u=\\dfrac12$，其中 $u=\\dfrac{\\pi x}3+\\dfrac\\pi6$ 從 $\\dfrac\\pi6$ 到 $\\dfrac{13\\pi}6$，$u=\\dfrac\\pi6,\\dfrac{5\\pi}6,\\dfrac{13\\pi}6$，得 $x=0,2,6$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對。$2\\pi\\div\\dfrac\\pi3=6$。",
+      "2": "錯。要先提出係數：$\\dfrac\\pi3\\left(x+\\dfrac12\\right)$，是向左平移 $\\dfrac12$ 單位。",
+      "3": "對。$x=1$ 時角為 $\\dfrac\\pi2$，$f(1)=2$ 是最大值。",
+      "4": "錯。$f(0)=1$；$x=4$ 時角為 $\\dfrac{3\\pi}2$，$f(4)=-2$。",
+      "5": "對。$x=0,2,6$；兩端點都是解，容易漏掉 $x=6$。"
+     },
+     "mistake": "平移量直接讀 $\\dfrac\\pi6$，沒有先把 $x$ 的係數提出來。",
+     "hints": [
+      "把括號內整個當成一個角 $u$，也把它寫成 $\\dfrac\\pi3\\left(x+\\dfrac12\\right)$ 備用。",
+      "對稱軸的位置就是最高點或最低點的位置。",
+      "(5) 要先求 $u$ 的範圍：$\\dfrac\\pi6\\le u\\le\\dfrac{13\\pi}6$，端點都要檢查。"
+     ],
+     "check": "程式計算 $f$ 在各點的值，並以 $f(1+t)=f(1-t)$ 檢查對稱；$f(x)-1$ 在 $[0,6]$ 的零點為 $0,2,6$。"
+    }
+   ]
+  },
+  {
+   "key": "a06",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設 $0\\le x<2\\pi$，試問方程式 $\\cos2x=\\sin x$ 所有實數解的和為何？",
+     "options": {
+      "1": "$\\pi$",
+      "2": "$\\dfrac{3\\pi}2$",
+      "3": "$\\dfrac{5\\pi}3$",
+      "4": "$\\dfrac{5\\pi}2$",
+      "5": "$\\dfrac{7\\pi}2$"
+     },
+     "answer": "4",
+     "skills": [
+      "trig_eq",
+      "double_half"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "右邊是 $\\sin x$，所以把 $\\cos2x$ 換成 $1-2\\sin^2x$。",
+      "$2\\sin^2x+\\sin x-1=0$，$(2\\sin x-1)(\\sin x+1)=0$。",
+      "$\\sin x=\\dfrac12$：$x=\\dfrac\\pi6,\\dfrac{5\\pi}6$；$\\sin x=-1$：$x=\\dfrac{3\\pi}2$。",
+      "總和 $\\dfrac\\pi6+\\dfrac{5\\pi}6+\\dfrac{3\\pi}2=\\dfrac{5\\pi}2$。"
+     ],
+     "option_notes": {
+      "1": "只解 $\\sin x=\\dfrac12$，漏了 $\\sin x=-1$。",
+      "2": "只留下 $\\sin x=-1$ 的解，漏了 $\\sin x=\\dfrac12$ 的兩個解。",
+      "3": "$\\sin x=\\dfrac12$ 只取 $\\dfrac\\pi6$，漏了 $\\dfrac{5\\pi}6$。",
+      "4": "正確：$\\dfrac\\pi6+\\dfrac{5\\pi}6+\\dfrac{3\\pi}2=\\dfrac{5\\pi}2$。",
+      "5": "因式分解的正負號錯，解成 $\\sin x=-\\dfrac12$ 或 $1$。"
+     },
+     "mistake": "解出 $\\sin x$ 之後，每個值只寫一個角。",
+     "hints": [
+      "方程式裡有兩種角，先化成同一種。",
+      "$\\cos2x$ 有三種寫法（倍角公式，數學A 內容），選只含 $\\sin x$ 的那一種。",
+      "令 $\\sin x=t$，整理成二次方程式解出 $t$，再把一圈內所有的角找齊。"
+     ],
+     "check": "把三個解代回原式都成立；程式掃描 $[0,2\\pi)$ 沒有其他解（$x=\\dfrac{3\\pi}2$ 是相切的重根）。"
+    }
+   ]
+  },
+  {
+   "key": "a07",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "令 $f(x)=3\\sin x+4\\cos x$。試選出正確的選項。",
+     "options": {
+      "1": "$f(x)$ 的週期為 $\\pi$",
+      "2": "$f(x)$ 的最大值為 $5$",
+      "3": "方程式 $f(x)=6$ 有實數解",
+      "4": "若 $f(x)$ 在 $x=a$ 時有最大值，則 $\\tan a=\\dfrac34$",
+      "5": "當 $0\\le x\\le\\dfrac\\pi2$ 時，$f(x)$ 的最小值為 $3$"
+     },
+     "answer": [
+      "2",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "superpose"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "提出 $5$：$f(x)=5\\left(\\dfrac35\\sin x+\\dfrac45\\cos x\\right)=5\\sin(x+\\varphi)$，其中 $\\cos\\varphi=\\dfrac35$、$\\sin\\varphi=\\dfrac45$，$\\varphi\\approx53^\\circ$。",
+      "週期 $2\\pi$、最大值 $5$，所以 (1) 錯、(2) 對、(3) 錯。",
+      "最大值時 $x+\\varphi=\\dfrac\\pi2+2n\\pi$，$\\sin a=\\cos\\varphi=\\dfrac35$、$\\cos a=\\sin\\varphi=\\dfrac45$，$\\tan a=\\dfrac34$，(4) 對。",
+      "$0\\le x\\le\\dfrac\\pi2$ 時，$x+\\varphi$ 約從 $53^\\circ$ 到 $143^\\circ$，先升到 $5$ 再降，最小值在端點：$\\min(4,3)=3$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "錯。疊合後是 $5\\sin(x+\\varphi)$，週期仍為 $2\\pi$。",
+      "2": "對。$\\sqrt{3^2+4^2}=5$。",
+      "3": "錯。最大值只有 $5$；最大值不是 $3+4=7$。",
+      "4": "對。最大時 $(\\sin a,\\cos a)=\\left(\\dfrac35,\\dfrac45\\right)$。",
+      "5": "對。範圍受限時最小值在端點：$f(0)=4$、$f\\left(\\dfrac\\pi2\\right)=3$。"
+     },
+     "mistake": "不管範圍，直接說最小值是 $-5$；題目限制了 $x$ 就要先看角度跑到哪裡。",
+     "hints": [
+      "先疊合成一個正弦函數（數學A 內容）。",
+      "$\\varphi$ 不是特別角也沒關係，用 $\\cos\\varphi=\\dfrac35$、$\\sin\\varphi=\\dfrac45$ 描述它。",
+      "(4) 最大值時 $x+\\varphi$ 是多少？(5) 先求 $x+\\varphi$ 的範圍，看最高點在不在中間，再比較兩端的值。"
+     ],
+     "check": "程式在細格點上算 $f$：全域最大 $5.000$ 發生在 $x\\approx0.6435$，$\\tan0.6435=0.75$；$[0,\\pi/2]$ 的最小值為 $3$。"
+    }
+   ]
+  },
+  {
+   "key": "a08",
+   "tier": "advanced",
+   "stem": "如圖，$\\overline{AB}$ 為半圓的直徑，$\\overline{AB}=2$。$C$ 為半圓弧上異於 $A$、$B$ 的動點，$\\angle CAB=\\theta$，$\\overline{CH}$ 垂直 $\\overline{AB}$ 於 $H$。[[FIG:1]] 根據上述，試回答下列問題。（本題組用到倍角與疊合，為數學A 內容）",
+   "figures": [
+    {
+     "src": "figures/trig/a08.svg",
+     "alt": "以 AB 為直徑的半圓，C 在圓弧上，連接 AC、BC，並從 C 作 AB 的垂線，垂足為 H；角 CAB 標示為 θ。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "試問 $\\overline{CH}$ 的長為下列哪一個選項？",
+     "options": {
+      "1": "$\\sin\\theta\\cos\\theta$",
+      "2": "$2\\sin\\theta$",
+      "3": "$\\cos2\\theta$",
+      "4": "$2\\cos^2\\theta$",
+      "5": "$\\sin2\\theta$"
+     },
+     "answer": "5",
+     "skills": [
+      "trig_ratio",
+      "double_half"
+     ],
+     "est_p": 0.55,
+     "steps": [
+      "直徑所對的圓周角是直角，$\\angle ACB=90^\\circ$，所以 $\\overline{AC}=2\\cos\\theta$。",
+      "在直角三角形 $ACH$ 中，$\\overline{CH}=\\overline{AC}\\sin\\theta=2\\sin\\theta\\cos\\theta$。",
+      "由倍角公式，$\\overline{CH}=\\sin2\\theta$。"
+     ],
+     "option_notes": {
+      "1": "把直徑當成 $1$；$\\overline{AB}=2$，$\\overline{AC}=2\\cos\\theta$。",
+      "2": "這是 $\\overline{BC}$ 的長。",
+      "3": "這是 $C$ 的橫坐標（以圓心為原點），不是高度。",
+      "4": "這是 $\\overline{AH}$ 的長。",
+      "5": "正確：$\\overline{CH}=\\overline{AC}\\sin\\theta=2\\sin\\theta\\cos\\theta=\\sin2\\theta$。"
+     },
+     "mistake": "把 $\\angle ACB=90^\\circ$ 忘了，直接用 $\\overline{AC}=2$。",
+     "hints": [
+      "$\\overline{AB}$ 是直徑，$\\angle ACB$ 是多少度？",
+      "在直角三角形 $ABC$ 中用 $\\theta$ 表示 $\\overline{AC}$，再看直角三角形 $ACH$。",
+      "$\\overline{CH}$ 是 $\\theta$ 的對邊，用 $\\overline{AC}$ 乘上正弦；結果再和倍角公式比對。"
+     ],
+     "check": "第二種看法：圓心角 $\\angle COB=2\\theta$、半徑 $1$，高度就是 $\\sin2\\theta$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "當 $C$ 點移動時，$\\overline{AH}+\\overline{CH}$ 的最大值為＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\square+\\sqrt{\\square}",
+      "cells": [
+       "1",
+       "2"
+      ]
+     },
+     "skills": [
+      "superpose",
+      "double_half"
+     ],
+     "est_p": 0.33,
+     "steps": [
+      "$\\overline{AH}=\\overline{AC}\\cos\\theta=2\\cos^2\\theta=1+\\cos2\\theta$。",
+      "$\\overline{AH}+\\overline{CH}=1+\\cos2\\theta+\\sin2\\theta=1+\\sqrt2\\sin\\left(2\\theta+\\dfrac\\pi4\\right)$。",
+      "$0<\\theta<\\dfrac\\pi2$ 時，$2\\theta+\\dfrac\\pi4$ 介於 $\\dfrac\\pi4$ 與 $\\dfrac{5\\pi}4$，可以等於 $\\dfrac\\pi2$（$\\theta=\\dfrac\\pi8$）。",
+      "最大值為 $1+\\sqrt2$。"
+     ],
+     "mistake": "把 $1+\\cos2\\theta$ 和 $\\sin2\\theta$ 分別取最大再相加，得到 $3$；兩個不會同時最大。",
+     "hints": [
+      "先把 $\\overline{AH}$ 也用 $\\theta$ 表示。",
+      "$2\\cos^2\\theta=1+\\cos2\\theta$，把式子化成都是 $2\\theta$。",
+      "把 $\\overline{AH}$ 和第 1 題的結果相加，整理成常數加上正弦、餘弦的組合，再疊合。"
+     ],
+     "check": "以圓心為原點，$C=(\\cos t,\\sin t)$，$\\overline{AH}+\\overline{CH}=1+\\cos t+\\sin t$；直線 $x+y=k$ 與單位圓相切時 $k=\\sqrt2$，同樣得 $1+\\sqrt2$。"
+    }
+   ]
+  },
+  {
+   "key": "a09",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "在 $\\triangle ABC$ 中，$\\sin A:\\sin B:\\sin C=9:7:12$。試選出正確的選項。",
+     "options": {
+      "1": "$\\angle A:\\angle B:\\angle C=9:7:12$",
+      "2": "$\\triangle ABC$ 為鈍角三角形",
+      "3": "$\\cos A=\\dfrac23$",
+      "4": "$\\angle C=2\\angle A$",
+      "5": "若 $\\overline{AB}=12$，則 $\\triangle ABC$ 的外接圓直徑小於 $12$"
+     },
+     "answer": [
+      "2",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "law_sines",
+      "law_cosines",
+      "double_half"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "由正弦定理，$a:b:c=\\sin A:\\sin B:\\sin C=9:7:12$，設 $a=9k,b=7k,c=12k$，(1) 說的是角度，錯。",
+      "$\\cos C=\\dfrac{81+49-144}{2\\cdot9\\cdot7}=-\\dfrac19<0$，(2) 對；$\\cos A=\\dfrac{49+144-81}{168}=\\dfrac23$，(3) 對。",
+      "$\\cos2A=2\\cos^2A-1=-\\dfrac19=\\cos C$，且 $2A$ 與 $C$ 都在 $0^\\circ$ 到 $180^\\circ$ 之間，所以 $C=2A$，(4) 對。",
+      "$2R=\\dfrac{12}{\\sin C}>12$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "錯。正弦的比等於**邊長**的比，不是角度的比。",
+      "2": "對。$9^2+7^2=130<144=12^2$，$\\angle C$ 是鈍角。",
+      "3": "對。$\\dfrac{49+144-81}{2\\cdot7\\cdot12}=\\dfrac{112}{168}=\\dfrac23$。",
+      "4": "對。$\\cos2A=2\\cdot\\dfrac49-1=-\\dfrac19=\\cos C$。",
+      "5": "錯。直徑 $=\\dfrac{12}{\\sin C}$，$\\sin C<1$，所以大於 $12$。"
+     },
+     "mistake": "把正弦的比當成角度的比。",
+     "hints": [
+      "正弦定理把正弦的比換成什麼的比？",
+      "設三邊 $9k,7k,12k$，用餘弦定理求 $\\cos A$、$\\cos C$。",
+      "(4) 用倍角公式（數學A 內容）比較 $\\cos2A$ 和 $\\cos C$，並確認 $2A<180^\\circ$；(5) 直徑等於 $\\overline{AB}$ 除以哪個角的正弦？"
+     ],
+     "check": "程式求角度：$A\\approx48.19^\\circ$、$B\\approx35.43^\\circ$、$C\\approx96.38^\\circ$，$C=2A$；$\\overline{AB}=12$ 時直徑約 $12.07$。"
+    }
+   ]
+  },
+  {
+   "key": "a10",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "已知 $\\alpha$、$\\beta$ 皆為銳角，$\\sin\\alpha=\\dfrac35$ 且 $\\cos(\\alpha+\\beta)=\\dfrac5{13}$，則 $\\sin\\beta=$＿＿＿。（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square\\square}{\\square\\square}",
+      "cells": [
+       "3",
+       "3",
+       "6",
+       "5"
+      ]
+     },
+     "skills": [
+      "sum_diff"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "把 $\\beta$ 寫成 $(\\alpha+\\beta)-\\alpha$，就可以用差角公式。",
+      "$\\cos\\alpha=\\dfrac45$；$0<\\alpha+\\beta<\\pi$，所以 $\\sin(\\alpha+\\beta)=\\dfrac{12}{13}$。",
+      "$\\sin\\beta=\\sin(\\alpha+\\beta)\\cos\\alpha-\\cos(\\alpha+\\beta)\\sin\\alpha=\\dfrac{12}{13}\\cdot\\dfrac45-\\dfrac5{13}\\cdot\\dfrac35=\\dfrac{33}{65}$。"
+     ],
+     "mistake": "算成 $\\sin\\beta=\\sin(\\alpha+\\beta)-\\sin\\alpha$；正弦不能這樣拆。",
+     "hints": [
+      "已知 $\\alpha$ 與 $\\alpha+\\beta$，$\\beta$ 可以由這兩個角怎麼得到？",
+      "$\\beta=(\\alpha+\\beta)-\\alpha$，用差角公式（數學A 內容）。",
+      "用平方關係補齊 $\\cos\\alpha$ 和 $\\sin(\\alpha+\\beta)$，由 $\\alpha+\\beta$ 的範圍決定正負，再代入公式。"
+     ],
+     "check": "數值：$\\alpha\\approx36.87^\\circ$、$\\alpha+\\beta\\approx67.38^\\circ$，$\\beta\\approx30.51^\\circ$，$\\sin\\beta\\approx0.5077=\\dfrac{33}{65}$。"
+    }
+   ]
+  },
+  {
+   "key": "a11",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $180^\\circ<\\theta<270^\\circ$ 且 $\\cos\\theta=-\\dfrac7{25}$，試問 $\\sin\\dfrac\\theta2+\\cos\\dfrac\\theta2$ 的值為何？",
+     "options": {
+      "1": "$-\\dfrac75$",
+      "2": "$-\\dfrac{31}{50}$",
+      "3": "$-\\dfrac15$",
+      "4": "$\\dfrac15$",
+      "5": "$\\dfrac75$"
+     },
+     "answer": "4",
+     "skills": [
+      "double_half",
+      "general_angle"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "$90^\\circ<\\dfrac\\theta2<135^\\circ$，在第二象限：$\\sin\\dfrac\\theta2>0$、$\\cos\\dfrac\\theta2<0$。",
+      "$\\sin^2\\dfrac\\theta2=\\dfrac{1-\\cos\\theta}2=\\dfrac{16}{25}$，$\\sin\\dfrac\\theta2=\\dfrac45$。",
+      "$\\cos^2\\dfrac\\theta2=\\dfrac{1+\\cos\\theta}2=\\dfrac9{25}$，$\\cos\\dfrac\\theta2=-\\dfrac35$。",
+      "和為 $\\dfrac45-\\dfrac35=\\dfrac15$。"
+     ],
+     "option_notes": {
+      "1": "把 $\\sin\\dfrac\\theta2$ 也取成負的；它在第二象限應該是正的。",
+      "2": "把 $\\sin\\theta+\\cos\\theta=-\\dfrac{31}{25}$ 直接除以 2；半角不是函數值除以 2。",
+      "3": "兩個半角的大小算對了，但正負號互換，算成 $-\\dfrac45+\\dfrac35$。",
+      "4": "正確：$\\sin\\dfrac\\theta2=\\dfrac45$、$\\cos\\dfrac\\theta2=-\\dfrac35$。",
+      "5": "兩個都取正，沒有判斷 $\\dfrac\\theta2$ 在第二象限。"
+     },
+     "mistake": "看到 $\\theta$ 在第三象限，就把 $\\dfrac\\theta2$ 的正弦、餘弦也都取負。正負號要看 $\\dfrac\\theta2$ 自己在哪個象限。",
+     "hints": [
+      "先把 $\\theta$ 的範圍除以 2。",
+      "半角公式（數學A 內容）：$\\sin^2\\dfrac\\theta2=\\dfrac{1-\\cos\\theta}2$、$\\cos^2\\dfrac\\theta2=\\dfrac{1+\\cos\\theta}2$。",
+      "先算出兩個平方並開根號，再看 $\\dfrac\\theta2$ 在第幾象限決定正負。"
+     ],
+     "check": "平方檢查：$\\left(\\dfrac15\\right)^2=\\dfrac1{25}$，而 $1+\\sin\\theta=1-\\dfrac{24}{25}=\\dfrac1{25}$，吻合。"
+    }
+   ]
+  },
+  {
+   "key": "a12",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "某公園要用總長 $20$ 公尺的圍籬圍出一塊扇形花圃，圍籬包含兩條半徑與一段圓弧，全部用完。已知花圃面積為 $24$ 平方公尺。試選出正確的選項。",
+     "options": {
+      "1": "扇形的圓心角必為銳角",
+      "2": "扇形的半徑可能為 $4$ 公尺",
+      "3": "扇形的弧長可能為 $10$ 公尺",
+      "4": "扇形的圓心角可能為 $3$ 弧度",
+      "5": "若圍籬總長不變，扇形花圃面積的最大值為 $25$ 平方公尺"
+     },
+     "answer": [
+      "2",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "radian"
+     ],
+     "est_p": 0.46,
+     "steps": [
+      "設半徑 $r$、弧長 $s$：$2r+s=20$，面積 $\\dfrac12rs=24$。",
+      "代入 $s=20-2r$：$r(10-r)=24$，$r^2-10r+24=0$，$r=4$ 或 $6$。",
+      "$r=4$：$s=12$，$\\theta=\\dfrac sr=3$；$r=6$：$s=8$，$\\theta=\\dfrac43$。兩個都小於 $2\\pi$，都可行。",
+      "所以 (2)(4) 對，(1)(3) 錯。面積 $r(10-r)=25-(r-5)^2\\le25$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "錯。$r=4$ 時圓心角是 $3$ 弧度，約 $172^\\circ$。",
+      "2": "對。這時弧長 $12$，面積 $\\dfrac12\\cdot4\\cdot12=24$。",
+      "3": "錯。弧長 $10$ 時半徑 $5$，面積是 $25$。",
+      "4": "對。$r=4$、弧長 $12$，圓心角 $\\dfrac{12}4=3$。",
+      "5": "對。面積 $r(10-r)$，$r=5$ 時最大 $25$，此時圓心角 $2$ 弧度，合理。"
+     },
+     "mistake": "把周長寫成只有弧長，漏了兩條半徑。",
+     "hints": [
+      "設半徑和弧長，列出「總長」和「面積」兩個式子。",
+      "扇形面積可以寫成 $\\dfrac12rs$，不必先求圓心角。",
+      "解 $r$ 的二次方程式，兩個根都要檢查圓心角 $\\dfrac sr$ 是否小於 $2\\pi$；(5) 把面積寫成 $r$ 的二次式再配方。"
+     ],
+     "check": "把 $(r,s)=(4,12)$、$(6,8)$ 代回總長與面積；(5) 另用程式掃描 $0<r<10$ 得最大值 $25$。"
+    }
+   ]
+  },
+  {
+   "key": "a13",
+   "tier": "advanced",
+   "stem": "假設某雷達站位於 $O$ 點，雷達幕以極坐標 $[r,\\,\\theta]$ 標示船隻的位置，其中 $r$ 為到 $O$ 的距離（公里）。某船從 $A[10,\\,40^\\circ]$ 沿直線航行到 $B[6,\\,160^\\circ]$，如圖所示。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/trig/a13.svg",
+     "alt": "雷達示意圖：以 O 為中心，A 的方向角標示 40 度、距離 10，B 的方向角標示 160 度、距離 6，一支箭頭由 A 直線指向 B。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "$A$、$B$ 兩點的距離為＿＿＿公里。",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "1",
+       "4"
+      ]
+     },
+     "skills": [
+      "general_angle",
+      "law_cosines"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "$\\angle AOB=160^\\circ-40^\\circ=120^\\circ$，$\\overline{OA}=10$、$\\overline{OB}=6$。",
+      "$\\overline{AB}^2=100+36-2\\cdot10\\cdot6\\cdot\\left(-\\dfrac12\\right)=196$。",
+      "$\\overline{AB}=14$（公里）。"
+     ],
+     "mistake": "$\\cos120^\\circ$ 忘了負號，算成 $\\sqrt{76}$。",
+     "hints": [
+      "兩個方向角相減就是 $\\angle AOB$。",
+      "$\\triangle OAB$ 知道兩邊 $10$、$6$ 和夾角 $120^\\circ$。",
+      "代入餘弦定理；鈍角的 $\\cos$ 值是負的，減去負數會變加，最後記得開根號。"
+     ],
+     "check": "化成直角坐標後用距離公式，程式得 $14.000$。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "這艘船在航行途中，與雷達站 $O$ 的最近距離為多少公里？",
+     "options": {
+      "1": "$\\dfrac{15}7$",
+      "2": "$\\dfrac{15\\sqrt3}7$",
+      "3": "$\\dfrac{30\\sqrt3}7$",
+      "4": "$3\\sqrt3$",
+      "5": "$6$"
+     },
+     "answer": "2",
+     "skills": [
+      "triangle_area"
+     ],
+     "est_p": 0.46,
+     "steps": [
+      "最近距離是 $O$ 到直線 $AB$ 的垂直距離。$\\angle AOB$ 是鈍角，$\\angle A$、$\\angle B$ 都是銳角，垂足在線段上。",
+      "$\\triangle OAB$ 的面積 $=\\dfrac12\\cdot10\\cdot6\\sin120^\\circ=15\\sqrt3$。",
+      "面積也等於 $\\dfrac12\\cdot14\\cdot h$，所以 $h=\\dfrac{15\\sqrt3}7$（約 $3.71$）。"
+     ],
+     "option_notes": {
+      "1": "面積公式誤用 $\\cos120^\\circ$ 的大小 $\\dfrac12$，得面積 $15$。",
+      "2": "正確：面積 $15\\sqrt3$，高 $=\\dfrac{2\\times15\\sqrt3}{14}$。",
+      "3": "算高時面積忘了乘 $\\dfrac12$，多了一倍。",
+      "4": "用 $6\\sin60^\\circ$；那是 $B$ 到直線 $OA$ 的距離。",
+      "5": "以為離 $O$ 最近的是 $B$ 點；從 $O$ 作垂線的垂足在 $A$、$B$ 之間，更近。"
+     },
+     "mistake": "沒有檢查垂足是否落在線段上，或直接把端點 $B$ 當成最近點。",
+     "hints": [
+      "最近的地方，航線會和 $O$ 的連線垂直。",
+      "用同一個三角形的面積算兩次：一次用夾角，一次用底 $\\overline{AB}$ 和高。",
+      "$\\angle AOB$ 由方向角相減得到，先用它算出面積，再除以底的一半就是高。"
+     ],
+     "check": "程式沿線段 $AB$ 取點求到 $O$ 的最小距離，約 $3.7115$，等於 $\\dfrac{15\\sqrt3}7$。"
+    }
+   ]
+  },
+  {
+   "key": "a14",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=6$、$\\overline{AC}=3$、$\\angle BAC=120^\\circ$，$\\angle BAC$ 的角平分線交 $\\overline{BC}$ 於 $D$ 點。試問 $\\overline{AD}$ 的長為何？",
+     "options": {
+      "1": "$\\sqrt7$",
+      "2": "$2\\sqrt3$",
+      "3": "$2$",
+      "4": "$3$",
+      "5": "$\\dfrac92$"
+     },
+     "answer": "3",
+     "skills": [
+      "triangle_area",
+      "law_cosines"
+     ],
+     "est_p": 0.43,
+     "steps": [
+      "角平分線把 $120^\\circ$ 分成兩個 $60^\\circ$，設 $\\overline{AD}=x$。",
+      "大三角形面積等於兩個小三角形面積的和：$\\dfrac12\\cdot6\\cdot3\\sin120^\\circ=\\dfrac12\\cdot6x\\sin60^\\circ+\\dfrac12\\cdot3x\\sin60^\\circ$。",
+      "$\\sin120^\\circ=\\sin60^\\circ$，約掉後 $18=9x$，$x=2$。"
+     ],
+     "option_notes": {
+      "1": "這是 $\\overline{CD}$ 的長（$\\overline{BC}=3\\sqrt7$，依 $2:1$ 分）。",
+      "2": "把兩個小三角形的夾角當成 $30^\\circ$（以為 $\\angle BAC=60^\\circ$）。",
+      "3": "正確：$\\dfrac12\\cdot6\\cdot3\\sin120^\\circ=\\dfrac12(6+3)\\cdot\\overline{AD}\\sin60^\\circ$。",
+      "4": "以為 $\\triangle ACD$ 是正三角形；只有 $\\angle CAD=60^\\circ$，另外兩角並不是 $60^\\circ$。",
+      "5": "直接取兩邊的平均。"
+     },
+     "mistake": "看到 $60^\\circ$ 就當成正三角形。",
+     "hints": [
+      "知道兩邊與夾角，可以用面積來列式。",
+      "$\\overline{AD}$ 把三角形切成兩塊，兩塊在 $A$ 的夾角都是 $60^\\circ$。",
+      "設 $\\overline{AD}=x$，用正弦寫出兩小塊面積的和，令它等於大三角形的面積；$\\sin120^\\circ$ 和 $\\sin60^\\circ$ 有什麼關係？"
+     ],
+     "check": "用坐標：$A(0,0)$、$B(6,0)$、$C\\left(-\\dfrac32,\\dfrac{3\\sqrt3}2\\right)$，內分點 $D=\\dfrac{B+2C}3=(1,\\sqrt3)$，$\\overline{AD}=2$。"
+    }
+   ]
+  },
+  {
+   "key": "a15",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設函數 $f(x)=6\\sin^2x+8\\sin x\\cos x$ 的最大值為 $M$、最小值為 $m$，則數對 $(M,m)=$＿＿＿。",
+     "fill": {
+      "template": "(\\square,\\square\\square)",
+      "cells": [
+       "8",
+       "−",
+       "2"
+      ]
+     },
+     "skills": [
+      "superpose",
+      "double_half"
+     ],
+     "est_p": 0.38,
+     "steps": [
+      "$6\\sin^2x=3(1-\\cos2x)$，$8\\sin x\\cos x=4\\sin2x$。",
+      "$f(x)=3+4\\sin2x-3\\cos2x$。",
+      "$4\\sin2x-3\\cos2x$ 的振幅是 $\\sqrt{16+9}=5$，範圍從 $-5$ 到 $5$。",
+      "$M=3+5=8$、$m=3-5=-2$。"
+     ],
+     "mistake": "把 $6\\sin^2x$ 的最大值 $6$ 和 $8\\sin x\\cos x$ 的最大值 $4$ 相加得 $10$；兩個不會在同一個 $x$ 達到。",
+     "hints": [
+      "有平方又有 $\\sin x\\cos x$，先全部化成 $2x$（數學A 內容）。",
+      "$\\sin^2x=\\dfrac{1-\\cos2x}2$、$\\sin x\\cos x=\\dfrac12\\sin2x$。",
+      "代入化簡成常數加上 $\\sin2x$、$\\cos2x$ 的組合，再求疊合後的振幅。"
+     ],
+     "check": "程式在 $[0,\\pi]$ 細分計算，最大 $8.0000$、最小 $-2.0000$。"
+    }
+   ]
+  },
+  {
+   "key": "a16",
+   "tier": "advanced",
+   "stem": "如圖，要從半徑 $10$ 公分的四分之一圓形紙板裁下矩形 $OQPR$，其中 $O$ 為圓心，$Q$、$R$ 分別在兩條半徑上，$P$ 在圓弧上，$\\angle POQ=\\theta$（$0^\\circ<\\theta<90^\\circ$）。[[FIG:1]] 根據上述，試回答下列問題。（本題組用到倍角與疊合，為數學A 內容）",
+   "figures": [
+    {
+     "src": "figures/trig/a16.svg",
+     "alt": "四分之一圓，圓心 O，矩形 OQPR 的 Q 在水平半徑上、R 在鉛直半徑上、P 在圓弧上，OP 標示 10，角 POQ 標示為 θ。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "試問矩形 $OQPR$ 的面積可表為下列哪一個選項？",
+     "options": {
+      "1": "$50\\sin2\\theta$",
+      "2": "$25\\sin2\\theta$",
+      "3": "$100\\sin2\\theta$",
+      "4": "$50\\cos2\\theta$",
+      "5": "$100\\sin^2\\theta$"
+     },
+     "answer": "1",
+     "skills": [
+      "double_half",
+      "trig_ratio"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "$\\overline{OP}=10$ 是矩形的對角線，$\\overline{OQ}=10\\cos\\theta$、$\\overline{PQ}=10\\sin\\theta$。",
+      "面積 $=100\\sin\\theta\\cos\\theta=50\\cdot2\\sin\\theta\\cos\\theta=50\\sin2\\theta$。"
+     ],
+     "option_notes": {
+      "1": "正確：$10\\cos\\theta\\cdot10\\sin\\theta=100\\sin\\theta\\cos\\theta=50\\sin2\\theta$。",
+      "2": "這是 $\\triangle OQP$ 的面積，只有矩形的一半。",
+      "3": "把 $\\sin\\theta\\cos\\theta$ 當成 $\\sin2\\theta$，漏了 $\\dfrac12$。",
+      "4": "倍角公式用錯；$2\\sin\\theta\\cos\\theta$ 是 $\\sin2\\theta$。",
+      "5": "把兩邊都寫成 $10\\sin\\theta$；$\\overline{OQ}$ 是鄰邊，為 $10\\cos\\theta$。"
+     },
+     "mistake": "把 $\\sin\\theta\\cos\\theta$ 直接寫成 $\\sin2\\theta$。",
+     "hints": [
+      "$P$ 在圓弧上，所以 $\\overline{OP}$ 是多少？",
+      "長與寬分別是 $10\\cos\\theta$、$10\\sin\\theta$。",
+      "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$，前面的係數要調整。"
+     ],
+     "check": "代 $\\theta=30^\\circ$：長寬為 $5\\sqrt3$、$5$，面積 $25\\sqrt3$，而 $50\\sin60^\\circ=25\\sqrt3$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "stem": "若矩形 $OQPR$ 的周長為 $28$ 公分，試求矩形的面積，並說明矩形的周長不可能達到 $30$ 公分。（非選擇題）",
+     "model_answer": "由周長 $2(10\\cos\\theta+10\\sin\\theta)=28$，得 $\\sin\\theta+\\cos\\theta=\\dfrac75$。兩邊平方：$1+2\\sin\\theta\\cos\\theta=\\dfrac{49}{25}$，所以 $\\sin2\\theta=\\dfrac{24}{25}$，面積 $=50\\sin2\\theta=48$（平方公分）。另外，周長 $=20(\\sin\\theta+\\cos\\theta)=20\\sqrt2\\sin(\\theta+45^\\circ)\\le20\\sqrt2\\approx28.3<30$，所以周長不可能達到 $30$ 公分。",
+     "self_check": [
+      "有寫出周長 $=20(\\sin\\theta+\\cos\\theta)$，並得到 $\\sin\\theta+\\cos\\theta=\\dfrac75$。",
+      "有用平方（或解出長寬 $8$、$6$）求得面積 $48$，並附單位。",
+      "有用疊合或其他完整理由說明周長最大是 $20\\sqrt2$，再和 $30$ 比較；只舉幾個角度試算不算完整。"
+     ],
+     "skills": [
+      "superpose",
+      "identities"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "周長 $=2(10\\cos\\theta+10\\sin\\theta)=28$，$\\sin\\theta+\\cos\\theta=\\dfrac75$。",
+      "平方得 $\\sin2\\theta=\\dfrac{49}{25}-1=\\dfrac{24}{25}$，面積 $=50\\cdot\\dfrac{24}{25}=48$。",
+      "周長 $=20\\sqrt2\\sin(\\theta+45^\\circ)\\le20\\sqrt2<30$，故不可能是 $30$。"
+     ],
+     "mistake": "平方時漏掉 $2\\sin\\theta\\cos\\theta$，寫成 $\\sin^2\\theta+\\cos^2\\theta=\\dfrac{49}{25}$ 而得到矛盾。",
+     "hints": [
+      "用 $\\theta$ 寫出周長。",
+      "把 $\\sin\\theta+\\cos\\theta$ 平方，就會出現面積需要的 $\\sin\\theta\\cos\\theta$。",
+      "最大周長用疊合：$\\sin\\theta+\\cos\\theta=\\sqrt2\\sin(\\theta+45^\\circ)$。"
+     ],
+     "check": "設長寬 $a,b$：$a+b=14$、$a^2+b^2=100$，得 $ab=48$，長寬為 $8$、$6$；若 $a+b=15$，則 $ab=62.5>\\dfrac{a^2+b^2}2=50$，矛盾。"
+    }
+   ]
+  },
+  {
+   "key": "a17",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，試問 $y=\\sin x$ 的圖形與直線 $y=\\dfrac x{10}$ 共有幾個交點？（$\\pi\\approx3.14$）",
+     "options": {
+      "1": "$3$",
+      "2": "$5$",
+      "3": "$6$",
+      "4": "$7$",
+      "5": "無限多"
+     },
+     "answer": "4",
+     "skills": [
+      "trig_graph"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$|\\sin x|\\le1$，所以交點只可能在 $-10\\le x\\le10$。",
+      "兩個圖形都對稱於原點，先數 $x>0$。$\\pi<x<2\\pi$ 時 $\\sin x<0$、直線為正，沒有交點。",
+      "$0<x<\\pi$：直線比較平緩（正弦圖形在原點附近上升得較快），有 $1$ 個交點。$2\\pi<x<3\\pi\\approx9.42$：在 $x=\\dfrac{5\\pi}2\\approx7.85$ 時直線高 $0.785<1$，兩側各 $1$ 個，共 $2$ 個。",
+      "$x>0$ 有 $3$ 個，總數 $3\\times2+1=7$。"
+     ],
+     "option_notes": {
+      "1": "只數 $x>0$ 的交點。",
+      "2": "漏了 $2\\pi$ 到 $3\\pi$ 那一個拱形上的一個交點（兩側共漏兩個）。",
+      "3": "數了左右對稱的，忘了原點本身。",
+      "4": "正確：$x>0$ 有 $3$ 個，對稱的 $x<0$ 有 $3$ 個，加上原點。",
+      "5": "直線的高度會超過 $1$；$|x|>10$ 之後不可能相交。"
+     },
+     "mistake": "只畫一個週期就停，或忘了原點。",
+     "hints": [
+      "直線的高度超過 $1$ 之後就不用看了，$x$ 的範圍是多少？",
+      "兩圖形都對稱於原點，只要數 $x>0$ 再乘 2，最後加上原點。",
+      "比較 $x=\\dfrac{5\\pi}2$ 處直線與正弦圖形的高低。"
+     ],
+     "check": "程式檢查 $\\sin x-\\dfrac x{10}$ 在 $[-10.5,10.5]$ 變號 $7$ 次，正的根約為 $2.852,7.068,8.423$。"
+    }
+   ]
+  },
+  {
+   "key": "a18",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，將直線 $L_1:y=\\dfrac x2$ 以原點為中心逆時針旋轉 $45^\\circ$，得到直線 $L_2$。試問 $L_2$ 的斜率為何？",
+     "options": {
+      "1": "$-3$",
+      "2": "$-\\dfrac13$",
+      "3": "$1$",
+      "4": "$\\dfrac32$",
+      "5": "$3$"
+     },
+     "answer": "5",
+     "skills": [
+      "sum_diff",
+      "general_angle"
+     ],
+     "est_p": 0.48,
+     "steps": [
+      "直線的斜率等於斜角（從 $x$ 軸正向轉到直線的角）的正切。設 $L_1$ 的斜角為 $\\alpha$，則 $\\tan\\alpha=\\dfrac12$，$L_2$ 的斜角為 $\\alpha+45^\\circ$。",
+      "在 $L_1$ 上取點 $(2,1)$，$r=\\sqrt5$，得 $\\cos\\alpha=\\dfrac2{\\sqrt5}$、$\\sin\\alpha=\\dfrac1{\\sqrt5}$。",
+      "和角公式：$\\sin(\\alpha+45^\\circ)=\\dfrac{\\sqrt2}2\\left(\\dfrac1{\\sqrt5}+\\dfrac2{\\sqrt5}\\right)$，$\\cos(\\alpha+45^\\circ)=\\dfrac{\\sqrt2}2\\left(\\dfrac2{\\sqrt5}-\\dfrac1{\\sqrt5}\\right)$。",
+      "兩式相除，斜率 $\\tan(\\alpha+45^\\circ)=\\dfrac{1+2}{2-1}=3$。"
+     ],
+     "option_notes": {
+      "1": "把 $\\tan\\alpha=\\dfrac yx$ 寫成 $\\dfrac xy=2$，算成 $\\dfrac{2+1}{1-2}=-3$。",
+      "2": "轉錯方向；順時針轉 $45^\\circ$ 的斜率才是 $\\tan(\\alpha-45^\\circ)=-\\dfrac13$。",
+      "3": "只寫 $\\tan45^\\circ$，把 $L_1$ 當成 $x$ 軸來轉。",
+      "4": "把 $\\tan\\alpha$ 和 $\\tan45^\\circ$ 直接相加；角度可以相加，正切值不能。",
+      "5": "正確：$\\tan(\\alpha+45^\\circ)=\\dfrac{\\sin(\\alpha+45^\\circ)}{\\cos(\\alpha+45^\\circ)}=3$。"
+     },
+     "mistake": "旋轉 $45^\\circ$ 就把斜率加 $1$；加的是角度，不是斜率。",
+     "hints": [
+      "斜率和直線的斜角有什麼關係？",
+      "$L_2$ 的斜角是 $\\alpha+45^\\circ$，其中 $\\tan\\alpha=\\dfrac12$；用 $L_1$ 上的點 $(2,1)$ 求 $\\sin\\alpha$、$\\cos\\alpha$。",
+      "用和角公式（數學A 內容）求 $\\sin(\\alpha+45^\\circ)$、$\\cos(\\alpha+45^\\circ)$，再相除。"
+     ],
+     "check": "不用公式：$(2,1)$ 逆時針轉 $90^\\circ$ 得 $(-1,2)$，這兩個向量等長，相加 $(1,3)$ 恰在兩者正中間，也就是轉了 $45^\\circ$，斜率為 $3$。"
+    }
+   ]
+  },
+  {
+   "key": "t01",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "令 $f(x)=2\\sqrt3\\sin x\\cos x-2\\sin^2x$。試選出正確的選項。",
+     "options": {
+      "1": "對任意實數 $x$，$f(x+\\pi)=f(x)$",
+      "2": "$f(x)$ 的最大值為 $2$",
+      "3": "在 $0\\le x<\\pi$ 的範圍內，滿足 $f(x)>0$ 的 $x$ 形成一個長度為 $\\dfrac\\pi3$ 的區間",
+      "4": "若 $0\\le a<b\\le\\dfrac\\pi3$ 且 $f(a)=f(b)$，則 $a+b=\\dfrac\\pi3$",
+      "5": "當 $0\\le x\\le\\dfrac\\pi2$ 時，$f(x)$ 的最小值為 $-3$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "superpose",
+      "double_half",
+      "trig_eq"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "化成 $2x$：$2\\sqrt3\\sin x\\cos x=\\sqrt3\\sin2x$，$2\\sin^2x=1-\\cos2x$，所以 $f(x)=\\sqrt3\\sin2x+\\cos2x-1=2\\sin\\left(2x+\\dfrac\\pi6\\right)-1$。",
+      "$x$ 增加 $\\pi$ 時角增加 $2\\pi$，值不變：(1) 對。振幅 $2$、中線 $y=-1$，最大值 $1$：(2) 錯。",
+      "$f(x)>0$ 即 $\\sin\\left(2x+\\dfrac\\pi6\\right)>\\dfrac12$。令 $u=2x+\\dfrac\\pi6$，$\\dfrac\\pi6\\le u<\\dfrac{13\\pi}6$，得 $\\dfrac\\pi6<u<\\dfrac{5\\pi}6$，即 $0<x<\\dfrac\\pi3$，長度 $\\dfrac\\pi3$：(3) 對。",
+      "$0\\le x\\le\\dfrac\\pi3$ 時 $u$ 從 $\\dfrac\\pi6$ 到 $\\dfrac{5\\pi}6$，圖形對稱於 $u=\\dfrac\\pi2$，也就是 $x=\\dfrac\\pi6$。$f(a)=f(b)$ 且 $a\\ne b$，兩點左右對稱，$a+b=2\\cdot\\dfrac\\pi6=\\dfrac\\pi3$：(4) 對。",
+      "$0\\le x\\le\\dfrac\\pi2$ 時 $\\dfrac\\pi6\\le u\\le\\dfrac{7\\pi}6$，$\\sin u$ 最小是 $\\sin\\dfrac{7\\pi}6=-\\dfrac12$，$f(x)$ 的最小值為 $-2$：(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對。$f(x)=2\\sin\\left(2x+\\dfrac\\pi6\\right)-1$，$x$ 的係數是 $2$，週期為 $\\pi$。",
+      "2": "錯。只看振幅，忘了還有 $-1$；最大值是 $2-1=1$。",
+      "3": "對。$\\sin\\left(2x+\\dfrac\\pi6\\right)>\\dfrac12$，解得 $0<x<\\dfrac\\pi3$。",
+      "4": "對。這段圖形對稱於 $x=\\dfrac\\pi6$，$a$、$b$ 的中點就是 $\\dfrac\\pi6$。",
+      "5": "錯。$-3$ 是不限範圍時的最小值，要 $2x+\\dfrac\\pi6=\\dfrac{3\\pi}2$，即 $x=\\dfrac{2\\pi}3$，不在範圍內；這裡最小是 $f\\left(\\dfrac\\pi2\\right)=-2$。"
+     },
+     "mistake": "不看 $x$ 的範圍，直接用振幅寫出最大、最小值；範圍受限時要先求 $2x+\\dfrac\\pi6$ 跑到哪裡。",
+     "hints": [
+      "先把 $f(x)$ 化成 $A\\sin(2x+\\varphi)+k$ 的樣子（數學A 內容）。",
+      "用倍角公式換成 $\\sin2x$、$\\cos2x$ 後疊合；把正弦括號裡的整個角令為 $u$，每個選項先求 $u$ 的範圍。",
+      "(3) 把 $f(x)>0$ 改寫成 $\\sin u$ 大於某數；(4) 函數值相等的兩點和對稱軸有什麼關係？(5) 比較 $u$ 的範圍兩端的值。"
+     ],
+     "check": "程式比對 $f(x)$ 與 $2\\sin(2x+\\pi/6)-1$ 完全相同；$[0,\\pi)$ 中 $f(x)>0$ 的長度為 $1.0472$，$[0,\\pi/2]$ 的最小值為 $-2.000$，並逐點確認 $f\\left(\\dfrac\\pi3-x\\right)=f(x)$。"
+    }
+   ]
+  },
+  {
+   "key": "t02",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=9$、$\\overline{AC}=15$，且 $\\angle B=2\\angle C$，則 $\\overline{BC}=$＿＿＿。",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "1",
+       "6"
+      ]
+     },
+     "skills": [
+      "law_sines",
+      "law_cosines",
+      "double_half"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "令 $\\angle C=\\theta$，$\\angle B=2\\theta$。正弦定理：$\\dfrac{15}{\\sin2\\theta}=\\dfrac9{\\sin\\theta}$。",
+      "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$，得 $2\\cos\\theta=\\dfrac{15}9$，$\\cos\\theta=\\dfrac56$。",
+      "設 $\\overline{BC}=x$，對 $\\angle C$ 用餘弦定理：$81=225+x^2-25x$，$x^2-25x+144=0$，$x=9$ 或 $16$。",
+      "檢查 $x=9$：這時 $\\overline{AB}=\\overline{BC}$，$\\angle A=\\angle C=\\theta$，內角和 $4\\theta=180^\\circ$，$\\theta=45^\\circ$，與 $\\cos\\theta=\\dfrac56$ 矛盾，不合。所以 $\\overline{BC}=16$。"
+     ],
+     "mistake": "二次方程式解出兩個根，沒有代回 $\\angle B=2\\angle C$ 檢查，寫成 $9$。",
+     "hints": [
+      "角有倍數關係，先用正弦定理加倍角公式（數學A 內容）求 $\\cos C$。",
+      "求出 $\\cos C$ 後，設 $\\overline{BC}=x$，對 $\\angle C$ 用餘弦定理列出 $x$ 的二次方程式。",
+      "解出兩個 $x$ 後，逐一算出角度，檢查是否真的符合 $\\angle B=2\\angle C$。"
+     ],
+     "check": "第二種解法：作 $\\angle B$ 的平分線交 $\\overline{AC}$ 於 $D$，$\\triangle ABD\\sim\\triangle ACB$，得 $\\overline{AC}^2=\\overline{AB}(\\overline{AB}+\\overline{BC})$，$225=9(9+x)$，$x=16$。"
+    }
+   ]
+  },
+  {
+   "key": "t03",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $0\\le x\\le2\\pi$ 的範圍內，滿足 $\\sin2x>\\cos x$ 的 $x$ 形成若干個不相連的區間。試問這些區間的長度總和為何？",
+     "options": {
+      "1": "$\\dfrac\\pi3$",
+      "2": "$\\dfrac{2\\pi}3$",
+      "3": "$\\dfrac{5\\pi}6$",
+      "4": "$\\pi$",
+      "5": "$\\dfrac{4\\pi}3$"
+     },
+     "answer": "4",
+     "skills": [
+      "trig_eq",
+      "double_half"
+     ],
+     "est_p": 0.27,
+     "steps": [
+      "移項：$2\\sin x\\cos x-\\cos x>0$，即 $\\cos x(2\\sin x-1)>0$，兩個因式同號。",
+      "同為正：$\\cos x>0$ 且 $\\sin x>\\dfrac12$，得 $\\dfrac\\pi6<x<\\dfrac\\pi2$，長度 $\\dfrac\\pi3$。",
+      "同為負：$\\cos x<0$ 且 $\\sin x<\\dfrac12$，得 $\\dfrac{5\\pi}6<x<\\dfrac{3\\pi}2$，長度 $\\dfrac{2\\pi}3$。",
+      "總和 $\\pi$。"
+     ],
+     "option_notes": {
+      "1": "只討論 $\\cos x>0$ 的情形，漏了 $\\cos x<0$。",
+      "2": "兩邊直接約掉 $\\cos x$，只解 $\\sin x>\\dfrac12$；沒有考慮 $\\cos x$ 的正負。",
+      "3": "$\\cos x<0$ 時只取第三象限，漏了第二象限中 $\\sin x<\\dfrac12$ 的 $\\dfrac{5\\pi}6$ 到 $\\pi$。",
+      "4": "正確：$\\left(\\dfrac\\pi6,\\dfrac\\pi2\\right)$ 與 $\\left(\\dfrac{5\\pi}6,\\dfrac{3\\pi}2\\right)$，長度 $\\dfrac\\pi3+\\dfrac{2\\pi}3$。",
+      "5": "約掉 $\\cos x$ 時不管正負都把不等號反向，解成 $\\sin x<\\dfrac12$。"
+     },
+     "mistake": "不等式兩邊同除以 $\\cos x$；它可能是正、負或 0，不能直接除。",
+     "hints": [
+      "用 $\\sin2x=2\\sin x\\cos x$（數學A 內容）換成同一個角，再移項。",
+      "提出公因式 $\\cos x$，不要約掉。",
+      "分「兩個都正」與「兩個都負」，在單位圓上找範圍。"
+     ],
+     "check": "程式把 $[0,2\\pi]$ 細分一百萬等分，成立的比例乘以 $2\\pi$ 得 $3.1416$，並印出兩個區間端點 $0.5236,1.5708,2.6180,4.7124$。"
+    }
+   ]
+  },
+  {
+   "key": "t04",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $k$ 為實數，考慮方程式 $|2\\sin x-1|=k$，其中 $0\\le x\\le2\\pi$。試選出正確的選項。",
+     "options": {
+      "1": "若方程式有實數解，則 $k$ 的最大值為 $1$",
+      "2": "當 $k=1$ 時，方程式恰有 $4$ 個相異實數解",
+      "3": "當 $0<k<1$ 時，方程式所有相異實數解的和為 $2\\pi$",
+      "4": "可以找到 $k$ 使得方程式恰有 $3$ 個相異實數解",
+      "5": "當 $1<k<3$ 時，方程式所有相異實數解的和為 $3\\pi$"
+     },
+     "answer": [
+      "2",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "trig_eq",
+      "trig_graph"
+     ],
+     "est_p": 0.19,
+     "steps": [
+      "$|2\\sin x-1|=k$（$k\\ge0$）等於 $\\sin x=\\dfrac{1+k}2$ 或 $\\sin x=\\dfrac{1-k}2$。$2\\sin x-1$ 的範圍是 $[-3,1]$，取絕對值後是 $[0,3]$，(1) 錯。",
+      "$k=1$：$\\sin x=1$（$x=\\dfrac\\pi2$）或 $\\sin x=0$（$x=0,\\pi,2\\pi$），共 $4$ 個，(2) 對。",
+      "$0<k<1$：兩個正弦值都在 $0$ 與 $1$ 之間，每一個在 $(0,\\pi)$ 有一對解，對稱於 $x=\\dfrac\\pi2$，和為 $\\pi$；總和 $2\\pi$，(3) 對。",
+      "$1<k<3$：$\\dfrac{1+k}2>1$ 無解，$\\dfrac{1-k}2$ 在 $-1$ 與 $0$ 之間，兩解對稱於 $x=\\dfrac{3\\pi}2$，和為 $3\\pi$，(5) 對。",
+      "其餘：$k=0$ 有 $2$ 個、$k=3$ 有 $1$ 個、$k<0$ 或 $k>3$ 沒有。沒有任何 $k$ 是 $3$ 個，(4) 錯。"
+     ],
+     "option_notes": {
+      "1": "錯。$\\sin x=-1$ 時 $|{-2}-1|=3$，$k$ 最大可以到 $3$。",
+      "2": "對。$\\sin x=1$ 有 $1$ 個，$\\sin x=0$ 有 $0,\\pi,2\\pi$ 三個。",
+      "3": "對。$\\sin x=\\dfrac{1\\pm k}2$ 都在 $0$ 與 $1$ 之間，各有兩解，每一對的和是 $\\pi$。",
+      "4": "錯。解的個數只有 $0,1,2,4$ 四種。",
+      "5": "對。只有 $\\sin x=\\dfrac{1-k}2<0$ 有解，兩解對稱於 $x=\\dfrac{3\\pi}2$，和為 $3\\pi$。"
+     },
+     "mistake": "$k=1$ 時忘了端點 $x=0$ 與 $x=2\\pi$ 都在範圍內。",
+     "hints": [
+      "先去絕對值，變成兩個關於 $\\sin x$ 的方程式。",
+      "分 $k=0$、$0<k<1$、$k=1$、$1<k<3$、$k=3$ 討論。",
+      "求和不必算角度：用對稱軸 $x=\\dfrac\\pi2$ 或 $x=\\dfrac{3\\pi}2$ 配對。"
+     ],
+     "check": "程式對 $k=0,0.3,0.7,1,1.5,2.5,3$ 分別求出所有解，個數為 $2,4,4,4,2,2,1$，和分別為 $\\pi,2\\pi,2\\pi,\\dfrac{7\\pi}2,3\\pi,3\\pi,\\dfrac{3\\pi}2$。"
+    }
+   ]
+  },
+  {
+   "key": "t05",
+   "tier": "top",
+   "stem": "如圖，某機械裝置的曲柄 $\\overline{OP}$ 長 $3$ 公分，可繞 $O$ 點旋轉；連桿 $\\overline{PQ}$ 長 $7$ 公分，$Q$ 點只能在通過 $O$ 點的水平軌道上滑動，且始終在 $O$ 點右側。令 $\\angle POQ=\\theta$。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/trig/t05.svg",
+     "alt": "以 O 為圓心的虛線圓，曲柄 OP 標示 3，連桿 PQ 標示 7，Q 在通過 O 的水平軌道上，角 POQ 標示為 θ。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "當 $\\angle OQP$ 為最大時，$\\overline{OQ}=$＿＿＿公分。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square\\square}",
+      "cells": [
+       "2",
+       "1",
+       "0"
+      ]
+     },
+     "skills": [
+      "law_sines"
+     ],
+     "est_p": 0.29,
+     "steps": [
+      "在 $\\triangle OPQ$ 中用正弦定理：$\\dfrac3{\\sin\\angle OQP}=\\dfrac7{\\sin\\theta}$，$\\sin\\angle OQP=\\dfrac{3\\sin\\theta}7$。",
+      "$\\overline{OP}<\\overline{PQ}$，所以 $\\angle OQP$ 一定是銳角，正弦越大角越大。$\\theta=90^\\circ$ 時最大。",
+      "這時 $\\triangle OPQ$ 在 $O$ 為直角：$\\overline{OQ}=\\sqrt{49-9}=\\sqrt{40}=2\\sqrt{10}$。"
+     ],
+     "mistake": "以為 $\\overline{PQ}$ 與圓相切時角最大，取 $\\angle OPQ=90^\\circ$，得到 $\\sqrt{58}$；$\\overline{PQ}$ 固定，$Q$ 會跟著動，和「固定 $Q$ 看圓」的情形不同。",
+     "hints": [
+      "$\\triangle OPQ$ 中固定不變的是哪兩邊？",
+      "用正弦定理把 $\\sin\\angle OQP$ 寫成 $\\sin\\theta$ 的倍數。",
+      "哪一個 $\\theta$ 讓 $\\sin\\theta$ 最大？這時 $\\overline{PQ}$ 在三角形裡是什麼邊？再求 $\\overline{OQ}$。"
+     ],
+     "check": "程式讓 $\\theta$ 從 $1^\\circ$ 到 $179^\\circ$ 逐步計算 $\\angle OQP$，在 $90^\\circ$ 時最大（約 $25.4^\\circ$），$\\overline{OQ}\\approx6.3246=2\\sqrt{10}$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "stem": "設 $0^\\circ<\\theta<90^\\circ$。令曲柄轉到 $\\theta$ 時 $\\overline{OQ}=x$，轉到 $180^\\circ-\\theta$ 時 $\\overline{OQ}=y$。試說明 $xy$ 為定值；又若 $x-y=4$，試求 $\\cos\\theta$ 之值。（非選擇題）",
+     "model_answer": "對 $\\triangle OPQ$ 用餘弦定理：$49=9+x^2-6x\\cos\\theta$，即 $x^2-6x\\cos\\theta-40=0$，取正根 $x=3\\cos\\theta+\\sqrt{9\\cos^2\\theta+40}$。把 $\\theta$ 換成 $180^\\circ-\\theta$，$\\cos$ 變號，得 $y=-3\\cos\\theta+\\sqrt{9\\cos^2\\theta+40}$。所以 $xy=(9\\cos^2\\theta+40)-9\\cos^2\\theta=40$，為定值。又 $x-y=6\\cos\\theta=4$，得 $\\cos\\theta=\\dfrac23$。",
+     "self_check": [
+      "有用餘弦定理列出 $x$（或 $x$、$y$ 各一個）的方程式。",
+      "有說明 $\\cos(180^\\circ-\\theta)=-\\cos\\theta$，而且只取正根。",
+      "有完整推出 $xy=40$，不是只代幾個角度驗證。",
+      "有得到 $x-y=6\\cos\\theta$ 並求出 $\\cos\\theta=\\dfrac23$。"
+     ],
+     "skills": [
+      "law_cosines",
+      "general_angle"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "餘弦定理：$7^2=3^2+x^2-2\\cdot3x\\cos\\theta$，$x^2-6x\\cos\\theta-40=0$；同理 $y^2+6y\\cos\\theta-40=0$。",
+      "各取正根：$x=3\\cos\\theta+\\sqrt{9\\cos^2\\theta+40}$，$y=-3\\cos\\theta+\\sqrt{9\\cos^2\\theta+40}$。",
+      "相乘是平方差：$xy=40$。",
+      "相減：$x-y=6\\cos\\theta=4$，$\\cos\\theta=\\dfrac23$。"
+     ],
+     "mistake": "把 $\\cos(180^\\circ-\\theta)$ 寫成 $\\cos\\theta$，得到 $x=y$。",
+     "hints": [
+      "兩個位置各列一次餘弦定理。",
+      "解出兩個正根，觀察它們的形式只差一個正負號。",
+      "相乘時用平方差公式，看 $\\cos\\theta$ 會不會消掉；相減時看根號那一項怎麼了。"
+     ],
+     "check": "幾何驗算：以 $P$ 為圓心、$7$ 為半徑的圓交直線 $OQ$ 於兩點，到 $O$ 的距離正是 $x$、$y$，由圓內冪性質 $xy=7^2-3^2=40$。數值代 $\\theta=60^\\circ$：$x=8$、$y=5$。"
+    }
+   ]
+  },
+  {
+   "key": "t06",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在 $\\triangle ABC$ 中，$\\angle ACB=60^\\circ$，$P$ 為 $\\triangle ABC$ 內部一點，滿足 $\\angle APB=\\angle BPC=\\angle CPA=120^\\circ$。若 $\\overline{PA}=4$、$\\overline{PB}=9$，則 $\\triangle ABC$ 的面積為＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\frac{\\square\\square\\sqrt{\\square}}{\\square}",
+      "cells": [
+       "5",
+       "7",
+       "3",
+       "2"
+      ]
+     },
+     "skills": [
+      "triangle_area",
+      "law_cosines"
+     ],
+     "est_p": 0.12,
+     "steps": [
+      "先求 $\\overline{PC}$。令 $\\angle PCA=\\alpha$，則 $\\angle PCB=60^\\circ-\\alpha$；在 $\\triangle PCA$ 中 $\\angle PAC=180^\\circ-120^\\circ-\\alpha=60^\\circ-\\alpha$。",
+      "所以 $\\angle PAC=\\angle PCB$，又 $\\angle CPA=\\angle BPC=120^\\circ$，$\\triangle PAC\\sim\\triangle PCB$。",
+      "$\\dfrac{\\overline{PA}}{\\overline{PC}}=\\dfrac{\\overline{PC}}{\\overline{PB}}$，$\\overline{PC}^2=4\\cdot9=36$，$\\overline{PC}=6$。",
+      "面積是三塊的和：$\\dfrac12\\sin120^\\circ(4\\cdot9+9\\cdot6+6\\cdot4)=\\dfrac{\\sqrt3}4\\cdot114=\\dfrac{57\\sqrt3}2$。"
+     ],
+     "mistake": "把 $\\triangle ABC$ 當成正三角形，或以為 $P$ 平分 $\\angle ACB$。",
+     "hints": [
+      "三塊小三角形在 $P$ 的夾角都是 $120^\\circ$，只差 $\\overline{PC}$ 就能算面積。",
+      "設 $\\angle PCA=\\alpha$，把 $\\triangle PCA$、$\\triangle PCB$ 的其他角都寫出來，比較看看。",
+      "先證明 $\\triangle PCA$ 與 $\\triangle PCB$ 相似求 $\\overline{PC}$，再把大三角形切成三塊算面積。"
+     ],
+     "check": "不用相似的第二種算法：設 $\\overline{PC}=t$，用餘弦定理寫三邊平方 $133$、$t^2+9t+81$、$t^2+4t+16$，代入 $\\cos60^\\circ$ 解得 $t=6$；再由 $\\dfrac12\\overline{CA}\\cdot\\overline{CB}\\sin60^\\circ=\\dfrac12\\sqrt{76\\cdot171}\\cdot\\dfrac{\\sqrt3}2=\\dfrac{57\\sqrt3}2$。"
+    }
+   ]
+  },
+  {
+   "key": "t07",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在 $\\triangle ABC$ 中，$\\angle C=60^\\circ$、$\\overline{AB}=\\sqrt3$。試問 $\\overline{BC}+2\\,\\overline{AC}$ 的最大值為何？",
+     "options": {
+      "1": "$5$",
+      "2": "$3\\sqrt3$",
+      "3": "$2\\sqrt7$",
+      "4": "$6$",
+      "5": "$4+2\\sqrt3$"
+     },
+     "answer": "3",
+     "skills": [
+      "law_sines",
+      "sum_diff",
+      "superpose"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "正弦定理：$2R=\\dfrac{\\sqrt3}{\\sin60^\\circ}=2$，所以 $\\overline{BC}=2\\sin A$、$\\overline{AC}=2\\sin B$，且 $B=120^\\circ-A$。",
+      "$\\overline{BC}+2\\overline{AC}=2\\sin A+4\\sin(120^\\circ-A)$。",
+      "展開 $4\\sin(120^\\circ-A)=2\\sqrt3\\cos A+2\\sin A$，總和為 $4\\sin A+2\\sqrt3\\cos A$。",
+      "疊合後最大為 $\\sqrt{16+12}=2\\sqrt7$，發生在 $\\tan A=\\dfrac4{2\\sqrt3}=\\dfrac2{\\sqrt3}$（最高點時 $\\sin A$、$\\cos A$ 的比等於兩個係數的比），$A\\approx49.1^\\circ$，在 $0^\\circ$ 到 $120^\\circ$ 之間，可以達到。"
+     ],
+     "option_notes": {
+      "1": "讓 $\\overline{AC}$ 取最大值 $2$（這時 $\\overline{BC}=1$）；一項最大時，總和不一定最大。",
+      "2": "直接假設正三角形時最大；兩邊的係數是 $1$ 和 $2$，並不對稱。",
+      "3": "正確：化成 $4\\sin A+2\\sqrt3\\cos A$，振幅 $\\sqrt{16+12}$。",
+      "4": "讓 $\\overline{BC}$ 與 $\\overline{AC}$ 同時取最大值 $2$；兩者不能同時發生。",
+      "5": "把 $4\\sin A+2\\sqrt3\\cos A$ 的兩個係數直接相加，沒有用 $\\sqrt{a^2+b^2}$。"
+     },
+     "mistake": "看到最大值就猜正三角形，沒有注意 $\\overline{AC}$ 前面有 2。",
+     "hints": [
+      "一邊和它的對角已知，正弦定理可以把另外兩邊都寫成角的函數。",
+      "$2R=2$，令 $\\angle A$ 為變數，$\\angle B=120^\\circ-\\angle A$，用差角公式展開（數學A 內容）。",
+      "展開後把 $\\sin A$ 的同類項合併，再疊合求振幅，並檢查最高點的角在不在範圍內。"
+     ],
+     "check": "程式讓 $A$ 從 $0^\\circ$ 到 $120^\\circ$ 掃描，最大值 $5.29150=2\\sqrt7$，發生在約 $49.11^\\circ$。"
+    }
+   ]
+  },
+  {
+   "key": "t08",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "在 $\\triangle ABC$ 中，$\\angle A=60^\\circ$、$\\overline{BC}=6$。試選出正確的選項。",
+     "options": {
+      "1": "$\\triangle ABC$ 的外接圓半徑為 $2\\sqrt3$",
+      "2": "$\\overline{AB}$ 的長可能為 $7$",
+      "3": "$\\overline{AB}+\\overline{AC}$ 的最大值為 $12$",
+      "4": "$\\triangle ABC$ 的面積可能為 $16$",
+      "5": "若 $\\overline{AB}=2\\sqrt6$，則這樣的三角形恰有一種"
+     },
+     "answer": [
+      "1",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "law_sines",
+      "law_cosines",
+      "triangle_area"
+     ],
+     "est_p": 0.25,
+     "steps": [
+      "$2R=\\dfrac6{\\sin60^\\circ}=4\\sqrt3$，(1) 對。三角形的邊都是外接圓的弦，$\\overline{AB}\\le4\\sqrt3<7$，(2) 錯。",
+      "令 $\\overline{AC}=b,\\overline{AB}=c$。餘弦定理：$36=b^2+c^2-bc=(b+c)^2-3bc$。",
+      "由 $bc\\le\\dfrac{(b+c)^2}4$ 得 $36\\ge\\dfrac{(b+c)^2}4$，$b+c\\le12$，$b=c=6$ 時成立，(3) 對。",
+      "又 $36=b^2+c^2-bc\\ge2bc-bc=bc$，面積 $\\dfrac{\\sqrt3}4bc\\le9\\sqrt3<16$，(4) 錯。",
+      "$\\overline{AB}=2\\sqrt6$ 時 $\\sin C=\\dfrac{2\\sqrt6}{4\\sqrt3}=\\dfrac{\\sqrt2}2$，$C=45^\\circ$ 或 $135^\\circ$；$135^\\circ$ 與 $A=60^\\circ$ 不能並存，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對。$2R=\\dfrac6{\\sin60^\\circ}=4\\sqrt3$。",
+      "2": "錯。$\\overline{AB}=4\\sqrt3\\sin C\\le4\\sqrt3\\approx6.93$，邊長不能超過外接圓直徑。",
+      "3": "對。$36=(b+c)^2-3bc\\ge\\dfrac{(b+c)^2}4$，正三角形時等於 $12$。",
+      "4": "錯。$bc\\le36$，面積最大 $\\dfrac{\\sqrt3}4\\cdot36=9\\sqrt3\\approx15.59$。",
+      "5": "對。$\\sin C=\\dfrac{\\sqrt2}2$，但 $\\angle C=135^\\circ$ 時 $60^\\circ+135^\\circ>180^\\circ$，只剩 $45^\\circ$。"
+     },
+     "mistake": "以為 $\\angle C$ 由正弦值求出一定有兩種三角形，沒有用內角和檢查。",
+     "hints": [
+      "一邊和它的對角固定，外接圓就固定了，$A$ 在圓弧上移動；(1)、(2) 先求半徑，再想弦長最大是多少。",
+      "(3)(4) 用餘弦定理寫出 $b+c$ 與 $bc$ 的關係，再用算幾不等式。",
+      "(5) 求出 $\\sin C$ 後，兩個角都要和 $60^\\circ$ 相加檢查。"
+     ],
+     "check": "程式讓 $\\angle C$ 在 $(0^\\circ,120^\\circ)$ 掃描：$\\overline{AB}$ 最大 $6.928$、$b+c$ 最大 $12.000$、面積最大 $15.588$；$\\overline{AB}=2\\sqrt6$ 只出現一次。"
+    }
+   ]
+  },
+  {
+   "key": "t09",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/trig/t09.svg",
+     "alt": "三條水平平行線由上到下為 L1、L2、L3，間距標示 1 與 5；三角形 ABC 的頂點 A 在 L2、B 在 L1、C 在 L3，角 A 標示 60 度。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "如圖，$L_1$、$L_2$、$L_3$ 為同一平面上的三條平行線，$L_2$ 在 $L_1$ 與 $L_3$ 之間，$L_1$ 與 $L_2$ 的距離為 $1$，$L_2$ 與 $L_3$ 的距離為 $5$。$A$、$B$、$C$ 三點分別在 $L_2$、$L_1$、$L_3$ 上，滿足 $\\angle BAC=60^\\circ$ 且 $\\overline{AC}=2\\,\\overline{AB}$。[[FIG:1]] 則 $\\overline{BC}=$＿＿＿。（化為最簡根式）",
+     "fill": {
+      "template": "\\sqrt{\\square\\square}",
+      "cells": [
+       "3",
+       "9"
+      ]
+     },
+     "skills": [
+      "sum_diff",
+      "trig_ratio",
+      "law_cosines"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "設 $\\overline{AB}=s$、$\\overline{AC}=2s$，$\\overline{AB}$ 與 $L_2$ 的夾角為 $\\alpha$，則 $\\overline{AC}$ 與 $L_2$ 的夾角為 $60^\\circ-\\alpha$。",
+      "看平行線的距離：$s\\sin\\alpha=1$、$2s\\sin(60^\\circ-\\alpha)=5$。",
+      "展開第二式：$\\sqrt3s\\cos\\alpha-s\\sin\\alpha=5$，代入 $s\\sin\\alpha=1$，得 $s\\cos\\alpha=\\dfrac6{\\sqrt3}=2\\sqrt3$。",
+      "$s^2=(s\\sin\\alpha)^2+(s\\cos\\alpha)^2=1+12=13$。",
+      "餘弦定理：$\\overline{BC}^2=s^2+4s^2-2\\cdot s\\cdot2s\\cdot\\dfrac12=3s^2=39$，$\\overline{BC}=\\sqrt{39}$。"
+     ],
+     "mistake": "把 $\\overline{BC}$ 當成和平行線垂直，直接說長度是 $1+5=6$。",
+     "hints": [
+      "$\\angle BAC=60^\\circ$ 被 $L_2$ 分成兩個角。",
+      "設 $\\overline{AB}=s$，其中一個角是 $\\alpha$，把兩個距離寫成 $s\\sin\\alpha$ 和 $2s\\sin(60^\\circ-\\alpha)$。",
+      "用差角公式（數學A 內容）展開第二式求 $s\\cos\\alpha$，和 $s\\sin\\alpha$ 平方相加得 $s^2$，再用餘弦定理求 $\\overline{BC}$。"
+     ],
+     "check": "用坐標驗算：$A(0,0)$、$B(2\\sqrt3,1)$、$C(3\\sqrt3,-5)$，$\\overline{AB}^2=13$、$\\overline{AC}^2=52$、$\\overline{BC}^2=39$；$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=13=\\sqrt{13}\\cdot\\sqrt{52}\\cdot\\dfrac12$，夾角為 $60^\\circ$。"
+    }
+   ]
+  },
+  {
+   "key": "t10",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "假設某三相發電機的三條線路，電壓（適當單位）分別為 $f_1(x)=\\sin x$、$f_2(x)=\\sin\\left(x+\\dfrac{2\\pi}3\\right)$、$f_3(x)=\\sin\\left(x+\\dfrac{4\\pi}3\\right)$，其中 $x$ 為實數。試選出正確的選項。",
+     "options": {
+      "1": "對任意實數 $x$，$f_1(x)+f_2(x)+f_3(x)=0$",
+      "2": "$y=f_1(x)$ 的圖形向右平移 $\\dfrac{2\\pi}3$ 單位可得 $y=f_2(x)$ 的圖形",
+      "3": "$f_1(x)+f_2(x)$ 的最大值為 $1$",
+      "4": "$f_1(x)-f_2(x)$ 的最大值為 $\\sqrt3$",
+      "5": "對任意實數 $x$，$[f_1(x)]^2+[f_2(x)]^2+[f_3(x)]^2=\\dfrac32$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "sum_diff",
+      "superpose",
+      "double_half"
+     ],
+     "est_p": 0.18,
+     "steps": [
+      "展開：$f_2=-\\dfrac12\\sin x+\\dfrac{\\sqrt3}2\\cos x$，$f_3=-\\dfrac12\\sin x-\\dfrac{\\sqrt3}2\\cos x$。三式相加為 $0$，(1) 對。",
+      "由 (1)，$f_1+f_2=-f_3$，最大值 $1$，(3) 對。",
+      "$f_1-f_2=\\dfrac32\\sin x-\\dfrac{\\sqrt3}2\\cos x$，最大值 $\\sqrt{\\dfrac94+\\dfrac34}=\\sqrt3$，(4) 對。",
+      "平方和：$\\sin^2x+2\\left(\\dfrac14\\sin^2x+\\dfrac34\\cos^2x\\right)=\\dfrac32\\sin^2x+\\dfrac32\\cos^2x=\\dfrac32$，(5) 對。",
+      "$f_2(x)=f_1\\left(x+\\dfrac{2\\pi}3\\right)$ 是向左平移，(2) 錯；向右平移 $\\dfrac{2\\pi}3$ 得 $\\sin\\left(x-\\dfrac{2\\pi}3\\right)=\\sin\\left(x+\\dfrac{4\\pi}3\\right)=f_3(x)$。"
+     ],
+     "option_notes": {
+      "1": "對。$f_2(x)+f_3(x)=2\\sin x\\cos\\dfrac{2\\pi}3=-\\sin x$，和 $f_1(x)$ 抵消。",
+      "2": "錯。$x$ 換成 $x+\\dfrac{2\\pi}3$ 是向左平移 $\\dfrac{2\\pi}3$；向右平移得到的是 $f_3(x)$。",
+      "3": "對。$f_1(x)+f_2(x)=-f_3(x)$，振幅是 $1$，不是 $2$。",
+      "4": "對。$f_1(x)-f_2(x)=\\dfrac32\\sin x-\\dfrac{\\sqrt3}2\\cos x$，振幅 $\\sqrt{\\dfrac94+\\dfrac34}=\\sqrt3$。",
+      "5": "對。用 $\\sin^2u=\\dfrac{1-\\cos2u}2$，三個餘弦項的和是 $0$。"
+     },
+     "mistake": "把兩個振幅 $1$ 的波相加，直接說最大值是 $2$。",
+     "hints": [
+      "先用和角公式（數學A 內容）把 $f_2$、$f_3$ 都寫成 $\\sin x$、$\\cos x$ 的組合。",
+      "(2) 向右平移時，式子裡的 $x$ 要換成什麼？(3) 用三式相加的結果改寫 $f_1+f_2$。",
+      "$f_1-f_2$ 用疊合求振幅；平方和直接展開整理。"
+     ],
+     "check": "程式取一千個隨機 $x$：$f_1+f_2+f_3$ 的大小都小於 $10^{-15}$，平方和都是 $1.5$；$f_1+f_2$ 與 $f_1-f_2$ 的最大值為 $1.0000$、$1.7321$。"
+    }
+   ]
+  },
+  {
+   "key": "t11",
+   "tier": "top",
+   "stem": "如圖，某社區有一塊扇形空地 $OAB$，半徑為 $6$ 公尺，圓心角 $\\angle AOB=60^\\circ$。今計畫在空地內鋪設矩形木棧板 $PQRS$，其中 $Q$、$R$ 在 $\\overline{OA}$ 上，$S$ 在 $\\overline{OB}$ 上，$P$ 在圓弧上。令 $\\angle POA=\\theta$，$0^\\circ<\\theta<60^\\circ$。[[FIG:1]] 根據上述，試回答下列問題。（本題組用到倍角與疊合，為數學A 內容）",
+   "figures": [
+    {
+     "src": "figures/trig/t11.svg",
+     "alt": "圓心角 60 度的扇形 OAB，矩形 PQRS 的 Q、R 在半徑 OA 上，S 在半徑 OB 上，P 在圓弧上，角 POA 標示為 θ。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "當 $\\theta=15^\\circ$ 時，矩形 $PQRS$ 的面積為＿＿＿平方公尺。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\square-\\square\\sqrt{\\square}",
+      "cells": [
+       "1",
+       "8",
+       "6",
+       "3"
+      ]
+     },
+     "skills": [
+      "trig_ratio",
+      "double_half"
+     ],
+     "est_p": 0.27,
+     "steps": [
+      "$\\overline{PQ}=6\\sin\\theta$、$\\overline{OQ}=6\\cos\\theta$。$S$ 在 $\\overline{OB}$ 上，$\\overline{RS}=\\overline{PQ}$，所以 $\\overline{OR}=\\dfrac{6\\sin\\theta}{\\tan60^\\circ}=2\\sqrt3\\sin\\theta$。",
+      "面積 $=6\\sin\\theta(6\\cos\\theta-2\\sqrt3\\sin\\theta)=36\\sin\\theta\\cos\\theta-12\\sqrt3\\sin^2\\theta$。",
+      "化成 $2\\theta$：$18\\sin2\\theta-6\\sqrt3(1-\\cos2\\theta)$。",
+      "$\\theta=15^\\circ$：$18\\cdot\\dfrac12-6\\sqrt3\\left(1-\\dfrac{\\sqrt3}2\\right)=9-6\\sqrt3+9=18-6\\sqrt3$。"
+     ],
+     "mistake": "把 $\\overline{OQ}$ 當成矩形的長，忘了扣掉 $\\overline{OR}$，得到 $9$。",
+     "hints": [
+      "矩形的長是 $\\overline{RQ}=\\overline{OQ}-\\overline{OR}$，兩段分別在哪個直角三角形裡？",
+      "$\\overline{OR}=\\dfrac{\\overline{SR}}{\\tan60^\\circ}$，而 $\\overline{SR}=\\overline{PQ}=6\\sin\\theta$。",
+      "把面積寫成 $\\theta$ 的式子，用倍角公式化成 $2\\theta$，再代入角度。"
+     ],
+     "check": "用坐標數值計算：$\\theta=15^\\circ$ 時高 $1.5529$、長 $4.8990$，面積 $7.6077$，等於 $18-6\\sqrt3$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "矩形 $PQRS$ 面積的最大值為＿＿＿平方公尺。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "6",
+       "3"
+      ]
+     },
+     "skills": [
+      "superpose",
+      "double_half"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "面積 $=18\\sin2\\theta+6\\sqrt3\\cos2\\theta-6\\sqrt3$。",
+      "前兩項疊合：振幅 $\\sqrt{324+108}=\\sqrt{432}=12\\sqrt3$，即 $12\\sqrt3\\sin(2\\theta+30^\\circ)$。",
+      "$0^\\circ<\\theta<60^\\circ$ 時 $2\\theta+30^\\circ$ 介於 $30^\\circ$ 與 $150^\\circ$，可以等於 $90^\\circ$（$\\theta=30^\\circ$）。",
+      "最大面積 $12\\sqrt3-6\\sqrt3=6\\sqrt3$（平方公尺）。"
+     ],
+     "mistake": "只寫振幅 $12\\sqrt3$，忘了減掉常數 $6\\sqrt3$。",
+     "hints": [
+      "把上一題的面積式全部化成 $2\\theta$（數學A 內容）。",
+      "$a\\sin2\\theta+b\\cos2\\theta$ 可以疊合成一個正弦，振幅是 $\\sqrt{a^2+b^2}$。還要檢查 $\\theta$ 的範圍內取不取得到最大值。",
+      "把兩項的係數代入振幅公式，別漏掉後面的常數項；再看疊合後的角能不能等於 $90^\\circ$。"
+     ],
+     "check": "程式讓 $\\theta$ 從 $0^\\circ$ 到 $60^\\circ$ 掃描，最大面積 $10.3923=6\\sqrt3$，發生在 $30^\\circ$。"
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "stem": "當 $\\theta=10^\\circ$ 時，矩形 $PQRS$ 的面積為 $k$ 平方公尺。試問 $\\theta$ 為下列哪一個角度時，面積也是 $k$ 平方公尺？",
+     "options": {
+      "1": "$20^\\circ$",
+      "2": "$25^\\circ$",
+      "3": "$30^\\circ$",
+      "4": "$40^\\circ$",
+      "5": "$50^\\circ$"
+     },
+     "answer": "5",
+     "skills": [
+      "trig_eq",
+      "superpose"
+     ],
+     "est_p": 0.29,
+     "steps": [
+      "面積 $=12\\sqrt3\\sin(2\\theta+30^\\circ)-6\\sqrt3$。$\\theta=10^\\circ$ 時，角為 $50^\\circ$。",
+      "$\\sin50^\\circ=\\sin130^\\circ$，令 $2\\theta+30^\\circ=130^\\circ$，得 $\\theta=50^\\circ$。",
+      "也可以看對稱：面積在 $\\theta=30^\\circ$ 最大，$10^\\circ$ 的對稱位置是 $50^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "以為 $\\theta$ 變兩倍面積會回到原值；面積在 $30^\\circ$ 之前一直變大。",
+      "2": "算出 $2\\theta+30^\\circ=50^\\circ$ 後，直接把 $50^\\circ$ 除以 2。",
+      "3": "這是面積最大的角度。",
+      "4": "把 $\\sin$ 相等當成兩角互餘：$90^\\circ-50^\\circ=40^\\circ$。",
+      "5": "正確：$2\\theta+30^\\circ=50^\\circ$ 與 $130^\\circ$ 的正弦相等，$\\theta=50^\\circ$。"
+     },
+     "mistake": "把「正弦相等」記成兩角互餘；應該是兩角互補。",
+     "hints": [
+      "用疊合後的式子，不必算出 $k$。",
+      "$\\sin u=\\sin(180^\\circ-u)$。",
+      "先把 $\\theta=10^\\circ$ 代入，看疊合式括號裡的角是多少；找出正弦相同的另一個角，再換回 $\\theta$。"
+     ],
+     "check": "程式計算面積：$\\theta=10^\\circ$ 與 $50^\\circ$ 都是 $5.5296$，其他四個選項分別為 $20^\\circ$：$9.1388$、$25^\\circ$：$10.0765$、$30^\\circ$：$10.3923$、$40^\\circ$：$9.1388$。"
+    }
+   ]
+  },
+  {
+   "key": "t12",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $\\triangle ABC$ 為銳角三角形，$\\angle A=60^\\circ$、$\\overline{AC}=4$。試問 $\\overline{BC}$ 長的可能範圍為下列哪一個選項？",
+     "options": {
+      "1": "$2\\sqrt3<\\overline{BC}<4\\sqrt3$",
+      "2": "$4<\\overline{BC}<4\\sqrt3$",
+      "3": "$\\overline{BC}>2\\sqrt3$",
+      "4": "$0<\\overline{BC}<4\\sqrt3$",
+      "5": "$2\\sqrt3<\\overline{BC}<8$"
+     },
+     "answer": "1",
+     "skills": [
+      "law_sines",
+      "trig_ratio"
+     ],
+     "est_p": 0.28,
+     "steps": [
+      "$\\angle A=60^\\circ$ 已是銳角，還要 $\\angle B<90^\\circ$ 且 $\\angle C=120^\\circ-\\angle B<90^\\circ$，所以 $30^\\circ<\\angle B<90^\\circ$。",
+      "正弦定理：$\\overline{BC}=\\dfrac{4\\sin60^\\circ}{\\sin B}=\\dfrac{2\\sqrt3}{\\sin B}$。",
+      "$\\angle B$ 在 $30^\\circ$ 與 $90^\\circ$ 之間時，$\\dfrac12<\\sin B<1$，所以 $2\\sqrt3<\\overline{BC}<4\\sqrt3$。"
+     ],
+     "option_notes": {
+      "1": "正確：$30^\\circ<\\angle B<90^\\circ$，$\\overline{BC}=\\dfrac{2\\sqrt3}{\\sin B}$。",
+      "2": "誤以為 $\\overline{BC}$ 必須比 $\\overline{AC}$ 長；$\\angle B$ 可以大於 $60^\\circ$，這時 $\\overline{BC}<4$。",
+      "3": "只保證 $\\angle B<90^\\circ$，忘了 $\\angle C$ 也要小於 $90^\\circ$。",
+      "4": "只用 $\\angle B>30^\\circ$ 求出上界，下界隨便寫 $0$；$C$ 到直線 $AB$ 的距離是 $4\\sin60^\\circ=2\\sqrt3$，$\\overline{BC}$ 不可能比它短。",
+      "5": "把 $\\angle C=90^\\circ$ 時的斜邊 $\\overline{AB}=8$ 當成 $\\overline{BC}$ 的上界。"
+     },
+     "mistake": "只檢查一個角是銳角。銳角三角形要三個角都小於 $90^\\circ$。",
+     "hints": [
+      "把兩個臨界的直角三角形畫出來：$\\angle B=90^\\circ$ 和 $\\angle C=90^\\circ$。",
+      "$\\angle C=120^\\circ-\\angle B$ 也要小於 $90^\\circ$，先求出 $\\angle B$ 的範圍。",
+      "用正弦定理把 $\\overline{BC}$ 寫成 $\\sin B$ 的式子，再看 $\\sin B$ 的範圍與端點能不能取到。"
+     ],
+     "check": "第二種算法：令 $\\overline{AB}=x$，三個角都是銳角等於 $2<x<8$，$\\overline{BC}^2=x^2-4x+16$ 在這範圍內嚴格遞增，從 $12$ 到 $48$。"
+    }
+   ]
+  },
+  {
+   "key": "t13",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "水平地面上有一座鉛直的塔，塔底為 $H$，塔頂為 $D$。地面上 $A$、$B$、$C$、$H$ 四點依此順序在同一直線上，$\\overline{AB}=20$ 公尺、$\\overline{BC}=8$ 公尺。若從 $A$、$B$、$C$ 三點測得塔頂 $D$ 的仰角依序為 $\\theta$、$2\\theta$、$3\\theta$，則塔高 $\\overline{DH}=$＿＿＿公尺。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "5",
+       "7"
+      ]
+     },
+     "skills": [
+      "law_sines",
+      "law_cosines",
+      "double_half",
+      "trig_ratio"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "先找相等的角。在 $\\triangle ABD$ 中，$\\angle DBH=2\\theta$ 是外角，$\\angle ADB=2\\theta-\\theta=\\theta$，所以 $\\overline{BD}=\\overline{AB}=20$。同理 $\\angle BDC=3\\theta-2\\theta=\\theta$。",
+      "在 $\\triangle BCD$ 中，$\\overline{BC}$ 對 $\\theta$、$\\overline{CD}$ 對 $2\\theta$：$\\dfrac{\\overline{CD}}{\\sin2\\theta}=\\dfrac8{\\sin\\theta}$，得 $\\overline{CD}=16\\cos\\theta$。",
+      "再對 $\\angle BDC=\\theta$ 用餘弦定理：$8^2=20^2+(16\\cos\\theta)^2-2\\cdot20\\cdot16\\cos\\theta\\cdot\\cos\\theta=400-384\\cos^2\\theta$，$\\cos^2\\theta=\\dfrac78$。",
+      "$\\theta$ 是銳角，$\\cos\\theta=\\dfrac{\\sqrt7}{2\\sqrt2}$、$\\sin\\theta=\\dfrac1{2\\sqrt2}$，$\\sin2\\theta=2\\sin\\theta\\cos\\theta=\\dfrac{\\sqrt7}4$。",
+      "在直角三角形 $BHD$ 中，$\\overline{DH}=\\overline{BD}\\sin2\\theta=20\\cdot\\dfrac{\\sqrt7}4=5\\sqrt7$（公尺）。"
+     ],
+     "mistake": "仰角變成 2 倍，就以為正切或距離也成 2 倍，寫成 $\\tan2\\theta=2\\tan\\theta$。",
+     "hints": [
+      "把 $D$ 和 $A$、$B$、$C$ 都連起來，用外角求 $\\angle ADB$ 與 $\\angle BDC$。",
+      "由外角看出 $\\triangle ABD$ 是什麼三角形，得到 $\\overline{BD}$；再在 $\\triangle BCD$ 用正弦定理和倍角公式（數學A 內容），把 $\\overline{CD}$ 寫成 $\\cos\\theta$ 的倍數。",
+      "在 $\\triangle BCD$ 用餘弦定理求 $\\cos^2\\theta$，再由 $\\overline{BD}$ 與仰角 $2\\theta$ 求塔高。"
+     ],
+     "check": "用長度驗算：$\\overline{BH}=\\sqrt{400-175}=15$，$\\overline{CH}=7$、$\\overline{AH}=35$。三個仰角的正切為 $\\dfrac{\\sqrt7}7,\\dfrac{\\sqrt7}3,\\dfrac{5\\sqrt7}7$，角度約 $20.70^\\circ,41.41^\\circ,62.11^\\circ$，正好是 $1:2:3$。"
+    }
+   ]
+  },
+  {
+   "key": "t14",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設 $k$ 為整數。若方程式 $\\cos2x+4\\sin x=k$ 在 $0\\le x<2\\pi$ 的範圍內恰有兩個相異實數解，試問滿足條件的 $k$ 有幾個？",
+     "options": {
+      "1": "$3$",
+      "2": "$7$",
+      "3": "$8$",
+      "4": "$9$",
+      "5": "無限多"
+     },
+     "answer": "2",
+     "skills": [
+      "trig_eq",
+      "double_half"
+     ],
+     "est_p": 0.26,
+     "steps": [
+      "令 $t=\\sin x$，$-1\\le t\\le1$，則 $k=1-2t^2+4t=-2(t-1)^2+3$。",
+      "頂點在 $t=1$，所以在 $-1\\le t\\le1$ 上 $k$ 隨 $t$ 遞增，從 $-5$ 到 $3$；每個 $k$ 只對應一個 $t$。",
+      "$-1<t<1$ 時，$\\sin x=t$ 在一圈內有兩個解；$t=\\pm1$ 時只有一個解。",
+      "所以 $-5<k<3$，整數 $k=-4,-3,-2,-1,0,1,2$，共 $7$ 個。"
+     ],
+     "option_notes": {
+      "1": "以為 $\\sin x$ 只在 $0$ 到 $1$ 之間，只得到 $k=1,2,3$。",
+      "2": "正確：$k=-4,-3,\\cdots,2$。",
+      "3": "兩個端點只排除了一個；$k=3$ 與 $k=-5$ 都只有一個解。",
+      "4": "把 $k=-5$ 與 $k=3$ 都算進去；這時 $\\sin x=\\mp1$，一圈內只有一個 $x$。",
+      "5": "只由二次函數的最大值得 $k\\le3$，忘了 $\\sin x\\ge-1$。"
+     },
+     "mistake": "算出 $t$ 的個數就當成 $x$ 的個數；一個 $t$ 通常對應兩個 $x$。",
+     "hints": [
+      "用倍角公式（數學A 內容）把式子都換成 $\\sin x$，令 $t=\\sin x$。",
+      "畫出 $k=-2t^2+4t+1$ 在 $-1\\le t\\le1$ 的圖形，看一個 $k$ 對應幾個 $t$。",
+      "再問：一個 $t$ 在一圈內對應幾個 $x$？$t=\\pm1$ 是例外。"
+     ],
+     "check": "程式對 $k=-7$ 到 $5$ 逐一求 $[0,2\\pi)$ 的相異解個數，得到恰有兩個的是 $-4$ 到 $2$。"
+    }
+   ]
+  }
+ ]
+}

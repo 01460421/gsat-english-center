@@ -1,0 +1,861 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-107",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 107,
+ "session": "regular",
+ "title": "107學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/107/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/107/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/107/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/107/stats-1.xls",
+   "data/raw/ceec/ast-matha/107/stats-2.xls",
+   "data/raw/ceec/ast-matha/107/stats-3.xls",
+   "data/raw/ceec/ast-matha/107/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/107/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   74,
+   26
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   16
+  ],
+  "constructed_points": [
+   [
+    3,
+    4,
+    6
+   ],
+   [
+    4,
+    3,
+    6
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占74分）",
+   "points": 74,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占26分）",
+   "points": 26,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "已知實係數多項式$f(x)$除以$x^{2}-14x+13$的餘式為$ax+b$，且$f(x)$除以$x-1$的餘式為4，則$a+b$的值為何？",
+       "options": {
+        "1": "$-1$",
+        "2": "$0$",
+        "3": "$1$",
+        "4": "$4$",
+        "5": "$13$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.77,
+        "Ph": 0.99,
+        "Pl": 0.45,
+        "D": 0.54,
+        "options": {
+         "1": 0.03,
+         "2": 0.05,
+         "3": 0.1,
+         "4": 0.77,
+         "5": 0.05
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "有一配置一輛運貨車之快遞公司，要將貨品運送至$A,B,C,D,E$五個不同地點。已知這五個地點只有下列連絡道路，其所需時間如下表。例如：路線$A\\leftrightarrow B$表示可以由$A$站到$B$站，也可以由$B$站到$A$站，行車時間皆為1小時。\n[[TABLE:1]]\n今有配送任務必須從$A$站出發，最後停留在$E$站，每一站至少經過一次，且路線可以重複，試問至少要花多少小時才能完成任務？",
+       "options": {
+        "1": "$4$",
+        "2": "$5$",
+        "3": "$6$",
+        "4": "$7$",
+        "5": "$8$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "路線",
+           "$A\\leftrightarrow B$",
+           "$A\\leftrightarrow C$",
+           "$A\\leftrightarrow D$",
+           "$B\\leftrightarrow E$",
+           "$C\\leftrightarrow D$",
+           "$C\\leftrightarrow E$",
+           "$D\\leftrightarrow E$"
+          ],
+          [
+           "行車時間",
+           "1小時",
+           "1小時",
+           "2小時",
+           "5小時",
+           "1小時",
+           "1小時",
+           "1小時"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "counting",
+         "data_modeling"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.83,
+        "Pl": 0.49,
+        "D": 0.34,
+        "options": {
+         "1": 0.05,
+         "2": 0.66,
+         "3": 0.14,
+         "4": 0.04,
+         "5": 0.1
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "設$a<b<2^{10}$，其中$\\log a=3$。已知利用$\\log a$、$\\log\\left(2^{10}\\right)$的值與內插法求得$\\log b$的近似值為$3.0025$，試問$b$的值最接近下列哪一個選項？（註：$\\log 2\\approx 0.3010$）",
+       "options": {
+        "1": "$1002$",
+        "2": "$1006$",
+        "3": "$1010$",
+        "4": "$1014$",
+        "5": "$1018$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.57,
+        "Ph": 0.89,
+        "Pl": 0.24,
+        "D": 0.65,
+        "options": {
+         "1": 0.08,
+         "2": 0.57,
+         "3": 0.14,
+         "4": 0.1,
+         "5": 0.1
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占32分）",
+   "instructions": "說明：第4題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "已知數列$\\langle a_{n}\\rangle$、$\\langle b_{n}\\rangle$、$\\langle c_{n}\\rangle$、$\\langle d_{n}\\rangle$、$\\langle e_{n}\\rangle$定義如下：\n$a_{n}=(-1)^{n}$；$b_{n}=a_{n}+a_{n+1}$；$c_{n}=\\left(\\frac{-\\sqrt{10}}{3}\\right)^{n}$；$d_{n}=\\frac{1}{3}c_{n}$；$e_{n}=\\frac{1}{c_{n}}$；其中$n=1,2,3,\\cdots$。\n下列選項中，試選出會收斂的無窮級數。",
+       "options": {
+        "1": "$\\sum_{n=1}^{\\infty} a_{n}$",
+        "2": "$\\sum_{n=1}^{\\infty} b_{n}$",
+        "3": "$\\sum_{n=1}^{\\infty} c_{n}$",
+        "4": "$\\sum_{n=1}^{\\infty} d_{n}$",
+        "5": "$\\sum_{n=1}^{\\infty} e_{n}$"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.48,
+        "Ph": 0.72,
+        "Pl": 0.23,
+        "D": 0.49,
+        "T": 0.23,
+        "options": {
+         "1": 0.19,
+         "2": 0.73,
+         "3": 0.21,
+         "4": 0.57,
+         "5": 0.76
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "設$2^{x}=3$，$3^{y}=4$。試選出正確的選項。（註：$\\log 2\\approx 0.3010$，$\\log 3\\approx 0.4771$）",
+       "options": {
+        "1": "$x<2$",
+        "2": "$y>\\frac{3}{2}$",
+        "3": "$x<y$",
+        "4": "$xy=2$",
+        "5": "$x+y<2\\sqrt{2}$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.81,
+        "Pl": 0.23,
+        "D": 0.58,
+        "T": 0.31,
+        "options": {
+         "1": 0.92,
+         "2": 0.18,
+         "3": 0.21,
+         "4": 0.62,
+         "5": 0.5
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "某經銷商對甲、乙兩款血壓計作品管檢驗，發現從甲款每一批中抽出一個血壓計，其誤差超過3mmHg（毫米汞柱）及超過6mmHg的機率分別為$0.32$及$0.1$。從乙款每一批中抽出一個血壓計，其誤差超過3mmHg及超過6mmHg的機率分別為$0.16$及$0.05$。在甲、乙兩款的檢驗是獨立事件的情況下，試選出正確的選項。",
+       "options": {
+        "1": "從甲款中抽出一個血壓計，其誤差超過3mmHg但不超過6mmHg的機率大於$0.2$",
+        "2": "若從待檢驗的甲款血壓計中連續抽兩次，每次抽一個血壓計檢驗後放回，假設這兩次的檢驗是獨立事件，其誤差依次為不超過3mmHg及超過6mmHg的機率為$0.136$",
+        "3": "從甲、乙兩款中各抽出一個血壓計，其誤差都不超過3mmHg的機率大於$0.7$",
+        "4": "從甲、乙兩款中各抽出一個血壓計，至少有一個誤差不超過3mmHg的機率大於$0.84$",
+        "5": "從甲、乙兩款中各抽出一個血壓計，兩者誤差的平均超過3mmHg的機率小於$0.32\\times 0.16$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.5,
+        "Ph": 0.76,
+        "Pl": 0.27,
+        "D": 0.49,
+        "T": 0.28,
+        "options": {
+         "1": 0.85,
+         "2": 0.25,
+         "3": 0.25,
+         "4": 0.67,
+         "5": 0.46
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "保險公司把投保竊盜險的住宅分為$A$、$B$兩級，其所占比率分別為60%、40%。過去一年$A$、$B$兩級住宅遭竊的比率分別為15%、5%。據此，公司推估未來一年$A$、$B$兩級住宅被竊的機率分別為0.15、0.05。今$A$級住宅中的20%經過改善，重新推估這些改善過的住宅未來一年被竊的機率會降為0.03；而其他住宅被竊機率不變。根據以上資料，試選出正確的選項。",
+       "options": {
+        "1": "全體投保的住宅中，過去一年遭竊的比率為12%",
+        "2": "過去一年遭竊的投保住宅中，$A$級所占的比率超過90%",
+        "3": "推估未來一年，改善過的$A$級住宅的被竊機率為原來的$\\frac{1}{5}$",
+        "4": "經改善後，推估未來一年被竊機率，全體投保的$A$級住宅會小於全體投保的$B$級住宅",
+        "5": "經改善後，推估未來一年全體投保的住宅被竊機率小於$0.11$"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.58,
+        "Ph": 0.79,
+        "Pl": 0.39,
+        "D": 0.4,
+        "T": 0.33,
+        "options": {
+         "1": 0.12,
+         "2": 0.15,
+         "3": 0.75,
+         "4": 0.44,
+         "5": 0.82
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (8–16)。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "地方上張安與李平兩位角逐鄉長，結果張安得票率55%，李平得票率45%，由張安勝選。民調機構預測，如果下任鄉長仍由張安與李平兩人競選，選民相同且每一張票都是有效票，則本屆支持張安的選民將有25%倒向支持李平，而本屆支持李平的選民將有10%倒向支持張安。若描述上述現象的轉移矩陣為$A$，則行列式$\\det A$的絕對值為[[FILL]]。（請化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "out",
+        "reason": "轉移矩陣與行列式都不在現行數學乙範圍"
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2",
+         "8-3",
+         "8-4"
+        ],
+        "official_cells": [
+         "8",
+         "9",
+         "10",
+         "11"
+        ],
+        "template": "\\frac{[[8-1]][[8-2]]}{[[8-3]][[8-4]]}",
+        "answer_cells": {
+         "8-1": "1",
+         "8-2": "3",
+         "8-3": "2",
+         "8-4": "0"
+        },
+        "answer_latex": "\\frac{13}{20}"
+       },
+       "stats": {
+        "P": 0.43,
+        "Ph": 0.9,
+        "Pl": 0.03,
+        "D": 0.87
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "在坐標平面上的$\\Delta ABC$中，$D$為$\\overline{AB}$的中點，且點$E$在射線$\\overrightarrow{AC}$上，滿足$\\overline{AE}=3\\overline{AC}$。若向量內積$\\overrightarrow{AC}\\cdot\\overrightarrow{AD}=15$，則向量內積$\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "official_cells": [
+         "12",
+         "13"
+        ],
+        "template": "[[9-1]][[9-2]]",
+        "answer_cells": {
+         "9-1": "9",
+         "9-2": "0"
+        },
+        "answer_latex": "90"
+       },
+       "stats": {
+        "P": 0.64,
+        "Ph": 0.95,
+        "Pl": 0.24,
+        "D": 0.71
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "有$100$元、$200$元、$300$元、$400$元的紅包袋各一個，由甲、乙、丙三人依序各抽取1個紅包袋，抽取後不放回。若每個紅包袋被抽取的機會都相等，則甲、乙、丙三人紅包金額總和的期望值為[[FILL]]元。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "official_cells": [
+         "14",
+         "15",
+         "16"
+        ],
+        "template": "[[10-1]][[10-2]][[10-3]]",
+        "answer_cells": {
+         "10-1": "7",
+         "10-2": "5",
+         "10-3": "0"
+        },
+        "answer_latex": "750"
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.87,
+        "Pl": 0.16,
+        "D": 0.71
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占26分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。",
+   "points_total": 26,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "已知實係數二次多項式函數$y=f(x)$滿足$f(3)=f(-7)$。試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "寫出$y=f(x)$圖形的對稱軸方程式。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 12,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "若$f(x)=a(x-k)^{2}+b$，且$y=f(x)$的圖形與$x$軸交於相異兩點，試判斷$ab$乘積的值為正或負，並請說明理由。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "若方程式$f(x)=0$有相異實根，試證兩根之積小於4。（6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "某車商代理進口兩廠牌汽車，甲廠牌汽車每台成本$100$萬元，此次進口上限$20$台，售出一台淨利潤$11$萬元；乙廠牌汽車每台成本$120$萬元，此次進口上限$30$台，售出一台淨利潤$12$萬元。今車商準備$4400$萬元作為此次汽車進口成本，且保證所進口的車輛必定全部售完。試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "寫出此問題的線性規劃不等式及目標函數。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "在坐標平面上畫出可行解區域，並以斜線標示該區域。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試問車商此次應進口甲、乙兩廠牌汽車各多少台，才能獲得最大利潤？又最大利潤是多少？（6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第2題 stem：站名 A、B、E 題本是斜體，Word 版是一般文字 → 依 PDF 寫成公式；表格依 PDF 獨立成段",
+   "第3題 stem：對數的括號依 PDF 寫成 \\left( \\right)",
+   "第4題 stem：分子負號與根號之間多餘的 LaTeX 間隔「\\quad」刪除；數列定義依 PDF 換行",
+   "選填B題 stem：射線符號與內積的點在 Word 版是符號字型，轉檔失敗 → 依 PDF 改成 \\overrightarrow 與 \\cdot；刪除多餘間隔。題本的射線是全箭頭、向量是半箭頭，本站都寫 \\overrightarrow，以「射線」「向量」二字區分",
+   "選填A–C題：作答格依 PDF 圈號 8–16 寫成 template"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

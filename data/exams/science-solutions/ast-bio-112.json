@@ -1,0 +1,2052 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-bio-112",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對：第2題第一位最初答 DE，重新解題後改為與官方相同的 CDE；其餘選擇題兩人都和官方答案相同。非選擇題的示範作答與給分點是本站自擬，不是官方標準，兩人結論相同。第1、2、11、34、38題，第二位解題前已看過部分結論，所以另由第三位只看題本獨立解題，結論都相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "甲狀腺素平常會抑制下視丘和腦垂腺前葉。拿掉甲狀腺，這個煞車就不見了（負回饋）。",
+      "steps": [
+        "切除甲狀腺後，甲狀腺素與降鈣素的來源都沒有了，兩者下降。",
+        "甲狀腺素太少，對下視丘的抑制減弱，促甲狀腺素釋放激素（TRH）升高。",
+        "TRH 升高，加上腦垂腺前葉受到的抑制也減弱，促甲狀腺素（TSH）跟著升高。所以選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "降鈣素由甲狀腺的濾泡旁細胞分泌，切除後應該下降，不是升高。"
+        },
+        "B": {
+          "select": true,
+          "reason": "甲狀腺素減少，負回饋減弱，下視丘分泌更多 TRH。"
+        },
+        "C": {
+          "select": false,
+          "reason": "TSH 也受甲狀腺素負回饋控制，切除後會升高，不會不變。"
+        },
+        "D": {
+          "select": false,
+          "reason": "副甲狀腺貼在甲狀腺背面，切除甲狀腺時常一起被切掉或受傷，副甲狀腺素通常會下降。題目沒有說手術時有保留副甲狀腺，不能斷定不變。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只想到「切掉腺體，激素就減少」，把 TRH、TSH 也判成下降。先分清楚激素是誰分泌的：TRH 來自下視丘，TSH 來自腦垂腺前葉，都不是甲狀腺。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題本獨立作答，答 B，與官方答案相同。"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "type": "multi",
+      "key_idea": "先問：哪些因素會推動等位基因頻率改變？答案是突變、遷徙（基因流動）、天擇、遺傳漂變。再逐一比對選項。",
+      "steps": [
+        "沒有遷入遷出（A）、隨機配對（B）都符合哈溫平衡的條件，不會推動頻率改變。",
+        "(C) 說沒有定向或分裂天擇，但是「有利於中間表型」，這就是第三種天擇：穩定型天擇。只要有天擇，等位基因頻率就可能改變。",
+        "用一個例子算：設 AA、Aa、aa 的適存度為 0.8、1、0.8，A 的頻率是 0.7。下一代 A 的頻率是 $\\frac{0.49\\times0.8+0.21}{0.49\\times0.8+0.42+0.09\\times0.8}\\approx0.681$，和 0.7 不同。",
+        "(D) 中性突變會產生新的等位基因，頻率再隨遺傳漂變起伏；(E) 隨機移除個體就是遺傳漂變。所以選 (C)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "沒有基因流動，是維持頻率不變的條件之一。"
+        },
+        "B": {
+          "select": false,
+          "reason": "隨機配對是哈溫平衡的條件，只把等位基因重新組合成不同的基因型，不會改變等位基因頻率。"
+        },
+        "C": {
+          "select": true,
+          "reason": "有利於中間表型就是穩定型天擇，仍是天擇，會淘汰兩端的表型並影響等位基因頻率。"
+        },
+        "D": {
+          "select": true,
+          "reason": "突變帶來新的等位基因；不受天擇篩選，表示它的頻率由遺傳漂變決定，仍會改變。"
+        },
+        "E": {
+          "select": true,
+          "reason": "環境擾動隨機移除個體，留下的等位基因比例靠機運，這是遺傳漂變（例如瓶頸效應）。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "讀到 (C) 的「沒有定向或分裂天擇」就當成沒有天擇，漏掉後半句「有利於中間表型」。天擇有三種：定向、分裂、穩定。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CDE",
+        "solver_a": "DE",
+        "solver_b": "CDE",
+        "agree": false
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第一位解題者看答案前選 DE，與官方答案 CDE 不同。重新解題後，(C) 描述的是穩定型天擇，仍違反哈溫平衡「沒有天擇」的條件，並以適存度例子算出頻率確實改變，改選 CDE。"
+        },
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題本獨立作答，答 CDE，與官方答案相同，也認為 (C) 是穩定型天擇。agree 維持 false，只是保留第一位最初答 DE 的紀錄。"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "type": "multi",
+      "key_idea": "分清兩個層次：表型的變化多半受天擇影響；DNA 序列的變化有很多是中性的，靠遺傳漂變。",
+      "steps": [
+        "先用密碼子的簡併性判斷 (A)：鹼基改變，胺基酸不一定改變，所以「必會」錯。",
+        "再用中性理論判斷 (B)(D)：中性突變不受天擇篩選，但會隨遺傳漂變累積，是分子層次演化的重要來源。",
+        "現代綜合論以天擇為主要動力，中性理論以中性突變加上遺傳漂變為主要動力，兩者不同，(C) 對。",
+        "演化的族群遺傳學定義就是等位基因頻率隨世代改變，(E) 對。所以選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "同義突變不改變胺基酸；就算胺基酸換了，蛋白質功能也不一定改變。"
+        },
+        "B": {
+          "select": false,
+          "reason": "中性突變會因遺傳漂變改變頻率，甚至在族群中固定，這也是演化。"
+        },
+        "C": {
+          "select": true,
+          "reason": "現代綜合論強調天擇；中性理論認為分子層次的變化主要來自中性突變與遺傳漂變。"
+        },
+        "D": {
+          "select": false,
+          "reason": "不影響適存度的 DNA 序列變化不會被天擇篩選，「都會」說得太滿。"
+        },
+        "E": {
+          "select": true,
+          "reason": "這是從族群遺傳學角度對演化的定義。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「演化」和「天擇」當成同一件事。天擇只是演化的機制之一，還有遺傳漂變、突變、基因流動。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "菌根是「真菌＋植物根」的互利共生：真菌幫忙吸水和礦物質，植物給真菌醣類。",
+      "steps": [
+        "先確認對象：菌根的「菌」是真菌。",
+        "再確認交換方向：真菌的菌絲很細、分布廣，擴大吸收面積，把水和礦物質（尤其是磷）交給植物；植物行光合作用，把醣類交給真菌。所以選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "共生的是真菌，不是細菌。和細菌共生的例子是豆科植物的根瘤。"
+        },
+        "B": {
+          "select": false,
+          "reason": "方向反了。醣類由植物光合作用製造，提供給真菌。"
+        },
+        "C": {
+          "select": true,
+          "reason": "菌絲伸入土壤，等於增加根的吸收表面積，幫助吸收水分與礦物質。"
+        },
+        "D": {
+          "select": false,
+          "reason": "只有外生菌根會在根外形成菌絲鞘；內生菌根的菌絲會伸入皮層細胞，不形成外鞘。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把菌根和根瘤混在一起。菌根是真菌，主要幫忙吸收水與礦物質；根瘤是細菌，主要固氮。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "multi",
+      "key_idea": "吸吮引起的是「神經－內分泌」反射。記住兩個激素：催乳素管製造乳汁，催產素管收縮。",
+      "steps": [
+        "吸吮刺激乳頭的感覺受器，訊息傳到下視丘。",
+        "腦垂腺前葉釋放催乳素，促進乳腺製造乳汁。",
+        "腦垂腺後葉釋放由下視丘製造的催產素，使乳腺周圍的肌上皮細胞（能收縮的細胞）收縮而射出乳汁，也使子宮平滑肌收縮。所以選 (B)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "神經訊息先到下視丘，再靠催產素隨血液送到子宮，不是由神經直接引起子宮收縮。"
+        },
+        "B": {
+          "select": true,
+          "reason": "催乳素由腦垂腺前葉分泌，促進乳汁的製造與分泌。"
+        },
+        "C": {
+          "select": false,
+          "reason": "濾泡刺激素（FSH）的作用是促進濾泡發育，不引起子宮收縮。"
+        },
+        "D": {
+          "select": true,
+          "reason": "催產素由腦垂腺後葉釋放，會使子宮平滑肌收縮，這就是媽媽感受到的收縮。"
+        },
+        "E": {
+          "select": false,
+          "reason": "黃體成長激素（LH）的作用是促成排卵和黃體形成；黃體素會抑制子宮收縮，效果剛好相反。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把前葉和後葉記反。催產素和抗利尿激素由下視丘製造、後葉釋放；催乳素、FSH、LH、TSH 等由前葉自己分泌。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BD",
+        "solver_a": "BD",
+        "solver_b": "BD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "multi",
+      "key_idea": "小分子接成大分子都是「脫水合成」：放出水、要酵素、要能量。再單獨檢查地點和時間。",
+      "steps": [
+        "單醣以糖苷鍵、胺基酸以肽鍵、核苷酸以磷酸二酯鍵相連，形成時都脫去小分子的水，(A) 對。",
+        "細胞內的合成反應都要酵素催化，並消耗 ATP 等高能分子，(C)(D) 對。",
+        "地點不同：真核細胞的核酸主要在細胞核合成。時間也不限分裂期。所以選 (A)(C)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "三種聚合反應都是脫水合成。"
+        },
+        "B": {
+          "select": false,
+          "reason": "真核細胞的 DNA 與 RNA 主要在細胞核內合成，粒線體、葉綠體也能合成自己的核酸，不是都在細胞質。"
+        },
+        "C": {
+          "select": true,
+          "reason": "三種反應都需要酵素，例如 RNA 聚合酶。"
+        },
+        "D": {
+          "select": true,
+          "reason": "合成是吸能反應，要先用 ATP 等高能分子活化單體。"
+        },
+        "E": {
+          "select": false,
+          "reason": "細胞平時就需要製造蛋白質、RNA 與多醣；DNA 的複製也在間期的 S 期，不是分裂期。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只想到蛋白質在核糖體合成，就選了 (B)。題目問的是三者的「共同點」，有一個不符合就不能選。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACD",
+        "solver_a": "ACD",
+        "solver_b": "ACD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "判斷是根還是莖：莖有節、節間和芽，根沒有。不要只看長在地上還是地下。",
+      "steps": [
+        "蓮藕有明顯的節，節上能長芽和不定根，是地下莖（根莖），裡面儲存大量澱粉，(D) 對。",
+        "蘿蔔的食用部分主要是膨大的主根，是儲藏根，不是塊莖。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "除了甘藷這類塊根，蘿蔔、胡蘿蔔膨大的主根也能儲存養分。"
+        },
+        "B": {
+          "select": false,
+          "reason": "蘿蔔沒有塊莖，儲藏養分的主要是膨大的主根。馬鈴薯才是塊莖。"
+        },
+        "C": {
+          "select": false,
+          "reason": "仙人掌的肉質莖會儲水，也含葉綠體，能代替葉行光合作用，不只有儲藏養分的功能。"
+        },
+        "D": {
+          "select": true,
+          "reason": "蓮藕是地下莖，有節與節間，儲存澱粉。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為長在地下的都是根。蓮藕、馬鈴薯、薑都是莖；甘藷、蘿蔔才是根。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "把題目翻譯成一句話：DNA 損傷愈多，蛋白質 X 愈多，集中帶愈粗。再替三組的損傷排大小。",
+      "steps": [
+        "第一組沒有病毒感染，DNA 損傷最少，帶最細。題目說三組都有訊號，所以是「細」，不是沒有。",
+        "第二組有病毒感染，又沒有修復劑，DNA 損傷最多，帶最粗。",
+        "第三組有感染，但加了修復劑，損傷比第二組少，帶變細。粗細順序是二＞三＞一，符合 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "三組一樣粗，表示病毒感染不影響蛋白質 X，和題意不合。"
+        },
+        "B": {
+          "select": true,
+          "reason": "第一組最細、第二組最粗、第三組居中，符合預期。"
+        },
+        "C": {
+          "select": false,
+          "reason": "第三組最粗，等於說修復劑反而增加損傷，方向錯了。"
+        },
+        "D": {
+          "select": false,
+          "reason": "第一組沒有感染，卻畫成最粗，方向相反。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「修復劑」就以為修復會讓蛋白質 X 增加。蛋白質 X 是跟著「損傷」增加的，損傷被修好，表現量就下降。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "外形相似可能是趨同演化。要證明有共同祖先，最直接的是比較 DNA 序列。",
+      "steps": [
+        "大地獺已經滅絕，只能從化石或遺骸取得少量 DNA，所以先用 PCR 擴增。",
+        "再定序，並和現生樹獺的同源序列比對。相似度愈高，親緣關係愈近。所以選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "滅絕生物沒有活細胞，無法培養；細胞型態也難以判斷親緣遠近。"
+        },
+        "B": {
+          "select": true,
+          "reason": "PCR 可以放大微量的 DNA，序列相似度能反映共同祖先的關係。"
+        },
+        "C": {
+          "select": false,
+          "reason": "長度相同，序列可以完全不同，長度不能代表親緣關係。"
+        },
+        "D": {
+          "select": false,
+          "reason": "脊椎動物骨頭的主要成分都是磷酸鈣和膠原蛋白，彼此都相似，分不出親緣遠近。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "選了 (C)，只注意到「DNA」兩個字。DNA 的遺傳訊息在鹼基的排列順序，不在長度。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "兩個字、斜體、第一個字首大寫，這就是二名法的學名：屬名＋種小名。",
+      "steps": [
+        "<i>Mylodon</i> 是屬名，字首大寫；<i>darwinii</i> 是種小名，全部小寫。",
+        "這是林奈提出的二名法，以拉丁文或拉丁化的字書寫。所以選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "<i>darwinii</i> 確實取自達爾文的姓氏，但這是學名，不是俗名。"
+        },
+        "B": {
+          "select": false,
+          "reason": "學名用拉丁文或拉丁化的字，不是通用英文。"
+        },
+        "C": {
+          "select": false,
+          "reason": "種小名只是用來紀念達爾文，和演化論無關。1839 年命名時，《物種原始》（1859 年）還沒出版。"
+        },
+        "D": {
+          "select": true,
+          "reason": "屬名加種小名，正是林奈的二名法。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到 darwinii 就選「達爾文演化論」。種小名可以取自人名、地名或特徵，不代表用那個人的理論命名。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "multi",
+      "key_idea": "抓三個重點：醣蛋白在哪裡加工、出現在哪裡、和細菌的肽聚醣是不是同一種東西。",
+      "steps": [
+        "真核細胞的醣蛋白在內質網與高基氏體加上醣鏈，再送到細胞膜或分泌出去，所以 (B) 錯、(C) 對。",
+        "病毒表面的醣蛋白會和宿主細胞的受體結合，決定它能感染哪種細胞，(D) 對。例如新冠病毒的棘蛋白。",
+        "細菌細胞壁的主要成分是肽聚醣，不是醣蛋白，(E) 錯。(A) 的「所有」說得太滿。所以選 (C)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "典型的醣蛋白加工要靠內質網與高基氏體，原核生物沒有這些胞器。有些細菌也會用別的方式製造醣蛋白，但不能推論「所有」生物都會。"
+        },
+        "B": {
+          "select": false,
+          "reason": "蛋白質在核糖體合成，醣鏈在內質網與高基氏體加上，不是在細胞核完成。"
+        },
+        "C": {
+          "select": true,
+          "reason": "細胞膜外側有醣蛋白，和細胞辨識、訊息接收有關。"
+        },
+        "D": {
+          "select": true,
+          "reason": "病毒以表面醣蛋白結合特定宿主細胞的受體，進而進入細胞。"
+        },
+        "E": {
+          "select": false,
+          "reason": "細菌細胞壁的主要成分是肽聚醣，由多醣鏈和短肽交聯而成，和醣蛋白不同。致病力常和毒素、莢膜等有關。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把肽聚醣當成醣蛋白。肽聚醣是細菌細胞壁的網狀結構；醣蛋白是蛋白質接上醣鏈。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CD",
+        "solver_a": "CD",
+        "solver_b": "CD",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題本獨立作答，答 CD，與官方答案相同，也認為 (A) 的「所有」說得太滿。"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "type": "multi",
+      "key_idea": "薩登和包法利提出「假說」，摩根用果蠅提供「實驗證據」，兩者要分清楚。",
+      "steps": [
+        "包法利與薩登看到染色體的行為和孟德爾的遺傳因子平行，提出染色體遺傳學說，當時沒有直接證明，(A) 錯。",
+        "摩根研究果蠅的白眼性狀，發現白眼基因在 X 染色體上，屬於性聯遺傳，所以 (B) 錯、(C) 對。",
+        "9:3:3:1 是兩對基因獨立分配的結果；若基因連鎖，親代型會偏多，比例會偏離，(D) 錯。",
+        "互換使同一條染色體上的等位基因重新組合，增加配子與表型的變化，(E) 對。所以選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "他們是由觀察提出學說，並非以實驗數據證明。關鍵證據來自後來摩根的果蠅實驗。"
+        },
+        "B": {
+          "select": false,
+          "reason": "摩根研究的白眼基因位於 X 染色體，是性染色體，所以不能說決定眼睛顏色的基因位於體染色體。（果蠅的眼色由多個基因共同影響，其中有些在體染色體上；課本與本題談的是摩根的白眼基因。）"
+        },
+        "C": {
+          "select": true,
+          "reason": "摩根由果蠅白眼性狀的遺傳，發現性聯遺傳。"
+        },
+        "D": {
+          "select": false,
+          "reason": "9:3:3:1 支持獨立分配。連鎖的證據是 $\\mathrm{F_2}$ 比例偏離 9:3:3:1，親代型特別多。"
+        },
+        "E": {
+          "select": true,
+          "reason": "互換產生新的等位基因組合，使子代表型更多樣。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到果蠅的體色和翅形就聯想到連鎖，沒有檢查比例。9:3:3:1 是獨立分配，不是連鎖。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "狼在準備攻擊，交感神經活躍；兔子還沒發現危險、正在吃草，副交感神經主導消化。",
+      "steps": [
+        "先看捕食者：準備追捕，交感神經活性增加，心跳加快、收縮增強，靠的是正腎上腺素與腎上腺素，(C) 對、(A) 錯。",
+        "狼正在移動，運動神經在神經肌肉接合處釋放乙醯膽鹼，使骨骼肌收縮，(B) 對。",
+        "再看獵物：題目強調「尚未警覺到危險」，又在吃草，消化道由副交感神經促進蠕動與分泌，(E) 對、(D) 錯。所以選 (B)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "作用在心臟的乙醯膽鹼來自副交感神經（迷走神經），會使心跳變慢，不會增強收縮。"
+        },
+        "B": {
+          "select": true,
+          "reason": "運動神經以乙醯膽鹼為神經傳遞物質，引起骨骼肌收縮。"
+        },
+        "C": {
+          "select": true,
+          "reason": "準備攻擊時交感神經活躍，把身體調到緊急應變狀態。"
+        },
+        "D": {
+          "select": false,
+          "reason": "兔子還沒有警覺，不在緊急狀態；交感神經會抑制消化，和正在進食的情形不合。"
+        },
+        "E": {
+          "select": true,
+          "reason": "休息和進食時，副交感神經促進消化道的蠕動與分泌。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為有捕食者在場，獵物的交感神經就一定活化。題目問的是「當下」，而兔子還不知道有危險。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "A 位的 tRNA 有兩種狀態：剛進來時只帶一個胺基酸；肽鍵形成後、還沒移位前，帶著整條胜肽鏈。",
+      "steps": [
+        "起始 tRNA（帶 Met）直接在 P 位，之後每個帶胺基酸的 tRNA 都從 A 位進入。",
+        "肽鍵形成時，P 位的胜肽鏈轉接到 A 位 tRNA 的胺基酸上。這一刻 A 位的 tRNA 帶著從 Met 開始的整條胜肽鏈，接著核糖體才移位。",
+        "依序列出 A 位出現的東西：Phe → Met-Phe → Ser → Met-Phe-Ser → Tyr → Met-Phe-Ser-Tyr → Cys → Met-Phe-Ser-Tyr-Cys → Arg → 完整六肽。最後終止密碼子來到 A 位，進入的是釋放因子（蛋白質），不是 tRNA。",
+        "對照選項，有 Ser（A）和 Met-Phe-Ser-Tyr-Cys（E）。所以選 (A)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "Ser 是第三個胺基酸，由 tRNA 帶進 A 位。"
+        },
+        "B": {
+          "select": false,
+          "reason": "交出胜肽鏈後的空 tRNA 在 P 位，移位後到 E 位離開，不在 A 位。"
+        },
+        "C": {
+          "select": false,
+          "reason": "序列裡沒有 Gln，密碼子配不上，這種 tRNA 不會留在 A 位。"
+        },
+        "D": {
+          "select": false,
+          "reason": "胜肽鏈一定從第一個胺基酸 Met 接起，不會出現只有 Tyr-Cys 的片段。"
+        },
+        "E": {
+          "select": true,
+          "reason": "Cys 的 tRNA 在 A 位接上前面的 Met-Phe-Ser-Tyr，移位之前就是這個狀態。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為胜肽鏈只會在 P 位，漏選 (E)。胜肽鏈是在 A 位變長的，移位之後才回到 P 位。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "光合作用：碳從 $\\mathrm{CO_2}$ 進到醣類，氧氣來自水。植物同時也會呼吸。",
+      "steps": [
+        "植物隨時行呼吸作用，會排放 $\\mathrm{CO_2}$，(A) 錯。能固碳的還有藍綠菌、藻類和一些化學自營細菌，(B) 錯。",
+        "水生植物也有葉綠體，可利用溶在水中的 $\\mathrm{CO_2}$ 等無機碳，(C) 對。",
+        "光反應分解水而放出 $\\mathrm{O_2}$，(D) 錯；碳反應把 $\\mathrm{CO_2}$ 的碳固定成醣類，(E) 對。所以選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "植物行呼吸作用時會放出 $\\mathrm{CO_2}$，只是整體吸收常大於排放。"
+        },
+        "B": {
+          "select": false,
+          "reason": "藍綠菌、藻類、化學自營細菌也能固碳。"
+        },
+        "C": {
+          "select": true,
+          "reason": "水生植物同樣能行光合作用固定碳。"
+        },
+        "D": {
+          "select": false,
+          "reason": "光合作用放出的 $\\mathrm{O_2}$ 來自水的分解，不是來自 $\\mathrm{CO_2}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "碳反應（卡爾文循環）把 $\\mathrm{CO_2}$ 的碳轉成醣類，可再合成澱粉、纖維素等儲存下來。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為「吸收 $\\mathrm{CO_2}$、放出 $\\mathrm{O_2}$」表示 $\\mathrm{O_2}$ 來自 $\\mathrm{CO_2}$。用同位素標定氧原子的實驗證明，$\\mathrm{O_2}$ 來自水。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "single",
+      "key_idea": "想一想卡爾文循環：$\\mathrm{CO_2}$ 被固定之後，最先出現的穩定產物是幾碳化合物？",
+      "steps": [
+        "卡爾文循環中，$\\mathrm{CO_2}$ 與五碳醣（RuBP）結合，形成三碳化合物，再還原成三碳醣（G3P）。",
+        "大腸桿菌原本沒有這條路徑。若能導入相關酵素，讓它用 $\\mathrm{CO_2}$ 新合成三碳醣，就表示有固碳能力。所以選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "五碳醣是製造核苷酸的原料，阻止它會妨礙 DNA、RNA 合成，細菌難以生長，也沒有增加固碳的反應。"
+        },
+        "B": {
+          "select": false,
+          "reason": "殺菌毒素和碳的固定無關，還可能傷害細菌自己。"
+        },
+        "C": {
+          "select": true,
+          "reason": "三碳醣是卡爾文循環固碳後的產物，建立這條新合成路徑最接近固碳的目標。"
+        },
+        "D": {
+          "select": false,
+          "reason": "改變起始密碼子會打亂蛋白質的合成，和固碳無關。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "選了 (A)，以為省下五碳醣就能固碳。光有五碳醣還不夠，還要有固定 $\\mathrm{CO_2}$ 的酵素，而且核苷酸不能不做。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "single",
+      "key_idea": "天花疫苗對猴痘有專一性保護，代表兩種病毒有相似的抗原，記憶細胞認得出來。",
+      "steps": [
+        "後天性免疫有專一性與記憶性。接種天花疫苗後，體內留下能辨識該抗原的記憶細胞。",
+        "題目說接種者對猴痘也有一定的專一性保護力，表示猴痘病毒的抗原可以活化這些記憶細胞。所以選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "新冠肺炎由冠狀病毒引起，猴痘由痘病毒引起，病原體不同。"
+        },
+        "B": {
+          "select": false,
+          "reason": "題幹提到感染病例不斷增加，並列為國際關注的公衛緊急事件，猴痘會感染人類。"
+        },
+        "C": {
+          "select": false,
+          "reason": "兩種病毒的抗原不同，新冠疫苗引發的專一性免疫認不出猴痘病毒。"
+        },
+        "D": {
+          "select": true,
+          "reason": "兩種病毒的抗原相似，猴痘病原體可活化天花疫苗留下的記憶細胞，這就是交叉保護。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「都被列為 PHEIC」當成「病原體相同」。PHEIC 是公衛上的警示等級，不是病原體的分類。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "key_idea": "先對圖下的鈣濃度，再讀圖 2 該濃度的兩根長條：突變株是「少很多」還是「少一些」？",
+      "steps": [
+        "0.2 mM：野生型約 9.5 條，突變株約 1.5 條，字母 b、d 不同，差異顯著。",
+        "2 mM：野生型約 14.5 條，突變株約 11 條，字母 a、b 不同，但突變株仍有許多側根。",
+        "(C) 畫的是 0.2 mM，野生型很多、突變株幾乎沒有側根，符合圖 2。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "0.2 mM 時突變株只有約 1.5 條側根，圖卻畫成和野生型一樣多。"
+        },
+        "B": {
+          "select": false,
+          "reason": "2 mM 時突變株約有 11 條側根，圖卻只畫 1 條。"
+        },
+        "C": {
+          "select": true,
+          "reason": "0.2 mM 時野生型約 9.5 條、突變株約 1.5 條，和圖相符。"
+        },
+        "D": {
+          "select": false,
+          "reason": "2 mM 時野生型的側根最多，圖卻畫成沒有側根。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到突變株側根變少就選 (B)，沒有核對濃度。(B) 和 (C) 的圖幾乎一樣，差別在圖下的鈣濃度。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "「恢復側根型態」的意思是：轉殖株變得和野生型相近。所以兩株要畫得差不多，而且野生型要符合圖 2。",
+      "steps": [
+        "恢復型態後，<i>lcs2-1/CDEF1</i> 的側根數應接近同一濃度下的 Col-0。先刪掉兩株明顯不同的 (B)、(D)。",
+        "剩下 (A) 與 (C)，都是 0.2 mM。圖 2 顯示 Col-0 在 0.2 mM 約有 9.5 條側根，所以兩株都應該有許多側根，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "兩株雖然一樣，但 Col-0 在 0.2 mM 約有 9.5 條側根，不是沒有側根。"
+        },
+        "B": {
+          "select": false,
+          "reason": "轉殖株仍只有 1 條側根，表示沒有恢復。"
+        },
+        "C": {
+          "select": true,
+          "reason": "兩株都有許多側根，表示轉殖株恢復成野生型的樣子，也符合圖 2。"
+        },
+        "D": {
+          "select": false,
+          "reason": "Col-0 在 2 mM 的側根最多，不會沒有側根。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看兩株是否相同就選 (A)。還要回頭用圖 2 檢查野生型本身畫得對不對。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "single",
+      "key_idea": "文章裡 B12 換了好幾個搭檔。找到「藉由迴腸黏膜上皮細胞的接受器辨識」那一句，看當時的搭檔是誰。",
+      "steps": [
+        "照順序整理：胃裡是 B12-haptocorrin → 腸道中被蛋白酶拆開 → 和內在因子結合成 IF-B12 → 被迴腸上皮細胞的接受器辨識，內噬進入細胞 → 血液中和 TC-II 結合。",
+        "被腸道吸收的是 IF-B12 複合物，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "單體是中途的狀態，必須和內在因子結合，才會被接受器辨識而大量吸收。"
+        },
+        "B": {
+          "select": false,
+          "reason": "這個複合物在胃裡形成，到腸道會被蛋白酶拆開，不是吸收的形式。"
+        },
+        "C": {
+          "select": false,
+          "reason": "這是 B12 進入血漿後的運輸形式，已經在吸收之後。"
+        },
+        "D": {
+          "select": true,
+          "reason": "迴腸上皮細胞的接受器辨識 IF-B12，再以內噬作用吸收。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把各階段的搭檔混在一起。可以在題本上標：胃是 R 蛋白、腸是 IF、血液是 TC-II。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "single",
+      "key_idea": "直接回文章找「儲存」兩個字。",
+      "steps": [
+        "文章寫到：B12 經肝門靜脈運輸到肝臟後，主要以甲基鈷胺素和腺苷鈷胺素等形式儲存。所以選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "腸道是消化與吸收的地方，不是主要的儲存處。"
+        },
+        "B": {
+          "select": false,
+          "reason": "胃提供 R 蛋白與內在因子，B12 只是經過。"
+        },
+        "C": {
+          "select": true,
+          "reason": "文章明寫 B12 運到肝臟後儲存。"
+        },
+        "D": {
+          "select": false,
+          "reason": "膽囊暫存膽汁，B12 只有部分隨膽汁排入腸道。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「隨膽汁排入腸道」就選膽囊。那是排出和再吸收的路線，不是主要儲存處。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "single",
+      "key_idea": "把 B12 走的路線畫出來：胃 → 腸 → 肝門靜脈 → 肝 →（部分隨膽汁）→ 腸再吸收。",
+      "steps": [
+        "(A)：剛從腸道吸收的 B12 走肝門靜脈進肝臟；肝動脈的血來自主動脈，沒有這批剛吸收的 B12，所以通常是肝門靜脈較高。",
+        "(B)(C)：真正促成內噬的是 IF-B12；B12-haptocorrin 是在腸道才被蛋白酶拆解。",
+        "(D)：文章說人體無法自行合成，必須由食物攝取，也說隨膽汁排入腸道後，部分可再吸收。所以選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "方向相反。肝門靜脈直接收集腸道吸收的養分，B12 通常比肝動脈高。"
+        },
+        "B": {
+          "select": false,
+          "reason": "引起內噬作用的是 IF-B12 複合物。B12-haptocorrin 會先在腸道被拆開。"
+        },
+        "C": {
+          "select": false,
+          "reason": "蛋白酶在腸道作用，複合物這時已離開胃。缺乏蛋白酶會讓 B12 無法釋出、吸收減少，不會累積在胃。"
+        },
+        "D": {
+          "select": true,
+          "reason": "人體不能合成 B12，來源是食物；經肝臟代謝後隨膽汁進入腸道的部分可再吸收。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為動脈血的養分一定比較多。氧氣是肝動脈較高，但剛吸收的養分是肝門靜脈較高。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "每個選項都回文章找證據，特別注意「各階段都」「只有」「主要」這些字。",
+      "steps": [
+        "分泌者：文章只說「蛹會排出社會性分泌物」，所以 (A) 錯。",
+        "對幼蟲的影響：沒吃到分泌物，就生長遲緩、存活率下降，(B) 對。",
+        "成蟻的角色：成蟻把幼蟲搬到有分泌物的蛹附近，使幼蟲吃得到分泌物，(E) 對。所以選 (B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "文章只觀察到蛹排出這種分泌物，沒有說各階段都會。"
+        },
+        "B": {
+          "select": true,
+          "reason": "幼蟲沒有吃到分泌物時，生長遲緩、存活率下降。"
+        },
+        "C": {
+          "select": false,
+          "reason": "文章說分泌物引起成蟻照顧蛹與幼蟲，沒有說主要發生在幼蟲蛻皮階段；和蛻皮液相似的是蛹的分泌物。"
+        },
+        "D": {
+          "select": false,
+          "reason": "文章只研究畢氏粗角蟻，不能推論「只有」孤雌生殖的螞蟻才有。"
+        },
+        "E": {
+          "select": true,
+          "reason": "成蟻搬運幼蟲到蛹附近，促成幼蟲取食蛹的分泌物。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把研究對象的特徵（孤雌生殖）當成分泌的條件。文章沒有拿其他螞蟻來比較，不能推出「只有」。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BE",
+        "solver_a": "BE",
+        "solver_b": "BE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "single",
+      "key_idea": "追蹤染料：原本在蛹的蛻皮層，後來出現在幼蟲的腸道。它是怎麼過去的？",
+      "steps": [
+        "藍色染液注射在蛹的蛻皮層，會隨蛻皮液一起排到體外。",
+        "幼蟲的「腸道」變藍，表示染料是吃進去的。結合文章說幼蟲要吃社會性分泌物，可知實驗要證明幼蟲會攝食蛹的分泌物，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "染劑是追蹤分泌物去向的工具，不是要證明的現象。"
+        },
+        "B": {
+          "select": false,
+          "reason": "腸道變藍是因為攝入染料，和兩者的組成是否相似無關。"
+        },
+        "C": {
+          "select": true,
+          "reason": "染料從蛹的蛻皮層移到幼蟲腸道，證明幼蟲吃了蛹的分泌物。"
+        },
+        "D": {
+          "select": false,
+          "reason": "實驗沒有黴菌的處理或比較。蛹存活只是說明注射沒有害死蛹。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把題幹的「蛹成功存活」當成實驗結果，選了 (D)。那是實驗能成立的前提。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "single",
+      "key_idea": "幼蟲長得好的關鍵是「活的畢氏粗角蟻蛹」排出的分泌物。看哪一組供應得到。",
+      "steps": [
+        "丙組有活的 <i>O. biroi</i> 蛹，會排出社會性分泌物，幼蟲長得最好。",
+        "甲組沒有供應物，乙組是死掉的火蟻蛹，都沒有這種分泌物，體長應明顯小於丙。",
+        "乙組的蛹或許能當少量食物，比甲略高也合理。符合的是 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "丙明顯最高，甲、乙都矮，符合文章敘述。"
+        },
+        "B": {
+          "select": false,
+          "reason": "乙和丙一樣高，等於說死掉的火蟻蛹也有相同效果，沒有文章依據。"
+        },
+        "C": {
+          "select": false,
+          "reason": "甲沒有任何供應物，不應該和丙一樣高。"
+        },
+        "D": {
+          "select": false,
+          "reason": "沒有供應物的甲最高、有活蛹的丙最矮，和文章相反。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看到「有蛹」就把乙、丙當成一樣。要注意兩個差別：乙是死的，而且是別種螞蟻。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "single",
+      "key_idea": "體溫下降要靠肥大細胞釋放的物質。沒有肥大細胞，就不太會降溫。",
+      "steps": [
+        "野生型：有肥大細胞，會發生嚴重過敏性反應，30 分鐘內約降 6℃，$37-6=31$，約 31–32℃。",
+        "肥大細胞缺失小鼠：無法釋放發炎因子，體溫接近正常。",
+        "符合「WT 低、$\\mathrm{MC^-}$ 接近 36–37℃」的是 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "兩者方向相反，缺少肥大細胞的小鼠反而降得較多。"
+        },
+        "B": {
+          "select": true,
+          "reason": "WT 約 31.7℃，$\\mathrm{MC^-}$ 約 35.9℃，符合文章。"
+        },
+        "C": {
+          "select": false,
+          "reason": "WT 雖然下降，但 $\\mathrm{MC^-}$ 也降到約 31.5℃，等於說肥大細胞沒有作用。"
+        },
+        "D": {
+          "select": false,
+          "reason": "兩組一樣低，也表示肥大細胞沒有影響，和文章不合。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只檢查 WT 是不是約 31℃ 就選 (C)。兩根長條都要符合預期。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "single",
+      "key_idea": "基因剔除實驗的邏輯：拿掉誰之後「反應消失」，誰就是關鍵。",
+      "steps": [
+        "讀圖 3：WT 約 33℃，體溫明顯下降。",
+        "$\\mathrm{TrpV4^{-/-}}$ 約 33.3℃，和 WT 差不多，表示少了 TrpV4，訊息照樣傳得過去。",
+        "$\\mathrm{TrpV1^{-/-}}$ 約 36.1℃，接近正常，表示少了 TrpV1，訊息就傳不過去。",
+        "所以訊息主要經由表現 TrpV1 的感覺神經元傳遞，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "若兩種都重要，剔除 TrpV4 也應該明顯減輕降溫，但結果和 WT 相近。"
+        },
+        "B": {
+          "select": false,
+          "reason": "同樣不符：剔除 TrpV4 幾乎沒有影響，看不出它有參與。"
+        },
+        "C": {
+          "select": true,
+          "reason": "剔除 TrpV1 後體溫幾乎不降，表示它負責傳遞這個訊息。"
+        },
+        "D": {
+          "select": false,
+          "reason": "剔除 TrpV4 後體溫仍降到約 33.3℃，表示它不是主要的傳遞者。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到 $\\mathrm{TrpV4^{-/-}}$ 體溫低，就以為 TrpV4 造成降溫。這一組是「沒有 TrpV4」的小鼠，仍然降溫，正好說明不需要 TrpV4。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 28,
+      "type": "single",
+      "key_idea": "用兩個問題刪選項：訊息走 TrpV1 還是 TrpV4？體溫下降時，BAT 產熱是增加還是減少？",
+      "steps": [
+        "由第 27 題，主要的感覺神經元是 $\\mathrm{TrpV1^+}$，刪去 (A)、(B)、(D)。",
+        "嚴重過敏性反應使核心體溫下降，而棕色脂肪（BAT）負責產熱，所以溫度調節中樞是降低 BAT 產熱，要用 $\\dashv$。符合的是 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "圖 3 顯示 TrpV4 不是主要路徑；而且結尾是活化產熱，體溫應該上升，和結果相反。"
+        },
+        "B": {
+          "select": false,
+          "reason": "感覺神經元選錯，結尾的作用方向也錯。"
+        },
+        "C": {
+          "select": true,
+          "reason": "凝乳酶經 $\\mathrm{TrpV1^+}$ 感覺神經元傳入，最後降低 BAT 產熱，使體溫下降。"
+        },
+        "D": {
+          "select": false,
+          "reason": "結尾降低產熱是對的，但感覺神經元應是 $\\mathrm{TrpV1^+}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只顧著選對神經元，忽略最後一個符號。「→」和「$\\dashv$」代表相反的作用。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "multi",
+      "key_idea": "細胞少、細胞外基質多，這是結締組織。另外記得：複式顯微鏡的像上下左右都相反。",
+      "steps": [
+        "(A)：像在右上角，要移到中央，像必須往左下移。玻片移動方向和像相反，所以玻片要往右上方移。",
+        "(B)：倍率愈高，視野愈小，看到的細胞愈少，應換低倍物鏡。",
+        "(C)：目鏡測微器的格子大小不變，物鏡由 10 倍換成 40 倍，像放大 4 倍，$3\\times4=12$ 小格，對。",
+        "(D)：脂肪、硬骨、軟骨、血液都是結締組織，對；(E) 口腔黏膜表面是上皮組織。所以選 (C)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "玻片移動方向和像相反，應往右上方移動。"
+        },
+        "B": {
+          "select": false,
+          "reason": "高倍物鏡的視野範圍較小，看到的細胞更少，應轉換成較低倍物鏡。"
+        },
+        "C": {
+          "select": true,
+          "reason": "物鏡倍率變成 4 倍，細胞的像占的格數也變成 4 倍，$3\\times4=12$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "細胞散布在大量細胞外基質中，是結締組織的特徵，和這些組織同類。"
+        },
+        "E": {
+          "select": false,
+          "reason": "口腔黏膜表面是複層扁平上皮，細胞排列緊密、基質很少。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(A) 直接照視野看到的方向移玻片。口訣：像在哪個方向，玻片就往哪個方向推，像才會回到中央。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CD",
+        "solver_a": "CD",
+        "solver_b": "CD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "single",
+      "key_idea": "碘液變藍黑色代表有澱粉。找出選項中哪一種「細胞」會存大量澱粉，器官和組織都要對。",
+      "steps": [
+        "碘液遇澱粉呈藍黑色，所以這些細胞含有大量澱粉。",
+        "植物的養分主要存在薄壁細胞。馬鈴薯塊莖的薄壁細胞含大量澱粉粒，選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "馬鈴薯塊莖以薄壁細胞儲存澱粉，加碘液呈藍黑色。"
+        },
+        "B": {
+          "select": false,
+          "reason": "甘藷塊根有澱粉，但存在內部的薄壁細胞；表皮細胞負責保護，不是儲存處。"
+        },
+        "C": {
+          "select": false,
+          "reason": "甜菜主要儲存蔗糖，不是澱粉；木質部的主要功能是運輸與支持。"
+        },
+        "D": {
+          "select": false,
+          "reason": "甘蔗莖主要儲存蔗糖；形成層是負責分裂的組織，而且甘蔗是單子葉植物，莖沒有形成層。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到甘藷含澱粉就選 (B)，沒看後面的「表皮細胞」。題目問的是細胞，不是整個器官。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 31,
+      "type": "single",
+      "key_idea": "凝集（＋）表示紅血球上有對應的抗原。抗體 A 測 A 抗原，抗體 B 測 B 抗原。",
+      "steps": [
+        "X 對抗體 A、抗體 B 都不凝集，紅血球上沒有 A 抗原，也沒有 B 抗原，是 O 型。",
+        "Y 對抗體 A 不凝集、對抗體 B 凝集，只有 B 抗原，是 B 型。所以選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "X 若是 AB 型，對兩種抗體都應凝集，和表 3 不合。"
+        },
+        "B": {
+          "select": false,
+          "reason": "X 不是 AB 型；Y 對抗體 B 凝集，也不是 A 型。"
+        },
+        "C": {
+          "select": false,
+          "reason": "X 是 O 型沒錯，但 Y 若是 A 型，應該對抗體 A 凝集。"
+        },
+        "D": {
+          "select": true,
+          "reason": "X 兩者都不凝集，是 O 型；Y 只對抗體 B 凝集，是 B 型。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「＋」當成有抗體，結果判成相反的血型。表中加的是抗體，凝集代表紅血球上有那種「抗原」。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 32,
+      "type": "single",
+      "key_idea": "加的是 S 的「血漿」，血漿裡有抗體。不凝集表示 S 的血漿沒有能攻擊對方紅血球的抗體。",
+      "steps": [
+        "由上一題，X 是 O 型，紅血球沒有 A、B 抗原，和誰的血漿都不會凝集，無法提供線索。",
+        "Y 是 B 型，紅血球有 B 抗原。S 的血漿沒有使它凝集，表示 S 沒有抗 B 抗體。",
+        "各血型血漿的抗體：A 型有抗 B，B 型有抗 A，O 型兩種都有，AB 型都沒有。沒有抗 B 的是 B 型和 AB 型，選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "B 型血漿只有抗 A 抗體，AB 型兩種都沒有，都不會使 B 型紅血球凝集。"
+        },
+        "B": {
+          "select": false,
+          "reason": "A 型血漿有抗 B 抗體，會使 Y 的紅血球凝集。"
+        },
+        "C": {
+          "select": false,
+          "reason": "O 型血漿有抗 A 與抗 B 抗體，會使 Y 的紅血球凝集。"
+        },
+        "D": {
+          "select": false,
+          "reason": "O 型與 A 型血漿都有抗 B 抗體，都會凝集。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用「O 型是全適捐血者」來想，選了含 O 型的選項。O 型是「紅血球」沒有抗原；它的血漿含抗 A 和抗 B 兩種抗體。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 33,
+      "type": "single",
+      "key_idea": "發酵管的設計：封閉的直管一開始要裝滿液體，產生的 $\\mathrm{CO_2}$ 會升到頂端，把液體往開口端推。",
+      "steps": [
+        "酵母菌行酒精發酵，產生 $\\mathrm{CO_2}$ 與乙醇，氣泡往上升，聚集在直管上方的液面，(C) 對。",
+        "要準確讀出氣體量，直管開始時不能有空氣，所以要先在別的容器混勻，再裝滿直管。",
+        "開口端必須讓液體有空間上升、壓力能平衡，不能用不通氣的塞子塞死。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "應先在別的容器混合均勻再倒入。裝好後用力搖晃，會讓空氣進入直管，影響讀數。"
+        },
+        "B": {
+          "select": false,
+          "reason": "黑色箭頭在直管刻度的最低處。只加到這裡，直管上方都是空氣，分不出哪些是發酵產生的氣體。直管應裝滿。"
+        },
+        "C": {
+          "select": true,
+          "reason": "酒精發酵產生 $\\mathrm{CO_2}$，液面可看到氣泡。"
+        },
+        "D": {
+          "select": false,
+          "reason": "塞死之後，管內壓力會隨氣體增加而上升，液體不能順利被推向開口端，讀數不準，也有危險。可用棉花這類能通氣的東西塞住開口。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為要留住氣體就得塞住開口。氣體是留在「封閉的直管」頂端，靠液體封住，不靠塞子。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 34,
+      "type": "single",
+      "key_idea": "圖 6 只告訴你產氣量：甲＜乙＜丙。逐一檢查每個條件會不會產生這個大小關係。",
+      "steps": [
+        "(A)：乙的產氣比甲多。酵母菌適合弱酸性環境，pH 3 過酸，會抑制酵素作用，預期產氣不會比較多。圖 6 沒有標 pH，這一點要靠酵素的先備知識判斷。",
+        "(B)：丙的產氣最多，但 75℃ 會使酵素變性、酵母菌死亡，產氣應該很少。",
+        "(C)：同種類、同體積的糖水，濃度低，受質少，產氣較少。乙比丙少，所以乙的濃度可能較低，合理。",
+        "(D)：酵母菌行酒精發酵，才會產生 $\\mathrm{CO_2}$。所以選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "pH 3 過酸，會抑制酵母菌的酵素，預期產氣量不會比 pH 7 多，和圖中乙＞甲不合。"
+        },
+        "B": {
+          "select": false,
+          "reason": "75℃ 時酵素變性，酵母菌幾乎無法發酵，不可能產氣最多。"
+        },
+        "C": {
+          "select": true,
+          "reason": "乙的產氣比丙少，可能是糖水濃度較低、受質較少。"
+        },
+        "D": {
+          "select": false,
+          "reason": "酵母菌行酒精發酵，產生乙醇與 $\\mathrm{CO_2}$。乳酸發酵不產生 $\\mathrm{CO_2}$，不會有這些氣體。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為溫度愈高反應愈快，選了 (B)。酵素有最適溫度，超過太多就會變性。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題本獨立作答，答 C，與官方答案相同。(A) 的理由來自酵素與 pH 的一般知識，不是圖 6 直接顯示，所以詳解只寫「預期」，不影響答案。"
+        }
+      ]
+    },
+    {
+      "no": 35,
+      "type": "single",
+      "key_idea": "看花的特徵猜授粉者：花瓣大、有斑紋，是給昆蟲看的；風媒花通常小而不起眼。",
+      "steps": [
+        "正面圖：只有上方花瓣有明顯斑點，上下花瓣不同，只能左右切成對稱的兩半，是兩側對稱。",
+        "側面圖：有一條花蕊明顯比其他長，是雌蕊；柱頭離花藥較遠，自己的花粉不容易落上去。",
+        "大型花瓣和斑紋（蜜源標記）能吸引並引導昆蟲，較可能是蟲媒花，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "上方花瓣有斑點，下方花瓣沒有明顯斑點，只有一個對稱面，是兩側對稱。"
+        },
+        "B": {
+          "select": false,
+          "reason": "雄蕊多不代表風媒。風媒花通常花瓣小或退化、花粉量大而輕、柱頭常呈羽毛狀。"
+        },
+        "C": {
+          "select": false,
+          "reason": "雌蕊比雄蕊長，柱頭和花藥分開，會降低自花授粉的機會，較有利異花授粉。"
+        },
+        "D": {
+          "select": true,
+          "reason": "斑紋能引導昆蟲找到花蜜，是蟲媒花常見的特徵。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "數到五枚花瓣就認定是輻射對稱。要看花瓣的形狀與花紋是否每一枚都相同。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 36,
+      "type": "single",
+      "key_idea": "組織培養是無性繁殖：由體細胞長成整株，遺傳物質和來源植物相同。",
+      "steps": [
+        "取植株的一小部分，經去分化形成癒傷組織，再分化成根、莖、葉，長成完整植株。",
+        "過程只有有絲分裂，沒有減數分裂和受精，所以遺傳組成和來源植物相同，性狀也應相同，選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "利用的是植物細胞的「全能性」：已分化的活細胞也能去分化，再發育成完整植株。多潛能幹細胞（例如動物的胚胎幹細胞）能分化成許多種細胞，但不能單獨發育成完整個體，說法不合。"
+        },
+        "B": {
+          "select": true,
+          "reason": "以有絲分裂增殖，遺傳組成相同，性狀應和來源植物相同。"
+        },
+        "C": {
+          "select": false,
+          "reason": "死細胞無法再代謝、分裂，給什麼刺激都不能變成植株。"
+        },
+        "D": {
+          "select": false,
+          "reason": "沒有配子結合，是無性生殖，不是有性生殖。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「幹細胞」覺得很專業就選 (A)。植物組織培養的關鍵詞是「全能性」，材料也不限於幹細胞。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 37,
+      "type": "constructed",
+      "key_idea": "組織培養靠兩種激素的「比例」：生長素與細胞分裂素（CK）。比例適中長癒傷組織，生長素偏高長根，CK 偏高長芽。",
+      "steps": [
+        "CK 是細胞分裂素。和它搭配、以比例決定分化方向的激素是生長素（auxin），所以甲是生長素。",
+        "圖 8 中，甲／〔CK〕從 10 提高到 100，表示生長素的比例大幅升高。",
+        "生長素比例高時，癒傷組織會分化出根。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "甲是生長素（auxin）。當生長素相對於細胞分裂素的濃度比例升高時，會刺激未分化的細胞（癒傷組織）分化形成根。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出甲是生長素（auxin、IAA 等生長素類都可以）"
+            },
+            {
+              "points": 2,
+              "text": "寫出形成「根」"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把根和芽記反。可以想：生長素常用來幫助扦插發根，所以生長素多就長根。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "甲為生長素；濃度比例升高時誘導形成根",
+        "solver_b": "甲為生長素；比例升高時誘導形成根",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 38,
+      "type": "constructed",
+      "key_idea": "把表 4 的頻率和圖 10 的巢數並排，看「頻率高的組，巢數是不是也高」。",
+      "steps": [
+        "列出實驗後的數值（巢數由圖 10 讀出，是約略值）：縮短組 10.3 次、約 0.4 巢；拉長組 7.8 次、約 1.9 巢；控制組 A 6.9 次、約 0.6 巢；控制組 B 6.9 次、約 0.9 巢。",
+        "展示最頻繁的縮短組，巢數最少；頻率相同的控制組 A、B，巢數也不一樣。",
+        "再和實驗前比：縮短組的頻率上升（9.2 → 10.3），巢數卻大減；拉長組的頻率下降（10.8 → 7.8），巢數卻沒有減少。",
+        "控制組 A、B 的頻率和巢數都下降，看起來同向；但縮短組、拉長組的變化方向都不一致，所以不能只挑控制組下結論。",
+        "只看實驗前的四組，頻率較高的拉長組巢數也略多，看起來像正相關；但各組差距很小，實驗後這個關係也沒有維持，所以不能只憑實驗前的資料下結論。",
+        "四組合起來看，兩者沒有一致的變化方向，所以展示頻率與繁殖成功率沒有明顯相關。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "沒有明顯的相關性。實驗後，縮短組的展示頻率最高（10.3 次），平均巢數卻最少；拉長組的頻率只有 7.8 次，巢數卻最多。展示次數增加，並沒有使繁殖成功率提高。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出兩者沒有（明顯）相關"
+            },
+            {
+              "points": 1,
+              "text": "用表 4 與圖 10 的資料支持，例如縮短組頻率最高而巢數最少"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只看拉長組巢數最多，就以為牠展示得最頻繁。要把表 4 的數字真的讀過一次；變多的是尾羽長度，不是展示頻率。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "沒有明顯（一致）的相關性",
+        "solver_b": "沒有明顯相關（實驗後頻率最高的縮短組巢數最少）",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題本獨立作答，答沒有明顯相關，與前兩位相同。重看題本圖 10 與表 4：只取實驗前四組會像正相關（相關係數約 0.9），但各組差距小；實驗後四組約 -0.3，前後變化也不一致，所以結論維持沒有明顯相關，並把這個容易誤判的地方寫進詳解。"
+        }
+      ]
+    },
+    {
+      "no": 39,
+      "type": "constructed",
+      "key_idea": "比較控制組 A 和 B 差在哪裡：B 的尾羽長度沒變，但被剪過又黏回。這多出來的步驟是要檢查什麼？",
+      "steps": [
+        "縮短組被剪尾羽，拉長組被黏上羽毛。除了長度改變，牠們還多受了剪、黏這些處理。",
+        "如果只有完全不處理的控制組 A，就分不清巢數改變是因為長度，還是因為捕捉後剪、黏的操作。",
+        "控制組 B 有剪、黏，但長度不變。拿它來比較，就能排除操作本身的影響。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "縮短組和拉長組的尾羽都經過剪斷或黏貼，這些操作本身可能影響雄鳥的行為或對雌鳥的吸引力。控制組 B 同樣剪斷並黏回，但尾羽長度不變，可用來確認並排除操作的影響，使巢數的差異能歸因於尾羽長度。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "指出控制組 B 受到剪、黏的操作，但尾羽長度不變"
+            },
+            {
+              "points": 1,
+              "text": "說明目的是排除（確認）操作本身對實驗結果的影響"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「當對照用」。要寫出它排除的是哪一個因素：剪和黏的操作。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "排除剪斷、黏貼等操作本身對繁殖結果的影響",
+        "solver_b": "排除剪斷、黏貼操作本身的影響",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 40,
+      "type": "single",
+      "key_idea": "只有尾羽長度被改變，巢數就跟著改變。再用題幹「領域沒有明顯變化」刪選項。",
+      "steps": [
+        "實驗後，拉長組的巢數最多（約 1.9），縮短組最少（約 0.4），兩個控制組在中間。",
+        "題幹說每隻雄鳥的領域在實驗前後沒有明顯變化，所以差異不是領域造成的。",
+        "巢數代表前來配對的雌鳥數量，可推論雌鳥依尾羽長度選擇雄鳥，選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "尾羽愈長，領域內的巢愈多，符合雌鳥偏好長尾羽的推論。"
+        },
+        "B": {
+          "select": false,
+          "reason": "領域在實驗前後沒有明顯變化，巢數卻改變，不能用領域大小解釋。"
+        },
+        "C": {
+          "select": false,
+          "reason": "尾羽長度改變後，領域沒有明顯變化，所以沒有這種影響。"
+        },
+        "D": {
+          "select": false,
+          "reason": "縮短組的尾羽也經過修改，巢數卻最少。重點是長度，不是有沒有修改。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "選 (D)，把「拉長」和「修改」當成同一件事。縮短組就是反例。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 41,
+      "type": "constructed",
+      "key_idea": "耳蝸裡負責把震動轉成電訊號的受器細胞，表面有細細的纖毛。",
+      "steps": [
+        "聲波經鼓膜、聽小骨傳到內耳，使耳蝸內的淋巴液震動。",
+        "淋巴液震動帶動基底膜，使毛細胞的纖毛彎曲，細胞膜的離子通道開啟，產生電位變化，再把訊息傳給聽神經。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "毛細胞（耳蝸內的聽覺受器細胞）。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出「毛細胞」（寫「聽覺毛細胞」也可以）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "寫成「耳蝸」「鼓膜」或「聽神經」。題目問的是「受器細胞」：耳蝸是器官，鼓膜是構造，聽神經負責把訊息傳到腦。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "毛細胞",
+        "solver_b": "毛細胞",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 42,
+      "type": "constructed",
+      "key_idea": "外在環境的化學受器有兩種：嗅覺和味覺。哪一種本身就是神經元？",
+      "steps": [
+        "嗅覺受器細胞位在鼻腔上部的嗅覺上皮，是特化的神經元，軸突直接通往腦部的嗅球。",
+        "味覺受器細胞是特化的上皮細胞，要再把訊息傳給感覺神經元，不符合「特化的神經細胞」。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "嗅覺受器（嗅覺受器細胞、嗅細胞），位在鼻腔的嗅覺上皮。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出嗅覺受器（嗅細胞、嗅覺神經元），沒有寫成味覺受器"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "寫成味覺受器或味蕾。味覺受器也是化學受器，但它是特化的上皮細胞，不是神經細胞。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "嗅覺受器（嗅細胞）",
+        "solver_b": "嗅覺受器細胞（嗅細胞）",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 43,
+      "type": "constructed",
+      "key_idea": "視網膜有兩種光受器：一種看亮暗，一種看顏色。",
+      "steps": [
+        "視桿細胞對弱光敏感，負責暗處的視覺，不能分辨顏色。",
+        "視錐細胞需要較強的光。人有三種，分別對紅、綠、藍光的波長範圍最敏感，合起來形成彩色視覺。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "視錐細胞（人有三種，分別對紅光、綠光、藍光最敏感）。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出「視錐細胞」"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "和視桿細胞弄混。視錐細胞看顏色，在亮處作用；視桿細胞看明暗，在暗處作用。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "視錐細胞",
+        "solver_b": "視錐細胞",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 44,
+      "type": "constructed",
+      "key_idea": "題目問的是「蛋白質」，要看圖 11 乙的帶狀訊號；圖 11 甲是 mRNA，用來對照。",
+      "steps": [
+        "先確認實驗可信：H3 在三個時間粗細相同，表示蛋白質樣本用量相同；病毒 N 出現並變粗，表示感染成功。",
+        "看 CHK1 的帶：0 小時最粗，1 小時變細，24 小時看不到，表示蛋白質表現量隨感染時間減少。",
+        "再對照圖 11 甲：CHK1 的 mRNA 三個時間差不多。所以蛋白質減少不是因為 mRNA 變少，可能是轉譯受到抑制，或蛋白質被分解。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "CHK1 蛋白質表現量隨感染時間逐漸減少：0 小時最多，1 小時明顯變少，24 小時幾乎偵測不到。同一時間 CHK1 的 mRNA 量大致不變，所以減少不是來自 mRNA 變少。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出 CHK1 蛋白質表現量在感染後減少"
+            },
+            {
+              "points": 1,
+              "text": "依圖 11 乙說明變化過程，例如 1 小時變少、24 小時幾乎測不到"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "看圖 11 甲的長條差不多高，就回答「沒有變化」。那是 mRNA，不是蛋白質；兩者的量不一定同步。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "CHK1蛋白質隨感染時間減少，24小時幾乎測不到，而mRNA大致不變",
+        "solver_b": "CHK1 蛋白質隨感染時間減少，24 小時測不到；mRNA 大致不變",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 45,
+      "type": "constructed",
+      "key_idea": "dNTP 是合成 DNA 的原料。細胞週期的哪一個階段要合成 DNA？",
+      "steps": [
+        "圖 11 丙：感染後 A、C、G、T 四種 dNTP 都減少，減少的程度也不同。",
+        "DNA 複製發生在間期的 S 期，要用四種 dNTP 當原料。",
+        "原料不足又不平衡，複製會變慢、停頓或出錯，造成 DNA 損傷，所以最受影響的是 S 期。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "S 期（DNA 合成期）。因為 DNA 在 S 期複製，需要四種 dNTP 當原料。感染後 dNTP 減少且比例失衡，DNA 無法正常複製，S 期因此受影響。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出 S 期（間期中的 DNA 複製期）"
+            },
+            {
+              "points": 2,
+              "text": "說明 dNTP 是 DNA 複製的原料，不足或失衡會妨礙複製"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「間期」。間期包含 $\\mathrm{G_1}$、S、$\\mathrm{G_2}$ 三期，只有 S 期大量合成 DNA，要寫清楚。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "S期；dNTP是DNA複製的原料",
+        "solver_b": "S 期；dNTP 是 DNA 複製的原料，不足或失衡會妨礙複製",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 46,
+      "type": "constructed",
+      "key_idea": "找一種「蛋白質有、DNA 沒有」的元素。",
+      "steps": [
+        "蛋白質的甲硫胺酸與半胱胺酸含有硫，DNA 不含硫。",
+        "DNA 含有磷，噬菌體的蛋白質殼體幾乎不含磷。",
+        "所以用 ${}^{35}\\mathrm{S}$ 標定蛋白質，用 ${}^{32}\\mathrm{P}$ 標定 DNA。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "硫的放射性同位素 ${}^{35}\\mathrm{S}$（硫-35）。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出 ${}^{35}\\mathrm{S}$（硫-35）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "和 ${}^{32}\\mathrm{P}$ 弄反。記法：S 在蛋白質（胺基酸有硫），P 在 DNA（磷酸根）。也不能用碳、氫、氮、氧，因為兩者都含有。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "硫-35",
+        "solver_b": "硫-35",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 47,
+      "type": "constructed",
+      "key_idea": "噬菌體感染時只把 DNA 送進細菌，空殼還黏在細菌外面。要分辨誰進去了，得先把空殼弄掉。",
+      "steps": [
+        "感染後，噬菌體的蛋白質殼體仍附著在細菌表面。",
+        "攪拌產生的力量使殼體脫落，但不把細菌打破。",
+        "離心後，較重的細菌（內含噬菌體 DNA）沉在底部，較輕的殼體留在懸浮液，就能分別測量兩處的放射性。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "使附著在細菌表面的噬菌體蛋白質殼體與細菌分離，這樣離心後殼體留在懸浮液，細菌沉到底部，才能判斷進入細菌的是 DNA 還是蛋白質。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "說明是要讓附著在細菌表面的噬菌體（蛋白質殼體）和細菌分開"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "寫成「打破細菌、釋放 DNA」或「混合均勻」。如果細菌破了，裡面的 DNA 就會流出來，無法判斷誰進入細菌。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "使附著在細菌表面的噬菌體蛋白質殼體與細菌分離",
+        "solver_b": "使附在細菌表面的蛋白質殼體和細菌分離",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 48,
+      "type": "constructed",
+      "key_idea": "新的噬菌體按照誰的設計圖製造？看「進入細菌的是什麼」。",
+      "steps": [
+        "感染時，A 種的蛋白質殼體留在細菌外，只有 B 種的 DNA 進入細菌。",
+        "細菌依照 B 種 DNA 的遺傳訊息，經轉錄、轉譯製造新的蛋白質殼體，所以是 B 種的特性。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "B 種噬菌體的特性。因為進入細菌、作為遺傳物質的是 B 種噬菌體的 DNA，新的蛋白質殼體依它的遺傳訊息合成。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出「B 種噬菌體」"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "以為親代的殼體是 A 種，子代就是 A 種。殼體不是遺傳物質，不會傳給子代。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "B種噬菌體",
+        "solver_b": "B 種噬菌體",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

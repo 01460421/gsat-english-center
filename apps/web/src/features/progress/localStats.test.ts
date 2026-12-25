@@ -111,7 +111,7 @@ describe('vocabHint', () => {
   it('還沒開始、只加入了卡片、今天複習完、今天沒有要複習的、還有稍晚到期的', () => {
     expect(vocabHint(base)).toBe('還沒開始每日學習');
     expect(vocabHint({ ...base, cards: 2 })).toBe('已加入 2 個字，還沒開始學');
-    expect(vocabHint({ ...base, cards: 30, learned: 30, streak: 4, reviewsDone: 12 })).toBe('今天的複習完成了・已學過 30 個字・連續 4 天');
+    expect(vocabHint({ ...base, cards: 30, learned: 30, streak: 4, reviewsDone: 12 })).toBe('單字複習完成了・已學過 30 個字・連續 4 天');
     // 今天沒有到期的字、也沒複習過（例如全部幾天後才到期）：不能說「完成了」。
     expect(vocabHint({ ...base, cards: 30, learned: 30, streak: 2 })).toBe('今天沒有要複習的字・已學過 30 個字・連續 2 天');
     expect(vocabHint({ ...base, cards: 30, learned: 30, dueToday: 5, dueNow: 3 })).toBe('3 個已到期・已學過 30 個字');

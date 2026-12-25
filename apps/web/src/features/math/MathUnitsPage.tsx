@@ -1,11 +1,11 @@
 /**
- * 數學「依單元練習」（/math/units）：
- *   沒有 ?unit           單元清單，依主題分組，附題數、平均全國答對率與進度；可以只看一個考科（?subject=）。
- *   ?unit=trigonometry   這個單元在各考科、各年度的題目，新的在前面；可以再依考科、學年度、難度篩選。
- * 每題都是練習模式：作答、看答案與詳解。作答記在這台裝置，所有單元共用一筆，和整份卷子的作答分開（attempt.ts）。
- * 清單只下載題目索引（math/units.json）；練習頁只下載列出來的那幾卷，題目多的單元分頁列出。
+ * 數學「依主題挑歷屆題」（/math/units）：
+ *   沒有 ?unit           主題清單，依大類分組，附題數、平均全國答對率與進度；可以只看一個考科（?subject=）。
+ *   ?unit=trigonometry   這個主題在各考科、各年度的題目，新的在前面；可以再依考科、學年度、難度篩選。
+ * 每題都是練習模式：作答、看答案與詳解。作答記在這台裝置，所有主題共用一筆，和整份卷子的作答分開（attempt.ts）。
+ * 清單只下載題目索引（math/units.json）；練習頁只下載列出來的那幾卷，題目多的主題分頁列出。
  */
-import { MATH_LEVELS, MATH_LEVEL_RANGES, gradeMathItem, iterateMathItems, mathUnitLabel, type MathGroup, type MathUnit, type MathUnitItem } from '@gsat/shared';
+import { MATH_LEVELS, MATH_LEVEL_RANGES, gradeMathItem, iterateMathItems, mathUnitItemKey, mathUnitLabel, type MathGroup, type MathUnit, type MathUnitItem } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
@@ -17,11 +17,16 @@ import { ChoiceChip } from '../../components/ui/Tabs';
 import { labelCls } from '../../components/ui/fields';
 import { forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, loadMathUnits, mathShortName, type MathUnitIndex } from '../../data/math';
+import { useLatestParams } from '../../lib/useLatestParams';
 import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
-import { UNIT_ATTEMPT_ID, loadSelfScores, openUnitAttempt, resetUnitItems, saveSelfScores, seenUnitItems, type SelfScores } from './attempt';
+import { switchView } from '../exams/startView';
+import { PastPaper, type PastPlace } from '../study/PastPaper';
+import { TopicUnits } from '../study/TopicUnits';
+import type { AnswerValue } from '../exams/scoring';
+import { UNIT_ATTEMPT_ID, loadSelfScores, openUnitAttempt, resetUnitItems, saveSelfScore, seenUnitItems, type SelfScores } from './attempt';
 import { ClearControl } from './components/ClearControl';
 import { MathGroupView } from './components/MathItem';
 import { SelfAssess } from './components/SelfAssess';
@@ -37,7 +42,10 @@ const unitsPath = (params: Record<string, string | null>) => {
   return `/math/units${kept.length > 0 ? `?${new URLSearchParams(kept).toString()}` : ''}`;
 };
 
-// ───────────── 單元清單 ─────────────
+/** 考科分頁 → 單元複習的科目。舊課綱數學沒有分 A、B。 */
+const UNIT_SUBJECTS: Record<SubjectTab, readonly string[]> = { a: ['ma'], b: ['mb'], old: ['ma', 'mb'], 'ast-a': ['mj'], 'ast-b': ['my'] };
+
+// ───────────── 主題清單 ─────────────
 
 function UnitList({ promise }: { promise: Promise<MathUnitIndex> }) {
   const { items } = use(promise);
@@ -76,7 +84,7 @@ function UnitList({ promise }: { promise: Promise<MathUnitIndex> }) {
                     to={unitsPath({ unit, subject })}
                     title={mathUnitLabel(unit)}
                     note={rate !== null && `平均全國答對率 ${rate}%`}
-                    end={done > 0 ? `看過 ${done}／${mine.length} 題` : `${mine.length} 題`}
+                    end={done > 0 ? `歷屆題看過 ${done}／${mine.length} 題` : `${mine.length} 題`}
                   />
                 );
               })}
@@ -85,28 +93,33 @@ function UnitList({ promise }: { promise: Promise<MathUnitIndex> }) {
         ))}
       </div>
       <p className="mt-6 text-meta text-muted">
-        單元由本站依題目內容標示，不是官方分類；一題可能同時屬於兩三個單元。平均答對率由官方公布的各題答對率（多選題是得分率）計算，不含非選擇題。
+        主題由本站依題目內容標示，不是官方分類；一題可能同時屬於兩三個主題。平均答對率由官方公布的各題答對率（多選題是得分率）計算，不含非選擇題。
       </p>
     </>
   );
 }
 
-// ───────────── 一個單元的題目 ─────────────
+// ───────────── 一個主題的題目 ─────────────
 
-const SCOPE_NOTES = { out: '現行學測不考', partial: '部分超出現行學測範圍' } as const;
+/** 舊課綱題目的範圍：學測卷對現行學測，指定科目考試（101–110 的數學甲、數學乙）對現行分科測驗。 */
+function scopeNote(item: MathUnitItem): string | null {
+  if (item.scope === null) return null;
+  const exam = item.paper.startsWith('ast-') ? '分科測驗' : '學測';
+  return item.scope === 'out' ? `現行${exam}不考` : `部分超出現行${exam}範圍`;
+}
 
 /** 題號旁邊的一行：答對率、難度、是否超出現行範圍。 */
 function noteOf(item: MathUnitItem): string {
   return [
     item.rate !== null && `${item.type === 'multi' ? '全國得分率' : '全國答對率'} ${Math.round(item.rate * 100)}%`,
     item.level && (item.rate === null ? `${item.level}（本站估計）` : item.level),
-    item.scope && SCOPE_NOTES[item.scope],
+    scopeNote(item),
   ]
     .filter(Boolean)
     .join('・');
 }
 
-/** 一卷裡標了這個單元的題目；題組保留共用題文，只列出部分小題時說明清楚。 */
+/** 一卷裡標了這個主題的題目；題組保留共用題文，只列出部分小題時說明清楚。 */
 function PaperQuestions({ slice, unit, selfScores, onSelfScore }: { slice: PaperSlice; unit: MathUnit; selfScores: SelfScores; onSelfScore: (key: string, v: number | undefined) => void }) {
   const paper = use(loadMathPaper(slice.paper));
   const byLabel = new Map(slice.items.map((i) => [i.label, i]));
@@ -178,7 +191,7 @@ function Progress({ items }: { items: readonly MathUnitItem[] }) {
   if (seen.length === 0) return null;
   return (
     <p className="text-meta text-muted tabular-nums">
-      這個單元看過 {seen.length}／{items.length} 題
+      這個主題的歷屆題看過 {seen.length}／{items.length} 題
       {graded.length > 0 && (
         <Suspense fallback={null}>
           ；選擇（填）題 {graded.length} 題中<CorrectCount items={graded} />
@@ -207,10 +220,13 @@ function FilterSelect({ label, value, all, options, onChange }: { label: string;
   );
 }
 
+type FilterKey = 'subject' | 'year' | 'level' | 'scope';
+
 /** 選項的題數照其他條件算：選了數學A，學年度就只數數學A 的題目。 */
-function Filters({ items, filter, onChange }: { items: readonly MathUnitItem[]; filter: UnitFilter; onChange: (key: 'subject' | 'year' | 'level', value: string | null) => void }) {
+function Filters({ items, filter, onChange }: { items: readonly MathUnitItem[]; filter: UnitFilter; onChange: (key: FilterKey, value: string | null) => void }) {
   const count = (patch: Partial<UnitFilter>) => items.filter((i) => matchesUnitFilter(i, { ...filter, ...patch })).length;
   const years = [...new Set(items.map((i) => yearOfPaperId(i.paper)))];
+  const showScope = filter.inScope || items.some((i) => i.scope === 'out');
   return (
     <>
       <div className="flex gap-3">
@@ -246,6 +262,21 @@ function Filters({ items, filter, onChange }: { items: readonly MathUnitItem[]; 
           難度依全國答對率（多選題是得分率）：{MATH_LEVELS.map((l) => `${l} ${MATH_LEVEL_RANGES[l]}`).join('、')}。非選擇題沒有公布答對率，難度是本站估計。
         </p>
       </fieldset>
+      {showScope && (
+        <fieldset className="min-w-0">
+          <legend className={labelCls}>範圍</legend>
+          <div className="flex flex-wrap gap-2">
+            <ChoiceChip name="unit-scope" checked={!filter.inScope} onChange={() => onChange('scope', null)}>
+              全部
+            </ChoiceChip>
+            <ChoiceChip name="unit-scope" checked={filter.inScope} onChange={() => onChange('scope', 'in')}>
+              只列現行範圍
+              <span className="font-normal tabular-nums">{count({ inScope: true })}</span>
+            </ChoiceChip>
+          </div>
+          <p className="mt-2 text-meta text-muted">舊課綱（110 學年度以前）有些題目的主題現行考試已經不考；只有部分選項超出的題目照列，並註明在題號旁邊。</p>
+        </fieldset>
+      )}
     </>
   );
 }
@@ -262,9 +293,7 @@ function Questions({ items, unit }: { items: readonly MathUnitItem[]; unit: Math
     moveFocus.current = false;
   }, [shown]);
   const setSelf = (key: string, v: number | undefined) => {
-    const next = Object.fromEntries(Object.entries({ ...selfScores, [key]: v }).filter((e): e is [string, number] => e[1] !== undefined));
-    setSelfScores(next);
-    saveSelfScores(UNIT_ATTEMPT_ID, next);
+    setSelfScores(saveSelfScore(UNIT_ATTEMPT_ID, key, v, selfScores));
   };
   const size = (page: readonly PaperSlice[]) => page.reduce((n, s) => n + s.items.length, 0);
   const visible = pages.slice(0, shown);
@@ -309,18 +338,30 @@ function Questions({ items, unit }: { items: readonly MathUnitItem[]; unit: Math
   );
 }
 
+/** 「gsat-matha-115:3」→ 那一份卷子的第 3 題。 */
+const pastPlace: PastPlace = (key) => [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
+/** 看了答案的那幾題對不對：題目已經在畫面上，那幾份卷子都下載好了。 */
+async function scoreSeen(answers: Readonly<Record<string, AnswerValue>>, keys: readonly string[]) {
+  const papers = await Promise.all([...new Set(keys.map((k) => pastPlace(k)![0]))].map(loadMathPaper));
+  return Object.fromEntries(papers.flatMap((p) => [...iterateMathItems(p)].map(({ item }) => [mathUnitItemKey(p.id, item.label), gradeMathItem(item, answers[mathUnitItemKey(p.id, item.label)])] as const)));
+}
+
 function PracticeBody({ unit, all, nextUnit, onReset }: { unit: MathUnit; all: readonly MathUnitItem[]; nextUnit: MathUnit | null; onReset: () => void }) {
   const store = useAttemptStore();
   const persisted = useAttemptSelector(() => store.persisted);
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLatestParams();
   const filter = parseUnitFilter(params);
-  const { subject, year, level } = filter;
-  const items = useMemo(() => all.filter((i) => matchesUnitFilter(i, { subject, year, level })), [all, subject, year, level]);
-  const set = (key: 'subject' | 'year' | 'level', value: string | null) => {
-    const next = new URLSearchParams(params);
-    if (value === null) next.delete(key);
-    else next.set(key, value);
-    setParams(next, { replace: true, preventScrollReset: true });
+  const { subject, year, level, inScope } = filter;
+  const items = useMemo(() => all.filter((i) => matchesUnitFilter(i, { subject, year, level, inScope })), [all, subject, year, level, inScope]);
+  const set = (key: FilterKey, value: string | null) => {
+    setParams(
+      (p) => {
+        if (value === null) p.delete(key);
+        else p.set(key, value);
+        return p;
+      },
+      { preventScrollReset: true },
+    );
   };
   return (
     <>
@@ -338,25 +379,26 @@ function PracticeBody({ unit, all, nextUnit, onReset }: { unit: MathUnit; all: r
           </Alert>
         )}
       </section>
+      <PastPaper place={pastPlace} score={scoreSeen} />
       {items.length === 0 ? (
         <div className={calloutCls}>
           <p>沒有符合條件的題目。</p>
-          <button type="button" onClick={() => setParams({ unit }, { replace: true, preventScrollReset: true })} className={btn('link', 'sm')}>
-            列出這個單元的全部題目
+          <button type="button" onClick={() => setParams(() => new URLSearchParams({ unit }), { preventScrollReset: true })} className={btn('link', 'sm')}>
+            列出這個主題的全部題目
           </button>
         </div>
       ) : (
-        <Questions key={`${subject}-${year}-${level}`} items={items} unit={unit} />
+        <Questions key={`${subject}-${year}-${level}-${inScope}`} items={items} unit={unit} />
       )}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
         {nextUnit ? (
           <Link to={unitsPath({ unit: nextUnit, subject })} className={btn('secondary', 'md', 'whitespace-normal!')}>
-            下一個單元：{mathUnitLabel(nextUnit)}
+            下一個主題：{mathUnitLabel(nextUnit)}
           </Link>
         ) : (
           <span />
         )}
-        <ClearControl onClear={onReset} label="重做這個單元" question="要清除這個單元的作答與自評嗎？其他單元與整份卷子的作答不受影響。" />
+        <ClearControl onClear={onReset} label="重做這個主題" question="要清除這個主題的作答與自評嗎？其他主題與整份卷子的作答不受影響。" />
       </div>
       <p className="text-meta text-muted">
         試題來源：官方 {Math.min(...all.map((i) => yearOfPaperId(i.paper)))}–{Math.max(...all.map((i) => yearOfPaperId(i.paper)))} 學年度的數學試題，各題出處寫在題號前面。詳解為本站撰寫，不是官方解答。內容如有出入，以官方檔案為準。
@@ -373,27 +415,28 @@ function UnitPractice({ promise, unit }: { promise: Promise<MathUnitIndex>; unit
   const all = useMemo(() => itemsOfUnit(index.items, unit), [index, unit]);
   const order = unitThemes(index.items, subject).flatMap((t) => t.rows.filter((r) => r.items.length > 0).map((r) => r.unit));
   const nextUnit = order[order.indexOf(unit) + 1] ?? null;
-  const [store, setStore] = useState(openUnitAttempt);
+  const [store] = useState(openUnitAttempt);
   const [round, setRound] = useState(0);
   const reset = () => {
-    setStore(resetUnitItems(store, all.map(itemKeyOf)));
-    setRound((n) => n + 1);
-    window.scrollTo({ top: 0 });
+    resetUnitItems(store, all.map(itemKeyOf));
+    switchView(() => setRound((n) => n + 1));
   };
   const rate = averageRate(all);
+  const tab = SUBJECT_TABS.find((t) => t.value === subject);
   return (
     <>
-      <title>{`${mathUnitLabel(unit)}｜數學依單元練習｜${APP_NAME}`}</title>
+      <title>{`${mathUnitLabel(unit)}｜數學依主題挑歷屆題｜${APP_NAME}`}</title>
       <header className="mb-5">
         <h1 className="text-title lg:text-title-lg">{mathUnitLabel(unit)}</h1>
         {all.length > 0 && (
           <p className="mt-1 text-meta text-muted tabular-nums">
-            {new Set(all.map((i) => i.paper)).size} 份卷子考過，共 {all.length} 題{rate !== null && `・平均全國答對率 ${rate}%`}
+            {new Set(all.map((i) => i.paper)).size} 份卷子考過，共 {all.length} 題{tab && `，其中${tab.label} ${all.filter((i) => subjectOfPaperId(i.paper) === tab.value).length} 題`}{rate !== null && `・平均全國答對率 ${rate}%`}
           </p>
         )}
+        <TopicUnits subjects={subject === null ? ['ma', 'mb', 'mj', 'my'] : UNIT_SUBJECTS[subject]} topic={unit} />
       </header>
       {all.length === 0 ? (
-        <p className={calloutCls}>本站收錄的卷子還沒有考過這個單元。</p>
+        <p className={calloutCls}>本站收錄的卷子還沒有考過這個主題。</p>
       ) : (
         <AttemptContext value={store}>
           <div key={round} className="space-y-8">
@@ -408,11 +451,11 @@ function UnitPractice({ promise, unit }: { promise: Promise<MathUnitIndex>; unit
 function UnitNotFound() {
   return (
     <section className="py-6 lg:pt-0">
-      <title>{`找不到這個單元｜${APP_NAME}`}</title>
-      <h1 className="text-title">找不到這個單元</h1>
-      <p className="mt-2 text-muted">網址裡的單元代碼可能打錯了。</p>
+      <title>{`找不到這個主題｜${APP_NAME}`}</title>
+      <h1 className="text-title">找不到這個主題</h1>
+      <p className="mt-2 text-muted">網址裡的主題代碼可能打錯了。</p>
       <Link to="/math/units" className={btn('primary', 'md', 'mt-5')}>
-        看全部單元
+        看全部主題
       </Link>
     </section>
   );
@@ -421,9 +464,9 @@ function UnitNotFound() {
 function ListHeader() {
   return (
     <header className="mb-5">
-      <title>{`依單元練習｜數學歷屆試題｜${APP_NAME}`}</title>
-      <h1 className="text-title lg:text-title-lg">數學：依單元練習</h1>
-      <p className="mt-1 max-w-3xl text-muted">選一個單元，把學測與分科測驗歷年考過的題目放在一起寫。每題寫完就看答案、全國答對率與詳解。</p>
+      <title>{`依主題挑歷屆題｜數學歷屆試題｜${APP_NAME}`}</title>
+      <h1 className="text-title lg:text-title-lg">數學：依主題挑歷屆題</h1>
+      <p className="mt-1 max-w-3xl text-muted">選一個主題，把學測與分科測驗歷年考過的題目放在一起寫。每題寫完就看答案、全國答對率與詳解。</p>
     </header>
   );
 }
@@ -446,7 +489,7 @@ export default function MathUnitsPage() {
     <article>
       <Link to={practicing ? unitsPath({ subject }) : `/math${subject !== null && subject !== 'a' ? `?subject=${subject}` : ''}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
-        {practicing ? '全部單元' : '數學歷屆試題列表'}
+        {practicing ? '全部主題' : '數學歷屆試題列表'}
       </Link>
       {!practicing && <ListHeader />}
       {practicing && unit === null ? (
@@ -462,7 +505,7 @@ export default function MathUnitsPage() {
           <Suspense
             fallback={
               <div className="min-h-dvh py-10 text-center">
-                {practicing && <h1 className="sr-only">數學：依單元練習</h1>}
+                {practicing && <h1 className="sr-only">數學：依主題挑歷屆題</h1>}
                 <p role="status" className="text-muted">
                   題目載入中…
                 </p>

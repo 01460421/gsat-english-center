@@ -1,0 +1,895 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-104",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 104,
+ "session": "regular",
+ "title": "104學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/104/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/104/paper-2.doc"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/104/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/104/stats-1.xls",
+   "data/raw/ceec/ast-matha/104/stats-2.xls",
+   "data/raw/ceec/ast-matha/104/stats-3.xls",
+   "data/raw/ceec/ast-matha/104/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/104/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 6,
+  "answer_card_rows": [
+   9,
+   17
+  ],
+  "constructed_points": [
+   [
+    3,
+    4,
+    4
+   ],
+   [
+    2,
+    3,
+    8
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "滿足不等式$\\frac{1}{104}\\le \\left(\\sqrt{10} \\right)^{x}\\le 2015$的整數$x$共有多少個？",
+       "options": {
+        "1": "9個",
+        "2": "10個",
+        "3": "11個",
+        "4": "12個",
+        "5": "13個"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.89,
+        "Pl": 0.44,
+        "D": 0.45,
+        "options": {
+         "1": 0.12,
+         "2": 0.1,
+         "3": 0.7,
+         "4": 0.05,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "考慮坐標平面上的直線$L:3x-2y=1$。若$a$為實數且二階方陣$\\begin{bmatrix}1 & 0 \\\\ a &-8\\end{bmatrix}$所代表的線性變換可以將$L$上的點變換到一條斜率為2的直線，則$a$的值為下列哪一個選項？",
+       "options": {
+        "1": "6",
+        "2": "8",
+        "3": "10",
+        "4": "12",
+        "5": "14"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.54,
+        "Ph": 0.9,
+        "Pl": 0.14,
+        "D": 0.76,
+        "options": {
+         "1": 0.09,
+         "2": 0.11,
+         "3": 0.15,
+         "4": 0.11,
+         "5": 0.54
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "設複數平面上的相異四點$z_{1},z_{2},z_{3},z_{4}$依序且依逆時針方向可連成一個正方形。下列哪一個選項為$\\frac{z_{2}-z_{1}}{z_{3}-z_{1}}$之值？",
+       "options": {
+        "1": "$\\sqrt{2}\\cos (\\frac{\\pi}{4})+\\sqrt{2}\\,i\\sin (\\frac{\\pi}{4})$",
+        "2": "$\\sqrt{2}\\cos (-\\frac{\\pi}{4})+\\sqrt{2}\\,i\\sin (-\\frac{\\pi}{4})$",
+        "3": "$\\frac{1}{\\sqrt{2}}\\cos (\\frac{\\pi}{4})+\\frac{1}{\\sqrt{2}}i\\sin (\\frac{\\pi}{4})$",
+        "4": "$\\frac{1}{\\sqrt{2}}\\cos (-\\frac{\\pi}{4})+\\frac{1}{\\sqrt{2}}i\\sin (-\\frac{\\pi}{4})$",
+        "5": "$\\cos (\\frac{\\pi}{4})+i\\sin (\\frac{\\pi}{4})$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.49,
+        "Ph": 0.78,
+        "Pl": 0.23,
+        "D": 0.55,
+        "options": {
+         "1": 0.07,
+         "2": 0.16,
+         "3": 0.2,
+         "4": 0.49,
+         "5": 0.07
+        },
+        "omit": 0.01
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "坐標平面上有$A$、$B$、$C$三點，滿足$\\angle ABC$為直角，$\\overline{AB}=\\overline{BC}$，且向量$\\overrightarrow{AB}=(4,2)$。請選出可以為向量$\\overrightarrow{AC}$的選項。",
+       "options": {
+        "1": "$(-2,4)$",
+        "2": "$(2,-4)$",
+        "3": "$(2,6)$",
+        "4": "$(-2,6)$",
+        "5": "$(6,-2)$"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.92,
+        "Pl": 0.41,
+        "D": 0.51,
+        "T": 0.62,
+        "options": {
+         "1": 0.19,
+         "2": 0.21,
+         "3": 0.78,
+         "4": 0.17,
+         "5": 0.77
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "設實係數多項式$f(x)$滿足$f(1+i)=5$與$f(i)=10$（其中$i=\\sqrt{-1}$），且$f(x)$除以$(x^{2}-2x+2)(x^{2}+1)$的餘式為$g(x)$。請選出正確的選項。",
+       "options": {
+        "1": "$g(1+i)=5$",
+        "2": "$f(-i)=-10$",
+        "3": "$g(x)$除以$x^{2}-2x+2$的餘式是一次多項式",
+        "4": "$g(x)$除以$x^{2}-2x+2$的商式是$2x+1$",
+        "5": "$g(x)=2x^{3}-7x^{2}+2x+3$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "complex_numbers",
+         "equation_roots"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.3,
+        "Ph": 0.45,
+        "Pl": 0.17,
+        "D": 0.28,
+        "T": 0.1,
+        "options": {
+         "1": 0.81,
+         "2": 0.18,
+         "3": 0.67,
+         "4": 0.45,
+         "5": 0.45
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$f(x)$為實係數二次多項式，$g(x)$為實係數三次多項式。已知$y=f(x)$的圖形與$x$軸交於$x=-4$與$x=0$，而$y=g(x)$的圖形與$x$軸交於$x=-4$,$x=0$及$x=4$，且$f(x)$與$g(x)$的（相對）極小值皆發生於$-4<x<0$。請選出正確的選項。",
+       "options": {
+        "1": "$f(x)$與$g(x)$的最高次項係數皆為正",
+        "2": "$f(x)$的（相對）極小值發生於$x=-2$",
+        "3": "$g(x)$的（相對）極小值發生於$x=-2$",
+        "4": "$g(-1)=g(-3)$",
+        "5": "$g(-1)=-g(1)$"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.48,
+        "Ph": 0.73,
+        "Pl": 0.24,
+        "D": 0.49,
+        "T": 0.33,
+        "options": {
+         "1": 0.16,
+         "2": 0.91,
+         "3": 0.5,
+         "4": 0.49,
+         "5": 0.76
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "坐標平面上有一以原點$O$為圓心的圓$C$，交直線$x-y+1=0$於$Q,R$兩點。已知圓$C$上有一點$P$使得$\\Delta PQR$為一正三角形。請選出正確的選項。",
+       "options": {
+        "1": "$O$點與$P$點皆在$\\overline{QR}$的中垂線上",
+        "2": "$P$點在第三象限",
+        "3": "$\\overline{QR}$的中點坐標為$(-\\frac{1}{3},\\frac{2}{3})$",
+        "4": "圓$C$的方程式為$x^{2}+y^{2}=2$",
+        "5": "直線$x-y-1=0$為圓$C$在$P$點的切線"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.75,
+        "Pl": 0.36,
+        "D": 0.39,
+        "T": 0.31,
+        "options": {
+         "1": 0.92,
+         "2": 0.15,
+         "3": 0.34,
+         "4": 0.72,
+         "5": 0.35
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "被診斷為不孕症的患者，可分為兩類：第一類為可藉人工方式受孕；其餘患者為第二類，無法藉由人工方式受孕。第一類在不孕症的患者中所佔比例為$p$（$0<p<1$），而每做一次人工受孕成功的機率為$q$（$0<q<1$），且每次成功與否互相獨立。不孕症的患者除非人工受孕成功，否則無法得知是屬於哪一類的患者。請選出正確的選項。",
+       "options": {
+        "1": "不孕症的患者，第一次人工受孕失敗的機率為$(1-p)(1-q)$",
+        "2": "在人工受孕失敗一次的情況下，屬於第二類不孕症患者的條件機率為$\\frac{1-p}{1-pq}$",
+        "3": "若醫學進步，讓人工受孕成功的機率$q$提高了，則在人工受孕失敗一次的情況下，屬於第二類不孕症患者的條件機率會降低",
+        "4": "在第一類的患者中，做一次人工受孕就成功的機率大於做兩次才成功的機率",
+        "5": "若醫學進步，讓人工受孕成功的機率$q$提高了，則在第一類的患者中，做一次人工受孕就成功的機率會增加，而做兩次才成功的機率會降低"
+       },
+       "answer": [
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "geometric_dist"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.42,
+        "Ph": 0.65,
+        "Pl": 0.21,
+        "D": 0.44,
+        "T": 0.2,
+        "options": {
+         "1": 0.18,
+         "2": 0.73,
+         "3": 0.32,
+         "4": 0.68,
+         "5": 0.56
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號(9–17)。 2.每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "A",
+       "type": "fill",
+       "stem": "設$a,b$為實數，$f(x)$為5次實係數多項式且其最高次項係數為$a$。\n若$f(x)$滿足$\\int_{b}^{x} f(t)\\,\\text{d}t=\\frac{3}{2}(x^{2}+4x+5)^{3}-\\frac{3}{2}$，則[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "9",
+         "10",
+         "11"
+        ],
+        "template": "a=[[9-1]],\\ b=[[9-2]][[9-3]]",
+        "answer_cells": {
+         "9-1": "9",
+         "9-2": "-",
+         "9-3": "2"
+        },
+        "answer_latex": "a=9,\\ b=-2"
+       },
+       "stats": {
+        "P": 0.31,
+        "Ph": 0.64,
+        "Pl": 0.05,
+        "D": 0.59
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "B",
+       "type": "fill",
+       "stem": "坐標空間中，設$P$,$Q$為平面$3x-2y-2z=1$上兩點且滿足$\\overline{PQ}=7$。另取空間中兩點$P'$,$Q'$滿足向量$\\overrightarrow{PP'}=\\overrightarrow{QQ'}=(-3,4,6)$。當向量$\\overrightarrow{PQ}=\\pm$([[FILL]])時，會使得平行四邊形$PQQ'P'$面積最大。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space",
+         "space_line_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3",
+         "10-4"
+        ],
+        "official_cells": [
+         "12",
+         "13",
+         "14",
+         "15"
+        ],
+        "template": "[[10-1]],[[10-2]],[[10-3]][[10-4]]",
+        "answer_cells": {
+         "10-1": "2",
+         "10-2": "6",
+         "10-3": "-",
+         "10-4": "3"
+        },
+        "answer_latex": "2,6,-3"
+       },
+       "stats": {
+        "P": 0.25,
+        "Ph": 0.58,
+        "Pl": 0.02,
+        "D": 0.56
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "C",
+       "type": "fill",
+       "stem": "一盒子裡有$n$ ($n>3$) 顆大小相同的球，其中有1顆紅球、2顆藍球以及$n-3$顆白球。從盒子裡隨機同時抽取3球，所得球的計分方式為每顆紅球、藍球及白球分別為$2n$分、$n$分及1分。若所得分數的期望值為$E_{n}$，則$\\lim_{n\\to \\infty}E_{n}=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2"
+        ],
+        "official_cells": [
+         "16",
+         "17"
+        ],
+        "template": "[[11-1]][[11-2]]",
+        "answer_cells": {
+         "11-1": "1",
+         "11-2": "5"
+        },
+        "answer_latex": "15"
+       },
+       "stats": {
+        "P": 0.25,
+        "Ph": 0.47,
+        "Pl": 0.07,
+        "D": 0.4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "有一時鐘的時針長度為$5$公分，分針長度為$8$公分。假設時針針尖每分鐘所移動的弧長都相等。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "試求時針針尖每分鐘所移動的弧長。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "已知時針針尖與分針針尖距離為$7$公分，求時針和分針所夾的角度。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "試問在六點與六點半之間，時針針尖與分針針尖的距離最接近$7$公分是在六點幾分（取至最接近的整數分鐘）？（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "設無窮數列$\\langle a_{n}\\rangle$符合$a_{0}=0$且當$n\\ge 1$時，$a_{n}$滿足\n$a_{n}-a_{n-1}=\\begin{cases}\\left(\\frac{1}{5}\\right)^{n}, & \\text{當}n\\text{為偶數，} \\\\ \\left(\\frac{1}{5}\\right)^{n}-\\left(\\frac{1}{3}\\right)^{n}, & \\text{當}n\\text{為奇數。}\\end{cases}$",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "將$a_{6}$寫成兩個等比級數的差，其中一個有6項，另一個有3項。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "求$\\lim_{n\\to \\infty}a_{2n}$的值。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "證明：當$n\\ge 0$時$a_{2n+2}-a_{2n}<0$。並依此說明對於所有正整數$n$，不等式$-\\frac{1}{8}\\le a_{2n}<0$恆成立。（8分）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "sequence",
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，舊版 .doc 先以 LibreOffice 轉 .docx，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第2題 stem、選填題說明：刪去 Word 換行處多餘的空白",
+   "第3題選項(1)：刪去公式中多餘的空距",
+   "第4題 stem：Word 轉檔的向量變成無法辨識的殘留 → 依 PDF 補成向量 AB＝(4,2) 與向量 AC",
+   "第6題 stem、選項(1)(2)(3)：Word 轉檔遺失多處公式（f(x)、g(x)、y＝f(x)、y＝g(x)、x、−4＜x＜0、x＝−2）→ 依 PDF 補上",
+   "選填A、B、C題：Word 版讀不出作答格（圈號9–17），依 PDF 補上；A 題的 a、b 兩個作答處合併成一個 [[FILL]]，格式寫在 template；B 題的 ± 與括號印在格子外，留在題幹",
+   "選填B題 stem：Word 轉檔的向量遺失 → 依 PDF 補成向量 PP'＝QQ'＝(−3,4,6) 與向量 PQ",
+   "二 stem：分段定義由矩陣寫法改成 cases，刪去多餘的空距；二(3) 刪去不等式前後多餘的空白"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

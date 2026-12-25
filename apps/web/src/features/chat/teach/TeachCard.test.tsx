@@ -95,7 +95,12 @@ describe('TeachCard：歷屆試題', () => {
     expect(screen.queryByRole('button', { name: /依我的答案講解/ })).not.toBeInTheDocument();
 
     const wrong = within(group).getByRole('radio', { name: '(A) hasty' });
+    await user.click(screen.getByRole('button', { name: '對答案' }));
+    expect(screen.getByText('還沒有選答案。')).toBeInTheDocument();
     await user.click(wrong);
+    expect(wrong).toBeChecked();
+    expect(onAnswer).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: '對答案' }));
     expect(onAnswer).toHaveBeenCalledWith('A');
     expect(wrong).toHaveFocus();
     expect(wrong).toBeChecked();
@@ -112,7 +117,7 @@ describe('TeachCard：歷屆試題', () => {
     expect(screen.getByRole('link', { name: '多練詞彙題' })).toHaveAttribute('href', '/vocabulary');
   });
 
-  it('鍵盤：Tab 停一個選項，方向鍵只移動焦點，按空白鍵才作答', async () => {
+  it('鍵盤：Tab 停一個選項，方向鍵只移動焦點，按空白鍵才選，再按「對答案」', async () => {
     const user = userEvent.setup();
     await mount({ itemRef: 'exam:gsat-115#11' });
     const radios = await screen.findAllByRole('radio');
@@ -123,6 +128,10 @@ describe('TeachCard：歷屆試題', () => {
     await user.keyboard('{End}{ArrowDown}{ArrowUp}{Home}{ArrowRight}');
     expect(radios.map((r) => r.tabIndex)).toEqual([-1, 0, -1, -1]);
     await user.keyboard(' ');
+    expect(onAnswer).not.toHaveBeenCalled();
+    await user.tab();
+    expect(screen.getByRole('button', { name: '對答案' })).toHaveFocus();
+    await user.keyboard('{Enter}');
     expect(onAnswer).toHaveBeenCalledWith('B');
     expect(radios[1]).toHaveFocus();
     expect(screen.getByTestId('teach-result')).toHaveTextContent('答對了，正確答案是 (B) it turns out');
@@ -151,6 +160,7 @@ describe('TeachCard：歷屆試題', () => {
     const radio = await screen.findByRole('radio', { name: /tight/ });
     expect(radio).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(radio);
+    await userEvent.click(screen.getByRole('button', { name: '對答案' }));
     expect(onAnswer).not.toHaveBeenCalled();
     a.unmount();
     const b = await mount({ itemRef: 'exam:gsat-115#1', disabled: true, answered: 'B' });
@@ -172,6 +182,7 @@ describe('TeachCard：題庫', () => {
     expect(screen.queryByTestId('explanation-card')).not.toBeInTheDocument();
     expect(container.querySelector('mark')).toBeNull();
     await user.click(screen.getByRole('radio', { name: /Why parents/ }));
+    await user.click(screen.getByRole('button', { name: '對答案' }));
     expect(screen.getByTestId('explanation-card').closest('details')).toHaveAttribute('open');
     expect(screen.queryByText(/全國答對率/)).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '在文中標出證據句' }));
@@ -186,7 +197,7 @@ describe('TeachCard：題庫', () => {
     expect(screen.getByTestId('explanation-card').closest('details')).not.toHaveAttribute('open');
     a.unmount();
     await mount({ itemRef: 'bank:ai.vo.1c2d3e@1#1', answered: 'K' });
-    expect(await screen.findByText('點選項就會對答案。')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '對答案' })).toBeInTheDocument();
   });
 });
 

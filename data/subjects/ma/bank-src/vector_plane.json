@@ -1,0 +1,2516 @@
+{
+ "schema": "gsat-bank-src/v1",
+ "subject": "ma",
+ "unit": "vector_plane",
+ "groups": [
+  {
+   "key": "b01",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上有 $A(3,-2)$、$B(-1,1)$ 兩點。若點 $C$ 滿足 $\\overrightarrow{AC}=2\\overrightarrow{AB}$，則 $C$ 點坐標為下列哪一個選項？",
+     "options": {
+      "1": "$(-5,4)$",
+      "2": "$(-8,6)$",
+      "3": "$(-9,7)$",
+      "4": "$(-5,8)$",
+      "5": "$(11,-8)$"
+     },
+     "answer": "1",
+     "skills": [
+      "vec_basic"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "向量＝終點減起點：$\\overrightarrow{AB}=(-1-3,\\,1-(-2))=(-4,3)$。",
+      "$\\overrightarrow{AC}=2\\overrightarrow{AB}=(-8,6)$。這是「從 $A$ 走到 $C$ 的位移」，還不是 $C$ 的坐標。",
+      "終點＝起點加向量：$C=(3,-2)+(-8,6)=(-5,4)$。"
+     ],
+     "option_notes": {
+      "1": "對：$C=A+2\\overrightarrow{AB}=(3,-2)+(-8,6)=(-5,4)$。",
+      "2": "這是向量 $\\overrightarrow{AC}$ 本身，忘了加上起點 $A$。",
+      "3": "把 $2\\overrightarrow{AB}$ 從 $B$ 出發去加，得到 $(-1,1)+(-8,6)$；但 $\\overrightarrow{AC}$ 的起點是 $A$。",
+      "4": "$y$ 坐標算成 $2+6$，把 $A$ 的 $-2$ 看成 $2$。",
+      "5": "向量寫成起點減終點，用了 $\\overrightarrow{BA}=(4,-3)$，方向相反。"
+     },
+     "mistake": "把向量 $\\overrightarrow{AC}$ 當成點 $C$ 的坐標。向量是位移，要加上起點才是終點的位置。",
+     "hints": [
+      "先用「終點減起點」求 $\\overrightarrow{AB}$。",
+      "$\\overrightarrow{AC}=2\\overrightarrow{AB}$，再用 $C=A+\\overrightarrow{AC}$。",
+      "$\\overrightarrow{AB}$ 的兩個分量都要乘 $2$；這只是位移，記得再加上起點 $A$ 的坐標。"
+     ],
+     "check": "代回：由 $C(-5,4)$ 得 $\\overrightarrow{AC}=(-8,6)=2(-4,3)$，相符。"
+    }
+   ]
+  },
+  {
+   "key": "b02",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設平行四邊形 $ABCD$ 的兩條對角線交於 $O$ 點。試選出正確的選項。",
+     "options": {
+      "1": "$\\overrightarrow{AB}=\\overrightarrow{DC}$",
+      "2": "$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$",
+      "3": "$\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{BD}$",
+      "4": "$\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}+\\overrightarrow{OD}=\\vec 0$",
+      "5": "$|\\overrightarrow{AB}+\\overrightarrow{AD}|=|\\overrightarrow{AB}|+|\\overrightarrow{AD}|$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "4"
+     ],
+     "skills": [
+      "vec_basic"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "$ABCD$ 依序圍成平行四邊形，$\\overrightarrow{AB}$ 與 $\\overrightarrow{DC}$ 同向且等長，(1) 對。",
+      "同起點的兩向量相加，是平行四邊形的對角線：$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$，(2) 對。",
+      "同起點的兩向量相減，箭頭指向「被減的那個」：$\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{DB}$，(3) 錯。",
+      "$O$ 是兩對角線的中點，$\\overrightarrow{OA}+\\overrightarrow{OC}=\\vec 0$、$\\overrightarrow{OB}+\\overrightarrow{OD}=\\vec 0$，(4) 對。",
+      "$|\\overrightarrow{AB}+\\overrightarrow{AD}|=\\overline{AC}$，三角形兩邊和大於第三邊，$\\overline{AC}<\\overline{AB}+\\overline{AD}$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對：兩向量同向、等長就相等，和起點在哪裡無關。",
+      "2": "對：$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$。",
+      "3": "方向相反。$\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{DA}+\\overrightarrow{AB}=\\overrightarrow{DB}$，減法的箭頭指向減號前面的 $B$。",
+      "4": "對：對角線互相平分，兩兩抵消。",
+      "5": "把向量長度當成一般數字相加。只有兩向量同方向時等號才成立，這裡 $A,B,D$ 不共線。"
+     },
+     "mistake": "記不住減法的箭頭方向。口訣：$\\overrightarrow{AB}-\\overrightarrow{AD}$，刪掉共同起點 $A$，由減數的終點 $D$ 指向被減數的終點 $B$。",
+     "hints": [
+      "畫一個一般的平行四邊形（不要畫成長方形或菱形），把每個向量標上去。",
+      "加法接成對角線；減法連接兩個終點。",
+      "(3) 的箭頭要指向 $B$ 還是 $D$？(5) 用三角形兩邊和大於第三邊判斷。"
+     ],
+     "check": "取 $A(0,0),B(5,1),D(2,3),C(7,4)$ 逐項代入：(1)(2)(4) 成立，(3)(5) 不成立。"
+    }
+   ]
+  },
+  {
+   "key": "b03",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上，已知 $\\vec a=(2,-1)$、$\\vec b=(1,3)$、$\\vec c=(7,7)$。若 $\\vec c=x\\vec a+y\\vec b$，求實數 $x,y$ 的值。",
+     "fill": {
+      "template": "x=\\square,\\quad y=\\square",
+      "cells": [
+       "2",
+       "3"
+      ]
+     },
+     "skills": [
+      "combo"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "$x\\vec a+y\\vec b=(2x+y,\\,-x+3y)$。",
+      "兩個分量分別相等：$\\begin{cases}2x+y=7\\\\-x+3y=7\\end{cases}$。",
+      "由第一式 $y=7-2x$，代入第二式：$-x+21-6x=7$，$x=2$，$y=3$。"
+     ],
+     "mistake": "把 $x$、$y$ 配錯位置，列成 $2x-y=7$ 和 $x+3y=7$。列式時應該直著看：$x$ 分量用兩個向量的第一個數，$y$ 分量用第二個數。",
+     "hints": [
+      "一個向量等式可以拆成兩個方程式。",
+      "比較 $x$ 分量：$2x+y=7$；比較 $y$ 分量：$-x+3y=7$。",
+      "用代入消去法，由 $y=7-2x$ 開始。"
+     ],
+     "check": "代回：$2(2,-1)+3(1,3)=(4+3,-2+9)=(7,7)$。"
+    }
+   ]
+  },
+  {
+   "key": "b04",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設 $k$ 為實數。若向量 $(4,-6)$ 與 $(k,9)$ 平行，則 $k$ 的值為下列哪一個選項？",
+     "options": {
+      "1": "$\\dfrac{27}{2}$",
+      "2": "$6$",
+      "3": "$-\\dfrac83$",
+      "4": "$-6$",
+      "5": "$-\\dfrac{27}{2}$"
+     },
+     "answer": "4",
+     "skills": [
+      "perp_par"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "平行表示一個是另一個的常數倍：$(k,9)=t(4,-6)$。",
+      "由 $y$ 分量 $9=-6t$ 得 $t=-\\dfrac32$。",
+      "$k=4t=-6$。（或用交叉相乘：$4\\times9-(-6)\\times k=0$，$k=-6$。）"
+     ],
+     "option_notes": {
+      "1": "用了垂直的條件：$4k-54=0$。",
+      "2": "倍數的負號漏掉，算成 $t=\\dfrac32$。",
+      "3": "把同一個向量的兩個分量相乘，列成 $4\\times(-6)=k\\times9$。",
+      "4": "對：$(-6,9)=-\\dfrac32(4,-6)$，兩向量平行且方向相反。",
+      "5": "交叉相乘配錯對，列成 $4k=-6\\times9$。"
+     },
+     "mistake": "把平行和垂直的條件弄反。平行是「分量成比例」，垂直才是「內積為 $0$」。",
+     "hints": [
+      "平行：對應的分量成比例。",
+      "看 $y$ 分量，$-6$ 乘以多少會變成 $9$？",
+      "由第二分量求出倍數，再用同一個倍數算第一分量。"
+     ],
+     "check": "代回：$(4,-6)$ 與 $(-6,9)$ 交叉相乘 $4\\times9-(-6)(-6)=0$，確實平行。"
+    }
+   ]
+  },
+  {
+   "key": "b05",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知正三角形 $ABC$ 的邊長為 $4$，則內積 $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$ 為下列哪一個選項？",
+     "options": {
+      "1": "$-8$",
+      "2": "$-4$",
+      "3": "$8$",
+      "4": "$8\\sqrt3$",
+      "5": "$16$"
+     },
+     "answer": "1",
+     "skills": [
+      "dot",
+      "angle"
+     ],
+     "est_p": 0.63,
+     "steps": [
+      "夾角要把兩個向量移到**同一個起點**再看。$\\overrightarrow{AB}$ 的箭頭指進 $B$，$\\overrightarrow{BC}$ 從 $B$ 出去。",
+      "把 $\\overrightarrow{AB}$ 延長過 $B$，它和 $\\overrightarrow{BC}$ 的夾角是 $180^\\circ-60^\\circ=120^\\circ$。",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=4\\times4\\times\\cos120^\\circ=-8$。"
+     ],
+     "option_notes": {
+      "1": "對：夾角是 $120^\\circ$，$16\\times\\left(-\\dfrac12\\right)=-8$。",
+      "2": "多乘了 $\\dfrac12$，把內積和三角形面積公式 $\\dfrac12ab\\sin C$ 混在一起。",
+      "3": "直接把 $\\angle B=60^\\circ$ 當成兩向量的夾角。兩向量一個進、一個出 $B$ 點，夾角是它的補角。",
+      "4": "用了 $\\sin60^\\circ$，內積要用 $\\cos$。",
+      "5": "只把長度相乘，沒有乘上 $\\cos$ 值。"
+     },
+     "mistake": "看到三角形就把內角當夾角。只有兩個向量**起點相同**（或終點相同）時，夾角才等於那個內角。",
+     "hints": [
+      "先把兩個向量畫在同一個起點上。",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-\\,\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$，而 $\\overrightarrow{BA},\\overrightarrow{BC}$ 都從 $B$ 出發。",
+      "先把兩向量改成同一個起點，求出夾角的內積，再注意變號。"
+     ],
+     "check": "取 $A(0,0),B(4,0),C(2,2\\sqrt3)$：$\\overrightarrow{AB}=(4,0)$、$\\overrightarrow{BC}=(-2,2\\sqrt3)$，內積 $-8$。"
+    }
+   ]
+  },
+  {
+   "key": "b06",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "已知 $|\\vec a|=4$、$|\\vec b|=3$，且 $\\vec a$ 與 $\\vec b$ 的夾角為 $60^\\circ$，則 $|\\vec a-2\\vec b|$ 的值為多少？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "7"
+      ]
+     },
+     "skills": [
+      "angle",
+      "dot"
+     ],
+     "est_p": 0.63,
+     "steps": [
+      "$\\vec a\\cdot\\vec b=4\\times3\\times\\cos60^\\circ=6$。",
+      "求長度先平方：$|\\vec a-2\\vec b|^2=|\\vec a|^2-4\\,\\vec a\\cdot\\vec b+4|\\vec b|^2$。",
+      "$=16-24+36=28$，所以 $|\\vec a-2\\vec b|=\\sqrt{28}=2\\sqrt7$。"
+     ],
+     "mistake": "平方展開時，中間項漏了 $2$ 倍（寫成 $-2\\,\\vec a\\cdot\\vec b$），或 $|2\\vec b|^2$ 寫成 $2|\\vec b|^2$。把它當成 $(a-2b)^2$ 來展開就不會錯。",
+     "hints": [
+      "看到「組合後的向量長度」，先平方。",
+      "$|\\vec a-2\\vec b|^2=|\\vec a|^2-4\\,\\vec a\\cdot\\vec b+4|\\vec b|^2$。",
+      "先算 $\\vec a\\cdot\\vec b$，代入展開式後再開根號化簡。"
+     ],
+     "check": "取 $\\vec a=(4,0)$、$\\vec b=\\left(\\frac32,\\frac{3\\sqrt3}2\\right)$，$\\vec a-2\\vec b=(1,-3\\sqrt3)$，長度 $\\sqrt{1+27}=2\\sqrt7$。"
+    }
+   ]
+  },
+  {
+   "key": "b07",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，向量 $(3,1)$ 與 $(-2,1)$ 的夾角為下列哪一個選項？",
+     "options": {
+      "1": "$30^\\circ$",
+      "2": "$45^\\circ$",
+      "3": "$120^\\circ$",
+      "4": "$135^\\circ$",
+      "5": "$150^\\circ$"
+     },
+     "answer": "4",
+     "skills": [
+      "angle",
+      "dot"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "內積：$3\\times(-2)+1\\times1=-5$。",
+      "長度：$\\sqrt{9+1}=\\sqrt{10}$、$\\sqrt{4+1}=\\sqrt5$。",
+      "$\\cos\\theta=\\dfrac{-5}{\\sqrt{10}\\sqrt5}=\\dfrac{-5}{5\\sqrt2}=-\\dfrac{\\sqrt2}2$，所以 $\\theta=135^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "把 $\\dfrac{\\sqrt2}2$ 的角度記錯，又漏了負號。",
+      "2": "內積算對，但 $\\cos\\theta$ 漏了負號。內積為負，夾角一定是鈍角。",
+      "3": "$\\cos120^\\circ=-\\dfrac12$，和算出來的 $-\\dfrac{\\sqrt2}2$ 不同；特殊角的值要記熟。",
+      "4": "對：$\\cos\\theta=-\\dfrac{\\sqrt2}2$，夾角在 $0^\\circ$ 到 $180^\\circ$ 之間，只有 $135^\\circ$。",
+      "5": "$\\cos150^\\circ=-\\dfrac{\\sqrt3}2$，特殊角的值記錯。"
+     },
+     "mistake": "漏看內積的負號而選銳角。先看內積正負就能判斷銳角或鈍角，再算大小。",
+     "hints": [
+      "內積公式倒過來用：$\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$。",
+      "先看內積是正還是負，決定銳角或鈍角。",
+      "算出內積和兩個長度，相除並化簡根式後，對照特殊角的餘弦值。"
+     ],
+     "check": "用方向角檢查：$(3,1)$ 約 $18.43^\\circ$，$(-2,1)$ 約 $153.43^\\circ$，相差 $135^\\circ$。"
+    }
+   ]
+  },
+  {
+   "key": "b08",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "下列哪一個向量與直線 $2x-5y+3=0$ 平行？",
+     "options": {
+      "1": "$(2,-5)$",
+      "2": "$(2,5)$",
+      "3": "$(5,-2)$",
+      "4": "$(-5,3)$",
+      "5": "$(5,2)$"
+     },
+     "answer": "5",
+     "skills": [
+      "perp_par"
+     ],
+     "est_p": 0.68,
+     "steps": [
+      "直線 $ax+by+c=0$ 的係數 $(a,b)$ 是**法向量**，和直線垂直。這裡是 $(2,-5)$。",
+      "方向向量要和法向量垂直，也就是內積為 $0$。",
+      "把 $(2,-5)$ 兩數對調、其中一個變號，得到 $(5,2)$：$2\\times5+(-5)\\times2=0$。斜率 $\\dfrac25$ 也相符。"
+     ],
+     "option_notes": {
+      "1": "這是法向量，和直線**垂直**，不是平行。",
+      "2": "只把 $-5$ 變號，沒有對調，和法向量的內積是 $4-25\\ne0$。",
+      "3": "法向量只對調、沒有把其中一個變號：$(-5,2)$ 和 $(5,-2)$ 的斜率都是 $-\\dfrac25$，和直線的 $\\dfrac25$ 不同。",
+      "4": "拿了 $y$ 的係數和常數項，常數項只影響位置，和方向無關。",
+      "5": "對：$(2,-5)\\cdot(5,2)=0$，和法向量垂直，就和直線平行。"
+     },
+     "mistake": "把 $(a,b)$ 當成方向向量。$x,y$ 的係數組成的是法向量。",
+     "hints": [
+      "$x,y$ 的係數和直線是平行還是垂直？",
+      "平行於直線的向量，和 $(2,-5)$ 的內積是 $0$。",
+      "逐一算 $2x-5y$ 是否為 $0$，或由斜率 $\\dfrac25$ 判斷。"
+     ],
+     "check": "直線上取 $(1,1)$ 與 $(6,3)$ 兩點，代入都成立，兩點相減得 $(5,2)$。"
+    }
+   ]
+  },
+  {
+   "key": "b09",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上，求向量 $\\vec a=(2,11)$ 在向量 $\\vec b=(3,4)$ 上的正射影。",
+     "fill": {
+      "template": "(\\square,\\square)",
+      "cells": [
+       "6",
+       "8"
+      ]
+     },
+     "skills": [
+      "proj"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "$\\vec a\\cdot\\vec b=6+44=50$，$|\\vec b|^2=9+16=25$。",
+      "正射影 $=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\,\\vec b=\\dfrac{50}{25}(3,4)$。",
+      "$=2(3,4)=(6,8)$。"
+     ],
+     "mistake": "分母只寫 $|\\vec b|=5$，得到 $(30,40)$。記法：正射影是「影子的長度 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|}$」乘以「$\\vec b$ 方向的單位向量 $\\dfrac{\\vec b}{|\\vec b|}$」，所以分母有兩個 $|\\vec b|$。",
+     "hints": [
+      "正射影一定和 $\\vec b$ 平行，所以答案是 $\\vec b$ 的常數倍。",
+      "倍數是 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}$。",
+      "先算內積和 $|\\vec b|^2$，相除得到倍數，再乘上 $\\vec b$ 的兩個分量。"
+     ],
+     "check": "$\\vec a-(6,8)=(-4,3)$，和 $(3,4)$ 的內積是 $-12+12=0$，確實垂直。"
+    }
+   ]
+  },
+  {
+   "key": "b10",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，以 $A(1,1)$、$B(5,2)$、$C(3,6)$ 為頂點的三角形面積為下列哪一個選項？",
+     "options": {
+      "1": "$9$",
+      "2": "$11$",
+      "3": "$13$",
+      "4": "$18$",
+      "5": "$22$"
+     },
+     "answer": "1",
+     "skills": [
+      "det_area"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "從同一個頂點出發：$\\overrightarrow{AB}=(4,1)$、$\\overrightarrow{AC}=(2,5)$。",
+      "平行四邊形面積 $=\\left|\\begin{vmatrix}4&1\\\\2&5\\end{vmatrix}\\right|=|4\\times5-1\\times2|=18$。",
+      "三角形是一半，面積 $9$。（二階行列式與面積屬於 11 年級 A 類的內容，只在數學A 的範圍。）"
+     ],
+     "option_notes": {
+      "1": "對：$\\dfrac12|4\\times5-1\\times2|=9$。",
+      "2": "行列式的減號算成加號：$\\dfrac12(20+2)$。",
+      "3": "算成內積 $4\\times2+1\\times5=13$，內積不是面積。",
+      "4": "這是平行四邊形面積，忘了除以 $2$。",
+      "5": "減號算成加號，又忘了除以 $2$。"
+     },
+     "mistake": "忘記乘 $\\dfrac12$。行列式的絕對值是**平行四邊形**的面積。",
+     "hints": [
+      "先求從 $A$ 出發的兩個向量。",
+      "三角形面積 $=\\dfrac12|x_1y_2-x_2y_1|$。",
+      "把兩個向量的四個分量代入，注意是交叉相乘再相減，最後別忘了乘 $\\dfrac12$。"
+     ],
+     "check": "用長方形 $4\\times5=20$ 切掉三個直角三角形 $2,4,5$，剩 $20-2-4-5=9$。"
+    }
+   ]
+  },
+  {
+   "key": "b11",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_plane/b11.svg",
+     "alt": "三角形 OAB，線段 AB 上有等分刻度，P 在其中一個分點，從 O 向 A、P、B 各畫一個向量。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，$\\overline{AB}$ 被等分成五段，$P$ 為其中一個分點。[[FIG:1]]若 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，則數對 $(x,y)$ 為下列哪一個選項？",
+     "options": {
+      "1": "$\\left(\\dfrac45,\\dfrac15\\right)$",
+      "2": "$\\left(\\dfrac14,\\dfrac34\\right)$",
+      "3": "$\\left(\\dfrac34,\\dfrac14\\right)$",
+      "4": "$\\left(-\\dfrac45,\\dfrac45\\right)$",
+      "5": "$\\left(\\dfrac15,\\dfrac45\\right)$"
+     },
+     "answer": "5",
+     "skills": [
+      "section"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "由圖，$\\overline{AP}:\\overline{PB}=4:1$，所以 $\\overrightarrow{AP}=\\dfrac45\\overrightarrow{AB}$。",
+      "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\overrightarrow{AP}=\\overrightarrow{OA}+\\dfrac45(\\overrightarrow{OB}-\\overrightarrow{OA})$。",
+      "$=\\dfrac15\\overrightarrow{OA}+\\dfrac45\\overrightarrow{OB}$。$P$ 離 $B$ 比較近，$\\overrightarrow{OB}$ 的係數就比較大。"
+     ],
+     "option_notes": {
+      "1": "係數沒有交叉：把 $\\overline{AP}$ 的 $4$ 段給了 $A$。$P$ 靠近 $B$，$\\overrightarrow{OB}$ 的係數應該比較大。",
+      "2": "把 $\\overline{PB}$ 和 $\\overline{AP}$ 的比 $\\dfrac14$ 當成占全長的比例。全長是 $4+1=5$ 段，分母要用 $5$。",
+      "3": "分母誤用 $4$，大小也配反了。$P$ 靠近 $B$，$\\overrightarrow{OB}$ 的係數才是大的那個。",
+      "4": "這是 $\\overrightarrow{AP}$ 的係數（和為 $0$）。題目問的是 $\\overrightarrow{OP}$，還要加上 $\\overrightarrow{OA}$。",
+      "5": "對：係數和為 $1$，而且離哪一點近，哪一點的係數就大。"
+     },
+     "mistake": "分點公式的係數寫反。檢查法：$P$ 靠近哪一點，哪一點的係數就大。",
+     "hints": [
+      "先數一數 $\\overline{AP}$ 和 $\\overline{PB}$ 各有幾段。",
+      "先由 $P$ 在 $\\overline{AB}$ 上的位置，把 $\\overrightarrow{OP}$ 寫成 $\\overrightarrow{OA}$ 加上一段 $\\overrightarrow{AB}$。",
+      "把 $\\overrightarrow{AB}$ 換成 $\\overrightarrow{OB}-\\overrightarrow{OA}$ 再整理。"
+     ],
+     "check": "取 $O(0,0),A(0,5),B(5,0)$，則 $P=(4,1)$，$\\frac15(0,5)+\\frac45(5,0)=(4,1)$。"
+    }
+   ]
+  },
+  {
+   "key": "b12",
+   "tier": "basic",
+   "stem": "下圖的方格每格邊長為 $1$，三個向量 $\\vec u,\\vec v,\\vec w$ 的起點都是 $O$，終點都在格子點上。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_plane/b12.svg",
+     "alt": "方格紙上從同一點 O 出發的三個向量 u、v、w，終點都在格子點上，右下角標示一格的邊長為 1。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "若 $\\vec w=x\\vec u+y\\vec v$，求實數 $x,y$ 的值。",
+     "fill": {
+      "template": "x=\\square\\,\\square,\\quad y=\\square",
+      "cells": [
+       "−",
+       "1",
+       "2"
+      ]
+     },
+     "skills": [
+      "combo",
+      "vec_basic"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "由圖讀出 $\\vec u=(3,1)$、$\\vec v=(1,2)$、$\\vec w=(-1,3)$。",
+      "$\\begin{cases}3x+y=-1\\\\x+2y=3\\end{cases}$。",
+      "由第一式 $y=-1-3x$，代入第二式：$x-2-6x=3$，$x=-1$，$y=2$。"
+     ],
+     "mistake": "讀圖時把向左的一格讀成 $+1$，寫成 $\\vec w=(1,3)$。往左、往下都是負的。",
+     "hints": [
+      "先從方格讀出三個向量的坐標。",
+      "$x(3,1)+y(1,2)=(-1,3)$。",
+      "比較兩個分量，列出 $x$、$y$ 的兩個方程式再聯立。"
+     ],
+     "check": "代回：$-(3,1)+2(1,2)=(-1,3)$。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "試選出正確的選項。",
+     "options": {
+      "1": "$\\vec u$ 與 $\\vec v$ 垂直",
+      "2": "$\\vec v$ 與 $\\vec w$ 垂直",
+      "3": "$\\vec u$ 與 $\\vec v$ 的夾角為 $60^\\circ$",
+      "4": "$|\\vec v|=|\\vec w|$",
+      "5": "$\\vec u$ 與 $\\vec w$ 垂直"
+     },
+     "answer": "5",
+     "skills": [
+      "perp_par",
+      "angle"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "$\\vec u\\cdot\\vec v=3+2=5$，$\\vec v\\cdot\\vec w=-1+6=5$，$\\vec u\\cdot\\vec w=-3+3=0$。",
+      "只有 $\\vec u\\cdot\\vec w=0$，所以 $\\vec u\\perp\\vec w$。",
+      "其他檢查：$|\\vec u|=|\\vec w|=\\sqrt{10}$、$|\\vec v|=\\sqrt5$；$\\vec u,\\vec v$ 的 $\\cos\\theta=\\dfrac5{\\sqrt{10}\\sqrt5}=\\dfrac{\\sqrt2}2$，夾角 $45^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "內積是 $3\\times1+1\\times2=5$，不是 $0$。",
+      "2": "內積是 $1\\times(-1)+2\\times3=5$，不是 $0$。",
+      "3": "用眼睛估角度。實際算出 $\\cos\\theta=\\dfrac{\\sqrt2}2$，夾角是 $45^\\circ$。",
+      "4": "$|\\vec v|=\\sqrt5$、$|\\vec w|=\\sqrt{10}$，不相等。",
+      "5": "對：$3\\times(-1)+1\\times3=0$。"
+     },
+     "mistake": "只看圖估計角度。圖可以幫忙猜，垂直一定要用內積 $=0$ 確認。",
+     "hints": [
+      "兩向量垂直，等於內積為 $0$。",
+      "把三組內積都算出來。",
+      "從圖上讀出三個向量的坐標，每一組都是對應分量相乘再相加；留意 $\\vec w$ 的第一個分量是負的。"
+     ],
+     "check": "$\\vec u=(3,1)$ 逆時針轉 $90^\\circ$ 是 $(-1,3)$，正好是 $\\vec w$。"
+    }
+   ]
+  },
+  {
+   "key": "b13",
+   "tier": "basic",
+   "stem": "假設情境：一條筆直的河寬 $120$ 公尺。以南岸的出發點 $O$ 為原點，向東為 $x$ 軸正向，向北（正對岸方向）為 $y$ 軸正向。水流速度為 $(4,0)$，小船相對於水的速度為 $(-1,4)$，單位都是公尺／秒，途中皆保持不變。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_plane/b13.svg",
+     "alt": "俯視的河流示意圖，O 在南岸，圖上標出小船相對於水的速度向量 (−1,4) 與水流速度向量 (4,0)，右上角標示 x、y 軸方向。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "小船實際前進的速率（合速度的大小）為每秒多少公尺？",
+     "options": {
+      "1": "$4$",
+      "2": "$\\sqrt{17}$",
+      "3": "$5$",
+      "4": "$\\sqrt{41}$",
+      "5": "$4+\\sqrt{17}$"
+     },
+     "answer": "3",
+     "skills": [
+      "vec_basic"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "合速度是兩個速度向量相加：$(-1,4)+(4,0)=(3,4)$。",
+      "大小為 $\\sqrt{3^2+4^2}=5$。"
+     ],
+     "option_notes": {
+      "1": "只看了水流的速率（或只看 $y$ 方向）。",
+      "2": "只算了船相對於水的速率 $|(-1,4)|$，沒有加上水流。",
+      "3": "對：先把向量相加得 $(3,4)$，再求長度。",
+      "4": "向量用減的：$(-1,4)-(4,0)=(-5,4)$。水流是帶著船走，要用加的。",
+      "5": "把兩個速率直接相加。方向不同時，合向量的長度小於長度和。"
+     },
+     "mistake": "先求長度再相加。應該先把向量相加，最後才求長度。",
+     "hints": [
+      "水流會帶著船走，兩個速度要相加還是相減？",
+      "分量各自相加。",
+      "寫出合速度的兩個分量後，用畢氏定理求它的長度。"
+     ],
+     "check": "每秒向東 $3$ 公尺、向北 $4$ 公尺，畢氏定理得 $5$ 公尺。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "小船抵達對岸時，位置在出發點 $O$ 正對岸的東方多少公尺處？",
+     "fill": {
+      "template": "\\square\\,\\square\\text{ 公尺}",
+      "cells": [
+       "9",
+       "0"
+      ]
+     },
+     "skills": [
+      "vec_basic"
+     ],
+     "est_p": 0.68,
+     "steps": [
+      "過河只看 $y$ 方向：河寬 $120$ 公尺，每秒前進 $4$ 公尺，需要 $120\\div4=30$ 秒。",
+      "這 $30$ 秒內，向東移動 $3\\times30=90$ 公尺。"
+     ],
+     "mistake": "用實際速率 $5$ 去除河寬，得到 $24$ 秒。船是斜著走的，過河時間要用垂直河岸的分量 $4$ 來算。",
+     "hints": [
+      "先求過河要多久，這只和 $y$ 方向有關。",
+      "用河寬除以 $y$ 方向每秒前進的距離，就是過河的時間。",
+      "再用 $x$ 方向的合速度乘以時間。"
+     ],
+     "check": "$30(3,4)=(90,120)$，$y$ 分量剛好等於河寬。"
+    }
+   ]
+  },
+  {
+   "key": "b14",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $\\vec a,\\vec b,\\vec c$ 為平面上三個皆不為零向量的向量。試選出一定正確的選項。",
+     "options": {
+      "1": "$\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec a$",
+      "2": "若 $\\vec a\\cdot\\vec b=0$，則 $\\vec a$ 與 $\\vec b$ 垂直",
+      "3": "若 $\\vec a\\cdot\\vec b=\\vec a\\cdot\\vec c$，則 $\\vec b=\\vec c$",
+      "4": "$|\\vec a\\cdot\\vec b|=|\\vec a||\\vec b|$",
+      "5": "$\\vec a\\cdot\\vec a=|\\vec a|^2$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "5"
+     ],
+     "skills": [
+      "dot"
+     ],
+     "est_p": 0.64,
+     "steps": [
+      "(1) 由 $|\\vec a||\\vec b|\\cos\\theta$ 看，順序不影響，對。",
+      "(2) 兩向量都不是零向量，內積為 $0$ 就是 $\\cos\\theta=0$，夾角 $90^\\circ$，對。",
+      "(3) 移項得 $\\vec a\\cdot(\\vec b-\\vec c)=0$，只表示 $\\vec b-\\vec c$ 是零向量或和 $\\vec a$ 垂直，錯。",
+      "(4) $|\\vec a\\cdot\\vec b|=|\\vec a||\\vec b||\\cos\\theta|$，只有平行時才相等，錯。",
+      "(5) 自己和自己的夾角是 $0^\\circ$，$\\cos0^\\circ=1$，對。"
+     ],
+     "option_notes": {
+      "1": "對：內積有交換律。",
+      "2": "對：題目已說都不是零向量，$\\cos\\theta=0$ 只能是垂直。",
+      "3": "把 $\\vec a$ 像數字一樣約掉。反例：$\\vec a=(1,0),\\vec b=(2,1),\\vec c=(2,5)$，兩個內積都是 $2$。",
+      "4": "漏了 $\\cos\\theta$。反例：$(1,0)$ 與 $(0,1)$ 的內積是 $0$，長度乘積是 $1$。",
+      "5": "對：這是「求長度先平方」的根據。"
+     },
+     "mistake": "把內積當成數字的乘法，兩邊「約掉」同一個向量。內積不能約分，只能移項再看垂直。",
+     "hints": [
+      "把內積都寫成 $|\\vec a||\\vec b|\\cos\\theta$。",
+      "(3) 移項之後是 $\\vec a\\cdot(\\vec b-\\vec c)=0$，這代表什麼？",
+      "(3)、(4) 可以用簡單的向量試，例如取一個和 $\\vec a$ 垂直的向量，看等式還成不成立。"
+     ],
+     "check": "程式隨機取向量測試 (1)(5) 恆成立；(3)(4) 有上面的反例。"
+    }
+   ]
+  },
+  {
+   "key": "b15",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設 $\\triangle ABC$ 的重心為 $G$。若 $\\overrightarrow{AG}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，則 $x$ 的值為下列哪一個選項？",
+     "options": {
+      "1": "$\\dfrac16$",
+      "2": "$\\dfrac14$",
+      "3": "$\\dfrac13$",
+      "4": "$\\dfrac12$",
+      "5": "$\\dfrac23$"
+     },
+     "answer": "3",
+     "skills": [
+      "section",
+      "combo"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "設 $M$ 為 $\\overline{BC}$ 的中點，$\\overrightarrow{AM}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$。",
+      "重心在中線上，$\\overline{AG}:\\overline{GM}=2:1$，所以 $\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}$。",
+      "$\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$，$x=\\dfrac13$。"
+     ],
+     "option_notes": {
+      "1": "把 $2:1$ 記反，用成 $\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AM}$。",
+      "2": "以為重心是中線的中點，用成 $\\dfrac12\\overrightarrow{AM}$。",
+      "3": "對：$\\dfrac23\\times\\dfrac12=\\dfrac13$。",
+      "4": "這是中點 $M$ 的係數，還沒乘 $\\dfrac23$。",
+      "5": "只記得 $\\dfrac23$，忘了 $\\overrightarrow{AM}$ 本身還有 $\\dfrac12$。"
+     },
+     "mistake": "重心分中線的比記反。**靠頂點的那段長**，是靠邊那段的 $2$ 倍。",
+     "hints": [
+      "先寫出中線 $\\overrightarrow{AM}$。",
+      "重心把中線分成 $2:1$，靠頂點的比較長。",
+      "先把中線向量寫成 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 的一半相加，再乘上重心的比例。"
+     ],
+     "check": "取 $A(0,0),B(3,0),C(0,3)$，重心是 $(1,1)=\\frac13\\overrightarrow{AB}+\\frac13\\overrightarrow{AC}$。"
+    }
+   ]
+  },
+  {
+   "key": "a01",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_plane/a01.svg",
+     "alt": "三角形 ABC，D 在底邊 BC 上較靠近 B，E 是 AD 的中點，直線 BE 交 AC 於 F。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "如圖，$\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC}=1:2$，$E$ 為 $\\overline{AD}$ 的中點，直線 $BE$ 交 $\\overline{AC}$ 於 $F$。[[FIG:1]]試選出正確的選項。",
+     "options": {
+      "1": "$\\overrightarrow{AD}=\\dfrac13\\overrightarrow{AB}+\\dfrac23\\overrightarrow{AC}$",
+      "2": "$\\overrightarrow{AE}=\\dfrac13\\overrightarrow{AB}+\\dfrac16\\overrightarrow{AC}$",
+      "3": "$\\triangle EBC$ 面積為 $\\triangle ABC$ 面積的 $\\dfrac12$",
+      "4": "$\\overrightarrow{AF}=\\dfrac13\\overrightarrow{AC}$",
+      "5": "$\\triangle ABE$ 面積為 $\\triangle ABC$ 面積的 $\\dfrac13$"
+     },
+     "answer": [
+      "2",
+      "3"
+     ],
+     "skills": [
+      "section",
+      "area_ratio"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "$D$ 靠近 $B$，$\\overrightarrow{AB}$ 的係數較大：$\\overrightarrow{AD}=\\dfrac23\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$，(1) 錯。",
+      "$\\overrightarrow{AE}=\\dfrac12\\overrightarrow{AD}=\\dfrac13\\overrightarrow{AB}+\\dfrac16\\overrightarrow{AC}$，(2) 對。",
+      "$\\triangle EBC$ 與 $\\triangle ABC$ 同底 $\\overline{BC}$，高的比是 $\\overline{ED}:\\overline{AD}=1:2$，(3) 對。",
+      "設 $\\overrightarrow{AF}=t\\overrightarrow{AC}$，則 $\\overrightarrow{AC}=\\dfrac1t\\overrightarrow{AF}$，$\\overrightarrow{AE}=\\dfrac13\\overrightarrow{AB}+\\dfrac1{6t}\\overrightarrow{AF}$。$B,E,F$ 共線，係數和為 $1$：$\\dfrac13+\\dfrac1{6t}=1$，$t=\\dfrac14$，(4) 錯。",
+      "$\\triangle ABE$ 與 $\\triangle ABC$ 同底 $\\overline{AB}$，高的比看 $\\overrightarrow{AC}$ 的係數 $\\dfrac16$，(5) 錯。",
+      "較快的做法：這題只問係數和面積比，可以直接令 $A(0,0),B(6,0),C(0,6)$，得 $D(4,2)$、$E(2,1)$，直線 $BE$ 為 $x+4y=6$，$F\\left(0,\\dfrac32\\right)$，五個選項都能讀出來。"
+     ],
+     "option_notes": {
+      "1": "分點公式的係數寫反。$D$ 離 $B$ 比較近，$\\overrightarrow{AB}$ 的係數應該是 $\\dfrac23$。",
+      "2": "對：$\\overrightarrow{AD}$ 的一半。",
+      "3": "對：係數和 $\\dfrac13+\\dfrac16=\\dfrac12$，剩下的 $1-\\dfrac12$ 就是 $\\triangle EBC$ 所占的比例。",
+      "4": "憑圖目測，或以為 $F$ 也把邊分成 $1:2$。正確是 $\\dfrac14$。",
+      "5": "用錯係數。底是 $\\overline{AB}$ 時，高由 $\\overrightarrow{AC}$ 的係數決定，所以是 $\\dfrac16$。"
+     },
+     "mistake": "面積對應的係數用錯。$\\overrightarrow{AE}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$ 時，$\\triangle ABE$ 占 $y$，$\\triangle ACE$ 占 $x$，$\\triangle EBC$ 占 $1-x-y$。",
+     "hints": [
+      "全部用 $\\overrightarrow{AB},\\overrightarrow{AC}$ 兩個向量來表示。",
+      "(4) 用 $B,E,F$ 共線：以 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AF}$ 表示 $\\overrightarrow{AE}$，係數和為 $1$。",
+      "(3)(5) 的面積比直接看 $\\overrightarrow{AE}$ 的兩個係數。"
+     ],
+     "check": "取 $A(0,0),B(6,0),C(0,6)$：$D(4,2),E(2,1),F(0,1.5)$，面積分別為 $18,\\ EBC=9,\\ ABE=3$。"
+    }
+   ]
+  },
+  {
+   "key": "a02",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設 $P$ 為 $\\triangle ABC$ 內一點，滿足 $3\\overrightarrow{PA}+4\\overrightarrow{PB}+5\\overrightarrow{PC}=\\vec 0$，直線 $AP$ 交 $\\overline{BC}$ 於 $D$。求 $\\overline{BD}:\\overline{DC}$ 與 $\\overline{AP}:\\overline{PD}$。（皆化為最簡整數比）",
+     "fill": {
+      "template": "\\overline{BD}:\\overline{DC}=\\square:\\square,\\quad \\overline{AP}:\\overline{PD}=\\square:\\square",
+      "cells": [
+       "5",
+       "4",
+       "3",
+       "1"
+      ]
+     },
+     "skills": [
+      "combo",
+      "section"
+     ],
+     "est_p": 0.38,
+     "steps": [
+      "把起點都換成 $A$：$-3\\overrightarrow{AP}+4(\\overrightarrow{AB}-\\overrightarrow{AP})+5(\\overrightarrow{AC}-\\overrightarrow{AP})=\\vec 0$。",
+      "整理得 $12\\overrightarrow{AP}=4\\overrightarrow{AB}+5\\overrightarrow{AC}$，$\\overrightarrow{AP}=\\dfrac{4\\overrightarrow{AB}+5\\overrightarrow{AC}}{12}$。",
+      "$D$ 在 $\\overline{BC}$ 上，係數和要是 $1$，分母改成 $9$：$\\overrightarrow{AD}=\\dfrac49\\overrightarrow{AB}+\\dfrac59\\overrightarrow{AC}$，所以 $\\overline{BD}:\\overline{DC}=5:4$。",
+      "$\\overrightarrow{AP}=\\dfrac9{12}\\overrightarrow{AD}=\\dfrac34\\overrightarrow{AD}$，所以 $\\overline{AP}:\\overline{PD}=3:1$。"
+     ],
+     "mistake": "寫成 $\\overline{BD}:\\overline{DC}=4:5$。$\\overrightarrow{AC}$ 的係數 $\\dfrac59$ 比較大，表示 $D$ 比較靠近 $C$，$\\overline{BD}$ 要比較長。",
+     "hints": [
+      "三個向量的起點都是 $P$，先統一換成從 $A$ 出發。",
+      "整理成 $\\overrightarrow{AP}$ 等於 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 的組合；$\\overrightarrow{AD}$ 和它同方向，但係數和要等於 $1$。",
+      "把 $\\overrightarrow{AP}$ 乘上某個倍數，使係數和變成 $1$，就得到 $\\overrightarrow{AD}$。"
+     ],
+     "check": "取 $A(0,0),B(12,0),C(0,12)$，$P(4,5)$：$3(-4,-5)+4(8,-5)+5(-4,7)=(0,0)$；$D\\left(\\frac{16}3,\\frac{20}3\\right)$，比值相符。"
+    }
+   ]
+  },
+  {
+   "key": "a03",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_plane/a03.svg",
+     "alt": "從 O 畫出向量 OA 與 OB，直線 OA、OB、AB 把平面分成七區，五個點 P1 到 P5 分別落在其中五個不同的區域。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，$O,A,B$ 三點不共線，直線 $OA$、$OB$、$AB$ 把平面分成七個區域。[[FIG:1]]若 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，其中實數 $x,y$ 滿足 $y<0$ 且 $x+y>1$，則 $P$ 可能是圖中的哪一點？",
+     "options": {
+      "1": "$P_1$",
+      "2": "$P_2$",
+      "3": "$P_3$",
+      "4": "$P_4$",
+      "5": "$P_5$"
+     },
+     "answer": "4",
+     "skills": [
+      "region"
+     ],
+     "est_p": 0.52,
+     "steps": [
+      "$y=0$ 就是直線 $OA$。$y<0$ 表示 $P$ 和 $B$ 在直線 $OA$ 的兩側，只剩 $P_4,P_5$。",
+      "$x+y=1$ 就是直線 $AB$；$O$ 對應 $x+y=0<1$。$x+y>1$ 表示 $P$ 和 $O$ 在直線 $AB$ 的兩側。",
+      "$P_5$ 和 $O$ 同側，$P_4$ 和 $O$ 異側，所以是 $P_4$。"
+     ],
+     "option_notes": {
+      "1": "$P_1$ 在三角形內部，$x>0,y>0,x+y<1$。",
+      "2": "$P_2$ 在 $\\angle AOB$ 內、直線 $AB$ 的另一側，$x+y>1$ 但 $y>0$。",
+      "3": "$x$ 與 $y$ 弄反。$P_3$ 是 $x<0$、$x+y>1$ 的區域。",
+      "4": "對：和 $B$ 分別在直線 $OA$ 兩側，又和 $O$ 分別在直線 $AB$ 兩側。",
+      "5": "只檢查 $y<0$，沒有檢查 $x+y>1$；$P_5$ 和 $O$ 在直線 $AB$ 的同一側。"
+     },
+     "mistake": "想靠目測把 $x,y$ 的值估出來。只要問「在三條直線的哪一側」就夠了。",
+     "hints": [
+      "$y=0$、$x+y=1$ 各代表圖中的哪一條直線？",
+      "$y<0$：和 $B$ 在直線 $OA$ 的兩側。",
+      "$O$ 的 $x+y=0$，所以 $x+y>1$ 是直線 $AB$ 不含 $O$ 的那一側。"
+     ],
+     "check": "畫圖程式中 $P_4=1.75\\overrightarrow{OA}-0.4\\overrightarrow{OB}$，係數和 $1.35>1$；其他四點都不符合。"
+    }
+   ]
+  },
+  {
+   "key": "a04",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "已知 $\\triangle ABC$ 的外心為 $O$，且 $\\overline{AB}=6$、$\\overline{AC}=4$，則內積 $\\overrightarrow{AO}\\cdot\\overrightarrow{BC}$ 的值為多少？",
+     "fill": {
+      "template": "\\square\\,\\square\\,\\square",
+      "cells": [
+       "−",
+       "1",
+       "0"
+      ]
+     },
+     "skills": [
+      "proj",
+      "dot"
+     ],
+     "est_p": 0.38,
+     "steps": [
+      "$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$，所以 $\\overrightarrow{AO}\\cdot\\overrightarrow{BC}=\\overrightarrow{AO}\\cdot\\overrightarrow{AC}-\\overrightarrow{AO}\\cdot\\overrightarrow{AB}$。",
+      "外心在 $\\overline{AB}$ 的中垂線上，$\\overrightarrow{AO}$ 在 $\\overrightarrow{AB}$ 上的正射影是 $\\dfrac12\\overrightarrow{AB}$，因此 $\\overrightarrow{AO}\\cdot\\overrightarrow{AB}=\\dfrac12\\overline{AB}^2=18$。",
+      "同理 $\\overrightarrow{AO}\\cdot\\overrightarrow{AC}=\\dfrac12\\overline{AC}^2=8$。",
+      "$\\overrightarrow{AO}\\cdot\\overrightarrow{BC}=8-18=-10$。"
+     ],
+     "mistake": "想先求外接圓半徑或角度，但條件不足。內積不一定要知道夾角，知道投影就夠了。",
+     "hints": [
+      "把 $\\overrightarrow{BC}$ 拆成從 $A$ 出發的兩個向量。",
+      "外心投影到每一邊，都落在那一邊的中點。",
+      "兩個內積各等於那一邊長度平方的一半；算出來後，注意是哪一個減哪一個。"
+     ],
+     "check": "程式取 $\\angle A=50^\\circ,80^\\circ,120^\\circ$ 三種三角形求外心，內積都是 $-10$。"
+    }
+   ]
+  },
+  {
+   "key": "a05",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $|\\vec a|=2$、$|\\vec b|=3$、$|\\vec a-\\vec b|=\\sqrt7$。當實數 $t$ 變動時，$|\\vec a+t\\vec b|$ 的最小值為下列哪一個選項？",
+     "options": {
+      "1": "$1$",
+      "2": "$\\dfrac32$",
+      "3": "$\\sqrt3$",
+      "4": "$2$",
+      "5": "$\\sqrt7$"
+     },
+     "answer": "3",
+     "skills": [
+      "angle",
+      "proj"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "把 $|\\vec a-\\vec b|=\\sqrt7$ 平方：$4-2\\,\\vec a\\cdot\\vec b+9=7$，得 $\\vec a\\cdot\\vec b=3$。",
+      "$|\\vec a+t\\vec b|^2=4+6t+9t^2=9\\left(t+\\dfrac13\\right)^2+3$。",
+      "$t=-\\dfrac13$ 時有最小值 $3$，所以長度的最小值是 $\\sqrt3$。",
+      "幾何看法：$\\vec a+t\\vec b$ 的終點在一條平行 $\\vec b$ 的直線上，最短就是起點到這條直線的距離 $|\\vec a|\\sin\\theta=2\\times\\sin60^\\circ=\\sqrt3$。"
+     ],
+     "option_notes": {
+      "1": "算成 $\\vec a$ 在 $\\vec b$ 方向的投影長 $|\\vec a|\\cos60^\\circ$，最短的是垂直那一段。",
+      "2": "算成 $\\vec b$ 在 $\\vec a$ 方向的投影長 $3\\cos60^\\circ$。",
+      "3": "對：平方後配方，最小值 $3$，再開根號。",
+      "4": "只代 $t=0$。",
+      "5": "只代題目給的 $t=-1$，以為那就是最小。"
+     },
+     "mistake": "配方得到最小值 $3$ 就停下來。那是長度的平方，還要開根號。",
+     "hints": [
+      "兩次都用同一招：長度先平方。",
+      "把 $|\\vec a-\\vec b|=\\sqrt7$ 兩邊平方，求出 $\\vec a\\cdot\\vec b$。",
+      "把 $|\\vec a+t\\vec b|^2$ 展開成 $t$ 的二次式再配方，最後開根號。"
+     ],
+     "check": "程式取 $\\vec a=(2,0)$、$\\vec b=3(\\cos60^\\circ,\\sin60^\\circ)$，在 $t\\in[-5,5]$ 掃描，最小約 $1.73205$。"
+    }
+   ]
+  },
+  {
+   "key": "a06",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，設 $\\vec a=(3,-1)$、$\\vec b=(t,2)$，其中 $t$ 為實數。試選出正確的選項。",
+     "options": {
+      "1": "若 $\\vec a$ 與 $\\vec b$ 垂直，則 $t=\\dfrac23$",
+      "2": "若 $\\vec a$ 與 $\\vec b$ 平行，則 $t=6$",
+      "3": "所有小於 $\\dfrac23$ 的 $t$，都會使 $\\vec a$ 與 $\\vec b$ 的夾角為鈍角",
+      "4": "$|\\vec a-\\vec b|$ 的最小值為 $3$",
+      "5": "若 $t=4$，則 $\\vec b$ 在 $\\vec a$ 上的正射影為 $\\vec a$"
+     },
+     "answer": [
+      "1",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "perp_par",
+      "angle",
+      "proj"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "(1) $3t-2=0$，$t=\\dfrac23$，對。",
+      "(2) $3\\times2-(-1)t=0$，$t=-6$，錯。",
+      "(3) 鈍角要內積 $<0$（即 $t<\\dfrac23$）**而且不反向**。$t=-6$ 時 $\\vec b=-2\\vec a$，夾角是 $180^\\circ$，不是鈍角，錯。",
+      "(4) $\\vec a-\\vec b=(3-t,-3)$，長度 $\\sqrt{(3-t)^2+9}\\ge3$，$t=3$ 時等號成立，對。",
+      "(5) $\\vec b=(4,2)$，$\\vec a\\cdot\\vec b=10=|\\vec a|^2$，正射影 $=\\dfrac{10}{10}\\vec a=\\vec a$，對。"
+     ],
+     "option_notes": {
+      "1": "對：內積 $3t-2=0$。",
+      "2": "負號漏掉。$t=6$ 時 $\\vec b=(6,2)$，和 $(3,-1)$ 不成比例。",
+      "3": "忘了排除反向的情形：$t=-6$ 時夾角是 $180^\\circ$。",
+      "4": "對：$y$ 分量固定差 $3$，$x$ 分量可以調成相同。",
+      "5": "對：正射影的倍數 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|^2}=1$。"
+     },
+     "mistake": "「內積小於 $0$」和「夾角為鈍角」不完全一樣，要排除 $180^\\circ$。",
+     "hints": [
+      "把每一句翻成 $t$ 的式子。",
+      "內積 $<0$ 時，夾角的範圍是 $90^\\circ<\\theta\\le180^\\circ$，有沒有包含不是鈍角的情況？",
+      "(3) 求出兩向量平行時的 $t$，看它們同向還是反向；(4) $\\vec a-\\vec b$ 的哪個分量不會變？(5) 算 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|^2}$。"
+     ],
+     "check": "程式代入 $t=\\frac23,\\pm6,3,4$ 逐一算內積、夾角與長度，結果相符。"
+    }
+   ]
+  },
+  {
+   "key": "a07",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上，向量 $\\vec v$ 在向量 $(4,3)$ 上的正射影為 $(8,6)$，在向量 $(-3,4)$ 上的正射影為 $(3,-4)$，則 $|\\vec v|$ 的值為多少？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "5",
+       "5"
+      ]
+     },
+     "skills": [
+      "proj",
+      "combo"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$(4,3)\\cdot(-3,4)=-12+12=0$，兩個方向互相垂直。",
+      "一個向量在兩個垂直方向上的正射影，相加就是它自己：$\\vec v=(8,6)+(3,-4)=(11,2)$。",
+      "$|\\vec v|=\\sqrt{121+4}=\\sqrt{125}=5\\sqrt5$。（也可用畢氏定理：$\\sqrt{10^2+5^2}$。）"
+     ],
+     "mistake": "沒有檢查兩個方向是否垂直，就把正射影相加。方向不垂直時，這個做法不成立。",
+     "hints": [
+      "先看 $(4,3)$ 和 $(-3,4)$ 的關係。",
+      "把 $\\vec v$ 拆成沿這兩個方向的兩段，每一段剛好是什麼？",
+      "把兩個正射影的對應分量相加得到 $\\vec v$，再求長度。"
+     ],
+     "check": "代回：$(11,2)\\cdot(4,3)=50$，正射影 $\\frac{50}{25}(4,3)=(8,6)$；$(11,2)\\cdot(-3,4)=-25$，正射影 $-(-3,4)=(3,-4)$。"
+    }
+   ]
+  },
+  {
+   "key": "a08",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，$O$ 為原點，$A(3,1)$、$B(1,2)$。所有滿足 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，其中 $x\\ge0$、$y\\ge0$、$x+2y\\le2$ 的點 $P$ 所形成區域的面積，為下列哪一個選項？",
+     "options": {
+      "1": "$\\dfrac52$",
+      "2": "$5$",
+      "3": "$7$",
+      "4": "$10$",
+      "5": "$14$"
+     },
+     "answer": "2",
+     "skills": [
+      "region",
+      "det_area"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "找邊界的端點：$y=0$ 時 $x$ 最大是 $2$，得 $\\overrightarrow{OP}=2\\overrightarrow{OA}=(6,2)$；$x=0$ 時 $y$ 最大是 $1$，得 $\\overrightarrow{OP}=\\overrightarrow{OB}=(1,2)$。",
+      "$x+2y=2$ 是連接這兩點的線段，所以區域是以 $O$、$(6,2)$、$(1,2)$ 為頂點的三角形。",
+      "面積 $=\\dfrac12|6\\times2-1\\times2|=5$。（面積與二階行列式在 11 年級 A 類學習，屬於數學A 的範圍。）"
+     ],
+     "option_notes": {
+      "1": "把條件看成 $x+y\\le1$，算成 $\\triangle OAB$ 的面積。",
+      "2": "對：頂點是 $O$、$2\\overrightarrow{OA}$、$\\overrightarrow{OB}$ 的終點。",
+      "3": "行列式的減號算成加號：$\\dfrac12(12+2)$。",
+      "4": "算成平行四邊形，忘了除以 $2$；或把兩個端點都放大成 $2$ 倍。",
+      "5": "減號算成加號，又忘了除以 $2$。"
+     },
+     "mistake": "看到 $x+2y\\le2$ 就以為 $\\overrightarrow{OB}$ 也要放大。$y$ 前面的係數是 $2$，所以 $y$ 最大只到 $1$。",
+     "hints": [
+      "先找區域的三個頂點。",
+      "分別令 $y=0$ 與 $x=0$，看 $P$ 最遠能到哪裡。",
+      "求出兩個最遠點的坐標，它們和原點圍成三角形，再用兩個向量的分量求面積。"
+     ],
+     "check": "程式在 $xy$ 平面取格點換算面積：$(x,y)$ 區域面積 $1$，乘以 $|3\\times2-1\\times1|=5$，得 $5$。"
+    }
+   ]
+  },
+  {
+   "key": "a09",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，平行四邊形 $ABCD$ 中，$\\overrightarrow{AB}=(6,2)$、$\\overrightarrow{AD}=(-1,3)$。試選出正確的選項。",
+     "options": {
+      "1": "$ABCD$ 為長方形",
+      "2": "$\\overrightarrow{AC}=(7,-1)$",
+      "3": "$ABCD$ 的面積為 $20$",
+      "4": "$\\cos\\angle CAB=\\dfrac{2\\sqrt5}5$",
+      "5": "$B$ 點到直線 $AC$ 的距離為 $\\sqrt2$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "angle",
+      "det_area",
+      "vec_basic"
+     ],
+     "est_p": 0.43,
+     "steps": [
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=-6+6=0$，鄰邊垂直，(1) 對。",
+      "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}=(5,5)$，(2) 錯。",
+      "面積 $=|6\\times3-2\\times(-1)|=20$，(3) 對。（用二階行列式求面積是數學A 的範圍；不用行列式，長方形面積也等於長乘寬 $2\\sqrt{10}\\times\\sqrt{10}=20$。）",
+      "$\\cos\\angle CAB=\\dfrac{(5,5)\\cdot(6,2)}{5\\sqrt2\\times2\\sqrt{10}}=\\dfrac{40}{20\\sqrt5}=\\dfrac{2\\sqrt5}5$，(4) 對。",
+      "$\\triangle ABC$ 面積 $10=\\dfrac12\\times5\\sqrt2\\times h$，$h=2\\sqrt2$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對：內積為 $0$，有一個直角的平行四邊形是長方形。",
+      "2": "這是 $\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{DB}$，另一條對角線。",
+      "3": "對：行列式的絕對值就是平行四邊形面積。",
+      "4": "對：直角三角形 $ABC$ 中，$\\dfrac{\\overline{AB}}{\\overline{AC}}=\\dfrac{2\\sqrt{10}}{5\\sqrt2}$ 也得到同一個值。",
+      "5": "用面積求高時漏掉 $\\dfrac12$，寫成 $10=5\\sqrt2\\,h$。"
+     },
+     "mistake": "兩條對角線弄混：$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$，$\\overrightarrow{DB}=\\overrightarrow{AB}-\\overrightarrow{AD}$。",
+     "hints": [
+      "先算 $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$，看四邊形有沒有更特殊的形狀。",
+      "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$。",
+      "(4) 用 $\\overrightarrow{AC}$ 和 $\\overrightarrow{AB}$ 的內積；(5) 點到直線的距離可以用「面積 $\\times2\\div$ 底」。"
+     ],
+     "check": "取 $A(0,0)$，得 $B(6,2),C(5,5),D(-1,3)$，直線 $AC$ 為 $x-y=0$，$B$ 到它的距離 $\\frac{4}{\\sqrt2}=2\\sqrt2$。"
+    }
+   ]
+  },
+  {
+   "key": "a10",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設 $O,A,B$ 三點不共線，$P$ 點在直線 $AB$ 上，且 $\\overrightarrow{OP}=3k\\overrightarrow{OA}+(5k-1)\\overrightarrow{OB}$。求 $k$ 的值與 $\\overline{AP}:\\overline{PB}$。（皆化為最簡）",
+     "fill": {
+      "template": "k=\\frac{\\square}{\\square},\\quad \\overline{AP}:\\overline{PB}=\\square:\\square",
+      "cells": [
+       "1",
+       "4",
+       "1",
+       "3"
+      ]
+     },
+     "skills": [
+      "section"
+     ],
+     "est_p": 0.52,
+     "steps": [
+      "$P$ 在直線 $AB$ 上，係數和為 $1$：$3k+5k-1=1$，$k=\\dfrac14$。",
+      "代回：$\\overrightarrow{OP}=\\dfrac34\\overrightarrow{OA}+\\dfrac14\\overrightarrow{OB}$。",
+      "$\\overrightarrow{AP}=\\dfrac14\\overrightarrow{AB}$，所以 $\\overline{AP}:\\overline{PB}=1:3$。"
+     ],
+     "mistake": "把係數照順序抄成 $3:1$。$\\overrightarrow{OA}$ 的係數 $\\dfrac34$ 比較大，表示 $P$ 靠近 $A$，$\\overline{AP}$ 比較短。",
+     "hints": [
+      "三點共線時，兩個係數有什麼關係？",
+      "$3k+(5k-1)=1$。",
+      "由係數和為 $1$ 求 $k$，再想哪一點的係數較大，$P$ 就比較靠近哪一點。"
+     ],
+     "check": "取 $O(0,0),A(4,0),B(0,4)$，$P=(3,1)$，$\\overline{AP}=\\sqrt2$、$\\overline{PB}=3\\sqrt2$。"
+    }
+   ]
+  },
+  {
+   "key": "a11",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設 $\\vec a,\\vec b$ 為平面上兩個不平行的向量，$|\\vec a|=5$、$|\\vec b|=3$。則 $|\\vec a+2\\vec b|$ 的值可能是幾個不同的整數？",
+     "options": {
+      "1": "$5$ 個",
+      "2": "$9$ 個",
+      "3": "$10$ 個",
+      "4": "$11$ 個",
+      "5": "$12$ 個"
+     },
+     "answer": "2",
+     "skills": [
+      "ineq"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$|2\\vec b|=6$。把 $\\vec a$ 和 $2\\vec b$ 接起來，與 $\\vec a+2\\vec b$ 圍成三角形。",
+      "三角形兩邊之差小於第三邊、兩邊之和大於第三邊：$|5-6|<|\\vec a+2\\vec b|<5+6$。",
+      "$1<|\\vec a+2\\vec b|<11$，整數有 $2,3,\\dots,10$，共 $9$ 個。（向量的三角不等式在 11 年級 A 類學習，屬於數學A 的範圍。）"
+     ],
+     "option_notes": {
+      "1": "忘了 $\\vec b$ 前面的 $2$，用 $5-3$ 與 $5+3$，得到 $3,4,5,6,7$。",
+      "2": "對：$1$ 和 $11$ 只有平行時才會出現，要排除。",
+      "3": "只排除了一端。",
+      "4": "兩端都算進去，沒有用到「不平行」的條件。",
+      "5": "以為長度可以小到 $0$，數成 $0$ 到 $11$。"
+     },
+     "mistake": "忽略「不平行」。平行時才會等於 $1$ 或 $11$，這是等號成立的條件。",
+     "hints": [
+      "把 $\\vec a$ 與 $2\\vec b$ 當成三角形的兩邊。",
+      "第三邊介於兩邊之差與兩邊之和之間。",
+      "不平行，所以兩端的等號都不成立。"
+     ],
+     "check": "$|\\vec a+2\\vec b|^2=61+60\\cos\\theta$，$0^\\circ<\\theta<180^\\circ$，範圍是 $1$ 到 $121$（不含兩端）。"
+    }
+   ]
+  },
+  {
+   "key": "a12",
+   "tier": "advanced",
+   "stem": "如圖，正方形 $ABCD$ 的邊長為 $4$，$E$ 在 $\\overline{BC}$ 上且 $\\overline{BE}=1$，$F$ 為 $\\overline{CD}$ 的中點，$\\overline{EF}$ 與對角線 $\\overline{AC}$ 交於 $G$。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_plane/a12.svg",
+     "alt": "正方形 ABCD，左下角為 A，依逆時針為 B、C、D；E 在右邊的邊 BC 上靠近 B，F 是上方邊 CD 的中點，三角形 AEF 與對角線 AC，AC 與 EF 交於 G。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "內積 $\\overrightarrow{AE}\\cdot\\overrightarrow{AF}$ 的值為下列哪一個選項？",
+     "options": {
+      "1": "$4$",
+      "2": "$7$",
+      "3": "$8$",
+      "4": "$12$",
+      "5": "$14$"
+     },
+     "answer": "4",
+     "skills": [
+      "coord",
+      "dot"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "令 $A(0,0),B(4,0),C(4,4),D(0,4)$，則 $E(4,1)$、$F(2,4)$。",
+      "$\\overrightarrow{AE}\\cdot\\overrightarrow{AF}=4\\times2+1\\times4=12$。"
+     ],
+     "option_notes": {
+      "1": "兩項相減 $8-4$。內積是「乘完相加」。",
+      "2": "這是 $\\triangle AEF$ 的面積，不是內積。",
+      "3": "只乘了 $x$ 坐標，漏掉 $y$ 坐標那一項。",
+      "4": "對：$4\\times2+1\\times4$。",
+      "5": "算成行列式 $4\\times4-1\\times2$，那是平行四邊形面積。"
+     },
+     "mistake": "把內積和行列式的算法弄混。內積：同位置相乘後**相加**；行列式：交叉相乘後**相減**。",
+     "hints": [
+      "正方形很適合設坐標，把 $A$ 放在原點。",
+      "寫出 $E$、$F$ 的坐標。",
+      "把 $\\overrightarrow{AE}$、$\\overrightarrow{AF}$ 的對應分量相乘，再相加。"
+     ],
+     "check": "不設坐標：$\\overrightarrow{AE}=\\overrightarrow{AB}+\\frac14\\overrightarrow{AD}$、$\\overrightarrow{AF}=\\frac12\\overrightarrow{AB}+\\overrightarrow{AD}$，內積 $=\\frac12\\times16+\\frac14\\times16=12$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "若 $\\overrightarrow{AG}=k\\overrightarrow{AC}$，求 $k$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "k=\\frac{\\square}{\\square\\,\\square}",
+      "cells": [
+       "7",
+       "1",
+       "0"
+      ]
+     },
+     "skills": [
+      "coord",
+      "section"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$，所以 $G$ 的坐標可設為 $(4k,4k)$。",
+      "$G$ 在直線 $EF$ 上。$E(4,1),F(2,4)$，直線方程式 $3x+2y=14$。",
+      "$12k+8k=14$，$k=\\dfrac7{10}$。"
+     ],
+     "mistake": "看圖以為 $G$ 是 $\\overline{EF}$ 的中點，得到 $(3,2.5)$，但這點並不在 $\\overline{AC}$ 上。",
+     "hints": [
+      "$G$ 在對角線 $AC$ 上，坐標的 $x$ 與 $y$ 有什麼關係？",
+      "求直線 $EF$ 的方程式。",
+      "用 $k$ 寫出 $G$ 的坐標，代入直線 $EF$ 的方程式。"
+     ],
+     "check": "第二種方法：設 $\\overrightarrow{EG}=s\\overrightarrow{EF}$，$G=(4-2s,1+3s)$，令兩坐標相等得 $s=\\frac35$，$G=(2.8,2.8)$，$k=0.7$。"
+    },
+    {
+     "no": 3,
+     "type": "fill",
+     "stem": "求 $\\triangle AEF$ 的面積。",
+     "fill": {
+      "template": "\\square",
+      "cells": [
+       "7"
+      ]
+     },
+     "skills": [
+      "det_area",
+      "coord"
+     ],
+     "est_p": 0.56,
+     "steps": [
+      "$\\overrightarrow{AE}=(4,1)$、$\\overrightarrow{AF}=(2,4)$。",
+      "面積 $=\\dfrac12|4\\times4-1\\times2|=\\dfrac{14}2=7$。（二階行列式求面積只在數學A 的範圍。）",
+      "不用行列式也可以：正方形 $16$ 減去 $\\triangle ABE=2$、$\\triangle CEF=3$、$\\triangle ADF=4$，得 $7$。"
+     ],
+     "mistake": "忘了乘 $\\dfrac12$，寫成 $14$。",
+     "hints": [
+      "可以用行列式，也可以用正方形減去三個直角三角形。",
+      "三個直角三角形的兩股分別是 $4$ 與 $1$、$3$ 與 $2$、$4$ 與 $2$。",
+      "算出三個直角三角形的面積和，再從正方形的面積扣掉；也可以用 $\\overrightarrow{AE}$、$\\overrightarrow{AF}$ 的分量驗算。"
+     ],
+     "check": "行列式法與切割法都得 $7$。"
+    }
+   ]
+  },
+  {
+   "key": "a13",
+   "tier": "advanced",
+   "stem": "假設情境：一塊三角形土地 $ABC$，在 $\\overline{AB}$、$\\overline{AC}$ 上各取一點 $D$、$E$，使 $\\overline{DE}\\parallel\\overline{BC}$，且 $\\triangle ADE$ 的面積是 $\\triangle ABC$ 的 $\\dfrac49$，如圖。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_plane/a13_land.svg",
+     "alt": "三角形 ABC，A 在上方，D 在 AB 上、E 在 AC 上，DE 與 BC 平行；另畫出線段 BE 與 CD，交於 P。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設 $\\overline{BE}$ 與 $\\overline{CD}$ 交於 $P$ 點。若 $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，求 $x,y$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "x=\\dfrac{\\square}{\\square},\\ y=\\dfrac{\\square}{\\square}",
+      "cells": [
+       "2",
+       "5",
+       "2",
+       "5"
+      ]
+     },
+     "skills": [
+      "combo",
+      "section"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$\\overline{DE}\\parallel\\overline{BC}$，所以 $\\triangle ADE$ 與 $\\triangle ABC$ 相似，面積比 $\\dfrac49$，邊長比 $\\dfrac23$：$\\overrightarrow{AD}=\\dfrac23\\overrightarrow{AB}$、$\\overrightarrow{AE}=\\dfrac23\\overrightarrow{AC}$。",
+      "$P$ 在直線 $BE$ 上：$\\overrightarrow{AP}=x\\overrightarrow{AB}+\\dfrac32y\\overrightarrow{AE}$，所以 $x+\\dfrac32y=1$。",
+      "$P$ 在直線 $CD$ 上：同理 $\\dfrac32x+y=1$。",
+      "解得 $x=y=\\dfrac25$。"
+     ],
+     "mistake": "把面積比 $\\dfrac49$ 直接當成邊長比，寫成 $\\overrightarrow{AD}=\\dfrac49\\overrightarrow{AB}$。",
+     "hints": [
+      "面積比是 $\\dfrac49$，對應邊的比是多少？",
+      "同一點 $P$ 分別用「在 $BE$ 上」和「在 $CD$ 上」各寫一次係數和為 $1$。",
+      "寫 $BE$ 的條件時，把 $\\overrightarrow{AC}$ 換成 $\\overrightarrow{AE}$ 的倍數；寫 $CD$ 的條件時，把 $\\overrightarrow{AB}$ 換成 $\\overrightarrow{AD}$ 的倍數，再聯立。"
+     ],
+     "check": "設坐標 $A(0,0)$、$B(3,0)$、$C(0,3)$，則 $D(2,0)$、$E(0,2)$，直線 $BE$：$2x+3y=6$、$CD$：$3x+2y=6$，交點 $\\left(\\dfrac65,\\dfrac65\\right)$，除以 $3$ 得 $\\dfrac25$。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "量得 $\\overline{BC}=20$、$\\overline{BE}=18$（單位：公尺），且 $\\angle EBC=30^\\circ$。整塊土地 $\\triangle ABC$ 的面積為多少平方公尺？",
+     "options": {
+      "1": "$90$",
+      "2": "$162$",
+      "3": "$180$",
+      "4": "$270$",
+      "5": "$540$"
+     },
+     "answer": "4",
+     "option_notes": {
+      "1": "這是 $\\triangle EBC$ 的面積，只有整塊土地的 $\\dfrac13$。",
+      "2": "把 $90$ 當成 $\\dfrac59$，算 $90\\div\\dfrac59$。$\\dfrac59$ 是梯形 $DBCE$ 的比例，不是 $\\triangle EBC$ 的。",
+      "3": "這是 $\\triangle ABE$ 的面積，還沒加上 $\\triangle EBC$。",
+      "4": "對。$\\triangle EBC$ 是 $\\triangle ABC$ 的 $\\dfrac13$，$90\\times3=270$。",
+      "5": "算 $\\triangle EBC$ 時漏乘 $\\dfrac12$，得到 $180\\times3$。"
+     },
+     "skills": [
+      "area_ratio"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "$\\triangle EBC$ 的面積 $=\\dfrac12\\cdot20\\cdot18\\cdot\\sin30^\\circ=90$。",
+      "$\\triangle EBC$ 與 $\\triangle ABC$ 都以 $B$ 為頂點，底邊 $\\overline{EC}$、$\\overline{AC}$ 在同一直線上，高相同，面積比等於 $\\overline{EC}:\\overline{AC}$。",
+      "$\\overline{AE}:\\overline{AC}=2:3$，所以 $\\overline{EC}:\\overline{AC}=1:3$，$\\triangle ABC=90\\times3=270$ 平方公尺。"
+     ],
+     "mistake": "用 $1-\\dfrac49=\\dfrac59$ 當成 $\\triangle EBC$ 占的比例。$\\dfrac59$ 是梯形 $DBCE$ 的比例，還包含 $\\triangle DBE$。",
+     "hints": [
+      "已知兩邊和夾角，先算得出哪個三角形的面積？",
+      "$\\triangle EBC$ 和 $\\triangle ABC$ 有相同的高，面積比就是底邊比。",
+      "由面積比 $\\dfrac49$ 得到 $\\overline{AE}:\\overline{AC}$，再想 $\\overline{EC}$ 占 $\\overline{AC}$ 的幾分之幾。"
+     ],
+     "check": "設 $B(0,0)$、$C(20,0)$、$E(9\\sqrt3,9)$，由 $\\overrightarrow{AE}=\\dfrac23\\overrightarrow{AC}$ 得 $A$ 的 $y$ 坐標是 $27$，面積 $\\dfrac12\\cdot20\\cdot27=270$。"
+    }
+   ]
+  },
+  {
+   "key": "a14",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "constructed",
+     "stem": "在平行四邊形 $ABCD$ 中，(1) 請用向量說明 $\\overline{AC}^2+\\overline{BD}^2=2(\\overline{AB}^2+\\overline{AD}^2)$。(2) 若 $\\overline{AB}=7$、$\\overline{AD}=4$、$\\overline{AC}=9$，求 $\\overline{BD}$ 與 $\\cos\\angle BAD$。",
+     "model_answer": "(1) 令 $\\overrightarrow{AB}=\\vec b$、$\\overrightarrow{AD}=\\vec d$，則 $\\overrightarrow{AC}=\\vec b+\\vec d$、$\\overrightarrow{BD}=\\vec d-\\vec b$。$|\\vec b+\\vec d|^2+|\\vec d-\\vec b|^2=(|\\vec b|^2+2\\vec b\\cdot\\vec d+|\\vec d|^2)+(|\\vec d|^2-2\\vec b\\cdot\\vec d+|\\vec b|^2)=2(|\\vec b|^2+|\\vec d|^2)$，得證。(2) $81+\\overline{BD}^2=2(49+16)=130$，$\\overline{BD}=7$。又 $|\\vec b+\\vec d|^2=49+16+2\\vec b\\cdot\\vec d=81$，$\\vec b\\cdot\\vec d=8$，$\\cos\\angle BAD=\\dfrac8{7\\times4}=\\dfrac27$。",
+     "self_check": [
+      "有沒有寫出兩條對角線用 $\\overrightarrow{AB},\\overrightarrow{AD}$ 表示的式子？",
+      "展開時 $+2\\vec b\\cdot\\vec d$ 與 $-2\\vec b\\cdot\\vec d$ 是否清楚地抵消？",
+      "(2) 是否由 $\\overline{AC}^2$ 求出 $\\vec b\\cdot\\vec d=8$，再除以兩邊長的乘積？"
+     ],
+     "skills": [
+      "angle",
+      "dot",
+      "vec_basic"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "選兩個從 $A$ 出發的向量當基本向量：$\\vec b=\\overrightarrow{AB}$、$\\vec d=\\overrightarrow{AD}$。",
+      "兩條對角線是「和」與「差」：$\\overrightarrow{AC}=\\vec b+\\vec d$、$\\overrightarrow{BD}=\\vec d-\\vec b$。",
+      "各自平方後相加，內積項抵消，得 $2|\\vec b|^2+2|\\vec d|^2$。",
+      "代入數字：$\\overline{BD}^2=130-81=49$，$\\overline{BD}=7$。",
+      "$81=49+16+2\\vec b\\cdot\\vec d$，$\\vec b\\cdot\\vec d=8$，$\\cos\\angle BAD=\\dfrac8{28}=\\dfrac27$。"
+     ],
+     "mistake": "只畫一個長方形或菱形來說明。特殊圖形成立，不能代表所有平行四邊形都成立。",
+     "hints": [
+      "用 $\\overrightarrow{AB}$ 和 $\\overrightarrow{AD}$ 表示兩條對角線。",
+      "長度的平方等於自己和自己的內積。",
+      "(2) 先用 (1) 的結果求 $\\overline{BD}$，再用 $\\overline{AC}^2$ 求內積。"
+     ],
+     "check": "取 $B(7,0)$、$D\\left(\\frac87,\\ \\sqrt{16-\\frac{64}{49}}\\right)$，程式算得 $\\overline{AC}=9$、$\\overline{BD}=7$。"
+    }
+   ]
+  },
+  {
+   "key": "a15",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上有 $A(1,1)$、$B(4,2)$、$C(2,5)$ 三點。試選出滿足 $\\overrightarrow{AP}\\cdot\\overrightarrow{AB}=\\overrightarrow{AC}\\cdot\\overrightarrow{AB}$ 的 $P$ 點坐標。",
+     "options": {
+      "1": "$(5,6)$",
+      "2": "$(4,-1)$",
+      "3": "$(2,1)$",
+      "4": "$(1,8)$",
+      "5": "$(5,2)$"
+     },
+     "answer": [
+      "2",
+      "4"
+     ],
+     "skills": [
+      "proj",
+      "dot"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "$\\overrightarrow{AB}=(3,1)$、$\\overrightarrow{AC}=(1,4)$，$\\overrightarrow{AC}\\cdot\\overrightarrow{AB}=3+4=7$。",
+      "設 $P(x,y)$，$3(x-1)+(y-1)=7$，即 $3x+y=11$。這是通過 $C$ 且和 $\\overline{AB}$ 垂直的直線。",
+      "代入各點：$21,\\ 11,\\ 7,\\ 11,\\ 17$，只有 (2)(4) 符合。"
+     ],
+     "option_notes": {
+      "1": "這點使 $\\overrightarrow{CP}=(3,1)$ 與 $\\overrightarrow{AB}$ **平行**。內積相等的點，應該沿著和 $\\overrightarrow{AB}$ **垂直**的方向移動。",
+      "2": "對：$\\overrightarrow{AP}=(3,-2)$，內積 $9-2=7$。",
+      "3": "直接把 $P$ 的坐標代入 $3x+y=7$，忘了減去起點 $A$。",
+      "4": "對：$\\overrightarrow{AP}=(0,7)$，內積 $0+7=7$。",
+      "5": "這點滿足 $\\overline{AP}=\\overline{AC}$。內積相等不代表長度相等。"
+     },
+     "mistake": "把內積相等誤認成長度相等。內積相等代表在 $\\overrightarrow{AB}$ 上的**正射影相同**。",
+     "hints": [
+      "先算右邊的內積。",
+      "$\\overrightarrow{AP}$ 要用 $P$ 減 $A$。",
+      "設 $P(x,y)$，把左邊寫成 $x$、$y$ 的一次式，得到直線方程式後再逐一代入選項。"
+     ],
+     "check": "$P-C$ 分別為 $(2,-6)$ 與 $(-1,3)$，和 $(3,1)$ 的內積都是 $0$。"
+    }
+   ]
+  },
+  {
+   "key": "a16",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=2\\sqrt2$、$\\overline{AC}=3$、$\\angle BAC=45^\\circ$，$D$ 為 $A$ 點到 $\\overline{BC}$ 的垂足。若 $\\overrightarrow{AD}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，求 $x,y$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "x=\\frac{\\square}{\\square},\\quad y=\\frac{\\square}{\\square}",
+      "cells": [
+       "3",
+       "5",
+       "2",
+       "5"
+      ]
+     },
+     "skills": [
+      "perp_par",
+      "section"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2\\sqrt2\\times3\\times\\cos45^\\circ=6$。",
+      "$D$ 在直線 $BC$ 上：$x+y=1$。",
+      "$\\overrightarrow{AD}\\perp\\overrightarrow{BC}$：$(x\\overrightarrow{AB}+y\\overrightarrow{AC})\\cdot(\\overrightarrow{AC}-\\overrightarrow{AB})=0$，展開得 $x(6-8)+y(9-6)=0$，即 $-2x+3y=0$。",
+      "和 $x+y=1$ 聯立，$x=\\dfrac35$、$y=\\dfrac25$。"
+     ],
+     "mistake": "看到 $D$ 在 $\\overline{BC}$ 上，就把 $D$ 當成中點寫 $\\dfrac12,\\dfrac12$。只有 $\\overline{AB}=\\overline{AC}$ 時垂足才是中點，這裡要用垂直列第二個方程式。",
+     "hints": [
+      "兩個未知數要兩個條件：$D$ 在直線 $BC$ 上、$\\overrightarrow{AD}$ 垂直 $\\overrightarrow{BC}$。",
+      "第一個條件是 $x+y=1$。",
+      "把第二個條件用內積展開，先求出要用到的三個內積，再和第一個條件聯立。"
+     ],
+     "check": "坐標旋轉成 $A(0,0),B(2,2),C(3,0)$（$\\overline{AB}=2\\sqrt2$、夾角 $45^\\circ$），$D=\\frac35B+\\frac25C=\\left(\\frac{12}5,\\frac65\\right)$，和 $\\overrightarrow{BC}=(1,-2)$ 的內積 $\\frac{12}5-\\frac{12}5=0$。"
+    }
+   ]
+  },
+  {
+   "key": "a17",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $\\vec a+\\vec b+\\vec c=\\vec 0$，且 $|\\vec a|=3$、$|\\vec b|=5$、$|\\vec c|=7$，則 $\\vec a$ 與 $\\vec b$ 的夾角為下列哪一個選項？",
+     "options": {
+      "1": "$30^\\circ$",
+      "2": "$60^\\circ$",
+      "3": "$90^\\circ$",
+      "4": "$120^\\circ$",
+      "5": "$150^\\circ$"
+     },
+     "answer": "2",
+     "skills": [
+      "angle"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "要 $\\vec a$、$\\vec b$ 的內積，就把 $\\vec c$ 移到另一邊：$\\vec a+\\vec b=-\\vec c$。",
+      "兩邊取長度平方：$9+2\\,\\vec a\\cdot\\vec b+25=49$，$\\vec a\\cdot\\vec b=\\dfrac{15}2$。",
+      "$\\cos\\theta=\\dfrac{15/2}{3\\times5}=\\dfrac12$，$\\theta=60^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "算出 $\\cos\\theta=\\dfrac12$ 後，角度對應成 $\\sin$ 的特殊角。",
+      "2": "對：由 $|\\vec a+\\vec b|=|\\vec c|$ 平方得 $\\cos\\theta=\\dfrac12$。",
+      "3": "以為 $3,5,7$ 會是直角三角形。直角要 $9+25=49$，不成立。",
+      "4": "這是邊長 $3,5,7$ 的三角形的內角。三個向量頭尾相接圍成三角形，夾角是內角的補角。",
+      "5": "把 $\\cos\\theta=\\dfrac12$ 當成 $30^\\circ$，又多取了一次補角。"
+     },
+     "mistake": "用餘弦定理得到 $120^\\circ$ 就選。頭尾相接的兩個向量，夾角是三角形**外角**。",
+     "hints": [
+      "已知三個長度，想求 $\\vec a\\cdot\\vec b$，要把誰移到另一邊？",
+      "$|\\vec a+\\vec b|^2=|\\vec c|^2$。",
+      "展開左邊、代入三個長度，解出 $\\vec a\\cdot\\vec b$，再除以 $|\\vec a||\\vec b|$。"
+     ],
+     "check": "取 $\\vec a=(3,0)$、$\\vec b=5\\left(\\frac12,\\frac{\\sqrt3}2\\right)$，$\\vec a+\\vec b=\\left(\\frac{11}2,\\frac{5\\sqrt3}2\\right)$，長度 $\\sqrt{\\frac{121+75}4}=7$。"
+    }
+   ]
+  },
+  {
+   "key": "a18",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設實數 $x,y$ 滿足 $4x^2+y^2=40$，則 $6x+y$ 的最大值為多少？",
+     "fill": {
+      "template": "\\square\\,\\square",
+      "cells": [
+       "2",
+       "0"
+      ]
+     },
+     "skills": [
+      "ineq",
+      "dot"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "把已知寫成某個向量的長度平方：$(2x)^2+y^2=40$，取 $\\vec u=(2x,y)$，$|\\vec u|=\\sqrt{40}$。",
+      "要求的式子寫成內積：$6x+y=(2x,y)\\cdot(3,1)$。",
+      "柯西不等式：$(\\vec u\\cdot\\vec v)^2\\le|\\vec u|^2|\\vec v|^2=40\\times10=400$，所以 $6x+y\\le20$。",
+      "等號在兩向量平行同向時成立：$2x:y=3:1$，得 $x=3,y=2$，$6\\times3+2=20$。（柯西不等式在 11 年級 A 類學習，屬於數學A 的範圍。）"
+     ],
+     "mistake": "直接取 $(x,y)\\cdot(6,1)$，但 $x^2+y^2$ 並不是定值。要先配合已知，把向量取成 $(2x,y)$。",
+     "hints": [
+      "哪一個向量的長度平方剛好是 $4x^2+y^2$？",
+      "取 $(2x,y)$，再把 $6x+y$ 寫成 $(2x,y)\\cdot(\\ ?\\ ,\\ ?\\ )$。",
+      "先決定問號處的兩個數，再用柯西不等式，兩個長度相乘。"
+     ],
+     "check": "令 $2x=\\sqrt{40}\\cos t,\\ y=\\sqrt{40}\\sin t$，程式掃描 $t$ 一圈，最大值 $20$，出現在 $x=3,y=2$。"
+    }
+   ]
+  },
+  {
+   "key": "a19",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，凸四邊形 $ABCD$ 的兩條對角線交於 $E$，其中 $\\overrightarrow{AC}=(8,4)$、$\\overrightarrow{BD}=(-2,6)$，且 $\\overrightarrow{AC}=4\\overrightarrow{AE}$，$E$ 為 $\\overline{BD}$ 的中點。試選出正確的選項。",
+     "options": {
+      "1": "$\\overrightarrow{AB}=(3,-2)$",
+      "2": "$\\angle BAD$ 為銳角",
+      "3": "四邊形 $ABCD$ 的面積為 $28$",
+      "4": "$\\triangle ABD$ 與 $\\triangle CBD$ 的面積比為 $1:4$",
+      "5": "$\\overline{BC}>\\overline{DC}$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "vec_basic",
+      "det_area",
+      "area_ratio"
+     ],
+     "est_p": 0.37,
+     "steps": [
+      "$\\overrightarrow{AE}=\\dfrac14\\overrightarrow{AC}=(2,1)$，$\\overrightarrow{BE}=\\overrightarrow{ED}=\\dfrac12\\overrightarrow{BD}=(-1,3)$。",
+      "$\\overrightarrow{AB}=\\overrightarrow{AE}+\\overrightarrow{EB}=(2,1)+(1,-3)=(3,-2)$，(1) 對；$\\overrightarrow{AD}=\\overrightarrow{AE}+\\overrightarrow{ED}=(1,4)$。",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=3-8=-5<0$，$\\angle BAD$ 是鈍角，(2) 錯。",
+      "$\\triangle ABD$ 面積 $=\\dfrac12|3\\times4-(-2)\\times1|=7$。$\\overline{AE}:\\overline{EC}=1:3$，兩三角形同底 $\\overline{BD}$，$\\triangle CBD=21$，合計 $28$，(3) 對、(4) 錯。（用二階行列式求面積是數學A 的範圍；也可用 $\\dfrac12\\sqrt{|\\overrightarrow{AB}|^2|\\overrightarrow{AD}|^2-(\\overrightarrow{AB}\\cdot\\overrightarrow{AD})^2}=\\dfrac12\\sqrt{13\\times17-25}=7$。）",
+      "$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}=(5,6)$、$\\overrightarrow{DC}=\\overrightarrow{AC}-\\overrightarrow{AD}=(7,0)$，$\\sqrt{61}>7$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對：由 $A$ 經過 $E$ 走到 $B$。",
+      "2": "內積是 $-5$，負的代表鈍角。照一般圖形的樣子猜就會錯。",
+      "3": "對：也可用 $\\dfrac12|8\\times6-4\\times(-2)|=\\dfrac{56}2=28$。",
+      "4": "把 $\\overline{AE}:\\overline{AC}=1:4$ 當成 $\\overline{AE}:\\overline{EC}$，正確是 $1:3$。",
+      "5": "對：$\\sqrt{61}\\approx7.81>7$。"
+     },
+     "mistake": "部分與全體弄混：$\\overrightarrow{AC}=4\\overrightarrow{AE}$ 表示 $\\overline{AE}:\\overline{EC}=1:3$，不是 $1:4$。",
+     "hints": [
+      "以 $E$ 當中繼站，先求 $\\overrightarrow{AE}$、$\\overrightarrow{EB}$、$\\overrightarrow{ED}$。",
+      "$\\overrightarrow{AB}=\\overrightarrow{AE}+\\overrightarrow{EB}$，$\\overrightarrow{AD}=\\overrightarrow{AE}+\\overrightarrow{ED}$。",
+      "面積先算 $\\triangle ABD$，再用 $\\overline{AE}:\\overline{EC}$ 推 $\\triangle CBD$；(5) 用 $\\overrightarrow{AC}$ 減去 $\\overrightarrow{AB}$、$\\overrightarrow{AD}$ 求兩邊。"
+     ],
+     "check": "取 $A(0,0)$，得 $B(3,-2),C(8,4),D(1,4)$，用坐標面積公式算得 $28$，其餘逐項代入相符。"
+    }
+   ]
+  },
+  {
+   "key": "a20",
+   "tier": "advanced",
+   "stem": "如圖，以 $\\triangle ABC$ 的兩邊 $\\overline{AB}$、$\\overline{AC}$ 為邊，分別向三角形外側作正方形 $ABDE$ 與 $ACFG$，$M$ 為 $\\overline{BC}$ 的中點。（此為示意圖。）[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_plane/a20.svg",
+     "alt": "三角形 ABC，在 AB 邊外側作正方形 ABDE，在 AC 邊外側作正方形 ACFG，連接 E 與 G，並連接 A 與 BC 的中點 M。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "若 $\\overline{AB}=4$、$\\overline{AC}=6$、$\\angle BAC=60^\\circ$，則 $\\overrightarrow{AE}\\cdot\\overrightarrow{AG}$ 的值為下列哪一個選項？",
+     "options": {
+      "1": "$-12$",
+      "2": "$0$",
+      "3": "$12$",
+      "4": "$12\\sqrt3$",
+      "5": "$24$"
+     },
+     "answer": "1",
+     "skills": [
+      "angle"
+     ],
+     "est_p": 0.48,
+     "steps": [
+      "繞著 $A$ 一圈是 $360^\\circ$：$\\angle EAG=360^\\circ-90^\\circ-90^\\circ-60^\\circ=120^\\circ$。",
+      "$\\overline{AE}=\\overline{AB}=4$、$\\overline{AG}=\\overline{AC}=6$。",
+      "$\\overrightarrow{AE}\\cdot\\overrightarrow{AG}=4\\times6\\times\\cos120^\\circ=-12$。"
+     ],
+     "option_notes": {
+      "1": "對：$\\angle EAG$ 是 $\\angle BAC$ 的補角 $120^\\circ$。",
+      "2": "以為 $\\overrightarrow{AE}\\perp\\overrightarrow{AG}$。垂直的是 $\\overrightarrow{AE}$ 與 $\\overrightarrow{AB}$、$\\overrightarrow{AG}$ 與 $\\overrightarrow{AC}$。",
+      "3": "以為 $\\angle EAG$ 也是 $60^\\circ$，其實是它的補角。",
+      "4": "角度算對大小卻用了 $\\sin$，算成 $24\\sin120^\\circ$。",
+      "5": "只乘了長度，沒有乘 $\\cos120^\\circ$。"
+     },
+     "mistake": "沒有算 $\\angle EAG$，就憑圖猜它和 $\\angle BAC$ 相等。",
+     "hints": [
+      "以 $A$ 為頂點的四個角加起來是 $360^\\circ$。",
+      "其中有兩個是正方形的直角。",
+      "用 $360^\\circ$ 扣掉另外三個角得到 $\\angle EAG$；$\\overline{AE}$、$\\overline{AG}$ 各和三角形的哪一邊等長？"
+     ],
+     "check": "程式把 $A$ 放在原點，由坐標旋轉 $90^\\circ$ 得 $E,G$，內積為 $-12$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "承上，求 $\\overline{EG}$ 的長。（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square\\,\\square}",
+      "cells": [
+       "2",
+       "1",
+       "9"
+      ]
+     },
+     "skills": [
+      "angle"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$\\overrightarrow{EG}=\\overrightarrow{AG}-\\overrightarrow{AE}$。",
+      "$|\\overrightarrow{EG}|^2=36-2\\times(-12)+16=76$。",
+      "$\\overline{EG}=\\sqrt{76}=2\\sqrt{19}$。"
+     ],
+     "mistake": "減去負數時變號弄錯，算成 $36-24+16=28$，得到 $2\\sqrt7$。那其實是 $\\overline{BC}$ 的長。",
+     "hints": [
+      "把 $\\overrightarrow{EG}$ 寫成從 $A$ 出發的兩個向量相減。",
+      "平方展開，代入上一題的內積。",
+      "展開式的中間項是「減去內積的 $2$ 倍」，代入時留意正負號，最後化簡根式。"
+     ],
+     "check": "餘弦定理：$4^2+6^2-2\\times4\\times6\\cos120^\\circ=76$；程式用坐標算得 $8.7178$，等於 $2\\sqrt{19}$。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "stem": "對**任意**的 $\\triangle ABC$（邊長與角度不再是上面的數值），說明直線 $AM$ 與直線 $EG$ 垂直。",
+     "model_answer": "$M$ 是 $\\overline{BC}$ 中點，$\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$；又 $\\overrightarrow{EG}=\\overrightarrow{AG}-\\overrightarrow{AE}$。$2\\,\\overrightarrow{AM}\\cdot\\overrightarrow{EG}=(\\overrightarrow{AB}+\\overrightarrow{AC})\\cdot(\\overrightarrow{AG}-\\overrightarrow{AE})=\\overrightarrow{AB}\\cdot\\overrightarrow{AG}-\\overrightarrow{AB}\\cdot\\overrightarrow{AE}+\\overrightarrow{AC}\\cdot\\overrightarrow{AG}-\\overrightarrow{AC}\\cdot\\overrightarrow{AE}$。因為 $\\overrightarrow{AB}\\perp\\overrightarrow{AE}$、$\\overrightarrow{AC}\\perp\\overrightarrow{AG}$，中間兩項為 $0$，剩下 $\\overrightarrow{AB}\\cdot\\overrightarrow{AG}-\\overrightarrow{AC}\\cdot\\overrightarrow{AE}$。設 $\\overline{AB}=\\overline{AE}=c$、$\\overline{AC}=\\overline{AG}=b$。$\\overrightarrow{AB}$ 與 $\\overrightarrow{AG}$ 的夾角和 $\\overrightarrow{AC}$ 與 $\\overrightarrow{AE}$ 的夾角，都是由 $\\angle BAC$ 加上一個直角 $90^\\circ$ 得到（超過 $180^\\circ$ 時同樣改取 $360^\\circ$ 減去它），兩者相等，所以兩個內積都是 $cb\\cos(90^\\circ+\\angle BAC)$，相減為 $0$。因此 $\\overrightarrow{AM}\\cdot\\overrightarrow{EG}=0$，兩直線垂直。",
+     "self_check": [
+      "有沒有把 $\\overrightarrow{AM}$、$\\overrightarrow{EG}$ 都改寫成從 $A$ 出發的向量？",
+      "有沒有說明哪兩項內積為 $0$、根據是什麼（正方形的直角）？",
+      "有沒有說明剩下兩項為什麼相等（長度乘積相同、夾角相同）？"
+     ],
+     "skills": [
+      "dot",
+      "perp_par",
+      "combo"
+     ],
+     "est_p": 0.32,
+     "steps": [
+      "要說明垂直，就計算 $\\overrightarrow{AM}\\cdot\\overrightarrow{EG}$ 是否為 $0$。",
+      "$\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$，$\\overrightarrow{EG}=\\overrightarrow{AG}-\\overrightarrow{AE}$。",
+      "展開四項，其中 $\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=0$、$\\overrightarrow{AC}\\cdot\\overrightarrow{AG}=0$。",
+      "剩下 $\\overrightarrow{AB}\\cdot\\overrightarrow{AG}$ 與 $\\overrightarrow{AC}\\cdot\\overrightarrow{AE}$：長度乘積都是 $\\overline{AB}\\times\\overline{AC}$，夾角的 $\\cos$ 值都是 $\\cos(90^\\circ+\\angle BAC)$，兩者相等。",
+      "所以內積為 $0$，$AM\\perp EG$。"
+     ],
+     "mistake": "只用第一小題的數值驗證一次就說成立。題目要求任意三角形，必須用一般的向量說明。",
+     "hints": [
+      "內積為 $0$ 就是垂直。",
+      "把 $\\overrightarrow{AM},\\overrightarrow{EG}$ 用 $\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AE},\\overrightarrow{AG}$ 表示後展開。",
+      "比較 $\\angle BAG$ 與 $\\angle CAE$，它們都是 $90^\\circ$ 加 $\\angle BAC$。"
+     ],
+     "check": "程式隨機產生 1000 個三角形，向外作正方形後計算 $\\overrightarrow{AM}\\cdot\\overrightarrow{EG}$，都等於 $0$（誤差小於 $10^{-9}$）。"
+    }
+   ]
+  },
+  {
+   "key": "t01",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $P$ 為 $\\triangle ABC$ 內部的動點，滿足 $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$ 且 $x+y=\\dfrac23$。試選出正確的選項。",
+     "options": {
+      "1": "$\\triangle PBC$ 的面積恆為 $\\triangle ABC$ 面積的 $\\dfrac13$",
+      "2": "$P$ 所有可能位置形成的線段，長度為 $\\dfrac13\\overline{BC}$",
+      "3": "若 $x>y$，則 $\\triangle PAB$ 的面積大於 $\\triangle PAC$ 的面積",
+      "4": "$\\triangle PAB$ 的面積可能等於 $\\triangle ABC$ 面積的 $\\dfrac35$",
+      "5": "若 $\\overline{AB}=\\overline{AC}$，則 $\\overline{AP}$ 最小時 $x=y=\\dfrac13$"
+     },
+     "answer": [
+      "1",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "region",
+      "area_ratio"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "$P$ 在三角形內部，$x>0$、$y>0$。令 $\\overrightarrow{AP}=\\dfrac23\\left(\\dfrac{3x}2\\overrightarrow{AB}+\\dfrac{3y}2\\overrightarrow{AC}\\right)$，括號內係數和為 $1$，是 $\\overline{BC}$ 上的點 $Q$，所以 $\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AQ}$。",
+      "因此 $P$ 在一條平行 $\\overline{BC}$ 的線段上（不含兩端），長度是 $\\dfrac23\\overline{BC}$，(2) 錯。",
+      "$P$ 到 $\\overline{BC}$ 的距離恆為高的 $\\dfrac13$，(1) 對。",
+      "$\\triangle PAB$ 占 $y$、$\\triangle PAC$ 占 $x$，$x>y$ 時 $\\triangle PAB$ 較小，(3) 錯。",
+      "$0<y<\\dfrac23$，$y=\\dfrac35$、$x=\\dfrac1{15}$ 可以，(4) 對。",
+      "$\\overline{AB}=\\overline{AC}$ 時，$A$ 到這條線段的垂足在對稱軸上，也就是中點，$x=y=\\dfrac13$，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對：$1-x-y=\\dfrac13$ 就是 $\\triangle PBC$ 所占的比例。",
+      "2": "把 $\\dfrac13$（到 $\\overline{BC}$ 的距離比）當成長度比。以 $A$ 為中心縮成 $\\dfrac23$ 倍，長度是 $\\dfrac23\\overline{BC}$。",
+      "3": "係數配錯三角形。$\\triangle PAB$ 以 $\\overline{AB}$ 為底，高由 $\\overrightarrow{AC}$ 的係數 $y$ 決定。",
+      "4": "對：$\\dfrac35<\\dfrac23$，而且這時 $x=\\dfrac1{15}>0$，$P$ 仍在內部。",
+      "5": "對：等腰三角形的對稱軸垂直 $\\overline{BC}$，也垂直 $P$ 的軌跡。"
+     },
+     "mistake": "看到 $x>y$ 就說含 $\\overrightarrow{AB}$ 的那塊大。點靠近 $\\overline{AB}$ 時，$\\triangle PAB$ 反而小。",
+     "hints": [
+      "$x+y$ 固定時，$P$ 在一條和 $\\overline{BC}$ 平行的直線上。",
+      "三塊面積比 $\\triangle PBC:\\triangle PCA:\\triangle PAB=(1-x-y):x:y$。",
+      "(2) 比較這條線段和 $\\overline{BC}$ 到 $A$ 的距離；(4) $x,y$ 都要大於 $0$，$y$ 的範圍是什麼？(5) 等腰時，$A$ 到線段的垂足在哪裡？"
+     ],
+     "check": "取 $A(0,0),B(3,0),C(0,3)$，$P(3x,3y)$ 在 $x$ 坐標加 $y$ 坐標為 $2$ 的線段上，逐項計算面積與長度相符。"
+    }
+   ]
+  },
+  {
+   "key": "t02",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "$\\triangle ABC$ 中，$\\overline{AB}=4$、$\\overline{AC}=3$，且過 $B$ 的中線與過 $C$ 的中線互相垂直。求 $\\cos\\angle BAC$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square}{\\square}",
+      "cells": [
+       "5",
+       "6"
+      ]
+     },
+     "skills": [
+      "perp_par",
+      "combo"
+     ],
+     "est_p": 0.27,
+     "steps": [
+      "設 $\\vec b=\\overrightarrow{AB}$、$\\vec c=\\overrightarrow{AC}$，$\\overrightarrow{BE}$、$\\overrightarrow{CF}$ 為兩中線：$\\overrightarrow{BE}=\\dfrac12\\vec c-\\vec b$、$\\overrightarrow{CF}=\\dfrac12\\vec b-\\vec c$。",
+      "垂直：$\\left(\\dfrac12\\vec c-\\vec b\\right)\\cdot\\left(\\dfrac12\\vec b-\\vec c\\right)=0$。",
+      "展開：$\\dfrac14\\vec b\\cdot\\vec c-\\dfrac12|\\vec c|^2-\\dfrac12|\\vec b|^2+\\vec b\\cdot\\vec c=0$，即 $\\dfrac54\\,\\vec b\\cdot\\vec c=\\dfrac{16+9}2$，$\\vec b\\cdot\\vec c=10$。",
+      "$\\cos\\angle BAC=\\dfrac{10}{4\\times3}=\\dfrac56$。"
+     ],
+     "mistake": "漏掉展開後的第四項 $\\vec b\\cdot\\vec c$，使係數變成 $\\dfrac14$，$\\cos$ 值會大於 $1$，這就是算錯的訊號。",
+     "hints": [
+      "選 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 當基本向量，把兩條中線寫出來。",
+      "垂直代表內積為 $0$，展開後唯一的未知數是 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$。",
+      "把兩條中線向量都用 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 表示，展開內積並令它等於 $0$。"
+     ],
+     "check": "第二種方法：重心分中線 $2:1$，由畢氏定理可推得 $\\overline{AB}^2+\\overline{AC}^2=5\\overline{BC}^2$，$\\overline{BC}^2=5$，餘弦定理 $\\frac{16+9-5}{24}=\\frac56$。"
+    }
+   ]
+  },
+  {
+   "key": "t03",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上，向量 $\\vec v$ 在 $(1,2)$ 方向上的正射影長為 $\\dfrac{6\\sqrt5}5$，在 $(2,1)$ 方向上的正射影長為 $\\dfrac{9\\sqrt5}5$。已知 $\\vec v$ 與 $(1,2)$、$(2,1)$ 的兩個夾角中，恰有一個是鈍角。求 $|\\vec v|$。",
+     "fill": {
+      "template": "\\sqrt{\\square\\,\\square\\,\\square}",
+      "cells": [
+       "1",
+       "1",
+       "3"
+      ]
+     },
+     "skills": [
+      "proj",
+      "combo"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "設 $\\vec v=(x,y)$。正射影長 $=\\dfrac{|\\vec v\\cdot\\vec d|}{|\\vec d|}$，兩個方向的長度都是 $\\sqrt5$。",
+      "所以 $|x+2y|=\\dfrac{6\\sqrt5}5\\times\\sqrt5=6$，$|2x+y|=\\dfrac{9\\sqrt5}5\\times\\sqrt5=9$。",
+      "恰有一個夾角是鈍角，表示兩個內積**異號**。",
+      "取 $x+2y=6$、$2x+y=-9$，解得 $x=-8$、$y=7$；另一組是相反的 $(8,-7)$。",
+      "兩組的長度都是 $\\sqrt{64+49}=\\sqrt{113}$。"
+     ],
+     "mistake": "忽略絕對值，直接解 $x+2y=6$、$2x+y=9$，得 $(4,1)$、長度 $\\sqrt{17}$。那是兩個夾角都是銳角的情形。",
+     "hints": [
+      "正射影「長」一定不是負的，公式裡有絕對值。",
+      "一個夾角是鈍角、另一個不是，兩個內積的正負如何？",
+      "由正負決定兩個內積的值，列出 $\\vec v$ 兩個分量的方程式。"
+     ],
+     "check": "代回 $(-8,7)$：與 $(1,2)$ 內積 $6$、與 $(2,1)$ 內積 $-9$，投影長 $\\frac6{\\sqrt5},\\frac9{\\sqrt5}$，符合。"
+    }
+   ]
+  },
+  {
+   "key": "t04",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，$A(3,12)$、$B(9,4)$，$P$ 為圓 $x^2+y^2=9$ 上的動點。內積 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ 的最小值為下列哪一個選項？",
+     "options": {
+      "1": "$-25$",
+      "2": "$24$",
+      "3": "$49$",
+      "4": "$75$",
+      "5": "$144$"
+     },
+     "answer": "2",
+     "skills": [
+      "coord",
+      "dot"
+     ],
+     "est_p": 0.26,
+     "steps": [
+      "設 $M$ 為 $\\overline{AB}$ 中點，$M(6,8)$，$\\overline{MA}=\\dfrac12\\sqrt{6^2+8^2}=5$。",
+      "$\\overrightarrow{PA}=\\overrightarrow{PM}+\\overrightarrow{MA}$，$\\overrightarrow{PB}=\\overrightarrow{PM}+\\overrightarrow{MB}=\\overrightarrow{PM}-\\overrightarrow{MA}$，所以 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=|\\overrightarrow{PM}|^2-|\\overrightarrow{MA}|^2=\\overline{PM}^2-25$。",
+      "圓心 $O$ 到 $M$ 的距離是 $10$，半徑 $3$，$\\overline{PM}$ 最小是 $10-3=7$。",
+      "最小值 $49-25=24$。"
+     ],
+     "option_notes": {
+      "1": "以為 $P$ 可以走到中點 $M$，使 $\\overline{PM}=0$。$M$ 不在圓上。",
+      "2": "對：$\\overline{PM}_{\\min}=7$，$7^2-5^2=24$。",
+      "3": "只算了 $\\overline{PM}^2$，忘了減 $\\overline{MA}^2=25$。",
+      "4": "把 $P$ 放在圓心算 $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=27+48=75$，$P$ 應該在圓周上。",
+      "5": "這是最大值：$\\overline{PM}$ 最大為 $13$，$169-25=144$。"
+     },
+     "mistake": "設 $P(3\\cos t,3\\sin t)$ 硬展開也做得到，但容易在正餘弦疊合時出錯。看到 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ 且 $A,B$ 固定，先找中點。",
+     "hints": [
+      "$P$ 在動，$A,B$ 不動。取 $\\overline{AB}$ 的中點 $M$。",
+      "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2$。",
+      "先求 $M$ 的坐標和 $\\overline{OM}$；圓外一點到圓上的最短距離，是它到圓心的距離減去半徑。"
+     ],
+     "check": "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=9-12x-16y+75$，在圓上 $12x+16y$ 最大為 $20\\times3=60$，最小值 $84-60=24$。"
+    }
+   ]
+  },
+  {
+   "key": "t05",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "$\\triangle ABC$ 中，$\\overline{AB}=5$、$\\overline{BC}=7$、$\\overline{CA}=8$，內心為 $I$。若 $\\overrightarrow{AI}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，求 $x,y$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "x=\\frac{\\square}{\\square},\\quad y=\\frac{\\square}{\\square}",
+      "cells": [
+       "2",
+       "5",
+       "1",
+       "4"
+      ]
+     },
+     "skills": [
+      "section",
+      "combo"
+     ],
+     "est_p": 0.26,
+     "steps": [
+      "設 $\\angle A$ 的角平分線交 $\\overline{BC}$ 於 $D$，$\\overline{BD}:\\overline{DC}=\\overline{AB}:\\overline{AC}=5:8$，$\\overrightarrow{AD}=\\dfrac8{13}\\overrightarrow{AB}+\\dfrac5{13}\\overrightarrow{AC}$。",
+      "$\\overline{BD}=7\\times\\dfrac5{13}=\\dfrac{35}{13}$。",
+      "$BI$ 平分 $\\angle B$，在 $\\triangle ABD$ 中 $\\overline{AI}:\\overline{ID}=\\overline{BA}:\\overline{BD}=5:\\dfrac{35}{13}=13:7$，所以 $\\overrightarrow{AI}=\\dfrac{13}{20}\\overrightarrow{AD}$。",
+      "$\\overrightarrow{AI}=\\dfrac8{20}\\overrightarrow{AB}+\\dfrac5{20}\\overrightarrow{AC}=\\dfrac25\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}$。",
+      "規律可以記下來檢查用：$\\overrightarrow{AI}$ 的分母是周長 $5+7+8=20$，$\\overrightarrow{AB}$ 的係數配 $\\overline{AC}=8$，$\\overrightarrow{AC}$ 的係數配 $\\overline{AB}=5$，一樣是交叉的。"
+     ],
+     "mistake": "只用一次角平分線就停在 $D$，回答 $\\dfrac8{13},\\dfrac5{13}$；或把係數配反，以為 $\\overrightarrow{AB}$ 配上 $\\overline{AB}$ 的長度 $5$。",
+     "hints": [
+      "內心是角平分線的交點，要用兩次角平分線定理。",
+      "先求 $D$：$\\overline{BD}:\\overline{DC}=5:8$，注意係數要交叉。",
+      "先算出 $\\overline{BD}$ 的長，再在 $\\triangle ABD$ 中用 $\\angle B$ 的平分線 $BI$ 求 $\\overline{AI}:\\overline{ID}$。"
+     ],
+     "check": "餘弦定理得 $\\angle A=60^\\circ$。取 $A(0,0),B(5,0),C(4,4\\sqrt3)$，$I=\\frac25B+\\frac14C=(3,\\sqrt3)$，到三邊的距離都是 $\\sqrt3$。"
+    }
+   ]
+  },
+  {
+   "key": "t06",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，$O$ 為原點，$A(2,1)$、$B(1,3)$。所有滿足 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，其中 $1\\le x\\le2$、$-1\\le y\\le1$ 的 $P$ 點形成區域 $\\Omega$。試選出正確的選項。",
+     "options": {
+      "1": "$\\Omega$ 的面積為 $10$",
+      "2": "原點 $O$ 在 $\\Omega$ 內（含邊界）",
+      "3": "$\\Omega$ 內的點，$x$ 坐標的最大值為 $5$",
+      "4": "$\\overline{OP}$ 的最大值為 $5\\sqrt2$",
+      "5": "$\\overline{OP}$ 的最小值為 $\\sqrt5$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "region",
+      "det_area",
+      "coord"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "$\\overrightarrow{OA},\\overrightarrow{OB}$ 張出的平行四邊形面積為 $|2\\times3-1\\times1|=5$。$x$ 的範圍長 $1$、$y$ 的範圍長 $2$，面積 $5\\times1\\times2=10$，(1) 對。（二階行列式求面積只在數學A 的範圍。）",
+      "$O$ 只對應 $x=y=0$，不在 $1\\le x\\le2$ 內，(2) 錯。",
+      "四個頂點：$(x,y)=(1,-1),(1,1),(2,1),(2,-1)$ 對應 $(1,-2),(3,4),(5,5),(3,-1)$。$P$ 的 $x$ 坐標為 $2x+y$，最大 $5$，(3) 對。",
+      "離原點最遠的點一定是頂點，四個距離為 $\\sqrt5,5,5\\sqrt2,\\sqrt{10}$，最大 $5\\sqrt2$，(4) 對。",
+      "最近的點在 $x=1$ 的邊上：$(2,1)+y(1,3)$，$|\\overrightarrow{OP}|^2=10y^2+10y+5$，$y=-\\dfrac12$ 時最小值 $\\dfrac52$，$\\overline{OP}=\\dfrac{\\sqrt{10}}2<\\sqrt5$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對：斜的格子每格面積 $5$，共有 $1\\times2$ 格。",
+      "2": "以為由 $O$ 出發的區域就會包含 $O$。$x\\ge1$ 把區域推離了原點。",
+      "3": "對：$x$、$y$ 都取最大值，$2\\times2+1=5$。",
+      "4": "對：$x=2,y=1$ 的頂點 $(5,5)$。",
+      "5": "只檢查頂點，或只代 $y=0$（剛好也是 $\\sqrt5$）。最近點可能在邊的中間，要做垂線。"
+     },
+     "mistake": "最大、最小都只檢查頂點。最遠的點在頂點，最近的點卻常在邊上。",
+     "hints": [
+      "先畫出 $x=1,2$ 與 $y=-1,1$ 四條邊，求四個頂點。",
+      "面積用「基本平行四邊形」的倍數算。",
+      "(5) 把 $x=1$ 代入，$|\\overrightarrow{OP}|^2$ 是 $y$ 的二次函數，配方。"
+     ],
+     "check": "程式把 $x,y$ 各取 $401$ 個值掃描，最大距離 $7.0711$、最小距離 $1.5811$；面積用四頂點的坐標公式得 $10$。"
+    }
+   ]
+  },
+  {
+   "key": "t07",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "$P$ 為 $\\triangle ABC$ 內一點，三塊面積的比為 $\\triangle PBC:\\triangle PCA:\\triangle PAB=1:2:3$。若 $\\overline{PA}=9$、$\\overline{PB}=6$，且 $\\overline{PA}\\perp\\overline{PB}$，求 $\\overline{BC}$ 的長。",
+     "fill": {
+      "template": "\\sqrt{\\square\\,\\square\\,\\square}",
+      "cells": [
+       "1",
+       "0",
+       "9"
+      ]
+     },
+     "skills": [
+      "area_ratio",
+      "combo",
+      "angle"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "面積比先換成向量的係數：$\\triangle PCA$ 占 $\\dfrac26$、$\\triangle PAB$ 占 $\\dfrac36$，所以 $\\overrightarrow{AP}=\\dfrac26\\overrightarrow{AB}+\\dfrac36\\overrightarrow{AC}$。",
+      "起點換成 $P$：$-6\\overrightarrow{PA}=2(\\overrightarrow{PB}-\\overrightarrow{PA})+3(\\overrightarrow{PC}-\\overrightarrow{PA})$，整理得 $\\overrightarrow{PA}+2\\overrightarrow{PB}+3\\overrightarrow{PC}=\\vec0$。",
+      "$\\overrightarrow{PC}=-\\dfrac13\\overrightarrow{PA}-\\dfrac23\\overrightarrow{PB}$，所以 $\\overrightarrow{BC}=\\overrightarrow{PC}-\\overrightarrow{PB}=-\\dfrac13\\overrightarrow{PA}-\\dfrac53\\overrightarrow{PB}$。",
+      "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=0$，平方時沒有中間項：$|\\overrightarrow{BC}|^2=\\dfrac19\\times81+\\dfrac{25}9\\times36=9+100=109$，$\\overline{BC}=\\sqrt{109}$。"
+     ],
+     "mistake": "把面積比直接配成 $3\\overrightarrow{PA}+2\\overrightarrow{PB}+\\overrightarrow{PC}=\\vec0$。每個頂點的係數，配的是**對面**那塊三角形：$\\overrightarrow{PA}$ 配不含 $A$ 的 $\\triangle PBC$。",
+     "hints": [
+      "只知道 $\\overline{PA},\\overline{PB}$ 和它們的夾角，想辦法把 $\\overrightarrow{BC}$ 用 $\\overrightarrow{PA},\\overrightarrow{PB}$ 表示。",
+      "面積比告訴你 $\\overrightarrow{AP}=\\dfrac26\\overrightarrow{AB}+\\dfrac36\\overrightarrow{AC}$，改以 $P$ 為起點。",
+      "先把 $\\overrightarrow{PC}$ 用 $\\overrightarrow{PA},\\overrightarrow{PB}$ 表示，再求 $\\overrightarrow{BC}=\\overrightarrow{PC}-\\overrightarrow{PB}$；平方時想想 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ 是多少。"
+     ],
+     "check": "第二種方法：取 $P(0,0),A(9,0),B(0,6)$，得 $C(-3,-4)$；三塊面積 $\\triangle PBC=9$、$\\triangle PCA=18$、$\\triangle PAB=27$，比為 $1:2:3$，$\\overline{BC}=\\sqrt{3^2+10^2}=\\sqrt{109}$。"
+    }
+   ]
+  },
+  {
+   "key": "t08",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上，$A(0,6)$、$B(3,0)$，$P$ 為圓 $x^2+y^2=2$ 上的動點。$\\overline{PA}^2+2\\,\\overline{PB}^2$ 的最小值為下列哪一個選項？",
+     "options": {
+      "1": "$30$",
+      "2": "$32$",
+      "3": "$36$",
+      "4": "$54$",
+      "5": "$84$"
+     },
+     "answer": "3",
+     "skills": [
+      "coord",
+      "dot",
+      "section"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "想用一個固定點代替 $A,B$ 兩點。兩個平方的倍數是 $1:2$，所以取 $G$ 使 $\\overrightarrow{GA}+2\\overrightarrow{GB}=\\vec0$，得 $G=\\dfrac{A+2B}3=(2,2)$。",
+      "$\\overrightarrow{PA}=\\overrightarrow{PG}+\\overrightarrow{GA}$、$\\overrightarrow{PB}=\\overrightarrow{PG}+\\overrightarrow{GB}$，平方後相加：$\\overline{PA}^2+2\\,\\overline{PB}^2=3\\,\\overline{PG}^2+2\\,\\overrightarrow{PG}\\cdot(\\overrightarrow{GA}+2\\overrightarrow{GB})+\\overline{GA}^2+2\\,\\overline{GB}^2$。",
+      "中間項是 $0$；$\\overline{GA}^2=20$、$\\overline{GB}^2=5$，所以原式 $=3\\,\\overline{PG}^2+30$。",
+      "圓心 $O$ 到 $G$ 的距離是 $2\\sqrt2$，半徑 $\\sqrt2$，$\\overline{PG}$ 最小是 $\\sqrt2$（$P$ 為 $(1,1)$）。最小值 $3\\times2+30=36$。",
+      "另一種看法：設 $P(x,y)$ 直接展開，用 $x^2+y^2=2$ 化簡得 $60-12(x+y)$，再求 $x+y$ 的最大值 $2$，同樣得 $36$。"
+     ],
+     "option_notes": {
+      "1": "以為 $P$ 可以走到 $G$，使 $\\overline{PG}=0$。$G(2,2)$ 不在圓上。",
+      "2": "寫成 $\\overline{PG}^2+30$，漏了 $\\overline{PG}^2$ 前面的 $3$ 倍（$1+2$）。",
+      "3": "對：$P(1,1)$ 時，$\\overline{PA}^2=26$、$\\overline{PB}^2=5$，$26+10=36$。",
+      "4": "把 $P$ 放在圓心，算 $\\overline{OA}^2+2\\,\\overline{OB}^2=36+18$。$P$ 應該在圓周上。",
+      "5": "這是最大值：$\\overline{PG}$ 最大為 $3\\sqrt2$，$3\\times18+30=84$。"
+     },
+     "mistake": "照舊取 $\\overline{AB}$ 的中點。倍數相同（$1:1$）時中點才會讓中間項消失；這裡是 $1:2$，要取靠近 $B$ 的三等分點。",
+     "hints": [
+      "「固定兩點取中點」為什麼有效？因為中間項的 $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0$。這題 $B$ 多了 $2$ 倍，該取哪一點？",
+      "取一點 $G$ 使 $\\overrightarrow{GA}+2\\overrightarrow{GB}=\\vec0$，中間項就會消失；先求 $G$ 的坐標。",
+      "把 $\\overrightarrow{PA}$ 寫成 $\\overrightarrow{PG}+\\overrightarrow{GA}$，$\\overrightarrow{PB}$ 照做，再展開。"
+     ],
+     "check": "程式令 $P=(\\sqrt2\\cos t,\\sqrt2\\sin t)$ 掃描一圈，最小值 $36$（$P$ 為 $(1,1)$）、最大值 $84$（$P$ 為 $(-1,-1)$）。"
+    }
+   ]
+  },
+  {
+   "key": "t09",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_plane/t09.svg",
+     "alt": "直角三角形 ABC，直角在 A；AH 是斜邊 BC 上的高，BD 由 B 連到 AC 邊上的 D，AH 與 BD 交於 P。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "如圖，直角三角形 $ABC$ 中，$\\angle A=90^\\circ$、$\\overline{AB}=3$、$\\overline{AC}=4$，$\\overline{AH}$ 為斜邊上的高，$\\overline{BD}$ 為 $\\angle B$ 的角平分線，兩線段交於 $P$。[[FIG:1]]若 $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，求 $x,y$ 的值。（化為最簡分數）",
+     "fill": {
+      "template": "x=\\frac{\\square}{\\square},\\quad y=\\frac{\\square}{\\square\\,\\square}",
+      "cells": [
+       "2",
+       "5",
+       "9",
+       "4",
+       "0"
+      ]
+     },
+     "skills": [
+      "section",
+      "coord"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "$\\overline{BC}=5$。角平分線定理：$\\overline{AD}:\\overline{DC}=3:5$，$\\overrightarrow{AD}=\\dfrac38\\overrightarrow{AC}$。",
+      "$\\overline{BH}:\\overline{HC}=\\overline{AB}^2:\\overline{AC}^2=9:16$，$\\overrightarrow{AH}=\\dfrac{16}{25}\\overrightarrow{AB}+\\dfrac9{25}\\overrightarrow{AC}$。",
+      "$P$ 在 $\\overline{AH}$ 上，設 $\\overrightarrow{AP}=t\\overrightarrow{AH}=\\dfrac{16t}{25}\\overrightarrow{AB}+\\dfrac{9t}{25}\\overrightarrow{AC}$。把 $\\overrightarrow{AC}$ 換成 $\\dfrac83\\overrightarrow{AD}$：$\\overrightarrow{AP}=\\dfrac{16t}{25}\\overrightarrow{AB}+\\dfrac{24t}{25}\\overrightarrow{AD}$。",
+      "$B,P,D$ 共線：$\\dfrac{16t}{25}+\\dfrac{24t}{25}=1$，$t=\\dfrac58$。",
+      "$x=\\dfrac{16}{25}\\times\\dfrac58=\\dfrac25$，$y=\\dfrac9{25}\\times\\dfrac58=\\dfrac9{40}$。"
+     ],
+     "mistake": "對 $\\overrightarrow{AB},\\overrightarrow{AC}$ 直接用「係數和為 $1$」。$P$ 不在 $\\overline{BC}$ 上；要先換成 $\\overrightarrow{AB},\\overrightarrow{AD}$，因為 $P$ 在 $\\overline{BD}$ 上。",
+     "hints": [
+      "$P$ 是兩條線的交點，兩條線各給一個條件。",
+      "先求 $\\overrightarrow{AD}$ 是 $\\overrightarrow{AC}$ 的幾分之幾，再把 $\\overrightarrow{AH}$ 用 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 表示。",
+      "設 $\\overrightarrow{AP}=t\\overrightarrow{AH}$，改用 $\\overrightarrow{AB},\\overrightarrow{AD}$ 表示，係數和為 $1$。"
+     ],
+     "check": "坐標法：$A(0,0),B(3,0),C(0,4),D(0,1.5)$，直線 $BD:x+2y=3$，直線 $AH:3x-4y=0$，交點 $(1.2,0.9)$，得 $x=\\frac{1.2}3=\\frac25$、$y=\\frac{0.9}4=\\frac9{40}$。"
+    }
+   ]
+  },
+  {
+   "key": "t10",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "constructed",
+     "stem": "設 $\\vec a,\\vec b$ 為平面上的向量，$|\\vec a|=|\\vec b|=\\sqrt5$，且 $\\vec a\\cdot\\vec b=3$。令 $\\vec u=\\vec a+t\\vec b$、$\\vec v=t\\vec a+\\vec b$，其中 $t$ 為實數。(1) 將 $\\vec u\\cdot\\vec v$ 表示為 $t$ 的多項式。(2) 若 $\\vec u$ 與 $\\vec v$ 的夾角為鈍角，求 $t$ 的範圍。",
+     "model_answer": "(1) $\\vec u\\cdot\\vec v=t|\\vec a|^2+(1+t^2)\\,\\vec a\\cdot\\vec b+t|\\vec b|^2=3t^2+10t+3$。(2) 鈍角要內積小於 $0$ 且兩向量不反向。$3t^2+10t+3=(3t+1)(t+3)<0$，得 $-3<t<-\\dfrac13$。若兩向量反向，設 $\\vec a+t\\vec b=k(t\\vec a+\\vec b)$，$k<0$；因為 $\\vec a,\\vec b$ 不平行，比較係數得 $1=kt$、$t=k$，所以 $k^2=1$，$k=-1$、$t=-1$，此時夾角為 $180^\\circ$，要排除。答案：$-3<t<-\\dfrac13$ 且 $t\\ne-1$。",
+     "self_check": [
+      "展開後中間的項有沒有合併成 $10t$（來自 $|\\vec a|^2t+|\\vec b|^2t$）？",
+      "有沒有寫出「內積小於 $0$」的不等式並正確解出 $-3<t<-\\dfrac13$？",
+      "有沒有檢查反向的情形，並說明為什麼是 $t=-1$？"
+     ],
+     "skills": [
+      "angle",
+      "perp_par"
+     ],
+     "est_p": 0.17,
+     "steps": [
+      "(1) $(\\vec a+t\\vec b)\\cdot(t\\vec a+\\vec b)=t|\\vec a|^2+\\vec a\\cdot\\vec b+t^2\\,\\vec a\\cdot\\vec b+t|\\vec b|^2$。",
+      "代入數值：$5t+3+3t^2+5t=3t^2+10t+3$。",
+      "(2) 內積 $<0$：$(3t+1)(t+3)<0$，$-3<t<-\\dfrac13$。",
+      "再排除反向：$\\cos\\angle(\\vec a,\\vec b)=\\dfrac35$，$\\vec a,\\vec b$ 不平行，比較係數得 $t=-1$ 時 $\\vec u=\\vec a-\\vec b=-\\vec v$。",
+      "所以 $-3<t<-\\dfrac13$ 且 $t\\ne-1$。"
+     ],
+     "mistake": "只解不等式，沒有排除 $180^\\circ$。內積小於 $0$ 只說明夾角大於 $90^\\circ$，反向也包含在內。",
+     "hints": [
+      "先像乘開多項式一樣展開內積。",
+      "鈍角的條件是內積小於 $0$，但還要排除一種情形。",
+      "令 $\\vec u=k\\vec v$（$k<0$），比較 $\\vec a,\\vec b$ 的係數。"
+     ],
+     "check": "取 $\\vec a=(2,1),\\vec b=(2,-1)$，程式在 $t\\in[-4,1]$ 掃描夾角，$90^\\circ$ 到 $180^\\circ$ 之間正好是上述範圍，$t=-1$ 時為 $180^\\circ$。"
+    }
+   ]
+  },
+  {
+   "key": "t11",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "平面上 $\\overline{AB}=6$，動點 $P$ 滿足 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=7$。$\\triangle PAB$ 面積的最大值為下列哪一個選項？",
+     "options": {
+      "1": "$3\\sqrt2$",
+      "2": "$3\\sqrt7$",
+      "3": "$9$",
+      "4": "$12$",
+      "5": "$24$"
+     },
+     "answer": "4",
+     "skills": [
+      "dot",
+      "coord"
+     ],
+     "est_p": 0.25,
+     "steps": [
+      "取 $\\overline{AB}$ 中點 $M$，$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2=\\overline{PM}^2-9$。",
+      "$\\overline{PM}^2=7+9=16$，$\\overline{PM}=4$，$P$ 在以 $M$ 為圓心、半徑 $4$ 的圓上。",
+      "以 $\\overline{AB}$ 為底，$P$ 到直線 $AB$ 的距離最大是 $4$（$\\overline{PM}\\perp\\overline{AB}$ 時）。",
+      "最大面積 $=\\dfrac12\\times6\\times4=12$。"
+     ],
+     "option_notes": {
+      "1": "正負號弄反，寫成 $\\overline{PM}^2=9-7=2$。",
+      "2": "忘了 $\\overline{MA}^2$，寫成 $\\overline{PM}^2=7$。",
+      "3": "把 $\\overline{MA}=3$ 當成高，那是內積等於 $0$ 時的圓。",
+      "4": "對：$P$ 的軌跡是半徑 $4$ 的圓，高最大為 $4$。",
+      "5": "忘了三角形面積的 $\\dfrac12$。"
+     },
+     "mistake": "想直接求 $\\angle APB$。它一直在變，先把內積換成 $\\overline{PM}$ 就只剩一個量。",
+     "hints": [
+      "$A,B$ 固定，取中點 $M$，把內積換成 $\\overline{PM}$。",
+      "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2$，由此求 $\\overline{PM}$。",
+      "$\\overline{PM}$ 固定，$P$ 就在一個圓上；以 $\\overline{AB}$ 為底，$P$ 離直線 $AB$ 最遠是多少？"
+     ],
+     "check": "設 $A(-3,0),B(3,0),P(x,y)$：$x^2-9+y^2=7$，即 $x^2+y^2=16$，$|y|$ 最大為 $4$。"
+    }
+   ]
+  },
+  {
+   "key": "t12",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "$\\triangle ABC$ 中，已知 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=10$、$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=15$、$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=6$，$O$ 為 $\\triangle ABC$ 的外心。試選出正確的選項。",
+     "options": {
+      "1": "$\\overline{AB}=5$",
+      "2": "$\\overline{BC}<\\overline{AC}$",
+      "3": "$\\angle BAC=60^\\circ$",
+      "4": "$\\triangle ABC$ 的面積為 $5\\sqrt3$",
+      "5": "$\\overrightarrow{AO}\\cdot\\overrightarrow{BC}>0$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "dot",
+      "angle",
+      "proj"
+     ],
+     "est_p": 0.23,
+     "steps": [
+      "兩式相加：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}+\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}-\\overrightarrow{BC})=\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=\\overline{AB}^2$，所以 $\\overline{AB}^2=25$，(1) 對。",
+      "同理 $\\overline{AC}^2=10+6=16$、$\\overline{BC}^2=15+6=21$。$\\sqrt{21}>4$，(2) 錯。",
+      "$\\cos\\angle BAC=\\dfrac{10}{5\\times4}=\\dfrac12$，(3) 對。",
+      "面積 $=\\dfrac12\\times5\\times4\\times\\sin60^\\circ=5\\sqrt3$，(4) 對。",
+      "$\\overrightarrow{AO}\\cdot\\overrightarrow{BC}=\\overrightarrow{AO}\\cdot\\overrightarrow{AC}-\\overrightarrow{AO}\\cdot\\overrightarrow{AB}=\\dfrac{16}2-\\dfrac{25}2=-\\dfrac92<0$，(5) 錯。"
+     ],
+     "option_notes": {
+      "1": "對：兩個從 $\\overline{AB}$ 兩端出發的內積相加，就是 $\\overline{AB}^2$。",
+      "2": "$\\overline{BC}^2=21>16=\\overline{AC}^2$，$\\overline{BC}$ 比較長；沒有真的把三邊求出來比較就會錯。",
+      "3": "對：三邊求出後，$\\cos A=\\dfrac{10}{20}$。",
+      "4": "對：$10\\times\\dfrac{\\sqrt3}2$。",
+      "5": "相減的順序弄反，算成 $\\dfrac{25-16}2$。$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$，和 $\\overrightarrow{AC}$ 有關的在前面。"
+     },
+     "mistake": "設三邊長三個未知數、用餘弦定理硬解也可以，但很慢。先觀察兩式相加會合併成一邊的平方。",
+     "hints": [
+      "$\\overrightarrow{BA}=-\\overrightarrow{AB}$，試著把前兩個式子相加。",
+      "$\\overrightarrow{AB}\\cdot(\\overrightarrow{AC}+\\overrightarrow{CB})=\\overline{AB}^2$，三邊都這樣求。",
+      "(3)、(4) 由邊長和內積求 $\\cos\\angle BAC$，再算面積；(5) 用外心的投影：$\\overrightarrow{AO}\\cdot\\overrightarrow{AB}=\\dfrac12\\overline{AB}^2$。"
+     ],
+     "check": "取 $A(0,0),B(5,0),C(2,2\\sqrt3)$：三個內積依序為 $10,15,6$；外心 $\\left(\\frac52,\\frac{\\sqrt3}2\\right)$，內積 $-\\frac{15}2+3=-\\frac92$。"
+    }
+   ]
+  },
+  {
+   "key": "t13",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "梯形 $ABCD$ 中，$\\overrightarrow{AB}=2\\overrightarrow{DC}$，兩條對角線互相垂直，且 $\\overline{AB}=4$、$\\overline{AD}=3$。求 $\\overline{BC}$ 的長。",
+     "fill": {
+      "template": "\\sqrt{\\square\\,\\square}",
+      "cells": [
+       "1",
+       "1"
+      ]
+     },
+     "skills": [
+      "combo",
+      "perp_par",
+      "angle"
+     ],
+     "est_p": 0.26,
+     "steps": [
+      "選 $\\vec b=\\overrightarrow{AB}$、$\\vec d=\\overrightarrow{AD}$ 當基本向量，$\\overrightarrow{DC}=\\dfrac12\\vec b$。",
+      "$\\overrightarrow{AC}=\\vec d+\\dfrac12\\vec b$，$\\overrightarrow{BD}=\\vec d-\\vec b$。",
+      "垂直：$\\left(\\vec d+\\dfrac12\\vec b\\right)\\cdot(\\vec d-\\vec b)=|\\vec d|^2-\\dfrac12\\,\\vec b\\cdot\\vec d-\\dfrac12|\\vec b|^2=9-\\dfrac12\\,\\vec b\\cdot\\vec d-8=0$，得 $\\vec b\\cdot\\vec d=2$。",
+      "$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}=\\vec d-\\dfrac12\\vec b$，$|\\overrightarrow{BC}|^2=9-2+4=11$，$\\overline{BC}=\\sqrt{11}$。"
+     ],
+     "mistake": "看到對角線垂直就當成菱形，以為 $\\overline{BC}=\\overline{AB}$ 或四邊等長。梯形的對角線也可以互相垂直，只能用內積為 $0$ 列式。",
+     "hints": [
+      "知道 $\\overline{AB}$、$\\overline{AD}$，就用從 $A$ 出發的這兩個向量表示其他向量。",
+      "由 $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=0$ 求出 $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$。",
+      "把 $\\overrightarrow{BC}$ 寫成 $\\overrightarrow{AD}$ 與 $\\overrightarrow{AB}$ 的組合，平方後代入剛才求出的內積。"
+     ],
+     "check": "第二種方法：對角線交點 $E$ 分兩對角線為 $2:1$，令 $\\overline{EC}=p,\\overline{EA}=2p,\\overline{ED}=q,\\overline{EB}=2q$，由 $4p^2+4q^2=16$、$4p^2+q^2=9$ 得 $q^2=\\frac73,p^2=\\frac53$，$\\overline{BC}^2=p^2+4q^2=11$。"
+    }
+   ]
+  },
+  {
+   "key": "t14",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，$\\vec a=(2,-1)$、$\\vec b=(1,3)$。考慮所有同時滿足 $\\vec a\\cdot\\vec v>0$ 與 $\\vec b\\cdot\\vec v>0$ 的向量 $\\vec v$。試選出正確的選項。",
+     "options": {
+      "1": "$(3,2)\\cdot\\vec v>0$ 一定成立",
+      "2": "$(1,-4)\\cdot\\vec v>0$ 一定成立",
+      "3": "$\\vec v$ 的 $x$ 分量一定大於 $0$",
+      "4": "$\\vec v$ 的 $y$ 分量一定大於 $0$",
+      "5": "若 $\\vec c=r\\vec a+s\\vec b$（$r,s$ 為實數）且 $r<0$，則一定找得到這樣的 $\\vec v$，使 $\\vec c\\cdot\\vec v<0$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "dot",
+      "combo"
+     ],
+     "est_p": 0.21,
+     "steps": [
+      "關鍵：若 $\\vec c=r\\vec a+s\\vec b$，則 $\\vec c\\cdot\\vec v=r(\\vec a\\cdot\\vec v)+s(\\vec b\\cdot\\vec v)$，而兩個括號都是正數。所以先把每個向量寫成 $\\vec a,\\vec b$ 的線性組合，再看係數正負。",
+      "$(3,2)=\\vec a+\\vec b$，兩個係數都是正的，內積一定是正的，(1) 對。",
+      "$(1,-4)=\\vec a-\\vec b$，內積是兩個正數相減，不一定是正的。例如 $\\vec v=(1,1)$：$\\vec a\\cdot\\vec v=1$、$\\vec b\\cdot\\vec v=4$，而 $(1,-4)\\cdot(1,1)=-3$，(2) 錯。",
+      "$\\vec v$ 的 $x$ 分量就是 $(1,0)\\cdot\\vec v$。解得 $(1,0)=\\dfrac37\\vec a+\\dfrac17\\vec b$，係數都是正的，(3) 對。",
+      "$\\vec v$ 的 $y$ 分量是 $(0,1)\\cdot\\vec v$，$(0,1)=-\\dfrac17\\vec a+\\dfrac27\\vec b$，有負的係數。例如 $\\vec v=(4,-1)$：$\\vec a\\cdot\\vec v=9$、$\\vec b\\cdot\\vec v=1$ 都是正的，但 $y$ 分量是 $-1$，(4) 錯。",
+      "$\\vec a,\\vec b$ 不平行，所以 $\\vec a\\cdot\\vec v$ 與 $\\vec b\\cdot\\vec v$ 的值可以任意指定（解聯立一定有解）。令 $\\vec a\\cdot\\vec v=1$、$\\vec b\\cdot\\vec v$ 為很小的正數，$\\vec c\\cdot\\vec v$ 就很接近 $r$，是負的，(5) 對。"
+     ],
+     "option_notes": {
+      "1": "對：兩個正數相加。",
+      "2": "以為兩個條件相減後仍然是正的。大於 $0$ 的兩個數可以相加，不能相減。",
+      "3": "對：$(1,0)=\\dfrac37\\vec a+\\dfrac17\\vec b$。也可以把兩式配成 $3(2p-q)+(p+3q)=7p>0$，其中 $\\vec v=(p,q)$。",
+      "4": "只試了 $(1,1)$ 這類第一象限的向量。$(4,-1)$ 也符合條件，$y$ 分量卻是負的。",
+      "5": "對：讓 $\\vec b\\cdot\\vec v$ 小到可以忽略，正負就由 $r$ 決定。"
+     },
+     "mistake": "代兩三個 $\\vec v$ 都成立，就說「一定成立」。舉例只能用來推翻，要說一定成立，得靠係數的正負。",
+     "hints": [
+      "$\\vec a\\cdot\\vec v$ 和 $\\vec b\\cdot\\vec v$ 是已知為正的兩個數，想辦法讓選項裡的內積只用這兩個數表示。",
+      "把 $(3,2),(1,-4),(1,0),(0,1)$ 各寫成 $r\\vec a+s\\vec b$。",
+      "兩個係數都是正的時，內積的正負能不能確定？有負的係數時，試著找一個讓那一項特別大的 $\\vec v$。"
+     ],
+     "check": "符合條件的 $\\vec v$ 方向介於 $(3,-1)$ 與 $(1,2)$ 之間（不含兩端），$x$ 分量恆正、$y$ 分量可正可負；程式隨機取 $10^5$ 個向量，(1)(3) 沒有反例，(2)(4) 有反例，(5) 由聯立方程式確認。"
+    }
+   ]
+  },
+  {
+   "key": "t15",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "平行四邊形 $OACB$ 中，$M$ 在 $\\overline{AC}$ 上且 $\\overline{AM}:\\overline{MC}=1:2$，$N$ 為 $\\overline{BC}$ 的中點，$P$ 在線段 $\\overline{MN}$ 上移動。若 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，則乘積 $xy$ 的最大值為下列哪一個選項？",
+     "options": {
+      "1": "$\\dfrac13$",
+      "2": "$\\dfrac12$",
+      "3": "$\\dfrac{25}{48}$",
+      "4": "$\\dfrac23$",
+      "5": "$1$"
+     },
+     "answer": "3",
+     "skills": [
+      "section",
+      "combo",
+      "region"
+     ],
+     "est_p": 0.23,
+     "steps": [
+      "$\\overrightarrow{AC}=\\overrightarrow{OB}$、$\\overrightarrow{BC}=\\overrightarrow{OA}$，所以 $\\overrightarrow{OM}=\\overrightarrow{OA}+\\dfrac13\\overrightarrow{OB}$、$\\overrightarrow{ON}=\\dfrac12\\overrightarrow{OA}+\\overrightarrow{OB}$。",
+      "設 $\\overrightarrow{MP}=t\\,\\overrightarrow{MN}$，$0\\le t\\le1$。$\\overrightarrow{MN}=-\\dfrac12\\overrightarrow{OA}+\\dfrac23\\overrightarrow{OB}$，所以 $x=1-\\dfrac t2$、$y=\\dfrac13+\\dfrac{2t}3$。",
+      "$xy=\\left(1-\\dfrac t2\\right)\\left(\\dfrac13+\\dfrac{2t}3\\right)=-\\dfrac13t^2+\\dfrac12t+\\dfrac13=-\\dfrac13\\left(t-\\dfrac34\\right)^2+\\dfrac{25}{48}$。",
+      "$t=\\dfrac34$ 在 $0$ 到 $1$ 之間，做得到，最大值 $\\dfrac{25}{48}$，這時 $x=\\dfrac58$、$y=\\dfrac56$。",
+      "較快的看法：把 $(x,y)$ 當成斜坐標，$M\\left(1,\\dfrac13\\right)$、$N\\left(\\dfrac12,1\\right)$ 都滿足 $4x+3y=5$。兩個正數 $4x,3y$ 的和固定為 $5$，相等時乘積最大：$12xy\\le\\left(\\dfrac52\\right)^2$。"
+     ],
+     "option_notes": {
+      "1": "只算了端點 $M$：$1\\times\\dfrac13$。",
+      "2": "只比較兩個端點，取比較大的 $N$：$\\dfrac12\\times1$。$xy$ 沿著線段是二次函數，最大值可能在中間。",
+      "3": "對：$t=\\dfrac34$ 時，$\\dfrac58\\times\\dfrac56=\\dfrac{25}{48}$。",
+      "4": "把 $\\overline{AM}:\\overline{MC}$ 看反，$M$ 用成 $\\left(1,\\dfrac23\\right)$。",
+      "5": "把 $P$ 取在 $C$ 點，$x=y=1$。$C$ 不在線段 $\\overline{MN}$ 上。"
+     },
+     "mistake": "以為「在線段上移動，最大值一定在端點」。這對 $x+y$、$2x-y$ 這種一次式成立，對乘積 $xy$ 不成立。",
+     "hints": [
+      "先用 $\\overrightarrow{OA},\\overrightarrow{OB}$ 表示 $\\overrightarrow{OM}$ 和 $\\overrightarrow{ON}$。",
+      "$P$ 在 $\\overline{MN}$ 上，$x$ 和 $y$ 都可以用同一個參數 $t$ 表示。",
+      "$xy$ 是 $t$ 的二次函數，配方，並檢查 $t$ 是否在 $0$ 到 $1$ 之間。"
+     ],
+     "check": "程式把 $t$ 從 $0$ 到 $1$ 分成 $10^5$ 份掃描，最大值 $0.520833$，等於 $\\frac{25}{48}$，出現在 $t=0.75$。"
+    }
+   ]
+  }
+ ]
+}

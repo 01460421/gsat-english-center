@@ -45,5 +45,16 @@ export const TEACH_CANDIDATES_MAX = 3;
 /** 送出訊息時附的題目（SendChatMessageBody.about）：學生正在問的那一題與選了哪個選項（沒作答是 null）。 */
 export interface ChatAbout {
   ref: TeachRef;
+  /** 單選的選項代號：英文、社會是字母，數學是數字。 */
   choice: string | null;
+  /**
+   * 多選選了哪些選項（docs/design/tutor.md §9）；有這個欄位時 choice 是 null。只放選項代號：選填與簡答的作答不送
+   * （現行 AI 說明只寫「你選的選項」），這兩種題型 choice 與 answer 都沒有。
+   */
+  answer?: string[];
+  /**
+   * 學生看到的那一版（只有單元題有，8 碼）。內容改過、或分頁開很久時，伺服器讀到的題目可能和學生看到的不同：
+   * 對不上就當成讀不到，不拿學生的選擇去對另一版的答案。沒送就照現在的題目。
+   */
+  rev?: string;
 }

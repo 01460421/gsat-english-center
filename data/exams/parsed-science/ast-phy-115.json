@@ -1,0 +1,1516 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-phy-115",
+ "exam": "ast",
+ "subject": "physics",
+ "year": 115,
+ "session": "regular",
+ "title": "115學年度分科測驗物理考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "phy/115-paper.pdf",
+   "sha256": "21cc2f5419761c4feeb21ca35f04658523196123294c0e4cf97ed674c5b27b6a"
+  },
+  "answer": {
+   "name": "phy/115-answer.pdf",
+   "sha256": "f4e445238c7ac0a6674db617dfa11c0dba68fcfef8e4945e5b4f7afcef2981f8"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": null,
+ "parts": [
+  {
+   "title": "第壹部分、選擇題（占63分）",
+   "points": 63,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占37分）",
+   "points": 37,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第11題，每題3分。",
+   "points_total": 33,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "physics",
+       "stem": "一汽車以108 km/h（30 m/s）等速行駛在速限為90 km/h（25 m/s）的水平筆直高速公路，車上駕駛發現前方50 m處的路旁有一測速照相器，立即煞車以等加速度$-a$行進。若此車在通過該測速照相器所在處瞬間，車速恰降為90 km/h，則$a$約為多少？",
+       "options": {
+        "A": "$1.0\\ \\mathrm{m/s^2}$",
+        "B": "$2.8\\ \\mathrm{m/s^2}$",
+        "C": "$4.0\\ \\mathrm{m/s^2}$",
+        "D": "$5.6\\ \\mathrm{m/s^2}$",
+        "E": "$8.0\\ \\mathrm{m/s^2}$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": "2-3題為題組",
+     "stem": "若將地球與火星視為質地均勻的圓球體，其密度與半徑的資料如表一所示。\n[[TABLE:1]]",
+     "figures": [],
+     "tables": [
+      {
+       "id": "t1",
+       "caption": "表一",
+       "kind": "data",
+       "header_rows": 1,
+       "rows": [
+        [
+         "行星",
+         "半徑\n（km）",
+         "密度\n（$\\mathrm{g/cm^3}$）"
+        ],
+        [
+         "地球",
+         "6400",
+         "5.5"
+        ],
+        [
+         "火星",
+         "3400",
+         "3.9"
+        ]
+       ]
+      }
+     ],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "physics",
+       "stem": "在地表週期為$T$的單擺，移至火星表面時的週期為多少？",
+       "options": {
+        "A": "$\\frac{6400\\times5.5}{3400\\times3.9}T$",
+        "B": "$\\frac{3400\\times3.9}{6400\\times5.5}T$",
+        "C": "$\\sqrt{\\frac{6400\\times5.5}{3400\\times3.9}}T$",
+        "D": "$\\sqrt{\\frac{3400\\times3.9}{6400\\times5.5}}T$",
+        "E": "$\\sqrt{\\frac{6400\\times3.9}{3400\\times5.5}}T$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_gravitation",
+         "phy_kinematics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "physics",
+       "stem": "若忽略一切阻力與行星自轉現象，已知地球表面的物體要脫離地球引力並到達無窮遠處所需最小速率為$v$。若要使火星表面的物體脫離火星引力並到達無窮遠處，則物體在火星表面所需的最小速率為多少？",
+       "options": {
+        "A": "$\\frac{\\sqrt{3.9}\\times3400}{\\sqrt{5.5}\\times6400}v$",
+        "B": "$\\frac{\\sqrt{5.5}\\times6400}{\\sqrt{3.9}\\times3400}v$",
+        "C": "$\\frac{\\sqrt{3.9\\times3400}}{\\sqrt{5.5\\times6400}}v$",
+        "D": "$\\frac{\\sqrt{5.5\\times6400}}{\\sqrt{3.9\\times3400}}v$",
+        "E": "$\\frac{3.9\\times3400}{5.5\\times6400}v$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_gravitation",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "physics",
+       "stem": "若行星甲與恆星乙的距離為$R$，在行星甲表面正對恆星乙所測得每單位面積接收到恆星乙發出光能的功率為$P$。假設行星甲的半徑遠小於$R$，且恆星乙發出的光能全部由質能互換產生，則恆星乙單位時間損失的質量為下列何者？（光速以$c$表示，半徑為$R$的球之表面積為$4\\pi R^2$）",
+       "options": {
+        "A": "$2\\pi PR^2c^2$",
+        "B": "$4\\pi PR^2c^2$",
+        "C": "$\\frac{Pc^2}{2\\pi R^2}$",
+        "D": "$\\frac{Pc^2}{4\\pi R^2}$",
+        "E": "$\\frac{4\\pi R^2P}{c^2}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_particles",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "physics",
+       "stem": "為了發射或接收電磁波，手機需要配置天線。已知天線的長度為電磁波波長的1/4時，可以達到較佳的發射和接收效率。若天線長度約為4 cm，則該手機最適合接收的電磁波頻率範圍為下列何者？（光速$c=3.0\\times10^{8}\\ \\mathrm{m/s}$）",
+       "options": {
+        "A": "50 MHz～500 MHz",
+        "B": "500 MHz～5 GHz",
+        "C": "5 GHz～50 GHz",
+        "D": "50 GHz～500 GHz",
+        "E": "500 GHz～5 THz"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "physics",
+       "stem": "今有兩顆電池P、Q，電池P的電動勢為$\\varepsilon_\\mathrm{P}$、內電阻為$r_\\mathrm{P}$；電池Q的電動勢為$\\varepsilon_\\mathrm{Q}$、內電阻為$r_\\mathrm{Q}$。當P、Q電池分別串聯可變電阻器形成迴路，調整可變電阻器的電阻值，可得到P、Q電池端電壓$V$和迴路電流$I$的關係，如圖1所示。下列關於兩電池的比較，何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$\\varepsilon_\\mathrm{Q}>\\varepsilon_\\mathrm{P}$，$r_\\mathrm{Q}>r_\\mathrm{P}$",
+        "B": "$\\varepsilon_\\mathrm{Q}>\\varepsilon_\\mathrm{P}$，$r_\\mathrm{Q}<r_\\mathrm{P}$",
+        "C": "$\\varepsilon_\\mathrm{Q}<\\varepsilon_\\mathrm{P}$，$r_\\mathrm{Q}>r_\\mathrm{P}$",
+        "D": "$\\varepsilon_\\mathrm{Q}<\\varepsilon_\\mathrm{P}$，$r_\\mathrm{Q}<r_\\mathrm{P}$",
+        "E": "$\\varepsilon_\\mathrm{Q}=\\varepsilon_\\mathrm{P}$，$r_\\mathrm{Q}=r_\\mathrm{P}$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_circuits"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f6a",
+         "label": "圖1",
+         "kind": "chart",
+         "alt": "端電壓對電流的關係圖，縱軸為$V$、橫軸為$I$，原點標0，兩軸都沒有刻度。圖中有兩條由左上往右下的直線P、Q，都從縱軸上開始，往右下延伸到橫軸附近。P線在縱軸上的起點約為Q線的1.5倍高，P線到達橫軸附近的位置約在Q線的2倍多遠處，兩線不相交。",
+         "file": "data/exams/figures-science/ast-phy-115/f6a.png",
+         "width": 294,
+         "height": 275,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           444,
+           674,
+           536,
+           758
+          ],
+          "mask_pt": [
+           [
+            478,
+            752,
+            505,
+            772
+           ]
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "physics",
+       "stem": "在電力網配電到各用戶的電箱前，需經變壓器將電壓由6.6 kV降為220 V或110 V，其等效電路如圖2所示，其中主線圈的匝數為$N$，副線圈兩部分的匝數分別為$N_1$與$N_2$。下列有關主線圈與副線圈匝數的敘述，何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$\\frac{N}{N_1}=\\frac{1}{60}$",
+        "B": "$\\frac{N}{N_1}=60$",
+        "C": "$\\frac{N}{N_2}=\\frac{1}{60}$",
+        "D": "$\\frac{N}{N_1+N_2}=60$",
+        "E": "$\\frac{N}{N_1+N_2}=\\frac{1}{60}$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f7a",
+         "label": "圖2",
+         "kind": "circuit",
+         "alt": "變壓器的等效電路圖。左側主線圈匝數為$N$，兩端電壓6.6 kV，上方導線標示向右的電流$I$，下端接地。中間兩條直線表示鐵芯。右側副線圈由上下兩部分串聯，上半部匝數$N_1$、下半部匝數$N_2$，兩部分的連接點拉出一條導線並接地。上方導線與中間導線之間為110 V，中間導線與下方導線之間為110 V，上方導線與下方導線之間為220 V。",
+         "file": "data/exams/figures-science/ast-phy-115/f7a.png",
+         "width": 618,
+         "height": 307,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           352,
+           121,
+           535,
+           212
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "physics",
+       "stem": "感應式旋轉磁感測器利用導電線圈進入磁場時產生的感應電動勢，作為非接觸式機械動作檢測，可應用於工業搬運機器人或醫療手術機械手臂等領域。圖3為感應式旋轉磁感測器的示意圖，有一矩形分布的磁場，其磁力線垂直射入紙面，其旁水平放置半徑為$r$的半圓形封閉導電線圈。圖3下半部為磁場量值$B$與水平方向位置$x$的關係圖。當線圈繞圓心O為軸以等角速度$\\omega$（$=2\\pi/T$，$T$為週期）順時針旋轉進出磁場$B\\ne0$區域，在時間$t=0$時，線圈的位置如圖3所示，下列選項的線圈感應電動勢$\\varepsilon$對時間$t$關係圖，何者最為可能？\n[[FIG:1]]",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "D",
+       "options_figures": {
+        "A": {
+         "id": "o8a",
+         "label": null,
+         "kind": "chart",
+         "alt": "感應電動勢$\\varepsilon$（縱軸）對時間$t$（橫軸）的關係圖，橫軸標示$\\frac{T}{2}$。方波：$t=0$起為正的定值，在$\\frac{T}{2}$之前突然變為負的定值，過$\\frac{T}{2}$之後再突然變回正的定值，最後又突然變為負值。",
+         "file": "data/exams/figures-science/ast-phy-115/o8a.png",
+         "width": 329,
+         "height": 217,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           94,
+           380,
+           191,
+           443
+          ],
+          "mask_pt": [
+           [
+            78,
+            374,
+            98.5,
+            389
+           ]
+          ]
+         }
+        },
+        "B": {
+         "id": "o8b",
+         "label": null,
+         "kind": "chart",
+         "alt": "感應電動勢$\\varepsilon$（縱軸）對時間$t$（橫軸）的關係圖，橫軸標示$\\frac{T}{2}$。$t=0$起為正的定值，接著沿圓弧下降後突然變為負值；負值先維持定值，再沿圓弧往零靠近，過$\\frac{T}{2}$之後突然變回正值，再重複一次先定值、後沿圓弧下降的變化，最後也突然變為負值。",
+         "file": "data/exams/figures-science/ast-phy-115/o8b.png",
+         "width": 346,
+         "height": 218,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           243,
+           380,
+           344,
+           443
+          ],
+          "mask_pt": [
+           [
+            228,
+            374,
+            248,
+            389
+           ]
+          ]
+         }
+        },
+        "C": {
+         "id": "o8c",
+         "label": null,
+         "kind": "chart",
+         "alt": "感應電動勢$\\varepsilon$（縱軸）對時間$t$（橫軸）的關係圖，橫軸標示$\\frac{T}{2}$。鋸齒波：$t=0$時為正的最大值，之後沿斜直線下降，在$\\frac{T}{2}$之前通過零並繼續降到負值，過$\\frac{T}{2}$之後突然跳回正的最大值，再沿斜直線下降到零。",
+         "file": "data/exams/figures-science/ast-phy-115/o8c.png",
+         "width": 357,
+         "height": 216,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           395,
+           380,
+           500,
+           443
+          ],
+          "mask_pt": [
+           [
+            380,
+            374,
+            399.5,
+            389
+           ]
+          ]
+         }
+        },
+        "D": {
+         "id": "o8d",
+         "label": null,
+         "kind": "chart",
+         "alt": "感應電動勢$\\varepsilon$（縱軸）對時間$t$（橫軸）的關係圖，橫軸標示$\\frac{T}{2}$。$t=0$時為零，之後越升越快形成一個向上的尖峰，再下降回零；$\\frac{T}{2}$前後一小段為零；之後出現一個形狀相同但向下的尖峰，再回到零。",
+         "file": "data/exams/figures-science/ast-phy-115/o8d.png",
+         "width": 337,
+         "height": 216,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           94,
+           454,
+           193,
+           516
+          ],
+          "mask_pt": [
+           [
+            78,
+            447,
+            98.5,
+            462
+           ]
+          ]
+         }
+        },
+        "E": {
+         "id": "o8e",
+         "label": null,
+         "kind": "chart",
+         "alt": "感應電動勢$\\varepsilon$（縱軸）對時間$t$（橫軸）的關係圖，橫軸標示$\\frac{T}{2}$。$t=0$時為零，之後越升越快形成一個向上的尖峰，再下降回零；$\\frac{T}{2}$前後一小段為零；之後又出現一個形狀相同、同樣向上的尖峰，再回到零。",
+         "file": "data/exams/figures-science/ast-phy-115/o8e.png",
+         "width": 335,
+         "height": 215,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           243,
+           454,
+           344,
+           516
+          ],
+          "mask_pt": [
+           [
+            228,
+            447,
+            248,
+            462
+           ]
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f8a",
+         "label": "圖3",
+         "kind": "diagram",
+         "alt": "上半部：一條鉛直虛線的右側為矩形的磁場區域，以許多×表示方向射入紙面，×的左右間距在中間較密、兩側較疏。虛線左側有一個半圓形線圈，直徑與虛線重合，圓弧向左凸出，圓心O在虛線上，半徑為$r$；圓弧旁的箭頭標示$\\omega$，為順時針方向。下半部：磁場量值$B$對水平位置$x$的關係圖，$B$在虛線處由0開始，隨$x$增加平滑上升，中間一段維持定值，之後平滑下降到0。",
+         "file": "data/exams/figures-science/ast-phy-115/f8a.png",
+         "width": 374,
+         "height": 404,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           420,
+           255,
+           533,
+           372
+          ],
+          "mask_pt": [
+           [
+            464,
+            362,
+            492,
+            378
+           ]
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "physics",
+       "stem": "某生進行油滴實驗時，將油滴室放置在均勻的重力場$g$、電場$E$與磁場$B$中，其中電場$E$與重力場$g$方向鉛直向下，磁場$B$垂直射入紙面。今發現三個帶有等量的同種電荷、標示為1、2、3的油滴，質量分別為$m_1$、$m_2$、$m_3$，其中油滴1保持靜止、油滴2以速度$\\vec{v_2}$水平向右運動、油滴3以速度$\\vec{v_3}$水平向左運動，如圖4所示。不計一切阻力，三個油滴質量的大小關係為下列何者？\n[[FIG:1]]",
+       "options": {
+        "A": "$m_1>m_2>m_3$",
+        "B": "$m_1>m_3>m_2$",
+        "C": "$m_2>m_3>m_1$",
+        "D": "$m_2>m_1>m_3$",
+        "E": "$m_3>m_1>m_2$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_magnetism",
+         "phy_electrostatics",
+         "phy_newton"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f9a",
+         "label": "圖4",
+         "kind": "diagram",
+         "alt": "虛線矩形框表示油滴室，框內布滿×，表示磁場$B$射入紙面。框外左側有兩個鉛直向下的粗箭頭，分別標示電場$E$與重力場$g$。框內有三個油滴：油滴2在上方，箭頭向右，標示$\\vec{v_2}$；油滴3在中間，箭頭向左，標示$\\vec{v_3}$；油滴1在左下方，沒有速度箭頭。",
+         "file": "data/exams/figures-science/ast-phy-115/f9a.png",
+         "width": 409,
+         "height": 418,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           415,
+           538,
+           535,
+           659
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "physics",
+       "stem": "釷（Th）有很長的衰變期，是地球上儲量最豐富的放射性元素，當它從${}^{232}_{90}\\mathrm{Th}$衰變到${}^{228}_{90}\\mathrm{Th}$的過程中，發生$\\alpha$衰變與$\\beta$衰變的總次數，下列何者正確？",
+       "options": {
+        "A": "一次$\\beta$衰變",
+        "B": "兩次$\\beta$衰變",
+        "C": "一次$\\alpha$衰變",
+        "D": "一次$\\alpha$衰變，兩次$\\beta$衰變",
+        "E": "兩次$\\alpha$衰變，兩次$\\beta$衰變"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_particles"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "physics",
+       "stem": "某生進行光電效應實驗，用光強度為$I_1$、$I_2$，其對應波長為$\\lambda_1$、$\\lambda_2$的單色光分別照射同一陰極板，測得的光電流$I$隨著外加電壓$V$變化關係的示意圖，如圖5所示。已知本實驗中$\\lambda_1$、$\\lambda_2$相差不大，而$I_1$、$I_2$卻相差甚多。若不同波長的每一顆光子激發光電子的機率相同，則下列選項何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$I_1>I_2$，$\\lambda_1>\\lambda_2$",
+        "B": "$I_1<I_2$，$\\lambda_1<\\lambda_2$",
+        "C": "$I_1>I_2$，$\\lambda_1<\\lambda_2$",
+        "D": "$I_1<I_2$，$\\lambda_1>\\lambda_2$",
+        "E": "$I_1>I_2$，$\\lambda_1=\\lambda_2$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f11a",
+         "label": "圖5",
+         "kind": "chart",
+         "alt": "光電流$I$（縱軸）對外加電壓$V$（橫軸）的關係圖，原點標0，沒有刻度。$\\lambda_1$與$\\lambda_2$兩條曲線都在$V$為負值處由零開始上升，在$V$為正值處成為水平線。$\\lambda_2$曲線開始上升的位置比$\\lambda_1$更靠左；兩曲線在$V$為負值處相交一次；$V$為正值時，$\\lambda_1$的水平線高於$\\lambda_2$的水平線。",
+         "file": "data/exams/figures-science/ast-phy-115/f11a.png",
+         "width": 552,
+         "height": 322,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           371,
+           111,
+           534,
+           206
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第12題至第17題，每題5分。",
+   "points_total": 30,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "multi",
+       "field": "physics",
+       "stem": "將球場上加油的汽笛喇叭，與高壓氣體罐的噴嘴銜接，如圖6所示。當按壓氣閥開關時，瓶內高壓氣體向噴嘴噴出，可使喇叭發出鳴笛響聲，同時亦使氣體罐內氣體對外界作功而產生能量轉移。假設氣體罐絕熱良好，當持續按壓使鳴笛響聲較長時間，則下列關於氣體噴出過程中的敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "氣體罐內壓力變大",
+        "B": "氣體罐內溫度下降",
+        "C": "氣體罐內氣體內能增加",
+        "D": "氣體罐內氣體分子個數保持不變",
+        "E": "氣體罐內氣體對外界作正功"
+       },
+       "answer": [
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_thermal"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f12a",
+         "label": "圖6",
+         "kind": "apparatus",
+         "alt": "汽笛喇叭的示意圖：直立的圓柱形氣體罐放在底座上，罐頂的噴嘴連接一支水平的喇叭，喇叭口朝左。",
+         "file": "data/exams/figures-science/ast-phy-115/f12a.png",
+         "width": 258,
+         "height": 310,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           439,
+           308,
+           518,
+           402
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "multi",
+       "field": "physics",
+       "stem": "常見的四旋翼無人機，其俯視圖如圖7所示。旋翼支架固定無法改變方向，其中甲、丙為旋轉方向相同的一對旋翼，乙、丁則為另一對旋轉方向相同的旋翼，該二對旋翼旋轉方向相反。所有旋翼旋轉時均將空氣往下推，無人機可透過調整旋翼轉速使機身懸停或移動，但機身不翻轉。試問下列敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "當機身在空中懸停，增加所有旋翼的推升力，可使機身向上行進",
+        "B": "相鄰的一對旋翼轉向相反是為了上下推升力抵銷，讓機身懸停",
+        "C": "相鄰的一對旋翼轉向相反是為了抵銷角動量，避免機身在圖7所示的平面旋轉",
+        "D": "若左側的旋翼推升力大於右側的旋翼推升力，造成機身左高右低，則會使機身向右行進",
+        "E": "若前列的旋翼推升力大於後列的旋翼推升力，造成機身前高後低，則會使機身向前行進"
+       },
+       "answer": [
+        "A",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "phy_momentum"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f13a",
+         "label": "圖7",
+         "kind": "diagram",
+         "alt": "四旋翼無人機的俯視圖。中央為方形機身，四支支架呈X形伸出，末端各有一具旋翼：左上為甲、右上為乙、右下為丙、左下為丁。虛線弧形箭頭標示轉向，甲與丙為順時針，乙與丁為逆時針。",
+         "file": "data/exams/figures-science/ast-phy-115/f13a.png",
+         "width": 375,
+         "height": 285,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           414,
+           443,
+           528,
+           527
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "multi",
+       "field": "physics",
+       "stem": "在光滑水平面上，有兩個相同的理想彈簧，一端固定，另一端分別被甲、乙兩質點壓縮，彈簧經壓縮$d$後由靜止釋放。當彈簧恢復到自然長度時，質點即與彈簧分離。已知甲質點對乙質點的質量比為$1:4$，下列敘述哪些正確？",
+       "options": {
+        "A": "兩彈簧分別對甲、乙兩質點所作的功相等",
+        "B": "兩質點自釋放開始至離開彈簧所需的時間相同",
+        "C": "釋放瞬間，甲質點對乙質點的加速度量值比為$2:1$",
+        "D": "當彈簧各自恢復到自然長度時，甲質點對乙質點的動量量值比為$1:2$",
+        "E": "當彈簧各自恢復到自然長度時，甲質點對乙質點的動能比為$1:2$"
+       },
+       "answer": [
+        "A",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_energy",
+         "phy_momentum",
+         "phy_kinematics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "multi",
+       "field": "physics",
+       "stem": "如圖8所示，電路中電阻器a、b、c的電阻值分別為$R_\\mathrm{a}$、$R_\\mathrm{b}$、$R_\\mathrm{c}$，若$R_\\mathrm{a}>R_\\mathrm{b}>R_\\mathrm{c}$，且其消耗的電功率分別為$P_\\mathrm{a}$、$P_\\mathrm{b}$、$P_\\mathrm{c}$，則下列電功率的比較哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$P_\\mathrm{a}>P_\\mathrm{b}$",
+        "B": "$P_\\mathrm{a}>P_\\mathrm{c}$",
+        "C": "$P_\\mathrm{c}>P_\\mathrm{b}$",
+        "D": "$P_\\mathrm{b}>P_\\mathrm{c}$",
+        "E": "$P_\\mathrm{b}>P_\\mathrm{a}$"
+       },
+       "answer": [
+        "B",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_circuits"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f15a",
+         "label": "圖8",
+         "kind": "circuit",
+         "alt": "電路圖，有三條支路接在左右兩側的導線之間：上方支路為電阻器a與c串聯，中間支路只有電阻器b，下方支路為一個電池。",
+         "file": "data/exams/figures-science/ast-phy-115/f15a.png",
+         "width": 456,
+         "height": 254,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           398,
+           123,
+           533,
+           198
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "multi",
+       "field": "physics",
+       "stem": "圖9為電子雙狹縫干涉實驗裝置的示意圖。電子束於真空中經電壓$V$加速之後，通過縫距為$d$的雙狹縫，射向距離狹縫為$L$的遠處屏幕。電子在屏幕上的落點呈現疏密相間的分布，如圖9右方所示。雙狹縫中央對應屏幕處為$y=0$；在$y_1$，$y_2$等位置，電子落點最為稀疏。設$e$為基本電量、$h$為普朗克常數、$\\lambda$為電子的物質波波長、$m$為電子的質量，則電子通過狹縫後，下列關係式哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "電子動能為$meV$",
+        "B": "電子動量為$\\sqrt{2meV}$",
+        "C": "$\\lambda=h\\sqrt{\\frac{2eV}{m}}$",
+        "D": "$y_1=\\frac{\\lambda L}{d}$",
+        "E": "$y_2=\\frac{3\\lambda L}{2d}$"
+       },
+       "answer": [
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_optics",
+         "phy_electrostatics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f16a",
+         "label": "圖9",
+         "kind": "apparatus",
+         "alt": "電子雙狹縫實驗裝置。左側的燈絲接電池組，放出電子$\\mathrm{e^-}$；燈絲與右方柵狀電極之間接電壓$V$，燈絲端為負、電極端為正，電子向右加速。電子穿過電極後射向雙狹縫，兩狹縫的間距為$d$；雙狹縫右方距離$L$處為屏幕，屏幕上正對雙狹縫中央處標示$y=0$。最右方為屏幕上落點的放大圖：電子落點集中成五條水平帶，中央帶位於$y=0$，上下各有兩條；$y_1$在中央帶與其上方第一條帶之間，$y_2$在上方第一條帶與第二條帶之間。",
+         "file": "data/exams/figures-science/ast-phy-115/f16a.png",
+         "width": 1000,
+         "height": 409,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           106,
+           326,
+           486,
+           483
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "multi",
+       "field": "physics",
+       "stem": "緲子是基本粒子，其所帶的負電量與電子相同但質量約為電子質量的200倍。若將氫原子核外的電子以緲子取代，依據波耳的氫原子模型，試問下列關於此特殊的類氫原子基態相較於一般氫原子基態的敘述，哪些正確？",
+       "options": {
+        "A": "緲子軌道半徑較小",
+        "B": "緲子基態能量較大",
+        "C": "緲子繞行氫原子核的週期較短",
+        "D": "緲子受氫原子核庫侖力量值較小",
+        "E": "緲子繞行氫原子核角動量量值較小"
+       },
+       "answer": [
+        "A",
+        "C"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_electrostatics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題",
+   "instructions": "本部分共有3題組，每一子題配分標於題末。限在答題卷標示題號的作答區內作答。\n選擇題與「非選擇題作圖部分」使用2B鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 37,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "18-20題為題組",
+     "stem": "利用打點計時器進行「自由落體實驗」時，將紙帶穿過打點計時器，一端固定於金屬塊。啟動打點計時器的同時，使金屬塊拉著紙帶一起落下，打點計時器每一秒鐘敲擊50次。分析紙帶上的打點，可以求得金屬塊落下的加速度。以不同質量的金屬塊分別進行甲、乙兩次實驗。其中甲實驗打點的紙帶如圖10所示，從紙帶拉動瞬間的第1個打點算起，已知紙帶實驗中標示5.5 cm的點是第6個打點，標示9.8 cm的點是第8個打點，標示19.0 cm的點是第11個打點。試回答下列問題。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g18a",
+       "label": "圖10",
+       "kind": "diagram",
+       "alt": "甲實驗的紙帶與直尺上下並排，左右兩端都以波浪線表示省略。直尺刻度單位為cm，看得到的刻度從3到22，最小刻度0.5 cm。紙帶上看得到七個打點，由左到右對齊直尺的位置約為3.9、5.5、7.4、9.8、12.6、15.6、19.0，其中三個點以箭頭標示5.5 cm、9.8 cm、19.0 cm。",
+       "file": "data/exams/figures-science/ast-phy-115/g18a.png",
+       "width": 1000,
+       "height": 227,
+       "source": {
+        "page": 6,
+        "bbox_pt": [
+         94,
+         334,
+         503,
+         427.5
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "甲實驗中金屬塊加速度$a_\\text{甲}$的量值為多少$\\mathrm{cm/s^2}$？（須有說明或計算過程）（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_measurement"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 19,
+       "label": "19",
+       "type": "single",
+       "field": "physics",
+       "stem": "甲實驗中的第一個打點，最接近直尺的哪個刻度？（單選）（3分）",
+       "options": {
+        "A": "0",
+        "B": "0.5",
+        "C": "1.0",
+        "D": "1.5",
+        "E": "2.0"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_measurement"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 20,
+       "label": "20",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "甲、乙兩次實驗金屬塊的質量分別為$M$（170 g）與$m$（50 g）。已知乙實驗中測得金屬塊的加速度為$a_\\text{乙}=700\\ \\mathrm{cm/s^2}$。\n（a）假設地表重力加速度量值為$g$，若可用固定量值的力$f$來描述金屬塊所受的阻力，試寫出對應本實驗的牛頓第二定律關係式。（2分）\n（b）依據甲、乙兩實驗數據，計算實驗當地的重力加速度$g$之量值？（須有說明或計算過程）（4分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "tags": {
+        "units": [
+         "phy_newton"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": "a",
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         },
+         {
+          "label": "b",
+          "points": 4,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "21-23題為題組",
+     "stem": "某生使用三個1.50 V的電池組成的電池組、一個可變電阻、一個100 Ω的電阻、和兩具三用電表來測量一塊材料M兩端的電位差和流過電流之關係，其中100 Ω的電阻必須和材料M串聯以避免電源開啟瞬間有過大的電流而損毀待測材料。可變電阻則是用來調變待測材料兩端的電位差。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 21,
+       "label": "21",
+       "type": "single",
+       "field": "physics",
+       "stem": "該生將一具三用電表作為伏特計Ⓥ，另一具三用電表作為安培計Ⓐ進行實驗，下列何者是正確的實驗設置？（單選）（3分）",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "C",
+       "options_figures": {
+        "A": {
+         "id": "o21a",
+         "label": null,
+         "kind": "circuit",
+         "alt": "電池組、可變電阻與待測電路的接線圖。電池組與可變電阻的兩端相接成一個迴路，可變電阻的滑動接點向下接到待測電路的左端，待測電路的右端接回右側導線。待測電路：左端先接材料M，伏特計Ⓥ與M並聯；M的右端之後，100 Ω電阻與安培計Ⓐ並聯，再接到右側導線。",
+         "file": "data/exams/figures-science/ast-phy-115/o21a.png",
+         "width": 380,
+         "height": 356,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           105,
+           133,
+           219,
+           236
+          ]
+         }
+        },
+        "B": {
+         "id": "o21b",
+         "label": null,
+         "kind": "circuit",
+         "alt": "電池組、可變電阻與待測電路的接線圖。電池組與可變電阻的兩端相接成一個迴路，可變電阻的滑動接點向下接到待測電路的左端，待測電路的右端接回右側導線。待測電路：由左到右依序為伏特計Ⓥ、材料M、100 Ω電阻、安培計Ⓐ，四者串聯。",
+         "file": "data/exams/figures-science/ast-phy-115/o21b.png",
+         "width": 464,
+         "height": 304,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           327,
+           133,
+           465,
+           222
+          ]
+         }
+        },
+        "C": {
+         "id": "o21c",
+         "label": null,
+         "kind": "circuit",
+         "alt": "電池組、可變電阻與待測電路的接線圖。電池組與可變電阻的兩端相接成一個迴路，可變電阻的滑動接點向下接到待測電路的左端，待測電路的右端接回右側導線。待測電路：由左到右依序為材料M、100 Ω電阻、安培計Ⓐ，三者串聯；伏特計Ⓥ與M並聯。",
+         "file": "data/exams/figures-science/ast-phy-115/o21c.png",
+         "width": 464,
+         "height": 364,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           105,
+           245,
+           243,
+           351
+          ]
+         }
+        },
+        "D": {
+         "id": "o21d",
+         "label": null,
+         "kind": "circuit",
+         "alt": "電池組、可變電阻與待測電路的接線圖。電池組與可變電阻的兩端相接成一個迴路，可變電阻的滑動接點向下接到待測電路的左端，待測電路的右端接回右側導線。待測電路：由左到右依序為材料M、100 Ω電阻、伏特計Ⓥ，三者串聯；安培計Ⓐ與M並聯。",
+         "file": "data/exams/figures-science/ast-phy-115/o21d.png",
+         "width": 463,
+         "height": 363,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           327,
+           245,
+           465,
+           351
+          ]
+         }
+        },
+        "E": {
+         "id": "o21e",
+         "label": null,
+         "kind": "circuit",
+         "alt": "電池組、可變電阻與待測電路的接線圖。電池組與可變電阻的兩端相接成一個迴路，伏特計Ⓥ接在左側導線與可變電阻的滑動接點之間。最下方支路由左側導線到右側導線，依序為材料M、100 Ω電阻、安培計Ⓐ，三者串聯。",
+         "file": "data/exams/figures-science/ast-phy-115/o21e.png",
+         "width": 464,
+         "height": 305,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           105,
+           358,
+           244,
+           447
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_circuits",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "physics",
+       "stem": "另一位同學對於電路設計有不同想法，他將兩具三用電表都作為伏特計使用，用來測量可變電阻（最大值為1000 Ω）與100 Ω的電壓值，實驗裝置連接如圖11，其中電池組的電動勢為$\\varepsilon$。該生調整並記錄可變電阻值$R_\\mathrm{V}$、兩具伏特計所測得的電壓$V_1$、$V_2$後，欲繪製流過M的電流$I$（縱軸）和M兩端電位差$V$（橫軸）的關係圖，以計算待測材料M的電阻值$R_\\mathrm{M}$。則下列依序對應縱軸和橫軸的物理量哪些正確？（多選）（5分）\n[[FIG:1]]",
+       "options": {
+        "A": "$\\frac{V_1}{R_\\mathrm{V}}$、$V_1-V_2$",
+        "B": "$\\frac{V_1}{100\\ \\Omega}$、$V_1-V_2$",
+        "C": "$\\frac{V_1-V_2}{R_\\mathrm{V}}$、$\\varepsilon-V_2$",
+        "D": "$\\frac{V_2}{100\\ \\Omega}$、$V_1-V_2$",
+        "E": "$\\frac{\\varepsilon-V_1}{1000\\ \\Omega-R_\\mathrm{V}}-\\frac{V_1}{R_\\mathrm{V}}$、$V_1-V_2$"
+       },
+       "answer": [
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_circuits",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f22a",
+         "label": "圖11",
+         "kind": "circuit",
+         "alt": "電路圖。電動勢為$\\varepsilon$的電池組與可變電阻的兩端相接成一個迴路。可變電阻的左端接左側導線，左端到滑動接點之間的電阻標示為$R_\\mathrm{V}$。滑動接點向下接出一條導線，它與左側導線之間接了兩條支路：上面一條為伏特計$V_1$；下面一條由左到右為材料M與100 Ω電阻串聯。伏特計$V_2$與100 Ω電阻並聯。",
+         "file": "data/exams/figures-science/ast-phy-115/f22a.png",
+         "width": 552,
+         "height": 455,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           369,
+           495,
+           533,
+           629
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 23,
+       "label": "23",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "該生量測了流過待測材料的電流$I$和其兩端電位差$V$的三筆數據，並記錄於表二。\n[[TABLE:1]]\n根據此三筆數據，計算該材料的（a）平均電阻值（2分）及（b）所對應的A類不確定度（2分）。（須有說明或計算過程）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_measurement",
+         "phy_circuits"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": "a",
+          "points": 2,
+          "response": [
+           "calculate"
+          ]
+         },
+         {
+          "label": "b",
+          "points": 2,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表二",
+         "kind": "data",
+         "header_rows": 0,
+         "rows": [
+          [
+           "電流$I$",
+           "2.0 mA",
+           "6.0 mA",
+           "10.0 mA"
+          ],
+          [
+           "電位差$V$",
+           "0.62 V",
+           "1.80 V",
+           "2.90 V"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": "24-26題為題組",
+     "stem": "有一種蝴蝶叫做摩爾福蝶，翅膀呈現耀眼的藍色，而且換個角度觀察，顏色就會改變。但用顯微鏡檢視，其翅膀並沒有藍色的色素，之所以呈現藍色是因為結構的關係。在電子顯微鏡下翅膀的結構就好像一排排的聖誕樹，其水平的枝幹像一片片長度不相等的木板，且各木板的表面並不平坦。\n[[FIG:1]]\n[[FIG:2]]",
+     "figures": [
+      {
+       "id": "g24a",
+       "label": "圖12",
+       "kind": "diagram",
+       "alt": "聖誕樹狀結構的示意圖：一根鉛直的主幹上有五條水平枝幹，由上往下越來越長。最上面兩條枝幹的上表面之間標示距離230 nm。五道實線箭頭由上方鉛直向下，分別射到五條枝幹的右端附近，再以虛線箭頭向右上方斜向反射，五道反射光互相平行。",
+       "file": "data/exams/figures-science/ast-phy-115/g24a.png",
+       "width": 448,
+       "height": 372,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         128,
+         183,
+         263,
+         291
+        ]
+       }
+      },
+      {
+       "id": "g24b",
+       "label": "圖13",
+       "kind": "diagram",
+       "alt": "圓形的局部放大圖，畫出相鄰的上下兩條水平枝幹，下方枝幹比上方枝幹更向右伸出。每條枝幹上都有三道鉛直向下的實線入射光，以及三道向右上方斜射的虛線反射光。由上方枝幹最右側一道光拉出的粗曲線箭頭標示甲，由下方枝幹最左側一道光拉出的粗曲線箭頭標示乙。",
+       "file": "data/exams/figures-science/ast-phy-115/g24b.png",
+       "width": 502,
+       "height": 386,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         317,
+         179,
+         467,
+         291
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "今簡化其結構，單就一株聖誕樹結構探討其呈現藍色的原因。如圖12所示，聖誕樹的兩條水平的枝幹間距離加上枝幹厚度等於230 nm，以不同波長但強度皆相同的可見光從上垂直向下入射，假設枝幹可完全將光反射。圖13為光在相鄰兩條水平的枝幹上被反射的局部放大示意圖，甲、乙為緊鄰的入射光。已知可見光波長為400 nm～700 nm，為了簡化計算，試以甲、乙入射相鄰兩條枝幹反射後的光進行討論。\n（a）計算當反射光和垂直線夾角為$0^\\circ$時，反射後強度最大的可見光波長。（2分）\n（b）當反射光和垂直線夾角為$37^\\circ$時，反射後強度最大的可見光波長相較於（a）小題的結果是變大、變小或不變？須說明理由。（$\\cos37^\\circ\\approx0.8$）（3分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": "a",
+          "points": 2,
+          "response": [
+           "calculate"
+          ]
+         },
+         {
+          "label": "b",
+          "points": 3,
+          "response": [
+           "check",
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 25,
+       "label": "25",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "承上題，如果滴一滴酒精（折射率約1.36）到此結構上，使酒精充滿於所有水平的枝幹間，計算當垂直反射後，空氣中觀察到光強度最大的可見光波長。（須有說明或計算過程，空氣折射率約為1）（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 26,
+       "label": "26",
+       "type": "single",
+       "field": "physics",
+       "stem": "今滴一滴酒精在雙狹縫的其中一狹縫上，酒精在該狹縫處可視為形成一半徑為$r$的半圓球體，此半圓球體之球心恰位於狹縫上，如圖14所示。使用波長為500 nm的單頻雷射光垂直入射雙狹縫，光屏中央處O點位於雙狹縫中垂線上。酒精折射率約1.36，若要使O點處形成暗紋，$r$值應約為下列何者？（單選）（3分）\n[[FIG:1]]",
+       "options": {
+        "A": "0.70 μm",
+        "B": "1.05 μm",
+        "C": "1.40 μm",
+        "D": "1.75 μm",
+        "E": "2.80 μm"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f26a",
+         "label": "圖14",
+         "kind": "diagram",
+         "alt": "雙狹縫實驗的示意圖。單頻雷射光由左向右垂直射向鉛直的雙狹縫，下方狹縫的右側有一小塊半圓形的酒精覆蓋，上方狹縫沒有。右方遠處為鉛直的光屏，雙狹縫中央到光屏的水平虛線交光屏於O點。",
+         "file": "data/exams/figures-science/ast-phy-115/f26a.png",
+         "width": 800,
+         "height": 387,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           282,
+           580,
+           518,
+           694
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

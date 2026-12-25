@@ -25,6 +25,8 @@ import { Link, useSearchParams } from 'react-router';
 import { SideSection } from '../../components/ui/SideSection';
 import { apiPatch, apiPost, useFeatures, useMe } from '../../lib/api';
 import { errorMessage } from '../../lib/apiErrors';
+import { leave } from '../study/leave';
+import { LeaveOptions } from '../study/LeaveOptions';
 import { clearLocalWritingData } from '../writing/lib/drafts';
 import { APP_NAME } from '../../modules';
 import { DeleteSection, ExportSection } from './DataSections';
@@ -296,6 +298,7 @@ function ProfileForm({ me }: { me: MeResponseSignedIn }) {
 function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) => void }) {
   const { applyMe, refresh } = useMe();
   const [confirmAll, setConfirmAll] = useState(false);
+  const [wipe, setWipe] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -303,7 +306,7 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
     setBusy(true);
     setError(null);
     try {
-      await apiPost(path);
+      await leave(path, wipe);
     } catch (err) {
       setBusy(false);
       setError(errorMessage(err));
@@ -319,8 +322,9 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
   return (
     <SideSection title="登入裝置">
       <p>
-        登入狀態會保留 30 天。在公用電腦用完請登出（登出時也會清除這台裝置上的寫作草稿）；手機或電腦遺失時，可以一次登出所有裝置。
+        登入狀態會保留 30 天。在公用電腦用完請登出（登出時也會清除這台裝置上的寫作草稿；學習紀錄別人看不到，你再登入就會出現）；手機或電腦遺失時，可以一次登出所有裝置。
       </p>
+      <LeaveOptions wipe={wipe} onWipe={setWipe} className="mt-2" />
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => run('/auth/logout', '已登出。')} disabled={busy} className={btnSecondary}>
           <LogOut aria-hidden="true" className="size-4" />

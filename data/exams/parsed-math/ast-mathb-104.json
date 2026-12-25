@@ -1,0 +1,971 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-104",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 104,
+ "session": "regular",
+ "title": "104學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/104/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/104/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/104/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/104/stats-1.xls",
+   "data/raw/ceec/ast-matha/104/stats-2.xls",
+   "data/raw/ceec/ast-matha/104/stats-3.xls",
+   "data/raw/ceec/ast-matha/104/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/104/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   17
+  ],
+  "constructed_points": [
+   [
+    12
+   ],
+   [
+    4,
+    4,
+    4
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占12分）",
+   "instructions": "說明：第1題至第2題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 12,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "將正方形$ABCD$的每一條邊各自標上1、2、3中的某一個數，使得任兩條相鄰的邊，都標有恰好差1的兩個數。滿足這種條件的標示法總共有多少種？",
+       "options": {
+        "1": "2",
+        "2": "4",
+        "3": "6",
+        "4": "8",
+        "5": "10"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.7,
+        "Pl": 0.34,
+        "D": 0.36,
+        "options": {
+         "1": 0.03,
+         "2": 0.25,
+         "3": 0.17,
+         "4": 0.52,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "坐標平面上，$x$坐標與$y$坐標皆為整數的點稱為「格子點」。設$n$為正整數，已知在第一象限且滿足$x+2y\\le 2n$的格子點$(x,y)$的數目為$a_{n}$。則$\\lim_{n\\to \\infty}\\frac{a_{n}}{n^{2}}$的值為下列哪一個選項？",
+       "options": {
+        "1": "0",
+        "2": "1",
+        "3": "$\\frac{4}{3}$",
+        "4": "2",
+        "5": "4"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "一般數列的極限不在現行數學乙的學習內容，只列無窮等比級數與函數的極限"
+       },
+       "stats": {
+        "P": 0.27,
+        "Ph": 0.42,
+        "Pl": 0.17,
+        "D": 0.25,
+        "options": {
+         "1": 0.45,
+         "2": 0.27,
+         "3": 0.12,
+         "4": 0.12,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第3題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "multi",
+       "stem": "針對某50人的班級調查喝飲料的習慣，發現其中習慣半糖（糖份減半）的有37人，而習慣去冰（不加冰塊）的有28人。現在若隨機抽問該班一位同學，他喝飲料的習慣是半糖且去冰的機率有可能是下列哪些選項？",
+       "options": {
+        "1": "0.28",
+        "2": "0.46",
+        "3": "0.56",
+        "4": "0.66",
+        "5": "0.74"
+       },
+       "answer": [
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "logic_set"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.79,
+        "Pl": 0.34,
+        "D": 0.45,
+        "T": 0.31,
+        "options": {
+         "1": 0.45,
+         "2": 0.79,
+         "3": 0.8,
+         "4": 0.19,
+         "5": 0.14
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "半導體產業的摩爾定律認為「積體電路板可容納的電晶體數目每兩年增加一倍」。用$f(t)$表示從$t=0$開始，電晶體數目隨時間$t$變化的函數，並假設$f(0)=1000$。下面選項中，請選出可以代表摩爾定律的公式。",
+       "options": {
+        "1": "若$t$以年為單位，則$f(t)=1000+\\frac{1000}{2}t$",
+        "2": "若$t$以月為單位，則$f(t)=1000+\\frac{1000}{24}t$",
+        "3": "若$t$以年為單位，則$f(t)=1000\\cdot (\\sqrt{2})^{t}$",
+        "4": "若$t$以年為單位，則$\\log f(t)=3+\\frac{\\log (\\frac{3t}{2}+1)}{2}$",
+        "5": "若$t$以月為單位，則$\\log f(t)=3+\\frac{\\log 2}{24}t$"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.43,
+        "Ph": 0.75,
+        "Pl": 0.15,
+        "D": 0.6,
+        "T": 0.3,
+        "options": {
+         "1": 0.42,
+         "2": 0.39,
+         "3": 0.68,
+         "4": 0.3,
+         "5": 0.57
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "下表是兩年前三種零食分別在兩間超市的單價：（單位：元／包） [[TABLE:1]] 上表以單價矩陣$\\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}$表示。如果這兩間超市都以每年3%的比例調漲物品的價格，請問下列哪些選項的計算結果可以代表現在這些零食在這兩間超市的單價矩陣？",
+       "options": {
+        "1": "$2\\cdot (1.03)\\cdot \\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}$",
+        "2": "$(1.03)^{2}\\cdot \\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}$",
+        "3": "$\\begin{bmatrix}2\\cdot (1.03) & 0 & 0 \\\\ 0 & 2\\cdot (1.03) & 0 \\\\ 0 & 0 & 2\\cdot (1.03)\\end{bmatrix}\\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}$",
+        "4": "$\\begin{bmatrix}1.03 & 0 & 0 \\\\ 0 & 1.03 & 0 \\\\ 0 & 0 & 1.03\\end{bmatrix}\\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}\\begin{bmatrix}1.03 & 0 \\\\ 0 & 1.03\\end{bmatrix}$",
+        "5": "$\\begin{bmatrix}(1.03)^{2} & (1.03)^{2} & (1.03)^{2} \\\\ (1.03)^{2} & (1.03)^{2} & (1.03)^{2} \\\\ (1.03)^{2} & (1.03)^{2} & (1.03)^{2}\\end{bmatrix}\\begin{bmatrix}30 & 28 \\\\ 55 & 50 \\\\ 70 & 66\\end{bmatrix}$"
+       },
+       "answer": [
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "",
+           "超市甲",
+           "超市乙"
+          ],
+          [
+           "蘇打餅",
+           "30",
+           "28"
+          ],
+          [
+           "薯片",
+           "55",
+           "50"
+          ],
+          [
+           "魷魚絲",
+           "70",
+           "66"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.72,
+        "Ph": 0.94,
+        "Pl": 0.44,
+        "D": 0.5,
+        "T": 0.61,
+        "options": {
+         "1": 0.11,
+         "2": 0.86,
+         "3": 0.17,
+         "4": 0.81,
+         "5": 0.19
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$f(x)$為一實係數多項式，且$f(x)$除以$(x-1)(x-2)^{2}$的餘式為$(x-2)^{2}+g(x)$，其中$g(x)$為一次多項式。請選出正確的選項。",
+       "options": {
+        "1": "若知道$f(1)$及$f(2)$，則可求出$g(x)$",
+        "2": "$f(x)$除以$(x-2)$的餘式是$g(2)$",
+        "3": "$f(x)$除以$(x-1)$的餘式是$g(1)$",
+        "4": "$f(x)$除以$(x-2)^{2}$的餘式是$g(x)$",
+        "5": "$f(x)$除以$(x-1)(x-2)$的餘式是$x-2+g(x)$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.53,
+        "Ph": 0.77,
+        "Pl": 0.28,
+        "D": 0.49,
+        "T": 0.3,
+        "options": {
+         "1": 0.81,
+         "2": 0.75,
+         "3": 0.24,
+         "4": 0.64,
+         "5": 0.28
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "下表是某國在2009年至2015年間，運動選手的人數統計： [[TABLE:1]] 關於該國運動選手，請根據這張表選出正確的敘述。",
+       "options": {
+        "1": "從2009年到2015年，男運動選手增加的總人數比女運動選手增加的總人數多",
+        "2": "從2009年到2015年，平均一年增加了580名男運動選手",
+        "3": "從2009年到2015年，男女運動選手人數差距逐年持續縮小",
+        "4": "如果分別計算男女運動選手人數對年份的迴歸直線（最適直線），則男生的直線斜率小於女生的直線斜率",
+        "5": "在2009年到2015年共7年中，全國平均一年有超過6000名運動選手"
+       },
+       "answer": [
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "年份",
+           "男生",
+           "女生"
+          ],
+          [
+           "2009",
+           "3410",
+           "1950"
+          ],
+          [
+           "2010",
+           "3420",
+           "2000"
+          ],
+          [
+           "2011",
+           "3540",
+           "2240"
+          ],
+          [
+           "2012",
+           "3710",
+           "2370"
+          ],
+          [
+           "2013",
+           "3830",
+           "2650"
+          ],
+          [
+           "2014",
+           "3920",
+           "2780"
+          ],
+          [
+           "2015",
+           "3990",
+           "2860"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.67,
+        "Ph": 0.79,
+        "Pl": 0.52,
+        "D": 0.27,
+        "T": 0.39,
+        "options": {
+         "1": 0.04,
+         "2": 0.03,
+         "3": 0.53,
+         "4": 0.9,
+         "5": 0.86
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號（8–17）。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "若$a$為整數，且$y=-7x^{2}+ax+\\frac{1}{3}$的圖形與$x$軸的兩個交點都介於$x=-1$與$x=1$之間，則滿足這樣條件的$a$有[[FILL]]個。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2"
+        ],
+        "official_cells": [
+         "8",
+         "9"
+        ],
+        "template": "[[8-1]][[8-2]]",
+        "answer_cells": {
+         "8-1": "1",
+         "8-2": "3"
+        },
+        "answer_latex": "13"
+       },
+       "stats": {
+        "P": 0.34,
+        "Ph": 0.6,
+        "Pl": 0.11,
+        "D": 0.49
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "如圖，長方形$ABCD$中$\\angle CAB=30^{\\circ}$，$\\overrightarrow{AC}\\cdot \\overrightarrow{AD}=|\\overrightarrow{AC}|$，則$\\overrightarrow{AC}\\cdot \\overrightarrow{AB}=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [
+        {
+         "id": "q9",
+         "kind": "diagram",
+         "alt": "長方形ABCD：左上角為A、右上角為B、右下角為C、左下角為D，AB與DC為水平的長邊，AD與BC為鉛直的短邊，並畫出由A到C的對角線。圖中沒有標示長度或角度。",
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           219,
+           378,
+           318,
+           440
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-104/q9.png",
+         "width": 265,
+         "height": 166
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "official_cells": [
+         "10",
+         "11"
+        ],
+        "template": "[[9-1]][[9-2]]",
+        "answer_cells": {
+         "9-1": "1",
+         "9-2": "2"
+        },
+        "answer_latex": "12"
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.9,
+        "Pl": 0.19,
+        "D": 0.71
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "某校數學教師針對高三學生隨機選出30名男學生及20名女學生，做新教材適應性的調查，每一位學生都要填答，且只能填答適應或不適應。結果有35名學生填答無法適應新教材內容。假設學生性別與適應狀況獨立，請完成下列表格，使其最能符合上述假設。 [[TABLE:1]] [[FILL]]",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "性別＼適應狀況",
+           "適應",
+           "不適應（35人）"
+          ],
+          [
+           "男生（30人）",
+           "⑫人",
+           "⑬⑭人"
+          ],
+          [
+           "女生（20人）",
+           "⑮人",
+           "⑯⑰人"
+          ]
+         ],
+         "note": "左上角為斜線格：右上「適應狀況」為欄、左下「性別」為列。"
+        }
+       ],
+       "tags": {
+        "units": [
+         "probability",
+         "logic_set"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3",
+         "10-4",
+         "10-5",
+         "10-6"
+        ],
+        "official_cells": [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16",
+         "17"
+        ],
+        "template": "[[10-1]],\\ [[10-2]][[10-3]],\\ [[10-4]],\\ [[10-5]][[10-6]]",
+        "answer_cells": {
+         "10-1": "9",
+         "10-2": "2",
+         "10-3": "1",
+         "10-4": "6",
+         "10-5": "1",
+         "10-6": "4"
+        },
+        "answer_latex": "9,\\ 21,\\ 6,\\ 14"
+       },
+       "stats": {
+        "P": 0.62,
+        "Ph": 0.85,
+        "Pl": 0.37,
+        "D": 0.48
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一",
+       "type": "constructed",
+       "stem": "根據內政部營建署《建築物無障礙設施設計規範》，無障礙通路之設計需符合以下規定。\n● 坡道之坡度（高度與水平長度之比值）不得大於$\\frac{1}{12}$。\n● 坡道之起點及終點，應設置長、寬各150公分以上之平台。此處的長，指的是水平長度，而非斜面的長度。\n● 坡道的中間應設置適當數量的平台，使得每段坡道的高差不超過75公分，且平台的水平長度至少150公分。\n● 各平台之坡度不得大於$\\frac{1}{50}$。\n圖一與圖二為側面示意圖，圖一摘自此規範書，圖二為圖一的簡明版，其中$l\\ge 150$，$h_{1},h_{2}\\le 75$；坡道之坡度相當於坡道斜率之絕對值。\n依上述規定，一條升高2公尺的無障礙坡道，在無轉彎的條件下，其最小可能的水平長度（含平台）為多少公尺？（12分）",
+       "options": null,
+       "answer": null,
+       "points": 12,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [
+        {
+         "id": "q11a",
+         "kind": "diagram",
+         "alt": "圖一：無障礙坡道側面示意圖。由左上往右下依序是起點平台、第一段坡道、中間平台、第二段坡道、終點平台，三個平台的水平長度都標示l，兩段坡道旁都標示1:12。左側鉛直線以水平虛線分成兩段：起點平台到中間平台的高差標示h1，中間平台到終點平台的高差標示h2。第一段坡道上畫有推嬰兒車的人，第二段坡道上畫有坐輪椅的人。",
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           92,
+           469,
+           530,
+           588
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-104/q11a.png",
+         "width": 1204,
+         "height": 324
+        },
+        {
+         "id": "q11b",
+         "kind": "diagram",
+         "alt": "圖二：圖一的簡明側面圖。由左上往右下依序是平台、坡道、平台、坡道、平台；三個平台畫成略向右下傾斜的實線，兩段坡道畫成較陡的粗虛線。左側標示h1為第一段坡道上端到下端的鉛直高差，h2為第二段坡道上端到下端的鉛直高差，兩者之間隔著中間平台本身的高差。最右邊平台下方標示其水平長度l，最下方的水平虛線標示「水平線」。",
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           88,
+           590,
+           510,
+           719
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-104/q11b.png",
+         "width": 1164,
+         "height": 353
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "data_modeling",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "某航空公司因機械故障而停飛，致使平安旅行社原來預定搭此航空公司班機返台的25位旅客，被迫滯留在當地。領隊經詢問後得知，另外三家航空公司飛往台灣近期的機位已滿，都必須等待，當時有三種方案可以將旅客送回台灣如下表（表中的數據是以每人為單位）。例如$A$方案，旅行社必須負擔每人4500元的食宿費加上400元的轉機價差。 [[TABLE:1]] 領隊向旅行社報告後，旅行社同意領隊可以使用下列經費來解決此事件：食宿費總共最多150000元，轉搭其他航空公司班機的轉機價差總共最多8000元。試問在經費允許的條件下，要如何分配採用$A$、$B$、$C$這三種方案的人數，才能使全部旅客返回台灣所用的等待總人天數最少？所謂等待總人天數是採用各方案的人數乘以等待的天數之總和，例如：若採用$A$、$B$、$C$方案的人數分別為8、10、7人，則等待總人天數為$8\\times 3+10\\times 4+7\\times 6=106$（人天）。如果領隊規劃$x$人轉搭甲航空公司的班機、$y$人轉搭乙航空公司的班機，其餘的旅客轉搭丙航空公司的班機，由下列步驟，求出全部旅客返回台灣所用的最少等待總人天數。",
+     "figures": [],
+     "tables": [
+      {
+       "caption": null,
+       "rows": [
+        [
+         "方案",
+         "食宿費",
+         "轉機價差",
+         "返台所需等待時間"
+        ],
+        [
+         "$A$ 轉搭甲航空公司的班機",
+         "4500元",
+         "400元",
+         "3天"
+        ],
+        [
+         "$B$ 轉搭乙航空公司的班機",
+         "5500元",
+         "200元",
+         "4天"
+        ],
+        [
+         "$C$ 轉搭丙航空公司的班機",
+         "8000元",
+         "0元",
+         "6天"
+        ]
+       ],
+       "note": "轉機價差是指「轉搭其他航空公司的班機」所需補的票價差額。"
+      }
+     ],
+     "items": [
+      {
+       "no": 12,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "寫出此問題的線性規劃不等式及目標函數。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "求可行解區域的所有頂點的坐標。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "求全部旅客返回台灣所用的最少等待總人天數。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第5題 選項(2)：公式轉換多出的間隔「\\,\\,」刪除（PDF 沒有）",
+   "第B題 stem：向量內積與長度的直線落在公式外 → 依 PDF 併入同一公式；圖從 PDF 裁切",
+   "第C題：Word 版讀不出作答格 → 依 PDF 補上答案格式（⑫；⑬⑭；⑮；⑯⑰，與表格由左到右、由上到下相同）；斜線表頭依 PDF 改為「性別＼適應狀況」，刪除轉檔多出的空白列",
+   "「一」：條列符號與分段依 PDF 整理，h₁、h₂ 的多餘間隔刪除，圖一、圖二連同圖中文字方塊（h₁、h₂）從 PDF 裁切，移除殘留標記",
+   "「二」：Word 版把表格下方的「註」轉成表格最後一列 → 依 PDF 改為表格的 note（顯示在表格下方）"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

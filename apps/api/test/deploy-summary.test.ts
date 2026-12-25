@@ -22,6 +22,7 @@ import {
   CHAT_DEFAULT,
   chatMode,
   chatVarFrom,
+  tutorVarsFrom,
   CUSTOM_ESSAY_DEFAULT,
   customEssayExpected,
   customEssayVarFrom,
@@ -344,6 +345,10 @@ describe('deploy-summary.mjs', () => {
     } finally {
       console.warn = warn;
     }
+    expect(tutorVarsFrom('# TUTOR_SYNC = "on"\n[vars]\nAI_TUTOR = "admin"\n')).toEqual({ tutor: 'admin', sync: null });
+    const tutor = buildDeploySummary({ ...base, tutorVars: { tutor: 'admin', sync: null } }).markdown;
+    expect(tutor).toContain('只有管理員能用（wrangler.toml 的 AI_TUTOR："admin"）');
+    expect(tutor).toContain('關閉（wrangler.toml 的 TUTOR_SYNC：沒有設定，預設 off）');
     expect(chatVarFrom('# AI_CHAT = "on" 的說明\n[vars]\nAI_CHAT = "admin"\n')).toBe('admin');
     expect(chatVarFrom(readFileSync(path.join(REPO, 'apps', 'api', 'wrangler.toml'), 'utf8'))).toMatch(/^(off|admin|on)$/);
   });

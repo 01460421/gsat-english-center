@@ -27,7 +27,7 @@ import { z } from 'zod';
 import { loadConfig } from '../config';
 import type { AppEnv } from '../env';
 import { ApiError } from '../errors';
-import { assistantPreview, chatPreview, exemplarsPreview } from '../features';
+import { assistantPreview, chatPreview, exemplarsPreview, tutorPreviews } from '../features';
 import { nowSeconds, taiwanDay } from '../time';
 import {
   clearSessionCookie,
@@ -111,6 +111,7 @@ function meBody(c: Context<AppEnv>, user: SessionUser): MeResponseSignedIn {
     ...(preview ? { assistant_preview: preview } : {}),
     ...(exemplarsPreview(config, user.role) ? { exemplars_preview: true as const } : {}),
     ...(chatPreview(config, user.role) ? { chat_preview: true as const } : {}),
+    ...tutorPreviews(config, user.role),
   };
 }
 

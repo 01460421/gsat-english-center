@@ -1,6 +1,6 @@
 # 數學歷屆試題 JSON 格式（`gsat-math-exam/v1`）
 
-108 課綱學測**數學A、數學B**（111 學年度起）、**舊課綱學測數學**（100–110 學年度，網站標示「舊課綱」）與**分科測驗數學甲**（111 起）、**數學乙**（114 起）每份考卷一個檔案：`data/exams/parsed-math/{id}.json`。圖檔在 `data/exams/figures-math/{id}/`。格式沿用英文題庫 [`gsat-exam/v1.1`](exam-json-schema.md) 的慣例（id、sources、parts／sections／groups、extraction），但題型、答案與公式的寫法依數學需要重新設計。
+108 課綱學測**數學A、數學B**（111 學年度起）、**舊課綱學測數學**（100–110 學年度，網站標示「舊課綱」）、**分科測驗數學甲**（111 起）、**數學乙**（114 起）與**指定科目考試數學甲、數學乙**（101–110，舊課綱）每份考卷一個檔案：`data/exams/parsed-math/{id}.json`。圖檔在 `data/exams/figures-math/{id}/`。格式沿用英文題庫 [`gsat-exam/v1.1`](exam-json-schema.md) 的慣例（id、sources、parts／sections／groups、extraction），但題型、答案與公式的寫法依數學需要重新設計。
 
 | 工具 | 用途 |
 |---|---|
@@ -11,6 +11,7 @@
 | `python3 -I tools/crop_math_figures.py --all` | 依 JSON 裡每張圖的頁碼與 bbox 從 PDF 裁圖 |
 | `python3 -I tools/merge_math_stats.py --all` | 官方答對率／鑑別度、選項分析 → 每題 `stats`（`--old` 舊課綱、`--new` 數A／數B、`--ast` 分科測驗） |
 | `python3 tools/validate_math_exam.py --all [--katex <node_modules/katex>]` | 檢查格式；`--katex` 另以 KaTeX 實際排版每一段公式。有 error 以 1 結束 |
+| `python3 tools/ast_old_math.py status｜fill｜blind｜check｜solution｜publish` | 指定科目考試（101–110）從草稿 `data/exams/math-drafts/` 到發布的逐卷工具，步驟見 [`ast-math-old-guide.md`](ast-math-old-guide.md) |
 | `data/exams/parsed-math-todo.json` | 看過原卷後仍待決的事項 |
 
 **不收錄的東西**：大考中心的非選擇題**參考答案**、**評分原則**、**試題解析**都受著作權保護（見 [`docs/research/10-math-gsat.md`](research/10-math-gsat.md) §6）。JSON 只記錄非選擇題「是什麼題型、幾分、有沒有作圖」，不存官方答案；validator 看到 `scoring_notes`、`reference_answer`、`rubric` 等欄位就報 error。
@@ -22,6 +23,7 @@
 | 數學A | `gsat-matha-{學年度}` | `gsat` | `math_a` | `108課綱` | `gsat-matha-115` |
 | 數學B | `gsat-mathb-{學年度}` | `gsat` | `math_b` | `108課綱` | `gsat-mathb-115` |
 | 學測數學（舊課綱，100–110） | `gsat-math-{學年度}` | `gsat` | `math` | `舊課綱` | `gsat-math-110` |
+| 指定科目考試數學甲、數學乙（101–110） | `ast-matha-{學年度}`、`ast-mathb-{學年度}` | `ast` | `ast_math_a`、`ast_math_b` | `舊課綱` | `ast-matha-105` |
 | 分科測驗數學甲（111 起） | `ast-matha-{學年度}` | `ast` | `ast_math_a` | `108課綱` | `ast-matha-115` |
 | 分科測驗數學乙（114 起） | `ast-mathb-{學年度}` | `ast` | `ast_math_b` | `108課綱` | `ast-mathb-115` |
 
@@ -164,6 +166,23 @@
 - 混合題組裡的選填偶爾只有一格，題本把格子印成**題號的圈號**（111 數學甲第 12 題的⑫）：`cells: ["12-1"]`、`official_cells: ["12"]`。這是分科測驗唯一會寫 `official_cells` 的情形。
 - 骨架留給人填的欄位：`tags.units` 為 `[]`、`constructed.has_drawing` 為 `null`、template 可能有 `[[?]]`。沒填完 validator 會報 error。
 - 轉錄步驟與各年容易看錯的地方：[`docs/ast-math-transcription-guide.md`](ast-math-transcription-guide.md)。
+
+### 指定科目考試（`exam: "ast"`、`era: "舊課綱"`，101–110）
+
+分科測驗的前身。沒有混合題；第貳部分是兩大題非選擇題。轉錄與解題步驟見 [`ast-math-old-guide.md`](ast-math-old-guide.md)，逐卷結構登記在 `tools/math_exam_spec.py` 的 `AST_OLD_LAYOUT`，validator 逐題核對。和分科測驗不同的欄位：
+
+| 欄位 | 寫法 |
+|---|---|
+| section `type` | 依序 `single`、`multi`、`fill`、`constructed`（第貳部分） |
+| `label` | 選填是 A、B、C…；非選擇題是「一(1)」，大題沒有子題時是「一」。`no` 全卷連號，和官方答對率表的題號相同 |
+| `fill.official_cells` | 每一格的答案卡列號（圈號），接在多選題號後面連號 |
+| `fill.alt_answer_cells` | 官方答案檔另外列為正確的答案，每一組的鍵同 `cells`；只有 106 數學甲 D 題有 |
+| item `syllabus` | `{"scope": "in"｜"partial"｜"out", "reason": null｜"…"}`：這一題在不在現行分科測驗同一科的範圍；後兩種要用 4–80 字說明超出什麼。`partial`、`out` 可以標該科範圍外的單元。網站的依主題挑歷屆題可以不列 `out` |
+| `answer_key` | `{"status": "official"｜"solved", "note"}`。`solved`＝答案只由兩位解題者得到，不是官方公布的（107 數學甲）；這時 `sources` 沒有 `answer`，詳解的 `check.official` 是 `null` |
+| `paper_layout` | 封面與大題說明的卷面資訊：考試名稱、兩部分配分、每題分數、多選選項數與部分給分、列號範圍、非選擇題配分、沒有印參考公式 |
+| `reference_formulas` | 固定 `[]` |
+
+多選的部分給分照 §題型的公式：5 個選項是 8／4.8／1.6／0 分；101 數學乙只有 4 個選項，是 8／4／0 分。詳解檔不寫 `curriculum_108`（那是學測舊課綱卷用的），範圍以試題檔的 `syllabus` 為準。
 
 ## stats（官方試題統計）
 

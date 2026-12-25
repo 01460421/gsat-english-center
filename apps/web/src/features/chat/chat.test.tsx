@@ -128,7 +128,7 @@ describe('聊天頁', () => {
     const first = renderApp('/chat');
     const box = await screen.findByRole('textbox', { name: '輸入問題' }, { timeout: 5000 });
     const examples = screen.getByRole('list', { name: /可以這樣問/ });
-    expect(within(examples).getAllByRole('button').map((b) => b.textContent)).toEqual(['affect 是什麼意思', '哪裡可以練閱讀測驗']);
+    expect(within(examples).getAllByRole('button').map((b) => b.textContent)).toEqual(['affect 是什麼意思', '哪裡可以練閱讀測驗', '哪裡可以練物理']);
     expect(screen.queryByText(/請 AI 講解/)).not.toBeInTheDocument();
 
     await user.type(box, '我自己打的');

@@ -1,8 +1,8 @@
 /**
- * 桌機側邊欄（≥ lg；docs/design/highlighter-redesign.md §3）：品牌列（＋收合鈕）｜6 項導覽（可捲動）｜帳號列與選單。
+ * 桌機側邊欄（≥ lg；docs/design/highlighter-redesign.md §3）：品牌列（＋收合鈕）｜7 項導覽（可捲動）｜帳號列與選單。
  *   - 有子項的三組（題型練習、寫作、歷屆試題）按一下展開，一次只開一組；目前頁所在的那組換頁時自動展開。
- *     這樣 1280×600 也放得下一組全開的清單，不用捲。
- *   - 收合成圖示欄時每一項是連結（組別連到它的第一頁；學習助手另有一個圖示），名稱由提示泡泡與 sr-only 文字提供。
+ *     收起來時 1366×640 不用捲；展開較長的一組會在清單裡捲，目前頁一定捲進畫面。
+ *   - 收合成圖示欄時每一項是連結（組別連到它的第一頁；學習助手、今天的複習、單元複習另有圖示），名稱由提示泡泡與 sr-only 文字提供。
  *   - 目前頁＝淡底＋粗體；高對比模式會拿掉底色，另外在左緣畫 Highlight 色條。
  * 結構在 modules.ts 的 SIDEBAR_NAV；目前頁由 sidebarActivePath 決定（/writing/translation/… 亮「中譯英」）。
  */
@@ -25,7 +25,7 @@ const EDGE_ON = 'forced-colors:border-[color:Highlight]';
 const EDGE_OFF = 'forced-colors:border-[color:Canvas]';
 
 const ITEM = `flex h-10 w-full items-center gap-3 rounded-nav text-left text-base tall:h-11 pointer-coarse:h-11 ${EDGE}`;
-const CHILD = `flex min-h-8 items-center rounded-nav pr-3 pl-9.5 text-control tall:min-h-10 pointer-coarse:min-h-11 ${EDGE}`;
+const CHILD = `flex min-h-7 items-center rounded-nav pr-3 pl-9.5 text-control tall:min-h-10 pointer-coarse:min-h-11 ${EDGE}`;
 
 const tone = (active: boolean) => (active ? `bg-primary-soft font-bold text-fg ${EDGE_ON}` : `font-medium text-fg hover:bg-surface-2 ${EDGE_OFF}`);
 const childTone = (active: boolean) => (active ? `bg-primary-soft font-bold text-fg ${EDGE_ON}` : `text-muted hover:bg-surface-2 hover:text-fg ${EDGE_OFF}`);
@@ -86,8 +86,8 @@ function Entry({
   const here = sidebarEntryOf(activePath)?.id === entry.id;
   const icon = <PageIcon icon={entry.icon} className="size-5.5 shrink-0" strokeWidth={here ? 2.25 : 1.75} />;
   if (collapsed) {
-    // 組別的子頁從它的第一頁進得去；連結項的子頁（學習助手）沒有別的入口，自己一個圖示。
-    const own = entry.kind === 'link' ? items : [];
+    // 組別的子頁從它的第一頁進得去；連結項的子頁沒有別的入口，自己一個圖示（和它同一個網址的不重複）。
+    const own = entry.kind === 'link' ? items.filter((c) => c.path !== entry.path) : [];
     const parentOn = here && !own.some((c) => c.path === activePath);
     return (
       <>
@@ -99,9 +99,11 @@ function Entry({
     );
   }
   if (entry.kind === 'link') {
+    // 子項裡有同一個網址時標在子項，全站只有一個目前頁。
+    const current = activePath === entry.path && !items.some((c) => c.path === entry.path);
     return (
       <li>
-        <Link to={entry.path} aria-current={activePath === entry.path ? 'page' : undefined} className={`${ITEM} pr-3 pl-1.5 ${tone(activePath === entry.path)}`}>
+        <Link to={entry.path} aria-current={current ? 'page' : undefined} className={`${ITEM} pr-3 pl-1.5 ${tone(current)}`}>
           {icon}
           <span className="truncate">{entry.label}</span>
           {due > 0 && <DueCount due={due} />}

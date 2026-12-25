@@ -1,9 +1,9 @@
 /**
  * 社會歷屆試題（/social）的端對端測試，桌機與手機各跑一次；用建置後的真實資料（public/data/social/）：
- *   1. 列表：五份卷子、詳解題數、依單元練習的入口；
+ *   1. 列表：五份卷子、詳解題數、依主題挑歷屆題的入口；
  *   2. 練習模式：看答案與詳解（看了才下載）、篩選寫進網址、放大圖、非選擇題的自我檢查；
  *   3. 考試模式：整份作答、交卷、成績與詳解、列表進度；
- *   4. 依單元練習：清單、跨年度作答、進度；
+ *   4. 依主題挑歷屆題：清單、跨年度作答、進度；
  *   5. 五份卷子：全部詳解都打得開、不水平捲動；
  *   6. 五份卷子：每張圖都讀得到、圖載入不推動版面、按鈕夠大、320px 不水平捲動、深色模式圖是白底。
  * 設環境變數 SOCIAL_SHOTS_DIR 時另外存截圖（手動檢查用，不進版控）。
@@ -84,7 +84,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/features', (route) => route.fulfill({ json: { auth: false, ai: false, ocr: false, aiPaused: false } }));
 });
 
-test('列表：五份卷子、詳解題數與依單元練習的入口', async ({ page }, testInfo) => {
+test('列表：五份卷子、詳解題數與依主題挑歷屆題的入口', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   await page.goto('/social');
   await expect(page.getByRole('heading', { level: 1, name: '社會歷屆試題' })).toBeVisible();
@@ -189,11 +189,11 @@ test('考試模式：整份作答、交卷看成績，列表顯示分數', async
   expect(errors).toEqual([]);
 });
 
-test('依單元練習：選單元、跨年度作答、進度回到清單', async ({ page }, testInfo) => {
+test('依主題挑歷屆題：選主題、跨年度作答、進度回到清單', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
   await page.goto('/social');
   await page.locator('main a[href="/social/units"]').click();
-  await expect(page.getByRole('heading', { level: 1, name: '社會：依單元練習' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: '社會：依主題挑歷屆題' })).toBeVisible();
   await page.getByText('地理', { exact: true }).click();
   await expect(page).toHaveURL(/\/social\/units\?subject=geography/);
   expect(await smallTargets(page)).toEqual([]);
@@ -224,12 +224,12 @@ test('依單元練習：選單元、跨年度作答、進度回到清單', async
     const sol = rawSolutions(`gsat-social-${year}`).find((s) => String(s.no) === item.label) as RawSolution;
     await expect(q.getByText(sol.takeaway)).toBeVisible();
   }
-  await expect(page.getByText(`看過答案 2／${total} 題・單選答對 2／2 題`)).toBeVisible();
+  await expect(page.getByText(`這個主題的歷屆題看過 2／${total} 題・單選答對 2／2 題`)).toBeVisible();
   await page.getByText('113', { exact: true }).click();
   await expect(page.locator('[id^="sq-"]')).toHaveCount(expected.find((e) => e.year === 113)?.nos.length ?? 0);
-  await page.getByRole('link', { name: '全部單元' }).click();
+  await page.getByRole('link', { name: '全部主題' }).click();
   await expect(page).toHaveURL(/subject=geography/);
-  await expect(row).toContainText(`看過 2／${total} 題`);
+  await expect(row).toContainText(`歷屆題看過 2／${total} 題`);
   expect(errors).toEqual([]);
 });
 

@@ -8,11 +8,12 @@
  *   - 回覆附了站內題目（item_ref）就在文字下面放作答卡；作答只存在這台裝置，按「依我的答案講解」才連同選項送出（docs/design/chat-teaching.md）。
  *   - 在對話裡打字追問時，剛才那一題會再附一次（可以取消，lib/followUp.ts）：AI 看不到先前輪數的題目。
  *   - 科目、回答方式、參考我的錯題收在輸入框上面的一行設定裡（components/ChatSettings.tsx）；新對話在桌機先看到輸入框與例句。
- *   - 焦點不搶：回答出來只由常駐的 live region 唸一次。
+ *   - 焦點不搶：回答出來只由常駐的 live region 唸一次；學生還停在這一問一答時，把回答的開頭捲進畫面。
+ *   - 送出時家教的索引還沒載好就先等它（最多 10 秒）：站內答得了的不會變成 AI 的一次。
  */
 import { CHAT_LIMITS, isTeachRef, type ChatAbout, type ChatMessage, type ChatMode, type ChatSubject, type TeachRef } from '@gsat/shared';
 import { History, Plus } from 'lucide-react';
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTopBarSlot } from '../../components/nav/topBarSlot';
@@ -20,37 +21,64 @@ import { btn, iconBtnCls } from '../../components/ui/buttons';
 import { CardChevron, Section } from '../../components/ui/Card';
 import { Sheet } from '../../components/ui/Sheet';
 import { dataErrorMessage, forgetFailedLoads } from '../../data/client';
+import { loadTutorCatalog, loadTutorTerms } from '../../data/units';
 import { loadVocabIndex } from '../../data/vocab';
 import { ApiRequestError, loginHref, useMe } from '../../lib/api';
 import { useIsDesktop } from '../../lib/media';
 import { APP_NAME } from '../../modules';
 import { useOutcomes } from '../assistant/outcomes';
+import { useTutorAi } from '../tutor/ai';
+import { lessonOpen } from '../study/open';
+import { prefsOf, useRecords } from '../tutor/store';
 import { loadAssistDraft, saveAssistDraft } from '../assistant/lib/drafts';
 import { ErrorMessage, Notice } from '../writing/components/ui';
 import { useSignedIn } from '../writing/lib/access';
 import type { ErrorView } from '../writing/lib/errors';
-import { AttachedQuestion, attachmentStatusOf } from './components/AttachedQuestion';
+import { AttachedQuestion, attachmentStatusOf, type AttachmentStatus } from './components/AttachedQuestion';
 import { ChatAccessNotice } from './components/ChatAccessNotice';
 import { SettingsButton, SettingsSheet, settingsText } from './components/ChatSettings';
 import { Composer } from './components/Composer';
-import { FollowUpToggle, FollowUpUnavailable, followUpStatusOf } from './components/FollowUpToggle';
+import { FollowUpToggle, FollowUpUnavailable, useFollowUpItem } from './components/FollowUpToggle';
 import { AiExchange, LocalExchange, moreRowCls } from './components/parts';
 import { ThreadList, useThreads } from './components/ThreadList';
 import { useChatAccess, type ChatQuotaPeriod } from './lib/access';
-import { aboutFromState, loadAttachment, saveAttachment } from './lib/attachment';
+import { aboutFromState, isUnitAbout, loadAttachment, saveAttachment, subjectOfAbout } from './lib/attachment';
 import { sendChatMessage } from './lib/chatApi';
 import { chatQuotaPeriodOf, isUncertain, useChatErrorView } from './lib/errors';
 import { followUpOf } from './lib/followUp';
 import { EMPTY_VIEW, claimSession, dropView, loadPrefs, loadView, newLocalId, savePrefs, saveView, type ChatView, type LocalTurn } from './lib/session';
+import { useChatBudgetOut } from './lib/useChatBudget';
 import { useThreadPoller } from './lib/useThreadPoller';
 import { loadWeakOn, saveWeakOn, weakFits, weakSpotsOf } from './lib/weak';
 import { answerLocally, planLocal, type LocalPlan } from './local';
 import { LOCAL_LINKS } from './local/links';
+import { asksForItem, planUnitPage, type TutorIndex, type TutorPlanContext } from './local/tutor';
 import { TeachCard } from './teach/TeachCard';
 import { useTeachAnswers } from './teach/useTeachAnswers';
-import { useTeachItem, type TeachItemState } from './teach/useTeachItem';
+import type { TeachItemState } from './teach/useTeachItem';
 
-const LOCAL_EXAMPLES = ['affect 是什麼意思', '哪裡可以練閱讀測驗'];
+const ItemByRef = lazy(() => import('../tutor/components/ItemByRef'));
+const loadTutorIndex = async (): Promise<TutorIndex> => {
+  const [catalog, terms] = await Promise.all([loadTutorCatalog(), loadTutorTerms()]);
+  return { catalog, terms };
+};
+/** 送出時索引還沒載好：最多等這麼久（慢的手機第一次打開聊天大約 6 秒）。 */
+const INDEX_WAIT_MS = 10_000;
+/** 等索引；太久或讀不到是 null。 */
+async function waitForIndex(): Promise<TutorIndex | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((r) => (timer = setTimeout(() => r(null), INDEX_WAIT_MS)));
+  try {
+    return await Promise.race([loadTutorIndex(), late]);
+  } catch {
+    forgetFailedLoads();
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const LOCAL_EXAMPLES = ['affect 是什麼意思', '哪裡可以練閱讀測驗', '哪裡可以練物理'];
 /** 只有 AI 能回答的例子：確定對這位使用者開放才列，跟著選的科目換。 */
 const AI_EXAMPLES: Record<ChatSubject, string> = {
   english: '關係代名詞 that 和 which 怎麼選',
@@ -60,6 +88,9 @@ const AI_EXAMPLES: Record<ChatSubject, string> = {
   science: '酸鹼滴定的當量點是什麼',
   study: '學測前一個月怎麼安排複習',
 };
+
+/** 單元家教開放時多一個出題的例子：不用登入。 */
+const TUTOR_EXAMPLE = '出一題詞彙題給我做';
 
 const DELETED_TEXT = '已刪除對話。';
 
@@ -73,8 +104,25 @@ function announcementOf(answer: LocalTurn['answer']): string {
     case 'missing':
       return `本站的單字表沒有收錄 ${answer.word}。`;
     case 'error':
-      return `單字表讀不到：${answer.message}`;
+      return `現在讀不到：${answer.message}`;
+    case 'item':
+      return '出好一題了。';
+    case 'choose':
+      return `${answer.text}${answer.buttons.map((b) => b.label).join('、')}`;
+    case 'unit':
+      return `${answer.term ?? '單元'}的說明在下面。`;
+    case 'no_item':
+      return '這個單元沒有別的題了。';
   }
+}
+
+/** 回答出來了：學生還在看這一問一答時，把回答的開頭捲進畫面；捲去看別的地方就不動。 */
+function showReply(id: string | undefined): void {
+  const exchange = id === undefined ? null : document.getElementById(`chat-${id}`);
+  const reply = exchange?.querySelector('[data-reply-start]');
+  if (!exchange || !reply) return;
+  const { top, bottom } = exchange.getBoundingClientRect();
+  if (bottom > 0 && top < window.innerHeight) reply.scrollIntoView?.({ block: 'nearest' });
 }
 
 function chatTextOf(state: unknown): string | null {
@@ -104,7 +152,21 @@ function Conversation({ threadId }: { threadId: string | null }) {
   /** 檢討畫面帶進來、還沒送出的題目（只有新對話有）。 */
   const [attachment, setAttachmentState] = useState<ChatAbout | null>(() => (threadId === null ? (aboutFromState(location.state) ?? loadAttachment()) : null));
   const [attachedItem, setAttachedItem] = useState<TeachItemState | null>(null);
+  const [unitStatus, setUnitStatus] = useState<AttachmentStatus>('loading');
   const [weakOn, setWeakOn] = useState(false);
+  /** 出題與單元說明要的索引；沒有開放就不下載。讀不到時這一層不處理，其他照常。 */
+  const [tutorIndex, setTutorIndex] = useState<TutorIndex | null>(null);
+  const [withTutor] = useState(lessonOpen);
+  useEffect(() => {
+    if (!withTutor) return;
+    let current = true;
+    loadTutorIndex().then((v) => current && setTutorIndex(v), () => forgetFailedLoads());
+    return () => {
+      current = false;
+    };
+  }, [withTutor]);
+  const tutorPrefs = prefsOf(useRecords());
+  const tutorAi = useTutorAi();
   /** 學生動過「接著問這一題」的開關：只對那一題有效，換了題目回到預設（附上）。 */
   const [followPick, setFollowPick] = useState<{ ref: TeachRef; on: boolean } | null>(null);
   /** 第一層答不了：說明怎麼請 AI。 */
@@ -131,8 +193,8 @@ function Conversation({ threadId }: { threadId: string | null }) {
   const sent = view.sent && !saved.some((m) => m.id === view.sent?.id) ? view.sent : null;
   const messages: ChatMessage[] = sent ? [...saved, sent] : saved;
   const pending = sent !== null || (detail !== null && detail.pending !== null);
-  // 站內題目都是英文題：帶著題目開的對話一定是英文。
-  const subject = detail?.subject ?? (attachment ? 'english' : prefs.subject);
+  // 帶著題目開的對話就是那一題的科目。
+  const subject = detail?.subject ?? (attachment ? subjectOfAbout(attachment) : prefs.subject);
   const rounds = detail?.rounds ?? 0;
 
   const access = useChatAccess(rounds);
@@ -142,15 +204,16 @@ function Conversation({ threadId }: { threadId: string | null }) {
   /** 讀不到這段對話時不能接著送。 */
   const canAsk = ready && !pending && busy === null && (threadId === null || detail !== null);
   /** 附了題目但題目還沒讀到、或這一題不能問：先不能送給 AI（本站資料照常回答）。 */
-  const attachmentBlocked = attachment !== null && attachmentStatusOf(attachedItem) !== 'ok';
+  const attachmentBlocked = attachment !== null && (isUnitAbout(attachment) ? unitStatus : attachmentStatusOf(attachedItem)) !== 'ok';
 
   const teach = useTeachAnswers(threadId);
   const answeredOf = (ref: TeachRef) => teach.answerOf(ref) ?? messages.findLast((m) => m.about?.ref === ref && m.about.choice !== null)?.about?.choice ?? null;
 
   /** 對話裡打字追問時附的題目（新對話用 attachment）。 */
-  const followUp = attachment === null && ready && !pending ? followUpOf(messages, answeredOf) : null;
-  const { state: followItem } = useTeachItem(followUp?.ref ?? null, true);
-  const followStatus = followUpStatusOf(followItem);
+  const lastAsked = attachment === null && ready && !pending ? followUpOf(messages, answeredOf) : null;
+  // 單元題只有家教對這位學生開放時伺服器才收。
+  const followUp = lastAsked && isUnitAbout(lastAsked) && !tutorAi ? null : lastAsked;
+  const { status: followStatus, origin: followOrigin } = useFollowUpItem(followUp);
   const followOn = followUp !== null && followStatus !== 'off' && (followPick?.ref !== followUp.ref || followPick.on);
   /** 題目還在讀、學生也沒取消：開關還沒出現，先不能送（不能悄悄附上，也不能悄悄漏掉）。 */
   const followWaiting = followOn && followStatus === 'wait';
@@ -158,7 +221,16 @@ function Conversation({ threadId }: { threadId: string | null }) {
   const outcomes = useOutcomes().value.items;
   const weakSpots = useMemo(() => (weakOn ? weakSpotsOf(outcomes, Date.now()) : []), [weakOn, outcomes]);
 
-  const plan = planLocal(text, subject, messages.length > 0);
+  const lastLocal = view.local.at(-1);
+  const tutorContext = (index: TutorIndex | null): TutorPlanContext => ({
+    index,
+    last: lastLocal?.after === messages.length && lastLocal.answer.kind === 'item' ? lastLocal.answer : null,
+    track: tutorPrefs.math_track,
+    exam: tutorPrefs.exam,
+  });
+  const plan = planLocal(text, subject, messages.length > 0, tutorContext(tutorIndex));
+  /** 今天或這個月給聊天的錢用完了：先說，不讓學生打完才知道（docs/design/tutor.md §6）。 */
+  const budgetOut = useChatBudgetOut(ready && withTutor);
 
   const setText = (next: string) => {
     saveAssistDraft(draftKey, next);
@@ -173,6 +245,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
     saveAttachment(next);
     setAttachmentState(next);
     if (next === null) setAttachedItem(null);
+    setUnitStatus('loading');
   };
   /** 填進輸入框；原本打到一半的字留著可以還原（連按兩個建議問題時，留的是學生打的字，不是前一個建議）。 */
   const filled = useRef<string | null>(null);
@@ -233,14 +306,16 @@ function Conversation({ threadId }: { threadId: string | null }) {
   // 一輪結束：唸出結果、更新列表。
   const wasPending = useRef(false);
   const lastStatus = messages.at(-1)?.status;
+  const lastMessageId = messages.at(-1)?.id;
   const { reload } = list;
   useEffect(() => {
     if (wasPending.current && !pending) {
       announce(lastStatus === 'failed' ? '這一則沒有得到回答，可以再問一次。' : 'AI 回答好了。');
+      showReply(lastMessageId);
       reload();
     } else if (pending && !wasPending.current) announce('已送出，AI 回答中。');
     wasPending.current = pending;
-  }, [pending, lastStatus, reload, announce]);
+  }, [pending, lastStatus, lastMessageId, reload, announce]);
 
   const stopped = snapshot.phase === 'error';
   const missing = stopped && snapshot.error instanceof ApiRequestError && snapshot.error.status === 404;
@@ -279,6 +354,15 @@ function Conversation({ threadId }: { threadId: string | null }) {
     announce(announcementOf(answer));
   };
 
+  /** 題目卡的「問 AI」：可以用就直接送；還不能用的（沒登入、沒申請）說明下一步，題目先留著。 */
+  const askAbout = (about: ChatAbout) => {
+    if (ready) void askAi(about.choice !== null || about.answer ? '請依我的答案講解這一題。' : '請講解這一題。', 'explain', about);
+    else {
+      if (threadId === null) setAttachment(about);
+      setNeedsAi(true);
+    }
+  };
+
   /** about：這一則問的題目（作答卡、檢討畫面帶來的、或重問同一則）。 */
   const askAi = async (question: string, mode: ChatMode, about?: ChatAbout) => {
     if (!canAsk || sending.current) return;
@@ -292,7 +376,8 @@ function Conversation({ threadId }: { threadId: string | null }) {
       const accepted = await sendChatMessage(threadId, {
         text: question,
         mode,
-        subject,
+        // 新對話帶著題目時，科目跟著那一題。
+        subject: threadId === null && about ? subjectOfAbout(about) : subject,
         ...(about ? { about } : {}),
         ...(weakSpots.length > 0 && weakFits(subject) ? { weak: weakSpots } : {}),
       });
@@ -339,7 +424,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
       const fromCard = about !== undefined && loadAssistDraft(draftKey).trim() !== question;
       if (quota === null) setError(fromCard && isUncertain(err) ? { ...shownError, message: '沒有收到伺服器的回應。請先看這段對話裡有沒有這一則，沒有再按一次。' } : shownError);
       // 伺服器讀不到這一題：下一次預設不附，同一則改成直接問就送得出去。
-      if (about && isTeachRef(about.ref) && err instanceof ApiRequestError && err.reason === 'about_unavailable') setFollowPick({ ref: about.ref, on: false });
+      if (about && err instanceof ApiRequestError && err.reason === 'about_unavailable') setFollowPick({ ref: about.ref, on: false });
       if (isUncertain(err)) {
         reload();
         restart();
@@ -353,11 +438,43 @@ function Conversation({ threadId }: { threadId: string | null }) {
   const submit = () => {
     const question = text.trim();
     if (question === '' || busy !== null) return;
-    if (plan) {
-      setText('');
-      setReplaced(null);
-      void runLocal(question, plan);
-    } else if (!ready) setNeedsAi(true);
+    if (plan) runTyped(question, plan);
+    else if (withTutor && tutorIndex === null) void submitWithIndex(question);
+    else sendToAi(question);
+  };
+  const runTyped = (question: string, local: LocalPlan) => {
+    if (loadAssistDraft(draftKey).trim() === question) setText('');
+    setReplaced(null);
+    void runLocal(question, local);
+  };
+  /** 索引還沒載好就按了送出：先等它，站內答得了的不送給 AI。明說要題目的，等不到也不送（聊天的 AI 只有英文題可以出）。 */
+  const submitWithIndex = async (question: string) => {
+    setBusy('local');
+    setError(null);
+    setNeedsAi(false);
+    const index = await waitForIndex();
+    if (!alive.current) return;
+    setBusy(null);
+    if (index) setTutorIndex(index);
+    const local = planLocal(question, subject, messages.length > 0, tutorContext(index));
+    if (local) runTyped(question, local);
+    else if (index === null && asksForItem(question)) setError({ message: '題目還沒載好，請再按一次送出。你打的字還在。' });
+    else sendToAi(question);
+  };
+  /** 上課沒開放時平常不載索引：AI 不能用、學生又問了某個單元才載，給得出單元頁就不只說 AI 沒開放。 */
+  const unitPageOr = async (question: string, giveUp: () => void) => {
+    if (withTutor) return giveUp();
+    setBusy('local');
+    setError(null);
+    setNeedsAi(false);
+    const found = planUnitPage(question, subject, tutorContext(await waitForIndex()));
+    if (!alive.current) return;
+    setBusy(null);
+    if (found) runTyped(question, found);
+    else giveUp();
+  };
+  const sendToAi = (question: string) => {
+    if (!ready || budgetOut) void unitPageOr(question, () => setNeedsAi(true));
     else if (!attachmentBlocked && !followWaiting) void askAi(question, prefs.mode, attachment ?? (followOn ? followUp : undefined));
   };
 
@@ -384,10 +501,26 @@ function Conversation({ threadId }: { threadId: string | null }) {
     if (handed === null) return;
     // 首頁沒有科目可選：不合上次選的科目時，照英文再看一次。
     const local = planLocal(handed, subject, false) ?? planLocal(handed, 'english', false);
-    if (local) void runLocal(handed, local);
-    else {
+    const giveUp = () => {
       fill(handed);
       setNeedsAi(true);
+    };
+    if (local) void runLocal(handed, local);
+    else if (!withTutor && ready) giveUp();
+    else if (!withTutor) void unitPageOr(handed, giveUp);
+    else {
+      // 出題與單元說明要等索引；讀不到就照原本的，字留在輸入框。
+      setBusy('local');
+      void loadTutorIndex()
+        .then((index) => planLocal(handed, subject, false, tutorContext(index)) ?? planLocal(handed, 'english', false, tutorContext(index)), () => null)
+        .then((found) => {
+          if (!alive.current) return;
+          if (found) void runLocal(handed, found);
+          else {
+            setBusy(null);
+            giveUp();
+          }
+        });
     }
     // 只在掛載時跑一次。
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -395,6 +528,24 @@ function Conversation({ threadId }: { threadId: string | null }) {
 
   const submitLabel =
     busy === 'local' ? '查詢中…' : busy === 'ai' ? '送出中…' : plan?.kind === 'word' ? '查單字' : '送出';
+  const updateLocal = (id: number, patch: Partial<LocalTurn>) => {
+    const current = loadView(key);
+    const next = { ...current, local: current.local.map((t) => (t.id === id ? { ...t, ...patch } : t)) };
+    saveView(key, next);
+    setViewState(next);
+  };
+  /** 本機回答裡的按鈕：等於學生打這一句，輸入框的字不動。 */
+  const say = async (question: string) => {
+    if (busy !== null) return;
+    // 重新整理回來時，舊的按鈕比索引先出現。
+    if (tutorIndex === null) setBusy('local');
+    const index = tutorIndex ?? (await waitForIndex());
+    if (!alive.current) return;
+    setBusy(null);
+    const next = planLocal(question, subject, messages.length > 0, tutorContext(index));
+    if (next) void runLocal(question, next);
+    else setError({ message: '題目還沒載好，請再按一次。' });
+  };
   const localAfter = (index: number) =>
     view.local
       .filter((t) => (index === messages.length ? t.after >= index : t.after === index))
@@ -402,7 +553,12 @@ function Conversation({ threadId }: { threadId: string | null }) {
         <LocalExchange
           key={`local-${t.id}`}
           turn={t}
-          disabled={!canAsk}
+          disabled={!canAsk || budgetOut}
+          tutor={{
+            onAttempt: (attempt) => updateLocal(t.id, { attempt }),
+            onSay: t === lastLocal && t.after === messages.length && busy === null ? (q) => void say(q) : null,
+            onAsk: tutorAi && !budgetOut ? askAbout : null,
+          }}
           onAskAi={ready && !messages.some((m) => m.text === t.text) ? () => void askAi(t.text, prefs.mode) : null}
         />
       ));
@@ -422,7 +578,16 @@ function Conversation({ threadId }: { threadId: string | null }) {
   /** 這一則問的題目：對話裡已經有那張作答卡就只寫一行，不重複放整題。 */
   const aboutNode = (m: ChatMessage, index: number) => {
     const { about } = m;
-    if (!about || !isTeachRef(about.ref)) return null;
+    if (!about) return null;
+    if (isUnitAbout(about)) {
+      if (messages.slice(0, index).some((p) => p.about?.ref === about.ref)) return <p className="text-right text-meta text-muted">問的是上面那一題</p>;
+      return (
+        <Suspense fallback={<p className="text-muted">題目載入中…</p>}>
+          <ItemByRef itemRef={about.ref} about={about} fold />
+        </Suspense>
+      );
+    }
+    if (!isTeachRef(about.ref)) return null;
     if (!messages.slice(0, index).some((p) => p.about?.ref === about.ref || p.reply?.item_ref === about.ref)) return teachCard(about.ref, about.choice ?? answeredOf(about.ref));
     return <p className="text-right text-meta text-muted">問的是上面那一題</p>;
   };
@@ -443,7 +608,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
 
   const settingsLine = settingsText(subject, aiOpen ? prefs.mode : null, ready && weakFits(subject) ? weakOn : null);
   const attachedToggle =
-    followUp && plan === null && followStatus === 'ok' ? <FollowUpToggle about={followUp} state={followItem} on={followOn} onChange={(on) => setFollowPick({ ref: followUp.ref, on })} /> : null;
+    followUp && plan === null && followStatus === 'ok' ? <FollowUpToggle about={followUp} origin={followOrigin} on={followOn} onChange={(on) => setFollowPick({ ref: followUp.ref, on })} /> : null;
   // 桌機的新對話：輸入框在標題下面，例句接在後面；開始之後才移到底部。
   const inline = isDesktop && empty && threadId === null && attachment === null;
 
@@ -458,8 +623,13 @@ function Conversation({ threadId }: { threadId: string | null }) {
     <>
       {error && <ErrorMessage view={error} />}
       {quotaOut !== null && <ChatAccessNotice access={{ state: 'quota', period: quotaOut }} />}
-      {(needsAi || attachment !== null || access.state === 'full') && !ready && <ChatAccessNotice access={access} />}
-      {needsAi && ready && plan === null && quotaOut === null && text.trim() !== '' && (
+      {(needsAi || (access.state === 'full' && attachment === null)) && !ready && <ChatAccessNotice access={access} />}
+      {budgetOut && quotaOut === null && (
+        <Notice tone="warn">
+          <p>今天的 AI 額度用完了，{withTutor ? '出題和講解' : '查單字和找練習'}照常。</p>
+        </Notice>
+      )}
+      {needsAi && ready && !budgetOut && plan === null && quotaOut === null && text.trim() !== '' && (
         <Notice>
           <p>本站資料答不了這個問題。按「送出」請 AI 講解。</p>
         </Notice>
@@ -490,7 +660,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
       inline={inline}
       submitLabel={submitLabel}
       submitText={plan?.kind === 'word' && busy === null ? submitLabel : null}
-      submitDisabled={busy !== null || (plan === null && (loading || (ready && (!canAsk || attachmentBlocked || followWaiting))))}
+      submitDisabled={busy !== null || (plan === null && (loading || (ready && (!canAsk || budgetOut || attachmentBlocked || followWaiting))))}
       busy={busy !== null}
       onSubmit={submit}
       inputRef={inputRef}
@@ -565,6 +735,10 @@ function Conversation({ threadId }: { threadId: string | null }) {
             <AttachedQuestion
               about={attachment}
               state={attachedItem}
+              notice={!ready && !needsAi ? <ChatAccessNotice access={access} about /> : null}
+              canAsk={ready && !budgetOut}
+              unitStatus={unitStatus}
+              onUnitStatus={setUnitStatus}
               onState={setAttachedItem}
               onAnswer={(choice) => setAttachment({ ...attachment, choice })}
               onPick={(question, mode) => {
@@ -584,7 +758,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
                 可以這樣問
               </p>
               <ul aria-label="可以這樣問（按了填進輸入框）" className="divide-y divide-line border-y border-line">
-                {(aiOpen ? [...LOCAL_EXAMPLES, AI_EXAMPLES[subject]] : LOCAL_EXAMPLES).map((q) => (
+                {[...LOCAL_EXAMPLES, ...(withTutor ? [TUTOR_EXAMPLE] : []), ...(aiOpen ? [AI_EXAMPLES[subject]] : [])].map((q) => (
                   <li key={q}>
                     <button
                       type="button"
@@ -634,7 +808,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
             })}
             {localAfter(messages.length)}
           </ol>
-          {followUp && plan === null && <FollowUpUnavailable state={followItem} />}
+          {followUp && plan === null && <FollowUpUnavailable status={followStatus} />}
           {pollError && signedIn && (
             <div className="space-y-2">
               <ErrorMessage view={pollError} />

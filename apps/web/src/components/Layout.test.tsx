@@ -2,6 +2,7 @@
  * 桌機殼層（components/Layout.tsx，設計文件 §3）：側邊欄的收合（只在有滑鼠的裝置）、[ 與 ? 快捷鍵、工作區路由的自動收合、
  * 目前位置、帳號選單，以及手機（< lg）上這些都不作用。路由與頁面的完整測試在 App.test.tsx。
  */
+import { FOUNDATION_OPEN } from '../features/study/open';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
@@ -84,7 +85,7 @@ function emulateTouchOnly() {
 describe('桌機側邊欄', () => {
   const sideNav = () => within(sidebar() as HTMLElement).getByRole('navigation', { name: '主要導覽' });
 
-  it('6 項；目前頁所在的組自動展開，按另一組改開那一組，再按一次收起來', async () => {
+  it('7 項；目前頁所在的組自動展開，按另一組改開那一組，再按一次收起來', async () => {
     const user = userEvent.setup();
     setDesktopViewport();
     renderAt('/cloze');
@@ -110,6 +111,16 @@ describe('桌機側邊欄', () => {
     await user.click(exams);
     expect(exams).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByRole('button', { name: '收合側邊欄' })).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it.each([
+    ['/review/today', '今天的複習'], ['/review', '單元複習'], ['/review/last', '單元複習'], ['/review/ma/exp_log/practice', '單元複習'],
+    ['/foundation', FOUNDATION_OPEN ? '基礎短課' : '基礎能力'], ['/foundation/check/math', FOUNDATION_OPEN ? '基礎短課' : '基礎能力'],
+  ])('%s：目前頁只有「%s」', (path, label) => {
+    setDesktopViewport();
+    renderAt(path);
+    expect(within(sideNav()).getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent)).toEqual([label]);
+    expect(within(sideNav()).getByRole('list', { name: '全站' }).children).toHaveLength(7);
   });
 
   it('底部的選單：設定、關於、主題、鍵盤快捷鍵；Esc 關閉並把焦點還給按鈕', async () => {
@@ -300,6 +311,14 @@ describe('手機（< lg）', () => {
 describe('手機的頂端列與底部導覽', () => {
   const bottomNav = () => screen.getAllByRole('navigation', { name: '主要導覽' }).find((n) => n.hasAttribute('data-bottom-nav')) ?? null;
 
+  it.each(['/review', '/review/today', '/review/last', '/review/ma/exp_log', '/review/ma/exp_log/lesson', '/review/ma/exp_log/practice', '/foundation'])('%s 亮「題型練習」，只亮一格；學習聊天才亮「聊天」', (path) => {
+    const { unmount } = renderAt(path);
+    expect(within(bottomNav() as HTMLElement).getAllByRole('link').filter((a) => a.hasAttribute('aria-current')).map((a) => a.textContent)).toEqual(['題型練習']);
+    unmount();
+    renderAt('/chat');
+    expect(within(bottomNav() as HTMLElement).getByRole('link', { name: '聊天' })).toHaveAttribute('aria-current', 'page');
+  });
+
   it('5 項、沒有「更多」；目前頁屬於哪一項就亮哪一項（中譯英在題型練習、模擬考在歷屆試題）', () => {
     const { unmount } = renderAt('/translation');
     const nav = bottomNav() as HTMLElement;
@@ -407,6 +426,6 @@ describe('計時中離開確認', () => {
     const names = within(nav)
       .getAllByRole('list')
       .map((list) => list.getAttribute('aria-label') ?? document.getElementById(list.getAttribute('aria-labelledby') ?? '')?.textContent);
-    expect(names).toEqual(['全站', '題型練習']);
+    expect(names).toEqual(['全站', '題型練習', '基礎能力']);
   });
 });

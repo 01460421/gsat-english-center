@@ -1,0 +1,427 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "my",
+ "name": "分科數學乙",
+ "units": [
+  {
+   "code": "limit_series",
+   "name": "極限與無窮級數",
+   "order": 1,
+   "skills": [
+    {
+     "id": "seq_converge",
+     "name": "收斂、發散與極限的意義"
+    },
+    {
+     "id": "seq_calc",
+     "name": "數列極限的計算"
+    },
+    {
+     "id": "sigma",
+     "name": "Σ記號、求和公式與部分和"
+    },
+    {
+     "id": "geo_series",
+     "name": "無窮等比級數的收斂與求和"
+    },
+    {
+     "id": "repeating",
+     "name": "循環小數與分數互換"
+    },
+    {
+     "id": "series_model",
+     "name": "把圖形與情境寫成級數或數列極限"
+    },
+    {
+     "id": "func_limit",
+     "name": "函數極限：約分與反求係數"
+    },
+    {
+     "id": "one_sided",
+     "name": "左極限與右極限"
+    },
+    {
+     "id": "continuity",
+     "name": "連續的判斷"
+    },
+    {
+     "id": "func_sym",
+     "name": "奇函數、偶函數與圖形對稱"
+    },
+    {
+     "id": "bound_theorem",
+     "name": "夾擠定理與介值定理"
+    }
+   ]
+  },
+  {
+   "code": "poly_derivative",
+   "name": "多項式微分與應用",
+   "order": 2,
+   "skills": [
+    {
+     "id": "deriv_def",
+     "name": "導數的定義與變化率"
+    },
+    {
+     "id": "diff_rules",
+     "name": "多項式的微分"
+    },
+    {
+     "id": "tangent",
+     "name": "切線方程式"
+    },
+    {
+     "id": "monotone",
+     "name": "遞增、遞減與一階導數"
+    },
+    {
+     "id": "extrema",
+     "name": "極大值與極小值的判定"
+    },
+    {
+     "id": "second_deriv",
+     "name": "二階導數、凹口方向與反曲點"
+    },
+    {
+     "id": "interval_max",
+     "name": "閉區間上的最大值與最小值"
+    },
+    {
+     "id": "cubic_shape",
+     "name": "三次函數的圖形與實根個數"
+    },
+    {
+     "id": "graph_read",
+     "name": "由導函數圖形判讀原函數"
+    },
+    {
+     "id": "optimize",
+     "name": "列式求最佳化"
+    },
+    {
+     "id": "marginal",
+     "name": "成本、收入與利潤的應用"
+    }
+   ]
+  },
+  {
+   "code": "poly_integral",
+   "name": "多項式積分與應用",
+   "order": 3,
+   "skills": [
+    {
+     "id": "riemann_sum",
+     "name": "用長方形的和估計累積量"
+    },
+    {
+     "id": "signed_area",
+     "name": "用有號面積讀定積分"
+    },
+    {
+     "id": "antiderivative",
+     "name": "求多項式的反導函數"
+    },
+    {
+     "id": "ftc_eval",
+     "name": "用微積分基本定理求值"
+    },
+    {
+     "id": "integral_props",
+     "name": "用定積分的性質計算"
+    },
+    {
+     "id": "integral_function",
+     "name": "判斷積分上限函數的增減與圖形"
+    },
+    {
+     "id": "total_change",
+     "name": "由變化率求總變化量"
+    },
+    {
+     "id": "area_between",
+     "name": "求兩圖形所圍的面積"
+    },
+    {
+     "id": "average_value",
+     "name": "求連續函數值的平均"
+    },
+    {
+     "id": "marginal_total",
+     "name": "由邊際函數求總成本與獲利"
+    },
+    {
+     "id": "surplus",
+     "name": "求消費者剩餘與生產者剩餘"
+    },
+    {
+     "id": "param_condition",
+     "name": "由積分條件求未知數"
+    }
+   ]
+  },
+  {
+   "code": "linear_program",
+   "name": "線性規劃",
+   "order": 4,
+   "skills": [
+    {
+     "id": "half_plane",
+     "name": "判斷半平面與代點檢查"
+    },
+    {
+     "id": "region",
+     "name": "畫聯立不等式的區域並找頂點"
+    },
+    {
+     "id": "model",
+     "name": "把情境翻成不等式與目標函數"
+    },
+    {
+     "id": "vertex_method",
+     "name": "用頂點法求最大值與最小值"
+    },
+    {
+     "id": "parallel_line",
+     "name": "用平行線法判斷最佳解位置"
+    },
+    {
+     "id": "multi_opt",
+     "name": "最佳解不只一個"
+    },
+    {
+     "id": "integer_sol",
+     "name": "整數解的處理"
+    },
+    {
+     "id": "param",
+     "name": "含參數的目標函數或區域"
+    },
+    {
+     "id": "ratio_constraint",
+     "name": "倍數與百分率條件"
+    },
+    {
+     "id": "transport",
+     "name": "用兩個未知數表示第三個量與運輸問題"
+    },
+    {
+     "id": "unbounded",
+     "name": "無限延伸區域的最大與最小"
+    }
+   ]
+  },
+  {
+   "code": "complex_poly",
+   "name": "複數與多項式方程式",
+   "order": 5,
+   "skills": [
+    {
+     "id": "i_power",
+     "name": "虛數單位與 i 的次方"
+    },
+    {
+     "id": "arith",
+     "name": "複數的四則運算與相等"
+    },
+    {
+     "id": "conjugate",
+     "name": "共軛複數的性質"
+    },
+    {
+     "id": "plane",
+     "name": "複數平面上的點與加減法"
+    },
+    {
+     "id": "modulus",
+     "name": "複數的絕對值"
+    },
+    {
+     "id": "distance",
+     "name": "用 |z−w| 表示距離"
+    },
+    {
+     "id": "quad_roots",
+     "name": "二次方程式的虛根與判別式"
+    },
+    {
+     "id": "vieta",
+     "name": "根與係數的關係"
+    },
+    {
+     "id": "conj_pair",
+     "name": "實係數方程式的虛根成對"
+    },
+    {
+     "id": "poly_factor",
+     "name": "用根分解多項式、求出全部的根"
+    },
+    {
+     "id": "remainder_sub",
+     "name": "用除式的虛根代入與降次"
+    },
+    {
+     "id": "root_count",
+     "name": "根的總數與圖形"
+    }
+   ]
+  },
+  {
+   "code": "random_variable",
+   "name": "離散型隨機變數",
+   "order": 6,
+   "skills": [
+    {
+     "id": "define",
+     "name": "把結果與規則換成隨機變數的值"
+    },
+    {
+     "id": "pmf",
+     "name": "列機率分布表並求未知機率"
+    },
+    {
+     "id": "prob_event",
+     "name": "由分布求機率與條件機率"
+    },
+    {
+     "id": "expect",
+     "name": "用定義求期望值"
+    },
+    {
+     "id": "decision",
+     "name": "用期望值比較方案與定價"
+    },
+    {
+     "id": "linear",
+     "name": "$aX+b$ 的期望值與標準差"
+    },
+    {
+     "id": "sum_exp",
+     "name": "和的期望值拆開計算"
+    },
+    {
+     "id": "variance",
+     "name": "變異數與標準差"
+    },
+    {
+     "id": "indep",
+     "name": "隨機變數的獨立與變異數相加"
+    },
+    {
+     "id": "trials",
+     "name": "伯努力試驗與重複試驗"
+    },
+    {
+     "id": "staged",
+     "name": "多階段與停止規則"
+    }
+   ]
+  },
+  {
+   "code": "binomial",
+   "name": "二項分布",
+   "order": 7,
+   "skills": [
+    {
+     "id": "bernoulli",
+     "name": "判斷是不是二項分布"
+    },
+    {
+     "id": "exact",
+     "name": "恰好 k 次的機率"
+    },
+    {
+     "id": "at_least",
+     "name": "至少、至多與餘事件"
+    },
+    {
+     "id": "order_run",
+     "name": "順序、連續與排列位置"
+    },
+    {
+     "id": "dist_graph",
+     "name": "讀機率分布表與長條圖"
+    },
+    {
+     "id": "mode",
+     "name": "最可能的成功次數"
+    },
+    {
+     "id": "mean",
+     "name": "二項分布的期望值"
+    },
+    {
+     "id": "var_sd",
+     "name": "變異數、標準差與反求 n、p"
+    },
+    {
+     "id": "linear",
+     "name": "換算成金額、分數或位置"
+    },
+    {
+     "id": "conditional",
+     "name": "獨立與條件機率"
+    },
+    {
+     "id": "judge",
+     "name": "用機率做決定或檢查說法"
+    }
+   ]
+  },
+  {
+   "code": "synthesis",
+   "name": "高一高二綜合",
+   "order": 8,
+   "skills": [
+    {
+     "id": "exp_log",
+     "name": "指數、對數與估算"
+    },
+    {
+     "id": "sequence",
+     "name": "等差、等比數列與遞迴"
+    },
+    {
+     "id": "poly",
+     "name": "餘式定理與二次函數"
+    },
+    {
+     "id": "line_circle",
+     "name": "直線、圓與不等式"
+    },
+    {
+     "id": "trig",
+     "name": "三角與解三角形"
+    },
+    {
+     "id": "vector",
+     "name": "平面向量與內積"
+    },
+    {
+     "id": "space",
+     "name": "空間中的距離與展開"
+    },
+    {
+     "id": "matrix",
+     "name": "矩陣運算與轉移矩陣"
+    },
+    {
+     "id": "counting",
+     "name": "有條件的計數"
+    },
+    {
+     "id": "probability",
+     "name": "條件機率與獨立事件"
+    },
+    {
+     "id": "data",
+     "name": "數據分析與最適直線"
+    },
+    {
+     "id": "transfer",
+     "name": "跨單元轉換"
+    }
+   ]
+  }
+ ]
+}

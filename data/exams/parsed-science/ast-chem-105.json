@@ -1,0 +1,1630 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-chem-105",
+ "exam": "ast",
+ "subject": "chemistry",
+ "year": 105,
+ "session": "regular",
+ "curriculum": "pre108",
+ "title": "105學年度指定科目考試化學考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "chem/105/09-105指考化學試卷定稿.pdf",
+   "sha256": "27dd98d78e3a5ce2f32f87a3fc25cf9e086720254fb508be4c482e53107ea94c"
+  },
+  "answer": {
+   "name": "chem/105/09-105指考選擇題答案(化學).pdf",
+   "sha256": "7472afe6033afbb64936cbf2b671e49f6ea07e1bdb6018b020a2605f9e65833e"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": {
+  "stem": "說明：下列資料，可供回答問題之參考\n一、元素週期表（1～36號元素）\n[[FIG:1]]\n二、理想氣體常數$R=0.08205\\ \\mathrm{L\\ atm\\ K^{-1}mol^{-1}}=8.31\\ \\mathrm{J\\ K^{-1}mol^{-1}}$",
+  "figures": [
+   {
+    "id": "ra",
+    "label": null,
+    "kind": "table_image",
+    "alt": "元素週期表，列出1到36號元素，每格由上而下是原子序、元素符號、原子量。第一週期：第1族1 H 1.0，第18族2 He 4.0。第二週期：第1、2族3 Li 6.9、4 Be 9.0，第13到18族5 B 10.8、6 C 12.0、7 N 14.0、8 O 16.0、9 F 19.0、10 Ne 20.2。第三週期：第1、2族11 Na 23.0、12 Mg 24.3，第13到18族13 Al 27.0、14 Si 28.1、15 P 31.0、16 S 32.1、17 Cl 35.5、18 Ar 40.0。第四週期：第1到18族依序為19 K 39.1、20 Ca 40.1、21 Sc 45.0、22 Ti 47.9、23 V 50.9、24 Cr 52.0、25 Mn 54.9、26 Fe 55.8、27 Co 58.9、28 Ni 58.7、29 Cu 63.5、30 Zn 65.4、31 Ga 69.7、32 Ge 72.6、33 As 74.9、34 Se 79.0、35 Br 79.9、36 Kr 83.8。",
+    "file": "data/exams/figures-science/ast-chem-105/ra.png",
+    "width": 1000,
+    "height": 413,
+    "source": {
+     "page": 1,
+     "bbox_pt": [
+      72,
+      510,
+      524,
+      697
+     ]
+    }
+   }
+  ],
+  "tables": []
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（占80分）",
+   "points": 80,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占20分）",
+   "points": 20,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第20題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得3分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 60,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "由X與Y兩種元素組成的化合物，若化合物中X與Y的質量比是3:1，而X與Y的相對原子量比是12:1，則下列何者是該化合物的化學式？",
+       "options": {
+        "A": "$\\mathrm{XY_4}$",
+        "B": "$\\mathrm{XY_3}$",
+        "C": "$\\mathrm{XY_2}$",
+        "D": "$\\mathrm{X_2Y}$",
+        "E": "$\\mathrm{X_3Y}$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "碘可以形成很多種氧化物，且可具有不同的氧化數。有一種很特殊的碘與氧的化合物稱為碘酸碘。已知其中碘的氧化數分別為+3與+5，則下列何者是碘酸碘的化學式？",
+       "options": {
+        "A": "$\\mathrm{I_2O_3}$",
+        "B": "$\\mathrm{I_3O_5}$",
+        "C": "$\\mathrm{I_3O_6}$",
+        "D": "$\\mathrm{I_4O_5}$",
+        "E": "$\\mathrm{I_4O_9}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": "3-5題為題組",
+     "stem": "圖1表示以乙炔為起始物合成一些簡單有機化合物的反應流程圖。圖中①～⑤表示氧化或還原反應等過程，甲～丁為有機化合物的代號。已知所有反應物以等莫耳數在其適當的反應條件下，均可往箭頭所示的方向進行。試依箭頭所示的方向，推出甲～丁的有機化合物後，回答3-5題。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g3a",
+       "label": "圖1",
+       "kind": "diagram",
+       "alt": "反應流程圖，方框是化合物，箭頭是反應方向。$\\mathrm{HC\\equiv CH}$加$\\mathrm{H_2}$得到甲；$\\mathrm{HC\\equiv CH}$加$\\mathrm{H_2O}$得到乙。甲加$\\mathrm{H_2O}$得到$\\mathrm{C_2H_5OH}$；$\\mathrm{C_2H_5OH}$標示$\\mathrm{-H_2O}$的箭頭得到甲。過程①由甲到乙；過程②由乙到丙；過程③由丙到乙；過程④由乙到$\\mathrm{C_2H_5OH}$；過程⑤由$\\mathrm{C_2H_5OH}$到乙。$\\mathrm{C_2H_5OH}$與丙連線合併後，經標示$\\mathrm{-H_2O}$的箭頭得到丁。丙加$\\mathrm{Ca(OH)_2}$得到$\\mathrm{Ca(CH_3COO)_2}$。",
+       "file": "data/exams/figures-science/ast-chem-105/g3a.png",
+       "width": 1000,
+       "height": 416,
+       "source": {
+        "page": 2,
+        "bbox_pt": [
+         178,
+         411,
+         522,
+         556
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "代號乙是什麼化合物？",
+       "options": {
+        "A": "$\\mathrm{CH_3OH}$",
+        "B": "$\\mathrm{CH_3CHO}$",
+        "C": "$\\mathrm{CH_3COOH}$",
+        "D": "$\\mathrm{C_2H_5OC_2H_5}$",
+        "E": "$\\mathrm{CH_3COOC_2H_5}$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "代號丁是什麼化合物？",
+       "options": {
+        "A": "$\\mathrm{CH_3OH}$",
+        "B": "$\\mathrm{CH_3CHO}$",
+        "C": "$\\mathrm{CH_3COOH}$",
+        "D": "$\\mathrm{C_2H_5OC_2H_5}$",
+        "E": "$\\mathrm{CH_3COOC_2H_5}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "過程①～⑤中，哪些屬於氧化反應？",
+       "options": {
+        "A": "①②",
+        "B": "②③",
+        "C": "③⑤",
+        "D": "①②⑤",
+        "E": "②③⑤"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_redox"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "利用電子組態可以描述原子的特性。下列有關電子組態的敘述，何者正確？\n（甲）C原子的基態，其電子組態為$\\mathrm{1s^2\\,2s^2\\,2p^2}$\n（乙）Ne原子的激發態，其電子組態<u><b>不可能</b></u>是$\\mathrm{1s^2\\,2s^2\\,2p^5\\,3s^1}$\n（丙）Mn原子的基態和$\\mathrm{Mn^{2+}}$離子的基態皆具有未成對電子",
+       "options": {
+        "A": "只有甲",
+        "B": "只有乙",
+        "C": "乙與丙",
+        "D": "甲與丙",
+        "E": "甲與乙"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_atomic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "某純物質具有下列特性：\n（1）沸點在高壓環境下會比一大氣壓時的高\n（2）三相點的溫度比正常熔點的溫度高\n依據上述特性，下列何者為此物質的三相圖？",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "B",
+       "options_figures": {
+        "A": {
+         "id": "o7a",
+         "label": null,
+         "kind": "chart",
+         "alt": "相圖，橫軸是溫度（K），標示0與100；縱軸是壓力（大氣壓），標示1。三條線交於一點：一條由縱軸低壓處緩緩上升到交點；一條由交點向右上彎，在1大氣壓時溫度為100；一條由交點往右上斜，在1大氣壓時溫度約為0，交點在0的左側。沿1大氣壓由左到右，三個區域依序標示固相、液相、氣相。",
+         "file": "data/exams/figures-science/ast-chem-105/o7a.png",
+         "width": 434,
+         "height": 328,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           100.5,
+           174.5,
+           225.5,
+           270
+          ]
+         }
+        },
+        "B": {
+         "id": "o7b",
+         "label": null,
+         "kind": "chart",
+         "alt": "相圖，橫軸是溫度（℃），標示0與100；縱軸是壓力（大氣壓），標示1。三條線交於一點：一條由縱軸低壓處緩緩上升到交點；一條由交點向右上彎，在1大氣壓時溫度為100；一條由交點往左上斜，在1大氣壓時溫度約為0，交點在0的右側。沿1大氣壓由左到右，三個區域依序標示固相、液相、氣相。",
+         "file": "data/exams/figures-science/ast-chem-105/o7b.png",
+         "width": 436,
+         "height": 328,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           254,
+           174.2,
+           380,
+           270
+          ]
+         }
+        },
+        "C": {
+         "id": "o7c",
+         "label": null,
+         "kind": "chart",
+         "alt": "相圖，橫軸是溫度（℃），標示0與100；縱軸是壓力（大氣壓），標示1。三條線交於一點：一條由縱軸低壓處緩緩上升到交點；一條由交點向右上彎，在1大氣壓時溫度為100；一條由交點往右上斜，在1大氣壓時溫度約為0，交點在0的左側。沿1大氣壓由左到右，三個區域依序標示固相、液相、氣相。",
+         "file": "data/exams/figures-science/ast-chem-105/o7c.png",
+         "width": 435,
+         "height": 329,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           404.5,
+           174,
+           531,
+           270
+          ]
+         }
+        },
+        "D": {
+         "id": "o7d",
+         "label": null,
+         "kind": "chart",
+         "alt": "相圖，橫軸是溫度（K），標示0與100；縱軸是壓力（大氣壓），標示1。三條線交於一點：一條由縱軸低壓處緩緩上升到交點；一條由交點向右上彎，在1大氣壓時溫度為100；一條由交點往左上斜，在1大氣壓時溫度約為0，交點在0的右側。沿1大氣壓由左到右，三個區域依序標示固相、液相、氣相。",
+         "file": "data/exams/figures-science/ast-chem-105/o7d.png",
+         "width": 433,
+         "height": 319,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           100.5,
+           284,
+           225.5,
+           377
+          ]
+         }
+        },
+        "E": {
+         "id": "o7e",
+         "label": null,
+         "kind": "chart",
+         "alt": "相圖，橫軸是溫度（℃），標示0與100；縱軸是壓力（大氣壓），標示1。三條線交於一點：一條由縱軸低壓處緩緩上升到交點；一條由交點向右上彎，在1大氣壓時溫度為100；一條由交點往左上斜，在1大氣壓時溫度約為0，交點在0的右側。沿1大氣壓由左到右，三個區域依序標示液相、氣相、固相。",
+         "file": "data/exams/figures-science/ast-chem-105/o7e.png",
+         "width": 434,
+         "height": 321,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           253.5,
+           284,
+           380,
+           377
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_states"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "甲、乙、丙、丁、戊為五種有機化合物的代號。已知甲可作為抗凍劑，乙可進行酯化反應，丙可還原生成二級醇，丁可做為麻醉劑，且其沸點高低的排列順序為甲＞乙＞丙＞丁＞戊。若五種化合物依甲、乙、丙、丁、戊順序排列，則下列哪一排列正確？",
+       "options": {
+        "A": "乙醇、乙酸、乙烷、乙醚、丙酮",
+        "B": "乙烷、乙酸、乙醇、丙酮、乙醚",
+        "C": "乙酸、乙二醇、丙酮、乙烷、乙醚",
+        "D": "乙二醇、乙酸、丙酮、乙醚、乙烷",
+        "E": "乙二醇、乙酸、乙醚、丙酮、乙烷"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "有一單質子弱酸（HX）的鈉鹽NaX，已知0.20 M的NaX溶液之pH值為10。現擬以HX和NaX混合配製pH值為6.0的緩衝溶液，則此緩衝溶液中$[\\mathrm{X^-}]/[\\mathrm{HX}]$的比值最接近下列哪一數字？",
+       "options": {
+        "A": "0.20",
+        "B": "0.50",
+        "C": "1.0",
+        "D": "2.0",
+        "E": "5.0"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_acid_base"
+        ]
+       },
+       "out_of_syllabus": "現行課程不教鹽類水解的計算，這題要先由NaX溶液的pH值算出HX的解離常數。",
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "以二鉻酸鉀滴定未知濃度的亞鐵離子酸性水溶液時，常以二苯胺磺酸鈉作為指示劑。其中，二苯胺磺酸根離子作為指示劑的變色原理如下式所示：\n[[FIG:1]]\n在此條件下，下列有關（甲）鉻離子、（乙）亞鐵離子與（丙）二苯胺磺酸根離子之間還原力的比較，哪一項正確？",
+       "options": {
+        "A": "甲＞乙＞丙",
+        "B": "乙＞丙＞甲",
+        "C": "丙＞甲＞乙",
+        "D": "丙＞乙＞甲",
+        "E": "乙＞甲＞丙"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f10a",
+         "label": null,
+         "kind": "structure",
+         "alt": "上下兩個結構式，中間以向下的箭頭相連。上方標示「無色」：四個苯環排成一列，由左到右依序是$\\mathrm{{}^{-}O_3S}$、苯環、NH、苯環、苯環、NH、苯環、$\\mathrm{SO_3^-}$，中間兩個苯環以單鍵相連，各取代基都在苯環的對位。下方標示「紫紅色」：由左到右依序是$\\mathrm{{}^{-}O_3S}$、苯環、N、六員環、六員環、N、苯環、$\\mathrm{SO_3^-}$，N與中間的六員環以雙鍵相連，中間兩個六員環之間也是雙鍵，這兩個六員環各剩兩個環內雙鍵；右側另有$\\mathrm{+\\,2H^++2e^-}$。",
+         "file": "data/exams/figures-science/ast-chem-105/f10a.png",
+         "width": 1000,
+         "height": 351,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           149,
+           605,
+           473,
+           723
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "王同學在定溫下，進行氣體平衡反應的實驗，想利用實驗數據求得反應的平衡常數。所使用的氣體為$\\mathrm{NO_2}$與$\\mathrm{N_2O_4}$，其初始的濃度及經過一段時間後，到達平衡時的濃度如表1所示。\n[[TABLE:1]]\n試問下列哪一數字最接近$\\mathrm{N_2O_4(g)\\rightleftharpoons2NO_2(g)}$反應的平衡常數？",
+       "options": {
+        "A": "11.7",
+        "B": "7.56",
+        "C": "$9.7\\times10^{-1}$",
+        "D": "$8.5\\times10^{-2}$",
+        "E": "$4.7\\times10^{-3}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_equilibrium"
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表1",
+         "kind": "data",
+         "header_rows": 2,
+         "rows": [
+          [
+           "實驗＼氣體",
+           "初始濃度（M）",
+           "",
+           "平衡濃度（M）",
+           ""
+          ],
+          [
+           "",
+           "$[\\mathrm{NO_2}]$",
+           "$[\\mathrm{N_2O_4}]$",
+           "$[\\mathrm{NO_2}]$",
+           "$[\\mathrm{N_2O_4}]$"
+          ],
+          [
+           "1",
+           "0.00",
+           "0.67",
+           "0.055",
+           "0.64"
+          ],
+          [
+           "2",
+           "0.05",
+           "0.45",
+           "0.046",
+           "0.45"
+          ],
+          [
+           "3",
+           "0.03",
+           "0.50",
+           "0.048",
+           "0.49"
+          ],
+          [
+           "4",
+           "0.20",
+           "0.00",
+           "0.02",
+           "0.09"
+          ]
+         ],
+         "merges": [
+          [
+           0,
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           1,
+           1,
+           2
+          ],
+          [
+           0,
+           3,
+           1,
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "圖2為一級反應$\\mathrm{A\\rightarrow B}$的反應物濃度與時間的關係圖。圖3為反應速率與反應物濃度的關係圖。\n[[FIG:1]]\n[[FIG:2]]\n試問哪兩條關係線能正確描述此一級反應？",
+       "options": {
+        "A": "甲與己",
+        "B": "乙與庚",
+        "C": "丙與戊",
+        "D": "丙與己",
+        "E": "甲與庚"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_kinetics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f12a",
+         "label": "圖2",
+         "kind": "chart",
+         "alt": "反應物A的濃度隨時間變化。橫軸是時間，縱軸是反應物濃度$[\\mathrm{A}]$，沒有刻度。三條線從縱軸上同一點出發：甲是水平直線；乙是向右下的斜直線，降到橫軸；丙是曲線，起初下降很快，之後越來越平緩，最後接近橫軸。",
+         "file": "data/exams/figures-science/ast-chem-105/f12a.png",
+         "width": 683,
+         "height": 409,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           91,
+           342.5,
+           290,
+           461
+          ]
+         }
+        },
+        {
+         "id": "f12b",
+         "label": "圖3",
+         "kind": "chart",
+         "alt": "反應速率隨反應物濃度變化。橫軸是反應物濃度$[\\mathrm{A}]$，縱軸是反應速率$\\frac{\\Delta[\\mathrm{A}]}{\\Delta t}$，沒有刻度。三條線從縱軸上同一點出發：戊是水平直線；己是向右下的斜直線，降到橫軸；庚是曲線，起初陡降，之後接近水平並靠近橫軸。",
+         "file": "data/exams/figures-science/ast-chem-105/f12b.png",
+         "width": 726,
+         "height": 407,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           322,
+           342.5,
+           532,
+           461
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g11",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "圖4中甲、乙、丙三條曲線，為氣體分子的運動速率與相對分子數目的分布關係。若根據圖4，則下列敘述，哪一項正確？\n[[FIG:1]]",
+       "options": {
+        "A": "若曲線代表三種不同氣體分子，在同溫下的分子運動速率分布，則丙的平均動能最大",
+        "B": "若曲線代表三種不同氣體分子，在同溫下的分子運動速率分布，則甲一定是雙原子分子",
+        "C": "若曲線代表三種不同氣體分子，在同溫下的分子運動速率分布，則平均速率的大小依序為甲＞乙＞丙",
+        "D": "若曲線代表氮氣在三種不同溫度的分子運動速率分布，則甲的平均動能最高",
+        "E": "若曲線代表氮氣在三種不同溫度的分子運動速率分布，則甲的溫度最低"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_states"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f13a",
+         "label": "圖4",
+         "kind": "chart",
+         "alt": "橫軸是速率，縱軸是相對分子數目，沒有刻度。甲、乙、丙三條曲線都從原點上升，到最高點後下降，並在高速率處趨近橫軸。最高點的高度是甲最高、乙次之、丙最低；最高點對應的速率是甲最小、乙居中、丙最大。丙的曲線最寬，向高速率處延伸最遠。",
+         "file": "data/exams/figures-science/ast-chem-105/f13a.png",
+         "width": 658,
+         "height": 456,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           335,
+           576,
+           527,
+           708
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g12",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列反應是製造氫氣的重要方法之一\n$\\mathrm{CH_4(g)+H_2O(g)\\xrightleftharpoons{Ni,\\ 700\\ K}CO(g)+3H_2(g)}\\quad\\Delta H<0$\n當反應達平衡後，若改變此反應的條件，則下列有關反應平衡位置移動的敘述，哪一個正確？",
+       "options": {
+        "A": "增加壓力，平衡向產物方向移動",
+        "B": "將溫度提高，平衡向反應物方向移動",
+        "C": "加入鈍氣，平衡向反應物方向移動",
+        "D": "增加Ni的量，平衡向反應物方向移動",
+        "E": "將$\\mathrm{H_2O(g)}$完全移除，不會改變平衡位置"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_equilibrium"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g13",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列有關三種化合物$\\mathrm{CH_2O}$、$\\mathrm{C_2H_4O_2}$（乙酸）和$\\mathrm{C_6H_{12}O_6}$（葡萄糖）的敘述，何者正確？",
+       "options": {
+        "A": "三者互為同分異構物",
+        "B": "三者含碳的質量百分率相同",
+        "C": "三者皆可與鋅粉反應，產生氫氣",
+        "D": "三者皆可與斐林試劑反應，產生紅色沉澱",
+        "E": "三者與硝酸銀的氨水溶液反應，均產生銀鏡反應"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_biopolymer",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g14",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列哪一個分子具$\\mathrm{sp^3}$混成軌域，且其鍵角最小？",
+       "options": {
+        "A": "$\\mathrm{BeCl_2}$",
+        "B": "$\\mathrm{BCl_3}$",
+        "C": "$\\mathrm{CH_4}$",
+        "D": "$\\mathrm{H_2O}$",
+        "E": "$\\mathrm{NH_3}$"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g15",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "工業上利用電解氧化鋁的方式來製備鋁金屬，若要生產54克的鋁金屬約需要多少庫侖的電量？",
+       "options": {
+        "A": "$1.9\\times10^5$",
+        "B": "$2.9\\times10^5$",
+        "C": "$5.8\\times10^5$",
+        "D": "$1.2\\times10^6$",
+        "E": "$1.5\\times10^6$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g16",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "假設原子序119的新元素Q為一穩定元素，則根據化學元素的週期性，可預測Q的性質。下列有關Q的敘述，哪一項正確？（提示：氙與氡的原子序分別為54與86，氙、氡與氪同族）",
+       "options": {
+        "A": "Q為非金屬元素",
+        "B": "Q與水反應形成QOH",
+        "C": "Q與水反應產生氧氣",
+        "D": "Q所形成的碳酸鹽，其化學式為$\\mathrm{QCO_3}$",
+        "E": "Q形成$\\mathrm{Q^-}$陰離子的電子組態與惰性元素相同"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_atomic",
+         "chem_inorganic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g17",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "將固態碳與氣態二氧化碳在1.0升的密閉容器中加熱至1160 K，可形成一氧化碳。在反應過程中每兩小時測量系統總壓力，如圖5。反應式如下：\n$\\mathrm{C(s)+CO_2(g)\\rightleftharpoons2CO(g)}$\n當反應達成平衡時，仍有固態碳殘留於容器中。\n假設$\\mathrm{CO_2}$及CO均為理想氣體，根據上述資料，則下列敘述何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "反應達成平衡時，$\\mathrm{CO_2}$與CO的莫耳數比為1:2",
+        "B": "反應達成平衡時，$\\mathrm{CO_2}$與CO的總莫耳數為0.053莫耳",
+        "C": "反應達成平衡時，CO的分壓為3.37 atm",
+        "D": "此反應的平衡常數$K_p$約為27.9",
+        "E": "若在相同容器中，改注入各0.0263莫耳的$\\mathrm{CO_2}$及CO的氣體，當反應達成平衡時，$\\mathrm{CO_2}$氣體的莫耳數將增加"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_equilibrium",
+         "chem_states"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f19a",
+         "label": "圖5",
+         "kind": "chart",
+         "alt": "橫軸是反應時間（小時），由0.0到10.0；縱軸是容器內總壓力（atm），由4.50到9.00。圖中有六個資料點，附註的數字為總壓力（atm）：0小時5.00，2小時6.26，4小時7.09，6小時7.75，8小時8.37，10小時8.37。",
+         "file": "data/exams/figures-science/ast-chem-105/f19a.png",
+         "width": 792,
+         "height": 553,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           303,
+           567,
+           533,
+           728
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g18",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 20,
+       "label": "20",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列哪一個現象或事實與分子間作用力的大小<u><b>無關</b></u>？",
+       "options": {
+        "A": "水滴在玻片上呈現半球形",
+        "B": "$\\mathrm{Br_2}$與ICl兩者分子量相近，但ICl沸點較高",
+        "C": "銀飾在空氣中會慢慢失去光澤",
+        "D": "碘的沸點高於氯的沸點",
+        "E": "正戊烷的沸點比新戊烷高"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第21題至第25題，每題有5個選項，其中至少有一個是正確的選項。請將正確選項畫記在答案卡之「選擇題答案區」。各題之選項獨立判定，所有選項均答對者，得4分；答錯1個選項者，得2.4分；答錯2個選項者，得0.8分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 21,
+       "label": "21",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "下列哪些選項中的兩組操作，產生相同的氣體？",
+       "options": {
+        "A": "消毒傷口塗上雙氧水；加熱氯酸鉀與二氧化錳",
+        "B": "檸檬汁加小蘇打；鹽酸滴入大理石",
+        "C": "浴廁清潔劑（鹽酸）加漂白水；金屬鈉加水",
+        "D": "鹽酸滴入鋅粉；電解濃食鹽水陽極產生的氣體",
+        "E": "汽水加食鹽；水滴入電石"
+       },
+       "answer": [
+        "A",
+        "B"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_redox",
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "在高中化學實驗室，進行滴定或合成等實驗時，下列哪些是安全且正確的實驗操作？",
+       "options": {
+        "A": "進行滴定前，先用去離子水清洗滴定管後，即可將待滴定物倒入管內開始滴定",
+        "B": "在玻璃管上套橡皮管時，可先用水濕潤玻璃管",
+        "C": "氫氧化鈉溶液配製後，可將其置於玻璃瓶中長期存放",
+        "D": "高溫的反應產物，應等其冷卻後，再測量產物質量",
+        "E": "具高揮發性的溶液加熱時，使用水浴法以避免直接加熱造成危險"
+       },
+       "answer": [
+        "B",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 23,
+       "label": "23",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "將瘦肉精添加於豬隻等動物飼料中，可以促進蛋白質合成，增加動物的瘦肉量，少長脂肪。瘦肉精之一的萊克多巴胺的結構式，如圖6，分子量為$301\\ \\mathrm{g\\ mol^{-1}}$，對於水的溶解度為$4100\\ \\mathrm{mg\\ L^{-1}}$。萊克多巴胺原先是研發作為氣喘用藥，但未通過美國食品藥物管理局（FDA）的人體實驗。但允許在飼料中添加，瘦肉精的安全殘留量，則常參考FDA標準。下列與瘦肉精相關的敘述，哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "萊克多巴胺的分子式為$\\mathrm{C_{18}H_{22}NO_3}$",
+        "B": "萊克多巴胺的結構具有酚基與胺基",
+        "C": "萊克多巴胺在美國可以少量用於治療氣喘病",
+        "D": "萊克多巴胺對於水的溶解度，比食鹽易溶約10倍",
+        "E": "添加18.5克的萊克多巴胺於每噸飼料中，其量等於18.5 ppm"
+       },
+       "answer": [
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_solutions"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f23a",
+         "label": "圖6",
+         "kind": "structure",
+         "alt": "以鍵線式表示的結構。左邊的苯環接一個OH，在這個OH的對位接一條碳鏈：依序是兩個只畫成轉折點的碳，再接第三個碳，第三個碳上另有一條向左上的短鍵（末端沒有標示），並與NH的N相連。N的另一側接一個只畫成轉折點的碳，再接一個帶有OH的碳，這個碳接右邊的苯環，苯環在對位再接一個OH。",
+         "file": "data/exams/figures-science/ast-chem-105/f23a.png",
+         "width": 747,
+         "height": 201,
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           316,
+           565,
+           532,
+           625
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "在某實驗中，先於燒杯內倒入4毫升的0.1 M $\\mathrm{[Ni(H_2O)_6]^{2+}}$水溶液後，緩緩加入16毫升的0.05 M的乙二胺（en）水溶液。假設完全反應後，$\\mathrm{[Ni(H_2O)_6]^{2+}}$與乙二胺皆無剩餘，則產生化合物甲與水。下列有關化合物甲與相關的敘述，哪些正確？（已知乙二胺為雙牙基）",
+       "options": {
+        "A": "含有一個en配位基",
+        "B": "含有兩個$\\mathrm{H_2O}$配位基",
+        "C": "鎳的氧化數為+2",
+        "D": "鎳離子的配位數為4",
+        "E": "反應物$\\mathrm{[Ni(H_2O)_6]^{2+}}$具有顏色"
+       },
+       "answer": [
+        "B",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 25,
+       "label": "25",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "在氧化還原滴定實驗中，先用草酸鈉標定過錳酸鉀溶液的濃度，再以標定後的過錳酸鉀溶液測定未知試樣中亞鐵離子的含量。下列有關該實驗的敘述，哪些正確？",
+       "options": {
+        "A": "須精稱乾燥草酸鈉的質量，以得知其準確的莫耳數",
+        "B": "標定後的過錳酸鉀溶液，必須儲存於褐色瓶中，且避免光照",
+        "C": "標定過程中，過錳酸鉀為還原劑，草酸鈉為氧化劑",
+        "D": "在標定過錳酸鉀溶液時，標定一次即可精確求得其濃度，無須進行多次再求平均的方式",
+        "E": "以標定後的過錳酸鉀溶液滴定待測樣品中的亞鐵離子，至溶液淡紫色不消失，即為滴定終點"
+       },
+       "answer": [
+        "A",
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分：非選擇題",
+   "instructions": "本部分共有三大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二、三）與子題號（1、2、……），作答時不必抄題。計算題必須寫出計算過程，最後答案應連同單位劃線標出。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "第一大題",
+     "stem": "張老師給了學生五種水溶液：$\\mathrm{H_2SO_4}$、NaOH、$\\mathrm{CaCl_2}$、$\\mathrm{Cu(NO_3)_2}$、$\\mathrm{Na_2CO_3}$與一小瓶金屬粉末，請學生以實驗結果表示這些物質之間的關係。學生交了一份報告：如圖7。圖中的每一連線兩端的物質兩兩相加，均會有明顯的化學反應，其中：\n[[FIG:1]]\n（1）連線1與連線9均會產生氫氣。\n（2）連線2會產生二氧化碳。\n（3）除了連線1,2,7,9以外，其他連線均會產生沉澱。\n（4）另外，張老師說X原子具有$\\mathrm{d^{10}}$的電子組態，若將X溶於稀硝酸後，與硫化鈉溶液作用，亦即X離子與硫離子會產生白色沉澱：$\\mathrm{X^{2+}(aq)+S^{2-}(aq)\\rightarrow XS(s)}$\n試回答下列問題（每一子題2分，共8分）：",
+     "figures": [
+      {
+       "id": "g26a",
+       "label": "圖7",
+       "kind": "diagram",
+       "alt": "六個方框排成兩列，上列由左到右是X、Y、Z，下列由左到右是U、V、W，方框之間有九條標了數字的連線：1連X與Y；2連Y與Z；3連Z與W；4連V與W；5連U與V；6連X與U；7連Y與V；8連Y與W；9連X與V。",
+       "file": "data/exams/figures-science/ast-chem-105/g26a.png",
+       "width": 790,
+       "height": 300,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         304,
+         540,
+         532,
+         629
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 26,
+       "label": "一、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出X的元素符號。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_atomic",
+         "chem_redox"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 27,
+       "label": "一、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出Y的中文名稱。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_acid_base"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 28,
+       "label": "一、3",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出連線3反應的<u>離子反應式</u>，並註明各物質的狀態。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_stoichiometry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 29,
+       "label": "一、4",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出連線6反應的<u>離子反應式</u>，並註明各物質的狀態。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_inorganic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "第二大題",
+     "stem": "在500 mL的平底燒瓶內，倒入濃度均為2%的葡萄糖與氫氧化鈉的水溶液各150 mL，然後滴入亞甲藍液（氧化還原指示劑）數滴，亦即燒瓶並沒裝滿溶液。蓋緊瓶蓋後搖一搖燒瓶，溶液立即呈現藍色，如圖8的（a）。然後操作下列實驗：\n[[FIG:1]]\n（1）將藍色溶液的燒瓶靜置於桌上，數分鐘後溶液變為無色透明，如圖8的（b）所示。這是「亞甲藍」還原為「無色亞甲藍」。\n（2）搖動燒瓶（b）無色亞甲藍溶液數次後，溶液立即變回藍色，在此過程中，不見有任何氣泡。\n如此上述實驗（1）與（2），可輪流操作，溶液會由藍色變為無色，再由無色變為藍色。",
+     "figures": [
+      {
+       "id": "g30a",
+       "label": "圖8",
+       "kind": "diagram",
+       "alt": "左邊是（a）：塞緊瓶塞的燒瓶傾斜搖動，瓶內溶液標示藍色，液面上方留有空間；右邊是（b）：塞緊瓶塞的燒瓶直立靜置，瓶內溶液標示無色，液面上方留有空間。兩瓶之間有一對方向相反的箭號，由（a）到（b）標示「靜置」，由（b）到（a）標示「搖動」。下方另有一對箭號，由亞甲藍到無色亞甲藍標示「還原」，由無色亞甲藍到亞甲藍標示「氧化」。",
+       "file": "data/exams/figures-science/ast-chem-105/g30a.png",
+       "width": 663,
+       "height": 422,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         321.5,
+         108.5,
+         514,
+         231
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 30,
+       "label": "二、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出實驗（1）還原反應的還原劑。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_biopolymer"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 31,
+       "label": "二、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出實驗（2），當搖動燒瓶，使無色亞甲藍氧化為藍色亞甲藍反應的氧化劑。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": "第三大題",
+     "stem": "本題為化學在醫藥上偉大貢獻的實例。2015年諾貝爾生醫獎頒給青蒿素的研究，因其是現今抗瘧疾最佳的藥物。化學家自傳統的中藥材黃花蒿中提取出青蒿素，並以其為起始物製成一系列衍生物，以獲得更高藥效。青蒿素的化學構造如圖9之A化合物，其具有藥效的主因是含有一種罕見於天然物的官能基。將青蒿素A在特定的條件下進行加氫還原，可得到二氫青蒿素B。若將化合物B與試劑甲在適當條件下進行酯化反應，可得到化合物C。另一方面，若將化合物B與試劑乙在適當條件下進行反應，可得到化合物D。使用青蒿素及這些衍生物的聯合療法，就成為現今全世界治療惡性瘧原蟲瘧疾的標準方法。\n[[FIG:1]]\n根據這些敘述，回答下列問題（每一子題2分，共8分）：",
+     "figures": [
+      {
+       "id": "g32a",
+       "label": "圖9",
+       "kind": "structure",
+       "alt": "四個以鍵線式表示的結構，由左到右是A、B、C、D，彼此的稠合環骨架相同，只有最下方的碳不同。骨架的寫法如下，未標示的環上碳以編號表示：碳1接$\\mathrm{CH_3}$、一個O（記為O①）、一個O（記為O③），並接碳2；碳2接碳3，碳3接碳4；碳4標示H，接碳5與碳9；碳5接$\\mathrm{CH_3}$與碳6；碳6接碳7，碳7接碳8；碳8標示H，接碳9與碳10；碳9另外接O②與碳12；O①與O②直接相連；碳12標示H，接O③與O④；碳10接$\\mathrm{CH_3}$與碳11；碳11接O④，成為六員環。以上的鍵都是單鍵。A的碳11以雙鍵接一個O；B的碳11標示H，並接OH；C的碳11標示H，並接一個O，這個O再接一條碳鏈$\\mathrm{-C(=O)-CH_2-CH_2-CH_2-CH_2-C(=O)-OH}$；D的碳11標示H，並接一個O，這個O再接$\\mathrm{CH_3}$。",
+       "file": "data/exams/figures-science/ast-chem-105/g32a.png",
+       "width": 1000,
+       "height": 244,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         98,
+         490.5,
+         521,
+         596
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 32,
+       "label": "三、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "畫出青蒿素構造中的一個罕見於天然物，且較不穩定的化學鍵。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_bonding"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 33,
+       "label": "三、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出由青蒿素A製備二氫青蒿素B，青蒿素A中被還原的官能基名稱。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_redox"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 34,
+       "label": "三、3",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出由化合物B製備得到化合物C，所加入試劑甲的化學名稱。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 35,
+       "label": "三、4",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "化合物D的分子中，具有多少個三級碳。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [
+   "第19題的「1160K」、第23題選項(E)的「18.5ppm」、第24題的「0.1M」與第二大題的「500mL」「150mL」，題本數字與單位之間沒有空格，這裡統一加一個空格。"
+  ],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

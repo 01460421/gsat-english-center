@@ -14,6 +14,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊。 */
 export const SCIENCE_DATA_SCRIPT = fileURLToPath(import.meta.url);
@@ -30,8 +31,8 @@ const SUBJECT_IDS = {
   biology: { prefix: 'ast-bio', exam: 'ast' },
 };
 const SUBJECT_ORDER = Object.keys(SUBJECT_IDS);
-/** 和 src/features/science/data.ts 相同。 */
-export const SCIENCE_PAPER_ID_PATTERN = /^(?:gsat-nat|ast-(?:phy|chem|bio))-\d{2,3}$/;
+/** 和 src/features/science/data.ts 相同；結尾的 r 是補考（109r）。 */
+export const SCIENCE_PAPER_ID_PATTERN = /^(?:gsat-nat-\d{2,3}|ast-(?:phy|chem|bio)-\d{2,3}r?)$/;
 const FIELDS = ['physics', 'chemistry', 'biology', 'earth_science'];
 const SECTION_TYPES = new Set(['single', 'multi', 'choice', 'mixed']);
 const ITEM_TYPES = new Set(['single', 'multi', 'constructed']);
@@ -95,7 +96,7 @@ function outFigure(fig, paperId, at, ctx) {
 const outFigures = (figures, paperId, at, ctx) => list(figures, `${at} 的 figures`).map((f) => outFigure(f, paperId, at, ctx));
 
 /**
- * 一份卷子的前端檔。levels：題號 → 詳解檔標的難度。
+ * 一份卷子的前端檔。levels：no → 詳解檔標的難度（101–110 的非選擇題 label 是「一、1」，詳解檔用 no 對）。
  * @param {unknown} raw @param {string} file @param {Context} ctx @param {ReadonlyMap<string, unknown>} [levels]
  */
 export function sciencePaperDetail(raw, file, ctx, levels = new Map()) {
@@ -106,7 +107,10 @@ export function sciencePaperDetail(raw, file, ctx, levels = new Map()) {
   check(typeof id === 'string' && SCIENCE_PAPER_ID_PATTERN.test(id), `${at}：id 格式不對`);
   check(path.basename(file) === `${id}.json`, `${at}：檔名要和 id 相同`);
   const expected = SUBJECT_IDS[/** @type {keyof typeof SUBJECT_IDS} */ (String(raw.subject))];
-  check(expected !== undefined && id === `${expected.prefix}-${String(raw.year)}` && raw.exam === expected.exam, `${at}：id、exam、year 與 subject 不一致`);
+  check(
+    expected !== undefined && id === `${expected.prefix}-${String(raw.year)}${raw.session === 'makeup' ? 'r' : ''}` && raw.exam === expected.exam,
+    `${at}：id、exam、year、session 與 subject 不一致`,
+  );
   const found = bannedKeys(raw);
   check(found.size === 0, `${at} 含有不能公開的欄位：${[...found].join('、')}`);
   const labels = new Set();
@@ -127,7 +131,7 @@ export function sciencePaperDetail(raw, file, ctx, levels = new Map()) {
             check(FIELDS.includes(String(it.field)), `${where}：field 不對`);
             check(isObject(it.tags) && Array.isArray(it.tags.units) && it.tags.units.length > 0, `${where}：沒有單元`);
             /** @type {JsonObject} */
-            const out = { ...it, level: levels.get(it.label) ?? null, figures: outFigures(it.figures, id, where, ctx) };
+            const out = { ...it, level: levels.get(String(it.no)) ?? null, figures: outFigures(it.figures, id, where, ctx) };
             if (isObject(it.options_figures)) {
               out.options_figures = Object.fromEntries(Object.entries(it.options_figures).map(([k, f]) => [k, outFigure(f, id, `${where}(${k})`, ctx)]));
             }
@@ -146,6 +150,7 @@ export function sciencePaperDetail(raw, file, ctx, levels = new Map()) {
     subject: String(raw.subject),
     year: Number(raw.year),
     session: raw.session,
+    ...(raw.curriculum !== undefined && { curriculum: raw.curriculum }),
     title: raw.title,
     time_minutes: raw.time_minutes,
     full_score: raw.full_score,
@@ -172,7 +177,8 @@ export function sciencePaperSummary(d, solutionCount) {
     if (it.type === 'constructed') manualMax += Number(it.points);
     else autoMax += Number(it.points);
     fields[String(it.field)] = (fields[String(it.field)] ?? 0) + 1;
-    for (const u of /** @type {{ units: string[] }} */ (it.tags).units) units[u] = (units[u] ?? 0) + 1;
+    // 依主題挑歷屆題不收超出現行課程的題目（shared 的 scienceInSyllabus），題數也不算。
+    if (it.out_of_syllabus === undefined) for (const u of /** @type {{ units: string[] }} */ (it.tags).units) units[u] = (units[u] ?? 0) + 1;
     if (isObject(it.stats) && typeof it.stats.P === 'number') hasStats = true;
   }
   return {
@@ -181,6 +187,7 @@ export function sciencePaperSummary(d, solutionCount) {
     subject: d.subject,
     year: d.year,
     session: d.session,
+    ...(d.curriculum !== undefined && { curriculum: d.curriculum }),
     title: d.title,
     time_minutes: d.time_minutes,
     full_score: d.full_score,
@@ -198,7 +205,7 @@ export function sciencePaperSummary(d, solutionCount) {
 }
 
 /**
- * 一份卷子的本站詳解：題號 → 詳解。解題者的作答與核對備註只給維護者看，不輸出；checked＝兩次獨立解題一致，或重解後已經釐清。
+ * 一份卷子的本站詳解：no → 詳解（buildScienceData 再換成以題號 label 為鍵）。解題者的作答與核對備註只給維護者看，不輸出；checked＝兩次獨立解題一致，或重解後已經釐清。
  * @param {unknown} raw @param {string} file @param {string} paperId @param {(f: string) => string} relative
  * @returns {Record<string, JsonObject>}
  */
@@ -215,6 +222,8 @@ export function scienceSolutions(raw, file, paperId, relative) {
     const key = String(s.no);
     check(out[key] === undefined, `${at} 第 ${key} 題：重複`);
     const flags = /** @type {unknown[]} */ (s.flags);
+    const disputed = disputedOptions(s);
+    const open = flags.some((f) => isObject(f) && f.severity === 'owner_review');
     out[key] = {
       no: s.no,
       type: s.type,
@@ -224,10 +233,32 @@ export function scienceSolutions(raw, file, paperId, relative) {
       parts: s.parts ?? null,
       common_mistake: s.common_mistake ?? null,
       level: s.difficulty.level,
-      checked: s.check.agree === true || (flags.length > 0 && flags.every((f) => isObject(f) && f.severity === 'resolved')),
+      // 還有待確認的事，或解題者事先看過結論（verified: false），就不能說「已獨立驗算」。
+      checked: !open && s.check.verified !== false && (s.check.agree === true || flags.length > 0),
+      ...(disputed.length > 0 && { disputed }),
+      ...(open && disputed.length === 0 && { pending: true }),
     };
   }
   return out;
+}
+
+/**
+ * 有爭議的選項，頁面在詳解最前面說明。詳解檔有 disputed 就照它（逐題讀過才標，兩次解題都和官方相同的題目也可能有疑義）；
+ * 沒有的話看核對紀錄：重解的結論和官方答案不同，而且還沒有定論（owner_review），回傳結論不同的那幾個選項。
+ * 只把選項代號帶到前端；解題者的作答與備註照舊不輸出，學生看的理由已經寫在那個選項的 reason。
+ * @param {JsonObject} s
+ * @returns {string[]}
+ */
+function disputedOptions(s) {
+  if (Array.isArray(s.disputed)) return s.disputed.map(String).sort();
+  const c = /** @type {JsonObject} */ (s.check);
+  const open = /** @type {unknown[]} */ (s.flags).some((f) => isObject(f) && f.severity === 'owner_review');
+  if (!isObject(s.options) || c.agree === true || !open) return [];
+  const official = String(c.official ?? '');
+  const solvers = [c.solver_a, c.solver_b].filter((x) => typeof x === 'string').map(String);
+  return Object.keys(s.options)
+    .sort()
+    .filter((l) => solvers.some((x) => x.includes(l) !== official.includes(l)));
 }
 
 /** @param {string} file @param {(f: string) => string} relative @returns {unknown} */
@@ -235,7 +266,7 @@ function readJson(file, relative) {
   try {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new ScienceDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
+    throw new ScienceDataError(`${relative(file)} 不是合法的 JSON：${jsonProblem(err)}`);
   }
 }
 
@@ -249,7 +280,7 @@ const jsonFiles = (dir) =>
     : [];
 
 /**
- * 讀全部卷子與詳解，產生要輸出的檔案（學測自然在前，再依分科考科；同一科新的年度在前）。
+ * 讀全部卷子與詳解，產生要輸出的檔案（學測自然在前，再依分科考科；同一科新的年度在前，補考排在同一年的後面）。
  * @param {{ parsedDir: string, solutionsDir: string, repoRoot: string, relative: (f: string) => string }} opts
  */
 export function buildScienceData({ parsedDir, solutionsDir, repoRoot, relative }) {
@@ -266,19 +297,24 @@ export function buildScienceData({ parsedDir, solutionsDir, repoRoot, relative }
     const levels = new Map(Object.entries(items).map(([no, s]) => [no, s.level]));
     const paper = sciencePaperDetail(readJson(file, relative), file, { repoRoot, assets, relative }, levels);
     // 詳解要對得上題目：題型相同，選擇題的選項一個不少。
-    const byLabel = new Map(
-      /** @type {JsonObject[]} */ (paper.sections).flatMap((s) => /** @type {JsonObject[]} */ (s.groups).flatMap((g) => /** @type {JsonObject[]} */ (g.items))).map((it) => [String(it.label), it]),
+    const byNo = new Map(
+      /** @type {JsonObject[]} */ (paper.sections).flatMap((s) => /** @type {JsonObject[]} */ (s.groups).flatMap((g) => /** @type {JsonObject[]} */ (g.items))).map((it) => [String(it.no), it]),
     );
+    /** @type {typeof items} */
+    const byLabel = {};
     for (const [no, s] of Object.entries(items)) {
-      const it = byLabel.get(no);
+      const it = byNo.get(no);
       check(it !== undefined && it.type === s.type, `${relative(solutionFile)} 第 ${no} 題：和試題檔對不上`);
       if (s.options !== null) {
         check(Object.keys(/** @type {object} */ (s.options)).sort().join() === Object.keys(/** @type {object} */ (it.options ?? {})).sort().join(), `${relative(solutionFile)} 第 ${no} 題：選項和試題檔不同`);
       }
+      const disputed = /** @type {string[]} */ (s.disputed ?? []);
+      check(disputed.every((l) => Object.hasOwn(/** @type {object} */ (it.options ?? {}), l)), `${relative(solutionFile)} 第 ${no} 題：disputed 有題目沒有的選項`);
+      byLabel[String(it.label)] = s;
     }
-    return { paper, items };
+    return { paper, items: byLabel };
   });
-  built.sort((a, b) => SUBJECT_ORDER.indexOf(a.paper.subject) - SUBJECT_ORDER.indexOf(b.paper.subject) || b.paper.year - a.paper.year);
+  built.sort((a, b) => SUBJECT_ORDER.indexOf(a.paper.subject) - SUBJECT_ORDER.indexOf(b.paper.subject) || b.paper.year - a.paper.year || Number(a.paper.session === 'makeup') - Number(b.paper.session === 'makeup'));
   return {
     inputs: [...paperFiles, ...solutionFiles],
     papers: built.map((b) => b.paper),

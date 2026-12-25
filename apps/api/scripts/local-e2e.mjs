@@ -56,6 +56,7 @@ import {
   assistantVarsFrom,
   chatMode,
   chatVarFrom,
+  tutorVarsFrom,
   customEssayExpected,
   customEssayVarFrom,
   exemplarsMode,
@@ -307,6 +308,31 @@ const CHAT_SITE_FILES = {
     },
     annotations: { explanations: { items: { 1: { explanation_zh: '看後面的窄門。', evidence: [] } } }, translation_zh: null, elimination: null },
   },
+};
+
+/** 家教的單元題庫檔（本站為測試自己寫的題目；docs/design/tutor.md §3.4、§9）。 */
+const TUTOR_REF = 'unit:ma.exp_log.a01#1';
+const TUTOR_STEM = '整合測試：設 $a>1$，下列哪些敘述正確？';
+const TUTOR_SITE_FILES = {
+  'units/ma/exp_log/bank.json': {
+    subject: 'ma',
+    unit: 'exp_log',
+    items: [
+      {
+        ref: TUTOR_REF, rev: '0a1b2c3d', unit: { subject: 'ma', unit: 'exp_log' }, mode: 'multi', tier: 'advanced', skills: ['log_rule'], group: null, passage: null,
+        stem: TUTOR_STEM, figures: [], tables: [],
+        options: [{ key: '1', text: '$a^0=1$' }, { key: '2', text: '$a^{-1}>1$' }, { key: '3', text: '$\\log_a a=1$' }],
+        answer: ['1', '3'], hints: ['先代 $a=2$ 試試看。'], steps: ['$a^0=1$，$a^{-1}=\\frac1a<1$。', '$\\log_a a=1$。'],
+        option_notes: { 1: '任何正數的 0 次方是 1。', 2: '底數大於 1 時倒數小於 1。', 3: '由定義。' }, mistake: null,
+      },
+    ],
+  },
+};
+/** 家教進度同步的紀錄（packages/shared/src/tutor.ts 的 TutorRecord）。 */
+const tutorUnitRecord = (at, stage) => ({ kind: 'unit', key: 'ma/exp_log', at, data: { stage, due: '2027-01-02', seen: [TUTOR_REF] } });
+const TUTOR_LESSON = {
+  mode: 'full', step: 'practice', level: 'middle', current: null, forgot: [], outcome: null,
+  attempts: [{ ref: TUTOR_REF, rev: '0a1b2c3d', step: 'check', answer: ['1', '2'], result: 'wrong', tries: 1, hints: 0, guess: false, secs: 40, mistake: null }],
 };
 
 /** 聊天的回覆：有候選就選第一個，沒有就空字串。 */
@@ -1355,7 +1381,7 @@ async function main() {
   cleanupTasks.push(() => closeServer(google.server));
   const anthropic = await startFakeAnthropic({ apiKey: secrets.ANTHROPIC_API_KEY });
   cleanupTasks.push(() => closeServer(anthropic.server));
-  const site = await startFakeSite({ [`bank/groups/${ASSIST_WB_REF}.json`]: ASSIST_WB_GROUP, ...ASSIST_INDEX_FILES, ...CHAT_SITE_FILES });
+  const site = await startFakeSite({ [`bank/groups/${ASSIST_WB_REF}.json`]: ASSIST_WB_GROUP, ...ASSIST_INDEX_FILES, ...CHAT_SITE_FILES, ...TUTOR_SITE_FILES });
   cleanupTasks.push(() => closeServer(site.server));
   for (const s of [ADMIN.email, ADMIN.name, STUDENT.email, STUDENT.name, STUDENT.nickname]) anthropic.state.forbidden.add(s);
 
@@ -1387,6 +1413,11 @@ async function main() {
   // 學習聊天：AI_CHAT 是 off（緊急關閉）時用 --var 改成 admin，由管理員帳號跑。
   const chatVar = chatMode(chatVarFrom(wranglerToml)) === 'off' ? { AI_CHAT: 'admin' } : {};
 
+  // 聊天讀單元題：AI_TUTOR 是 off 時同樣改成 admin。進度同步：正式站在站主同意隱私文字之前是 off，這裡一律改成 on，讓學生帳號跑完整段
+  // （寫入、隔離、匯出、刪帳號）；所以 /api/features 一定有 tutorSync。
+  const tutorToml = chatMode(tutorVarsFrom(wranglerToml).tutor);
+  const tutorVar = { TUTOR_SYNC: 'on', ...(tutorToml === 'off' ? { AI_TUTOR: 'admin' } : {}) };
+
   const chatOn = chatMode(chatVarFrom(wranglerToml)) === 'on';
   /** 對學生開放聊天時多跑的部分：任務數、點數（作文批改 1 篇）、退還、學生自己的任務、留下的管理員對話、多一份作文。 */
   const CHAT_OPEN = chatOn ? { ops: 5, points: POINTS.essay_grade, refunds: 1, studentOps: 3, turns: 1, submissions: 1 } : { ops: 0, points: 0, refunds: 0, studentOps: 0, turns: 0, submissions: 0 };
@@ -1395,8 +1426,8 @@ async function main() {
   try {
     await step('套用本機遷移（全新的暫存 D1）', async () => {
       const { all: out } = await runWrangler(['d1', 'migrations', 'apply', 'gsat-english', '--local', '--persist-to', persistDir], 'wrangler d1 migrations apply');
-      check(out.includes('0001_init.sql') && out.includes('0002_ai_photo_temp.sql'), '遷移輸出沒有 0001、0002');
-      return '0001_init.sql、0002_ai_photo_temp.sql';
+      check(out.includes('0001_init.sql') && out.includes('0002_ai_photo_temp.sql') && out.includes('0006_tutor.sql'), '遷移輸出沒有 0001、0002、0006');
+      return '0001_init.sql … 0006_tutor.sql';
     });
 
     await step('啟動 wrangler dev（本機 D1＋Queue，機密走暫存 env 檔）', async () => {
@@ -1417,6 +1448,7 @@ async function main() {
           ...subjectsVar,
           ...zhExemplarVar,
           ...chatVar,
+          ...tutorVar,
         },
       });
       cleanupTasks.push(async () => {
@@ -1455,6 +1487,8 @@ async function main() {
           ...(assistantPhotoOn ? { assistantPhoto: true } : {}),
           ...(exemplarsOn ? { essayExemplars: true } : {}),
           ...(chatOn ? { chat: true } : {}),
+          ...(chatOn && tutorToml === 'on' ? { tutor: true } : {}),
+          tutorSync: true,
           ...(zhOn ? { assistantSubjects: [{ subject: 'chinese', photo: zhPhotoOn, ...(zhExemplarToml === 'on' ? { exemplar: true } : {}) }] } : {}),
         };
         same(r.json, expected, 'features');
@@ -1838,6 +1872,20 @@ async function main() {
       const del = await http(BASE, 'DELETE', `/api/chat/threads/${r.json.thread_id}`, { jar: admin });
       expectStatus(del, 204, '刪除對話');
       return `附題 ${first.reply.item_ref}；2 則 0 點`;
+    });
+
+    await step('學習聊天讀單元題：多選送 answer → AI 收到題目與答案、對話看得到選了什麼；讀不到的單元題 409', async () => {
+      const about = { ref: TUTOR_REF, choice: null, answer: ['2', '1'] };
+      const lost = await http(BASE, 'POST', '/api/chat/threads', { jar: admin, json: { text: '為什麼？', mode: 'explain', subject: 'math', about: { ref: 'unit:ma.exp_log.z99#1', choice: null } } });
+      expectError(lost, 409, 'assist_source_unavailable', '沒有這一題');
+      const r = await http(BASE, 'POST', '/api/chat/threads', { jar: admin, json: { text: '為什麼第二個不對？', mode: 'explain', subject: 'math', about } });
+      expectStatus(r, 202, '送出單元題');
+      same(r.json.points, 0, '點數');
+      const m = await waitForReply(admin, r.json.thread_id, 1);
+      same([m.status, m.about, m.reply?.item_ref], ['done', { ...about, answer: ['1', '2'] }, undefined], '回覆');
+      same(anthropic.state.chats.at(-1), { about: true, candidates: false, weak: false }, '只附學生問的那一題');
+      expectStatus(await http(BASE, 'DELETE', `/api/chat/threads/${r.json.thread_id}`, { jar: admin }), 204, '刪除對話');
+      return `${TUTOR_REF}，選 1、2`;
     });
 
     // ── 學習助手的拍照（AI_ASSISTANT_PHOTO 是 on 或 admin）：空案例 → 照片 → 轉錄 → 確認（WP-A3）──
@@ -2238,6 +2286,10 @@ async function main() {
       const r = await http(BASE, 'POST', '/api/chat/threads', { jar: student, json: { text: CHAT_STUDENT_TEXT, mode: 'explain', subject: 'study' } });
       if (!chatOn) return expectStatus(r, 503, '學生送聊天');
       expectStatus(r, 202, '學生開新對話');
+      if (tutorToml !== 'on') {
+        const no = await http(BASE, 'POST', '/api/chat/threads', { jar: student, json: { text: '為什麼？', mode: 'explain', subject: 'math', about: { ref: TUTOR_REF, choice: null, answer: ['1'] } } });
+        expectStatus(no, 400, 'AI_TUTOR 沒有對學生開放時，單元題的代號不收');
+      }
       S.studentThread = r.json.thread_id;
       const m = await waitForReply(student, S.studentThread, 1);
       same([m.status, m.text, m.reply?.item_ref, m.reply?.off_topic], ['done', CHAT_STUDENT_TEXT, undefined, false], '一般提問的回覆');
@@ -2304,16 +2356,39 @@ async function main() {
       });
     }
 
+    await step('家教進度同步：寫入 → 較新的贏 → 別人讀不到 → 刪除全部後舊資料寫不回來（docs/design/tutor.md §8）', async () => {
+      const put = (jar, records) => http(BASE, 'PUT', '/api/tutor/records', { jar, json: { records } });
+      const get = async (jar) => (await http(BASE, 'GET', '/api/tutor/records', { jar })).json.records;
+      const at = Date.now() - 60_000;
+      const lesson = { kind: 'lesson', key: 'ma/exp_log', at, data: TUTOR_LESSON };
+      const first = await put(student, [tutorUnitRecord(at, 1), lesson]);
+      expectStatus(first, 200, 'PUT /api/tutor/records');
+      same((await put(student, [tutorUnitRecord(at - 1000, 0)])).json.records.map((x) => x.data.stage), [1], '較舊的不會蓋掉較新的');
+      expectStatus(await put(student, [tutorUnitRecord(at + 1000, 2)]), 200, '較新的');
+      same((await get(student)).map((x) => [x.kind, x.at]).sort(), [['lesson', at], ['unit', at + 1000]], '讀回');
+      expectStatus(await put(student, [{ kind: 'unit', key: '壞', at, data: {} }]), 400, '格式不對');
+      expectStatus(await http(BASE, 'GET', '/api/tutor/records'), 401, '沒登入');
+      same(await get(admin), [], '管理員讀不到學生的紀錄');
+      expectStatus(await put(admin, [tutorUnitRecord(at, 1)]), 200, '管理員自己的');
+      const del = await http(BASE, 'DELETE', '/api/tutor/records', { jar: admin });
+      expectStatus(del, 200, '刪除全部');
+      same(del.json.records.map((x) => x.kind), ['reset'], '刪除後只剩刪除記號');
+      expectStatus(await put(admin, [tutorUnitRecord(at, 1)]), 200, '別台裝置的舊資料');
+      same((await get(admin)).map((x) => x.kind), ['reset'], '舊資料寫不回來');
+      same((await get(student)).length, 2, '學生的不受影響');
+      return '學生 2 筆；管理員只剩刪除記號';
+    });
+
     await step('後台用量彙總（GET /api/admin/usage）', async () => {
       const u = await http(BASE, 'GET', '/api/admin/usage', { jar: admin });
       expectStatus(u, 200, '/api/admin/usage');
       // 批改 15 個任務（19＋學生 30 點）＋學習助手的解析、追問、拍照轉錄與學習報告（4 個任務）＋國文的兩次解析與一次追問（3 個任務）
-      // ＋國寫指導與國寫範文（2 個任務）＋作文範文 2 組（共用快取命中不算任務）＋學習聊天 2 則（0 點）；
+      // ＋國寫指導與國寫範文（2 個任務）＋作文範文 2 組（共用快取命中不算任務）＋學習聊天 3 則（0 點）；
       // 對學生開放聊天時再加聊天 4 則（一則拒答退還）與額度用完後的一篇作文批改。
       same(
         [u.json.totals.ops, u.json.totals.points, u.json.totals.refunded_ops],
         [
-          28 + CHAT_OPEN.ops,
+          29 + CHAT_OPEN.ops,
           19 +
             CHAT_OPEN.points +
             STUDENT_DAY_LIMIT +
@@ -2358,6 +2433,7 @@ async function main() {
       same([graded.length, graded.every((x) => x.gradings.length >= 2)], [10, true], '匯出的批改');
       check(exp.json.consents.some((c) => c.kind === 'ai_processing' && c.granted), '匯出沒有 AI 同意紀錄');
       if (chatOn) same(exp.json.chats?.map((x) => x.messages.map((m) => [m.status, m.failure])), [[['done', null], ['failed', 'refusal'], ['done', null]]], '匯出的對話');
+      same(exp.json.tutor?.records.map((x) => [x.kind, x.key]).sort(), [['lesson', 'ma/exp_log'], ['unit', 'ma/exp_log']], '匯出的家教進度');
       check(!exp.text.includes('lease_until') && !exp.text.includes('"op_id"'), '匯出含內部欄位');
       const bad = await http(BASE, 'DELETE', '/api/me', { jar: student, json: { confirm: '刪除' } });
       expectError(bad, 400, 'bad_request', '確認字串不對');
@@ -2369,7 +2445,7 @@ async function main() {
       same(
         [usage.json.totals.ops, usage.json.totals.points],
         [
-          28 + CHAT_OPEN.ops,
+          29 + CHAT_OPEN.ops,
           19 +
             CHAT_OPEN.points +
             STUDENT_DAY_LIMIT +
@@ -2403,7 +2479,7 @@ async function main() {
       same(google.state.problems, [], '假 Google 發現的問題');
       same(['assist_analyze', 'assist_followup', 'assist_ocr', 'assist_report'].map((t) => anthropic.state.requests.filter((r) => r.task === t).length), [1, 1, 1, 1], '學習助手的請求數（解析、追問、拍照轉錄、學習報告）');
       same(anthropic.state.requests.filter((r) => r.task === 'exemplar').length, 2, '作文範文的請求數（網站題目、自訂題；共用快取命中不呼叫）');
-      same(anthropic.state.chats.length, 2 + (chatOn ? 4 : 0), '學習聊天的請求數（被預算擋下的不呼叫）');
+      same(anthropic.state.chats.length, 3 + (chatOn ? 4 : 0), '學習聊天的請求數（被預算擋下的不呼叫）');
       const byTask = {};
       for (const r of anthropic.state.requests) byTask[r.task] = (byTask[r.task] ?? 0) + 1;
       return `共 ${anthropic.state.requests.length} 次請求（${Object.entries(byTask).map(([k, v]) => `${k} ${v}`).join('、')}）；429 ×${anthropic.state.served.rate_limited}、拒答 ×${anthropic.state.served.refusal}`;
@@ -2416,7 +2492,7 @@ async function main() {
         if (name === 'ADMIN_EMAIL') continue;
         check(!log.includes(value), `日誌出現機密 ${name}`);
       }
-      for (const s of [ADMIN.email, STUDENT.email, ADMIN.name, STUDENT.nickname, TRANSLATION_ANSWER[0], 'feel lonely after work', ASSIST_FOLLOWUP_TEXT, CHAT_TEXT, CHAT_STUDENT_TEXT, CHAT_STEM, ASSIST_REPORT_FEEDBACK, ASSIST_WB_SENTENCES[1], ASSIST_OCR_PASSAGE, '測試生', EXEMPLAR_CUSTOM_EMAIL, EXEMPLAR_CUSTOM_TEXT.slice(3, 20), EXEMPLAR_SENTENCES[1]]) {
+      for (const s of [ADMIN.email, STUDENT.email, ADMIN.name, STUDENT.nickname, TRANSLATION_ANSWER[0], 'feel lonely after work', ASSIST_FOLLOWUP_TEXT, CHAT_TEXT, CHAT_STUDENT_TEXT, CHAT_STEM, TUTOR_STEM, ASSIST_REPORT_FEEDBACK, ASSIST_WB_SENTENCES[1], ASSIST_OCR_PASSAGE, '測試生', EXEMPLAR_CUSTOM_EMAIL, EXEMPLAR_CUSTOM_TEXT.slice(3, 20), EXEMPLAR_SENTENCES[1]]) {
         check(!log.includes(s), `日誌出現身分資訊、學生文字或題目內容（${s.slice(0, 12)}…）`);
       }
       check(log.includes('ai_settled'), '日誌沒有 consumer 的結算紀錄');
@@ -2446,6 +2522,7 @@ async function main() {
         'SELECT COUNT(*) AS n, SUM(cache_hit) AS hits, SUM(CASE WHEN lease_until IS NULL THEN 1 ELSE 0 END) AS released FROM exemplar_sets',
         "SELECT COUNT(*) AS n FROM ai_calls WHERE task = 'essay_exemplars' AND role = 'writer'",
         "SELECT COUNT(*) AS n, SUM(CASE WHEN json_extract(meta_json, '$.about') IS NOT NULL AND json_extract(meta_json, '$.weak') IS NULL AND instr(meta_json, 'sofa') = 0 THEN 1 ELSE 0 END) AS clean FROM assist_turns WHERE json_extract(meta_json, '$.task') = 'chat'",
+        'SELECT COUNT(*) AS n, group_concat(kind) AS kinds FROM tutor_records',
       ];
       const { stdout } = await runWrangler(
         ['d1', 'execute', 'gsat-english', '--local', '--persist-to', persistDir, '--json', '--command', sql.join('; ')],
@@ -2455,7 +2532,8 @@ async function main() {
       const start = stdout.search(/^\[/m);
       check(start >= 0, `d1 execute 沒有輸出 JSON：${stdout.slice(0, 300)}`);
       const rows = JSON.parse(stdout.slice(start)).map((r) => r.results[0]);
-      const [photos, calls, refusals, paused, anonymized, deletions, submissions, turns, sharedCache, assistPhotos, ocrText, reports, exemplarSets, exemplarCalls, chatTurns] = rows;
+      const [photos, calls, refusals, paused, anonymized, deletions, submissions, turns, sharedCache, assistPhotos, ocrText, reports, exemplarSets, exemplarCalls, chatTurns, tutorRecords] = rows;
+      same([tutorRecords.n, tutorRecords.kinds], [1, 'reset'], '家教進度：學生的隨帳號刪除，只剩管理員的刪除記號');
       same(photos.n, 0, 'submission_photo_temp 列數');
       same(calls.hashed, calls.n, 'ai_calls.user_ref 都是 64 碼 HMAC 假名');
       same(refusals.n, 1 + CHAT_OPEN.refunds, 'refusal 安全事件');

@@ -1,0 +1,968 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-108",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 108,
+ "session": "regular",
+ "title": "108學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/108/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/108/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/108/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/108/stats-1.xls",
+   "data/raw/ceec/ast-matha/108/stats-2.xls",
+   "data/raw/ceec/ast-matha/108/stats-3.xls",
+   "data/raw/ceec/ast-matha/108/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/108/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 6,
+  "answer_card_rows": [
+   9,
+   18
+  ],
+  "constructed_points": [
+   [
+    2,
+    2,
+    4,
+    4
+   ],
+   [
+    2,
+    4,
+    2,
+    4
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "某公司尾牙舉辦「紅包大放送」活動。每位員工擲兩枚均勻銅板一次，若出現兩個反面可得獎金400元；若出現一正一反可得獎金800元；若出現兩個正面可得獎金800元並且獲得再擲一次的機會，其獲得獎金規則與前述相同，但不再有繼續投擲銅板的機會（也就是說每位員工最多有兩次擲銅板的機會）。試問每位參加活動的員工可獲得獎金的期望值為何？",
+       "options": {
+        "1": "850元",
+        "2": "875元",
+        "3": "900元",
+        "4": "925元",
+        "5": "950元"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.8,
+        "Ph": 0.97,
+        "Pl": 0.55,
+        "D": 0.42,
+        "options": {
+         "1": 0.04,
+         "2": 0.8,
+         "3": 0.08,
+         "4": 0.06,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "設$n$為正整數。第$n$個費馬數（Fermat Number）定義為$F_{n}=2^{(2^{n})}+1$，例如$F_{1}=2^{(2^{1})}+1=2^{2}+1=5$，$F_{2}=2^{(2^{2})}+1=2^{4}+1=17$。試問$\\frac{F_{13}}{F_{12}}$的整數部分以十進位表示時，其位數最接近下列哪一個選項？（$\\log 2\\approx 0.3010$）",
+       "options": {
+        "1": "120",
+        "2": "240",
+        "3": "600",
+        "4": "900",
+        "5": "1200"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.87,
+        "Pl": 0.22,
+        "D": 0.65,
+        "options": {
+         "1": 0.13,
+         "2": 0.1,
+         "3": 0.12,
+         "4": 0.08,
+         "5": 0.56
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "在一座尖塔的正南方地面某點$A$，測得塔頂的仰角為$14^{\\circ}$；又在此尖塔正東方地面某點$B$，測得塔頂的仰角為$18^{\\circ}30'$，且$A$、$B$兩點距離為65公尺。已知當在線段$\\overline{AB}$上移動時，在$C$點測得塔頂的仰角為最大，則$C$點到塔底的距離最接近下列哪一個選項？（$\\cot 14^{\\circ}\\approx 4.01$，$\\cot 18^{\\circ}30'\\approx 2.99$）",
+       "options": {
+        "1": "27公尺",
+        "2": "29公尺",
+        "3": "31公尺",
+        "4": "33公尺",
+        "5": "35公尺"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "題目給的近似值用到 cot，現行範圍不考；知道 cot 是 tan 的倒數，其餘的測量與距離觀念仍可練"
+       },
+       "stats": {
+        "P": 0.63,
+        "Ph": 0.89,
+        "Pl": 0.33,
+        "D": 0.56,
+        "options": {
+         "1": 0.08,
+         "2": 0.08,
+         "3": 0.63,
+         "4": 0.16,
+         "5": 0.05
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "設$\\Gamma$為坐標平面上通過$(7,0)$與$(0,\\frac{7}{2})$兩點的圓。試選出正確的選項。",
+       "options": {
+        "1": "$\\Gamma$的半徑大於或等於5",
+        "2": "當$\\Gamma$的半徑達到最小可能值時，$\\Gamma$通過原點",
+        "3": "$\\Gamma$與直線$x+2y=6$有交點",
+        "4": "$\\Gamma$的圓心不可能在第四象限",
+        "5": "若$\\Gamma$的圓心在第三象限，則$\\Gamma$的半徑大於8"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.31,
+        "Ph": 0.49,
+        "Pl": 0.16,
+        "D": 0.33,
+        "T": 0.09,
+        "options": {
+         "1": 0.32,
+         "2": 0.56,
+         "3": 0.76,
+         "4": 0.23,
+         "5": 0.73
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "袋中有2顆紅球、3顆白球與1顆藍球，其大小皆相同。今將袋中的球逐次取出，每次隨機取出一顆，取後不放回，直到所有球被取出為止。試選出正確的選項。",
+       "options": {
+        "1": "「取出的第一顆為紅球」的機率等於「取出的第二顆為紅球」的機率",
+        "2": "「取出的第一顆為紅球」與「取出的第二顆為紅球」兩者為獨立事件",
+        "3": "「取出的第一顆為紅球」與「取出的第二顆為白球或藍球」兩者為互斥事件",
+        "4": "「取出的第一、二顆皆為紅球」的機率等於「取出的第一、二顆皆為白球」的機率",
+        "5": "「取出的前三顆皆為白球」的機率小於「取出的前三顆球顏色皆相異」的機率"
+       },
+       "answer": [
+        "1",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.5,
+        "Ph": 0.81,
+        "Pl": 0.2,
+        "D": 0.61,
+        "T": 0.33,
+        "options": {
+         "1": 0.64,
+         "2": 0.44,
+         "3": 0.3,
+         "4": 0.07,
+         "5": 0.74
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$\\langle a_{n}\\rangle$、$\\langle b_{n}\\rangle$為兩實數數列，且對所有的正整數$n$，$a_{n}<b_{n}^{2}<a_{n+1}$均成立。若已知$\\lim_{n\\to \\infty}a_{n}=4$，試選出正確的選項。",
+       "options": {
+        "1": "對所有的正整數$n$，$a_{n}>3$均成立",
+        "2": "存在正整數$n$，使得$a_{n+1}>4$",
+        "3": "對所有的正整數$n$，$b_{n}^{2}<b_{n+1}^{2}$均成立",
+        "4": "$\\lim_{n\\to \\infty}b_{n}^{2}=4$",
+        "5": "$\\lim_{n\\to \\infty}b_{n}=2$或$\\lim_{n\\to \\infty}b_{n}=-2$"
+       },
+       "answer": [
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.34,
+        "Ph": 0.54,
+        "Pl": 0.16,
+        "D": 0.38,
+        "T": 0.13,
+        "options": {
+         "1": 0.36,
+         "2": 0.42,
+         "3": 0.58,
+         "4": 0.78,
+         "5": 0.5
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "已知三次實係數多項式函數$f(x)=ax^{3}+bx^{2}+cx+2$，在$-2\\le x\\le 1$範圍內的圖形如示意圖：\n試選出正確的選項。",
+       "options": {
+        "1": "$a>0$",
+        "2": "$b>0$",
+        "3": "$c>0$",
+        "4": "方程式$f(x)=0$恰有三實根",
+        "5": "$y=f(x)$圖形的反曲點的$y$坐標為正"
+       },
+       "answer": [
+        "2",
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "q7",
+         "kind": "graph",
+         "alt": "坐標平面上 y＝f(x) 在 x＝−2 到 x＝1 之間的示意圖：x 軸向右、y 軸向上，原點標 O，x 軸上標出刻度 −2 與 1，y 軸上沒有刻度。曲線全在 x 軸上方，開口向上：從 x＝−2 的左端點往右下降，在 y 軸左側不遠處（x 介於 −2 與 0 之間，較靠近 0）到最低點，再往右上升，通過 y 軸正向，到 x＝1 的右端點為止。左端點比右端點高。範圍以外的圖形沒有畫出。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           83,
+           125,
+           212,
+           247
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-108/q7.png",
+         "width": 358,
+         "height": 330
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.83,
+        "Pl": 0.34,
+        "D": 0.49,
+        "T": 0.39,
+        "options": {
+         "1": 0.33,
+         "2": 0.7,
+         "3": 0.79,
+         "4": 0.1,
+         "5": 0.86
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "坐標平面上以原點$O$為圓心的單位圓上三相異點$A$、$B$、$C$滿足$2\\overrightarrow{OA}+3\\overrightarrow{OB}+4\\overrightarrow{OC}=\\overrightarrow{0}$，其中$A$點的坐標為$(1,0)$。試選出正確的選項。",
+       "options": {
+        "1": "向量$2\\overrightarrow{OA}+3\\overrightarrow{OB}$的長度為4",
+        "2": "內積$\\overrightarrow{OA}\\cdot\\overrightarrow{OB}<0$",
+        "3": "$\\angle BOC$、$\\angle AOC$、$\\angle AOB$中，以$\\angle BOC$的度數為最小",
+        "4": "$\\overline{AB}>\\frac{3}{2}$",
+        "5": "$3\\sin \\angle AOB=4\\sin \\angle AOC$"
+       },
+       "answer": [
+        "1",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.31,
+        "Ph": 0.55,
+        "Pl": 0.12,
+        "D": 0.43,
+        "T": 0.16,
+        "options": {
+         "1": 0.63,
+         "2": 0.48,
+         "3": 0.43,
+         "4": 0.49,
+         "5": 0.59
+        },
+        "omit": 0.01
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (9–18)。 2.每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "A",
+       "type": "fill",
+       "stem": "在坐標平面上，定義一個坐標變換$\\begin{bmatrix}y_{1} \\\\ y_{2}\\end{bmatrix}=\\begin{bmatrix}1 & 0 \\\\-1 & 2\\end{bmatrix}\\begin{bmatrix}x_{1} \\\\ x_{2}\\end{bmatrix}+\\begin{bmatrix}-2 \\\\ 3\\end{bmatrix}$，其中$\\begin{bmatrix}x_{1} \\\\ x_{2}\\end{bmatrix}$代表舊坐標，$\\begin{bmatrix}y_{1} \\\\ y_{2}\\end{bmatrix}$代表新坐標。若舊坐標為$\\begin{bmatrix}r \\\\ s\\end{bmatrix}$的點$P$經此坐標變換得到的新坐標為$\\begin{bmatrix}1 \\\\-2\\end{bmatrix}$，則$(r,s)=$([[FILL]])。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "9",
+         "10",
+         "11"
+        ],
+        "template": "[[9-1]],[[9-2]][[9-3]]",
+        "answer_cells": {
+         "9-1": "3",
+         "9-2": "-",
+         "9-3": "1"
+        },
+        "answer_latex": "3,-1"
+       },
+       "stats": {
+        "P": 0.84,
+        "Ph": 0.98,
+        "Pl": 0.61,
+        "D": 0.37
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "B",
+       "type": "fill",
+       "stem": "在坐標平面上，$A(a,r)$、$B(b,s)$為函數圖形$y=\\log_{2}x$上之兩點，其中$a<b$。已知$A$、$B$連線的斜率等於2，且線段$\\overline{AB}$的長度為$\\sqrt{5}$，則$(a,b)=$([[FILL]])。（化成最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3",
+         "10-4"
+        ],
+        "official_cells": [
+         "12",
+         "13",
+         "14",
+         "15"
+        ],
+        "template": "\\frac{[[10-1]]}{[[10-2]]},\\frac{[[10-3]]}{[[10-4]]}",
+        "answer_cells": {
+         "10-1": "1",
+         "10-2": "3",
+         "10-3": "4",
+         "10-4": "3"
+        },
+        "answer_latex": "\\frac{1}{3},\\frac{4}{3}"
+       },
+       "stats": {
+        "P": 0.51,
+        "Ph": 0.89,
+        "Pl": 0.09,
+        "D": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "C",
+       "type": "fill",
+       "stem": "設$z$為複數。在複數平面上，一個正六邊形依順時針方向的連續三個頂點為$z$、$0$、$z+5-2\\sqrt{3}i$（其中$i=\\sqrt{-1}$），則$z$的實部為[[FILL]]。（化成最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3"
+        ],
+        "official_cells": [
+         "16",
+         "17",
+         "18"
+        ],
+        "template": "\\frac{[[11-1]][[11-2]]}{[[11-3]]}",
+        "answer_cells": {
+         "11-1": "-",
+         "11-2": "7",
+         "11-3": "2"
+        },
+        "answer_latex": "\\frac{-7}{2}"
+       },
+       "stats": {
+        "P": 0.09,
+        "Ph": 0.22,
+        "Pl": 0.01,
+        "D": 0.21
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "坐標空間中以$O$表示原點，給定兩向量$\\overrightarrow{OA}=(1,\\sqrt{2},1)$、$\\overrightarrow{OB}=(2,0,0)$。試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "若$\\overrightarrow{OP}$是長度為2的向量，且與$\\overrightarrow{OA}$之夾角為$60^{\\circ}$，試求向量$\\overrightarrow{OA}$與$\\overrightarrow{OP}$的內積。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "承(1)，已知滿足此條件的所有點$P$均落在一平面$E$上，試求平面$E$的方程式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "若$\\overrightarrow{OQ}$是長度為2的向量，分別與$\\overrightarrow{OA}$、$\\overrightarrow{OB}$之夾角皆為$60^{\\circ}$，已知滿足此條件的所有點$Q$均落在一直線$L$上，試求直線$L$的方向向量。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "一(4)",
+       "type": "constructed",
+       "stem": "承(3)，試求出滿足條件的所有$Q$點之坐標。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "設$f(x)$為實係數多項式函數，且$xf(x)=3x^{4}-2x^{3}+x^{2}+\\int_{1}^{x} f(t)\\,dt$對$x\\ge 1$恆成立。試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試求$f(1)$。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試求$f'(x)$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 18,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試求$f(x)$。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 19,
+       "label": "二(4)",
+       "type": "constructed",
+       "stem": "試證明恰有一個大於1的正實數$a$滿足$\\int_{0}^{a} f(x)\\,dx=1$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "limits_continuity",
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第3、8題、選填A、B題、一與一(2)(3)(4)：Word 版的點 A、B、C、O、P、Q、平面 E、直線 L 是一般文字 → 依 PDF 的斜體寫成公式",
+   "第7題 stem：Word 版的圖與文字方塊殘留改成 figures，圖從 PDF 裁切；圖後的「試選出正確的選項。」依 PDF 另起一行；刪去公式裡多餘的空距",
+   "第8題 stem：Word 版的係數 2、3、4 與加號、等號落在公式外 → 寫成同一個公式；刪去坐標裡多餘的空距",
+   "選填A–C題：作答格依 PDF 圈號9–18補上；A、B 題的兩個作答處合併成一個 [[FILL]]，括號留在題幹，格式寫在 template",
+   "第8題選項(1)、選填B、C題：刪去文字與公式之間多餘的空白"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

@@ -406,3 +406,30 @@ describe('學習聊天的開關（AI_CHAT；docs/design/chat.md §1、§6）', (
     ]);
   });
 });
+
+describe('AI 家教的兩個開關（AI_TUTOR、TUTOR_SYNC；docs/design/tutor.md §8、§9）', () => {
+  it('/api/features：只有 on 時多 tutor、tutorSync；off 與 admin 逐字相同。tutor 另外要聊天也開；tutorSync 不看 AI', async () => {
+    const off = await features(aiEnv());
+    const admin = aiEnv({ AI_CHAT: 'on', AI_TUTOR: 'admin', TUTOR_SYNC: 'admin' });
+    const user = insertUser(admin.DB, { role: 'admin', aiStatus: 'approved' });
+    const chat = await features(aiEnv({ AI_CHAT: 'on' }));
+    expect((await features(admin, await cookieFor(user))).text).toBe(chat.text);
+    expect((await features(aiEnv({ AI_CHAT: 'on', AI_TUTOR: 'on' }))).body).toEqual({ ...chat.body, tutor: true });
+    for (const over of [{ AI_TUTOR: 'on' }, { AI_CHAT: 'admin', AI_TUTOR: 'on' }]) expect((await features(aiEnv(over))).text).toBe(off.text);
+    expect((await features(aiEnv({ TUTOR_SYNC: 'on' }))).body).toEqual({ ...off.body, tutorSync: true });
+    const { ANTHROPIC_API_KEY: _k, ...noKey } = aiEnv({ TUTOR_SYNC: 'on', AI_CHAT: 'on', AI_TUTOR: 'on' });
+    expect((await features(noKey as TestEnv)).body).toMatchObject({ ai: false, tutorSync: true });
+    expect((await features(noKey as TestEnv)).body).not.toHaveProperty('tutor');
+  });
+
+  it('/api/me：admin 模式只有管理員有 tutor_preview、tutor_sync_preview；學生、off、on 都沒有', async () => {
+    const env = aiEnv({ AI_CHAT: 'on', AI_TUTOR: 'admin', TUTOR_SYNC: 'admin' });
+    expect(await me(env, insertUser(env.DB, { role: 'admin', aiStatus: 'approved' }))).toMatchObject({ tutor_preview: true, tutor_sync_preview: true });
+    const others = [await me(env, insertUser(env.DB, { aiStatus: 'approved' }))];
+    for (const e of [aiEnv(), aiEnv({ AI_CHAT: 'on', AI_TUTOR: 'on', TUTOR_SYNC: 'on' })]) others.push(await me(e, insertUser(e.DB, { role: 'admin', aiStatus: 'approved' })));
+    for (const body of others) for (const key of ['tutor_preview', 'tutor_sync_preview']) expect(body).not.toHaveProperty(key);
+    // 聊天本身只開給管理員、家教是 on：公開端點沒有 tutor，管理員要從這裡知道自己能用。
+    const mixed = aiEnv({ AI_CHAT: 'admin', AI_TUTOR: 'on' });
+    expect(await me(mixed, insertUser(mixed.DB, { role: 'admin', aiStatus: 'approved' }))).toMatchObject({ chat_preview: true, tutor_preview: true });
+  });
+});

@@ -1,4 +1,4 @@
-/** 社會歷屆試題頁面：列表進度、練習模式（看答案、詳解、篩選、放大圖）、考試模式與交卷成績、非選擇題自我檢查、續作、依單元練習。 */
+/** 社會歷屆試題頁面：列表進度、練習模式（看答案、詳解、篩選、放大圖）、考試模式與交卷成績、非選擇題自我檢查、續作、依主題挑歷屆題。 */
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -36,7 +36,7 @@ function card(label: string): HTMLElement {
   return el;
 }
 
-/** 按下去會讓元件等詳解檔：要在等得到的 act 裡按，載入完才會重畫（依單元練習沒有每秒更新的計時器會順便重畫）。 */
+/** 按下去會讓元件等詳解檔：要在等得到的 act 裡按，載入完才會重畫（依主題挑歷屆題沒有每秒更新的計時器會順便重畫）。 */
 async function press(user: ReturnType<typeof userEvent.setup>, el: HTMLElement) {
   await act(() => user.click(el));
 }
@@ -76,7 +76,7 @@ beforeEach(() => serve());
 afterEach(() => clearDataCache());
 
 describe('/social 列表', () => {
-  it('列出卷子與進度、詳解題數，有依單元練習的入口', async () => {
+  it('列出卷子與進度、詳解題數，有依主題挑歷屆題的入口', async () => {
     const { user, view } = await start('practice');
     await user.click(within(card('1')).getByRole('radio', { name: /^B/ }));
     view.unmount();
@@ -85,7 +85,7 @@ describe('/social 列表', () => {
     expect(link).toHaveAttribute('href', `/social/${ID}`);
     expect(link).toHaveTextContent('作答中・單選 1／4 題');
     expect(screen.getByText(/詳解 4／5 題/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^依單元練習/ })).toHaveAttribute('href', '/social/units');
+    expect(screen.getByRole('link', { name: /^依主題挑歷屆題/ })).toHaveAttribute('href', '/social/units');
   });
 });
 
@@ -174,7 +174,7 @@ describe('練習模式', () => {
     expect(within(card('4')).getByRole('radio', { name: /^C/ })).not.toBeChecked();
   });
 
-  it('詳解：看答案後才下載；選錯的選項排第一並標出來，圖表寫圖號，連到同單元的題目', async () => {
+  it('詳解：看答案後才下載；選錯的選項排第一並標出來，圖表寫圖號，連到同主題的題目', async () => {
     const { user } = await start('practice');
     expect(requested()).not.toContain(`solutions/${ID}.json`);
     const q2 = card('2');
@@ -285,23 +285,23 @@ describe('考試模式', () => {
   });
 });
 
-describe('依單元練習', () => {
-  it('清單：依分科列出全部單元與題數，沒考過的照實寫', async () => {
+describe('依主題挑歷屆題', () => {
+  it('清單：依分科列出全部主題與題數，沒考過的照實寫', async () => {
     const user = userEvent.setup();
     await renderAt('/social/units');
-    expect(await screen.findByRole('link', { name: /^歷史單元/ })).toHaveTextContent('2 題');
+    expect(await screen.findByRole('link', { name: /^歷史主題/ })).toHaveTextContent('2 題');
     await user.click(screen.getByRole('radio', { name: '地理' }));
     expect(screen.getByRole('link', { name: /^地圖/ })).toHaveAttribute('href', '/social/units?unit=geo.Ac');
-    expect(screen.getByText('沒考過的單元').closest('li')).toHaveTextContent('國中範圍這五年沒有考');
-    expect(screen.queryByRole('link', { name: /沒考過的單元/ })).toBeNull();
+    expect(screen.getByText('沒考過的主題').closest('li')).toHaveTextContent('國中範圍這五年沒有考');
+    expect(screen.queryByRole('link', { name: /沒考過的主題/ })).toBeNull();
   });
 
-  it('同一單元跨年度：題號一樣也分開作答，詳解各讀各的；可以篩選與重做', async () => {
+  it('同一主題跨年度：題號一樣也分開作答，詳解各讀各的；可以篩選與重做', async () => {
     const user = userEvent.setup();
     const view = await renderAt('/social/units?unit=geo.Ac');
     expect(await screen.findByRole('heading', { level: 1, name: '地圖' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['115 學年度3 題', '114 學年度1 題']);
-    expect(screen.getByRole('region', { name: '114 年 2-3為題組' })).toHaveTextContent('這個單元有 2 題中的 1 題');
+    expect(screen.getByRole('region', { name: '114 年 2-3為題組' })).toHaveTextContent('這個主題有 2 題中的 1 題');
     expect(document.getElementById('sq-114-3')).toBeNull();
     const q = card('114-2');
     expect(within(q).getByRole('heading', { level: 3, name: '114 年第 2 題' })).toBeInTheDocument();
@@ -310,7 +310,7 @@ describe('依單元練習', () => {
     await press(user, within(q).getByRole('button', { name: '看答案與詳解' }));
     expect(await within(q).findByText('114 的重點。')).toBeInTheDocument();
     expect(requested()).not.toContain(`solutions/${ID}.json`);
-    expect(screen.getByText('看過答案 1／4 題・單選答對 1／1 題')).toBeInTheDocument();
+    expect(screen.getByText('這個主題的歷屆題看過 1／4 題・單選答對 1／1 題')).toBeInTheDocument();
     expect(loadSocialAttempt(UNIT_ATTEMPT_ID)).toMatchObject({ answers: { '114-2': 'B' }, revealed: ['114-2'] });
     // 難度：第 4 題 70%（易）。
     await user.click(screen.getByRole('radio', { name: '易' }));
@@ -322,32 +322,32 @@ describe('依單元練習', () => {
     // 重新打開還在；清單顯示進度。
     view.unmount();
     const list = await renderAt('/social/units?subject=geography');
-    expect(await screen.findByRole('link', { name: /^地圖/ })).toHaveTextContent('看過 1／4 題');
+    expect(await screen.findByRole('link', { name: /^地圖/ })).toHaveTextContent('歷屆題看過 1／4 題');
     list.unmount();
     await renderAt('/social/units?unit=geo.Ac');
     expect(await within(card('114-2')).findByText('答對')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '重做這個單元' }));
+    await user.click(screen.getByRole('button', { name: '重做這個主題' }));
     await user.click(screen.getByRole('button', { name: '確定清除' }));
     expect(card('114-2')).not.toHaveTextContent('正確答案');
     expect(loadSocialAttempt(UNIT_ATTEMPT_ID)).toMatchObject({ answers: {}, revealed: [] });
   });
 
-  it('重做只清這個單元的題目；最後一個單元沒有「下一個」；代碼不對有說明', async () => {
+  it('重做只清這個主題的題目；最後一個主題沒有「下一個」；代碼不對有說明', async () => {
     const user = userEvent.setup();
     const view = await renderAt('/social/units?unit=his.Da');
     await press(user, within(await screen.findByRole('article', { name: '115 年第 5 題' })).getByRole('button', { name: /^看示範/ }));
     await user.click(await screen.findByRole('checkbox', { name: '有沒有勾甲？' }));
-    expect(screen.queryByRole('link', { name: /^下一個單元/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^下一個主題/ })).toBeNull();
     view.unmount();
     const other = await renderAt('/social/units?unit=geo.Ac');
     await press(user, within(await screen.findByRole('article', { name: '115 年第 2 題' })).getByRole('button', { name: /^看答案/ }));
-    await user.click(screen.getByRole('button', { name: '重做這個單元' }));
+    await user.click(screen.getByRole('button', { name: '重做這個主題' }));
     await user.click(screen.getByRole('button', { name: '確定清除' }));
     expect(loadSocialAttempt(UNIT_ATTEMPT_ID)?.revealed).toEqual(['115-5']);
     expect(loadSelfChecks(UNIT_ATTEMPT_ID)).toEqual({ '115-5': [0] });
     other.unmount();
     await renderAt('/social/units?unit=geo.Zz');
-    expect(await screen.findByRole('heading', { name: '找不到這個單元' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '找不到這個主題' })).toBeInTheDocument();
   });
 });
 

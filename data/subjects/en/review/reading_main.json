@@ -1,0 +1,943 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "reading_main",
+ "overview": "這個單元練習看懂一整篇文章：它在講什麼、作者為什麼寫、每一段在做什麼、段落怎麼排。細節題考的是找一句話，這裡考的是把整篇縮成一句話。先看出文章的骨架，做細節題時也會更快找到該讀哪一段。",
+ "exam_focus": "看過 111–115 年試卷：閱讀測驗每年 3 篇、每篇約 290–370 字、4 題，每題 2 分，共 24 分。屬於這個單元的題目五年共 14 題，可以分成五種。(1) **全文主旨**（mainly about）：111–113 年沒有直接考，114 年 1 題、115 年 2 題。(2) **文章能回答什麼、沒談什麼**：111 年第 39、43 題，112 年第 35 題，113 年第 39 題，115 年第 39 題。(3) **段落或引用的目的**：111 年第 38 題、114 年第 43 題。(4) **論述方式與結尾手法**：114 年第 42、46 題。(5) **把句子放回段落**：113 年第 46 題、114 年第 38 題。這 14 題的答對率在 39%–75%。最低的兩題是 114 年第 42 題（39%）和第 46 題（40%），都在問文章結構；其次是 114 年第 43 題（段落目的）和 115 年第 39 題（能回答的問題），都是 43%。104–110 年還常考最佳標題、寫作目的、單一段落大意、作者態度，106 年第 49 題還問文章最可能出現在哪裡（出處），練習時一起準備。混合題的填空也常先給一兩句全文摘要，要你補上關鍵字，同樣要先抓到主旨。這裡的 (2)、(3) 兩類也要回文章找依據，所以「細節、推論與指涉」單元會再練一次；其中有些題兩個單元都算進去，兩邊的題數不能直接相加。",
+ "prerequisites": [
+  "認得第 1–4 級的常用單字，一篇文章不會有太多句子讀不懂",
+  "能找出長句的主詞和動詞（不熟的先看「句子結構」單元）",
+  "認得 however、although、therefore、for example 等詞的作用（不熟的先看「轉折詞與連貫」單元）",
+  "能從上下文猜生字，不會一遇到生字就停下來（不熟的先看「從上下文判斷字義」單元）"
+ ],
+ "skills": [
+  {
+   "id": "topic_idea",
+   "name": "分清主題與主旨"
+  },
+  {
+   "id": "skim",
+   "name": "快速讀出文章骨架"
+  },
+  {
+   "id": "main_idea",
+   "name": "抓出全文主旨與標題"
+  },
+  {
+   "id": "para_main",
+   "name": "找出段落大意"
+  },
+  {
+   "id": "scope",
+   "name": "檢查選項範圍"
+  },
+  {
+   "id": "purpose",
+   "name": "判斷寫作目的"
+  },
+  {
+   "id": "para_role",
+   "name": "說出段落與例子的功能"
+  },
+  {
+   "id": "organization",
+   "name": "辨認組織與論述方式"
+  },
+  {
+   "id": "ending",
+   "name": "判斷結尾手法"
+  },
+  {
+   "id": "insertion",
+   "name": "把句子放回合適的段落"
+  },
+  {
+   "id": "coverage",
+   "name": "判斷文章回答了什麼、沒談什麼"
+  },
+  {
+   "id": "tone",
+   "name": "判斷作者態度"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "主題是名詞，主旨是一句話",
+   "body": "**主題**回答「這篇在講什麼」，**主旨**回答「作者說了它的什麼」。只找到主題，四個選項往往都沾得上邊；說得出主旨，才分得出哪一個剛好。",
+   "points": [
+    "公式：主旨＝主題＋作者說了什麼。",
+    "英文選項常寫成名詞片語，例如 The benefits of sharing tools。真正要比的是 benefits 這個字，不是 tools。",
+    "四個選項都有同一個主題字時，把主題字遮住，只比剩下的字：origins、risks、costs、future 哪一個才對？"
+   ],
+   "skill": "topic_idea",
+   "figure": null,
+   "table": {
+    "head": [
+     "主題（只有名詞）",
+     "主旨（主題＋說了什麼）"
+    ],
+    "rows": [
+     [
+      "night markets 夜市",
+      "Night markets are changing to produce less waste.（夜市正在改變，要減少垃圾）"
+     ],
+     [
+      "sleep 睡眠",
+      "Teenagers need more sleep than most of them get.（青少年睡得不夠）"
+     ],
+     [
+      "a village library 村裡的圖書館",
+      "A closed shop was turned into a library by its neighbors.（鄰居把關掉的店變成圖書館）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "四步讀出文章骨架",
+   "body": "真題一篇約 290–370 字，配四題。第一輪的目標不是每個字都懂，而是**知道每一段在做什麼**。骨架有了，主旨題直接答，細節題也知道該回哪一段找。",
+   "points": [
+    "每段只記幾個字，例如「發明原因」「怎麼改良」「現在的用途」。",
+    "遇到生字、人名、年代先跳過，等題目問到再回來。",
+    "主旨題常排在第一題，但可以等另外三題做完再答：那時你已經把文章讀熟了。",
+    "先看題目再讀文章也可以，但只看題幹，不看選項。錯誤選項看多了，會影響你讀文章。",
+    "時間不夠時：先讀第一段、各段首句和最後一段，把主旨題答掉，再回頭做別題。問組織和段落目的的題目不能只靠首句，要讀完相關段落。",
+    "平常練習可以給自己一篇連四題 8–9 分鐘（練習用的建議值），再慢慢縮短。"
+   ],
+   "skill": "skim",
+   "figure": {
+    "src": "figures/reading_main/steps.svg",
+    "alt": "流程圖：先讀第一段、各段讀首句再快速讀完、讀最後一段、自己說出一句主旨，共四步"
+   },
+   "table": null
+  },
+  {
+   "title": "主旨句可能在四個位置",
+   "body": "很多人背「主旨在第一句」，結果遇到轉折就全錯。先看文章屬於哪一種，再決定去哪裡找。**主旨句**管整篇，下一個重點的**主題句**只管一段，不要混在一起。",
+   "points": [
+    "轉折之後：People say …、It is often believed … 開頭的文章，重點多半在 however、but、in fact、yet **後面**。114 年寫俄羅斯與酒的那一篇，第一段最後一句就用 However 告訴你「事情沒那麼簡單」。",
+    "用新聞或故事開頭：開頭只是吸引你，主旨要看後面幾段花最多篇幅寫什麼。115 年南極探險那篇從「找到沉船」寫起，主體卻是那趟航程。",
+    "用問句開頭：文章對這個問題的回答，就是主旨。115 年地圖方位那篇就是這樣。",
+    "沒有明說：把每段的筆記連成一句話，能蓋住全部段落的才算。"
+   ],
+   "skill": "main_idea",
+   "figure": {
+    "src": "figures/reading_main/positions.svg",
+    "alt": "四張文章示意圖，標出主旨句可能的位置：開頭直說、轉折之後、放在最後、沒有明說"
+   },
+   "table": null
+  },
+  {
+   "title": "段落大意：找出其他句子都在支持的那一句",
+   "body": "段落題（What is the second paragraph mainly about?）只問一段。做法和全文一樣，範圍縮小而已。**主題句是「老闆」，其他句子都在替它工作**：舉例、說原因、給數字。",
+   "points": [
+    "檢查法：拿掉那一句，其他句子還知道自己在講什麼嗎？不知道，它就是主題句。",
+    "看到 for example、for instance，前一句的地位通常比較高。",
+    "第一句可能只是連接上一段，真正的主題句在第二句。例如：Last month our town opened a repair shop. It has already changed the way neighbors treat old things. Broken lamps get a second life. Worn chairs are fixed, not thrown away. 檯燈和椅子都在證明第二句的 changed，所以主題句是第二句。",
+    "段落裡佔最多句子的內容才是大意；只出現一句的有趣細節不是。",
+    "沒有主題句時，數一數各句共同的對象和共同的說法。"
+   ],
+   "skill": "para_main",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "選項檢查：太大、太小、沒說、說反",
+   "body": "主旨和標題題的錯誤選項大多和文章有關，所以「文章有提到」不能當作選它的理由。要問的是：**它蓋住整篇了嗎？有沒有多出來？**",
+   "points": [
+    "太小：只講到某一段或某一個例子。用你的段落筆記逐段對，有一段對不到就刪。",
+    "太大：換成另一篇同領域的文章也能用，就是太大。",
+    "沒說：聽起來合理，但文章裡找不到句子支持，常出現 best、most、should。",
+    "說反：只讀了轉折前面的部分。",
+    "剛好的選項讀起來常常比較平淡。不要因為它「不精采」就刪掉。"
+   ],
+   "skill": "scope",
+   "figure": {
+    "src": "figures/reading_main/scope.svg",
+    "alt": "用一段談橘子皮用途的短文，示範選項的範圍：外框太大、中框剛好、內框太小，框外是沒說和說反"
+   },
+   "table": null
+  },
+  {
+   "title": "真題裡，錯最多的地方在哪裡",
+   "body": "圖中六題的橘色選項都很吸引人。它們不是亂寫的，每一個都抓住了「讀了一半」的人。下表把常見的錯法和改法放在一起，找出自己最常犯的那一種。",
+   "points": [
+    "108 年第 45 題問最佳標題：全文把圖騰柱分類、說明各自用途，但最後一段提到外來勢力的威脅，於是最多人選了「反抗的象徵」，比選正解的人還多。",
+    "114 年第 35 題：文中的確有發明人，但還談了傳到美國、加入黃燈、未來可能不需要燈。「發明人」蓋不住這些。",
+    "115 年第 35 題：探險家是主角，但第二到第五段都在寫航程經過，沒有寫他的一生。**寫人物和寫一件事，要看篇幅給了誰。**",
+    "114 年第 42、46 題問論述方式和結尾手法，後面的重點會分開講。"
+   ],
+   "skill": "scope",
+   "figure": {
+    "src": "figures/reading_main/exam.svg",
+    "alt": "六題真題的長條圖，比較正解與最多人選的錯誤選項的選答率，並寫出錯因"
+   },
+   "table": {
+    "head": [
+     "你選錯時的樣子",
+     "背後的原因",
+     "下次這樣做"
+    ],
+    "rows": [
+     [
+      "常選到只講一段的選項",
+      "看到熟悉的字就停下來",
+      "在選項旁寫它蓋住第幾段，缺一段就刪"
+     ],
+     [
+      "常選到範圍很大的選項",
+      "怕選太小，或沒讀出作者說了什麼",
+      "問自己：換一篇同領域的文章也能用嗎？"
+     ],
+     [
+      "剩兩個選項時常猜錯",
+      "比「哪個看起來比較對」",
+      "圈出兩個選項不同的那個字，回文章找證據"
+     ],
+     [
+      "意思剛好選反",
+      "把別人的看法當成作者的",
+      "圈出說話的人，再找 however、in fact"
+     ],
+     [
+      "主旨會做，結構題常錯",
+      "段落筆記只記內容",
+      "筆記改寫動作：反駁、舉例、補背景、給建議"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "標題題：主旨縮短，再加一點吸引力",
+   "body": "最佳標題（the best title）就是把主旨寫得更短。常見寫法是「主題：重點」，**冒號後面那幾個字才是要比的地方**。",
+   "points": [
+    "先把標題還原成一句話。Paper Straws: A Solution or a New Problem? 還原後是「紙吸管到底是解決問題，還是製造新問題」，所以文章必須兩面都談。",
+    "標題寫 How …，文章就要講方法或過程；寫 Why …，就要講原因；寫 The History of …，就要按時間從早寫到晚。",
+    "有趣的標題不一定對。先看範圍，再看吸引力。"
+   ],
+   "skill": "main_idea",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "寫作目的：先檢查動詞，再檢查受詞",
+   "body": "目的題（What is the main purpose …?）的選項是 To＋動詞＋受詞。**動詞管作者的態度，受詞管範圍，兩個都要對。**",
+   "points": [
+    "只是介紹事實、沒有叫你做什麼：introduce、explain、describe、inform。",
+    "有立場、要你同意：argue、persuade、call for。要找得到 should、must、it is time to 或明顯的評價。",
+    "受詞對、動詞錯，是很常見的錯誤選項。文章只說明一種新能源，就不能選 To persuade readers to buy it。",
+    "動詞對、受詞太小，也不能選。"
+   ],
+   "skill": "purpose",
+   "figure": null,
+   "table": {
+    "head": [
+     "動詞",
+     "作者做了什麼",
+     "文章裡會看到"
+    ],
+    "rows": [
+     [
+      "introduce / describe",
+      "介紹、描述",
+      "是什麼、長什麼樣子、有什麼特色"
+     ],
+     [
+      "explain",
+      "說明原因或原理",
+      "because、the reason、how it works"
+     ],
+     [
+      "argue / persuade",
+      "主張、說服",
+      "should、must、it is wrong to"
+     ],
+     [
+      "argue against / correct",
+      "反駁、更正",
+      "People believe … In fact, …"
+     ],
+     [
+      "compare",
+      "比較兩者",
+      "unlike、while、both"
+     ],
+     [
+      "warn",
+      "警告",
+      "danger、risk、be careful"
+     ],
+     [
+      "report",
+      "報導研究或事件",
+      "researchers found、according to"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "段落的功能：不是「說了什麼」，是「在做什麼」",
+   "body": "111 年第 38 題問作者為什麼引用一句話，114 年第 43 題問第二段的主要目的。這種題目的錯誤選項，常是那一段**真的有寫到的內容**，但只說了內容，沒說它在全文裡的作用。",
+   "points": [
+    "問自己：把這段拿掉，文章會少了什麼？少了證據、背景，還是反面的看法？",
+    "看前一段最後一句。114 年第 43 題的答案，要從第一段「大家說俄羅斯人天生愛喝，但事情沒那麼簡單」去接。",
+    "引用、例子、數字多半在支持**它前面或後面那句話**，先找那句話。",
+    "例子的功能是「證明一個觀點」，不是例子本身的內容。",
+    "問出處（Where does this passage most likely appear?）也是從目的去想：在賣東西是廣告，介紹展覽和作品可能是藝廊網站，叫你一步一步做是說明書。"
+   ],
+   "skill": "para_role",
+   "figure": {
+    "src": "figures/reading_main/roles.svg",
+    "alt": "兩欄對照：左欄是一篇仙人掌短文四段的內容，右欄是每一段在全文裡的功能"
+   },
+   "table": null
+  },
+  {
+   "title": "組織方式：看每一段為什麼排在那裡",
+   "body": "How is the passage organized? 和 How does the author develop the ideas? 問的是**整篇**的排法。用一句話說出各段的關係，再找選項。",
+   "points": [
+    "**時間順序和因果**：故事裡一定有 because，但段落是照年代排的，就是時間順序。106 年第 53 題（英國人喝茶的歷史）有 34% 的人誤選因果。",
+    "**正反兩面和因果**：先寫好處、再寫壞處，是一件事的兩面。因果是「前一件事造成後一件事」。114 年第 42 題就差在這裡：文中各個好處和壞處的確都是影響，但整篇是把兩面並排給你看，不是在追一個問題的原因和結果。",
+    "**分類和重要性順序**：three types 是分類；要有 most important、above all 這類字，才是照重要性排。108 年第 46 題的正解是分類。",
+    "一兩個信號字只能當提示，要看段落之間的關係才算數。"
+   ],
+   "skill": "organization",
+   "figure": {
+    "src": "figures/reading_main/organization.svg",
+    "alt": "六種組織方式的示意圖：時間順序、分類、因果、正反兩面、比較異同、問題與解決，各附常見信號字"
+   },
+   "table": {
+    "head": [
+     "選項用語",
+     "意思",
+     "判斷句"
+    ],
+    "rows": [
+     [
+      "in order of time / in the sequence of time",
+      "照時間",
+      "能不能把段落排在時間線上？"
+     ],
+     [
+      "by classification",
+      "分類",
+      "每段是不是同一種東西的不同類型？"
+     ],
+     [
+      "by cause and effect",
+      "因果",
+      "全文的重點是不是「為什麼發生、造成什麼」？"
+     ],
+     [
+      "by showing opposing views",
+      "列出相反的看法",
+      "有沒有支持和反對、好處和壞處兩邊？"
+     ],
+     [
+      "by comparison and contrast",
+      "比較異同",
+      "是不是同時談兩樣東西的相同與不同？"
+     ],
+     [
+      "by definition and illustration",
+      "先定義再舉例",
+      "有沒有先說「什麼是 X」，再給例子？"
+     ],
+     [
+      "in order of importance",
+      "照重要性",
+      "有沒有 most、above all 這類排序的字？"
+     ],
+     [
+      "by problem and solution",
+      "問題與解決",
+      "前面提出困難，後面是不是在講辦法？"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "結尾手法：最後一段不一定是總結",
+   "body": "同一個問法，109 年第 48 題的正解是「總結重點」，114 年第 46 題的正解卻是「補充新的事實」。**一定要讀最後一段再決定，不能背答案。**",
+   "points": [
+    "判斷方法：最後一段的內容，前面出現過嗎？出現過、只是重說一次，才是 summarize。",
+    "出現新的人、事、數字，多半是 provide further facts。114 年第 46 題就是這樣；那一段有 the problem remains，所以有 20% 的人選「提出新問題」，但 remains（仍然存在）說的是舊問題。",
+    "有 may、will、in the near future，看看是不是 make a prediction。",
+    "有 should、why not、the next time you …，看看是不是 give advice。",
+    "最後一段常不只做一件事，選**句數最多**的那一件。"
+   ],
+   "skill": "ending",
+   "figure": null,
+   "table": {
+    "head": [
+     "選項用語",
+     "最後一段長這樣"
+    ],
+    "rows": [
+     [
+      "summarizing the main points",
+      "In short, the garden gives the town food, shade, and company.（三點前面都講過）"
+     ],
+     [
+      "adding further facts",
+      "A second garden opened last spring and now has forty members.（新消息）"
+     ],
+     [
+      "making a prediction",
+      "Within ten years, most roofs in the city may turn green.（談未來）"
+     ],
+     [
+      "giving advice",
+      "If you have an empty balcony, start with one pot of basil.（叫你做一件事）"
+     ],
+     [
+      "raising a question",
+      "But who will water the plants when the volunteers leave?（留下問題）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "把句子放回段落：先看它指向誰",
+   "body": "113 年第 46 題、114 年第 38 題都給一個句子，問它最適合當**哪一段的最後一句**。兩題的答對率都在 69% 以上，屬於要拿到的分數。",
+   "points": [
+    "圈出句中的指示字：this design、such、these changes、it。它的對象必須出現在那一段的結尾附近。例如 Such stories kept visitors away for years. 要接在剛講完「鬧鬼傳聞」的段落後面，不能接在講票價的段落後面。",
+    "把句子縮成一個意思，例如「幾乎沒有浪費」，再對照你的段落筆記。",
+    "放回去讀三句：前一句、這一句、下一段第一句。都順才算。",
+    "只因為有相同單字就選，是最常見的錯誤。"
+   ],
+   "skill": "insertion",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "文章能回答哪個問題？沒談到哪一面？",
+   "body": "112 年第 35 題、115 年第 39 題問「這篇能回答哪個問題」，111 年第 39 題問「哪一面沒有討論」。兩種都要**回文章找得到句子**才算。",
+   "points": [
+    "把每個選項問句拿去問文章：找得到直接的答案嗎？手指要能指到那一句。",
+    "文章提到那個主題，不代表回答了那個問題。文章說 the oldest one still standing（現存最老的），不能回答 the first one ever built（史上第一座）。",
+    "看清楚疑問詞：文章寫了 when 和 where，不代表寫了 why。",
+    "NOT discussed 題：找到一個就在選項旁打勾，沒有打勾的才是答案。"
+   ],
+   "skill": "coverage",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "作者態度：看他用的形容詞，不看主題好不好",
+   "body": "態度題在 104–107 年每年都有；111–115 年的閱讀測驗沒有直接出，但 114 年混合題要找出對動物園態度正面的留言。判斷的根據是**作者自己的評價字**，不是你對這件事的感覺。",
+   "points": [
+    "只陳述事實、兩邊都寫：objective、neutral（客觀、中立）。這也是一種答案。",
+    "分清楚是誰說的。Critics say it is useless 是批評者的態度，不是作者的。",
+    "注意保留的語氣：may、seem、so-called、it remains to be seen，常表示作者還不完全相信。",
+    "寫的是壞事，作者不一定是負面態度；他可能只是客觀報導。",
+    "態度也有程度。先分正面、負面、中立，再比強弱：文章說 promising, but still costly，是有保留的 hopeful，不是 amazed（驚嘆）。"
+   ],
+   "skill": "tone",
+   "figure": null,
+   "table": {
+    "head": [
+     "態度",
+     "英文",
+     "線索"
+    ],
+    "rows": [
+     [
+      "肯定、樂觀",
+      "approving, hopeful, admiring",
+      "remarkable、promising、fortunately"
+     ],
+     [
+      "有保留（不完全肯定）",
+      "cautious, reserved",
+      "may、if、it is too early to say"
+     ],
+     [
+      "懷疑、批評",
+      "doubtful, skeptical, critical",
+      "so-called、hardly、fail to"
+     ],
+     [
+      "客觀",
+      "objective, neutral",
+      "數據、according to、沒有評價字"
+     ],
+     [
+      "擔心",
+      "concerned, worried",
+      "threaten、at risk、unfortunately"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "What is the passage mainly about?",
+   "formula": null,
+   "meaning": "這篇主要在講什麼；問全文主旨",
+   "condition": "選項要蓋住每一段，不能只蓋一段"
+  },
+  {
+   "term": "main idea",
+   "formula": null,
+   "meaning": "主旨：主題加上作者說了它的什麼",
+   "condition": "和 topic（主題）不同，topic 只是一個名詞"
+  },
+  {
+   "term": "the best title",
+   "formula": null,
+   "meaning": "最佳標題；把主旨縮短",
+   "condition": "先看範圍，再看有沒有吸引力"
+  },
+  {
+   "term": "the main purpose of the passage",
+   "formula": null,
+   "meaning": "寫作目的；作者為什麼寫這篇",
+   "condition": "動詞和受詞都要對"
+  },
+  {
+   "term": "the main purpose of the second paragraph",
+   "formula": null,
+   "meaning": "第二段在全文裡的作用",
+   "condition": "答功能，不是答內容；要連著前一段看"
+  },
+  {
+   "term": "Why does the author mention / quote …?",
+   "formula": null,
+   "meaning": "作者為什麼提到、引用……",
+   "condition": "找它前後那一句觀點，例子是在支持觀點"
+  },
+  {
+   "term": "How is the passage organized?",
+   "formula": null,
+   "meaning": "文章怎麼排列、組織",
+   "condition": "看段落之間的關係，不是看一兩個連接詞"
+  },
+  {
+   "term": "How does the author develop the ideas?",
+   "formula": null,
+   "meaning": "作者怎麼把想法展開",
+   "condition": "常見選項：定義舉例、正反看法、因果、步驟"
+  },
+  {
+   "term": "How does the author conclude the passage?",
+   "formula": null,
+   "meaning": "作者怎麼收尾",
+   "condition": "先檢查最後一段的內容前面有沒有出現過"
+  },
+  {
+   "term": "topic sentence",
+   "formula": null,
+   "meaning": "主題句；一段裡被其他句子支持的那一句",
+   "condition": "多在段首，也可能在 however 之後或段尾"
+  },
+  {
+   "term": "Which question can the passage answer?",
+   "formula": null,
+   "meaning": "這篇文章能回答哪個問題",
+   "condition": "必須在文章裡指得出答案；提到不等於回答"
+  },
+  {
+   "term": "NOT discussed / NOT mentioned",
+   "formula": null,
+   "meaning": "沒有討論到、沒有提到",
+   "condition": "用刪去法，有提到的先打勾"
+  },
+  {
+   "term": "Here is a sentence … Which paragraph is most suitable to have it as the final sentence?",
+   "formula": null,
+   "meaning": "這個句子最適合放在哪一段的最後",
+   "condition": "看 this、such、it 指向誰"
+  },
+  {
+   "term": "in order of time / chronologically",
+   "formula": null,
+   "meaning": "依時間順序",
+   "condition": "文章裡有因果，也可能整體是時間順序"
+  },
+  {
+   "term": "by classification",
+   "formula": null,
+   "meaning": "用分類的方式",
+   "condition": "每段介紹一種類型，彼此沒有先後或高低"
+  },
+  {
+   "term": "opposing views",
+   "formula": null,
+   "meaning": "相反的看法",
+   "condition": "信號字：supporters、critics、on the other hand"
+  },
+  {
+   "term": "further facts",
+   "formula": null,
+   "meaning": "更多事實",
+   "condition": "前面沒出現過的新資訊；出現過的才是 summary"
+  },
+  {
+   "term": "evolution / development",
+   "formula": null,
+   "meaning": "演變、發展",
+   "condition": "文章要從早寫到晚，只寫一個時期就不合"
+  },
+  {
+   "term": "objective / neutral",
+   "formula": null,
+   "meaning": "客觀的、中立的",
+   "condition": "只有事實、沒有評價字時選它"
+  },
+  {
+   "term": "skeptical / doubtful",
+   "formula": null,
+   "meaning": "懷疑的",
+   "condition": "作者對某個說法不太相信，不等於 angry"
+  },
+  {
+   "term": "Where does this passage most likely appear?",
+   "formula": null,
+   "meaning": "這篇文章最可能出現在哪裡",
+   "condition": "從寫作目的和讀者對象去想，不只看主題"
+  },
+  {
+   "term": "cautious / reserved",
+   "formula": null,
+   "meaning": "謹慎的、有保留的",
+   "condition": "作者大致肯定，但用 may、if、but 留了餘地"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "【主題與主旨】\nLearning to cook is about more than filling the stomach. A teenager who plans a meal has to compare prices, follow steps in the right order, and finish everything on time. When a dish goes wrong, he or she must find out why and try again. And when the food is finally shared, even a simple bowl of noodles can bring a family together for a real conversation.\n\nWhat is the paragraph mainly about?\n(A) The importance of food in our lives.\n(B) How to compare the prices of food.\n(C) What teenagers can gain from cooking.\n(D) Why home cooking is healthier than eating out.",
+   "figure": null,
+   "steps": [
+    "主題：learning to cook。",
+    "第一句說做菜「不只是填飽肚子」，後面每一句各給一項收穫：會規劃、會解決問題、能和家人聊天。",
+    "主旨＝青少年學做菜＋能得到什麼，答案是 (C)。",
+    "(A) 太大：看到食物就選。這個說法也能用在飢荒、節慶、營養的文章。",
+    "(B) 太小：compare prices 只在第二句出現一次。",
+    "(D) 沒說：聽起來很有道理，但整段沒有提到健康，也沒有提到外食。"
+   ],
+   "answer": "(C)",
+   "takeaway": "選「蓋住每一句」的選項。文章有提到（B）或自己覺得有理（D）都不夠。",
+   "skill": "topic_idea"
+  },
+  {
+   "stem": "【轉折之後才是重點】\n“Lightning never strikes the same place twice,” people like to say. It is a comforting thought for anyone caught in a storm. In fact, however, lightning often picks the same target again and again, especially if that target is tall and stands alone. The Empire State Building in New York is hit many times every year. A tree that was struck last summer is no safer than the one next to it.\n\nWhat is the main purpose of the paragraph?\n(A) To explain how tall buildings are protected from storms.\n(B) To show that a common belief about lightning is wrong.\n(C) To offer comfort to people who are afraid of lightning.\n(D) To prove an old saying with examples from New York.",
+   "figure": null,
+   "steps": [
+    "第一句有引號加 people like to say：這是別人的說法，先不要當成主旨。",
+    "第三句的 In fact, however 是轉折，後面說閃電常常打同一個地方。",
+    "紐約的大樓和被打過的樹，都在支持轉折後的說法。所以目的在更正一個常見的看法，答案是 (B)。",
+    "(A) 沒說：看到高樓就選。文中只說它常被打中，沒有說怎麼防護。",
+    "(C) 只讀到 a comforting thought。那是在形容這句老話，作者接著就說它不對。",
+    "(D) 說反：例子是用來推翻老話，不是證明它。"
+   ],
+   "answer": "(B)",
+   "takeaway": "看到「大家都說……」先等一下，去找 however、in fact 後面的句子。",
+   "skill": "purpose"
+  },
+  {
+   "stem": "【標題與分類】\nEvery bridge faces the same problem: it has to carry weight across empty space. Engineers have solved this problem in three main ways.\n\nThe simplest answer is the beam bridge, a flat deck resting on a support at each end. A log lying across a stream works in the same way. Because a long beam bends in the middle, this type is best for short distances.\n\nAn arch bridge pushes the weight outward along a curve to the ground on both sides. Stone is weak when it is pulled but strong when it is pressed, so it is a perfect material for arches. Some stone arches built by the Romans are still standing today.\n\nWhen the gap is too wide for the other two designs, engineers often choose a suspension bridge. Its deck hangs from huge cables that run over tall towers and are fixed to the ground at both ends. The bridges with the longest spans in the world, measured from one tower to the next, belong to this type.\n\n1. What is the best title for the passage?\n(A) Bridges: Three Ways to Carry Weight\n(B) Roman Bridges That Still Stand\n(C) The History of Transportation\n(D) Suspension Bridges: The Best Choice\n\n2. How is the information in Paragraphs 2 to 4 organized?\n(A) In order of time.　(B) By cause and effect.　(C) In order of importance.　(D) By classification.",
+   "figure": null,
+   "steps": [
+    "先補生字：deck 橋面、support 支撐物、arch 拱、suspension 懸吊、cable 鋼索、gap 缺口（要跨過的距離）。",
+    "段落筆記：一、問題與三種方法；二、梁橋；三、拱橋；四、吊橋。",
+    "第 1 題：標題要蓋住三種橋，也要說到第一段的 carry weight，選 (A)。",
+    "1(B) 太小：只有第三段最後一句。1(C) 太大：交通史不只有橋，而且文章沒有照年代寫。1(D) 沒說：吊橋適合很寬的地方，作者沒有說它最好。",
+    "第 2 題：三段各講一種類型，第一段又有 three main ways，選 (D)。",
+    "2(A)：看到羅馬人和 today，就以為是由古到今。但梁橋、吊橋兩段都沒有年代。",
+    "2(B)：看到 Because、so 就選因果。那只是一句之內的理由，梁橋並沒有「造成」拱橋。",
+    "2(C)：以為愈後面愈重要，但文中沒有 most important 這類排序的字。"
+   ],
+   "answer": "1. (A)　2. (D)",
+   "takeaway": "組織題看段落之間的關係，不看單一個 because。",
+   "skill": "organization"
+  },
+  {
+   "stem": "【時間順序與例子的功能】\nThe “lead” in a pencil is not lead at all. In the sixteenth century, when a large amount of pure graphite was found in the north of England, people took the dark, shiny material for a kind of lead, and the name has stayed ever since.\n\nAt first, graphite was cut into sticks and wrapped in string or wood so that the user’s hands would stay clean. For a long time, no other place could supply graphite of the same quality. In the 1790s, however, war cut France off from English graphite. The French engineer Nicolas-Jacques Conté then mixed low-quality graphite powder with clay and baked it. The new material worked, and it had an extra advantage: by adding more or less clay, he could make it harder or softer.\n\nPencils continued to improve in the following century. In 1858, an American named Hymen Lipman received a patent for a pencil with an eraser fixed to one end. Today’s pencils come in every color, but the core of a writing pencil is still made of graphite and clay.\n\n1. How is the passage mainly organized?\n(A) By comparison and contrast.　(B) In order of time.　(C) By classification.　(D) By cause and effect.\n\n2. Why does the author mention the war in the second paragraph?\n(A) To describe how pencils were used by soldiers.\n(B) To show that English graphite was dangerous.\n(C) To explain why Lipman came up with his idea.\n(D) To explain why a new way of making pencils was needed.",
+   "figure": null,
+   "steps": [
+    "先補生字：lead 鉛（這裡讀 /lɛd/）、graphite 石墨、clay 黏土、patent 專利。",
+    "時間標記：the sixteenth century → the 1790s → 1858 → Today。段落可以排在時間線上，第 1 題選 (B)。",
+    "1(D)：戰爭造成新做法，的確是因果，但那只是第二段中間的一小部分。不是整篇的排法。",
+    "1(A)：看到 harder or softer 或英國、法國就想成比較。1(C)：看到筆芯有軟有硬就想成分類，但文章沒有分類介紹。",
+    "第 2 題：找 war 前後的句子。戰爭讓法國買不到英國石墨 → Conté 改用劣質石墨加黏土。提到戰爭是為了說明「為什麼需要新做法」，選 (D)。",
+    "2(A)：看到戰爭就想到軍人，文中沒有。2(B)：把 cut off 誤會成「危險、禁用」，它在這裡是「切斷供應」。2(C)：把兩個人混在一起，Lipman 是 1858 年加橡皮擦的人。"
+   ],
+   "answer": "1. (B)　2. (D)",
+   "takeaway": "一篇文章裡可以有因果，但整體仍是時間順序。問「為什麼提到」，就看它的下一句。",
+   "skill": "para_role"
+  },
+  {
+   "stem": "【段落功能、結尾與態度】\n“You have the memory of a goldfish” is hardly a compliment. According to popular belief, these little fish forget everything within three seconds, so a life spent going around a small bowl never bores them. The fish themselves tell a different story.\n\nIn one British experiment, goldfish were trained to press a lever for food. The lever was then set to work for only one hour a day. Before long, most of the pressing took place around that hour. Other tests suggest that goldfish can remember what they have learned not for seconds, but for months.\n\nPeople who keep goldfish may not be surprised. Many say that their pets rush to the glass when the person who feeds them walks in. Such stories are not scientific proof, but they agree with what the experiments have shown.\n\nSo the next time a friend forgets your birthday, leave the goldfish out of it. And if you have one at home, give it a larger tank with plants and stones to explore.\n\n1. What is the main purpose of the second paragraph?\n(A) To teach readers how to train a goldfish.\n(B) To describe what goldfish like to eat.\n(C) To provide evidence against a popular belief.\n(D) To explain why goldfish are common pets.\n\n2. How does the author conclude the passage?\n(A) By making suggestions.　(B) By summarizing the experiments.　(C) By predicting future studies.　(D) By raising a new question.\n\n3. What is the author’s attitude toward the belief that goldfish have a three-second memory?\n(A) Supportive.　(B) Indifferent.　(C) Fearful.　(D) Doubtful.",
+   "figure": null,
+   "steps": [
+    "先補生字：compliment 稱讚、lever 壓桿、scientific proof 科學證明。",
+    "第一段最後一句 tell a different story：作者要推翻三秒記憶的說法。",
+    "第 1 題：第二段的實驗說明金魚記得時間、記得幾個月，是反對的證據，選 (C)。",
+    "1(A) 是內容不是功能：文中有 trained，但沒有教讀者怎麼做。1(B)：只抓到 food，沒說吃什麼。1(D)：寵物是第三段才談的，也沒有說原因。",
+    "第 2 題：最後一段是 leave … out of it、give it a larger tank，兩句都是叫讀者做事，選 (A)。",
+    "2(B)：以為最後一段一定是總結，但這裡沒有再提實驗。2(C)：看到 the next time 就以為在談未來研究。2(D)：最後一段沒有問句。",
+    "第 3 題：作者用實驗反駁這個說法，所以是懷疑的，選 (D)。",
+    "3(A)：把第一段的「一般人的看法」當成作者的看法。3(B)：indifferent 是「不在乎」，但作者花了整篇在反駁。3(C)：文中沒有害怕的字眼。"
+   ],
+   "answer": "1. (C)　2. (A)　3. (D)",
+   "takeaway": "先分清楚誰在說話：popular belief 是別人的，a different story 之後才是作者的。",
+   "skill": "ending"
+  },
+  {
+   "stem": "【正反兩面的文章】\nFor many coastal towns, whales are now worth more alive than dead. Boats that once carried hunters carry tourists instead, and whale watching has become an important source of income. Whether it is equally good for the whales is less certain.\n\nSupporters say that the trips give local people a reason to protect the sea. When jobs depend on living whales, pollution becomes everyone’s concern. The trips also educate the public. Passengers who have seen a mother whale and her baby come up beside the boat seldom forget the sight, and some of them go on to support conservation groups.\n\nCritics, on the other hand, worry about what happens under the water. The noise of engines can cover the calls that whales use to keep in touch with one another. Boats that come too close may make the animals dive or change direction, and this can cost them time and energy that they need for feeding or raising their young. One quiet boat may do little harm, but a dozen boats following the same whales all day are a different matter.\n\nMany countries have therefore made rules about how close boats may get and how long they may stay. Not every company follows them, so travelers would do well to ask about these rules before they buy a ticket.\n\n1. What is the passage mainly about?\n(A) The rules that whale-watching boats must follow.\n(B) The ways in which whales keep in touch.\n(C) The end of whale hunting in coastal towns.\n(D) The good and bad effects of whale watching.\n\n2. How does the author develop the ideas in the passage?\n(A) By telling events in the order they happened.\n(B) By presenting different views on an activity.\n(C) By tracing the causes of a natural event.\n(D) By defining a term and giving examples of it.\n\n3. Which of the following is NOT discussed in the passage?\n(A) The cost of a whale-watching trip.\n(B) The effect of engine noise on whales.\n(C) What passengers may learn from a trip.\n(D) The money that whale watching brings in.",
+   "figure": null,
+   "steps": [
+    "先補生字：source of income 收入來源、conservation 保育、critic 批評者、dive 潛水。",
+    "段落筆記：一、對人好，對鯨魚不一定；二、支持者說好處；三、批評者說壞處；四、規定與提醒。",
+    "第 1 題：能蓋住第二、三段的只有「好的和壞的影響」，選 (D)。",
+    "1(A) 太小：只有第四段。1(B) 太小：只有第三段一句。1(C)：第一段提到以前的獵人，但沒有說捕鯨怎麼結束。",
+    "第 2 題：Supporters 和 Critics, on the other hand 是兩邊的看法，選 (B)。",
+    "2(A)：看到 once 和 now 就以為照時間排。2(C)：第三段有因果（噪音讓叫聲聽不見），但那是批評者的理由，不是整篇的排法，賞鯨也不是自然現象。2(D)：全文沒有給賞鯨下定義。",
+    "第 3 題：逐項打勾。(B) 第三段；(C) 第二段 educate；(D) 第一段 income。沒打勾的是 (A)。",
+    "3(A) 的陷阱在 buy a ticket：有提到票，但沒有說多少錢。提到不等於討論。"
+   ],
+   "answer": "1. (D)　2. (B)　3. (A)",
+   "takeaway": "第一段最後一句「對鯨魚是否一樣好就不一定了」預告了整篇要談兩面。",
+   "skill": "organization"
+  },
+  {
+   "stem": "【完整題組，長度與學測相近】\nIn a small French town in 1812, a three-year-old boy was playing with a sharp tool in his father’s workshop when it slipped and hurt his eye. The wound became infected, and in time he lost his sight in both eyes. The boy was Louis Braille, and the accident would one day change the way blind people around the world read.\n\nAt the age of ten, Braille was sent to a school for the blind in Paris. The school had some books with large raised letters, but they were heavy, expensive, and painfully slow to read, because each letter had to be traced with a finger. What was worse, the books did nothing to help the students write for themselves.\n\nA better idea came from a former army officer named Charles Barbier, who had invented a code made of raised dots. When the students tried it in the early 1820s, Braille saw both its promise and its weakness. One symbol could use as many as twelve dots, too many for a fingertip to cover, and the symbols stood for sounds rather than letters. Over the next few years, the teenager cut the number of dots to six and gave each letter a pattern of its own.\n\nBraille published his system in 1829, when he was twenty. Success did not come at once. Students loved the dots, but some teachers were against them, and it was not until 1854, two years after his death, that the system was officially accepted in France. From there it traveled abroad and was changed to fit many other languages.\n\nToday, phones and computers can read a page aloud, and some people wonder whether the dots are still needed. Many blind readers answer that listening is not the same as reading. With braille, they can check a spelling, go back to a difficult line, or enjoy a story in complete silence. Nearly two centuries later, six small dots are still doing their job.\n\n1. What is the passage mainly about?\n(A) The difficult childhood of a French boy.\n(B) The education of blind children in France.\n(C) How a reading system for the blind was created and spread.\n(D) How modern technology has taken the place of braille.\n\n2. What is the main purpose of the second paragraph?\n(A) To show why a better way of reading was needed.\n(B) To praise the school for its books.\n(C) To explain how raised letters were made.\n(D) To describe Braille’s life with his classmates.\n\n3. Here is a sentence: “A whole letter could now be felt at a single touch.” Which paragraph is most suitable to have it as the final sentence?\n(A) Paragraph 1.　(B) Paragraph 2.　(C) Paragraph 3.　(D) Paragraph 4.\n\n4. Which question can the passage answer?\n(A) How many languages use braille today?\n(B) Why was Barbier’s code hard to use?\n(C) Why did some teachers dislike the dots?\n(D) How did Braille lose his life?",
+   "figure": null,
+   "steps": [
+    "先補生字：infected 受感染的、raised letters 凸起的字母、trace 用手指描、fingertip 指尖。",
+    "段落筆記：一、失明；二、舊書的缺點；三、改良成六點；四、發表與推廣；五、今天還需要嗎。",
+    "第 1 題：五段共同的對象是這套點字，從為什麼需要、怎麼做出來，到怎麼傳開，選 (C)。",
+    "1(A) 太小：主角是人，但童年只有前兩段。1(B) 太大又偏：學校只在第二、三段。1(D) 說反：最後一段說六個點仍在使用。",
+    "第 2 題：第二段列出 heavy、expensive、slow、不能寫，都是舊方法的缺點，接著第三段才說 A better idea。功能是說明為什麼需要更好的方法，選 (A)。",
+    "2(B)：看到學校有書就以為在稱讚，但形容詞都是負面的。2(C)：有 raised letters，沒有說怎麼製作。2(D)：沒有寫同學之間的生活。",
+    "第 3 題：句中的 now 表示剛發生改變，a whole letter 對應「每個字母有自己的圖案」，at a single touch 對應「十二點太多，一個指尖蓋不住」。放在第三段結尾，選 (C)。",
+    "3(A)：看到失明就選，但那時還沒有點字。3(B)：看到 letter 和 finger 就選，但那段的字母要慢慢描，意思剛好相反。3(D)：第四段結尾在說傳到國外，和觸摸無關。",
+    "第 4 題：第三段直接回答 (B)：點太多，而且代表的是聲音不是字母。",
+    "4(A)：文中只說 many other languages，沒有數字。4(C)：只說有些老師反對，沒有說原因。4(D)：只說他死後兩年，沒有說怎麼死的。"
+   ],
+   "answer": "1. (C)　2. (A)　3. (C)　4. (B)",
+   "takeaway": "先花一點時間寫五個段落筆記，四題都從筆記出發，不必重讀全文。",
+   "skill": "skim"
+  },
+  {
+   "stem": "【挑戰題：主旨沒有直接放在開頭】\nIn 1747, a ship’s doctor named James Lind tried six different treatments on twelve sailors with scurvy, a disease that killed huge numbers of seamen on long voyages. The two men who were given oranges and lemons recovered fastest. The story is often told as if it ended there.\n\nNearly fifty years passed before the British navy began to give its crews lemon juice as part of their daily supplies, but the result was clear. In the early 1800s, scurvy almost disappeared from its ships. What nobody could say was why the juice worked. Many people simply guessed that it was the acid.\n\nThe guess seemed harmless until, later in the century, the navy replaced its lemons with limes from the West Indies. Limes are just as sour, and they came from islands under British rule, so the change looked sensible. In fact, the lime juice held far less of the substance that mattered, and the way it was prepared destroyed part of what was left. Hardly anyone noticed. Steamships had made voyages shorter, and most sailors were back on fresh food before the disease had time to appear.\n\nThe truth came out in the Arctic. When a British expedition headed for the North Pole in 1875, scurvy struck even men who had never stopped taking their lime juice. Some experts drew the wrong lesson. Fruit juice, they decided, had never been the answer, and before long bad tinned meat was being blamed instead.\n\nIn 1907, two Norwegian scientists reported that guinea pigs, unlike most animals, could get scurvy too. Foods could now be tested one by one, and in the early 1930s the missing substance was finally identified as vitamin C. The sailors of 1800 had held the cure in their hands. What they had not held was the reason, and without it the cure had slipped away.\n\n1. What is the passage mainly about?\n(A) How a ship’s doctor found the cure for a deadly disease.\n(B) How a cure was lost because no one knew why it worked.\n(C) Why the British navy was slow to accept medical advice.\n(D) How scientists used animals to identify vitamin C.\n\n2. What is the main purpose of the third paragraph?\n(A) To compare the taste and the price of two fruits.\n(B) To describe how steamships improved sailors’ health.\n(C) To show how a mistake was made and why it stayed hidden.\n(D) To argue that the navy should have grown its own lemons.\n\n3. Why does the author mention that some men “had never stopped taking their lime juice”?\n(A) To prove that lime juice was the cause of scurvy.\n(B) To suggest that the men had failed to follow orders.\n(C) To support the view that fruit juice had never been the answer.\n(D) To show that the juice was too weak to protect them.\n\n4. What do the last two sentences of the passage do?\n(A) They return to the main point of the whole story.\n(B) They add a new fact about the life of sailors.\n(C) They blame the sailors for forgetting the cure.\n(D) They predict that other cures will be lost.",
+   "figure": null,
+   "steps": [
+    "先補生字：scurvy 壞血病、voyage 航程、substance 物質、expedition 探險隊、tinned meat 罐頭肉、guinea pig 天竺鼠。",
+    "段落筆記：一、找到有效的東西；二、有效，但不知道為什麼；三、換錯水果，沒人發現；四、出事，又怪錯原因；五、查明原因，點出教訓。",
+    "第 1 題：第一段最後一句 as if it ended there 暗示故事沒有結束，所以「找到療法」不會是主旨。五段連起來是「有了療法 → 不懂原因 → 弄丟了 → 才查明」，選 (B)。",
+    "1(A) 太小：只有第一段，也是最多人聽過的版本，所以最誘人。1(C) 太小：只對到第二段第一句的「將近五十年」。1(D) 太小：只有第五段前兩句。",
+    "第 2 題：先說換萊姆看起來合理，In fact 之後說其實效果差很多，Hardly anyone noticed 後面解釋為什麼沒被發現。兩件事都要蓋到，選 (C)。",
+    "2(A)：只抓到 sour，文中也沒有比價錢。2(B)：文中提到汽船，是要說明錯誤為什麼被蓋住，不是在講汽船的好處。2(D)：看到換水果就自己想出一個辦法，文中沒有這個主張。",
+    "第 3 題：這些人一直喝萊姆汁還是生病，正好接上第三段「萊姆汁裡有效的物質少很多」，選 (D)。",
+    "3(C)：這是 some experts 的結論，作者前一句已經說那是 the wrong lesson。3(A)：把「喝了仍生病」想成「因為喝了才生病」。3(B)：意思相反，他們一直照規定喝。",
+    "第 4 題：最後兩句說「手上有療法，卻沒有理由，所以療法溜走了」，和第二段的 why、第三段的錯誤都接得上，是在收回全文重點，選 (A)。",
+    "4(B)：held the cure in their hands 是比喻，重說前面的事，不是新事實。4(C)：問題在大家都不知道原因，作者沒有責怪水手。4(D)：這兩句都在說過去，沒有談未來。"
+   ],
+   "answer": "1. (B)　2. (C)　3. (D)　4. (A)",
+   "takeaway": "最多人聽過的故事，常被放在開頭，也常被做成最誘人的錯誤選項。看後面幾段把故事帶到哪裡，再決定主旨。",
+   "skill": "main_idea"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "選項裡的字文章都有，就選它。",
+   "why": "把「有提到」當成「主要在講」。錯誤選項本來就是用文章裡的字寫的。",
+   "right": "問它蓋住幾段。用段落筆記一段一段對，蓋不住就刪。"
+  },
+  {
+   "wrong": "主旨一定在第一句，所以只讀第一句。",
+   "why": "背了口訣，沒有看文章的類型。用「大家都說……」或故事開頭的文章，第一句常不是重點。",
+   "right": "讀到第一段結束。有 however、but、in fact，就看它後面。"
+  },
+  {
+   "wrong": "主角是一個人，主旨就是「介紹這個人」。",
+   "why": "看到人名就以為是傳記。115 年第 35 題有 23% 的人這樣選。",
+   "right": "看篇幅寫的是他的一生，還是他做的一件事。"
+  },
+  {
+   "wrong": "文章裡有 because，所以組織方式是因果。",
+   "why": "用一個連接詞決定整篇。幾乎每篇文章都有 because。",
+   "right": "一句話說出段落之間的關係：是年代先後、不同類型，還是正反兩面？"
+  },
+  {
+   "wrong": "先講好處、再講壞處，就是 cause and effect。",
+   "why": "把 effects（影響）和「因果排列」混在一起。114 年第 42 題選這個的人有 38%。",
+   "right": "好處和壞處是並列的兩面，不是前者造成後者。選 opposing views 這類說法。"
+  },
+  {
+   "wrong": "最後一段就是總結，所以選 summarizing。",
+   "why": "寫作課常教「結尾要總結」，就以為每篇都這樣。",
+   "right": "檢查內容前面有沒有出現過。新的事實、建議、預測都不是總結。"
+  },
+  {
+   "wrong": "問段落的「目的」，卻選那段的內容。",
+   "why": "把「說了什麼」當成「為什麼說」。內容選項讀起來都是真的，很難刪。",
+   "right": "看前一段的最後一句，問這段是在證明、反駁、補背景，還是舉例。"
+  },
+  {
+   "wrong": "文章談到 A，所以能回答所有關於 A 的問題。",
+   "why": "只比對名詞，沒有比對疑問詞。文章說「現存最老」，就以為回答了「第一座在哪裡」。",
+   "right": "把選項問句直接拿去問文章，手指要能指到答案那一句。"
+  },
+  {
+   "wrong": "自己覺得很有道理，就選 should、best、most 的選項。",
+   "why": "用自己的意見代替作者的意見。",
+   "right": "找文章裡的證據。作者沒有說「最好」「應該」，就不能選。"
+  },
+  {
+   "wrong": "主題是壞事，就選 negative 的態度。",
+   "why": "把事情的好壞當成作者的態度。",
+   "right": "找作者自己的評價字。只有事實和數據時，選 objective。"
+  },
+  {
+   "wrong": "剩兩個選項，就選讀起來比較順、比較熟的那一個。",
+   "why": "兩個選項都和文章有關，只憑感覺比，常會選到只對一半的那個。",
+   "right": "圈出兩個選項不同的那個字，回文章找證據。例如 114 年第 35 題，差別在 inventors 和 evolution：文章只寫發明的人，還是也寫了後來的改變？"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "topic 和 main idea 差在哪裡？",
+   "a": "topic 是一個名詞；main idea 是主題加上作者說了它的什麼。",
+   "why": "例如 sleep 是主題，「青少年睡得不夠」才是主旨。",
+   "skill": "topic_idea"
+  },
+  {
+   "q": "四個選項都有 the old harbor，該比什麼？",
+   "a": "比剩下的字，例如 trade、builders、safety、future。",
+   "why": "主題字一樣時，差別只在「說了它的什麼」。",
+   "skill": "topic_idea"
+  },
+  {
+   "q": "一篇文章讀第一輪，每段旁邊要記什麼？",
+   "a": "2–6 個字，寫這段在做什麼。",
+   "why": "記功能才能答主旨與結構；細節等題目問到再回來找。",
+   "skill": "skim"
+  },
+  {
+   "q": "Many people believe that cats hate water. In fact, some cats love swimming. 重點在哪一句？",
+   "a": "第二句。",
+   "why": "Many people believe 是別人的看法，In fact 後面才是作者要說的。",
+   "skill": "main_idea"
+  },
+  {
+   "q": "文章按年代寫腳踏車從木製到電動。標題選 “The First Wooden Bicycle” 還是 “How the Bicycle Changed over Time”？",
+   "a": "How the Bicycle Changed over Time",
+   "why": "第一個太小，只講到最早的階段。",
+   "skill": "main_idea"
+  },
+  {
+   "q": "The new bus line has helped the town in several ways. Shops are busier. Students get home earlier. 主題句是哪一句？",
+   "a": "第一句。",
+   "why": "several ways 是總說，後兩句各是其中一種幫助。",
+   "skill": "para_main"
+  },
+  {
+   "q": "文章介紹三種蜜蜂。選項 “The Life of Insects” 的問題是什麼？",
+   "a": "太大。",
+   "why": "昆蟲不只有蜜蜂，換一篇寫螞蟻的文章也能用。",
+   "skill": "scope"
+  },
+  {
+   "q": "文章只說「走路上學的學生變多了」，選項寫 Why students should walk to school，錯在哪裡？",
+   "a": "沒說。文章陳述事實，沒有主張「應該」。",
+   "why": "should 是作者的主張，要有證據才能選。",
+   "skill": "scope"
+  },
+  {
+   "q": "文章只說明海水怎麼變淡水。目的動詞選 explain 還是 persuade？",
+   "a": "explain",
+   "why": "沒有要讀者同意或去做什麼，就不是說服。",
+   "skill": "purpose"
+  },
+  {
+   "q": "It is time to stop using plastic bags at markets. 這句透露的寫作目的是介紹還是主張？",
+   "a": "主張（argue、persuade）。",
+   "why": "It is time to 是在呼籲大家行動。",
+   "skill": "purpose"
+  },
+  {
+   "q": "Honey keeps for a very long time. Jars found in old tombs, for example, still held honey. 作者為什麼提到古墓？",
+   "a": "證明蜂蜜可以放很久。",
+   "why": "for example 後面的例子，是在支持前一句的觀點。",
+   "skill": "para_role"
+  },
+  {
+   "q": "第一段說「大家以為 X」，第二段列出不符合 X 的事實。第二段的功能是什麼？",
+   "a": "反駁這個看法。",
+   "why": "功能要連著前一段看，不能只說它的內容。",
+   "skill": "para_role"
+  },
+  {
+   "q": "各段開頭是 In the 1920s、After the war、Since 2000。組織方式是什麼？",
+   "a": "時間順序（in order of time）。",
+   "why": "每段都能放上時間線。",
+   "skill": "organization"
+  },
+  {
+   "q": "各段開頭是 Supporters say、Critics, however, argue。是因果還是正反看法？",
+   "a": "正反看法（opposing views）。",
+   "why": "兩段是並列的兩邊，不是一段造成另一段。",
+   "skill": "organization"
+  },
+  {
+   "q": "最後一段出現前面沒提過的新數據，是 summary 還是 further facts？",
+   "a": "further facts",
+   "why": "總結只會重說前面講過的重點。",
+   "skill": "ending"
+  },
+  {
+   "q": "最後一句是 Before you throw away that old chair, try fixing it. 這是哪一種結尾？",
+   "a": "給建議（giving advice）。",
+   "why": "用祈使句叫讀者做一件事。",
+   "skill": "ending"
+  },
+  {
+   "q": "“This small change cut the waiting time in half.” 最可能放在哪種段落的最後？",
+   "a": "剛寫完某一項小改變的段落。",
+   "why": "This small change 必須有對象，而且就在前面。",
+   "skill": "insertion"
+  },
+  {
+   "q": "文章說 “the oldest bakery still open in town”，能回答「鎮上第一家麵包店是哪一家」嗎？",
+   "a": "不能。",
+   "why": "更早的店可能已經關了；「現存最老」不等於「第一家」。",
+   "skill": "coverage"
+  },
+  {
+   "q": "做 NOT discussed 題，最穩的方法是什麼？",
+   "a": "有提到的先打勾，剩下沒勾的就是答案。",
+   "why": "直接找「沒有的東西」很難，找「有的」比較快。",
+   "skill": "coverage"
+  },
+  {
+   "q": "Critics call the plan a waste of money. 這是作者的態度嗎？",
+   "a": "不是，是批評者的態度。",
+   "why": "主詞是 Critics。作者只是轉述。",
+   "skill": "tone"
+  }
+ ],
+ "last_minute": [
+  "主旨＝主題＋作者說了它的什麼。先自己說出一句，再看選項。",
+  "however、but、in fact 後面多半才是重點；People say 後面是別人的看法。",
+  "選項逐段對：蓋不住全部是太小，換篇文章也能用是太大。",
+  "「有提到」不等於「主要在講」，也不等於「回答了問題」。",
+  "組織題看段落之間的關係；一個 because 不等於因果，好處加壞處是正反兩面。",
+  "最後一段先查有沒有新東西：重說才是總結，新的是補充、建議或預測。",
+  "問段落目的，答「在做什麼」，不要答「說了什麼」。",
+  "放句子題先圈 this、such、now，找它指向哪一段的結尾。"
+ ],
+ "sources": [
+  "104–115 學年度學科能力測驗英文考科試題、選擇題答案與各選項選答率（官方公布）",
+  "十二年國民基本教育課程綱要語文領域－英語文，學習表現 3-Ⅴ-7、3-Ⅴ-13、5-Ⅴ-10（https://www.naer.edu.tw）",
+  "點字歷史：https://nfb.org/node/9796 、https://www.biography.com/inventor/louis-braille",
+  "金魚記憶：https://livescience.com/goldfish-memory.html 、https://scienceblog.com/goldfish-memory-myth-months-levers-colours/",
+  "鉛筆歷史：https://www.npr.org/sections/ed/2016/10/11/492999969/origin-of-pencil-lead 、https://www.encyclopedia.com/literature-and-arts/art-and-architecture/art-general/pencil",
+  "閃電迷思：https://www.weather.gov/safety/lightning-myths",
+  "最長跨距的橋：https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+  "賞鯨影響：https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7324156/ 、https://int-res.com/abstracts/meps/v478/p239-251（船隻干擾進食）",
+  "壞血病歷史：https://pubs.aina.ucalgary.ca/arctic/Arctic38-2-148.pdf 、https://en.wikipedia.org/wiki/Scurvy 、https://www.sciencehistory.org/historical-profile/albert-szent-gyorgyi"
+ ]
+}

@@ -2,7 +2,7 @@
  * 這個分頁裡的聊天狀態（docs/design/chat.md §3：第一層的回答不存進伺服器）。放在模組層而不是元件裡：開新對話時網址從 /chat 變成
  * /chat/:id，頁面會重新掛載，畫面上的第一層回答與剛送出的問題要跟著過去。換了登入的人就整份丟掉。
  */
-import { CHAT_MODES, CHAT_SUBJECTS, type ChatMessage, type ChatMode, type ChatSubject } from '@gsat/shared';
+import { CHAT_MODES, CHAT_SUBJECTS, type ChatMessage, type ChatMode, type ChatSubject, type TutorAttempt } from '@gsat/shared';
 import { loadAssistDraft, saveAssistDraft } from '../../assistant/lib/drafts';
 import type { LocalAnswer } from '../local';
 import { reloadTeachAnswers } from '../teach/useTeachAnswers';
@@ -13,6 +13,8 @@ export interface LocalTurn {
   text: string;
   /** missing：字表沒有這個字；error：字表下載失敗。 */
   answer: LocalAnswer | { kind: 'missing'; word: string } | { kind: 'error'; message: string };
+  /** 本機出的題作答後的結果：換頁回來、開新對話後還看得到。 */
+  attempt?: TutorAttempt;
   /** 排在第幾則訊息（seq 的順位）之後。 */
   after: number;
 }

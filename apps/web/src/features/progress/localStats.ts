@@ -72,7 +72,7 @@ export function vocabHint(vocab: LocalStats['vocab']): string {
   if (vocab.learned === 0) return vocab.cards > 0 ? `已加入 ${vocab.cards} 個字，還沒開始學` : '還沒開始每日學習';
   const parts = [`已學過 ${vocab.learned} 個字`];
   if (vocab.streak > 0) parts.push(`連續 ${vocab.streak} 天`);
-  if (vocab.dueToday === 0) parts.unshift(vocab.reviewsDone > 0 ? '今天的複習完成了' : '今天沒有要複習的字');
+  if (vocab.dueToday === 0) parts.unshift(vocab.reviewsDone > 0 ? '單字複習完成了' : '今天沒有要複習的字');
   else if (vocab.dueNow < vocab.dueToday) parts.unshift(`${vocab.dueNow} 個已到期`);
   return parts.join('・');
 }

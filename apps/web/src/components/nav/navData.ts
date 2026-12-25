@@ -3,37 +3,19 @@
  */
 import type { AiQuotaResponse } from '@gsat/shared';
 import { useEffect, useRef, useState } from 'react';
+import { readWordCounts } from '../../features/study/wordCounts';
 import { useAiAccess } from '../../features/writing/lib/access';
 import { apiGet } from '../../lib/api';
-
-/** 單字「每日學習」紀錄的鍵（features/vocab/lib/srs.ts 的 SRS_STORAGE_KEY；沒有紀錄的人不必下載那一包，所以先看有沒有這個鍵）。 */
-export const SRS_KEY = 'gsat-vocab-srs';
-
-function readRaw(): string | null {
-  try {
-    return window.localStorage.getItem(SRS_KEY);
-  } catch {
-    return null;
-  }
-}
 
 /** 現在到期的單字數；換頁時重算（在單字頁複習完再離開，數字就會變少）。直接讀 localStorage，不建立單字頁的 store。 */
 export function useDueWords(enabled: boolean, pathname: string): number {
   const [due, setDue] = useState(0);
   useEffect(() => {
     if (!enabled) return;
-    const raw = readRaw();
-    if (raw === null) {
-      setDue(0);
-      return;
-    }
     let disposed = false;
-    import('../../features/vocab/lib/srs').then(
-      (m) => {
-        if (!disposed) setDue(m.studySummary(m.parseSrsState(raw, Date.now()).state, [], Date.now()).dueNow);
-      },
-      () => {},
-    );
+    void readWordCounts().then((w) => {
+      if (!disposed) setDue(w.due);
+    });
     return () => {
       disposed = true;
     };

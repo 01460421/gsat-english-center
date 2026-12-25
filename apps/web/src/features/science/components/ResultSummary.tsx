@@ -1,33 +1,30 @@
-/** 交卷結果：選擇題自動批改、非選擇題自評、和全國平均比、各領域與要加強的單元、逐題結果。 */
+/** 交卷結果：選擇題自動批改、非選擇題自評、和全國平均比、各領域、逐題結果。 */
 import {
+  SCIENCE_DIFFICULTY_LEVELS,
   SCIENCE_FIELDS,
   SCIENCE_FIELD_LABELS,
   SCIENCE_ITEM_TYPE_LABELS,
-  SCIENCE_UNIT_LABELS,
   scienceAnswerText,
   scienceCorrectRate,
   scoreSciencePaper,
   type ScienceTally,
 } from '@gsat/shared';
 import { useId, useMemo, type ReactNode, type RefObject } from 'react';
-import { Link } from 'react-router';
 import { resultCardCls } from '../../../components/ui/Card';
 import { Disclosure } from '../../../components/ui/Disclosure';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../../components/ui/Table';
 import { useAttemptSelector } from '../../exams/AttemptContext';
 import { formatDuration } from '../../math/components/PaperToolbar';
-import { useSelfScores } from '../selfScores';
-import { itemName, setItems, type ScienceSet } from '../sets';
-import { unitPath } from '../subjects';
-import { goToScienceItem } from './PaperParts';
+import { useSelfScores } from '../../exams/selfScores';
+import { itemName, itemNumber, setItems, type ScienceSet } from '../sets';
 import { STATUS_TEXT, STATUS_TONE, answerList, scienceItemAnchorId } from './ScienceItem';
 
 const fmt = (n: number) => String(Math.round(n * 100) / 100);
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const rateOf = (t: ScienceTally) => (t.autoMax > 0 ? t.earned / t.autoMax : 1);
 
-/** 一次最多列幾個要加強的單元。 */
-const WEAK_UNITS_MAX = 5;
+/** 四欄的小表格在 320 px 也放得下：很窄的畫面欄距縮小。 */
+const narrowCls = 'max-[23.4rem]:[&_td]:px-1.5 max-[23.4rem]:[&_th]:px-1.5';
 
 function Stat({ label, value, max, note, big = false }: { label: string; value: string; max?: string; note?: ReactNode; big?: boolean }) {
   return (
@@ -42,7 +39,18 @@ function Stat({ label, value, max, note, big = false }: { label: string; value: 
   );
 }
 
-export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; headingRef: RefObject<HTMLHeadingElement | null>; actions: ReactNode }) {
+export function ResultSummary({
+  set,
+  headingRef,
+  onJump,
+  actions,
+}: {
+  set: ScienceSet;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  /** 跳到某一題（被篩選藏起來的也要到得了）。 */
+  onJump: (label: string) => void;
+  actions: ReactNode;
+}) {
   const answers = useAttemptSelector((s) => s.answers);
   const elapsed = useAttemptSelector((s) => s.elapsedSec);
   const limit = useAttemptSelector((s) => s.timeLimitSec);
@@ -60,10 +68,19 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
   const rates = choice.map(scienceCorrectRate);
   const national = rates.length > 0 && rates.every((r) => r !== null) ? choice.reduce((n, item, i) => n + item.points * (rates[i] ?? 0), 0) : null;
   const fields = SCIENCE_FIELDS.flatMap((f) => (score.fields[f] ? [{ field: f, tally: score.fields[f] }] : []));
-  const weak = Object.entries(score.units)
-    .filter(([, t]) => rateOf(t) < 1)
-    .sort(([, a], [, b]) => rateOf(a) - rateOf(b) || b.autoMax - a.autoMax)
-    .slice(0, WEAK_UNITS_MAX);
+  const rated = rates.some((r) => r !== null);
+  // 沒有全國答對率的卷子：改看各難度的得分，難度是本站估計的。
+  const levels = rated
+    ? []
+    : SCIENCE_DIFFICULTY_LEVELS.flatMap((level) => {
+        const list = choice.filter((i) => i.level === level);
+        const outcomes = list.map((i) => score.items[i.label]);
+        const earned = outcomes.reduce((n, o) => n + (o?.kind === 'auto' ? o.earned : 0), 0);
+        const correct = outcomes.filter((o) => o?.kind === 'auto' && o.status === 'correct').length;
+        return list.length > 0 ? [{ level, count: list.length, correct, earned, max: list.reduce((n, i) => n + i.points, 0) }] : [];
+      });
+  /** 有丟分的難度裡最基本的一級；都拿滿分就不寫建議。 */
+  const firstLost = levels.find((l) => l.earned < l.max);
 
   return (
     <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
@@ -104,7 +121,7 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
                 href={`#${scienceItemAnchorId(i.label)}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  goToScienceItem(i.label);
+                  onJump(i.label);
                 }}
                 className="mr-3 inline-flex min-h-11 items-center text-primary underline lg:min-h-9"
               >
@@ -118,7 +135,7 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
         {fields.length > 1 && (
           <div>
             <h3 className="text-card font-bold">各領域</h3>
-            <table className={`mt-2 ${tableCls}`}>
+            <table className={`mt-2 ${tableCls} ${narrowCls}`}>
               <caption className="sr-only">各領域選擇題成績</caption>
               <thead>
                 <tr>
@@ -141,22 +158,29 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
             </table>
           </div>
         )}
-        {set.kind === 'paper' && weak.length > 0 && (
+        {levels.length > 0 && (
           <div>
-            <h3 className="text-card font-bold">可以加強的單元</h3>
-            <ul className="mt-2 divide-y divide-line border-t border-line">
-              {weak.map(([unit, tally]) => (
-                <li key={unit}>
-                  <Link to={unitPath(set.subject, unit)} className="flex min-h-11 items-center justify-between gap-3 py-1.5">
-                    <span className="text-primary underline">{SCIENCE_UNIT_LABELS[unit] ?? unit}</span>
-                    <span className="shrink-0 text-meta text-muted tabular-nums">
-                      得 {fmt(tally.earned)}／{fmt(tally.autoMax)} 分
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-meta text-muted">點進去練這個單元歷年的題目。</p>
+            <h3 className="text-card font-bold">各難度</h3>
+            <table className={`mt-2 ${tableCls} ${narrowCls}`}>
+              <caption className="sr-only">各難度選擇題成績</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={thCls}>難度</th>
+                  <th scope="col" className={`${thCls} ${numCls}`}>全對</th>
+                  <th scope="col" className={`${thCls} ${numCls}`}>得分</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums">
+                {levels.map((l) => (
+                  <tr key={l.level}>
+                    <th scope="row" className={`${tdCls} font-normal whitespace-nowrap`}>{l.level}</th>
+                    <td className={`${tdCls} ${numCls}`}>{l.correct}／{l.count}</td>
+                    <td className={`${tdCls} ${numCls}`}>{fmt(l.earned)}／{fmt(l.max)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 text-meta text-muted">難度是本站估計的，沒有全國答對率可以對照。{firstLost && `先把「${firstLost.level}」丟掉的分數補回來。`}</p>
           </div>
         )}
       </div>
@@ -171,7 +195,7 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
                   <th key={h} scope="col" className={`${thCls} whitespace-nowrap`}>{h}</th>
                 ))}
                 <th scope="col" className={`${thCls} ${numCls} whitespace-nowrap`}>得分</th>
-                <th scope="col" className={`${thCls} ${numCls} whitespace-nowrap`}>全國</th>
+                <th scope="col" className={`${thCls} ${rated ? numCls : ''} whitespace-nowrap`}>{rated ? '全國' : '難度（估計）'}</th>
               </tr>
             </thead>
             <tbody className="tabular-nums">
@@ -186,11 +210,11 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
                         href={`#${scienceItemAnchorId(item.label)}`}
                         onClick={(e) => {
                           e.preventDefault();
-                          goToScienceItem(item.label);
+                          onJump(item.label);
                         }}
                         className="inline-flex min-h-11 min-w-11 items-center text-primary underline lg:min-h-9"
                       >
-                        {item.no}
+                        {itemNumber(item)}
                       </a>
                     </th>
                     <td className={`${tdCls} whitespace-nowrap`}>{SCIENCE_ITEM_TYPE_LABELS[item.type].replace('題', '')}</td>
@@ -202,14 +226,14 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
                     <td className={`${tdCls} ${numCls} whitespace-nowrap`}>
                       {o?.kind === 'auto' ? fmt(o.earned) : self ? fmt(self.score) : '—'}／{fmt(item.points)}
                     </td>
-                    <td className={`${tdCls} ${numCls}`}>{rate === null ? '—' : pct(rate)}</td>
+                    <td className={rated ? `${tdCls} ${numCls}` : `${tdCls} whitespace-nowrap`}>{rated ? (rate === null ? '—' : pct(rate)) : (item.level ?? '—')}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </ScrollRegion>
-        <p className="mt-3 text-meta text-muted">多選題每答錯一個選項扣五分之二的題分（五個選項時），扣到零分為止，所以會有部分給分。「全國」是官方公布的答對率，多選題是得分率；非選擇題官方沒有公布。</p>
+        <p className="mt-3 text-meta text-muted">多選題每答錯一個選項扣五分之二的題分（五個選項時），扣到零分為止，所以會有部分給分。{rated ? '「全國」是官方公布的答對率，多選題是得分率；非選擇題官方沒有公布。' : '難度是本站估計的，不是官方資料。'}</p>
       </Disclosure>
       <div className="mt-3">{actions}</div>
     </section>

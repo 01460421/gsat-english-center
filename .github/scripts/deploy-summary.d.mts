@@ -32,6 +32,7 @@ export interface DeploySummaryInput {
   zhExemplarVar?: string | null;
   /** wrangler.toml 的 AI_CHAT（學習聊天；沒有那一行或省略＝null，Worker 用預設值 off）。 */
   chatVar?: string | null;
+  tutorVars?: { tutor: string | null; sync: string | null };
 }
 
 export type AssistantMode = 'off' | 'admin' | 'on';
@@ -61,5 +62,6 @@ export declare function zhExemplarVarFrom(wranglerToml: string): string | null;
 export declare function zhExemplarMode(value: string | null | undefined): AssistantMode;
 export declare const CHAT_DEFAULT: string;
 export declare function chatVarFrom(wranglerToml: string): string | null;
+export declare function tutorVarsFrom(wranglerToml: string): { tutor: string | null; sync: string | null };
 export declare function chatMode(value: string | null | undefined): AssistantMode;
 export declare function buildDeploySummary(input: DeploySummaryInput): DeploySummary;

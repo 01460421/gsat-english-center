@@ -134,6 +134,12 @@ export function chatMode(value) {
   return v === 'on' || v === 'admin' ? v : 'off';
 }
 
+/** wrangler.toml 的 AI_TUTOR（聊天讀各科單元題）、TUTOR_SYNC（家教進度存到帳號）：沒有這一行回 null（Worker 用預設值 off）。值的規則同 chatMode。 */
+export function tutorVarsFrom(wranglerToml) {
+  const of = (/** @type {string} */ name) => new RegExp(`^[ \\t]*${name}[ \\t]*=[ \\t]*"([^"]*)"`, 'm').exec(wranglerToml)?.[1] ?? null;
+  return { tutor: of('AI_TUTOR'), sync: of('TUTOR_SYNC') };
+}
+
 const MODE_LABELS = { on: '對所有人開放', admin: '只有管理員能用', off: '關閉' };
 
 /**
@@ -142,7 +148,7 @@ const MODE_LABELS = { on: '對所有人開放', admin: '只有管理員能用', 
  *     assistantSubjects?: Array<{ subject: string, photo: boolean, exemplar?: boolean }> },
  *   secretNames: string[], proxy: string, vercelTarget: string, appUrl: string, workerUrl: string, workerName: string,
  *   subdomain: string, customEssayVar: string | null, assistantVar?: string | null, assistantPhotoVar?: string | null,
- *   exemplarsVar?: string | null, subjectsVar?: string | null, subjectsPhotoVar?: string | null, zhExemplarVar?: string | null, chatVar?: string | null,
+ *   exemplarsVar?: string | null, subjectsVar?: string | null, subjectsPhotoVar?: string | null, zhExemplarVar?: string | null, chatVar?: string | null, tutorVars?: { tutor: string | null, sync: string | null },
  * }} input
  */
 export function buildDeploySummary(input) {
@@ -208,6 +214,9 @@ export function buildDeploySummary(input) {
   const expChatOn = f.ai === true && modeC === 'on';
   const chatVarLabel = `AI_CHAT：${chatVar === null ? `沒有設定，預設 ${CHAT_DEFAULT}` : JSON.stringify(chatVar)}`;
 
+  // 家教的兩個開關（docs/design/tutor.md §8、§9）：聊天讀單元題另外要聊天本身有開。
+  const tutorRow = (/** @type {string} */ name, /** @type {string | null} */ value) => `${MODE_LABELS[chatMode(value)]}（wrangler.toml 的 ${name}：${value === null ? '沒有設定，預設 off' : JSON.stringify(value)}）`;
+
   const rows = [
     ['Worker 網址', input.workerUrl],
     ['workers.dev 子網域', `${input.subdomain}.workers.dev`],
@@ -222,6 +231,8 @@ export function buildDeploySummary(input) {
     ['學習助手國文拍照（assistantSubjects.photo）', `${MODE_LABELS[modeZhP]}（wrangler.toml 的 ${subjectsVarLabel('AI_ASSISTANT_SUBJECTS_PHOTO', subjectsPhotoVar)}）`],
     ['學習助手國寫範文（assistantSubjects.exemplar）', `${MODE_LABELS[modeZhE]}（wrangler.toml 的 ${zhExemplarVarLabel}）`],
     ['學習聊天（chat）', `${MODE_LABELS[modeC]}（wrangler.toml 的 ${chatVarLabel}）`],
+    ['聊天讀單元題（tutor）', tutorRow('AI_TUTOR', input.tutorVars?.tutor ?? null)],
+    ['家教進度同步（tutorSync）', tutorRow('TUTOR_SYNC', input.tutorVars?.sync ?? null)],
     ['AI 全站暫停（aiPaused）', f.aiPaused ? '是' : '否'],
     ['Worker 上的機密（只列名稱）', [...names].join('、') || '（沒有）'],
     [`經 Vercel 代理的 ${input.appUrl}/api/health`, proxyOk ? '已接上' : '還沒接上'],
@@ -347,6 +358,7 @@ function main() {
     subjectsPhotoVar: subjectsVars.photo,
     zhExemplarVar: zhExemplarVarFrom(toml),
     chatVar: chatVarFrom(toml),
+    tutorVars: tutorVarsFrom(toml),
   });
   for (const [k, v] of s.rows) console.log(`${k}：${v}`);
   for (const w of s.warnings) console.log(`::warning::${w}`);

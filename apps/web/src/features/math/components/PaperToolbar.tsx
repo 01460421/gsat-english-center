@@ -2,7 +2,7 @@
  * 數學、社會卷子的作答工具列：外殼、計時、交卷確認和英文歷屆試題同一套（exams/components/AttemptBar.tsx）。
  * 考試模式時間到自動交卷；交卷確認列打開時焦點在「繼續作答」。
  */
-import { useCallback } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { useTimedSession } from '../../../lib/timedSession';
 import { useAttemptSelector, useAttemptStore } from '../../exams/AttemptContext';
 import { AttemptBar, ConfirmSubmit, SubmitButton, SubmittedMark, useSubmitConfirm, type AttemptBarSection } from '../../exams/components/AttemptBar';
@@ -26,6 +26,9 @@ export function PaperToolbar({
   currentId,
   onJump,
   onSubmit,
+  extra,
+  sheetTop,
+  waitForFirstAnswer = false,
 }: {
   /** 自動批改的題目：已答幾題、共幾題。 */
   answered: number;
@@ -38,6 +41,12 @@ export function PaperToolbar({
   onJump: (label: string) => void;
   /** 計分、鎖住作答、換到成績；要用 useCallback 包起來（計時器的 effect 依賴它）。 */
   onSubmit: (reason: 'manual' | 'timeout') => void;
+  /** 「已答」後面的按鈕（化學的參考資料）。 */
+  extra?: ReactNode;
+  /** 題號面板最上面的東西。 */
+  sheetTop?: ReactNode;
+  /** 第一次作答才開始計時、才存紀錄（從搜尋結果進來看一題）；見 AttemptTimer。 */
+  waitForFirstAnswer?: boolean;
 }) {
   const store = useAttemptStore();
   const mode = useAttemptSelector((s) => s.mode);
@@ -60,12 +69,14 @@ export function PaperToolbar({
   return (
     <AttemptBar
       mode={mode === 'exam' ? '考試模式' : '練習模式'}
-      clock={<AttemptTimer onTimeout={onTimeout} />}
+      clock={<AttemptTimer onTimeout={onTimeout} waitForFirstAnswer={waitForFirstAnswer} />}
       answered={answered}
       total={total}
       sections={sections}
       currentId={currentId}
       onJump={onJump}
+      extra={extra}
+      sheetTop={sheetTop}
       action={submitted ? <SubmittedMark /> : <SubmitButton ref={submitRef} confirming={confirming} onClick={() => setConfirming(true)} />}
     >
       {confirming && !submitted && (

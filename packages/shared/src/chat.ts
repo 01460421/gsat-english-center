@@ -61,8 +61,12 @@ export const CHAT_LINKS = {
   mock: { path: '/mock', label: '做模擬考' },
   math: { path: '/math', label: '做數學歷屆試題' },
   math_units: { path: '/math/units', label: '依單元練數學' },
+  chinese: { path: '/chinese', label: '做國文歷屆試題' },
   social: { path: '/social', label: '做社會歷屆試題' },
   science: { path: '/science', label: '做自然歷屆試題' },
+  physics: { path: '/science?subject=physics', label: '做分科物理歷屆試題' },
+  chemistry: { path: '/science?subject=chemistry', label: '做分科化學歷屆試題' },
+  biology: { path: '/science?subject=biology', label: '做分科生物歷屆試題' },
   assistant_new: { path: '/assistant/new', label: '貼上整題問解析' },
 } as const satisfies Record<string, { path: string; label: string }>;
 export type ChatLinkCode = keyof typeof CHAT_LINKS;

@@ -6,6 +6,8 @@
  * 這個檔案刻意不 import React 或圖示元件，讓在 Node 執行的 tests/smoke.spec.ts 也能直接匯入。
  */
 
+import { FOUNDATION_OPEN } from './features/study/open';
+
 /** App 名稱。不能含「大考中心」或「CEEC」（註冊商標，見 docs/research/04-data-sources-licensing.md §0 第 2 點）。 */
 export const APP_NAME = '學測英文中心';
 
@@ -29,8 +31,12 @@ export type IconKey =
   | 'assistant'
   | 'zh-writing'
   | 'math'
+  | 'chinese'
   | 'social'
   | 'science'
+  | 'review'
+  | 'today'
+  | 'foundation'
   | 'settings'
   | 'about';
 
@@ -102,6 +108,33 @@ export const PAGES = [
     navLabel: '題庫練習',
     summary: 'AI 出題、通過自動驗證的題組，涵蓋六種題型（含圖表閱讀與摘要填空），分穩定基礎、進階練習、超越頂標三種難度；作答可看提示，交卷後每題都有解析。',
     icon: 'practice',
+    status: 'ready',
+  },
+  {
+    // 到期的單元題與基礎能力，做到選的分鐘數就停（docs/design/one-study.md §3.1）。寫在 /review 前面：側邊欄照這份清單的順序找目前頁。
+    path: '/review/today',
+    title: '今天的複習',
+    navLabel: '今天的複習',
+    summary: '以前寫錯的題與該確認的單元，選幾分鐘就做幾分鐘。',
+    icon: 'today',
+    status: 'ready',
+  },
+  {
+    // 單元複習（docs/design/unit-review.md）：各科單元的重點與練習。子頁 /review/:subject/:unit 與 …/practice 的路由在 App.tsx。
+    path: '/review',
+    title: '單元複習',
+    navLabel: '單元複習',
+    summary: '國文、英文、數學、社會、自然與分科測驗，每個單元都有重點、例題和自測。先看 10 分鐘版，有時間再看完整版。',
+    icon: 'review',
+    status: 'ready',
+  },
+  {
+    // 基礎能力（docs/design/one-study.md §4.1、§6.9）：還沒開放時是一頁短說明，/foundation 底下的網址都一樣。
+    path: '/foundation',
+    title: '基礎能力',
+    navLabel: '基礎能力',
+    summary: '單元之前的基本功：短短一課加幾題練習，從卡住的地方補起。',
+    icon: 'foundation',
     status: 'ready',
   },
   {
@@ -222,32 +255,41 @@ export const PAGES = [
   },
   {
     // 數學（docs/design/math.md P2）：學測（數A／數B、舊課綱）與分科測驗（數學甲／數學乙）的歷屆卷子；切到分科測驗時頁首換成分科測驗數學。
-    // 子頁 /math/units（依單元練習）、/math/:paperId（作答）與 /math/:paperId/results（成績與詳解）
+    // 子頁 /math/units（依主題挑歷屆題）、/math/:paperId（作答）與 /math/:paperId/results（成績與詳解）
     // 不在這份清單裡，路由在 App.tsx。說明不能含其他學習模組的標題（modules.test.ts；例如「歷屆試題」「混合題」「模擬考」）。
     path: '/math',
     title: '學測數學',
     navLabel: '數學',
-    summary: '學測數學A、數學B 與舊課綱 100–115 學年度，加上分科測驗數學甲、數學乙：整份作答或依單元練習，選擇題與選填題依官方計分方式自動批改，每題都有本站詳解與全國答對率。',
+    summary: '學測數學A、數學B 與舊課綱 100–115 學年度，加上分科測驗數學甲、數學乙：整份作答或依主題挑歷屆題，選擇題與選填題依官方計分方式自動批改，附全國答對率，每題都有本站詳解。',
     icon: 'math',
     status: 'ready',
   },
   {
-    // 社會歷屆試題：子頁 /social/units（依單元練習）、/social/:paperId 的路由在 App.tsx。
+    // 國綜歷屆試題：子頁 /chinese/:paperId、/chinese/units/:unit 的路由在 App.tsx。國寫範文是另一頁（/zh-writing，功能開關控制）。
+    path: '/chinese',
+    title: '國文歷屆試題',
+    navLabel: '國文',
+    summary: '學測國綜 111–115 學年度：整份作答或依主題挑歷屆題，選文就在題目旁邊，多選有部分給分，每題都有本站詳解與文言語譯。',
+    icon: 'chinese',
+    status: 'ready',
+  },
+  {
+    // 社會歷屆試題：子頁 /social/units（依主題挑歷屆題）、/social/:paperId 的路由在 App.tsx。
     // navLabel 不寫「歷屆試題」：和英文的那一項分得開。
     path: '/social',
     title: '社會歷屆試題',
     navLabel: '社會',
-    summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依單元、分科與難度挑題；單選自動批改，附本站詳解，非選擇題附示範答案與自我檢查。',
+    summary: '社會考科 111–115 學年度學測：逐題練習或整份作答，可依主題、分科與難度挑題；單選自動批改，附本站詳解，非選擇題附示範答案與自我檢查。',
     icon: 'social',
     status: 'ready',
   },
   {
     // 自然歷屆試題：子頁 /science/:paperId、/science/units/:subject/:unit 的路由在 App.tsx。
-    // 分科測驗物理、化學、生物有卷子以後也在這一頁（features/science/subjects.ts）。
+    // 分科測驗物理、化學、生物也在這一頁（?subject=physics，features/science/subjects.ts）。
     path: '/science',
     title: '自然歷屆試題',
     navLabel: '自然',
-    summary: '自然考科 111–115 學年度學測：整份作答或依單元練習，選擇題自動批改（多選有部分給分），每題都有本站詳解。',
+    summary: '學測自然，以及分科物理、化學、生物，111–115 學年度，另有 101–110 學年度的指考物理、化學、生物：整份作答或依主題挑歷屆題，選擇題自動批改（多選有部分給分），每題都有本站詳解。',
     icon: 'science',
     status: 'ready',
   },
@@ -310,7 +352,7 @@ export interface NavLinkItem {
 }
 
 export interface SidebarEntry {
-  id: 'home' | 'chat' | 'words' | 'practice' | 'writing' | 'exams';
+  id: 'home' | 'chat' | 'words' | 'practice' | 'writing' | 'foundation' | 'exams';
   label: string;
   icon: IconKey;
   /** 收合成圖示時，點圖示去的頁；沒有子項的就是這一頁。 */
@@ -320,16 +362,17 @@ export interface SidebarEntry {
   children: readonly NavLinkItem[];
 }
 
-/** 歷屆試題五頁共用的分頁，也是桌機側邊欄「歷屆試題」底下的順序（components/ui/ExamTabs.tsx）。 */
+/** 歷屆試題六頁共用的分頁，也是桌機側邊欄「歷屆試題」底下的順序（components/ui/ExamTabs.tsx）。 */
 export const EXAM_TABS: readonly NavLinkItem[] = [
   { path: '/exams', label: '英文' },
   { path: '/math', label: '數學' },
+  { path: '/chinese', label: '國文' },
   { path: '/social', label: '社會' },
   { path: '/science', label: '自然' },
   { path: '/mock', label: '模擬考' },
 ];
 
-/** 桌機側邊欄的 6 項，順序就是畫面上的順序。 */
+/** 桌機側邊欄的 7 項，順序就是畫面上的順序。 */
 export const SIDEBAR_NAV: readonly SidebarEntry[] = [
   { id: 'home', label: '首頁', icon: 'home', path: '/', kind: 'link', children: [] },
   { id: 'chat', label: '學習聊天', icon: 'chat', path: '/chat', kind: 'link', children: [{ path: '/assistant', label: '學習助手' }] },
@@ -364,6 +407,18 @@ export const SIDEBAR_NAV: readonly SidebarEntry[] = [
     ],
   },
   {
+    id: 'foundation',
+    label: '基礎能力',
+    icon: 'foundation',
+    path: '/foundation',
+    kind: 'link',
+    children: [
+      { path: '/review/today', label: '今天的複習' },
+      { path: '/review', label: '單元複習' },
+      ...(FOUNDATION_OPEN ? ([{ path: '/foundation', label: '基礎短課' }] as const) : []),
+    ],
+  },
+  {
     id: 'exams',
     label: '歷屆試題',
     icon: 'exams',
@@ -389,15 +444,16 @@ export const PHONE_TABS: readonly (NavLinkItem & { icon: IconKey; owns: readonly
   { path: '/', label: '首頁', icon: 'home', owns: ['home'] },
   { path: '/chat', label: '聊天', icon: 'chat', owns: ['chat'] },
   { path: '/words', label: '單字', icon: 'words', owns: ['words'] },
-  { path: '/practice', label: '題型練習', icon: 'practice', owns: ['practice', 'writing'] },
+  { path: '/practice', label: '題型練習', icon: 'practice', owns: ['practice', 'writing', 'foundation'] },
   { path: '/exams', label: '歷屆試題', icon: 'exams', owns: ['exams'] },
 ];
 
 /**
- * 題型練習的入口頁（/practice）要列出的頁：六種題型，下面是「寫作」一組。手機到這些頁只有這一條路，
+ * 題型練習的入口頁（/practice）要列出的頁：單元與基礎、六種題型、寫作。手機到這些頁只有這一條路，
  * 入口頁照這份清單 render（practiceHubGroups），不要另外寫一份。
  */
-export const PRACTICE_HUB: readonly { id: 'types' | 'writing'; label: string; items: readonly NavLinkItem[] }[] = [
+export const PRACTICE_HUB: readonly { id: 'review' | 'types' | 'writing'; label: string; items: readonly NavLinkItem[] }[] = [
+  { id: 'review', label: '單元與基礎', items: SIDEBAR_NAV.find((e) => e.id === 'foundation')?.children ?? [] },
   { id: 'types', label: '題型', items: (SIDEBAR_NAV.find((e) => e.id === 'practice')?.children ?? []).filter((c) => c.path !== '/practice') },
   {
     id: 'writing',

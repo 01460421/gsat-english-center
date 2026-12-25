@@ -329,11 +329,11 @@ async function main() {
         } else if (!all.includes(probe)) fail(`取不到${what}`);
       }
       // 4. 官方譯文
-      for (const official of officialTranslations(id)) {
-        if (all.includes(norm(official))) fail(`含有官方中譯英參考譯文：「${official.slice(0, 40)}…」`);
+      for (const [i, official] of officialTranslations(id).entries()) {
+        if (all.includes(norm(official))) fail(`含有官方中譯英參考譯文（第 ${i + 1} 句；內容不印出來）`);
         const plainText = ` ${text.toLowerCase().replace(/[^a-z0-9']+/g, ' ')} `;
         const hit = shingles(official).find((sh) => plainText.includes(` ${sh} `));
-        if (hit) fail(`含有官方中譯英參考譯文的片段：「${hit}」`);
+        if (hit) fail(`含有第 ${i + 1} 句官方中譯英參考譯文的片段（內容不印出來）`);
       }
       // 5. 字型
       const fonts = execFileSync('pdffonts', [file], { encoding: 'utf8' }).split('\n').slice(2).filter((l) => l.trim() !== '');

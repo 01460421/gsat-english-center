@@ -26,7 +26,7 @@ import {
   type MeResponse,
   type MeResponseSignedIn,
 } from '@gsat/shared';
-import { createContext, createElement, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, createElement, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/+$/, '');
 const CREDENTIALS: RequestCredentials = API_BASE ? 'include' : 'same-origin';
@@ -181,22 +181,56 @@ export async function fetchFeatures(options: { signal?: AbortSignal } = {}): Pro
   }
 }
 
-/** GET /api/me。失敗（含 501 骨架期、未部署）一律當成未登入。 */
-export async function fetchMe(options: { signal?: AbortSignal } = {}): Promise<MeResponse> {
+/** in：/api/me 回了使用者；out：確定沒登入；unknown：載入中、離線、逾時、伺服器出錯，或登入功能讀不到、關著。 */
+export type SessionStatus = 'in' | 'out' | 'unknown';
+
+/** GET /api/me，連同「是真的沒登入，還是讀不到」（docs/design/one-study.md §2.8）。只有 200、格式正確、user 是 null 才算沒登入。 */
+export async function fetchSession(options: { signal?: AbortSignal } = {}): Promise<{ me: MeResponse; session: SessionStatus }> {
   try {
     const body = await apiGet('/api/me', options);
-    return isMeResponse(body) ? body : { user: null };
+    if (isMeResponse(body)) return { me: body, session: body.user ? 'in' : 'out' };
   } catch (err) {
     if (options.signal?.aborted) throw err;
-    return { user: null };
   }
+  return { me: { user: null }, session: 'unknown' };
 }
 
+/** GET /api/me。失敗（含 501 骨架期、未部署）一律當成未登入：畫面只需要知道有沒有使用者時用。 */
+export const fetchMe = async (options: { signal?: AbortSignal } = {}): Promise<MeResponse> => (await fetchSession(options)).me;
+
 // ───────────────────────── 全站登入狀態（SessionProvider） ─────────────────────────
+
+/** 現在是誰，給不在畫面裡的程式用（這台的學習紀錄屬於誰，features/study/owner.ts）。 */
+export interface SessionNow {
+  /** loading：打開頁面後第一次讀 /api/me，還沒有回來。 */
+  session: SessionStatus | 'loading';
+  /** in 是使用者代號，out 是 null；unknown 是這一頁最後一次確定的那個人（沒有就是 null）。 */
+  user: string | null;
+}
+let sessionNow: SessionNow = { session: 'unknown', user: null };
+const sessionListeners = new Set<() => void>();
+export const getSessionNow = (): SessionNow => sessionNow;
+export function subscribeSession(f: () => void): () => void {
+  sessionListeners.add(f);
+  return () => sessionListeners.delete(f);
+}
+function setSessionNow(next: SessionNow): void {
+  if (next.session === sessionNow.session && next.user === sessionNow.user) return;
+  sessionNow = next;
+  for (const f of [...sessionListeners]) f();
+}
+/** 讀不到時留著上次確定的人：畫面仍當成沒登入，但不會因為一次斷線就把紀錄算到別人名下。 */
+const nextSession = (me: MeResponse, session: SessionStatus): SessionNow =>
+  session === 'unknown' ? { session, user: sessionNow.user } : { session, user: me.user ? me.user.id : null };
+
+/** 第一次讀 /api/me 最多等這麼久，之後當成讀不到：伺服器沒有回應時，學生照樣看得到自己的紀錄。 */
+export const SESSION_WAIT_MS = 4_000;
 
 export interface SessionState {
   features: FeaturesResponse;
   me: MeResponse;
+  /** 分得出「沒登入」與「讀不到」。 */
+  session: SessionStatus;
   /** 第一次載入完成前為 true（避免登入按鈕閃一下「登入」再變成暱稱）。 */
   loading: boolean;
   /** 重新讀取 /api/features 與 /api/me（登出、申請 AI、後台暫停 AI 之後呼叫）。 */
@@ -211,6 +245,7 @@ export interface SessionState {
 const DEFAULT_SESSION: SessionState = {
   features: FEATURES_OFF,
   me: { user: null },
+  session: 'unknown',
   loading: false,
   refresh: async () => {},
   applyMe: () => {},
@@ -226,30 +261,66 @@ const SessionContext = createContext<SessionState>(DEFAULT_SESSION);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [features, setFeatures] = useState<FeaturesResponse>(FEATURES_OFF);
   const [me, setMe] = useState<MeResponse>({ user: null });
+  const [session, setSession] = useState<SessionStatus>('unknown');
   const [loading, setLoading] = useState(true);
+  /** 這個分頁剛登出：之後讀不到 /api/me 時仍然當成沒登入，直到又有人登入。 */
+  const left = useRef(false);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     const opts = signal ? { signal } : {};
     const f = await fetchFeatures(opts);
-    const m = f.auth ? await fetchMe(opts) : { user: null };
+    const got = f.auth ? await fetchSession(opts) : { me: { user: null }, session: 'unknown' as const };
     if (signal?.aborted) return;
+    if (got.session === 'in') left.current = false;
+    const status = got.session === 'unknown' && left.current ? 'out' : got.session;
+    setSessionNow(nextSession(got.me, status));
     setFeatures(f);
-    setMe(m);
+    setMe(got.me);
+    setSession(status);
     setLoading(false);
   }, []);
 
+  // 畫面第一次出現之前就標成「還在讀」，不會先閃一下別人的紀錄。
+  useLayoutEffect(() => {
+    setSessionNow({ session: 'loading', user: null });
+    const timer = setTimeout(() => {
+      if (sessionNow.session === 'loading') setSessionNow({ session: 'unknown', user: null });
+    }, SESSION_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     load(controller.signal).catch(() => {
-      // 只有 abort 會走到這裡（fetchFeatures／fetchMe 自己吞掉其他錯誤）
+      // 只有 abort 會走到這裡（fetchFeatures／fetchSession 自己吞掉其他錯誤）
     });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      setSessionNow({ session: 'unknown', user: null });
+    };
   }, [load]);
 
-  const applyMe = useCallback((next: MeResponse) => setMe(next), []);
+  // 別的分頁登入、登出或換了人：這個分頁重新讀一次，才不會把下一個人的作答算到上一個人名下。
+  const user = me.user?.id ?? null;
+  useEffect(() => {
+    if (session === 'unknown' || typeof BroadcastChannel === 'undefined') return;
+    const channel = new BroadcastChannel('gsat-session');
+    channel.onmessage = (e: MessageEvent<unknown>) => {
+      if (e.data !== user) void load().catch(() => undefined);
+    };
+    channel.postMessage(user);
+    return () => channel.close();
+  }, [session, user, load]);
+
+  const applyMe = useCallback((next: MeResponse) => {
+    left.current = next.user === null;
+    const status = next.user ? 'in' : 'out';
+    setSessionNow(nextSession(next, status));
+    setMe(next);
+    setSession(status);
+  }, []);
   const value = useMemo<SessionState>(
-    () => ({ features, me, loading, refresh: () => load(), applyMe }),
-    [features, me, loading, load, applyMe],
+    () => ({ features, me, session, loading, refresh: () => load(), applyMe }),
+    [features, me, session, loading, load, applyMe],
   );
   return createElement(SessionContext.Provider, { value }, children);
 }
@@ -260,9 +331,9 @@ export function useFeatures(): FeaturesResponse {
 }
 
 /** 目前使用者與重新整理函式。 */
-export function useMe(): Pick<SessionState, 'me' | 'loading' | 'refresh' | 'applyMe'> {
-  const { me, loading, refresh, applyMe } = useContext(SessionContext);
-  return { me, loading, refresh, applyMe };
+export function useMe(): Pick<SessionState, 'me' | 'session' | 'loading' | 'refresh' | 'applyMe'> {
+  const { me, session, loading, refresh, applyMe } = useContext(SessionContext);
+  return { me, session, loading, refresh, applyMe };
 }
 
 /** 已登入時回 MeResponseSignedIn，否則 null（型別收窄用）。 */

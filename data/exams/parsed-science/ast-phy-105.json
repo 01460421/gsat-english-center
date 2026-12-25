@@ -1,0 +1,1440 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-phy-105",
+ "exam": "ast",
+ "subject": "physics",
+ "year": 105,
+ "session": "regular",
+ "curriculum": "pre108",
+ "title": "105學年度指定科目考試物理考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "phy/105/05-105指考物理試卷定稿.pdf",
+   "sha256": "82d131be260cd465b57f4e78d296b4378538616c3248e02929b5d305476fc5ca"
+  },
+  "answer": {
+   "name": "phy/105/08-105指考選擇題答案(物理).pdf",
+   "sha256": "2a93d9d4a502f8bfc706ab616a37c7e04a613935890333291596dbcd95758db0"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": null,
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（占80分）",
+   "points": 80,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占20分）",
+   "points": 20,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第20題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得3分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 60,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "physics",
+       "stem": "地震時會同時產生P波與S波，P波是縱波其波速約為9000 m/s，S波是橫波其波速約為5000 m/s。一觀測站在某次大地震中測得P波抵達後的12秒S波也抵達，若這兩種波沿著同一直線路徑由震源傳到觀測站，則震源與觀測站的距離約為多少公里？",
+       "options": {
+        "A": "8",
+        "B": "60",
+        "C": "90",
+        "D": "135",
+        "E": "255"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_waves",
+         "phy_kinematics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "physics",
+       "stem": "將一均勻的細繩拉緊，兩端固定於相距為$L$的兩點。當細繩上形成的駐波有三個腹點時，駐波的波長為何？",
+       "options": {
+        "A": "$\\frac{1}{3}L$",
+        "B": "$\\frac{2}{3}L$",
+        "C": "$L$",
+        "D": "$\\frac{3}{2}L$",
+        "E": "$3L$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "physics",
+       "stem": "欲瞭解聲波如何在金屬中傳播，可利用簡化的一維模型：將金屬原子視為質量$m$的小球，以間距$d$排列成一直線，且相鄰兩個小球間以力常數$k$的彈簧連結，藉以模擬原子間的作用力。在此簡化模型的假設下，應用因次分析來判定，下列何者可能為金屬中的聲速？",
+       "options": {
+        "A": "$d\\sqrt{k/m}$",
+        "B": "$d\\sqrt{mk}$",
+        "C": "$\\sqrt{dm/k}$",
+        "D": "$dk/m$",
+        "E": "$mk/d$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_measurement",
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "physics",
+       "stem": "一列火車自靜止開始沿著直線軌道前進，其速度$v$與時間$t$的關係如圖1所示。若全程耗時為$T$，在$T/4\\le t\\le T/2$時段的速度$v=V$，則列車在全程的平均速度為下列何者？\n[[FIG:1]]",
+       "options": {
+        "A": "$V/3$",
+        "B": "$V/2$",
+        "C": "$5V/8$",
+        "D": "$3V/4$",
+        "E": "$4V/5$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f4a",
+         "label": "圖1",
+         "kind": "chart",
+         "alt": "縱軸為速度$v$，橫軸為時間$t$。圖線由原點沿斜直線上升，在$t=T/4$時達到$v=V$；$T/4$到$T/2$之間為水平線，速度維持$V$；之後沿斜直線下降，在$t=T$時回到橫軸。",
+         "file": "data/exams/figures-science/ast-phy-105/f4a.png",
+         "width": 406,
+         "height": 301,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           400,
+           455,
+           527,
+           544
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "physics",
+       "stem": "從比水平地面高100 m的崖頂水平拋出一顆質量為600 g的籃球，籃球初速率為10 m/s。當籃球擊中地面前瞬間，測得速率為40 m/s，設重力加速度為$10\\ \\mathrm{m/s^2}$，則墜落過程中籃球損耗的總力學能為多少？",
+       "options": {
+        "A": "80 J",
+        "B": "150 J",
+        "C": "220 J",
+        "D": "300 J",
+        "E": "680 J"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "physics",
+       "stem": "甲、乙兩顆人造衛星分別以不同半徑繞地球作等速圓周運動，若甲為同步衛星，且其軌道半徑較乙衛星的軌道半徑大，則下列有關甲、乙兩衛星的敘述何者正確？",
+       "options": {
+        "A": "甲衛星繞地球的速率較大",
+        "B": "甲衛星繞地球的向心加速度量值較大",
+        "C": "甲衛星繞行地球的週期和地球的公轉週期相同",
+        "D": "甲衛星與地心連線在單位時間內掃過的面積較大",
+        "E": "甲、乙兩衛星分別與地心連線在單位時間內掃過相同面積"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_gravitation"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "physics",
+       "stem": "某生打網球時，看見一時速為80 km的球水平朝自己飛來，立即揮拍回擊，使得球與原入射方向反向飛出，時速為100 km。已知球質量為50 g，且揮拍擊球時，球與球拍接觸時間為0.10 s，在球與球拍接觸的這段時間，球所受的平均作用力之量值約為多少牛頓？",
+       "options": {
+        "A": "50",
+        "B": "40",
+        "C": "35",
+        "D": "30",
+        "E": "25"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_momentum"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "physics",
+       "stem": "某百貨公司的電動手扶梯以0.40 m/s的固定速度、30度的仰角運送顧客上樓，使用220 V的電源驅動馬達帶動手扶梯運轉。假設運送此顧客上樓所需作的功，完全來自馬達，而顧客的質量為55 kg，且取重力加速度為$10\\ \\mathrm{m/s^2}$，則此位顧客靜立在手扶梯時，通過馬達的電流比該顧客未站上手扶梯時至少需增加多少安培？",
+       "options": {
+        "A": "0.10",
+        "B": "0.30",
+        "C": "0.50",
+        "D": "0.70",
+        "E": "0.90"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_energy",
+         "phy_circuits"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "physics",
+       "stem": "有一質點在$x_1$與$x_2$間受到作用力$F$，若此質點的總力學能守恆，而其位能$U$與位置$x$關係為拋物線如圖2所示，其中$x_0$處為拋物線最低點，則下列選項中，何圖可代表質點在$x_1$與$x_2$之間所受作用力$F$與位置$x$的關係圖？\n[[FIG:1]]",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "A",
+       "options_figures": {
+        "A": {
+         "id": "o9a",
+         "label": null,
+         "kind": "chart",
+         "alt": "縱軸為$F(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是一條直線，由$x_1$處橫軸上方的點往右下降，在$x_0$處與橫軸相交，到$x_2$處在橫軸下方。",
+         "file": "data/exams/figures-science/ast-phy-105/o9a.png",
+         "width": 455,
+         "height": 421,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           73,
+           452,
+           206,
+           573
+          ]
+         }
+        },
+        "B": {
+         "id": "o9b",
+         "label": null,
+         "kind": "chart",
+         "alt": "縱軸為$F(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是一條直線，由$x_1$處橫軸下方的點往右上升，在$x_0$處與橫軸相交，到$x_2$處在橫軸上方。",
+         "file": "data/exams/figures-science/ast-phy-105/o9b.png",
+         "width": 466,
+         "height": 363,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           227,
+           452,
+           362,
+           558
+          ]
+         }
+        },
+        "C": {
+         "id": "o9c",
+         "label": null,
+         "kind": "chart",
+         "alt": "縱軸為$F(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是V字形折線，由$x_1$處橫軸上方的點沿直線下降，在$x_0$處碰到橫軸，再沿直線上升到$x_2$處橫軸上方的點。",
+         "file": "data/exams/figures-science/ast-phy-105/o9c.png",
+         "width": 455,
+         "height": 332,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           383,
+           450,
+           515,
+           550
+          ]
+         }
+        },
+        "D": {
+         "id": "o9d",
+         "label": null,
+         "kind": "chart",
+         "alt": "縱軸為$F(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是開口向上的曲線，由$x_1$處橫軸上方的點往右下降，在$x_0$處碰到橫軸，為曲線的最低點，再上升到$x_2$處橫軸上方的點。",
+         "file": "data/exams/figures-science/ast-phy-105/o9d.png",
+         "width": 463,
+         "height": 328,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           74,
+           605,
+           209,
+           702
+          ]
+         }
+        },
+        "E": {
+         "id": "o9e",
+         "label": null,
+         "kind": "chart",
+         "alt": "縱軸為$F(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是開口向下的曲線，由$x_1$處橫軸下方的點往右上升，在$x_0$處碰到橫軸，為曲線的最高點，再下降到$x_2$處橫軸下方的點。",
+         "file": "data/exams/figures-science/ast-phy-105/o9e.png",
+         "width": 452,
+         "height": 319,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           231,
+           605,
+           362,
+           702
+          ]
+         }
+        }
+       },
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_energy",
+         "phy_newton"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f9a",
+         "label": "圖2",
+         "kind": "chart",
+         "alt": "縱軸為$U(x)$，橫軸為$x$，橫軸上由左至右標示$x_1$、$x_0$、$x_2$。圖線是開口向上的拋物線，在$x_1$與$x_2$處高度相同，最低點在$x_0$處，且最低點略高於橫軸。",
+         "file": "data/exams/figures-science/ast-phy-105/f9a.png",
+         "width": 464,
+         "height": 327,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           373,
+           300,
+           510,
+           395
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "physics",
+       "stem": "如圖3所示的輪軸（左邊為側視圖，右邊為正視圖），外輪半徑$R$為內軸半徑$r$的2倍。當施定力$F$於外輪上的細繩時，可使質量為$m$的物體以加速度$0.2g$向上運動，$g$為重力加速度。若空氣阻力、繩子的重量與摩擦力皆可忽略不計，則懸掛物體的繩子張力對軸心O點所產生的力矩之量值為下列何者？\n[[FIG:1]]",
+       "options": {
+        "A": "0",
+        "B": "$0.6mgR$",
+        "C": "$1.2mgR$",
+        "D": "$1.6mgR$",
+        "E": "$2.0mgR$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_statics",
+         "phy_newton"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f10a",
+         "label": "圖3",
+         "kind": "apparatus",
+         "alt": "輪軸的側視圖（左）與正視圖（右）。側視圖中，較大的外輪與較小的內軸相連，外輪上繞的細繩向下垂，由手拉住；內軸上繞的細繩向下垂，懸掛一個方塊。正視圖中，兩個同心圓的圓心標示$O$，小圓半徑標示$r$，大圓半徑標示$R$；由小圓左緣垂下的細繩懸掛質量$m$的方塊，由大圓右緣垂下的細繩由手向下拉，標示$F$。",
+         "file": "data/exams/figures-science/ast-phy-105/f10a.png",
+         "width": 527,
+         "height": 491,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           366,
+           88,
+           522,
+           231
+          ],
+          "mask_pt": [
+           [
+            430,
+            223.5,
+            456,
+            238
+           ]
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g11",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "physics",
+       "stem": "當氣溫為0℃時，在光滑水平石板地面上，一小雪球以30 m/s的速度，水平撞擊靜止的冰球，碰撞後兩球黏在一起。碰撞前小雪球質量為200 g，冰球質量為300 g，碰撞前後兩球的溫度皆為0℃。已知冰和雪的熔化熱皆為336 J/g，若此撞擊損失的動能全部轉變成冰和雪熔化所需的熱能，將使約多少公克的冰和雪熔化成0℃的水？",
+       "options": {
+        "A": "0.014",
+        "B": "0.16",
+        "C": "2.4",
+        "D": "4.2",
+        "E": "7.6"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_momentum",
+         "phy_energy",
+         "phy_thermal"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g12",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "field": "physics",
+       "stem": "如圖4所示，以三個相同的電阻分別組合成甲、乙、丙、丁四種不同的電阻器。比較此四種電阻器兩端點間的總電阻，下列的大小關係，何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "丙＞甲＞乙＞丁",
+        "B": "丙＞乙＞甲＞丁",
+        "C": "甲＞丙＞乙＞丁",
+        "D": "甲＞丙＞丁＞乙",
+        "E": "丁＞甲＞乙＞丙"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_circuits"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f12a",
+         "label": "圖4",
+         "kind": "circuit",
+         "alt": "四種電阻器，各由三個電阻組成，兩端各有一個端點。甲：一個電阻，後面接上下兩條並排的支路，每條支路各有一個電阻，兩條支路的右端合在一起接到另一端點。乙：兩端點之間有上下兩條支路，上支路有兩個電阻前後相接，下支路有一個電阻。丙：三個電阻在一直線上前後相接。丁：兩端點之間有上、中、下三條支路，每條支路各有一個電阻。",
+         "file": "data/exams/figures-science/ast-phy-105/f12a.png",
+         "width": 702,
+         "height": 510,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           301,
+           372,
+           508,
+           522
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g13",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "field": "physics",
+       "stem": "兩根位置固定的絕緣長直導線互相垂直，導線甲在上，導線乙在下，兩者緊臨但並不接觸且均與水平面（即紙面）平行，相對位置如圖5所示。若兩根導線都帶有相同的電流$I$，方向如箭頭所示，則下列關於導線乙所受電磁力的敘述，何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "受一向上之淨力",
+        "B": "受一向下之淨力",
+        "C": "受一逆時鐘方向之力矩",
+        "D": "受一順時鐘方向之力矩",
+        "E": "所受之淨力及力矩皆為零"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_magnetism",
+         "phy_statics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f13a",
+         "label": "圖5",
+         "kind": "diagram",
+         "alt": "兩條互相垂直的長直導線在圖中央交叉。導線甲沿紙面的上下方向，電流$I$的箭頭指向紙面上方；導線乙沿紙面的左右方向，電流$I$的箭頭指向右方。",
+         "file": "data/exams/figures-science/ast-phy-105/f13a.png",
+         "width": 544,
+         "height": 360,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           366,
+           572,
+           524,
+           678
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g14",
+     "group_label": "14-15題為題組",
+     "stem": "如圖6所示，在水平面（即紙面）上，有兩條間距為$l$的光滑平行長直金屬軌道，其電阻可忽略，靜置於鉛直向下（即穿入紙面）、量值為$B$的均勻磁場中。以兩根電阻均為$R$的導體棒甲與乙，垂直跨接於兩軌道上，形成長方形迴路。甲棒在$t\\ge0$時恆以等速率$u$沿著軌道向左移動，乙棒在$t=0$時為靜止，其後可沿著軌道自由滑動。假設甲、乙兩棒移動時恆位於磁場$B$中，且摩擦力、地磁及載流平行導線間的作用力均可忽略。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g14a",
+       "label": "圖6",
+       "kind": "diagram",
+       "alt": "兩條水平的平行軌道上下相距$l$，軌道內外布滿「×」記號，表示穿入紙面的磁場。兩根導體棒上下跨接在軌道之間，甲棒在左，旁邊有向左的箭號標示$u$；乙棒在右，與上軌道的接觸點標示P，與下軌道的接觸點標示Q。",
+       "file": "data/exams/figures-science/ast-phy-105/g14a.png",
+       "width": 653,
+       "height": 325,
+       "source": {
+        "page": 5,
+        "bbox_pt": [
+         336,
+         124,
+         527,
+         221
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "single",
+       "field": "physics",
+       "stem": "假設以P、Q分別代表乙棒與金屬軌道的兩接觸點，則下列有關迴路上電流與電位差的敘述，何者正確？",
+       "options": {
+        "A": "在$t=0$時，長方形迴路上的電流為零",
+        "B": "在$t=0$時，乙棒中的電流由Q流向P，量值為$\\frac{uBl}{3R}$",
+        "C": "在$t=0$時，乙棒中的電流由P流向Q，量值為$\\frac{uBl}{3R}$",
+        "D": "當$t>0$時，P、Q間的電位差隨時間逐漸減小至零，然後又逐漸增加",
+        "E": "當$t>0$時，乙棒中的電流由Q流向P，並隨時間逐漸減小，最後趨近於零"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_circuits"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 15,
+       "label": "15",
+       "type": "single",
+       "field": "physics",
+       "stem": "當$t>0$時，下列有關乙棒運動的敘述，何者正確？",
+       "options": {
+        "A": "乙棒向右加速移動，而後持續向右作等加速度移動",
+        "B": "乙棒向左加速移動，而後減速至靜止，並維持不動",
+        "C": "乙棒向右加速移動，速率由零持續增加，最後趨近於速率$u$",
+        "D": "乙棒向左加速移動，速率由零持續增加，最後趨近於速率$u$",
+        "E": "乙棒向左加速移動，接著減速至靜止，再反向以等速度朝右移動"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_magnetism",
+         "phy_newton"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g15",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "field": "physics",
+       "stem": "單色光從折射率為$n_1$的介質進入折射率為$n_2$的介質，若$n_2>n_1$，則下列敘述何者正確？",
+       "options": {
+        "A": "光的波長變大",
+        "B": "光的頻率變大",
+        "C": "光的速率變大",
+        "D": "光的頻率及波長均變小",
+        "E": "光的速率及波長均變小"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g16",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "single",
+       "field": "physics",
+       "stem": "如圖7所示，一個橫截面為半圓形的薄透明容器裝滿水（半圓形的灰色區域為水，其餘區域均為空氣），一道入射光線由P點從空氣中經圓心O點入射水中後再射入空氣中。甲、乙、丙、丁、戊五條路徑與入射光線皆在同一平面上，其中乙的路徑為光線PO的延長線，而甲、乙、丁三路徑經水中射入空氣在界面處的方向並未改變，則何者為入射後唯一可能的路徑？\n[[FIG:1]]",
+       "options": {
+        "A": "甲",
+        "B": "乙",
+        "C": "丙",
+        "D": "丁",
+        "E": "戊"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f17a",
+         "label": "圖7",
+         "kind": "diagram",
+         "alt": "灰色半圓形區域的直徑在上方，呈水平，圓弧在下方，圓心O在直徑中點。入射光線由左上方的P點斜向右下方射到O，與水平方向的夾角約30度。由O點往右下方畫出五條路徑，在灰色區域內與水平方向的夾角，甲約15度、乙約30度、丙約38度、丁約50度、戊約58度。穿出圓弧後，甲、乙、丁方向不變；丙轉折，與水平方向的夾角變成約23度；戊轉折，與水平方向的夾角變成約75度。",
+         "file": "data/exams/figures-science/ast-phy-105/f17a.png",
+         "width": 525,
+         "height": 374,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           362,
+           634,
+           518,
+           743
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g17",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "single",
+       "field": "physics",
+       "stem": "在「狹縫干涉和繞射」的實驗中，先利用雙狹縫之干涉現象，測量單色雷射光的波長，接著利用單狹縫的繞射現象以測量單狹縫的寬度時，若僅將雙狹縫片改為單狹縫片而其餘實驗參數不變，測得單狹縫繞射圖形中央亮帶的寬度為雙狹縫亮帶寬度的8倍，則單狹縫片縫寬為雙狹縫片相鄰縫距的多少倍？",
+       "options": {
+        "A": "8",
+        "B": "4",
+        "C": "2",
+        "D": "1/2",
+        "E": "1/4"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g18",
+     "group_label": "19-20題為題組",
+     "stem": "在實驗室中有一台可發出波長為200 nm的雷射光源，功率為3.0 W。已知光速為$3.0\\times10^{8}\\ \\mathrm{m/s}$，普朗克常數為$6.6\\times10^{-34}\\ \\mathrm{J\\cdot s}$。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "single",
+       "field": "physics",
+       "stem": "此光源發出的每個光子之能量約為下列何者？",
+       "options": {
+        "A": "$1.0\\times10^{-14}\\ \\mathrm{J}$",
+        "B": "$1.0\\times10^{-16}\\ \\mathrm{J}$",
+        "C": "$1.0\\times10^{-18}\\ \\mathrm{J}$",
+        "D": "$1.0\\times10^{-20}\\ \\mathrm{J}$",
+        "E": "$1.0\\times10^{-22}\\ \\mathrm{J}$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 20,
+       "label": "20",
+       "type": "single",
+       "field": "physics",
+       "stem": "當此光源發出的雷射光入射至一物體而被完全吸收時，該物體所受雷射光的平均作用力之量值約為多少牛頓？（光子動量$P$、能量$E$與光速$c$的關係為$E=Pc$。）",
+       "options": {
+        "A": "$1.0\\times10^{-8}$",
+        "B": "$1.0\\times10^{-6}$",
+        "C": "$1.0\\times10^{-4}$",
+        "D": "$1.0\\times10^{-2}$",
+        "E": "1.0"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_momentum"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第21題至第24題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇題答案區」。各題之選項獨立判定，所有選項均答對者，得5分；答錯1個選項者，得3分；答錯2個選項者，得1分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 21,
+       "label": "21",
+       "type": "multi",
+       "field": "physics",
+       "stem": "一個電中性的鋰原子在有兩個電子被游離後，成為只剩一個電子的鋰離子，圖8為其能階示意圖，圖中$n$為主量子數。令$E_{nn'}$為能階$n$與能階$n'$的能階差，即$E_{nn'}=E_n-E_{n'}$，當電子從能階$n$躍遷到能階$n'$時，若$n>n'$，會輻射出波長為$\\lambda_{nn'}$的光子；若$n<n'$，則需吸收波長為$\\lambda_{nn'}$的光子。已知普朗克常數$h=6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$，$1\\ \\mathrm{eV}=1.6\\times10^{-19}\\ \\mathrm{J}$，光速$c=3.0\\times10^{8}\\ \\mathrm{m/s}$，下列關於此鋰離子的敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$\\lambda_{21}+\\lambda_{32}=\\lambda_{31}$",
+        "B": "$E_{31}=E_{21}+E_{32}$",
+        "C": "在能階$n=3$的電子無法直接躍遷到能階$n=1$",
+        "D": "在能階$n=2$的電子可吸收$\\lambda_{23}$的光子躍遷到能階$n=3$",
+        "E": "當電子在能階$n=1$時，以波長9 nm的光子可將其游離"
+       },
+       "answer": [
+        "B",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f21a",
+         "label": "圖8",
+         "kind": "diagram",
+         "alt": "三條水平線由上到下標示$n=3$、$n=2$、$n=1$，表示三個能階。$n=3$與$n=2$兩線的間隔較小，$n=2$與$n=1$兩線的間隔較大，約為前者的兩倍。",
+         "file": "data/exams/figures-science/ast-phy-105/f21a.png",
+         "width": 481,
+         "height": 239,
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           391,
+           456,
+           534,
+           527
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "physics",
+       "stem": "在光滑水平地面上，質量為$3m$、速度為$v$的甲木塊，與質量為$m$的靜止乙木塊，發生一維的正面碰撞。若碰撞後乙木塊相對於甲木塊的速度為$0.6v$，則下列敘述哪些正確？",
+       "options": {
+        "A": "此碰撞為彈性碰撞",
+        "B": "在碰撞過程中，甲、乙兩木塊的總動量守恆",
+        "C": "碰撞後甲木塊的速率為$0.6v$",
+        "D": "碰撞後乙木塊的速率為$1.0v$",
+        "E": "碰撞後甲、乙兩木塊的總動能較碰撞前減少了$0.24mv^2$"
+       },
+       "answer": [
+        "B",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_momentum",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 23,
+       "label": "23",
+       "type": "multi",
+       "field": "physics",
+       "stem": "當以壓力$P$為縱軸、體積$V$為橫軸時，在一裝設有活塞的密閉容器內1莫耳的理想氣體在300 K時的$PV$曲線如圖9中的曲線乙。假設X為容器內充填該理想氣體1莫耳，溫度升高為600 K時的曲線，而Y為容器內改充填該理想氣體2莫耳、溫度為300 K時的曲線，則下列敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "X、Y均為曲線丙",
+        "B": "X為曲線甲，Y為曲線丁",
+        "C": "X為曲線丁，Y為曲線丙",
+        "D": "曲線X與曲線Y的氣體分子方均根速率比為$\\sqrt{2}:1$",
+        "E": "曲線X與曲線Y的氣體分子方均根速率比為$2:1$"
+       },
+       "answer": [
+        "A",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_thermal"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f23a",
+         "label": "圖9",
+         "kind": "chart",
+         "alt": "縱軸為$P$，標示$P_0$與$2P_0$；橫軸為$V$，標示$V_0$與$2V_0$；背景有方格。由左下到右上依序有甲、乙、丙、丁四條曲線，都是$V$愈大$P$愈小。甲約通過$(0.5V_0,P_0)$與$(V_0,0.5P_0)$；乙約通過$(V_0,P_0)$與$(2V_0,0.5P_0)$；丙約通過$(V_0,2P_0)$與$(2V_0,P_0)$；丁約通過$(1.5V_0,2P_0)$與$(2V_0,1.5P_0)$。",
+         "file": "data/exams/figures-science/ast-phy-105/f23a.png",
+         "width": 714,
+         "height": 556,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           317,
+           117,
+           526,
+           280
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "multi",
+       "field": "physics",
+       "stem": "如圖10所示，真空中有一組平行金屬板，長度為$L$，板距為$d$，開始時開關S是接通的，兩板之間為均勻電場（電場量值為$E$），且平行金屬板右端與螢幕的距離為$D$。今將電子以初速度$v$自平行板左端水平射入，電子在螢幕上所產生光點的垂直偏移量為$y$，忽略重力的影響。假設在下列選項所述過程中，電子一定可以抵達螢幕，則下列敘述哪些是正確的？\n[[FIG:1]]",
+       "options": {
+        "A": "若僅將初速度$v$減為原來的一半，則$y$變為原來的4倍",
+        "B": "若僅將板距$d$增為原來的2倍，但電池的電壓不變，則$E$變為原來的2倍",
+        "C": "若僅將板距$d$減為原來的一半，但電池的電壓不變，則$E$變為原來的2倍",
+        "D": "若僅將板距$d$增為原來的2倍，但電池的電壓不變，則$y$變為原來的2倍",
+        "E": "若僅將板距$d$減為原來的一半，但電池的電壓不變，則$y$變為原來的2倍"
+       },
+       "answer": [
+        "A",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_electrostatics",
+         "phy_kinematics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f24a",
+         "label": "圖10",
+         "kind": "apparatus",
+         "alt": "上下兩片水平的平行金屬板，長度標示$L$，板距標示$d$，以導線連接左側的電池，上方導線上有接通的開關$S$；電池的長線在上、短線在下。電子由兩板左端正中間以速度$v$水平向右射入，在板間的路徑逐漸向上彎，離開右端後沿直線斜向右上方，打在鉛直的螢幕上。板的右端到螢幕的水平距離標示$D$，螢幕上的光點到水平虛線（原入射方向的延長線）的鉛直距離標示$y$。",
+         "file": "data/exams/figures-science/ast-phy-105/f24a.png",
+         "width": 821,
+         "height": 713,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           200,
+           424,
+           442,
+           632
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分：非選擇題",
+   "instructions": "本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（1、2、……）。作答時不必抄題，但必須寫出計算過程或理由，否則將酌予扣分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "第一大題",
+     "stem": "要驗證牛頓第二運動定律，可利用如圖11所示之水平桌面上的滑車裝置。設滑車本身的質量為$M$，每一帶有掛勾的槽碼（砝碼）質量均為$m$，重力加速度為$g$，而細繩質量可以忽略不計，細繩與定滑輪間、滑車與桌面間的摩擦力經特別處理而均可忽略。滑車移動過程中，滑車與滑車上的槽碼之間無相對運動。實驗時滑車的加速度可利用打點計時器來測量。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g25a",
+       "label": "圖11",
+       "kind": "apparatus",
+       "alt": "水平桌面上有一輛滑車，車上並排放著5個帶有掛勾的槽碼。滑車右側以水平細繩連接，細繩跨過桌子右邊緣的定滑輪後向下垂，下端懸掛1個帶有掛勾的槽碼。",
+       "file": "data/exams/figures-science/ast-phy-105/g25a.png",
+       "width": 576,
+       "height": 309,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         368,
+         203,
+         536,
+         294
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 25,
+       "label": "一、1",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "當滑車上靜置5個槽碼而細繩下端懸掛1個槽碼時（如圖11），求滑車的加速度。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_newton"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 3,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 26,
+       "label": "一、2",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "某生欲驗證「受力不變下，物體的加速度與其質量成反比」。在實驗過程中該生讓繩下端只懸掛1個槽碼不變，而僅變動滑車上槽碼的個數，每次從滑車上移開1個槽碼，使系統總質量分別為$M_t=M+6m$、$M+5m$、$M+4m$、$M+3m$、$M+2m$、$M+m$，測得對應的加速度$a$。其數據如表一所示：\n$M=0.50\\ \\mathrm{kg}$　$m=0.10\\ \\mathrm{kg}$\n[[TABLE:1]]\n請利用表一中的數據在答案卷作圖區畫出適當的圖線，並簡要說明所作之圖線可以<b>明確</b>驗證物體的加速度$a$與質量$M_t$成反比。（5分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "phy_measurement",
+         "sci_inquiry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": true,
+        "parts": [
+         {
+          "label": null,
+          "points": 5,
+          "response": [
+           "draw",
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表一",
+         "kind": "data",
+         "header_rows": 0,
+         "rows": [
+          [
+           "$M_t$\n（kg）",
+           "$M+6m$\n1.10",
+           "$M+5m$\n1.00",
+           "$M+4m$\n0.90",
+           "$M+3m$\n0.80",
+           "$M+2m$\n0.70",
+           "$M+m$\n0.60"
+          ],
+          [
+           "$a$（$\\mathrm{m/s^2}$）",
+           "0.89",
+           "0.98",
+           "1.09",
+           "1.22",
+           "1.40",
+           "1.63"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "no": 27,
+       "label": "一、3",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "利用圖11的裝置欲進行實驗以驗證「在質量不變下，物體所受的作用力$F$與其加速度$a$成正比」，其主要步驟如下，試完成空格內的內容。（2分）\n（A）＿＿＿＿＿＿＿＿＿＿＿＿。\n測量不同作用力$F$與其對應的加速度$a$。\n（B）作$F$對$a$的數據圖線，圖線應為通過原點的直線。",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "sci_inquiry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "第二大題",
+     "stem": "如圖12所示，一垂直架設且固定於地面的圓環，內側有一用絕緣材料製成的光滑軌道，軌道半徑為$R$，圓心為O。設重力加速度為$g$，若將質量為$M$及帶正電荷電量為$Q$的小球（視為質點），從$P$點（高度為$R$）以初速度$V$沿軌道向下射出，試回答下列各問題：\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g28a",
+       "label": "圖12",
+       "kind": "diagram",
+       "alt": "鉛直面上的圓環立在水平地面上，圓心標示O。圓環內側最左端、與圓心同高處有一小球，位置標示P，由小球畫出鉛直向下的箭號標示$V$。圓心O到P以水平虛線相連，O到圓環最低點以鉛直虛線相連，圓環最低點與地面接觸。",
+       "file": "data/exams/figures-science/ast-phy-105/g28a.png",
+       "width": 429,
+       "height": 286,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         410,
+         615,
+         536,
+         699
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 28,
+       "label": "二、1",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "小球之初速度$V$至少需為多少，方能作完整的圓周運動？（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_energy",
+         "phy_newton"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 3,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 29,
+       "label": "二、2",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "若於此圓形軌道區域內施加與地面垂直向下之均勻電場$E$，則小球之初速度$V$至少需為多少，方能作完整的圓周運動？（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_electrostatics",
+         "phy_energy",
+         "phy_newton"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 30,
+       "label": "二、3",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "將第2小題的電場改為垂直射出紙面之均勻磁場$B$，並於$P$點以初速$V_0$射出小球，則小球到達圓環底部的過程中，磁場對小球所作的功為若干？為什麼？（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_magnetism",
+         "phy_energy"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 3,
+          "response": [
+           "fill",
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

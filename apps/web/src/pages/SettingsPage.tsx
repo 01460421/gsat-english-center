@@ -11,9 +11,9 @@ import { Link } from 'react-router';
 import { SideSection } from '../components/ui/SideSection';
 import { useOpenShortcutHelp } from '../components/desktop/shortcutHelpContext';
 import { PageHeader } from '../components/ModulePage';
-import { Badge } from '../components/ui/Badge';
 import { pageBodyCls } from '../features/account/styles';
 import { SoonBadge } from '../features/account/ui';
+import { StudySettings } from '../features/study/StudySettings';
 import { signedIn, useFeatures, useMe } from '../lib/api';
 import { useDesktopPref, type ListViewPref, type SidebarPref, type SingleKeyPref } from '../lib/desktopPrefs';
 import { MQ, useIsDesktop, useMediaQuery } from '../lib/media';
@@ -201,10 +201,9 @@ export default function SettingsPage() {
             </Link>
             分頁下方的學習設定調整。
           </p>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted">
-            <Badge>開發中</Badge>
-            <span>複習提醒時間、發音聲音的選擇。</span>
-          </p>
+        </SideSection>
+        <SideSection title="學習紀錄">
+          <StudySettings />
         </SideSection>
         <SideSection title="帳號">
           <AccountSetting />

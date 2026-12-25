@@ -317,6 +317,7 @@ test('對話裡作答：答錯看得到正解，按一次「依我的答案講�
   await expect(card.getByRole('heading', { name: '115 學測・詞彙題・第 1 題' })).toBeVisible({ timeout: 10_000 });
   await expect(card.getByRole('button', { name: '依我的答案講解' })).toHaveCount(0);
   await card.getByRole('radio', { name: /hasty/ }).click();
+  await card.getByRole('button', { name: '對答案' }).click();
   await expect(card.getByTestId('teach-result')).toContainText('答錯了，正確答案是 (B) tight');
   expect(chat.bodies).toHaveLength(1);
 
@@ -330,6 +331,7 @@ test('對話裡作答：答錯看得到正解，按一次「依我的答案講�
   const exam = (await (await page.request.get('/data/exams/gsat-115.json')).json()) as { sections: { groups: { questions: { no: number; answer: string }[] }[] }[] };
   const right = exam.sections[0]!.groups.flatMap((g) => g.questions).find((q) => q.no === 2)!.answer;
   await card.nth(1).getByRole('radio', { name: new RegExp(`^\\(${right}\\)`) }).click();
+  await card.nth(1).getByRole('button', { name: '對答案' }).click();
   await expect(card.nth(1).getByTestId('teach-result')).toContainText('答對了');
   await expectNoHorizontalOverflow(page, isMobile);
 

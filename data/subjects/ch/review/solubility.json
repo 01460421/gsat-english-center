@@ -1,0 +1,696 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ch",
+ "unit": "solubility",
+ "overview": "「難溶」不是「不溶」。$\\mathrm{AgCl}$ 丟進水裡，仍會溶出極少量的 $\\mathrm{Ag^{+}}$ 與 $\\mathrm{Cl^{-}}$，並且和固體達成平衡。這個單元用一個常數 $K_{sp}$ 描述這件事，再用它回答四類問題：能溶多少、混合後會不會沉澱、怎麼讓它溶得更多或更少、怎麼把幾種離子分開。水垢、鐘乳石、腎結石、廢水除重金屬、X 光顯影劑，背後都是同一套想法。學會化學平衡與酸鹼之後再讀，會發現它只是平衡常數的一個應用。",
+ "exam_focus": "看過 111～115 學年度分科測驗的五份試卷，每一年都有題目用到本單元的觀念，多為選擇題，也會放進實驗題組。實際出現過的考法：115 年比較三份 $\\mathrm{AgCl}$ 飽和溶液（水量不同、有無 $\\mathrm{NaCl}$）的 $\\mathrm{[Ag^{+}]}$；114 年以鹽酸滴定求鹼土族氫氧化物的溶解度、並問實驗步驟，另有一題由兩兩混合是否沉澱來辨認四種溶液；113 年由莫耳溶解度求草酸鈣的 $K_{sp}$，並判斷混合後會不會沉澱；112 年把 $\\mathrm{KCl}$、$\\mathrm{NaI}$ 加入 $\\mathrm{AgNO_{3}}$ 溶液，問兩種沉澱共存時各離子濃度的關係，另有一題用關係圖問加酸、加 $\\mathrm{Na_{2}CO_{3}}$、改變溫度如何影響 $\\mathrm{CaCO_{3}}$ 的溶解；111 年問硫酸鋇沉澱稱重法中，哪些操作會使結果偏高。更早的指考也常考 $K_{sp}$ 的實驗測定、同離子效應、分步沉澱與沉澱規則。計算的數字通常不難，真正分高下的是：有沒有想到稀釋、固體夠不夠、哪一種離子過量、溶解度與 $K_{sp}$ 是不是同一件事。",
+ "prerequisites": [
+  "會寫常見離子的化學式與電荷，會平衡離子反應式",
+  "會做體積莫耳濃度、稀釋與限量試劑的計算（見「化學計量與溶液」）",
+  "知道平衡常數的寫法：固體與純液體不寫，係數變次方（見「化學平衡」）",
+  "會用勒沙特列原理判斷平衡移動方向（見「化學平衡」）",
+  "知道 pH、pOH 與 $K_w=1.0\\times10^{-14}$，知道哪些酸是強酸（見「酸鹼」）",
+  "會做科學記號的乘除、開平方與開三次方"
+ ],
+ "skills": [
+  {
+   "id": "ksp_expr",
+   "name": "寫溶度積常數的表示式，說明飽和的意義"
+  },
+  {
+   "id": "s_ksp",
+   "name": "莫耳溶解度與溶度積常數互換"
+  },
+  {
+   "id": "compare",
+   "name": "比較不同鹽類的溶解度"
+  },
+  {
+   "id": "q_test",
+   "name": "用離子積判斷會不會沉澱"
+  },
+  {
+   "id": "common_ion",
+   "name": "計算同離子效應"
+  },
+  {
+   "id": "ph_effect",
+   "name": "判斷並計算酸鹼對溶解度的影響"
+  },
+  {
+   "id": "selective",
+   "name": "分步沉澱、離子分離與沉澱轉化"
+  },
+  {
+   "id": "residual",
+   "name": "沉澱後剩餘離子的濃度"
+  },
+  {
+   "id": "complex",
+   "name": "錯離子使沉澱溶解"
+  },
+  {
+   "id": "rules",
+   "name": "沉澱規則與離子鑑定"
+  },
+  {
+   "id": "measure",
+   "name": "測定溶度積常數的實驗與誤差"
+  },
+  {
+   "id": "factors",
+   "name": "溫度、攪拌、顆粒大小與固體量的影響"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "溶解平衡：兩個方向一樣快",
+   "body": "難溶鹽放進水裡，表面的離子不斷進入水中，水中的離子也不斷回到固體。兩個速率相等時，濃度不再改變，這就是飽和溶液。此時離子濃度（以係數為次方）的乘積是定值，叫做溶度積常數 $K_{sp}$。",
+   "points": [
+    "$\\mathrm{AgCl(s) \\rightleftharpoons  Ag^{+}(aq) + Cl^{-}(aq)}$，$K_{sp}=\\mathrm{[Ag^{+}][Cl^{-}]}$。",
+    "$\\mathrm{Ag_{2}CrO_{4}(s) \\rightleftharpoons  2Ag^{+}(aq) + CrO_{4}^{2-}(aq)}$，$K_{sp}=\\mathrm{[Ag^{+}]}^2\\mathrm{[CrO_{4}^{2-}]}$。",
+    "固體不寫進式子。只要還有固體，多一點少一點都不影響濃度。",
+    "$K_{sp}$ 只隨溫度改變。加水、加同離子、加酸、加氨水，改變的是溶解度，不是 $K_{sp}$。"
+   ],
+   "skill": "ksp_expr",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "溶解度 s 與 $K_{sp}$：先把每種離子用 s 表示",
+   "body": "溶解度 $s$ 是「每公升能溶幾莫耳」。設溶了 $s$，依係數寫出每種離子的濃度，再代入 $K_{sp}$。係數會用到兩次：一次變成 $2s$，一次變成平方，兩次都要做。",
+   "points": [
+    "題目若給 g/100 mL，先換成 g/L，再除以式量變成 M。",
+    "由 $K_{sp}$ 求 $s$ 時，1：1 開平方，1：2 先除以 4 再開三次方。",
+    "這些關係只在「離子全部來自這個鹽、溶於純水」時才能用。"
+   ],
+   "skill": "s_ksp",
+   "figure": null,
+   "table": {
+    "head": [
+     "類型",
+     "例子",
+     "離子濃度",
+     "$K_{sp}$ 與 $s$"
+    ],
+    "rows": [
+     [
+      "1：1",
+      "$\\mathrm{AgCl}$、$\\mathrm{BaSO_{4}}$",
+      "$s$、$s$",
+      "$s^2$"
+     ],
+     [
+      "1：2 或 2：1",
+      "$\\mathrm{PbI_{2}}$、$\\mathrm{Ag_{2}CrO_{4}}$",
+      "$s$、$2s$",
+      "$4s^3$"
+     ],
+     [
+      "1：3",
+      "$\\mathrm{Fe(OH)_{3}}$",
+      "$s$、$3s$",
+      "$27s^4$"
+     ],
+     [
+      "3：2",
+      "$\\mathrm{Ca_{3}(PO_{4})_{2}}$",
+      "$3s$、$2s$",
+      "$108s^5$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "比較誰比較難溶：同型比 $K_{sp}$，不同型比 s",
+   "body": "化學式的離子個數比相同（同類型）時，$K_{sp}$ 小的溶解度小。類型不同就不能直接比，要各自算出 $s$。",
+   "points": [
+    "$\\mathrm{AgCl}$、$\\mathrm{AgBr}$、$\\mathrm{AgI}$ 同為 1：1，$K_{sp}$ 依序變小，溶解度也依序變小。",
+    "$\\mathrm{AgCl}$ 的 $K_{sp}$（$1.8\\times10^{-10}$）比 $\\mathrm{Ag_{2}CrO_{4}}$（$1.1\\times10^{-12}$）大，但溶解度卻比較小：$1.3\\times10^{-5}$ M 對 $6.5\\times10^{-5}$ M。",
+    "快速估計：1：1 型的 $s$ 約是 $K_{sp}$ 的次方除以 2，1：2 型約是次方除以 3。例如 $10^{-10}$ 的 1：1 鹽，$s$ 約 $10^{-5}$ M；$10^{-12}$ 的 1：2 鹽，$s$ 約 $10^{-4}$ M。先估量級，常可直接刪掉選項；次方相近時才需要細算。",
+    "各書的 $K_{sp}$ 數值略有差異，作答一律用題目給的。"
+   ],
+   "skill": "compare",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "會不會沉澱：算出混合後的 Q，和 $K_{sp}$ 比",
+   "body": "把目前的離子濃度代入 $K_{sp}$ 的式子，得到的數值叫離子積 $Q$。$Q>K_{sp}$ 會沉澱，直到降回 $K_{sp}$；$Q=K_{sp}$ 剛好飽和；$Q<K_{sp}$ 不會沉澱。",
+   "points": [
+    "一定要用混合後的濃度。等體積混合，兩種離子都先減半。",
+    "「超過 $K_{sp}$」要用次方比：$Q=2.5\\times10^{-11}$ 比 $1.8\\times10^{-10}$ 小，先看 10 的次方，再看前面的數。",
+    "「開始沉澱」是 $Q=K_{sp}$ 的瞬間，和「依計量比反應完」是兩回事。",
+    "圖中曲線上每一點都是飽和溶液；曲線右上方會沉澱，左下方未飽和。"
+   ],
+   "skill": "q_test",
+   "figure": {
+    "src": "figures/solubility/r1_q.svg",
+    "alt": "銀離子濃度對氯離子濃度的關係圖，反比曲線把平面分成會沉澱與未飽和兩區"
+   },
+   "table": null
+  },
+  {
+   "title": "同離子效應：溶液裡已經有一種離子，就溶得更少",
+   "body": "$K_{sp}$ 是乘積，一種離子變多，另一種就必須變少。所以難溶鹽在含有共同離子的溶液中，溶解度比在純水中小很多。",
+   "points": [
+    "$\\mathrm{BaSO_{4}}$ 在純水中溶 $1.0\\times10^{-5}$ M，在 0.010 M $\\mathrm{Na_{2}SO_{4}}$ 中只溶 $1.1\\times10^{-8}$ M。",
+    "計算時，原有的離子濃度若遠大於溶出的（差 20 倍以上），就可以忽略溶出的部分。算完要回頭檢查：0.010 M 對 $1.1\\times10^{-8}$ M，忽略是合理的。",
+    "洗滌沉澱時，用含同離子的溶液代替純水，可以減少損失。"
+   ],
+   "skill": "common_ion",
+   "figure": {
+    "src": "figures/solubility/r2_common.svg",
+    "alt": "硫酸鋇溶解度對硫酸根濃度的對數圖，濃度很小時持平，之後直線下降"
+   },
+   "table": null
+  },
+  {
+   "title": "想讓沉澱溶解：把其中一種離子抓走",
+   "body": "固體旁邊的離子變少，平衡就向溶解的方向補充。抓走陰離子靠酸，抓走金屬離子靠錯合劑（會和金屬離子結合成可溶離子的物質，例如 $\\mathrm{NH_{3}}$，下面第 8 點會細講）。反過來，加入同離子會溶得更少，加入更多固體則沒有影響。",
+   "points": [
+    "先問：加進來的東西會和哪一種離子作用？",
+    "和兩種離子都不作用（例如 $\\mathrm{AgCl}$ 遇 $\\mathrm{HNO_{3}}$），溶解度就幾乎不變。"
+   ],
+   "skill": "complex",
+   "figure": {
+    "src": "figures/solubility/r3_shift.svg",
+    "alt": "以溶解平衡式為中心的示意圖，四個方塊分別說明錯合劑、酸、同離子與更多固體的影響"
+   },
+   "table": null
+  },
+  {
+   "title": "酸鹼的影響：看陰離子會不會抓氫離子",
+   "body": "陰離子若來自弱酸或水，也就是弱酸失去 $\\mathrm{H^{+}}$ 後剩下的離子（$\\mathrm{OH^{-}}$、$\\mathrm{CO_{3}^{2-}}$、$\\mathrm{F^{-}}$、$\\mathrm{C_{2}O_{4}^{2-}}$、$\\mathrm{PO_{4}^{3-}}$、$\\mathrm{S^{2-}}$），就會和 $\\mathrm{H^{+}}$ 結合，所以酸性愈強溶得愈多。陰離子若來自強酸（$\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$），就不受酸影響。",
+   "points": [
+    "金屬氫氧化物：pH 每加 1，飽和的 $\\mathrm{[M^{2+}]}$ 變成 $\\dfrac{1}{100}$，$\\mathrm{[M^{3+}]}$ 變成 $\\dfrac{1}{1000}$。",
+    "用 $\\mathrm{NH_{3}}$／$\\mathrm{NH_{4}^{+}}$ 緩衝可以固定 $\\mathrm{[OH^{-}]}$，讓 $\\mathrm{Mg^{2+}}$ 留在溶液中而其他離子沉澱。",
+    "調整 pH 用的酸也要小心：用 $\\mathrm{HCl}$ 調整含 $\\mathrm{AgCl}$ 的溶液，會同時帶入同離子 $\\mathrm{Cl^{-}}$。",
+    "$\\mathrm{CaCO_{3}}$ 加 $\\mathrm{CO_{2}}$ 會溶解，$\\mathrm{CO_{2}}$ 逸出會沉澱：前者形成溶洞，後者形成鐘乳石與水垢。",
+    "例外要看 $K_{sp}$：$\\mathrm{CuS}$、$\\mathrm{HgS}$ 的 $K_{sp}$ 極小，加稀鹽酸仍幾乎不溶。$\\mathrm{SO_{4}^{2-}}$ 只有少部分會和 $\\mathrm{H^{+}}$ 結合，所以 $\\mathrm{BaSO_{4}}$ 一般當作不溶於酸。"
+   ],
+   "skill": "ph_effect",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "錯離子：沉澱「過量又溶解」的原因",
+   "body": "金屬離子和 $\\mathrm{NH_{3}}$、$\\mathrm{CN^{-}}$、$\\mathrm{Cl^{-}}$、$\\mathrm{OH^{-}}$ 等結合成可溶的錯離子，自由的金屬離子變少，沉澱就溶解。總反應的常數等於 $K_{sp}$ 乘以錯離子的生成常數 $K_f$。",
+   "points": [
+    "$\\mathrm{AgCl}$ 溶於氨水：$\\mathrm{AgCl + 2NH_{3} \\rightleftharpoons  Ag(NH_{3})_{2}^{+} + Cl^{-}}$，加硝酸後又出現白色沉澱。",
+    "$\\mathrm{AgBr}$ 只能少量溶於濃氨水，$\\mathrm{AgI}$ 幾乎不溶：$K_{sp}$ 愈小，總常數愈小。",
+    "兩性氫氧化物 $\\mathrm{Al(OH)_{3}}$、$\\mathrm{Zn(OH)_{2}}$ 能溶於過量 $\\mathrm{NaOH}$，生成 $\\mathrm{Al(OH)_{4}^{-}}$、$\\mathrm{Zn(OH)_{4}^{2-}}$。",
+    "沉澱劑並非加愈多愈好：$\\mathrm{Cl^{-}}$ 太多時 $\\mathrm{AgCl}$ 會變成 $\\mathrm{AgCl_{2}^{-}}$ 而溶解。"
+   ],
+   "skill": "complex",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "分步沉澱：所需濃度小的先沉澱",
+   "body": "溶液裡有幾種離子都能和加入的試劑沉澱時，分別算出「開始沉澱需要多少試劑」，需要得最少的先沉澱。兩種都沉澱之後，它們的濃度比固定等於 $K_{sp}$ 的比（同類型時）。",
+   "points": [
+    "圖中 $\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$ 各 0.010 M，逐漸加入 $\\mathrm{Ag^{+}}$：$\\mathrm{AgI}$ 最先，$\\mathrm{AgCl}$ 最後。",
+    "$\\mathrm{AgCl}$ 開始沉澱時，$\\mathrm{I^{-}}$ 只剩約 $5\\times10^{-9}$ M，可視為已完全分離。",
+    "不同類型（如 $\\mathrm{AgCl}$ 與 $\\mathrm{Ag_{2}CrO_{4}}$）不可以只看 $K_{sp}$，一定要算。",
+    "兩種 1：1 的鹽（例如 $\\mathrm{AgCl}$ 與 $\\mathrm{AgI}$）同時飽和，且 $\\mathrm{Ag^{+}}$ 的量恰好等於兩種陰離子的總量時，$\\mathrm{[Ag^{+}]}=\\mathrm{[Cl^{-}]}+\\mathrm{[I^{-}]}$，兩邊同乘 $\\mathrm{[Ag^{+}]}$ 得 $\\mathrm{[Ag^{+}]}=\\sqrt{K_{sp}(\\mathrm{AgCl})+K_{sp}(\\mathrm{AgI})}$。根號裡是相加，不是相乘。"
+   ],
+   "skill": "selective",
+   "figure": {
+    "src": "figures/solubility/r4_frac.svg",
+    "alt": "三種鹵化銀開始沉澱所需的銀離子濃度，以對數橫軸的長條表示"
+   },
+   "table": null
+  },
+  {
+   "title": "沉澱之後還剩多少：先限量試劑，再 $K_{sp}$",
+   "body": "沉澱反應的 $K$ 很大，先當成反應到底，用限量試劑算出誰過量、過量多少；過量的那一種離子濃度就是同離子濃度，另一種再由 $K_{sp}$ 求。",
+   "points": [
+    "「限量試劑」是先用完的那一個。先把每種離子換成 mmol（M × mL），依係數扣掉，剩下的再除以總體積。",
+    "「完全沉澱」通常指剩餘濃度小於 $1.0\\times10^{-5}$ M，不是零。",
+    "要把某離子降到目標濃度，沉澱劑的用量＝沉澱用掉的＋留在溶液中維持平衡的。",
+    "沉澱後兩種離子不再是化學式的比例，不能用 $s$ 與 $2s$。",
+    "不參與反應的離子，混合稀釋後濃度不變，可用電中性檢查答案。"
+   ],
+   "skill": "residual",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "沉澱規則：先背可溶的，再背例外",
+   "body": "一定可溶：鹼金族與 $\\mathrm{NH_{4}^{+}}$ 的鹽、硝酸鹽。其他用下表判斷。「微溶」指濃度高時才會沉澱。",
+   "points": [
+    "鹼土族：硫酸鹽由上到下愈來愈難溶，氫氧化物由上到下愈來愈可溶，方向相反。",
+    "顏色：$\\mathrm{AgCl}$ 白、$\\mathrm{AgBr}$ 淡黃、$\\mathrm{AgI}$ 黃、$\\mathrm{PbI_{2}}$ 黃、$\\mathrm{Ag_{2}CrO_{4}}$ 磚紅（紅褐）、$\\mathrm{Fe(OH)_{3}}$ 紅褐、$\\mathrm{Cu(OH)_{2}}$ 藍、$\\mathrm{BaSO_{4}}$ 白。",
+    "$\\mathrm{PbCl_{2}}$ 溶於熱水，可以和 $\\mathrm{AgCl}$ 區分。",
+    "分離離子時，每一步的試劑只能沉澱一種離子。",
+    "鑑定題（幾瓶溶液兩兩混合）：先數每一瓶會和幾瓶沉澱，次數獨一無二的先確定；次數相同的再用顏色、能不能溶於熱水、酸或氨水來分。"
+   ],
+   "skill": "rules",
+   "figure": {
+    "src": "figures/solubility/r5_flow.svg",
+    "alt": "分離銀、銅、鋇、鈉離子的流程圖，依序加鹽酸、硫酸、氫氧化鈉，每一步得到一種沉澱"
+   },
+   "table": {
+    "head": [
+     "陰離子",
+     "大多",
+     "例外"
+    ],
+    "rows": [
+     [
+      "$\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$",
+      "可溶",
+      "$\\mathrm{Ag^{+}}$、$\\mathrm{Pb^{2+}}$、$\\mathrm{Hg_{2}^{2+}}$、$\\mathrm{Cu^{+}}$、$\\mathrm{Tl^{+}}$ 難溶"
+     ],
+     [
+      "$\\mathrm{SO_{4}^{2-}}$",
+      "可溶",
+      "$\\mathrm{Ca^{2+}}$、$\\mathrm{Ag^{+}}$（微溶），$\\mathrm{Sr^{2+}}$、$\\mathrm{Ba^{2+}}$、$\\mathrm{Pb^{2+}}$ 難溶"
+     ],
+     [
+      "$\\mathrm{OH^{-}}$",
+      "難溶",
+      "鹼金族、$\\mathrm{Ba^{2+}}$、$\\mathrm{Sr^{2+}}$ 可溶，$\\mathrm{Ca^{2+}}$ 微溶"
+     ],
+     [
+      "$\\mathrm{CO_{3}^{2-}}$、$\\mathrm{PO_{4}^{3-}}$",
+      "難溶",
+      "鹼金族（$\\mathrm{Li^{+}}$ 部分難溶）、$\\mathrm{NH_{4}^{+}}$ 可溶"
+     ],
+     [
+      "$\\mathrm{S^{2-}}$",
+      "難溶",
+      "鹼金族、鹼土族、$\\mathrm{NH_{4}^{+}}$ 可溶"
+     ],
+     [
+      "$\\mathrm{CrO_{4}^{2-}}$",
+      "多數可溶",
+      "$\\mathrm{Ag^{+}}$、$\\mathrm{Pb^{2+}}$、$\\mathrm{Ba^{2+}}$ 難溶"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "怎麼測 $K_{sp}$：製成飽和溶液，過濾，再測一種離子",
+   "body": "步驟固定是：過量固體加純水 → 攪拌夠久 → 靜置或過濾 → 取一定體積的澄清液 → 用滴定、蒸乾、測電位等方法求一種離子濃度，再由係數得到另一種。",
+   "points": [
+    "必須有過量固體，才能確定溶液飽和。",
+    "必須記錄溫度，因為 $K_{sp}$ 隨溫度改變。",
+    "測氫氧化物時瓶口要蓋緊：空氣中的 $\\mathrm{CO_{2}}$ 會用掉 $\\mathrm{OH^{-}}$，使滴定結果偏低。",
+    "取體積要用吸量管；混入固體使結果偏高，取樣器有殘水或未達飽和使結果偏低。",
+    "錐形瓶內有蒸餾水沒有影響，因為待測離子的莫耳數不變。",
+    "溶解度很小時要取較多的溶液來滴定，才能減小讀數的相對誤差。",
+    "沉澱稱重法（例如用 $\\mathrm{BaCl_{2}}$ 測 $\\mathrm{SO_{4}^{2-}}$）只問一件事：最後稱到的變重還是變輕？沒乾燥、混入別的固體，偏高；沉澱流失、被大量純水洗掉、沉澱劑不足，偏低。"
+   ],
+   "skill": "measure",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "溫度、攪拌、磨碎：分清楚「快」與「多」",
+   "body": "攪拌與磨碎只讓平衡早點到達，不會讓飽和濃度變大。真正能改變 $K_{sp}$ 的只有溫度：溶解吸熱的，升溫後 $K_{sp}$ 變大；溶解放熱的，升溫後 $K_{sp}$ 變小。",
+   "points": [
+    "$\\mathrm{AgCl}$、$\\mathrm{PbI_{2}}$ 溶解吸熱，熱水中溶得較多。",
+    "$\\mathrm{Ca(OH)_{2}}$、$\\mathrm{CaCO_{3}}$ 溶解放熱，加熱後溶得較少。飽和石灰水加熱會變混濁。"
+   ],
+   "skill": "factors",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "溶解平衡與 $K_{sp}$",
+   "formula": "$K_{sp}=[\\mathrm{M}^{n+}]^{a}[\\mathrm{X}^{m-}]^{b}$",
+   "meaning": "飽和溶液中，離子濃度以溶解式係數為次方的乘積",
+   "condition": "定溫；$a$、$b$ 為溶解式的係數；固體不寫入"
+  },
+  {
+   "term": "1：1 型鹽的溶解度",
+   "formula": "$s=\\sqrt{K_{sp}}$",
+   "meaning": "$\\mathrm{AgCl}$、$\\mathrm{BaSO_{4}}$、$\\mathrm{CaCO_{3}}$ 等在純水中的莫耳溶解度",
+   "condition": "溶液中沒有同離子，也不考慮離子與水反應"
+  },
+  {
+   "term": "1：2 或 2：1 型鹽的溶解度",
+   "formula": "$K_{sp}=4s^3,\\quad s=\\sqrt[3]{\\dfrac{K_{sp}}{4}}$",
+   "meaning": "$\\mathrm{PbI_{2}}$、$\\mathrm{Ag_{2}CrO_{4}}$、$\\mathrm{Mg(OH)_{2}}$ 等",
+   "condition": "同上；$2s$ 是代入後再平方"
+  },
+  {
+   "term": "1：3 型鹽的溶解度",
+   "formula": "$K_{sp}=27s^4$",
+   "meaning": "化學式如 $\\mathrm{MX_{3}}$ 的難溶鹽",
+   "condition": "$\\mathrm{Fe(OH)_{3}}$ 在純水中不適用，因為水本身的 $\\mathrm{OH^{-}}$ 更多"
+  },
+  {
+   "term": "離子積 Q",
+   "formula": "$Q$ 與 $K_{sp}$ 比大小",
+   "meaning": "$Q>K_{sp}$ 沉澱；$Q=K_{sp}$ 飽和；$Q<K_{sp}$ 未飽和",
+   "condition": "$Q$ 要用混合後的濃度"
+  },
+  {
+   "term": "等體積混合",
+   "formula": "$C_{\\text{混合後}}=\\dfrac{C}{2}$",
+   "meaning": "每種離子的濃度減半，1：1 型的 $Q$ 變成原濃度乘積的 $\\dfrac14$",
+   "condition": "1：2 型的 $Q$ 變成 $\\dfrac18$"
+  },
+  {
+   "term": "同離子效應",
+   "formula": "$s\\approx\\dfrac{K_{sp}}{C}$",
+   "meaning": "1：1 型鹽在同離子濃度為 $C$ 的溶液中的溶解度",
+   "condition": "$C$ 遠大於 $s$。若為 $\\mathrm{MX_{2}}$ 且同離子為 $\\mathrm{X^{-}}$，$s\\approx\\dfrac{K_{sp}}{C^2}$"
+  },
+  {
+   "term": "共用離子的兩種沉澱",
+   "formula": "$[\\mathrm{Cl^-}]:[\\mathrm{I^-}]=K_{sp}(\\mathrm{AgCl}):K_{sp}(\\mathrm{AgI})$",
+   "meaning": "兩種同類型沉澱共存時，陰離子濃度比等於 $K_{sp}$ 的比",
+   "condition": "兩種固體都必須存在"
+  },
+  {
+   "term": "兩種 1：1 鹽共用一種離子",
+   "formula": "$x=\\sqrt{K_{1}+K_{2}}$",
+   "meaning": "$x$ 是共用離子的濃度，例如 $\\mathrm{SrSO_{4}}$ 與 $\\mathrm{PbSO_{4}}$ 一起溶於純水時的 $\\mathrm{[SO_{4}^{2-}]}$",
+   "condition": "兩種固體都有剩餘，且共用離子的總量等於另外兩種離子的總量；有任何一方過量就不能用"
+  },
+  {
+   "term": "沉澱的轉化",
+   "formula": "$K=\\dfrac{K_{sp}(\\text{原沉澱})}{K_{sp}(\\text{新沉澱})}$",
+   "meaning": "例如 $\\mathrm{BaSO_{4} + CO_{3}^{2-} \\rightleftharpoons  BaCO_{3} + SO_{4}^{2-}}$",
+   "condition": "兩種沉澱同為 1：1 型；$K$ 小仍可用高濃度或換新溶液推動"
+  },
+  {
+   "term": "沉澱溶於錯合劑",
+   "formula": "$K=K_{sp}\\times K_f$",
+   "meaning": "$\\mathrm{AgCl}$ 溶於氨水的總平衡常數，$K_f$ 為錯離子生成常數",
+   "condition": "起始錯合劑＝平衡剩餘＋綁在錯離子中的量"
+  },
+  {
+   "term": "氫氧化物開始沉澱的 pH",
+   "formula": "$[\\mathrm{OH^-}]=\\sqrt[n]{\\dfrac{K_{sp}}{[\\mathrm{M}^{n+}]}}$",
+   "meaning": "先得到 pOH，再換成 pH",
+   "condition": "$\\mathrm{M(OH)}_n$ 型；25 ℃ 時 $\\mathrm{pH}+\\mathrm{pOH}=14$"
+  },
+  {
+   "term": "沉澱完全",
+   "formula": null,
+   "meaning": "剩餘離子濃度低於約 $1.0\\times10^{-5}$ M，就視為沉澱完全",
+   "condition": "這是慣例，題目若另有規定以題目為準"
+  },
+  {
+   "term": "電中性",
+   "formula": "$\\sum(\\text{陽離子濃度}\\times\\text{電荷})=\\sum(\\text{陰離子濃度}\\times\\text{電荷})$",
+   "meaning": "檢查混合溶液中各離子濃度的關係",
+   "condition": "二價離子要乘 2"
+  },
+  {
+   "term": "常見的 $K_{sp}$（25 ℃）",
+   "formula": null,
+   "meaning": "$\\mathrm{AgCl}$ $1.8\\times10^{-10}$；$\\mathrm{AgBr}$ $5.0\\times10^{-13}$；$\\mathrm{AgI}$ $8.5\\times10^{-17}$；$\\mathrm{BaSO_{4}}$ $1.1\\times10^{-10}$；$\\mathrm{Ag_{2}CrO_{4}}$ $1.1\\times10^{-12}$；$\\mathrm{Mg(OH)_{2}}$ $5.6\\times10^{-12}$；$\\mathrm{CaCO_{3}}$ $3.4\\times10^{-9}$",
+   "condition": "不必背，知道數量級即可；各書略有差異，考試會給"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "25 ℃ 時，$\\mathrm{Mg(OH)_{2}}$ 的 $K_{sp}=5.6\\times10^{-12}$。求它在純水中的溶解度（M）與飽和溶液的 pH。（$\\sqrt[3]{1.4}\\approx1.12$，$\\log2.24\\approx0.35$，忽略水解離的 $\\mathrm{OH^{-}}$）",
+   "figure": null,
+   "steps": [
+    "溶解 $s$ M 時，$\\mathrm{[Mg^{2+}]}=s$、$\\mathrm{[OH^{-}]}=2s$，$4s^3=5.6\\times10^{-12}$。",
+    "$s^3=1.4\\times10^{-12}$，$s=1.12\\times10^{-4}$ M。",
+    "$\\mathrm{[OH^{-}]}=2.24\\times10^{-4}$ M，pOH ＝ 3.65，pH ＝ 10.35。",
+    "檢查：$2.24\\times10^{-4}$ 遠大於水本身的 $1.0\\times10^{-7}$，忽略水的解離是合理的。"
+   ],
+   "answer": "溶解度約 $1.1\\times10^{-4}$ M，pH 約 10.35",
+   "takeaway": "先用 $s$ 表示每種離子，再代入。求 pH 時要用 $2s$，不是 $s$。",
+   "skill": "s_ksp"
+  },
+  {
+   "stem": "將 200 mL 的 $3.0\\times10^{-3}$ M $\\mathrm{Pb(NO_{3})_{2}}$ 與 100 mL 的 $6.0\\times10^{-3}$ M $\\mathrm{KI}$ 混合，會不會產生 $\\mathrm{PbI_{2}}$ 沉澱？（$K_{sp}=9.0\\times10^{-9}$）",
+   "figure": null,
+   "steps": [
+    "混合後總體積 300 mL。",
+    "$\\mathrm{[Pb^{2+}]}=3.0\\times10^{-3}\\times\\dfrac{200}{300}=2.0\\times10^{-3}$ M。",
+    "$\\mathrm{[I^{-}]}=6.0\\times10^{-3}\\times\\dfrac{100}{300}=2.0\\times10^{-3}$ M。",
+    "$Q=(2.0\\times10^{-3})(2.0\\times10^{-3})^2=8.0\\times10^{-9}<9.0\\times10^{-9}$。"
+   ],
+   "answer": "不會沉澱（非常接近飽和）",
+   "takeaway": "判斷沉澱的第一步永遠是「混合後的濃度」。若忘了稀釋，$Q$ 會算成 $1.1\\times10^{-7}$，結論就相反。",
+   "skill": "q_test"
+  },
+  {
+   "stem": "25 ℃ 時，$\\mathrm{PbI_{2}}$ 的 $K_{sp}=9.0\\times10^{-9}$。比較它在 (甲) 0.010 M $\\mathrm{KI}$、(乙) 0.010 M $\\mathrm{Pb(NO_{3})_{2}}$ 中的溶解度。（$\\sqrt{0.90}\\approx0.95$）",
+   "figure": null,
+   "steps": [
+    "甲：$\\mathrm{[I^{-}]}\\approx0.010$ M，$s=\\dfrac{9.0\\times10^{-9}}{(0.010)^2}=9.0\\times10^{-5}$ M。",
+    "乙：$\\mathrm{[Pb^{2+}]}\\approx0.010$ M，$\\mathrm{[I^{-}]}=\\sqrt{\\dfrac{9.0\\times10^{-9}}{0.010}}=9.5\\times10^{-4}$ M。",
+    "乙中每溶 1 個 $\\mathrm{PbI_{2}}$ 放出 2 個 $\\mathrm{I^{-}}$，$s=\\dfrac{9.5\\times10^{-4}}{2}=4.7\\times10^{-4}$ M。"
+   ],
+   "answer": "甲 $9.0\\times10^{-5}$ M，乙約 $4.7\\times10^{-4}$ M；甲較小",
+   "takeaway": "同離子若是次方較高的那一種（這裡的 $\\mathrm{I^{-}}$），抑制得更厲害。同離子是金屬離子時，記得開平方，再除以 2。",
+   "skill": "common_ion"
+  },
+  {
+   "stem": "將 50.0 mL 的 0.10 M $\\mathrm{BaCl_{2}}$ 與 50.0 mL 的 0.060 M $\\mathrm{Na_{2}SO_{4}}$ 混合。求達平衡後的 $\\mathrm{[SO_{4}^{2-}]}$ 與 $\\mathrm{[Cl^{-}]}$。（$\\mathrm{BaSO_{4}}$ 的 $K_{sp}=1.1\\times10^{-10}$）",
+   "figure": null,
+   "steps": [
+    "$\\mathrm{Ba^{2+}}$ 5.0 mmol、$\\mathrm{SO_{4}^{2-}}$ 3.0 mmol，1：1 沉澱，$\\mathrm{SO_{4}^{2-}}$ 是限量試劑，$\\mathrm{Ba^{2+}}$ 剩 2.0 mmol。",
+    "$\\mathrm{[Ba^{2+}]}=\\dfrac{2.0}{100}=0.020$ M。",
+    "$\\mathrm{[SO_{4}^{2-}]}=\\dfrac{1.1\\times10^{-10}}{0.020}=5.5\\times10^{-9}$ M。",
+    "$\\mathrm{Cl^{-}}$ 不參與反應：$\\dfrac{10}{100}=0.10$ M。",
+    "電中性檢查：陽離子 $\\mathrm{Na^{+}}$ 0.060 ＋ $\\mathrm{Ba^{2+}}$ $2\\times0.020$ ＝ 0.10，等於 $\\mathrm{[Cl^{-}]}$。"
+   ],
+   "answer": "$\\mathrm{[SO_{4}^{2-}]}=5.5\\times10^{-9}$ M，$\\mathrm{[Cl^{-}]}=0.10$ M",
+   "takeaway": "先限量試劑，再 $K_{sp}$，最後用電中性檢查。",
+   "skill": "residual"
+  },
+  {
+   "stem": "某溶液含 0.10 M $\\mathrm{Zn^{2+}}$ 與 0.10 M $\\mathrm{Fe^{3+}}$。控制 pH 在什麼範圍，可以使 $\\mathrm{Fe^{3+}}$ 沉澱完全（小於 $1.0\\times10^{-5}$ M）而 $\\mathrm{Zn^{2+}}$ 不沉澱？（$K_{sp}$：$\\mathrm{Fe(OH)_{3}}$ 取 $1.0\\times10^{-38}$、$\\mathrm{Zn(OH)_{2}}$ 取 $1.0\\times10^{-17}$）",
+   "figure": null,
+   "steps": [
+    "$\\mathrm{Fe^{3+}}$ 沉澱完全：$\\mathrm{[OH^{-}]}^3=\\dfrac{1.0\\times10^{-38}}{1.0\\times10^{-5}}=1.0\\times10^{-33}$，$\\mathrm{[OH^{-}]}=1.0\\times10^{-11}$ M，pH ＝ 3.0。",
+    "$\\mathrm{Zn^{2+}}$ 開始沉澱：$\\mathrm{[OH^{-}]}^2=\\dfrac{1.0\\times10^{-17}}{0.10}=1.0\\times10^{-16}$，$\\mathrm{[OH^{-}]}=1.0\\times10^{-8}$ M，pH ＝ 8.0。",
+    "所以 pH 大於 3.0 且小於 8.0 即可。"
+   ],
+   "answer": "pH 3.0～8.0 之間",
+   "takeaway": "分離題要算兩個界線：先沉澱的「沉澱完全」與後沉澱的「開始沉澱」。實際操作時會選中間偏低的 pH，並用不引入雜質的 $\\mathrm{ZnO}$ 調整。",
+   "skill": "selective"
+  },
+  {
+   "stem": "$\\mathrm{CaF_{2}}$ 的 $K_{sp}=3.4\\times10^{-11}$，$\\mathrm{HF}$ 的 $K_a=6.8\\times10^{-4}$。在 pH 固定為 2.00 的緩衝溶液中（不含 $\\mathrm{Ca^{2+}}$、$\\mathrm{F^{-}}$），$\\mathrm{CaF_{2}}$ 的溶解度約為多少？（$\\sqrt[3]{2.10}\\approx1.28$）",
+   "figure": null,
+   "steps": [
+    "$\\dfrac{\\mathrm{[HF]}}{\\mathrm{[F^{-}]}}=\\dfrac{\\mathrm{[H^{+}]}}{K_a}=\\dfrac{1.0\\times10^{-2}}{6.8\\times10^{-4}}=14.7$。",
+    "溶出的氟：$2s=\\mathrm{[F^{-}]}+\\mathrm{[HF]}=15.7\\mathrm{[F^{-}]}$，$\\mathrm{[F^{-}]}=\\dfrac{2s}{15.7}=0.127s$。",
+    "$K_{sp}=s(0.127s)^2=0.0162s^3$，$s^3=\\dfrac{3.4\\times10^{-11}}{0.0162}=2.1\\times10^{-9}$。",
+    "$s=1.3\\times10^{-3}$ M，約為純水中（$2.0\\times10^{-4}$ M）的 6 倍。"
+   ],
+   "answer": "約 $1.3\\times10^{-3}$ M",
+   "takeaway": "弱酸根在酸性溶液中分成兩份，只有 $\\mathrm{F^{-}}$ 那一份進入 $K_{sp}$。先用 $K_a$ 求出兩份的比例，再代入。",
+   "skill": "ph_effect"
+  },
+  {
+   "stem": "在 1.0 L 的氨水中，至少要多少起始濃度（M）的 $\\mathrm{NH_{3}}$，才能完全溶解 0.020 mol 的 $\\mathrm{AgCl}$？（$K_{sp}=1.8\\times10^{-10}$，$\\mathrm{Ag(NH_{3})_{2}^{+}}$ 的 $K_f=1.7\\times10^{7}$，$\\sqrt{3.1\\times10^{-3}}\\approx0.055$；忽略 $\\mathrm{NH_{3}}$ 與水的反應）",
+   "figure": null,
+   "steps": [
+    "溶解式與錯離子生成式相加：$\\mathrm{AgCl(s) + 2NH_{3} \\rightleftharpoons  Ag(NH_{3})_{2}^{+} + Cl^{-}}$，$K=K_{sp}K_f=3.1\\times10^{-3}$。",
+    "全部溶解時，銀幾乎都在錯離子中：$\\mathrm{[Ag(NH_{3})_{2}^{+}]}\\approx\\mathrm{[Cl^{-}]}=0.020$ M。",
+    "$\\dfrac{(0.020)^2}{\\mathrm{[NH_{3}]}^2}=3.1\\times10^{-3}$，兩邊開平方，$\\mathrm{[NH_{3}]}=\\dfrac{0.020}{0.055}=0.36$ M。這是平衡時**還留著**的氨。",
+    "每個錯離子綁住 2 個 $\\mathrm{NH_{3}}$，用掉 $0.020\\times2=0.040$ M。起始濃度 ＝ $0.36+0.040=0.40$ M。"
+   ],
+   "answer": "約 0.40 M",
+   "takeaway": "$K$ 式裡放的是平衡濃度；題目問起始濃度時，要把反應用掉的加回去。",
+   "skill": "complex"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "$\\mathrm{Ag_{2}CrO_{4}}$ 的 $K_{sp}$ 比 $\\mathrm{AgCl}$ 小，所以比較難溶",
+   "why": "把 $K_{sp}$ 當成溶解度",
+   "right": "類型不同不能直接比。換成 $s$：$\\mathrm{Ag_{2}CrO_{4}}$ $6.5\\times10^{-5}$ M，$\\mathrm{AgCl}$ $1.3\\times10^{-5}$ M，反而是 $\\mathrm{AgCl}$ 較難溶。"
+  },
+  {
+   "wrong": "$\\mathrm{PbI_{2}}$ 的 $K_{sp}=s\\times s^2=s^3$，或 $s\\times2s^2=2s^3$",
+   "why": "知道有係數 2，但只用了一次，或平方沒有包含 2",
+   "right": "$\\mathrm{[I^{-}]}=2s$，整個 $2s$ 要平方：$s(2s)^2=4s^3$。"
+  },
+  {
+   "wrong": "題目給 $\\mathrm{[I^{-}]}=2.4\\times10^{-3}$ M，代入時又乘 2",
+   "why": "分不清「離子濃度」與「溶解度 $s$」",
+   "right": "$2s$ 是用溶解度表示濃度時才出現。已經給離子濃度，就直接平方。"
+  },
+  {
+   "wrong": "混合兩溶液，直接用瓶子上的濃度算 $Q$",
+   "why": "忘了混合後體積變大",
+   "right": "先算混合後的濃度，再算 $Q$。"
+  },
+  {
+   "wrong": "加入 $\\mathrm{NaCl}$ 後 $\\mathrm{AgCl}$ 溶解度變小，所以 $K_{sp}$ 變小",
+   "why": "把溶解度與 $K_{sp}$ 當成同一件事",
+   "right": "$K_{sp}$ 只隨溫度改變。$\\mathrm{[Cl^{-}]}$ 變大、$\\mathrm{[Ag^{+}]}$ 變小，乘積不變。"
+  },
+  {
+   "wrong": "純水較多的那一杯溶得多，所以離子濃度較大",
+   "why": "把溶解的總量與濃度混在一起",
+   "right": "只要仍有固體，濃度就相同。但也要檢查固體夠不夠：全部溶完就不是飽和溶液了。"
+  },
+  {
+   "wrong": "加硝酸可以溶解所有沉澱，包括 $\\mathrm{AgCl}$",
+   "why": "只記得「酸能溶解碳酸鈣」",
+   "right": "要看陰離子是不是弱酸根。$\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$ 不抓 $\\mathrm{H^{+}}$，加硝酸沒有用。"
+  },
+  {
+   "wrong": "把等莫耳的沉澱劑加進去，金屬離子就完全除去",
+   "why": "把沉澱當成百分之百完成",
+   "right": "溶解平衡仍在。1：1 型的鹽，溶液中還留有 $\\sqrt{K_{sp}}$ 的金屬離子濃度。要更乾淨，沉澱劑須稍過量，用同離子壓低。"
+  },
+  {
+   "wrong": "所有固體都是熱水溶得多",
+   "why": "日常經驗來自糖與大多數的鹽",
+   "right": "看溶解熱。$\\mathrm{Ca(OH)_{2}}$、$\\mathrm{CaCO_{3}}$ 溶解放熱，加熱後溶得較少。"
+  },
+  {
+   "wrong": "算出「平衡時需要 0.36 M 氨」就當作答案",
+   "why": "忘了有些氨已經綁在錯離子裡（見例題 7）",
+   "right": "起始量＝平衡剩餘＋反應用掉。沉澱溶解與沉澱轉化的題目都要加這一步。"
+  },
+  {
+   "wrong": "$\\mathrm{Ag^{+}}$ 與 $\\mathrm{Cl^{-}}$ 沉澱後，兩種離子濃度都是 $\\sqrt{K_{sp}}$",
+   "why": "把「純水中溶解」的結果用到所有情形",
+   "right": "只有兩者恰好等量時才成立。有一方過量時，過量的濃度由限量試劑算出，另一方是 $K_{sp}$ 除以它。"
+  },
+  {
+   "wrong": "實驗題看到「器材內有殘水」就選「結果偏低」",
+   "why": "沒有分辨殘水在哪一個器材",
+   "right": "吸量管、滴定管裡的水會稀釋溶液，有影響；裝待測液的錐形瓶裡的水不改變待測離子的莫耳數，沒有影響。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "寫出 $\\mathrm{Ag_{3}PO_{4}}$ 的 $K_{sp}$ 表示式。",
+   "a": "$\\mathrm{[Ag^{+}]}^3\\mathrm{[PO_{4}^{3-}]}$",
+   "why": "係數變次方，固體不寫。",
+   "skill": "ksp_expr"
+  },
+  {
+   "q": "在 $\\mathrm{AgCl}$ 飽和溶液（有固體）中再加 $\\mathrm{AgCl}$ 固體，$\\mathrm{[Ag^{+}]}$ 會怎樣？",
+   "a": "不變",
+   "why": "已經飽和，濃度由 $K_{sp}$ 決定。",
+   "skill": "ksp_expr"
+  },
+  {
+   "q": "某 1：1 型鹽的 $K_{sp}=4.0\\times10^{-10}$，在純水中的溶解度是多少？",
+   "a": "$2.0\\times10^{-5}$ M",
+   "why": "開平方。",
+   "skill": "s_ksp"
+  },
+  {
+   "q": "某 $\\mathrm{MX_{2}}$ 型鹽的溶解度為 $1.0\\times10^{-3}$ M，$K_{sp}$ 是多少？",
+   "a": "$4.0\\times10^{-9}$",
+   "why": "$4s^3$。",
+   "skill": "s_ksp"
+  },
+  {
+   "q": "$\\mathrm{BaSO_{4}}$ 與 $\\mathrm{CaF_{2}}$ 的 $K_{sp}$ 相近，可以說溶解度相近嗎？",
+   "a": "不可以",
+   "why": "類型不同；$\\mathrm{CaF_{2}}$ 的溶解度約大 20 倍。",
+   "skill": "compare"
+  },
+  {
+   "q": "等體積混合後，1：1 型鹽的 $Q$ 是原濃度乘積的幾分之幾？",
+   "a": "$\\dfrac14$",
+   "why": "兩種離子各減半。",
+   "skill": "q_test"
+  },
+  {
+   "q": "$Q=3\\times10^{-11}$，$K_{sp}=1.8\\times10^{-10}$，會沉澱嗎？",
+   "a": "不會",
+   "why": "$Q<K_{sp}$，未飽和。",
+   "skill": "q_test"
+  },
+  {
+   "q": "$\\mathrm{AgCl}$ 在 0.10 M $\\mathrm{NaCl}$ 中的溶解度約是多少？（$K_{sp}=1.8\\times10^{-10}$，不考慮錯離子）",
+   "a": "$1.8\\times10^{-9}$ M",
+   "why": "$1.8\\times10^{-10}\\div0.10$。",
+   "skill": "common_ion"
+  },
+  {
+   "q": "0.10 M $\\mathrm{Na_{2}SO_{4}}$ 的 $\\mathrm{[SO_{4}^{2-}]}$ 是多少？",
+   "a": "0.10 M",
+   "why": "下標 2 屬於 $\\mathrm{Na}$。",
+   "skill": "common_ion"
+  },
+  {
+   "q": "加稀硝酸後，$\\mathrm{CaC_{2}O_{4}}$ 與 $\\mathrm{AgBr}$ 哪一個溶解度會變大？",
+   "a": "$\\mathrm{CaC_{2}O_{4}}$",
+   "why": "$\\mathrm{C_{2}O_{4}^{2-}}$ 是弱酸根，會抓 $\\mathrm{H^{+}}$。",
+   "skill": "ph_effect"
+  },
+  {
+   "q": "鐘乳石形成時，水滴中的 $\\mathrm{CO_{2}}$ 是增加還是減少？",
+   "a": "減少",
+   "why": "$\\mathrm{CO_{2}}$ 逸出，平衡移向 $\\mathrm{CaCO_{3}}$ 沉澱。",
+   "skill": "ph_effect"
+  },
+  {
+   "q": "$\\mathrm{Cl^{-}}$、$\\mathrm{I^{-}}$ 濃度相同，滴入 $\\mathrm{AgNO_{3}}$，誰先沉澱？",
+   "a": "$\\mathrm{I^{-}}$",
+   "why": "$\\mathrm{AgI}$ 的 $K_{sp}$ 較小，需要的 $\\mathrm{[Ag^{+}]}$ 較小。",
+   "skill": "selective"
+  },
+  {
+   "q": "$\\mathrm{AgCl}$ 溶於氨水後，加什麼可以使沉澱再出現？",
+   "a": "稀硝酸",
+   "why": "$\\mathrm{H^{+}}$ 把 $\\mathrm{NH_{3}}$ 變成 $\\mathrm{NH_{4}^{+}}$，錯離子瓦解。",
+   "skill": "complex"
+  },
+  {
+   "q": "$\\mathrm{Pb^{2+}}$ 5 mmol 與 $\\mathrm{SO_{4}^{2-}}$ 5 mmol 混合，溶液中還有 $\\mathrm{Pb^{2+}}$ 嗎？",
+   "a": "有，$\\mathrm{[Pb^{2+}]}=\\sqrt{K_{sp}}$",
+   "why": "恰好等量，仍有溶解平衡。",
+   "skill": "residual"
+  },
+  {
+   "q": "$\\mathrm{MgSO_{4}}$、$\\mathrm{BaSO_{4}}$ 哪一個難溶？$\\mathrm{Mg(OH)_{2}}$、$\\mathrm{Ba(OH)_{2}}$ 呢？",
+   "a": "$\\mathrm{BaSO_{4}}$；$\\mathrm{Mg(OH)_{2}}$",
+   "why": "鹼土族硫酸鹽與氫氧化物的溶解趨勢相反。",
+   "skill": "rules"
+  },
+  {
+   "q": "測 $K_{sp}$ 時，濾液混入未溶固體，結果偏高還是偏低？",
+   "a": "偏高",
+   "why": "多測到固體帶來的離子。",
+   "skill": "measure"
+  },
+  {
+   "q": "把難溶鹽磨得更細，$K_{sp}$ 會變大嗎？",
+   "a": "不會",
+   "why": "只會更快達到平衡。",
+   "skill": "factors"
+  },
+  {
+   "q": "澄清的飽和石灰水加熱後會怎樣？",
+   "a": "變混濁",
+   "why": "$\\mathrm{Ca(OH)_{2}}$ 溶解放熱，溫度高溶得少。",
+   "skill": "factors"
+  }
+ ],
+ "last_minute": [
+  "$K_{sp}$ 只隨溫度改變；加同離子、加酸、加氨改變的是溶解度。",
+  "$s^2$、$4s^3$、$27s^4$ 只能用在純水中、沒有同離子的時候。",
+  "比溶解度：同型比 $K_{sp}$，不同型一定要算 $s$。",
+  "判斷沉澱：先稀釋，再算 $Q$，再和 $K_{sp}$ 比。",
+  "混合後求離子濃度：先限量試劑，再 $K_{sp}$，最後用電中性檢查。",
+  "酸只能溶解弱酸根的沉澱：$\\mathrm{OH^{-}}$、$\\mathrm{CO_{3}^{2-}}$、$\\mathrm{F^{-}}$、$\\mathrm{C_{2}O_{4}^{2-}}$ 可以，$\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$ 不行。",
+  "起始量＝平衡剩餘＋反應用掉：錯離子溶解與沉澱轉化都要加這一步。",
+  "有沒有固體？固體夠不夠？看到「飽和」與「純水多少 mL」時先問這兩句。"
+ ],
+ "sources": [
+  "官方 111～115 學年度分科測驗化學考科試題（題目卷）：確認考法與題型；91～110 學年度指定科目考試化學試題中與溶解平衡有關的題目",
+  "Ksp 數值（25 ℃）：https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Equilibrium_Constants/E3._Solubility_Constants_for_Compounds_at_25C",
+  "Ksp 數值比對：https://openstax.org/books/chemistry-2e/pages/j-solubility-products；https://owl.oit.umass.edu/departments/Chemistry/appendix/ksp.html；https://www.chm.uri.edu/weuler/chm112/refmater/KspTable.html（各表對同一鹽類的數值可相差數倍以上，本單元以前一項的表為主，題目另有給值時以題目為準）",
+  "錯離子生成常數：https://openstax.org/books/chemistry-2e/pages/k-formation-constants-for-complex-ions",
+  "氫氧化鈣在不同溫度的溶解度：https://en.wikipedia.org/wiki/Solubility_table",
+  "定義、名詞與沉澱規則依 108 課綱普通型高中化學（加深加廣選修）教材用語"
+ ]
+}

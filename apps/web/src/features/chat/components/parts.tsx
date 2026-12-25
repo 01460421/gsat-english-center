@@ -1,6 +1,6 @@
 /** 對話裡的小元件：學生的泡泡、本站資料的回答、AI 的回答、等待與失敗。 */
 import type { AiRefundReason, ChatMessage } from '@gsat/shared';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { AiNote } from '../../../components/ui/AiNote';
 import { btn } from '../../../components/ui/buttons';
@@ -11,7 +11,11 @@ import { posText } from '../../vocab/lib/text';
 import { vocabSearch } from '../../vocab/navigation';
 import type { LocalTurn } from '../lib/session';
 import { LOCAL_LINKS, type LocalLinkCode } from '../local/links';
+import type { LocalTutorProps } from './LocalTutor';
 import { RichText } from './RichText';
+
+/** 題目卡與單元說明用到才下載。 */
+const LocalTutor = lazy(() => import('./LocalTutor'));
 
 export function UserBubble({ children }: { children: ReactNode }) {
   return (
@@ -49,9 +53,20 @@ export function LinkButtons({ links }: { links: readonly LocalLinkCode[] }) {
 
 const VIA_TEXT = { exact: null, variant: '收在這個字的條目裡', inflection: '是這個字的變化形' } as const;
 
-function LocalBody({ turn }: { turn: LocalTurn }) {
+type TutorHandlers = Pick<LocalTutorProps, 'onAttempt' | 'onSay' | 'onAsk'>;
+
+function LocalBody({ turn, tutor }: { turn: LocalTurn; tutor: TutorHandlers }) {
   const { answer } = turn;
   switch (answer.kind) {
+    case 'item':
+    case 'choose':
+    case 'unit':
+    case 'no_item':
+      return (
+        <Suspense fallback={<p className="text-muted">載入中…</p>}>
+          <LocalTutor answer={answer} attempt={turn.attempt ?? null} {...tutor} />
+        </Suspense>
+      );
     case 'links':
       return (
         <>
@@ -66,7 +81,7 @@ function LocalBody({ turn }: { turn: LocalTurn }) {
         </p>
       );
     case 'error':
-      return <p>單字表讀不到：{answer.message}</p>;
+      return <p>現在讀不到：{answer.message}</p>;
     case 'word':
       return (
         <ul className="space-y-4">
@@ -101,14 +116,16 @@ function LocalBody({ turn }: { turn: LocalTurn }) {
 }
 
 /** 第一層的一問一答；onAskAi 有給時才有「請 AI 講解」。 */
-export function LocalExchange({ turn, onAskAi, disabled }: { turn: LocalTurn; onAskAi: (() => void) | null; disabled: boolean }) {
+export function LocalExchange({ turn, onAskAi, disabled, tutor }: { turn: LocalTurn; onAskAi: (() => void) | null; disabled: boolean; tutor: TutorHandlers }) {
+  // 出題與選單元沒有要 AI 講解的內容；題目卡看過答案後自己有「問 AI」。
+  const noAi = turn.answer.kind === 'item' || turn.answer.kind === 'choose' || turn.answer.kind === 'no_item';
   return (
     <li className="space-y-3">
       <UserBubble>{turn.text}</UserBubble>
       <div data-testid="chat-local" className="space-y-2">
-        <LocalBody turn={turn} />
+        <LocalBody turn={turn} tutor={tutor} />
         <p className="text-meta text-muted">本站資料</p>
-        {onAskAi && (
+        {onAskAi && !noAi && (
           <button type="button" onClick={onAskAi} disabled={disabled} className={btn('secondary', 'sm')}>
             請 AI 講解
           </button>
@@ -203,7 +220,9 @@ export function AiExchange({
       {message.status === 'done' && reply && (
         <div data-testid="chat-reply" className="space-y-3">
           {safety && <AssistSafetyCare note="下面的回答照常提供。" />}
-          <span className="sr-only">AI 回答：</span>
+          <span data-reply-start="" className="sr-only scroll-mt-20 scroll-mb-60">
+            AI 回答：
+          </span>
           <RichText text={reply.reply} />
           {item}
           <LinkButtons links={reply.links} />

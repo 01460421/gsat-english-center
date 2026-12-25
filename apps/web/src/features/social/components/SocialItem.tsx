@@ -16,7 +16,7 @@ import { FigureFrame, ZoomButton } from './Media';
 import { SocialText } from './SocialText';
 import { SolutionView } from './Solution';
 
-/** key 是 scope.ts 的 socialItemKey：卷子頁是題號，依單元練習是「115-8」。 */
+/** key 是 scope.ts 的 socialItemKey：卷子頁是題號，依主題挑歷屆題是「115-8」。 */
 export function socialItemAnchorId(key: string): string {
   return `sq-${key}`;
 }
@@ -152,7 +152,7 @@ export function SocialGroupView({ group, total }: { group: SocialGroup; total: n
           <p className="mb-2 text-meta font-bold">
             {mixed && `${year} 年 `}
             {group.group_label}
-            {group.items.length < total && <span className="ml-2 font-normal text-muted">{mixed ? '這個單元有' : '篩選後列出'} {total} 題中的 {group.items.length} 題</span>}
+            {group.items.length < total && <span className="ml-2 font-normal text-muted">{mixed ? '這個主題有' : '篩選後列出'} {total} 題中的 {group.items.length} 題</span>}
           </p>
         )}
         <SocialText text={group.stem ?? ''} figures={group.figures} tables={group.tables} />

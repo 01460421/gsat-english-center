@@ -13,6 +13,7 @@ import { ChoiceChip, chipRowCls, segmentCls, segmentedTrackCls } from '../../com
 import { forgetFailedLoads } from '../../data/client';
 import { loadMathIndex, mathShortName, type MathIndex, type MathPaperSummary } from '../../data/math';
 import { getPage } from '../../modules';
+import { UnitReviewLinks } from '../review/UnitReviewLinks';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { loadMathAttempt, mathProgress } from './attempt';
 import { ProgressBadge } from './components/Badges';
@@ -36,6 +37,10 @@ const SUBJECT_NOTES: Record<SubjectTab, string> = {
   'ast-a': '數學甲：高一、高二 A 類與高三選修數學甲（極限與微積分、複數、二次曲線、離散型隨機變數）。80 分鐘，多選每題 8 分，第貳部分有證明與計算題；理工、醫藥、資訊等校系常採計。',
   'ast-b': '數學乙：高一、高二 A、B 類都有的內容與高三選修數學乙（線性規劃、多項式函數的微積分、二項分布）。114 學年度開始有這一科，80 分鐘；商管、社會科學等校系常採計。',
 };
+
+/** 收錄了 101–110 學年度的卷子時，接在數學甲、數學乙的說明後面。 */
+const OLD_AST_NOTE =
+  '110 學年度以前是「指定科目考試」（舊課綱，80 分鐘）：單選、多選、選填與兩大題非選擇題，選填格照題本標列號。部分內容不在現行分科測驗範圍，題目會註明；依主題挑歷屆題可以只列現行範圍的題目。';
 
 function solutionLabel(paper: MathPaperSummary): string {
   if (paper.solution_count >= paper.question_count) return '本站詳解';
@@ -131,11 +136,16 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
             ))}
           </div>
         </fieldset>
-        {tab && <p className="mt-3 text-meta text-muted lg:w-full">{SUBJECT_NOTES[tab.value]}</p>}
+        {tab && (
+          <p className="mt-3 text-meta text-muted lg:w-full">
+            {SUBJECT_NOTES[tab.value]}
+            {exam === 'ast' && papers.some((p) => p.era === '舊課綱') && OLD_AST_NOTE}
+          </p>
+        )}
       </div>
       {tab && (
         <Rows className="border-y border-line">
-          <Row to={`/math/units?subject=${tab.value}`} title="依單元練習" note="把各年度同一個單元的題目放在一起寫，可以依難度與學年度挑題" />
+          <Row to={`/math/units?subject=${tab.value}`} title="依主題挑歷屆題" note="把各年度同一個主題的題目放在一起寫，可以依難度與學年度挑題" />
         </Rows>
       )}
       {papers.length === 0 ? (
@@ -156,7 +166,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<MathIndex> }) {
   );
 }
 
-const AST_SUMMARY = '分科測驗數學甲（111 學年度起）、數學乙（114 學年度起）整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，每題都有本站詳解；也可以依單元練習。';
+const AST_SUMMARY = '分科測驗數學甲（111 學年度起）、數學乙（114 學年度起）整份作答：單選、多選與仿答題卷的選填格，依官方計分方式自動批改，每題都有本站詳解；也可以依主題挑歷屆題。';
 
 export default function MathLandingPage() {
   const [params] = useSearchParams();
@@ -185,6 +195,9 @@ export default function MathLandingPage() {
           <PaperList indexPromise={indexPromise} />
         </Suspense>
       </DataErrorBoundary>
+      <div className="mt-8">
+        <UnitReviewLinks subjects={[{ code: 'ma', name: '數學A' }, { code: 'mb', name: '數學B' }, { code: 'mj', name: '分科數學甲' }, { code: 'my', name: '分科數學乙' }]} />
+      </div>
       <Section title="怎麼作答" className="mt-8">
         <ul className="ml-5 list-disc space-y-1.5">
           <li>
@@ -196,14 +209,14 @@ export default function MathLandingPage() {
           <li>選填題仿答題卷的劃記格作答（每格 0–9、−、±），依官方計分方式自動批改。</li>
           <li>非選擇題請在紙上寫，交卷後對照詳解自評（拍照 AI 批改即將推出）。</li>
           <li>
-            <strong>依單元練習</strong>：挑一個單元，跨年度、跨考科練習，作答和整份卷子分開記錄。
+            <strong>依主題挑歷屆題</strong>：挑一個主題，跨年度、跨考科練習，作答和整份卷子分開記錄。
           </li>
           <li>進度會自動存在這台裝置。</li>
         </ul>
       </Section>
       <footer className="mt-6 border-t border-line pt-4 text-meta text-muted">
         {ast
-          ? '試題來源：大學入學考試中心 分科測驗數學甲考科（111 學年度起）、數學乙考科（114 學年度起）。'
+          ? '試題來源：大學入學考試中心 分科測驗數學甲考科（111 學年度起）、數學乙考科（114 學年度起），以及已收錄的 101–110 學年度指定科目考試（舊課綱）數學甲、數學乙考科。'
           : '試題來源：大學入學考試中心 111–115 學年度學科能力測驗數學A、數學B考科，100–110 學年度學科能力測驗數學考科（舊課綱）。'}
         題目、選項與選擇（填）題答案依官方公告的試題與答案整理，圖從官方題本裁切並附文字描述；每份卷子頁都附有官方檔案連結，內容如有出入以官方檔案為準。詳解為本站撰寫，不是官方解答。
       </footer>

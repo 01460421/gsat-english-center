@@ -1,0 +1,738 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ma",
+ "unit": "matrix_system",
+ "overview": "矩陣是把一堆數字排成長方形，一次處理的工具。這個單元用它做三件事：把方程組寫成表格來消去、把「變換」（旋轉、鏡射、伸縮、推移）寫成乘法、把「每次按固定比例轉移」的變化寫成乘法。三件事背後是同一個觀念：矩陣乘上一個行向量，就是用這個向量的數字去組合矩陣的各行。想通這一點，很多看起來很難的題目只要兩三行就能做完。",
+ "exam_focus": "看過111到115學年度數學A的題本，這個單元每年都考，題型以多選和選填為主。常見的有四類：一是方程組，包含把情境列成式子求解（112、113年選填），以及判斷解的個數、由化簡後的增廣矩陣反推係數（111年選填、113年多選）；二是線性變換，考旋轉、鏡射矩陣的關係與三角形變換後的圖形、面積（112、113年多選）；三是矩陣的次方，和旋轉角度或數列結合（114年題組、115年多選）；四是只告訴你矩陣把幾個向量變到哪裡，要反推其他向量（115年單選）。114年的題組是單選加兩題非選擇題，要寫過程。這五年數學A沒有考轉移矩陣，但它在課綱範圍內，仍要準備。這個單元的得分率落差很大：112年由三天銷售表求單價的選填約$0.87$，115年數列結合矩陣次方的多選約$0.70$；但111年由化簡後的矩陣反推係數的選填只有約$0.21$，115年由三個向量的像判斷解的個數只有約$0.26$。後兩題的計算都不長，難在要想通「列運算不改變解」與「矩陣乘向量是行的組合」。",
+ "prerequisites": [
+  "二元一次方程組的加減消去法與代入消去法",
+  "平面向量的加減與係數積：$2(1,3)-(4,1)=(-2,5)$（見「平面向量」）",
+  "特殊角的三角函數值，以及倍角公式$\\cos2\\theta$、$\\sin2\\theta$（旋轉與鏡射會用到）（見「三角」）",
+  "等差、等比數列的判斷，以及$a_{n+1}=pa_n+q$的處理（矩陣次方與轉移矩陣會用到）（見「數列級數與遞迴」）"
+ ],
+ "skills": [
+  {
+   "id": "row_reduce",
+   "name": "增廣矩陣的列運算與高斯消去法"
+  },
+  {
+   "id": "solution_type",
+   "name": "判斷方程組解的個數與表示所有解"
+  },
+  {
+   "id": "word_system",
+   "name": "把情境列成方程組"
+  },
+  {
+   "id": "matrix_basic",
+   "name": "矩陣的階數、相等、加減與係數積"
+  },
+  {
+   "id": "matrix_mul",
+   "name": "矩陣乘法與運算規則"
+  },
+  {
+   "id": "matrix_power",
+   "name": "方陣的次方與找規律"
+  },
+  {
+   "id": "inverse2",
+   "name": "二階反方陣與解矩陣方程式"
+  },
+  {
+   "id": "column_view",
+   "name": "用行向量與線性組合看矩陣"
+  },
+  {
+   "id": "map_area",
+   "name": "線性變換的圖形與面積倍率"
+  },
+  {
+   "id": "rot_reflect",
+   "name": "旋轉矩陣與鏡射矩陣"
+  },
+  {
+   "id": "scale_shear",
+   "name": "伸縮矩陣與推移矩陣"
+  },
+  {
+   "id": "transition",
+   "name": "轉移矩陣與穩定狀態"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "增廣矩陣：把方程組抄成表格",
+   "body": "每一條方程式抄成一列，直線左邊是係數，右邊是常數。台灣的說法是「橫列、直行」：橫的叫列，直的叫行。",
+   "points": [
+    "$\\begin{cases}x+2y-z=3 \\\\ 2x+3y+z=1\\end{cases}$寫成$\\left[\\begin{array}{ccc|c}1 & 2 & -1 & 3 \\\\ 2 & 3 & 1 & 1\\end{array}\\right]$。",
+    "缺少的未知數要補$0$。$x+z=5$要寫成$[1\\ \\ 0\\ \\ 1\\ |\\ 5]$。",
+    "三種**列運算**不會改變解：兩列對調、某一列乘上不是$0$的數、把某一列的幾倍加到另一列。",
+    "做列運算時，直線右邊的常數也要一起算。",
+    "三元一次方程組的消去與後面的線性變換、轉移矩陣，都是數學A的範圍；矩陣的加減乘與二階反方陣，數學A、數學B都考。"
+   ],
+   "skill": "row_reduce",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "高斯消去法：由上往下消，由下往上代",
+   "body": "目標是把左下角消成$0$，變成階梯的樣子，再從最下面一列開始往上代回。",
+   "points": [
+    "用第一列消掉第二、三列的$x$。",
+    "用新的第二列消掉第三列的$y$。",
+    "第三列只剩$z$，先求$z$，再代回第二列求$y$，最後代回第一列求$x$。",
+    "某一列的首項是$1$時最好算。可以先把首項是$1$的列換到最上面。",
+    "**反過來的題目**：只給化簡後的矩陣，問原方程組的係數。因為列運算不改變解，先由化簡後的矩陣求出$x,y,z$，再代回原來的方程式。不能把化簡後的列當成原來的方程式。",
+    "每做一步就寫出整個新矩陣，並註明做了什麼運算，非選擇題也看得到過程。"
+   ],
+   "skill": "row_reduce",
+   "figure": null,
+   "table": {
+    "head": [
+     "步驟",
+     "增廣矩陣"
+    ],
+    "rows": [
+     [
+      "開始",
+      "$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 6 \\\\ 2 & 3 & 1 & 11 \\\\ 1 & 2 & 3 & 14\\end{array}\\right]$"
+     ],
+     [
+      "第一列乘$-2$加到第二列；第一列乘$-1$加到第三列",
+      "$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 6 \\\\ 0 & 1 & -1 & -1 \\\\ 0 & 1 & 2 & 8\\end{array}\\right]$"
+     ],
+     [
+      "第二列乘$-1$加到第三列",
+      "$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 6 \\\\ 0 & 1 & -1 & -1 \\\\ 0 & 0 & 3 & 9\\end{array}\\right]$"
+     ],
+     [
+      "往上代回",
+      "$z=3$，$y=2$，$x=1$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "解的三種情形：看最後一列",
+   "body": "消到不能再消時，最後一列長什麼樣子，就決定解有幾組。以三個未知數、三條方程式為例：",
+   "points": [
+    "最後一列是$0=0$不代表無解，只是少了一個有效的條件。",
+    "最後一列是$0=$非零數，才是無解。",
+    "最後一列有參數時，例如$(a-5)z=b-8$，分三種討論：$a\\ne5$恰有一組解；$a=5,b=8$無窮多組解；$a=5,b\\ne8$無解。",
+    "無窮多組解時，令一個未知數為$t$，把其他未知數都用$t$表示。",
+    "一次方程組的解只會是$0$組、$1$組或無窮多組，不會剛好$2$組。",
+    "兩條方程式、三個未知數，不可能恰有一組解。"
+   ],
+   "skill": "solution_type",
+   "figure": null,
+   "table": {
+    "head": [
+     "最後一列",
+     "意思",
+     "解的個數"
+    ],
+    "rows": [
+     [
+      "$[0\\ \\ 0\\ \\ 2\\ |\\ 6]$",
+      "$2z=6$，可以求出$z$",
+      "恰有一組（前兩列也要成階梯）"
+     ],
+     [
+      "$[0\\ \\ 0\\ \\ 0\\ |\\ 6]$",
+      "$0=6$，矛盾",
+      "無解"
+     ],
+     [
+      "$[0\\ \\ 0\\ \\ 0\\ |\\ 0]$",
+      "$0=0$，沒有新條件",
+      "無窮多組（前兩列不矛盾時）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "二元一次方程組：就是兩條直線的位置",
+   "body": "方程組$\\begin{cases}a_1x+b_1y=c_1 \\\\ a_2x+b_2y=c_2\\end{cases}$的解，是兩直線的交點。先看$\\Delta=a_1b_2-a_2b_1$。",
+   "points": [
+    "$\\Delta\\ne0$：兩線相交，恰有一組解。",
+    "$\\Delta=0$：兩線平行或重合，還不能下結論，要再看常數。",
+    "係數和常數都成同一個比例是重合，有無窮多組解；只有係數成比例是平行，無解。",
+    "含參數的題目，先解$\\Delta=0$找出特別的參數值，再把每個值代回去檢查。",
+    "三元一次方程組對應三個平面，圖形的討論在「空間中的平面與直線」單元。"
+   ],
+   "skill": "solution_type",
+   "figure": {
+    "src": "figures/matrix_system/r1.svg",
+    "alt": "三個坐標圖：兩直線相交於一點、兩直線平行、兩直線重合"
+   },
+   "table": null
+  },
+  {
+   "title": "階數與基本運算",
+   "body": "$m\\times n$階是$m$列$n$行，先列後行。$a_{ij}$是第$i$列第$j$行的元。",
+   "points": [
+    "兩個矩陣相等：階數相同，而且每個位置的元都相同。一個矩陣等式可以拆成好幾條方程式。",
+    "同階才能相加減，對應位置相加減。",
+    "乘上實數$k$：每一個元都要乘$k$。",
+    "零矩陣$O$的元全為$0$；單位方陣$I=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$，$AI=IA=A$。",
+    "$2A+3I$可以算，$2A+3$沒有意義。"
+   ],
+   "skill": "matrix_basic",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "矩陣乘法：左邊的列，乘右邊的行",
+   "body": "$AB$的第$i$列第$j$行，等於$A$的第$i$列和$B$的第$j$行對應相乘再相加。",
+   "points": [
+    "$(m\\times n)(n\\times p)$得到$m\\times p$。中間兩個數相同才能乘。",
+    "下圖：左邊第$2$列（藍）和右邊第$1$行（橘），算出結果的第$2$列第$1$行（綠）。",
+    "可以用的規則：$(AB)C=A(BC)$、$A(B+C)=AB+AC$。",
+    "不能用的規則：$AB=BA$；$AB=O$就有$A=O$或$B=O$；$AB=AC$就約掉$A$。",
+    "所以$(A+B)^2=A^2+AB+BA+B^2$，不能合併成$2AB$，除非$AB=BA$。"
+   ],
+   "skill": "matrix_mul",
+   "figure": {
+    "src": "figures/matrix_system/r2.svg",
+    "alt": "2乘3階矩陣乘上3乘2階矩陣，標出左邊第2列與右邊第1行，算出第2列第1行的17"
+   },
+   "table": null
+  },
+  {
+   "title": "二階反方陣：交換、變號、除以行列式",
+   "body": "$A=\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$，當$ad-bc\\ne0$時，$A^{-1}=\\dfrac1{ad-bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$。$ad-bc$叫做$A$的行列式，本單元記作$\\det A$。",
+   "points": [
+    "$a,d$交換；$b,c$留在原位但變號；再除以$ad-bc$。",
+    "$ad-bc=0$時沒有反方陣。",
+    "$AX=B$，左邊乘$A^{-1}$：$X=A^{-1}B$。",
+    "$XA=B$，右邊乘$A^{-1}$：$X=BA^{-1}$。放錯邊答案就不同。",
+    "$(AB)^{-1}=B^{-1}A^{-1}$，順序會反過來。",
+    "題目給$A^2-3A+2I=O$這種式子時，提出$A$：$A\\cdot\\frac{3I-A}2=I$，不用算出$A$也知道反方陣。"
+   ],
+   "skill": "inverse2",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "最重要的看法：矩陣乘向量，是行向量的組合",
+   "body": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}x \\\\ y\\end{bmatrix}=x\\begin{bmatrix}a \\\\ c\\end{bmatrix}+y\\begin{bmatrix}b \\\\ d\\end{bmatrix}$。$A$的第一行就是$\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}$變到的地方，第二行就是$\\begin{bmatrix}0 \\\\ 1\\end{bmatrix}$變到的地方。",
+   "points": [
+    "下圖中$A=\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}$。原來的方格變成斜的格子，$(2,1)$在新格子裡仍是「藍箭頭$2$個、橘箭頭$1$個」，所以變到$2(2,1)+(1,2)=(5,4)$。",
+    "$A(p\\vec u+q\\vec v)=pA\\vec u+qA\\vec v$。知道兩個不平行向量變到哪裡，就知道所有向量變到哪裡。",
+    "解題步驟：先把要求的向量寫成已知向量的組合，再用同樣的係數組合結果。",
+    "三階也一樣。如果有非零向量被變成零向量，$A$就沒有反方陣，$A\\vec v=\\vec b$只會無解或有無窮多解。"
+   ],
+   "skill": "column_view",
+   "figure": {
+    "src": "figures/matrix_system/r3.svg",
+    "alt": "左圖為原來的方格與兩個單位向量，右圖為變換後的斜格子，點(2,1)變換到(5,4)"
+   },
+   "table": null
+  },
+  {
+   "title": "線性變換：原點不動，直線仍是直線",
+   "body": "$T=\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$把點$(x,y)$變到$(ax+by,cx+dy)$。（數學A）",
+   "points": [
+    "變換後得到的點或圖形，叫做原來的「像」。",
+    "原點一定變到原點。",
+    "$ad-bc\\ne0$時，直線變成直線、三角形變成三角形、平行的線仍然平行。但長度、角度通常會改變。",
+    "**面積倍率是$|ad-bc|$**，任何圖形都適用，和位置無關。",
+    "$ad-bc$是負的，表示圖形翻面，面積倍率仍取絕對值。",
+    "連續做兩個變換，面積倍率相乘：$\\det(AB)=\\det A\\cdot\\det B$。每個元都乘$k$時，長、寬都變$|k|$倍，所以$\\det(kA)=k^2\\det A$，不是$k\\det A$。",
+    "三角形變換後的樣子：把三個頂點各自變換，再連起來。",
+    "$ad-bc\\ne0$時，每個圖形都能用$T^{-1}$變回去。"
+   ],
+   "skill": "map_area",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "旋轉與鏡射：長度都不變",
+   "body": "旋轉是方向角加上$\\theta$；鏡射是方向角由$\\alpha$變成$2\\theta-\\alpha$（$\\theta$是鏡射軸的斜角，就是和$x$軸正向的夾角）。（數學A）",
+   "points": [
+    "逆時針旋轉$\\theta$：$\\begin{bmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta\\end{bmatrix}$，負號在**右上**，行列式是$1$。",
+    "以斜角$\\theta$的直線（過原點）為軸的鏡射：$\\begin{bmatrix}\\cos2\\theta & \\sin2\\theta \\\\ \\sin2\\theta & -\\cos2\\theta\\end{bmatrix}$，負號在**右下**，行列式是$-1$。",
+    "順時針旋轉$\\theta$就是把$\\theta$換成$-\\theta$，也是逆時針矩陣的反方陣。",
+    "忘記公式時，直接看$(1,0)$和$(0,1)$變到哪裡，依序寫成兩行。",
+    "轉兩次是角度相加：$A^n$就是旋轉$n\\theta$。鏡射兩次回到原處：$B^2=I$。"
+   ],
+   "skill": "rot_reflect",
+   "figure": {
+    "src": "figures/matrix_system/r4.svg",
+    "alt": "左圖：P繞原點逆時針旋轉θ到P′；右圖：P以直線L為軸鏡射到P′，L是線段PP′的垂直平分線"
+   },
+   "table": null
+  },
+  {
+   "title": "伸縮與推移，以及變換的順序",
+   "body": "伸縮是沿著坐標軸拉長或壓扁；推移是一層一層推開，像推歪一疊紙。（數學A）",
+   "points": [
+    "伸縮$\\begin{bmatrix}h & 0 \\\\ 0 & k\\end{bmatrix}$：$x$坐標乘$h$、$y$坐標乘$k$，面積變$|hk|$倍。",
+    "沿$x$軸推移$y$的$k$倍：$\\begin{bmatrix}1 & k \\\\ 0 & 1\\end{bmatrix}$，$(x,y)\\to(x+ky,y)$，高度不變，面積不變。",
+    "沿$y$軸推移$x$的$k$倍：$\\begin{bmatrix}1 & 0 \\\\ k & 1\\end{bmatrix}$，$(x,y)\\to(x,y+kx)$。",
+    "連續做兩個變換，**先做的寫在右邊**：先$A$後$B$是$BA$，因為$B(A\\vec v)=(BA)\\vec v$。"
+   ],
+   "skill": "scale_shear",
+   "figure": {
+    "src": "figures/matrix_system/r5.svg",
+    "alt": "左圖：單位正方形變成寬3高2的長方形；右圖：單位正方形沿x軸推移變成平行四邊形"
+   },
+   "table": null
+  },
+  {
+   "title": "常見變換對照表",
+   "body": "判斷選項時，把$(1,0)$、$(0,1)$的像找出來，就能對到這張表。",
+   "points": [
+    "旋轉$180^\\circ$也等於對$x$軸、$y$軸各鏡射一次。",
+    "兩個鏡射相乘是旋轉；一個鏡射和一個旋轉相乘還是鏡射。用行列式的正負就能判斷。",
+    "$\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}$和$\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}$只差一個負號，一個是鏡射、一個是旋轉。"
+   ],
+   "skill": "rot_reflect",
+   "figure": null,
+   "table": {
+    "head": [
+     "變換",
+     "矩陣",
+     "$(x,y)$變到",
+     "行列式"
+    ],
+    "rows": [
+     [
+      "逆時針轉$90^\\circ$",
+      "$\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}$",
+      "$(-y,x)$",
+      "$1$"
+     ],
+     [
+      "順時針轉$90^\\circ$",
+      "$\\begin{bmatrix}0 & 1 \\\\ -1 & 0\\end{bmatrix}$",
+      "$(y,-x)$",
+      "$1$"
+     ],
+     [
+      "轉$180^\\circ$",
+      "$\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}$",
+      "$(-x,-y)$",
+      "$1$"
+     ],
+     [
+      "對$x$軸鏡射",
+      "$\\begin{bmatrix}1 & 0 \\\\ 0 & -1\\end{bmatrix}$",
+      "$(x,-y)$",
+      "$-1$"
+     ],
+     [
+      "對$y$軸鏡射",
+      "$\\begin{bmatrix}-1 & 0 \\\\ 0 & 1\\end{bmatrix}$",
+      "$(-x,y)$",
+      "$-1$"
+     ],
+     [
+      "對$y=x$鏡射",
+      "$\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}$",
+      "$(y,x)$",
+      "$-1$"
+     ],
+     [
+      "對$y=-x$鏡射",
+      "$\\begin{bmatrix}0 & -1 \\\\ -1 & 0\\end{bmatrix}$",
+      "$(-y,-x)$",
+      "$-1$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "方陣的次方：先認型，再找規律",
+   "body": "看到$A^{10}$、$A^{100}$，不要連乘。先算$A^2$、$A^3$，看屬於哪一型。",
+   "points": [
+    "**旋轉型**：角度乘$n$，再除以$360^\\circ$看餘數。$\\begin{bmatrix}1 & -1 \\\\ 1 & 1\\end{bmatrix}$要先提出$\\sqrt2$，才是旋轉$45^\\circ$。",
+    "**推移型**：$\\begin{bmatrix}1 & k \\\\ 0 & 1\\end{bmatrix}^n=\\begin{bmatrix}1 & nk \\\\ 0 & 1\\end{bmatrix}$。",
+    "**對角型**：$\\begin{bmatrix}a & 0 \\\\ 0 & b\\end{bmatrix}^n=\\begin{bmatrix}a^n & 0 \\\\ 0 & b^n\\end{bmatrix}$。其他矩陣一般不能把每個元各自$n$次方。",
+    "**關係式型**：由$A^2=pA+qI$，每出現一次$A^2$就換掉，次方就降下來。",
+    "**只放大型**：若$A\\vec u=k\\vec u$，則$A^n\\vec u=k^n\\vec u$。把向量拆成這種方向的組合。",
+    "$A^n$的元構成數列時，用$A^{n+1}=A^nA$寫出遞迴式。"
+   ],
+   "skill": "matrix_power",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "轉移矩陣：每一行的和是1",
+   "body": "每次都按固定比例在幾個狀態之間轉換時，$X_{n+1}=PX_n$，$X_n=P^{n-1}X_1$。（數學A）",
+   "points": [
+    "圖中甲有$0.9$留在甲、$0.1$到乙；乙有$0.3$到甲、$0.7$留在乙。$P=\\begin{bmatrix}0.9 & 0.3 \\\\ 0.1 & 0.7\\end{bmatrix}$。",
+    "**行是「從哪裡來」，列是「到哪裡去」**。每個元都在$0$到$1$之間，每一行的和是$1$。",
+    "穩定狀態：$PX=X$，再配合比例的總和是$1$。圖中$0.1x=0.3y$，$x:y=3:1$，所以穩定在$x=\\frac34$。",
+    "兩個狀態時最快的算法：流出的量＝流入的量。",
+    "兩個狀態互相轉換的比例都大於$0$且小於$1$時，不論一開始各占多少，都會越來越接近穩定狀態。如果每次都百分之百互換，就只會來回跳，不會趨近。",
+    "$X_{n+1}$是由$X_1$乘$n$次$P$，所以第$3$天只乘$2$次。題目說「今年」「第$1$天」時，先數清楚要乘幾次。",
+    "逐次變化可以寫成$x_{n+1}=0.9x_n+0.3(1-x_n)=0.6x_n+0.3$，和「數列」單元的遞迴相同。"
+   ],
+   "skill": "transition",
+   "figure": {
+    "src": "figures/matrix_system/r6.svg",
+    "alt": "甲乙兩狀態的轉移圖：甲留甲0.9、甲到乙0.1、乙到甲0.3、乙留乙0.7"
+   },
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "列運算",
+   "formula": null,
+   "meaning": "三種都不改變解：兩列對調、某列乘非零數、某列的倍數加到另一列",
+   "condition": "乘的數不可以是$0$；常數也要一起算"
+  },
+  {
+   "term": "二階行列式",
+   "formula": "$\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc$",
+   "meaning": "判斷唯一解、有沒有反方陣、面積倍率都用它",
+   "condition": "主對角線的積減另一條的積"
+  },
+  {
+   "term": "克拉瑪公式（二元）",
+   "formula": "$x=\\dfrac{\\Delta_x}{\\Delta},\\ y=\\dfrac{\\Delta_y}{\\Delta}$",
+   "meaning": "$\\Delta=a_1b_2-a_2b_1$，$\\Delta_x=c_1b_2-c_2b_1$，$\\Delta_y=a_1c_2-a_2c_1$",
+   "condition": "$\\Delta\\ne0$。$\\Delta=0$時要另外判斷無解或無窮多解"
+  },
+  {
+   "term": "矩陣乘法的階數",
+   "formula": "$(m\\times n)(n\\times p)\\to m\\times p$",
+   "meaning": "左邊的行數等於右邊的列數才能乘",
+   "condition": "$AB$能乘，$BA$不一定能乘"
+  },
+  {
+   "term": "單位方陣",
+   "formula": "$AI=IA=A$",
+   "meaning": "$I=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$，在矩陣乘法中的角色像數字$1$",
+   "condition": "算式中的常數要寫成$kI$，例如$A^2-4I$"
+  },
+  {
+   "term": "二階反方陣",
+   "formula": "$A^{-1}=\\dfrac1{ad-bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$",
+   "meaning": "$AA^{-1}=A^{-1}A=I$",
+   "condition": "$ad-bc\\ne0$才存在"
+  },
+  {
+   "term": "乘積的反方陣",
+   "formula": "$(AB)^{-1}=B^{-1}A^{-1}$",
+   "meaning": "先穿襪再穿鞋，脫的時候先脫鞋",
+   "condition": "$A$、$B$都要有反方陣"
+  },
+  {
+   "term": "矩陣乘向量＝行的組合",
+   "formula": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}x \\\\ y\\end{bmatrix}=x\\begin{bmatrix}a \\\\ c\\end{bmatrix}+y\\begin{bmatrix}b \\\\ d\\end{bmatrix}$",
+   "meaning": "第一行是$(1,0)$的像，第二行是$(0,1)$的像",
+   "condition": "坐標要直著寫進矩陣"
+  },
+  {
+   "term": "旋轉矩陣",
+   "formula": "$\\begin{bmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta\\end{bmatrix}$",
+   "meaning": "以原點為中心，逆時針旋轉$\\theta$",
+   "condition": "順時針把$\\theta$換成$-\\theta$；數學A"
+  },
+  {
+   "term": "鏡射矩陣",
+   "formula": "$\\begin{bmatrix}\\cos2\\theta & \\sin2\\theta \\\\ \\sin2\\theta & -\\cos2\\theta\\end{bmatrix}$",
+   "meaning": "以過原點、斜角$\\theta$的直線為鏡射軸",
+   "condition": "用的是$2\\theta$；鏡射軸要通過原點；數學A"
+  },
+  {
+   "term": "伸縮與推移矩陣",
+   "formula": "$\\begin{bmatrix}h & 0 \\\\ 0 & k\\end{bmatrix},\\ \\begin{bmatrix}1 & k \\\\ 0 & 1\\end{bmatrix},\\ \\begin{bmatrix}1 & 0 \\\\ k & 1\\end{bmatrix}$",
+   "meaning": "依序是沿兩軸伸縮、沿$x$軸推移、沿$y$軸推移",
+   "condition": "推移的面積不變；數學A"
+  },
+  {
+   "term": "面積倍率",
+   "formula": "新面積$=|ad-bc|\\times$原面積",
+   "meaning": "線性變換對所有圖形的面積倍率都相同",
+   "condition": "一定要加絕對值；數學A"
+  },
+  {
+   "term": "行列式的運算",
+   "formula": "$\\det(AB)=\\det A\\cdot\\det B,\\ \\det(kA)=k^2\\det A$",
+   "meaning": "合成變換的面積倍率相乘；二階方陣整個放大$k$倍，面積變$k^2$倍",
+   "condition": "$k^2$只適用二階方陣；$\\det(A+B)$一般不等於$\\det A+\\det B$"
+  },
+  {
+   "term": "合成的順序",
+   "formula": "先$A$後$B$：$BA$",
+   "meaning": "最靠近點的矩陣先作用",
+   "condition": "一般$AB\\ne BA$"
+  },
+  {
+   "term": "轉移矩陣的穩定狀態",
+   "formula": "$PX=X$",
+   "meaning": "再乘一次也不變；兩狀態時，流出量等於流入量",
+   "condition": "每一行的和是$1$，且$X$的各分量總和是$1$（或總人數）；數學A"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "用增廣矩陣解方程組$\\begin{cases}x+y+z=4 \\\\ 2x+y-z=3 \\\\ x-y+2z=1\\end{cases}$。",
+   "figure": null,
+   "steps": [
+    "寫成增廣矩陣$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 4 \\\\ 2 & 1 & -1 & 3 \\\\ 1 & -1 & 2 & 1\\end{array}\\right]$。",
+    "第一列乘$-2$加到第二列，乘$-1$加到第三列：$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 4 \\\\ 0 & -1 & -3 & -5 \\\\ 0 & -2 & 1 & -3\\end{array}\\right]$。",
+    "第二列乘$-2$加到第三列：$\\left[\\begin{array}{ccc|c}1 & 1 & 1 & 4 \\\\ 0 & -1 & -3 & -5 \\\\ 0 & 0 & 7 & 7\\end{array}\\right]$。",
+    "由下往上：$7z=7$，$z=1$；$-y-3z=-5$，$y=5-3=2$；$x=4-y-z=1$。",
+    "代回原來的第三式：$1-2+2=1$，成立。"
+   ],
+   "answer": "$(x,y,z)=(1,2,1)$",
+   "takeaway": "第二列首項是$-1$也可以直接用來消，不必先變號。最後用原來的方程式檢查；算出分數時也一樣，代回成立就是對的。",
+   "skill": "row_reduce"
+  },
+  {
+   "stem": "設$a$為實數，討論方程組$\\begin{cases}x+ay=1 \\\\ ax+4y=a\\end{cases}$的解。",
+   "figure": null,
+   "steps": [
+    "$\\Delta=4-a^2$。",
+    "$a\\ne2$且$a\\ne-2$時恰有一組解。$\\Delta_x=4-a^2$、$\\Delta_y=a-a=0$，所以$(x,y)=(1,0)$。",
+    "$a=2$：兩式為$x+2y=1$、$2x+4y=2$，重合，無窮多組解，$(x,y)=(1-2t,t)$。",
+    "$a=-2$：兩式為$x-2y=1$、$-2x+4y=-2$，也重合，$(x,y)=(1+2t,t)$。"
+   ],
+   "answer": "$a\\ne\\pm2$時恰有一組解$(1,0)$；$a=2$時解為$(1-2t,t)$；$a=-2$時解為$(1+2t,t)$，$t$為實數",
+   "takeaway": "$\\Delta=0$的每個參數值都要各自代回去看，不能一律說無解。",
+   "skill": "solution_type"
+  },
+  {
+   "stem": "已知二階方陣$A$滿足$A\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}5 \\\\ 3\\end{bmatrix}$，$A\\begin{bmatrix}1 \\\\ -1\\end{bmatrix}=\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}$。求$A\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}$與$A$。",
+   "figure": null,
+   "steps": [
+    "把$\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}$拆開：$p+q=4$、$p-q=2$，$p=3$、$q=1$。",
+    "$A\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}=3\\begin{bmatrix}5 \\\\ 3\\end{bmatrix}+\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}16 \\\\ 10\\end{bmatrix}$。",
+    "$\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}=\\frac12\\left(\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}+\\begin{bmatrix}1 \\\\ -1\\end{bmatrix}\\right)$，所以$A$的第一行是$\\frac12\\begin{bmatrix}6 \\\\ 4\\end{bmatrix}=\\begin{bmatrix}3 \\\\ 2\\end{bmatrix}$。",
+    "$\\begin{bmatrix}0 \\\\ 1\\end{bmatrix}=\\frac12\\left(\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}-\\begin{bmatrix}1 \\\\ -1\\end{bmatrix}\\right)$，第二行是$\\frac12\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}2 \\\\ 1\\end{bmatrix}$。",
+    "$A=\\begin{bmatrix}3 & 2 \\\\ 2 & 1\\end{bmatrix}$，檢查：$A\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}12+4 \\\\ 8+2\\end{bmatrix}=\\begin{bmatrix}16 \\\\ 10\\end{bmatrix}$。"
+   ],
+   "answer": "$A\\begin{bmatrix}4 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}16 \\\\ 10\\end{bmatrix}$，$A=\\begin{bmatrix}3 & 2 \\\\ 2 & 1\\end{bmatrix}$",
+   "takeaway": "題目只問某個向量變到哪裡時，用組合比先求出$A$快；兩種做法可以互相檢查。",
+   "skill": "column_view"
+  },
+  {
+   "stem": "（數學A）三角形$PQR$的面積為$3$。先將它以$x$軸為鏡射軸作鏡射，再作變換$T=\\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix}$。求合成矩陣與最後圖形的面積。",
+   "figure": null,
+   "steps": [
+    "鏡射矩陣$S=\\begin{bmatrix}1 & 0 \\\\ 0 & -1\\end{bmatrix}$，先做的在右邊：合成矩陣為$TS$。",
+    "$TS=\\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix}\\begin{bmatrix}1 & 0 \\\\ 0 & -1\\end{bmatrix}=\\begin{bmatrix}2 & -1 \\\\ 1 & -3\\end{bmatrix}$。",
+    "行列式$2\\times(-3)-(-1)\\times1=-5$，面積倍率是$5$。",
+    "最後面積$3\\times5=15$。"
+   ],
+   "answer": "合成矩陣$\\begin{bmatrix}2 & -1 \\\\ 1 & -3\\end{bmatrix}$，面積$15$",
+   "takeaway": "也可以分兩步：鏡射不改變面積，$T$的倍率是$|6-1|=5$。行列式的負號只代表翻面。",
+   "skill": "map_area"
+  },
+  {
+   "stem": "（數學A）設$A=\\begin{bmatrix}1 & -1 \\\\ 1 & 1\\end{bmatrix}$，求$A^{10}$。",
+   "figure": null,
+   "steps": [
+    "提出$\\sqrt2$：$A=\\sqrt2\\begin{bmatrix}\\frac1{\\sqrt2} & -\\frac1{\\sqrt2} \\\\ \\frac1{\\sqrt2} & \\frac1{\\sqrt2}\\end{bmatrix}$，是「逆時針旋轉$45^\\circ$，再放大$\\sqrt2$倍」。",
+    "$A^{10}$：旋轉$450^\\circ$，也就是$90^\\circ$；放大$(\\sqrt2)^{10}=32$倍。",
+    "$A^{10}=32\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}=\\begin{bmatrix}0 & -32 \\\\ 32 & 0\\end{bmatrix}$。",
+    "第二種方法：$A^2=\\begin{bmatrix}0 & -2 \\\\ 2 & 0\\end{bmatrix}$，$A^4=-4I$，$A^8=16I$，$A^{10}=16A^2=\\begin{bmatrix}0 & -32 \\\\ 32 & 0\\end{bmatrix}$。"
+   ],
+   "answer": "$\\begin{bmatrix}0 & -32 \\\\ 32 & 0\\end{bmatrix}$",
+   "takeaway": "對角線相同、另外兩個數互為相反數的矩陣$\\begin{bmatrix}a & -b \\\\ b & a\\end{bmatrix}$（$a,b$不全為$0$），都是旋轉加伸縮，長度的倍率是$\\sqrt{a^2+b^2}$。",
+   "skill": "matrix_power"
+  },
+  {
+   "stem": "（數學A）假設某城市居民只用甲、乙兩種支付工具。每年用甲的人有$10\\%$改用乙，用乙的人有$30\\%$改用甲，其餘不變。今年甲、乙各占一半。(1) 寫出轉移矩陣，並求明年與後年用甲的比例。(2) 長期下來用甲的比例趨近多少？",
+   "figure": null,
+   "steps": [
+    "行是「今年用什麼」，列是「明年用什麼」：$P=\\begin{bmatrix}0.9 & 0.3 \\\\ 0.1 & 0.7\\end{bmatrix}$，每行的和是$1$。",
+    "明年：$0.9\\times0.5+0.3\\times0.5=0.6$。",
+    "後年：$0.9\\times0.6+0.3\\times0.4=0.66$。",
+    "穩定時流出＝流入：$0.1x=0.3(1-x)$，$x=0.75$。",
+    "也可寫成$x_{n+1}=0.6x_n+0.3$，$x_{n+1}-0.75=0.6(x_n-0.75)$，和$0.75$的差每年變$0.6$倍。"
+   ],
+   "answer": "(1) $P=\\begin{bmatrix}0.9 & 0.3 \\\\ 0.1 & 0.7\\end{bmatrix}$，明年$60\\%$，後年$66\\%$；(2) $75\\%$",
+   "takeaway": "穩定比例只和轉換的百分比有關，和今年各占多少無關。",
+   "skill": "transition"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "化到最後一列是$0=0$，所以方程組無解。",
+   "why": "看到整列都是$0$，直覺覺得「沒有答案」。",
+   "right": "$0=0$是永遠成立，只是少了一個條件。$0=5$才是矛盾、無解。"
+  },
+  {
+   "wrong": "$a=5$時$z$的係數是$0$，所以無窮多組解。",
+   "why": "只看左邊的係數，沒看右邊的常數。",
+   "right": "要分兩種：右邊也是$0$才是無窮多組解，右邊不是$0$就無解。"
+  },
+  {
+   "wrong": "$(A+B)^2=A^2+2AB+B^2$，$(A+B)(A-B)=A^2-B^2$。",
+   "why": "把數字的乘法公式直接搬過來。",
+   "right": "矩陣的$AB$和$BA$通常不同，要老實展開。只有$AB=BA$時才能用，例如$(A+I)^2=A^2+2A+I$就可以。"
+  },
+  {
+   "wrong": "$AX=B$，所以$X=BA^{-1}$。",
+   "why": "記得要乘反方陣，沒注意乘在哪一邊。",
+   "right": "$A$在$X$的左邊，就從左邊乘$A^{-1}$：$X=A^{-1}B$。乘完馬上代回檢查。"
+  },
+  {
+   "wrong": "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}=\\begin{bmatrix}2 \\\\ -1\\end{bmatrix}$，所以$A$的第一列是$2,-1$。",
+   "why": "橫著看比較順手。",
+   "right": "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}$是$A$的第一**行**，要直著寫：$A=\\begin{bmatrix}2 & \\ast \\\\ -1 & \\ast\\end{bmatrix}$。"
+  },
+  {
+   "wrong": "$\\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}^2=\\begin{bmatrix}4 & 1 \\\\ 0 & 9\\end{bmatrix}$。",
+   "why": "把每個元各自平方。",
+   "right": "要做矩陣乘法：$\\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}^2=\\begin{bmatrix}4 & 5 \\\\ 0 & 9\\end{bmatrix}$。對角矩陣才可以放心把各元分別次方。"
+  },
+  {
+   "wrong": "$T=2A$，$A$是旋轉$60^\\circ$，所以$T^3=2A^3=-2I$，面積倍率是$2$。",
+   "why": "只把次方給了$A$，忘了前面的$2$也要連乘；又把長度倍率當成面積倍率。",
+   "right": "$T^3=2^3A^3=-8I$。長度變$2$倍，長和寬都變，面積倍率是$\\det T=2^2=4$。"
+  },
+  {
+   "wrong": "先旋轉$A$再鏡射$B$，寫成$AB$。",
+   "why": "照中文順序由左往右寫。",
+   "right": "點在最右邊，$B(A\\vec v)=(BA)\\vec v$，先做的寫右邊，是$BA$。拿$(1,0)$走一遍就能檢查。"
+  },
+  {
+   "wrong": "鏡射軸斜角是$30^\\circ$，所以鏡射矩陣用$\\cos30^\\circ$、$\\sin30^\\circ$。",
+   "why": "和旋轉矩陣混在一起。",
+   "right": "鏡射矩陣用$2\\theta=60^\\circ$：$\\begin{bmatrix}\\frac12 & \\frac{\\sqrt3}2 \\\\ \\frac{\\sqrt3}2 & -\\frac12\\end{bmatrix}$。$(1,0)$對斜角$30^\\circ$的線鏡射，會到$60^\\circ$方向。"
+  },
+  {
+   "wrong": "$ad-bc=-6$，所以面積變成$-6$倍。",
+   "why": "忘了面積不會是負的。",
+   "right": "面積倍率是$|-6|=6$。反過來已知倍率求未知數時，$ad-bc=\\pm6$兩種都要考慮。"
+  },
+  {
+   "wrong": "轉移矩陣把「甲的去向」寫成第一列。",
+   "why": "題目用一句話描述甲的去向，就橫著抄下來。",
+   "right": "用$X_{n+1}=PX_n$時，甲的去向要寫成第一**行**。檢查每一行的和是不是$1$。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$\\left[\\begin{array}{cc|c}1 & 2 & 5 \\\\ 0 & 3 & 6\\end{array}\\right]$代表的方程組，解是什麼？",
+   "a": "$x=1,\\ y=2$",
+   "why": "$3y=6$得$y=2$，$x=5-4=1$。",
+   "skill": "row_reduce"
+  },
+  {
+   "q": "三元方程組化到最後一列是$[0\\ \\ 0\\ \\ 0\\ |\\ 4]$，有幾組解？",
+   "a": "無解",
+   "why": "這一列說$0=4$，不可能成立。",
+   "skill": "solution_type"
+  },
+  {
+   "q": "$\\begin{cases}x+2y=3 \\\\ 2x+ky=6\\end{cases}$有無窮多組解，$k$是多少？",
+   "a": "$4$",
+   "why": "第二式要是第一式的$2$倍。",
+   "skill": "solution_type"
+  },
+  {
+   "q": "$A$是$2\\times3$階，$B$是$3\\times4$階，$AB$是幾階？$BA$呢？",
+   "a": "$AB$是$2\\times4$階；$BA$不能乘",
+   "why": "$AB$中間是$3,3$；$BA$中間是$4,2$。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$2\\begin{bmatrix}1 & 0 \\\\ -1 & 3\\end{bmatrix}-\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}$的第一列第二行是多少？",
+   "a": "$-2$",
+   "why": "$2\\times0-2=-2$。",
+   "skill": "matrix_basic"
+  },
+  {
+   "q": "$\\begin{bmatrix}2 & 1 \\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}3 \\\\ -2\\end{bmatrix}$是多少？",
+   "a": "$\\begin{bmatrix}4 \\\\ -2\\end{bmatrix}$",
+   "why": "$6-2=4$，$0-2=-2$。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$\\begin{bmatrix}2 & 3 \\\\ 1 & 2\\end{bmatrix}$的反方陣是什麼？",
+   "a": "$\\begin{bmatrix}2 & -3 \\\\ -1 & 2\\end{bmatrix}$",
+   "why": "行列式是$4-3=1$，只要交換和變號。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "$\\begin{bmatrix}k & 6 \\\\ 2 & 3\\end{bmatrix}$沒有反方陣，$k$是多少？",
+   "a": "$4$",
+   "why": "$3k-12=0$。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}=\\begin{bmatrix}4 \\\\ 1\\end{bmatrix}$，$A\\begin{bmatrix}0 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}-2 \\\\ 5\\end{bmatrix}$，$A$是什麼？",
+   "a": "$\\begin{bmatrix}4 & -2 \\\\ 1 & 5\\end{bmatrix}$",
+   "why": "兩個結果依序直著排成兩行。",
+   "skill": "column_view"
+  },
+  {
+   "q": "點$(3,1)$以原點為中心逆時針旋轉$90^\\circ$，到哪裡？",
+   "a": "$(-1,3)$",
+   "why": "$(x,y)\\to(-y,x)$。",
+   "skill": "rot_reflect"
+  },
+  {
+   "q": "$\\begin{bmatrix}0 & -1 \\\\ -1 & 0\\end{bmatrix}$是旋轉還是鏡射？",
+   "a": "鏡射，軸是$y=-x$",
+   "why": "行列式是$-1$；$(1,-1)$變到$(1,-1)$，在軸上不動。",
+   "skill": "rot_reflect"
+  },
+  {
+   "q": "圖形面積$6$，經$\\begin{bmatrix}1 & 2 \\\\ 3 & 1\\end{bmatrix}$變換後面積多少？",
+   "a": "$30$",
+   "why": "$|1-6|=5$，$6\\times5=30$。",
+   "skill": "map_area"
+  },
+  {
+   "q": "$\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}$把點$(1,4)$變到哪裡？",
+   "a": "$(9,4)$",
+   "why": "$x$增加$2y=8$，$y$不變。",
+   "skill": "scale_shear"
+  },
+  {
+   "q": "$\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}^{20}$的右上角是多少？",
+   "a": "$40$",
+   "why": "推移每次加$2$，共$20$次。",
+   "skill": "matrix_power"
+  },
+  {
+   "q": "$A$是旋轉$40^\\circ$的矩陣，$A^n=I$的最小正整數$n$是多少？",
+   "a": "$9$",
+   "why": "$40^\\circ\\times9=360^\\circ$。",
+   "skill": "matrix_power"
+  },
+  {
+   "q": "轉移矩陣$\\begin{bmatrix}0.6 & a \\\\ b & 0.9\\end{bmatrix}$中，$a,b$各是多少？",
+   "a": "$a=0.1,\\ b=0.4$",
+   "why": "每一行（直的）的和是$1$。",
+   "skill": "transition"
+  },
+  {
+   "q": "每月甲有$20\\%$到乙，乙有$30\\%$到甲。穩定時甲、乙的比是多少？",
+   "a": "$3:2$",
+   "why": "$0.2x=0.3y$，$x:y=3:2$。",
+   "skill": "transition"
+  },
+  {
+   "q": "兩數和是$10$、第一數的$2$倍減第二數是$2$，寫成增廣矩陣？",
+   "a": "$\\left[\\begin{array}{cc|c}1 & 1 & 10 \\\\ 2 & -1 & 2\\end{array}\\right]$",
+   "why": "一條方程式一列，係數在左、常數在右。",
+   "skill": "word_system"
+  }
+ ],
+ "last_minute": [
+  "橫列直行；$m\\times n$是$m$列$n$行；乘法是左列乘右行。",
+  "最後一列$0=0$是少條件，$0=$非零數才無解；含參數時兩種都要討論。",
+  "反方陣：$a,d$交換，$b,c$變號，除以$ad-bc$。乘回去檢查只要十秒。",
+  "$A$的兩行就是$(1,0)$、$(0,1)$變到的位置；給兩個向量的像，用線性組合做。",
+  "旋轉的負號在右上、用$\\theta$；鏡射的負號在右下、用$2\\theta$。",
+  "先做的變換寫右邊；面積倍率$|ad-bc|$要加絕對值。",
+  "高次方先算$A^2$、$A^3$認型：旋轉看角度，推移看等差，關係式就代換降次。",
+  "轉移矩陣每一行的和是$1$；穩定時流出等於流入。"
+ ],
+ "sources": [
+  "站內111至115學年度學測數學A、數學B題本轉錄資料（題型與出題方式）",
+  "站內研究文件 docs/research/10-math-gsat.md 整理的十二年國教數學領域課程綱要11年級數學A條目（範圍）",
+  "例題、圖與說明均為本站自編，數值由程式驗算"
+ ]
+}

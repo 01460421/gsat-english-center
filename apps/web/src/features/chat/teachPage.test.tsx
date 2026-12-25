@@ -69,6 +69,7 @@ describe('回覆附的題目', () => {
     });
     renderApp('/chat/t1');
     await user.click(await screen.findByRole('radio', { name: '(A) hasty' }, { timeout: 5000 }));
+    await user.click(screen.getByRole('button', { name: '對答案' }));
     expect(await screen.findByText('答錯了')).toBeInTheDocument();
     await user.dblClick(screen.getByRole('button', { name: '依我的答案講解' }));
     await waitFor(() => expect(api.callsTo('POST', '/api/chat')).toHaveLength(1));
@@ -125,6 +126,7 @@ describe('在對話裡打字追問', () => {
     const toggle = await screen.findByRole('checkbox', { name: /接著問這一題：115 學測・詞彙題・第 1 題/ }, { timeout: 5000 });
     expect(toggle).toBeChecked();
     await user.click(await screen.findByRole('radio', { name: '(A) hasty' }));
+    await user.click(screen.getByRole('button', { name: '對答案' }));
     expect(toggle).toBeChecked();
     const box = await findBox();
     await user.type(box, '那選項 C 為什麼不行');
@@ -380,6 +382,7 @@ it('從作答卡送出時沒收到回應：不說字留在輸入框，按鈕可�
   });
   renderApp('/chat/t1');
   await user.click(await screen.findByRole('radio', { name: '(A) hasty' }, { timeout: 5000 }));
+  await user.click(screen.getByRole('button', { name: '對答案' }));
   await user.click(screen.getByRole('button', { name: '依我的答案講解' }));
   expect(await screen.findByText(/沒有收到伺服器的回應。請先看這段對話/)).toBeInTheDocument();
   expect(await findBox()).toHaveValue('');
@@ -396,6 +399,7 @@ it('刪除對話與登出都會清掉作答', async () => {
   });
   renderApp('/chat/t1');
   await user.click(await screen.findByRole('radio', { name: '(A) hasty' }, { timeout: 5000 }));
+  await user.click(screen.getByRole('button', { name: '對答案' }));
   expect(window.localStorage.getItem(TEACH_ANSWERS_KEY)).toContain('t1');
   if (!screen.queryByRole('button', { name: '刪除「詞彙」' })) await user.click(screen.getByRole('button', { name: '對話列表' }));
   await user.click(screen.getByRole('button', { name: '刪除「詞彙」' }));

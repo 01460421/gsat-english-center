@@ -1,12 +1,13 @@
 /**
  * 首頁的「今天先做這件事」與「接著做」：第一個是主要的下一步，後面最多三個。順序：
- *   1. 最近一份做到一半的（continueItems.ts）；2. 現在該複習的單字；3. 其他做到一半的；4. 單字錯題本；
+ *   1. 最近一份做到一半的（continueItems.ts）；2. 現在到期的單字，再來是今天的複習（單元，以後加上基礎能力）；3. 其他做到一半的；4. 單字錯題本；
  *   5. 都沒有或不滿時補起步的選擇：還沒用過每日學習的先給每日學習，再來是做過最少組的題型、歷屆試題、模擬考、中譯英。
  */
 import { PRACTICE_SECTION_TYPES } from '../../data/bank';
 import { PRACTICE_SECTION_LABELS, sectionSlug } from '../practice/labels';
 import type { PracticeHistory } from '../practice/history';
 import type { LocalStats } from '../progress/localStats';
+import { TODAY_PATH } from '../tutor/paths';
 import { vocabSearch } from '../vocab/navigation';
 import type { ContinueItem, ContinueKind } from './continueItems';
 
@@ -33,6 +34,8 @@ const RESUME: Record<ContinueKind, { verb: string; action: string }> = {
   mock: { verb: '繼續', action: '回到模擬考' },
   practice: { verb: '做完', action: '繼續做' },
   writing: { verb: '寫完', action: '繼續寫' },
+  lesson: { verb: '接著上', action: '接著上' },
+  unit: { verb: '做完', action: '接著做' },
 };
 
 const count = (n: number) => n.toLocaleString('zh-TW');
@@ -99,7 +102,7 @@ function starters(stats: LocalStats, history: PracticeHistory): NextStep[] {
   return [study, practice, exams, mock];
 }
 
-export function computeNextSteps(unfinished: readonly ContinueItem[], stats: LocalStats, history: PracticeHistory): NextStep[] {
+export function computeNextSteps(unfinished: readonly ContinueItem[], stats: LocalStats, history: PracticeHistory, study: { units: number; skills: number } = { units: 0, skills: 0 }): NextStep[] {
   const resume = unfinished.map(resumeStep);
   const steps = resume.slice(0, 1);
   if (stats.vocab.dueNow > 0) {
@@ -110,6 +113,18 @@ export function computeNextSteps(unfinished: readonly ContinueItem[], stats: Loc
       detail: '今天到期，複習完就不容易忘',
       action: '開始複習',
       to: `/words${vocabSearch('study')}`,
+    });
+  }
+  // 前面最多只有兩項，所以有到期時一定排得進 STEP_LIMIT，首頁不必另外放一列。
+  if (study.units + study.skills > 0) {
+    steps.push({
+      key: 'today',
+      title: '今天的複習',
+      hero: { verb: '做', mark: '今天的複習' },
+      // 不寫數量：這裡只知道幾筆，那一頁寫的是這一輪幾題，兩個數字對不起來。
+      detail: '上次沒做對的題，和學過的單元',
+      action: '開始複習',
+      to: TODAY_PATH,
     });
   }
   steps.push(...resume.slice(1));

@@ -101,6 +101,10 @@ export interface Env {
    * 和 AI_ASSISTANT 互不影響。
    */
   AI_CHAT?: string;
+  /** 聊天讀得到單元題（docs/design/tutor.md §9）：同樣只認 on、admin，其他一律關；沒設定時是 off。另外要 AI_CHAT 對這位使用者開放。 */
+  AI_TUTOR?: string;
+  /** 家教進度存到帳號（docs/design/tutor.md §8）：同樣只認 on、admin，其他一律關；沒設定時是 off。只要登入，和 AI 的設定與核准無關。 */
+  TUTOR_SYNC?: string;
   /** 學習助手追問與學習聊天的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
   AI_EFFORT_CHAT?: string;
   /**

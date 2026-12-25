@@ -54,9 +54,10 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/reading', 'wide'],
   ['/mixed', 'wide'],
   ['/practice/:section/:tier', 'wide'],
-  // 歷屆試題的五個分頁。
+  // 歷屆試題的六個分頁。
   ['/exams', 'standard'],
   ['/math', 'standard'],
+  ['/chinese', 'standard'],
   ['/social', 'standard'],
   ['/science', 'standard'],
   ['/mock', 'standard'],
@@ -70,9 +71,25 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/math/:paperId/results', 'standard'],
   ['/social/units', 'standard'],
   ['/social/:paperId', 'standard'],
+  ['/chinese/:paperId', 'standard'],
   ['/science/:paperId', 'standard'],
   // 單元題組打開就是作答。
   ['/science/units/:subject/:unit', 'reading'],
+  // 國文的題組是左選文、右題目，主題題組也一樣。
+  ['/chinese/units/:unit', 'wide'],
+  // 單元複習（docs/design/one-study.md §1.2）：清單與閱讀的頁 standard，一題接一題的頁 reading。固定的網址寫在有參數的前面。
+  ['/review', 'standard'],
+  ['/review/today', 'reading'],
+  ['/review/last', 'standard'],
+  ['/review/plan', 'standard'],
+  ['/review/start', 'reading'],
+  ['/review/mixed', 'reading'],
+  ['/review/:subject/:unit', 'standard'],
+  ['/review/:subject/:unit/lesson', 'reading'],
+  ['/review/:subject/:unit/practice', 'reading'],
+  // 基礎能力：還沒開放時每個網址都是同一頁說明。
+  ['/foundation', 'standard'],
+  ['/foundation/*', 'standard'],
   // 寫作的四頁、題目列表、作答頁與結果頁都同寬：從列表點進去再回來，左右緣不動。作文範文、本站仿真要在 :examId 之前。
   ['/writing', 'standard'],
   ['/translation', 'standard'],
@@ -140,6 +157,16 @@ const BACK_LINK_ROUTES: ReadonlySet<string> = new Set([
   '/social/:paperId',
   '/science/:paperId',
   '/science/units/:subject/:unit',
+  '/chinese/:paperId',
+  '/chinese/units/:unit',
+  '/review/today',
+  '/review/last',
+  '/review/plan',
+  '/review/start',
+  '/review/mixed',
+  '/review/:subject/:unit',
+  '/review/:subject/:unit/lesson',
+  '/review/:subject/:unit/practice',
   '/zh-writing/:id',
   '/writing/translation',
   '/writing/essay',
@@ -163,7 +190,11 @@ const BACK_LINK_ROUTES: ReadonlySet<string> = new Set([
 ]);
 
 /** 走預設寬度、不必列進 ROUTE_MODES 的路由（404）。只給測試用：App.tsx 新增路由時，測試逼作者決定寬度。 */
-export const DEFAULT_MODE_ROUTES: readonly string[] = ['*'];
+export const DEFAULT_MODE_ROUTES: readonly string[] = [
+  '*',
+  // 只轉址、不畫東西的舊網址。
+  '/tutor', '/tutor/start', '/tutor/review', '/tutor/plan', '/tutor/mixed', '/tutor/:subject/:unit', '/foundation/today',
+];
 
 function findRoute<T extends readonly [string, unknown]>(routes: readonly T[], pathname: string): T | undefined {
   return routes.find(([pattern]) => matchPath({ path: pattern, end: true }, pathname) !== null);

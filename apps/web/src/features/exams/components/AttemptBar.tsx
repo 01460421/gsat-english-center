@@ -7,7 +7,7 @@
  * 全部題號依大題分段放在面板裡。
  * 高度寫進 --session-bar-h，捲到某一題時不會被蓋住。
  */
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Timer } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { useStickyHeightVar } from '../../../components/desktop/scroll';
 import { useIsDesktop } from '../../../lib/media';
@@ -15,6 +15,7 @@ import { useWidthMode } from '../../../lib/contentWidth';
 import { btn } from '../../../components/ui/buttons';
 import { QuestionStrip, type QuestionStripItem } from '../../../components/ui/QuestionStrip';
 import { Sheet } from '../../../components/ui/Sheet';
+import { useAttemptSelector } from '../AttemptContext';
 
 /** 整組不到這麼多題就不分大題，題號列一次全放。 */
 const WHOLE_STRIP_MAX = 12;
@@ -30,12 +31,34 @@ export interface AttemptBarItem extends QuestionStripItem {
   /** 有名字的題目（中譯英、英文作文、紙上作答的非選擇題）：面板裡寫全名與狀態，不放進圓圈。 */
   name?: string;
   note?: string;
+  /** 有名字、但有題號的題目（國文的非選擇題）：題號列也要有，不然中間會跳號。 */
+  inStrip?: boolean;
 }
 
 export interface AttemptBarSection {
   id: string;
   label: string;
   items: readonly AttemptBarItem[];
+}
+
+/** 時間到自動交卷時，開著的面板要關掉，不然會蓋住成績與「時間到」。和成績同一次繪製，焦點才會停在成績標題。 */
+export function useCloseOnSubmit(setOpen: (open: boolean) => void): void {
+  const submitted = useAttemptSelector((s) => s.submittedAt !== null);
+  const [seen, setSeen] = useState(submitted);
+  if (submitted === seen) return;
+  setSeen(submitted);
+  if (submitted) setOpen(false);
+}
+
+/** 面板裡照題本順序：連著的圓圈題號排成一列，有名字的題目夾在原本的位置，不會看起來像漏了題。 */
+function runs(items: readonly AttemptBarItem[]): AttemptBarItem[][] {
+  const out: AttemptBarItem[][] = [];
+  for (const item of items) {
+    const last = out.at(-1);
+    if (last && (last[0]?.name === undefined) === (item.name === undefined)) last.push(item);
+    else out.push([item]);
+  }
+  return out;
 }
 
 export function AttemptBar({
@@ -81,6 +104,7 @@ export function AttemptBar({
   const ref = useRef<HTMLDivElement>(null);
   useStickyHeightVar(ref, '--session-bar-h', { enabled: true });
   const [open, setOpen] = useState(false);
+  useCloseOnSubmit(setOpen);
   const [target, setTarget] = useState<string | null>(null);
   // 面板關掉、焦點還給按鈕之後才跳題。
   useEffect(() => {
@@ -89,11 +113,12 @@ export function AttemptBar({
     setTarget(null);
   }, [open, target, onJump]);
 
-  const all = sections.flatMap((s) => s.items.filter((i) => i.name === undefined));
+  const inStrip = (i: AttemptBarItem) => i.name === undefined || i.inStrip === true;
+  const all = sections.flatMap((s) => s.items.filter(inStrip));
   const section =
     sections.find((s) => (currentSectionId ? s.id === currentSectionId : s.items.some((i) => i.id === currentId))) ?? sections[0];
   const isDesktop = useIsDesktop();
-  const strip = isDesktop || all.length <= WHOLE_STRIP_MAX ? all : (section?.items.filter((i) => i.name === undefined) ?? []);
+  const strip = isDesktop || all.length <= WHOLE_STRIP_MAX ? all : (section?.items.filter(inStrip) ?? []);
   const width = useWidthMode();
   const apart = strip.length > INLINE_MAX[width];
   const numbers = strip.length > 0 && (
@@ -141,16 +166,15 @@ export function AttemptBar({
       <Sheet open={open} onClose={() => setOpen(false)} title="題號">
         <div className="space-y-5">
           {sheetTop}
-          {sections.map((s) => {
-            const numbered = s.items.filter((i) => i.name === undefined);
-            const named = s.items.filter((i) => i.name !== undefined);
-            return (
-              <div key={s.id}>
-                {sections.length > 1 && <p className="mb-1 text-meta font-semibold text-muted">{s.label}</p>}
-                {numbered.length > 0 && <QuestionStrip wrap label={`${s.label}的題號`} items={numbered} currentId={currentId} onSelect={pick} />}
-                {named.length > 0 && (
-                  <ul className="flex flex-wrap gap-2">
-                    {named.map((i) => (
+          {sections.map((s) => (
+            <div key={s.id} className="space-y-1">
+              {sections.length > 1 && <p className="text-meta font-semibold text-muted">{s.label}</p>}
+              {runs(s.items).map((run, r) =>
+                run[0]?.name === undefined ? (
+                  <QuestionStrip key={r} wrap label={`${s.label}的題號${r > 0 ? `（第 ${run[0]?.number} 題起）` : ''}`} items={run} currentId={currentId} onSelect={pick} />
+                ) : (
+                  <ul key={r} className="flex flex-wrap gap-2">
+                    {run.map((i) => (
                       <li key={i.id}>
                         <button type="button" onClick={() => pick(i.id)} aria-current={i.id === currentId ? 'step' : undefined} className={btn('secondary', 'sm')}>
                           {i.name}
@@ -162,10 +186,10 @@ export function AttemptBar({
                       </li>
                     ))}
                   </ul>
-                )}
-              </div>
-            );
-          })}
+                ),
+              )}
+            </div>
+          ))}
           {sheetNote && <p className="text-meta text-muted">{sheetNote}</p>}
         </div>
       </Sheet>
@@ -177,7 +201,9 @@ export function AttemptBar({
 export function ClockFace({ label, name, value, urgent = false, children }: { label: string; name: string; value: string; urgent?: boolean; children?: ReactNode }) {
   return (
     <span className={`inline-flex items-baseline gap-1.5 text-lg font-bold whitespace-nowrap tabular-nums ${urgent ? 'text-bad' : ''}`}>
-      <span className="text-meta font-normal text-muted">{label}</span>
+      {/* 有小時的時間（1:20:00）在 320px 會把「交卷」擠到下一行：很窄時「剩餘」換成計時圖示，報讀的名稱照樣有。 */}
+      {value.length > 5 && <Timer aria-hidden="true" className="-mr-0.5 size-4 self-center text-muted min-[23.4rem]:hidden" />}
+      <span className={`text-meta font-normal text-muted ${value.length > 5 ? 'max-[23.4rem]:hidden' : ''}`}>{label}</span>
       <span role="timer" aria-label={name}>
         {value}
       </span>

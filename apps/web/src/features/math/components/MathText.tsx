@@ -8,10 +8,27 @@
  * 長的行內公式放進可以橫向捲動的容器（手機 320 px 不讓整頁水平捲動）；$$…$$ 是置中的獨立一行。
  */
 import { Fragment, use, useLayoutEffect, useMemo, useRef } from 'react';
+import { fitWidth } from '../fitWidth';
 import { KATEX_OPTIONS, katexIfLoaded, loadKatex, type KatexApi } from '../katex';
 import { LONG_INLINE_TEX, splitMathText } from '../mathText';
 
-export function Tex({ tex, display = false, katex: given }: { tex: string; display?: boolean; katex?: KatexApi }) {
+/**
+ * fit：長的行內公式在窄螢幕折不開時縮小（fitWidth.ts），不必左右捲。
+ * long：要不要當成長公式；沒給就看長度（單元複習會把標點接在公式後面，長度以公式本身為準）。
+ */
+export function Tex({
+  tex,
+  display = false,
+  long = tex.length >= LONG_INLINE_TEX,
+  katex: given,
+  fit = false,
+}: {
+  tex: string;
+  display?: boolean;
+  long?: boolean;
+  katex?: KatexApi;
+  fit?: boolean;
+}) {
   const katex = given ?? katexIfLoaded() ?? use(loadKatex());
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -46,8 +63,9 @@ export function Tex({ tex, display = false, katex: given }: { tex: string; displ
     sync();
     return () => observer.disconnect();
   }, [display, katex, tex]);
+  useLayoutEffect(() => (fit && long && !display && ref.current ? fitWidth(ref.current) : undefined), [fit, long, display, tex]);
   if (display) return <span ref={ref} className="math-display block max-w-full overflow-x-auto overflow-y-hidden py-1" />;
-  if (tex.length >= LONG_INLINE_TEX) {
+  if (long) {
     // 大多數公式在桌機一行放得下，只在窄螢幕才需要捲動；不另外加 tabIndex（每個長公式都多一個 Tab 停留點太吵），
     // 現行 Chromium 會讓實際可捲動的容器自動可以聚焦。
     return <span ref={ref} className="math-long inline-block max-w-full overflow-x-auto overflow-y-hidden px-0.5 align-middle" />;

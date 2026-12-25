@@ -7,7 +7,9 @@
     // scripts/build-data.mjs 要能不經編譯直接用 node 執行（Vercel 的 prebuild），所以寫成 JS＋JSDoc 型別，
     // 再由 checkJs 用同一套嚴格設定檢查，資料管線的型別錯誤一樣會讓 npm run typecheck 失敗。
     "allowJs": true,
-    "checkJs": true
+    "checkJs": true,
+    // scripts/lib/shared-rules.mjs 直接匯入 .ts（Node 執行時去掉型別），路徑要寫副檔名。
+    "allowImportingTsExtensions": true
   },
   "include": ["vite.config.ts", "playwright.config.ts", "tests", "scripts"],
   // scripts/lib/*.d.mts 是給其他套件（packages/shared 的資料測試）匯入用的型別宣告；同名的 .d.mts 被列進 include 時

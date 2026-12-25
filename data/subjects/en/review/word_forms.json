@@ -1,0 +1,1143 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "word_forms",
+ "overview": "這個單元練兩件事：看空格的位置，判斷要填哪種詞性；知道一個字怎麼變成名詞、動詞、形容詞和副詞。學會以後，文意選填常可以先刪掉一半以上的選項，混合題找到單字後也知道怎麼改字形。寫作和翻譯最常見的錯誤，例如把 success 寫成 successful，也能靠它避開。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①混合題最直接：每年都有兩格要從文章找出一個單詞，並視句子結構改變字形，每格 2 分，常要改成 V-ing、過去分詞或名詞（111 年兩格都在第 47 題，112 年起是第 47、48 題）。②文意選填：十個選項有名詞、動詞和形容詞，先判斷空格詞性，再看意思。③詞彙題：四個選項的詞性通常相同，詞性不能刪選項，但五年來每年都剛好有一題答案是副詞，也常考一字多詞性，例如 115 年的 elbow 和 grave。④綜合測驗：偶爾用同一個動詞的不同字形當選項，例如 111 年第 12 題、112 年第 18 題。⑤中譯英和作文：字形錯誤會直接影響句子的正確。",
+ "prerequisites": [
+  "能在簡單的句子裡找出主詞（誰）、動詞（做什麼）和受詞（動作的對象）；不熟的話，先看「句子結構」單元",
+  "知道名詞、動詞、形容詞、副詞各是什麼；不熟的話，先看本單元第 1 個重點的表格",
+  "會動詞的過去式、過去分詞和 V-ing；常用不規則動詞（break–broke–broken、write–wrote–written）不熟的話要先背。本單元的簡寫：V-ing 是動詞加 ing（writing），p.p. 是過去分詞（written），to V 是 to 加原形動詞（to write）"
+ ],
+ "skills": [
+  {
+   "id": "pos_slot",
+   "name": "由位置判斷空格詞性"
+  },
+  {
+   "id": "noun_form",
+   "name": "名詞字尾與單複數"
+  },
+  {
+   "id": "adj_form",
+   "name": "形容詞字尾與 -ed／-ing"
+  },
+  {
+   "id": "adv_form",
+   "name": "副詞的形成與用法"
+  },
+  {
+   "id": "verb_build",
+   "name": "動詞的字首與字尾"
+  },
+  {
+   "id": "verb_slot",
+   "name": "動詞空格：主要動詞、V-ing 或 p.p."
+  },
+  {
+   "id": "prefix",
+   "name": "否定與方向字首"
+  },
+  {
+   "id": "multi_pos",
+   "name": "一字多詞性"
+  },
+  {
+   "id": "lookalike",
+   "name": "長得像的字"
+  },
+  {
+   "id": "form_fill",
+   "name": "混合題：找字並改字形"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先看位置，再看意思",
+   "body": "英文單字在句子裡站哪個位置，就要用哪種詞性。空格的左右兩邊，通常已經告訴你答案的詞性。「修飾」的意思是補充說明另一個字，例如 old house 的 old 修飾 house。",
+   "points": [
+    "做法：先遮住選項，看空格左右各兩個字，說出「這裡要名詞／動詞／形容詞／副詞」，再看選項。",
+    "空格後面如果還有名詞，空格多半是修飾語，不是主角。例如 a ______ idea 要形容詞，a ______ of ideas 才要名詞。",
+    "副詞是「拿掉後句子結構還完整」的字：She (carefully) opened the box.",
+    "進階：名詞也能修飾名詞，例如 safety rules、water shortage。看到「 ______ ＋名詞」，先試形容詞，不通再試名詞。"
+   ],
+   "skill": "pos_slot",
+   "figure": {
+    "src": "figures/word_forms/slots.svg",
+    "alt": "用一個英文句子標出每個字的詞性：形容詞在名詞前，副詞修飾動詞或形容詞"
+   },
+   "table": {
+    "head": [
+     "空格的位置",
+     "需要",
+     "例子"
+    ],
+    "rows": [
+     [
+      "冠詞（a、the）、所有格（my、the city’s）或形容詞後面，後面沒有別的名詞",
+      "名詞",
+      "The **growth** of the city surprised us."
+     ],
+     [
+      "動詞後面，當動作的對象（受詞）",
+      "名詞",
+      "The plan needs **approval**."
+     ],
+     [
+      "介系詞後面",
+      "名詞或 V-ing",
+      "She left without **permission**. / He left without **saying** goodbye."
+     ],
+     [
+      "名詞前面",
+      "形容詞",
+      "a **reliable** source"
+     ],
+     [
+      "be、become、seem 後面",
+      "形容詞（說明主詞的樣子）；be 後面也可能是名詞、V-ing 或 p.p.",
+      "The path became **slippery**."
+     ],
+     [
+      "主詞後面，句中還沒有主要動詞",
+      "動詞",
+      "The bakery **attracts** many tourists."
+     ],
+     [
+      "修飾動詞、形容詞、副詞或整句",
+      "副詞",
+      "a **surprisingly** cheap meal"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "名詞字尾：看到就知道它是名詞",
+   "body": "字尾像制服，看到 -tion、-ness、-ity，不認識的字也能先判斷是名詞。",
+   "points": [
+    "拼字常跟著變：decide → deci**sion**，admit → admi**ssion**，maintain → maint**en**ance，explain → expl**an**ation，pronounce → pron**un**ciation。",
+    "形容詞配「-th」時母音常會變：long → length，strong → strength，wide → width；warm → warmth 則不變。high 的名詞是 height，結尾沒有 th。",
+    "-al 有兩種身分：arrival、approval、refusal 是名詞（來自動詞）；national、cultural 是形容詞（來自名詞）。",
+    "寫名詞時多問一句：可數嗎？要加 s 嗎？人（competitors）和事（competition）也要分清楚。"
+   ],
+   "skill": "noun_form",
+   "figure": null,
+   "table": {
+    "head": [
+     "字尾",
+     "意思",
+     "例子"
+    ],
+    "rows": [
+     [
+      "-tion／-sion、-ment、-ance／-ence",
+      "動作或結果",
+      "education、decision、improvement、appearance、existence"
+     ],
+     [
+      "-al、-ure、-y",
+      "動作或結果（接在動詞後）",
+      "arrival、failure、discovery"
+     ],
+     [
+      "-ness、-ity、-th、-cy",
+      "性質、狀態",
+      "kindness、creativity、strength、accuracy"
+     ],
+     [
+      "-er／-or、-ist、-ant／-ent",
+      "做這件事的人或物",
+      "owner、inventor、scientist、assistant、resident"
+     ],
+     [
+      "-ship、-hood、-dom、-ism",
+      "關係、時期、狀態、主張或活動",
+      "friendship、childhood、freedom、tourism"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "形容詞字尾：不只看詞性，也看意思",
+   "body": "同一個字可以長出兩個以上的形容詞，意思不同。字尾幫你判斷詞性，也給你意思的線索。",
+   "points": [
+    "-ful 是「有」，-less 是「沒有」，但不一定成對：helpful／helpless 的意思是「有幫助的／無助的」，不是相反詞。",
+    "-able／-ible 常帶有「能被……」的意思：a manageable task 是「應付得來的工作」。不是每個字都這樣，例如 comfortable 是「舒服的」。",
+    "-ly 接在名詞後面，常變成形容詞：friendly、costly、orderly；lively、lonely、elderly 也是形容詞。",
+    "不要用中文「……的」判斷。「成功的關鍵」是 the key to **success**，要用名詞。"
+   ],
+   "skill": "adj_form",
+   "figure": null,
+   "table": {
+    "head": [
+     "字尾",
+     "意思",
+     "例子"
+    ],
+    "rows": [
+     [
+      "-ful／-less",
+      "有／沒有",
+      "harmful、harmless"
+     ],
+     [
+      "-able／-ible",
+      "能被……的",
+      "affordable、visible"
+     ],
+     [
+      "-ive、-ous、-al、-ic",
+      "具有……性質的",
+      "productive、dangerous、cultural、scientific"
+     ],
+     [
+      "-ent／-ant、-ary",
+      "處在……狀態的",
+      "confident、significant、temporary"
+     ],
+     [
+      "-y、-ly",
+      "像……的、多……的",
+      "cloudy、costly"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "-ing 是引起感覺的，-ed 是有感覺的",
+   "body": "這兩種形容詞都來自「使人產生感覺」的動詞，例如 bore（使人無聊）、confuse（使人困惑）。差別在於誰引起、誰感覺。",
+   "points": [
+    "引起感覺的用 -ing：a confusing sign（讓人看不懂的標示）。",
+    "有感覺的用 -ed：a confused driver（感到困惑的駕駛）。",
+    "不要背「物用 -ing、人用 -ed」。人也能引起感覺：My uncle is boring. 是「我叔叔很無趣」。",
+    "進階：表情、聲音流露出人的感受，也用 -ed，例如 a puzzled look、an excited voice。"
+   ],
+   "skill": "adj_form",
+   "figure": {
+    "src": "figures/word_forms/ing_ed.svg",
+    "alt": "電影引起無聊的感覺，用 boring；觀眾感到無聊，用 bored"
+   },
+   "table": null
+  },
+  {
+   "title": "副詞：怎麼變，放哪裡",
+   "body": "多數副詞是「形容詞＋ly」。它修飾動詞、形容詞、另一個副詞或整個句子，但不直接修飾名詞。",
+   "points": [
+    "修飾形容詞的副詞最容易漏掉 ly：a **surprisingly** simple answer，不是 a surprising simple answer。",
+    "修飾整句的副詞常放句首加逗號：Fortunately, no one was hurt.",
+    "friendly、costly 是形容詞，副詞的意思要改說 in a friendly way、at great cost。",
+    "fast、hard、early 不必加 ly 就能當副詞；hardly 的意思是「幾乎不」，不是「努力地」。"
+   ],
+   "skill": "adv_form",
+   "figure": null,
+   "table": {
+    "head": [
+     "形容詞結尾",
+     "變法",
+     "例子"
+    ],
+    "rows": [
+     [
+      "一般",
+      "＋ly",
+      "careful → carefully、complete → completely"
+     ],
+     [
+      "子音＋y",
+      "y 改 i＋ly",
+      "easy → easily、angry → angrily"
+     ],
+     [
+      "子音＋le",
+      "去 e＋y",
+      "gentle → gently、possible → possibly"
+     ],
+     [
+      "-ic",
+      "＋ally",
+      "automatic → automatically（例外：public → publicly）"
+     ],
+     [
+      "特別要記",
+      "",
+      "true → truly、whole → wholly、good → well"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞後面，有時要接形容詞",
+   "body": "look、sound、taste、become 這類動詞只是把主詞和它的樣子連起來，叫連綴動詞，後面接形容詞。",
+   "points": [
+    "檢查法：把動詞換成 be，意思還通，就接形容詞。The soup tastes **good**. ≈ The soup is good.",
+    "同一個動詞可能有兩種用法：She looked **angry**.（她看起來生氣）／She looked **angrily** at the dog.（她生氣地看著狗）",
+    "常見的連綴動詞：be、become、seem、look、sound、smell、taste、feel、remain、stay、grow、turn、fall（fall silent）、prove。",
+    "make、keep、find、leave、render 可以用「動詞＋受詞＋形容詞」：The noise kept us **awake**. 形容詞說明的是受詞。",
+    "well 平常是副詞，但說「身體健康」時是形容詞，所以 I don’t feel well. 是對的；The soup smells well. 不對。"
+   ],
+   "skill": "pos_slot",
+   "figure": null,
+   "table": {
+    "head": [
+     "句子",
+     "用哪種",
+     "理由"
+    ],
+    "rows": [
+     [
+      "The plan sounds ______.",
+      "形容詞 perfect",
+      "說明 plan 的樣子"
+     ],
+     [
+      "He sounded the alarm ______.",
+      "副詞 immediately",
+      "說明「拉響警報」這個動作"
+     ],
+     [
+      "The news made her ______.",
+      "形容詞 anxious",
+      "說明受詞 her 的狀態"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞也有自己的字首和字尾",
+   "body": "形容詞或名詞加上 en-、-en、-ify、-ize，常變成「使……變成」的動詞。",
+   "points": [
+    "-en 多接在形容詞後：wide → widen、sharp → sharpen；也有接在名詞後的：strength → strengthen、length → lengthen、threat → threaten。",
+    "en- 放前面：large → enlarge、rich → enrich、danger → endanger、able → enable。",
+    "-ate 不一定是動詞：create、celebrate 是動詞，private、accurate 是形容詞。separate 兩種都可以。",
+    "寫句子時先找動詞。中文「加強」是動詞，要寫 strengthen，不能寫 strong 或 strength。"
+   ],
+   "skill": "verb_build",
+   "figure": null,
+   "table": {
+    "head": [
+     "形式",
+     "例子",
+     "意思"
+    ],
+    "rows": [
+     [
+      "-en",
+      "widen、shorten、threaten",
+      "加寬、縮短、威脅"
+     ],
+     [
+      "en-",
+      "enlarge、enrich、endanger",
+      "放大、使豐富、危及"
+     ],
+     [
+      "-ify",
+      "simplify、purify、classify",
+      "簡化、淨化、分類"
+     ],
+     [
+      "-ize",
+      "modernize、memorize、apologize",
+      "使現代化、背下來、道歉"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "字首改變意思，通常不改變詞性",
+   "body": "un-、dis-、mis- 等字首放在前面，詞性多半不動，意思卻可能相反。詞性對了，還要確認正反。",
+   "points": [
+    "in- 會配合後面的字母變形：b、m、p 前用 im-（impossible），l 前用 il-（illegal），r 前用 ir-（irregular）。",
+    "這是「看得懂」的規則，不是自由造字的規則：likely 的反義是 unlikely，不是 illikely；要一個字一個字記。",
+    "例外：en- 會把詞變成動詞；invaluable 字面是「無法估價」，意思是「極有價值的」，不是「沒有價值的」（那是 worthless）。",
+    "字首和字尾可以同時出現：un＋predict＋able → unpredictable。最後一個字尾決定詞性。"
+   ],
+   "skill": "prefix",
+   "figure": null,
+   "table": {
+    "head": [
+     "字首",
+     "意思",
+     "例子"
+    ],
+    "rows": [
+     [
+      "un-、in-／im-／il-／ir-、non-",
+      "不、非",
+      "unfair、inaccurate、impatient、illegal、irregular、nonprofit"
+     ],
+     [
+      "dis-",
+      "不、相反",
+      "disagree、disappear"
+     ],
+     [
+      "mis-",
+      "錯誤地",
+      "misunderstand、mislead"
+     ],
+     [
+      "re-、pre-",
+      "再、預先",
+      "rebuild、preview"
+     ],
+     [
+      "over-、under-",
+      "過度、不足",
+      "overestimate、underestimate"
+     ],
+     [
+      "inter-、co-",
+      "互相、共同",
+      "international、cooperate"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "一個字，不只一種詞性",
+   "body": "有些字不用改字形就能當名詞、動詞或形容詞。近年考題常考一個字比較少見的那種用法。",
+   "points": [
+    "這些用法都在 111–115 年的學測選擇題出現過：elbow、counter、grace 當動詞，recall、produce 當名詞，grave 當形容詞。",
+    "做文意選填時，替每個字寫下「所有可能的詞性」，不要只寫第一個想到的。例如 even 可以是副詞、形容詞，也可以是動詞（even the score 追平比分）。",
+    "常見的重音規律：名詞重音在前，動詞重音在後，例如 a REcord／to reCORD、an INcrease／to inCREASE。例外也不少，如 rePORT 兩種都在後面。"
+   ],
+   "skill": "multi_pos",
+   "figure": null,
+   "table": {
+    "head": [
+     "單字",
+     "熟悉的用法",
+     "另一種用法"
+    ],
+    "rows": [
+     [
+      "elbow",
+      "n. 手肘",
+      "v. 用手肘推、擠：elbow past the reporters"
+     ],
+     [
+      "recall",
+      "v. 想起",
+      "n. 記得的能力：quick recall of names"
+     ],
+     [
+      "counter",
+      "n. 櫃臺",
+      "v. 反駁、對抗：counter an argument"
+     ],
+     [
+      "grace",
+      "n. 優雅",
+      "v. 使增光、裝飾：Fresh flowers grace every table."
+     ],
+     [
+      "grave",
+      "n. 墳墓",
+      "adj. 嚴重的：a grave mistake"
+     ],
+     [
+      "produce",
+      "v. 生產",
+      "n. 農產品（不可數）：fresh produce"
+     ],
+     [
+      "book",
+      "n. 書",
+      "v. 預訂：book a room"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "空格要動詞時，先數主要動詞",
+   "body": "一個子句只有一組主要動詞（帶時態的動詞）。先看句子裡有沒有，再決定空格要不要帶時態。",
+   "points": [
+    "沒有主要動詞：空格就是它，要看時態和主詞單複數。",
+    "已經有主要動詞，又沒有 and、because、which 等連接的字：空格要改成 V-ing、p.p. 或 to V。",
+    "修飾名詞時，名詞「做」動作用 V-ing，「被」做動作用 p.p.：people **living** here／houses **built** here。",
+    "112 年第 18 題就是這樣考：空格後面的 shifting 是分詞，不是主要動詞，所以空格要填帶時態的動詞。官方公布的答對率只有 22%。",
+    "進階：過去式和 p.p. 同形時最容易看錯。The plan proposed last year failed. 的主要動詞是 failed；proposed 前面可以補 which was，所以是 p.p.。"
+   ],
+   "skill": "verb_slot",
+   "figure": null,
+   "table": {
+    "head": [
+     "句子",
+     "有主要動詞嗎",
+     "空格"
+    ],
+    "rows": [
+     [
+      "The museum ______ (open) at nine every day.",
+      "沒有",
+      "opens"
+     ],
+     [
+      "The museum will ______ (open) next week.",
+      "有助動詞 will，還缺後面的動詞",
+      "open（助動詞後用原形）"
+     ],
+     [
+      "The museum ______ (open) last year is already famous.",
+      "有，is",
+      "opened（被啟用的）"
+     ],
+     [
+      "He thanked us for ______ (help) him.",
+      "有，thanked",
+      "helping（介系詞後）"
+     ],
+     [
+      "The bridge was ______ (repair) in May.",
+      "有，was；和 p.p. 合成被動",
+      "repaired"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "混合題填空：先找字，再改字形",
+   "body": "第貳部分的混合題，111 到 115 年每年都有兩格要「從文章找一個單詞，並視需要改變字形」，每格 2 分。字找對了，字形不對還是會失分。",
+   "points": [
+    "第一步：看空格前後，寫下需要的詞性或字形。每格限填一個單詞，所以答案不會是 to V 或 has done 這種兩個字的寫法。",
+    "第二步：看摘要句的意思，回文章找同一件事。摘要常把文章換句話說。",
+    "第三步：把找到的字改成需要的字形，也可能不用改。",
+    "第四步：放回句子，檢查拼字、複數、時態，確認只寫一個單詞。",
+    "介系詞後面要 V-ing 還是名詞？看空格後面：直接接受詞用 V-ing（by **improving** the design），接 of 多半用名詞（through the **improvement** of the design）。",
+    "下表是實際考題的空格結構。先遮住第三欄，自己判斷。"
+   ],
+   "skill": "form_fill",
+   "figure": {
+    "src": "figures/word_forms/form_choice.svg",
+    "alt": "六種空格位置各自對應的字形，最後提醒放回句子檢查"
+   },
+   "table": {
+    "head": [
+     "年",
+     "空格前後",
+     "需要"
+    ],
+    "rows": [
+     [
+      "111",
+      "dream of ______ in the Olympic Games",
+      "介系詞後的 V-ing"
+     ],
+     [
+      "111",
+      "the ______ of his coaches",
+      "名詞"
+     ],
+     [
+      "112",
+      "the issues of ______, price, and …",
+      "名詞（和 price 並列）"
+     ],
+     [
+      "112",
+      "______ concerns",
+      "修飾語：形容詞或名詞"
+     ],
+     [
+      "113",
+      "use ______ intelligence",
+      "修飾語"
+     ],
+     [
+      "113",
+      "both solving problems and ______ to …",
+      "V-ing（和 solving 並列）"
+     ],
+     [
+      "114",
+      "conserving … as well as ______ visitors",
+      "V-ing（和 conserving 並列）"
+     ],
+     [
+      "114",
+      "the animals ______ there will lose …",
+      "p.p.（動物是被動的）"
+     ],
+     [
+      "115",
+      "coexists harmoniously with ______",
+      "名詞"
+     ],
+     [
+      "115",
+      "are perfectly ______ with …",
+      "p.p. 或形容詞"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "文意選填：替十個選項分組",
+   "body": "十個選項詞性不同，先分組就能把十選一變成三、四選一。詞彙題則相反：四個選項詞性通常相同，詞性幫不上忙，要靠意思和搭配。",
+   "points": [
+    "近五年文意選填的 50 個答案：名詞 17、動詞（含片語）19、形容詞 14，沒有副詞（114 年 the faithful 指「信徒」，算名詞）。這是過去的統計，不保證以後也一樣。",
+    "動詞再分字形：過去式、原形、V-ing、p.p.。空格前是助動詞或不定詞的 to，就只看原形。",
+    "-ed 的字先標「過去式／p.p.／形容詞」三種可能，不要急著歸類。",
+    "不必照題號順序：先填同詞性選項最少、位置最明確的格，用掉一個選項，後面就少一個。最後也用詞性複查。112 年第 26 題（a normal fluid ______）要名詞，卻有 31% 的人選了不能當名詞的 even，比選對的 26% 還多。"
+   ],
+   "skill": "pos_slot",
+   "figure": {
+    "src": "figures/word_forms/exam_pos.svg",
+    "alt": "長條圖：111 到 115 年學測各 50 個正確答案的詞性。詞彙題名詞 16、動詞 15、形容詞 14、副詞 5；文意選填名詞 17、動詞 19、形容詞 14、副詞 0"
+   },
+   "table": null
+  },
+  {
+   "title": "長得像，意思差很多",
+   "body": "同一個字根接不同字尾，可能變成兩個意思不同的形容詞。詞性相同，位置判斷不了，只能分清楚意思。",
+   "points": [
+    "記法：把每個字放進一個固定搭配，不要單獨背中文。",
+    "副詞也有這種情形：work hard（努力工作）／hardly work（幾乎不工作）；arrive late（遲到）／lately（最近）；fly high（飛得高）／highly successful（非常成功）。"
+   ],
+   "skill": "lookalike",
+   "figure": null,
+   "table": {
+    "head": [
+     "這個字",
+     "搭配",
+     "容易混淆的字",
+     "搭配"
+    ],
+    "rows": [
+     [
+      "considerate 體貼的",
+      "a considerate neighbor",
+      "considerable 相當多的",
+      "a considerable amount"
+     ],
+     [
+      "economic 經濟的",
+      "economic growth",
+      "economical 省錢的",
+      "an economical car"
+     ],
+     [
+      "historic 有歷史意義的",
+      "a historic victory",
+      "historical 與歷史有關的",
+      "historical records"
+     ],
+     [
+      "sensitive 敏感的",
+      "sensitive skin",
+      "sensible 明智的",
+      "a sensible choice"
+     ],
+     [
+      "imaginary 想像出來的",
+      "an imaginary friend",
+      "imaginative 有想像力的",
+      "an imaginative writer"
+     ],
+     [
+      "successful 成功的",
+      "a successful plan",
+      "successive 連續的",
+      "three successive days"
+     ],
+     [
+      "respectful 尊敬人的",
+      "a respectful tone",
+      "respectable 體面的；respective 各自的",
+      "return to their respective homes"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "一次記一個詞家族",
+   "body": "中文「成功」可以當名詞、動詞、形容詞，字都不變；英文四種寫法都不同。學新字時，順手把家族補齊，寫作和混合題都用得上。",
+   "points": [
+    "翻譯前先標中文的詞性：「他**成功**了」是動詞，「他的**成功**」是名詞，「**成功**的商人」是形容詞，「**成功**地」是副詞。",
+    "字尾可以一層一層加：use → useful → usefulness；最後一個字尾決定詞性。",
+    "家族成員的意思會走遠：product 是「產品」，production 是「生產」，productivity 是「生產力」，produce（名詞）是「農產品」。"
+   ],
+   "skill": "noun_form",
+   "figure": {
+    "src": "figures/word_forms/family.svg",
+    "alt": "以 produce 為中心的詞家族，標出每個字的詞性與中文"
+   },
+   "table": {
+    "head": [
+     "名詞",
+     "動詞",
+     "形容詞",
+     "副詞"
+    ],
+    "rows": [
+     [
+      "success",
+      "succeed",
+      "successful",
+      "successfully"
+     ],
+     [
+      "decision",
+      "decide",
+      "decisive",
+      "decisively"
+     ],
+     [
+      "strength",
+      "strengthen",
+      "strong",
+      "strongly"
+     ],
+     [
+      "difference",
+      "differ",
+      "different",
+      "differently"
+     ],
+     [
+      "analysis",
+      "analyze",
+      "analytical",
+      "analytically"
+     ],
+     [
+      "benefit",
+      "benefit",
+      "beneficial",
+      "beneficially"
+     ],
+     [
+      "competition",
+      "compete",
+      "competitive",
+      "competitively"
+     ],
+     [
+      "creation、creativity",
+      "create",
+      "creative",
+      "creatively"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "名詞的位置",
+   "formula": null,
+   "meaning": "冠詞、所有格、形容詞後面，或當主詞、受詞。例：a sudden **change**、her **honesty**。",
+   "condition": "後面若還有名詞，空格就是修飾語：a **sudden** change"
+  },
+  {
+   "term": "形容詞的位置",
+   "formula": null,
+   "meaning": "名詞前，或連綴動詞後面。例：a **quiet** street、The street is **quiet**.",
+   "condition": "something、anyone 這類字的形容詞放後面：something **useful**"
+  },
+  {
+   "term": "連綴動詞（linking verb）",
+   "formula": null,
+   "meaning": "把主詞和它的狀態連起來，後面接形容詞。例：remain **calm**、turn **red**、fall **silent**。",
+   "condition": "同一個字當一般動作時，用副詞修飾：He felt **carefully** in his pocket."
+  },
+  {
+   "term": "受詞補語",
+   "formula": null,
+   "meaning": "「動詞＋受詞＋形容詞」，形容詞說明受詞的狀態。例：keep the room **clean**、find the task **difficult**。",
+   "condition": "make 後面也能接「受詞＋原形動詞」：make him **laugh**"
+  },
+  {
+   "term": "分詞形容詞",
+   "formula": null,
+   "meaning": "-ing 表示引起感覺或正在做；-ed 表示有感覺或被做。例：**shocking** news、**shocked** fans、a **broken** window。",
+   "condition": "interested in、satisfied with、exposed to 的介系詞要一起記"
+  },
+  {
+   "term": "the＋形容詞",
+   "formula": null,
+   "meaning": "指「……的一群人」。例：the elderly（年長者）、the injured（傷者）。當主詞時動詞用複數：The injured **were** taken to the hospital.",
+   "condition": "形容詞不加 s，不寫 the injureds"
+  },
+  {
+   "term": "名詞修飾名詞",
+   "formula": null,
+   "meaning": "前面的名詞說明後面名詞的種類，通常用單數。例：a **shoe** store、**traffic** problems。",
+   "condition": "有些固定用複數，如 a **sports** club、**sales** figures"
+  },
+  {
+   "term": "複合形容詞",
+   "formula": null,
+   "meaning": "用連字號把幾個字接成一個形容詞。例：a **ten-minute** walk、a **well-known** singer。",
+   "condition": "「數字＋名詞」放在名詞前時用單數：a **five-year-old** boy；放在後面則寫 He is five years old."
+  },
+  {
+   "term": "介系詞 to 後面接 V-ing",
+   "formula": null,
+   "meaning": "這些 to 是介系詞：look forward to、be used to（習慣）、adapt to、contribute to、be devoted to。例：She adapted to **living** alone.",
+   "condition": "used to V 是「過去常常」；be used to V 是「被用來」"
+  },
+  {
+   "term": "平行結構",
+   "formula": null,
+   "meaning": "and、or、both … and、not only … but also、as well as 兩邊用同樣的詞性和字形。例：both **planning** and **testing**。",
+   "condition": "先找「和誰並列」，再決定字形"
+  },
+  {
+   "term": "主要動詞",
+   "formula": null,
+   "meaning": "帶時態的動詞，一個子句需要一組。例：The man standing there **owns** the shop.",
+   "condition": "standing 沒有 be 動詞，不是主要動詞；was standing 才是"
+  },
+  {
+   "term": "可數與單複數",
+   "formula": null,
+   "meaning": "a／one／each 後面接單數；many／several／one of the 後面接複數。例：one of the **reasons**。",
+   "condition": "「each of the」後面要接複數名詞：each of the **rooms**。advice、information、equipment、furniture 通常不可數，不加 s"
+  },
+  {
+   "term": "in- 的四種樣子",
+   "formula": null,
+   "meaning": "in-、im-、il-、ir- 是同一個否定字首：incomplete、impolite、illogical、irresponsible。",
+   "condition": "不是所有 in- 都表示否定：inside、increase 的 in- 是「在內、向內」。invaluable 雖有否定的 in-，意思卻是「價值高到無法估計」"
+  },
+  {
+   "term": "字尾決定詞性",
+   "formula": null,
+   "meaning": "有好幾個字尾時，看最後一個。care → careful → carefulness（名詞）；care → careless → carelessly（副詞）。",
+   "condition": "字尾是線索，不是保證：friendly 是形容詞，objective 可當名詞（目標）"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "把 succeed 改成適當的字形，填入四個空格。\n(1) Her ______ surprised even her coach.\n(2) After three attempts, the team finally ______ in reaching the summit.\n(3) He runs a ______ bakery near the station.\n(4) The doctors ______ removed the piece of glass from his eye.",
+   "figure": null,
+   "steps": [
+    "(1) Her 後面、動詞 surprised 前面，是主詞，要名詞：success。",
+    "(2) the team 是主詞，句中還沒有主要動詞。After three attempts 說的是已經發生的事，用過去式：succeeded。",
+    "(3) a 和名詞 bakery 中間，要形容詞：successful。",
+    "(4) 拿掉空格，The doctors removed … 仍然完整，要副詞：successfully。"
+   ],
+   "answer": "(1) success　(2) succeeded　(3) successful　(4) successfully",
+   "takeaway": "先說出空格要哪種詞性，再想字怎麼寫。中文都是「成功」，英文要換四種寫法。",
+   "skill": "pos_slot"
+  },
+  {
+   "stem": "The instructions were so ______ that even the engineers had to ask for help.\n(A) confused　(B) confusion　(C) confusing　(D) confusedly",
+   "figure": null,
+   "steps": [
+    "空格在 were so 後面，說明 instructions 的樣子，要形容詞，先刪 (B) 名詞和 (D) 副詞。",
+    "confuse 是「使人困惑」。說明書引起困惑，用 -ing。",
+    "(A) 的錯：中文說「說明書很困惑人」，就看到「困惑」選 confused；說明書自己不會感到困惑。",
+    "(B) 的錯：只認出字義，沒看詞性。so … that 中間直接放名詞，結構不通。",
+    "(D) 的錯：以為動詞後面一律用副詞，忘了 were 後面要說明主詞。"
+   ],
+   "answer": "(C) confusing",
+   "takeaway": "問「誰引起感覺、誰有感覺」，不要只問「是人還是物」。",
+   "skill": "adj_form"
+  },
+  {
+   "stem": "The soup smelled ______, but the cook still tasted it ______ before serving it.\n(A) well … careful　(B) good … careful　(C) well … carefully　(D) good … carefully",
+   "figure": null,
+   "steps": [
+    "第一格：smelled 換成 was，The soup was good，意思通，所以是連綴動詞，接形容詞 good。",
+    "第二格：tasted 後面有受詞 it，是「嚐」這個動作，要用副詞 carefully 說明怎麼嚐。",
+    "(A) 的錯：兩格的判斷剛好相反。",
+    "(B) 的錯：看到 taste 就當成連綴動詞，沒注意後面有受詞。",
+    "(C) 的錯：以為動詞後面都接副詞，把「聞起來」當成一般動作。"
+   ],
+   "answer": "(D) good … carefully",
+   "takeaway": "同一類動詞可能有兩種用法。後面有沒有受詞、能不能換成 be，是最快的檢查。",
+   "skill": "adv_form"
+  },
+  {
+   "stem": "It was very ______ of you to turn the music down while I was preparing for the exam.\n(A) considerate　(B) considerable　(C) considered　(D) considering",
+   "figure": null,
+   "steps": [
+    "「It is＋形容詞＋of you to V」用來評論一個人的行為，形容詞要能形容人的個性或做法。",
+    "把音樂關小聲是替別人著想，選 considerate（體貼的）。",
+    "(B) 的錯：字根相同就當成同義。considerable 是「相當多的」，例如 a considerable amount of money。",
+    "(C) 的錯：以為 -ed 可以形容人。considered 是「經過深思的」，例如 a considered opinion，不說 considered of you。",
+    "(D) 的錯：把 consider 直接加 -ing 當成形容詞。considering 常當介系詞或連接詞，意思是「考慮到」。"
+   ],
+   "answer": "(A) considerate",
+   "takeaway": "四個選項同字根時，把每個字放進它最常見的搭配，再和句子比對。",
+   "skill": "lookalike"
+  },
+  {
+   "stem": "Unlike most desert plants, which store water in their stems, this species ______ deep roots to reach groundwater, allowing it to survive long droughts.\n(A) develops　(B) developing　(C) to develop　(D) having developed",
+   "figure": null,
+   "steps": [
+    "先找主要動詞。store 在 which 子句裡，屬於 most desert plants；allowing 是分詞，不是主要動詞。",
+    "主詞 this species 還缺主要動詞，所以空格要帶時態。",
+    "this 表示這裡的 species 是單數，動詞加 s：develops。",
+    "(B) 的錯：看到前面已有 store，以為句子有動詞了。",
+    "(C) 的錯：想表達「為了長出」，但這樣主詞就沒有動詞。",
+    "(D) 的錯：覺得長根發生在前，就用 having p.p.，但它也不是主要動詞。"
+   ],
+   "answer": "(A) develops",
+   "takeaway": "把逗號之間的補充說明和分詞先括起來，只看剩下的骨架：this species ___ deep roots。",
+   "skill": "verb_slot"
+  },
+  {
+   "stem": "文意選填小練習：從七個選項選出五個，每個只用一次。\nEvery spring, volunteers in a small fishing town gather to clean the beach. The work is (1) ______, but few people complain. Last year the group (2) ______ more than two tons of trash, most of it bottles and old nets. Local schools have also shown strong (3) ______ for the project, and some teachers now hold science classes on the sand. The town used to be proud only of its seafood; today it is (4) ______ proud of its clean shore. Organizers hope to (5) ______ the beach for the next generation.\n(A) equally　(B) preserve　(C) support　(D) tired　(E) removed　(F) supportive　(G) tiring",
+   "figure": null,
+   "steps": [
+    "先標詞性：equally 副詞；preserve 動詞原形；support 名詞或動詞；tired、tiring、supportive 形容詞；removed 過去式或 p.p.。",
+    "(1) is 後面要形容詞。工作「使人累」，用 tiring。選 tired 的人是把「累」直接翻過去，但工作不會感到累。",
+    "(2) Last year、主詞 the group，缺過去式動詞：removed。",
+    "(3) strong 後面、for 前面，要名詞：support。選 supportive 的人只看意思，沒注意形容詞 strong 後面缺名詞。",
+    "(4) is 和形容詞 proud 之間，要副詞：equally。以前以海鮮為榮，現在「同樣」以乾淨的海岸為榮。",
+    "(5) hope to 後面要原形動詞：preserve。support 也能當動詞，但已用在 (3)，而且 support the beach 意思不通。"
+   ],
+   "answer": "(1) G　(2) E　(3) C　(4) A　(5) B",
+   "takeaway": "先標詞性，每格就只剩一到三個選項；同詞性的再用意思分。",
+   "skill": "pos_slot"
+  },
+  {
+   "stem": "混合題練習：從短文各找一個單詞填入摘要的空格，並視需要改變字形。每格限填一個單詞。\nOnce a month, the community center in Riverside turns into a repair café. Neighbors bring in broken lamps, torn jackets, and silent radios, and volunteers repair them for free. “People used to throw things away at the first sign of trouble,” says Mrs. Lin, who started the café. “Here they discover that a small tool and some patience go a long way.” Visitors do not simply hand over their things. They sit beside the volunteers, ask questions, and learn to do the job themselves. As a result, the town now produces noticeably less waste, and many visitors return, not with a broken object, but with an offer to help.\n摘要：The volunteers at the café reduce waste by (1) ______ things that would otherwise be thrown away. Many visitors later come back because they want to be (2) ______ to others.",
+   "figure": null,
+   "steps": [
+    "(1) by 是介系詞，空格後又有受詞 things，要 V-ing。",
+    "文章中志工對壞掉的東西做的事是 repair them，所以寫 repairing。",
+    "(2) be 後面、to others 前面，說明 visitors 是怎樣的人，要形容詞。",
+    "文章最後說訪客回來是想幫忙（an offer to help）。help 的形容詞是 helpful，be helpful to others 是「對別人有幫助」。",
+    "常見錯誤：(1) 照抄 repair，忘了 by 後面要改字形；(2) 寫 helping，be helping to others 的結構不通，因為動詞 help 直接接受詞，不加 to。"
+   ],
+   "answer": "(1) repairing　(2) helpful",
+   "takeaway": "先決定字形，再回文章找字。找到的字通常不能照抄。",
+   "skill": "form_fill"
+  },
+  {
+   "stem": "中譯英：這項設計的成功證明，年輕人的創意不該被低估。",
+   "figure": null,
+   "steps": [
+    "先標詞性：「成功」是「這項設計的成功」，名詞 success；「創意」也是名詞 creativity；「證明」是主要動詞 prove；「被低估」是被動。",
+    "主詞是 The success of this design，核心字 success 是單數，動詞用 proves。",
+    "「不該被低估」：should not be underestimated。under＋estimate＋p.p. 字尾 d。",
+    "常見錯誤：The successful of this design（形容詞當名詞用）、young people’s creative（漏了名詞字尾）、should not be underestimate（被動忘了 p.p.）。"
+   ],
+   "answer": "The success of this design proves that young people’s creativity should not be underestimated.（參考寫法，其他正確寫法也可以）",
+   "takeaway": "動筆前先替中文標詞性，可以避開大部分的字形錯誤。",
+   "skill": "noun_form"
+  },
+  {
+   "stem": "較難的整段練習（虛構情境）：把括號裡的字改成適當字形，每格限填一個單詞。其中有兩格要加上否定字首。\nFor decades, the letters were dismissed as fakes, mainly because the man who sold them had a reputation for (1) ______ (honest). Last year, however, a team (2) ______ (lead) by a handwriting expert compared them with documents that were known to be real. The results were (3) ______ (surprise) consistent: the spacing, the pressure of the pen, and even the spelling mistakes matched. Critics still reject the finding, pointing to the (4) ______ (reliable) of handwriting as evidence. Yet (5) ______ (prove) the letters false now seems harder than accepting them.",
+   "figure": null,
+   "steps": [
+    "(1) for 是介系詞，後面沒有受詞，要名詞。信被當成假的，是因為賣信的人名聲不好，所以要反面：dishonesty。只寫 honesty，詞性對，意思卻相反。",
+    "(2) 先找主要動詞：compared。所以空格不是主要動詞，而是修飾 a team；團隊「被」專家帶領，用 p.p.：led。寫 leading 會變成團隊帶領別人，後面的 by 就說不通。",
+    "(3) were 後面已經有形容詞 consistent，空格說明「一致到什麼程度」，要副詞：surprisingly。看到 were 就填 surprising，是沒把空格後面的字看完。",
+    "(4) the 和 of 中間要名詞。批評者「不接受」這個結果，指出的是筆跡「不可靠」：unreliability。拆開看：un＋reli＋abil＋ity，-able 接 -ity 時拼成 -ability。",
+    "(5) seems 是主要動詞，它的主詞是「證明這些信是假的」這件事。空格後面還有受詞 the letters，用 V-ing：proving，也和 than 後面的 accepting 平行。填名詞 proof，就不能直接接 the letters。"
+   ],
+   "answer": "(1) dishonesty　(2) led　(3) surprisingly　(4) unreliability　(5) proving",
+   "takeaway": "每格問三件事：什麼詞性、主動還是被動、意思是正還是反。只看空格旁邊一個字，常會漏掉後兩件。",
+   "skill": "form_fill"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "看到中文有「的」就填形容詞，看到「地」就填副詞。",
+   "why": "中文的「的」用途很廣，「城市的發展」「成功的關鍵」裡，後面接的不一定是英文形容詞的位置。",
+   "right": "看英文句子的位置：the development of the city、the key to success 都要名詞。"
+  },
+  {
+   "wrong": "動詞後面一律用副詞，寫成 The flowers smell sweetly.",
+   "why": "背了「副詞修飾動詞」，忘了連綴動詞是在說明主詞。",
+   "right": "換成 be 試試：The flowers are sweet. 通順，所以寫 The flowers smell sweet."
+  },
+  {
+   "wrong": "人用 -ed、物用 -ing，所以 He is boring 一定錯。",
+   "why": "這是簡化過的口訣，多數時候剛好對。",
+   "right": "看誰引起感覺。He is boring 是「他這個人很無趣」；He is bored 是「他覺得無聊」。"
+  },
+  {
+   "wrong": "work hardly 是「努力工作」。",
+   "why": "以為所有副詞都是形容詞加 ly。",
+   "right": "努力工作是 work hard。hardly 是「幾乎不」：He hardly works. 是「他幾乎不工作」。"
+  },
+  {
+   "wrong": "混合題從文章找到對的字，就原封不動抄上去。",
+   "why": "把它當成找答案的題目，忽略題目要求「視句型結構作適當的字形變化」。",
+   "right": "先看空格要什麼字形，再改。例如介系詞後面的 protect 要寫成 protecting。"
+  },
+  {
+   "wrong": "看到 -ed 就當成過去式，文意選填只放在動詞組。",
+   "why": "過去式和過去分詞常長得一樣，而過去分詞可以當形容詞。",
+   "right": "標出所有可能：restored 可以是「修復了」，也可以是 a restored building（修復過的建築）。"
+  },
+  {
+   "wrong": "句子裡已經看到一個 V-ing，就以為主要動詞有了。",
+   "why": "沒分清楚「帶時態的動詞」和分詞。",
+   "right": "V-ing 前面沒有 be 動詞，就不是主要動詞，要繼續找。"
+  },
+  {
+   "wrong": "看到 to 就接原形動詞，寫成 look forward to see you。",
+   "why": "把介系詞 to 和不定詞 to 混在一起。",
+   "right": "用名詞測試：look forward to the trip 說得通，表示 to 是介系詞，動詞要改 seeing。"
+  },
+  {
+   "wrong": "修飾形容詞時漏掉 ly，寫成 an extreme cold winter。",
+   "why": "英文形容詞可以連用，看起來沒有錯。",
+   "right": "問「extreme 在說誰」。它說明 cold 的程度，要用副詞：an extremely cold winter。"
+  },
+  {
+   "wrong": "詞性對、字根對，就馬上選。",
+   "why": "選項可能放一正一反的字，或 considerable／considerate 這種長得像的字。",
+   "right": "詞性過關後，再檢查字首的正反和字尾造成的意思差別。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "The rapid ______ of the city worried some residents. 用 grow 的哪個字形？",
+   "a": "growth",
+   "why": "rapid 是形容詞，後面又接 of，要名詞。growing 只是修飾語或動詞形，不能放在這裡。",
+   "skill": "noun_form"
+  },
+  {
+   "q": "Stay ______ and call for help. 要 calm 還是 calmly？",
+   "a": "calm",
+   "why": "stay 在這裡是「保持」，屬於連綴動詞，接形容詞。",
+   "skill": "pos_slot"
+  },
+  {
+   "q": "She answered every question ______. 要 calm 還是 calmly？",
+   "a": "calmly",
+   "why": "說明她「怎麼回答」，修飾動作，用副詞。",
+   "skill": "adv_form"
+  },
+  {
+   "q": "She smiled at us friendly. 這句話對嗎？",
+   "a": "不對，要寫 She smiled at us in a friendly way。",
+   "why": "friendly 有 ly，卻是形容詞，不能說明「怎麼微笑」。",
+   "skill": "adj_form"
+  },
+  {
+   "q": "After the two-hour speech, the audience looked ______. 要 bored 還是 boring？",
+   "a": "bored",
+   "why": "觀眾是感到無聊的人。寫 boring 會變成「觀眾看起來很無趣」。",
+   "skill": "adj_form"
+  },
+  {
+   "q": "responsible 的否定怎麼寫？",
+   "a": "irresponsible",
+   "why": "r 開頭的這個字，否定字首用 ir-，所以有兩個 r。",
+   "skill": "prefix"
+  },
+  {
+   "q": "wide 的動詞和名詞各是什麼？",
+   "a": "動詞 widen，名詞 width。",
+   "why": "-en 是「使變成」，-th 是名詞字尾。",
+   "skill": "verb_build"
+  },
+  {
+   "q": "Regular exercise can ______ (strong) your muscles.",
+   "a": "strengthen",
+   "why": "助動詞 can 後面要原形動詞。strong 的名詞是 strength，再加 en 變動詞。",
+   "skill": "verb_build"
+  },
+  {
+   "q": "Emma is looking forward to ______ (meet) her host family.",
+   "a": "meeting",
+   "why": "這裡的 to 是介系詞，後面可以接名詞（the trip），所以動詞要用 V-ing。",
+   "skill": "verb_slot"
+  },
+  {
+   "q": "The paintings ______ (display) in the hall are for sale.",
+   "a": "displayed",
+   "why": "主要動詞是 are，空格修飾 paintings；畫是「被展示」，用 p.p.。",
+   "skill": "verb_slot"
+  },
+  {
+   "q": "The new rule, which takes effect in May, ______ (require) shops to recycle glass.",
+   "a": "requires",
+   "why": "takes 在 which 子句裡。主詞 The new rule 還缺主要動詞，單數現在式加 s。",
+   "skill": "verb_slot"
+  },
+  {
+   "q": "I was so tired that I could hardly keep my eyes open. 這個人眼睛睜得開嗎？",
+   "a": "幾乎睜不開。",
+   "why": "hardly 是「幾乎不」，不是「努力地」。",
+   "skill": "lookalike"
+  },
+  {
+   "q": "想買一臺省油、省錢的車，要說 an economic car 還是 an economical car？",
+   "a": "an economical car",
+   "why": "economical 是「省錢的」，economic 是「經濟方面的」。",
+   "skill": "lookalike"
+  },
+  {
+   "q": "Each of the ______ (compete) received a medal. 填什麼？",
+   "a": "competitors",
+   "why": "能領獎牌的是人；Each of the 後面接複數名詞。寫 competitions 就變成「比賽」領獎。",
+   "skill": "noun_form"
+  },
+  {
+   "q": "The elderly in this village often ______ alone. 要 live 還是 lives？",
+   "a": "live",
+   "why": "the elderly 指「年長的人們」，當複數；不要被中間的單數名詞 village 影響。",
+   "skill": "multi_pos"
+  },
+  {
+   "q": "Wash all the produce before you put it in the fridge. 這裡的 produce 是什麼詞性、什麼意思？",
+   "a": "名詞，農產品。",
+   "why": "前面有 all the，它是 Wash 的受詞。當名詞時不可數，重音在前。",
+   "skill": "multi_pos"
+  },
+  {
+   "q": "Your advice was invaluable. 這是稱讚還是批評？",
+   "a": "稱讚，意思是「極有價值」。",
+   "why": "invaluable 不是 valuable 的反義；「沒有價值」是 worthless。",
+   "skill": "prefix"
+  },
+  {
+   "q": "「一個五歲的男孩」寫成 a five-years-old boy 對嗎？",
+   "a": "不對，要寫 a five-year-old boy。",
+   "why": "數字和名詞用連字號合成形容詞、放在名詞前時，year 用單數。",
+   "skill": "adj_form"
+  },
+  {
+   "q": "Bright yellow paint makes the step more ______ (notice).",
+   "a": "noticeable",
+   "why": "make＋受詞＋形容詞；「容易注意到的」用 -able。ce 後面接 -able 時，拼字要保留 e。",
+   "skill": "form_fill"
+  },
+  {
+   "q": "The program aims at both saving energy and ______ (cut) costs.",
+   "a": "cutting",
+   "why": "both … and … 兩邊要平行，和 saving 一樣用 V-ing。cut 要重複 t。",
+   "skill": "form_fill"
+  },
+  {
+   "q": "His answer was neither clear nor ______ (complete). 要改字形嗎？",
+   "a": "不用改，填 complete。",
+   "why": "neither … nor … 兩邊平行，clear 是形容詞，complete 本身也是形容詞。不要因為題目說「視需要改變」就硬改。",
+   "skill": "form_fill"
+  },
+  {
+   "q": "文意選填看到選項 restored，應該標哪些詞性？",
+   "a": "過去式動詞、過去分詞，也可能當形容詞。",
+   "why": "-ed 的形式有好幾種用途，只標一種會漏掉答案。",
+   "skill": "pos_slot"
+  }
+ ],
+ "last_minute": [
+  "先看空格左右，說出需要的詞性，再看選項。",
+  "the／形容詞＋ ______ ＋of：名詞； ______ ＋名詞：形容詞；介系詞＋ ______ ＋受詞：V-ing。",
+  "動詞空格先數主要動詞：沒有就填帶時態的動詞，已經有就考慮 V-ing 或 p.p.。",
+  "能換成 be 的動詞（look、sound、become）後面接形容詞，不接副詞。",
+  "引起感覺用 -ing，有感覺用 -ed。",
+  "both … and、as well as 兩邊字形要一致。",
+  "詞性對了，再檢查字首正反和長得像的字。",
+  "混合題寫完檢查四件事：一個單詞、拼字、單複數、時態。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題、選擇題答案與官方公布的選項選答率（題號、詞性統計與答對率由本站整理計算）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）",
+  "高中英文參考詞彙表（111 學年度起適用）",
+  "本站單字資料 data/vocab/lexicon.json（核對詞性與詞形）",
+  "Cambridge Dictionary, English Grammar Today： https://dictionary.cambridge.org/grammar/british-grammar/economic-or-economical 、 https://dictionary.cambridge.org/grammar/british-grammar/hard-or-hardly"
+ ]
+}

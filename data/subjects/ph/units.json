@@ -1,0 +1,812 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "ph",
+ "name": "分科物理",
+ "units": [
+  {
+   "code": "kinematics",
+   "name": "直線與平面運動",
+   "order": 1,
+   "skills": [
+    {
+     "id": "quantities",
+     "name": "分清位移與路程、速度與速率、加速度"
+    },
+    {
+     "id": "graphs",
+     "name": "判讀運動圖形的斜率與面積"
+    },
+    {
+     "id": "uniform_accel",
+     "name": "選用等加速度公式"
+    },
+    {
+     "id": "freefall",
+     "name": "處理自由落體與鉛直上拋"
+    },
+    {
+     "id": "relative",
+     "name": "用相對運動換觀察者"
+    },
+    {
+     "id": "pursuit",
+     "name": "判斷追趕與避撞的臨界條件"
+    },
+    {
+     "id": "velocity_vector",
+     "name": "用向量處理速度與速度變化"
+    },
+    {
+     "id": "projectile",
+     "name": "把拋體拆成水平與鉛直兩個運動"
+    },
+    {
+     "id": "projectile_geometry",
+     "name": "處理射程、軌跡與斜面拋射"
+    },
+    {
+     "id": "ticker",
+     "name": "由打點與頻閃數據求速度與加速度"
+    }
+   ]
+  },
+  {
+   "code": "newton",
+   "name": "牛頓運動定律",
+   "order": 2,
+   "skills": [
+    {
+     "id": "free_body",
+     "name": "選系統、畫受力圖"
+    },
+    {
+     "id": "inertia_frame",
+     "name": "慣性與參考坐標系"
+    },
+    {
+     "id": "newton2",
+     "name": "用第二定律列式與分量"
+    },
+    {
+     "id": "newton3",
+     "name": "辨認作用力與反作用力"
+    },
+    {
+     "id": "friction",
+     "name": "判斷靜摩擦與動摩擦"
+    },
+    {
+     "id": "incline",
+     "name": "斜面上的力與加速度"
+    },
+    {
+     "id": "connected",
+     "name": "連接體的加速度與內力"
+    },
+    {
+     "id": "pulley_constraint",
+     "name": "滑輪與加速度的約束關係"
+    },
+    {
+     "id": "apparent_weight",
+     "name": "視重與電梯"
+    },
+    {
+     "id": "spring",
+     "name": "彈簧力與瞬間加速度"
+    },
+    {
+     "id": "drag",
+     "name": "阻力與終端速度"
+    },
+    {
+     "id": "graph_data",
+     "name": "由圖表與實驗數據推論"
+    }
+   ]
+  },
+  {
+   "code": "statics",
+   "name": "靜力平衡",
+   "order": 3,
+   "skills": [
+    {
+     "id": "torque",
+     "name": "計算力矩與力臂"
+    },
+    {
+     "id": "free_body",
+     "name": "選研究對象並畫受力圖"
+    },
+    {
+     "id": "concurrent",
+     "name": "共點力平衡：分解與閉合三角形"
+    },
+    {
+     "id": "rigid_balance",
+     "name": "剛體平衡：選支點列力矩等式"
+    },
+    {
+     "id": "three_force",
+     "name": "三力平衡必共點的判斷"
+    },
+    {
+     "id": "center_gravity",
+     "name": "求重心與質心"
+    },
+    {
+     "id": "friction_static",
+     "name": "靜摩擦力的方向、大小與臨界條件"
+    },
+    {
+     "id": "topple",
+     "name": "判斷先翻倒還是先滑動"
+    },
+    {
+     "id": "structures",
+     "name": "梯子、橫桿與起重臂的支承力"
+    },
+    {
+     "id": "mixed_equilibrium",
+     "name": "結合彈力、靜電力、磁力的平衡"
+    },
+    {
+     "id": "machines",
+     "name": "輪軸、滑輪組與齒盤的力與力矩"
+    },
+    {
+     "id": "lab_force_table",
+     "name": "靜力平衡實驗與數據分析"
+    }
+   ]
+  },
+  {
+   "code": "momentum",
+   "name": "動量與角動量",
+   "order": 4,
+   "skills": [
+    {
+     "id": "momentum_vector",
+     "name": "用正負號或向量算動量變化"
+    },
+    {
+     "id": "impulse_graph",
+     "name": "用衝量與力–時間圖求速度變化"
+    },
+    {
+     "id": "conservation",
+     "name": "選系統、判斷動量守恆（含分方向）"
+    },
+    {
+     "id": "recoil",
+     "name": "反衝、分裂與互推"
+    },
+    {
+     "id": "collision_1d",
+     "name": "一維碰撞求末速度"
+    },
+    {
+     "id": "collision_2d",
+     "name": "二維碰撞的向量分解"
+    },
+    {
+     "id": "energy_split",
+     "name": "碰撞前後的動能得失與分段"
+    },
+    {
+     "id": "center_of_mass",
+     "name": "質心位置與質心運動"
+    },
+    {
+     "id": "angular_momentum",
+     "name": "算質點的角動量量值與方向"
+    },
+    {
+     "id": "torque_rate",
+     "name": "力矩與角動量的變化"
+    },
+    {
+     "id": "angular_conservation",
+     "name": "用角動量守恆解題"
+    }
+   ]
+  },
+  {
+   "code": "circular_shm",
+   "name": "圓周運動與簡諧運動",
+   "order": 5,
+   "skills": [
+    {
+     "id": "angular_linear",
+     "name": "角量與線量的換算（週期、角速率、速率、向心加速度）"
+    },
+    {
+     "id": "centripetal_source",
+     "name": "找出向心力的來源"
+    },
+    {
+     "id": "horizontal_circle",
+     "name": "水平面圓周：彎道、轉盤、圓錐擺"
+    },
+    {
+     "id": "vertical_circle",
+     "name": "鉛直面圓周：臨界速率與張力"
+    },
+    {
+     "id": "shm_condition",
+     "name": "簡諧運動的條件：回復力與位移成正比且反向"
+    },
+    {
+     "id": "shm_kinematics",
+     "name": "用參考圓求簡諧運動的位置、速度與時間"
+    },
+    {
+     "id": "shm_graph",
+     "name": "判讀簡諧運動的關係圖"
+    },
+    {
+     "id": "spring_period",
+     "name": "彈簧振子的週期與等效力常數"
+    },
+    {
+     "id": "shm_energy",
+     "name": "簡諧運動的能量"
+    },
+    {
+     "id": "pendulum",
+     "name": "單擺週期與等效重力加速度"
+    },
+    {
+     "id": "shm_experiment",
+     "name": "單擺實驗與數據處理"
+    }
+   ]
+  },
+  {
+   "code": "gravitation",
+   "name": "萬有引力",
+   "order": 6,
+   "skills": [
+    {
+     "id": "gravity_law",
+     "name": "用萬有引力定律求力，並作向量合成"
+    },
+    {
+     "id": "shell_sphere",
+     "name": "均勻球體與球殼的引力"
+    },
+    {
+     "id": "surface_g",
+     "name": "求星球表面與高空的重力加速度"
+    },
+    {
+     "id": "apparent_weight",
+     "name": "分辨重力、視重與失重，處理自轉的影響"
+    },
+    {
+     "id": "kepler_third",
+     "name": "用克卜勒第三定律求週期或軌道大小"
+    },
+    {
+     "id": "kepler_area",
+     "name": "用等面積定律（角動量守恆）比較橢圓軌道上的速率與時間"
+    },
+    {
+     "id": "circular_orbit",
+     "name": "用「引力當向心力」分析圓軌道"
+    },
+    {
+     "id": "mass_estimate",
+     "name": "由軌道或表面資料估算天體質量與密度"
+    },
+    {
+     "id": "potential_energy",
+     "name": "使用重力位能 $U=-GMm/r$"
+    },
+    {
+     "id": "orbit_energy",
+     "name": "分析軌道的動能、位能、力學能與變換軌道"
+    },
+    {
+     "id": "escape",
+     "name": "求脫離速率與脫離所需的能量"
+    },
+    {
+     "id": "binary",
+     "name": "處理雙星等繞共同質心的系統"
+    }
+   ]
+  },
+  {
+   "code": "energy",
+   "name": "功與能",
+   "order": 7,
+   "skills": [
+    {
+     "id": "work_def",
+     "name": "功的定義與正負功"
+    },
+    {
+     "id": "work_graph",
+     "name": "由力與位置圖求變力作功"
+    },
+    {
+     "id": "work_ke",
+     "name": "功能定理"
+    },
+    {
+     "id": "potential",
+     "name": "重力位能與彈性位能"
+    },
+    {
+     "id": "conservative",
+     "name": "保守力與位能圖"
+    },
+    {
+     "id": "energy_cons",
+     "name": "力學能守恆"
+    },
+    {
+     "id": "nonconservative",
+     "name": "摩擦等非保守力作功與能量損失"
+    },
+    {
+     "id": "power",
+     "name": "功率與效率"
+    },
+    {
+     "id": "spring_motion",
+     "name": "彈簧過程分析"
+    },
+    {
+     "id": "circular_energy",
+     "name": "圓周運動與擺的能量"
+    },
+    {
+     "id": "grav_energy",
+     "name": "萬有引力位能與衛星能量"
+    },
+    {
+     "id": "energy_momentum",
+     "name": "能量與動量並用"
+    }
+   ]
+  },
+  {
+   "code": "thermal_gas",
+   "name": "熱學與氣體動力論",
+   "order": 8,
+   "skills": [
+    {
+     "id": "heat_temperature",
+     "name": "分清溫度、熱量與內能"
+    },
+    {
+     "id": "calorimetry",
+     "name": "用比熱與潛熱列熱平衡式"
+    },
+    {
+     "id": "heat_work",
+     "name": "把功與電能換算成熱"
+    },
+    {
+     "id": "ideal_gas",
+     "name": "用理想氣體方程式比較兩個狀態"
+    },
+    {
+     "id": "gas_amount",
+     "name": "處理漏氣、連通與打氣的莫耳數"
+    },
+    {
+     "id": "piston_balance",
+     "name": "由活塞或液柱的受力求氣體壓力"
+    },
+    {
+     "id": "gas_graphs",
+     "name": "判讀 P–V、P–T 圖"
+    },
+    {
+     "id": "kinetic_pressure",
+     "name": "用分子碰撞解釋並推導壓力"
+    },
+    {
+     "id": "kinetic_temperature",
+     "name": "由溫度求平均動能與方均根速率"
+    },
+    {
+     "id": "speed_distribution",
+     "name": "判讀分子速率分布"
+    },
+    {
+     "id": "internal_energy",
+     "name": "計算內能與混合氣體"
+    },
+    {
+     "id": "gas_work",
+     "name": "判斷氣體作功、吸熱與內能變化"
+    }
+   ]
+  },
+  {
+   "code": "waves",
+   "name": "力學波與聲波",
+   "order": 9,
+   "skills": [
+    {
+     "id": "wave_params",
+     "name": "波速、頻率與波長的關係"
+    },
+    {
+     "id": "wave_graph",
+     "name": "由波形圖與振動圖判斷質點運動"
+    },
+    {
+     "id": "string_speed",
+     "name": "張力、線密度與繩波波速"
+    },
+    {
+     "id": "reflect_transmit",
+     "name": "脈波的反射與透射"
+    },
+    {
+     "id": "superposition",
+     "name": "波的疊加"
+    },
+    {
+     "id": "standing_string",
+     "name": "弦上的駐波與諧音"
+    },
+    {
+     "id": "air_column",
+     "name": "開管與閉管的空氣柱駐波"
+    },
+    {
+     "id": "resonance",
+     "name": "共振與氣柱共鳴實驗"
+    },
+    {
+     "id": "interference",
+     "name": "兩波源干涉的節線與腹線"
+    },
+    {
+     "id": "refraction",
+     "name": "惠更斯原理與水波折射"
+    },
+    {
+     "id": "sound_props",
+     "name": "聲波的性質、聲速與聲音三要素"
+    },
+    {
+     "id": "doppler",
+     "name": "都卜勒效應"
+    }
+   ]
+  },
+  {
+   "code": "optics",
+   "name": "光學",
+   "order": 10,
+   "skills": [
+    {
+     "id": "mirror",
+     "name": "反射定律與面鏡成像"
+    },
+    {
+     "id": "snell",
+     "name": "用折射定律求角度與折射率"
+    },
+    {
+     "id": "wave_medium",
+     "name": "光在介質中的速率、波長與頻率"
+    },
+    {
+     "id": "apparent_depth",
+     "name": "視深與平行板的平移"
+    },
+    {
+     "id": "total_reflection",
+     "name": "全反射與臨界角"
+    },
+    {
+     "id": "dispersion",
+     "name": "色散與稜鏡"
+    },
+    {
+     "id": "lens_formula",
+     "name": "薄透鏡成像公式與放大率"
+    },
+    {
+     "id": "ray_diagram",
+     "name": "作圖判斷像的位置與性質"
+    },
+    {
+     "id": "double_slit",
+     "name": "雙狹縫干涉"
+    },
+    {
+     "id": "single_slit",
+     "name": "單狹縫繞射"
+    },
+    {
+     "id": "path_phase",
+     "name": "光程差與相位（薄膜、插片）"
+    },
+    {
+     "id": "optics_experiment",
+     "name": "光學實驗與數據分析"
+    }
+   ]
+  },
+  {
+   "code": "electrostatics",
+   "name": "靜電",
+   "order": 11,
+   "skills": [
+    {
+     "id": "charging",
+     "name": "起電方式與電荷守恆"
+    },
+    {
+     "id": "coulomb",
+     "name": "庫侖定律"
+    },
+    {
+     "id": "superpose",
+     "name": "電力、電場與電位的疊加"
+    },
+    {
+     "id": "field",
+     "name": "電場的意義與點電荷電場"
+    },
+    {
+     "id": "field_lines",
+     "name": "電力線與等電位線的判讀"
+    },
+    {
+     "id": "conductor",
+     "name": "導體的靜電平衡與接地"
+    },
+    {
+     "id": "potential",
+     "name": "電位與電位差"
+    },
+    {
+     "id": "energy",
+     "name": "電位能與能量守恆"
+    },
+    {
+     "id": "plates",
+     "name": "平行帶電板與均勻電場"
+    },
+    {
+     "id": "motion",
+     "name": "帶電粒子在電場中的運動"
+    },
+    {
+     "id": "equilibrium",
+     "name": "帶電體的受力平衡"
+    },
+    {
+     "id": "mapping",
+     "name": "等電位線與電場實驗"
+    }
+   ]
+  },
+  {
+   "code": "circuits",
+   "name": "電流與電路",
+   "order": 12,
+   "skills": [
+    {
+     "id": "current_micro",
+     "name": "用電量與漂移速率解釋電流"
+    },
+    {
+     "id": "resistivity",
+     "name": "用電阻率、長度與截面積比較電阻"
+    },
+    {
+     "id": "iv_curve",
+     "name": "讀 I–V 圖，分辨定值與非定值電阻"
+    },
+    {
+     "id": "series_parallel",
+     "name": "化簡串聯與並聯，求各電阻的電壓與電流"
+    },
+    {
+     "id": "power",
+     "name": "計算電功率、電能與發熱"
+    },
+    {
+     "id": "emf_internal",
+     "name": "處理電動勢、內電阻與端電壓"
+    },
+    {
+     "id": "divider",
+     "name": "求各點電位、分壓與可變電阻電路"
+    },
+    {
+     "id": "kirchhoff",
+     "name": "用節點定則與迴路定則列式"
+    },
+    {
+     "id": "meters",
+     "name": "使用三用電表、改裝電表並估計電表的影響"
+    },
+    {
+     "id": "bridge",
+     "name": "判斷電橋是否平衡並求未知電阻"
+    },
+    {
+     "id": "measurement",
+     "name": "由實驗數據作圖求電阻、內電阻並分析誤差"
+    }
+   ]
+  },
+  {
+   "code": "magnetism_induction",
+   "name": "磁場與電磁感應",
+   "order": 13,
+   "skills": [
+    {
+     "id": "field_current",
+     "name": "求電流產生的磁場"
+    },
+    {
+     "id": "field_superpose",
+     "name": "磁場的向量疊加"
+    },
+    {
+     "id": "wire_force",
+     "name": "載流導線所受的磁力"
+    },
+    {
+     "id": "balance_exp",
+     "name": "電流天平實驗"
+    },
+    {
+     "id": "loop_torque",
+     "name": "線圈力矩與電動機"
+    },
+    {
+     "id": "charge_circular",
+     "name": "帶電粒子在磁場中的運動"
+    },
+    {
+     "id": "crossed_fields",
+     "name": "電場與磁場並存的應用"
+    },
+    {
+     "id": "flux_faraday",
+     "name": "磁通量與法拉第定律"
+    },
+    {
+     "id": "lenz",
+     "name": "用冷次定律判斷方向"
+    },
+    {
+     "id": "motional",
+     "name": "動生電動勢與能量轉換"
+    },
+    {
+     "id": "generator_transformer",
+     "name": "發電機、變壓器與輸電"
+    },
+    {
+     "id": "em_wave",
+     "name": "電磁波的性質"
+    }
+   ]
+  },
+  {
+   "code": "modern",
+   "name": "近代物理",
+   "order": 14,
+   "skills": [
+    {
+     "id": "quantum_history",
+     "name": "分清量子論各階段的實驗、人物與主張"
+    },
+    {
+     "id": "blackbody",
+     "name": "判讀黑體輻射曲線並說明能量量子化"
+    },
+    {
+     "id": "photon",
+     "name": "計算光子的能量、動量與數目"
+    },
+    {
+     "id": "photoelectric",
+     "name": "用光電方程式求動能、功函數與截止電壓"
+    },
+    {
+     "id": "photo_graph",
+     "name": "判讀光電效應的 I–V 圖與 V–f 圖"
+    },
+    {
+     "id": "atom_structure",
+     "name": "說明並計算電子、原子核的發現實驗"
+    },
+    {
+     "id": "bohr",
+     "name": "用波耳模型比較半徑、速率、能量與週期"
+    },
+    {
+     "id": "spectrum",
+     "name": "由能階差求譜線並判斷吸收與激發"
+    },
+    {
+     "id": "xray",
+     "name": "說明 X 射線的產生並求最短波長"
+    },
+    {
+     "id": "matter_wave",
+     "name": "計算物質波波長並解釋電子干涉"
+    },
+    {
+     "id": "nuclear_reaction",
+     "name": "用守恆律處理核反應、衰變與核能"
+    },
+    {
+     "id": "half_life",
+     "name": "用半衰期計算剩餘量、活度與年代"
+    }
+   ]
+  },
+  {
+   "code": "lab",
+   "name": "實驗與探究",
+   "order": 15,
+   "skills": [
+    {
+     "id": "uncertainty",
+     "name": "計算 A 類、B 類與組合不確定度"
+    },
+    {
+     "id": "sigfig",
+     "name": "有效數字與測量結果的寫法"
+    },
+    {
+     "id": "dimension",
+     "name": "用因次檢查公式"
+    },
+    {
+     "id": "error_source",
+     "name": "分辨誤差來源並判斷偏大或偏小"
+    },
+    {
+     "id": "linearize",
+     "name": "變數變換，把關係畫成直線"
+    },
+    {
+     "id": "graph_read",
+     "name": "由斜率、截距與圖線讀出物理量"
+    },
+    {
+     "id": "control",
+     "name": "變因控制與實驗步驟設計"
+    },
+    {
+     "id": "mech_lab",
+     "name": "力學實驗：紙帶、滑車、單擺、碰撞"
+    },
+    {
+     "id": "heat_lab",
+     "name": "熱學與氣體實驗"
+    },
+    {
+     "id": "wave_optics_lab",
+     "name": "波動與光學實驗"
+    },
+    {
+     "id": "em_lab",
+     "name": "電學與磁學實驗"
+    },
+    {
+     "id": "modern_lab",
+     "name": "近代物理實驗"
+    }
+   ]
+  }
+ ]
+}

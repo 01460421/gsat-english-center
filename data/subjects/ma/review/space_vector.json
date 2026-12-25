@@ -1,0 +1,836 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ma",
+ "unit": "space_vector",
+ "overview": "這個單元把平面上的幾何與向量搬到立體空間。前半學「看圖」：線與線、線與面、面與面的關係，以及怎麼量它們的夾角。後半學「計算」：坐標、內積、外積、行列式，把看不準的立體圖變成算得出來的數字。內積管角度與垂直，外積管面積與法線方向，三重積管體積，這三樣會一路用到下一個單元「空間中的平面與直線」。",
+ "exam_focus": "看過 111–115 年數學A試卷後的整理，這五年每年都有這個範圍的題目：(1) 常以正方體考外積、內積，例如 113 年第 2 題由正方體判斷外積的方向（答對率 57%）、112 年第 6 題把正方體頂點的內積與期望值合考（35%）。(2) 三向量張出的平行六面體體積考了三次：111 年第 17 題要求最大體積（5%）、114 年第 6 題由兩向量的差反推（35%）、115 年第 18–20 題給三個外積求面積、體積與最長距離，其中第 18 題求平行四邊形面積答對率 69%。(3) 112 年第 5 題考三階行列式的幾何意義（47%）。(4) 立體圖形的兩面角與角度大小在 111 年第 11 題以多選題出現（得分率 38%）。(5) 113 年第 18–20 題由向量夾角的條件推出不等式，屬於混合題。向量題常與下一單元的平面、直線合在一起出。外積、三階行列式與「三向量張出的平行六面體體積」在這五年的數學B試卷沒有出現，屬於**數學A**的內容；數學B考過的是用角錐體積公式求四面體體積（113 年第 20 題）。",
+ "prerequisites": [
+  "會用畢氏定理、餘弦定理與三角形面積公式（見「三角」）",
+  "會平面向量的加減、係數積、內積與正射影（見「平面向量」）",
+  "會解二元一次聯立方程式",
+  "會用配方法求二次函數的最小值",
+  "會化簡根式與有理化，例如 $\\dfrac{6}{\\sqrt{14}}=\\dfrac{3\\sqrt{14}}7$"
+ ],
+ "skills": [
+  {
+   "id": "solid_sense",
+   "name": "線與面的位置關係"
+  },
+  {
+   "id": "three_perp",
+   "name": "線面垂直與三垂線定理"
+  },
+  {
+   "id": "dihedral",
+   "name": "線面夾角與兩面角"
+  },
+  {
+   "id": "coords",
+   "name": "空間坐標、投影點與對稱點"
+  },
+  {
+   "id": "distance",
+   "name": "空間中的距離"
+  },
+  {
+   "id": "vec_ops",
+   "name": "向量運算、分點、共線與共面"
+  },
+  {
+   "id": "dot",
+   "name": "內積、夾角與垂直"
+  },
+  {
+   "id": "projection",
+   "name": "正射影與柯西不等式"
+  },
+  {
+   "id": "cross",
+   "name": "外積、法線方向與面積"
+  },
+  {
+   "id": "volume",
+   "name": "行列式與平行六面體體積"
+  },
+  {
+   "id": "solid",
+   "name": "長方體、角錐、展開與截面"
+  },
+  {
+   "id": "model",
+   "name": "情境與動點的最值"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "兩直線有三種關係，歪斜是空間才有的",
+   "body": "空間中兩條相異直線：相交、平行、歪斜。歪斜就是**不相交也不平行**，兩線不在同一個平面上。",
+   "points": [
+    "圖中與直線 $AB$ 比較：$HG$ 平行、$BF$ 相交、$DH$ 歪斜。",
+    "判斷順序：先看有沒有交點，再看方向是否相同，都不是才是歪斜。",
+    "相交或平行的兩線共平面，歪斜的兩線不共平面。",
+    "正方體的 $12$ 條稜中，和某一條稜平行的有 $3$ 條、相交的有 $4$ 條、歪斜的有 $4$ 條。"
+   ],
+   "skill": "solid_sense",
+   "figure": {
+    "src": "figures/space_vector/r1_lines.svg",
+    "alt": "長方體 ABCD−EFGH，藍線 AB、綠線 HG、紫線 BF、紅色虛線 DH，用來比較平行、相交與歪斜"
+   },
+   "table": null
+  },
+  {
+   "title": "平面幾何的結論不能直接搬到空間",
+   "body": "看到「必定平行」「必定垂直」的選項，先拿長方體找反例。由「垂直同一個東西」能推出平行的只有兩種：**兩條相異直線垂直同一個平面**，或**兩個相異平面垂直同一條直線**。兩線垂直同一條線、兩面垂直同一個面，都不一定平行。",
+   "points": [
+    "三條稜共用一個頂點，兩兩垂直，是最常用的反例。",
+    "一個平面可由下列任一組決定：不共線三點、一直線與線外一點、兩相交直線、兩平行直線。"
+   ],
+   "skill": "solid_sense",
+   "figure": null,
+   "table": {
+    "head": [
+     "敘述",
+     "對或錯",
+     "理由或反例"
+    ],
+    "rows": [
+     [
+      "垂直於同一直線的兩相異直線平行",
+      "錯",
+      "可以相交或歪斜，例如共用頂點的稜"
+     ],
+     [
+      "垂直於同一平面的兩相異直線平行",
+      "對",
+      "方向都是平面的法線方向"
+     ],
+     [
+      "平行於同一平面的兩相異直線平行",
+      "錯",
+      "上底面的兩條對角線"
+     ],
+     [
+      "垂直於同一平面的兩相異平面平行",
+      "錯",
+      "相鄰的兩面牆都垂直地面"
+     ],
+     [
+      "垂直於同一直線的兩相異平面平行",
+      "對",
+      "兩平面的法線方向相同"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "線面垂直與三垂線定理",
+   "body": "直線只要和平面上**兩條相交直線**都垂直，就和整個平面垂直。三垂線定理把「斜線垂直」換成「投影垂直」。",
+   "points": [
+    "名詞：垂直平面的直線叫做平面的**法線**，它的方向向量叫做**法向量**；和平面相交但不垂直的直線叫做**斜線**。",
+    "圖中 $PQ\\perp$ 平面 $E$，$QR$ 是斜線 $PR$ 在 $E$ 上的投影，$L$ 是 $E$ 上過 $R$ 的直線。",
+    "若 $QR\\perp L$，則 $PR\\perp L$；反過來，若 $PR\\perp L$，則 $QR\\perp L$。",
+    "用途：求點到直線的距離。先作 $PQ$ 垂直平面，再作 $QR$ 垂直 $L$，$\\overline{PR}$ 就是 $P$ 到 $L$ 的距離。",
+    "向量看法：$\\overrightarrow{PR}=\\overrightarrow{PQ}+\\overrightarrow{QR}$，$\\overrightarrow{PQ}$ 已經垂直 $L$，所以 $PR$ 垂不垂直 $L$ 只看 $QR$。"
+   ],
+   "skill": "three_perp",
+   "figure": {
+    "src": "figures/space_vector/r2_three_perp.svg",
+    "alt": "平面 E 外一點 P，PQ 垂直平面 E 於 Q，QR 垂直平面上的直線 L 於 R，PR 也垂直 L"
+   },
+   "table": null
+  },
+  {
+   "title": "兩面角：在交線上同一點，各作一條垂線",
+   "body": "兩平面的夾角要在**垂直交線**的方向量。圖中粗線是交線，$OA$、$OB$ 分別在兩個面上且都垂直交線，$\\angle AOB$ 就是兩面角（也叫二面角）。",
+   "points": [
+    "步驟：找交線，在交線上取一點，兩面各作垂直交線的線，算那個角。",
+    "有一條線已經垂直底面時，直接用三垂線定理找到垂線。",
+    "兩平面的銳夾角也等於兩法線的銳夾角。",
+    "面積投影：斜面上的圖形投影到另一平面，投影面積 $=$ 原面積 $\\times\\cos\\theta$。"
+   ],
+   "skill": "dihedral",
+   "figure": {
+    "src": "figures/space_vector/r3_dihedral.svg",
+    "alt": "兩個半平面相交於一條粗線，O 在交線上，OA、OB 分別在兩面上且垂直交線，夾角標為 θ"
+   },
+   "table": null
+  },
+  {
+   "title": "三種夾角，三種量法",
+   "body": "先分清楚題目問的是線與線、線與面，還是面與面。圖中的角是線與面的夾角。",
+   "points": [
+    "歪斜線的夾角：把其中一條平移到相交再量，或直接用方向向量的內積取絕對值。",
+    "圖中 $AG$ 與底面的夾角是 $AG$ 與投影 $AC$ 的夾角 $\\theta$。",
+    "用法向量 $\\vec{n}$ 算線面夾角時，內積得到的是 $\\sin\\theta$，不是 $\\cos\\theta$。"
+   ],
+   "skill": "dihedral",
+   "figure": {
+    "src": "figures/space_vector/r9_lineplane.svg",
+    "alt": "長方體 ABCD−EFGH 的對角線 AG 與底面對角線 AC，夾角標為 θ"
+   },
+   "table": {
+    "head": [
+     "夾角",
+     "怎麼量",
+     "範圍"
+    ],
+    "rows": [
+     [
+      "兩向量",
+      "$\\cos\\theta=\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|}$",
+      "$0^\\circ$ 到 $180^\\circ$"
+     ],
+     [
+      "兩直線",
+      "方向向量夾角，取銳角或直角",
+      "$0^\\circ$ 到 $90^\\circ$"
+     ],
+     [
+      "直線與平面",
+      "直線與它的投影的夾角",
+      "$0^\\circ$ 到 $90^\\circ$"
+     ],
+     [
+      "兩面角",
+      "兩面上垂直交線的兩條射線的夾角",
+      "$0^\\circ$ 到 $180^\\circ$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "空間坐標：先問「誰的坐標不動」",
+   "body": "點 $P(a,b,c)$ 的投影、對稱與距離都是同一個想法：投影到誰，就留下誰的坐標，其他變 $0$；對誰對稱，誰的坐標不動，其他變號。",
+   "points": [
+    "到坐標平面的距離只用一個坐標；到坐標軸的距離用另外兩個坐標。",
+    "對稱點不用背：投影點是 $P$ 與對稱點的中點。",
+    "長方體 $ABCD-EFGH$ 建坐標：取 $A$ 為原點，$AB,AD,AE$ 為三軸，三邊長 $p,q,r$，則 $B(p,0,0)$、$D(0,q,0)$、$E(0,0,r)$，其他頂點把走過的稜加起來，例如 $G(p,q,r)$。"
+   ],
+   "skill": "coords",
+   "figure": {
+    "src": "figures/space_vector/r4_coord.svg",
+    "alt": "坐標空間中的點 P(a,b,c) 與它在三個坐標平面上的投影點，用虛線連成長方體"
+   },
+   "table": {
+    "head": [
+     "對象",
+     "投影點",
+     "$P$ 到它的距離",
+     "對稱點"
+    ],
+    "rows": [
+     [
+      "$xy$ 平面",
+      "$(a,b,0)$",
+      "$|c|$",
+      "$(a,b,-c)$"
+     ],
+     [
+      "$yz$ 平面",
+      "$(0,b,c)$",
+      "$|a|$",
+      "$(-a,b,c)$"
+     ],
+     [
+      "$xz$ 平面",
+      "$(a,0,c)$",
+      "$|b|$",
+      "$(a,-b,c)$"
+     ],
+     [
+      "$x$ 軸",
+      "$(a,0,0)$",
+      "$\\sqrt{b^2+c^2}$",
+      "$(a,-b,-c)$"
+     ],
+     [
+      "$y$ 軸",
+      "$(0,b,0)$",
+      "$\\sqrt{a^2+c^2}$",
+      "$(-a,b,-c)$"
+     ],
+     [
+      "$z$ 軸",
+      "$(0,0,c)$",
+      "$\\sqrt{a^2+b^2}$",
+      "$(-a,-b,c)$"
+     ],
+     [
+      "原點",
+      "$(0,0,0)$",
+      "$\\sqrt{a^2+b^2+c^2}$",
+      "$(-a,-b,-c)$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "向量運算：和平面向量一樣，多一個分量",
+   "body": "$\\overrightarrow{AB}=B-A$（終點減起點）。加減、係數積、長度都是逐分量計算。",
+   "points": [
+    "分點：$\\overline{AP}:\\overline{PB}=m:n$ 時，$\\overrightarrow{AP}=\\dfrac{m}{m+n}\\overrightarrow{AB}$，再從 $A$ 出發加回去。",
+    "三點共線：$\\overrightarrow{AC}=t\\,\\overrightarrow{AB}$，三個分量的倍數要一致。",
+    "長方體或平行六面體的任何線段，都能沿著稜一段一段加，例如 $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$。",
+    "平行六面體上離頂點 $A$ 最遠的點一定是另一個頂點。把 $A$ 到其他頂點的向量寫成稜向量的和，再比較長度；歪斜的平行六面體，最遠的不一定是 $\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ 那一個。"
+   ],
+   "skill": "vec_ops",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "共面：一個向量可以由另外兩個組合出來",
+   "body": "$A,B,C$ 不共線時，$D$ 在平面 $ABC$ 上，等於 $\\overrightarrow{AD}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$ 有解，也等於三向量的行列式為 $0$。",
+   "points": [
+    "換個起點：$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}+z\\overrightarrow{OC}$（$O$ 不在平面 $ABC$ 上），$P$ 在平面 $ABC$ 上的條件是 $x+y+z=1$。",
+    "係數和不是 $1$ 時，它告訴你 $P$ 離平面多遠：$O$、$P$ 到平面 $ABC$ 的距離比是 $1:|1-(x+y+z)|$。"
+   ],
+   "skill": "vec_ops",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "內積：角度與垂直",
+   "body": "$\\vec{a}\\cdot\\vec{b}=a_1b_1+a_2b_2+a_3b_3=|\\vec{a}||\\vec{b}|\\cos\\theta$。兩個非零向量垂直，等於內積為 $0$。",
+   "points": [
+    "求角時，兩個向量要從角的頂點出發。",
+    "內積正是銳角（或同向），負是鈍角（或反向）。不要隨手加絕對值。",
+    "$|\\vec{a}+\\vec{b}|^2=|\\vec{a}|^2+2\\vec{a}\\cdot\\vec{b}+|\\vec{b}|^2$，只給長度與夾角時就靠展開。",
+    "同起點的內積可由三邊長求：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac12(\\overline{AB}^2+\\overline{AC}^2-\\overline{BC}^2)$。",
+    "夾角越大，$\\cos\\theta$ 越小，所以把角度的不等式換成 $\\cos$ 時方向要反過來：$\\theta\\le60^\\circ$ 等於 $\\cos\\theta\\ge\\dfrac12$。考題也會用弧度寫角度，例如 $\\dfrac{\\pi}6=30^\\circ$、$\\dfrac{\\pi}3=60^\\circ$。",
+    "兩兩垂直的 $\\vec{u},\\vec{v},\\vec{w}$，展開時交叉項都是 $0$，例如 $(\\vec{u}+\\vec{v})\\cdot(\\vec{v}+\\vec{w})=|\\vec{v}|^2$。",
+    "要把很多個內積加起來（例如求期望值）時，先把向量加起來再做一次內積：$\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}=\\vec{u}\\cdot(\\vec{v}+\\vec{w})$。正方體的中心到八個頂點的向量，總和是 $\\vec{0}$。"
+   ],
+   "skill": "dot",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "正射影：把向量拆成平行與垂直兩部分",
+   "body": "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影 $\\vec{p}=\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b}$，長度是 $\\dfrac{|\\vec{a}\\cdot\\vec{b}|}{|\\vec{b}|}$。",
+   "points": [
+    "$\\vec{a}-\\vec{p}$ 與 $\\vec{b}$ 垂直，這是最快的檢查方法。",
+    "內積是負的，正射影就和 $\\vec{b}$ 反方向；正射影是向量，正射影長才是不帶負號的數。",
+    "點 $A$ 對直線 $BC$ 的垂足：把 $\\overrightarrow{BA}$ 投影到 $\\overrightarrow{BC}$，再加回 $B$。",
+    "高度、影子、點到面的距離，都是投影到某個方向的長度。"
+   ],
+   "skill": "projection",
+   "figure": {
+    "src": "figures/space_vector/r5_proj.svg",
+    "alt": "向量 a 與向量 b 夾角為 θ，從 a 的終點向 b 作垂線，得到 b 方向上的正射影 p"
+   },
+   "table": null
+  },
+  {
+   "title": "柯西不等式：由 cos 的範圍來（數學A）",
+   "body": "因為 $|\\cos\\theta|\\le1$，所以 $(a_1b_1+a_2b_2+a_3b_3)^2\\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)$。等號在兩向量平行（或其中一個是零向量）時成立。",
+   "points": [
+    "題目出現「平方和」與「一次式」，一個固定、一個求最值，就用它。",
+    "平方和是 $(x-1)^2+(y+2)^2+z^2$ 時，一次式也要改寫成 $x-1,\\ y+2,\\ z$。",
+    "求出最值後，用「平行」設 $t$ 倍，代回條件求等號成立的位置。"
+   ],
+   "skill": "projection",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "外積：垂直的方向，加上面積（數學A）",
+   "body": "$\\vec{a}\\times\\vec{b}$ 是向量，同時垂直 $\\vec{a}$ 與 $\\vec{b}$；它的長度等於兩向量張出的平行四邊形面積。",
+   "points": [
+    "算法：把 $\\vec{a}$、$\\vec{b}$ 上下對齊各寫兩次，刪掉頭尾兩行，依序交叉相乘相減。",
+    "例如 $(1,2,3)\\times(4,5,6)$：上排 $1,2,3,1,2,3$、下排 $4,5,6,4,5,6$，刪掉頭尾後依序算 $2\\cdot6-3\\cdot5$、$3\\cdot4-1\\cdot6$、$1\\cdot5-2\\cdot4$，得 $(-3,6,-3)$。",
+    "右手定則：四指由 $\\vec{a}$ 彎向 $\\vec{b}$，拇指方向就是 $\\vec{a}\\times\\vec{b}$。交換順序，方向相反。",
+    "面積：平行四邊形 $|\\vec{a}\\times\\vec{b}|$，三角形再除以 $2$。不想算外積時，用 $\\sqrt{|\\vec{a}|^2|\\vec{b}|^2-(\\vec{a}\\cdot\\vec{b})^2}$。",
+    "外積的第三分量的絕對值，就是平行四邊形投影到 $xy$ 平面的面積；另外兩個分量對應另外兩個坐標平面。"
+   ],
+   "skill": "cross",
+   "figure": {
+    "src": "figures/space_vector/r6_cross.svg",
+    "alt": "向量 a、b 張出平行四邊形，a×b 垂直平面朝上，b×a 朝下"
+   },
+   "table": null
+  },
+  {
+   "title": "三階行列式與體積（數學A）",
+   "body": "$\\vec{a},\\vec{b},\\vec{c}$ 張出的平行六面體體積 $=|(\\vec{a}\\times\\vec{b})\\cdot\\vec{c}|$，也就是三個向量排成的三階行列式的絕對值。$(\\vec{a}\\times\\vec{b})\\cdot\\vec{c}$ 這個數叫做三重積，就等於行列式的值。",
+   "points": [
+    "理由：底面積是 $|\\vec{a}\\times\\vec{b}|$，高 $h$ 是 $\\vec{c}$ 在 $\\vec{a}\\times\\vec{b}$ 方向的正射影長。",
+    "四面體體積是平行六面體的 $\\dfrac16$。",
+    "行列式為 $0$，等於三向量共面。",
+    "行列式交換兩列會變號；某一列加上另一列的倍數，值不變；某一列乘 $k$ 倍，值也乘 $k$ 倍。",
+    "固定 $\\vec{a},\\vec{b}$ 時，行列式就是 $\\vec{c}$ 和固定向量 $\\vec{a}\\times\\vec{b}$ 的內積。比較好幾個這樣的行列式，只要比內積，不必逐一展開。",
+    "下表整理面積、體積與距離的選法：先看題目給的是坐標，還是只有長度與內積。",
+    "底面固定、另一頂點在圓上移動時求最大體積：設 $\\vec{a}\\times\\vec{b}=(n_1,n_2,n_3)$，若 $\\vec{c}=(\\cos\\theta,\\sin\\theta,0)$，內積是 $n_1\\cos\\theta+n_2\\sin\\theta$，絕對值最大是 $\\sqrt{n_1^2+n_2^2}$（疊合或柯西都可以）。底面頂點不在原點時，要先把 $\\vec{c}$ 寫成終點減起點，會多出一個常數。"
+   ],
+   "skill": "volume",
+   "figure": {
+    "src": "figures/space_vector/r7_volume.svg",
+    "alt": "平行六面體，底面由向量 a、b 張出，側稜為向量 c，a×b 垂直底面，c 在其上的投影長標為 h"
+   },
+   "table": {
+    "head": [
+     "要求什麼",
+     "有坐標時",
+     "只給長度、夾角或內積時"
+    ],
+    "rows": [
+     [
+      "平行四邊形面積",
+      "$|\\vec{a}\\times\\vec{b}|$",
+      "$\\sqrt{|\\vec{a}|^2|\\vec{b}|^2-(\\vec{a}\\cdot\\vec{b})^2}$"
+     ],
+     [
+      "平行六面體體積",
+      "三階行列式的絕對值",
+      "底面積 $\\times$ 高，高由畢氏定理或正射影求"
+     ],
+     [
+      "點到平面的距離",
+      "在法向量上的正射影長",
+      "用體積換底，高 $=\\dfrac{3V}{\\text{底面積}}$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "常見立體與固定招式",
+   "body": "圖中正方體四個頂點 $A,C,F,H$ 連成正四面體，它的稜都是正方體的面對角線。",
+   "points": [
+    "長方體、牆角：直接建坐標。",
+    "角錐：先找頂點的垂足。側稜等長時，垂足是底面的外心；正方形底面就是中心。",
+    "求點到面的距離，可用體積換底：同一個四面體，換一個底面，體積不變。",
+    "表面最短路徑：攤平成平面；長方體有三種攤法，兩條較短的稜相加的那種最短。",
+    "截面：同一個面上的兩點才能直接連；不夠時把線延長，找和稜的延長線的交點。平行的兩個面被切出的線互相平行。"
+   ],
+   "skill": "solid",
+   "figure": {
+    "src": "figures/space_vector/r8_tetra.svg",
+    "alt": "正方體 ABCD−EFGH 中，以藍線連接 A、C、F、H 四個頂點成為四面體"
+   },
+   "table": {
+    "head": [
+     "稜長 $a$ 的正四面體",
+     "值"
+    ],
+    "rows": [
+     [
+      "高",
+      "$\\dfrac{\\sqrt6}3a$"
+     ],
+     [
+      "體積",
+      "$\\dfrac{\\sqrt2}{12}a^3$"
+     ],
+     [
+      "相鄰兩面的兩面角",
+      "$\\cos\\theta=\\dfrac13$"
+     ],
+     [
+      "對稜",
+      "互相垂直，距離 $\\dfrac{\\sqrt2}2a$"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "兩點距離",
+   "formula": "$\\overline{AB}=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$",
+   "meaning": "畢氏定理用兩次",
+   "condition": "任意兩點都可用"
+  },
+  {
+   "term": "長方體對角線",
+   "formula": "$\\sqrt{a^2+b^2+c^2}$",
+   "meaning": "三邊的平方和開根號",
+   "condition": "只適用長方體；平行六面體要用向量"
+  },
+  {
+   "term": "分點",
+   "formula": "$\\overrightarrow{AP}=\\dfrac{m}{m+n}\\overrightarrow{AB}$",
+   "meaning": "$P$ 在線段 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{PB}=m:n$",
+   "condition": "$P$ 在線段外時，用 $\\overrightarrow{AP}=t\\overrightarrow{AB}$ 判斷 $t$"
+  },
+  {
+   "term": "內積",
+   "formula": "$\\vec{a}\\cdot\\vec{b}=a_1b_1+a_2b_2+a_3b_3=|\\vec{a}||\\vec{b}|\\cos\\theta$",
+   "meaning": "結果是數，用來求夾角與判斷垂直",
+   "condition": "$\\theta$ 是同起點時的夾角，$0^\\circ\\le\\theta\\le180^\\circ$"
+  },
+  {
+   "term": "垂直條件",
+   "formula": "$\\vec{a}\\cdot\\vec{b}=0$",
+   "meaning": "兩向量垂直",
+   "condition": "兩個都是非零向量時才談夾角"
+  },
+  {
+   "term": "平行條件",
+   "formula": "$\\vec{b}=t\\vec{a}$",
+   "meaning": "分量成比例；也等於 $\\vec{a}\\times\\vec{b}=\\vec{0}$",
+   "condition": "$\\vec{a}\\ne\\vec{0}$"
+  },
+  {
+   "term": "正射影",
+   "formula": "$\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b}$",
+   "meaning": "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影，和 $\\vec{b}$ 平行",
+   "condition": "分母是長度的平方；只求長度時是 $\\dfrac{|\\vec{a}\\cdot\\vec{b}|}{|\\vec{b}|}$"
+  },
+  {
+   "term": "柯西不等式（數學A）",
+   "formula": "$(a_1b_1+a_2b_2+a_3b_3)^2\\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)$",
+   "meaning": "平方和與一次式互相限制",
+   "condition": "等號在兩向量平行或有零向量時成立"
+  },
+  {
+   "term": "外積（數學A）",
+   "formula": "$\\vec{a}\\times\\vec{b}=(a_2b_3-a_3b_2,\\ a_3b_1-a_1b_3,\\ a_1b_2-a_2b_1)$",
+   "meaning": "同時垂直兩向量的向量",
+   "condition": "$\\vec{b}\\times\\vec{a}=-\\vec{a}\\times\\vec{b}$，不能交換、不能約掉"
+  },
+  {
+   "term": "外積的長度（數學A）",
+   "formula": "$|\\vec{a}\\times\\vec{b}|=|\\vec{a}||\\vec{b}|\\sin\\theta=\\sqrt{|\\vec{a}|^2|\\vec{b}|^2-(\\vec{a}\\cdot\\vec{b})^2}$",
+   "meaning": "平行四邊形面積",
+   "condition": "三角形面積要再除以 $2$"
+  },
+  {
+   "term": "三階行列式（數學A）",
+   "formula": "$\\begin{vmatrix}a_1&a_2&a_3\\\\b_1&b_2&b_3\\\\c_1&c_2&c_3\\end{vmatrix}=a_1\\begin{vmatrix}b_2&b_3\\\\c_2&c_3\\end{vmatrix}-a_2\\begin{vmatrix}b_1&b_3\\\\c_1&c_3\\end{vmatrix}+a_3\\begin{vmatrix}b_1&b_2\\\\c_1&c_2\\end{vmatrix}$",
+   "meaning": "沿第一列展開，中間一項是減",
+   "condition": "可沿任一列或行展開，正負號依棋盤排列"
+  },
+  {
+   "term": "平行六面體體積（數學A）",
+   "formula": "$V=|(\\vec{a}\\times\\vec{b})\\cdot\\vec{c}|$",
+   "meaning": "三向量行列式的絕對值",
+   "condition": "值為 $0$ 表示三向量共面；四面體再乘 $\\dfrac16$"
+  },
+  {
+   "term": "角錐體積",
+   "formula": "$V=\\dfrac13\\times\\text{底面積}\\times\\text{高}$",
+   "meaning": "四面體可以任選一面當底",
+   "condition": "高要垂直底面，不是側稜或斜高"
+  },
+  {
+   "term": "三垂線定理",
+   "formula": "$PQ\\perp E,\\ QR\\perp L\\ \\Rightarrow\\ PR\\perp L$",
+   "meaning": "投影垂直，斜線就垂直",
+   "condition": "$L$ 要在平面 $E$ 上；逆定理也成立"
+  },
+  {
+   "term": "面積投影",
+   "formula": "$S_{\\text{投影}}=S\\cos\\theta$",
+   "meaning": "$\\theta$ 是兩平面的銳夾角",
+   "condition": "投影方向要垂直被投影的平面"
+  },
+  {
+   "term": "牆角四面體",
+   "formula": "$\\dfrac1{h^2}=\\dfrac1{a^2}+\\dfrac1{b^2}+\\dfrac1{c^2}$",
+   "meaning": "三稜 $a,b,c$ 兩兩垂直時，頂點到斜面的距離 $h$",
+   "condition": "忘記時用體積換底可以推出來"
+  },
+  {
+   "term": "直線與平面的夾角",
+   "formula": "$\\sin\\theta=\\dfrac{|\\vec{d}\\cdot\\vec{n}|}{|\\vec{d}||\\vec{n}|}$",
+   "meaning": "$\\vec{d}$ 是直線方向、$\\vec{n}$ 是平面法線方向",
+   "condition": "是 $\\sin$ 不是 $\\cos$，因為 $\\vec{n}$ 與平面垂直"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "長方體 $ABCD-EFGH$ 中，$E,F,G,H$ 分別在 $A,B,C,D$ 的正上方，$\\overline{AB}=4$、$\\overline{AD}=3$、$\\overline{AE}=5$。求 (1) $\\overline{AG}$ 的長；(2) 直線 $AG$ 與平面 $ABCD$ 的夾角；(3) $BC$ 與 $BG$ 的夾角的正切值。",
+   "figure": {
+    "src": "figures/space_vector/r9_lineplane.svg",
+    "alt": "長方體 ABCD−EFGH 的對角線 AG 與底面對角線 AC，夾角標為 θ"
+   },
+   "steps": [
+    "(1) $\\overline{AG}=\\sqrt{4^2+3^2+5^2}=\\sqrt{50}=5\\sqrt2$。",
+    "(2) $CG$ 垂直底面，所以 $AC$ 是 $AG$ 的投影，夾角是 $\\angle GAC$。$\\overline{AC}=\\sqrt{16+9}=5$，$\\tan\\angle GAC=\\dfrac{\\overline{CG}}{\\overline{AC}}=\\dfrac55=1$，夾角 $45^\\circ$。",
+    "(3) 在右側面的直角三角形 $BCG$ 中，$\\tan\\angle GBC=\\dfrac{\\overline{CG}}{\\overline{BC}}=\\dfrac53$。",
+    "用坐標再查一次 (2)：以 $A$ 為原點，$\\overrightarrow{AG}=(4,3,5)$、$\\overrightarrow{AC}=(4,3,0)$，$\\cos=\\dfrac{25}{5\\sqrt2\\cdot5}=\\dfrac1{\\sqrt2}$，一致。"
+   ],
+   "answer": "(1) $5\\sqrt2$；(2) $45^\\circ$；(3) $\\dfrac53$",
+   "takeaway": "線與面的夾角先找投影；在立體圖裡把需要的直角三角形單獨畫出來。",
+   "skill": "dihedral"
+  },
+  {
+   "stem": "坐標空間中三點 $A(1,2,0)$、$B(3,3,2)$、$C(5,1,1)$。求 $\\triangle ABC$ 的面積，以及 $C$ 到直線 $AB$ 的距離。",
+   "figure": null,
+   "steps": [
+    "$\\overrightarrow{AB}=(2,1,2)$，$\\overrightarrow{AC}=(4,-1,1)$。",
+    "$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(1\\cdot1-2\\cdot(-1),\\ 2\\cdot4-2\\cdot1,\\ 2\\cdot(-1)-1\\cdot4)=(3,6,-6)$，檢查：與 $\\overrightarrow{AB}$ 內積 $6+6-12=0$，與 $\\overrightarrow{AC}$ 內積 $12-6-6=0$。",
+    "長度 $\\sqrt{9+36+36}=9$，$\\triangle ABC$ 面積 $\\dfrac92$。",
+    "以 $\\overline{AB}=3$ 為底，距離 $=\\dfrac{2\\cdot\\frac92}{3}=3$。",
+    "第二種方法：$\\overrightarrow{AC}$ 在 $\\overrightarrow{AB}$ 上的正射影是 $\\dfrac{9}{9}\\overrightarrow{AB}=\\overrightarrow{AB}$，垂足正好是 $B$，所以距離就是 $\\overline{BC}=|(2,-2,-1)|=3$。"
+   ],
+   "answer": "面積 $\\dfrac92$，距離 $3$",
+   "takeaway": "外積算完一定用內積檢查兩次；點到直線的距離可以用「面積除以底」。",
+   "skill": "cross"
+  },
+  {
+   "stem": "設 $\\vec{a}=(1,-1,1)$、$\\vec{b}=(2,1,0)$。向量 $\\vec{c}$ 與 $\\vec{a}$、$\\vec{b}$ 都垂直，$|\\vec{c}|=2\\sqrt{14}$，且 $\\vec{c}$ 的 $z$ 分量為正。求 $\\vec{c}$，以及三向量張出的平行六面體體積。",
+   "figure": null,
+   "steps": [
+    "與兩向量都垂直的方向就是外積：$\\vec{a}\\times\\vec{b}=(-1\\cdot0-1\\cdot1,\\ 1\\cdot2-1\\cdot0,\\ 1\\cdot1-(-1)\\cdot2)=(-1,2,3)$。",
+    "它的長度是 $\\sqrt{14}$，而 $|\\vec{c}|=2\\sqrt{14}$，所以 $\\vec{c}=\\pm2(-1,2,3)$。",
+    "$z$ 分量為正，取 $\\vec{c}=(-2,4,6)$。",
+    "$\\vec{c}$ 垂直底面，高就是 $|\\vec{c}|$，體積 $=\\sqrt{14}\\cdot2\\sqrt{14}=28$。",
+    "行列式檢查：$(-1,2,3)\\cdot(-2,4,6)=2+8+18=28$。"
+   ],
+   "answer": "$\\vec{c}=(-2,4,6)$，體積 $28$",
+   "takeaway": "求同時垂直兩個向量的方向，用外積；長度再另外調整，並留意兩個相反方向。",
+   "skill": "volume"
+  },
+  {
+   "stem": "稜長 $6$ 的正方體 $ABCD-EFGH$ 中，連接 $A,C,F,H$ 成為四面體。求 (1) 四面體 $ACFH$ 的體積；(2) $A$ 到平面 $CFH$ 的距離。",
+   "figure": {
+    "src": "figures/space_vector/r8_tetra.svg",
+    "alt": "正方體 ABCD−EFGH 中，以藍線連接 A、C、F、H 四個頂點成為四面體"
+   },
+   "steps": [
+    "(1) 正方體切掉四個角 $B,D,E,G$ 就得到這個四面體。每個角是三稜兩兩垂直的四面體，體積 $\\dfrac16\\cdot6^3=36$。",
+    "體積 $=216-4\\cdot36=72$，恰好是正方體的 $\\dfrac13$。",
+    "(2) $\\triangle CFH$ 是邊長 $6\\sqrt2$ 的正三角形，面積 $\\dfrac{\\sqrt3}4\\cdot72=18\\sqrt3$。",
+    "換底：$72=\\dfrac13\\cdot18\\sqrt3\\cdot h$，$h=\\dfrac{216}{18\\sqrt3}=\\dfrac{12}{\\sqrt3}=4\\sqrt3$。",
+    "檢查：正四面體的高是稜長的 $\\dfrac{\\sqrt6}3$ 倍，$6\\sqrt2\\cdot\\dfrac{\\sqrt6}3=2\\sqrt{12}=4\\sqrt3$。"
+   ],
+   "answer": "(1) $72$；(2) $4\\sqrt3$",
+   "takeaway": "直接算不方便時，用「整塊減掉邊角」求體積，再用「體積換底」求高。",
+   "skill": "solid"
+  },
+  {
+   "stem": "稜長 $4$ 的正方體 $ABCD-EFGH$ 中，$M$ 為 $\\overline{EF}$ 的中點。通過 $B$、$D$、$M$ 三點的平面截正方體，求截面的形狀與面積。",
+   "figure": {
+    "src": "figures/space_vector/r10_section.svg",
+    "alt": "正方體中以紅線畫出通過 B、D 與 EF 中點 M 的截面，另一頂點 N 在 EH 上"
+   },
+   "steps": [
+    "$B$、$D$ 都在下底面，連 $BD$；$B$、$M$ 都在前面，連 $BM$。",
+    "上、下底面平行，所以截面在上底面切出的線過 $M$ 且平行 $BD$，交 $EH$ 於中點 $N$。連 $DN$。",
+    "截面 $BDNM$ 中 $MN\\parallel BD$，$\\overline{BD}=4\\sqrt2$、$\\overline{MN}=2\\sqrt2$，$\\overline{BM}=\\overline{DN}=\\sqrt{2^2+4^2}=2\\sqrt5$，是等腰梯形。",
+    "梯形的高 $=\\sqrt{(2\\sqrt5)^2-(\\sqrt2)^2}=\\sqrt{18}=3\\sqrt2$，面積 $=\\dfrac{(4\\sqrt2+2\\sqrt2)\\cdot3\\sqrt2}2=18$。",
+    "用面積投影檢查：投影到底面是 $\\triangle ABD$ 去掉一個小三角形，面積 $8-2=6$；上、下兩線的水平距離是 $\\sqrt2$、鉛直距離 $4$，$\\cos\\theta=\\dfrac{\\sqrt2}{3\\sqrt2}=\\dfrac13$，$6\\div\\dfrac13=18$。"
+   ],
+   "answer": "等腰梯形，面積 $18$",
+   "takeaway": "畫截面時只連同一個面上的兩點；平行的兩個面會切出平行的線。",
+   "skill": "solid"
+  },
+  {
+   "stem": "設 $\\vec{a}=(1,0,1)$、$\\vec{b}=(0,1,1)$、$\\vec{c}=(3,1,-2)$，$x,y$ 為實數。求 $|\\vec{c}+x\\vec{a}+y\\vec{b}|$ 的最小值，以及此時的 $x,y$。",
+   "figure": null,
+   "steps": [
+    "$x\\vec{a}+y\\vec{b}$ 可以是 $\\vec{a},\\vec{b}$ 所張平面上的任何向量，所以 $\\vec{c}+x\\vec{a}+y\\vec{b}$ 最短時，會與 $\\vec{a}$、$\\vec{b}$ 都垂直。",
+    "與 $\\vec{a}$ 垂直：$\\vec{c}\\cdot\\vec{a}+2x+y=0$，即 $1+2x+y=0$。與 $\\vec{b}$ 垂直：$-1+x+2y=0$。",
+    "解得 $x=-1,\\ y=1$，$\\vec{c}-\\vec{a}+\\vec{b}=(2,2,-2)$，長度 $2\\sqrt3$。",
+    "第二種方法：最小值就是以 $\\vec{a},\\vec{b}$ 為底的高。$\\vec{a}\\times\\vec{b}=(-1,-1,1)$，體積 $|-3-1-2|=6$，底面積 $\\sqrt3$，高 $\\dfrac6{\\sqrt3}=2\\sqrt3$。"
+   ],
+   "answer": "最小值 $2\\sqrt3$，$x=-1,\\ y=1$",
+   "takeaway": "兩個參數的最短長度，不必展開成二元二次式；想成「點到平面的高」，用垂直或體積除以底面積。",
+   "skill": "projection"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "兩條直線不相交，所以平行。",
+   "why": "平面上只有這兩種可能，習慣帶到空間來。",
+   "right": "空間中還有歪斜線。要說平行，得確認方向相同。"
+  },
+  {
+   "wrong": "立體圖上看起來是直角（或看起來不是），就照圖判斷。",
+   "why": "立體圖畫在平面上，角度會變形；正方體的直角畫出來常是銳角或鈍角。",
+   "right": "角度一律用畢氏定理、餘弦定理或內積算。"
+  },
+  {
+   "wrong": "點 $(a,b,c)$ 到 $x$ 軸的距離是 $|a|$。",
+   "why": "把「到 $x$ 軸」和「$x$ 坐標」連在一起。",
+   "right": "垂足是 $(a,0,0)$，距離是 $\\sqrt{b^2+c^2}$；$|a|$ 是到 $yz$ 平面的距離。"
+  },
+  {
+   "wrong": "求 $\\angle BAC$ 時用 $\\overrightarrow{BA}\\cdot\\overrightarrow{AC}$。",
+   "why": "只看字母有出現就用，沒有檢查起點。",
+   "right": "兩個向量都要從頂點 $A$ 出發：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$。起點不同會得到補角。"
+  },
+  {
+   "wrong": "兩面角就是側稜和底面的夾角，例如正四角錐用 $\\angle PAO$。",
+   "why": "拿圖上最明顯的線來量，沒有找兩平面的交線。",
+   "right": "兩條線都要垂直交線。正四角錐要取底邊中點 $M$，用 $\\angle PMO$。"
+  },
+  {
+   "wrong": "$\\vec{a}\\times\\vec{b}$ 的第二個分量寫成 $a_1b_3-a_3b_1$。",
+   "why": "三個分量想用同一個順序，忘了是循環排列。",
+   "right": "第二分量是 $a_3b_1-a_1b_3$。算完用內積檢查是否與兩向量都垂直。"
+  },
+  {
+   "wrong": "由 $\\vec{a}\\times\\vec{b}=\\vec{a}\\times\\vec{c}$ 約掉 $\\vec{a}$，得到 $\\vec{b}=\\vec{c}$。",
+   "why": "把外積當成數的乘法。",
+   "right": "只能得到 $\\vec{b}-\\vec{c}$ 與 $\\vec{a}$ 平行。內積也不能約：$\\vec{a}\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{c}$ 只表示 $\\vec{b}-\\vec{c}$ 與 $\\vec{a}$ 垂直。"
+  },
+  {
+   "wrong": "三角形面積直接寫外積長度，四面體體積直接寫行列式。",
+   "why": "記得公式的主體，忘了倍數 $\\dfrac12$ 與 $\\dfrac16$。",
+   "right": "外積對應平行四邊形，三角形是一半；行列式對應平行六面體，四面體是 $\\dfrac16$。"
+  },
+  {
+   "wrong": "體積算出負的，就以為算錯；或反過來求未知數時只解一個方程式。",
+   "why": "忽略體積要加絕對值。",
+   "right": "體積是 $|\\text{行列式}|$。已知體積求未知數時，要解行列式等於正、負兩種情況。"
+  },
+  {
+   "wrong": "用法向量求直線與平面的夾角，內積除以長度就是 $\\cos\\theta$。",
+   "why": "把線面角當成兩直線的夾角。",
+   "right": "那是直線與法線夾角的餘弦，直線與平面的夾角要取餘角，所以得到的是 $\\sin\\theta$。"
+  },
+  {
+   "wrong": "兩向量夾角 $\\theta\\le30^\\circ$，所以 $\\cos\\theta\\le\\dfrac{\\sqrt3}2$。",
+   "why": "以為不等號方向會照抄，忘了 $0^\\circ$ 到 $180^\\circ$ 之間角越大、$\\cos$ 越小。",
+   "right": "應為 $\\cos\\theta\\ge\\dfrac{\\sqrt3}2$。用 $\\theta=0^\\circ$、$\\cos0^\\circ=1$ 檢查最快。"
+  },
+  {
+   "wrong": "求截面時，把題目給的三點直接連成三角形。",
+   "why": "三點決定平面，就以為截面也只有三個頂點。",
+   "right": "截面的每一邊都要在立體的某個面上。只連同一個面上的兩點，不夠時延長線段找下一個交點。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "正方體中，與某一條稜歪斜的稜有幾條？",
+   "a": "$4$ 條",
+   "why": "其餘 $11$ 條稜中，平行 $3$ 條、相交 $4$ 條，剩 $4$ 條。",
+   "skill": "solid_sense"
+  },
+  {
+   "q": "垂直於同一條直線的兩條相異直線一定平行嗎？",
+   "a": "不一定",
+   "why": "共用一個頂點的三條稜兩兩垂直，就是反例。",
+   "skill": "solid_sense"
+  },
+  {
+   "q": "要證明直線垂直平面，至少要檢查平面上的幾條直線？",
+   "a": "兩條相交直線",
+   "why": "只檢查一條不夠；兩條平行線也不夠。",
+   "skill": "three_perp"
+  },
+  {
+   "q": "$PA$ 垂直平面 $ABC$，$BC\\perp AB$，則 $PB$ 與 $BC$ 的夾角是幾度？",
+   "a": "$90^\\circ$",
+   "why": "$AB$ 是 $PB$ 的投影，由三垂線定理 $PB\\perp BC$。",
+   "skill": "three_perp"
+  },
+  {
+   "q": "正四角錐的兩面角（側面與底面）要用側稜還是斜高來量？",
+   "a": "斜高",
+   "why": "斜高垂直底邊，也就是垂直兩平面的交線；側稜沒有。",
+   "skill": "dihedral"
+  },
+  {
+   "q": "點 $(1,-2,2)$ 到 $xz$ 平面的距離是多少？",
+   "a": "$2$",
+   "why": "到 $xz$ 平面看 $|y|=2$。",
+   "skill": "coords"
+  },
+  {
+   "q": "點 $(3,4,-5)$ 對 $y$ 軸的對稱點是什麼？",
+   "a": "$(-3,4,5)$",
+   "why": "$y$ 不動，$x,z$ 變號。",
+   "skill": "coords"
+  },
+  {
+   "q": "$A(1,1,1)$ 與 $B(3,2,3)$ 的距離是多少？",
+   "a": "$3$",
+   "why": "$\\sqrt{4+1+4}=3$。",
+   "skill": "distance"
+  },
+  {
+   "q": "$A(1,0,2)$、$B(4,3,-1)$，線段 $\\overline{AB}$ 上靠近 $A$ 的三等分點是什麼？",
+   "a": "$(2,1,1)$",
+   "why": "$A+\\dfrac13(3,3,-3)=(2,1,1)$。",
+   "skill": "vec_ops"
+  },
+  {
+   "q": "$\\vec{a}=(2,1,-1)$、$\\vec{b}=(1,k,3)$ 垂直，$k$ 是多少？",
+   "a": "$1$",
+   "why": "$2+k-3=0$。",
+   "skill": "dot"
+  },
+  {
+   "q": "兩個單位向量的內積是 $-\\dfrac12$，夾角是幾度？",
+   "a": "$120^\\circ$",
+   "why": "$\\cos\\theta=-\\dfrac12$，負的表示鈍角。",
+   "skill": "dot"
+  },
+  {
+   "q": "$(3,0,3)$ 在 $(1,2,2)$ 上的正射影是什麼？",
+   "a": "$(1,2,2)$",
+   "why": "內積 $9$，$|\\vec{b}|^2=9$，倍數是 $1$。",
+   "skill": "projection"
+  },
+  {
+   "q": "$x^2+y^2+z^2=4$ 時，$2x+2y+z$ 的最大值是多少？",
+   "a": "$6$",
+   "why": "柯西：$(2x+2y+z)^2\\le4\\cdot9=36$，$(x,y,z)=\\left(\\dfrac43,\\dfrac43,\\dfrac23\\right)$ 時成立。",
+   "skill": "projection"
+  },
+  {
+   "q": "$(1,0,0)\\times(0,1,0)$ 等於什麼？",
+   "a": "$(0,0,1)$",
+   "why": "右手定則：由 $x$ 軸轉向 $y$ 軸，拇指朝 $z$ 軸正向。",
+   "skill": "cross"
+  },
+  {
+   "q": "$|\\vec{a}|=5$、$|\\vec{b}|=2$、$\\vec{a}\\cdot\\vec{b}=6$，兩向量張出的平行四邊形面積是多少？",
+   "a": "$8$",
+   "why": "$\\sqrt{25\\cdot4-36}=\\sqrt{64}=8$。",
+   "skill": "cross"
+  },
+  {
+   "q": "平行六面體體積是 $30$，用同樣三個向量當稜的四面體體積是多少？",
+   "a": "$5$",
+   "why": "四面體是平行六面體的 $\\dfrac16$。",
+   "skill": "volume"
+  },
+  {
+   "q": "三個向量的行列式等於 $0$，代表什麼？",
+   "a": "三向量共平面",
+   "why": "張出的平行六面體沒有高度，體積為 $0$。",
+   "skill": "volume"
+  },
+  {
+   "q": "三邊 $1,2,3$ 的長方體，表面上從一頂點走到對角頂點，最短路徑長是多少？",
+   "a": "$3\\sqrt2$",
+   "why": "把較短的 $1,2$ 相加：$\\sqrt{3^2+(1+2)^2}=\\sqrt{18}$。",
+   "skill": "solid"
+  },
+  {
+   "q": "兩向量的夾角不超過 $60^\\circ$，$\\cos\\theta$ 的範圍是什麼？",
+   "a": "$\\dfrac12\\le\\cos\\theta\\le1$",
+   "why": "角越小 $\\cos$ 越大，$\\cos0^\\circ=1$、$\\cos60^\\circ=\\dfrac12$。",
+   "skill": "dot"
+  },
+  {
+   "q": "三階行列式的值是 $7$，把第一列與第二列交換後，值是多少？",
+   "a": "$-7$",
+   "why": "交換兩列變號；體積看絕對值，仍是 $7$。",
+   "skill": "volume"
+  },
+  {
+   "q": "$\\vec{a}\\times\\vec{b}=(3,4,7)$，$\\vec{c}=(\\cos\\theta,\\sin\\theta,0)$。三向量張出的平行六面體，體積最大是多少？",
+   "a": "$5$",
+   "why": "體積是 $|3\\cos\\theta+4\\sin\\theta|$，最大 $\\sqrt{3^2+4^2}=5$；第三個分量 $7$ 沒有用到。",
+   "skill": "volume"
+  }
+ ],
+ "last_minute": [
+  "歪斜＝不相交且不平行；「必定平行」的敘述先用長方體找反例。",
+  "兩面角：先找交線，兩條線都要垂直交線。有線垂直底面時用三垂線定理。",
+  "投影到誰就留誰的坐標；對誰對稱，誰的坐標不動，其他變號。",
+  "求角的兩個向量要同起點；內積的正負要保留。",
+  "正射影的分母是 $|\\vec{b}|^2$；投影到 $\\vec{b}$，答案和 $\\vec{b}$ 平行。",
+  "外積算完，用內積檢查兩次。三角形除以 $2$，四面體除以 $6$。",
+  "給長度與內積求面積：$\\sqrt{|\\vec{a}|^2|\\vec{b}|^2-(\\vec{a}\\cdot\\vec{b})^2}$，不必求角。",
+  "求點到面的距離：建坐標用法向量投影，或用體積換底。"
+ ],
+ "sources": [
+  "108 課綱高中數學 11 年級數學A「空間概念」、「空間向量」、「三階行列式」相關學習內容",
+  "本站收錄的 111–115 學年度學測數學A、數學B試卷與官方答對率（data/exams/parsed-math、data/exams/math-solutions）"
+ ]
+}

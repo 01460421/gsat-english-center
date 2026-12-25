@@ -3,7 +3,7 @@
  *   /data/social/index.json   每份卷子的摘要（列表用）
  *   /data/social/{id}.json    一份卷子（gsat-social-exam/v1）；圖的 file 是相對 /data/ 的路徑
  *   /data/social/solutions/{id}.json   那一卷的本站詳解；看答案或交卷後才下載
- *   /data/social/units.json、unit-items.json   單元清單、每一題的單元（依單元練習用）
+ *   /data/social/units.json、unit-items.json   主題清單、每一題的主題（依主題挑歷屆題用）
  * 型別與批改在 @gsat/shared 的 social-exam.ts、social-solutions.ts。
  */
 import {
@@ -59,14 +59,14 @@ const unitListLoader = memoizeAsync(async (_key: 'units'): Promise<SocialUnitLis
 
 export interface SocialUnitPractice {
   unit: SocialUnit;
-  /** 同一分科裡的下一個有題目的單元；最後一個是 null。 */
+  /** 同一分科裡的下一個有題目的主題；最後一個是 null。 */
   next: SocialUnit | null;
   items: SocialUnitItem[];
-  /** 有這個單元題目的卷子，新的年度在前。 */
+  /** 有這個主題題目的卷子，新的年度在前。 */
   papers: SocialPaper[];
 }
 
-/** 一個單元的題目：只下載有這個單元的那幾卷。沒有這個單元時回傳 null。 */
+/** 一個主題的題目：只下載有這個主題的那幾卷。沒有這個主題時回傳 null。 */
 const unitPracticeLoader = memoizeAsync(async (unitId: string): Promise<SocialUnitPractice | null> => {
   const list = await loadSocialUnitList();
   const at = list.units.findIndex((u) => u.id === unitId);

@@ -1,4 +1,4 @@
-/** 依單元練習的清單、篩選與分頁。 */
+/** 依主題挑歷屆題的清單、篩選與分頁。 */
 import type { MathUnitItem } from '@gsat/shared';
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_TABS, subjectOfPaperId, yearOfPaperId } from './subjects';
@@ -18,21 +18,29 @@ describe('卷子 id', () => {
 
 describe('網址的條件', () => {
   it('讀得懂的照用，其他當作沒選', () => {
-    expect(parseUnitFilter(new URLSearchParams('subject=ast-a&year=113&level=top'))).toEqual({ subject: 'ast-a', year: 113, level: '超越頂標' });
-    expect(parseUnitFilter(new URLSearchParams('subject=x&year=9&level=constructor'))).toEqual({ subject: null, year: null, level: null });
+    expect(parseUnitFilter(new URLSearchParams('subject=ast-a&year=113&level=top'))).toEqual({ subject: 'ast-a', year: 113, level: '超越頂標', inScope: false });
+    expect(parseUnitFilter(new URLSearchParams('subject=x&year=9&level=constructor'))).toEqual({ subject: null, year: null, level: null, inScope: false });
+    expect(parseUnitFilter(new URLSearchParams('scope=in')).inScope).toBe(true);
     expect(parseUnit('circle')).toBe('circle');
     expect(parseUnit('constructor')).toBeNull();
   });
   it('三個條件都要符合', () => {
     const i = item('gsat-matha-115', 3);
-    expect(matchesUnitFilter(i, { subject: 'a', year: 115, level: '進階練習' })).toBe(true);
-    expect(matchesUnitFilter(i, { subject: 'b', year: null, level: null })).toBe(false);
-    expect(matchesUnitFilter(i, { subject: null, year: 114, level: null })).toBe(false);
-    expect(matchesUnitFilter(i, { subject: null, year: null, level: '穩定基礎' })).toBe(false);
+    expect(matchesUnitFilter(i, { subject: 'a', year: 115, level: '進階練習', inScope: false })).toBe(true);
+    expect(matchesUnitFilter(i, { subject: 'b', year: null, level: null, inScope: false })).toBe(false);
+    expect(matchesUnitFilter(i, { subject: null, year: 114, level: null, inScope: false })).toBe(false);
+    expect(matchesUnitFilter(i, { subject: null, year: null, level: '穩定基礎', inScope: false })).toBe(false);
+  });
+  it('只列現行範圍：主題超出的不列，部分超出的照列', () => {
+    const inScope = { subject: null, year: null, level: null, inScope: true };
+    expect(matchesUnitFilter(item('ast-matha-105', 1), inScope)).toBe(true);
+    expect(matchesUnitFilter(item('ast-matha-105', 1, { scope: 'partial' }), inScope)).toBe(true);
+    expect(matchesUnitFilter(item('ast-matha-105', 1, { scope: 'out' }), inScope)).toBe(false);
+    expect(matchesUnitFilter(item('ast-matha-105', 1, { scope: 'out' }), { ...inScope, inScope: false })).toBe(true);
   });
 });
 
-describe('一個單元的題目', () => {
+describe('一個主題的題目', () => {
   it('年度新的在前面，同一年照考科順序', () => {
     const items = [item('gsat-matha-114', 1), item('gsat-mathb-115', 1), item('ast-matha-115', 1), item('gsat-math-110', 1, { units: ['circle'] })];
     expect(itemsOfUnit(items, 'trigonometry').map(itemKeyOf)).toEqual(['gsat-mathb-115:1', 'ast-matha-115:1', 'gsat-matha-114:1']);
@@ -49,7 +57,7 @@ describe('一個單元的題目', () => {
   });
 });
 
-describe('單元清單', () => {
+describe('主題清單', () => {
   it('考科範圍裡沒考過的也列；不在範圍又沒有題目的不列', () => {
     const items = [item('ast-mathb-115', 1, { units: ['linear_programming'] })];
     const units = (subject: Parameters<typeof unitThemes>[1]) => unitThemes(items, subject).flatMap((t) => t.rows.map((r) => r.unit));

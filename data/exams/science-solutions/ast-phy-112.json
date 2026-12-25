@@ -1,0 +1,1286 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-phy-112",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對，全部相同。非選擇題的示範作答與給分點是本站自擬；非選擇題與第24題，第二位解題前看過第一位的結論摘要，所以另請第三位只看試題本獨立解題，結論也相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "把每個選項的單位都化成公斤、公尺、秒，和焦耳 $\\mathrm{J}=\\mathrm{kg\\cdot m^2/s^2}$ 比較。",
+   "steps": [
+    "能量的單位可由動能 $\\frac{1}{2}mv^2$ 得到：$\\mathrm{kg\\cdot m^2/s^2}$，因次是 $\\mathrm{ML^2T^{-2}}$。",
+    "衝量是力乘以時間，單位是 $\\mathrm{N\\cdot s=kg\\cdot m/s}$。",
+    "衝量再乘以時間，單位變成 $\\mathrm{kg\\cdot m}$，因次是 $\\mathrm{ML}$，和能量不同，所以選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "和動能 $\\frac{1}{2}mv^2$ 只差一個沒有單位的係數，因次和能量相同。"
+    },
+    "B": {
+     "select": false,
+     "reason": "角度（弧度）沒有因次；力矩乘以角度就是力矩作的功，因次和能量相同。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$\\mathrm{N/m^2}$ 乘以 $\\mathrm{m^3}$ 等於 $\\mathrm{N\\cdot m}$，和能量相同。氣體作功 $P\\Delta V$ 就是這個形式。"
+    },
+    "D": {
+     "select": true,
+     "reason": "單位是 $\\mathrm{kg\\cdot m}$，和能量的 $\\mathrm{kg\\cdot m^2/s^2}$ 不同，正是題目要找的。"
+    },
+    "E": {
+     "select": false,
+     "reason": "$\\mathrm{C}$ 乘以 $\\mathrm{V}$ 等於 $\\mathrm{J}$，就是電位能 $qV$ 的單位。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「衝量乘以時間」和「衝量乘以速度」弄混。衝量乘以速度才有能量的因次。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "逐項檢查電磁波的基本性質：橫波、真空中光速固定、具有波的共同現象、由變動的電磁場產生。",
+   "steps": [
+    "電磁波的電場、磁場都和傳播方向垂直，是橫波。",
+    "在真空中，所有頻率的電磁波速率都是 $c$；進入介質後速率變成 $\\frac{c}{n}$，會變慢。",
+    "反射、折射、干涉、繞射是波的共同現象，電磁波和力學波都有，所以選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "電磁波是橫波，電場與磁場的振動方向都和傳播方向垂直。"
+    },
+    "B": {
+     "select": false,
+     "reason": "在介質中的速率是 $\\frac{c}{n}$，比真空中慢，兩者不同。"
+    },
+    "C": {
+     "select": true,
+     "reason": "這四種現象是波的共同性質。電磁波和力學波的差別在於電磁波不需要介質。"
+    },
+    "D": {
+     "select": false,
+     "reason": "真空中的光速和頻率、強度都無關，所有電磁波都以 $c$ 傳播。"
+    },
+    "E": {
+     "select": false,
+     "reason": "穩定不變的電場和磁場同時存在，並不會形成電磁波。例如靜止的電荷旁放一個磁鐵，不會發出電磁波；要有隨時間變動的電場、磁場互相感應才行。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「有電場又有磁場」當成「有電磁波」。關鍵是電場、磁場要隨時間變化，例如電荷作加速運動時。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "先寫出三種不確定度的公式，再用兩個報告規則：不確定度取兩位有效數字，平均值的末位要和不確定度的末位對齊。",
+   "steps": [
+    "A 類：測量 $n=5$ 次，$u_\\mathrm{A}=\\frac{\\mathrm{SD}}{\\sqrt{n}}=\\frac{\\mathrm{SD}}{\\sqrt{5}}$。",
+    "B 類：電子秤最小刻度為 $1\\ \\mathrm{mg}$，真值均勻落在 $\\pm 0.5\\ \\mathrm{mg}$ 內，$u_\\mathrm{B}=\\frac{1}{2\\sqrt{3}}\\ \\mathrm{mg}\\approx 0.29\\ \\mathrm{mg}$。",
+    "組合：$u_\\mathrm{C}=\\sqrt{u_\\mathrm{A}^2+u_\\mathrm{B}^2}$。",
+    "報告：$u_\\mathrm{C}=0.35686524\\ \\mathrm{mg}$ 取兩位有效數字，為 $0.36\\ \\mathrm{mg}=0.00036\\ \\mathrm{g}$，末位在小數點後第五位（以 $\\mathrm{g}$ 為單位）。",
+    "平均值也取到小數點後第五位：$95.367823\\ \\mathrm{g}$ 寫成 $95.36782\\ \\mathrm{g}$，所以選 (E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "分母應該是測量次數的平方根 $\\sqrt{5}$，不是 $4$，也不是 $n-1$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$1\\ \\mathrm{mg}$ 是最小刻度，不是標準不確定度；$u_\\mathrm{B}=\\frac{1}{2\\sqrt{3}}\\ \\mathrm{mg}\\approx 0.29\\ \\mathrm{mg}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "組合不確定度是平方和再開根號，不是取平均。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$0.4\\ \\mathrm{mg}$ 等於 $0.0004\\ \\mathrm{g}$，平均值卻只寫到 $0.1\\ \\mathrm{g}$，兩者末位沒有對齊，丟掉了量得到的資訊。"
+    },
+    "E": {
+     "select": true,
+     "reason": "不確定度取兩位有效數字，且 $0.36\\ \\mathrm{mg}$ 和 $95.36782\\ \\mathrm{g}$ 的末位都是 $0.01\\ \\mathrm{mg}$，正確對齊。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒有先把 $\\mathrm{mg}$ 和 $\\mathrm{g}$ 換成同一個單位就比較位數。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "緩慢移動時動能不變，外力作的功等於電位能的變化。電位能 $U=\\frac{kq_1q_2}{r}$，只要比較 $\\frac{1}{r}$ 的變化。",
+   "steps": [
+    "令 $K=kq_1q_2$。第一次由 $2d$ 移到 $d$：$W=\\frac{K}{d}-\\frac{K}{2d}=\\frac{K}{2d}$。",
+    "第二次由 $d$ 移到 $\\frac{d}{5}$：$W^{\\prime}=\\frac{5K}{d}-\\frac{K}{d}=\\frac{4K}{d}$。",
+    "相除：$\\frac{W^{\\prime}}{W}=\\frac{4}{1/2}=8$，所以 $W^{\\prime}=8W$，選 (B)。兩電荷同號或異號，這個比值都一樣。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$10W=\\frac{5K}{d}$ 是相距 $\\frac{d}{5}$ 時的電位能，忘了減掉相距 $d$ 時已有的 $\\frac{K}{d}$。"
+    },
+    "B": {
+     "select": true,
+     "reason": "$\\frac{4K}{d}$ 是 $\\frac{K}{2d}$ 的 $8$ 倍。"
+    },
+    "C": {
+     "select": false,
+     "reason": "只看到距離變成五分之一就乘 $5$，沒有計算電位能的差。"
+    },
+    "D": {
+     "select": false,
+     "reason": "算出 $\\frac{4K}{d}$ 之後，把 $W$ 誤當成 $\\frac{K}{d}$。實際上 $W=\\frac{K}{2d}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "兩次的 $\\frac{1}{r}$ 變化不同，功不會相等。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "用「力乘以距離」計算。庫侖力隨距離改變，不是定力，要用電位能差。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "寫出水平彈簧振子和單擺的週期公式，令兩者相等，解出 $g$。",
+   "steps": [
+    "彈簧振子的週期：$T_1=2\\pi\\sqrt{\\frac{m}{k}}$，和自然長度 $l$ 無關。",
+    "單擺作小角度擺動的週期：$T_2=2\\pi\\sqrt{\\frac{L}{g}}$，和擺錘質量 $M$ 無關。",
+    "令 $T_1=T_2$，得 $\\frac{m}{k}=\\frac{L}{g}$，所以 $g=\\frac{Lk}{m}$，選 (E)。",
+    "檢查單位：$\\mathrm{\\frac{m\\cdot(N/m)}{kg}=\\frac{N}{kg}=m/s^2}$，和加速度相符。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$l$、$M$ 都不會出現在兩個週期公式裡，而且單位也不是加速度。"
+    },
+    "B": {
+     "select": false,
+     "reason": "把 $k$ 和 $m$ 的位置顛倒了。"
+    },
+    "C": {
+     "select": false,
+     "reason": "單擺週期和擺錘質量 $M$ 無關；這個式子的單位也不是加速度。"
+    },
+    "D": {
+     "select": false,
+     "reason": "單位雖然是加速度，但用錯了量：長度應該是擺長 $L$，質量應該是彈簧上的 $m$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "由 $\\frac{m}{k}=\\frac{L}{g}$ 移項得到。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "題目給了用不到的 $l$ 和 $M$。先寫週期公式，再決定要用哪些符號，才不會被帶走。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "關鍵是把「空中至少四顆」翻譯成飛行時間的條件：每隔 $\\tau$ 拋一顆，飛行時間必須大於 $4\\tau$。",
+   "steps": [
+    "每顆球的飛行時間是 $T=\\frac{2v_0}{g}$，每隔 $\\tau$ 拋出一顆。",
+    "考慮剛要拋出一顆球的瞬間：前面的球分別在 $\\tau$、$2\\tau$、$3\\tau$、$4\\tau$ 之前拋出。此時空中要有四顆，$4\\tau$ 前拋出的那顆就還不能落回手中，所以 $T>4\\tau$。",
+    "五顆球輪流拋，每顆球每隔 $5\\tau$ 被拋一次，中間還要留時間接球、移動，所以 $T<5\\tau$。",
+    "由 $4\\tau<\\frac{2v_0}{g}<5\\tau$ 得 $2g\\tau<v_0<2.5g\\tau$。",
+    "最大高度 $H=\\frac{v_0^2}{2g}$，由 $v_0>2g\\tau$ 得 $H>\\frac{(2g\\tau)^2}{2g}=2g\\tau^2$，所以選 (E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "此時飛行時間 $T=\\tau$，同一時刻空中最多只有一顆球。$v_0$ 必須大於 $2g\\tau$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "此時 $T=2\\tau$，空中不可能一直有四顆球。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$T=3\\tau$ 時，空中最多三顆球，不符合至少四顆的條件。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$H=\\frac{g\\tau^2}{2}$ 對應 $v_0=g\\tau$、$T=2\\tau$，飛行時間太短。"
+    },
+    "E": {
+     "select": true,
+     "reason": "飛行時間必須大於 $4\\tau$，高度 $\\frac{gT^2}{8}$ 就大於 $2g\\tau^2$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $T=4\\tau$ 也當成可行。那樣在一顆球落手的瞬間，必須同時拋出另一顆，但接球點和拋出點不在同一處，一隻手做不到，而且那一瞬間空中只剩三顆。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "光的強度由「每個光子的能量」和「單位時間的光子數」共同決定。頻率固定時，每個光子的能量不變，只能增加光子數。",
+   "steps": [
+    "單一光子的能量 $E=hf$。頻率 $f$ 固定，$E$ 就固定。",
+    "照在同一面積上的光，強度正比於單位時間入射的光子數乘以 $hf$。",
+    "所以強度增加，代表單位時間入射的光子總數增加，選 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$E=hf$ 只由頻率決定，頻率不變就不變。"
+    },
+    "B": {
+     "select": true,
+     "reason": "每個光子能量固定時，強度和單位時間入射的光子數成正比。"
+    },
+    "C": {
+     "select": false,
+     "reason": "光子動量 $p=\\frac{h}{\\lambda}=\\frac{hf}{c}$ 只和頻率有關，不變。"
+    },
+    "D": {
+     "select": false,
+     "reason": "光子在真空中的速率都是 $c$，和強度無關。"
+    },
+    "E": {
+     "select": false,
+     "reason": "光子的靜止質量是零，不會因為光變強而增加。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「光比較強」想成「每個光子比較強」。光變強時光電流會變大，但光電子的最大動能不變。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "題目給的 $h$ 是全程下降的高度，水平面和終點同高。用力學能守恆比較起點、水平面、終點三個狀態。",
+   "steps": [
+    "起點：木塊靜止，彈簧沒有壓縮。以水平面上木塊的高度為位能零點，力學能是 $mgh$。",
+    "水平面上、碰到牆之前：重力位能全部變成動能，木塊的最大動能為 $mgh$。理想彈簧的質量不計。",
+    "終點：木塊靜止，彈簧位能 $\\frac{1}{2}kx^2=mgh$。",
+    "壓縮過程中，彈力 $kx$ 由零逐漸變大，不是定力。所以選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "到達水平面後，減少的重力位能 $mgh$ 全部變成木塊的動能，之後才被彈簧減速，所以這是最大值。"
+    },
+    "B": {
+     "select": false,
+     "reason": "壓縮時彈簧推木塊的方向和木塊前進方向相反，作的是負功，等於 $-mgh$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "終點時木塊的動能為零，減少的重力位能全部變成彈性位能，增加量是 $mgh$，不是一半。"
+    },
+    "D": {
+     "select": false,
+     "reason": "終點時彈力 $kx=\\sqrt{2mghk}$，大小由 $k$ 和 $h$ 決定。$k$ 夠大時就會超過 $mg$，不能說「必小於」。"
+    },
+    "E": {
+     "select": false,
+     "reason": "彈力 $kx$ 隨壓縮量改變，加速度也跟著改變，不是等加速運動。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把彈簧作的功寫成正值。先看力的方向和位移方向是否相反，再決定正負號。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "$v$–$t$ 圖的斜率是加速度。把過程分成直線斜面、彎曲處、水平面、壓縮彈簧四段，分別判斷加速度怎麼變。",
+   "steps": [
+    "直線斜面：加速度 $g\\sin\\theta$ 固定，圖線是由原點出發的斜直線。",
+    "斜面底部是平滑曲線：坡度逐漸變成零，加速度也逐漸變成零，圖線平滑地彎成水平。",
+    "水平面：合力為零，速率不變，圖線是水平線。",
+    "壓縮彈簧：減速度的量值是 $\\frac{kx}{m}$，剛接觸時 $x=0$，減速度由零開始逐漸變大。圖線從水平平滑彎下，而且越來越陡，到 $v=0$ 為止。",
+    "四段都符合的是 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "三段直線、兩個尖角，代表加速度突然改變，而且減速時加速度固定，不符合斜面底部的平滑曲線和彈力的變化。"
+    },
+    "B": {
+     "select": true,
+     "reason": "先等加速，再平滑變成等速，最後減速度由零逐漸變大，符合每一段的受力。"
+    },
+    "C": {
+     "select": false,
+     "reason": "減速段一開始最陡、之後變平緩，表示剛接觸時彈力最大，和 $F=kx$ 相反。"
+    },
+    "D": {
+     "select": false,
+     "reason": "減速段是直線，表示減速度固定，但彈力會隨壓縮量變大。"
+    },
+    "E": {
+     "select": false,
+     "reason": "斜面段越來越陡，表示加速度變大，但直線斜面上的加速度固定；減速段也和彈力的變化相反。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為碰牆會讓速率突然下降。先碰到牆的是彈簧，剛接觸時壓縮量是零，彈力也是零。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "看圖回答：先看曲線在哪一段變化快、哪一段變化慢，再檢查選項有沒有說出圖上沒有的事。",
+   "steps": [
+    "粒徑由 $20\\ \\mathrm{nm}$ 減到約 $10\\ \\mathrm{nm}$，熔點只由約 $1280\\ \\mathrm{K}$ 降到約 $1220\\ \\mathrm{K}$，變化很小。",
+    "粒徑小於約 $5\\ \\mathrm{nm}$ 後，曲線變得很陡，熔點由約 $1100\\ \\mathrm{K}$ 一路降到 $300\\ \\mathrm{K}$ 附近。",
+    "所以粒徑小於 $5$ 奈米時熔點急遽變小，選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "曲線在粒徑約 $1.6\\ \\mathrm{nm}$ 時，熔點還有約 $300\\ \\mathrm{K}$；更小的粒徑沒有數據。縱軸的起點是 $300\\ \\mathrm{K}$，不是零，所以推不出這個結論。"
+    },
+    "B": {
+     "select": false,
+     "reason": "圖上量得到熔點，就表示奈米顆粒仍然有固態和液態之間的變化。"
+    },
+    "C": {
+     "select": false,
+     "reason": "許多數據點都沿著同一條曲線下降，是有規律的趨勢，不能用量測困難解釋。"
+    },
+    "D": {
+     "select": true,
+     "reason": "曲線在 $5\\ \\mathrm{nm}$ 以下明顯變陡，熔點快速下降。"
+    },
+    "E": {
+     "select": false,
+     "reason": "粒徑大於 $20\\ \\mathrm{nm}$ 後曲線接近水平，熔點幾乎不變。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒有注意縱軸從 $300\\ \\mathrm{K}$ 開始，把曲線碰到橫軸看成熔點變成零。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "減低噪音要讓兩股聲波在乙點完全相消，路徑差應是半波長的奇數倍。",
+   "steps": [
+    "兩股聲波來自同一個聲源，在甲點分開時同相。",
+    "在乙點完全相消的條件：路徑差 $\\Delta L=\\left(n+\\frac{1}{2}\\right)\\lambda$，$n=0,1,2,\\ldots$。",
+    "代入 $\\lambda=1.0\\ \\mathrm{m}$，$\\Delta L=0.50$、$1.5$、$2.5\\ \\mathrm{m}$ 等，選項中只有 $0.50$，選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "路徑差是 $2\\lambda$，兩波同相，是相長干涉，不能減低噪音。"
+    },
+    "B": {
+     "select": false,
+     "reason": "路徑差是 $\\lambda$，兩波同相，也是相長干涉。"
+    },
+    "C": {
+     "select": false,
+     "reason": "路徑差是 $\\frac{3}{4}\\lambda$，相位差 $270^\\circ$，只有部分抵消。"
+    },
+    "D": {
+     "select": true,
+     "reason": "路徑差是 $\\frac{1}{2}\\lambda$，波峰遇到波谷，抵消最多。"
+    },
+    "E": {
+     "select": false,
+     "reason": "路徑差是 $\\frac{1}{4}\\lambda$，相位差 $90^\\circ$，只有部分抵消。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把相長和相消的條件記反。路徑差是整數倍波長時，兩波同相，聲音反而最大。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "single",
+   "key_idea": "每種元素的能階不同，吸收的光子頻率就不同，所以光譜像元素的指紋。",
+   "steps": [
+    "原子只吸收能量剛好等於兩個能階差的光子：$hf=E_\\text{高}-E_\\text{低}$，光譜在這些頻率就出現暗紋。",
+    "不同元素的能階結構不同，整組暗紋的頻率也不同。",
+    "因此暗紋頻率和氦相同的元素就是氦，選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "整組特性譜線由元素的能階決定，彼此不會重複，可以用來辨認元素。"
+    },
+    "B": {
+     "select": false,
+     "reason": "暗紋來自原子吸收特定頻率的光子，不是繞射。題幹也已說明是吸收造成的。"
+    },
+    "C": {
+     "select": false,
+     "reason": "氦和氫的能階不同，譜線頻率不會完全相同。"
+    },
+    "D": {
+     "select": false,
+     "reason": "氦和氖都是惰性氣體，化學性質相似，但能階不同，譜線不會完全相同。"
+    },
+    "E": {
+     "select": false,
+     "reason": "吸收特定頻率的光子，是讓電子躍遷到較高的能階。游離是電子脫離原子，只要光子能量超過游離能就可以，不會只出現在幾個特定頻率。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「電子躍遷到較高能階」和「電子脫離原子」混在一起。分開的暗紋對應的是前者。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "single",
+   "key_idea": "水平拋射可以拆成水平等速和鉛直自由落下。比較動能時，兩個方向的貢獻都要算。",
+   "steps": [
+    "設乙球質量 $m$、初速 $v$；甲球質量 $4m$、初速 $\\frac{v}{2}$，兩球都從高度 $h$ 落下。",
+    "飛行時間 $t=\\sqrt{\\frac{2h}{g}}$，和質量、初速無關，兩球相等。水平射程等於初速乘以 $t$，乙球是甲球的兩倍。",
+    "落地動能等於初動能加上重力作的功。甲球：$\\frac{1}{2}(4m)\\left(\\frac{v}{2}\\right)^2+4mgh=\\frac{1}{2}mv^2+4mgh$。",
+    "乙球：$\\frac{1}{2}mv^2+mgh$。甲球多了 $3mgh$，所以甲球的動能較大，錯誤的敘述是 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "敘述正確。飛行時間相同，乙球初速較大，水平射程是甲球的兩倍，所以不選。"
+    },
+    "B": {
+     "select": false,
+     "reason": "敘述正確。飛行時間只由高度決定，所以不選。"
+    },
+    "C": {
+     "select": true,
+     "reason": "敘述錯誤，是答案。兩球初動能相同，但重力對質量較大的甲球作功較多，落地前甲球的動能較大。"
+    },
+    "D": {
+     "select": false,
+     "reason": "敘述正確。兩球都只受重力，加速度都是向下的 $g$，所以不選。"
+    },
+    "E": {
+     "select": false,
+     "reason": "敘述正確。鉛直分量都是 $\\sqrt{2gh}$，和質量、水平初速無關，所以不選。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出兩球初動能相同，就以為落地動能也相同，忘了重力作的功 $mgh$ 和質量成正比。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "multi",
+   "key_idea": "第一張紙牌在滑動，用動摩擦力；第二張以下都靜止，用力的平衡。兩種情況的算法不同。",
+   "steps": [
+    "第一張和第二張之間：第一張受手指下壓 $N$ 和自己的重力 $mg$，兩張紙牌間的正向力是 $N+mg$。",
+    "第一張正在滑動，兩張之間是動摩擦力：$F_{12}=\\mu_\\mathrm{k}(N+mg)$。",
+    "第二張靜止，水平方向合力為零。第一張對它向前的摩擦力，要由第三張對它向後的靜摩擦力抵消：$F_{23}=F_{12}$。",
+    "第二張和第三張之間的正向力是 $N+2mg$，靜摩擦力不超過最大值：$F_{23}\\leq\\mu_\\mathrm{s}(N+2mg)$。",
+    "所以選 (A)(D)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "第二張紙牌靜止，上下兩面受到的水平力必須大小相等、方向相反。"
+    },
+    "B": {
+     "select": false,
+     "reason": "第一、二張之間的正向力只有 $N+mg$；$2mg$ 是第二、三張之間才有的。"
+    },
+    "C": {
+     "select": false,
+     "reason": "第二、三張之間沒有相對滑動，不能用動摩擦力公式。$F_{23}$ 等於 $F_{12}=\\mu_\\mathrm{k}(N+mg)$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "兩張之間是靜摩擦力，大小不超過 $\\mu_\\mathrm{s}$ 乘以正向力 $N+2mg$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "第一張在第二張上滑動，動摩擦力等於 $\\mu_\\mathrm{k}$ 乘以正向力 $N+mg$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到摩擦力就寫 $\\mu$ 乘以正向力。靜摩擦力要先用平衡條件求，$\\mu_\\mathrm{s}$ 乘以正向力只是上限。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ADE",
+    "solver_a": "ADE",
+    "solver_b": "ADE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "multi",
+   "key_idea": "把每個選項寫成表中數據的組合，再逐一比較。只要有一個行星不符合，「越遠越小」就不成立。",
+   "steps": [
+    "令平均距離 $r$、質量 $m$、公轉週期 $T$、自轉週期 $T_0$，全部用和地球的比值計算。",
+    "公轉角速率正比於 $\\frac{1}{T}$。由近到遠 $T$ 越來越大，角速率越來越小，(A) 正確。",
+    "公轉速率正比於 $\\frac{r}{T}$，依序約為 $1.62$、$1.17$、$1$、$0.81$、$0.44$、$0.33$、$0.23$、$0.18$，越來越小，(C) 正確。",
+    "角動量正比於 $\\frac{mr^2}{T}$，依序約為 $0.035$、$0.69$、$1$、$0.14$、$722$、$297$、$64$、$95$，沒有固定趨勢。",
+    "太陽的引力正比於 $\\frac{m}{r^2}$，依序約為 $0.36$、$1.6$、$1$、$0.048$、$12$、$1.0$、$0.039$、$0.019$，也沒有固定趨勢。所以選 (A)(C)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "角速率 $\\omega=\\frac{2\\pi}{T}$，公轉週期隨距離增加，角速率就減小。"
+    },
+    "B": {
+     "select": false,
+     "reason": "自轉週期沒有隨距離增加的趨勢。例如木星的自轉週期 $0.415$ 比地球短，自轉角速率反而比較大。"
+    },
+    "C": {
+     "select": true,
+     "reason": "$\\frac{r}{T}$ 由水星的 $1.62$ 一路降到海王星的 $0.18$。這也符合 $v=\\sqrt{\\frac{GM}{r}}$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "木星的角動量約是地球的 $722$ 倍，但木星離太陽比較遠。角動量也和質量有關。"
+    },
+    "E": {
+     "select": false,
+     "reason": "木星受到的引力約是地球的 $12$ 倍，但木星離太陽比較遠。引力同時由質量和距離決定。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只想到公式裡的距離，忘了角動量和引力都和行星質量有關，而各行星的質量差很多。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AC",
+    "solver_a": "AC",
+    "solver_b": "AC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "multi",
+   "key_idea": "空氣阻力使衛星損失力學能，軌道半徑變小。把每個物理量都寫成軌道半徑 $r$ 的函數，再看 $r$ 變小時怎麼變。",
+   "steps": [
+    "軌道緩慢變小時，每一圈仍可看成圓周運動：$\\frac{GMm}{r^2}=\\frac{mv^2}{r}$，得 $v=\\sqrt{\\frac{GM}{r}}$。$r$ 變小，$v$ 變大。",
+    "動量 $p=mv$，跟著變大。",
+    "角動量 $L=mvr=m\\sqrt{GMr}$，$r$ 變小時變小。也可以想成阻力產生和運動反向的力矩，使角動量減少。",
+    "重力位能 $U=-\\frac{GMm}{r}$，$r$ 變小時更負，也就是變小。",
+    "總力學能 $E=-\\frac{GMm}{2r}$，$r$ 變小時也變小，和阻力作負功相符。所以選 (B)(C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "高度降低後速率 $\\sqrt{\\frac{GM}{r}}$ 變大，動量量值也變大。"
+    },
+    "B": {
+     "select": true,
+     "reason": "$L=m\\sqrt{GMr}$，$r$ 變小時 $L$ 變小。"
+    },
+    "C": {
+     "select": true,
+     "reason": "阻力作負功，力學能轉換成熱，總力學能逐漸變小。"
+    },
+    "D": {
+     "select": false,
+     "reason": "離地高度降低，重力位能是變小，不是變大。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$U=-\\frac{GMm}{r}$，$r$ 越小，$U$ 越負，也就是越小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為有阻力，速率就一定變小。衛星下降時，減少的重力位能一部分變成熱，一部分變成動能，速率反而變大。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCE",
+    "solver_a": "BCE",
+    "solver_b": "BCE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "multi",
+   "key_idea": "干涉來自物質波 $\\lambda=\\frac{h}{p}$，和粒子帶不帶電無關。條紋看不看得清楚，由條紋間距 $\\Delta y=\\frac{\\lambda D}{d}$ 決定。",
+   "steps": [
+    "干涉是波的特徵。電子能產生干涉條紋，表示運動中的電子有波動性，(A) 正確。",
+    "電子能量越高，動量 $p$ 越大，物質波波長 $\\lambda=\\frac{h}{p}$ 越短。",
+    "條紋間距 $\\Delta y=\\frac{\\lambda D}{d}$（$D$ 是狹縫到屏幕的距離，$d$ 是狹縫間距）。$\\lambda$ 變短時，要讓條紋仍然分得開，$d$ 就要縮小，(C) 正確。",
+    "中子也有動量，同樣有物質波，也能產生干涉。所以選 (A)(C)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "干涉是波的特徵，這個實驗是物質波的證據。"
+    },
+    "B": {
+     "select": false,
+     "reason": "封住一條縫，就沒有兩道波可以互相干涉，雙狹縫干涉條紋會消失，只剩單狹縫的繞射分布。"
+    },
+    "C": {
+     "select": true,
+     "reason": "能量越高波長越短，要維持可以分辨的條紋間距，狹縫間距就要越小。"
+    },
+    "D": {
+     "select": false,
+     "reason": "干涉來自波動性，和電荷無關。不帶電的光子、中子也能產生干涉。"
+    },
+    "E": {
+     "select": false,
+     "reason": "中子也有物質波 $\\lambda=\\frac{h}{p}$，波長和狹縫大小配合得當時，同樣會產生干涉。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把電子的干涉想成電子之間的靜電力造成的。就算一次只射出一個電子，累積夠多之後，仍然會出現條紋。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AC",
+    "solver_a": "AC",
+    "solver_b": "AC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "multi",
+   "key_idea": "光從空氣進入水時，頻率和週期不變，波速和波長變小。再把司乃耳定律寫成波速的形式，和選項比較。",
+   "steps": [
+    "頻率由光源決定，折射時不變，所以週期相同：$T_\\mathrm{a}=T_\\mathrm{w}$，(B) 正確。",
+    "折射定律：$\\frac{\\sin\\theta_\\mathrm{a}}{\\sin\\theta_\\mathrm{w}}=\\frac{v_\\mathrm{a}}{v_\\mathrm{w}}=\\frac{\\lambda_\\mathrm{a}}{\\lambda_\\mathrm{w}}$。",
+    "交叉相乘得 $v_\\mathrm{a}\\sin\\theta_\\mathrm{w}=v_\\mathrm{w}\\sin\\theta_\\mathrm{a}$，(D) 正確。",
+    "波長的關係是 $\\lambda_\\mathrm{a}\\sin\\theta_\\mathrm{w}=\\lambda_\\mathrm{w}\\sin\\theta_\\mathrm{a}$，和 (E) 不同。所以選 (B)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "折射時頻率不變，週期也不變，兩者相等。"
+    },
+    "B": {
+     "select": true,
+     "reason": "頻率由光源決定，進入水中後仍相同，所以週期相同。"
+    },
+    "C": {
+     "select": false,
+     "reason": "折射定律用的是正弦，不是餘弦。而且空氣中的波速較大，$\\theta_\\mathrm{a}>\\theta_\\mathrm{w}$，一般不會剛好相等。"
+    },
+    "D": {
+     "select": true,
+     "reason": "由 $\\frac{\\sin\\theta_\\mathrm{a}}{\\sin\\theta_\\mathrm{w}}=\\frac{v_\\mathrm{a}}{v_\\mathrm{w}}$ 交叉相乘得到。"
+    },
+    "E": {
+     "select": false,
+     "reason": "角度的位置寫反了。斜向入射時，$\\lambda_\\mathrm{a}>\\lambda_\\mathrm{w}$ 而且 $\\sin\\theta_\\mathrm{a}>\\sin\\theta_\\mathrm{w}$，左邊一定大於右邊。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $n_\\mathrm{a}\\sin\\theta_\\mathrm{a}=n_\\mathrm{w}\\sin\\theta_\\mathrm{w}$ 裡的 $n$ 直接換成 $v$ 或 $\\lambda$。折射率和波速、波長成反比，換過去時角度要對調。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BD",
+    "solver_a": "BD",
+    "solver_b": "BD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "multi",
+   "key_idea": "兩波源連線上，相鄰節線或相鄰腹線都相距半波長，所以用波源間距 $d$ 和波長 $\\lambda$ 就能數出數目。亮度則看該處水面有沒有起伏。",
+   "steps": [
+    "兩波源同相，連線中點的波程差是零，一定是腹線。",
+    "腹線的波程差是 $n\\lambda$，節線的波程差是 $\\left(n+\\frac{1}{2}\\right)\\lambda$，兩波源之間的波程差都不超過 $d$。",
+    "$d$ 變大，或 $\\lambda$ 變短時，能放進去的節線、腹線就變多，所以 (A) 正確、(B) 錯誤。",
+    "中央有一條腹線，其餘左右對稱，所以腹線有奇數條；節線全部左右成對，有偶數條。兩者數目不可能相同，(C) 錯誤。",
+    "白屏幕的亮暗來自水面起伏：波峰像凸透鏡使光會聚，波谷像凹透鏡使光發散。節線處水面幾乎不動，亮度幾乎不變；腹線處波峰、波谷輪流經過，亮度一直改變。所以選 (A)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "兩波源之間的節線數目由 $\\frac{d}{\\lambda}$ 決定，增加波源間距可以使節線變多。"
+    },
+    "B": {
+     "select": false,
+     "reason": "波長越長，相鄰腹線的間隔 $\\frac{\\lambda}{2}$ 越大，兩波源之間能容納的腹線越少。"
+    },
+    "C": {
+     "select": false,
+     "reason": "兩波源同相時，中央是腹線，腹線有奇數條，節線有偶數條，數目不會相同。"
+    },
+    "D": {
+     "select": true,
+     "reason": "節線上的兩波完全相消，水面幾乎保持平靜，透過的光也幾乎不變。"
+    },
+    "E": {
+     "select": false,
+     "reason": "腹線上的水面振動最大，波峰、波谷輪流經過，亮度會隨時間明暗交替。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為腹線一直是亮紋、節線一直是暗紋。這是光的干涉條紋；水波槽的亮暗由水面的形狀決定，腹線處會忽明忽暗。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AD",
+    "solver_a": "AD",
+    "solver_b": "AD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "constructed",
+   "key_idea": "題幹說這個反應屬於 $\\beta$ 衰變的一種，而且產生微中子。想想哪一種基本交互作用負責 $\\beta$ 衰變。",
+   "steps": [
+    "四種基本交互作用是重力、電磁、強、弱交互作用。",
+    "質子變成中子，並放出正電子和微中子（$\\mathrm{p\\rightarrow n+e^++\\nu_e}$），這種粒子種類的轉變由弱交互作用負責。中子的質量比質子大，單獨一個質子不會自行這樣轉變；核融合時質子和中子結合會放出能量，才補足所需。",
+    "所以答案是弱交互作用（弱力）。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "弱交互作用（弱力）。",
+     "scoring_points": [
+      {
+       "points": 2,
+       "text": "寫出「弱交互作用」或「弱力」。寫成強交互作用、核力都不對。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "看到「核融合」就寫強交互作用。強交互作用負責把質子、中子束縛成原子核，但不會產生微中子。題目問的是產生微中子的反應。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "弱交互作用",
+    "solver_b": "弱交互作用",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：弱交互作用。三人相同。"
+    },
+    {
+     "severity": "resolved",
+     "detail": "原詳解寫「這個質子不是自由質子」，說法不正確。已改為單獨的質子不會自行轉變，由核融合放出的能量補足，結論不變。"
+    }
+   ]
+  },
+  {
+   "no": 21,
+   "type": "constructed",
+   "key_idea": "從物質波的關係 $p=\\frac{h}{\\lambda}$ 出發，用 $c=f\\lambda$ 換掉波長，再用 $E=hf$ 化簡。",
+   "steps": [
+    "光子的動量和波長的關係，與物質波相同：$p=\\frac{h}{\\lambda}$。",
+    "電磁波的波速等於頻率乘以波長：$c=f\\lambda$，所以 $\\lambda=\\frac{c}{f}$。",
+    "代入得 $p=\\frac{h}{c/f}=\\frac{hf}{c}$。",
+    "再用 $E=hf$，得 $p=\\frac{E}{c}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 4,
+     "answer": "由物質波關係，光子動量 $p=\\frac{h}{\\lambda}$。\n因為 $c=f\\lambda$，所以 $\\lambda=\\frac{c}{f}$。\n代入得 $p=\\frac{hf}{c}$。\n又 $E=hf$，所以 $p=\\frac{hf}{c}=\\frac{E}{c}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 $p=\\frac{h}{\\lambda}$。"
+      },
+      {
+       "points": 1,
+       "text": "用 $c=f\\lambda$ 把 $\\lambda$ 換成 $\\frac{c}{f}$。"
+      },
+      {
+       "points": 2,
+       "text": "得到 $p=\\frac{hf}{c}$ 或 $p=\\frac{E}{c}$，而且式中只用題目給的符號。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "用 $p=mv$ 或 $E=\\frac{1}{2}mv^2$ 推導。光子沒有靜止質量，這兩個公式都不能用。另外，最後的式子不能留著題目沒給的 $\\lambda$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$p=\\frac{h}{\\lambda}=\\frac{hf}{c}=\\frac{E}{c}$",
+    "solver_b": "$p=\\frac{h}{\\lambda}$、$\\lambda=\\frac{c}{f}$，故 $p=\\frac{hf}{c}=\\frac{E}{c}$",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：$p=\\frac{h}{\\lambda}=\\frac{hf}{c}=\\frac{E}{c}$。三人相同。"
+    }
+   ]
+  },
+  {
+   "no": 22,
+   "type": "multi",
+   "key_idea": "管內水銀面上方是真空時，水銀柱高只由大氣壓決定。先用 $H-h$ 是否大於零，判斷有沒有真空。",
+   "steps": [
+    "$H-h=5$，大於零，表示管內水銀面上方有 $5\\ \\mathrm{cm}$ 的真空。",
+    "槽中液面和管內同高處的壓力相等：大氣壓等於水銀柱的壓力，所以 $h=76$，$H=76+5=81$。",
+    "把管子拉高 $10$：$H=91$，只是真空變長，$h$ 仍然是 $76$。",
+    "把管子降低 $10$：$H=71$，小於 $76$，大氣壓足以把水銀壓到管頂，水銀充滿整支管子，所以 $h=H=71$。",
+    "所以選 (B)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$H=h+5=81$，大於 $76$。"
+    },
+    "B": {
+     "select": true,
+     "reason": "上方是真空，水銀柱的壓力等於 $1$ 個標準大氣壓，$h=76$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$76$ 是 $h$，不是 $H$；$H=81$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$h$ 已經由大氣壓固定為 $76$。拉高試管只會增加真空的長度，$h$ 不變。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$H$ 變成 $71$，小於 $76$，水銀充滿試管，此時 $H=h=71$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為水銀柱會跟著管子一起升高。只有在 $H$ 小於 $76$、管內全滿時，$h$ 才會跟著 $H$ 改變。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BE",
+    "solver_a": "BE",
+    "solver_b": "BE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "constructed",
+   "key_idea": "先判斷上拉前後管內水銀柱的實際高度，再計算水銀柱的重力位能差。要注意 $H=80$ 時，水銀柱只有 $76$ 公分。",
+   "steps": [
+    "上拉前 $H=70$，小於 $76$，水銀充滿試管，水銀柱高 $h_1=70\\ \\mathrm{cm}=0.70\\ \\mathrm{m}$。",
+    "上拉後 $H=80$，大於 $76$，管頂出現真空，水銀柱高 $h_2=76\\ \\mathrm{cm}=0.76\\ \\mathrm{m}$。",
+    "以槽中液面為位能零點。高 $h$ 的水銀柱質量是 $\\rho Ah$，質心高度是 $\\frac{h}{2}$，所以 $U=\\rho Ah\\cdot g\\cdot\\frac{h}{2}=\\frac{1}{2}\\rho Agh^2$。",
+    "換算單位：$\\rho=1.36\\times10^4\\ \\mathrm{kg/m^3}$，$A=5\\times10^{-4}\\ \\mathrm{m^2}$，$\\rho Ag=68\\ \\mathrm{N/m}$。",
+    "位能變化：$\\Delta U=\\frac{1}{2}\\times68\\times(0.76^2-0.70^2)=34\\times0.0876\\approx2.98\\ \\mathrm{J}$。",
+    "換個方法檢查：等於把 $6\\ \\mathrm{cm}$ 高的水銀（質量 $0.408\\ \\mathrm{kg}$）由槽中液面移到平均高度 $73\\ \\mathrm{cm}$，$0.408\\times10\\times0.73\\approx2.98\\ \\mathrm{J}$，結果相同。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 6,
+     "answer": "$1$ 大氣壓可支撐 $76\\ \\mathrm{cm}$ 的水銀柱。\n上拉前：$H=70<76$，水銀充滿試管，$h_1=0.70\\ \\mathrm{m}$。\n上拉後：$H=80>76$，管頂為真空，$h_2=0.76\\ \\mathrm{m}$。\n以槽中液面為零位面，水銀柱的位能為 $U=(\\rho Ah)g\\frac{h}{2}=\\frac{1}{2}\\rho Agh^2$。\n$\\Delta U=\\frac{1}{2}\\rho Ag(h_2^2-h_1^2)=\\frac{1}{2}\\times(1.36\\times10^4)\\times(5\\times10^{-4})\\times10\\times(0.76^2-0.70^2)\\approx2.98\\ \\mathrm{J}$\n水銀的位能增加約 $2.98\\ \\mathrm{J}$（約 $3.0\\ \\mathrm{J}$）。",
+     "scoring_points": [
+      {
+       "points": 2,
+       "text": "判斷出上拉前水銀柱高 $70\\ \\mathrm{cm}$、上拉後 $76\\ \\mathrm{cm}$（不是 $80\\ \\mathrm{cm}$）。"
+      },
+      {
+       "points": 2,
+       "text": "用質心高度列出位能 $\\frac{1}{2}\\rho Agh^2$，或用「$6\\ \\mathrm{cm}$ 的水銀移到平均高度 $73\\ \\mathrm{cm}$」列式。"
+      },
+      {
+       "points": 2,
+       "text": "單位換算正確，算出約 $2.98\\ \\mathrm{J}$，並說明位能增加。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把上拉後的水銀柱高當成 $80\\ \\mathrm{cm}$。另一個常見錯誤是把整段水銀都當成上升了 $10\\ \\mathrm{cm}$，用 $mg\\times0.10$ 計算；或直接用水銀柱高度計算位能，忘了要用質心高度 $\\frac{h}{2}$。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "增加約 $2.98\\ \\mathrm{J}$",
+    "solver_b": "$\\frac{1}{2}\\rho Ag(0.76^2-0.70^2)$，增加約 $2.98\\ \\mathrm{J}$",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：水銀位能增加約 $2.98\\ \\mathrm{J}$。三人相同。"
+    }
+   ]
+  },
+  {
+   "no": 24,
+   "type": "multi",
+   "key_idea": "先由磁極決定磁場方向，再對線圈兩條徑向邊用 $\\overrightarrow{F}=I\\overrightarrow{L}\\times\\overrightarrow{B}$。線圈固定不動，磁鐵盤受到的是反作用力。",
+   "steps": [
+    "下磁鐵盤的 N 極上方，磁場由下往上，俯視時是射出紙面；S 極上方的磁場向下，是射入紙面。",
+    "由圖10的箭號，外弧的電流由 S 極側流向 N 極側，內弧由 N 極側流回 S 極側。所以電流是逆時針：N 極上的徑向邊電流向內，S 極上的徑向邊電流向外。",
+    "用右手定則：N 極上的邊，電流向內、磁場射出紙面，受力沿逆時針的切線方向；S 極上的邊，電流和磁場都反向，受力仍沿逆時針的切線方向。兩個力的效果相加。",
+    "兩段圓弧也受力，但每一小段的受力都沿著該處的半徑方向，對轉軸不產生力矩，不影響轉動方向。線圈左右對稱，N 極側和 S 極側的徑向分力互相抵消，合力沒有徑向分量。因此合力 $\\overrightarrow{F}$ 沿切線方向，垂直於線圈所在處的徑向 $\\hat{r}$。",
+    "線圈受力是逆時針方向，但線圈盤固定。依牛頓第三定律，磁鐵盤受到順時針方向的反作用力，由靜止開始順時針轉動。所以選 (C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "兩條徑向邊的電流相反，磁場也相反，受力同向而相加，合力不是零。"
+    },
+    "B": {
+     "select": false,
+     "reason": "徑向分力互相抵消，合力沿切線方向，不平行於 $\\hat{r}$。"
+    },
+    "C": {
+     "select": true,
+     "reason": "合力沿切線方向，和徑向 $\\hat{r}$ 垂直。圖10把 $\\hat{r}$ 畫在正上方，但它代表徑向，判斷時要用線圈所在處的徑向。"
+    },
+    "D": {
+     "select": false,
+     "reason": "逆時針是線圈受力的方向。線圈盤固定，會轉的是磁鐵盤，它受到的是反作用力。"
+    },
+    "E": {
+     "select": true,
+     "reason": "線圈受力為逆時針，磁鐵盤受到的反作用力為順時針，所以順時針轉動。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "求出線圈受力是逆時針，就直接選逆時針轉動。題幹寫「磁鐵盤受 $\\overrightarrow{F}$ 的作用」，但 $\\overrightarrow{F}$ 是線圈受的力，磁鐵盤受的是大小相等、方向相反的力。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CE",
+    "solver_a": "CE",
+    "solver_b": "CE",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：CE。三人相同，也和官方答案相同。"
+    }
+   ]
+  },
+  {
+   "no": 25,
+   "type": "single",
+   "key_idea": "看線圈框內 N 極和 S 極的面積怎麼隨時間改變。面積隨轉角均勻變化，所以磁通量是直線增減；再用一個磁極的張角決定時間刻度。",
+   "steps": [
+    "八個磁極平分一圈，每個磁極和線圈的張角都是 $\\frac{2\\pi}{8}=\\frac{\\pi}{4}$。",
+    "$t=0$ 時，N、S 面積各半，磁通量互相抵消，$\\Phi=0$。",
+    "磁鐵盤逆時針轉動，右側的 S 極轉進線圈，左側的 N 極轉出。S 極的面積越來越大，以 N 極的磁通量為正，$\\Phi$ 由零開始往負的方向變化。",
+    "轉過半個磁極 $\\frac{\\pi}{8}$，也就是 $t=\\frac{\\pi}{8\\omega}$ 時，線圈完全和 S 極重疊，$\\Phi$ 達到負的最大量值。",
+    "繼續轉，下一個 N 極立刻開始進入線圈，所以圖線馬上折返，沒有平坦的一段。$t=\\frac{\\pi}{4\\omega}$ 時回到零，$t=\\frac{3\\pi}{8\\omega}$ 時達到正的最大值，$t=\\frac{\\pi}{2\\omega}$ 時再回到零。",
+    "這是週期 $\\frac{\\pi}{2\\omega}$ 的三角波，選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "由零開始線性下降，在 $\\frac{\\pi}{8\\omega}$ 達到最低點後立刻折返，形狀和時間刻度都符合。"
+    },
+    "B": {
+     "select": false,
+     "reason": "形狀對，但時間刻度多了一倍。轉半個磁極只要轉 $\\frac{\\pi}{8}$，不是 $\\frac{\\pi}{4}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$t=0$ 時 N、S 面積相等，$\\Phi$ 應該是零。線圈和磁極一樣大，也不會有磁通量不變的平坦段。"
+    },
+    "D": {
+     "select": false,
+     "reason": "起點不是零，有不該出現的平坦段，時間刻度也多了一倍。"
+    },
+    "E": {
+     "select": false,
+     "reason": "磁極面積是逐漸轉進線圈的，磁通量不會突然跳變。感應電動勢才是正負交替的方波，而且跳變發生在磁通量折返的 $\\frac{\\pi}{8\\omega}$、$\\frac{3\\pi}{8\\omega}$，時刻也和這個圖不同。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把磁通量和感應電動勢的圖形弄混。磁通量是三角波，它的變化率才是方波，所以感應電動勢是正負交替的定值。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "最大磁通量發生在線圈和一個磁極完全重疊時。磁通量是直線變化，感應電動勢的量值就是直線的斜率，功率再用 $\\frac{\\varepsilon^2}{R}$ 計算。",
+   "steps": [
+    "一個扇形的面積是圓環的八分之一：$A=\\frac{\\pi(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$。",
+    "（a）線圈和磁極完全重疊時磁通量最大：$\\Phi_\\mathrm{M}=BA=\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$。",
+    "（b）由第25題，磁通量在 $\\Delta t=\\frac{\\pi}{8\\omega}$ 內由零均勻變到 $\\Phi_\\mathrm{M}$，所以 $\\varepsilon_\\mathrm{M}=\\frac{\\Phi_\\mathrm{M}}{\\Delta t}=\\frac{8\\omega}{\\pi}\\cdot\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}=B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$。",
+    "用另一個方法檢查：一條徑向邊相對於磁場轉動，電動勢是 $\\frac{1}{2}B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$。兩條邊在相反的磁極上，電動勢相加，正好是兩倍，結果相同。",
+    "（c）題目只給線圈電阻 $R$，沒有外接負載，所以把 $R$ 當成迴路的總電阻，電流最大為 $I_\\mathrm{M}=\\frac{\\varepsilon_\\mathrm{M}}{R}$。最大功率 $P_\\mathrm{M}=I_\\mathrm{M}\\varepsilon_\\mathrm{M}=\\frac{\\varepsilon_\\mathrm{M}^2}{R}=\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "a",
+     "points": 2,
+     "answer": "線圈與一個磁極完全重疊時，磁通量最大。\n扇形面積 $A=\\frac{1}{8}(\\pi r_\\mathrm{O}^2-\\pi r_\\mathrm{I}^2)$\n$\\Phi_\\mathrm{M}=BA=\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "扇形面積是圓環面積的八分之一。"
+      },
+      {
+       "points": 1,
+       "text": "寫出 $\\Phi_\\mathrm{M}=\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$。"
+      }
+     ]
+    },
+    {
+     "label": "b",
+     "points": 3,
+     "answer": "磁通量隨時間直線變化，由 $0$ 變到量值 $\\Phi_\\mathrm{M}$ 需時 $\\Delta t=\\frac{\\pi/8}{\\omega}=\\frac{\\pi}{8\\omega}$。\n$\\varepsilon_\\mathrm{M}=\\left|\\frac{\\Delta\\Phi}{\\Delta t}\\right|=\\frac{\\Phi_\\mathrm{M}}{\\pi/(8\\omega)}=B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出法拉第定律 $\\varepsilon=\\left|\\frac{\\Delta\\Phi}{\\Delta t}\\right|$，或導線切割磁場的電動勢。"
+      },
+      {
+       "points": 1,
+       "text": "磁通量變化 $\\Phi_\\mathrm{M}$ 所需的時間 $\\frac{\\pi}{8\\omega}$ 正確；用切割磁場的方法時，是兩條徑向邊的電動勢相加。"
+      },
+      {
+       "points": 1,
+       "text": "得到 $\\varepsilon_\\mathrm{M}=B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$。"
+      }
+     ]
+    },
+    {
+     "label": "c",
+     "points": 3,
+     "answer": "題目沒有外接負載，迴路的總電阻就是線圈電阻 $R$，電流最大為 $I_\\mathrm{M}=\\frac{\\varepsilon_\\mathrm{M}}{R}$，最大功率為\n$P_\\mathrm{M}=\\frac{\\varepsilon_\\mathrm{M}^2}{R}=\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 $P=\\frac{\\varepsilon^2}{R}$，或 $P=I\\varepsilon$ 與 $I=\\frac{\\varepsilon}{R}$。"
+      },
+      {
+       "points": 2,
+       "text": "代入（b）的結果，得到 $\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$；括號的平方不能漏掉。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把扇形面積寫成整個圓環 $\\pi(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$，忘了除以 $8$；或把磁通量當成正弦函數，用 $\\omega\\Phi_\\mathrm{M}$ 計算電動勢。這題的磁通量是三角波，要用直線的斜率。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "（a）$\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$；（b）$B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$；（c）$\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$",
+    "solver_b": "（a）$\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$；（b）$B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$；（c）$\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：（a）$\\frac{\\pi B(r_\\mathrm{O}^2-r_\\mathrm{I}^2)}{8}$；（b）$B\\omega(r_\\mathrm{O}^2-r_\\mathrm{I}^2)$；（c）$\\frac{B^2\\omega^2(r_\\mathrm{O}^2-r_\\mathrm{I}^2)^2}{R}$。三人相同。"
+    },
+    {
+     "severity": "resolved",
+     "detail": "（c）題目沒有提到外接負載，可用的符號也只有線圈電阻 $R$，所以 $R$ 就是迴路總電阻。三位解題者都這樣判斷，得 $\\frac{\\varepsilon_\\mathrm{M}^2}{R}$。"
+    }
+   ]
+  }
+ ]
+}
