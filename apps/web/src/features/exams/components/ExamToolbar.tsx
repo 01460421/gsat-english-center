@@ -25,8 +25,10 @@ const WARN_AT_SEC = [600, 300, 60];
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */
 export function submitAttempt(store: AttemptStore, exam: Exam, reason: 'manual' | 'timeout'): void {
-  const score = scoreExam(exam, store.getState().answers);
-  store.submit(reason, { earned: score.earned, autoMax: score.autoMax });
+  store.submit(reason, (answers) => {
+    const score = scoreExam(exam, answers);
+    return { earned: score.earned, autoMax: score.autoMax };
+  });
 }
 
 /**
@@ -38,26 +40,38 @@ export function AttemptTimer({ onTimeout, waitForFirstAnswer = false }: { onTime
   const limit = useAttemptSelector((s) => s.timeLimitSec);
   const submitted = useAttemptSelector((s) => s.submittedAt !== null);
   const storedElapsed = useAttemptSelector((s) => s.elapsedSec);
-  const hasAnswers = useAttemptSelector((s) => Object.keys(s.answers).length > 0);
+  const hasAnswers = useAttemptSelector((s) => Object.keys(s.answers).length > 0 || s.revealed.length > 0);
   const [answeredOnce, setAnsweredOnce] = useState(hasAnswers);
   if (hasAnswers && !answeredOnce) setAnsweredOnce(true);
   const waiting = waitForFirstAnswer && !answeredOnce && !submitted;
   const [elapsed, setElapsed] = useState(storedElapsed);
   const [announcement, setAnnouncement] = useState('');
+  // 另一個分頁清除後重新開始時，這裡會換成新的一次作答：計時跟著重來。
+  const attempt = useAttemptSelector((s) => s.startedAt);
 
   useEffect(() => {
     if (submitted || waiting) return;
-    const base = store.getState().elapsedSec;
-    const startedAt = Date.now();
-    const now = () => base + Math.floor((Date.now() - startedAt) / 1000);
-    const flush = () => store.setElapsed(now());
+    let base = store.getState().elapsedSec;
+    const openedAt = Date.now();
+    const clock = () => base + Math.floor((Date.now() - openedAt) / 1000);
+    const now = () => {
+      // 另一個分頁也在計時、而且走得比較前面：從那裡接著算。
+      if (store.getState().startedAt === attempt) base += Math.max(0, store.getState().elapsedSec - clock());
+      return limit === null ? clock() : Math.min(clock(), limit);
+    };
+    const flush = () => store.setElapsed(now(), attempt);
+    let before = limit === null ? 0 : limit - base;
     const tick = () => {
-      const sec = limit === null ? now() : Math.min(now(), limit);
+      store.setElapsed(now(), attempt);
+      const state = store.getState();
+      if (state.startedAt !== attempt || state.submittedAt !== null) return;
+      const sec = now();
       setElapsed(sec);
-      store.setElapsed(sec);
       if (limit === null) return;
       const remaining = limit - sec;
-      const warn = WARN_AT_SEC.find((w) => remaining === w);
+      // 瀏覽器忙或分頁在背景時會跳過幾秒：看有沒有跨過那個時間，不要求剛好等於。
+      const warn = WARN_AT_SEC.findLast((w) => before > w && remaining <= w && remaining > 0);
+      before = remaining;
       if (warn !== undefined) setAnnouncement(`剩下 ${warn / 60} 分鐘`);
       if (remaining <= 0) onTimeout();
     };
@@ -68,7 +82,7 @@ export function AttemptTimer({ onTimeout, waitForFirstAnswer = false }: { onTime
       window.removeEventListener('pagehide', flush);
       flush();
     };
-  }, [store, limit, submitted, waiting, onTimeout]);
+  }, [store, attempt, limit, submitted, waiting, onTimeout]);
 
   const shown = submitted || waiting ? storedElapsed : elapsed;
   const remaining = limit === null ? null : Math.max(0, limit - shown);

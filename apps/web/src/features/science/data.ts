@@ -15,7 +15,10 @@ export interface SciencePaperSummary {
   exam: 'gsat' | 'ast';
   subject: ScienceSubject;
   year: number;
+  /** regular；makeup＝補考。 */
   session: string;
+  /** 'pre108'＝101–110 學年度的指定科目考試（舊課程）。 */
+  curriculum?: string;
   title: string;
   time_minutes: number;
   full_score: number;
@@ -28,7 +31,7 @@ export interface SciencePaperSummary {
   manual_max: number;
   has_stats: boolean;
   solution_count: number;
-  /** 領域 → 題數；單元 → 題數（一題有幾個單元就各算一次）。 */
+  /** 領域 → 題數；主題 → 題數（一題有幾個主題就各算一次；超出現行課程的題目不算）。 */
   fields: Record<string, number>;
   units: Record<string, number>;
 }
@@ -39,15 +42,17 @@ export interface ScienceIndex {
   papers: SciencePaperSummary[];
 }
 
-/** 前端的詳解：去掉解題核對紀錄；checked＝兩次獨立解題的結果一致。 */
+/** 前端的詳解：去掉解題核對紀錄；checked＝可以寫「已獨立驗算」；disputed＝有疑義、還沒有定論的選項；pending＝其他還沒確認完的詳解。 */
 export type ScienceSiteSolution = Pick<ScienceSolution, 'no' | 'type' | 'key_idea' | 'steps' | 'options' | 'parts' | 'common_mistake'> & {
   level: ScienceDifficultyLevel;
   checked: boolean;
+  disputed?: string[];
+  pending?: true;
 };
 export type ScienceSolutionMap = Readonly<Record<string, ScienceSiteSolution>>;
 
-/** 和 scripts/lib/science-data.mjs 相同。 */
-export const SCIENCE_PAPER_ID_PATTERN = /^(?:gsat-nat|ast-(?:phy|chem|bio))-\d{2,3}$/;
+/** 和 scripts/lib/science-data.mjs 相同；結尾的 r 是補考（109r）。 */
+export const SCIENCE_PAPER_ID_PATTERN = /^(?:gsat-nat-\d{2,3}|ast-(?:phy|chem|bio)-\d{2,3}r?)$/;
 
 function isScienceIndex(body: unknown): body is ScienceIndex {
   return isRecord(body) && typeof body.version === 'string' && Array.isArray(body.papers);

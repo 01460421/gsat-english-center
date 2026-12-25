@@ -371,7 +371,7 @@ describe('提示與估計', () => {
     for (const re of [/Choose at most one, by its exact id in item_ref/, /Never say or hint which option is correct/, /why the chosen option was tempting/, /do not state the key/i, /this chat has no website data/, /say so honestly/, /Discourse logic/, /Sentence structure/, /Collocation/]) expect(t).toMatch(re);
   });
 
-  it('還沒作答的題目只有一套規則；考試壓力不算離題；社會、自然歷屆試題有頁面也有代碼', () => {
+  it('還沒作答的題目只有一套規則；考試壓力不算離題；社會、國文、自然歷屆試題有頁面也有代碼', () => {
     const t = chatSystemText();
     expect(t).toContain('exception: a website question whose Result in <student_answer> is correct or wrong');
     expect(t).not.toMatch(/in either mode, unless/);
@@ -380,7 +380,8 @@ describe('提示與估計', () => {
     expect(JSON.stringify(outgoingJsonSchema(chatOutputSchema, { inlineRefs: true }))).toContain('exam stress');
     expect(t).toMatch(/- social 做社會歷屆試題/);
     expect(t).toMatch(/- science 做自然歷屆試題/);
-    expect(t).not.toMatch(/no practice pages for (?:social|science)/);
+    expect(t).toMatch(/- chinese 做國文歷屆試題/);
+    expect(t).not.toMatch(/no practice pages/);
   });
 
   it('最長的合法輸入不超過 inputTokensEstimate（estimateTokens 是保守估計），而且沒有高估太多', () => {

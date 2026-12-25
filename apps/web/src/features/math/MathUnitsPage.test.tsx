@@ -1,6 +1,6 @@
 /**
- * 依單元練習（/math/units）的整合測試（迷你卷子 testFixtures.ts）：清單、同一頁兩卷題號相同時互不影響、看答案只下載那一卷的詳解、
- * 篩選、自評、重做只清這個單元、整份卷子的作答不受影響、找不到單元。
+ * 依主題挑歷屆題（/math/units）的整合測試（迷你卷子 testFixtures.ts）：清單、同一頁兩卷題號相同時互不影響、看答案只下載那一卷的詳解、
+ * 篩選、自評、重做只清這個主題、整份卷子的作答不受影響、找不到主題。
  */
 import type { MathUnitItem } from '@gsat/shared';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
@@ -14,6 +14,7 @@ import MathUnitsPage from './MathUnitsPage';
 import { MINI_AST, MINI_MATH, MINI_SOLUTIONS, jsonResponse } from './testFixtures';
 import { prepareMathDom } from './testSetup';
 
+const PAPER_105: MathPaper = { ...MINI_AST, id: 'ast-matha-105', era: '舊課綱', year: 105 };
 const PAPER_B: MathPaper = { ...MINI_MATH, id: 'gsat-mathb-115', subject: 'math_b' };
 
 const row = (paper: string, no: number, over: Partial<MathUnitItem>): MathUnitItem => ({ paper, no, label: String(no), type: 'single', units: ['real_numbers'], rate: null, level: null, scope: null, ...over });
@@ -22,6 +23,8 @@ const ITEMS: MathUnitItem[] = [
   row('gsat-matha-115', 5, { type: 'constructed', level: '進階練習' }),
   row('gsat-mathb-115', 1, { rate: 0.25, level: '超越頂標', scope: 'partial' }),
   row('ast-matha-111', 13, { type: 'constructed', units: ['integrals'], level: '進階練習' }),
+  row('ast-matha-105', 13, { type: 'constructed', units: ['derivative_apps'], scope: 'out' }),
+  row('ast-matha-111', 13, { type: 'constructed', units: ['derivative_apps'] }),
 ];
 
 const WAIT = { timeout: 5000 };
@@ -70,6 +73,7 @@ beforeEach(() => {
       if (url.endsWith('/math/gsat-matha-115.json')) return jsonResponse(MINI_MATH);
       if (url.endsWith('/math/gsat-mathb-115.json')) return jsonResponse(PAPER_B);
       if (url.endsWith('/math/ast-matha-111.json')) return jsonResponse(MINI_AST);
+      if (url.endsWith('/math/ast-matha-105.json')) return jsonResponse(PAPER_105);
       if (url.endsWith('/math/solutions/gsat-matha-115.json')) return jsonResponse(MINI_SOLUTIONS);
       return new Response('not found', { status: 404 });
     }),
@@ -78,11 +82,11 @@ beforeEach(() => {
 
 afterEach(() => clearDataCache());
 
-describe('單元清單', () => {
+describe('主題清單', () => {
   it('列出題數與平均答對率；選考科寫進網址；只下載題目索引', async () => {
     const user = userEvent.setup();
     await renderAt('/math/units');
-    expect(screen.getByRole('heading', { level: 1, name: '數學：依單元練習' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: '數學：依主題挑歷屆題' })).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: /^實數與指數\s*平均全國答對率 53%\s*3 題$/ })).toHaveAttribute('href', '/math/units?unit=real_numbers');
     await user.click(screen.getByRole('radio', { name: '數學甲' }));
     expect(screen.getByTestId('where')).toHaveTextContent('/math/units?subject=ast-a');
@@ -93,7 +97,7 @@ describe('單元清單', () => {
   });
 });
 
-describe('一個單元', () => {
+describe('一個主題', () => {
   it('兩卷的第 1 題各自作答；看答案只下載那一卷的詳解；整份卷子的作答不變', async () => {
     const user = userEvent.setup();
     startMathAttempt('gsat-matha-115', 'practice', null).setAnswer('1', '5');
@@ -112,13 +116,13 @@ describe('一個單元', () => {
     expect(await within(a).findByText('AI 撰寫・已獨立驗算', {}, WAIT)).toBeInTheDocument();
     expect(within(b).getByRole('button', { name: '看答案與詳解' })).toBeInTheDocument();
     expect(requested.filter((r) => r.startsWith('solutions/'))).toEqual(['solutions/gsat-matha-115.json']);
-    expect(await screen.findByText(/這個單元看過 1／3 題；選擇（填）題 1 題中答對 1 題/)).toBeInTheDocument();
+    expect(await screen.findByText(/這個主題的歷屆題看過 1／3 題；選擇（填）題 1 題中答對 1 題/)).toBeInTheDocument();
 
     expect(loadMathAttempt(UNIT_ATTEMPT_ID)).toMatchObject({ answers: { 'gsat-matha-115:1': '2' }, revealed: ['gsat-matha-115:1'] });
     expect(window.localStorage.getItem(mathAttemptKey('gsat-matha-115'))).toBe(before);
   });
 
-  it('題組只列出一部分時說明清楚；非選擇題看完詳解後自評；重做只清這個單元', async () => {
+  it('題組只列出一部分時說明清楚；非選擇題看完詳解後自評；重做只清這個主題', async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(mathAttemptKey(UNIT_ATTEMPT_ID), JSON.stringify({ ...startMathAttempt(UNIT_ATTEMPT_ID, 'practice', null).getState(), revealed: ['ast-matha-111:13'] }));
     await renderAt('/math/units?unit=real_numbers&subject=a');
@@ -129,12 +133,22 @@ describe('一個單元', () => {
     await user.selectOptions(within(q5).getByRole('combobox', { name: '自評分數' }), '6');
     expect(loadSelfScores(UNIT_ATTEMPT_ID)).toEqual({ 'gsat-matha-115:5': 6 });
 
-    await user.click(screen.getByRole('button', { name: '重做這個單元' }));
+    await user.click(screen.getByRole('button', { name: '重做這個主題' }));
     expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
     await user.click(screen.getByRole('button', { name: '確定清除' }));
     expect(loadMathAttempt(UNIT_ATTEMPT_ID)?.revealed).toEqual(['ast-matha-111:13']);
     expect(loadSelfScores(UNIT_ATTEMPT_ID)).toEqual({});
     expect(within(await card(/^115 數A 第 5 題$/)).getByRole('button', { name: '看答案與詳解' })).toBeInTheDocument();
+  });
+
+  it('舊課綱超出範圍的題目註明分科測驗；選「只列現行範圍」後不列，寫進網址', async () => {
+    const user = userEvent.setup();
+    await renderAt('/math/units?unit=derivative_apps');
+    expect(await screen.findByText(/現行分科測驗不考/, {}, WAIT)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: /^只列現行範圍\s*1$/ }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/math/units?unit=derivative_apps&scope=in');
+    expect(screen.queryByText(/現行分科測驗不考/)).toBeNull();
+    expect(await card(/^111 數甲 第 13 題$/)).toBeInTheDocument();
   });
 
   it('依考科、難度篩選；沒有符合的題目可以一次清掉條件', async () => {
@@ -150,13 +164,13 @@ describe('一個單元', () => {
     expect(within(screen.getByRole('combobox', { name: '考科' })).getAllByRole('option').map((o) => o.textContent)).toEqual(['全部考科', '數學B（1 題）']);
 
     await renderAt('/math/units?unit=integrals&subject=a');
-    await clickToLoad(await screen.findByRole('button', { name: '列出這個單元的全部題目' }));
+    await clickToLoad(await screen.findByRole('button', { name: '列出這個主題的全部題目' }));
     expect(await card(/^111 數甲 第 13 題$/)).toBeInTheDocument();
   });
 
-  it('找不到的單元代碼：說明並回到清單', async () => {
+  it('找不到的主題代碼：說明並回到清單', async () => {
     await renderAt('/math/units?unit=nope');
-    expect(screen.getByRole('heading', { level: 1, name: '找不到這個單元' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '看全部單元' })).toHaveAttribute('href', '/math/units');
+    expect(screen.getByRole('heading', { level: 1, name: '找不到這個主題' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '看全部主題' })).toHaveAttribute('href', '/math/units');
   });
 });

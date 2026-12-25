@@ -7,6 +7,7 @@
  *
  * 附題目（about）：預扣之前先確認讀得到那一題（requireAbout），讀不到就拒絕，不會讓學生等到一則沒看到題目的回答。沒附題目時這裡完全
  * 不讀站內資料，所以站內資料壞掉不擋一般提問。候選題在 consumer 才挑（chat/consumer.ts）。
+ * 單元題（unit:，docs/design/tutor.md §9）：AI_TUTOR 對這位使用者開放時才收，否則和不認得的代號一樣是 400。
  */
 import {
   AI_ERROR_MESSAGES,
@@ -34,11 +35,12 @@ import { checkZhText } from '../assist/subjects/chinese/question';
 import { requireUser } from '../auth/session';
 import type { AppEnv } from '../env';
 import { ApiError } from '../errors';
-import { chatAccess } from '../features';
+import { chatAccess, tutorAccess } from '../features';
 import { nowSeconds } from '../time';
-import { chatRefJson, listThreads, queuedMeta, requireThread, storedMode, threadNotFound, toThreadDetail, toThreadSummary } from './repo';
-import { createThreadSchema, sendMessageSchema } from './schemas';
-import { loadCandidate } from './teach';
+import { CHAT_TEMPLATE_VERSION, CHAT_TUTOR_TEMPLATE_VERSION } from './prompt';
+import { aboutKey, chatRefJson, listThreads, queuedMeta, requireThread, storedMode, threadNotFound, toThreadDetail, toThreadSummary } from './repo';
+import { createThreadSchema, createThreadTutorSchema, sendMessageSchema, sendMessageTutorSchema } from './schemas';
+import { readableAbout } from './teach';
 
 export const chatRoutes = new Hono<AppEnv>();
 
@@ -89,7 +91,12 @@ function roundsError(): ApiError {
 
 /** 附了題目就先確認讀得到（同 prepareTeach 的 about）；讀不到時不預扣、不建立任何東西。 */
 async function requireAbout(c: Context<AppEnv>, about: ChatAbout | null): Promise<void> {
-  if (about && !(await loadCandidate(c.var.siteData, about.ref))) {
+  if (!about) return;
+  const state = await readableAbout(c.var.siteData, about);
+  if (state === 'too_long') {
+    throw new ApiError(409, 'assist_source_unavailable', '這一題太長，AI 沒辦法讀完整題，問題沒有送出。可以把看不懂的那一句貼上來直接問', { reason: 'about_too_long' });
+  }
+  if (state === 'gone') {
     throw new ApiError(409, 'assist_source_unavailable', '現在讀不到這一題，問題沒有送出。請稍後再試，或不附題目直接問', { reason: 'about_unavailable' });
   }
 }
@@ -103,11 +110,12 @@ interface SendBody {
 }
 
 /** 送出的共同檢查：開關與指紋、任務設定、文字（正規化、遮個資、長度、字元與標籤）、注入樣式。 */
-async function prepare(c: Context<AppEnv>, body: (c: Context<AppEnv>) => Promise<SendBody>) {
+async function prepare(c: Context<AppEnv>, body: (tutor: boolean) => Promise<SendBody>) {
   const { user, config } = await writeGate(c, chatAccess);
   const db = c.env.DB;
   if (!(await requireZhFingerprints(db))) throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
-  const { text: raw, mode, subject, about = null, weak = [] } = await body(c);
+  const tutor = tutorAccess(config, user.role).enabled;
+  const { text: raw, mode, subject, about = null, weak = [] } = await body(tutor);
   // 國文那一支不做 NFKC：x²、①、全形標點照學生打的保留。
   const text = checkZhText(raw, CHAT_LIMITS.messageMaxChars);
   if (!text.ok) throw textProblem(text.problems[0]!, 'text');
@@ -116,7 +124,7 @@ async function prepare(c: Context<AppEnv>, body: (c: Context<AppEnv>) => Promise
     await opsEvent(db, 'ai_model_not_priced', 'error', { task: tc.task, models: tc.calls.map((x) => x.model) });
     throw new ApiError(503, 'not_configured', AI_ERROR_MESSAGES.not_configured);
   }
-  return { user, config, db, tc, mode, subject, about, meta: queuedMeta(about, weak), text: text.value, injection: detectInjection(text.value), ref: await userRefFor(config.auth.ledgerSalt, user.id) };
+  return { user, config, db, tc, mode, subject, about, meta: queuedMeta(about, weak, tutor ? CHAT_TUTOR_TEMPLATE_VERSION : CHAT_TEMPLATE_VERSION), text: text.value, injection: detectInjection(text.value), ref: await userRefFor(config.auth.ledgerSalt, user.id) };
 }
 
 /** 注入樣式的安全事件（只在這一輪寫進去時寫；只有代碼）。 */
@@ -136,9 +144,6 @@ function threadTitle(text: string): string {
   return chars.length > CHAT_LIMITS.titleMaxChars ? `${chars.slice(0, CHAT_LIMITS.titleMaxChars - 1).join('')}…` : chars.join('');
 }
 
-/** 比對「問的是同一題」用的字串：和 json_extract(meta_json, '$.about') 取出來的一樣（沒附題目是 null）。 */
-const aboutKey = (about: ChatAbout | null): string | null => (about ? JSON.stringify({ ref: about.ref, choice: about.choice }) : null);
-
 /** 同一則提問（文字、方式、科目、題目都一樣）剛開的對話還在處理中（連按兩次、網路重送）：回那一段，不再送一次。 */
 async function inflightThread(db: D1Database, userId: number, subject: ChatSubject, mode: ChatMode, text: string, about: ChatAbout | null): Promise<Omit<ChatAccepted, 'points'> | null> {
   return db
@@ -154,7 +159,7 @@ async function inflightThread(db: D1Database, userId: number, subject: ChatSubje
 }
 
 chatRoutes.post('/threads', async (c) => {
-  const p = await prepare(c, (ctx) => readJsonBody(ctx, createThreadSchema, ASSIST_BODY_MAX.small));
+  const p = await prepare(c, (tutor): Promise<SendBody> => readJsonBody(c, tutor ? createThreadTutorSchema : createThreadSchema, ASSIST_BODY_MAX.small));
   const { user, config, db, tc, mode, about, meta, text, injection, ref } = p;
   const subject = p.subject as ChatSubject;
   const existing = await inflightThread(db, user.id, subject, mode, text, about);
@@ -207,7 +212,7 @@ chatRoutes.post('/threads', async (c) => {
 });
 
 chatRoutes.post('/threads/:id/messages', async (c) => {
-  const p = await prepare(c, (ctx) => readJsonBody(ctx, sendMessageSchema, ASSIST_BODY_MAX.small));
+  const p = await prepare(c, (tutor): Promise<SendBody> => readJsonBody(c, tutor ? sendMessageTutorSchema : sendMessageSchema, ASSIST_BODY_MAX.small));
   const { user, config, db, tc, mode, about, meta, text, injection, ref } = p;
   const now = nowSeconds();
   const thread = await requireThread(db, user.id, c.req.param('id'), now);

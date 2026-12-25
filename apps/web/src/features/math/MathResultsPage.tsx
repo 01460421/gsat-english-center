@@ -7,7 +7,7 @@
  */
 import { MATH_ITEM_TYPE_LABELS, choiceAnswerText, iterateMathItems, mathCorrectRate, scoreMathPaper, type MathItem } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
-import { Suspense, use, useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
+import { Suspense, use, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { calloutCls, resultCardCls } from '../../components/ui/Card';
@@ -19,8 +19,11 @@ import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import type { AttemptStore } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
-import { clearMathAttempt, loadMathAttempt, loadSelfScores, resumeMathAttempt, saveSelfScores, type SelfScores } from './attempt';
+import { PastPaperNote } from '../study/PastPaper';
+import { autoWrong } from '../study/pastPaper';
+import { clearMathAttempt, loadMathAttempt, loadSelfScores, resumeMathAttempt, saveSelfScore, type SelfScores } from './attempt';
 import { loadKatex } from './katex';
+import { multiRule } from './multiRule';
 import { fillAnswerLatex } from './components/FillInput';
 import { mathItemAnchorId } from './components/MathItem';
 import { Tex } from './components/MathText';
@@ -217,7 +220,7 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
         </table>
       </ScrollRegion>
       <ul className="mt-4 ml-5 list-disc space-y-1 text-meta text-muted">
-        <li>依題本封面的計分方式：單選答對得全分；多選答錯 k 個選項得 (n − 2k)/n 題分；選填每格全對才給分。</li>
+        <li>依題本封面的計分方式：單選答對得全分；{multiRule(paper)}；選填每格全對才給分。</li>
         <li>{hasStats ? '全國答對率取自官方統計（多選題是得分率；非選擇題官方沒有公布）。' : '這份卷子的官方答對率尚未整理進來。'}每題的本站詳解在下方，往下捲動即可檢討。</li>
       </ul>
     </section>
@@ -235,14 +238,11 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
   const setSelf = (label: string, v: number | undefined) => {
-    const next = { ...selfScores };
-    if (v === undefined) delete next[label];
-    else next[label] = v;
-    setSelfScores(next);
-    saveSelfScores(paper.id, next);
+    setSelfScores(saveSelfScore(paper.id, label, v, selfScores));
   };
   const restart = () => {
-    clearMathAttempt(paper.id);
+    // 別的分頁已經重新開始時不會刪那一次，卷子頁會接到它。
+    clearMathAttempt(paper.id, store.getState().startedAt);
     navigate(`/math/${paper.id}`);
   };
   return (
@@ -251,6 +251,7 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
         {/* 桌機：和社會、自然一樣，工具列與題號留在成績上面，可以直接跳到某一題的檢討。 */}
         {isDesktop && <MathToolbar paper={paper} onSubmitted={NOOP} />}
         <Summary paper={paper} selfScores={selfScores} headingRef={headingRef} />
+        <PastPaperNote paper={paper.id} wrong={() => autoWrong(scoreMathPaper(paper, store.getState().answers).items, store.getState())} />
         <div className={`${buttonRowCls} gap-x-4`}>
           <Link to={`/math${subjectSearch(paper)}`} className={btn('secondary', 'sm')}>
             回到卷子列表
@@ -272,6 +273,8 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   );
 }
 
+const noStore = () => () => undefined;
+
 function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
   // 桌機的標題和作答中、和社會、自然的成績一樣短。
   const isDesktop = useIsDesktop();
@@ -281,11 +284,13 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
     const saved = loadMathAttempt(paper.id);
     return saved && saved.submittedAt !== null ? resumeMathAttempt(saved) : null;
   });
+  // 別的分頁清除重來後，這裡不能拿還沒交卷的作答來算成績。
+  const submitted = useSyncExternalStore(store?.subscribe ?? noStore, () => store !== null && store.getState().submittedAt !== null);
   return (
     <>
       <title>{`${mathShortName(paper)} 成績與詳解｜${mathExamName(paper)}｜${APP_NAME}`}</title>
       <PaperHeader paper={paper} subtitle="成績與詳解" compact={isDesktop} />
-      {store ? (
+      {store && submitted ? (
         <Results paper={paper} store={store} />
       ) : (
         <section className={`${calloutCls} lg:p-6`}>

@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/ModulePage';
 import { Row, Rows, Section, rowsGroupCls } from '../../components/ui/Card';
 import { forgetFailedLoads } from '../../data/client';
 import { getPage } from '../../modules';
+import { UnitReviewLinks } from '../review/UnitReviewLinks';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { PaperRow, ResumePaper } from '../math/components/PaperList';
 import { loadSocialAttempt, socialProgress } from './attempt';
@@ -45,8 +46,9 @@ function PaperList({ indexPromise }: { indexPromise: Promise<SocialIndex> }) {
     <div className="space-y-5">
       {resume && <ResumePaper name={`${resume.paper.year} 社會`} to={`/social/${resume.paper.id}`} answered={resume.answered} total={resume.paper.single_count} />}
       <Rows className="lg:-mt-2 lg:border-b lg:border-line">
-        <Row to="/social/units" title="依單元練習" note="把五年考過同一個單元的題目放在一起寫，寫完看詳解。" />
+        <Row to="/social/units" title="依主題挑歷屆題" note="把五年考過同一個主題的題目放在一起寫，寫完看詳解。" />
       </Rows>
+      <UnitReviewLinks subjects={[{ code: 'so', name: '社會' }]} />
       <div>
         <p className={rowsGroupCls}>
           共 {index.papers.length} 份卷子・{[...new Set(index.papers.map((p) => p.time_minutes))].join('／')} 分鐘・詳解 {solved}／{total} 題

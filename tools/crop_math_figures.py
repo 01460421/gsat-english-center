@@ -8,6 +8,7 @@
   可選 "mask_pt": [[x0, top, x1, bottom], ...]：bbox 內要塗白的區塊（例如圖框裡混到的題幹文字）
 以 pdftoppm 200 dpi 算圖，裁掉四周空白（留 6 px），轉灰階並減色成 16 階 PNG，
 再把 `file`、`width`、`height` 寫回 JSON。可重跑；圖檔進版控。
+還沒發布的卷子（data/exams/math-drafts/{id}.json）同樣給 id，座標寫回草稿檔，圖檔位置不變。
 
 PDF 是不可信檔案：只交給 pdftoppm 算圖。請用
   python3 -I tools/crop_math_figures.py gsat-matha-115 [gsat-mathb-115 ...] | --all
@@ -22,6 +23,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARSED = os.path.join(ROOT, "data", "exams", "parsed-math")
@@ -69,7 +73,7 @@ def crop(pdf, page, bbox, out_png, masks=()):
 
 
 def process(doc_id):
-    path = os.path.join(PARSED, doc_id + ".json")
+    path = spec.paper_path(doc_id)
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     pdf = os.path.join(ROOT, doc["sources"]["paper"])

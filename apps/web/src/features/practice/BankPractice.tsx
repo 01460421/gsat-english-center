@@ -143,7 +143,7 @@ function GroupLoader({
   promise: Promise<PracticeGroupFile>;
   notice: string | null;
   repeatNotice: string | null;
-  onNext: () => void;
+  onNext: (startedAt?: string) => void;
   embedded: boolean;
   scrollToStart: () => void;
 }) {
@@ -153,7 +153,7 @@ function GroupLoader({
     <SourceGate
       file={file}
       action={
-        <button type="button" onClick={onNext} className={btn('primary', 'md')}>
+        <button type="button" onClick={() => onNext()} className={btn('primary', 'md')}>
           換一組
         </button>
       }
@@ -248,12 +248,13 @@ function CellSession({
   const allDone = candidates.every((e) => history.done[e.uid] !== undefined || groupKey(e) === finishedKey);
   const repeatNotice = allDone ? repeatNoticeFor(candidates.length, where) : null;
 
-  const next = () => {
+  const next = (startedAt?: string) => {
     // 換下一組：清掉這一組的作答紀錄、提示紀錄與固定下來的判分（成績已經記在「做過」裡），再抽一組。
     // 這一格記著的是別組（指定題組時沒有換掉做到一半的那一組）就不清：接著抽到的就是那一組。
-    clearAttempt(practiceAttemptId(pick.entry));
-    updatePracticeHistory((h) => clearGroupRecords(h.current[cell] === finishedKey ? setCurrent(h, cell, null) : h, finishedKey));
-    const following = pickGroup(candidates, getPracticeHistory(), section, tier, { exclude: finishedKey });
+    // 別的分頁已經在重做同一組：那一次不清，也不排除，接著抽到的就是它。
+    const cleared = clearAttempt(practiceAttemptId(pick.entry), startedAt);
+    if (cleared) updatePracticeHistory((h) => clearGroupRecords(h.current[cell] === finishedKey ? setCurrent(h, cell, null) : h, finishedKey));
+    const following = pickGroup(candidates, getPracticeHistory(), section, tier, cleared ? { exclude: finishedKey } : {});
     setPick(following);
     setResumedWork(following?.reason === 'resume' && attemptActivity(groupKey(following.entry)) !== null);
     setRun((n) => n + 1);

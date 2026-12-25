@@ -1,0 +1,939 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-106",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 106,
+ "session": "regular",
+ "title": "106學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/106/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/106/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/106/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/106/stats-1.xls",
+   "data/raw/ceec/ast-matha/106/stats-2.xls",
+   "data/raw/ceec/ast-matha/106/stats-3.xls",
+   "data/raw/ceec/ast-matha/106/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/106/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 7,
+  "answer_card_rows": [
+   8,
+   18
+  ],
+  "constructed_points": [
+   [
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    2,
+    6
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給7分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占24分）",
+   "instructions": "說明：第1題至第4題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "從所有二位正整數中隨機選取一個數，設$p$是其十位數字小於個位數字的機率。關於$p$值的範圍，試選出正確的選項。",
+       "options": {
+        "1": "$0.22\\le p<0.33$",
+        "2": "$0.33\\le p<0.44$",
+        "3": "$0.44\\le p<0.55$",
+        "4": "$0.55\\le p<0.66$",
+        "5": "$0.66\\le p<0.77$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.77,
+        "Ph": 0.9,
+        "Pl": 0.59,
+        "D": 0.31,
+        "options": {
+         "1": 0.03,
+         "2": 0.77,
+         "3": 0.16,
+         "4": 0.03,
+         "5": 0.01
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "設$a=\\sqrt[3]{10}$。關於$a^{5}$的範圍，試選出正確的選項。",
+       "options": {
+        "1": "$25\\le a^{5}<30$",
+        "2": "$30\\le a^{5}<35$",
+        "3": "$35\\le a^{5}<40$",
+        "4": "$40\\le a^{5}<45$",
+        "5": "$45\\le a^{5}<50$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "real_numbers",
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.86,
+        "Pl": 0.31,
+        "D": 0.55,
+        "options": {
+         "1": 0.05,
+         "2": 0.09,
+         "3": 0.08,
+         "4": 0.18,
+         "5": 0.61
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "試問在$0\\le x\\le 2\\pi$的範圍中，$y=3\\sin x$的函數圖形與$y=2\\sin 2x$的函數圖形有幾個交點？",
+       "options": {
+        "1": "2個交點",
+        "2": "3個交點",
+        "3": "4個交點",
+        "4": "5個交點",
+        "5": "6個交點"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.25,
+        "Ph": 0.41,
+        "Pl": 0.12,
+        "D": 0.29,
+        "options": {
+         "1": 0.14,
+         "2": 0.4,
+         "3": 0.18,
+         "4": 0.25,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "stem": "已知一實係數三次多項式$f(x)$在$x=1$有極大值3，且圖形$y=f(x)$在$(4,f(4))$之切線方程式為$y-f(4)+5(x-4)=0$，試問$\\int_{1}^{4}f''(x)dx$之值為下列哪一選項？",
+       "options": {
+        "1": "$-5$",
+        "2": "$-3$",
+        "3": "$0$",
+        "4": "$3$",
+        "5": "$5$"
+       },
+       "answer": "1",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "derivative_apps",
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.87,
+        "Pl": 0.19,
+        "D": 0.68,
+        "options": {
+         "1": 0.55,
+         "2": 0.09,
+         "3": 0.11,
+         "4": 0.13,
+         "5": 0.12
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占24分）",
+   "instructions": "說明：第5題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "設$\\overrightarrow{u}$與$\\overrightarrow{v}$為兩非零向量，夾角為$120^{\\circ}$。若$\\overrightarrow{u}$與$\\overrightarrow{u}+\\overrightarrow{v}$垂直，試選出正確的選項。",
+       "options": {
+        "1": "$\\overrightarrow{u}$的長度是$\\overrightarrow{v}$的長度的2倍",
+        "2": "$\\overrightarrow{v}$與$\\overrightarrow{u}+\\overrightarrow{v}$的夾角為$30^{\\circ}$",
+        "3": "$\\overrightarrow{u}$與$\\overrightarrow{u}-\\overrightarrow{v}$的夾角為銳角",
+        "4": "$\\overrightarrow{v}$與$\\overrightarrow{u}-\\overrightarrow{v}$的夾角為銳角",
+        "5": "$\\overrightarrow{u}+\\overrightarrow{v}$的長度大於$\\overrightarrow{u}-\\overrightarrow{v}$的長度"
+       },
+       "answer": [
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.91,
+        "Pl": 0.43,
+        "D": 0.48,
+        "T": 0.54,
+        "options": {
+         "1": 0.14,
+         "2": 0.9,
+         "3": 0.84,
+         "4": 0.27,
+         "5": 0.16
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "已知複數$z$滿足$z^{n}+z^{-n}+2=0$，其中$n$為正整數。將$z$用極式表示為$r(\\cos \\theta +i\\sin \\theta)$，且$r>0$。試選出正確的選項。",
+       "options": {
+        "1": "$r=1$",
+        "2": "$n$不能是偶數",
+        "3": "對給定的$n$，恰有$2n$個不同的複數$z$滿足題設",
+        "4": "$\\theta$可能是$\\frac{3\\pi}{7}$",
+        "5": "$\\theta$可能是$\\frac{4\\pi}{7}$"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.27,
+        "Ph": 0.42,
+        "Pl": 0.17,
+        "D": 0.25,
+        "T": 0.1,
+        "options": {
+         "1": 0.64,
+         "2": 0.4,
+         "3": 0.63,
+         "4": 0.59,
+         "5": 0.47
+        },
+        "omit": 0.01
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "設實係數三次多項式$f(x)$的首項係數為正。已知$y=f(x)$的圖形和直線$y=g(x)$在$x=1$相切，且兩圖形只有一個交點。試選出正確的選項。",
+       "options": {
+        "1": "$f(1)=g(1)$",
+        "2": "$f'(1)=g'(1)$",
+        "3": "$f''(1)=0$",
+        "4": "存在實數$a\\ne 1$使得$f'(a)=g'(a)$",
+        "5": "存在實數$a\\ne 1$使得$f''(a)=g''(a)$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial",
+         "derivatives",
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.32,
+        "Ph": 0.48,
+        "Pl": 0.19,
+        "D": 0.29,
+        "T": 0.13,
+        "options": {
+         "1": 0.91,
+         "2": 0.66,
+         "3": 0.36,
+         "4": 0.44,
+         "5": 0.39
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占28分）",
+   "instructions": "說明：1.第A至D題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (8–18)。 2.每題完全答對給7分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 28,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "某高中一年級有忠、孝、仁、愛四班的籃球隊，擬由經抽籤決定的下列賽程進行單淘汰賽（輸一場即被淘汰）：\n假設忠班勝過其他任何一班的機率為$\\frac{4}{5}$，孝班勝過其他任何一班的機率為$\\frac{1}{5}$，仁、愛兩班的實力相當，勝負機率各為$\\frac{1}{2}$。若任一場比賽皆須分出勝負，沒有和局。如果冠軍隊可獲得6000元獎學金，亞軍隊可獲得4000元獎學金，則孝班可獲得獎學金的期望值為[[FILL]]元。",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [
+        {
+         "id": "q8",
+         "kind": "diagram",
+         "alt": "單淘汰賽程樹狀圖：最下層由左到右為忠、孝、仁、愛。忠與孝先比一場，仁與愛先比一場，這兩場的勝隊再比一場決定冠軍。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           205,
+           532,
+           390,
+           606
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-106/q8.png",
+         "width": 460,
+         "height": 185
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2",
+         "8-3"
+        ],
+        "official_cells": [
+         "8",
+         "9",
+         "10"
+        ],
+        "template": "[[8-1]][[8-2]][[8-3]]",
+        "answer_cells": {
+         "8-1": "8",
+         "8-2": "8",
+         "8-3": "0"
+        },
+        "answer_latex": "880"
+       },
+       "stats": {
+        "P": 0.6,
+        "Ph": 0.85,
+        "Pl": 0.28,
+        "D": 0.57
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "坐標平面上有三條直線$L$、$L_{1}$、$L_{2}$，其中$L$為水平線，$L_{1}$、$L_{2}$的斜率分別為$\\frac{3}{4}$、$-\\frac{4}{3}$。已知$L$被$L_{1}$、$L_{2}$所截出的線段長為30，則$L$、$L_{1}$、$L_{2}$所決定的三角形的面積為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "11",
+         "12",
+         "13"
+        ],
+        "template": "[[9-1]][[9-2]][[9-3]]",
+        "answer_cells": {
+         "9-1": "2",
+         "9-2": "1",
+         "9-3": "6"
+        },
+        "answer_latex": "216"
+       },
+       "stats": {
+        "P": 0.56,
+        "Ph": 0.87,
+        "Pl": 0.19,
+        "D": 0.68
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "坐標平面上，$x$坐標與$y$坐標均為整數的點稱為格子點。令$n$為正整數，$T_{n}$為平面上以直線$y=\\frac{-1}{2n}x+3$，以及$x$軸、$y$軸所圍成的三角形區域（包含邊界），而$a_{n}$為$T_{n}$上的格子點數目，則$\\lim_{n\\to \\infty}\\frac{a_{n}}{n}=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "official_cells": [
+         "14",
+         "15"
+        ],
+        "template": "[[10-1]][[10-2]]",
+        "answer_cells": {
+         "10-1": "1",
+         "10-2": "2"
+        },
+        "answer_latex": "12"
+       },
+       "stats": {
+        "P": 0.33,
+        "Ph": 0.6,
+        "Pl": 0.09,
+        "D": 0.51
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "D",
+       "type": "fill",
+       "stem": "坐標空間中，平面$ax+by+cz=0$與平面$x=0$、$x+\\sqrt{3}y=0$的夾角（介於$0^{\\circ}$到$90^{\\circ}$之間）都是$60^{\\circ}$，且$a^{2}+b^{2}+c^{2}=12$，則$(a^{2},b^{2},c^{2})=$([[FILL]])。",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3"
+        ],
+        "official_cells": [
+         "16",
+         "17",
+         "18"
+        ],
+        "template": "[[11-1]],[[11-2]],[[11-3]]",
+        "answer_cells": {
+         "11-1": "3",
+         "11-2": "1",
+         "11-3": "8"
+        },
+        "answer_latex": "3,1,8",
+        "alt_answer_cells": [
+         {
+          "11-1": "3",
+          "11-2": "9",
+          "11-3": "0"
+         }
+        ]
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.76,
+        "Pl": 0.06,
+        "D": 0.7
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "在坐標平面上，考慮二階方陣$A=\\frac{1}{5}\\begin{bmatrix}4 & -3 \\\\ 3 & 4\\end{bmatrix}$所定義的線性變換。對於平面上異於原點$O$的點$P_{1}$，設$P_{1}$經$A$變換成$P_{2}$，$P_{2}$經$A$變換成$P_{3}$。令$a=\\overline{OP_{1}}$。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "試求$\\sin(\\angle P_{1}OP_{3})$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "試以$a$表示$\\Delta P_{1}P_{2}P_{3}$的面積。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "假設$P_{1}$是圖形$y=\\frac{1}{10}x^{2}-10$上的動點，試求$\\Delta P_{1}P_{2}P_{3}$面積的最小可能值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "坐標空間中，$O(0,0,0)$為原點。平面$z=h$（其中$0\\le h\\le 1$）上有一以$(0,0,h)$為圓心的圓，在此圓上依逆時鐘順序取8點構成正八邊形$P_{0}P_{1}P_{2}P_{3}P_{4}P_{5}P_{6}P_{7}$，使得各線段$\\overline{OP_{j}}\\ (0\\le j\\le 7)$的長度都是1。請參見示意圖。",
+     "figures": [
+      {
+       "id": "q15-17",
+       "kind": "diagram",
+       "alt": "坐標空間示意圖：原點 O 在下方，x 軸朝左前方、y 軸朝右、z 軸朝上。上方有一水平平面，標示 z = h，平面上有塗灰的正八邊形，z 軸由其中央穿出。八個頂點依序標為 P0、P1、P2、P3、P4、P5、P6、P7，P0 在左側，P1、P2 在前方，P3、P4 在右側，P5、P6 在後方，P7 在左側。圖中畫出 O 到 P0、P1、P2、P3 的線段，並標示線段 OP0 的長度為 1。",
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         190,
+         170,
+         389,
+         313
+        ]
+       },
+       "file": "data/exams/figures-math/ast-matha-106/q15-17.png",
+       "width": 529,
+       "height": 385
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試以$h$表示向量內積$\\overrightarrow{OP_{0}}\\cdot \\overrightarrow{OP_{4}}$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "若$V(h)$為以$O$為頂點、正八邊形$P_{0}P_{1}P_{2}P_{3}P_{4}P_{5}P_{6}P_{7}$為底的正八角錐體積，試將$V(h)$表為$h$的函數（註:角錐體積=$\\frac{1}{3}$底面積$\\times$高）。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "geometry",
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "在$\\overrightarrow{OP_{0}}$和$\\overrightarrow{OP_{4}}$夾角不超過$90^{\\circ}$的條件下，試問正八角錐體積$V(h)$的最大值為何？（6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "derivative_apps",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第1、2、3、4、7題與C題、一的題幹或選項：刪去公式裡多餘的空距",
+   "第3、6題、C題、一(1)：sin、cos、lim 由 \\text{} 改成 LaTeX 函數名稱",
+   "第6題 stem、選項(2)(3)：Word 版的 n 與 2n 是一般文字 → 依 PDF 寫成公式；全形大於符號改成公式的 >",
+   "選填A題：賽程圖的文字方塊與圖改為 figures（PDF 第5頁）",
+   "選填C題：Word 轉檔把極限式併進作答格式 → 依 PDF 移回題幹",
+   "二 stem：示意圖的文字方塊與圖改為 figures（PDF 第8頁）",
+   "二(1)、(3)：Word 轉檔的向量下標掉成 OP0、OP4，(1) 的內積點號遺失 → 依 PDF 寫成 P_{0}、P_{4} 與內積點號"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

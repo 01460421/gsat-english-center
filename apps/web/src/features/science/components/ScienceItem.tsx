@@ -1,6 +1,6 @@
 /**
  * 一題與一個題組。單選、多選在本機批改（多選依選項給部分分）；練習模式每題可以看答案，考試模式交卷後才看。
- * 看答案後附全國答對率與本站詳解；非選擇題在紙上寫，看答案後對照本站示範作答自評。
+ * 看答案後附全國答對率（分科測驗沒有，改寫本站估計的難度）與本站詳解；非選擇題在紙上寫，看答案後對照本站示範作答自評。
  */
 import {
   SCIENCE_FIELD_LABELS,
@@ -9,19 +9,22 @@ import {
   gradeScienceItem,
   scienceAnswerText,
   scienceCorrectRate,
+  scienceOptionMark,
   type ScienceGroup,
   type ScienceItem,
   type ScienceResponse,
 } from '@gsat/shared';
-import { useId, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { btn } from '../../../components/ui/buttons';
 import { calloutCls } from '../../../components/ui/Card';
+import { Disclosure } from '../../../components/ui/Disclosure';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
 import { FigureFrame, ZoomButton } from '../../social/components/Media';
 import { itemName, itemOrigin } from '../sets';
+import { neededSiblings } from '../siblings';
 import { SolutionView } from '../solutions';
-import { withPlainAlt } from './Media';
+import { ScienceFigureView, withPlainAlt } from './Media';
 import { ScienceInline, ScienceText } from './ScienceText';
 
 export function scienceItemAnchorId(label: string): string {
@@ -44,10 +47,10 @@ function Option({ item, letter, name, locked, showFeedback }: { item: ScienceIte
   const multi = item.type === 'multi';
   const chosen = answerList(answer);
   const checked = chosen.includes(letter);
-  const isCorrect = answerList(item.answer).includes(letter);
   const figure = item.options_figures?.[letter];
   const text = item.options?.[letter] ?? '';
-  const result: OptionResult | undefined = !showFeedback ? undefined : isCorrect ? (checked ? 'correct' : 'missed') : checked ? 'wrong' : 'neutral';
+  const mark = showFeedback ? scienceOptionMark(item, answer, letter) : undefined;
+  const result: OptionResult | undefined = mark === 'also' ? 'missed' : mark;
   const onChange = (on: boolean) => {
     if (!multi) store.setAnswer(item.label, letter);
     else store.setAnswer(item.label, (on ? [...chosen, letter] : chosen.filter((c) => c !== letter)).sort());
@@ -63,7 +66,7 @@ function Option({ item, letter, name, locked, showFeedback }: { item: ScienceIte
         checked={checked}
         disabled={locked}
         result={result}
-        resultText={multi ? { correct: '選對', missed: '答案，漏選', wrong: '選錯', neutral: undefined }[result ?? 'neutral'] : undefined}
+        resultText={mark && { correct: multi ? '選對' : undefined, missed: multi ? '答案，漏選' : undefined, wrong: multi ? '選錯' : undefined, neutral: checked ? '你選的' : undefined, also: '也給分' }[mark]}
         onChange={onChange}
       >
         <span className="block min-w-0 text-body break-words">
@@ -101,9 +104,10 @@ function Feedback({ item }: { item: ScienceItem }) {
           </span>
         </p>
       )}
+      {item.grading && <p>{item.grading.note}</p>}
       <p className="text-meta text-muted">
         {rate !== null && <span className="tabular-nums">{item.type === 'multi' ? '全國得分率' : '全國答對率'} {Math.round(rate * 100)}%（官方統計）・</span>}
-        {item.level && `${item.level}・`}單元：{units}
+        {item.level && (rate === null ? `難度 ${item.level}（本站估計）・` : `${item.level}・`)}主題：{units}
       </p>
     </div>
   );
@@ -113,10 +117,14 @@ const RESPONSE_TEXT: Record<ScienceResponse, string> = { check: '勾選', fill: 
 
 function ConstructedNote({ item }: { item: ScienceItem }) {
   const parts = item.constructed?.parts ?? [];
+  // 考試模式交卷前沒有「看答案」可以按。
+  const exam = useAttemptSelector((s) => s.mode === 'exam' && s.submittedAt === null);
+  const { showFeedback } = useQuestionState(item.label);
+  const when = showFeedback ? '再' : exam ? '交卷後' : '寫完看答案，';
   return (
     <div className={`mt-4 space-y-1 ${calloutCls}`}>
       <p>
-        <strong>請在紙上作答</strong>（{item.points} 分），寫完看答案，對照給分點自評。
+        <strong>請在紙上作答</strong>（{item.points} 分），{when}對照給分點自評。
       </p>
       {parts.length > 0 && (
         <ul className="text-meta">
@@ -170,6 +178,11 @@ export function ScienceItemCard({ item, showField }: { item: ScienceItem; showFi
           {showField && `・${SCIENCE_FIELD_LABELS[item.field]}`}・{item.points} 分
         </span>
       </header>
+      {item.out_of_syllabus !== undefined && (
+        <Disclosure variant="inline" summary="超出現行課程，看原因" className="mb-2">
+          <p className="pb-2 text-meta text-muted">{item.out_of_syllabus}</p>
+        </Disclosure>
+      )}
       <ScienceText text={item.stem} figures={item.figures} tables={item.tables} />
       {choice ? (
         <OptionList type={item.type === 'multi' ? 'checkbox' : 'radio'} labelledBy={`${id}-h`} className="mt-4">
@@ -193,24 +206,78 @@ export function ScienceItemCard({ item, showField }: { item: ScienceItem; showFi
   );
 }
 
-/** 題組：共用題文與圖表在上方。total 是題組原本的題數（篩選後可能只剩幾題）。 */
-export function ScienceGroupView({ group, total, showField }: { group: ScienceGroup; total: number; showField: boolean }) {
+/** 同題組沒列出來的一題，唯讀：題文、圖表與選項，讓列出來的題目看得懂。 */
+function SiblingItem({ item }: { item: ScienceItem }) {
+  const name = itemOrigin(item) ?? itemName(item);
+  return (
+    <section aria-label={`${name}（只供參考）`} className="border-t border-line pt-3">
+      <p className="mb-1 text-meta font-bold">{name}</p>
+      <ScienceText text={item.stem} figures={item.figures} tables={item.tables} />
+      {item.options && (
+        <ul className="mt-2 space-y-1.5">
+          {Object.entries(item.options)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([letter, text]) => {
+              const figure = item.options_figures?.[letter];
+              return (
+                <li key={letter} className="flex gap-2">
+                  <span className="shrink-0 tabular-nums">({letter})</span>
+                  <div className="min-w-0 break-words">
+                    {text !== '' && <ScienceInline text={text} />}
+                    {figure && <ScienceFigureView figure={figure} />}
+                  </div>
+                </li>
+              );
+            })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/**
+ * 題組：共用題文與圖表在上方。siblings 是題組原本的全部題目；篩選、依主題挑題只列出其中幾題時，
+ * 列出來的題目用得到的（承上題、別題的圖）直接放在共用題文下面，其餘收起來，要看再打開。
+ */
+export function ScienceGroupView({ group, siblings, showField }: { group: ScienceGroup; siblings: readonly ScienceItem[]; showField: boolean }) {
+  const needed = useMemo(() => neededSiblings(group.items, siblings, group), [group, siblings]);
   const items = group.items.map((item) => <ScienceItemCard key={item.label} item={item} showField={showField} />);
-  if (group.stem === null && group.figures.length === 0 && group.tables.length === 0) return <>{items}</>;
+  const shared = group.stem !== null || group.figures.length > 0 || group.tables.length > 0;
+  const partial = group.items.length < siblings.length;
+  if (!shared && !partial) return <>{items}</>;
+  const known = new Set([...group.items, ...needed].map((i) => i.label));
+  const rest = siblings.filter((i) => !known.has(i.label));
   return (
     <div>
-      <section aria-label={group.group_label ?? '題組'} className={`mb-6 ${calloutCls} lg:p-5`}>
-        {(group.group_label || group.items.length < total) && (
-          <p className="mb-2 text-meta font-bold">
+      <section aria-label={group.group_label ?? '題組'} className={`mb-6 space-y-3 ${calloutCls} lg:p-5`}>
+        {(group.group_label || partial) && (
+          <p className="text-meta font-bold">
             {group.group_label}
-            {group.items.length < total && (
-              <span className="ml-2 font-normal text-muted">
-                這裡列出 {total} 題中的 {group.items.length} 題
+            {partial && (
+              <span className={`font-normal text-muted ${group.group_label ? 'ml-2' : ''}`}>
+                {group.group_label ? '' : '同一個題組，'}這裡列出 {siblings.length} 題中的 {group.items.length} 題
               </span>
             )}
           </p>
         )}
-        <ScienceText text={group.stem ?? ''} figures={group.figures} tables={group.tables} />
+        {shared && <ScienceText text={group.stem ?? ''} figures={group.figures} tables={group.tables} />}
+        {needed.length > 0 && (
+          <>
+            <p className="text-meta text-muted">下面的題目會用到同題組的這{needed.length > 1 ? `幾` : '一'}題，放在這裡給你看，不用作答。</p>
+            {needed.map((i) => (
+              <SiblingItem key={i.label} item={i} />
+            ))}
+          </>
+        )}
+        {rest.length > 0 && (
+          <Disclosure summary={`看同題組的其他 ${rest.length} 題`} variant="inline">
+            <div className="space-y-3 pt-1">
+              {rest.map((i) => (
+                <SiblingItem key={i.label} item={i} />
+              ))}
+            </div>
+          </Disclosure>
+        )}
       </section>
       {items}
     </div>

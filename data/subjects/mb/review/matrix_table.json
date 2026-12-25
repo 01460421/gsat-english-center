@@ -1,0 +1,680 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "mb",
+ "unit": "matrix_table",
+ "overview": "矩陣就是一張去掉標題的數字表格。這個單元學三件事：看懂表格、把兩張有關聯的表格乘起來得到新表格、用反方陣從結果往回推。價目表乘採購單就是帳單，圖片的每一格也是矩陣的一個數。只要一直記得「列是什麼、行是什麼」，計算就不會亂。",
+ "exam_focus": "看過111到115學年度數學B的題本，矩陣計算每年各有一題，都是單選或選填，數字小、步驟短：111年考方陣的次方，112年考矩陣等式求未知數，113年考$A\\begin{bmatrix}x \\\\ y\\end{bmatrix}$的規則，114年考由乘積反推$A$的一行，115年考由兩個條件找反方陣。前四年的單選、選填得分率約$0.63$到$0.77$，115年約$0.62$，是應該拿到的分數。另一類是「給一張表格」的情境題，出現在統計、機率、指數成長等題目，例如113年由兩區氣溫分布推全市分布，得分率約$0.15$；115年由列聯表求比例的範圍，約$0.24$。這類題的計算不難，難在把文字條件對到表格的格子。五年來沒有直接考「兩張資料表相乘」或「用矩陣數路線」的情境。時間不夠時，先練乘法、反方陣、矩陣等式與次方，再練讀表格與列聯表，最後練數路線。",
+ "prerequisites": [
+  "正負數與分數的四則運算",
+  "二元一次方程組的加減消去法：能解$\\begin{cases}2x+y=11 \\\\ 5x+3y=29\\end{cases}$",
+  "百分率與加權平均：知道「占比」要先乘再加",
+  "平面向量的加法與係數積：$2(1,3)-(4,1)=(-2,5)$（見「平面向量與比例」）",
+  "條件機率的意思：「已知……」時，分母換成那一群的人數（見「機率」）"
+ ],
+ "skills": [
+  {
+   "id": "table_read",
+   "name": "讀表格、補缺格與成長率"
+  },
+  {
+   "id": "matrix_basic",
+   "name": "階數、相等、加減與係數積"
+  },
+  {
+   "id": "matrix_mul",
+   "name": "矩陣乘法與運算規則"
+  },
+  {
+   "id": "table_mul",
+   "name": "用乘法合併兩張資料表"
+  },
+  {
+   "id": "sum_weight",
+   "name": "用全是1的矩陣加總與加權"
+  },
+  {
+   "id": "column_view",
+   "name": "把矩陣乘向量看成行的組合"
+  },
+  {
+   "id": "inverse2",
+   "name": "二階反方陣"
+  },
+  {
+   "id": "matrix_eq",
+   "name": "解矩陣方程式"
+  },
+  {
+   "id": "matrix_power",
+   "name": "方陣的次方與重複變化"
+  },
+  {
+   "id": "route",
+   "name": "用矩陣數路線"
+  },
+  {
+   "id": "contingency",
+   "name": "列聯表的補格、比例與範圍"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "列、行與階數：先列後行",
+   "body": "橫的叫**列**，直的叫**行**。$m$列$n$行的矩陣叫$m\\times n$階，第$i$列第$j$行的數叫$(i,j)$元。",
+   "points": [
+    "表格裡的每一個數叫**元**。列數和行數相同的矩陣叫**方陣**。每個元都是$0$的矩陣叫**零矩陣**，記作$O$。",
+    "$\\begin{bmatrix}80 & 90 & 70 \\\\ 90 & 70 & 80\\end{bmatrix}$是$2\\times3$階，$(1,2)$元是$90$。",
+    "抄表格時，在矩陣旁邊寫上每一列、每一行代表什麼。這個動作只要五秒，可以避開這個單元大半的錯。",
+    "兩個矩陣相等：階數相同，而且每個位置的數都相同。所以一個矩陣等式可以拆成好幾條方程式。"
+   ],
+   "skill": "matrix_basic",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "加、減、係數積：同一格對同一格",
+   "body": "同階的矩陣才能相加減，對應位置相加減。乘上一個數，每一格都要乘。",
+   "points": [
+    "兩週的銷售表相加，就是兩週的總銷售表。全部打九折，就是乘$0.9$。",
+    "「每一格都加$4$」不能寫$A+4$，要寫$A+4J$，$J$是每個元都是$1$的矩陣。",
+    "下圖中，深淺以$0$到$4$表示。負片是$4J-A$；乘上$P=\\begin{bmatrix}0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0\\end{bmatrix}$可以翻轉圖案，放右邊是左右翻，放左邊是上下翻。"
+   ],
+   "skill": "matrix_basic",
+   "figure": {
+    "src": "figures/matrix_table/r2.svg",
+    "alt": "同一個3乘3灰階圖案的原圖、負片、左右翻轉與上下翻轉"
+   },
+   "table": null
+  },
+  {
+   "title": "矩陣乘法：左邊的列，乘右邊的行",
+   "body": "$AB$的$(i,j)$元，是$A$的第$i$列和$B$的第$j$行，對應相乘再相加。",
+   "points": [
+    "$(m\\times n)(n\\times p)=m\\times p$：中間兩個數要相同，外側兩個數是結果的階數。",
+    "例：$\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\begin{bmatrix}5 \\\\ 6\\end{bmatrix}=\\begin{bmatrix}1\\times5+2\\times6 \\\\ 3\\times5+4\\times6\\end{bmatrix}=\\begin{bmatrix}17 \\\\ 39\\end{bmatrix}$。",
+    "口訣：左手橫著掃，右手直著掃。",
+    "不是對應位置相乘。看到選項剛好是對應位置相乘的結果，那是為了抓這個錯誤設計的。"
+   ],
+   "skill": "matrix_mul",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "兩張表相乘：中間的項目要一樣",
+   "body": "「人×商品」乘「商品×店」，商品被加總掉，得到「人×店」。",
+   "points": [
+    "下圖：小柏的購買數量（藍）乘甲店的單價（橘），得到小柏在甲店的總價（綠）。",
+    "左表的**行**和右表的**列**必須是同一種項目，而且順序一樣。",
+    "兩個都是$2\\times2$時，$PQ$和$QP$都算得出來，但通常只有一個有意義。用單位檢查：每一項相乘後的單位要相同才能相加。"
+   ],
+   "skill": "table_mul",
+   "figure": {
+    "src": "figures/matrix_table/r1.svg",
+    "alt": "數量表乘單價表得到總價表，標出小柏那一列、甲店那一行與對應的結果270"
+   },
+   "table": null
+  },
+  {
+   "title": "加總與加權：乘上一列或一行",
+   "body": "想把表格加總，就乘上每個元都是$1$的矩陣。放在哪一邊，決定加的是列還是行。",
+   "points": [
+    "右邊乘一行$1$：把每一**列**的數加起來。左邊乘一列$1$：把每一**行**的數加起來。",
+    "把$1$換成占比$0.5,0.3,0.2$，就是加權平均。",
+    "求平均時，除以「加了幾個數」，不是除以「結果有幾個數」。"
+   ],
+   "skill": "sum_weight",
+   "figure": null,
+   "table": {
+    "head": [
+     "算式（$S$的列是人，行是考試）",
+     "得到什麼"
+    ],
+    "rows": [
+     [
+      "$S\\begin{bmatrix}1 \\\\ 1 \\\\ 1\\end{bmatrix}$",
+      "每個人的總分"
+     ],
+     [
+      "$[\\,1\\ \\ 1\\,]S$",
+      "每次考試兩人的總分"
+     ],
+     [
+      "$S\\begin{bmatrix}0.5 \\\\ 0.3 \\\\ 0.2\\end{bmatrix}$",
+      "每個人的加權成績"
+     ],
+     [
+      "$[\\,1\\ \\ 1\\,]S\\begin{bmatrix}1 \\\\ 1 \\\\ 1\\end{bmatrix}$",
+      "全部分數的總和（一個數）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "可以用與不能用的規則",
+   "body": "矩陣乘法的分組可以改，順序不能改。",
+   "points": [
+    "可以用：$(AB)C=A(BC)$，$A(B+C)=AB+AC$，$(kA)B=k(AB)$。",
+    "不能用：$AB=BA$。所以$(A+B)^2=A^2+AB+BA+B^2$，不能寫成$2AB$。",
+    "不能用：$AB=O$就說$A=O$或$B=O$。反例：$\\begin{bmatrix}1 & 0 \\\\ 0 & 0\\end{bmatrix}\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix}=\\begin{bmatrix}0 & 0 \\\\ 0 & 0\\end{bmatrix}$。",
+    "例外：單位方陣$I=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$和任何二階方陣都可以交換，$AI=IA=A$，所以$(A-I)^2=A^2-2A+I$是對的。",
+    "提出公因式時要補$I$：$A^2-3A=A(A-3I)$。寫成$A(A-3)$沒有意義，因為矩陣不能減一個數。",
+    "不能約：$AB=AC$（$A\\ne O$）不代表$B=C$。$A$有反方陣時，兩邊左乘$A^{-1}$，就能得到$B=C$。"
+   ],
+   "skill": "matrix_mul",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "矩陣乘向量：就是「行」的組合",
+   "body": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}x \\\\ y\\end{bmatrix}=x\\begin{bmatrix}a \\\\ c\\end{bmatrix}+y\\begin{bmatrix}b \\\\ d\\end{bmatrix}$，也就是「第一行取$x$份，第二行取$y$份」。",
+   "points": [
+    "下圖：$A=\\begin{bmatrix}2 & -1 \\\\ 1 & 1\\end{bmatrix}$，$A\\begin{bmatrix}2 \\\\ 1\\end{bmatrix}=2\\begin{bmatrix}2 \\\\ 1\\end{bmatrix}+\\begin{bmatrix}-1 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}3 \\\\ 3\\end{bmatrix}$。",
+    "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}$取出第一行，$A\\begin{bmatrix}0 \\\\ 1\\end{bmatrix}$取出第二行。",
+    "$A(p\\vec u+q\\vec v)=pA\\vec u+qA\\vec v$。知道$A$對兩個不平行向量的結果，就能推出其他向量的結果。",
+    "例：$A\\vec u=\\begin{bmatrix}1 \\\\ 4\\end{bmatrix}$、$A\\vec v=\\begin{bmatrix}2 \\\\ 0\\end{bmatrix}$，則$A(3\\vec u-\\vec v)=3\\begin{bmatrix}1 \\\\ 4\\end{bmatrix}-\\begin{bmatrix}2 \\\\ 0\\end{bmatrix}=\\begin{bmatrix}1 \\\\ 12\\end{bmatrix}$，不必知道$A$。"
+   ],
+   "skill": "column_view",
+   "figure": {
+    "src": "figures/matrix_table/r3.svg",
+    "alt": "斜格線上的向量組合：兩個(2,1)加上一個(−1,1)等於(3,3)"
+   },
+   "table": null
+  },
+  {
+   "title": "二階反方陣：交換、變號、除以$ad-bc$",
+   "body": "$A=\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$，$ad-bc\\ne0$時，$A^{-1}=\\dfrac1{ad-bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$。",
+   "points": [
+    "主對角線的$a,d$**交換**，另外兩個$b,c$**變號**，最後**除以**$ad-bc$。三步缺一不可。",
+    "$ad-bc=0$時沒有反方陣，這時兩列成比例。",
+    "$AA^{-1}=A^{-1}A=I$。求完一定要乘回去看是不是$I$。",
+    "$(AB)^{-1}=B^{-1}A^{-1}$，順序相反。先穿襪再穿鞋，脫的時候先脫鞋。",
+    "$k\\ne0$時，$(kA)^{-1}=\\frac1kA^{-1}$。$A$變成$2$倍，反方陣變成$\\frac12$倍，不是$2$倍。"
+   ],
+   "skill": "inverse2",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "解矩陣方程式：從同一邊消掉",
+   "body": "要消掉$X$左邊的$A$，就從左邊乘$A^{-1}$；要消掉右邊的，就從右邊乘。從左邊乘叫**左乘**，從右邊乘叫**右乘**。等號兩邊要用同一種。",
+   "points": [
+    "$AX=B$，$X=A^{-1}B$。$XA=B$，$X=BA^{-1}$。",
+    "$AXB=C$，$X=A^{-1}CB^{-1}$。",
+    "方程組$\\begin{cases}ax+by=e \\\\ cx+dy=f\\end{cases}$就是$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}x \\\\ y\\end{bmatrix}=\\begin{bmatrix}e \\\\ f\\end{bmatrix}$，解是$\\begin{bmatrix}x \\\\ y\\end{bmatrix}=A^{-1}\\begin{bmatrix}e \\\\ f\\end{bmatrix}$。",
+    "若題目給$A\\vec p=\\vec q$，反過來讀就是$A^{-1}\\vec q=\\vec p$。要求$A^{-1}$時，不必先求$A$。",
+    "題目只問其中一兩個元時，常常直接乘開比求反方陣快。",
+    "兩個條件可以併成一個等式：$A\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}4 \\\\ 3\\end{bmatrix}$、$A\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}7 \\\\ 5\\end{bmatrix}$，就是$A\\begin{bmatrix}1 & 2 \\\\ 2 & 3\\end{bmatrix}=\\begin{bmatrix}4 & 7 \\\\ 3 & 5\\end{bmatrix}$。",
+    "考單選時的檢查法：題目給$A\\vec p=\\vec q$、要選$A^{-1}$，就把每個選項乘$\\vec q$，得不到$\\vec p$的刪掉。"
+   ],
+   "skill": "matrix_eq",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "方陣的次方：先算$A^2$，再找關係",
+   "body": "看到$A^5$、$A^9$這種高次方不要連乘。先算$A^2$，通常會看到簡單的結果。",
+   "points": [
+    "$A^2=kI$型：$A^9=(A^2)^4A=k^4A$。例：$\\begin{bmatrix}1 & 3 \\\\ 1 & -1\\end{bmatrix}^2=4I$。",
+    "$A^2=kA$型：$A^5=k^4A$。例：$\\begin{bmatrix}1 & 1 \\\\ 1 & 1\\end{bmatrix}^2=2\\begin{bmatrix}1 & 1 \\\\ 1 & 1\\end{bmatrix}$。",
+    "對角型：$\\begin{bmatrix}a & 0 \\\\ 0 & b\\end{bmatrix}^n=\\begin{bmatrix}a^n & 0 \\\\ 0 & b^n\\end{bmatrix}$。這一型可以每個元各自取次方，一般的方陣不行。",
+    "$A^2=kI$（$k\\ne0$）時，$A^{-1}=\\frac1kA$，不用套公式。"
+   ],
+   "skill": "matrix_power",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "重複同一種變化，就是一直乘同一個矩陣",
+   "body": "若每次都有「新的$\\begin{bmatrix}x \\\\ y\\end{bmatrix}=M\\times$舊的$\\begin{bmatrix}x \\\\ y\\end{bmatrix}$」，做$n$次就是$M^n\\begin{bmatrix}x \\\\ y\\end{bmatrix}$。",
+   "points": [
+    "寫$M$的方法：先用$x,y$寫出新的兩個量，再抄係數。",
+    "次數不多時，一步一步算向量比先求$M^n$快。",
+    "往回推一次用$M^{-1}$，推出來要檢查合不合理（個數不能是負的）。",
+    "「轉移矩陣與穩定狀態」的名稱是數學A的內容。數學B遇到這種情境時，題目會給足規則，照著乘就可以。"
+   ],
+   "skill": "matrix_power",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "用矩陣數路線",
+   "body": "令$M$的$(i,j)$元是從$i$直達$j$的道路數，則$M^2$的$(i,j)$元就是走兩段由$i$到$j$的走法數。",
+   "points": [
+    "原因：每一項是「$i$到中途站的條數×中途站到$j$的條數」，全部相加就是所有走法。",
+    "下圖中$M=\\begin{bmatrix}0 & 1 & 0 \\\\ 1 & 0 & 2 \\\\ 0 & 2 & 0\\end{bmatrix}$，$M^2$的$(1,3)$元是$0\\times0+1\\times2+0\\times0=2$：甲→乙→丙有$2$種。",
+    "走$3$段看$M^3$，可以算成$M^2M$。",
+    "單行道的矩陣不對稱，要分清楚列是出發站、行是到達站。",
+    "111到115學年度的題本沒有考過數路線，這是延伸練習。先把前面的重點練熟再來。"
+   ],
+   "skill": "route",
+   "figure": {
+    "src": "figures/matrix_table/r4.svg",
+    "alt": "三站路網：甲乙之間一條雙向道路，乙丙之間兩條雙向道路"
+   },
+   "table": null
+  },
+  {
+   "title": "列聯表：先補滿，再決定分母",
+   "body": "兩種分類交叉形成的表叫列聯表。每列、每行的合計都要對得上，所以知道幾格就能補出其他格。",
+   "points": [
+    "「在……當中」「已知……」後面那一群的合計，才是分母。",
+    "比較兩群人的習慣，要比各自的**比例**，不能比人數。",
+    "兩事件獨立：每一列的比例都相同，也就是$P(A\\cap B)=P(A)P(B)$。",
+    "資料不足時，設一格為$p$，把其他格都用$p$表示，每一格都要$\\ge0$，就得到$p$的範圍。"
+   ],
+   "skill": "contingency",
+   "figure": null,
+   "table": {
+    "head": [
+     "占比",
+     "$B$",
+     "不是$B$",
+     "合計"
+    ],
+    "rows": [
+     [
+      "$A$",
+      "$p$",
+      "$0.6-p$",
+      "$0.6$"
+     ],
+     [
+      "不是$A$",
+      "$0.5-p$",
+      "$p-0.1$",
+      "$0.4$"
+     ],
+     [
+      "合計",
+      "$0.5$",
+      "$0.5$",
+      "$1$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "讀成長率的表：倍數相乘",
+   "body": "成長率是「和前一期比」。先換成倍數$1+r$，再相乘。",
+   "points": [
+    "先增$25\\%$再減$20\\%$：$1.25\\times0.8=1$，剛好回到原來，不是增加$5\\%$。",
+    "平均成長率$r$滿足$(1+r)^n=$總倍數，不是把各期成長率平均。",
+    "分母永遠是被比較的那一期。「3月比1月多幾成」的分母是1月。",
+    "看表格先看標題與單位，再看有沒有斜線格、合併格。"
+   ],
+   "skill": "table_read",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "矩陣的階數",
+   "formula": "$m\\times n$",
+   "meaning": "$m$列、$n$行，先列後行",
+   "condition": "橫的是列，直的是行"
+  },
+  {
+   "term": "矩陣乘法的階數",
+   "formula": "$(m\\times n)(n\\times p)=m\\times p$",
+   "meaning": "中間相同才能乘，外側是結果的階數",
+   "condition": "中間不同就沒有意義"
+  },
+  {
+   "term": "矩陣乘法",
+   "formula": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}e & f \\\\ g & h\\end{bmatrix}=\\begin{bmatrix}ae+bg & af+bh \\\\ ce+dg & cf+dh\\end{bmatrix}$",
+   "meaning": "左列乘右行，再相加",
+   "condition": "一般$AB\\ne BA$"
+  },
+  {
+   "term": "單位方陣",
+   "formula": "$I=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$",
+   "meaning": "$AI=IA=A$，角色像數字的$1$",
+   "condition": "和任何同階方陣都可交換"
+  },
+  {
+   "term": "矩陣乘向量",
+   "formula": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}x \\\\ y\\end{bmatrix}=x\\begin{bmatrix}a \\\\ c\\end{bmatrix}+y\\begin{bmatrix}b \\\\ d\\end{bmatrix}$",
+   "meaning": "兩行分別取$x$份、$y$份再相加",
+   "condition": "用來快速求$A$的行，或拆開複雜的向量"
+  },
+  {
+   "term": "有反方陣的條件",
+   "formula": "$ad-bc\\ne0$",
+   "meaning": "兩列不成比例",
+   "condition": "等於$0$時沒有反方陣"
+  },
+  {
+   "term": "二階反方陣",
+   "formula": "$A^{-1}=\\dfrac1{ad-bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$",
+   "meaning": "交換、變號、除以$ad-bc$",
+   "condition": "只適用於二階方陣"
+  },
+  {
+   "term": "左邊的矩陣要從左邊消",
+   "formula": "$AX=B\\Rightarrow X=A^{-1}B$",
+   "meaning": "兩邊同時左乘$A^{-1}$",
+   "condition": "$XA=B$時改成$X=BA^{-1}$"
+  },
+  {
+   "term": "乘積的反方陣",
+   "formula": "$(AB)^{-1}=B^{-1}A^{-1}$",
+   "meaning": "順序要相反",
+   "condition": "$A,B$都要有反方陣"
+  },
+  {
+   "term": "係數積的反方陣",
+   "formula": "$(kA)^{-1}=\\dfrac1kA^{-1}$",
+   "meaning": "$k$倍的反方陣，是反方陣的$\\frac1k$倍",
+   "condition": "$k\\ne0$，且$A$有反方陣"
+  },
+  {
+   "term": "對角型的次方",
+   "formula": "$\\begin{bmatrix}a & 0 \\\\ 0 & b\\end{bmatrix}^n=\\begin{bmatrix}a^n & 0 \\\\ 0 & b^n\\end{bmatrix}$",
+   "meaning": "對角線上的數各自取$n$次方",
+   "condition": "其他位置有不是$0$的數時，一般不能這樣算"
+  },
+  {
+   "term": "列的和、行的和",
+   "formula": "$S\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}$、$[\\,1\\ \\ 1\\,]S$",
+   "meaning": "右乘得每一列的和，左乘得每一行的和",
+   "condition": "全是$1$的矩陣，長度要和$S$配得上"
+  },
+  {
+   "term": "走$n$段的走法數",
+   "formula": "$M^n$的$(i,j)$元",
+   "meaning": "由第$i$站恰走$n$段到第$j$站的走法數",
+   "condition": "$M$的$(i,j)$元是直達的道路數"
+  },
+  {
+   "term": "成長率與倍數",
+   "formula": "$(1+r_1)(1+r_2)\\cdots(1+r_n)=$總倍數",
+   "meaning": "各期倍數相乘",
+   "condition": "成長率不能直接相加"
+  },
+  {
+   "term": "獨立的檢查",
+   "formula": "$P(A\\cap B)=P(A)P(B)$",
+   "meaning": "等於列聯表每一列的比例都相同",
+   "condition": "沒有說獨立，就不能直接相乘"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "假設小安要買$2$本筆記本、$5$張貼紙，小柏要買$4$本筆記本、$3$張貼紙。甲店筆記本$60$元、貼紙$10$元；乙店筆記本$50$元、貼紙$20$元。用矩陣乘法求兩人在兩家店各要付多少元，並說明乘積每一格的意義。",
+   "figure": {
+    "src": "figures/matrix_table/r1.svg",
+    "alt": "數量表乘單價表得到總價表，標出小柏那一列、甲店那一行與對應的結果270"
+   },
+   "steps": [
+    "數量表「人×商品」：$Q=\\begin{bmatrix}2 & 5 \\\\ 4 & 3\\end{bmatrix}$，行的順序是筆記本、貼紙。",
+    "單價表要寫成「商品×店」，才能和$Q$接起來：$P=\\begin{bmatrix}60 & 50 \\\\ 10 & 20\\end{bmatrix}$，列的順序也是筆記本、貼紙。",
+    "$QP=\\begin{bmatrix}2\\times60+5\\times10 & 2\\times50+5\\times20 \\\\ 4\\times60+3\\times10 & 4\\times50+3\\times20\\end{bmatrix}=\\begin{bmatrix}170 & 200 \\\\ 270 & 260\\end{bmatrix}$。",
+    "結果是「人×店」：第一列是小安、第二列是小柏；第一行是甲店、第二行是乙店。"
+   ],
+   "answer": "小安在甲店付$170$元、乙店付$200$元；小柏在甲店付$270$元、乙店付$260$元。",
+   "takeaway": "先安排好兩張表的方向，讓中間的項目相同，再開始乘。方向錯了，算得再仔細也沒有意義。",
+   "skill": "table_mul"
+  },
+  {
+   "stem": "設$A=\\begin{bmatrix}5 & 3 \\\\ 4 & 3\\end{bmatrix}$。(1) 求$A^{-1}$。(2) 求滿足$XA=\\begin{bmatrix}7 & 6 \\\\ 9 & 6\\end{bmatrix}$的二階方陣$X$。",
+   "figure": null,
+   "steps": [
+    "$ad-bc=15-12=3$。",
+    "$A^{-1}=\\frac13\\begin{bmatrix}3 & -3 \\\\ -4 & 5\\end{bmatrix}=\\begin{bmatrix}1 & -1 \\\\ -\\frac43 & \\frac53\\end{bmatrix}$。",
+    "$A$在$X$的右邊，所以兩邊**右乘**$A^{-1}$：$X=\\begin{bmatrix}7 & 6 \\\\ 9 & 6\\end{bmatrix}A^{-1}$。",
+    "$X=\\frac13\\begin{bmatrix}7 & 6 \\\\ 9 & 6\\end{bmatrix}\\begin{bmatrix}3 & -3 \\\\ -4 & 5\\end{bmatrix}=\\frac13\\begin{bmatrix}21-24 & -21+30 \\\\ 27-24 & -27+30\\end{bmatrix}=\\frac13\\begin{bmatrix}-3 & 9 \\\\ 3 & 3\\end{bmatrix}=\\begin{bmatrix}-1 & 3 \\\\ 1 & 1\\end{bmatrix}$。",
+    "代回：$\\begin{bmatrix}-1 & 3 \\\\ 1 & 1\\end{bmatrix}\\begin{bmatrix}5 & 3 \\\\ 4 & 3\\end{bmatrix}=\\begin{bmatrix}7 & 6 \\\\ 9 & 6\\end{bmatrix}$，正確。"
+   ],
+   "answer": "(1) $A^{-1}=\\begin{bmatrix}1 & -1 \\\\ -\\frac43 & \\frac53\\end{bmatrix}$；(2) $X=\\begin{bmatrix}-1 & 3 \\\\ 1 & 1\\end{bmatrix}$",
+   "takeaway": "分數先提到外面，最後再乘進去，計算量會少很多。寫下$A^{-1}$之前，先想清楚要從哪一邊乘。",
+   "skill": "matrix_eq"
+  },
+  {
+   "stem": "已知二階方陣$A$滿足$A\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}4 \\\\ 3\\end{bmatrix}$，$A\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}7 \\\\ 5\\end{bmatrix}$。(1) 求$A$。(2) 不求$A^{-1}$，求$A^{-1}\\begin{bmatrix}11 \\\\ 8\\end{bmatrix}$。",
+   "figure": null,
+   "steps": [
+    "(1) 把兩個向量並排，兩個條件併成一個：$A\\begin{bmatrix}1 & 2 \\\\ 2 & 3\\end{bmatrix}=\\begin{bmatrix}4 & 7 \\\\ 3 & 5\\end{bmatrix}$。",
+    "要消掉$A$右邊的矩陣，就右乘它的反方陣。$ad-bc=3-4=-1$，反方陣是$-\\begin{bmatrix}3 & -2 \\\\ -2 & 1\\end{bmatrix}=\\begin{bmatrix}-3 & 2 \\\\ 2 & -1\\end{bmatrix}$。",
+    "$A=\\begin{bmatrix}4 & 7 \\\\ 3 & 5\\end{bmatrix}\\begin{bmatrix}-3 & 2 \\\\ 2 & -1\\end{bmatrix}=\\begin{bmatrix}-12+14 & 8-7 \\\\ -9+10 & 6-5\\end{bmatrix}=\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}$。",
+    "代回檢查：$A\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}4 \\\\ 3\\end{bmatrix}$，$A\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}7 \\\\ 5\\end{bmatrix}$，正確。",
+    "(2) 條件反過來讀：$A^{-1}\\begin{bmatrix}4 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}$，$A^{-1}\\begin{bmatrix}7 \\\\ 5\\end{bmatrix}=\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}$。因為$\\begin{bmatrix}11 \\\\ 8\\end{bmatrix}=\\begin{bmatrix}4 \\\\ 3\\end{bmatrix}+\\begin{bmatrix}7 \\\\ 5\\end{bmatrix}$，所以答案是$\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}+\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}3 \\\\ 5\\end{bmatrix}$。"
+   ],
+   "answer": "(1) $A=\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}$；(2) $\\begin{bmatrix}3 \\\\ 5\\end{bmatrix}$",
+   "takeaway": "看到兩個「$A$乘向量」的條件，先看題目要什麼。要$A$就併成一個等式；要$A^{-1}$乘某個向量，就反過來讀再組合。",
+   "skill": "matrix_eq"
+  },
+  {
+   "stem": "假設某畫室把顏料分裝成兩種小包：甲包有紅$3$公克、藍$1$公克，乙包有紅$1$公克、藍$2$公克。令$A=\\begin{bmatrix}3 & 1 \\\\ 1 & 2\\end{bmatrix}$，第一行是甲包、第二行是乙包，兩列依序是紅、藍的公克數。(1) 求$A\\begin{bmatrix}2 \\\\ 1\\end{bmatrix}$並說明意義。(2) 某個紫色要用紅$9$公克、藍$8$公克，甲、乙兩種各要幾包？(3) 若把(2)的包數都變成$2$倍，再多加$1$包甲，紅、藍各有多少公克？",
+   "figure": null,
+   "steps": [
+    "(1) 看成「行」的組合：$A\\begin{bmatrix}2 \\\\ 1\\end{bmatrix}=2\\begin{bmatrix}3 \\\\ 1\\end{bmatrix}+\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}7 \\\\ 4\\end{bmatrix}$，是$2$包甲加$1$包乙的總量：紅$7$公克、藍$4$公克。",
+    "(2) 設甲$x$包、乙$y$包，$A\\begin{bmatrix}x \\\\ y\\end{bmatrix}=\\begin{bmatrix}9 \\\\ 8\\end{bmatrix}$。$ad-bc=6-1=5$，$\\begin{bmatrix}x \\\\ y\\end{bmatrix}=\\frac15\\begin{bmatrix}2 & -1 \\\\ -1 & 3\\end{bmatrix}\\begin{bmatrix}9 \\\\ 8\\end{bmatrix}=\\frac15\\begin{bmatrix}10 \\\\ 15\\end{bmatrix}=\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}$。",
+    "(3) 不用重算包數。包數變$2$倍，總量就變$2$倍；多$1$包甲，就再加上$A$的第一行：$2\\begin{bmatrix}9 \\\\ 8\\end{bmatrix}+\\begin{bmatrix}3 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}21 \\\\ 17\\end{bmatrix}$。",
+    "核對(3)：甲$5$包、乙$6$包，紅$15+6=21$，藍$5+12=17$，相同。"
+   ],
+   "answer": "(1) $\\begin{bmatrix}7 \\\\ 4\\end{bmatrix}$，$2$包甲和$1$包乙共有紅$7$公克、藍$4$公克；(2) 甲$2$包、乙$3$包；(3) 紅$21$公克、藍$17$公克",
+   "takeaway": "$A$乘向量，就是「第一行取幾份、第二行取幾份」。已經知道一種組合的結果時，加倍、多加一份都可以直接在結果上算。",
+   "skill": "column_view"
+  },
+  {
+   "stem": "設$A=\\begin{bmatrix}2 & 5 \\\\ -1 & -2\\end{bmatrix}$，求$A^{10}$與$A^{-1}$。",
+   "figure": null,
+   "steps": [
+    "先算$A^2=\\begin{bmatrix}4-5 & 10-10 \\\\ -2+2 & -5+4\\end{bmatrix}=\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}=-I$。",
+    "$A^{10}=(A^2)^5=(-I)^5=-I$。",
+    "由$A\\cdot A=-I$，得$A\\cdot(-A)=I$，所以$A^{-1}=-A=\\begin{bmatrix}-2 & -5 \\\\ 1 & 2\\end{bmatrix}$。",
+    "用公式核對：$ad-bc=-4+5=1$，$A^{-1}=\\begin{bmatrix}-2 & -5 \\\\ 1 & 2\\end{bmatrix}$，相同。"
+   ],
+   "answer": "$A^{10}=\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}$，$A^{-1}=\\begin{bmatrix}-2 & -5 \\\\ 1 & 2\\end{bmatrix}$",
+   "takeaway": "次方題的第一步永遠是算$A^2$。得到單位方陣的倍數，高次方就只剩數字的次方。",
+   "skill": "matrix_power"
+  },
+  {
+   "stem": "假設某市集的訪客中，買了飲料的占$70\\%$，買了點心的占$45\\%$，而且「只買點心」的人數不超過「只買飲料」人數的$\\frac13$。設$p$為兩者都買的訪客所占的比例，求$p$的範圍。",
+   "figure": null,
+   "steps": [
+    "設兩者都買的占$p$，補滿列聯表：只買飲料$0.7-p$，只買點心$0.45-p$，都沒買$1-0.7-(0.45-p)=p-0.15$。",
+    "每一格都不能是負的：$0.15\\le p\\le0.45$。",
+    "「只買點心不超過只買飲料的$\\frac13$」：$0.45-p\\le\\frac13(0.7-p)$，兩邊乘$3$得$1.35-3p\\le0.7-p$，所以$p\\ge0.325$。",
+    "取交集：$0.325\\le p\\le0.45$。"
+   ],
+   "answer": "$0.325\\le p\\le0.45$",
+   "takeaway": "把文字條件一句一句翻譯成某一格的不等式。最容易漏的是「每一格都要大於或等於$0$」。",
+   "skill": "contingency"
+  },
+  {
+   "stem": "下圖是假設的三站路網，每條線都可雙向通行。從甲出發，恰好走$4$段後回到甲，共有多少種走法？",
+   "figure": {
+    "src": "figures/matrix_table/r4.svg",
+    "alt": "三站路網：甲乙之間一條雙向道路，乙丙之間兩條雙向道路"
+   },
+   "steps": [
+    "寫出$M=\\begin{bmatrix}0 & 1 & 0 \\\\ 1 & 0 & 2 \\\\ 0 & 2 & 0\\end{bmatrix}$（甲、乙、丙的順序）。",
+    "$M^2=\\begin{bmatrix}1 & 0 & 2 \\\\ 0 & 5 & 0 \\\\ 2 & 0 & 4\\end{bmatrix}$。",
+    "$M^4=M^2M^2$的$(1,1)$元：$1\\times1+0\\times0+2\\times2=5$。",
+    "意思是：走$2$段後在甲（$1$種）或在丙（$2$種），再各走$2$段回到甲：$1\\times1+2\\times2=5$。"
+   ],
+   "answer": "$5$種",
+   "takeaway": "只要一個元時，不必算出整個$M^4$。取$M^2$的第一列乘第一行就好。",
+   "skill": "route"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "$\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\begin{bmatrix}5 & 6 \\\\ 7 & 8\\end{bmatrix}=\\begin{bmatrix}5 & 12 \\\\ 21 & 32\\end{bmatrix}$",
+   "why": "把加法「對應位置」的習慣帶到乘法。",
+   "right": "乘法是左列乘右行再相加，正確是$\\begin{bmatrix}19 & 22 \\\\ 43 & 50\\end{bmatrix}$。"
+  },
+  {
+   "wrong": "兩個表的階數可以乘，乘出來就一定有意義",
+   "why": "只檢查數字，沒有檢查行與列代表的項目。",
+   "right": "左表的行和右表的列要是同一種項目、同一種順序。用單位檢查每一項能不能相加。"
+  },
+  {
+   "wrong": "$AX=B$，所以$X=BA^{-1}$",
+   "why": "把矩陣當成數，以為除法不分左右。",
+   "right": "$A$在左邊，就從左邊乘$A^{-1}$：$X=A^{-1}B$。"
+  },
+  {
+   "wrong": "$\\begin{bmatrix}3 & 4 \\\\ 1 & 2\\end{bmatrix}$的反方陣是$\\begin{bmatrix}2 & -4 \\\\ -1 & 3\\end{bmatrix}$",
+   "why": "交換、變號都做了，漏掉除以$ad-bc$。",
+   "right": "$ad-bc=2$，要再除以$2$。乘回去看是不是$\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$，馬上會發現得到$\\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}$。"
+  },
+  {
+   "wrong": "$(A+B)^2=A^2+2AB+B^2$",
+   "why": "直接套用數的乘法公式。",
+   "right": "應為$A^2+AB+BA+B^2$。只有$AB=BA$（例如其中一個是$I$的倍數）時才能合併。"
+  },
+  {
+   "wrong": "$A^3$就是每個元各自三次方",
+   "why": "看過對角矩陣的例子，以為全部都可以。",
+   "right": "對角型可以，一般的方陣不行。先算$A^2$，找出和$A$或$I$的關係。"
+  },
+  {
+   "wrong": "$AB=O$，所以$A=O$或$B=O$",
+   "why": "把矩陣等式當成一元二次方程式來解。",
+   "right": "反例：$\\begin{bmatrix}1 & 0 \\\\ 0 & 0\\end{bmatrix}\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix}=O$。若知道$A$有反方陣，就能推得$B=O$。"
+  },
+  {
+   "wrong": "$A^2-3A=A(A-3)$",
+   "why": "照數的因式分解提出$A$，忘了剩下的是矩陣。",
+   "right": "應為$A(A-3I)$。$3A=A(3I)$，提出$A$之後剩下$3I$，不是數字$3$。"
+  },
+  {
+   "wrong": "「會員當中有購買的比例」用全部人數當分母",
+   "why": "只看到人數，沒有注意「當中」。",
+   "right": "「……當中」是哪一群，那一群的合計就是分母。"
+  },
+  {
+   "wrong": "先成長$25\\%$，再減少$20\\%$，總共成長$5\\%$",
+   "why": "把百分率當成同一個基準的數直接相加。",
+   "right": "倍數相乘：$1.25\\times0.8=1$，剛好不變。"
+  },
+  {
+   "wrong": "要求每位學生的平均，就除以學生人數",
+   "why": "把「結果有幾個數」和「加了幾個數」弄混。",
+   "right": "每位學生加了幾次考試的分數，就除以幾次。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$3\\times2$階乘$2\\times5$階，結果是幾階？",
+   "a": "$3\\times5$",
+   "why": "中間的$2$相同可以乘，外側是$3$和$5$。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$[\\,2\\ \\ 3\\,]\\begin{bmatrix}4 \\\\ 1\\end{bmatrix}$等於多少？",
+   "a": "$11$",
+   "why": "$2\\times4+3\\times1=11$，只有一個元。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}3 \\\\ -1\\end{bmatrix}$等於多少？",
+   "a": "$\\begin{bmatrix}1 \\\\ -1\\end{bmatrix}$",
+   "why": "第一列$3-2=1$，第二列$0-1=-1$。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$\\begin{bmatrix}4 & 7 \\\\ 1 & 2\\end{bmatrix}$的反方陣是什麼？",
+   "a": "$\\begin{bmatrix}2 & -7 \\\\ -1 & 4\\end{bmatrix}$",
+   "why": "$ad-bc=8-7=1$，交換、變號即可。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "$k$是多少時，$\\begin{bmatrix}k & 3 \\\\ 4 & 6\\end{bmatrix}$沒有反方陣？",
+   "a": "$k=2$",
+   "why": "$6k-12=0$。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "$XA=B$，$A$有反方陣，$X$等於什麼？",
+   "a": "$X=BA^{-1}$",
+   "why": "$A$在右邊，要從右邊乘$A^{-1}$。",
+   "skill": "matrix_eq"
+  },
+  {
+   "q": "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}=\\begin{bmatrix}5 \\\\ -2\\end{bmatrix}$，這告訴你$A$的哪一部分？",
+   "a": "$A$的第一行",
+   "why": "$A\\begin{bmatrix}1 \\\\ 0\\end{bmatrix}$是第一行取$1$份、第二行取$0$份。",
+   "skill": "column_view"
+  },
+  {
+   "q": "「店×商品」的件數表，要在哪一邊乘上售價，才得到各店營業額？",
+   "a": "右邊",
+   "why": "件數表的行是商品，所以售價要寫成「商品×1」的一行，放在右邊。",
+   "skill": "table_mul"
+  },
+  {
+   "q": "$S$的列是學生、行是考試。要得到每次考試的全班總分，全是$1$的矩陣要放哪一邊？",
+   "a": "左邊",
+   "why": "左邊乘一列$1$，會把同一行由上而下加起來。",
+   "skill": "sum_weight"
+  },
+  {
+   "q": "$A^2=3I$，$A^5$等於幾倍的$A$？",
+   "a": "$9$倍",
+   "why": "$A^5=(A^2)^2A=9A$。",
+   "skill": "matrix_power"
+  },
+  {
+   "q": "$A^2=3I$，$A^{-1}$等於幾倍的$A$？",
+   "a": "$\\frac13$倍",
+   "why": "$A\\cdot\\frac13A=I$。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "甲到乙有$3$條路，乙到丙有$2$條路，沒有其他路。甲走兩段到丙有幾種走法？",
+   "a": "$6$種",
+   "why": "$3\\times2=6$，也就是$M^2$對應的元。",
+   "skill": "route"
+  },
+  {
+   "q": "一班$40$人，$25$人喜歡美術、$20$人喜歡音樂，兩者都喜歡的至少有幾人？",
+   "a": "$5$人",
+   "why": "設兩者都喜歡的有$p$人，都不喜歡的就有$40-25-20+p=p-5$人，不能是負的。",
+   "skill": "contingency"
+  },
+  {
+   "q": "先漲價$20\\%$，再打八折，結果是原價的幾倍？",
+   "a": "$0.96$倍",
+   "why": "$1.2\\times0.8=0.96$，比原價低。",
+   "skill": "table_read"
+  },
+  {
+   "q": "$(AB)^{-1}$等於$A^{-1}B^{-1}$嗎？",
+   "a": "一般不相等，應為$B^{-1}A^{-1}$",
+   "why": "還原時要從最後做的事開始，順序相反。",
+   "skill": "inverse2"
+  },
+  {
+   "q": "$A^2+5A$提出$A$之後，怎麼寫？",
+   "a": "$A(A+5I)$",
+   "why": "矩陣不能和數$5$相加，要寫成$5I$。",
+   "skill": "matrix_mul"
+  },
+  {
+   "q": "$A^{-1}=\\begin{bmatrix}2 & 4 \\\\ 0 & 6\\end{bmatrix}$，$(2A)^{-1}$等於什麼？",
+   "a": "$\\begin{bmatrix}1 & 2 \\\\ 0 & 3\\end{bmatrix}$",
+   "why": "$(2A)^{-1}=\\frac12A^{-1}$，每個元都乘$\\frac12$。",
+   "skill": "inverse2"
+  }
+ ],
+ "last_minute": [
+  "橫列、直行，先列後行。抄表格時順手寫上每列、每行代表什麼。",
+  "左列乘右行再相加。中間的項目要相同，剩下外側的。",
+  "反方陣三步：$a,d$交換，$b,c$變號，除以$ad-bc$。乘回去檢查。",
+  "要從哪一邊消，就從哪一邊乘反方陣。$(AB)^{-1}=B^{-1}A^{-1}$。",
+  "$AB$和$BA$一般不同；$AB=O$不能推得其中一個是$O$。",
+  "次方題先算$A^2$，看是不是$kI$或$kA$。",
+  "已知$A\\vec p=\\vec q$，就有$A^{-1}\\vec q=\\vec p$，不必先求$A$。",
+  "列聯表：「當中」後面那一群是分母；求範圍時每一格都要$\\ge0$。"
+ ],
+ "sources": [
+  "站內111至115學年度學測數學B題本轉錄資料與得分率（題型、數字大小與出題方式）",
+  "站內研究文件 docs/research/10-math-gsat.md 整理的十二年國教數學領域課程綱要11年級數學B條目（範圍）",
+  "花蓮女中網站公開之「108課綱 必修數A、B與選修數甲、乙課程差異對照表」：https://www.hlgs.hlc.edu.tw/wp-content/uploads/sites/74/2021/09/108課綱-必修數A、B與選修數甲、乙課程差異對照表.pdf",
+  "例題、圖與說明均為本站自編，數值由程式驗算"
+ ]
+}

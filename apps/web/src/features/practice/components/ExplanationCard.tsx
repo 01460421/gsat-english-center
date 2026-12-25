@@ -104,7 +104,7 @@ export function EvidenceBlock({
 /** 提示階梯（作答時沒打開的也一起列出）。 */
 export function HintList({ hints }: { hints: readonly string[] }) {
   return (
-    <ol className="space-y-1">
+    <ol className="max-w-3xl space-y-1">
       {hints.map((h, i) => (
         <li key={i} className="flex gap-2">
           <span className="shrink-0 font-semibold text-muted tabular-nums">{i + 1}.</span>

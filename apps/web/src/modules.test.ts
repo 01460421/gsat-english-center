@@ -3,6 +3,7 @@
  * 目前每一頁都上線了（「READY 涵蓋目前所有頁面」確認沒有 dev）；之後新增還沒完成的模組（status: 'dev'）時，
  * 不要把它加進 READY，並把那個測試改成只排除那一頁。
  */
+import { FOUNDATION_OPEN } from './features/study/open';
 import { describe, expect, it } from 'vitest';
 import {
   EXAM_TABS,
@@ -26,6 +27,9 @@ const READY: readonly PagePath[] = [
   '/chat',
   '/words',
   '/practice',
+  '/review/today',
+  '/review',
+  '/foundation',
   '/vocabulary',
   '/cloze',
   '/word-bank',
@@ -40,6 +44,7 @@ const READY: readonly PagePath[] = [
   '/mock',
   '/assistant',
   '/math',
+  '/chinese',
   '/social',
   '/science',
   '/settings',
@@ -90,6 +95,7 @@ describe('圖示', () => {
   it('每一頁的圖示都不同（側邊欄收合時只看得到圖示）；社會有自己的圖示', () => {
     expect(getPage('/social').icon).toBe('social');
     expect(getPage('/science').icon).toBe('science');
+    expect(getPage('/chinese').icon).toBe('chinese');
     const icons = PAGES.map((p) => p.icon);
     expect(new Set(icons).size).toBe(icons.length);
   });
@@ -115,6 +121,19 @@ describe('由功能開關控制的頁面（學習助手，docs/design/learning-a
     expect(on).toEqual(PAGES.filter((p) => p.path !== '/zh-writing').map((p) => p.path));
     expect(enabled({ assistant: true, zhExemplar: true }).map((p) => p.path)).toEqual(PAGES.map((p) => p.path));
     expect(isPageEnabled(getPage('/mock'), { assistant: false })).toBe(true);
+  });
+});
+
+describe('基礎能力與單元複習的導覽（docs/design/one-study.md §4.1–4.3）', () => {
+  it('側邊欄：今天的複習、單元複習；還沒開放的基礎短課不列', () => {
+    expect(SIDEBAR_NAV.find((e) => e.id === 'foundation')).toMatchObject({ label: '基礎能力', path: '/foundation', kind: 'link' });
+    expect(SIDEBAR_NAV.find((e) => e.id === 'foundation')?.children.map((c) => c.label)).toEqual(FOUNDATION_OPEN ? ['今天的複習', '單元複習', '基礎短課'] : ['今天的複習', '單元複習']);
+    expect(SIDEBAR_NAV.find((e) => e.id === 'practice')?.children.map((c) => c.path)).not.toContain('/review');
+  });
+  it('題型練習入口頁最上面一組是「單元與基礎」', () => {
+    const [first] = practiceHubGroups({ assistant: false });
+    expect(first?.label).toBe('單元與基礎');
+    expect(first?.items.map((i) => i.path)).toEqual(FOUNDATION_OPEN ? ['/review/today', '/review', '/foundation'] : ['/review/today', '/review']);
   });
 });
 
@@ -149,7 +168,7 @@ describe('導覽的結構（docs/design/highlighter-redesign.md §3）：每一�
       ...paths(EXAM_TABS),
       ...paths(enabledItems(PHONE_MENU_PAGES.map((path) => ({ path })), flags)),
     ]);
-    // 桌機：側邊欄 6 項與子項 → 帳號選單。
+    // 桌機：側邊欄 7 項與子項 → 帳號選單。
     const desktop = new Set<PagePath>([
       ...SIDEBAR_NAV.flatMap((e) => (e.kind === 'link' ? [e.path] : [])),
       ...SIDEBAR_NAV.flatMap((e) => paths(enabledItems(e.children, flags))),
@@ -157,7 +176,8 @@ describe('導覽的結構（docs/design/highlighter-redesign.md §3）：每一�
     ]);
 
     it.each(wanted)('%s：手機與桌機都到得了', (path) => {
-      expect(phone.has(path), '手機').toBe(true);
+      // 基礎短課還沒開放時，手機不放只有一句說明的那一頁。
+      if (path !== '/foundation' || FOUNDATION_OPEN) expect(phone.has(path), '手機').toBe(true);
       expect(desktop.has(path), '桌機').toBe(true);
     });
 
@@ -167,13 +187,14 @@ describe('導覽的結構（docs/design/highlighter-redesign.md §3）：每一�
     });
   });
 
-  it('側邊欄 6 項、底部 5 項；底部每一項亮的範圍不重疊，側邊欄的每一項都有歸屬', () => {
-    expect(SIDEBAR_NAV.map((e) => e.label)).toEqual(['首頁', '學習聊天', '單字', '題型練習', '寫作', '歷屆試題']);
+  it('側邊欄 7 項、底部 5 項；底部每一項亮的範圍不重疊，側邊欄的每一項都有歸屬', () => {
+    expect(SIDEBAR_NAV.map((e) => e.label)).toEqual(['首頁', '學習聊天', '單字', '題型練習', '寫作', '基礎能力', '歷屆試題']);
     expect(PHONE_TABS.map((t) => t.label)).toEqual(['首頁', '聊天', '單字', '題型練習', '歷屆試題']);
     expect(PHONE_TABS.flatMap((t) => t.owns).sort()).toEqual(SIDEBAR_NAV.map((e) => e.id).sort());
     expect(sidebarEntryOf('/mock')?.id).toBe('exams');
     expect(sidebarEntryOf('/composition')?.id).toBe('writing');
     expect(sidebarEntryOf('/assistant')?.id).toBe('chat');
+    expect(sidebarEntryOf('/review/today')?.id).toBe('foundation');
     expect(sidebarEntryOf('/settings')).toBeNull();
   });
 });

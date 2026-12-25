@@ -1,0 +1,741 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ma",
+ "unit": "trig",
+ "overview": "三角把「角度」和「長度」互相換算。知道一個角，就能由一段長度推出另一段；再把角放到坐標平面上，任何角度都有正弦、餘弦、正切，角度一直增加，數值就週期性地重複，可以描述潮汐、氣溫、聲波。這個單元有兩條主線：一條是**解三角形**（正弦定理、餘弦定理、面積），一條是**三角函數**（圖形、和差角、疊合、解方程式）。學測常把兩條線和圓、直線、向量、矩陣合在一起考。",
+ "exam_focus": "111 到 115 年數學A 的選擇（填）題中，用到三角的共 18 題（含和其他單元合出的題目），每年 2 到 5 題，官方答對率約 0.06 到 0.66；另外 111、112 年的非選擇題也考到三角。常見題型有四類：(1) 給三邊、兩邊夾角或坐標，判斷角的大小、銳角或鈍角、外接圓半徑；(2) 正弦、餘弦函數的圖形、對稱軸、交點個數與交點坐標的和；(3) 倍角、疊合之後解方程式或不等式；(4) 在圓或幾何圖形中，把長度寫成 $\\theta$ 的三角比。最難的是選填題：111、114、115 年各有一題選填以三角解幾何圖形，答對率都低於 0.2，關鍵不在計算，而在找到「同一個角出現在兩個三角形」。範圍提醒：標「數學A」的和差角、倍角、半角、疊合，以及餘弦、正切函數的圖形，屬於數學A 的範圍，數學B 的課綱只列正弦函數；廣義角、弧度、正弦與餘弦定理、三角測量、正弦函數的週期模型兩科都會考。",
+ "prerequisites": [
+  "相似三角形與畢氏定理；知道 $30^\\circ$-$60^\\circ$-$90^\\circ$、$45^\\circ$-$45^\\circ$-$90^\\circ$ 的邊長比。",
+  "根式化簡與有理化，例如 $\\dfrac6{\\sqrt3}=2\\sqrt3$；不熟先回「數與式」。",
+  "解一元二次方程式，會用配方求最大、最小值（見「多項式函數」）。",
+  "函數圖形的上下、左右平移與伸縮。",
+  "直線的斜率、圓的方程式與圓周角的性質（見「直線與不等式」「圓」）。"
+ ],
+ "skills": [
+  {
+   "id": "radian",
+   "name": "弧度、弧長與扇形面積"
+  },
+  {
+   "id": "trig_ratio",
+   "name": "直角三角形與三角測量"
+  },
+  {
+   "id": "general_angle",
+   "name": "廣義角、極坐標與化角"
+  },
+  {
+   "id": "identities",
+   "name": "平方關係與商數關係"
+  },
+  {
+   "id": "law_sines",
+   "name": "正弦定理與外接圓"
+  },
+  {
+   "id": "law_cosines",
+   "name": "餘弦定理"
+  },
+  {
+   "id": "triangle_area",
+   "name": "三角形的面積"
+  },
+  {
+   "id": "trig_graph",
+   "name": "三角函數的圖形與週期模型"
+  },
+  {
+   "id": "sum_diff",
+   "name": "和差角公式（數學A）"
+  },
+  {
+   "id": "double_half",
+   "name": "倍角與半角公式（數學A）"
+  },
+  {
+   "id": "superpose",
+   "name": "正弦與餘弦的疊合（數學A）"
+  },
+  {
+   "id": "trig_eq",
+   "name": "三角方程式與不等式"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "弧度：用半徑當尺來量角",
+   "body": "圓弧長剛好等於半徑時，圓心角叫 $1$ 弧度，大約 $57.3^\\circ$。一整圈的弧長是 $2\\pi r$，所以一圈是 $2\\pi$ 弧度，$180^\\circ=\\pi$。用弧度的好處是公式變簡單：弧長 $s=r\\theta$，扇形面積 $A=\\dfrac12r^2\\theta=\\dfrac12rs$。",
+   "points": [
+    "度換弧度乘 $\\dfrac\\pi{180}$，弧度換度乘 $\\dfrac{180}\\pi$。",
+    "角沒有寫「度」就是弧度：$\\sin2$ 是 $\\sin$ 約 $114.6^\\circ$，不是 $2^\\circ$。",
+    "$s=r\\theta$ 的 $\\theta$ 一定要用弧度。"
+   ],
+   "skill": "radian",
+   "figure": {
+    "src": "figures/trig/r9.svg",
+    "alt": "半徑為 r 的扇形，圓弧長也是 r，圓心角標示為 1 弧度。"
+   },
+   "table": null
+  },
+  {
+   "title": "廣義角：三角比就是單位圓上的坐標",
+   "body": "把角的頂點放在原點、始邊放在 $x$ 軸正向（這叫標準位置角），轉到最後的那條射線叫終邊，逆時針轉為正。終邊和單位圓（圓心在原點、半徑 $1$ 的圓）交於 $P$，則 $P=(\\cos\\theta,\\sin\\theta)$。正負號不用背口訣：看 $P$ 在哪個象限，$x$ 坐標就是 $\\cos$、$y$ 坐標就是 $\\sin$，$\\tan\\theta=\\dfrac yx$ 是終邊的斜率。",
+   "points": [
+    "終邊上任一點 $(x,y)$，$r=\\sqrt{x^2+y^2}$，$\\sin\\theta=\\dfrac yr$、$\\cos\\theta=\\dfrac xr$。",
+    "參考角是終邊和 $x$ 軸所夾的銳角。先用參考角求大小，再用象限定正負，例如 $240^\\circ$ 的參考角是 $60^\\circ$，在第三象限，$\\cos240^\\circ=-\\cos60^\\circ=-\\dfrac12$。",
+    "對 $y$ 軸對稱：$180^\\circ-\\theta$，$\\sin$ 不變、$\\cos$ 變號。對 $x$ 軸對稱：$-\\theta$，$\\cos$ 不變、$\\sin$ 變號。對原點對稱：$180^\\circ+\\theta$，兩個都變號。",
+    "極坐標 $[r,\\theta]$ 換直角坐標：$x=r\\cos\\theta$、$y=r\\sin\\theta$。",
+    "$\\cos\\theta=0$ 時（終邊在 $y$ 軸）$\\tan\\theta$ 沒有意義。",
+    "直線的斜率等於斜角（從 $x$ 軸正向逆時針轉到直線的角）的正切。斜率題出現夾角或旋轉時，把斜率換成角度來想。",
+    "三角比也可以看成線段長。單位圓上第一象限的點 $C$ 作切線，交 $x$ 軸於 $D$，令 $\\angle COD=\\theta$。因為 $\\overline{OC}=1$ 且 $\\overline{OC}\\perp\\overline{CD}$，所以 $\\overline{CD}=\\tan\\theta$、$\\overline{OD}=\\dfrac1{\\cos\\theta}$。先找長度是 $1$ 的邊，再看它是哪個角的鄰邊或對邊。"
+   ],
+   "skill": "general_angle",
+   "figure": {
+    "src": "figures/trig/r1.svg",
+    "alt": "單位圓上角 θ 的終邊在第二象限，交圓於 P(cosθ, sinθ)，並畫出它對 y 軸的對稱點。"
+   },
+   "table": {
+    "head": [
+     "度",
+     "弧度",
+     "$\\sin$",
+     "$\\cos$",
+     "$\\tan$"
+    ],
+    "rows": [
+     [
+      "$0^\\circ$",
+      "$0$",
+      "$0$",
+      "$1$",
+      "$0$"
+     ],
+     [
+      "$30^\\circ$",
+      "$\\dfrac\\pi6$",
+      "$\\dfrac12$",
+      "$\\dfrac{\\sqrt3}2$",
+      "$\\dfrac{\\sqrt3}3$"
+     ],
+     [
+      "$45^\\circ$",
+      "$\\dfrac\\pi4$",
+      "$\\dfrac{\\sqrt2}2$",
+      "$\\dfrac{\\sqrt2}2$",
+      "$1$"
+     ],
+     [
+      "$60^\\circ$",
+      "$\\dfrac\\pi3$",
+      "$\\dfrac{\\sqrt3}2$",
+      "$\\dfrac12$",
+      "$\\sqrt3$"
+     ],
+     [
+      "$90^\\circ$",
+      "$\\dfrac\\pi2$",
+      "$1$",
+      "$0$",
+      "沒有意義"
+     ],
+     [
+      "$120^\\circ$",
+      "$\\dfrac{2\\pi}3$",
+      "$\\dfrac{\\sqrt3}2$",
+      "$-\\dfrac12$",
+      "$-\\sqrt3$"
+     ],
+     [
+      "$135^\\circ$",
+      "$\\dfrac{3\\pi}4$",
+      "$\\dfrac{\\sqrt2}2$",
+      "$-\\dfrac{\\sqrt2}2$",
+      "$-1$"
+     ],
+     [
+      "$150^\\circ$",
+      "$\\dfrac{5\\pi}6$",
+      "$\\dfrac12$",
+      "$-\\dfrac{\\sqrt3}2$",
+      "$-\\dfrac{\\sqrt3}3$"
+     ],
+     [
+      "$180^\\circ$",
+      "$\\pi$",
+      "$0$",
+      "$-1$",
+      "$0$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "知道一個，就能求另外兩個",
+   "body": "$\\sin^2\\theta+\\cos^2\\theta=1$ 只是單位圓的方程式，$\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}$ 是斜率。已知其中一個值，再知道象限，另外兩個就確定了。開根號得到大小，象限決定正負。",
+   "points": [
+    "$(\\sin\\theta\\pm\\cos\\theta)^2=1\\pm2\\sin\\theta\\cos\\theta$：知道和，就能求積。",
+    "$\\sin(90^\\circ-\\theta)=\\cos\\theta$、$\\cos(90^\\circ-\\theta)=\\sin\\theta$。",
+    "三角形的內角在 $0^\\circ$ 與 $180^\\circ$ 之間，$\\sin$ 一定是正的，$\\cos$ 的正負則告訴你是銳角還是鈍角。"
+   ],
+   "skill": "identities",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "正弦定理：邊和它對面的角配成一對",
+   "body": "在 $\\triangle ABC$ 中，$\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R$。圖中過 $B$ 作直徑 $\\overline{BD}$，$\\angle D$ 和 $\\angle A$ 對同一段弧，兩角相等，而 $\\angle BCD=90^\\circ$，所以 $a=2R\\sin D=2R\\sin A$。這也說明為什麼比值就是外接圓的直徑。（$\\angle A$ 是鈍角時，$\\angle D$ 和 $\\angle A$ 互補，正弦相等，結果一樣。）",
+   "points": [
+    "邊長的比等於**正弦**的比，不是角度的比。",
+    "題目出現「外接圓」、「兩角一邊」、「一邊與它的對角」就想到正弦定理。",
+    "固定一邊和它的對角，外接圓就固定了，這是求極值的好起點。"
+   ],
+   "skill": "law_sines",
+   "figure": {
+    "src": "figures/trig/r2.svg",
+    "alt": "三角形 ABC 與外接圓，過 B 的直徑 BD，連接 DC，角 BCD 為直角，邊 BC 標示為 a。"
+   },
+   "table": null
+  },
+  {
+   "title": "餘弦定理：修正過的畢氏定理",
+   "body": "$a^2=b^2+c^2-2bc\\cos A$。圖中從 $C$ 作高，高是 $b\\sin A$，底邊剩下 $c-b\\cos A$，用一次畢氏定理就得到公式。角 $A$ 是直角時修正項為 $0$；銳角時 $a$ 比較短；鈍角時 $\\cos A<0$，$a$ 比較長。",
+   "points": [
+    "兩邊夾一角，求第三邊；三邊都知道，求任何一個角：$\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}$。",
+    "判斷三角形的形狀只要看**最大邊**：$a^2$ 大於 $b^2+c^2$ 是鈍角，等於是直角，小於是銳角。",
+    "同一條線段在兩個三角形裡各寫一次餘弦定理，是解四邊形的基本方法。"
+   ],
+   "skill": "law_cosines",
+   "figure": {
+    "src": "figures/trig/r3.svg",
+    "alt": "三角形 ABC，從 C 作 AB 的垂線，高標示為 b sin A，底邊兩段標示為 b cos A 與 c - b cos A。"
+   },
+   "table": null
+  },
+  {
+   "title": "該用哪個定理？看已知條件",
+   "body": "解三角形之前先數一數知道什麼。大部分題目只要選對定理，計算都很短。",
+   "points": [
+    "看到圓內接四邊形，對角互補：$\\cos$ 差一個負號、$\\sin$ 相等。",
+    "同一個角出現在兩個三角形時，先在條件完整的三角形求出它的 $\\cos$，再拿到另一個三角形用。",
+    "多出一個點、角成倍數時，先標出所有的角：外角減內角、角平分線、等腰三角形，常會找到兩個相等的角。"
+   ],
+   "skill": "law_cosines",
+   "figure": null,
+   "table": {
+    "head": [
+     "已知",
+     "先用",
+     "注意"
+    ],
+    "rows": [
+     [
+      "兩角一邊",
+      "內角和，再用正弦定理",
+      "邊要配對面的角"
+     ],
+     [
+      "兩邊與夾角",
+      "餘弦定理求第三邊",
+      "只有一種三角形"
+     ],
+     [
+      "三邊",
+      "餘弦定理求角",
+      "先看最大角"
+     ],
+     [
+      "兩邊與其中一邊的對角",
+      "餘弦定理列第三邊的二次式，或正弦定理",
+      "可能有 0、1、2 種三角形"
+     ],
+     [
+      "面積與兩邊",
+      "$\\frac12ab\\sin C$ 求 $\\sin C$",
+      "銳角、鈍角都要考慮"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "兩邊一對角：畫圓數交點",
+   "body": "已知 $\\angle A=\\theta$（銳角）、$\\overline{AB}=c$、$\\overline{BC}=a$，三角形可能不只一種。以 $B$ 為圓心、$a$ 為半徑畫弧，看它和 $A$ 出發的射線交在幾個點。先算 $B$ 到射線的距離 $h=c\\sin\\theta$ 當作門檻。",
+   "points": [
+    "$a<h$：碰不到，沒有三角形；$a=h$：剛好一種，是直角三角形。",
+    "$h<a<c$：兩個交點，有兩種三角形，它們的 $\\angle C$ 互補。",
+    "$a\\ge c$：只有一種。",
+    "$\\angle A$ 是直角或鈍角時，$a$ 是最大邊，要 $a>c$ 才有三角形，而且只有一種。",
+    "由 $\\sin C$ 求角時，$C$ 與 $180^\\circ-C$ 都要試，再用內角和刪掉不合的。"
+   ],
+   "skill": "law_sines",
+   "figure": {
+    "src": "figures/trig/r4.svg",
+    "alt": "三個小圖：固定角 A 與邊 c，以 B 為圓心、a 為半徑畫弧；a 小於 h 時沒有交點，a 介於 h 與 c 之間時有兩個交點，a 大於 c 時有一個交點。"
+   },
+   "table": null
+  },
+  {
+   "title": "面積：同一塊面積算兩次",
+   "body": "$\\triangle ABC=\\dfrac12bc\\sin A$，也就是底乘高的一半，高是 $b\\sin A$。同一塊面積用兩種方法算，就能列出方程式，求高、角平分線、內切圓半徑都用這招。",
+   "points": [
+    "求高：$\\dfrac12\\cdot\\text{底}\\cdot h=\\dfrac12bc\\sin A$。",
+    "求角平分線或任何從 $A$ 出發的線段：把大三角形切成兩塊，面積相加。",
+    "知道三邊可用 $\\sqrt{s(s-a)(s-b)(s-c)}$，$s$ 是半周長；內切圓半徑 $r=\\dfrac{\\text{面積}}s$。"
+   ],
+   "skill": "triangle_area",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "立體測量：把立體拆成幾個平面三角形",
+   "body": "測塔高、山高時，通常有一個鉛直的直角三角形和一個水平地面的三角形。先把高度設成 $h$，用仰角把地面上的距離寫成 $h$ 的倍數，再到地面三角形用餘弦定理。",
+   "points": [
+    "仰角 $\\alpha$、高度 $h$，水平距離是 $\\dfrac h{\\tan\\alpha}$，不是 $h\\tan\\alpha$。",
+    "仰角、俯角都是視線與**水平線**的夾角。",
+    "方向角要另外畫俯視圖，例如西南方與正東方夾 $135^\\circ$。"
+   ],
+   "skill": "trig_ratio",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "三角函數的圖形",
+   "body": "把單位圓上點的高度隨角度記錄下來，就是 $y=\\sin x$；記錄橫坐標就是 $y=\\cos x$。兩條圖形的形狀完全相同，只差平移 $\\dfrac\\pi2$。$y=\\tan x$ 每隔 $\\pi$ 重複一次，在 $x=\\dfrac\\pi2$ 等處沒有定義。（餘弦、正切函數的圖形為數學A 內容）",
+   "points": [
+    "$\\sin$、$\\cos$：週期 $2\\pi$，值在 $-1$ 到 $1$。最高、最低點所在的鉛直線是對稱軸，和中線的交點是對稱中心。",
+    "$\\tan$：週期 $\\pi$，值可以是任何實數，沒有最大、最小值。",
+    "水平線與圖形的交點左右對稱，所以交點 $x$ 坐標的和可以用對稱軸求，不必知道每個交點。"
+   ],
+   "skill": "trig_graph",
+   "figure": {
+    "src": "figures/trig/r5.svg",
+    "alt": "上圖為 y=sin x 與 y=cos x 在 0 到 2π 的圖形，下圖為 y=tan x 的圖形與兩條鉛直漸近線。"
+   },
+   "table": null
+  },
+  {
+   "title": "看懂 $y=A\\sin(Bx+C)+D$",
+   "body": "中線是最高點與最低點正中間的水平線，高度是 $D$；振幅 $|A|$ 是中線到最高點的距離，週期是 $\\dfrac{2\\pi}{|B|}$。左右平移量要先提出 $B$：$2\\sin\\left(2x-\\dfrac\\pi3\\right)+1=2\\sin2\\left(x-\\dfrac\\pi6\\right)+1$，向右平移的是 $\\dfrac\\pi6$，不是 $\\dfrac\\pi3$。",
+   "points": [
+    "由資料建立模型：中線 $=\\dfrac{\\text{最大}+\\text{最小}}2$，振幅 $=\\dfrac{\\text{最大}-\\text{最小}}2$。",
+    "最高點到相鄰最低點是**半個**週期，最高點到中線是四分之一個週期。",
+    "平移不改變振幅和週期；兩個圖形要能靠平移重合，這兩樣必須相同。"
+   ],
+   "skill": "trig_graph",
+   "figure": {
+    "src": "figures/trig/r6.svg",
+    "alt": "函數 y=2sin(2x-π/3)+1 的圖形，標示中線 y=1、振幅 2、週期 π，起點在 x=π/6。"
+   },
+   "table": null
+  },
+  {
+   "title": "和差角、倍角、半角（數學A）",
+   "body": "$\\sin(\\alpha+\\beta)$ 不等於 $\\sin\\alpha+\\sin\\beta$。正確的公式是一個角的 $\\sin$ 乘另一個角的 $\\cos$，交叉相加。把兩個角都換成 $\\theta$ 就是倍角公式；把 $\\cos2\\theta$ 的公式倒過來寫，就是半角公式。",
+   "points": [
+    "$\\cos$ 的公式要變號：$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$。",
+    "正切也有和差角公式，可由 $\\sin$、$\\cos$ 的公式相除得到：$\\tan(\\alpha\\pm\\beta)=\\dfrac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}$。忘記時分別算 $\\sin$、$\\cos$ 再相除，結果相同。",
+    "$\\cos2\\theta$ 有三種寫法，式子裡想留下 $\\sin$ 就用 $1-2\\sin^2\\theta$，想留下 $\\cos$ 就用 $2\\cos^2\\theta-1$。",
+    "看到 $\\sin^2x$、$\\cos^2x$、$\\sin x\\cos x$ 混在一起，先全部化成 $2x$。",
+    "半角的正負號看 $\\dfrac\\theta2$ 在第幾象限，不是看 $\\theta$。",
+    "已知 $\\alpha$ 和 $\\alpha+\\beta$，要求 $\\beta$ 時，把 $\\beta$ 寫成 $(\\alpha+\\beta)-\\alpha$。"
+   ],
+   "skill": "sum_diff",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "疊合：兩個波合成一個（數學A）",
+   "body": "$a\\sin x+b\\cos x$ 週期相同，加起來仍是一個正弦波。提出 $\\sqrt{a^2+b^2}$，剩下的兩個係數平方和為 $1$，可以當成 $\\cos\\varphi$ 和 $\\sin\\varphi$，再用和角公式收起來：$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\,\\sin(x+\\varphi)$。",
+   "points": [
+    "圖中 $\\sqrt3\\sin x+\\cos x=2\\sin\\left(x+\\dfrac\\pi6\\right)$，最大值是 $2$，不是 $\\sqrt3+1$。",
+    "$\\varphi$ 不是特別角也沒關係，記下 $\\cos\\varphi$、$\\sin\\varphi$ 就能求出最大值時的 $\\sin x$、$\\cos x$。",
+    "$x$ 有範圍時，先求 $x+\\varphi$ 的範圍，再看最高、最低點有沒有落在裡面。"
+   ],
+   "skill": "superpose",
+   "figure": {
+    "src": "figures/trig/r7.svg",
+    "alt": "上方為兩股長 √3 與 1、斜邊 2 的直角三角形；下方為 √3 sin x、cos x 與 2sin(x+π/6) 三條圖形。"
+   },
+   "table": null
+  },
+  {
+   "title": "解三角方程式與不等式",
+   "body": "先化成「同一種函數、同一個角」，解出 $\\sin x$ 或 $\\cos x$ 的值，再用單位圓或圖形找出範圍內所有的 $x$。圖中 $\\sin x\\ge\\dfrac12$ 的解是 $\\dfrac\\pi6\\le x\\le\\dfrac{5\\pi}6$。",
+   "points": [
+    "一圈 $0\\le x<2\\pi$ 內，$\\sin x=k$ 的兩解：$0<k<1$ 時對稱於 $x=\\dfrac\\pi2$（和為 $\\pi$），$-1<k<0$ 時對稱於 $x=\\dfrac{3\\pi}2$（和為 $3\\pi$）；$-1<k<1$ 時 $\\cos x=k$ 的兩解是 $x$ 與 $2\\pi-x$（和為 $2\\pi$）。",
+    "$k=1$ 或 $-1$ 時，$\\sin x=k$、$\\cos x=k$ 在一圈內都只有一個解，不能套用上面的配對。",
+    "角是 $2x$ 時，先把範圍也乘 2，$0\\le x<2\\pi$ 會變成兩圈。",
+    "不要約掉 $\\sin x$ 或 $\\cos x$：方程式會漏解，不等式會弄錯方向。移項後提公因式。",
+    "只問個數時，畫圖數交點就好，端點要另外檢查。"
+   ],
+   "skill": "trig_eq",
+   "figure": {
+    "src": "figures/trig/r8.svg",
+    "alt": "上方單位圓標出高於 y=1/2 的圓弧，從 π/6 到 5π/6；下方正弦圖形標出高於 1/2 的一段。"
+   },
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "弧長與扇形面積",
+   "formula": "$s=r\\theta,\\ A=\\dfrac12r^2\\theta=\\dfrac12rs$",
+   "meaning": "圓心角越大，弧長和面積等比例增加",
+   "condition": "$\\theta$ 用弧度，$0<\\theta<2\\pi$"
+  },
+  {
+   "term": "平方關係",
+   "formula": "$\\sin^2\\theta+\\cos^2\\theta=1$",
+   "meaning": "單位圓上的點到原點距離為 1",
+   "condition": "對任何角都成立；開根號時要用象限決定正負"
+  },
+  {
+   "term": "商數關係",
+   "formula": "$\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}$",
+   "meaning": "終邊的斜率，也就是直線斜角的正切",
+   "condition": "$\\cos\\theta\\ne0$"
+  },
+  {
+   "term": "補角與負角",
+   "formula": "$\\sin(\\pi-\\theta)=\\sin\\theta,\\ \\cos(\\pi-\\theta)=-\\cos\\theta,\\ \\sin(-\\theta)=-\\sin\\theta,\\ \\cos(-\\theta)=\\cos\\theta$",
+   "meaning": "單位圓上的對稱：對 y 軸、對 x 軸",
+   "condition": "三角形的兩角互補時，正弦相等、餘弦相反"
+  },
+  {
+   "term": "餘角",
+   "formula": "$\\sin\\left(\\dfrac\\pi2-\\theta\\right)=\\cos\\theta,\\ \\cos\\left(\\dfrac\\pi2-\\theta\\right)=\\sin\\theta$",
+   "meaning": "直角三角形兩個銳角的對邊與鄰邊互換",
+   "condition": "對任何角都成立"
+  },
+  {
+   "term": "正弦定理",
+   "formula": "$\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R$",
+   "meaning": "邊長與對角的正弦成正比，比值是外接圓直徑",
+   "condition": "由正弦值求角時，要考慮銳角與鈍角"
+  },
+  {
+   "term": "餘弦定理",
+   "formula": "$a^2=b^2+c^2-2bc\\cos A$",
+   "meaning": "兩邊與夾角決定第三邊",
+   "condition": "也可寫成 $\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}$"
+  },
+  {
+   "term": "三角形面積",
+   "formula": "$\\dfrac12bc\\sin A=\\dfrac{abc}{4R}=rs$",
+   "meaning": "兩邊與夾角、外接圓半徑、內切圓半徑三種算法",
+   "condition": "最後一式的 $s$ 是半周長，$r$ 是內切圓半徑"
+  },
+  {
+   "term": "已知三邊的面積",
+   "formula": "$\\sqrt{s(s-a)(s-b)(s-c)},\\ s=\\dfrac{a+b+c}2$",
+   "meaning": "不必先求角",
+   "condition": "三邊要能構成三角形"
+  },
+  {
+   "term": "正弦型函數",
+   "formula": "$y=A\\sin(Bx+C)+D$",
+   "meaning": "振幅 $|A|$、週期 $\\dfrac{2\\pi}{|B|}$、中線 $y=D$",
+   "condition": "向右平移 $-\\dfrac CB$（負值就是向左），要先提出 $B$；$A\\ne0$、$B\\ne0$"
+  },
+  {
+   "term": "和差角公式（數學A）",
+   "formula": "$\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta$；$\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta$",
+   "meaning": "把兩個角的和或差拆成各自的三角比",
+   "condition": "餘弦的公式中間要變號"
+  },
+  {
+   "term": "正切的和差角（數學A）",
+   "formula": "$\\tan(\\alpha\\pm\\beta)=\\dfrac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}$",
+   "meaning": "處理兩直線的夾角或直線旋轉後的斜率",
+   "condition": "式中每個正切都要有意義；分母為 $0$ 時，和（差）角的終邊在 $y$ 軸上"
+  },
+  {
+   "term": "倍角公式（數學A）",
+   "formula": "$\\sin2\\theta=2\\sin\\theta\\cos\\theta$；$\\cos2\\theta=\\cos^2\\theta-\\sin^2\\theta=2\\cos^2\\theta-1=1-2\\sin^2\\theta$",
+   "meaning": "和角公式中兩角相同的情形",
+   "condition": "依式子裡想留下的函數選寫法"
+  },
+  {
+   "term": "半角公式（數學A）",
+   "formula": "$\\sin^2\\dfrac\\theta2=\\dfrac{1-\\cos\\theta}2,\\ \\cos^2\\dfrac\\theta2=\\dfrac{1+\\cos\\theta}2$",
+   "meaning": "倍角公式倒過來寫；也用來把平方降成一次",
+   "condition": "開根號的正負由 $\\dfrac\\theta2$ 的象限決定"
+  },
+  {
+   "term": "疊合（數學A）",
+   "formula": "$a\\sin x+b\\cos x=\\sqrt{a^2+b^2}\\,\\sin(x+\\varphi)$",
+   "meaning": "最大值 $\\sqrt{a^2+b^2}$、最小值 $-\\sqrt{a^2+b^2}$",
+   "condition": "$\\cos\\varphi=\\dfrac a{\\sqrt{a^2+b^2}}$、$\\sin\\varphi=\\dfrac b{\\sqrt{a^2+b^2}}$；兩項的角必須相同；$x$ 有範圍時要重新檢查"
+  },
+  {
+   "term": "極坐標與直角坐標",
+   "formula": "$x=r\\cos\\theta,\\ y=r\\sin\\theta$",
+   "meaning": "用距離和方向角表示點的位置",
+   "condition": "由直角坐標求 $\\theta$ 時，要看點在第幾象限"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "已知 $\\theta$ 為第三象限角且 $\\tan\\theta=2$，求 $\\sin\\theta$、$\\cos\\theta$ 與 $\\sin(180^\\circ+\\theta)$。",
+   "figure": null,
+   "steps": [
+    "$\\tan\\theta=\\dfrac yx=2$，第三象限 $x,y$ 都是負的，取終邊上一點 $(-1,-2)$。",
+    "$r=\\sqrt{1+4}=\\sqrt5$，$\\sin\\theta=-\\dfrac2{\\sqrt5}=-\\dfrac{2\\sqrt5}5$，$\\cos\\theta=-\\dfrac{\\sqrt5}5$。",
+    "$180^\\circ+\\theta$ 的終邊對稱於原點，兩個坐標都變號，$\\sin(180^\\circ+\\theta)=\\dfrac{2\\sqrt5}5$。"
+   ],
+   "answer": "$\\sin\\theta=-\\dfrac{2\\sqrt5}5$，$\\cos\\theta=-\\dfrac{\\sqrt5}5$，$\\sin(180^\\circ+\\theta)=\\dfrac{2\\sqrt5}5$",
+   "takeaway": "直接取終邊上的一個點，正負號就一起帶進去了，不必另外記口訣。",
+   "skill": "general_angle"
+  },
+  {
+   "stem": "小安在平地上測得某座塔的塔頂仰角為 $30^\\circ$，他朝塔的方向走 $40$ 公尺後，仰角變為 $45^\\circ$。眼睛高度不計，求塔高。",
+   "figure": null,
+   "steps": [
+    "設塔高 $h$ 公尺。第一次與塔的水平距離是 $\\dfrac h{\\tan30^\\circ}=\\sqrt3h$，第二次是 $\\dfrac h{\\tan45^\\circ}=h$。",
+    "兩個距離相差 $40$：$\\sqrt3h-h=40$。",
+    "$h=\\dfrac{40}{\\sqrt3-1}=\\dfrac{40(\\sqrt3+1)}2=20(\\sqrt3+1)$。"
+   ],
+   "answer": "塔高 $20(\\sqrt3+1)$ 公尺，約 $54.6$ 公尺",
+   "takeaway": "把未知的高度設成 $h$，每個仰角都換成「水平距離是 $h$ 的幾倍」，再用題目給的距離列一條式子。",
+   "skill": "trig_ratio"
+  },
+  {
+   "stem": "$\\triangle ABC$ 的三邊長為 $\\overline{AB}=7$、$\\overline{BC}=15$、$\\overline{AC}=20$。求最大角的餘弦值、三角形面積、外接圓半徑與內切圓半徑。",
+   "figure": null,
+   "steps": [
+    "最大邊 $\\overline{AC}=20$ 對 $\\angle B$：$\\cos B=\\dfrac{49+225-400}{2\\cdot7\\cdot15}=-\\dfrac{126}{210}=-\\dfrac35$，是鈍角。",
+    "$\\sin B=\\dfrac45$，面積 $=\\dfrac12\\cdot7\\cdot15\\cdot\\dfrac45=42$。",
+    "$2R=\\dfrac{20}{\\sin B}=25$，$R=\\dfrac{25}2$。",
+    "半周長 $s=21$，由面積 $=rs$ 得 $r=\\dfrac{42}{21}=2$。"
+   ],
+   "answer": "$\\cos B=-\\dfrac35$，面積 $42$，$R=\\dfrac{25}2$，$r=2$",
+   "takeaway": "知道三邊就先用餘弦定理求一個角，接著面積、外接圓、內切圓都跟著出來。",
+   "skill": "law_cosines"
+  },
+  {
+   "stem": "在 $\\triangle ABC$ 中，$\\overline{AB}=5$、$\\overline{BC}=8$、$\\overline{AC}=7$，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}=3$。求 $\\overline{AD}$ 與 $\\triangle ACD$ 的外接圓半徑。",
+   "figure": null,
+   "steps": [
+    "$\\triangle ABD$ 只知道兩邊 $5$、$3$，還缺夾角 $\\angle B$；而 $\\angle B$ 也是 $\\triangle ABC$ 的角，$\\triangle ABC$ 三邊都知道。",
+    "在 $\\triangle ABC$：$\\cos B=\\dfrac{25+64-49}{2\\cdot5\\cdot8}=\\dfrac12$，$\\angle B=60^\\circ$。",
+    "在 $\\triangle ABD$：$\\overline{AD}^2=25+9-2\\cdot5\\cdot3\\cdot\\dfrac12=19$，$\\overline{AD}=\\sqrt{19}$。",
+    "$\\triangle ACD$ 的外接圓：$\\overline{AD}$ 對 $\\angle C$。在 $\\triangle ABC$ 用正弦定理，$\\sin C=\\dfrac{5\\sin60^\\circ}7=\\dfrac{5\\sqrt3}{14}$，所以 $2R=\\dfrac{\\sqrt{19}}{\\sin C}=\\dfrac{14\\sqrt{19}}{5\\sqrt3}$，$R=\\dfrac{7\\sqrt{57}}{15}$。"
+   ],
+   "answer": "$\\overline{AD}=\\sqrt{19}$，外接圓半徑 $\\dfrac{7\\sqrt{57}}{15}$",
+   "takeaway": "條件不夠的三角形，先找它和另一個三角形共用的角。在條件完整的三角形求出三角比，再搬過來用。",
+   "skill": "law_cosines"
+  },
+  {
+   "stem": "假設某地某日的氣溫可用正弦函數描述，凌晨 2 時最低為 $24^\\circ\\mathrm{C}$，下午 2 時最高為 $32^\\circ\\mathrm{C}$。求時刻 $t$（時）與氣溫 $T$ 的關係式，以及當天氣溫不低於 $30^\\circ\\mathrm{C}$ 的時段。",
+   "figure": null,
+   "steps": [
+    "中線 $\\dfrac{32+24}2=28$，振幅 $\\dfrac{32-24}2=4$。",
+    "最低到最高經過 $12$ 小時，是半個週期，週期 $24$，$t$ 的係數 $\\dfrac{2\\pi}{24}=\\dfrac\\pi{12}$。",
+    "最低與最高的正中間 $t=8$ 時，氣溫在中線且上升，所以 $T=28+4\\sin\\dfrac\\pi{12}(t-8)$。",
+    "$T\\ge30$ 即 $\\sin\\dfrac\\pi{12}(t-8)\\ge\\dfrac12$，$\\dfrac\\pi6\\le\\dfrac\\pi{12}(t-8)\\le\\dfrac{5\\pi}6$，得 $2\\le t-8\\le10$，$10\\le t\\le18$。"
+   ],
+   "answer": "$T=28+4\\sin\\dfrac\\pi{12}(t-8)$；上午 10 時到下午 6 時",
+   "takeaway": "中線、振幅、週期、起點依序求，每次只決定一個數。算完把最高、最低的時刻代回去檢查。",
+   "skill": "trig_graph"
+  },
+  {
+   "stem": "（數學A）設 $0\\le x\\le\\dfrac\\pi2$，求 $f(x)=\\sin x+\\cos\\left(x-\\dfrac\\pi6\\right)$ 的最大值與最小值。",
+   "figure": null,
+   "steps": [
+    "先展開成同一個角：$\\cos\\left(x-\\dfrac\\pi6\\right)=\\dfrac{\\sqrt3}2\\cos x+\\dfrac12\\sin x$。",
+    "$f(x)=\\dfrac32\\sin x+\\dfrac{\\sqrt3}2\\cos x$，振幅 $\\sqrt{\\dfrac94+\\dfrac34}=\\sqrt3$，$f(x)=\\sqrt3\\sin\\left(x+\\dfrac\\pi6\\right)$。",
+    "$\\dfrac\\pi6\\le x+\\dfrac\\pi6\\le\\dfrac{2\\pi}3$，包含 $\\dfrac\\pi2$，最大值 $\\sqrt3$（$x=\\dfrac\\pi3$）。",
+    "最小值在端點：$f(0)=\\dfrac{\\sqrt3}2$、$f\\left(\\dfrac\\pi2\\right)=\\dfrac32$，取較小的 $\\dfrac{\\sqrt3}2$。"
+   ],
+   "answer": "最大值 $\\sqrt3$，最小值 $\\dfrac{\\sqrt3}2$",
+   "takeaway": "疊合前兩項的角要相同；有範圍時，最小值不能直接寫負的振幅，要看角度跑到哪裡。",
+   "skill": "superpose"
+  },
+  {
+   "stem": "（數學A）正方形 $ABCD$ 的邊長為 $6$，$E$ 在 $\\overline{BC}$ 上且 $\\overline{BE}=2$，$F$ 在 $\\overline{CD}$ 上且 $\\overline{DF}=3$。求 $\\angle EAF$ 與 $\\triangle AEF$ 的面積。",
+   "figure": null,
+   "steps": [
+    "令 $\\angle BAE=\\alpha$、$\\angle DAF=\\beta$，則 $\\angle EAF=90^\\circ-(\\alpha+\\beta)$。",
+    "$\\overline{AE}=\\sqrt{36+4}=2\\sqrt{10}$，$\\cos\\alpha=\\dfrac3{\\sqrt{10}}$、$\\sin\\alpha=\\dfrac1{\\sqrt{10}}$；$\\overline{AF}=\\sqrt{36+9}=3\\sqrt5$，$\\cos\\beta=\\dfrac2{\\sqrt5}$、$\\sin\\beta=\\dfrac1{\\sqrt5}$。",
+    "$\\cos(\\alpha+\\beta)=\\dfrac{3\\cdot2-1\\cdot1}{\\sqrt{50}}=\\dfrac5{5\\sqrt2}=\\dfrac{\\sqrt2}2$，$\\alpha+\\beta=45^\\circ$，所以 $\\angle EAF=45^\\circ$。",
+    "面積 $=\\dfrac12\\cdot2\\sqrt{10}\\cdot3\\sqrt5\\cdot\\sin45^\\circ=\\dfrac12\\cdot30\\sqrt2\\cdot\\dfrac{\\sqrt2}2=15$。"
+   ],
+   "answer": "$\\angle EAF=45^\\circ$，面積 $15$",
+   "takeaway": "要求的角不好直接算時，看它旁邊的角。兩個角各自在直角三角形裡，用和角公式合起來。檢查：正方形減三個直角三角形，$36-6-9-6=15$。",
+   "skill": "sum_diff"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "弧長、扇形面積用度數代入，例如半徑 $6$、圓心角 $60^\\circ$ 就算 $6\\times60$。",
+   "why": "公式 $s=r\\theta$ 是從「1 弧度的弧長等於半徑」來的，度數不適用。",
+   "right": "先換成弧度：$60^\\circ=\\dfrac\\pi3$，弧長 $6\\times\\dfrac\\pi3=2\\pi$。"
+  },
+  {
+   "wrong": "由 $\\sin A=\\dfrac{\\sqrt3}2$ 直接寫 $\\angle A=60^\\circ$。",
+   "why": "只想到直角三角形裡的銳角，忘了三角形的角可以是鈍角。",
+   "right": "$\\angle A=60^\\circ$ 或 $120^\\circ$ 都要試，再用內角和或邊的大小刪去不合的。用餘弦值求角就不會有這個問題。"
+  },
+  {
+   "wrong": "$\\sin A:\\sin B:\\sin C=3:4:5$，所以三個角的比是 $3:4:5$。",
+   "why": "把正弦當成和角度成正比；正弦圖形不是直線。",
+   "right": "正弦的比等於**邊長**的比，三邊 $3:4:5$，是直角三角形。"
+  },
+  {
+   "wrong": "$\\sin(x+30^\\circ)=\\sin x+\\sin30^\\circ$。",
+   "why": "把 $\\sin$ 當成可以分配的係數。",
+   "right": "$\\sin(x+30^\\circ)=\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ$（數學A）。沒把握就代 $x=60^\\circ$ 檢查：左邊是 $1$，右邊約 $1.37$。"
+  },
+  {
+   "wrong": "$y=\\sin\\left(2x-\\dfrac\\pi3\\right)$ 是把 $y=\\sin2x$ 向右平移 $\\dfrac\\pi3$。",
+   "why": "直接讀括號裡的數，沒有先提出 $x$ 的係數。",
+   "right": "$2x-\\dfrac\\pi3=2\\left(x-\\dfrac\\pi6\\right)$，是向右平移 $\\dfrac\\pi6$。"
+  },
+  {
+   "wrong": "解 $\\sin2x=\\sin x$ 時兩邊約掉 $\\sin x$，得到 $\\cos x=\\dfrac12$。",
+   "why": "約掉 $\\sin x$ 等於假設它不是 $0$，漏掉 $\\sin x=0$ 的解。",
+   "right": "移項提公因式：$\\sin x(2\\cos x-1)=0$，$\\sin x=0$ 或 $\\cos x=\\dfrac12$。"
+  },
+  {
+   "wrong": "$3\\sin x+4\\cos x$ 的最大值是 $3+4=7$。",
+   "why": "兩項各自的最大值發生在不同的 $x$，不能同時達到。",
+   "right": "疊合（數學A）後最大值是 $\\sqrt{3^2+4^2}=5$。"
+  },
+  {
+   "wrong": "$\\theta$ 在第三象限，所以 $\\sin\\dfrac\\theta2$、$\\cos\\dfrac\\theta2$ 都是負的。",
+   "why": "用 $\\theta$ 的象限判斷 $\\dfrac\\theta2$ 的正負。",
+   "right": "先把範圍除以 2：$90^\\circ<\\dfrac\\theta2<135^\\circ$，在第二象限，$\\sin\\dfrac\\theta2>0$、$\\cos\\dfrac\\theta2<0$（取 $180^\\circ<\\theta<270^\\circ$ 時）。"
+  },
+  {
+   "wrong": "三邊 $5,6,8$ 中 $5^2+8^2>6^2$，所以是銳角三角形。",
+   "why": "比較的不是最大邊；其他兩角本來就一定是銳角。",
+   "right": "只看最大邊：$5^2+6^2=61<64=8^2$，是鈍角三角形。"
+  },
+  {
+   "wrong": "解 $\\sin2x>\\sin x$ 時兩邊同除以 $\\sin x$，得到 $\\cos x>\\dfrac12$。",
+   "why": "$\\sin x$ 可能是負的，除以負數時不等號要反向；直接除等於只考慮 $\\sin x>0$。",
+   "right": "移項成 $\\sin x(2\\cos x-1)>0$，分「兩個都正」和「兩個都負」討論。"
+  },
+  {
+   "wrong": "直線的斜角增加 $45^\\circ$，斜率就增加 $\\tan45^\\circ=1$。",
+   "why": "把正切當成和角度成正比。",
+   "right": "相加的是角度。先由斜率得到 $\\tan\\alpha$，再用和角公式（數學A）求 $\\tan(\\alpha+45^\\circ)$。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$150^\\circ$ 等於幾弧度？",
+   "a": "$\\dfrac{5\\pi}6$",
+   "why": "$150\\times\\dfrac\\pi{180}=\\dfrac{5\\pi}6$。",
+   "skill": "radian"
+  },
+  {
+   "q": "半徑 $4$、圓心角 $\\dfrac{3\\pi}4$ 的扇形，面積是多少？",
+   "a": "$6\\pi$",
+   "why": "$\\dfrac12\\cdot16\\cdot\\dfrac{3\\pi}4=6\\pi$。",
+   "skill": "radian"
+  },
+  {
+   "q": "角 $\\theta$ 的終邊過 $(-3,4)$，$\\cos\\theta$ 是多少？",
+   "a": "$-\\dfrac35$",
+   "why": "$r=5$，$\\cos\\theta=\\dfrac xr$。",
+   "skill": "general_angle"
+  },
+  {
+   "q": "$\\cos240^\\circ$ 是多少？",
+   "a": "$-\\dfrac12$",
+   "why": "第三象限，參考角 $60^\\circ$，餘弦為負。",
+   "skill": "general_angle"
+  },
+  {
+   "q": "$\\sin\\theta+\\cos\\theta=\\dfrac12$，$\\sin\\theta\\cos\\theta$ 是多少？",
+   "a": "$-\\dfrac38$",
+   "why": "平方得 $1+2\\sin\\theta\\cos\\theta=\\dfrac14$。",
+   "skill": "identities"
+  },
+  {
+   "q": "離大樓 $30$ 公尺處測得樓頂仰角 $60^\\circ$（眼睛高度不計），樓高多少？",
+   "a": "$30\\sqrt3$ 公尺",
+   "why": "樓高是對邊、$30$ 是鄰邊，用 $\\tan60^\\circ=\\sqrt3$。",
+   "skill": "trig_ratio"
+  },
+  {
+   "q": "$\\triangle ABC$ 中 $\\overline{BC}=5$、$\\angle A=30^\\circ$，外接圓半徑是多少？",
+   "a": "$5$",
+   "why": "$2R=\\dfrac5{\\sin30^\\circ}=10$。",
+   "skill": "law_sines"
+  },
+  {
+   "q": "三邊 $4,5,6$ 的三角形是銳角、直角還是鈍角三角形？",
+   "a": "銳角三角形",
+   "why": "最大邊 $6$：$16+25=41>36$。",
+   "skill": "law_cosines"
+  },
+  {
+   "q": "兩邊 $3,8$ 夾 $60^\\circ$，第三邊多長？",
+   "a": "$7$",
+   "why": "$9+64-24=49$。",
+   "skill": "law_cosines"
+  },
+  {
+   "q": "兩邊 $6,10$ 夾 $30^\\circ$ 的三角形面積？",
+   "a": "$15$",
+   "why": "$\\dfrac12\\cdot6\\cdot10\\cdot\\dfrac12=15$。",
+   "skill": "triangle_area"
+  },
+  {
+   "q": "$y=3\\sin4x-1$ 的週期、最大值各是多少？",
+   "a": "週期 $\\dfrac\\pi2$，最大值 $2$",
+   "why": "週期 $\\dfrac{2\\pi}4$；最大值 $3-1$。",
+   "skill": "trig_graph"
+  },
+  {
+   "q": "$0\\le x<2\\pi$，$\\cos x=-\\dfrac{\\sqrt2}2$ 的解有哪些？",
+   "a": "$\\dfrac{3\\pi}4$、$\\dfrac{5\\pi}4$",
+   "why": "第二、第三象限各一個，兩解相加是 $2\\pi$。",
+   "skill": "trig_eq"
+  },
+  {
+   "q": "（數學A）$\\cos70^\\circ\\cos10^\\circ+\\sin70^\\circ\\sin10^\\circ$ 是多少？",
+   "a": "$\\dfrac12$",
+   "why": "是 $\\cos(70^\\circ-10^\\circ)=\\cos60^\\circ$。",
+   "skill": "sum_diff"
+  },
+  {
+   "q": "（數學A）$\\cos\\theta=\\dfrac14$，$\\cos2\\theta$ 是多少？",
+   "a": "$-\\dfrac78$",
+   "why": "$2\\cdot\\dfrac1{16}-1$。",
+   "skill": "double_half"
+  },
+  {
+   "q": "（數學A）$5\\sin x-12\\cos x$ 的最大值是多少？",
+   "a": "$13$",
+   "why": "$\\sqrt{25+144}=13$，係數的負號不影響振幅。",
+   "skill": "superpose"
+  },
+  {
+   "q": "（數學A）$\\sin x+\\cos x=\\sqrt2\\sin(x+\\varphi)$，$\\varphi$ 取最小正角是多少？",
+   "a": "$\\dfrac\\pi4$",
+   "why": "$\\cos\\varphi=\\sin\\varphi=\\dfrac{\\sqrt2}2$。",
+   "skill": "superpose"
+  },
+  {
+   "q": "單位圓上第一象限的點 $C$ 作切線，交 $x$ 軸於 $D$、交 $y$ 軸於 $E$。令 $\\angle COD=\\theta$，$\\overline{CE}$ 用 $\\theta$ 怎麼表示？",
+   "a": "$\\dfrac1{\\tan\\theta}$",
+   "why": "$\\angle OEC=\\theta$，在直角三角形 $OCE$ 中 $\\tan\\theta=\\dfrac{\\overline{OC}}{\\overline{CE}}=\\dfrac1{\\overline{CE}}$。",
+   "skill": "trig_ratio"
+  }
+ ],
+ "last_minute": [
+  "角沒寫「度」就是弧度；$\\pi\\approx3.14$、$\\dfrac\\pi2\\approx1.57$，先判斷象限再定正負。",
+  "兩邊夾角或三邊用餘弦定理；兩角一邊或外接圓用正弦定理；面積知道就用 $\\dfrac12ab\\sin C$。",
+  "由正弦值求三角形的角，銳角與鈍角都要試。",
+  "平移量先提出 $x$ 的係數；最高到最低是半個週期。",
+  "平方項和 $\\sin x\\cos x$ 先化成 $2x$，再疊合；最大值用 $\\sqrt{a^2+b^2}$，不是 $a+b$（數學A）。",
+  "方程式不要約掉 $\\sin x$、$\\cos x$；角是 $2x$ 時，範圍也要乘 2。",
+  "幾何題找「同一個角在兩個三角形出現」，或把同一塊面積算兩次。"
+ ],
+ "sources": [
+  "108 課綱數學領域：10 年級廣義角與三角比、三角形邊角關係；11 年級數學A 三角函數、和差角與疊合",
+  "111 至 115 學年度學科能力測驗數學A、數學B 考科試題與官方選擇（填）題答對率"
+ ]
+}

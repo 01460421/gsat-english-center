@@ -194,7 +194,7 @@ describe('已登入', () => {
     const main = await openAccount();
     await user.type(await within(main).findByRole('textbox', { name: /確認/ }), '刪除我的帳號');
     await user.click(within(main).getByRole('button', { name: '永久刪除我的帳號' }));
-    expect(await within(main).findByText(/寫作草稿也已清除/)).toBeInTheDocument();
+    expect(await within(main).findByText(/寫作草稿與學習紀錄也已清除/)).toBeInTheDocument();
     expect(window.localStorage.getItem('gsat-writing-draft:v1:essay:gsat-115.s8g1@1')).toBeNull();
     expect(window.localStorage.getItem('gsat-writing-ocr:v1:sub-1')).toBeNull();
     expect(window.localStorage.getItem('gsat-writing-self:v1:sub-1')).toBeNull();

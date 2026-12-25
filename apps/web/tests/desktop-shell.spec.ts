@@ -2,7 +2,7 @@
  * 桌機殼層（docs/design/desktop-ui.md §3、§11.3）：在建置後的產物上跑，project 是 desktop-ui（1366×640）與 desktop-lg（1024×600）。
  * 頁面各自的桌機版面（首頁儀表板、/exams 表格、/practice 矩陣…）的斷言跟著 PR A2 加。
  *
- *   1. 側邊欄（highlighter-redesign.md §3）：6 項、展開最長的一組，在 1366×640 與 1280×600 都不用捲；更矮的視窗可以捲但一定有淡出遮罩、
+ *   1. 側邊欄（highlighter-redesign.md §3）：7 項；收起來時 1366×640 不用捲，展開最長的一組時可以在清單裡捲、一定有淡出遮罩、
  *      捲到底後遮罩消失；底部的帳號列與選單。
  *   2. 頁尾貼底（短頁）；工作區路由的內距與寬度模式。
  *   3. 收合：[ 鍵與按鈕、重新整理後仍是收合、收合時鍵盤聚焦看得到提示泡泡；觸控為主的裝置沒有收合。
@@ -78,74 +78,60 @@ async function inkPixels(page: Page, el: Locator): Promise<number> {
 
 test.describe('側邊欄', () => {
   /**
-   * 6 項，一次只展開一組；最長的是題型練習（7 個子項），所以量 /cloze（那一組自動展開）。
-   * 1366×640 與 1280×600 都不用捲；瀏覽器放大（1280×460）一定溢出，出現淡出遮罩，捲到底後最後一項（歷屆試題）看得到、遮罩消失。
+   * 7 項，一次只展開一組；最長的是題型練習（7 個子項），所以量 /cloze（那一組自動展開）。基礎能力的子項一直都在。
+   * 收起來時 1366×640 不用捲。展開最長的一組會多出一小段：字不縮小，清單自己捲，有淡出遮罩，捲到底最後一項（歷屆試題）看得到。
    */
   const lastItem = (page: Page) => sidebarList(page).getByRole('button', { name: '歷屆試題' });
+  /** 不用捲就全部看得到，或捲得到底、有遮罩。 */
+  async function expectReachable(page: Page, label: string) {
+    await sidebarList(page).evaluate((el) => el.scrollTo({ top: 0 }));
+    const { overflowing } = await listOverflow(page);
+    await expect.poll(async () => (await listOverflow(page)).masked, { message: label }).toBe(overflowing);
+    await sidebarList(page).evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+    await expect(sidebarList(page), label).not.toHaveAttribute('data-overflow');
+    await expect(lastItem(page), label).toBeInViewport({ ratio: 1 });
+  }
 
-  test('1366×640：未登入、已登入、學習助手與國寫範文都開，展開最長的一組也不用捲，最後一項（歷屆試題）看得到', async ({ page }) => {
+  test('1366×640 與 1440×800：收起來時 7 項加子項都看得到；展開最長的一組，未登入與功能全開都捲得到最後一項；每一項至少 24px 高', async ({ page }) => {
     onlyDesktopUi();
     const errors = collectErrors(page);
-    await page.setViewportSize({ width: 1366, height: 640 });
     const backend = await fakeBackend(page, { me: { user: null } });
-    await page.goto('/cloze');
-    await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
-    await expect(sidebarList(page).getByRole('button', { name: '題型練習' })).toHaveAttribute('aria-expanded', 'true');
-    expect(await listOverflow(page), '未登入').toEqual({ overflowing: false, masked: false });
-    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
+    for (const [width, height] of [[1366, 640], [1440, 800]] as const) {
+      const size = `${width}×${height}`;
+      await page.setViewportSize({ width, height });
+      backend.me = { user: null };
+      await page.goto('/review');
+      await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
+      await expect(sidebarList(page).getByRole('link', { name: '單元複習' })).toHaveAttribute('aria-current', 'page');
+      expect(await listOverflow(page), `${size} 收起來`).toEqual({ overflowing: false, masked: false });
+      await expect(sidebarList(page).locator(':scope > ul > li, :scope > li')).toHaveCount(7);
 
-    backend.me = signedInMe({ ai_status: 'approved' });
-    backend.features = FEATURES_ZH_EXEMPLAR_ON;
-    await page.reload();
-    await expect(page.getByRole('button', { name: '小明（帳號選單）' })).toBeVisible();
-    await expect(sidebarList(page).getByRole('link', { name: '學習助手' })).toBeVisible();
-    expect(await listOverflow(page), '已登入、功能全開').toEqual({ overflowing: false, masked: false });
-    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
+      await page.goto('/cloze');
+      await expect(sidebarList(page).getByRole('button', { name: '題型練習' })).toHaveAttribute('aria-expanded', 'true');
+      await expectReachable(page, `${size} 未登入`);
+
+      backend.me = signedInMe({ ai_status: 'approved' });
+      backend.features = FEATURES_ZH_EXEMPLAR_ON;
+      await page.reload();
+      await expect(page.getByRole('button', { name: '小明（帳號選單）' })).toBeVisible();
+      await expect(sidebarList(page).getByRole('link', { name: '學習助手' })).toBeAttached();
+      await expectReachable(page, `${size} 功能全開`);
+      const heights = await sidebarList(page).locator('a, button').evaluateAll((els) => els.map((a) => a.getBoundingClientRect().height));
+      expect(heights.length).toBeGreaterThan(12);
+      expect(Math.min(...heights), size).toBeGreaterThanOrEqual(24);
+    }
     expect(errors).toEqual([]);
   });
 
-  test('1440×800：未登入與功能全開都不用捲；每一項至少 24px 高', async ({ page }) => {
+  test('1280×460：一定溢出，有淡出遮罩，捲到底後歷屆試題看得到、遮罩消失', async ({ page }) => {
     onlyDesktopUi();
-    await page.setViewportSize({ width: 1440, height: 800 });
-    const backend = await fakeBackend(page, { me: { user: null } });
-    await page.goto('/cloze');
-    await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
-    expect(await listOverflow(page), '未登入').toEqual({ overflowing: false, masked: false });
-
-    backend.me = signedInMe({ ai_status: 'approved' });
-    backend.features = FEATURES_ZH_EXEMPLAR_ON;
-    await page.reload();
-    await expect(sidebarList(page).getByRole('link', { name: '學習助手' })).toBeVisible();
-    expect(await listOverflow(page), '已登入、功能全開').toEqual({ overflowing: false, masked: false });
-    for (const height of [800, 640]) {
-      await page.setViewportSize({ width: 1440, height });
-      const heights = await sidebarList(page).locator('a, button').evaluateAll((els) => els.map((a) => a.getBoundingClientRect().height));
-      expect(heights.length).toBeGreaterThan(12);
-      expect(Math.min(...heights), `內高 ${height}`).toBeGreaterThanOrEqual(24);
-    }
-  });
-
-  test('1280×600：未登入、已登入都不用捲；更矮的 1280×460 有淡出遮罩，捲到底後歷屆試題看得到、遮罩消失', async ({ page }) => {
-    onlyDesktopUi();
-    await page.setViewportSize({ width: 1280, height: 600 });
-    const backend = await fakeBackend(page, { me: signedInMe() });
-    await page.goto('/cloze');
-    await expect(page.getByRole('button', { name: '小明（帳號選單）' })).toBeVisible();
-    expect(await listOverflow(page)).toEqual({ overflowing: false, masked: false });
-
-    backend.me = { user: null };
-    await page.reload();
-    await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
-    expect(await listOverflow(page)).toEqual({ overflowing: false, masked: false });
-
     await page.setViewportSize({ width: 1280, height: 460 });
-    await sidebarList(page).evaluate((el) => el.scrollTo({ top: 0 }));
+    await fakeBackend(page, { me: { user: null } });
+    await page.goto('/cloze');
+    await expect(page.getByRole('link', { name: '使用 Google 登入', exact: true })).toBeVisible();
     // 一定溢出：不溢出表示版面或量法變了，遮罩的檢查就沒有意義，要先修這個測試。
     await expect.poll(async () => (await listOverflow(page)).overflowing).toBe(true);
-    await expect(sidebarList(page)).toHaveAttribute('data-overflow', '');
-    await sidebarList(page).evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
-    await expect(sidebarList(page)).not.toHaveAttribute('data-overflow');
-    await expect(lastItem(page)).toBeInViewport({ ratio: 1 });
+    await expectReachable(page, '1280×460');
   });
 
   test('矮視窗、未登入：換到清單下面的頁（模擬考、混合題），目前頁自動捲進清單的可見範圍、不壓在淡出遮罩底下', async ({ page }) => {

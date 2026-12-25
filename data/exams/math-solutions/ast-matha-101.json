@@ -1,0 +1,415 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-101",
+ "note": "本站自撰詳解。solver_a：撰寫者只看題本（逐頁影像）手解並先存檔的答案。solver_b：第二位解題者只看題本另行解題並先存檔的答案，存檔前未看詳解、solver_a 與官方答案。兩份存檔後才與官方選擇（填）題答案比對，全部一致。非選擇題只比對 solver_a 與 solver_b；「本站示範作答」與「評分重點」都是本站自己寫的，難度為本站估計。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "微積分基本定理、多項式方程式的實根",
+   "unit_tags": [
+    "integrals",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.55,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把導函數積分，會回到原函數的差：$\\displaystyle\\int_0^a f'(x)\\,dx=f(a)-f(0)$。不用真的微分，也不用真的積分。\n\n**詳解**\n\n1. 由微積分基本定理，$\\displaystyle\\int_0^a f'(x)\\,dx=f(a)-f(0)$。\n2. $f(0)=0\\cdot(-1)\\cdot(-2)=0$，所以條件就是 $f(a)=0$。\n3. $a(a-1)(a^3-2)=0$，得 $a=0$、$a=1$ 或 $a^3=2$。\n4. 三次方根只有一個實數：$a^3=2$ 的實數解只有 $a=\\sqrt[3]2$，另外兩個根是虛數。\n5. 三個值 $0$、$1$、$\\sqrt[3]2$ 互不相同，所以有 $3$ 個實數 $a$。\n\n**選項分析**\n\n- (1) 錯：$f(a)=0$ 至少有 $0$、$1$ 兩個明顯的解。\n- (2) 錯：少算一個。通常是漏掉 $a=0$（上下限相同，積分當然是 $0$），或漏掉 $\\sqrt[3]2$。\n- (3) 對：$a=0,\\ 1,\\ \\sqrt[3]2$。\n- (4) 錯：不會剛好四個；$a^3=2$ 只多給一個實數解，不是兩個。\n- (5) 錯：$f$ 是五次多項式，五個根裡有兩個是虛根，題目只問實數。\n\n**答案**：(3)\n\n**常見錯誤**：覺得「$0$ 積到 $0$」不算，把 $a=0$ 刪掉。題目問的是「有多少個實數 $a$ 滿足」，$a=0$ 代入後等號成立，就要算進去。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "條件機率、貝氏定理",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.93,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：「從有大學文憑的員工中」抽，分母是**所有有文憑的人**，不是全公司，也不是技術人員。\n\n**詳解**\n\n1. 設全公司有 $100$ 人：行政 $15$ 人、技術 $35$ 人、研發 $50$ 人。\n2. 各類有文憑的人數：\n   - 行政：$15\\times60\\%=9$\n   - 技術：$35\\times40\\%=14$\n   - 研發：$50\\times80\\%=40$\n3. 有文憑的共有 $9+14+40=63$ 人，其中技術人員 $14$ 人。\n4. 所求機率 $=\\dfrac{14}{63}=\\dfrac29$。\n\n**選項分析**\n\n- (1) 對：$\\dfrac{14}{63}=\\dfrac29$。\n- (2) 錯：$\\dfrac13=\\dfrac{21}{63}$，有文憑的技術人員不是 $21$ 人。\n- (3) 錯：$\\dfrac49=\\dfrac{28}{63}$，但有文憑的技術人員只有 $14$ 人，不是 $28$ 人。\n- (4) 錯：$\\dfrac15=0.2$，和 $\\dfrac{14}{63}\\approx0.222$ 不同。\n- (5) 錯：$\\dfrac25=40\\%$ 是「技術人員中有文憑」的比率，把條件的方向弄反了。\n\n**答案**：(1)\n\n**用公式寫**：設 $T$ 是技術人員、$U$ 是有大學文憑，則 $$P(T\\mid U)=\\frac{P(T\\cap U)}{P(U)}=\\frac{0.35\\times0.4}{0.15\\times0.6+0.35\\times0.4+0.5\\times0.8}=\\frac{0.14}{0.63}=\\frac29$$\n\n**常見錯誤**：把 $P(T\\mid U)$ 和 $P(U\\mid T)$ 看成同一件事。先問自己「分母是哪一群人」，就不會弄反。",
+   "answer_display": "(1)",
+   "check": {
+    "official": "1",
+    "solver_a": "1",
+    "solver_b": "1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "機率的性質、對數（換底公式）",
+   "unit_tags": [
+    "probability",
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.86,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：實驗只有三種可能結果，三個機率的和是 $1$。再用換底公式把 $\\log_4a$、$\\log_8a$ 都寫成 $\\log_2a$ 的倍數。\n\n**詳解**\n\n1. $p_B=\\log_4a=\\dfrac{\\log_2a}{\\log_24}=\\dfrac12\\log_2a=\\dfrac12p_A$。\n2. $p_C=\\log_8a=\\dfrac{\\log_2a}{\\log_28}=\\dfrac13\\log_2a=\\dfrac13p_A$。\n3. $p_A+p_B+p_C=1$，所以 $p_A\\left(1+\\dfrac12+\\dfrac13\\right)=\\dfrac{11}6p_A=1$。\n4. $p_A=\\dfrac6{11}$。\n\n**選項分析**：$p_A$ 決定後，$p_B$、$p_C$ 就是它的 $\\dfrac12$、$\\dfrac13$，只要看三者的和是不是 $1$。\n\n- (1) 錯：$\\dfrac59\\times\\dfrac{11}6=\\dfrac{55}{54}\\ne1$。\n- (2) 對：$\\dfrac6{11}\\times\\dfrac{11}6=1$。\n- (3) 錯：$\\dfrac7{13}\\times\\dfrac{11}6=\\dfrac{77}{78}\\ne1$。\n- (4) 錯：$\\dfrac8{15}\\times\\dfrac{11}6=\\dfrac{88}{90}\\ne1$。\n- (5) 錯：$\\dfrac9{17}\\times\\dfrac{11}6=\\dfrac{99}{102}\\ne1$。\n\n**答案**：(2)\n\n**驗算**：$p_A:p_B:p_C=1:\\dfrac12:\\dfrac13=6:3:2$，所以三個機率是 $\\dfrac6{11}$、$\\dfrac3{11}$、$\\dfrac2{11}$，都介於 $0$ 與 $1$ 之間，和是 $1$。\n\n**常見錯誤**：以為底數變大、對數也變大，寫成 $\\log_4a=2\\log_2a$。底數從 $2$ 變成 $2^2$，要乘的是 $\\dfrac12$。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "矩陣的乘法與反方陣",
+   "unit_tags": [
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.5,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：新方陣只是把原方陣的三個**列**換了順序。設反方陣為 $B$，乘積 $AB$ 的每一格是「$A$ 的列」乘「$B$ 的行」，所以 $A$ 的列怎麼換，$B$ 的**行**就要跟著怎麼換。\n\n**詳解**\n\n1. 記原方陣為 $A$，三列依序是 $R_1=(a,b,c)$、$R_2=(d,e,f)$、$R_3=(g,h,i)$。反方陣的三行依序是 $$C_1=\\begin{bmatrix}a'\\\\d'\\\\g'\\end{bmatrix},\\quad C_2=\\begin{bmatrix}b'\\\\e'\\\\h'\\end{bmatrix},\\quad C_3=\\begin{bmatrix}c'\\\\f'\\\\i'\\end{bmatrix}$$\n2. 兩方陣相乘是單位方陣，所以列與行的編號相同時乘積是 $1$，不同時是 $0$：$R_1C_1=R_2C_2=R_3C_3=1$，其他如 $R_1C_2$、$R_3C_1$ 都是 $0$。\n3. 新方陣的三列依序是 $R_3,R_1,R_2$。要讓乘積還是單位方陣，反方陣的三行就要依序是 $C_3,C_1,C_2$，這樣對角線才會是 $R_3C_3$、$R_1C_1$、$R_2C_2$，都等於 $1$，其他位置都是 $0$。\n4. 把 $C_3,C_1,C_2$ 排在一起： $$\\begin{bmatrix}c'&a'&b'\\\\f'&d'&e'\\\\i'&g'&h'\\end{bmatrix}$$\n\n**選項分析**：各選項的第一行都要和新方陣的第一列 $R_3$ 相乘得 $1$。\n\n- (1) 錯：第一行是 $C_1$，$R_3C_1=0$，不是 $1$。\n- (2) 錯：這是把反方陣轉置（行列互換），第一行是反方陣的第一**列**，和 $R_3$ 相乘沒有理由一定是 $1$。\n- (3) 錯：把反方陣的**列**照樣換成第 $3,1,2$ 列。換錯方向，是這題最多人選的錯誤選項。\n- (4) 錯：把 (3) 的想法再加上轉置，一樣不對。\n- (5) 對：三行依序是 $C_3,C_1,C_2$。\n\n**答案**：(5)\n\n**快速檢查（用特例）**：取一個每個位置都看得出來的可逆方陣，例如 $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{bmatrix}$，它的反方陣是 $\\begin{bmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{bmatrix}$。新方陣（列改成第 $3,1,2$ 列）是單位方陣，反方陣也要是單位方陣。依 (5) 取第 $3,1,2$ 行，得到 $\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}$，符合；依 (3) 取第 $3,1,2$ 列，得到 $\\begin{bmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{bmatrix}$，不符合。\n\n**常見錯誤**：看到列的順序換成第 $3,1,2$ 列，就把反方陣也換成第 $3,1,2$ 列，選成 (3)。記法：左邊的矩陣用「列」去乘，右邊的矩陣用「行」去接，所以左邊換列、右邊換行。這題不需要會算三階反方陣，只用到「相乘等於單位方陣」。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "unit": "指數函數、算幾不等式",
+   "unit_tags": [
+    "exp_log",
+    "real_numbers"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.57,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$9^x=3^{2x}$，而 $2x+y=3$，所以兩項相乘 $9^x\\cdot3^y=3^{2x+y}=27$ 是定值。兩個正數的積固定，用算幾不等式求和的最小值。\n\n**詳解**\n\n1. $9^x>0$、$3^y>0$，由算幾不等式 $$K=9^x+3^y\\ge2\\sqrt{9^x\\cdot3^y}=2\\sqrt{3^{2x+y}}=2\\sqrt{27}=6\\sqrt3$$\n2. 等號成立的條件是 $9^x=3^y$，即 $2x=y$。和 $2x+y=3$ 聯立，得 $x=\\dfrac34$、$y=\\dfrac32$，這個點確實在直線上，所以最小值 $6\\sqrt3$ 取得到。\n3. 有沒有最大值？直線可以無限延伸，$x$ 可以任意大，$9^x$ 就任意大，$K$ 沒有上限，所以沒有最大值。\n\n**選項分析**\n\n- (1) 錯：最小值對，但沒有最大值。$28$ 是點 $(0,3)$ 或 $\\left(\\dfrac32,0\\right)$ 的值，也就是直線和兩軸的交點；題目沒有限制 $x,y\\ge0$，直線不會停在那裡。\n- (2) 錯：最大值與最小值都說錯了。例如 $x=2$、$y=-1$ 時 $K=81+\\dfrac13>28$。\n- (3) 錯：$12$ 是 $(1,1)$ 的值 $9+3$，但 $6\\sqrt3\\approx10.39$ 更小。\n- (4) 對。\n- (5) 錯：最小值 $6\\sqrt3$ 在 $x=\\dfrac34$ 時取得。\n\n**答案**：(4)\n\n**另解（換成一個變數）**：令 $t=9^x>0$，則 $3^y=3^{3-2x}=\\dfrac{27}t$，$K=t+\\dfrac{27}t=\\left(\\sqrt t-\\sqrt{\\dfrac{27}t}\\right)^2+6\\sqrt3$。$t=3\\sqrt3$ 時最小；$t$ 很大時 $K$ 也很大，沒有最大值。\n\n**常見錯誤**：只試整數點 $(1,1)$ 得 $12$，或只看兩軸上的點得 $28$，就當成最小、最大值。用算幾不等式一定要檢查等號能不能成立。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "三角函數（根與係數、倍角公式）",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.58,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$x^2-a=0$ 沒有一次項，所以兩根的和是 $0$，也就是 $\\sin\\theta=-\\cos\\theta$。再加上 $\\sin^2\\theta+\\cos^2\\theta=1$，全部都能求出來。\n\n**詳解**\n\n1. 根與係數：$\\sin\\theta+\\cos\\theta=0$，$\\sin\\theta\\cos\\theta=-a$。\n2. 由 $\\sin\\theta=-\\cos\\theta$ 代入 $\\sin^2\\theta+\\cos^2\\theta=1$，得 $2\\cos^2\\theta=1$，$\\cos^2\\theta=\\dfrac12$。\n3. $a=-\\sin\\theta\\cos\\theta=\\cos^2\\theta=\\dfrac12$。\n4. $\\cos\\theta\\ne0$，所以 $\\tan\\theta=-1$。在 $0\\le\\theta<2\\pi$ 內，$\\theta=\\dfrac{3\\pi}4$ 或 $\\dfrac{7\\pi}4$。\n\n**選項分析**\n\n- (1) 錯：兩根互為相反數，$\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}=-1$。\n- (2) 對：$\\sin\\left(\\theta+\\dfrac\\pi4\\right)=\\dfrac{\\sqrt2}2(\\sin\\theta+\\cos\\theta)=0$。\n- (3) 對：$\\sin2\\theta=2\\sin\\theta\\cos\\theta=-2a=-1$。\n- (4) 對：$a=\\dfrac12$。\n- (5) 錯：$\\theta=\\dfrac{3\\pi}4$ 與 $\\dfrac{7\\pi}4$ 都符合，有兩個。\n\n**答案**：(2)(3)(4)\n\n**驗算**：$a=\\dfrac12$ 時方程式的兩根是 $\\pm\\dfrac{\\sqrt2}2$。$\\theta=\\dfrac{3\\pi}4$ 時 $\\sin\\theta=\\dfrac{\\sqrt2}2$、$\\cos\\theta=-\\dfrac{\\sqrt2}2$；$\\theta=\\dfrac{7\\pi}4$ 時兩者正負對調，也是同樣這兩個根。\n\n**常見錯誤**\n\n- 把 $\\sin\\theta$、$\\cos\\theta$ 都當成 $\\sqrt a$，得到 $\\tan\\theta=1$，誤選 (1)。兩根是一正一負。\n- (5) 只想到第二象限的 $\\dfrac{3\\pi}4$，忘了第四象限的 $\\dfrac{7\\pi}4$。題目沒有規定哪一根是 $\\sin\\theta$。",
+   "answer_display": "(2)(3)(4)",
+   "check": {
+    "official": "2,3,4",
+    "solver_a": "2,3,4",
+    "solver_b": "2,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "平面向量（重心、三點共線）",
+   "unit_tags": [
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.43,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：對任何一點 $O$，重心都滿足 $\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}=3\\overrightarrow{OG}$。所以題目的條件就是 $\\overrightarrow{OD}=3\\overrightarrow{OG}$。\n\n**詳解**\n\n1. $\\overrightarrow{OG}=\\dfrac13\\left(\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}\\right)$，代入條件得 $\\overrightarrow{OD}=3\\overrightarrow{OG}$。\n2. $O\\ne D$，所以 $\\overrightarrow{OG}\\ne\\overrightarrow0$，也就是 $O\\ne G$。\n3. $G$ 在線段 $\\overline{OD}$ 上，而且 $\\overline{OG}:\\overline{GD}=1:2$。$O$ 可以在平面上任何地方（只要不是 $G$）。\n\n**選項分析**\n\n- (1) 對：$\\overrightarrow{OD}$ 是 $\\overrightarrow{OG}$ 的倍數，又有共同的起點 $O$，三點共線。\n- (2) 錯：$\\overline{OD}=3\\,\\overline{OG}$，而 $\\overline{OG}\\ne0$，不會等於 $2\\,\\overline{OG}$。$2$ 倍的是 $\\overline{GD}$。\n- (3) 對：每個向量都改成從 $O$ 出發， $$\\begin{aligned}&\\overrightarrow{AD}+\\overrightarrow{BD}+\\overrightarrow{CD}\\\\=\\ &3\\overrightarrow{OD}-\\left(\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}\\right)\\\\=\\ &3\\overrightarrow{OD}-\\overrightarrow{OD}=2\\overrightarrow{OD}\\end{aligned}$$\n- (4) 對：重心是三條中線的交點，中線都在三角形內，重心一定在內部。\n- (5) 錯：$O$ 離 $G$ 很近時，$D$ 也離 $G$ 很近，會在內部。例如 $A(0,6)$、$B(-3,-3)$、$C(3,-3)$，重心 $G(0,0)$；取 $O(0,1)$，則 $\\overrightarrow{OD}=3\\overrightarrow{OG}=(0,-3)$，$D(0,-2)$ 在三角形內部。\n\n**答案**：(1)(3)(4)\n\n**常見錯誤**\n\n- 圖上習慣把 $O$ 畫在三角形外面，就以為 $D$ 一定在外部，誤選 (5)。說「一定」之前，先試 $O$ 在別的位置。\n- 把重心分中線的 $2:1$ 套到 $\\overline{OD}$ 上，誤選 (2)。這裡 $\\overline{OG}:\\overline{OD}=1:3$。",
+   "answer_display": "(1)(3)(4)",
+   "check": {
+    "official": "1,3,4",
+    "solver_a": "1,3,4",
+    "solver_b": "1,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "微分的應用（單調性、凹向與反曲點）",
+   "unit_tags": [
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.55,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$f'$ 的正負決定 $f$ 上升或下降，$f''$ 的正負決定凹向，也決定 $f'$ 本身在遞增還是遞減。先逐段整理再看選項。\n\n**詳解**\n\n- $x<0$：$f'$ 負、$f''$ 正 → 圖形下降、凹向上。\n- $0<x<1$：$f'$ 負、$f''$ 負 → 圖形下降、凹向下。\n- $1<x<4$：$f'$ 負、$f''$ 正 → 圖形下降、凹向上。\n- $x>4$：$f'$ 正、$f''$ 正 → 圖形上升、凹向上。\n\n由上面四段可以知道：\n\n1. 多項式處處連續，所以 $f$ 在 $x\\le4$ 一路遞減，在 $x\\ge4$ 一路遞增。\n2. $f''$ 在 $x=0$ 由正變負，在 $x=1$ 由負變正，兩處凹向都改變。\n\n**選項分析**\n\n- (1) 錯：$1<x<4$ 時 $f''(x)>0$，所以 $f'$ 在這一段遞增，$f'(2)<f'(3)$。\n- (2) 對：$x\\le4$ 遞減、$x\\ge4$ 遞增，$x=4$ 時有最小值。\n- (3) 錯：$x=0$ 與 $x=1$ 都是反曲點的位置，共有兩個。\n- (4) 錯：$n=3$ 時 $f''$ 是一次函數，最多只變號一次；這裡 $f''$ 變號兩次，所以 $n$ 不可能是 $3$。（$f''$ 至少二次，$n\\ge4$。）\n- (5) 對：$x>4$ 時 $f$ 遞增而且凹向上，$x\\to\\infty$ 時 $f(x)\\to\\infty$，所以最高次項係數為正。\n\n**答案**：(2)(5)\n\n**驗算（真的有這種多項式）**：$f(x)=\\dfrac{x^4}{12}-\\dfrac{x^3}6-\\dfrac{40}3x$。$f''(x)=x^2-x=x(x-1)$，正負符合；$f'(x)=\\dfrac{x^3}3-\\dfrac{x^2}2-\\dfrac{40}3=\\dfrac16(x-4)(2x^2+5x+20)$，而 $2x^2+5x+20$ 的判別式 $25-160<0$，恆為正，所以 $f'$ 只在 $x=4$ 由負變正，也符合。\n\n**常見錯誤**\n\n- (1) 看到 $f'(x)<0$ 就說「在遞減，所以 $f'(2)>f'(3)$」。$f'<0$ 說的是 $f$ 遞減；要比較 $f'(2)$ 和 $f'(3)$，要看 $f''$ 的正負。\n- (4) 只數 $f'$ 變號一次，就覺得次數可以很低。次數要同時滿足 $f'$ 與 $f''$ 的條件。",
+   "answer_display": "(2)(5)",
+   "check": {
+    "official": "2,5",
+    "solver_a": "2,5",
+    "solver_b": "2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "multi",
+   "unit": "空間坐標與平面方程式、四面體的體積",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.59,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：兩個四面體都有一面在上底面、一面在前面。先看這兩個平面上的重疊三角形，$\\Omega$ 的四個頂點就出來了。\n\n**詳解**\n\n1. 各點坐標：$A(0,0,2)$、$B(2,0,2)$、$C(2,2,2)$、$D(0,2,2)$、$F(2,0,0)$、$G(2,2,0)$。\n2. **上底面 $z=2$**：$CBGD$ 的面是 $\\Delta CBD$，$BAFC$ 的面是 $\\Delta BAC$。兩個三角形重疊的部分是 $\\Delta BCP$，$P$ 是對角線 $\\overline{AC}$ 與 $\\overline{BD}$ 的交點，$P(1,1,2)$。\n3. **前面 $x=2$**：$CBGD$ 的面是 $\\Delta CBG$，$BAFC$ 的面是 $\\Delta BFC$。重疊的部分是 $\\Delta BCQ$，$Q$ 是對角線 $\\overline{BG}$ 與 $\\overline{CF}$ 的交點，$Q(2,1,1)$。\n4. 用平面確認沒有其他頂點：平面 $BGD$ 是 $x+y+z=4$，平面 $AFC$ 是 $x-y+z=2$。$\\Omega$ 就是滿足 $$x\\le2,\\quad z\\le2,\\quad x+y+z\\ge4,\\quad x-y+z\\ge2$$ 的點。（由後兩式和 $x\\le2$、$z\\le2$ 可得 $0\\le y\\le2$，不必另外限制。）四個平面圍出一個四面體，頂點是 $B$、$C$、$P$、$Q$。\n5. 稜長：$\\overline{BC}=2$，$\\overline{BP}=\\overline{CP}=\\overline{BQ}=\\overline{CQ}=\\overline{PQ}=\\sqrt2$。\n\n**選項分析**\n\n- (1) 對：$P(1,1,2)$ 是頂點。\n- (2) 對：$\\overrightarrow{PQ}=(2,1,1)-(1,1,2)=(1,0,-1)$。\n- (3) 對：側面 $BCP$ 在平面 $z=2$ 上，側面 $BCQ$ 在平面 $x=2$ 上，這兩個平面互相垂直。\n- (4) 錯：$\\Delta BPQ$ 與 $\\Delta CPQ$ 的三邊都是 $\\sqrt2$，有**兩個**正三角形。（$\\Delta BCP$ 與 $\\Delta BCQ$ 的三邊是 $2,\\sqrt2,\\sqrt2$，不是正三角形。）\n- (5) 錯：以 $\\Delta BCQ$ 為底，$\\overline{BC}=2$，$Q$ 到 $\\overline{BC}$ 的距離是 $1$，底面積 $\\dfrac12\\times2\\times1=1$；$P$ 到平面 $x=2$ 的距離是 $1$，體積 $=\\dfrac13\\times1\\times1=\\dfrac13$。\n\n**答案**：(1)(2)(3)\n\n**驗算體積（用行列式）**：$\\overrightarrow{BC}=(0,2,0)$、$\\overrightarrow{BP}=(-1,1,0)$、$\\overrightarrow{BQ}=(0,1,-1)$，三階行列式的值是 $-2$，體積 $=\\dfrac16\\times|-2|=\\dfrac13$。\n\n**常見錯誤**\n\n- (5) 底面三角形忘了乘 $\\dfrac12$，算成 $\\dfrac13\\times2\\times1=\\dfrac23$。\n- (4) 只檢查了含 $B$ 的那一面。圖形對平面 $y=1$ 對稱，$B$ 與 $C$ 互換，一邊有正三角形，另一邊也有。",
+   "answer_display": "(1)(2)(3)",
+   "check": {
+    "official": "1,2,3",
+    "solver_a": "1,2,3",
+    "solver_b": "1,2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "三元一次方程組、空間中的平面",
+   "unit_tags": [
+    "linear_system",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.39,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：解的圖形「包含 $x$ 軸」，表示 $x$ 軸上每一點 $(t,0,0)$ 都是解。解又是一整個平面，所以三個方程式不能再限制出更小的圖形。\n\n**詳解**\n\n1. 把 $(t,0,0)$ 代入第一式：$at=b$ 對**所有**實數 $t$ 都成立。取 $t=0$ 得 $b=0$，再取 $t=1$ 得 $a=0$。\n2. 代入第三式：$0=e$，所以 $e=0$。\n3. 方程組變成 $\\begin{cases}3y+5z=0\\\\y+cz=0\\\\2y+dz=0\\end{cases}$。每一個方程式都是一個通過 $x$ 軸的平面。\n4. 解要是一個平面，三個方程式必須表示**同一個**平面，係數成比例：$\\dfrac13=\\dfrac c5$，得 $c=\\dfrac53$。（同理 $\\dfrac23=\\dfrac d5$，$d=\\dfrac{10}3$，題目沒有問。）\n\n**答案**：$a=0$，$b=0$，$c=\\dfrac53$（⑩ 填 $0$、⑪ 填 $0$、⑫ 填 $5$、⑬ 填 $3$）\n\n**驗算**：$a=b=e=0$、$c=\\dfrac53$、$d=\\dfrac{10}3$ 時，三式分別是 $3y+5z=0$ 以及它的 $\\dfrac13$ 倍、$\\dfrac23$ 倍，解就是平面 $3y+5z=0$，並且包含 $x$ 軸。\n\n**常見錯誤**\n\n- 以為三個平面相交於 $x$ 軸就好，沒有用到「解是一個平面」，結果 $c$ 求不出來。如果兩個平面不同，交集只剩 $x$ 軸這一條直線。\n- 比例寫反，得到 $c=\\dfrac35$。第一式除以 $3$ 是 $y+\\dfrac53z=0$，直接和 $y+cz=0$ 對照最不會錯。",
+   "answer_display": "$a=0,\\ b=0,\\ c=\\dfrac53$",
+   "check": {
+    "official": {
+     "10-1": "0",
+     "10-2": "0",
+     "10-3": "5",
+     "10-4": "3"
+    },
+    "solver_a": {
+     "10-1": "0",
+     "10-2": "0",
+     "10-3": "5",
+     "10-4": "3"
+    },
+    "solver_b": {
+     "10-1": "0",
+     "10-2": "0",
+     "10-3": "5",
+     "10-4": "3"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "空間向量的內積",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.38,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把兩條對角線拆成正方形的邊：$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$，$\\overrightarrow{AE}=\\overrightarrow{AB}+\\overrightarrow{AF}$。$\\overrightarrow{AB}$ 和 $\\overrightarrow{AD}$、$\\overrightarrow{AF}$ 都垂直，內積是 $0$。\n\n**詳解**\n\n1. 正方形 $ABCD$ 中 $\\overrightarrow{BC}=\\overrightarrow{AD}$，所以 $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$。\n2. 正方形 $ABEF$ 的頂點順序是 $A\\to B\\to E\\to F$，$\\overrightarrow{BE}=\\overrightarrow{AF}$，所以 $\\overrightarrow{AE}=\\overrightarrow{AB}+\\overrightarrow{AF}$。\n3. 展開內積： $$\\begin{aligned}&\\overrightarrow{AC}\\cdot\\overrightarrow{AE}\\\\=\\ &|\\overrightarrow{AB}|^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AF}+\\overrightarrow{AD}\\cdot\\overrightarrow{AB}+\\overrightarrow{AD}\\cdot\\overrightarrow{AF}\\\\=\\ &16+0+0+11=27\\end{aligned}$$\n\n**答案**：$27$（⑭ 填 $2$、⑮ 填 $7$）\n\n**另解（餘弦定理，用來檢查）**：$\\overrightarrow{CE}=\\overrightarrow{AE}-\\overrightarrow{AC}=\\overrightarrow{AF}-\\overrightarrow{AD}$，所以 $\\overline{CE}^2=16+16-2\\times11=10$。兩條對角線長的平方都是 $32$，$\\overrightarrow{AC}\\cdot\\overrightarrow{AE}=\\dfrac{32+32-10}2=27$。\n\n**常見錯誤**\n\n- 看錯頂點順序，把 $E$ 當成和 $A$ 相鄰，寫成 $\\overrightarrow{AE}\\perp\\overrightarrow{AB}$。$A$ 的對角頂點是 $E$，相鄰的是 $B$ 和 $F$。\n- 以為要先求兩個正方形的夾角。題目已經給了 $\\overrightarrow{AD}\\cdot\\overrightarrow{AF}$，拆開後直接代入就好。",
+   "answer_display": "$27$",
+   "check": {
+    "official": {
+     "11-1": "2",
+     "11-2": "7"
+    },
+    "solver_a": {
+     "11-1": "2",
+     "11-2": "7"
+    },
+    "solver_b": {
+     "11-1": "2",
+     "11-2": "7"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "數列的極限、多項式的次數",
+   "unit_tags": [
+    "limits_series",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$n$ 很大時，多項式的大小由最高次項決定。拿 $f(n)$ 和 $n^4$ 比，極限是不為 $0$ 的常數，表示兩者次數相同。\n\n**詳解**\n\n1. 極限是 $5$，所以 $f$ 不是零多項式。設 $f$ 的次數是 $m$，最高次項係數是 $c$（$c\\ne0$）。\n2. $$\\frac{f(n)}{n^4}=n^{m-4}\\cdot\\frac{f(n)}{n^m}$$ 其中 $\\displaystyle\\lim_{n\\to\\infty}\\frac{f(n)}{n^m}=c$，因為其他各項除以 $n^m$ 之後都趨近 $0$。\n3. 分三種情形：\n   - $m>4$：$n^{m-4}\\to\\infty$，數列發散，不合。\n   - $m<4$：$n^{m-4}\\to0$，極限是 $0$，不合。\n   - $m=4$：極限就是 $c$，所以 $c=5$。\n\n**答案**：$f$ 是 $4$ 次多項式，最高次項係數是 $5$。\n\n**本站示範作答**：設 $f$ 的次數為 $m$、最高次項係數為 $c\\ne0$。若 $m>4$，$\\left\\langle\\dfrac{f(n)}{n^4}\\right\\rangle$ 發散；若 $m<4$，極限為 $0$；都與極限為 $5$ 不合，故 $m=4$。此時 $\\displaystyle\\lim_{n\\to\\infty}\\frac{f(n)}{n^4}=c=5$，所以 $f$ 的次數為 $4$，最高次項係數為 $5$。\n\n**常見錯誤**：只寫「次數是 $4$、係數是 $5$」，沒有說明理由。這是要寫過程的題目，至少要說明次數大於 $4$ 或小於 $4$ 為什麼不行。\n\n**評分重點（本站整理）**\n\n- 說明次數高於 $4$ 時發散、低於 $4$ 時極限為 $0$，所以次數是 $4$。\n- 說明次數為 $4$ 時，極限等於最高次項係數，得到 $5$。\n- 次數和係數兩個答案都要寫出來。",
+   "answer_display": "次數 $4$，最高次項係數 $5$",
+   "check": {
+    "official": null,
+    "solver_a": "f 為 4 次，最高次項係數 5",
+    "solver_b": "次數 4，最高次項係數 5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "函數的極限與連續、導數的定義、切線",
+   "unit_tags": [
+    "limits_continuity",
+    "derivatives"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：分母趨近 $0$，極限卻是有限的數，所以分子也要趨近 $0$，即 $f(0)=0$。知道這件事之後，題目的極限正好就是 $f'(0)$ 的定義。\n\n**詳解**\n\n1. **求切點。** 多項式函數連續，所以 $$f(0)=\\lim_{x\\to0}f(x)=\\lim_{x\\to0}\\left(x\\cdot\\frac{f(x)}x\\right)=0\\cdot3=0$$ 切點是 $(0,0)$。\n2. **求斜率。** 由導數的定義，代入 $f(0)=0$， $$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to0}\\frac{f(x)}x=3$$\n3. 切線通過 $(0,0)$、斜率是 $3$，方程式是 $y=3x$。\n\n**答案**：$y=3x$\n\n**本站示範作答**：因為 $f$ 是多項式函數，在 $x=0$ 連續，$f(0)=\\displaystyle\\lim_{x\\to0}x\\cdot\\frac{f(x)}x=0\\cdot3=0$。因此 $f'(0)=\\displaystyle\\lim_{x\\to0}\\frac{f(x)-f(0)}x=\\lim_{x\\to0}\\frac{f(x)}x=3$。切線過點 $(0,0)$ 且斜率為 $3$，故切線方程式為 $y=3x$。\n\n**另解（用係數）**：設 $f(x)=\\cdots+c_2x^2+c_1x+c_0$。$c_0\\ne0$ 時 $\\dfrac{f(x)}x$ 在 $x\\to0$ 沒有極限，所以 $c_0=0$；這時 $\\dfrac{f(x)}x=\\cdots+c_2x+c_1\\to c_1=3$。於是 $f(0)=c_0=0$、$f'(0)=c_1=3$。\n\n**常見錯誤**\n\n- 直接寫 $f'(0)=3$，沒有先說明 $f(0)=0$。導數定義的分子是 $f(x)-f(0)$，少了這一步理由不完整。\n- 切線寫成 $y-3=3x$，把極限值 $3$ 當成切點的 $y$ 坐標。$3$ 是斜率。\n\n**評分重點（本站整理）**\n\n- 由極限存在與 $f$ 連續，推得 $f(0)=0$。\n- 用導數的定義（或比較係數）說明 $f'(0)=3$。\n- 寫出切線方程式 $y=3x$。",
+   "answer_display": "$y=3x$",
+   "check": {
+    "official": null,
+    "solver_a": "y=3x（f(0)=0、f′(0)=3）",
+    "solver_b": "y=3x",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "多項式的二階導數、定積分",
+   "unit_tags": [
+    "derivatives",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：把前兩小題的條件翻成係數。四次多項式只剩三次項係數不知道，但三次項是奇函數，從 $-1$ 積到 $1$ 剛好是 $0$，不影響答案。\n\n**詳解**\n\n1. 由 (1)，設 $f(x)=5x^4+bx^3+cx^2+dx+e$。\n2. 由 (2)，$f(0)=0$ 得 $e=0$；$f'(0)=3$ 得 $d=3$。\n3. $f''(x)=60x^2+6bx+2c$，$f''(0)=2c=2$，得 $c=1$。\n4. 所以 $f(x)=5x^4+bx^3+x^2+3x$，$b$ 無法決定，也不需要決定。\n5. 積分： $$\\begin{aligned}\\int_{-1}^1f(x)\\,dx&=\\left[x^5+\\frac b4x^4+\\frac13x^3+\\frac32x^2\\right]_{-1}^1\\\\&=\\left(1+\\frac b4+\\frac13+\\frac32\\right)-\\left(-1+\\frac b4-\\frac13+\\frac32\\right)\\\\&=2+\\frac23=\\frac83\\end{aligned}$$\n\n**答案**：$\\dfrac83$\n\n**本站示範作答**：由 (1) 設 $f(x)=5x^4+bx^3+cx^2+dx+e$。由 (2)，$e=f(0)=0$，$d=f'(0)=3$。又 $f''(0)=2c=2$，得 $c=1$。故 $f(x)=5x^4+bx^3+x^2+3x$。因為 $bx^3$ 與 $3x$ 是奇函數，在 $[-1,1]$ 上的積分為 $0$，所以 $\\displaystyle\\int_{-1}^1f(x)\\,dx=2\\int_0^1(5x^4+x^2)\\,dx=2\\left(1+\\frac13\\right)=\\frac83$。\n\n**常見錯誤**\n\n- 由 $f''(0)=2$ 寫成 $c=2$。$cx^2$ 微分兩次是 $2c$，所以 $c=1$。\n- 發現 $b$ 求不出來，就以為條件不夠或自己令 $b=0$。要寫出 $bx^3$ 的積分是 $0$，說明 $b$ 是多少都一樣。\n\n**評分重點（本站整理）**\n\n- 用 (1)、(2) 的結果寫出 $f(x)=5x^4+bx^3+cx^2+3x$。\n- 由 $f''(0)=2$ 求出 $c=1$。\n- 說明三次項係數不影響積分（奇函數，或代入上下限後消去）。\n- 正確積分得到 $\\dfrac83$。",
+   "answer_display": "$\\dfrac83$",
+   "check": {
+    "official": null,
+    "solver_a": "8/3（f(x)=5x⁴+bx³+x²+3x）",
+    "solver_b": "8/3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "內角平分線性質、正弦定理",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$\\overline{AD}$ 是角平分線，把 $\\overline{BD}:\\overline{DC}$ 換成 $\\overline{AB}:\\overline{AC}$；再用正弦定理，把邊的比換成對角正弦的比。\n\n**詳解**\n\n1. 內角平分線性質：$\\overline{AB}:\\overline{AC}=\\overline{BD}:\\overline{DC}=5:7$。\n2. 正弦定理：$\\overline{AB}$ 的對角是 $\\angle ACB$，$\\overline{AC}$ 的對角是 $\\angle ABC$，所以 $$\\frac{\\sin\\angle ACB}{\\sin\\angle ABC}=\\frac{\\overline{AB}}{\\overline{AC}}=\\frac57$$\n3. $\\sin\\angle ACB=\\dfrac57\\sin60^\\circ=\\dfrac57\\cdot\\dfrac{\\sqrt3}2=\\dfrac{5\\sqrt3}{14}$。\n\n**答案**：$\\dfrac{5\\sqrt3}{14}$\n\n**本站示範作答**：因 $\\overline{AD}$ 平分 $\\angle BAC$，$\\overline{AB}:\\overline{AC}=\\overline{BD}:\\overline{DC}=5:7$。由正弦定理，$\\dfrac{\\overline{AB}}{\\sin\\angle ACB}=\\dfrac{\\overline{AC}}{\\sin60^\\circ}$，故 $\\sin\\angle ACB=\\dfrac{\\overline{AB}}{\\overline{AC}}\\sin60^\\circ=\\dfrac57\\cdot\\dfrac{\\sqrt3}2=\\dfrac{5\\sqrt3}{14}$。\n\n**另解（只用正弦定理）**：設 $\\angle BAD=\\angle CAD=\\alpha$，$\\angle ADB$ 與 $\\angle ADC$ 互補，正弦值相同。在 $\\Delta ABD$ 中 $\\dfrac{\\overline{AD}}{\\sin60^\\circ}=\\dfrac5{\\sin\\alpha}$，在 $\\Delta ACD$ 中 $\\dfrac{\\overline{AD}}{\\sin\\angle ACB}=\\dfrac7{\\sin\\alpha}$。兩式相除，$\\dfrac{\\sin\\angle ACB}{\\sin60^\\circ}=\\dfrac57$，結果相同。\n\n**常見錯誤**：邊和角配錯，寫成 $\\sin\\angle ACB=\\dfrac75\\sin60^\\circ=\\dfrac{7\\sqrt3}{10}\\approx1.21$。正弦值不會超過 $1$，看到這種結果就知道比例顛倒了。\n\n**評分重點（本站整理）**\n\n- 寫出內角平分線性質，得到 $\\overline{AB}:\\overline{AC}=5:7$（或用兩個小三角形推得同樣的關係）。\n- 正確使用正弦定理，邊與對角配對正確。\n- 得到 $\\sin\\angle ACB=\\dfrac{5\\sqrt3}{14}$。",
+   "answer_display": "$\\dfrac{5\\sqrt3}{14}$",
+   "check": {
+    "official": null,
+    "solver_a": "5√3/14",
+    "solver_b": "5√3/14",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "三角函數的和角公式",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：三角形內角和是 $180^\\circ$，所以 $\\sin\\angle BAC=\\sin(\\angle ABC+\\angle ACB)$，用和角公式。先要求出 $\\cos\\angle ACB$，並說明它是正的。\n\n**詳解**\n\n1. 由 (1)，$\\overline{AB}:\\overline{AC}=5:7$，$\\overline{AB}<\\overline{AC}$。大邊對大角，所以 $\\angle ACB<\\angle ABC=60^\\circ$，$\\angle ACB$ 是銳角，餘弦為正。\n2. $$\\cos\\angle ACB=\\sqrt{1-\\left(\\frac{5\\sqrt3}{14}\\right)^2}=\\sqrt{\\frac{196-75}{196}}=\\frac{11}{14}$$\n3. $\\angle BAC=180^\\circ-(60^\\circ+\\angle ACB)$，所以 $$\\begin{aligned}\\sin\\angle BAC&=\\sin(60^\\circ+\\angle ACB)\\\\&=\\sin60^\\circ\\cos\\angle ACB+\\cos60^\\circ\\sin\\angle ACB\\\\&=\\frac{\\sqrt3}2\\cdot\\frac{11}{14}+\\frac12\\cdot\\frac{5\\sqrt3}{14}\\\\&=\\frac{16\\sqrt3}{28}=\\frac{4\\sqrt3}7\\end{aligned}$$\n\n**答案**：$\\dfrac{4\\sqrt3}7$\n\n**本站示範作答**：因 $\\overline{AB}<\\overline{AC}$，得 $\\angle ACB<\\angle ABC=60^\\circ$，$\\angle ACB$ 為銳角，故 $\\cos\\angle ACB=\\sqrt{1-\\dfrac{75}{196}}=\\dfrac{11}{14}$。又三內角和為 $180^\\circ$，$\\sin\\angle BAC=\\sin(60^\\circ+\\angle ACB)=\\dfrac{\\sqrt3}2\\cdot\\dfrac{11}{14}+\\dfrac12\\cdot\\dfrac{5\\sqrt3}{14}=\\dfrac{4\\sqrt3}7$。\n\n**驗算**：$\\dfrac{4\\sqrt3}7\\approx0.990<1$，合理。若誤取 $\\cos\\angle ACB=-\\dfrac{11}{14}$，會得到 $-\\dfrac{3\\sqrt3}{14}$，是負的，三角形的內角正弦不可能為負，所以負值不合。\n\n**常見錯誤**\n\n- 由正弦求餘弦時，沒有說明就取正號。要用邊長關係或上面的驗算說明 $\\angle ACB$ 是銳角。\n- 以為 $\\sin(60^\\circ+\\angle ACB)=\\sin60^\\circ+\\sin\\angle ACB$。正弦不能直接拆開相加。\n\n**評分重點（本站整理）**\n\n- 說明 $\\angle ACB$ 是銳角（或說明負值不合），求出 $\\cos\\angle ACB=\\dfrac{11}{14}$。\n- 用內角和把 $\\sin\\angle BAC$ 改寫成 $\\sin(60^\\circ+\\angle ACB)$。\n- 和角公式展開正確，得到 $\\dfrac{4\\sqrt3}7$。",
+   "answer_display": "$\\dfrac{4\\sqrt3}7$",
+   "check": {
+    "official": null,
+    "solver_a": "4√3/7（cos∠ACB=11/14）",
+    "solver_b": "4√3/7",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "正弦定理的應用",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$\\overline{BC}=5+7=12$，它的對角正弦在 (2) 求出來了；$\\overline{AB}$ 的對角正弦在 (1)。再用一次正弦定理就得到 $\\overline{AB}$。\n\n**詳解**\n\n1. $\\overline{BC}=\\overline{BD}+\\overline{DC}=12$。\n2. 正弦定理：$\\dfrac{\\overline{AB}}{\\sin\\angle ACB}=\\dfrac{\\overline{BC}}{\\sin\\angle BAC}$。\n3. $$\\begin{aligned}\\overline{AB}&=12\\cdot\\frac{\\sin\\angle ACB}{\\sin\\angle BAC}=12\\cdot\\frac{5\\sqrt3}{14}\\cdot\\frac7{4\\sqrt3}\\\\&=12\\cdot\\frac58=\\frac{15}2\\end{aligned}$$\n\n**答案**：$\\dfrac{15}2$\n\n**本站示範作答**：$\\overline{BC}=5+7=12$。由正弦定理及 (1)、(2)，$\\overline{AB}=\\overline{BC}\\cdot\\dfrac{\\sin\\angle ACB}{\\sin\\angle BAC}=12\\cdot\\dfrac{5\\sqrt3/14}{4\\sqrt3/7}=12\\cdot\\dfrac58=\\dfrac{15}2$。\n\n**另解（餘弦定理，不用前面的正弦值）**：設 $\\overline{AB}=5k$、$\\overline{AC}=7k$（$k>0$）。由餘弦定理 $49k^2=25k^2+144-2\\cdot5k\\cdot12\\cdot\\dfrac12$，整理得 $2k^2+5k-12=0$，即 $(2k-3)(k+4)=0$，$k=\\dfrac32$（$k=-4$ 不合）。所以 $\\overline{AB}=5k=\\dfrac{15}2$。\n\n**驗算**：三邊是 $\\dfrac{15}2$、$\\dfrac{21}2$、$12$，任兩邊的和都大於第三邊；而且 $\\left(\\dfrac{15}2\\right)^2+12^2-\\dfrac{15}2\\cdot12=110.25=\\left(\\dfrac{21}2\\right)^2$，$\\angle ABC$ 確實是 $60^\\circ$。\n\n**常見錯誤**\n\n- 正弦定理用 $\\overline{BD}=5$ 配 $\\angle BAC$。$\\angle BAC$ 對的是整條 $\\overline{BC}=12$，$\\overline{BD}$ 對的只是半個角 $\\angle BAD$。\n- 看到比是 $5:7$ 就寫 $\\overline{AB}=5$。比例不是長度，還要乘上 $k$。\n\n**評分重點（本站整理）**\n\n- 用 $\\overline{BC}=12$，並與對角 $\\angle BAC$ 正確配對。\n- 正弦定理（或餘弦定理）列式正確；用餘弦定理時要捨去負值。\n- 得到 $\\overline{AB}=\\dfrac{15}2$。",
+   "answer_display": "$\\dfrac{15}2$",
+   "check": {
+    "official": null,
+    "solver_a": "15/2",
+    "solver_b": "15/2",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

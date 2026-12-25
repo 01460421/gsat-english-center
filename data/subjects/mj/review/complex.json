@@ -1,0 +1,748 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "mj",
+ "unit": "complex",
+ "overview": "複數 $a+bi$ 可以看成平面上的點 $(a,b)$。這個單元最重要的一件事是：複數相加像向量相加，複數相乘則是「旋轉加伸縮」。有了這個看法，$n$ 次方變成一直轉，$n$ 次方根變成把圓等分，共線、垂直、正三角形也都能用一個比值判斷。計算本身不難，難的是把代數式和圖形互相翻譯，考題也幾乎都在考這件事。",
+ "exam_focus": "看過 111 到 115 學年度分科測驗數學甲試卷，複數每年都有一題，而且都在選擇（填）題：111 年選填第 11 題（單位圓上的 $z$，由兩個距離相等求 $z$），112 年多選第 8 題（共軛、絕對值與含 $\\overline z$ 的三次方程式有幾個解），113 年多選第 8 題（$z^n$ 的實部與虛部，含週期與收斂），114 年多選第 8 題（$1,z,z^3$ 共線），115 年多選第 5 題（含實數參數的分式，考實部、共軛、絕對值、主輻角與所在象限）。這五年的非選擇題沒有單獨考複數。實係數方程式的虛根另外出現在 111 年第 4 題、112 年第 5 題、113 年第 5 題，和多項式一起考。更早的指考 109 年第 7 題、110 年第 8 題也是多選，考單位圓上的點與平行四邊形的四個頂點。共同特徵：題幹很短、沒有附圖，要自己畫圖。112 到 115 年的多選題，五個選項多半各考一個觀念，每個選項要獨立判斷。",
+ "prerequisites": [
+  "國中與高一的乘法公式、分母有理化、根式化簡",
+  "廣義角的三角函數，特殊角（$30°$、$45°$、$60°$ 及其他象限的對應角）的正弦、餘弦值（見「三角」）",
+  "弧度與度的互換，例如 $\\frac{5\\pi}6=150°$",
+  "平面向量的加減與長度（見「平面向量」）",
+  "圓的方程式、兩點距離、點到直線的距離（見「圓」）",
+  "等比級數求和公式（見「數列級數與遞迴」）",
+  "多項式的因式定理與根和係數的關係（見「多項式函數」）"
+ ],
+ "skills": [
+  {
+   "id": "arithmetic",
+   "name": "複數的四則運算與相等"
+  },
+  {
+   "id": "conj_abs",
+   "name": "共軛複數與絕對值的運算"
+  },
+  {
+   "id": "plane_locus",
+   "name": "用距離讀複數平面上的圖形"
+  },
+  {
+   "id": "polar_form",
+   "name": "化成極式並求主輻角"
+  },
+  {
+   "id": "mult_rotate",
+   "name": "把乘除看成旋轉與伸縮"
+  },
+  {
+   "id": "de_moivre",
+   "name": "用棣美弗定理算次方"
+  },
+  {
+   "id": "nth_roots",
+   "name": "求複數的 n 次方根"
+  },
+  {
+   "id": "unity",
+   "name": "1 的 n 次方根的性質"
+  },
+  {
+   "id": "shape_geometry",
+   "name": "用比值判斷共線、垂直與圖形形狀"
+  },
+  {
+   "id": "poly_roots",
+   "name": "實係數方程式的虛根"
+  },
+  {
+   "id": "power_sequence",
+   "name": "次方的週期、收斂與級數"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "複數的四則運算：分母要變成實數",
+   "body": "$i$ 是滿足 $i^2=-1$ 的數。$z=a+bi$（$a$、$b$ 為實數）的 $a$ 叫實部，$b$ 叫虛部；$b\\ne0$ 時叫虛數，$a=0$ 且 $b\\ne0$ 時叫純虛數。把 $i$ 當成文字照平常的規則展開，遇到 $i^2$ 換成 $-1$。除法是分子、分母同乘「分母的共軛複數」，讓分母變成實數。兩個複數相等，表示實部相等而且虛部相等，一個等式可以拆成兩個。",
+   "points": [
+    "$i$ 的次方每 $4$ 次循環：$i,\\ -1,\\ -i,\\ 1$。",
+    "比較實部、虛部之前，先確認 $x$、$y$ 是實數。",
+    "虛部是 $b$，不是 $bi$。$3-2i$ 的虛部是 $-2$。",
+    "兩個虛數不能比大小。看到 $z>0$，就表示 $z$ 是正實數。"
+   ],
+   "skill": "arithmetic",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "複數平面：一個複數就是一個點",
+   "body": "$z=a+bi$ 對應點 $(a,b)$，橫軸叫實軸，縱軸叫虛軸（本單元圖中的 Re 是實軸，Im 是虛軸）。$|z|=\\sqrt{a^2+b^2}$ 是 $z$ 到原點的距離。共軛複數 $\\overline z$ 是對實軸的對稱點，$-z$ 是對原點的對稱點，$-\\overline z$ 是對虛軸的對稱點。",
+   "points": [
+    "$|z_1-z_2|$ 是兩點的距離，不是 $|z_1|-|z_2|$。",
+    "$z_2-z_1$ 可以看成由 $z_1$ 指向 $z_2$ 的向量。",
+    "加法就是向量加法，圖形是平行四邊形。"
+   ],
+   "skill": "plane_locus",
+   "figure": {
+    "src": "figures/complex/r1.svg",
+    "alt": "複數平面上標出 z、z 的共軛、負 z、負 z 的共軛四點，兩兩對稱於實軸、虛軸或原點，並標出 z 的長度與輻角。"
+   },
+   "table": null
+  },
+  {
+   "title": "共軛與絕對值：$z\\overline z=|z|^2$ 最常用",
+   "body": "含有絕對值的式子，先平方再改寫成「自己乘共軛」，就能展開。共軛可以分配到加減乘除；絕對值可以分配到乘除，但不能分配到加減。",
+   "points": [
+    "$z$ 是實數 $\\Leftrightarrow\\overline z=z$；$z$ 是純虛數 $\\Leftrightarrow\\overline z=-z$ 且 $z\\ne0$。",
+    "$|z|=1$ 時，$\\overline z=\\frac1z$。單位圓上的題目幾乎都靠這一句。",
+    "$|z|^2=z\\overline z$，不是 $z^2$。",
+    "$|z_1+z_2|\\le|z_1|+|z_2|$，兩者同方向或其中一個是 $0$ 時，等號成立。"
+   ],
+   "skill": "conj_abs",
+   "figure": null,
+   "table": {
+    "head": [
+     "運算",
+     "共軛 $\\overline{\\phantom z}$",
+     "絕對值 $|\\phantom z|$"
+    ],
+    "rows": [
+     [
+      "加、減",
+      "$\\overline{z\\pm w}=\\overline z\\pm\\overline w$",
+      "不能拆，只有不等式"
+     ],
+     [
+      "乘",
+      "$\\overline{zw}=\\overline z\\,\\overline w$",
+      "$|zw|=|z||w|$"
+     ],
+     [
+      "除",
+      "$\\overline{\\left(\\frac zw\\right)}=\\frac{\\overline z}{\\overline w}$",
+      "$\\left|\\frac zw\\right|=\\frac{|z|}{|w|}$"
+     ],
+     [
+      "次方",
+      "$\\overline{z^n}=(\\overline z)^n$",
+      "$|z^n|=|z|^n$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看到絕對值，先讀成距離",
+   "body": "$|z-z_0|=r$ 是「到 $z_0$ 的距離為 $r$」，圖形是圓。$|z-z_1|=|z-z_2|$ 是「到兩點等距」，圖形是兩點連線段的中垂線。先畫圖，再決定要不要設 $z=x+yi$。",
+   "points": [
+    "$|z+3|=|z-(-3)|$，圓心是 $-3$。",
+    "求 $|z|$ 的最大、最小：設圓心到原點的距離為 $d$、半徑為 $r$，最大是 $d+r$。原點在圓外時最小是 $d-r$，在圓內時最小是 $r-d$。",
+    "求主輻角的最大、最小：畫過原點的切線。圓碰到正實軸時要另外看，因為主輻角在那裡會由接近 $2\\pi$ 跳回 $0$。",
+    "$z+\\overline z=2x$，$z-\\overline z=2yi$，可以把式子換成 $x$、$y$。"
+   ],
+   "skill": "plane_locus",
+   "figure": {
+    "src": "figures/complex/r4.svg",
+    "alt": "左圖為以 z0 為圓心、半徑 r 的圓；右圖為兩點 z1、z2 的中垂線，線上一點 z 到兩點等距。"
+   },
+   "table": null
+  },
+  {
+   "title": "極式：長度和方向分開寫",
+   "body": "$z=r(\\cos\\theta+i\\sin\\theta)$，$r=|z|$，$\\theta$ 是由正實軸轉到 $z$ 的有向角。$0\\le\\theta<2\\pi$ 的那一個輻角叫主輻角，記作 $\\operatorname{Arg}z$。化極式的順序是：算長度、看象限、找角度。",
+   "points": [
+    "極式必須是「正的長度」乘「$\\cos$ 在前、中間加號、兩個角相同」。",
+    "$\\cos\\theta-i\\sin\\theta=\\cos(-\\theta)+i\\sin(-\\theta)$。",
+    "$\\sin\\theta+i\\cos\\theta=\\cos\\left(\\frac\\pi2-\\theta\\right)+i\\sin\\left(\\frac\\pi2-\\theta\\right)$。",
+    "$0$ 沒有輻角。",
+    "和極坐標是同一件事：點 $z$ 的極坐標是 $[r,\\theta]$，直角坐標是 $(r\\cos\\theta,r\\sin\\theta)$。例如 $[2,\\frac{2\\pi}3]$ 就是 $(-1,\\sqrt3)$，也就是 $-1+\\sqrt3i$。"
+   ],
+   "skill": "polar_form",
+   "figure": null,
+   "table": {
+    "head": [
+     "點所在位置",
+     "銳角 $\\alpha$（$\\tan\\alpha=\\left|\\frac ba\\right|$）換成主輻角",
+     "例"
+    ],
+    "rows": [
+     [
+      "第一象限",
+      "$\\alpha$",
+      "$1+\\sqrt3i$：$\\frac\\pi3$"
+     ],
+     [
+      "第二象限",
+      "$\\pi-\\alpha$",
+      "$-1+i$：$\\frac{3\\pi}4$"
+     ],
+     [
+      "第三象限",
+      "$\\pi+\\alpha$",
+      "$-\\sqrt3-i$：$\\frac{7\\pi}6$"
+     ],
+     [
+      "第四象限",
+      "$2\\pi-\\alpha$",
+      "$1-i$：$\\frac{7\\pi}4$"
+     ],
+     [
+      "在坐標軸上",
+      "不必算 $\\alpha$，直接看方向",
+      "$2$：$0$；$i$：$\\frac\\pi2$；$-3$：$\\pi$；$-2i$：$\\frac{3\\pi}2$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "相乘是旋轉加伸縮",
+   "body": "兩複數相乘，長度相乘、輻角相加；相除，長度相除、輻角相減。所以「乘以 $r(\\cos\\theta+i\\sin\\theta)$」就是繞原點逆時針轉 $\\theta$，再伸縮 $r$ 倍。",
+   "points": [
+    "乘 $i$：逆時針 $90°$。乘 $-i$：順時針 $90°$。乘 $-1$：$180°$。",
+    "乘 $1+i$：轉 $45°$ 並放大 $\\sqrt2$ 倍，長度不是不變。",
+    "輻角相加後可能超過 $2\\pi$，求主輻角時要扣回來。"
+   ],
+   "skill": "mult_rotate",
+   "figure": {
+    "src": "figures/complex/r2.svg",
+    "alt": "z1 的長度 r1、輻角 α，z2 的長度 r2、輻角 β，乘積 z1z2 的長度 r1r2，由 z1 再逆時針轉 β。"
+   },
+   "table": null
+  },
+  {
+   "title": "繞任意點旋轉：先減、再乘、再加回",
+   "body": "旋轉中心是 $z_0$ 時，先用 $z_1-z_0$ 得到由中心出發的向量，乘上 $\\cos\\theta+i\\sin\\theta$，最後加回 $z_0$：$z_2=z_0+(z_1-z_0)(\\cos\\theta+i\\sin\\theta)$。作正方形用 $90°$，作正三角形用 $60°$。",
+   "points": [
+    "順時針轉就用 $-\\theta$。",
+    "三點 $z_0,z_1,z_2$ 的關係都藏在比值 $\\frac{z_2-z_0}{z_1-z_0}$ 裡。",
+    "$w=az+b$（$a\\ne0$ 且 $a\\ne1$）也是繞某一點的旋轉伸縮，中心是滿足 $c=ac+b$ 的不動點。"
+   ],
+   "skill": "shape_geometry",
+   "figure": {
+    "src": "figures/complex/r5.svg",
+    "alt": "以 z0 為中心，將 z1 逆時針旋轉角 θ 得到 z2，兩段長度相等。"
+   },
+   "table": null
+  },
+  {
+   "title": "一個比值判斷圖形",
+   "body": "令 $u=\\frac{z_2-z_0}{z_1-z_0}$。$|u|$ 是兩邊長的比，$u$ 的輻角是由 $\\overrightarrow{z_0z_1}$ 轉到 $\\overrightarrow{z_0z_2}$ 的角。要判斷共線或垂直，不必把 $z$ 全部展開，看 $u$ 是什麼數就好。要判斷哪一點的角，$z_0$ 就取那一點。",
+   "points": [
+    "分子、分母常有公因式，例如 $z^3-z=z(z-1)(z+1)$，先約掉再判斷。",
+    "純虛數的比值：$\\overline u=-u$；實數的比值：$\\overline u=u$。"
+   ],
+   "skill": "shape_geometry",
+   "figure": null,
+   "table": {
+    "head": [
+     "$u=\\frac{z_2-z_0}{z_1-z_0}$",
+     "三點的關係"
+    ],
+    "rows": [
+     [
+      "實數",
+      "三點共線"
+     ],
+     [
+      "純虛數",
+      "在 $z_0$ 處垂直"
+     ],
+     [
+      "$\\pm i$",
+      "等腰直角三角形，直角在 $z_0$"
+     ],
+     [
+      "$\\cos60°\\pm i\\sin60°$",
+      "正三角形"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "棣美弗定理：次方變成角度的倍數",
+   "body": "$[r(\\cos\\theta+i\\sin\\theta)]^n=r^n(\\cos n\\theta+i\\sin n\\theta)$，$n$ 是整數都成立。看到高次方，先化極式；如果平方後就變簡單（例如 $(1+i)^2=2i$），直接湊平方更快。",
+   "points": [
+    "長度也要 $n$ 次方，不要只處理角度。",
+    "先確認是極式才能用。$\\sin\\theta+i\\cos\\theta$ 要先換成 $\\cos\\left(\\frac\\pi2-\\theta\\right)+i\\sin\\left(\\frac\\pi2-\\theta\\right)$。",
+    "$|z|=1$ 時，$z^n+\\frac1{z^n}=2\\cos n\\theta$。"
+   ],
+   "skill": "de_moivre",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "$n$ 次方根：把圓等分",
+   "body": "解 $z^n=w$：把 $w$ 寫成極式 $R(\\cos\\alpha+i\\sin\\alpha)$，根的長度都是 $\\sqrt[n]R$，輻角是 $\\frac{\\alpha+2k\\pi}n$，$k=0,1,\\dots,n-1$。一共 $n$ 個，等分以原點為圓心的圓，連起來是正 $n$ 邊形。",
+   "points": [
+    "先加 $2k\\pi$ 再除以 $n$。先除再加，會得到同一個角。",
+    "求出一個根，其餘每次再轉 $\\frac{2\\pi}n$。",
+    "$R$ 要開 $n$ 次方。$z^6=-64$ 的根長度是 $2$。",
+    "半徑 $\\rho$ 的正 $n$ 邊形面積：$n\\cdot\\frac12\\rho^2\\sin\\frac{2\\pi}n$。"
+   ],
+   "skill": "nth_roots",
+   "figure": {
+    "src": "figures/complex/r3.svg",
+    "alt": "z 的三次方等於 8i 的三個根，在半徑 2 的圓上等分，第一個根的輻角 30 度，相鄰夾 120 度，連成正三角形。"
+   },
+   "table": null
+  },
+  {
+   "title": "$1$ 的 $n$ 次方根",
+   "body": "令 $\\omega=\\cos\\frac{2\\pi}n+i\\sin\\frac{2\\pi}n$，$x^n=1$ 的 $n$ 個根是 $1,\\omega,\\omega^2,\\dots,\\omega^{n-1}$。最常用的兩件事是 $\\omega^n=1$（次數看餘數）和 $1+\\omega+\\omega^2+\\cdots+\\omega^{n-1}=0$（頂點的向量和為零）。",
+   "points": [
+    "$\\overline{\\omega^k}=\\omega^{n-k}$，共軛的兩根對稱於實軸。",
+    "$(x-\\omega)(x-\\omega^2)\\cdots(x-\\omega^{n-1})=x^{n-1}+\\cdots+x+1$，代 $x=1$ 得 $n$。",
+    "$n=3$ 時 $1+\\omega=-\\omega^2$，常用來化簡。",
+    "和為 $0$ 的前提是 $\\omega\\ne1$。"
+   ],
+   "skill": "unity",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "實係數方程式的虛根成對",
+   "body": "$n$ 次方程式（$n\\ge1$）在複數範圍內恰有 $n$ 個根（重根重複計算）。如果係數都是實數，$a+bi$（$b\\ne0$）是根，$a-bi$ 也一定是根，這一對合成實係數二次因式 $x^2-2ax+(a^2+b^2)$。",
+   "points": [
+    "奇數次的實係數方程式至少有一個實根。",
+    "係數不是實數就不能用。例如 $x-i=0$ 只有一個根 $i$。",
+    "對實係數多項式，$f(\\overline z)=\\overline{f(z)}$。"
+   ],
+   "skill": "poly_roots",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "一直乘下去：$z,z^2,z^3,\\dots$",
+   "body": "每乘一次 $z$，就轉一次角度、長度乘一次 $|z|$。$|z|<1$ 會繞著原點縮進去，$z^n\\to0$；$|z|>1$ 會越繞越遠；$|z|=1$ 就一直在單位圓上走。",
+   "points": [
+    "$|z|=1$ 且主輻角是 $2\\pi$ 的有理數倍時，會循環。",
+    "$z^n$ 是實數：輻角 $n\\theta$ 是 $\\pi$ 的倍數（正、負實數都算）。$z^n=1$：還要是 $2\\pi$ 的倍數，且 $|z|=1$。",
+    "只看實部或虛部收斂時，要小心 $z$ 是實數的情形：虛部可以一直是 $0$，但 $|z|>1$。",
+    "$\\sum r^k\\cos k\\theta$ 與 $\\sum r^k\\sin k\\theta$ 可以合成一個複數的等比級數。"
+   ],
+   "skill": "power_sequence",
+   "figure": {
+    "src": "figures/complex/r6.svg",
+    "alt": "兩張圖：左圖 |z| 小於 1，各次方的點繞著原點越來越近；右圖 |z| 大於 1，各次方的點越繞越遠。虛線是單位圓。"
+   },
+   "table": null
+  },
+  {
+   "title": "方程式裡有 $\\overline z$：先取絕對值",
+   "body": "$\\overline z$ 不是 $z$ 的多項式，不能用次數決定有幾個根。遇到 $z^n=k\\overline z$（$n\\ge2$、$k\\ne0$），先兩邊取絕對值，$|z|^n=|k||z|$，非零解的長度就固定了。再兩邊同乘 $z$，用 $z\\overline z=|z|^2$ 換掉共軛，變成 $z^{n+1}=k|z|^2$，右邊是已知數，照 $n$ 次方根的方法解。",
+   "points": [
+    "非零解有 $n+1$ 個，$z=0$ 也是解。看清楚題目有沒有寫「非零」。",
+    "式子裡只有 $z$、$|z|$ 或 $z+\\overline z$ 的一次式時，設 $z=x+yi$ 比較實部、虛部比較快。",
+    "$u$、$v$ 都在以原點為圓心的同一個圓上，且到 $c$（$c\\ne0$）等距：不是 $u=v$，就是 $u$、$v$ 對稱於原點與 $c$ 的連線。後者表示兩輻角的和是 $c$ 的輻角的兩倍，再加 $2k\\pi$。"
+   ],
+   "skill": "nth_roots",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "複數相等",
+   "formula": "$a+bi=c+di\\Leftrightarrow a=c,\\ b=d$",
+   "meaning": "實部、虛部分別相等",
+   "condition": "$a,b,c,d$ 都要是實數"
+  },
+  {
+   "term": "絕對值",
+   "formula": "$|a+bi|=\\sqrt{a^2+b^2}$",
+   "meaning": "到原點的距離",
+   "condition": "$a$、$b$ 為實數；根號內兩項都是相加"
+  },
+  {
+   "term": "共軛與絕對值",
+   "formula": "$z\\overline z=|z|^2$",
+   "meaning": "把絕對值換成可以展開的乘積",
+   "condition": "任何複數都成立；若 $|z|=1$，則 $\\overline z=\\frac1z$"
+  },
+  {
+   "term": "實部與虛部",
+   "formula": "$z+\\overline z=2a,\\quad z-\\overline z=2bi$",
+   "meaning": "用共軛取出 $z=a+bi$ 的實部與虛部",
+   "condition": "$z-\\overline z$ 還帶著 $i$"
+  },
+  {
+   "term": "平行四邊形定理",
+   "formula": "$|z+w|^2+|z-w|^2=2|z|^2+2|w|^2$",
+   "meaning": "兩對角線平方和等於四邊平方和",
+   "condition": "任何兩個複數都成立"
+  },
+  {
+   "term": "極式",
+   "formula": "$z=r(\\cos\\theta+i\\sin\\theta)$",
+   "meaning": "$r=|z|$ 是長度，$\\theta$ 是輻角",
+   "condition": "$z\\ne0$，$r>0$；主輻角取 $0\\le\\theta<2\\pi$"
+  },
+  {
+   "term": "乘法與除法",
+   "formula": "$z_1z_2=r_1r_2[\\cos(\\alpha+\\beta)+i\\sin(\\alpha+\\beta)],\\quad\\frac{z_1}{z_2}=\\frac{r_1}{r_2}[\\cos(\\alpha-\\beta)+i\\sin(\\alpha-\\beta)]$",
+   "meaning": "長度相乘除，輻角相加減",
+   "condition": "除法時 $z_2\\ne0$；算出的角可能要調回 $0$ 到 $2\\pi$"
+  },
+  {
+   "term": "繞一點旋轉",
+   "formula": "$z_2=z_0+(z_1-z_0)(\\cos\\theta+i\\sin\\theta)$",
+   "meaning": "以 $z_0$ 為中心把 $z_1$ 逆時針轉 $\\theta$",
+   "condition": "順時針用 $-\\theta$；同時伸縮再乘倍率"
+  },
+  {
+   "term": "棣美弗定理",
+   "formula": "$(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta$",
+   "meaning": "做 $n$ 次方就是角度乘以 $n$",
+   "condition": "$n$ 為整數；一定要先是極式"
+  },
+  {
+   "term": "$n$ 次方根",
+   "formula": "$z=\\sqrt[n]R\\left(\\cos\\frac{\\alpha+2k\\pi}n+i\\sin\\frac{\\alpha+2k\\pi}n\\right),\\ k=0,1,\\dots,n-1$",
+   "meaning": "$z^n=R(\\cos\\alpha+i\\sin\\alpha)$ 的全部根",
+   "condition": "$R>0$；共 $n$ 個，等分圓周"
+  },
+  {
+   "term": "$1$ 的 $n$ 次方根之和",
+   "formula": "$1+\\omega+\\omega^2+\\cdots+\\omega^{n-1}=0$",
+   "meaning": "正多邊形頂點的向量和為零",
+   "condition": "$\\omega^n=1$ 且 $\\omega\\ne1$"
+  },
+  {
+   "term": "根的因式分解",
+   "formula": "$(x-\\omega)(x-\\omega^2)\\cdots(x-\\omega^{n-1})=x^{n-1}+\\cdots+x+1$",
+   "meaning": "求頂點間距離的乘積",
+   "condition": "$\\omega=\\cos\\frac{2\\pi}n+i\\sin\\frac{2\\pi}n$；代 $x=1$ 得 $n$"
+  },
+  {
+   "term": "虛根成對的二次因式",
+   "formula": "$x^2-2ax+(a^2+b^2)$",
+   "meaning": "由根 $a\\pm bi$ 合成",
+   "condition": "方程式係數必須全是實數"
+  },
+  {
+   "term": "單位圓上的倍角",
+   "formula": "$z^n+\\frac1{z^n}=2\\cos n\\theta$",
+   "meaning": "把高次式變成餘弦",
+   "condition": "$z=\\cos\\theta+i\\sin\\theta$，即 $|z|=1$"
+  },
+  {
+   "term": "主輻角",
+   "formula": "$0\\le\\operatorname{Arg}z<2\\pi$",
+   "meaning": "輻角有無限多個，主輻角只有一個",
+   "condition": "考題問「主輻角」時，$-\\frac\\pi6$ 要寫成 $\\frac{11\\pi}6$"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "設 $i=\\sqrt{-1}$。將 $z=\\dfrac{4}{1-\\sqrt3i}$ 化成 $a+bi$，並寫出極式（取主輻角）。",
+   "figure": null,
+   "steps": [
+    "分子、分母同乘 $1+\\sqrt3i$：$z=\\frac{4(1+\\sqrt3i)}{1+3}=1+\\sqrt3i$。",
+    "$|z|=\\sqrt{1+3}=2$。",
+    "點 $(1,\\sqrt3)$ 在第一象限，$\\cos\\theta=\\frac12$、$\\sin\\theta=\\frac{\\sqrt3}2$，$\\theta=\\frac\\pi3$。"
+   ],
+   "answer": "$z=1+\\sqrt3i=2\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$",
+   "takeaway": "也可以直接用極式相除：$4$ 的輻角是 $0$，$1-\\sqrt3i$ 的長度 $2$、主輻角 $\\frac{5\\pi}3$，相除得長度 $2$、輻角 $-\\frac{5\\pi}3$，加 $2\\pi$ 就是 $\\frac\\pi3$。",
+   "skill": "polar_form"
+  },
+  {
+   "stem": "設 $i=\\sqrt{-1}$。求 $\\left(\\dfrac{1+i}{1-\\sqrt3i}\\right)^{12}$。",
+   "figure": null,
+   "steps": [
+    "分子：$1+i=\\sqrt2\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)$；分母：$1-\\sqrt3i=2\\left(\\cos\\frac{5\\pi}3+i\\sin\\frac{5\\pi}3\\right)$。",
+    "長度：$\\left(\\frac{\\sqrt2}2\\right)^{12}=\\left(\\frac12\\right)^6=\\frac1{64}$。",
+    "輻角：$12\\left(\\frac\\pi4-\\frac{5\\pi}3\\right)=3\\pi-20\\pi=-17\\pi$。加上 $18\\pi$（九圈）得 $\\pi$，方向在負實軸。",
+    "所以值為 $\\frac1{64}(\\cos\\pi+i\\sin\\pi)=-\\frac1{64}$。"
+   ],
+   "answer": "$-\\dfrac1{64}$",
+   "takeaway": "長度和角度分開算，各自都是簡單的乘除。最後再把角度扣到 $0$ 與 $2\\pi$ 之間。",
+   "skill": "de_moivre"
+  },
+  {
+   "stem": "複數平面上，$z$ 滿足 $|z-3-3i|=\\sqrt2$，其中 $i=\\sqrt{-1}$。求 $|z|$ 的最大值與最小值。",
+   "figure": null,
+   "steps": [
+    "改寫成 $|z-(3+3i)|=\\sqrt2$，是圓心 $3+3i$、半徑 $\\sqrt2$ 的圓。",
+    "圓心到原點的距離是 $3\\sqrt2$，大於半徑，原點在圓外。",
+    "最大 $3\\sqrt2+\\sqrt2=4\\sqrt2$，最小 $3\\sqrt2-\\sqrt2=2\\sqrt2$。"
+   ],
+   "answer": "最大值 $4\\sqrt2$，最小值 $2\\sqrt2$",
+   "takeaway": "$|z|$ 就是到原點的距離。原點、圓心和最遠、最近點在同一條直線上，這裡分別是 $4+4i$ 與 $2+2i$。",
+   "skill": "plane_locus"
+  },
+  {
+   "stem": "複數平面上，$A$、$B$ 分別對應 $1+2i$、$3+3i$（$i=\\sqrt{-1}$）。將 $B$ 以 $A$ 為中心逆時針旋轉 $90°$ 得到 $C$，求 $C$ 對應的複數。",
+   "figure": null,
+   "steps": [
+    "先減：$\\overrightarrow{AB}$ 對應 $(3+3i)-(1+2i)=2+i$。",
+    "再乘：逆時針 $90°$ 是乘 $i$，$i(2+i)=-1+2i$。",
+    "再加回：$(1+2i)+(-1+2i)=4i$。"
+   ],
+   "answer": "$4i$",
+   "takeaway": "旋轉中心不是原點時，一定要「先減、再乘、再加回」。答案可用長度檢查：$|\\overrightarrow{AC}|=|-1+2i|=\\sqrt5=|\\overrightarrow{AB}|$。",
+   "skill": "shape_geometry"
+  },
+  {
+   "stem": "解方程式 $z^4=-4$，並說明四個根在複數平面上的位置。",
+   "figure": null,
+   "steps": [
+    "$-4=4(\\cos\\pi+i\\sin\\pi)$。",
+    "根的長度 $\\sqrt[4]4=\\sqrt2$，輻角 $\\frac{\\pi+2k\\pi}4$，即 $\\frac\\pi4,\\frac{3\\pi}4,\\frac{5\\pi}4,\\frac{7\\pi}4$。",
+    "化成 $a+bi$：$1+i,\\ -1+i,\\ -1-i,\\ 1-i$。"
+   ],
+   "answer": "$z=\\pm1\\pm i$（四種組合），為邊長 $2$ 的正方形的四個頂點",
+   "takeaway": "實係數方程式的虛根成對：$1\\pm i$ 給 $z^2-2z+2$，$-1\\pm i$ 給 $z^2+2z+2$，所以 $z^4+4=(z^2-2z+2)(z^2+2z+2)$。",
+   "skill": "nth_roots"
+  },
+  {
+   "stem": "設 $\\omega=\\cos\\dfrac{2\\pi}9+i\\sin\\dfrac{2\\pi}9$，其中 $i=\\sqrt{-1}$。求 $\\omega^{2}+\\omega^{5}+\\omega^{8}$，以及 $(1-\\omega)(1-\\omega^2)\\cdots(1-\\omega^8)$。",
+   "figure": null,
+   "steps": [
+    "$\\omega^9=1$。提出 $\\omega^2$：$\\omega^2(1+\\omega^3+\\omega^6)$。",
+    "令 $t=\\omega^3$，$t^3=1$、$t\\ne1$，所以 $1+t+t^2=0$，第一個答案是 $0$。",
+    "$x^9-1=(x-1)(x^8+x^7+\\cdots+1)$，所以 $(x-\\omega)(x-\\omega^2)\\cdots(x-\\omega^8)=x^8+\\cdots+x+1$。",
+    "代 $x=1$ 得 $9$。"
+   ],
+   "answer": "依序為 $0$ 與 $9$",
+   "takeaway": "$\\omega^2,\\omega^5,\\omega^8$ 是正九邊形中每隔三個取一點，本身就是正三角形，向量和為零。連乘的題目先想多項式，不要逐一展開。",
+   "skill": "unity"
+  },
+  {
+   "stem": "設 $z$ 為虛部不為 $0$ 的複數，且在複數平面上 $1$、$z$、$z^2$ 三點構成以 $z$ 為直角頂點的三角形。求 $z$ 的實部。",
+   "figure": null,
+   "steps": [
+    "直角在 $z$，看比值 $\\frac{z^2-z}{1-z}$。",
+    "分子 $z^2-z=z(z-1)$，所以比值 $=\\frac{z(z-1)}{1-z}=-z$。",
+    "垂直表示比值是純虛數，$-z$ 為純虛數，$z$ 的實部是 $0$。"
+   ],
+   "answer": "$0$",
+   "takeaway": "先約掉公因式再判斷，不用設 $z=a+bi$ 硬展開。換成別的條件也一樣：若三點共線，比值要是實數，這裡就會得到 $z$ 是實數，與虛部不為 $0$ 不合，所以這三點不可能共線。",
+   "skill": "shape_geometry"
+  },
+  {
+   "stem": "設 $z=\\dfrac{\\sqrt3+i}4$，其中 $i=\\sqrt{-1}$。對正整數 $n$，$z^n$ 何時為實數？又 $|z^n|<0.001$ 時，$n$ 至少為多少？",
+   "figure": null,
+   "steps": [
+    "$z=\\frac12\\left(\\cos\\frac\\pi6+i\\sin\\frac\\pi6\\right)$，$z^n=\\frac1{2^n}\\left(\\cos\\frac{n\\pi}6+i\\sin\\frac{n\\pi}6\\right)$。",
+    "$z^n$ 為實數，虛部 $\\sin\\frac{n\\pi}6=0$，$n$ 是 $6$ 的倍數。",
+    "$|z^n|=\\frac1{2^n}<\\frac1{1000}$，$2^n>1000$，$2^9=512$、$2^{10}=1024$，$n\\ge10$。"
+   ],
+   "answer": "$n$ 為 $6$ 的倍數時是實數；$n$ 至少為 $10$",
+   "takeaway": "「是不是實數」只看角度，「多小」只看長度。$n=6$ 時 $z^6=-\\frac1{64}$ 是負實數，也算實數。",
+   "skill": "power_sequence"
+  },
+  {
+   "stem": "求滿足 $z^3=9\\overline z$ 的所有複數 $z$，其中 $\\overline z$ 為 $z$ 的共軛複數。",
+   "figure": null,
+   "steps": [
+    "$z=0$ 代入，兩邊都是 $0$，是解。以下設 $z\\ne0$。",
+    "兩邊取絕對值：$|z|^3=9|\\overline z|=9|z|$，得 $|z|^2=9$，$|z|=3$。",
+    "兩邊同乘 $z$：$z^4=9z\\overline z=9|z|^2=81$。",
+    "$z^4=81$ 的四個根長度都是 $3$，輻角依序差 $90°$，即 $3,\\ 3i,\\ -3,\\ -3i$。",
+    "這四個數的長度都是 $3$，由 $z^4=81=9z\\overline z$ 同除以 $z$ 就回到原式，全部都是解。"
+   ],
+   "answer": "$z=0,\\ \\pm3,\\ \\pm3i$，共 $5$ 個",
+   "takeaway": "含 $\\overline z$ 的方程式分兩步：取絕對值得到長度，同乘 $z$ 得到角度。它看起來是三次，卻有 $5$ 個解，所以不能用次數數根。",
+   "skill": "nth_roots"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "$|z|^2=z^2$，或 $|z+w|=|z|+|w|$。",
+   "why": "把實數的規則直接搬過來。",
+   "right": "$|z|^2=z\\overline z$。絕對值只能拆乘除，相加時只有 $|z+w|\\le|z|+|w|$。"
+  },
+  {
+   "wrong": "看到 $-1+i$，由 $\\tan\\theta=-1$ 得主輻角 $-\\frac\\pi4$。",
+   "why": "$\\tan$ 每 $\\pi$ 循環一次，分不出第二、四象限。",
+   "right": "先把點畫出來。$(-1,1)$ 在第二象限，主輻角是 $\\frac{3\\pi}4$。"
+  },
+  {
+   "wrong": "把 $2\\left(\\cos\\frac\\pi6-i\\sin\\frac\\pi6\\right)$ 當成極式，說主輻角是 $\\frac\\pi6$。",
+   "why": "只看到有正弦、餘弦就以為是極式。",
+   "right": "中間要是加號：改寫成 $2\\left(\\cos\\frac{11\\pi}6+i\\sin\\frac{11\\pi}6\\right)$，主輻角是 $\\frac{11\\pi}6$。"
+  },
+  {
+   "wrong": "$z^3=8$ 只寫 $z=2$。",
+   "why": "沿用實數開立方的習慣。",
+   "right": "三次方程式在複數範圍有三個根：$2$、$-1+\\sqrt3i$、$-1-\\sqrt3i$。"
+  },
+  {
+   "wrong": "求 $n$ 次方根時，先把輻角除以 $n$，再加 $2k\\pi$。",
+   "why": "知道要加 $2k\\pi$，但順序錯了。",
+   "right": "先寫 $n\\theta=\\alpha+2k\\pi$，再除以 $n$，相鄰兩根才會差 $\\frac{2\\pi}n$。"
+  },
+  {
+   "wrong": "把 $B$ 繞 $A$ 轉 $90°$，直接算 $iB$。",
+   "why": "記得「乘 $i$ 是轉 $90°$」，忘了那是繞原點。",
+   "right": "$C=A+i(B-A)$，先減、再乘、再加回。"
+  },
+  {
+   "wrong": "$|z+2-i|=3$ 的圓心是 $2-i$。",
+   "why": "照著式子上的符號讀。",
+   "right": "改寫成 $|z-(-2+i)|=3$，圓心是 $-2+i$。"
+  },
+  {
+   "wrong": "方程式有根 $1+2i$，就說 $1-2i$ 也是根，沒有看係數。",
+   "why": "把條件漏掉，只記結論。",
+   "right": "只有「係數全是實數」時虛根才成對。題目若含有 $i$ 或 $\\overline z$，要重新解。"
+  },
+  {
+   "wrong": "解 $z^5=\\overline z$ 這類式子，兩邊看成五次方程式，說有 $5$ 個根。",
+   "why": "$\\overline z$ 不是多項式，不能用次數決定根的個數。",
+   "right": "先取絕對值：$|z|^5=|z|$，得 $|z|=0$ 或 $1$。$|z|=1$ 時 $\\overline z=\\frac1z$，變成 $z^6=1$，有 $6$ 個根，再加上 $0$，共 $7$ 個。"
+  },
+  {
+   "wrong": "$z^n$ 的虛部收斂，就說 $|z|\\le1$。",
+   "why": "只想到 $z$ 會旋轉的情形。",
+   "right": "$z$ 若是實數，例如 $z=2$，虛部一直是 $0$，當然收斂。判斷敘述時要特別檢查實數與純虛數。"
+  },
+  {
+   "wrong": "判斷三點共線時，設 $z=a+bi$，把 $z^2$、$z^3$ 全部展開再算斜率。",
+   "why": "沿用坐標幾何的習慣，沒有先看兩個差有沒有公因式。",
+   "right": "先寫比值，例如 $\\frac{z^3-1}{z-1}=z^2+z+1$，約分後再要求它是實數。分母不能是 $0$，要先確認兩點不重合。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$i^{2027}=$？",
+   "a": "$-i$",
+   "why": "$2027$ 除以 $4$ 餘 $3$，$i^3=-i$。",
+   "skill": "arithmetic"
+  },
+  {
+   "q": "$\\dfrac{2}{1+i}=$？",
+   "a": "$1-i$",
+   "why": "同乘 $1-i$，分母是 $2$。",
+   "skill": "arithmetic"
+  },
+  {
+   "q": "$|5-12i|=$？",
+   "a": "$13$",
+   "why": "$\\sqrt{25+144}$。",
+   "skill": "conj_abs"
+  },
+  {
+   "q": "$|z|=3$，則 $z\\overline z=$？",
+   "a": "$9$",
+   "why": "$z\\overline z=|z|^2$。",
+   "skill": "conj_abs"
+  },
+  {
+   "q": "$|z|=1$ 時，$\\frac1z$ 和 $\\overline z$ 有什麼關係？",
+   "a": "相等",
+   "why": "$z\\overline z=1$。",
+   "skill": "conj_abs"
+  },
+  {
+   "q": "$|z+4i|=2$ 是什麼圖形？",
+   "a": "圓心 $-4i$、半徑 $2$ 的圓",
+   "why": "$|z-(-4i)|=2$。",
+   "skill": "plane_locus"
+  },
+  {
+   "q": "$|z|=|z-6|$ 是什麼圖形？",
+   "a": "通過點 $3$ 且垂直實軸的直線",
+   "why": "到 $0$ 與 $6$ 等距的中垂線。",
+   "skill": "plane_locus"
+  },
+  {
+   "q": "$-1-i$ 的主輻角是多少？",
+   "a": "$\\frac{5\\pi}4$",
+   "why": "在第三象限。",
+   "skill": "polar_form"
+  },
+  {
+   "q": "$-3$ 的極式是什麼？",
+   "a": "$3(\\cos\\pi+i\\sin\\pi)$",
+   "why": "長度要取正數，方向在負實軸。",
+   "skill": "polar_form"
+  },
+  {
+   "q": "乘以 $-i$ 是什麼旋轉？",
+   "a": "繞原點順時針 $90°$",
+   "why": "$-i$ 的主輻角 $\\frac{3\\pi}2$，等於順時針 $\\frac\\pi2$。",
+   "skill": "mult_rotate"
+  },
+  {
+   "q": "乘以 $\\sqrt3+i$ 是什麼變換？",
+   "a": "逆時針轉 $30°$，放大 $2$ 倍",
+   "why": "長度 $2$、主輻角 $\\frac\\pi6$。",
+   "skill": "mult_rotate"
+  },
+  {
+   "q": "$(\\cos10°+i\\sin10°)^9=$？",
+   "a": "$i$",
+   "why": "角度變成 $90°$。",
+   "skill": "de_moivre"
+  },
+  {
+   "q": "$(1-i)^4=$？",
+   "a": "$-4$",
+   "why": "$(1-i)^2=-2i$，再平方。",
+   "skill": "de_moivre"
+  },
+  {
+   "q": "$z^5=32$ 有幾個相異的複數根？相鄰兩根夾幾度？",
+   "a": "$5$ 個，夾 $72°$",
+   "why": "等分圓周。",
+   "skill": "nth_roots"
+  },
+  {
+   "q": "$z^8=256$ 的根離原點多遠？",
+   "a": "$2$",
+   "why": "$\\sqrt[8]{256}=2$。",
+   "skill": "nth_roots"
+  },
+  {
+   "q": "$\\omega=\\cos\\frac{2\\pi}3+i\\sin\\frac{2\\pi}3$，$1+\\omega+\\omega^2=$？",
+   "a": "$0$",
+   "why": "$\\omega^3=1$ 且 $\\omega\\ne1$。",
+   "skill": "unity"
+  },
+  {
+   "q": "$\\dfrac{z_2-z_0}{z_1-z_0}=3i$ 代表什麼？",
+   "a": "在 $z_0$ 處垂直，且 $\\overline{z_0z_2}$ 長是 $\\overline{z_0z_1}$ 的 $3$ 倍",
+   "why": "純虛數表示垂直，絕對值是長度比。",
+   "skill": "shape_geometry"
+  },
+  {
+   "q": "實係數方程式有根 $3+i$，對應的二次因式是？",
+   "a": "$x^2-6x+10$",
+   "why": "和 $6$、積 $9+1=10$。",
+   "skill": "poly_roots"
+  },
+  {
+   "q": "實係數三次方程式可以有三個虛根嗎？",
+   "a": "不行",
+   "why": "虛根成對，奇數次至少有一個實根。",
+   "skill": "poly_roots"
+  },
+  {
+   "q": "$|z|=0.9$ 時，$z^n$ 的實部會收斂嗎？",
+   "a": "會，收斂到 $0$",
+   "why": "$|z^n|=0.9^n\\to0$。",
+   "skill": "power_sequence"
+  },
+  {
+   "q": "滿足 $z^2=\\overline z$ 的非零複數 $z$ 有幾個？",
+   "a": "$3$ 個",
+   "why": "取絕對值得 $|z|=1$，同乘 $z$ 得 $z^3=1$。",
+   "skill": "nth_roots"
+  }
+ ],
+ "last_minute": [
+  "絕對值讀成距離：$|z-z_0|$ 是到 $z_0$ 的距離，$|z+3|$ 的中心是 $-3$。",
+  "化極式三步：長度、象限、角度。主輻角在 $0$ 到 $2\\pi$ 之間。",
+  "乘法：長度相乘、輻角相加。繞 $A$ 轉：先減、再乘、再加回。",
+  "$|z|=1$ 就把 $\\frac1z$ 換成 $\\overline z$；方程式裡有 $\\overline z$，先取絕對值，再同乘 $z$。",
+  "$n$ 次方根有 $n$ 個，先加 $2k\\pi$ 再除以 $n$，等分圓周。",
+  "比值是實數：共線；純虛數：垂直。先約公因式。",
+  "$\\omega^n=1$，次數看餘數；和為 $0$ 要 $\\omega\\ne1$。",
+  "多選題每個選項先試特殊值：$1$、$-1$、$i$、$-i$、$0$。"
+ ],
+ "sources": [
+  "官方 111 至 115 學年度分科測驗數學甲試題（看過題目，複數題逐題確認）",
+  "官方 109、110 學年度指定科目考試數學甲試題（題目部分）",
+  "108 課綱數學領域選修數學甲「複數」與「方程式的虛根」相關學習內容（文字、例題與題目皆為自編）",
+  "例題與題庫以 sympy、numpy 程式另行驗算"
+ ]
+}

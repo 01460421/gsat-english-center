@@ -1,0 +1,1446 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-107",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "球體外部的重力場強度$g=\\frac{GM}{r^2}$，$r$是到「地心」的距離。離地心越遠，重力場越弱。",
+      "steps": [
+        "三處都在地球表面或上空，都可以用$g=\\frac{GM}{r^2}$，$GM$相同，只要比較$r$。",
+        "甲在海平面，$r=R_{\\text{地}}\\approx6400$公里。",
+        "乙在對流層頂，高度約十幾公里，$r$比甲略大。",
+        "丙的高度是720公里，$r\\approx7120$公里，最大。",
+        "$r$的順序是甲$<$乙$<$丙，所以重力場強度是甲$>$乙$>$丙。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。順序完全相反。這是$r$由大到小的順序，$r$越大重力場越弱。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。甲最靠近地心，其次是乙，丙最遠，重力場強度依序變小。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。甲在三處中離地心最近，重力場應該最強，不會排在最後。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。對流層頂只有十幾公里高，遠低於720公里的衛星軌道，乙的重力場大於丙。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。乙比甲高，離地心較遠，重力場比甲略小，不會大於甲。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為衛星上的人「失重」，那裡就沒有重力場。720公里處的重力場約是地面的$\\left(\\frac{6400}{7120}\\right)^2\\approx0.81$倍；失重是因為衛星和人以相同的加速度運動。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "哈伯定律：遙遠星系遠離我們的速率和距離成正比，$v=H_0d$。它描述的是星系之間的大尺度膨脹，不是太陽系或銀河系內部。",
+      "steps": [
+        "哈伯觀測遙遠星系的光譜，由光譜線的紅移推得遠離速率。",
+        "他發現遠離速率$v$和距離$d$成正比，寫成$v=H_0d$。",
+        "太陽系、銀河系靠重力維繫，內部的距離不會隨宇宙膨脹而增加。",
+        "逐項對照，只有(D)是哈伯定律的內容。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。星系的顏色和恆星的種類、年齡等有關，顏色偏紅不等於紅移大。要看的是光譜線的波長移動了多少，不是星系看起來多紅。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這個定律由哈伯根據觀測提出，因此以他命名。愛因斯坦提出的是廣義相對論。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。地球和太陽之間由重力維繫，距離不會依宇宙膨脹的速率增加。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。這就是$v=H_0d$的意思：距離越遠的星系，遠離得越快。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。證據來自銀河系以外的遙遠星系。銀河系內的恆星受重力束縛，不能用來觀察宇宙膨脹。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「紅移」理解成「顏色看起來紅」。紅移是整組光譜線往長波長方向移動，要和實驗室的光譜比較才看得出來。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "沒有熱量散失時，金屬放出的熱等於冰和水吸收的熱。冰要先熔化成水，再和原來的水一起升溫。",
+      "steps": [
+        "冰熔化吸熱：$0.01\\times335=3.35\\ \\mathrm{kJ}$。",
+        "熔化後共有$0.39+0.01=0.40\\ \\mathrm{kg}$的水，由$0^\\circ\\mathrm{C}$升到$2.0^\\circ\\mathrm{C}$，吸熱$0.40\\times4.19\\times2.0=3.35\\ \\mathrm{kJ}$。",
+        "總吸熱約$6.70\\ \\mathrm{kJ}$。",
+        "金屬由$82.0^\\circ\\mathrm{C}$降到$2.0^\\circ\\mathrm{C}$，放熱$0.20\\times c\\times80=16c$。",
+        "$16c=6.70$，得$c\\approx0.419\\ \\mathrm{kJ/(kg\\cdot K)}$，最接近0.42。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。代回去金屬只放出$16\\times0.17=2.7\\ \\mathrm{kJ}$，連熔化冰所需的$3.35\\ \\mathrm{kJ}$都不夠。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。代回去放熱$16\\times0.25=4.0\\ \\mathrm{kJ}$，小於所需的$6.70\\ \\mathrm{kJ}$。若只算熔化熱或只算升溫，會得到約0.21，也偏小。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。代回去放熱$16\\times0.31=5.0\\ \\mathrm{kJ}$，仍然不夠。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$c=\\frac{6.70}{16}\\approx0.42$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。代回去放熱$16\\times0.61=9.8\\ \\mathrm{kJ}$，多於冰和水吸收的$6.70\\ \\mathrm{kJ}$，能量不守恆。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只算冰的熔化熱，忘了熔化後的水也要升溫；或升溫時只用$0.39\\ \\mathrm{kg}$，漏掉冰變成的$0.01\\ \\mathrm{kg}$水。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "理想氣體的壓力由$PV=nRT$決定，牽涉三個量；分子的方均根速率$v_{\\mathrm{rms}}=\\sqrt{\\frac{3RT}{M}}$，同種氣體只由溫度決定。",
+      "steps": [
+        "題目說氣體種類相同，所以莫耳質量$M$相同；體積$V$、莫耳數$n$、溫度$T$都可能不同。",
+        "$P=\\frac{nRT}{V}$：只知道$n$、$T$、$V$之中一個較大，不能確定$P$較大或較小。",
+        "每個分子的平均動能是$\\frac32kT$，只和$T$有關。",
+        "總動能（移動動能）是$\\frac32nRT$，同時和$n$、$T$有關。",
+        "$v_{\\mathrm{rms}}=\\sqrt{\\frac{3RT}{M}}$，$M$相同時，$T$較高則$v_{\\mathrm{rms}}$一定較大。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$P=\\frac{nRT}{V}$。溫度高的容器如果體積很大或氣體很少，壓力可能較小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。體積大的容器如果裝了較多氣體或溫度較高，壓力可能較大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。平均動能只看溫度。壓力大可能是因為氣體較多或體積較小，溫度不一定較高。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。總動能是$\\frac32nRT$。莫耳數多但溫度很低時，總動能可能較小。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。同種氣體的$M$相同，$v_{\\mathrm{rms}}$和$\\sqrt T$成正比，溫度高者一定較大。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用了「壓力和溫度成正比」，卻沒注意它的前提是$n$和$V$固定。題目是兩個不同的容器，看到「必定」就要檢查其他變因有沒有固定。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "拉塞福由$\\alpha$粒子散射實驗提出：原子的正電荷和絕大部分質量集中在很小的原子核。波耳再加上電子軌道與能階不連續的假設。",
+      "steps": [
+        "拉塞福模型的重點：大部分$\\alpha$粒子直接穿過金箔，少數大角度偏折，所以正電荷集中在很小的原子核。",
+        "波耳模型的重點：電子只能在特定的軌道，能量不連續，躍遷時放出或吸收光子。",
+        "題目問「原始主張」，要排除更早已知的內容，也要排除後來才發現的內容。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。湯姆森發現電子後，他的模型就已經有正、負電荷，這不是拉塞福或波耳模型特有的主張。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。這是拉塞福為了解釋$\\alpha$粒子大角度散射所提出的核心主張。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。原子核集中了絕大部分的質量，超過99.9%，不是10%。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。中子在1932年才由查兌克發現，比拉塞福的原子核模型（1911年）和波耳模型（1913年）都晚。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。波耳的解釋是電子的能階不連續，躍遷時只能放出特定能量的光。只有光的粒子性，並不會使光譜不連續。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(D)的內容以今天來看是對的，但題目問的是「原始主張」。要記得中子是最後才發現的。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "核反應前後，質量數總和不變，電荷數總和也不變。反微中子的質量數和電荷數都是0。",
+      "steps": [
+        "質量數守恆：$138=m+p$。",
+        "電荷數守恆：$53=54+q$，所以$q=-1$。",
+        "這是$\\beta$衰變，$X$是電子，$p=0$、$q=-1$，因此$m=138$。",
+        "$m+p+q=138+(-1)=137$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。需要$q=-2$才會得到136，但電荷數由53變成54，只差1。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$m+p=138$，$q=-1$，相加得137。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這只算了$m+p$，漏掉$q=-1$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。把$q$當成$+1$才會得到139。這樣右邊的電荷數是55，不等於53。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。需要$q=+2$，右邊電荷數是56，電荷不守恆。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把$X$當成一般粒子，寫$q=+1$。左邊電荷53、右邊的氙已經是54，所以$X$必須帶$-1$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "單一原子的大小約$10^{-10}\\ \\mathrm{m}$，也就是$0.1\\ \\mathrm{nm}$。它要等於針尖粗細的1.0%。",
+      "steps": [
+        "原子直徑的數量級約$0.1\\ \\mathrm{nm}$。",
+        "設針尖粗細為$D$，可感測的最小尺度是$0.010D$。",
+        "要能感測單一原子，$0.010D\\approx0.1\\ \\mathrm{nm}$。",
+        "$D\\approx\\frac{0.1\\ \\mathrm{nm}}{0.010}=10\\ \\mathrm{nm}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$10\\ \\mathrm{mm}$的1%是$0.1\\ \\mathrm{mm}$，約是頭髮的粗細，遠大於原子。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$10\\ \\mathrm{\\mu m}$的1%是$0.1\\ \\mathrm{\\mu m}=100\\ \\mathrm{nm}$，約是原子的1000倍。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$10\\ \\mathrm{nm}$的1%是$0.1\\ \\mathrm{nm}$，正好是原子的大小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$10\\ \\mathrm{pm}=0.01\\ \\mathrm{nm}$，針尖比一個原子還小，不可能，也不是最大的尺度。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$10\\ \\mathrm{fm}$是原子核的尺度，針尖不可能這麼細。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "單位換算弄錯：$1\\ \\mathrm{\\mu m}=10^{-6}\\ \\mathrm{m}$、$1\\ \\mathrm{nm}=10^{-9}\\ \\mathrm{m}$、$1\\ \\mathrm{pm}=10^{-12}\\ \\mathrm{m}$、$1\\ \\mathrm{fm}=10^{-15}\\ \\mathrm{m}$，每一級差1000倍。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "均勻直尺的重量集中在正中央。以支撐點為支點，左右兩邊的力矩量值相等，直尺才能水平。",
+      "steps": [
+        "直尺長30 cm，重心在距左端15 cm處。",
+        "支撐點在20 cm處，所以直尺重力的力臂是$20-15=5$ cm。",
+        "小物體在25 cm處，力臂是$25-20=5$ cm。",
+        "設直尺質量為$M$：$M\\times5=50\\times5$，得$M=50$ g。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。直尺一側是$20\\times5=100$，小物體一側是$50\\times5=250$，不平衡，右端會下沉。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$30\\times5=150$，小於250，不平衡。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$50\\times5=250$，和小物體的$50\\times5=250$相等。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$60\\times5=300$，大於250，左端會下沉。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$70\\times5=350$，大於250，左端會下沉。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把題目的25 cm和20 cm直接當成力臂。這兩個數字是到左端的距離，力臂要從支撐點開始量。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "電子有波動性，物質波波長$\\lambda=\\frac hp=\\frac{h}{\\sqrt{2mK}}$。雙狹縫干涉的暗紋間隔$\\Delta y=\\frac{\\lambda L}{d}$，和波長成正比。",
+      "steps": [
+        "電子數目密度最小處就是暗紋，相鄰暗紋的間隔是$\\Delta y=\\frac{\\lambda L}{d}$。",
+        "低能量電子的動量$p=\\sqrt{2mK}$，所以$\\lambda=\\frac{h}{\\sqrt{2mK}}\\propto\\frac{1}{\\sqrt K}$。",
+        "動能變為$4K$，動量變為2倍，波長變為$\\frac12$。",
+        "$L$、$d$不變，間隔變為$\\frac12\\Delta y$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。動能變大，波長變短，條紋應該變密，間隔不會變大。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是動量的倍數。波長和動量成反比，要取倒數。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。改變動能就改變了波長，間隔也會跟著改變。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$\\lambda\\propto\\frac{1}{\\sqrt K}$，動能4倍時波長與間隔都變為$\\frac12$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。把波長當成和動能成反比，這是光子的關係$\\lambda=\\frac{hc}{E}$。電子要用$\\lambda=\\frac{h}{\\sqrt{2mK}}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把光子的$E=\\frac{hc}{\\lambda}$套到電子上，選成$\\frac14\\Delta y$。電子有質量，動能和動量的關係是$K=\\frac{p^2}{2m}$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "$f$數是焦距除以光圈直徑。焦距固定時，光圈直徑和$f$數成反比，光圈面積和$f$數的平方成反比。",
+      "steps": [
+        "直徑$D=\\frac{50\\ \\mathrm{mm}}{f\\text{數}}$：$f$數2時$D=25$ mm；$f$數6時$D=\\frac{25}{3}$ mm。",
+        "直徑變為$\\frac13$，面積變為$\\frac19$，單位時間通過的光能也變為$\\frac19$。",
+        "正確曝光需要的總光能相同，所以時間要變為9倍。",
+        "$t=\\frac{1}{450}\\times9=\\frac{1}{50}$秒。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這是原來的75倍，光能會太多。正確是9倍。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是原來的37.5倍，光能會太多。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。面積變為$\\frac19$，時間變為9倍，$\\frac{9}{450}=\\frac{1}{50}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這只把時間乘以3，是用直徑的倍數，忘了光能和「面積」成正比。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。時間比原來更短。光圈變小、進光變少，時間應該加長。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把$f$數變為3倍當成光圈變大3倍。$f$數越大，光圈越「小」。另外，比較面積時直徑的倍數要平方。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "兩端開口的管子，基音時管長是半個波長：$L=\\frac{\\lambda}{2}=\\frac{v}{2f}$。頻率越高，管子越短。",
+      "steps": [
+        "升高兩個八度音，$n=2$，頻率是$262\\times2^2=1048\\ \\mathrm{Hz}$。",
+        "波長$\\lambda=\\frac vf=\\frac{340}{1048}\\approx0.324\\ \\mathrm{m}$。",
+        "兩端開口，兩端都是位移波腹，基音$L=\\frac\\lambda2\\approx0.162\\ \\mathrm{m}$。",
+        "約$16.2$ cm，最接近16 cm。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。28 cm的基音頻率是$\\frac{340}{2\\times0.28}\\approx607\\ \\mathrm{Hz}$，太低。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。24 cm的基音頻率約$708\\ \\mathrm{Hz}$，太低。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。20 cm的基音頻率是$850\\ \\mathrm{Hz}$，太低。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。16 cm的基音頻率約$1063\\ \\mathrm{Hz}$，最接近$1048\\ \\mathrm{Hz}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。12 cm的基音頻率約$1417\\ \\mathrm{Hz}$，太高。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為升高兩個八度音是頻率變2倍。每升高一個八度音就乘以2，兩個八度音是$2^2=4$倍。另外，$\\frac\\lambda4$是一端封閉的管子，不要用錯。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "導體在磁場中運動，正負電荷受磁力往兩側移動，直到電力和磁力平衡。這和長度$D$的導體棒切割磁力線一樣，$\\varepsilon=VBD$。",
+      "steps": [
+        "液體中的電荷$q$以速率$V$運動，三個方向互相垂直，磁力量值是$qVB$。",
+        "正、負離子往相反方向偏移，兩電極間形成電場$E$。",
+        "平衡時$qE=qVB$，所以$E=VB$。",
+        "兩電極相距管路內徑$D$，電動勢$\\varepsilon=ED=VBD$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。流速在分母，表示流得越快電動勢越小，和電磁感應不符。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。三個量都在分母，趨勢全部相反。磁場越強、流速越快，電動勢應該越大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。磁場和內徑不該在分母。磁場為零時，感應電動勢應該是零，不是無限大。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$VB$是感應電場的量值。電位差是電場乘以距離，要乘以$D$，不是除以$D$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$E=VB$，乘上兩電極的距離$D$，得$\\varepsilon=VBD$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "背了$\\varepsilon=vB\\ell$，卻不知道$\\ell$是哪一段。$\\ell$是兩電極連線的長度，也就是管路內徑$D$，不是管子的長度。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "single",
+      "key_idea": "靜電平衡時，導體內部的電場為零。$R_1<r<R_2$正好在金屬裡面。",
+      "steps": [
+        "金屬中的自由電子可以移動。如果內部有電場，電子就會繼續移動。",
+        "電荷靜止時（靜電平衡），金屬內部的電場一定是零。",
+        "點電荷$q$使球殼內表面感應出$-q$，外表面感應出$+q$。",
+        "在金屬內，點電荷的電場$\\frac{kq}{r^2}$和內表面$-q$的電場互相抵消，外表面的$+q$在內部不產生電場，合電場為零。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。位置在導體內部，靜電平衡時電場為零。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是空腔內（$r<R_1$）或球殼外（$r>R_2$）的電場，金屬內還有感應電荷要一起算。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac{kq}{r}$是點電荷的電位公式，不是電場。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這是把平均半徑$\\frac{R_1+R_2}{2}$代入點電荷的電場公式，同樣漏掉感應電荷。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是把平均半徑代入點電荷的電位公式，不是電場。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到點電荷就直接寫$\\frac{kq}{r^2}$。先判斷位置在空腔、金屬內還是球殼外：只有在金屬內是零。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "single",
+      "key_idea": "先把一列串聯化成一個電池，再把$N_2$個相同的電池並聯。並聯時電動勢不變，內電阻變為$\\frac{1}{N_2}$。",
+      "steps": [
+        "每一列有$N_1$個放電單元串聯：電動勢$N_1\\varepsilon$，內電阻$N_1r$。",
+        "$N_2$列並聯：電動勢仍是$N_1\\varepsilon$，等效內電阻是$\\frac{N_1r}{N_2}$。",
+        "再和外電阻$R$串聯：$I=\\frac{N_1\\varepsilon}{R+\\frac{N_1r}{N_2}}$。",
+        "分子、分母同乘$N_2$：$I=\\frac{N_1N_2\\varepsilon}{N_1r+N_2R}$。",
+        "檢查：$N_1=N_2=1$時，$I=\\frac{\\varepsilon}{r+R}$，合理。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。電動勢$N_1\\varepsilon$除以總電阻$R+\\frac{N_1r}{N_2}$，化簡後就是這個式子。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是把$N_1$和$N_2$弄反，當成每列$N_2$個、共$N_1$列的結果。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是把$N_1$、$N_2$弄反，又少乘$N_1$。令$N_2=1$檢查，得$\\frac{\\varepsilon}{N_1R+r}$；但一列串聯時應該是$\\frac{N_1\\varepsilon}{N_1r+R}$，不符。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。少乘$N_2$。這是「每一列」的電流，通過$R$的是$N_2$列電流的總和。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。令$N_2=1$檢查，得$\\frac{\\varepsilon}{N_1(r+R)}$；但一列串聯時應該是$\\frac{N_1\\varepsilon}{N_1r+R}$，不符。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為並聯$N_2$列後電動勢變成$N_2$倍。相同電池並聯，電動勢不變，只是內電阻變小。寫完後把$N_1$或$N_2$設為1檢查，很快就能抓到錯誤。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "single",
+      "key_idea": "線圈的感應電動勢量值是$N\\left|\\frac{\\Delta\\Phi}{\\Delta t}\\right|$：圈數越多、磁鐵越快，電動勢越大。電流再由$I=\\frac{\\varepsilon}{R}$決定。",
+      "steps": [
+        "線圈長度固定時，總圈數$N$和每單位長度的圈數$n$成正比。",
+        "磁鐵的情況相同時，線圈每一小段的磁通量變化率不變。$n$變2倍，每一小段的圈數都變2倍，總電動勢也變2倍，所以$I_0=\\frac{\\varepsilon}{R}$和$n$成正比。",
+        "磁鐵由靜止自由下落，落下距離是$H-h$，到達線圈上緣的速率$v=\\sqrt{2g(H-h)}$。",
+        "速率越大，磁通量變化越快，$I_0$越大。所以$H$越大，$I_0$越大；$h$越大，$I_0$越小。",
+        "磁極對調時，磁通量的方向相反，電流方向也相反，但量值相同。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$H$越大，磁鐵到達時越快，$I_0$越大，不是反比。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。線圈長度與電阻$R$不變時，圈數和$n$成正比，電動勢與電流也和$n$成正比。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$h$越大，落下距離$H-h$越小，磁鐵越慢，$I_0$反而越小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。磁鐵越快，單位時間的磁通量變化越大，$I_0$和速率有關。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。大小不變，但磁極對調後磁通量變化的方向相反，由冷次定律，電流方向會相反。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(E)只看「大小不變」就選了。選項說的是「大小與方向都不受影響」，兩個都要成立。另外，電流和速率$\\sqrt{2g(H-h)}$有關，不能說和$H$成正比。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "single",
+      "key_idea": "簡諧運動的力學能守恆：$\\frac12mv^2+\\frac12kx^2=\\frac12kA^2$。在平衡點，位能為零，速率最大。",
+      "steps": [
+        "$x=\\frac A2$時，彈性位能是$\\frac12k\\left(\\frac A2\\right)^2$，占總能量的$\\frac14$。",
+        "所以動能占總能量的$\\frac34$：$\\frac12mv^2=\\frac34\\times\\frac12mv_0^2$，$v_0$是平衡點的速率。",
+        "$v=\\frac{\\sqrt3}{2}v_0$。",
+        "$v_0=\\frac{2}{\\sqrt3}v=\\frac{2\\sqrt3}{3}v\\approx1.15v$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這是以為位移到振幅一半時，速率也剛好剩最大值的一半。速率和位移不是直線關係，要用能量：位能和位移的「平方」成正比，動能和速率的「平方」成正比。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$v_0=\\frac{2}{\\sqrt3}v$，有理化後就是$\\frac{2\\sqrt3}{3}v$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。平衡點的速率最大，一定大於$x=\\frac A2$時的$v$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。倍數寫反了。$v=\\frac{\\sqrt3}{2}v_0$，題目要的是$v_0$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。平衡點的速率不會比$v$小。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算出$\\frac{\\sqrt3}{2}$就直接選(D)。先用常識檢查：平衡點最快，答案一定大於$v$，(C)、(D)、(E)都可以立刻排除。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "single",
+      "key_idea": "車廂剛好能通過最高點時，重力恰好當向心力，軌道的力是零。再用力學能守恆求最低點的速率。",
+      "steps": [
+        "設半徑為$r$。車廂在軌道內側，軌道只能把車廂往圓心推，正向力$N\\ge0$。最高點$N+mg=\\frac{mv_{\\text{頂}}^2}{r}$，所以$v_{\\text{頂}}^2\\ge gr$。題目問「至少」，取剛好通過（$N=0$）的情況：$v_{\\text{頂}}^2=gr$。",
+        "最低點比最高點低$2r$，力學能守恆：$\\frac12mv_{\\text{底}}^2=\\frac12mv_{\\text{頂}}^2+mg(2r)$。",
+        "$v_{\\text{底}}^2=gr+4gr=5gr$。",
+        "最低點的重力和軌道的力都沿鉛直方向，沒有切線加速度，加速度就是向心加速度：$a=\\frac{v_{\\text{底}}^2}{r}=5g$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這對應$v_{\\text{底}}^2=2gr$，只能上升到和圓心相同的高度。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是車廂經過和圓心相同高度時的向心加速度（$v^2=3gr$），不是最低點。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是假設最高點速率為零。車廂在軌道內側，最高點速率為零時會先掉下來。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$a=\\frac{v_{\\text{底}}^2}{r}=\\frac{5gr}{r}=5g$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。6倍是最低點軌道正向力與$mg$的比值：$N-mg=5mg$，$N=6mg$。題目問的是加速度。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(E)把正向力$6mg$當成合力。加速度由合力決定，$N-mg=5mg$，所以是$5g$。另一個常見錯誤是以為最高點的速率可以是零。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "key_idea": "爆炸時間極短，動量守恆：總動量為零，兩碎片一上一下，$m_1v_1=m_2v_2$。先用運動學求兩碎片剛爆炸後的速度。",
+      "steps": [
+        "取向上為正。先落地的碎片：$0=30+v_1(2.0)-\\frac12(10)(2.0)^2$，得$v_1=-5\\ \\mathrm{m/s}$，向下。",
+        "另一碎片：$16=30+v_2(2.0)-20$，得$v_2=+3\\ \\mathrm{m/s}$，向上。",
+        "爆炸前靜止，動量守恆：$m_1(-5)+m_2(3)=0$，且$m_1+m_2=8.0$公斤。",
+        "$5m_1=3(8.0-m_1)$，得$m_1=3.0$公斤，$m_2=5.0$公斤。",
+        "用質心檢查：質心自由落下2.0秒，高度是$30-20=10$公尺；$\\frac{3.0\\times0+5.0\\times16}{8.0}=10$公尺，相符。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。另一碎片剩1.0公斤，向下動量$7.0\\times5=35$，向上動量$1.0\\times3=3$，不守恆。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$6.0\\times5=30$，$2.0\\times3=6$，不相等。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是「另一碎片」的質量。先落地的碎片速率較大，質量應該較小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。兩碎片質量相同時，速率也要相同，但算出來是5和3。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$3.0\\times5=15$，$5.0\\times3=15$，動量守恆。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算出3和5之後選錯碎片。先落地的碎片向下速率是5，較快，所以質量較小，是3.0公斤。用質心法只要一步：$16m_2=8.0\\times10$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "下方的質點$m$在水平面上轉動，鉛直方向沒有加速度，$T_2$的鉛直分力要等於重力$mg$。",
+      "steps": [
+        "$\\sin\\theta_2=\\frac{2}{\\sqrt5}$，所以$\\cos\\theta_2=\\sqrt{1-\\frac45}=\\frac{1}{\\sqrt5}$。",
+        "質點$m$的鉛直方向：$T_2\\cos\\theta_2=mg$。",
+        "$T_2=\\frac{mg}{1/\\sqrt5}=\\sqrt5\\,mg$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。代回去，$\\sqrt3\\times\\frac{1}{\\sqrt5}\\approx0.77$，鉛直分力小於$mg$，撐不住質點。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。2倍$mg$是$T_2$的水平分力$T_2\\sin\\theta_2$，不是張力本身。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$T_2\\cos\\theta_2=\\sqrt5\\,mg\\times\\frac{1}{\\sqrt5}=mg$，鉛直方向平衡。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。代回去，$\\sqrt7\\times\\frac{1}{\\sqrt5}\\approx1.18$，鉛直分力大於$mg$，不平衡。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是上方細繩的張力$T_1$，不是$T_2$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "題目給的是「和鉛直線夾角」的正弦值。鉛直分力要用餘弦，不能直接拿$\\frac{2}{\\sqrt5}$去算，否則會得到$\\frac{\\sqrt5}{2}mg$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "single",
+      "key_idea": "把兩個質點看成一個整體，$T_2$變成內力。鉛直方向只剩$T_1$的分力和總重$6mg$。",
+      "steps": [
+        "$\\sin\\theta_1=\\frac{1}{\\sqrt5}$，所以$\\cos\\theta_1=\\frac{2}{\\sqrt5}$。",
+        "整體的鉛直方向：$T_1\\cos\\theta_1=5mg+mg=6mg$。",
+        "$T_1=6mg\\times\\frac{\\sqrt5}{2}=3\\sqrt5\\,mg$。",
+        "前一題$T_2=\\sqrt5\\,mg$，所以$\\frac{T_1}{T_2}=3$。",
+        "單看$5m$也一樣：$T_1\\cos\\theta_1=5mg+T_2\\cos\\theta_2=5mg+mg$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$\\frac{3\\sqrt5\\,mg}{\\sqrt5\\,mg}=3$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。2是$\\frac{\\cos\\theta_1}{\\cos\\theta_2}$，還沒有考慮兩條繩承受的重量不同。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac65$是把總重$6mg$除以$5mg$，沒有考慮角度，也用錯了$T_2$承受的重量。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\frac56$是重量的比值，而且上下顛倒。上方細繩要承受兩個質點的重量，$T_1$應該大於$T_2$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是$\\frac{T_2}{T_1}$，比值寫反了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為上方細繩只支撐$5m$，寫成$T_1\\cos\\theta_1=5mg$。下方質點的重量也會經由$T_2$傳到上方，要用$6mg$。圖7只是示意圖，不要用尺量角度或繩長。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "multi",
+      "key_idea": "光滑斜面上的加速度是$g\\sin\\theta$，$\\theta$越大越快。落下的高度相同時，由力學能守恆，到底部的速率相同。",
+      "steps": [
+        "甲的加速度$g\\sin\\alpha$，乙的加速度$g\\sin\\beta$。因為$\\beta>\\alpha$，乙的加速度較大。",
+        "設高度都是$h$，斜面長度是$\\frac{h}{\\sin\\theta}$。由$\\frac{h}{\\sin\\theta}=\\frac12g\\sin\\theta\\,t^2$，得$t=\\frac{1}{\\sin\\theta}\\sqrt{\\frac{2h}{g}}$，角度大的乙先到。",
+        "力學能守恆$mgh=\\frac12mv^2$，$v=\\sqrt{2gh}$，和角度無關，速率相同。",
+        "兩木塊對三角形木塊的力都是垂直斜面的正向力，量值是$mg\\cos\\alpha$和$mg\\cos\\beta$。",
+        "水平分力是$mg\\cos\\alpha\\sin\\alpha$和$mg\\cos\\beta\\sin\\beta$，方向相反；因為$\\alpha+\\beta=90^\\circ$，兩者相等，互相抵消。",
+        "鉛直分力都向下，合起來是$mg(\\cos^2\\alpha+\\cos^2\\beta)=mg(\\cos^2\\alpha+\\sin^2\\alpha)=mg$，不是零。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$g\\sin\\alpha<g\\sin\\beta$，甲的斜面較平緩，加速度較小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。加速度是$g\\sin\\theta$，兩邊角度不同，加速度就不同。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。水平分力抵消，但鉛直分力都向下，合力是$mg$，方向向下。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$t=\\frac{1}{\\sin\\theta}\\sqrt{\\frac{2h}{g}}$，乙的角度較大，斜面較短、加速度也較大，會先到。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。起始高度相同、沒有摩擦，$v=\\sqrt{2gh}$，速率相同。速度的方向則不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(C)只算出水平分力互相抵消，就說合力是零。還要檢查鉛直分力。另外，(D)和(E)不要混在一起：速率相同，不代表同時到達。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "滑動中的木塊受動摩擦力$\\mu_\\mathrm{k}mg$。寫出停下前的距離公式，看哪些量在式子裡。",
+      "steps": [
+        "水平桌面上正向力是$mg$，動摩擦力是$\\mu_\\mathrm{k}mg$。",
+        "減速度$a=\\frac{\\mu_\\mathrm{k}mg}{m}=\\mu_\\mathrm{k}g$，質量消去。",
+        "由$0=v^2-2ad$，得$d=\\frac{v^2}{2\\mu_\\mathrm{k}g}$。",
+        "式子裡有$v$、$\\mu_\\mathrm{k}$、$g$，沒有$m$和$\\mu_\\mathrm{s}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。摩擦力和慣性都和$m$成正比，互相消去，距離和質量無關。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$d$和$v^2$成正比，初速變2倍，距離變4倍。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。靜摩擦係數只影響靜止的物體會不會開始滑動。木塊一直在滑動，用的是動摩擦係數。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$d$和$\\mu_\\mathrm{k}$成反比，桌面越粗糙，滑得越短。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$g$越大，正向力和摩擦力越大，減速越快，距離越短。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "直覺認為「越重的物體越難停下來」。質量大時摩擦力也以相同倍數變大，減速度不變。另一個錯誤是漏選(E)：$g$會影響正向力。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "光線垂直射入底平面，進入玻璃後方向不變。到球面時，法線是球心到該點的半徑，入射角的正弦值就是光線到球心軸的距離除以半徑。",
+      "steps": [
+        "設半球半徑為$R$。底平面的圓半徑分為5等分，甲、乙、丙、丁、戊到中心的距離是$0$、$\\frac15R$、$\\frac25R$、$\\frac35R$、$\\frac45R$。",
+        "垂直入射底平面，光線不偏折，水平前進到球面。",
+        "入射角$\\theta$的對邊是光線到中心軸的距離$y$，斜邊是$R$，所以$\\sin\\theta=\\frac yR$：依序是0、0.2、0.4、0.6、0.8。",
+        "臨界角$\\sin\\theta_c=\\frac{1}{1.8}\\approx0.556$。",
+        "入射角大於臨界角才會全反射：0.6和0.8大於0.556，所以是丁和戊。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。甲沿著半徑方向到達球面，入射角是$0^\\circ$，直接穿出，不偏折。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$\\sin\\theta=0.2<0.556$，會折射到空氣中。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\sin\\theta=0.4<0.556$，會折射到空氣中。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$\\sin\\theta=0.6>0.556$，入射角大於臨界角，發生全反射。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$\\sin\\theta=0.8>0.556$，入射角大於臨界角，發生全反射。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把戊當成在球的邊緣（$\\sin\\theta=1$），使五個距離變成$0$、$\\frac14$、$\\frac24$、$\\frac34$、1。圖9中戊的上方還有一等分，所以戊在$\\frac45R$。這題不用求角度，直接比較正弦值就好。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "DE",
+        "solver_a": "DE",
+        "solver_b": "DE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "熱輻射最強的波長和絕對溫度成反比，$\\lambda_mT=$定值（維恩位移定律）。題目的兩組數據可以驗證這個關係，也能求出定值。",
+      "steps": [
+        "檢查乘積：$9404.5\\times308.1\\approx2.8975\\times10^6$，$9343.9\\times310.1\\approx2.8975\\times10^6$（單位$\\mathrm{nm\\cdot K}$），兩者相同，所以$\\lambda_m$和$T$成反比。",
+        "波長約9400 nm，即$9.4\\ \\mathrm{\\mu m}$，比可見光（約400到700 nm）長，屬於紅外光。",
+        "頻率$f=\\frac{c}{\\lambda_m}\\propto T$，溫度越高，頻率越高。",
+        "9300 nm時，$T=\\frac{2.8975\\times10^6}{9300}\\approx311.6\\ \\mathrm K$。",
+        "9353 nm時，$T=\\frac{2.8975\\times10^6}{9353}\\approx309.8\\ \\mathrm K$，即$309.8-273.15\\approx36.6^\\circ\\mathrm{C}$，低於$38^\\circ\\mathrm{C}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$9.4\\ \\mathrm{\\mu m}$在紅外光範圍。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。溫度升高時波長變短，兩者的乘積固定，是反比關係。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。溫度越高，$\\lambda_m$越短，頻率$\\frac{c}{\\lambda_m}$越高。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。9300 nm比9343.9 nm更短，溫度應該高於310.1 K，計算得約311.6 K，不是300 K。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。對應溫度約309.8 K，約$36.6^\\circ\\mathrm{C}$，未達$38^\\circ\\mathrm{C}$（311.15 K）。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到兩組數據就以為是正比，沒有注意溫度升高時波長變短。(E)也可以不計算：9353 nm比9343.9 nm長，溫度低於310.1 K，即低於$37^\\circ\\mathrm{C}$，一定沒有達到$38^\\circ\\mathrm{C}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "用右手定則：四指沿電流方向彎曲，大拇指指向線圈中心的磁場方向。要注意觀察者是從哪一側看過去。",
+      "steps": [
+        "亥姆霍茲線圈的兩個線圈電流方向相同，磁場在中間同向相加，才會近似均勻。",
+        "右手大拇指指向$+x$方向（向右），四指彎曲的方向就是電流方向。",
+        "B點在左側，朝$+x$方向看，磁場是「離開觀察者」的方向。",
+        "大拇指指向離開自己的方向時，四指是順時針彎曲，所以兩個線圈的電流都是順時針。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "左、右兩線圈的電流都是順時針方向。理由：要在A點產生指向$+x$方向的近似均勻磁場，兩線圈產生的磁場都要指向$+x$，所以兩電流方向相同。用右手定則，大拇指指向$+x$，四指彎曲方向是電流方向。從B點朝$+x$看，磁場離開觀察者，四指的方向是順時針。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "左線圈的電流判斷為順時針方向"
+            },
+            {
+              "points": 1,
+              "text": "右線圈的電流判斷為順時針方向，和左線圈相同"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "看到兩個線圈在A點的兩側，就以為電流要相反。電流相反時，兩磁場在A點互相抵消，中央的磁場是零。另一個錯誤是從右側（面對磁場來的方向）看，會看成逆時針。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "左、右線圈皆為順時針方向",
+        "solver_b": "左、右線圈皆為順時針方向",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "電壓設為零時，光電子進入磁場時的最大動能沒有被電場改變。由磁場中的半徑求出最大動能，再用$eV=K_{\\max}$得到截止電壓。",
+      "steps": [
+        "電源電壓為零，光電子離開金屬後不受電場加速或減速，進入磁場時仍有原來的動能。",
+        "光電子的速度垂直磁場，磁力當向心力：$evB=\\frac{mv^2}{r}$，所以$v=\\frac{eBr}{m}$（$r$是光電子的圓周運動半徑；圖10的$R$是線圈半徑，不要混用）。半徑越大，速率越大。",
+        "半徑最大值$R_m$對應最大速率：$v_m=\\frac{eBR_m}{m}$。",
+        "最大動能$K_{\\max}=\\frac12mv_m^2=\\frac{e^2B^2{R_m}^2}{2m}$。",
+        "截止電壓剛好擋住最快的光電子：$eV=K_{\\max}$，得$V=\\frac{eB^2{R_m}^2}{2m}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 5,
+          "answer": "電源電壓為零時，光電子進入磁場的動能等於離開金屬時的動能。光電子的速度和磁場垂直，作圓周運動，設運動半徑為$r$，磁力提供向心力：$evB=\\frac{mv^2}{r}$，得$v=\\frac{eBr}{m}$。因此半徑最大值$R_m$對應速率最大的光電子，$v_m=\\frac{eBR_m}{m}$，最大動能是$K_{\\max}=\\frac12mv_m^2=\\frac{e^2B^2{R_m}^2}{2m}$。截止電壓$V$恰好使動能最大的光電子到不了另一電極，$eV=K_{\\max}$，所以$V=\\frac{eB^2{R_m}^2}{2m}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出磁力提供向心力：$evB=\\frac{mv^2}{r}$（直接用$v_m$與$R_m$列式也可以）"
+            },
+            {
+              "points": 1,
+              "text": "說明半徑最大值$R_m$對應最大速率，$v_m=\\frac{eBR_m}{m}$"
+            },
+            {
+              "points": 1,
+              "text": "求出最大動能$K_{\\max}=\\frac{e^2B^2{R_m}^2}{2m}$"
+            },
+            {
+              "points": 1,
+              "text": "寫出截止電壓的關係$eV=K_{\\max}$"
+            },
+            {
+              "points": 1,
+              "text": "得到$V=\\frac{eB^2{R_m}^2}{2m}$（$V$取量值，正負號不影響）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "最後忘了除以一個$e$，寫成$V=\\frac{e^2B^2{R_m}^2}{2m}$，那是動能，不是電壓。另外，$e$在這裡是電荷的量值，取正值。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$V=\\frac{eB^2{R_m}^2}{2m}$",
+        "solver_b": "$V=\\frac{eB^2{R_m}^2}{2m}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "把光電效應$eV=hf-W$和前一題的結果合起來，得到${R_m}^2$和$f$的直線關係。直線和橫軸的交點是底限頻率$f_0$，$W=hf_0$。",
+      "steps": [
+        "由前一題，$K_{\\max}=\\frac{e^2B^2{R_m}^2}{2m}$；光電效應方程式$K_{\\max}=hf-W$。",
+        "兩式合併：${R_m}^2=\\frac{2m}{e^2B^2}(hf-W)$。",
+        "線圈的磁場和電流成正比，設$B=ci$，則${R_m}^2=\\frac{2m}{e^2c^2i^2}(hf-W)$。",
+        "電流固定時，${R_m}^2$對$f$是斜直線。$i$越大，斜率越小，所以$i_1$的直線較陡。",
+        "${R_m}^2=0$時$f=f_0=\\frac Wh$，和電流無關，所以兩條直線交橫軸於同一點。",
+        "讀出$f_0$，功函數$W=hf_0$。",
+        "若只在$(f_1,i_1)$和$(f_2,i_2)$各量一次，半徑為$R_1$、$R_2$：$(i_1R_1)^2$和$f_1-f_0$成正比，$(i_2R_2)^2$和$f_2-f_0$成正比，比例常數相同，兩式相除也能求出$f_0$。這兩點分屬兩條不同的直線，不能直接相連再延長。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "關係式：由$\\frac{e^2B^2{R_m}^2}{2m}=hf-W$，且磁場和線圈電流成正比（$B=ci$），得${R_m}^2=\\frac{2m}{e^2c^2i^2}(hf-W)$。作圖（本站示範，用文字描述）：橫軸是$f$，縱軸是${R_m}^2$，畫兩條向右上方的直線。電流$i_1$的直線較陡，電流$i_2$（較大）的直線較平緩，兩條直線交橫軸於同一點$f_0$，且$f_0<f_1<f_2$。每條直線上標出$f_1$、$f_2$對應的兩個數據點，數據點到橫軸之間用虛線延長。決定功函數：線圈電流固定為$i_1$，分別用$f_1$、$f_2$照射，量出兩個${R_m}^2$，連成直線並延長到橫軸；電流改為$i_2$，再做一次。兩條直線和橫軸的共同交點是底限頻率$f_0$，此處光電子最大動能為零，所以$W=hf_0$（$h$是普朗克常數）。注意不可以把不同電流量到的兩點直接連成一條線。如果$f_1$只配$i_1$（半徑$R_1$）、$f_2$只配$i_2$（半徑$R_2$），則由$\\frac{(i_1R_1)^2}{(i_2R_2)^2}=\\frac{f_1-f_0}{f_2-f_0}$，得$f_0=\\frac{f_1(i_2R_2)^2-f_2(i_1R_1)^2}{(i_2R_2)^2-(i_1R_1)^2}$，同樣$W=hf_0$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "得到${R_m}^2$和$f$的直線關係，並說明斜率和$\\frac{1}{i^2}$成正比"
+            },
+            {
+              "points": 1,
+              "text": "正確作圖：兩條斜直線交橫軸於同一點，$i_1$的直線較陡（每個電流只各量一點時，要標明兩點分屬這兩條直線）"
+            },
+            {
+              "points": 1,
+              "text": "說明直線和橫軸的交點是底限頻率$f_0$，並由$W=hf_0$決定功函數（用兩組數據列式解出$f_0$或$W$也可以）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把兩條直線畫成平行線，或讓直線通過原點。平行線是「截止電壓對頻率」換不同金屬時的圖；這裡是同一種金屬換電流，底限頻率相同，改變的是斜率。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "${R_m}^2=\\frac{2m}{e^2c^2i^2}(hf-W)$，兩直線交橫軸於同一點$f_0$，$i_1$的直線較陡；$W=hf_0$",
+        "solver_b": "${R_m}^2=\\frac{2m(hf-W)}{e^2c^2i^2}$，兩直線交橫軸於同一點$f_0$，$i_1$的直線較陡；$W=hf_0$，$f_0=\\frac{f_1i_2^2R_2^2-f_2i_1^2R_1^2}{i_2^2R_2^2-i_1^2R_1^2}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題目沒有明說是每個電流都量$f_1$、$f_2$，還是$f_1$配$i_1$、$f_2$配$i_2$。本站示範作答兩種讀法都寫出來，兩者都由底限頻率$f_0$得到$W=hf_0$。"
+        }
+      ]
+    },
+    {
+      "no": 28,
+      "type": "constructed",
+      "key_idea": "電位是純量，把兩個點電荷在N點的電位直接相加，正負號要保留。",
+      "steps": [
+        "$+q$到N點的距離是$R$，電位是$\\frac{kq}{R}$。",
+        "$-q$到N點的距離是$R+r$，電位是$-\\frac{kq}{R+r}$。",
+        "相加：$V=\\frac{kq}{R}-\\frac{kq}{R+r}=\\frac{kq\\,r}{R(R+r)}$。",
+        "檢查：$+q$離N點較近，電位應該是正的。當$R\\gg r$時，$V\\approx\\frac{kqr}{R^2}$，和電偶極矩$qr$成正比。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "以無窮遠處的電位為零，N點的電位是兩個點電荷電位的和。$+q$到N點的距離是$R$，$-q$到N點的距離是$R+r$，所以$V_N=\\frac{kq}{R}+\\frac{k(-q)}{R+r}=kq\\left(\\frac1R-\\frac{1}{R+r}\\right)=\\frac{kqr}{R(R+r)}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出$+q$在N點的電位$\\frac{kq}{R}$"
+            },
+            {
+              "points": 1,
+              "text": "寫出$-q$在N點的電位$-\\frac{kq}{R+r}$，距離與負號都正確"
+            },
+            {
+              "points": 1,
+              "text": "相加得到$V_N=\\frac{kqr}{R(R+r)}$，寫成兩項相減，或用$p=qr$寫成$\\frac{kp}{R(R+r)}$也可以；題目沒有給$R\\gg r$，只寫近似式$\\frac{kqr}{R^2}$不算完整"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "用了電場的公式，把分母寫成距離的平方。電位的分母是距離的一次方。另外，$R$是從$+q$開始量的，$-q$到N點是$R+r$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$V_N=\\frac{kqr}{R(R+r)}$",
+        "solver_b": "$V_N=\\frac{kq}{R}-\\frac{kq}{R+r}=\\frac{kqr}{R(R+r)}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "constructed",
+      "key_idea": "均勻電場對$+q$和$-q$的力大小相同、方向相反，合力為零，但作用點不同，會產生力矩（力偶）。",
+      "steps": [
+        "$+q$受力$qE$，沿電場方向；$-q$受力$qE$，逆著電場方向。",
+        "正負電荷相距$r$，兩力作用線之間的垂直距離是$r\\sin\\theta$。",
+        "力矩量值$\\tau=qE\\times r\\sin\\theta=(qr)E\\sin\\theta=pE\\sin\\theta$。",
+        "代入數值：$\\tau=6.3\\times10^{-30}\\times5.0\\times10^{4}\\times\\sin30^\\circ$。",
+        "$\\tau=1.575\\times10^{-25}\\approx1.6\\times10^{-25}\\ \\mathrm{N\\cdot m}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "水分子中$+q$受到的電力是$qE$，沿電場方向；$-q$受到的電力也是$qE$，方向相反。兩力量值相等、方向相反、不在同一直線上，形成力偶。以兩電荷連線的中點為轉軸，每個力的力臂是$\\frac r2\\sin\\theta$，兩個力矩使分子往同一方向轉動，所以$\\tau=2\\times qE\\times\\frac r2\\sin\\theta=qrE\\sin\\theta$。又$p=qr$，故$\\tau=pE\\sin\\theta$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明正、負電荷各受量值$qE$、方向相反的電力"
+            },
+            {
+              "points": 1,
+              "text": "寫出正確的力臂並相加，（以中點、任一電荷當轉軸，或用力偶臂$r\\sin\\theta$都可以），得到$\\tau=qrE\\sin\\theta=pE\\sin\\theta$"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2,
+          "answer": "$\\tau=pE\\sin\\theta=(6.3\\times10^{-30})(5.0\\times10^{4})\\sin30^\\circ\\approx1.6\\times10^{-25}\\ \\mathrm{N\\cdot m}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "正確代入$p$、$E$與$\\sin30^\\circ=\\frac12$"
+            },
+            {
+              "points": 1,
+              "text": "得到約$1.6\\times10^{-25}\\ \\mathrm{N\\cdot m}$，單位正確（寫$1.58\\times10^{-25}$或$1.575\\times10^{-25}$也可以）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "以為合力是零，力矩也是零。力偶的合力是零，但力矩不是零。取中點當轉軸時，力臂是$\\frac r2\\sin\\theta$，要把兩個力矩相加，不要只算一個。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（a）兩力形成力偶，$\\tau=qE\\,r\\sin\\theta=pE\\sin\\theta$；（b）約$1.6\\times10^{-25}\\ \\mathrm{N\\cdot m}$",
+        "solver_b": "（a）兩力形成力偶，$\\tau=qE\\,r\\sin\\theta=pE\\sin\\theta$；（b）$1.575\\times10^{-25}\\approx1.6\\times10^{-25}\\ \\mathrm{N\\cdot m}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "constructed",
+      "key_idea": "水分子是電偶極，在電場中會受力矩而轉動。微波的電場方向不斷改變，水分子就不斷跟著轉。",
+      "steps": [
+        "微波是電磁波，內有隨時間來回變化的電場。",
+        "食物含水，水分子是電偶極，由前一題，電場會對它施加力矩$pE\\sin\\theta$，使它轉向電場方向。",
+        "微波頻率約數個GHz，電場方向每秒來回變化數十億次，水分子隨之快速轉動。",
+        "轉動的水分子和鄰近的分子碰撞、摩擦，把能量變成分子無規則運動的動能，也就是熱能，食物的溫度上升。",
+        "微波能進入食物內部一段距離，不必只靠表面慢慢傳熱，所以加熱很快。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "食物中含有水分，水分子是電偶極。微波是電磁波，它的電場以每秒數十億次的頻率改變方向，對水分子的電偶極施加方向不斷改變的力矩，使水分子反覆快速轉動。水分子轉動時和周圍的分子碰撞、摩擦，把從微波吸收的能量轉變成熱能，使食物迅速升溫。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "指出食物中的水分子是電偶極，會受微波的電場作用"
+            },
+            {
+              "points": 1,
+              "text": "說明微波的電場方向快速改變，力矩使水分子反覆轉動"
+            },
+            {
+              "points": 1,
+              "text": "說明水分子和周圍分子碰撞、摩擦，把能量轉變成熱能"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「微波能量很高」或「微波的溫度很高」。微波的光子能量比可見光還低，也沒有「溫度很高」這回事；重點是水分子的電偶極被變化的電場帶著轉動。也不要寫成「微波和水分子共振」：微波爐的頻率不是水分子的共振頻率。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "水分子是電偶極，受微波高頻變化電場的力矩而反覆轉動，再與周圍分子碰撞、摩擦，把能量轉為熱能",
+        "solver_b": "水分子是電偶極，受微波快速變換方向的電場的力矩而反覆轉動，與鄰近分子碰撞、摩擦，使能量轉為熱能",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

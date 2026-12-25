@@ -1,0 +1,1442 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-109",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題三方全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "任何有溫度的物體都會發出熱輻射。溫度越高，總輻射越強，最強處的頻率也越高。額溫槍就是接收皮膚發出的紅外線來推算溫度。",
+      "steps": [
+        "皮膚溫度約$310\\ \\mathrm{K}$，由維恩位移定律，最強輻射的波長約$\\frac{2.9\\times10^{-3}\\ \\mathrm{m\\cdot K}}{310\\ \\mathrm{K}}\\approx9.4\\times10^{-6}\\ \\mathrm{m}$，屬於紅外線。",
+        "溫度升高時，輻射強度變大，最強輻射的波長變短、頻率變大。",
+        "宇宙背景輻射的光譜相當於約$2.7\\ \\mathrm{K}$的黑體輻射，也是由輻射推算溫度，只是主要落在微波波段。",
+        "額溫槍接收的是輻射，不必接觸皮膚，也不必等到熱平衡。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。兩者都是偵測熱輻射（黑體輻射），再由輻射推知溫度。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。體溫的熱輻射主要在紅外線。要到幾千度以上，物體才會發出明顯的紫外線。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。溫度越高，輻射強度越強，所以偵測到的輻射越強，表示額溫越高。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。溫度越高，最大輻射強度對應的頻率越大（波長越短）。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。需要熱平衡的是接觸式溫度計，例如水銀溫度計。額溫槍靠輻射量測，很快就有讀數。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把維恩位移定律的波長和頻率弄混。溫度升高時，最強輻射的「波長變短」，也就是「頻率變大」。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "光子數等於總能量除以一個光子的能量。先算每平方公分在2.0秒內收到多少能量。",
+      "steps": [
+        "每平方公分收到的能量：$E=6600\\times10^{-6}\\ \\mathrm{W}\\times2.0\\ \\mathrm{s}=1.32\\times10^{-2}\\ \\mathrm{J}$。",
+        "一個光子的能量：$\\frac{hc}{\\lambda}=\\frac{6.63\\times10^{-34}\\times3.0\\times10^{8}}{253.7\\times10^{-9}}\\approx7.84\\times10^{-19}\\ \\mathrm{J}$。",
+        "光子數：$N=\\frac{1.32\\times10^{-2}}{7.84\\times10^{-19}}\\approx1.7\\times10^{16}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。只有正確值的約七百分之一。代入時要檢查$\\mathrm{\\mu W}=10^{-6}\\ \\mathrm{W}$和$\\mathrm{nm}=10^{-9}\\ \\mathrm{m}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。只有正確值的約二十六分之一，和$\\frac{E\\lambda}{hc}$算出的結果不合。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是1秒內的光子數，忘了乘上照射時間2.0秒。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$\\frac{1.32\\times10^{-2}\\ \\mathrm{J}}{7.84\\times10^{-19}\\ \\mathrm{J}}\\approx1.7\\times10^{16}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。約是正確值的57倍，需要的能量遠超過$1.32\\times10^{-2}\\ \\mathrm{J}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "忘了乘上2.0秒而選(C)，或把$\\mathrm{\\mu W}$當成$\\mathrm{mW}$。強度已經是「每平方公分」，不用再換成平方公尺。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "X射線是電磁波，不帶電，所以不受電場、磁場偏轉。判斷干涉時，比較波長和狹縫（或原子）的間距。",
+      "steps": [
+        "波長$\\lambda=\\frac{c}{f}$：$f=3\\times10^{17}\\ \\mathrm{Hz}$時是$10^{-9}\\ \\mathrm{m}$，$f=3\\times10^{19}\\ \\mathrm{Hz}$時是$10^{-11}\\ \\mathrm{m}$。",
+        "原子間距約$10^{-10}\\ \\mathrm{m}$，和X射線的波長相近，所以晶體能使X射線產生明顯的繞射與干涉。",
+        "骨骼影像靠穿透力：骨骼吸收較多X射線，軟組織吸收較少，形成明暗對比。",
+        "來曼系最大的光子能量是$13.6\\ \\mathrm{eV}$，頻率約$3.3\\times10^{15}\\ \\mathrm{Hz}$，屬於紫外線。",
+        "X射線的光子不帶電，在電場與磁場中不受力，直線前進。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。骨骼影像靠的是X射線的穿透力，以及骨骼和軟組織吸收程度不同，不是干涉。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。晶體結構分析靠的是X射線被規則排列的原子散射後產生干涉（布拉格繞射），不是穿透力。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。X射線是電磁波，光子不帶電，不受電力和磁力。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$0.1\\ \\mathrm{mm}=10^{-4}\\ \\mathrm{m}$，至少是波長的十萬倍。相鄰亮紋的夾角約$\\frac{\\lambda}{d}\\le10^{-5}$，條紋太密，不容易觀察到。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。來曼系的最高頻率約$3.3\\times10^{15}\\ \\mathrm{Hz}$，比X射線的最低頻率$3\\times10^{17}\\ \\mathrm{Hz}$小約100倍。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把(A)和(B)的原理對調。照骨骼用「穿透與吸收」，分析晶體用「干涉（繞射）」。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "把每個量換成基本單位，再看哪個組合只剩下「秒」。記住$X\\cdot P$的單位和$\\mathrm{J\\cdot s}$相同。",
+      "steps": [
+        "$\\sqrt{X^2}$的單位是$\\mathrm{m}$，$\\sqrt{P^2}$的單位是$\\mathrm{kg\\cdot m/s}$，$E$的單位是$\\mathrm{J}=\\mathrm{kg\\cdot m^2/s^2}$。",
+        "$\\sqrt{X^2P^2}$的單位是$\\mathrm{kg\\cdot m^2/s}=\\mathrm{J\\cdot s}$。",
+        "再除以能量：$\\frac{\\mathrm{J\\cdot s}}{\\mathrm{J}}=\\mathrm{s}$，和週期的因次相同。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$\\frac{\\mathrm{kg\\cdot m^2/s}}{\\mathrm{kg\\cdot m^2/s^2}}=\\mathrm{s}$，是時間。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。單位是$\\frac{(\\mathrm{J\\cdot s})^2}{\\mathrm{J}}=\\mathrm{J\\cdot s^2}$，少了開根號，不是時間。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。單位是$\\frac{\\mathrm{m\\cdot J}}{(\\mathrm{kg\\cdot m/s})^2}=\\mathrm{m/kg}$，不是時間。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。單位是$\\mathrm{J}\\times\\frac{\\mathrm{m}}{\\mathrm{kg\\cdot m/s}}=\\mathrm{m^2/s}$，不是時間。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。單位是$\\mathrm{J}\\times\\frac{\\mathrm{kg\\cdot m/s}}{\\mathrm{m}}=\\mathrm{kg^2\\cdot m^2/s^3}$，不是時間。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為要先推導週期的公式。因次分析只比較單位，不必知道是哪一種週期運動，也得不到前面的常數。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "球著地時，接觸點相對地面向右滑，地面給球的摩擦力向左。這個力使球的水平速度變小，也對球心產生力矩使球旋轉。",
+      "steps": [
+        "球原本不旋轉，著地時接觸點和球心一起向右，所以接觸點相對地面向右滑。",
+        "動摩擦力和相對滑動方向相反，向左。",
+        "水平方向只受向左的摩擦力，所以$v^\\prime_x<v_x$。",
+        "摩擦力作用在球的最低點、方向向左，對球心的力矩是順時針方向，球反彈後順時針旋轉。",
+        "檢查：順時針旋轉時，球底部相對球心向左，會減少接觸點的滑動，和摩擦力的作用相符。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。摩擦力向左，水平速度不會變大；旋轉方向也相反。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。旋轉方向對，但摩擦力向左，水平速度會變小，不會變大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。水平速度變小是對的，但作用在球底、向左的摩擦力產生順時針的力矩。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。摩擦力向左使$v^\\prime_x<v_x$，它對球心的力矩使球順時針旋轉。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。摩擦力不通過球心，對球心有力矩，原本不旋轉的球會開始旋轉。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為球底受向左的力，整顆球就會逆時針轉。畫出球心和最低點的力：底部被往左推，頂部就相對往右，是順時針，和車輪向右滾的方向一樣。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "電流產生磁場是「電流磁效應」；磁場隨時間改變而產生應電場是「電磁感應」。磁通量變化越快，應電場越強。",
+      "steps": [
+        "線圈有電流就會產生磁場，這是電流磁效應。",
+        "脈衝電流使磁場隨時間改變，通過腦部的磁通量改變，因而產生應電場和應電流，這是電磁感應。",
+        "法拉第定律：應電動勢量值$\\left|\\frac{\\Delta\\Phi}{\\Delta t}\\right|$。電流最大值相同，磁通量的變化量就相同。",
+        "時間$\\Delta t$縮短，變化率變大，應電場與應電流跟著增強。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。電流產生磁場是電流磁效應，不是電磁感應。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。變動的磁場產生應電場是電磁感應，不是電流磁效應。和(A)剛好把兩個名詞用反了。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。穩定直流電產生的磁場不隨時間改變，磁通量不變，沒有應電場，不能持續刺激。只有接通與切斷的瞬間會有。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。脈衝過後電流回到零，磁場消失，磁通量隨著電流改變，不會維持固定。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。磁通量的變化量相同而時間變短，變化率變大，應電場與應電流增強。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「電流磁效應」和「電磁感應」弄混。先問原因是什麼：原因是電流，結果是磁場，就是電流磁效應；原因是磁通量改變，結果是應電場，就是電磁感應。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "先看靜摩擦力夠不夠讓紙箱跟著卡車加速。不夠就會滑動，再用紙箱相對卡車的加速度算滑到後緣的時間。",
+      "steps": [
+        "紙箱要跟著卡車走，需要$1.2\\ \\mathrm{m/s^2}$的加速度；靜摩擦力最多只能提供$\\mu_\\mathrm{s}g=0.11\\times10.0=1.1\\ \\mathrm{m/s^2}$，所以會滑動。",
+        "滑動後，紙箱的加速度是$\\mu_\\mathrm{k}g=0.10\\times10.0=1.0\\ \\mathrm{m/s^2}$，向前。",
+        "紙箱相對卡車的加速度是$1.2-1.0=0.2\\ \\mathrm{m/s^2}$，向後。",
+        "紙箱中心原本離載貨廂後緣$3.0-0.25=2.75\\ \\mathrm{m}$。中心超過後緣時開始翻落：$2.75=\\frac12\\times0.2\\times t^2$，$t=\\sqrt{27.5}\\approx5.2\\ \\mathrm{s}$。",
+        "若算到整個紙箱離開，相對位移是$3.0\\ \\mathrm{m}$，$t=\\sqrt{30}\\approx5.5\\ \\mathrm{s}$。紙箱後緣剛到載貨廂後緣，則是相對位移$2.5\\ \\mathrm{m}$、$t=5.0\\ \\mathrm{s}$，這時還沒有掉。所以掉出的時刻在5秒至6秒之間，也小於卡車加速的10秒。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。最大靜摩擦力只能提供$1.1\\ \\mathrm{m/s^2}$，小於$1.2\\ \\mathrm{m/s^2}$，紙箱會往後滑，5秒多就掉出去。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。4秒時紙箱相對卡車只後退$\\frac12\\times0.2\\times4^2=1.6\\ \\mathrm{m}$，還在載貨廂上。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。5秒時相對後退$\\frac12\\times0.2\\times5^2=2.5\\ \\mathrm{m}$，紙箱後緣才剛到載貨廂後緣，中心還在廂內，不會掉。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。中心越過後緣約在5.2秒，整個離開約在5.5秒，都在這個範圍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。6秒時相對後退$\\frac12\\times0.2\\times6^2=3.6\\ \\mathrm{m}$，已經超過3.0公尺，早就掉出去了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用卡車的加速度$1.2\\ \\mathrm{m/s^2}$或紙箱的加速度$1.0\\ \\mathrm{m/s^2}$直接算時間。要用兩者的差$0.2\\ \\mathrm{m/s^2}$，因為掉不掉出去看的是紙箱「相對卡車」移動多遠。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "萬有引力提供向心力，先求出速率和軌道半徑的關係，動能和角動量都可以由速率推出來。",
+      "steps": [
+        "$\\frac{GMm}{R^2}=\\frac{mV^2}{R}$，得$V=\\sqrt{\\frac{GM}{R}}\\propto R^{-1/2}$，所以$N_1=-\\frac12$。",
+        "動能$K=\\frac12mV^2=\\frac{GMm}{2R}\\propto R^{-1}$，所以$N_2=-1$。",
+        "角動量$L=mRV\\propto R\\times R^{-1/2}=R^{1/2}$，所以$N_3=\\frac12$。",
+        "比較：$\\frac12>-\\frac12>-1$，即$N_3>N_1>N_2$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$N_3=\\frac12$、$N_1=-\\frac12$、$N_2=-1$，依序由大到小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$N_1$和$N_2$的順序錯了，$-\\frac12$比$-1$大。這可能是只比較絕對值。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$N_3$是唯一的正數，應該最大，不會排在最後。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$N_2=-1$是三者中最小的，不是最大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$N_2=-1$最小，$N_3=\\frac12$最大，順序不合。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "比較負數時只看絕對值，把$-1$當成比$-\\frac12$大。另外，角動量要記得乘上半徑：軌道越大，速率越小，但角動量越大。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "均勻受熱時，物體像照片放大一樣，各部分的長度依相同比例變大，連空隙也一起放大。",
+      "steps": [
+        "均勻加熱時，零件每一段長度都增加相同的比例，形狀不變。",
+        "銅棒的直徑$d$和圓環的半徑$R$都變大。",
+        "間隙$x$可以想成「被挖掉的那一小段銅」原本的長度。這一小段若還在，也會按相同比例變長，所以間隙也變大。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。銅受熱會膨脹，三個長度都會改變。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。間隙不會被膨脹的銅填滿。圓環變大時，兩個端面跟著圓周一起散開，$x$也增加。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。圓環受熱後整體放大，$x$和$R$都增加。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。銅棒的直徑也會膨脹，$d$增加。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。整個零件等比例放大，$x$、$R$、$d$都增加。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為銅往間隙的方向伸長，所以$x$變小。膨脹是整體等比例放大，孔洞和縫隙也會變大，和鐵環加熱後更容易套進去是同樣的道理。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "理想氣體分子的平均動能只由絕對溫度決定，和體積無關。",
+      "steps": [
+        "分子平均動能$\\frac12m{v_\\mathrm{rms}}^2=\\frac32kT$，所以$v_\\mathrm{rms}=\\sqrt{\\frac{3kT}{m}}\\propto\\sqrt T$。",
+        "溫度變成4倍，方均根速率變成$\\sqrt4=2$倍，是$2v_0$。",
+        "體積改變會影響壓力（這裡變成8倍），不會影響此溫度下的方均根速率。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。溫度升高，分子的速率應該變大，不會變成一半。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。溫度變成4倍，速率不可能不變。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$v_\\mathrm{rms}\\propto\\sqrt T$，$\\sqrt{\\frac{4T_0}{T_0}}=2$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。4倍是分子平均動能的倍率。速率是動能開根號，只有2倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。8倍是壓力的倍率：$P=\\frac{nRT}{V}$，$\\frac{4}{1/2}=8$，不是速率的倍率。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "忘了開根號而選(D)，或把體積也算進去。題目給體積是干擾條件。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "題目問「不正確」的做法。電阻檔靠電表內部的電池供電，量電阻前一定要讓待測物離開電源。",
+      "steps": [
+        "量電阻：先歸零，待測導線要斷電，並和電路分開。",
+        "量電壓：電表和待測元件並聯，用電壓檔。",
+        "量電流：電表和電路串聯，用電流檔。",
+        "逐項檢查，只有(B)在導線接著電源時使用電阻檔，讀數沒有意義，還可能燒壞電表。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "不選。這個做法正確。指針式三用電表選好電阻檔後，要先把兩支量測棒短路，把指針調到零歐姆。"
+        },
+        "B": {
+          "select": true,
+          "reason": "要選。這個做法不正確。電阻檔使用電表內部的電池，導線接著電源時會有外加的電流，讀數錯誤，也可能損壞電表。應該先切斷電源、拆下導線再量。"
+        },
+        "C": {
+          "select": false,
+          "reason": "不選。這個做法正確。電壓檔的內電阻很大，和電源並聯就能讀出輸出電壓。"
+        },
+        "D": {
+          "select": false,
+          "reason": "不選。這個做法正確。由$I=\\frac VR$可以估計電流，再判斷磁場是否足夠使指針偏轉。"
+        },
+        "E": {
+          "select": false,
+          "reason": "不選。這個做法正確。電流檔要串聯在電路中，才能量到通過迴路的電流。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "沒注意題目問的是「不正確」，看到(A)正確就選了。另外記住：電流檔的內電阻很小，不可以直接和電源並聯。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "長直導線的磁場$B=\\frac{\\mu_0I}{2\\pi r}$，$r$是到導線的垂直距離，題目問的位置是電線正下方1.5公尺。",
+      "steps": [
+        "$B=\\frac{4\\pi\\times10^{-7}\\times150}{2\\pi\\times1.5}=2.0\\times10^{-5}\\ \\mathrm{T}$。",
+        "和地球磁場相比：$\\frac{2.0\\times10^{-5}}{0.5\\times10^{-4}}=0.4$倍。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。比正確值大100倍。檢查$10$的次方：$2.0\\times10^{-5}\\ \\mathrm{T}$比$5\\times10^{-5}\\ \\mathrm{T}$小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。比正確值大10倍，是$10$的次方弄錯。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。電線在該處的磁場是$2.0\\times10^{-5}\\ \\mathrm{T}$，是地球磁場的0.4倍。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。比正確值小10倍，是$10$的次方弄錯。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。比正確值小100倍，是$10$的次方弄錯。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把$r$代成電線離地面的高度3公尺，會得到0.2倍。題目問的是電線下方1.5公尺處，$r=1.5\\ \\mathrm{m}$，離地高度用不到。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "single",
+      "key_idea": "雙狹縫相鄰亮紋間距$\\Delta x=\\frac{\\lambda L}{d}$。放進水中，光的波長變短，條紋跟著變密。",
+      "steps": [
+        "光進入水中，頻率不變，波速變成$\\frac cn$，波長變成$\\frac{\\lambda}{n}$。",
+        "$d$與$L$不變，條紋間距和波長成正比。",
+        "$\\frac{x_2}{x_1}=\\frac{\\lambda/n}{\\lambda}=\\frac1n=\\frac34$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。條紋在水中會變密，比值不會大於1；$\\frac32$也和水的折射率$\\frac43$無關。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是把折射率乘上去。波長在水中是變短，要除以$n$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。波長在水中變短，條紋間距不會維持不變。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。波長變成$\\frac34$倍，條紋間距也變成$\\frac34$倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\frac23$對應折射率$\\frac32$的介質，水的折射率是$\\frac43$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為顏色（頻率）不變，條紋就不變。條紋間距由波長決定，換介質時頻率不變，但波長會改變。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "single",
+      "key_idea": "兩個斜面互相平行，中間的介質像一塊平行板。光穿過後方向和原來平行，只會側向平移，所以從右側水平射出。",
+      "steps": [
+        "光垂直射入左側鉛直面，不偏折，水平前進到第一個斜面。",
+        "設玻璃折射率$n_1$、中間介質$n_2$、入射角$\\theta_1$：$n_1\\sin\\theta_1=n_2\\sin\\theta_2$。",
+        "第二個斜面和第一個平行，入射角也是$\\theta_2$：$n_2\\sin\\theta_2=n_1\\sin\\theta_3$，所以$\\theta_3=\\theta_1$，光回到水平方向。",
+        "水平光線垂直射出右側鉛直面，不再偏折，所以只可能是水平的4、5、6。",
+        "是哪一條由$n_2$決定：$n_2=n_1$時不偏移，是5；$n_2>n_1$時在介質內偏向上方，是4；$n_2<n_1$時偏向下方，是6。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這三條都斜向上。光最後垂直通過右側鉛直面，方向必須是水平。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。三條都是水平線，分別對應中間介質折射率大於、等於、小於玻璃的情形。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這三條都斜向下，和「出射光平行入射光」不合。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。只有4是水平線，1和7是斜的，不可能。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。只有6是水平線，3和9是斜的，不可能。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只想到「經過三稜鏡會偏向底邊」。這裡有兩塊倒置的三稜鏡，第二塊把第一塊造成的偏折完全抵消，只留下上下平移。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "single",
+      "key_idea": "兩端開口的管，基音波長是管長的2倍。一端封閉的管只有奇數倍頻率，第一泛音是基音的3倍頻。",
+      "steps": [
+        "長笛（兩端開口）的基音：$L_1=\\frac{\\lambda}{2}$，$f=\\frac{v}{2L_1}$。",
+        "單簧管（一端封閉）的基音：$f=\\frac{v}{4L_2}$；第一泛音是下一個可以形成的駐波，$f=\\frac{3v}{4L_2}$。",
+        "兩頻率相同：$\\frac{v}{2L_1}=\\frac{3v}{4L_2}$，得$\\frac{L_1}{L_2}=\\frac{4}{6}=\\frac23$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。若$L_1=\\frac12L_2$，長笛的基音是$\\frac{v}{L_2}$，等於單簧管基音的4倍，但閉管只有奇數倍頻率。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$L_1=\\frac{\\lambda}{2}$，$L_2=\\frac{3\\lambda}{4}$，比值是$\\frac23$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac34$是單簧管管長和波長的比，不是兩管長的比。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\frac43$是波長和單簧管管長的比，不是兩管長的比。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是單簧管長度為長笛的幾倍，比值寫反了。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為第一泛音一定是基音的2倍頻。閉管只有1、3、5倍等奇數倍頻率，第一泛音是3倍頻。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "single",
+      "key_idea": "電子碰撞時，氫原子只能吸收恰好等於能階差的能量，剩下的留給電子。先看12.3 eV最多能激發到哪一階。",
+      "steps": [
+        "各能階：$E_1=-13.6$、$E_2=-3.4$、$E_3\\approx-1.51$、$E_4=-0.85\\ \\mathrm{eV}$。",
+        "由基態激發需要的能量：到$n=2$是10.2 eV，到$n=3$是12.09 eV，到$n=4$是12.75 eV。",
+        "電子的動能12.3 eV大於12.09 eV、小於12.75 eV，最高只能激發到$n=3$。",
+        "可能發出的光子：$3\\to1$是12.09 eV，$2\\to1$是10.2 eV，$3\\to2$是$3.4-1.51\\approx1.9\\ \\mathrm{eV}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。接近$4\\to3$的0.66 eV，但電子能量不足以把原子激發到$n=4$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。1.5 eV是$n=3$的游離能，不是$n=3$以下任何兩個能階的差。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$n=3$躍遷到$n=2$，光子能量約1.9 eV。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這是入射電子的動能。氫原子只能吸收12.09 eV，發出的光子不會有12.3 eV。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。接近$4\\to1$的12.75 eV，已經大於電子的動能，不可能發生。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為電子的動能要「剛好等於」能階差才能激發，那是吸收光子的情形。用電子碰撞時，動能只要大於或等於能階差就可以，多餘的能量留給電子。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "single",
+      "key_idea": "磁場中圓周運動的半徑$r=\\frac{p}{qB}$，電量相同時，動量和半徑成正比。再用動量守恆求甲的動量，要注意方向。",
+      "steps": [
+        "磁力提供向心力：$qvB=\\frac{mv^2}{r}$，得$p=mv=qBr$。",
+        "乙、丙的電量大小與磁場都相同，$p_{\\text{乙}}:p_{\\text{丙}}=R_{\\text{乙}}:R_{\\text{丙}}=5:3$。",
+        "由圖7，乙、丙在分裂點的切線方向都向下，和甲的運動方向相同。兩者往相反方向彎，是因為電性相反。",
+        "分裂瞬間動量守恆，三個動量在同一方向：$p_{\\text{甲}}=p_{\\text{乙}}+p_{\\text{丙}}=8$份。",
+        "所以$p_{\\text{甲}}:p_{\\text{乙}}:p_{\\text{丙}}=8:5:3$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。乙和丙是5比3，兩者起始方向相同，甲是兩者相加得8。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。乙和丙寫反了。乙的半徑較大，動量較大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。甲用相減得到2。這要乙、丙起始時方向相反才成立，但圖中兩者起始都向下。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。乙和丙寫反了，甲也不該用相減。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。半徑不同，乙和丙的動量就不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到乙往左、丙往右彎，就把動量相減。往左右彎是進入磁場之後的事；比較動量守恆時，要看分裂瞬間的切線方向，兩者都向下。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "key_idea": "$R_2$和$R_\\mathrm{L}$並聯，電壓同為25 V。通過$R_1$的電流會在接點分成兩路。",
+      "steps": [
+        "$R_1$兩端的電壓是$100-25=75\\ \\mathrm{V}$。",
+        "通過$R_1$的電流：$I_1=\\frac{75}{75}=1.0\\ \\mathrm{A}$。",
+        "負載分走$900\\ \\mathrm{mA}=0.90\\ \\mathrm{A}$，通過$R_2$的電流是$1.0-0.90=0.10\\ \\mathrm{A}$。",
+        "$R_2=\\frac{25}{0.10}=250\\ \\Omega$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這是沒接負載時的分壓結果，也是$R_2$和$R_\\mathrm{L}$並聯後的等效電阻，不是$R_2$本身。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。若$R_2=75\\ \\Omega$，通過它的電流是$\\frac{25}{75}\\approx0.33\\ \\mathrm{A}$，加上負載的0.90 A，超過$R_1$的1.0 A。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是整個電路的等效電阻$\\frac{100}{1.0}$，不是$R_2$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。若$R_2=175\\ \\Omega$，通過它的電流約0.14 A，加上0.90 A，不等於1.0 A。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。通過$R_2$的電流是0.10 A，$\\frac{25}{0.10}=250\\ \\Omega$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "忽略負載，直接用$\\frac{R_2}{R_1+R_2}=\\frac{25}{100}$算出25 Ω。接上負載後，$R_1$和$R_2$的電流不再相同，不能當成單純的串聯。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "質點隨圓盤轉動而沒有相對滑動，靠靜摩擦力當向心力。靜摩擦力指向圓心，和速度垂直，所以不作功。",
+      "steps": [
+        "質點和圓盤一起轉，兩者沒有相對滑動，摩擦力是靜摩擦力。",
+        "水平方向只有靜摩擦力，指向圓心，提供向心力。等角速度轉動時它和速度垂直，作功為零。",
+        "角速度越大，需要的向心力越大。角速度等於$\\omega$時，靜摩擦力達到最大值：$\\mu_\\mathrm{s}mg=mR\\omega^2$。",
+        "所以$\\mu_\\mathrm{s}=\\frac{R\\omega^2}{g}$，符合(E)的$\\mu_\\mathrm{s}\\le\\frac{R\\omega^2}{g}$，其他四項都不正確。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。沒有摩擦力就沒有向心力，質點不能跟著圓盤作圓周運動。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。質點和圓盤之間沒有相對滑動，是靜摩擦力，不是動摩擦力。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。靜摩擦力指向圓心，和質點的速度垂直，不作功。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。沒有相對滑動就沒有動摩擦力，更談不上作功。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。角速度超過$\\omega$就滑開，表示$\\omega$時已達最大靜摩擦力，$\\mu_\\mathrm{s}=\\frac{R\\omega^2}{g}$，等號包含在「小於或等於」之內。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「質點在運動」就認為是動摩擦力。要看的是質點「相對圓盤」有沒有滑動。也不要以為摩擦力一定作負功。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "依題意，$\\omega$是剛好不滑動的最大角速度，嚴格的結果是$\\mu_\\mathrm{s}=\\frac{R\\omega^2}{g}$。選項(E)寫成「小於或等於」，範圍較寬，但等號成立時敘述仍然成立，其他選項都不正確，所以選(E)。如果把$\\omega$看成「沒有滑動時的任意角速度」，會得到$\\mu_\\mathrm{s}\\ge\\frac{R\\omega^2}{g}$，那和題目給$\\omega$的意思不同。兩位解題者的答案和官方答案相同。"
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "type": "single",
+      "key_idea": "平均速率不超過70公里/小時，表示走完4.2公里至少要花的時間是固定的。先算出最後一段的距離與時間，再求末速。",
+      "steps": [
+        "最短允許時間：$\\frac{4.2}{70}=0.060$小時$=216$秒。",
+        "加速36秒：平均速率$\\frac{66+74}{2}=70$公里/小時，距離$70\\times\\frac{36}{3600}=0.70$公里。",
+        "等速60秒：距離$74\\times\\frac{60}{3600}\\approx1.233$公里。",
+        "剩下的距離$4.2-0.70-1.233\\approx2.267$公里，剩下的時間至少$216-36-60=120$秒。",
+        "減速段的平均速率最多是$\\frac{2.267}{120/3600}=68$公里/小時。",
+        "等減速的平均速率是初速和末速的平均：$\\frac{74+v}{2}=68$，$v=62$公里/小時。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。末速60時，全程平均約69.4公里/小時，沒有超速，但不是「最高」的末速。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。末速62時，減速段平均68公里/小時，全程平均剛好70公里/小時。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。末速64時，減速段平均69公里/小時，全程平均約70.6公里/小時，超過速限。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。末速66時，減速段平均70公里/小時，沒有補回前面以74公里/小時行駛超出的部分，全程平均約71.1公里/小時。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。末速68時，全程平均約71.7公里/小時，超過速限。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把各段的速率直接相加取平均。各段時間不同，平均速率要用「總距離除以總時間」。另一個捷徑：前36秒平均70，60秒超出4，要在最後120秒每小時少2公里才能補回，所以減速段平均是68。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "multi",
+      "key_idea": "把初速分成水平和鉛直兩個分量。水平方向等速，先由水平距離求出飛行時間，再算鉛直方向的位移。",
+      "steps": [
+        "$\\cos\\theta=\\frac45$、$\\sin\\theta=\\frac35$，$v_x=9.00\\times\\frac45=7.20\\ \\mathrm{m/s}$，$v_y=9.00\\times\\frac35=5.40\\ \\mathrm{m/s}$。",
+        "到籃框的時間：$t=\\frac{7.20}{7.20}=1.00\\ \\mathrm{s}$。",
+        "到最高點的時間：$\\frac{5.40}{10.0}=0.54\\ \\mathrm{s}$。",
+        "1.00秒內上升的高度：$5.40\\times1.00-\\frac12\\times10.0\\times1.00^2=0.40\\ \\mathrm{m}$，所以$h=3.05-0.40=2.65\\ \\mathrm{m}$。",
+        "通過籃框時$v_y=5.40-10.0=-4.60\\ \\mathrm{m/s}$，速率$\\sqrt{7.20^2+4.60^2}\\approx8.54\\ \\mathrm{m/s}$，小於$9.00\\ \\mathrm{m/s}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。重力對籃球作功，上升時動能變小、下降時動能變大。守恆的是力學能。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。籃框比出手點高0.40公尺，重力位能增加，動能減少，速率從9.00降到約8.54 m/s。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。到最高點的時間由鉛直分量決定，是$\\frac{5.40}{10.0}=0.54\\ \\mathrm{s}$。0.72是誤用水平分量$\\frac{7.20}{10.0}$的結果。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。水平方向等速，$\\frac{7.20\\ \\mathrm{m}}{7.20\\ \\mathrm{m/s}}=1.00\\ \\mathrm{s}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。1.00秒內淨上升0.40公尺，$h=3.05-0.40=2.65\\ \\mathrm{m}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用水平分量7.20去算到最高點的時間，誤選(C)。時間上兩個方向相同，但「何時到最高點」只由鉛直分量決定。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "聲波是力學波，要有介質才能傳播。聲速由介質決定，和音調、響度無關；頻率由聲源決定，換介質時不變。",
+      "steps": [
+        "反射：聲納發出聲波，碰到魚群反射回來，由來回時間推算距離。",
+        "換介質：頻率不變。水中聲速約$1500\\ \\mathrm{m/s}$，空氣中約$340\\ \\mathrm{m/s}$，由$\\lambda=\\frac vf$，進入空氣後波長變短。",
+        "月球上空幾乎是真空，聲波無法傳播。",
+        "同一空氣中，高音、低音、大聲、小聲的速率都相同，等距離就同時到達。",
+        "聲波波長約幾公分到幾公尺，和門窗、桌椅的大小相近，繞射明顯；可見光波長不到$10^{-6}\\ \\mathrm{m}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。聲納利用聲波的反射（回聲）定出魚群的位置。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。聲波從水進入空氣，速率變小、頻率不變，波長變短。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。聲波需要介質，月球上空沒有足夠的空氣可以傳聲。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。音調和響度都不影響聲速，兩人的聲音同時到達。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。障礙物或開口的大小和波長接近時，繞射才明顯。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把聲波和光波的規律弄混。光從水進入空氣時變快、波長變長；聲波相反，在水中比在空氣中快，進入空氣後波長變短。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACE",
+        "solver_a": "ACE",
+        "solver_b": "ACE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "物體在無窮遠時，像成在焦點上，這時像距等於焦距。透鏡能對焦的範圍，由像距可以調到多大決定。",
+      "steps": [
+        "無窮遠的物體成像在焦點，像距是可調範圍的最小值，所以$f=4.0\\ \\mathrm{mm}$。",
+        "物體越近，像距越大。像距最大是$4.5\\ \\mathrm{mm}$：$\\frac1p=\\frac1{4.0}-\\frac1{4.5}=\\frac1{36}$，$p=36\\ \\mathrm{mm}$。",
+        "所以物距在$36\\ \\mathrm{mm}$以上，都可以調到清楚對焦。",
+        "物距$4.0\\ \\mathrm{m}=4000\\ \\mathrm{mm}$時：$\\frac1q=\\frac1{4.0}-\\frac1{4000}$，$q\\approx4.004\\ \\mathrm{mm}$，和焦距幾乎一樣。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。感光元件上要成實像。凹透鏡對實際物體只能成虛像，所以鏡頭是凸透鏡。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。無窮遠的物體成像在焦點上，對應的像距是4.0 mm。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。單一凸透鏡對實際物體所成的實像一定是倒立的，手機再用程式把畫面轉正。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。物距36 mm時像距剛好是4.5 mm，物距更大時像距介於4.0 mm和4.5 mm之間，都能對焦。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。物距4.0 m時像距約4.004 mm。像距4.5 mm對應的是最近的物距36 mm。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為物體越近，透鏡要越靠近感光元件，因此把4.5 mm當成焦距。物距變小時像距變大，拍近物時透鏡要離感光元件遠一點。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BD",
+        "solver_a": "BD",
+        "solver_b": "BD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "冷次定律：應電流的磁場會反抗磁通量的改變。甲區域正進入磁場，乙區域正離開磁場，兩邊的應磁場方向相反，但受到的力都阻礙轉動。",
+      "steps": [
+        "鋁盤逆時針旋轉，磁鐵在轉軸正下方，這裡的鋁盤向右運動。",
+        "甲區域正進入磁場，射入紙面的磁通量增加，應磁場穿出紙面來反抗增加。",
+        "乙區域正離開磁場，射入紙面的磁通量減少，應磁場射入紙面來補充。",
+        "甲區域受磁鐵排斥，乙區域受磁鐵吸引，兩個力都向左，和這裡的運動方向相反，對轉軸產生順時針的力矩，使鋁盤減速。",
+        "鋁盤的轉動動能經由磁力作負功變成電能，再變成熱能。熱能是能量轉換的結果，不是減速的原因。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。進入磁場的磁通量增加，應磁場和原磁場反向，穿出紙面。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。離開磁場的磁通量減少，應磁場和原磁場同向，射入紙面。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。磁場對兩區域應電流的作用力都阻礙運動，合起來是使鋁盤減速的淨力矩。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。使鋁盤減速的是磁力產生的力矩。熱能是動能經應電流轉換後的結果，不是原因。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。小空洞切斷渦電流的路徑，應電流變小，受到的磁力變小，減速效果比實心鋁盤差。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為甲、乙的應磁場方向相反，所以磁力會互相抵消。方向相反的應磁場，造成一推一拉，兩個力都和運動方向相反，效果是相加的。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AC",
+        "solver_a": "AC",
+        "solver_b": "AC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "分兩段處理：下滑時力學能守恆，求出甲碰撞前的速率；碰撞時動量守恆，彈性碰撞再加上「接近速率等於分離速率」。",
+      "steps": [
+        "下滑：$3mgh=\\frac12(3m){v_0}^2$，得$v_0=\\sqrt{2gh}$。",
+        "動量守恆：$3mv_0=3mv_{\\text{甲}}+mv_{\\text{乙}}$。",
+        "彈性碰撞：$v_{\\text{乙}}-v_{\\text{甲}}=v_0$。",
+        "解聯立：$v_{\\text{甲}}=\\frac12v_0$，$v_{\\text{乙}}=\\frac32v_0$。",
+        "代入$v_0$：$v_{\\text{甲}}=\\frac12\\sqrt{2gh}=\\sqrt{\\frac{gh}{2}}$，$v_{\\text{乙}}=\\frac32\\sqrt{2gh}=3\\sqrt{\\frac{gh}{2}}$。",
+        "檢查動能：$\\frac12(3m)\\frac{gh}{2}+\\frac12m\\frac{9gh}{2}=3mgh$，和碰撞前相同。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "取向右為正。甲沿光滑曲面下滑，力學能守恆：$3mgh=\\frac12(3m){v_0}^2$，碰撞前甲的速率$v_0=\\sqrt{2gh}$。碰撞時動量守恆：$3mv_0=3mv_{\\text{甲}}+mv_{\\text{乙}}$。正面彈性碰撞，分離速率等於接近速率：$v_{\\text{乙}}-v_{\\text{甲}}=v_0$。解得$v_{\\text{甲}}=\\frac{v_0}{2}=\\sqrt{\\frac{gh}{2}}$，$v_{\\text{乙}}=\\frac{3v_0}{2}=3\\sqrt{\\frac{gh}{2}}$，兩者都向右。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "由力學能守恆得到碰撞前$v_0=\\sqrt{2gh}$"
+            },
+            {
+              "points": 1,
+              "text": "列出動量守恆$3mv_0=3mv_{\\text{甲}}+mv_{\\text{乙}}$"
+            },
+            {
+              "points": 1,
+              "text": "列出彈性碰撞的條件（動能守恆，或分離速率等於接近速率）"
+            },
+            {
+              "points": 1,
+              "text": "得到$v_{\\text{甲}}=\\sqrt{\\frac{gh}{2}}$、$v_{\\text{乙}}=3\\sqrt{\\frac{gh}{2}}$，等價的寫法都可以，例如$\\frac12\\sqrt{2gh}$與$\\frac32\\sqrt{2gh}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "以為彈性碰撞就會「交換速度」，寫成甲停下來、乙以$v_0$前進。那只有兩物體質量相等時才成立，這題甲的質量是乙的3倍。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$v_{\\text{甲}}=\\sqrt{\\frac{gh}{2}}$，$v_{\\text{乙}}=3\\sqrt{\\frac{gh}{2}}$",
+        "solver_b": "$v_{\\text{甲}}=\\sqrt{\\frac{gh}{2}}$，$v_{\\text{乙}}=3\\sqrt{\\frac{gh}{2}}$，兩者都向右",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "（a）乙接觸彈簧到彈簧恢復自然長度，剛好是簡諧運動的半個週期，而且乙回到原來的位置，所以甲在這段時間等速前進的距離就是$r$。（b）最大壓縮時乙的速度為零，用功能定理求彈力作的功，再用乙的動能全部變成彈性位能求壓縮量。",
+      "steps": [
+        "（a）碰撞後甲以$v_{\\text{甲}}=\\sqrt{\\frac{gh}{2}}$在光滑地面上等速向右。",
+        "乙和彈簧接觸期間是簡諧運動，週期$T=2\\pi\\sqrt{\\frac mk}$。",
+        "從自然長度壓縮到最短，再回到自然長度，經過$\\frac T2=\\pi\\sqrt{\\frac mk}$。",
+        "彈簧恢復自然長度時，乙的位置和剛接觸時相同。這時甲恰好碰到乙，所以甲走的距離等於$r$（圖12的$r$是甲右緣到乙左緣的距離，不必再扣掉物體的大小）。",
+        "$r=v_{\\text{甲}}\\times\\frac T2=\\sqrt{\\frac{gh}{2}}\\times\\pi\\sqrt{\\frac mk}=\\pi\\sqrt{\\frac{mgh}{2k}}$。",
+        "（b）由第1小題，碰撞後$v_{\\text{乙}}=3\\sqrt{\\frac{gh}{2}}$，在光滑地面上速率不變。剛接觸彈簧時，乙的動能$\\frac12m{v_{\\text{乙}}}^2=\\frac12m\\times\\frac{9gh}{2}=\\frac94mgh$。",
+        "到最大壓縮量時，乙的速度為零，動能為零。",
+        "水平方向只有彈力作功，$W=0-\\frac94mgh=-\\frac94mgh$。",
+        "設最大壓縮量為$A$：$\\frac12kA^2=\\frac94mgh$，$A^2=\\frac{9mgh}{2k}$，$A=3\\sqrt{\\frac{mgh}{2k}}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "answer": "乙接觸彈簧後作簡諧運動，由自然長度壓縮到最大再恢復到自然長度，經過半個週期：$t=\\frac T2=\\pi\\sqrt{\\frac mk}$。此時乙回到剛接觸彈簧時的位置。甲在這段時間以$v_{\\text{甲}}=\\sqrt{\\frac{gh}{2}}$等速前進，恰好碰到乙，所以甲前進的距離就是$r$：$r=v_{\\text{甲}}t=\\sqrt{\\frac{gh}{2}}\\times\\pi\\sqrt{\\frac mk}=\\pi\\sqrt{\\frac{mgh}{2k}}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明乙與彈簧接觸的時間是半個週期$\\pi\\sqrt{\\frac mk}$"
+            },
+            {
+              "points": 1,
+              "text": "說明乙回到原位置，所以甲以$v_{\\text{甲}}$等速走過的距離等於$r$"
+            },
+            {
+              "points": 1,
+              "text": "得到$r=\\pi\\sqrt{\\frac{mgh}{2k}}$，等價的寫法都可以，例如$\\pi\\sqrt{\\frac mk}\\sqrt{\\frac{gh}{2}}$"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "answer": "由第1小題，乙剛接觸彈簧時的速率是$v_{\\text{乙}}=3\\sqrt{\\frac{gh}{2}}$，最大壓縮時速率為零。由功能定理，彈力對乙作的功等於乙的動能變化：$W=0-\\frac12m{v_{\\text{乙}}}^2=-\\frac94mgh$，負號表示彈力和乙的位移方向相反。乙減少的動能全部變成彈性位能：$\\frac12kA^2=\\frac94mgh$，最大壓縮量$A=3\\sqrt{\\frac{mgh}{2k}}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明最大壓縮時乙的速率為零，並使用功能定理或力學能守恆"
+            },
+            {
+              "points": 1,
+              "text": "得到彈力作功$W=-\\frac94mgh$，負號正確（或寫量值$\\frac94mgh$並說明彈力作負功）"
+            },
+            {
+              "points": 1,
+              "text": "得到最大壓縮量$3\\sqrt{\\frac{mgh}{2k}}$，等價的寫法都可以，例如$\\frac32\\sqrt{\\frac{2mgh}{k}}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "（a）用整個週期$2\\pi\\sqrt{\\frac mk}$去算，或用兩物體的相對速率去乘。乙只壓在彈簧上半個週期，而且回到原位置，所以只要看甲自己走了多遠。（b）漏掉負號。壓縮過程中彈力向左、乙的位移向右，彈力對乙作負功。另外，要用乙碰撞後的速率，不是$\\sqrt{2gh}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（a）$r=\\pi\\sqrt{\\frac{mgh}{2k}}$；（b）$W=-\\frac94mgh$；最大壓縮量$3\\sqrt{\\frac{mgh}{2k}}$",
+        "solver_b": "（a）$r=\\pi\\sqrt{\\frac mk}\\sqrt{\\frac{gh}{2}}=\\pi\\sqrt{\\frac{mgh}{2k}}$；（b）$W=-\\frac94mgh$；最大壓縮量$3\\sqrt{\\frac{mgh}{2k}}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "等電位線實驗要讓電極之間有微弱電流通過，再找出兩點電位相同的位置。已有電極、探針、電源、導線、方格紙，缺的是導電的介質和判斷等電位的儀器。",
+      "steps": [
+        "電極之間要有能導電的介質：在淺的塑膠水盤裡裝水（或稀薄的食鹽水），或使用導電紙。",
+        "要判斷兩支探針的電位是否相同：用檢流計。指針不偏轉，就表示沒有電流、兩點等電位。",
+        "也可以用伏特計或三用電表的電壓檔，找出和參考點的電位差為零（或讀數相同）的點。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "（一）導電的介質：透明的塑膠淺水盤和自來水（或稀薄的食鹽水），也可以改用導電紙。（二）檢流計，用來判斷兩支探針的位置是否等電位；也可以用伏特計或三用電表的電壓檔代替。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "列出導電介質，例如淺水盤和水、稀食鹽水，或導電紙（水盤和水合起來算這一項）"
+            },
+            {
+              "points": 1,
+              "text": "列出能判斷電位是否相同的儀器，例如檢流計、伏特計或三用電表"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "列出題目已經給的器材（電源、導線、探針、方格紙），或寫安培計而沒說明用途。這個實驗要比較的是「電位」，最常用檢流計看有沒有電流。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "導電介質（淺水盤加水，或導電紙）；檢流計（或伏特計）",
+        "solver_b": "檢流計（或伏特計、三用電表）；盛有稀食鹽水或自來水的淺水槽（或導電紙）",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 28,
+      "type": "constructed",
+      "key_idea": "兩支探針接在檢流計兩端，指針不偏轉就表示兩點等電位。把等電位的點連起來是等電位線，和它處處垂直的線是電力線。",
+      "steps": [
+        "把一支探針固定在某一點A，另一支探針在附近移動。",
+        "檢流計指針歸零（不偏轉）時，兩點的電位相同，把這一點的位置記在方格紙上。（若用伏特計，可把一支探針接在負極，找出讀數相同的各點。）",
+        "繼續移動，找出數個和A等電位的點，連成平滑曲線，就是一條等電位線。",
+        "把固定的探針換到其他位置重複，得到一組等電位線。",
+        "電力線和等電位線處處垂直，由高電位指向低電位，照這個規則畫出平滑曲線。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "找等電位線：將兩支探針分別接到檢流計的兩端。先把探針1固定在兩電極之間的一點，再移動探針2，當檢流計的指針不偏轉時，兩探針的位置電位相同，把該點的坐標記在方格紙上。繼續移動探針2，找出數個檢流計讀數為零的點，連成平滑曲線，就是一條等電位線。改變探針1的位置，重複以上步驟，得到數條等電位線。畫電力線：電力線和等電位線處處互相垂直，由正極（高電位）指向負極（低電位）。從正極表面出發，畫出和每一條等電位線都垂直相交的平滑曲線，並標上箭頭。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明固定一支探針、移動另一支，以檢流計不偏轉（或電壓相同）判斷等電位"
+            },
+            {
+              "points": 1,
+              "text": "說明記下數個等電位的點並連成平滑曲線，改變位置重複，得到數條等電位線"
+            },
+            {
+              "points": 1,
+              "text": "說明電力線和等電位線處處垂直，由高電位（正極）指向低電位（負極）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「把點連起來」，沒有寫怎麼判斷這些點等電位；或把電力線的方向畫反。電力線一定由高電位指向低電位。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "一支探針固定、另一支移動，找檢流計不偏轉的點連成等電位線，換位置重複；電力線處處垂直等電位線，由高電位指向低電位",
+        "solver_b": "固定一支探針、移動另一支，找檢流計不偏轉的點連成等電位線，換參考點重複；電力線處處垂直等電位線，由正極指向負極",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "constructed",
+      "key_idea": "兩圓柱帶等量異性電荷，俯視圖上的圖形和兩個異性點電荷的電場相似。畫圖時守住三個規則：電力線垂直電極表面、電力線不相交、電力線和等電位線處處垂直。",
+      "steps": [
+        "電力線（實線）由左邊的正極表面垂直射出，到右邊的負極表面垂直進入，箭頭由左指向右。",
+        "兩圓心連線上的電力線是直線；上、下方的電力線向外彎成弧形，上下對稱。",
+        "兩電極外側也有電力線，先向外再繞回另一極，有些會超出紙面。",
+        "等電位線（虛線）：兩圓柱連線的垂直平分線是一條直線，左右各有包圍圓柱的封閉曲線。",
+        "每條封閉曲線都偏向外側：靠近另一極的一側較密，背對的一側較疏。兩圓柱之間電力線也較密，表示電場較強。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "作圖（本站示範，用文字描述）：以兩圓心的連線為水平軸。電力線用實線，從左圓柱（＋）的表面垂直射出，箭頭離開左圓柱；中間一條沿水平軸直線到右圓柱（−），上、下各數條向外彎成弧形，垂直進入右圓柱表面。左圓柱左側射出的電力線先向左再往上、下繞開，右圓柱右側有對應的電力線由外側進入。等電位線用虛線：在兩圓柱正中間畫一條鉛直直線，左右兩邊各畫數條包圍圓柱的封閉曲線，靠近圓柱時接近圓形，越往外越大，並偏向外側，在兩圓柱之間較密。整張圖上下對稱、左右對稱，每個交點處實線和虛線互相垂直，電力線彼此不相交。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "電力線由左圓柱射出、進入右圓柱，方向正確，彼此不相交，中央直線、上下對稱彎曲"
+            },
+            {
+              "points": 1,
+              "text": "等電位線是包圍兩圓柱的封閉曲線，中間是一條鉛直直線，左右對稱"
+            },
+            {
+              "points": 1,
+              "text": "電力線和等電位線處處垂直，電力線也垂直圓柱表面，並用實線、虛線區分"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把等電位線畫成穿過兩電極的曲線，或讓電力線從圓柱表面斜著射出。金屬電極本身是等電位體，電力線一定和表面垂直。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "實線由左圓柱垂直射出、彎向右圓柱垂直進入；虛線與之正交，中垂線為直線，其餘為包圍各圓柱的封閉曲線；上下、左右對稱",
+        "solver_b": "實線由左圓柱垂直射出、垂直進入右圓柱，中央為直線、其餘向外彎；虛線與實線正交，正中央為中垂線，兩側為包圍各圓柱的封閉曲線；上下、左右對稱",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "constructed",
+      "key_idea": "把兩種已知的圖形接起來：靠近長條形電極時像平行板，電力線垂直表面、接近平行；靠近圓柱時像點電荷，電力線從各方向集中到圓柱。",
+      "steps": [
+        "長條的右側表面是等電位面，電力線由它垂直射出，方向向右。",
+        "圓柱的表面也是等電位面，電力線要垂直進入，也就是指向圓心。",
+        "正中間的一條是水平直線；上半部的電力線先向右再往下彎，下半部先向右再往上彎，全部集中到圓柱。",
+        "長條中段附近的電力線較疏，圓柱附近較密，表示圓柱附近的電場較強。",
+        "長條兩端附近的電力線向外鼓出，再彎向圓柱；部分電力線會繞到圓柱的右側進入。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "作圖（本站示範，用文字描述）：電力線用實線加箭頭，從左邊長條（＋）的右側表面垂直射出，方向向右。中央的一條是水平直線，直接進入圓柱（−）的左側。中央以上的電力線先水平向右，再逐漸向下彎；中央以下的先水平向右，再逐漸向上彎；最後都垂直進入圓柱表面。長條上、下兩端射出的電力線向外鼓出，繞得較遠，有些從圓柱的上、下方或右側進入。整張圖上下對稱，電力線彼此不相交；靠近長條中段較疏、接近平行，靠近圓柱處較密。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "電力線由長條表面垂直射出，箭頭由長條指向圓柱，靠近長條處接近平行"
+            },
+            {
+              "points": 1,
+              "text": "電力線向圓柱集中並垂直進入圓柱表面，上下對稱、不相交，圓柱附近較密"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把所有電力線畫成從長條直接連到圓心的斜直線。這樣在長條表面就不垂直了；電力線離開長條時要先水平，再慢慢彎向圓柱。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "電力線由長條表面垂直射出、向右漸彎並集中，垂直進入圓柱表面；中央為直線，上下對稱，近圓柱處較密",
+        "solver_b": "電力線由左長條表面垂直射出，近長條處大致平行，向右彎曲會聚，垂直進入右圓柱表面；中央為直線，上下對稱，近圓柱處較密",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

@@ -11,6 +11,7 @@
  * localStorage 在無痕模式、被封鎖的網站資料或某些內嵌瀏覽器裡會丟例外，讀寫一律包 try/catch：
  * 存不進去仍然可以練習（紀錄留在記憶體），只是重新整理後會忘記做過哪些。
  */
+import type { TutorRef } from '@gsat/shared';
 import { useSyncExternalStore } from 'react';
 import type { PracticeSectionType, Tier } from '../../data/bank';
 import type { OpenStatus } from '../exams/scoring';
@@ -194,6 +195,23 @@ export function clearGroupRecords(h: PracticeHistory, key: string): PracticeHist
   delete hints[key];
   delete graded[key];
   return { ...h, hints, graded };
+}
+
+/** 題組最多改版到第幾版。「做過」看 uid 不看版本，單元題庫收的可能是別的版本；scripts/lib/past-paper.data.test.ts 會查夠不夠。 */
+export const MAX_GROUP_VERSION = 5;
+let seen: { of: PracticeHistory['done']; refs: ReadonlyMap<TutorRef, number> } | null = null;
+/** 做過的題組裡的每一題，用單元題庫的題目代號 → 交卷的毫秒。單元挑新題時用，只讀。 */
+export function practiceSeen(): ReadonlyMap<TutorRef, number> {
+  const { done } = getPracticeHistory();
+  if (seen?.of === done) return seen.refs;
+  const refs = new Map<TutorRef, number>();
+  for (const [uid, r] of Object.entries(done)) {
+    const at = Date.parse(r.at);
+    if (!(at > 0)) continue;
+    for (let v = 1; v <= Math.max(MAX_GROUP_VERSION, r.version); v += 1) for (let n = 1; n <= r.total; n += 1) refs.set(`bank:${uid}@${v}#${n}`, at);
+  }
+  seen = { of: done, refs };
+  return refs;
 }
 
 // ---------------------------------------------------------------------------

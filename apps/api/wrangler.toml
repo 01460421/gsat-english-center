@@ -148,6 +148,16 @@ AI_EFFORT_CHAT = "low"
 # 這一行是例外：src/config.ts 的程式預設固定是 off（[vars] 漏設時偏向關），不用跟著改（test/skeleton.test.ts）。
 AI_CHAT = "on"
 
+# AI 家教（docs/design/tutor.md）。家教的上課、出題、批改、提示、複習、計畫都在瀏覽器裡完成，不看下面兩行；兩行都只認 "on"、"admin"，
+#   其他任何值都當成關（fail closed）。src/config.ts 的程式預設固定是 off，不用跟著改（test/skeleton.test.ts）。
+# AI_TUTOR：學生在題目卡按「問 AI」時，聊天讀得到各科的單元題（§9）。另外要 AI_CHAT 對這位使用者開放；額度、60% 上限都和聊天共用，不另外花錢。
+#   目前是 "admin"：站主先用管理員帳號問過 20 則、逐則看過才改成 "on"（§11）。沒有用真模型測過。
+#   緊急關閉＝改成 "off" 推到 main：題目卡不能帶單元題問 AI，聊天其他部分照常；已經排隊的照常完成。
+AI_TUTOR = "admin"
+# TUTOR_SYNC：家教進度可以存到帳號（§8）。只要登入，不需要核准 AI。目前是 "off"：打開前要先改隱私權說明並升版，文字由站主核可。
+#   緊急關閉＝改回 "off"：不再收新的進度；學生仍然可以讀、刪除、匯出已經存的。
+TUTOR_SYNC = "off"
+
 # 作文範文（docs/design/model-essays.md §7.5；輸入或選一個作文題目，AI 寫出基礎版、穩健版、頂標版三篇範文）。
 # 只認 "on"、"admin"，其他任何值都當成關（fail closed）：
 #   off（關）／admin（只有管理員帳號能用，緊急時查問題用；公開的 /api/features 不透露）／on（開放給已核准的學生）

@@ -1,0 +1,941 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "cloze",
+ "overview": "綜合測驗給你一篇短文，中間挖掉五格，每格四個選項。它和詞彙題最大的不同是「有整篇文章可以用」：單字、片語、文法都會考，但很多答案要靠前後句才能確定。這個單元教你先分辨空格在考什麼，再到對的地方找線索，並用一次重讀抓出選錯的格子。",
+ "exam_focus": "看過 111–115 年試卷：每年都是第 11–20 題，共兩篇短文、每篇五格、每題 1 分，占 10 分。十篇短文填好答案後長約 190–240 字，分成二到四段，多半是說明文（114 年世界咖啡館那篇是用敘事講由來）：事物的由來（書鎮、點心、世界咖啡館）、現象的解釋（樹冠羞避、動暈症）、少見的工作（神祕客、人工叫醒服務）。依本站標註，50 格裡字義 13 格、片語 12 格、上下文 8 格、文法 7 格、搭配 6 格、轉折詞 4 格。50 格平均答對率 47%，其中 12 格選某個錯誤選項的人比選正解的還多，所以這一大題值得花時間練方法。",
+ "prerequisites": [
+  "認得第 1–4 級的常用單字，文章裡的線索才看得懂",
+  "能找出一句話的主要動詞（不熟的先看「句子結構」單元）",
+  "知道常用片語和動詞後面的介系詞（不熟的先看「搭配詞與片語」單元）",
+  "分得出 however、therefore、instead、in fact 各表示什麼關係（不熟的先看「轉折詞與連貫」單元）"
+ ],
+ "skills": [
+  {
+   "id": "gist",
+   "name": "抓主題與文章走向"
+  },
+  {
+   "id": "blank_type",
+   "name": "先分空格類型"
+  },
+  {
+   "id": "scope",
+   "name": "往前後句找線索"
+  },
+  {
+   "id": "word_choice",
+   "name": "依上下文選字"
+  },
+  {
+   "id": "phrase",
+   "name": "判斷片語與搭配"
+  },
+  {
+   "id": "link",
+   "name": "判斷句子之間的關係"
+  },
+  {
+   "id": "verb_form",
+   "name": "決定動詞形式"
+  },
+  {
+   "id": "refer",
+   "name": "處理關係詞與省略"
+  },
+  {
+   "id": "long_option",
+   "name": "選出最合上下文的長選項"
+  },
+  {
+   "id": "eliminate",
+   "name": "說出錯誤選項錯在哪裡"
+  },
+  {
+   "id": "review",
+   "name": "重讀、跳題與訂正"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "五個步驟做完一篇",
+   "body": "很多人讀到空格就停，馬上比四個選項。這樣只用到半句話。**先把句子讀完、填一個中文，再看選項**，線索會多很多。",
+   "points": [
+    "不會的格子先做記號，不要卡住。後面填好了，前面的線索也會變多。",
+    "五格填好後，一定從第一句重讀到最後。每格都選對時，整篇會是一個講得通的故事。"
+   ],
+   "skill": "gist",
+   "figure": {
+    "src": "figures/cloze/steps.svg",
+    "alt": "流程圖：讀第一句、讀到句點先填中文、分空格類型、指出線索再選、整篇重讀，共五步"
+   },
+   "table": null
+  },
+  {
+   "title": "先分類：這一格在考什麼",
+   "body": "看一眼四個選項就知道類型，**類型決定你要看哪裡**。同一個動詞的四種形式是文法題；四個不同的字、詞性相同，是字義題；四個連接用語，是轉折題。",
+   "points": [
+    "選項是片語或一小串字時，先看空格旁邊有沒有配對的名詞、介系詞。有，就當片語或搭配題；沒有，就當上下文題，去讀前後句。",
+    "字義、搭配、片語的界線不是絕對的。分不清楚時不用糾結，分類只是為了決定先看哪裡。",
+    "只有 7 格考文法。先找文法解釋再選字，是多數格子用不到的做法。",
+    "50 格裡有 27 格，四個選項全是兩個字以上，所以片語要整組認得。",
+    "圖中紅框是錯誤選項選答率高於正解的格子，六種類型裡，除了「上下文」，每一種都有。"
+   ],
+   "skill": "blank_type",
+   "figure": {
+    "src": "figures/cloze/grid.svg",
+    "alt": "111 到 115 年綜合測驗 50 格的類型與答對率方格圖，標出要讀鄰近句子的格子和錯誤選項選答率高於正解的格子"
+   },
+   "table": {
+    "head": [
+     "類型",
+     "格數",
+     "平均答對率",
+     "先看哪裡"
+    ],
+    "rows": [
+     [
+      "字義",
+      "13",
+      "47%",
+      "主詞、受詞，還有解釋它的那一句"
+     ],
+     [
+      "片語",
+      "12",
+      "43%",
+      "空格後面的名詞、介系詞"
+     ],
+     [
+      "上下文",
+      "8",
+      "51%",
+      "前一句和後一句"
+     ],
+     [
+      "文法",
+      "7",
+      "44%",
+      "主要動詞、時間詞"
+     ],
+     [
+      "搭配",
+      "6",
+      "55%",
+      "和它配對的名詞或動詞"
+     ],
+     [
+      "轉折詞",
+      "4",
+      "43%",
+      "空格前後兩句的關係"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "第一句沒有空格，先用它抓主題",
+   "body": "111–115 年十篇短文，**第一句都是完整的**。它會告訴你主題，也常透露後面怎麼走。讀完先猜走向，之後每一格都有方向。",
+   "points": [
+    "轉折處最值得停下來：Unfortunately、But、However、Centuries later 之後，方向會改變。",
+    "說明原因的文章常有兩派說法。看到 Some researchers…，就等著看 Others…。"
+   ],
+   "skill": "gist",
+   "figure": null,
+   "table": {
+    "head": [
+     "走向",
+     "常見順序",
+     "讀的時候要留意"
+    ],
+    "rows": [
+     [
+      "事物的由來",
+      "誰、何時、為什麼開始 → 遇到困難或改變 → 現在的樣子",
+      "過去和現在的時態、轉折的時間點"
+     ],
+     [
+      "現象的解釋",
+      "看到的現象 → 一種或多種原因 → 還不確定的事",
+      "因果方向、各派說法的不同"
+     ],
+     [
+      "做法或工作的介紹",
+      "是什麼 → 怎麼做 → 有什麼好處",
+      "代名詞指誰、步驟的目的"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "線索不只在空格前面",
+   "body": "依本站判讀，50 格裡約有 **20 格要讀鄰近的句子**才能確定。圖中是本站自編的短文（假設情境），三格的線索分別在後面、前一句和下一句。",
+   "points": [
+    "選項：1 (A) bored (B) late (C) lonely (D) absent；2 (A) rose (B) doubled (C) fell (D) mattered；3 (A) longer (B) darker (C) busier (D) quieter。答案是 late、fell、quieter。",
+    "第 1 格選 absent（缺席）的人只想到「沒有來」。下一句數的是 latecomers（遲到的人），不是缺席的人。",
+    "第 2 格選 rose（上升）的人漏掉 They were wrong。actually 也提醒你：結果和老師想的不同。",
+    "第 3 格選 busier 的人只想到下課人多，沒看引號裡的 Nobody runs or shouts。"
+   ],
+   "skill": "scope",
+   "figure": {
+    "src": "figures/cloze/clues.svg",
+    "alt": "一段關於學校不再打鐘的短文，三個空格各用一種顏色，並用同色底線標出對應的線索"
+   },
+   "table": null
+  },
+  {
+   "title": "字義題：找出「重複說一次」的地方",
+   "body": "重要的意思，作者常會換個說法再講一次，空格的意思就藏在那裡。先問：**文章裡哪幾個字和空格在說同一件事？**",
+   "points": [
+    "112 年第 19 題：後面說任務要三年、比去月球久得多，所以影響會更 severe（嚴重）。",
+    "111 年第 18 題：後面說 causing added stress，壓力又增加，所以問題 intensified（加劇）。41% 的人選 confronted（面對），那是人對問題做的事，不能說明問題變大。",
+    "四個中文都通時，把句子縮成「誰＋動詞＋什麼」再比一次。"
+   ],
+   "skill": "word_choice",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "最常失分的是認識的字",
+   "body": "答對率低的格子，選項常是 end、match、strike、difficult 這種簡單的字。**認識的字放進去很怪時，先想它有沒有別的用法，再決定要不要刪。**",
+   "points": [
+    "that’s where the similarities **end**：相似的地方就到此為止。後一句說每個小鎮都有自己的特色，所以是「結束」，不是「形成」。",
+    "a **difficult** customer：難應付的客人。後面說他無故和店員爭吵。看到神祕客就選 anonymous（匿名的），只抓到主題，沒用到句中的線索。",
+    "Motion sickness can **strike** suddenly：疾病「突然發作」。burst 是爆裂，不說病 burst。",
+    "cannot **match** the personal attention：「比不上」。match 當動詞可以是「和……一樣好」。",
+    "總分高的人也會錯：50 格裡有 11 格，連高分組的答對率都不到五成，包括 end、other than、match、strike、difficult、as such。想再進步，要補的是熟字和短用語的其他用法，不只是背更難的單字。"
+   ],
+   "skill": "word_choice",
+   "figure": {
+    "src": "figures/cloze/traps.svg",
+    "alt": "四題真題各選項的選答率長條圖：111 年第 13 題、113 年第 14 題、114 年第 16 題、113 年第 20 題，每題都有錯誤選項的選答率高於正解"
+   },
+   "table": null
+  },
+  {
+   "title": "片語題：看後面、看方向、看主詞",
+   "body": "片語題先看空格後面接什麼，再看誰是因、誰是果。**中文相近時，方向常常就是答案。**",
+   "points": [
+    "111 年第 16 題（答對率 21%）：前半句承認圓窗好看，but they actually 之後說真正的理由不是好看，所以是 for reasons other than aesthetics（美觀以外的理由）。except for 是「整體都成立，只扣掉一個例外」，這裡沒有整體可以扣。",
+    "112 年第 20 題：前面是 is often，後面是頭痛、噁心等症狀。is accompanied by＝伴隨著。40% 的人選 brought about，但被動要說 is brought about **by**，少了 by；意思也變成「由頭痛引起」，因果顛倒。",
+    "113 年第 11 題：to 不定詞說明他們買東西、用餐，目的是 pose as（假扮成）一般顧客。",
+    "115 年第 17 題：同一句說當時認為喝茶配食物不妥，後一句說幾百年後才開始供應點心，所以當時 had yet to develop（還沒發展）。"
+   ],
+   "skill": "phrase",
+   "figure": null,
+   "table": {
+    "head": [
+     "容易混淆的一組",
+     "差別",
+     "例句"
+    ],
+    "rows": [
+     [
+      "give rise to／arise from",
+      "引起／由……產生",
+      "Heavy rain gave rise to floods. The floods arose from heavy rain."
+     ],
+     [
+      "other than／except for",
+      "不是它，是別的／整體成立，只有它例外（前面有 no、any 時，兩者意思接近）",
+      "He quit for reasons other than money. The hall was empty except for one chair."
+     ],
+     [
+      "make up for／make up",
+      "彌補／組成、編造",
+      "Hard work can make up for a slow start. Women make up half of the team."
+     ],
+     [
+      "pose as／serve as",
+      "假扮成／當作、擔任",
+      "The thief posed as a repairman. This box serves as a table."
+     ],
+     [
+      "be accompanied by／be followed by",
+      "同時伴隨／接著發生",
+      "The fever was accompanied by a cough. The speech was followed by a dinner."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "轉折題：先說出兩句的關係",
+   "body": "先遮住空格，自己說：後一句是**相反、結果、換句話說、補充，還是舉例？**說完再找選項。只讀後一句，常常四個都通順。",
+   "points": [
+    "115 年第 11 題：前一句說人類會聚在一起交換消息，後一句說白犀牛也這麼做，這是「令人意外的發現」，用 it turns out。選 in other words 的人更多，但犀牛的事不是把前一句換個說法。",
+    "115 年第 19 題：as such 的意思是「正因為是這樣的東西」。份量做得小，本來就只是點到為止，所以最早被當成小點心。37% 的人選 by then（到那時），但這一段沒有說到哪個時間點，兩件事的關係是原因，不是先後。in that 後面要接完整子句，這裡接的是 were，也不行。",
+    "112 年第 15 題：研究了幾十年，還是沒有共識，兩件事相反，用 Despite。"
+   ],
+   "skill": "link",
+   "figure": null,
+   "table": {
+    "head": [
+     "用語",
+     "表示的關係",
+     "例句"
+    ],
+    "rows": [
+     [
+      "in other words",
+      "前後說同一件事",
+      "The shop is closed on Mondays; in other words, we cannot go today."
+     ],
+     [
+      "in fact",
+      "說出真相、加強前句",
+      "He looks strict. In fact, he is the kindest teacher here."
+     ],
+     [
+      "what is more",
+      "再加一個同方向的理由",
+      "The room is cheap. What is more, it is near the station."
+     ],
+     [
+      "even so",
+      "即使如此，結果還是相反",
+      "It rained all day. Even so, the market was crowded."
+     ],
+     [
+      "instead",
+      "不做前者，改做後者",
+      "They did not take a taxi. Instead, they walked."
+     ],
+     [
+      "thus／therefore",
+      "前因後果",
+      "The bridge was unsafe and was therefore closed."
+     ],
+     [
+      "it turns out",
+      "結果發現（常有點意外）",
+      "The noise, it turns out, came from a sleeping cat."
+     ],
+     [
+      "as such",
+      "正因為有這個身分或性質",
+      "The house is a historic site. As such, it cannot be torn down."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "動詞形式題：先數動詞，再看時間",
+   "body": "四個選項是同一個動詞的不同形式時，**先看句子缺不缺主要動詞，再談時態**。順序反過來，很容易兩步都錯。",
+   "points": [
+    "規則：主要動詞的數目＝連接詞的數目＋1。主要動詞是有時態的動詞，助動詞加動詞算一個；V-ing、to V、單獨的過去分詞（p.p.）都不算。who、which、what 這類引導子句的字也算連接詞。",
+    "兩個要小心的地方：and 只有在連接兩個動詞或兩個句子時才算；關係詞省略時，要把它補回來再數。三個動詞並列（A, B, and C）或用分號連接時，這個算法不適用，要直接看句子結構。",
+    "112 年第 18 題：our body fluids ______, shifting …。shifting 不是主要動詞，所以空格要填。前後都用現在式，選 redistribute。35% 的人選了過去式。",
+    "114 年第 11 題：站在 1995 年往後看，「後來會傳開」用 would spread（過去的未來）。",
+    "113 年第 16 題：because 後面說可調的鬧鐘已經發明了，這是「可以用」的理由，所以選 could have used＝當時可以用，其實沒有用。下一句再說明為什麼沒用：又貴又不可靠。42% 的人選 had hardly used（幾乎沒用過），意思像對的，卻和 because 的理由接不起來。",
+    "時間詞直接給答案的也有：111 年第 12 題 Since the 1970s → have been springing；111 年第 17 題 In the early days → used to be。"
+   ],
+   "skill": "verb_form",
+   "figure": {
+    "src": "figures/cloze/verb.svg",
+    "alt": "決策圖：先比較主要動詞與連接詞的數目，判斷空格是不是主要動詞，再分別決定時態語態或非限定形式"
+   },
+   "table": null
+  },
+  {
+   "title": "關係詞與省略：把少掉的字補回來",
+   "body": "看到 which、whom 前面有介系詞，或句子停在 do、don’t、is，就是有東西被搬走或省略了。**補回完整的句子，答案就出來。**",
+   "points": [
+    "113 年第 12 題：they are assigned **to** the stores → the stores **to which** they are assigned。介系詞由 assign 決定，和前面的名詞無關。",
+    "114 年第 18 題：One part **detects** that your body is moving, but the other parts ______. 要省略的是 detect，一般動詞用 don’t。43% 的人選 aren’t，因為離空格最近的動詞是 is moving。",
+    "進階：代替的助動詞也跟著時間和主詞變。She said she would call, and she **did**."
+   ],
+   "skill": "refer",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "長選項：選能接住前後句的那一個",
+   "body": "選項是一整串字時，四個通常文法都對，**單看一句也都通順**。決定答案的是前後文。",
+   "points": [
+    "先用一句中文說出上一句和下一句，再看哪個選項放在中間不會矛盾。",
+    "113 年第 13 題：下一句說用檢查表確保「一致」，所以前面要避免的是 personal bias（個人偏見），不是財務困難或種族衝突。",
+    "最後一格常是全文的收尾，要和整篇主題一致。115 年第 20 題的最後一句說食物只是體驗的一小部分，所以答案是「歡樂的社交活動」，不是「美食」。",
+    "112 年第 11 題：almost, but not quite, touches＝幾乎碰到、但沒有真的碰到。前一句說樹枝之間有縫隙。"
+   ],
+   "skill": "long_option",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "錯誤選項的四種樣子",
+   "body": "選完後練習說出另外三個錯在哪裡。說得出來，才是真的會。",
+   "points": [
+    "兩個選項難以取捨時，不要比「哪個比較順」，要比「哪個有線索支持」。"
+   ],
+   "skill": "eliminate",
+   "figure": null,
+   "table": {
+    "head": [
+     "樣子",
+     "為什麼吸引人",
+     "怎麼刪"
+    ],
+    "rows": [
+     [
+      "只和主題有關",
+      "看到神祕客就選「匿名的」",
+      "問：這一句的哪幾個字支持它？"
+     ],
+     [
+      "方向相反",
+      "字很熟，卻把變多看成變少",
+      "圈出 not、however、were wrong"
+     ],
+     [
+      "中文順、英文不配",
+      "中文都說「爆發」，就以為 burst、strike 都行",
+      "把主詞、動詞、受詞縮成一句"
+     ],
+     [
+      "只看到半句",
+      "前半句通，後半句就矛盾",
+      "讀到句點，再讀下一句"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時間與不會的題目",
+   "body": "建議兩篇合計控制在 10–12 分鐘。每題只有 1 分，**不要為一格花三分鐘**，後面還有一題 2 分的閱讀。",
+   "points": [
+    "還在打基礎的話，先求穩：50 格裡有 17 格答對率在 55% 以上，每年至少兩格，像 compete for、as well、physical condition。先把這種認得就會的格子拿到，再處理要推敲的。",
+    "第一次讀，會的先填，不會的在題號旁做記號。",
+    "第二次重讀時處理記號題。這時其他格已經填好，文章比較完整。",
+    "還是不會，就刪掉方向相反、和前後句矛盾的，再從剩下的選一個，不要空白。答錯不倒扣。"
+   ],
+   "skill": "review",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "訂正：記下「漏看哪裡」",
+   "body": "只把答案改成正確的，下次還是會錯。每錯一格，寫三件事：**考哪一類、線索是哪幾個字、我為什麼被騙。**",
+   "points": [
+    "累積十格左右，就看得出自己最常錯哪一類，再去補那個單元。"
+   ],
+   "skill": "review",
+   "figure": null,
+   "table": {
+    "head": [
+     "錯因",
+     "下次怎麼做",
+     "去哪個單元補"
+    ],
+    "rows": [
+     [
+      "線索在下一句，沒讀到",
+      "讀到空格後，多讀一句再選",
+      "從上下文判斷字義"
+     ],
+     [
+      "片語不認得",
+      "連同例句整組記下來",
+      "搭配詞與片語"
+     ],
+     [
+      "少了主要動詞沒發現",
+      "先數動詞和連接詞",
+      "句子結構；不定詞、動名詞與分詞"
+     ],
+     [
+      "時態看錯",
+      "圈出時間詞和前後句的動詞",
+      "時態與語態"
+     ],
+     [
+      "兩句關係說不出來",
+      "用中文說「所以、但是、也就是」",
+      "轉折詞與連貫"
+     ],
+     [
+      "關係詞前面的介系詞選錯",
+      "把先行詞（關係詞前面的名詞）放回子句",
+      "子句與關係詞"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "give rise to",
+   "formula": null,
+   "meaning": "引起、導致",
+   "condition": "後面接結果；114 年第 14 題的正解"
+  },
+  {
+   "term": "be accompanied by",
+   "formula": null,
+   "meaning": "伴隨著，和……同時出現",
+   "condition": "by 不能少；和「由……引起」不同"
+  },
+  {
+   "term": "pose as",
+   "formula": null,
+   "meaning": "假扮成",
+   "condition": "後面接身分；不是「擺姿勢」而已"
+  },
+  {
+   "term": "have yet to V",
+   "formula": null,
+   "meaning": "還沒有……",
+   "condition": "字面沒有 not，意思卻是否定"
+  },
+  {
+   "term": "other than",
+   "formula": null,
+   "meaning": "除了……以外的；不同於",
+   "condition": "for reasons other than beauty＝不是為了美觀，而是其他理由"
+  },
+  {
+   "term": "be meant to V",
+   "formula": null,
+   "meaning": "目的是、本來就是要",
+   "condition": "主詞是東西時，說的是設計的用意"
+  },
+  {
+   "term": "break free of",
+   "formula": null,
+   "meaning": "掙脫、不受……束縛",
+   "condition": "112 年第 16 題的 shoot free of 是同一個 free of"
+  },
+  {
+   "term": "exposure to",
+   "formula": null,
+   "meaning": "接觸到、暴露在",
+   "condition": "to 是介系詞，後面接名詞或 V-ing"
+  },
+  {
+   "term": "spell disaster / trouble",
+   "formula": null,
+   "meaning": "會帶來災難、麻煩",
+   "condition": "spell 在這裡是「招致」，不是拼字"
+  },
+  {
+   "term": "take measures (to V)",
+   "formula": null,
+   "meaning": "採取措施",
+   "condition": "常配 preventive（預防的）、strict（嚴格的）"
+  },
+  {
+   "term": "areas for improvement",
+   "formula": null,
+   "meaning": "可以改進的地方",
+   "condition": "area 在這裡是「方面」，不是「地區」"
+  },
+  {
+   "term": "catch on",
+   "formula": null,
+   "meaning": "流行起來、受到歡迎",
+   "condition": "主詞是想法、產品；人當主詞時可表示「聽懂」"
+  },
+  {
+   "term": "it turns out (that)",
+   "formula": null,
+   "meaning": "結果發現",
+   "condition": "可以插在句子中間，前後加逗號"
+  },
+  {
+   "term": "as such",
+   "formula": null,
+   "meaning": "正因為如此（有這個身分或性質）",
+   "condition": "前面要找得到「這樣的東西」是什麼"
+  },
+  {
+   "term": "in that",
+   "formula": null,
+   "meaning": "因為、就……這一點來說",
+   "condition": "後面接完整子句；不能和 in which 混用"
+  },
+  {
+   "term": "could have + p.p.",
+   "formula": null,
+   "meaning": "當時可以……（但沒有）；也可能表示「可能已經……」",
+   "condition": "用上下文分辨有沒有真的發生"
+  },
+  {
+   "term": "would + V（過去的未來）",
+   "formula": null,
+   "meaning": "站在過去的某一點，說後來會發生的事",
+   "condition": "前面常有 knew、had no idea、thought 等過去式"
+  },
+  {
+   "term": "having + p.p.",
+   "formula": null,
+   "meaning": "（主詞）已經先……之後",
+   "condition": "動作比主要動詞更早；主詞要相同"
+  },
+  {
+   "term": "with + 名詞 + p.p.",
+   "formula": null,
+   "meaning": "在……被……的情況下",
+   "condition": "名詞是被做的才用 p.p.，自己做就用 V-ing：With the road blocked, we had to walk. 114 年第 12 題前後就是這個句型"
+  },
+  {
+   "term": "used to V",
+   "formula": null,
+   "meaning": "以前是、以前常……（現在不是了）",
+   "condition": "和 be used to V-ing（習慣於）不同"
+  },
+  {
+   "term": "equipped with",
+   "formula": null,
+   "meaning": "配備著、帶著（工具）",
+   "condition": "放在句首時，後面的主詞就是帶著工具的人：Equipped with a flashlight, she entered the cave."
+  }
+ ],
+ "examples": [
+  {
+   "stem": "【暖身一：線索在下一句，內容為假設情境】\nThe new elevator in our building was supposed to save us time. Instead, it has become a daily ______. On Monday alone, it stopped between floors twice.\n(A) habit　(B) convenience　(C) exercise　(D) headache",
+   "figure": null,
+   "steps": [
+    "先讀到最後：星期一一天就卡在樓層中間兩次。預測：「麻煩的事」。",
+    "Instead 說明結果和「省時間」相反，方向是壞的。",
+    "(D) headache 除了「頭痛」，還有「令人頭痛的事」的意思，正確。",
+    "(B) convenience（方便）：只看到 save us time，漏掉 Instead，方向相反。",
+    "(A) habit（習慣）：被 daily 吸引，「每天的習慣」很順，但電梯故障不是誰的習慣。",
+    "(C) exercise（運動）：自己多想一步「電梯壞了只好爬樓梯」，但句子說的是電梯本身變成什麼，下一句也沒提到爬樓梯。"
+   ],
+   "answer": "(D) headache",
+   "takeaway": "先定方向，再看選項。熟字 headache 用的是比喻的意思，不要因為「電梯不會頭痛」就刪掉它。",
+   "skill": "scope"
+  },
+  {
+   "stem": "【暖身二：先數動詞】\nEach spring, the snow on the high mountains ______, filling the streams below with icy water. Farmers in the valley depend on this water to grow their rice.\n(A) melts　(B) melted　(C) melting　(D) to melt",
+   "figure": null,
+   "steps": [
+    "第一步數動詞：第一句除了空格只有 filling，它是 V-ing，不是主要動詞；句中也沒有連接詞。所以空格要當主要動詞，刪掉 (C)(D)。",
+    "第二步看時間：Each spring 表示每年都這樣，下一句 depend 也是現在式。選現在式 melts。",
+    "(C) melting：看到後面有 filling，就想寫成一樣的形式。但兩個都是 V-ing，句子就沒有主要動詞了。",
+    "(B) melted：覺得雪「已經」融化了。這裡講的是每年固定發生的事，不是某一年的事。",
+    "(D) to melt：以為是「為了融化」，但同樣讓句子沒有主要動詞。"
+   ],
+   "answer": "(A) melts",
+   "takeaway": "順序是「缺不缺主要動詞 → 時態」。逗號後面的 V-ing 是補充說明，不能算主要動詞。",
+   "skill": "verb_form"
+  },
+  {
+   "stem": "【暖身三：兩句的關係】\nMany people believe that a camel carries water in its hump. ______, the hump is mostly fat, which keeps the animal going when food is hard to find.\n(A) For example　(B) In other words　(C) In fact　(D) As a result",
+   "figure": null,
+   "steps": [
+    "單字：camel 駱駝；hump 駝峰；fat 脂肪。先用中文說兩句：很多人以為駝峰裝水；其實裡面大多是脂肪。後一句在推翻前一句。",
+    "能帶出「真相其實是……」的是 (C) In fact（事實上）。",
+    "(A) For example（例如）：後句還在談駝峰，看起來像舉例，但內容和前一句相反，不能當它的例子。",
+    "(B) In other words（換句話說）：前後要說同一件事，這裡一個說水、一個說脂肪。",
+    "(D) As a result（因此）：人們的誤解不會讓駝峰變成脂肪。"
+   ],
+   "answer": "(C) In fact",
+   "takeaway": "believe、think、seem 後面接「事實是……」，常見的組合是 In fact、However、Actually。",
+   "skill": "link"
+  },
+  {
+   "stem": "【暖身四：熟字的另一種搭配，內容為假設情境】\nThe small bakery could hardly ______ the demand for its pineapple cakes. By ten every morning, the shelves were already empty.\n(A) reach　(B) meet　(C) greet　(D) catch",
+   "figure": null,
+   "steps": [
+    "下一句說十點就賣光。hardly 是「幾乎不能」，所以意思是「供不應求」。",
+    "縮短：the bakery could hardly ______ the demand。「滿足需求」固定說 meet the demand，選 (B)。",
+    "(A) reach：把中文「達到需求」直接翻成英文。reach 可以配 a goal（目標）、an agreement（協議），不配 demand。",
+    "(C) greet：認得 meet 有「見面」的意思，就把 greet（打招呼）當成差不多的字，但需求不是人。",
+    "(D) catch：想成「趕上需求」。「跟上」要說 keep up with the demand，單用 catch 不行。"
+   ],
+   "answer": "(B) meet",
+   "takeaway": "選項全是簡單的字時，考的多半是搭配。先看受詞是什麼。",
+   "skill": "phrase"
+  },
+  {
+   "stem": "【整篇練習一：基礎】\nWalk across almost any large park or campus, and you will notice narrow dirt trails cutting across the grass. No one designed them. They appear because people prefer the shortest way to where they are going, even when a paved path is only a few steps away. City planners call them “desire paths.”\n\nFor years, many parks treated these trails as a problem. Workers planted bushes or __1__ fences to keep people off the grass. These efforts usually failed; walkers simply stepped around the fences and __2__ a new trail beside the old one. __3__, some planners began to see the trails differently. Instead of fighting them, why not learn from them?\n\nThis idea has changed the way some campuses are built. Rather than __4__ where students will walk, the planners first plant grass everywhere, wait several months, and see where trails form. Only then do they pave them. The result is a set of paths that people actually use. A line of bare earth across the grass, it seems, is not a sign of bad manners. It is __5__.\n\n1. (A) put off　(B) put down　(C) put up　(D) put out\n2. (A) making　(B) made　(C) to make　(D) makes\n3. (A) Eventually　(B) Similarly　(C) For instance　(D) Otherwise\n4. (A) forget　(B) regret　(C) admit　(D) guess\n5. (A) an accident waiting to happen　(B) a message from the people who walk there　(C) a problem with the soil　(D) a reminder to stay on the paved path",
+   "figure": null,
+   "steps": [
+    "**走向**：草地上被踩出來的小路 → 以前想擋，擋不住 → 換個想法，跟著小路鋪路。全文的態度是「小路有用」。",
+    "**第 1 格（片語）**：受詞是 fences，目的是不讓人踩草地。put up＝架設，選 (C)。",
+    "第 1 格錯誤選項：(A) put off（延後）不能配圍籬；(B) put down（放下）是把 up／down 記反了；(D) put out（撲滅）常配火，選的人只認得 put。",
+    "**第 2 格（動詞形式）**：and 連接兩個動詞，前面是 stepped，後面也用過去式 made，選 (B)。",
+    "第 2 格錯誤選項：(A) making 是把它當成分詞構句，但前面有 and，要和 stepped 對等；(C) to make 是想成「為了做出新路」，and 後面同樣不能這樣接；(D) makes 單複數、時態都不合，主詞是複數 walkers，說的是過去。",
+    "**第 3 格（轉折詞）**：前面一直失敗，後面終於改變想法，是時間上的發展。Eventually（最後）選 (A)。",
+    "第 3 格錯誤選項：(B) Similarly（同樣地）需要兩件相似的事，這裡是改變；(C) For instance（例如）後面不是失敗的例子；(D) Otherwise（否則）後面要接「不這樣做的後果」。",
+    "**第 4 格（字義）**：Rather than 表示和後面的做法相反。後面是「等幾個月，看小路長在哪裡」，也就是先觀察。相反的是「用猜的」，選 (D) guess。",
+    "第 4 格錯誤選項：(A) forget 和 (B) regret 後面雖然能接子句，但學生還沒走，沒有東西可忘、可後悔；(C) admit（承認）是把「認定」和「承認」搞混，admit 說的是承認事實或過錯，路線還不知道，無從承認。",
+    "**第 5 格（長選項）**：前面 not a sign of bad manners 替小路說話，整篇也說要從小路學習，所以小路是「行人給的訊息」，選 (B)。",
+    "第 5 格錯誤選項：(A)「遲早會出事」只看到泥土路就想到危險；(C)「土壤有問題」只抓到 bare earth；(D)「提醒大家走鋪好的路」和全文相反，那是以前的想法。",
+    "**重讀**：架圍籬 → 踩出新路 → 最後改變想法 → 不用猜 → 小路是訊息。前後一致。"
+   ],
+   "answer": "1. (C)　2. (B)　3. (A)　4. (D)　5. (B)",
+   "takeaway": "第 5 格要靠全文的態度。讀到 Instead of fighting them, why not learn from them? 時，就能預測作者會替小路說話。",
+   "skill": "gist"
+  },
+  {
+   "stem": "【整篇練習二：中等】\nSome inventions find their real purpose only after a long search. Bubble Wrap, the plastic sheet that now protects countless packages, was born in 1957, when two inventors in New Jersey sealed two plastic shower curtains together and trapped pockets of air between them. Protecting goods was not the plan. What they had __1__ was a new kind of textured wallpaper.\n\nFew people wanted bubbles on their walls, so the inventors went looking for __2__ uses for the material. They tried it as a way to keep greenhouses warm, but that idea did not __3__, either. The turning point came a few years later, when a computer company needed a safe way to ship its heavy but delicate machines. Until then, fragile goods __4__ in old newspaper, which could leave ink on everything it touched. The plastic bubbles were cleaner, lighter, and better at absorbing shock.\n\nToday, few people remember the wallpaper. Yet the story __5__ a useful lesson: a product that fails at one job may turn out to be perfect for another.\n\n1. (A) in common　(B) by heart　(C) in mind　(D) at risk\n2. (A) alternative　(B) identical　(C) harmful　(D) familiar\n3. (A) hold back　(B) drop out　(C) break down　(D) catch on\n4. (A) are usually packed　(B) had usually been packed　(C) have usually been packed　(D) had usually packed\n5. (A) offers　(B) learns　(C) discovers　(D) follows",
+   "figure": null,
+   "steps": [
+    "**走向**：第一句就說「找了很久才找到真正的用途」。預期會看到：失敗 → 再失敗 → 成功。",
+    "**第 1 格（片語）**：前一句說保護商品不是原本的計畫，所以空格在講「原本的打算」。have … in mind＝心裡想的是，選 (C)。",
+    "第 1 格錯誤選項：(A) in common（共同點）是看到 two inventors 就想到兩人的共同點，但後面接的是一種產品；(B) by heart（熟記）只抓到「記在心裡」的中文；(D) at risk（有危險）把產品失敗提前想到這裡來。",
+    "**第 2 格（字義）**：牆壁沒人要，所以找「別的」用途，下一句馬上舉溫室。alternative（替代的、另外的）選 (A)。",
+    "第 2 格錯誤選項：(B) identical（完全相同的）方向相反，同樣的用途已經失敗了；(C) harmful（有害的）沒有任何線索；(D) familiar（熟悉的）想成「大家熟悉的包裝」，但那時還沒有人這樣用。",
+    "**第 3 格（片語）**：did not … either 表示「也沒有」，和前面的失敗同方向。catch on＝流行起來，選 (D)。",
+    "第 3 格錯誤選項：(C) break down（故障、失敗）是只看到要表達失敗，漏掉前面已有 not，變成「沒有失敗」；(B) drop out（退出、輟學）同樣忽略了 not；(A) hold back（忍住、阻擋）用在人或力量上，不能說想法沒有受歡迎。",
+    "**第 4 格（動詞形式）**：主詞 goods 是被包裝，要被動，刪掉 (D)。Until then 指轉捩點「以前」，比過去更早，用過去完成式，選 (B)。",
+    "第 4 格錯誤選項：(D) had usually packed 時間對，但變成貨物自己去打包；(C) have usually been packed 只看到 until，就用現在完成式，沒注意 then 是過去；(A) are usually packed 把它當成現在的習慣。",
+    "**第 5 格（搭配）**：主詞是 the story，不是人。故事「給」我們教訓：offer a lesson，選 (A)。",
+    "第 5 格錯誤選項：(B) learns 是因為 learn a lesson 太熟，但學到教訓的是人，故事不會學；(C) discovers（發現）也要人當主詞；(D) follows（遵循）是和 follow a rule 混在一起。",
+    "**重讀**：原本想做壁紙 → 找別的用途 → 溫室也不紅 → 以前用報紙包 → 故事帶來啟示。前後一致。"
+   ],
+   "answer": "1. (C)　2. (A)　3. (D)　4. (B)　5. (A)",
+   "takeaway": "第 3 格要把 not 和 either 一起算進去；第 5 格先問主詞是誰。兩格都是「認識的字，漏看旁邊」的典型失分。",
+   "skill": "eliminate"
+  },
+  {
+   "stem": "【整篇練習三：挑戰】\nIn parts of eastern North America, one early summer in every thirteen or seventeen is far louder than the rest. That is when periodical cicadas, __1__ nearly their whole lives underground feeding on the juice of tree roots, climb out together in enormous numbers. The adults sing, mate, lay their eggs, and die within weeks. Then the woods fall silent, and the next generation begins its long wait.\n\nWhy come out all at once? The best-known answer is safety in numbers. Birds and other animals can eat only so much, and __2__ they are full, plenty of cicadas are still left to lay eggs. The strategy does not promise any single insect a long life; __3__, it protects the group as a whole.\n\nThe length of the wait is harder to explain. Thirteen and seventeen are both prime numbers, which can be divided evenly only by one and themselves. Some scientists argue that this keeps the cicadas __4__ enemies whose own numbers rise and fall every two, three, or four years. Insects that appeared every twelve years, by contrast, would run into all of these enemies at their peak. Others believe the long wait began in the Ice Age, when it lowered the chance of meeting a deadly cold summer. Neither idea has been proved, and exactly how the insects keep track of the years is not fully understood. For now, the cicadas __5__.\n\n1. (A) have spent　(B) having spent　(C) they spent　(D) being spent\n2. (A) unless　(B) in case　(C) by the time　(D) ever since\n3. (A) rather　(B) likewise　(C) in addition　(D) for example\n4. (A) in line with　(B) in need of　(C) at peace with　(D) out of step with\n5. (A) keep their secret　(B) have lost their voice　(C) prefer cooler summers　(D) keep their distance",
+   "figure": null,
+   "steps": [
+    "**走向**：蟬每 13 或 17 年一起出現 → 為什麼一起出來 → 為什麼是 13 和 17 年（兩派說法）→ 還沒有定論。",
+    "**第 1 格（動詞形式）**：when 子句的主詞是 cicadas，主要動詞是後面的 climb，所以空格不能再是主要動詞。「先在地下過了大半輩子，再爬出來」，動作較早，用 having spent，選 (B)。",
+    "第 1 格錯誤選項：(A) have spent 沒看到後面還有 climb，兩個主要動詞沒有連接詞；(C) they spent 也多了一個句子，而且沒有連接詞；(D) being spent 是被動，變成蟬「被花掉」。",
+    "**第 2 格（連接詞）**：鳥吃飽的時候，還剩很多蟬能產卵。by the time＝到了……的時候，選 (C)。",
+    "第 2 格錯誤選項：(A) unless（除非）變成「除非鳥吃飽，否則還剩很多」，邏輯相反；(B) in case（以防萬一）看起來像「如果」，其實是預防；(D) ever since（自從）後面要有起點，主要子句通常用完成式。",
+    "**第 3 格（轉折詞）**：前半句說「不」保證單隻活得久，後半句說它保護的是整群。「不是 A，而是 B」用 rather，選 (A)。",
+    "第 3 格錯誤選項：(B) likewise（同樣地）要兩邊相似；(C) in addition（此外）是只覺得後面「多說一件事」，沒看到前面有 not；(D) for example（例如）後面不是例子。",
+    "**第 4 格（片語，全篇最難）**：線索在下一句。12 年出現一次的蟲會「by contrast（相比之下）」撞上所有天敵的高峰，因為 12 能被 2、3、4 整除。13 和 17 不能，所以蟬和天敵的步調錯開：out of step with，選 (D)。",
+    "第 4 格錯誤選項：(A) in line with（與……一致）抓到「週期」的主題，但方向相反；(C) at peace with（與……和平相處）把「少遇到天敵」想成變朋友；(B) in need of（需要）和天敵的關係不合。",
+    "算一遍就懂：假設第一次剛好碰上每 4 年多一次的天敵，12 年的蟲之後每次出來都會遇上；17 年的蟲要再過 4×17＝68 年才會碰上一次。",
+    "**第 5 格（長選項）**：前一句說兩個說法都沒被證實，連怎麼計年也還沒完全弄懂。收尾就是「祕密還沒解開」，選 (A)。",
+    "第 5 格錯誤選項：(B)「失去聲音」用 fall silent 引誘你；(C)「喜歡涼爽的夏天」用了 cold summer，但文中說的是要避開；(D) keep their distance（保持距離）和 (A) 都有 keep，容易看錯，但文章沒有說蟬遠離誰。",
+    "**重讀**：在地下過了大半輩子 → 等鳥吃飽還剩很多 → 不保護單隻，而是保護整群 → 和天敵錯開 → 祕密未解。"
+   ],
+   "answer": "1. (B)　2. (C)　3. (A)　4. (D)　5. (A)",
+   "takeaway": "難的格子常靠下一句的對比（by contrast）。看不懂 prime number 也能做：文章自己解釋了，後面還給了 12 年的例子。",
+   "skill": "scope"
+  },
+  {
+   "stem": "【整篇練習四：挑戰，選項幾乎都是熟字，內容為假設情境】\nThe lost-and-found office at Harbor Station takes in about two hundred items a day, and umbrellas outnumber everything else. To a visitor, the crowded shelves may look like proof of human carelessness. But the numbers alone do not __1__ the whole story, for what people come back to collect is far more interesting than what they lose.\n\nPassengers who have left a phone on a train usually turn up within the hour, out of breath. Those who have lost an umbrella rarely __2__. To most people, an umbrella is a cheap object that any corner shop can replace and, __3__, is hardly worth a second trip. After ninety days, the unclaimed ones are given to a charity.\n\nPrice, however, cannot __4__ some of the longest trips people make to the counter. Last winter, one man traveled four hours to pick up a child’s wool glove with a hole in the thumb. His daughter, now studying abroad, had worn it on her first day of school. The clerk still keeps a photo of him and the glove on the wall. Asked why, she says it reminds her that the value of a lost thing depends on __5__.\n\n1. (A) say　(B) speak　(C) tell　(D) talk\n2. (A) are　(B) have　(C) did　(D) do\n3. (A) even so　(B) as such　(C) by then　(D) in that\n4. (A) call for　(B) pay for　(C) stand for　(D) account for\n5. (A) how much it cost when it was new　(B) how long it has been on the shelf　(C) what it means to the person who lost it　(D) whether the office has room for it",
+   "figure": null,
+   "steps": [
+    "**走向**：數字看起來只是大家很粗心 → 其實「回來領什麼」更有意思 → 雨傘便宜，沒人回來領 → 手套很舊，卻有人搭四小時的車來 → 價值不等於價格。",
+    "**第 1 格（搭配）**：受詞是 the whole story。「說出全貌」固定說 tell the whole story，選 (C)。",
+    "第 1 格錯誤選項：四個字中文都是「說」，差在後面接什麼。(A) say 接說出口的話；(B) speak 常接語言，選的人可能想到 the numbers speak for themselves（數字會說話），但那個用法不接受詞；(D) talk 後面要有 about 才能接談的內容。",
+    "**第 2 格（省略）**：前一句是掉手機的人「很快就出現（turn up）」，這一句是掉雨傘的人很少這樣做。補回來是 rarely turn up within the hour。turn 是一般動詞、現在式，用 do，選 (D)。",
+    "第 2 格錯誤選項：(B) have 是被最近的 have lost 騙了，補回來變成「很少弄丟」，意思不通；(A) are 要省略 be 動詞才行，前一句沒有；(C) did 知道要代替一般動詞，但前後都在講平常的情形，不是過去。",
+    "**第 3 格（轉折詞）**：前面說雨傘是便宜、到處買得到的東西，後面說不值得再跑一趟。「正因為是這樣的東西」用 as such，選 (B)。",
+    "第 3 格錯誤選項：(A) even so（即使如此）前後要相反，這裡是順著推下來；(C) by then（到那時）前面沒有提到某個時間點；(D) in that（因為）後面要接完整子句，這裡接的是 is。",
+    "**第 4 格（片語）**：however 說方向變了。手套又舊又破，還是有人花四小時來拿，所以價格「不能解釋」這些長途路程。account for＝解釋、說明原因，選 (D)。",
+    "第 4 格錯誤選項：(B) pay for 看到 Price 就想到付錢，但文章不是在講誰付車錢；(A) call for（需要、要求）和 (C) stand for（代表）放進去，都接不上下面手套的例子。",
+    "**第 5 格（長選項）**：破手套不值錢，但它是女兒上學第一天戴的。東西的價值在於「對失主的意義」，選 (C)。",
+    "第 5 格錯誤選項：(A)「新的時候多少錢」正是第三段否定的想法；(B)「放在架上多久」只抓到 ninety days；(D)「有沒有地方放」只抓到第一段的 crowded shelves。",
+    "**重讀**：數字沒說出全貌 → 掉傘的人很少回來 → 因為傘就是便宜的東西 → 價格解釋不了長途跋涉 → 價值看意義。前後一致。"
+   ],
+   "answer": "1. (C)　2. (D)　3. (B)　4. (D)　5. (C)",
+   "takeaway": "沒有一個難字，還是可能錯。難在三件事：熟字配什麼受詞、省略的是哪個動詞、兩件事是原因還是相反。真題裡高分組也常錯的，就是這類格子。",
+   "skill": "link"
+  },
+  {
+   "stem": "【找線索練習，內容為假設情境】不看選項，寫出你預測的意思，並抄下當作線索的英文。\nMy uncle’s repair shop has never had a website, and he refuses to pay for advertising. Even so, he is never short of (1)______. Most of them hear about him from neighbors whose radios he has brought back to life. When I asked why he does not raise his prices, he laughed. Money, he said, is not what (2)______ out of bed every morning. It is the look on people’s faces when an old song starts playing again.",
+   "figure": null,
+   "steps": [
+    "第 (1) 格在 Even so（即使如此）後面：沒有網站、不打廣告，卻從來不缺……。下一句的 Most of them hear about him 說「他們」從鄰居那裡聽說他，them 指人，所以是「客人」。",
+    "寫「錢」的人只看到 short of 就想到缺錢，但 them 不能指錢，而且後面說他不漲價。",
+    "第 (2) 格：縮短成 Money is not what ______ out of bed every morning. what 子句還缺動詞和受詞，意思是「讓他每天願意起床工作」。",
+    "再看下一句 It is the look on people’s faces：真正的原因是客人的表情。這兩句是「不是 A，而是 B」。",
+    "只寫 gets 的人漏了受詞：是讓「誰」起床？寫 he gets 的人想成「他起床」，但 what 已經是子句的主詞，後面不能再放 he。"
+   ],
+   "answer": "(1) 客人，例如 customers。線索：them、hear about him。(2) 讓他每天早上願意起床，例如 gets him。線索：It is the look on people’s faces。",
+   "takeaway": "平常練習時，先蓋住選項做一次。能抄出線索，表示你是讀懂的，不是猜的。",
+   "skill": "review"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "讀到空格就停下來看選項。",
+   "why": "以為線索一定在前面。50 格裡約有 20 格要看鄰近的句子（本站判讀）。",
+   "right": "把句子讀完，再多讀一句，填一個中文後才看選項。"
+  },
+  {
+   "wrong": "看到和主題有關的字就選，例如文章講神祕客，就選 anonymous。",
+   "why": "把「和文章有關」當成「符合這一句」。113 年第 14 題有 45% 的人選它，選正解的只有 25%。",
+   "right": "問自己：這一句的哪幾個字支持它？那一題的線索是「無故和店員爭吵」，所以是難應付的客人。"
+  },
+  {
+   "wrong": "認為正解一定是比較難的字，把 end、match 這種字先刪掉。",
+   "why": "覺得考試不會考那麼簡單的字。",
+   "right": "簡單的字常考另一種用法。放進去很怪時，先想「到此為止」「比得上」這類意思。"
+  },
+  {
+   "wrong": "看到四個動詞形式，直接憑語感選過去式。",
+   "why": "文章像在說故事，就以為全部用過去式。112 年第 18 題有 35% 的人這樣選。",
+   "right": "先數主要動詞和連接詞，再看前後句用什麼時態。"
+  },
+  {
+   "wrong": "用離空格最近的動詞決定 do 還是 be。",
+   "why": "114 年第 18 題，空格前最近的是 is moving，所以 43% 的人選 aren’t。",
+   "right": "找出「省略掉的是哪個動詞」。省略 detect，用 don’t；省略 is moving，才用 isn’t／aren’t。"
+  },
+  {
+   "wrong": "轉折題只讀空格後面那一句。",
+   "why": "四個轉折詞接在後一句前面，單看多半都通順。",
+   "right": "先用中文說出兩句的關係：相反、結果、換句話說、補充、舉例，再找選項。"
+  },
+  {
+   "wrong": "in other words 看起來萬用，不確定就選它。",
+   "why": "它的中文「換句話說」放哪裡都順。115 年第 11 題選它的人最多，有 32%。",
+   "right": "只有前後說的是同一件事時才能用。後面出現新的人、新的事，就不是。"
+  },
+  {
+   "wrong": "片語只看中文意思，不看因果方向和介系詞。",
+   "why": "brought about 和 accompanied by 後面都能接症狀，中文也都通。",
+   "right": "把「誰引起誰」畫箭頭，再檢查有沒有少 by、to、for。"
+  },
+  {
+   "wrong": "五格填完就翻頁，不重讀。",
+   "why": "覺得重讀浪費時間。",
+   "right": "一篇只有兩百字左右，重讀花的時間不多，卻能抓出前後矛盾的格子，例如前面說失敗，你卻填了成功。"
+  },
+  {
+   "wrong": "一格想不出來，就停在那裡很久。",
+   "why": "怕跳過去會忘記。",
+   "right": "在題號旁做記號，先做後面。其他格填好後，線索會變多。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "111–115 年的綜合測驗有幾篇、共幾格、占幾分？",
+   "a": "兩篇，各五格，共十格，占 10 分。",
+   "why": "第 11–20 題，每題 1 分。先知道份量，才好分配時間。",
+   "skill": "gist"
+  },
+  {
+   "q": "四個選項是 grow、grew、growing、to grow。這是哪一類題？第一步做什麼？",
+   "a": "動詞形式題。先看句子缺不缺主要動詞。",
+   "why": "同一個動詞的不同形式，考的不是意思。",
+   "skill": "blank_type"
+  },
+  {
+   "q": "四個選項是 however、therefore、besides、for example。要讀哪裡？",
+   "a": "空格前後兩句都要讀，先說出兩句的關係。",
+   "why": "轉折詞的工作是連接，只看一邊選不出來。",
+   "skill": "blank_type"
+  },
+  {
+   "q": "The shop owner expected complaints about the higher price. To her surprise, sales ______. (doubled / dropped)",
+   "a": "doubled（變成兩倍）",
+   "why": "To her surprise 表示結果和預期相反，預期是壞事，所以結果是好的。",
+   "skill": "scope"
+  },
+  {
+   "q": "Lisa is a night owl. She does her best work ______. 哪個字讓你知道答案和時間有關？",
+   "a": "night owl（夜貓子），所以填 after midnight 之類的時間。",
+   "why": "線索在前一句，不在空格那一句。",
+   "skill": "scope"
+  },
+  {
+   "q": "The medicine should relieve the pain. If the pain ______, see a doctor. (persists / fades)",
+   "a": "persists（持續）",
+   "why": "痛還在才要看醫生。fades 是「漸漸消失」，方向相反。",
+   "skill": "word_choice"
+  },
+  {
+   "q": "His cooking is good, but it cannot match his mother’s. match 是什麼意思？",
+   "a": "比得上、和……一樣好",
+   "why": "but 表示有不足的地方，所以是「比不上媽媽的」。",
+   "skill": "word_choice"
+  },
+  {
+   "q": "The thief ______ a delivery man to enter the building. (posed as / served as)",
+   "a": "posed as（假扮成）",
+   "why": "小偷不是真的送貨員。served as 是「真的擔任」。",
+   "skill": "phrase"
+  },
+  {
+   "q": "The report has yet to be finished. 報告寫完了嗎？",
+   "a": "還沒有。",
+   "why": "have yet to＝還沒。沒有 not，也是否定的意思。",
+   "skill": "phrase"
+  },
+  {
+   "q": "The new rule gave rise to many complaints. 哪個是原因？",
+   "a": "The new rule（新規定）",
+   "why": "give rise to 後面接的是結果。",
+   "skill": "phrase"
+  },
+  {
+   "q": "She did not complain about the delay. ______, she thanked the staff. (Instead / In other words)",
+   "a": "Instead",
+   "why": "「沒有做 A，反而做了 B」。感謝和「沒抱怨」不是同一件事的兩種說法。",
+   "skill": "link"
+  },
+  {
+   "q": "In science, a tomato is a kind of fruit; ______, it develops from a flower. 用 as such 還是 even so？",
+   "a": "as such",
+   "why": "正因為它是果實，所以由花發育而來。even so（即使如此）用在前後相反時。",
+   "skill": "link"
+  },
+  {
+   "q": "The old bridge, built in 1920, ______ thousands of cars every day. (carries / carrying)",
+   "a": "carries",
+   "why": "built 是過去分詞（p.p.），不是主要動詞，所以句子還缺一個。",
+   "skill": "verb_form"
+  },
+  {
+   "q": "In 1998, no one knew that the small shop ______ a global company. (would become / has become)",
+   "a": "would become",
+   "why": "站在 1998 年看後來的事，用過去的未來。",
+   "skill": "verb_form"
+  },
+  {
+   "q": "You could have told me earlier! 對方早點告訴我了嗎？",
+   "a": "沒有。",
+   "why": "could have p.p. 在這裡是「當時可以，但沒有做」，帶有責怪的語氣。",
+   "skill": "verb_form"
+  },
+  {
+   "q": "My brother likes spicy food, but I ______. (don’t / am not)",
+   "a": "don’t",
+   "why": "省略的是 like，一般動詞用 do 來代替。",
+   "skill": "refer"
+  },
+  {
+   "q": "This is the project ______ she has devoted three years. (to which / for which)",
+   "a": "to which",
+   "why": "devote time **to** something。把 the project 放回子句，就看得出介系詞。",
+   "skill": "refer"
+  },
+  {
+   "q": "選項是四個長片語，每個放進去文法都對。接下來看什麼？",
+   "a": "看前一句和後一句，選不會矛盾、有線索支持的那個。",
+   "why": "長選項考的是上下文，不是文法。",
+   "skill": "long_option"
+  },
+  {
+   "q": "兩個選項都通順，該怎麼取捨？",
+   "a": "比哪個有文章裡的字支持，指不出線索的刪掉。",
+   "why": "「順不順」是感覺，「有沒有線索」才能檢查。",
+   "skill": "eliminate"
+  },
+  {
+   "q": "訂正一格時，除了正確答案還要寫什麼？",
+   "a": "考哪一類、線索是哪幾個字、自己為什麼選錯。",
+   "why": "知道錯因，下次才會看對地方。",
+   "skill": "review"
+  }
+ ],
+ "last_minute": [
+  "第一句沒有空格，先用它抓主題，再猜文章走向。",
+  "空格那句讀到句點，多讀一句，先填中文再看選項。",
+  "看選項分類型：同一動詞看主要動詞和時間，轉折詞看前後兩句，片語看後面接什麼。",
+  "認識的字放進去很怪，先想它的另一種用法：match＝比得上，strike＝（疾病）突然發作，other than＝……以外的。",
+  "和主題有關不等於答案；要指得出支持它的字。",
+  "not、hardly、either、instead、were wrong 會改變方向，先圈起來。",
+  "不會就做記號往下做，填完整篇重讀一次，不要留空白。"
+ ],
+ "sources": [
+  "111–115 學年度學科能力測驗英文考科試題、選擇題答案與各選項選答率（官方公布）；空格類型與「是否要讀鄰近句子」為本站標註",
+  "本站文法句型清單 data/curriculum/grammar-patterns.json 與高中英文參考詞彙表（範圍與字彙級別核對）",
+  "氣泡紙的由來：https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/ 、https://en.wikipedia.org/wiki/Bubble_Wrap_(brand)（2026-12-24 查）",
+  "踩出來的小路：https://99percentinvisible.org/article/least-resistance-desire-paths-can-lead-better-design/ 、https://en.wikipedia.org/wiki/Desire_path（2026-12-24 查）",
+  "週期蟬：https://www.livescience.com/periodical-cicada-prime-numbers.html 、https://www.scientificamerican.com/blog/observations/deciphering-the-strange-mathematics-of-cicadas-video/（2026-12-24 查）",
+  "駱駝的駝峰儲存的是脂肪：一般自然常識，本站未另外查證原始文獻"
+ ]
+}

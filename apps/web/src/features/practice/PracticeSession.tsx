@@ -19,6 +19,9 @@ import { groupHasStimulus } from '../exams/components/Passage';
 import { ExamContext } from '../exams/ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from '../exams/QuestionExtras';
 import type { AnswerValue } from '../exams/scoring';
+import { notePractice } from '../study/pastPaper';
+import { PastPaperNote } from '../study/PastPaper';
+import { unitPath } from '../tutor/paths';
 import { isChartEvidence, evidenceRows } from './chart';
 import { TranslationDetails } from './components/AiNotice';
 import { EliminationTable } from './components/EliminationTable';
@@ -239,6 +242,9 @@ export function outcomeState(o: { max: number; earned: number }, answer: AnswerV
   return o.earned > 0 ? 'partial' : 'wrong';
 }
 
+/** 題型 → 英文的哪一個單元講這個題型。 */
+const SECTION_UNIT: Record<PracticeGroupFile['section_type'], string> = { vocabulary: 'context_meaning', cloze: 'cloze', word_bank: 'word_bank', structure: 'structure', reading: 'reading_main', mixed: 'mixed' };
+
 export function GroupSession({
   file,
   notice,
@@ -253,7 +259,8 @@ export function GroupSession({
   notice: string | null;
   /** 「再一組」會不會抽到做過的。 */
   repeatNotice: string | null;
-  onNext: () => void;
+  /** startedAt：這裡做的是哪一次；別的分頁已經重做同一組時，不能刪掉那一次。 */
+  onNext: (startedAt: string) => void;
   /**
    * 內嵌在題型頁（/cloze 等，BankPractice.tsx）：題組標題用 <h2>（頁面的 <h1> 是題型名稱），不改分頁標題。
    * 作答頁（/practice/:section/:tier）是 false：題組標題就是頁面的 <h1> 與 <title>。
@@ -272,6 +279,7 @@ export function GroupSession({
     const saved = loadAttempt(practiceAttemptId(file));
     return new AttemptStore(saved ?? createAttempt(practiceAttemptId(file), 'exam', null));
   });
+  const next = () => onNext(store.getState().startedAt);
   const submitted = useSyncExternalStore(store.subscribe, () => store.getState().submittedAt !== null);
   const persisted = useSyncExternalStore(store.subscribe, () => store.persisted);
   // 交卷後才需要整組的答案（計分、解析）；作答中不訂閱，打字時不必重繪整頁。
@@ -303,6 +311,13 @@ export function GroupSession({
     const at = Date.parse(submittedAt);
     recordOutcomesOnce('bank', { r: key }, at, () => practiceOutcomes(file, submittedAnswers, { score, hints: hintsForGroup ?? {}, at }));
   }, [review, score, submittedAt, submittedAnswers, needsFreeze, frozen, key, file, hintsForGroup]);
+  // 沒做對的題記到單元（docs/design/one-study.md §2.10）：判分好之後記一次；在別的分頁交卷的，那邊已經記過了。
+  const noted = useRef(false);
+  useEffect(() => {
+    if (noted.current || review || !score || !store.submittedHere || (needsFreeze && !frozen)) return;
+    noted.current = true;
+    void notePractice(key, score.outcomes);
+  }, [review, score, store, needsFreeze, frozen, key]);
   const hinted = useMemo(
     () => file.group.questions.filter((q) => (hintsForGroup?.[q.label] ?? 0) > 0).map((q) => q.label),
     [file, hintsForGroup],
@@ -328,6 +343,8 @@ export function GroupSession({
       return;
     }
     wasSubmitted.current = true;
+    // 在別的分頁交卷：那邊已經記過了。
+    if (!store.submittedHere) return;
     const answers = store.getState().answers;
     const result = scorePractice(file, answers);
     updatePracticeHistory((h) =>
@@ -512,11 +529,12 @@ export function GroupSession({
                 hinted={hinted}
                 mistakes={mistakes}
                 repeatNotice={repeatNotice}
-                onNext={onNext}
+                onNext={next}
                 embedded={embedded}
                 ask={inPanel ? askLink : null}
               />
             )}
+            {!review && submitted && score && <PastPaperNote paper={key} />}
             {submitted && noExplanations && (
               <p className="text-meta text-muted" data-testid="no-explanations">
                 {PUBLISHER_NO_EXPLANATION}
@@ -544,9 +562,16 @@ export function GroupSession({
                 {submitted && translation && <TranslationDetails text={translation} />}
               </div>
             )}
+            {!review && (
+              <p className="text-meta">
+                <Link to={unitPath('en', SECTION_UNIT[file.section_type])} className="inline-flex min-h-11 items-center text-primary underline">
+                  這個題型的重點與單元複習
+                </Link>
+              </p>
+            )}
             {submitted && !review && (
               <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                <button type="button" onClick={onNext} className={btn('secondary', 'md')}>
+                <button type="button" onClick={next} className={btn('secondary', 'md')}>
                   再一組
                 </button>
                 {repeatNotice && <p className="text-meta text-muted">{repeatNotice}</p>}

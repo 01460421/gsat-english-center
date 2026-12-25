@@ -1,0 +1,2805 @@
+{
+ "schema": "gsat-bank-src/v1",
+ "subject": "mb",
+ "unit": "vector_ratio",
+ "groups": [
+  {
+   "key": "b01",
+   "tier": "basic",
+   "stem": "（假設情境）掃地機器人的程式以公尺為單位設定坐標。機器人從 $(-2,3)$ 出發，先依向量 $(5,-4)$ 移動，再依向量 $(-1,6)$ 移動。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "機器人完成兩段移動後，停在哪一個坐標？",
+     "options": {
+      "1": "$(-3,9)$",
+      "2": "$(3,-1)$",
+      "3": "$(4,2)$",
+      "4": "$(-6,1)$",
+      "5": "$(2,5)$"
+     },
+     "answer": "5",
+     "skills": [
+      "vec_basic",
+      "vec_ops"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "兩段位移相加：$(5,-4)+(-1,6)=(4,2)$。",
+      "終點＝起點＋位移：$(-2,3)+(4,2)=(2,5)$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人漏掉第一段，直接用起點加第二段 $(-1,6)$。",
+      "2": "選這個的人只走了第一段 $(5,-4)$ 就停下來。",
+      "3": "選這個的人只把兩段位移相加，忘了加上起點坐標。",
+      "4": "選這個的人用起點**減去**總位移 $(4,2)$，方向相反。",
+      "5": "起點加兩段位移：$(-2+5-1,\\ 3-4+6)=(2,5)$。"
+     },
+     "mistake": "把「總位移」當成「終點坐標」。向量說的是走多少，坐標說的是在哪裡。",
+     "hints": [
+      "向量是走了多少，不是位置。",
+      "先把兩段位移相加。",
+      "再把總位移加到起點 $(-2,3)$ 上。"
+     ],
+     "check": "分段走：$(-2,3)\\to(3,-1)\\to(2,5)$，結果相同。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "機器人停下後，沿直線回到出發點，需要走多少公尺？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "5"
+      ]
+     },
+     "skills": [
+      "vec_basic"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "回程向量是總位移的反向量 $(-4,-2)$，長度與 $(4,2)$ 相同。",
+      "$\\sqrt{4^2+2^2}=\\sqrt{20}=2\\sqrt5$。"
+     ],
+     "mistake": "把兩段路的長度相加；回程走的是起點與終點之間的直線。",
+     "hints": [
+      "回程是一條直線，只和起點、終點有關。",
+      "回程是總位移的反向量，方向相反，長度相同。",
+      "把水平、鉛直兩個方向的總位移當成兩股，用畢氏定理。"
+     ],
+     "check": "用兩點距離公式算 $(2,5)$ 與 $(-2,3)$：$\\sqrt{16+4}=2\\sqrt5$。"
+    }
+   ]
+  },
+  {
+   "key": "b02",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/b02.svg",
+     "alt": "平行四邊形 ABCD，E 在上邊 DC 上且較靠近 D，畫出由 A 指向 E 的向量"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，$ABCD$ 為平行四邊形，$E$ 在 $\\overline{DC}$ 上且 $\\overline{DE}:\\overline{EC}=1:2$。$\\overrightarrow{AE}$ 等於下列哪一選項？[[FIG:1]]",
+     "options": {
+      "1": "$\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AD}$",
+      "2": "$-\\dfrac23\\overrightarrow{AB}+\\overrightarrow{AD}$",
+      "3": "$\\dfrac12\\overrightarrow{AB}+\\overrightarrow{AD}$",
+      "4": "$\\dfrac23\\overrightarrow{AB}+\\overrightarrow{AD}$",
+      "5": "$\\dfrac13\\overrightarrow{AB}+\\overrightarrow{AD}$"
+     },
+     "answer": "5",
+     "skills": [
+      "vec_ops"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "從 $A$ 到 $E$ 可以先到 $D$：$\\overrightarrow{AE}=\\overrightarrow{AD}+\\overrightarrow{DE}$。",
+      "$\\overline{DE}$ 是 $\\overline{DC}$ 的 $\\dfrac13$，而 $\\overrightarrow{DC}=\\overrightarrow{AB}$，所以 $\\overrightarrow{DE}=\\dfrac13\\overrightarrow{AB}$。",
+      "$\\overrightarrow{AE}=\\dfrac13\\overrightarrow{AB}+\\overrightarrow{AD}$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人把兩個方向弄反：$E$ 在 $\\overline{DC}$ 上，要先走完整條 $\\overrightarrow{AD}$。",
+      "2": "選這個的人求成 $\\overrightarrow{BE}$，起點不是 $A$。",
+      "3": "選這個的人把 $1:2$ 直接看成 $\\dfrac12$；$\\overline{DE}$ 佔全長的 $\\dfrac1{1+2}$。",
+      "4": "選這個的人用了 $\\overline{EC}$ 佔的比例，沒有從 $D$ 量起。",
+      "5": "先走 $\\overrightarrow{AD}$，再走 $\\overrightarrow{DE}=\\dfrac13\\overrightarrow{DC}=\\dfrac13\\overrightarrow{AB}$。"
+     },
+     "mistake": "把比 $1:2$ 當成「佔一半」。先算全長是 $1+2=3$ 份，再看佔幾份。",
+     "hints": [
+      "沿著圖形的邊，從 $A$ 走到 $E$。",
+      "可以走 $A\\to D\\to E$，把第二段用 $\\overrightarrow{AB}$ 表示。",
+      "$\\overrightarrow{DE}$ 是 $\\overrightarrow{DC}$ 的幾分之幾？"
+     ],
+     "check": "取 $A(0,0)$、$B(3,0)$、$D(1,2)$，$E=(2,2)$，$\\dfrac13(3,0)+(1,2)=(2,2)$，相符。"
+    }
+   ]
+  },
+  {
+   "key": "b03",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）捷運路線圖上，一段直線軌道的兩端是 $A(-3,8)$ 與 $B(7,-2)$。新車站 $P$ 設在 $\\overline{AB}$ 上，且 $\\overline{AP}:\\overline{PB}=3:2$，則 $P$ 的坐標為何？",
+     "fill": {
+      "template": "(\\square,\\square)",
+      "cells": [
+       "3",
+       "2"
+      ]
+     },
+     "skills": [
+      "section"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "$\\overline{AP}$ 佔全長的 $\\dfrac3{3+2}=\\dfrac35$。",
+      "$\\overrightarrow{AB}=(10,-10)$，$\\dfrac35\\overrightarrow{AB}=(6,-6)$。",
+      "$P=(-3,8)+(6,-6)=(3,2)$。"
+     ],
+     "mistake": "比例沒有交叉，寫成 $\\dfrac{3A+2B}5$，得到 $(1,4)$，那是比較靠近 $A$ 的點。",
+     "hints": [
+      "$P$ 離哪一端比較近？",
+      "從 $A$ 出發，走全長的幾分之幾？",
+      "先算 $\\overrightarrow{AB}$，乘上這個比例後加到 $A$ 的坐標。"
+     ],
+     "check": "$\\overrightarrow{AP}=(6,-6)$、$\\overrightarrow{PB}=(4,-4)$，長度比 $6:4=3:2$。"
+    }
+   ]
+  },
+  {
+   "key": "b04",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知正三角形 $ABC$ 的邊長為 $4$，則內積 $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$ 之值為何？",
+     "options": {
+      "1": "$-8\\sqrt3$",
+      "2": "$-8$",
+      "3": "$0$",
+      "4": "$8$",
+      "5": "$16$"
+     },
+     "answer": "2",
+     "skills": [
+      "dot"
+     ],
+     "est_p": 0.62,
+     "steps": [
+      "把 $\\overrightarrow{AB}$ 平移，讓起點也在 $B$，它會指向 $\\overline{AB}$ 延長線的方向。",
+      "它與 $\\overrightarrow{BC}$ 的夾角是 $180^\\circ-60^\\circ=120^\\circ$。",
+      "內積是 $4\\cdot4\\cdot\\cos120^\\circ=-8$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人用了正弦值 $\\dfrac{\\sqrt3}2$，公式裡是餘弦。",
+      "2": "起點放在一起時夾角是 $120^\\circ$，$4\\cdot4\\cdot\\left(-\\dfrac12\\right)=-8$。",
+      "3": "選這個的人把「頭尾相接」想成垂直；正三角形沒有直角。",
+      "4": "選這個的人把 $\\angle B=60^\\circ$ 直接當成夾角，沒有先把起點放在一起。",
+      "5": "選這個的人只把兩個長度相乘，漏了 $\\cos\\theta$。"
+     },
+     "mistake": "兩向量頭尾相接時，三角形的內角不是它們的夾角。",
+     "hints": [
+      "夾角要在兩個向量起點相同時量。",
+      "把 $\\overrightarrow{AB}$ 平移到從 $B$ 出發，畫出來。",
+      "平移後的兩個向量，夾角是 $\\angle B$ 的補角；再用「長度×長度×夾角的餘弦」，注意正負。"
+     ],
+     "check": "取 $A(0,0)$、$B(4,0)$、$C(2,2\\sqrt3)$，$(4,0)\\cdot(-2,2\\sqrt3)=-8$。"
+    }
+   ]
+  },
+  {
+   "key": "b05",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $\\vec{u}=(3,-4)$，試選出正確的選項。",
+     "options": {
+      "1": "$|\\vec{u}|=5$",
+      "2": "$\\vec{u}$ 與 $(4,3)$ 垂直",
+      "3": "$\\vec{u}$ 與 $(-6,8)$ 方向相同",
+      "4": "與 $\\vec{u}$ 同方向且長度為 $1$ 的向量是 $\\left(\\dfrac35,-\\dfrac45\\right)$",
+      "5": "$\\vec{u}$ 與 $(1,1)$ 的夾角為銳角"
+     },
+     "answer": [
+      "1",
+      "2",
+      "4"
+     ],
+     "skills": [
+      "vec_basic",
+      "perp_para",
+      "dot"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "長度 $\\sqrt{9+16}=5$，(1) 正確；除以 5 得單位向量 $\\left(\\dfrac35,-\\dfrac45\\right)$，(4) 正確。",
+      "$\\vec{u}\\cdot(4,3)=12-12=0$，(2) 正確。",
+      "$(-6,8)=-2(3,-4)$，方向相反，(3) 錯誤。",
+      "$\\vec{u}\\cdot(1,1)=-1<0$，夾角是鈍角，(5) 錯誤。"
+     ],
+     "option_notes": {
+      "1": "$\\sqrt{3^2+(-4)^2}=5$。",
+      "2": "$3\\cdot4+(-4)\\cdot3=0$。",
+      "3": "選這個的人只看到兩者成比例；$(-6,8)=-2\\vec{u}$，倍數是負的，方向相反。",
+      "4": "用 $\\vec{u}$ 除以長度 5，方向不變、長度變成 1。",
+      "5": "選這個的人沒有算內積；$3-4=-1<0$，夾角是鈍角。"
+     },
+     "mistake": "看到「成比例」就說同方向，沒有看倍數的正負。",
+     "hints": [
+      "長度、垂直、平行、夾角，各用一個算式檢查。",
+      "垂直與銳角、鈍角都看內積的正負。",
+      "$(-6,8)$ 是 $\\vec{u}$ 的幾倍？正的還是負的？"
+     ],
+     "check": "程式逐項計算長度、內積與倍數，結果為 (1)(2)(4) 正確。"
+    }
+   ]
+  },
+  {
+   "key": "b06",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $\\triangle ABC$ 的重心為 $G(1,2)$，其中兩頂點為 $A(1,5)$、$B(-2,-1)$，則 $C$ 的坐標為何？",
+     "options": {
+      "1": "$(0,0)$",
+      "2": "$(0,2)$",
+      "3": "$(1,-1)$",
+      "4": "$\\left(\\dfrac52,2\\right)$",
+      "5": "$(4,2)$"
+     },
+     "answer": "5",
+     "skills": [
+      "section"
+     ],
+     "est_p": 0.71,
+     "steps": [
+      "重心是三頂點坐標的平均，所以三頂點坐標的和是 $3(1,2)=(3,6)$。",
+      "$C$ 的 $x$ 坐標：$3-1-(-2)=4$；$y$ 坐標：$6-5-(-1)=2$。",
+      "$C(4,2)$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人移項時把 $B$ 的坐標加錯號，算成 $3G-A+B$。",
+      "2": "選這個的人把題目給的三個點直接平均，沒有發現 $G$ 不是頂點。",
+      "3": "選這個的人把 $G$ 當成 $\\overline{AC}$ 的中點，算 $2G-A$。",
+      "4": "選這個的人把 $G$ 當成中線的中點；重心把中線分成 $2:1$。",
+      "5": "三頂點坐標和是 $3G=(3,6)$，減去 $A,B$ 得 $(4,2)$。"
+     },
+     "mistake": "減去負數時沒有變號。",
+     "hints": [
+      "重心坐標怎麼由三個頂點算出來？",
+      "先求三個頂點坐標的和。",
+      "把重心的兩個坐標各乘 $3$，再減去兩個已知頂點的坐標。"
+     ],
+     "check": "代回：$\\dfrac{1-2+4}3=1$、$\\dfrac{5-1+2}3=2$，正是 $G$。"
+    }
+   ]
+  },
+  {
+   "key": "b07",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上三點 $A(2,1)$、$B(5,3)$、$C(k,7)$。若 $\\angle BAC=90^\\circ$，則 $k$ 之值為何？",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "−",
+       "2"
+      ]
+     },
+     "skills": [
+      "perp_para",
+      "vec_basic"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "$\\overrightarrow{AB}=(3,2)$，$\\overrightarrow{AC}=(k-2,6)$。",
+      "直角在 $A$，所以 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3(k-2)+12=0$。",
+      "$k-2=-4$，$k=-2$。"
+     ],
+     "mistake": "沒有先寫成從 $A$ 出發的向量，直接拿 $B$、$C$ 的坐標做內積。",
+     "hints": [
+      "直角在 $A$，要用哪兩個向量？",
+      "兩個從 $A$ 出發的向量，內積為 0。",
+      "寫出 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 的分量，其中 $\\overrightarrow{AC}$ 的水平分量含有 $k$，再列出一次方程式。"
+     ],
+     "check": "$C(-2,7)$：$\\overrightarrow{AC}=(-4,6)$，$3\\cdot(-4)+2\\cdot6=0$。"
+    }
+   ]
+  },
+  {
+   "key": "b08",
+   "tier": "basic",
+   "stem": "（假設情境）登山社使用的地圖比例尺為 $1:25000$，表示圖上 1 公分代表實際 25000 公分。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "圖上兩個路口相距 $6.4$ 公分，實際距離是多少？",
+     "options": {
+      "1": "$160$ 公尺",
+      "2": "$640$ 公尺",
+      "3": "$1600$ 公尺",
+      "4": "約 $3906$ 公尺",
+      "5": "$16000$ 公尺"
+     },
+     "answer": "3",
+     "skills": [
+      "scale"
+     ],
+     "est_p": 0.88,
+     "steps": [
+      "圖上 1 公分代表 $25000$ 公分，也就是 $250$ 公尺。",
+      "$6.4\\times250=1600$ 公尺。"
+     ],
+     "option_notes": {
+      "1": "選這個的人換算時少了一個 0：1 公分代表 250 公尺，不是 25 公尺。",
+      "2": "選這個的人把「1 公尺等於 100 公分」的 100 拿來乘，沒有用到比例尺。",
+      "3": "$6.4\\times250=1600$。",
+      "4": "選這個的人把乘法做成除法，算 $25000\\div6.4$。",
+      "5": "選這個的人把 25000 公分換成 2500 公尺，多了一個 0。"
+     },
+     "mistake": "公分換公尺時小數點移錯位。先換成「1 公分代表幾公尺」再乘，比較不會錯。",
+     "hints": [
+      "比例尺 $1:25000$ 的兩個數單位相同。",
+      "先算 1 公分代表幾公尺。",
+      "用 $1$ 公分代表的公尺數，乘上圖上的距離。"
+     ],
+     "check": "反過來：$1600$ 公尺 $=160000$ 公分，$160000\\div25000=6.4$。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "圖上公園的面積是 $12$ 平方公分，實際面積是多少公頃？（1 公頃等於 10000 平方公尺）",
+     "options": {
+      "1": "$0.3$ 公頃",
+      "2": "$7.5$ 公頃",
+      "3": "$30$ 公頃",
+      "4": "$75$ 公頃",
+      "5": "$900$ 公頃"
+     },
+     "answer": "4",
+     "skills": [
+      "scale"
+     ],
+     "est_p": 0.66,
+     "steps": [
+      "圖上 1 平方公分代表 $250\\times250=62500$ 平方公尺。",
+      "$12\\times62500=750000$ 平方公尺。",
+      "除以 $10000$，得 $75$ 公頃。"
+     ],
+     "option_notes": {
+      "1": "選這個的人只乘長度的倍數，算 $12\\times250=3000$ 平方公尺。",
+      "2": "選這個的人在換算公頃時多除了 10；1 公頃是 10000 平方公尺。",
+      "3": "選這個的人把比例尺的 25000 直接乘面積，又當成平方公尺：$12\\times25000=300000$。",
+      "4": "$12\\times250^2=750000$ 平方公尺，等於 75 公頃。",
+      "5": "選這個的人連圖上的面積 12 也平方，算成 $(12\\times250)^2$。"
+     },
+     "mistake": "長度的倍數直接套到面積上，忘了平方。",
+     "hints": [
+      "圖上邊長 1 公分的正方形，實際邊長是多少？",
+      "先算 1 平方公分代表幾平方公尺。",
+      "乘上圖上的面積後，再把平方公尺換成公頃。"
+     ],
+     "check": "假設公園是 $3\\times4$ 公分的長方形，實際是 $750\\times1000$ 公尺，面積 $750000$ 平方公尺。"
+    }
+   ]
+  },
+  {
+   "key": "b09",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設計師將一張寬 $25$ 公分的海報等比例放大，使面積變為原來的 $1.44$ 倍，則放大後海報的寬為何？",
+     "options": {
+      "1": "約 $20.8$ 公分",
+      "2": "$30$ 公分",
+      "3": "$30.5$ 公分",
+      "4": "$36$ 公分",
+      "5": "$51.84$ 公分"
+     },
+     "answer": "2",
+     "skills": [
+      "scale",
+      "similar"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "等比例放大時，面積比是長度比的平方。",
+      "長度比 $k$ 滿足 $k^2=1.44$，$k=1.2$。",
+      "寬是 $25\\times1.2=30$ 公分。"
+     ],
+     "option_notes": {
+      "1": "選這個的人除以 $1.2$，變成縮小。",
+      "2": "面積變 $1.44$ 倍，長度變 $\\sqrt{1.44}=1.2$ 倍，$25\\times1.2=30$。",
+      "3": "選這個的人把增加的 $44\\%$ 平分給長和寬，各加 $22\\%$；$1.22^2\\ne1.44$。",
+      "4": "選這個的人把面積的倍數直接用在寬上。",
+      "5": "選這個的人把倍數平方，應該是開根號。"
+     },
+     "mistake": "面積變幾倍，長度就跟著變幾倍。",
+     "hints": [
+      "面積比和長度比有什麼關係？",
+      "設長度變 $k$ 倍，則 $k^2=1.44$。",
+      "開平方求出 $k$，再乘上原來的寬。"
+     ],
+     "check": "若原來高 40 公分，面積 1000；放大後 $30\\times48=1440$，剛好 1.44 倍。"
+    }
+   ]
+  },
+  {
+   "key": "b10",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/b10.svg",
+     "alt": "A 字梯側面：頂點 P，兩腳底部 A、B 相距 90，C、D 在兩腳上，PC 標示 100、PB 標示 150，CD 為橫桿"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖為 A 字梯的側面，兩腳 $\\overline{PA}=\\overline{PB}=150$ 公分，張開後 $\\overline{AB}=90$ 公分。今在兩腳上距離頂點 $P$ 都是 $100$ 公分的 $C$、$D$ 兩點間裝一根橫桿，則 $\\overline{CD}$ 的長度為多少公分？[[FIG:1]]",
+     "options": {
+      "1": "$30$",
+      "2": "$40$",
+      "3": "$45$",
+      "4": "$60$",
+      "5": "$135$"
+     },
+     "answer": "4",
+     "skills": [
+      "similar"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "$\\overline{PC}:\\overline{PA}=\\overline{PD}:\\overline{PB}=100:150=2:3$，所以 $\\overline{CD}\\parallel\\overline{AB}$，$\\triangle PCD$ 與 $\\triangle PAB$ 相似。",
+      "$\\overline{CD}=90\\times\\dfrac23=60$ 公分。"
+     ],
+     "option_notes": {
+      "1": "選這個的人用 $\\overline{CA}=50$ 對全長 150 的比，那不是從頂點 $P$ 量起。",
+      "2": "選這個的人覺得腿少 50、寬也少 50；相似是比例，不是相減。",
+      "3": "選這個的人把 $C$ 當成中點。",
+      "4": "$\\overline{CD}:90=100:150$，得 60。",
+      "5": "選這個的人比例寫反，算 $90\\times\\dfrac{150}{100}$；橫桿不可能比底部寬。"
+     },
+     "mistake": "拿 $\\overline{PC}:\\overline{CA}$ 當相似比。相似比要用同一個三角形的整條邊。",
+     "hints": [
+      "圖裡哪兩個三角形相似？",
+      "相似比從共同頂點 $P$ 量起。",
+      "$\\overline{PC}$ 對應的是整隻腳 $\\overline{PA}$，不是剩下的 $\\overline{CA}$；用這個比去乘 $\\overline{AB}$。"
+     ],
+     "check": "向量驗算：$\\overrightarrow{PC}=\\dfrac23\\overrightarrow{PA}$、$\\overrightarrow{PD}=\\dfrac23\\overrightarrow{PB}$，相減得 $\\overrightarrow{CD}=\\dfrac23\\overrightarrow{AB}$，長度 60。"
+    }
+   ]
+  },
+  {
+   "key": "b11",
+   "tier": "basic",
+   "stem": "如圖，畫布上以 $V(6,8)$ 為消失點，用單點透視法畫一排等高的燈柱。甲燈柱的柱底為原點 $O$、柱頂為 $(0,4)$。同一排燈柱的柱底連線與柱頂連線都通過 $V$，且燈柱在畫布上都是鉛直線段。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/b11.svg",
+     "alt": "坐標平面上的透視圖：地平線在 y=8，消失點 V(6,8)；甲燈柱在 y 軸上，乙燈柱在 x=3，兩條虛線由甲的柱底與柱頂連到 V"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "乙燈柱畫在 $x=3$ 的位置，它在畫布上的高度為何？",
+     "options": {
+      "1": "$1$",
+      "2": "$2$",
+      "3": "$3$",
+      "4": "$4$",
+      "5": "$6$"
+     },
+     "answer": "2",
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "柱底在直線 $OV$：$y=\\dfrac43x$ 上，$x=3$ 時 $y=4$。",
+      "柱頂在 $(0,4)$ 與 $V(6,8)$ 的連線 $y=4+\\dfrac23x$ 上，$x=3$ 時 $y=6$。",
+      "高度是 $6-4=2$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人把縮小的倍數平方；高度只隨距離的一次方改變。",
+      "2": "乙到 $V$ 的水平距離是甲的 $\\dfrac36=\\dfrac12$，高度也是 $\\dfrac12$，得 2。",
+      "3": "選這個的人把乙的 $x$ 坐標 3 當成高度。",
+      "4": "選這個的人以為實際等高，畫出來就等高；兩根深度不同，畫出的長度會不同。",
+      "5": "選這個的人把乙柱頂的 $y$ 坐標當成高度，沒有減去柱底的 4。"
+     },
+     "mistake": "把柱頂的 $y$ 坐標直接當成高度。",
+     "hints": [
+      "柱底、柱頂各在哪一條通過 $V$ 的直線上？",
+      "以 $V$ 為頂點，兩根燈柱形成兩個相似三角形。",
+      "量出兩根燈柱到 $V$ 的水平距離，它們的比就是高度的比。"
+     ],
+     "check": "用比例：$4\\times\\dfrac{6-3}{6-0}=2$，與求坐標的結果相同。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "若丙燈柱與甲、乙等高且在同一排，在畫布上的高度為 $1$，則丙畫在 $x$ 坐標為何的位置？（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square}{\\square}",
+      "cells": [
+       "9",
+       "2"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.61,
+     "steps": [
+      "高度與到 $V$ 的水平距離成正比：$\\dfrac14=\\dfrac{6-x}6$。",
+      "$6-x=\\dfrac32$，$x=\\dfrac92$。"
+     ],
+     "mistake": "以為高度每次減半，位置也每次往前 3，得到 $x=6$；那是消失點，高度會變成 0。",
+     "hints": [
+      "高度變成甲的幾分之幾？",
+      "到 $V$ 的水平距離也是甲的同樣倍數。",
+      "設丙的 $x$ 坐標為 $x$，到 $V$ 的水平距離是 $6-x$，用它列出比例式。"
+     ],
+     "check": "$x=\\dfrac92$ 代入兩直線：柱底 $6$、柱頂 $7$，高度 1。"
+    }
+   ]
+  },
+  {
+   "key": "b12",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "在水平地面上，用單點透視法把景物畫在鉛直的畫布上。下列敘述何者正確？",
+     "options": {
+      "1": "與畫面平行的鉛直旗桿，它的中點畫出來仍是畫中旗桿的中點",
+      "2": "空間中互相平行的直線，畫出來一定相交於消失點",
+      "3": "往畫面深處延伸的鐵軌，它的中點畫出來仍是畫中鐵軌的中點",
+      "4": "兩根等高的旗桿，不論遠近，畫出來的長度都相等",
+      "5": "往深處等間距排列的路燈，畫出來的間距也相等"
+     },
+     "answer": "1",
+     "skills": [
+      "perspective"
+     ],
+     "est_p": 0.64,
+     "steps": [
+      "與畫面平行的線段：方向不變，線上各段的長度比不變，所以中點仍是中點，(1) 正確。",
+      "往深處的線段：近處畫得長、遠處畫得短，中點與等間距都不保持，(3)(5) 錯誤。",
+      "消失點只屬於往深處延伸的平行線，(2) 錯誤；等高的物體近大遠小，(4) 錯誤。"
+     ],
+     "option_notes": {
+      "1": "與畫面平行的線段上，各部分到畫面的深度相同，縮小倍數一樣，所以比例不變。",
+      "2": "選這個的人忽略例外：與畫面平行的平行線（例如兩根鉛直旗桿），畫出來仍然平行。",
+      "3": "選這個的人把「中點不變」套到往深處的線段；近的一半會畫得比較長。",
+      "4": "選這個的人沒有考慮遠近；離得越遠，畫出來越短。",
+      "5": "選這個的人把實際間距當成畫面間距；越遠的間距畫起來越短。"
+     },
+     "mistake": "沒有先分清楚線段是「與畫面平行」還是「往深處延伸」。",
+     "hints": [
+      "先把選項裡的線分成「與畫面平行」和「往深處」兩類。",
+      "哪一類畫出來會變成近長遠短？",
+      "(1) 旗桿站在同一深度，上半段與下半段縮小的倍數相同嗎？(2) 和畫面平行的平行線，畫出來會相交嗎？"
+     ],
+     "check": "用投影公式（畫面坐標與深度成反比）代入數值檢查：深度相同時比例不變；深度 1 到 3 的線段，中點深度 2，畫面上不在正中間。"
+    }
+   ]
+  },
+  {
+   "key": "b13",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "向量 $(10,5)$ 在向量 $(3,4)$ 上的正射影為何？",
+     "options": {
+      "1": "$(4,2)$",
+      "2": "$(4,-3)$",
+      "3": "$(6,8)$",
+      "4": "$(30,40)$",
+      "5": "$(150,200)$"
+     },
+     "answer": "3",
+     "skills": [
+      "proj"
+     ],
+     "est_p": 0.68,
+     "steps": [
+      "內積 $(10,5)\\cdot(3,4)=30+20=50$。",
+      "$|(3,4)|^2=25$，倍數是 $\\dfrac{50}{25}=2$。",
+      "正射影是 $2(3,4)=(6,8)$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人投影到錯的向量上，分母用了 $|(10,5)|^2$，又乘上 $(10,5)$。",
+      "2": "選這個的人求成垂直的部分：$(10,5)-(6,8)=(4,-3)$。",
+      "3": "倍數是 $\\dfrac{30+20}{25}=2$，$2(3,4)=(6,8)$。",
+      "4": "選這個的人分母只除以長度 5，忘了平方。",
+      "5": "選這個的人直接用內積 50 去乘 $(3,4)$，沒有除以長度平方。"
+     },
+     "mistake": "分母少了平方，得到 $(30,40)$，比原來的向量還長，一看就不合理。",
+     "hints": [
+      "正射影一定是 $(3,4)$ 的倍數。",
+      "倍數是內積除以 $(3,4)$ 的長度平方。",
+      "先算內積，再算 $(3,4)$ 的長度平方；最後得到的是向量，要把倍數乘回 $(3,4)$。"
+     ],
+     "check": "$(10,5)-(6,8)=(4,-3)$，與 $(3,4)$ 的內積為 0，確實垂直。"
+    }
+   ]
+  },
+  {
+   "key": "b14",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $O,A,B$ 三點不共線。下列各選項的點 $P$，哪些會落在直線 $AB$ 上？",
+     "options": {
+      "1": "$\\overrightarrow{OP}=\\dfrac12\\overrightarrow{OA}+\\dfrac13\\overrightarrow{OB}$",
+      "2": "$\\overrightarrow{OP}=\\dfrac13\\overrightarrow{OA}+\\dfrac23\\overrightarrow{OB}$",
+      "3": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\overrightarrow{OB}$",
+      "4": "$\\overrightarrow{OP}=3\\overrightarrow{OA}-2\\overrightarrow{OB}$",
+      "5": "$\\overrightarrow{OP}=-\\dfrac14\\overrightarrow{OA}+\\dfrac54\\overrightarrow{OB}$"
+     },
+     "answer": [
+      "2",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "lin_comb"
+     ],
+     "est_p": 0.63,
+     "steps": [
+      "$P$ 在直線 $AB$ 上等同於兩係數的和為 1。",
+      "五個和依序是 $\\dfrac56,1,2,1,1$。",
+      "所以選 (2)(4)(5)。"
+     ],
+     "option_notes": {
+      "1": "選這個的人只看到兩個係數都是正的分數；和是 $\\dfrac56$，不等於 1。",
+      "2": "係數和是 1，且都為正，$P$ 在線段 $\\overline{AB}$ 上。",
+      "3": "選這個的人以為兩向量相加會落在 $\\overline{AB}$ 上；和是 2，$P$ 是平行四邊形的第四個頂點。",
+      "4": "係數和是 $3-2=1$，$P$ 在 $\\overline{BA}$ 的延長線上，仍在直線 $AB$ 上。",
+      "5": "係數和是 $-\\dfrac14+\\dfrac54=1$，$P$ 在直線 $AB$ 上。"
+     },
+     "mistake": "把「直線」看成「線段」，漏掉係數有負數的情形。",
+     "hints": [
+      "三點共線時，兩個係數有什麼關係？",
+      "把每個選項的兩個係數相加。",
+      "題目問的是直線 $AB$，係數可以是負的。"
+     ],
+     "check": "取 $A(1,0)$、$B(0,1)$，直線 $AB$ 是 $x+y=1$，五個 $P$ 的坐標就是係數，代入檢查結果相同。"
+    }
+   ]
+  },
+  {
+   "key": "b15",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）某理財課程用向量（股票，債券）表示投入的金額，單位為萬元。買 1 單位甲方案等於投入 $(3,1)$，買 1 單位乙方案等於投入 $(1,2)$。若買 $x$ 單位甲方案與 $y$ 單位乙方案，合計投入恰為 $(9,8)$，則 $x$、$y$ 之值為何？",
+     "fill": {
+      "template": "x=\\square,\\ y=\\square",
+      "cells": [
+       "2",
+       "3"
+      ]
+     },
+     "skills": [
+      "lin_comb"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "依題意 $x(3,1)+y(1,2)=(9,8)$。",
+      "比較兩個分量：$3x+y=9$、$x+2y=8$。",
+      "解得 $x=2$、$y=3$。"
+     ],
+     "mistake": "把同一個方案的兩個數放進同一條式子，列成 $3x+y=8$、$x+2y=9$ 或 $3x+x=9$。每條式子只管一個分量。",
+     "hints": [
+      "把合計寫成兩個向量的線性組合。",
+      "股票的金額一個方程式，債券的金額一個方程式。",
+      "其中一個方程式乘上適當的倍數，消去一個未知數；解出後代回兩個分量檢查。"
+     ],
+     "check": "$2(3,1)+3(1,2)=(6,2)+(3,6)=(9,8)$。"
+    }
+   ]
+  },
+  {
+   "key": "b16",
+   "tier": "basic",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/b16.svg",
+     "alt": "方格紙上三個由 O 出發的向量：a 指向右上、b 指向左上、c 指向右下"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，方格紙每格邊長為 1，向量 $\\vec{a},\\vec{b},\\vec{c}$ 的起點都在 $O$，終點都在格子點上。若 $\\vec{c}=x\\vec{a}+y\\vec{b}$，則數對 $(x,y)$ 為何？[[FIG:1]]",
+     "options": {
+      "1": "$(1,-2)$",
+      "2": "$(1,2)$",
+      "3": "$(-2,1)$",
+      "4": "$(2,0)$",
+      "5": "$(4,-3)$"
+     },
+     "answer": "1",
+     "skills": [
+      "lin_comb",
+      "vec_basic"
+     ],
+     "est_p": 0.68,
+     "steps": [
+      "由圖讀出 $\\vec{a}=(2,1)$、$\\vec{b}=(-1,2)$、$\\vec{c}=(4,-3)$。",
+      "比較分量：$2x-y=4$、$x+2y=-3$。",
+      "解得 $x=1$、$y=-2$。"
+     ],
+     "option_notes": {
+      "1": "$1(2,1)-2(-1,2)=(4,-3)$。",
+      "2": "選這個的人漏掉負號：$(2,1)+2(-1,2)=(0,5)$，往上走了。",
+      "3": "選這個的人把 $x$ 和 $y$ 的順序對調。",
+      "4": "選這個的人只看水平方向剛好走 4 格，沒有檢查鉛直方向。",
+      "5": "選這個的人把 $\\vec{c}$ 的坐標當成係數；只有兩個向量是 $(1,0)$、$(0,1)$ 時才會相同。"
+     },
+     "mistake": "讀圖時把往左、往下的負號漏掉。",
+     "hints": [
+      "先把三個向量的坐標讀出來。",
+      "水平、鉛直方向各列一個方程式。",
+      "解聯立時留意負的分量；求出後可以在圖上照著走一次，看是否到達 $\\vec{c}$ 的終點。"
+     ],
+     "check": "代回：$(2,1)-2(-1,2)=(2+2,\\ 1-4)=(4,-3)$。"
+    }
+   ]
+  },
+  {
+   "key": "a01",
+   "tier": "advanced",
+   "stem": "已知平面上兩向量 $\\vec{a},\\vec{b}$ 滿足 $|\\vec{a}|=4$、$|\\vec{b}|=5$、$|\\vec{a}+\\vec{b}|=\\sqrt{61}$。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "$\\vec{a}$ 與 $\\vec{b}$ 的夾角為何？",
+     "options": {
+      "1": "$0^\\circ$",
+      "2": "$30^\\circ$",
+      "3": "$60^\\circ$",
+      "4": "$90^\\circ$",
+      "5": "$120^\\circ$"
+     },
+     "answer": "3",
+     "skills": [
+      "dot",
+      "length_sq"
+     ],
+     "est_p": 0.56,
+     "steps": [
+      "$|\\vec{a}+\\vec{b}|^2=|\\vec{a}|^2+2\\,\\vec{a}\\cdot\\vec{b}+|\\vec{b}|^2$，即 $61=16+2\\,\\vec{a}\\cdot\\vec{b}+25$。",
+      "$\\vec{a}\\cdot\\vec{b}=10$。",
+      "$\\cos\\theta=\\dfrac{10}{4\\cdot5}=\\dfrac12$，$\\theta=60^\\circ$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人展開時漏掉中間項的 2，得到 $\\vec{a}\\cdot\\vec{b}=20$、$\\cos\\theta=1$。",
+      "2": "選這個的人把 $\\cos\\theta=\\dfrac12$ 記成 $30^\\circ$，那是正弦值。",
+      "3": "$\\vec{a}\\cdot\\vec{b}=10$，$\\cos\\theta=\\dfrac{10}{20}=\\dfrac12$。",
+      "4": "選這個的人以為 $|\\vec{a}+\\vec{b}|^2=|\\vec{a}|^2+|\\vec{b}|^2$；$16+25=41\\ne61$，不是直角。",
+      "5": "選這個的人把內積的正負弄反；$61>41$，內積是正的，夾角是銳角。"
+     },
+     "mistake": "展開時漏掉中間的 $2\\,\\vec{a}\\cdot\\vec{b}$。",
+     "hints": [
+      "長度不好處理，先平方。",
+      "展開 $|\\vec{a}+\\vec{b}|^2$，求出內積。",
+      "內積除以兩個長度的乘積，就是夾角的餘弦，再對照特殊角。"
+     ],
+     "check": "取 $\\vec{a}=(4,0)$、$\\vec{b}=\\left(\\dfrac52,\\dfrac{5\\sqrt3}2\\right)$，$\\vec{a}+\\vec{b}$ 的長度平方是 $\\dfrac{169}4+\\dfrac{75}4=61$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "$|2\\vec{a}-\\vec{b}|$ 之值為何？",
+     "fill": {
+      "template": "\\square",
+      "cells": [
+       "7"
+      ]
+     },
+     "skills": [
+      "length_sq"
+     ],
+     "est_p": 0.48,
+     "steps": [
+      "$|2\\vec{a}-\\vec{b}|^2=4|\\vec{a}|^2-4\\,\\vec{a}\\cdot\\vec{b}+|\\vec{b}|^2$。",
+      "代入：$64-40+25=49$。",
+      "長度是 $7$。"
+     ],
+     "mistake": "係數 2 沒有平方，寫成 $2|\\vec{a}|^2$；或最後忘了開根號，答成 49。",
+     "hints": [
+      "同樣先平方。",
+      "中間項是 $-2\\cdot2\\cdot\\vec{a}\\cdot\\vec{b}$。",
+      "展開後三項分別代入數值，相加再開根號。"
+     ],
+     "check": "用 $\\vec{a}=(4,0)$、$\\vec{b}=\\left(\\dfrac52,\\dfrac{5\\sqrt3}2\\right)$：$2\\vec{a}-\\vec{b}=\\left(\\dfrac{11}2,-\\dfrac{5\\sqrt3}2\\right)$，長度平方 $\\dfrac{121+75}4=49$。"
+    }
+   ]
+  },
+  {
+   "key": "a02",
+   "tier": "advanced",
+   "stem": "（假設情境）三角形花圃 $ABC$ 的三邊長為 $\\overline{AB}=7$、$\\overline{AC}=5$、$\\overline{BC}=6$（單位：公尺）。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ 之值為何？",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "1",
+       "9"
+      ]
+     },
+     "skills": [
+      "dot",
+      "length_sq"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$，平方得 $\\overline{BC}^2=\\overline{AC}^2-2\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AC}+\\overline{AB}^2$。",
+      "$36=25-2\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AC}+49$。",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=19$。"
+     ],
+     "mistake": "把 $\\overrightarrow{BC}$ 寫成 $\\overrightarrow{AB}+\\overrightarrow{AC}$，中間項的正負就錯了。",
+     "hints": [
+      "把 $\\overrightarrow{BC}$ 用 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 表示。",
+      "等號兩邊取長度平方。",
+      "把三邊長代入，只剩內積一個未知數；別漏掉它前面的係數。"
+     ],
+     "check": "餘弦定理：$\\cos A=\\dfrac{49+25-36}{2\\cdot7\\cdot5}=\\dfrac{19}{35}$，乘上 $7\\cdot5$ 得 19。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "工作人員要從 $A$ 拉一條水管到 $\\overline{BC}$ 的中點 $M$，水管長度 $\\overline{AM}$ 至少要多少公尺？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "2",
+       "7"
+      ]
+     },
+     "skills": [
+      "length_sq",
+      "section"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "$M$ 是中點，$\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$。",
+      "$|\\overrightarrow{AB}+\\overrightarrow{AC}|^2=49+2\\cdot19+25=112$。",
+      "$\\overline{AM}=\\dfrac12\\sqrt{112}=\\dfrac12\\cdot4\\sqrt7=2\\sqrt7$。"
+     ],
+     "mistake": "以為 $\\overline{AM}$ 是兩邊長的平均 $6$；中線的長度不是這樣算的。",
+     "hints": [
+      "$\\overrightarrow{AM}$ 可以用 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 表示。",
+      "先求 $|\\overrightarrow{AB}+\\overrightarrow{AC}|^2$，會用到第 1 題的內積。",
+      "先求 $|\\overrightarrow{AB}+\\overrightarrow{AC}|^2$，再想 $\\overline{AM}$ 是這個長度的幾倍。"
+     ],
+     "check": "坐標驗算：取 $B(-3,0)$、$C(3,0)$，由兩邊長得 $A(2,2\\sqrt6)$，$\\overline{AM}=\\sqrt{4+24}=\\sqrt{28}=2\\sqrt7$。"
+    }
+   ]
+  },
+  {
+   "key": "a03",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上 $O$ 為原點，$A(3,1)$、$B(1,3)$。若 $\\overrightarrow{OP}=\\alpha\\,\\overrightarrow{OA}+\\beta\\,\\overrightarrow{OB}$，其中實數 $\\alpha,\\beta$ 滿足 $\\alpha\\ge0$、$\\beta\\ge0$、$\\alpha+\\beta\\le1$，則下列哪些選項可能是 $P$ 的坐標？",
+     "options": {
+      "1": "$(1,1)$",
+      "2": "$(3,3)$",
+      "3": "$(2,2)$",
+      "4": "$(2,0)$",
+      "5": "$(1,2)$"
+     },
+     "answer": [
+      "1",
+      "3",
+      "5"
+     ],
+     "skills": [
+      "coef_region",
+      "lin_comb"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "條件表示 $P$ 在 $\\triangle OAB$ 的內部或邊上。",
+      "設 $P(p,q)$，解 $3\\alpha+\\beta=p$、$\\alpha+3\\beta=q$，得 $\\alpha=\\dfrac{3p-q}8$、$\\beta=\\dfrac{3q-p}8$。",
+      "逐一代入，$(1,1)$、$(2,2)$、$(1,2)$ 符合；$(3,3)$ 的和是 $\\dfrac32$，$(2,0)$ 的 $\\beta<0$。"
+     ],
+     "option_notes": {
+      "1": "$\\alpha=\\beta=\\dfrac14$，都為正且和小於 1。",
+      "2": "選這個的人只檢查 $\\alpha,\\beta$ 都在 0 到 1 之間；$\\alpha=\\beta=\\dfrac34$，和是 $\\dfrac32$，超過 1。",
+      "3": "$\\alpha=\\beta=\\dfrac12$，和剛好是 1，$P$ 是 $\\overline{AB}$ 的中點，符合條件。",
+      "4": "選這個的人覺得它離原點近就行；$\\alpha=\\dfrac34$、$\\beta=-\\dfrac14$，$\\beta$ 是負的。",
+      "5": "$\\alpha=\\dfrac18$、$\\beta=\\dfrac58$，和是 $\\dfrac34$。"
+     },
+     "mistake": "把三角形的條件和平行四邊形的條件混在一起。",
+     "hints": [
+      "先想這三個條件圍出什麼圖形。",
+      "是以 $O,A,B$ 為頂點的三角形，畫出來看。",
+      "邊界 $\\overline{AB}$ 是直線 $x+y=4$ 上的一段，邊上的點也算。"
+     ],
+     "check": "程式解五組聯立方程式並檢查三個條件，只有 (1)(3)(5) 符合。"
+    }
+   ]
+  },
+  {
+   "key": "a04",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "已知 $\\vec{a}=(3,-4)$，$\\vec{p}$ 為平面上長度等於 $2$ 的任意向量，則 $|\\vec{a}+2\\vec{p}|$ 的最大值為何？",
+     "options": {
+      "1": "$1$",
+      "2": "$\\sqrt{41}$",
+      "3": "$7$",
+      "4": "$9$",
+      "5": "$14$"
+     },
+     "answer": "4",
+     "skills": [
+      "length_sq"
+     ],
+     "est_p": 0.52,
+     "steps": [
+      "$|\\vec{a}|=5$，$|2\\vec{p}|=4$。",
+      "$\\vec{a}+2\\vec{p}$ 的尖端在以 $(3,-4)$ 為圓心、半徑 4 的圓上。",
+      "離原點最遠的點在原點與圓心連線的延長線上，距離 $5+4=9$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人求成最小值：$5-4=1$。",
+      "2": "選這個的人只算 $\\vec{a}$ 與 $2\\vec{p}$ 垂直的情形：$\\sqrt{25+16}$。",
+      "3": "選這個的人漏掉係數 2，算成 $5+2$。",
+      "4": "$|\\vec{a}|=5$、$|2\\vec{p}|=4$，同方向時最長，$5+4=9$。",
+      "5": "選這個的人把 2 乘到整個和上：$2(5+2)$。"
+     },
+     "mistake": "沒有先把 $2\\vec{p}$ 看成一個長度為 4 的向量。",
+     "hints": [
+      "$2\\vec{p}$ 的長度是多少？",
+      "兩個長度固定的向量相加，什麼時候最長？",
+      "先算 $|\\vec{a}|$，再想 $\\vec{p}$ 轉到哪個方向時，$2\\vec{p}$ 會和 $\\vec{a}$ 同方向。"
+     ],
+     "check": "取 $\\vec{p}=2\\left(\\dfrac35,-\\dfrac45\\right)$，$\\vec{a}+2\\vec{p}=\\left(\\dfrac{27}5,-\\dfrac{36}5\\right)$，長度 9；程式轉一圈取樣，最大值也是 9。"
+    }
+   ]
+  },
+  {
+   "key": "a05",
+   "tier": "advanced",
+   "stem": "如圖，時鐘中心為 $O$，分針尖端為 $M$、時針尖端為 $H$，且 $\\overline{OM}=4$、$\\overline{OH}=3$。兩針都等速轉動。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a05.svg",
+     "alt": "兩個時鐘面，左邊是 4 點整，右邊是 4 點 30 分，畫出分針與時針的位置"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "4 點整時，$\\overrightarrow{OM}\\cdot\\overrightarrow{OH}$ 之值為何？",
+     "options": {
+      "1": "$-12$",
+      "2": "$-6$",
+      "3": "$0$",
+      "4": "$6$",
+      "5": "$6\\sqrt3$"
+     },
+     "answer": "2",
+     "skills": [
+      "dot"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "鐘面一大格是 $30^\\circ$，4 點整兩針相隔 4 大格，夾角 $120^\\circ$。",
+      "$\\overrightarrow{OM}\\cdot\\overrightarrow{OH}=4\\cdot3\\cdot\\cos120^\\circ=-6$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人知道夾角是鈍角、內積為負，卻漏乘 $\\dfrac12$，只把 $4\\times3$ 加上負號。",
+      "2": "4 點整夾角是 $120^\\circ$，$4\\cdot3\\cdot\\left(-\\dfrac12\\right)=-6$。",
+      "3": "選這個的人把 4 點看成兩針垂直；3 點整才是直角。",
+      "4": "選這個的人把夾角當成 $60^\\circ$；每一大格 $30^\\circ$，4 格是 $120^\\circ$。",
+      "5": "選這個的人用了 $\\sin120^\\circ=\\dfrac{\\sqrt3}2$，內積要用餘弦。"
+     },
+     "mistake": "沒有先算角度，憑印象認為是銳角。",
+     "hints": [
+      "鐘面一大格是幾度？",
+      "兩針起點都在中心，夾角可以直接讀。",
+      "數出兩針相隔幾大格，換成夾角；夾角超過 $90^\\circ$ 時，餘弦值是負的。"
+     ],
+     "check": "用坐標：$\\overrightarrow{OM}=(0,4)$、$\\overrightarrow{OH}=3\\left(\\dfrac{\\sqrt3}2,-\\dfrac12\\right)$，內積 $4\\cdot\\left(-\\dfrac32\\right)=-6$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "4 點 30 分時，$\\overrightarrow{OM}\\cdot\\overrightarrow{OH}$ 之值為何？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "6",
+       "2"
+      ]
+     },
+     "skills": [
+      "dot"
+     ],
+     "est_p": 0.38,
+     "steps": [
+      "分針指向 6，從 12 順時針轉了 $180^\\circ$。",
+      "時針在 4 與 5 的正中間，轉了 $30^\\circ\\times4.5=135^\\circ$。",
+      "夾角 $45^\\circ$，內積是 $4\\cdot3\\cdot\\dfrac{\\sqrt2}2=6\\sqrt2$。"
+     ],
+     "mistake": "時針停在 4，夾角算成 $60^\\circ$，得到 6；過了 30 分，時針也走了半格。",
+     "hints": [
+      "30 分鐘裡，時針也會移動。",
+      "分別算兩針從 12 起轉了幾度。",
+      "相減得到兩針的夾角，再用「長度×長度×夾角的餘弦」。"
+     ],
+     "check": "用坐標：$\\overrightarrow{OM}=(0,-4)$、$\\overrightarrow{OH}=\\left(\\dfrac{3\\sqrt2}2,-\\dfrac{3\\sqrt2}2\\right)$，內積 $6\\sqrt2$。"
+    }
+   ]
+  },
+  {
+   "key": "a06",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a06.svg",
+     "alt": "三角形 ABC，D 在 BC 上較靠近 C，E 在 AC 上，AD 與 BE 交於 P"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "如圖，$\\triangle ABC$ 中，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC}=2:1$，$E$ 為 $\\overline{AC}$ 的中點，$\\overline{AD}$ 與 $\\overline{BE}$ 交於 $P$。若 $\\overrightarrow{AP}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$，則 $x$、$y$ 之值為何？（化為最簡分數）[[FIG:1]]",
+     "fill": {
+      "template": "x=\\frac{\\square}{\\square},\\ y=\\frac{\\square}{\\square}",
+      "cells": [
+       "1",
+       "5",
+       "2",
+       "5"
+      ]
+     },
+     "skills": [
+      "lin_comb",
+      "section"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "$D$ 靠近 $C$：$\\overrightarrow{AD}=\\dfrac13\\overrightarrow{AB}+\\dfrac23\\overrightarrow{AC}$。設 $\\overrightarrow{AP}=t\\,\\overrightarrow{AD}=\\dfrac t3\\overrightarrow{AB}+\\dfrac{2t}3\\overrightarrow{AC}$。",
+      "$P$ 也在直線 $BE$ 上，把 $\\overrightarrow{AC}$ 換成 $2\\overrightarrow{AE}$：$\\overrightarrow{AP}=\\dfrac t3\\overrightarrow{AB}+\\dfrac{4t}3\\overrightarrow{AE}$。",
+      "係數和為 1：$\\dfrac{5t}3=1$，$t=\\dfrac35$。",
+      "$x=\\dfrac15$、$y=\\dfrac25$。"
+     ],
+     "mistake": "直接令 $x+y=1$。那是 $P$ 在直線 $BC$ 上的條件，但 $P$ 在 $BE$ 上，要先換成 $\\overrightarrow{AB},\\overrightarrow{AE}$。",
+     "hints": [
+      "$P$ 同時在 $\\overline{AD}$ 與 $\\overline{BE}$ 上，兩個條件各寫一次。",
+      "先寫 $\\overrightarrow{AP}=t\\,\\overrightarrow{AD}$，再把 $\\overrightarrow{AC}$ 改成 $2\\overrightarrow{AE}$。",
+      "利用三點共線時係數和等於 $1$，解出 $t$ 再代回。"
+     ],
+     "check": "取 $A(0,0)$、$B(3,0)$、$C(0,3)$，$D(1,2)$、$E\\left(0,\\dfrac32\\right)$，兩線交點 $\\left(\\dfrac35,\\dfrac65\\right)$，正是 $\\dfrac15\\overrightarrow{AB}+\\dfrac25\\overrightarrow{AC}$。"
+    }
+   ]
+  },
+  {
+   "key": "a07",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a07.svg",
+     "alt": "正六邊形 ABCDEF，A、B 在下方，中心為 O"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "某品牌的標誌是一個邊長為 $2$ 的正六邊形 $ABCDEF$，中心為 $O$，如圖。試選出正確的選項。[[FIG:1]]",
+     "options": {
+      "1": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AF}=-2$",
+      "2": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-2$",
+      "3": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AF}$",
+      "4": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=4$",
+      "5": "$\\overrightarrow{AB}$ 與 $\\overrightarrow{AE}$ 垂直"
+     },
+     "answer": [
+      "1",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "dot",
+      "vec_ops",
+      "perp_para"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "正六邊形由 6 個邊長 2 的正三角形組成，內角 $120^\\circ$。",
+      "(1) $2\\cdot2\\cos120^\\circ=-2$，正確。(2) 起點放在一起後夾角 $60^\\circ$，內積 $2$，錯誤。",
+      "(3) $\\overrightarrow{AB}+\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{BO}=\\overrightarrow{AO}$，錯誤。",
+      "(4) $\\overline{AD}=2\\overline{AO}=4$，$\\angle BAD=60^\\circ$，內積 4，正確。",
+      "(5) $\\angle BAE=120^\\circ-30^\\circ=90^\\circ$，正確。"
+     ],
+     "option_notes": {
+      "1": "夾角是內角 $120^\\circ$，$2\\cdot2\\cdot\\left(-\\dfrac12\\right)=-2$。",
+      "2": "選這個的人用內角 $120^\\circ$；兩向量頭尾相接，夾角是 $60^\\circ$，內積是 2。",
+      "3": "選這個的人忽略 $\\overrightarrow{AF}=\\overrightarrow{BO}$；相加得到的是 $\\overrightarrow{AO}$，不是 $\\overrightarrow{AC}$。",
+      "4": "$\\overline{AD}=4$、夾角 $60^\\circ$，$2\\cdot4\\cdot\\dfrac12=4$。",
+      "5": "$\\overline{AE}$ 是左右對稱圖形中的鉛直線段，$\\angle BAE=90^\\circ$。"
+     },
+     "mistake": "所有角度都直接用內角，沒有先看兩個向量的起點是否相同。",
+     "hints": [
+      "把正六邊形切成 6 個正三角形。",
+      "(1)(2) 的差別在於兩向量的起點是否相同。",
+      "(3) 把 $\\overrightarrow{AF}$ 平移到從 $B$ 出發，會到哪一點？(4)、(5) 先求 $\\angle BAD$ 與 $\\angle BAE$。"
+     ],
+     "check": "取 $O$ 為原點，$A(-1,-\\sqrt3)$、$B(1,-\\sqrt3)$、$C(2,0)$ 等坐標，由程式逐項計算，結果為 (1)(4)(5)。"
+    }
+   ]
+  },
+  {
+   "key": "a08",
+   "tier": "advanced",
+   "stem": "（假設情境）用單點透視法畫一列停在月台邊的火車。三節車廂前後相連，側面是大小相同的長方形。在畫布坐標中，消失點為 $V(20,10)$，三節車廂側面的下緣都在通過 $(0,0)$ 與 $V$ 的直線上，上緣都在通過 $(0,4)$ 與 $V$ 的直線上，車廂的前後邊界都是鉛直線段。第一節的前緣在 $x=0$，第一節與第二節的交界在 $x=5$，如圖。把前兩節車廂的側面合起來看，實際上是一個長方形，交界在它的正中間，所以畫布上這個圖形的兩條對角線會交在交界線上。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a08.svg",
+     "alt": "透視圖坐標平面：地平線 y=10，消失點 V(20,10)，第一節車廂側面塗色，前緣在 y 軸上由 (0,0) 到 (0,4)，後緣在 x=5，兩條虛線由車廂上下緣連到 V"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "第二節車廂的後緣在畫布上的 $x$ 坐標為何？",
+     "options": {
+      "1": "$7.5$",
+      "2": "$8$",
+      "3": "$8.75$",
+      "4": "$9$",
+      "5": "$10$"
+     },
+     "answer": "2",
+     "skills": [
+      "perspective"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "下緣在直線 $y=\\dfrac12x$ 上，上緣在直線 $y=4+\\dfrac3{10}x$ 上，所以交界線由 $\\left(5,\\dfrac52\\right)$ 到 $\\left(5,\\dfrac{11}2\\right)$。",
+      "對角線的交點在交界線上，且是長方形的中心，所以就是交界線的中點 $(5,4)$。",
+      "第一節前緣的上端 $(0,4)$ 與 $(5,4)$ 連成對角線 $y=4$，它會通過第二節後緣的下端。",
+      "$y=4$ 與 $y=\\dfrac12x$ 相交於 $x=8$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人以為第二節畫出來的寬度是第一節的一半，算成 $5+2.5$；畫面上的寬度不是每次減半。",
+      "2": "對角線 $y=4$ 與下緣 $y=\\dfrac12x$ 交於 $x=8$。",
+      "3": "選這個的人把寬度當成等比：前緣、交界的高度是 $4,3$，就把寬度也乘 $\\dfrac34$，得 $5+3.75$。",
+      "4": "選這個的人猜寬度每次少 1，算成 $5+4$；透視圖的寬度不是等差。",
+      "5": "選這個的人以為實際等長，畫出來也等長；越遠的車廂畫起來越短。"
+     },
+     "mistake": "看到車廂等長，就把畫面上的寬度當成相等、等差或等比；要用對角線找。",
+     "hints": [
+      "先求出交界線上、下兩端的坐標。",
+      "與畫面平行的線段，中點畫出來還是中點，所以對角線的交點是交界線的中點。",
+      "連 $(0,4)$ 與 $(5,4)$，延長到下緣的直線 $y=\\dfrac12x$。"
+     ],
+     "check": "另一條對角線：$(0,0)$ 過 $(5,4)$ 是 $y=\\dfrac45x$，與上緣 $y=4+\\dfrac3{10}x$ 也交於 $x=8$。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "第三節車廂的後緣在畫布上的高度（上下兩端的距離）為何？",
+     "fill": {
+      "template": "\\square",
+      "cells": [
+       "2"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.33,
+     "steps": [
+      "再用一次對角線：第二、三節合起來的長方形，中心是第二節後緣的中點。第二節後緣由 $(8,4)$ 到 $\\left(8,\\dfrac{32}5\\right)$，中點是 $\\left(8,\\dfrac{26}5\\right)$。",
+      "由 $\\left(5,\\dfrac52\\right)$ 連到 $\\left(8,\\dfrac{26}5\\right)$，斜率是 $\\dfrac9{10}$，對角線是 $y=\\dfrac9{10}x-2$。",
+      "與上緣 $y=4+\\dfrac3{10}x$ 相交，$\\dfrac35x=6$，$x=10$，所以第三節的後緣在 $x=10$。",
+      "高度與到 $V$ 的水平距離成正比：$4\\times\\dfrac{20-10}{20}=2$。"
+     ],
+     "mistake": "把前緣、交界的高度 $4,3$ 當成等差，以為再來是 $2,1$，答成 1；正確的高度依序是 $4,3,\\dfrac{12}5,2$。",
+     "hints": [
+      "用同樣的方法，由第二節的前後緣推出第三節的後緣。",
+      "也可以看各條邊界到 $V$ 的水平距離，它們的倒數有什麼規律？",
+      "先由倒數的規律推出下一個水平距離，再用三角形相似求高度。"
+     ],
+     "check": "倒數 $\\dfrac3{60},\\dfrac4{60},\\dfrac5{60},\\dfrac6{60}$ 成等差，第四個距離是 10；$x=10$ 時下緣 $y=5$、上緣 $y=7$，相差 2。"
+    }
+   ]
+  },
+  {
+   "key": "a09",
+   "tier": "advanced",
+   "stem": "（假設情境）插畫家用單點透視法畫一座平坦的公園，畫布上地平線為 $y=10$，消失點在地平線上，直立的物體都畫成鉛直線段。畫中觀看者的眼睛離地 $160$ 公分。在這種畫法中，地面上任何位置的直立物體，只要頂端剛好碰到地平線，實際高度就等於觀看者眼睛的高度。畫中有一棵樹，底部在 $(4,4)$、頂端在 $(4,13)$，如圖。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a09.svg",
+     "alt": "坐標平面上 y=10 的虛線為地平線，一棵樹由 (4,4) 往上畫到 (4,13)，超過地平線；右下方 (9,2) 有一個點標示小孩的腳底"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "這棵樹的實際高度是多少？",
+     "options": {
+      "1": "約 $107$ 公分",
+      "2": "$144$ 公分",
+      "3": "$208$ 公分",
+      "4": "$240$ 公分",
+      "5": "$360$ 公分"
+     },
+     "answer": "4",
+     "skills": [
+      "perspective",
+      "scale"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "在樹的位置，從地面 $y=4$ 到地平線 $y=10$ 畫出的長度是 6，代表實際 160 公分。",
+      "樹畫出的長度是 $13-4=9$，是 6 的 $\\dfrac32$ 倍。",
+      "同一個位置的鉛直線段，畫出的長度與實際長度成正比，樹高 $160\\times\\dfrac32=240$ 公分。"
+     ],
+     "option_notes": {
+      "1": "選這個的人把比例寫反，算 $160\\times\\dfrac69$；樹的頂端超過地平線，一定比 160 公分高。",
+      "2": "選這個的人算 $160\\times\\dfrac9{10}$，把 160 公分對應到地平線的 $y$ 坐標 10，忘了樹的底部在 $y=4$。",
+      "3": "選這個的人算 $160\\times\\dfrac{13}{10}$，直接用頂端與地平線的 $y$ 坐標相比，兩段都沒有減去底部的 4。",
+      "4": "在樹的位置，6 個單位代表 160 公分，樹畫了 9 個單位，$160\\times\\dfrac96=240$。",
+      "5": "選這個的人算 $160\\times\\dfrac94$，除以底部的 $y$ 坐標 4，而不是底部到地平線的距離 6。"
+     },
+     "mistake": "沒有從樹的底部量起，直接用地平線的坐標 10 當成 160 公分的長度。",
+     "hints": [
+      "站在樹的位置、頂端剛好碰到地平線的東西，實際有多高？",
+      "在樹的位置，160 公分會畫成多長？從 $y=4$ 量到 $y=10$。",
+      "再量樹畫出的長度，看它是「代表 $160$ 公分的那一段」的幾倍。"
+     ],
+     "check": "樹被地平線分成上下兩段，長度 3 與 6；下段代表 160 公分，上段代表 80 公分，合計 240 公分。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "插畫家要在同一片地面上，畫一個身高 $120$ 公分、腳底在 $(9,2)$ 的小孩。小孩頭頂的 $y$ 坐標應為何？",
+     "fill": {
+      "template": "\\square",
+      "cells": [
+       "8"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "scale"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "在小孩的位置，從 $y=2$ 到地平線 $y=10$ 畫出的長度是 8，代表 160 公分。",
+      "120 公分是 160 公分的 $\\dfrac34$，要畫的長度是 $8\\times\\dfrac34=6$。",
+      "頭頂的 $y$ 坐標是 $2+6=8$。"
+     ],
+     "mistake": "沿用樹的比例（6 個單位代表 160 公分），把小孩畫成 4.5 個單位；換了位置，縮小的倍數就不同。也有人算出長度 6 就當成坐標，忘了加上腳底的 2。",
+     "hints": [
+      "小孩和樹的遠近不同，比例要重新算。",
+      "在 $(9,2)$ 的位置，160 公分會畫成多長？",
+      "先用身高的比例算出小孩要畫多長，再從腳底的 $y$ 坐標往上量。"
+     ],
+     "check": "頭頂 $y=8$ 時，實際高度是 $160\\times\\dfrac{8-2}{10-2}=120$ 公分；頭頂在地平線下方，比 160 公分矮，合理。"
+    }
+   ]
+  },
+  {
+   "key": "a10",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "設計師在坐標平面上畫一個正方形標誌 $ABCD$，頂點 $A,B,C,D$ 依**逆時針**方向排列。已知 $A(1,2)$、$B(4,3)$，則 $C$ 的坐標為何？",
+     "options": {
+      "1": "$(0,5)$",
+      "2": "$(2,-1)$",
+      "3": "$(3,6)$",
+      "4": "$(5,0)$",
+      "5": "$(7,4)$"
+     },
+     "answer": "3",
+     "skills": [
+      "perp_para",
+      "vec_basic"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "$\\overrightarrow{AB}=(3,1)$。",
+      "逆時針排列時，$\\overrightarrow{BC}$ 是 $\\overrightarrow{AB}$ 逆時針轉 $90^\\circ$：$(3,1)\\to(-1,3)$。",
+      "$C=B+\\overrightarrow{BC}=(4,3)+(-1,3)=(3,6)$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人求成 $D$；$C$ 還要再從 $B$ 出發轉一次。",
+      "2": "選這個的人順時針轉，又求成 $D$ 的位置。",
+      "3": "$\\overrightarrow{AB}=(3,1)$ 逆時針轉 $90^\\circ$ 得 $\\overrightarrow{BC}=(-1,3)$，$C=(4,3)+(-1,3)$。",
+      "4": "選這個的人把 $\\overrightarrow{BC}$ 順時針轉成 $(1,-3)$，正方形畫到另一側。",
+      "5": "選這個的人把 $\\overrightarrow{AB}$ 原方向再走一次，$A,B,C$ 變成共線。"
+     },
+     "mistake": "旋轉的正負號弄反，把 $(3,1)$ 轉成 $(1,-3)$。",
+     "hints": [
+      "正方形相鄰兩邊等長且垂直。",
+      "$(a,b)$ 逆時針轉 $90^\\circ$ 是 $(-b,a)$。",
+      "先寫出 $\\overrightarrow{AB}$，把它逆時針轉 $90^\\circ$ 得到 $\\overrightarrow{BC}$，再加到 $B$ 上。"
+     ],
+     "check": "$\\overline{BC}=\\sqrt{10}=\\overline{AB}$，$(3,1)\\cdot(-1,3)=0$；四點依序 $(1,2),(4,3),(3,6),(0,5)$ 畫圖確認為逆時針。"
+    }
+   ]
+  },
+  {
+   "key": "a11",
+   "tier": "advanced",
+   "stem": "（假設情境）公園平面圖上，一條筆直的步道通過 $A(1,1)$，方向與向量 $(4,3)$ 平行；導覽亭在 $C(11,-4)$。坐標的 1 單位代表 10 公尺。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "步道上離導覽亭 $C$ 最近的點，坐標為何？",
+     "fill": {
+      "template": "(\\square,\\square)",
+      "cells": [
+       "5",
+       "4"
+      ]
+     },
+     "skills": [
+      "proj"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "$\\overrightarrow{AC}=(10,-5)$，步道方向 $\\vec{u}=(4,3)$。",
+      "$\\overrightarrow{AC}$ 在 $\\vec{u}$ 上的正射影：$\\dfrac{40-15}{25}(4,3)=(4,3)$。",
+      "最近的點是 $A+(4,3)=(5,4)$。"
+     ],
+     "mistake": "把正射影 $(4,3)$ 直接當成點的坐標，忘了加回 $A(1,1)$。",
+     "hints": [
+      "最近的點是從 $C$ 向步道作垂線的垂足。",
+      "把 $\\overrightarrow{AC}$ 投影到方向 $(4,3)$ 上。",
+      "正射影是從 $A$ 出發要走的向量，加回 $A$。"
+     ],
+     "check": "$C-(5,4)=(6,-8)$，$(6,-8)\\cdot(4,3)=0$，確實垂直。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "導覽亭 $C$ 到步道的最短距離為多少（單位：10 公尺）？",
+     "options": {
+      "1": "$5$",
+      "2": "$10$",
+      "3": "$5\\sqrt5$",
+      "4": "$5\\sqrt6$",
+      "5": "$14$"
+     },
+     "answer": "2",
+     "skills": [
+      "proj",
+      "vec_basic"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "垂足是 $(5,4)$，到 $C(11,-4)$ 的向量是 $(6,-8)$。",
+      "距離是 $\\sqrt{36+64}=10$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人用了正射影的長度，那是沿著步道走的距離。",
+      "2": "$|(6,-8)|=10$。",
+      "3": "選這個的人用了 $\\overline{AC}$ 的長度；斜著走比垂直走遠。",
+      "4": "選這個的人把斜邊與股弄反，算成 $\\sqrt{125+25}$；$\\overline{AC}$ 是斜邊，應該相減。",
+      "5": "選這個的人把 $(6,-8)$ 的兩個分量相加，沒有用畢氏定理。"
+     },
+     "mistake": "把 $\\overline{AC}$ 當成最短距離。",
+     "hints": [
+      "用第 1 題的垂足。",
+      "求垂足到 $C$ 的向量長度。",
+      "兩點坐標相減得到向量，兩個分量平方相加再開根號；題目的單位已經是 $10$ 公尺，不必再換算。"
+     ],
+     "check": "步道的直線方程式是 $3x-4y+1=0$，點線距離 $\\dfrac{|33+16+1|}5=10$。"
+    }
+   ]
+  },
+  {
+   "key": "a12",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a12.svg",
+     "alt": "梯形 ABCD，下底 AB、上底 DC，兩對角線交於 E，三角形 CDE 塗色"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）一面梯形旗子 $ABCD$，$\\overline{AB}\\parallel\\overline{DC}$，$\\overline{AB}=12$、$\\overline{DC}=8$，兩對角線交於 $E$，如圖。已知塗色的 $\\triangle CDE$ 面積為 $8$，則整面旗子的面積為何？[[FIG:1]]",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "5",
+       "0"
+      ]
+     },
+     "skills": [
+      "similar"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "$\\overline{AB}\\parallel\\overline{DC}$，$\\triangle ABE$ 與 $\\triangle CDE$ 相似，長度比 $12:8=3:2$，面積比 $9:4$，$\\triangle ABE=18$。",
+      "$\\overline{AE}:\\overline{EC}=3:2$，$\\triangle AED$ 與 $\\triangle CDE$ 同高，面積比 $3:2$，$\\triangle AED=12$。",
+      "同理 $\\triangle BCE=12$。",
+      "總和 $8+18+12+12=50$。"
+     ],
+     "mistake": "只加上下兩個相似三角形，或以為左右兩塊也和 $\\triangle CDE$ 相似。",
+     "hints": [
+      "先找一對相似三角形，寫出長度比與面積比。",
+      "左右兩塊與 $\\triangle CDE$ 同高，看底邊的比。",
+      "由底邊的比分別求出左右兩塊的面積，再把四塊全部相加。"
+     ],
+     "check": "上下兩高的和為 $h$：$\\triangle CDE$ 的高是 $\\dfrac25h$，$\\dfrac12\\cdot8\\cdot\\dfrac25h=8$ 得 $h=5$，梯形面積 $\\dfrac12(12+8)\\cdot5=50$。"
+    }
+   ]
+  },
+  {
+   "key": "a13",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "某設計師想要一種長方形卡片：從一端連續切掉**兩個**以寬為邊長的正方形後，剩下的小長方形與原來的卡片相似。設原卡片的長是寬的 $x$ 倍，則 $x$ 之值為何？",
+     "options": {
+      "1": "$\\dfrac{1+\\sqrt5}2$",
+      "2": "$\\sqrt3$",
+      "3": "$2$",
+      "4": "$1+\\sqrt2$",
+      "5": "$1+\\sqrt3$"
+     },
+     "answer": "4",
+     "skills": [
+      "scale",
+      "similar"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "設寬為 1、長為 $x$，切掉兩個正方形後剩下 $1\\times(x-2)$，所以 $x>2$。",
+      "剩下部分的寬是 1、另一邊是 $x-2$。若 $x-2$ 是長邊，長寬比就是 $x-2$，不可能等於 $x$；所以長邊是 1、短邊是 $x-2$，相似表示 $\\dfrac{x}{1}=\\dfrac1{x-2}$。",
+      "$x^2-2x-1=0$，$x=1\\pm\\sqrt2$，其中大於 2 的是 $1+\\sqrt2$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人直接背黃金比例；那是只切掉**一個**正方形的情形。",
+      "2": "選這個的人把題意看成「長邊三等分後的小長方形與原來相似」，列成 $x^2=3$。",
+      "3": "選這個的人以為剛好切成兩個正方形；這樣就沒有剩下的長方形了。",
+      "4": "由 $\\dfrac1{x-2}=x$ 得 $x^2-2x-1=0$，取正根。",
+      "5": "選這個的人把剩下長方形的長邊當成 2（兩個正方形的寬），列成 $x(x-2)=2$。"
+     },
+     "mistake": "看到「切掉正方形後相似」就填黃金比例，沒有重新列式。",
+     "hints": [
+      "設寬為 1，畫圖標出剩下部分的長與寬。",
+      "剩下的長方形，哪一邊變成長邊？",
+      "用 $x$ 寫出剩下長方形的兩邊，令「長比寬」和原卡片相同。"
+     ],
+     "check": "$x\\approx2.414$，剩下的長寬比 $\\dfrac1{0.414}\\approx2.414$，相同。"
+    }
+   ]
+  },
+  {
+   "key": "a14",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "A 系列影印紙的規格是：A2 沿長邊的中線對折得到 A3，A3 再同樣對折得到 A4，而且每一種大小的長方形都相似。忽略裁切誤差，試選出正確的選項。",
+     "options": {
+      "1": "A3 與 A4 的長寬比都是 $\\sqrt2$",
+      "2": "A4 的面積是 A3 的一半",
+      "3": "A4 的長邊是 A3 長邊的一半",
+      "4": "把 A4 的稿件放大成 A3，影印機的長度倍率約為 $141\\%$",
+      "5": "把 A4 的稿件放大成 A2，影印機的長度倍率約為 $282\\%$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "4"
+     ],
+     "skills": [
+      "scale",
+      "similar"
+     ],
+     "est_p": 0.46,
+     "steps": [
+      "設 A3 的短邊 1、長邊 $x$，對折後 A4 的長邊是 1、短邊是 $\\dfrac x2$。相似得 $x=\\dfrac2x$，$x=\\sqrt2$，(1) 正確。",
+      "對折面積減半，(2) 正確；A4 長邊是 1，不是 $\\dfrac{\\sqrt2}2$，(3) 錯誤。",
+      "A4 到 A3 面積 2 倍，長度 $\\sqrt2$ 倍，(4) 正確；A4 到 A2 面積 4 倍，長度 2 倍，(5) 錯誤。"
+     ],
+     "option_notes": {
+      "1": "設長寬比 $x$，對折後的長寬比是 $1:\\dfrac x2$，令 $\\dfrac2x=x$ 得 $x=\\sqrt2$。",
+      "2": "對折一次，面積剛好減半。",
+      "3": "選這個的人把對折後的短邊當成長邊；A3 長邊的一半是 A4 的**短邊**，A4 的長邊等於 A3 的短邊。",
+      "4": "面積變 2 倍，長度變 $\\sqrt2\\approx1.414$ 倍。",
+      "5": "選這個的人把 $141\\%$ 乘以 2；放大兩級是 $\\sqrt2\\times\\sqrt2=2$ 倍，也就是 $200\\%$。"
+     },
+     "mistake": "倍率連續放大時用加的或直接乘 2；連續放大要把倍率相乘。",
+     "hints": [
+      "設 A3 的短邊為 1、長邊為 $x$，畫出對折後的長方形。",
+      "利用相似列出 $x$ 的方程式。",
+      "影印機的倍率是長度的倍率，不是面積的倍率。"
+     ],
+     "check": "實際尺寸：A2 為 $420\\times594$、A3 為 $297\\times420$、A4 為 $210\\times297$（公釐）；$\\dfrac{420}{297}\\approx1.414$、$\\dfrac{594}{297}=2$。"
+    }
+   ]
+  },
+  {
+   "key": "a15",
+   "tier": "advanced",
+   "stem": "（假設情境）用單點透視法畫鋪滿正方形磁磚的水平地板。畫面上消失點為 $V(6,8)$，最前方一排有 4 塊磁磚，前緣在 $x$ 軸上，分割點為 $(0,0),(3,0),(6,0),(9,0),(12,0)$。磁磚往深處的邊都朝向 $V$，與畫面平行的邊都畫成水平線，第一排的後緣畫在直線 $y=2$ 上，如圖。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a15.svg",
+     "alt": "透視地板的坐標圖：x 軸上 0 到 12 分成四段，五條線往消失點 V(6,8)，第一排磁磚的後緣在 y=2"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "從 $(3,0)$ 往深處的磁磚線與直線 $y=2$ 的交點坐標為何？（化為最簡分數）",
+     "fill": {
+      "template": "(\\frac{\\square\\square}{\\square},\\square)",
+      "cells": [
+       "1",
+       "5",
+       "4",
+       "2"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.54,
+     "steps": [
+      "這條磁磚線通過 $(3,0)$ 與消失點 $V(6,8)$。",
+      "$y$ 從 0 到 2，走了到 $V$ 全程的 $\\dfrac28=\\dfrac14$。",
+      "$x=3+\\dfrac14(6-3)=\\dfrac{15}4$，交點是 $\\left(\\dfrac{15}4,2\\right)$。"
+     ],
+     "mistake": "以為往深處的線在畫面上是鉛直的，把交點寫成 $(3,2)$。",
+     "hints": [
+      "往深處的磁磚線都通過哪一點？",
+      "從 $(3,0)$ 走向 $V(6,8)$，走到 $y=2$ 時走了幾分之幾？",
+      "從 $x=3$ 開始，加上「水平方向總共要走的距離」乘上剛才的比例。"
+     ],
+     "check": "直線 $y=\\dfrac83(x-3)$，代入 $x=\\dfrac{15}4$ 得 $y=\\dfrac83\\cdot\\dfrac34=2$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "stem": "實際地板上，磁磚的對角線可以連成一直線：從最左邊第一塊磁磚的前方左角出發，經過它的後方右角，再經過下一排磁磚的對角頂點。試利用這條直線，求第二排磁磚後緣在畫面上的方程式。（非選擇題）",
+     "model_answer": "往深處的磁磚線都通過 $V(6,8)$。由第 1 題，從 $(3,0)$ 出發的磁磚線與第一排後緣 $y=2$ 交於 $\\left(\\dfrac{15}4,2\\right)$。最左邊第一塊磁磚的對角線由 $(0,0)$ 連到 $\\left(\\dfrac{15}4,2\\right)$，斜率是 $\\dfrac{2}{15/4}=\\dfrac8{15}$，所以對角線是 $y=\\dfrac8{15}x$。實際地板上，這條對角線繼續延伸，會通過第二排中從左邊數來第二塊磁磚的對角頂點，也就是從 $(6,0)$ 出發的磁磚線與第二排後緣的交點。從 $(6,0)$ 到 $V(6,8)$ 的磁磚線是 $x=6$，代入得 $y=\\dfrac8{15}\\cdot6=\\dfrac{16}5$。磁磚的橫線與畫面平行，所以第二排後緣是水平線 $y=\\dfrac{16}5$。",
+     "self_check": [
+      "說明往深處的磁磚線都通過 $V$，並用到第 1 題的交點",
+      "說明對角線在畫面上仍是一條直線，會通過下一排的對角頂點",
+      "寫出對角線 $y=\\dfrac8{15}x$",
+      "找到它與 $x=6$ 的交點，得到 $y=\\dfrac{16}5$",
+      "說明橫線與畫面平行，所以後緣是水平線"
+     ],
+     "skills": [
+      "perspective"
+     ],
+     "est_p": 0.35,
+     "steps": [
+      "對角線起點 $(0,0)$，經過 $\\left(\\dfrac{15}4,2\\right)$，方程式是 $y=\\dfrac8{15}x$。",
+      "下一個對角頂點在從 $(6,0)$ 出發的磁磚線 $x=6$ 上。",
+      "$y=\\dfrac8{15}\\cdot6=\\dfrac{16}5$，第二排後緣是 $y=\\dfrac{16}5$。"
+     ],
+     "mistake": "以為每一排的高度都是 2，寫成 $y=4$。",
+     "hints": [
+      "第一塊磁磚的對角線通過哪兩點？",
+      "空間中的直線畫出來仍是直線，把它延長。",
+      "它與 $x=6$ 的交點就在第二排後緣上。"
+     ],
+     "check": "到地平線的距離依序是 $8,6,\\dfrac{24}5$，倒數 $\\dfrac3{24},\\dfrac4{24},\\dfrac5{24}$ 成等差，符合等深度的磁磚。"
+    },
+    {
+     "no": 3,
+     "type": "single",
+     "stem": "第三排磁磚後緣在畫面上的方程式為何？",
+     "options": {
+      "1": "$y=\\dfrac{18}5$",
+      "2": "$y=\\dfrac{98}{25}$",
+      "3": "$y=4$",
+      "4": "$y=\\dfrac{22}5$",
+      "5": "$y=6$"
+     },
+     "answer": "3",
+     "skills": [
+      "perspective"
+     ],
+     "est_p": 0.32,
+     "steps": [
+      "對角線 $y=\\dfrac8{15}x$ 繼續延長，下一個對角頂點在 $(9,0)$ 與 $V(6,8)$ 的連線上。",
+      "這條線是 $y=-\\dfrac83(x-9)$。解 $\\dfrac8{15}x=-\\dfrac83(x-9)$，得 $x=\\dfrac{15}2$、$y=4$。",
+      "第三排後緣是 $y=4$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人用等差：把第二排的高度 $\\dfrac65$ 再減 $\\dfrac45$，得 $\\dfrac25$，加到 $\\dfrac{16}5$ 上。",
+      "2": "選這個的人用等比：高度依 $2,\\dfrac65$ 的比值 $\\dfrac35$ 再縮小一次，得 $\\dfrac{18}{25}$。",
+      "3": "對角線與從 $(9,0)$ 出發的磁磚線交於 $\\left(\\dfrac{15}2,4\\right)$。",
+      "4": "選這個的人以為第三排和第二排一樣高，再加 $\\dfrac65$。",
+      "5": "選這個的人以為每一排都高 2。"
+     },
+     "mistake": "從前兩排的高度猜等差或等比，沒有回到作圖規則。",
+     "hints": [
+      "同一條對角線再往後延長。",
+      "它會碰到從 $(9,0)$ 出發的磁磚線。",
+      "也可以看各排後緣到地平線距離的倒數。"
+     ],
+     "check": "倒數等差：$\\dfrac3{24},\\dfrac4{24},\\dfrac5{24},\\dfrac6{24}$，第三排到地平線的距離是 4，$y=8-4=4$。"
+    }
+   ]
+  },
+  {
+   "key": "a16",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）遊戲角色站在輸送帶上，從 $(1,2)$ 出發。玩家按住方向鍵時，角色相對於輸送帶的速度是每秒 $(3,4)$；輸送帶本身的速度是每秒 $(w,0)$，角色實際的速度是兩者的和。若角色沿直線恰好通過 $(11,18)$，則 $w$ 之值為何？（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square\\square}{\\square}",
+      "cells": [
+       "−",
+       "1",
+       "2"
+      ]
+     },
+     "skills": [
+      "vec_ops",
+      "perp_para"
+     ],
+     "est_p": 0.45,
+     "steps": [
+      "實際速度是 $(3+w,4)$，需要的位移是 $(10,16)$。",
+      "設花 $t$ 秒：$4t=16$，$t=4$。",
+      "$(3+w)\\cdot4=10$，$3+w=\\dfrac52$，$w=-\\dfrac12$。"
+     ],
+     "mistake": "直接用 $(3,4)$ 與 $(10,16)$ 比較 $x$ 分量，忘了輸送帶影響的是每一秒；$10-12=-2$ 是 4 秒的總影響，還要除以 4。",
+     "hints": [
+      "先寫出實際速度與總位移。",
+      "輸送帶只影響水平方向，用鉛直方向求時間。",
+      "用時間求出水平方向每秒要走多少，再減去角色自己走的部分。"
+     ],
+     "check": "$t=4$：$(1,2)+4\\left(\\dfrac52,4\\right)=(11,18)$。"
+    }
+   ]
+  },
+  {
+   "key": "a17",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $\\vec{a},\\vec{b},\\vec{c}$ 為平面上的向量，試選出正確的選項。",
+     "options": {
+      "1": "若 $\\vec{a}\\cdot\\vec{b}=0$，則 $\\vec{a},\\vec{b}$ 中至少有一個是零向量",
+      "2": "若 $\\vec{a},\\vec{b}$ 都不是零向量且 $|\\vec{a}+\\vec{b}|=|\\vec{a}-\\vec{b}|$，則 $\\vec{a}$ 與 $\\vec{b}$ 垂直",
+      "3": "若 $\\vec{a}$ 不是零向量且 $\\vec{a}\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{c}$，則 $\\vec{b}=\\vec{c}$",
+      "4": "若 $\\vec{a},\\vec{b}$ 都不是零向量且 $\\vec{a}\\cdot\\vec{b}=-|\\vec{a}||\\vec{b}|$，則 $\\vec{a}$ 與 $\\vec{b}$ 方向相反",
+      "5": "$|\\vec{a}\\cdot\\vec{b}|\\le|\\vec{a}||\\vec{b}|$ 恆成立"
+     },
+     "answer": [
+      "2",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "dot",
+      "perp_para",
+      "length_sq"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "(1) 兩個互相垂直的非零向量內積也是 0，錯誤。",
+      "(2) 平方展開：$2\\,\\vec{a}\\cdot\\vec{b}=-2\\,\\vec{a}\\cdot\\vec{b}$，內積為 0，正確。",
+      "(3) $\\vec{a}\\cdot(\\vec{b}-\\vec{c})=0$ 只能得到垂直，錯誤。",
+      "(4) $\\cos\\theta=-1$，正確。(5) $|\\cos\\theta|\\le1$，正確。"
+     ],
+     "option_notes": {
+      "1": "選這個的人把內積當成數的乘法；$(1,0)$ 與 $(0,1)$ 內積是 0，兩個都不是零向量。",
+      "2": "兩邊平方相減得 $4\\,\\vec{a}\\cdot\\vec{b}=0$。幾何上是平行四邊形兩對角線等長，也就是矩形。",
+      "3": "選這個的人以為可以約掉 $\\vec{a}$；條件只表示 $\\vec{a}$ 與 $\\vec{b}-\\vec{c}$ 垂直（或 $\\vec{b}=\\vec{c}$），例如 $\\vec{a}=(1,0)$、$\\vec{b}=(2,3)$、$\\vec{c}=(2,5)$。",
+      "4": "$\\cos\\theta=-1$，夾角 $180^\\circ$。",
+      "5": "$|\\cos\\theta|\\le1$；有零向量時兩邊都是 0。"
+     },
+     "mistake": "把數的運算規則（相乘為 0、約分）直接搬到內積上。",
+     "hints": [
+      "每個選項先試著用坐標找反例。",
+      "(2) 兩邊平方；(4)(5) 用 $\\cos\\theta$ 的範圍。",
+      "(1) 內積是 $0$，只有零向量做得到嗎？(3) 移項成 $\\vec{a}\\cdot(\\vec{b}-\\vec{c})=0$，能不能說 $\\vec{b}-\\vec{c}$ 是零向量？"
+     ],
+     "check": "(1)(3) 的反例代入檢查成立；(2)(4)(5) 用程式隨機取一萬組向量檢查，沒有反例。"
+    }
+   ]
+  },
+  {
+   "key": "a18",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "設 $\\vec{a}=(1,8)$、$\\vec{b}=(1,-2)$，$t$ 為實數。當 $t$ 為多少時，$|\\vec{a}+t\\vec{b}|$ 有最小值 $m$？（$m$ 化為最簡根式）",
+     "fill": {
+      "template": "t=\\square,\\ m=\\square\\sqrt{\\square}",
+      "cells": [
+       "3",
+       "2",
+       "5"
+      ]
+     },
+     "skills": [
+      "length_sq",
+      "proj"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "$\\vec{a}+t\\vec{b}=(1+t,\\ 8-2t)$。",
+      "長度最短時與 $\\vec{b}$ 垂直：$(1+t)-2(8-2t)=5t-15=0$，$t=3$。",
+      "此時向量是 $(4,2)$，長度 $m=\\sqrt{20}=2\\sqrt5$。"
+     ],
+     "mistake": "算出 $\\vec{a}\\cdot\\vec{b}=-15$ 後，漏掉負號得到 $t=-3$。",
+     "hints": [
+      "當 $t$ 改變時，向量的尖端在一條直線上移動。",
+      "最短時，$\\vec{a}+t\\vec{b}$ 與 $\\vec{b}$ 垂直。",
+      "先用 $t$ 寫出 $\\vec a+t\\vec b$ 的兩個分量，再用內積表示垂直。"
+     ],
+     "check": "配方：$(1+t)^2+(8-2t)^2=5t^2-30t+65=5(t-3)^2+20$，最小值 20，開根號得 $2\\sqrt5$。"
+    }
+   ]
+  },
+  {
+   "key": "a19",
+   "tier": "advanced",
+   "stem": "（假設情境）如圖，燈柱頂端的燈離地 $4$ 公尺，牆面離燈柱 $10$ 公尺並與地面垂直。身高 $1.6$ 公尺的小安站在燈柱與牆之間，他的影子一部分落在地上，一部分落在牆上。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a19.svg",
+     "alt": "側面圖：左邊燈柱高 4，右邊牆離燈柱 10，小安高 1.6 站在離燈柱 8 處，光線由燈經頭頂到牆"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "小安站在離燈柱 $8$ 公尺處，牆上影子的高度為何？",
+     "options": {
+      "1": "$0.8$ 公尺",
+      "2": "$1$ 公尺",
+      "3": "$1.28$ 公尺",
+      "4": "$1.6$ 公尺",
+      "5": "$2$ 公尺"
+     },
+     "answer": "2",
+     "skills": [
+      "similar"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "從燈（高 4）到小安的頭頂（高 1.6），水平走 8 公尺，高度降 2.4 公尺。",
+      "同一條光線到牆時水平走了 10 公尺，由相似形，高度降 $2.4\\times\\dfrac{10}8=3$ 公尺。",
+      "牆上影子高 $4-3=1$ 公尺。"
+     ],
+     "option_notes": {
+      "1": "選這個的人算 $1.6\\times\\dfrac24$，拿「小安到牆的 2 公尺」比「燈高 4 公尺」，這兩段不是對應邊。",
+      "2": "光線在 8 公尺內下降 $4-1.6=2.4$，每公尺降 0.3，到 10 公尺處高度是 1。",
+      "3": "選這個的人算 $1.6\\times\\dfrac8{10}$，把水平距離比直接乘在身高上；該用這個比例的是光線下降的高度。",
+      "4": "選這個的人以為影子和身高一樣高，忽略光線是斜的。",
+      "5": "選這個的人算 $1.6\\times\\dfrac{10}8$，把相似形的頂點放在燈柱底部；影子不會比身高還高。"
+     },
+     "mistake": "相似三角形的頂點選錯；兩個三角形的共同頂點是燈。",
+     "hints": [
+      "過燈畫一條水平線，光線與它形成相似三角形。",
+      "先算光線從燈到頭頂下降多少。",
+      "用水平距離 $8$ 和 $10$ 的比，求光線到牆時總共下降多少，再從燈高扣掉。"
+     ],
+     "check": "光線的直線方程式 $y=4-0.3x$，$x=8$ 時 1.6，$x=10$ 時 1。"
+    },
+    {
+     "no": 2,
+     "type": "fill",
+     "stem": "若小安移動位置，使牆上影子的高度變成 $0.8$ 公尺，則他離燈柱多少公尺？（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square\\square}{\\square}",
+      "cells": [
+       "1",
+       "5",
+       "2"
+      ]
+     },
+     "skills": [
+      "similar"
+     ],
+     "est_p": 0.38,
+     "steps": [
+      "光線到牆時下降 $4-0.8=3.2$ 公尺，水平走 10 公尺。",
+      "到小安頭頂時下降 $2.4$ 公尺，設水平走 $d$ 公尺：$\\dfrac d{10}=\\dfrac{2.4}{3.2}=\\dfrac34$。",
+      "$d=\\dfrac{15}2$。"
+     ],
+     "mistake": "由「影子變低」誤以為要靠近牆；離牆越近，牆上的影子越高。",
+     "hints": [
+      "這次已知光線到牆的高度，反求中間的點。",
+      "下降的高度比等於水平距離比。",
+      "先算光線從燈到牆、從燈到頭頂各下降多少，兩個都從燈高 $4$ 公尺往下量。"
+     ],
+     "check": "$d=7.5$：光線斜率 $-\\dfrac{2.4}{7.5}=-0.32$，到牆高度 $4-3.2=0.8$。"
+    }
+   ]
+  },
+  {
+   "key": "a20",
+   "tier": "advanced",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/a20.svg",
+     "alt": "原點 O 與向量 OA、OB，以及五個點 P、Q、R、S、T：P 在左上、Q 在右上、R 靠近 O、S 在右下、T 在最右邊"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "如圖，坐標平面上 $O$ 為原點，$A(4,1)$、$B(1,3)$，另有五點 $P(-2,6)$、$Q(3,3)$、$R(1,1)$、$S(5,-1)$、$T(7,0)$。將從 $O$ 到各點的向量寫成 $x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$，試選出滿足 $x+y>1$ 的點。[[FIG:1]]",
+     "options": {
+      "1": "$P$",
+      "2": "$Q$",
+      "3": "$R$",
+      "4": "$S$",
+      "5": "$T$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "5"
+     ],
+     "skills": [
+      "coef_region",
+      "lin_comb"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "$x+y=1$ 是直線 $AB$，$x+y>1$ 是直線 $AB$ 不含 $O$ 的那一側。",
+      "直線 $AB$ 的方程式是 $2x+3y=11$，$O$ 代入得 $0<11$，所以要找 $2x+3y>11$ 的點。",
+      "$P:14$、$Q:15$、$R:5$、$S:7$、$T:14$，所以是 $P,Q,T$。"
+     ],
+     "option_notes": {
+      "1": "$x=-\\dfrac{12}{11}$、$y=\\dfrac{26}{11}$，和是 $\\dfrac{14}{11}>1$；$x$ 是負的不影響「和」的判斷。",
+      "2": "在直線 $AB$ 外側，$x=\\dfrac6{11}$、$y=\\dfrac9{11}$，和是 $\\dfrac{15}{11}$。",
+      "3": "選這個的人只看到係數都是正的；$R$ 在 $\\triangle OAB$ 內，和小於 1。",
+      "4": "選這個的人看到 $S$ 離 $O$ 比 $A$ 遠；$S$ 仍在直線 $AB$ 靠 $O$ 的一側，和是 $\\dfrac7{11}$。",
+      "5": "在直線 $AB$ 不含 $O$ 的一側，和是 $\\dfrac{14}{11}>1$。"
+     },
+     "mistake": "只考慮 $\\angle AOB$ 內部的點，漏掉係數有負數的 $P$ 與 $T$。",
+     "hints": [
+      "$x+y=1$ 的點在哪一條線上？",
+      "把直線 $AB$ 畫出來並延長，看各點在哪一側。",
+      "用直線 $2x+3y=11$ 檢查每個點。"
+     ],
+     "check": "程式解出五組 $(x,y)$，和依序是 $\\dfrac{14}{11},\\dfrac{15}{11},\\dfrac5{11},\\dfrac7{11},\\dfrac{14}{11}$。"
+    }
+   ]
+  },
+  {
+   "key": "a21",
+   "tier": "advanced",
+   "stem": "設計師在坐標平面上畫連續圖案，把整個圖案繞著某一點 $P$ **逆時針**旋轉 $90^\\circ$。已知圖案上的點 $A(1,1)$ 轉到 $A'(5,3)$。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "旋轉中心 $P$ 的坐標為何？",
+     "options": {
+      "1": "$(4,0)$",
+      "2": "$(3,2)$",
+      "3": "$(1,3)$",
+      "4": "$(1,6)$",
+      "5": "$(2,4)$"
+     },
+     "answer": "5",
+     "skills": [
+      "perp_para",
+      "vec_basic"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "旋轉不改變到中心的距離，$\\overline{PA}=\\overline{PA'}$，所以 $P$ 在 $\\overline{AA'}$ 的中垂線上。中點是 $(3,2)$，$\\overline{AA'}$ 的斜率是 $\\dfrac12$，中垂線是 $y-2=-2(x-3)$，即 $y=-2x+8$。",
+      "設 $P(t,-2t+8)$，則 $\\overrightarrow{PA}=(1-t,2t-7)$、$\\overrightarrow{PA'}=(5-t,2t-5)$。兩向量垂直，內積 $(1-t)(5-t)+(2t-7)(2t-5)=5t^2-30t+40=0$，得 $t=2$ 或 $t=4$。",
+      "$t=2$ 時 $P(2,4)$，$\\overrightarrow{PA}=(-1,-3)$ 逆時針轉 $90^\\circ$ 是 $(3,-1)=\\overrightarrow{PA'}$，符合。$t=4$ 時 $P(4,0)$，是順時針旋轉，不合。"
+     ],
+     "option_notes": {
+      "1": "這是順時針旋轉 $90^\\circ$ 的中心；最後沒有檢查方向。",
+      "2": "這是 $\\overline{AA'}$ 的中點，繞它轉 $180^\\circ$ 才會把 $A$ 送到 $A'$。",
+      "3": "$\\overrightarrow{PA}$ 與 $\\overrightarrow{PA'}$ 雖然垂直，但長度是 $2$ 和 $4$，不相等。",
+      "4": "從中點沿中垂線走了 $\\overline{AA'}$ 的全長；應該只走一半。",
+      "5": "$\\overrightarrow{PA}=(-1,-3)$ 逆時針轉 $90^\\circ$ 得 $(3,-1)$，加到 $P$ 上正好是 $(5,3)$。"
+     },
+     "mistake": "只用「等距離」和「垂直」求出兩個點，沒有用旋轉方向選出其中一個。",
+     "hints": [
+      "$P$ 到 $A$、到 $A'$ 的距離有什麼關係？",
+      "$\\overrightarrow{PA}$ 與 $\\overrightarrow{PA'}$ 夾幾度？寫成內積。",
+      "解出兩個候選點後，把 $\\overrightarrow{PA}$ 逆時針轉 $90^\\circ$ 檢查。"
+     ],
+     "check": "另一種算法：從中點 $(3,2)$ 出發，加上 $\\overrightarrow{AA'}=(4,2)$ 逆時針轉 $90^\\circ$ 後的一半 $(-1,2)$，也得到 $(2,4)$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "stem": "圖案上另一點 $B(6,5)$ 經過同一個旋轉後到 $B'$。試求 $\\overrightarrow{PB'}$ 以及 $B'$ 的坐標，並寫出理由。（非選擇題）",
+     "model_answer": "由第 1 題，旋轉中心是 $P(2,4)$。\n$\\overrightarrow{PB}=(6-2,5-4)=(4,1)$。\n繞 $P$ 逆時針旋轉 $90^\\circ$，就是把從 $P$ 出發的向量逆時針轉 $90^\\circ$，長度不變、方向與原來垂直。$(a,b)$ 逆時針轉 $90^\\circ$ 得 $(-b,a)$，所以 $\\overrightarrow{PB'}=(-1,4)$。\n$B'=P+\\overrightarrow{PB'}=(2-1,4+4)=(1,8)$。",
+     "self_check": [
+      "用第 1 題的 $P(2,4)$ 寫出 $\\overrightarrow{PB}=(4,1)$",
+      "說明旋轉的是從 $P$ 出發的向量，長度不變且轉 $90^\\circ$",
+      "得到 $\\overrightarrow{PB'}=(-1,4)$",
+      "把向量加回 $P$，得到 $B'(1,8)$"
+     ],
+     "skills": [
+      "perp_para",
+      "vec_basic"
+     ],
+     "est_p": 0.36,
+     "steps": [
+      "先寫從中心出發的向量：$\\overrightarrow{PB}=(4,1)$。",
+      "逆時針轉 $90^\\circ$：$\\overrightarrow{PB'}=(-1,4)$。",
+      "加回中心：$B'=(2,4)+(-1,4)=(1,8)$。"
+     ],
+     "mistake": "直接把 $B$ 的坐標 $(6,5)$ 轉成 $(-5,6)$，那是繞原點旋轉。",
+     "hints": [
+      "旋轉中心不是原點，要先寫哪一個向量？",
+      "$(a,b)$ 逆時針轉 $90^\\circ$ 是 $(-b,a)$。",
+      "得到的是向量，最後要加回 $P$。"
+     ],
+     "check": "$\\overline{PB}=\\overline{PB'}=\\sqrt{17}$，$(4,1)\\cdot(-1,4)=0$；$\\overrightarrow{AB}=(5,4)$ 轉後是 $\\overrightarrow{A'B'}=(-4,5)$，也相符。"
+    }
+   ]
+  },
+  {
+   "key": "t01",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "坐標平面上 $O$ 為原點。點 $A$ 在以 $(2,-1)$ 為圓心、半徑 $2$ 的圓盤（含內部）內任意移動，點 $B$ 在以 $(6,7)$ 為圓心、半徑 $4$ 的圓盤（含內部）內任意移動。設 $M$ 為 $\\overline{AB}$ 的中點，則 $|\\overrightarrow{OM}|$ 的範圍為何？",
+     "options": {
+      "1": "$0\\le|\\overrightarrow{OM}|\\le11$",
+      "2": "$2\\le|\\overrightarrow{OM}|\\le8$",
+      "3": "$3\\le|\\overrightarrow{OM}|\\le7$",
+      "4": "$4\\le|\\overrightarrow{OM}|\\le6$",
+      "5": "$5\\le|\\overrightarrow{OM}|\\le8$"
+     },
+     "answer": "2",
+     "skills": [
+      "length_sq",
+      "vec_ops",
+      "section"
+     ],
+     "est_p": 0.27,
+     "steps": [
+      "$\\overrightarrow{OM}=\\dfrac12\\left(\\overrightarrow{OA}+\\overrightarrow{OB}\\right)$。設兩圓心為 $C_1(2,-1)$、$C_2(6,7)$，把 $\\overrightarrow{OA}$、$\\overrightarrow{OB}$ 都拆成先到圓心、再到動點。",
+      "$\\overrightarrow{OM}=\\dfrac12\\left(\\overrightarrow{OC_1}+\\overrightarrow{OC_2}\\right)+\\dfrac12\\left(\\overrightarrow{C_1A}+\\overrightarrow{C_2B}\\right)=(4,3)+\\dfrac12\\left(\\overrightarrow{C_1A}+\\overrightarrow{C_2B}\\right)$。",
+      "括號裡是長度最多 $2+4=6$ 的任意向量，乘上 $\\dfrac12$ 後長度最多 3。所以 $M$ 的範圍是以 $(4,3)$ 為圓心、半徑 3 的圓盤。",
+      "圓心到原點的距離是 5，最小 $5-3=2$，最大 $5+3=8$，中間的長度都取得到。"
+     ],
+     "option_notes": {
+      "1": "選這個的人把半徑直接相加得 6，忘了中點要乘 $\\dfrac12$；圓盤變太大，才會把原點包進去。",
+      "2": "$M$ 在以 $(4,3)$ 為圓心、半徑 $\\dfrac{2+4}2=3$ 的圓盤內，長度從 $5-3$ 到 $5+3$。",
+      "3": "選這個的人只考慮 $B$ 的變動（半徑 $\\dfrac42=2$），把 $A$ 當成固定在圓心。",
+      "4": "選這個的人把兩個半徑相減，得到 $\\dfrac{4-2}2=1$；兩點的變動可以互相加強，要相加。",
+      "5": "選這個的人以為兩點都在圓心時最短；往原點方向移動還可以更短。"
+     },
+     "mistake": "兩個動點分開處理，或忘了中點公式裡的 $\\dfrac12$ 也要乘在半徑上。",
+     "hints": [
+      "先用 $\\overrightarrow{OA}$、$\\overrightarrow{OB}$ 表示 $\\overrightarrow{OM}$。",
+      "固定的部分合成一個向量，會動的部分合成一個範圍。",
+      "求出 $M$ 所在圓盤的圓心和半徑後，用圓心到原點的距離加、減半徑。"
+     ],
+     "check": "取 $A=\\left(2+\\dfrac85,-1+\\dfrac65\\right)$、$B=\\left(6+\\dfrac{16}5,7+\\dfrac{12}5\\right)$，$M=\\left(\\dfrac{32}5,\\dfrac{24}5\\right)$，長度 8；反方向取點得 $M=\\left(\\dfrac85,\\dfrac65\\right)$，長度 2；程式隨機取樣二十萬組，都在 2 與 8 之間。"
+    }
+   ]
+  },
+  {
+   "key": "t02",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上 $O$ 為原點，$A(3,1)$、$B(1,2)$。若點 $P$ 滿足 $\\overrightarrow{OP}=x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$，其中 $0\\le x\\le2$、$0\\le y\\le1$ 且 $x+y\\le2$，則所有 $P$ 點形成的區域面積為何？（化為最簡分數）",
+     "fill": {
+      "template": "\\frac{\\square\\square}{\\square}",
+      "cells": [
+       "1",
+       "5",
+       "2"
+      ]
+     },
+     "skills": [
+      "coef_region"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "先求以 $\\overrightarrow{OA},\\overrightarrow{OB}$ 為鄰邊的平行四邊形面積。第四個頂點是 $(4,3)$，外框長方形 $4\\times3=12$，扣掉四角共 $7$，面積 $5$。",
+      "係數 $(x,y)$ 的範圍是四個角 $(0,0),(2,0),(1,1),(0,1)$，在係數的方格裡是梯形，面積 $\\dfrac12(2+1)\\cdot1=\\dfrac32$ 格。",
+      "每 1 格對應面積 5 的平行四邊形，所以面積是 $\\dfrac32\\times5=\\dfrac{15}2$。"
+     ],
+     "mistake": "忽略 $x+y\\le2$，把整個平行四邊形 $2\\times1$ 格都算進去，得到 10。",
+     "hints": [
+      "先在以 $x,y$ 為軸的方格上，畫出係數的範圍。",
+      "再求「一格」實際對應的平行四邊形面積。",
+      "把係數範圍的面積（幾格）乘上一格的面積；注意 $x+y\\le2$ 會切掉方格的一角。"
+     ],
+     "check": "區域的頂點是 $O(0,0)$、$(6,2)$、$(4,3)$、$(1,2)$，用坐標面積公式算得 $\\dfrac{15}2$。"
+    }
+   ]
+  },
+  {
+   "key": "t03",
+   "tier": "top",
+   "stem": "（假設情境）如圖，用單點透視法把水平地面上的正方形廣場 $ABCD$ 畫在坐標平面上，地平線為 $y=8$，消失點為 $V(4,8)$。$\\overline{AB}$、$\\overline{DC}$ 與畫面平行，畫出來是水平線段；$\\overline{AD}$、$\\overline{BC}$ 往深處延伸，畫出來朝向 $V$。畫面上 $A(0,0)$、$B(12,0)$、$C(8,4)$、$D(2,4)$。[[FIG:1]]",
+   "figures": [
+    {
+     "src": "figures/vector_ratio/t03.svg",
+     "alt": "坐標平面上的透視圖：四邊形 A(0,0)、B(12,0)、C(8,4)、D(2,4)，兩側邊的延長虛線交於地平線上的 V(4,8)"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "廣場中心 $M$ 畫在畫面上的坐標為何？（化為最簡分數）",
+     "fill": {
+      "template": "(\\frac{\\square\\square}{\\square},\\frac{\\square}{\\square})",
+      "cells": [
+       "1",
+       "6",
+       "3",
+       "8",
+       "3"
+      ]
+     },
+     "skills": [
+      "perspective"
+     ],
+     "est_p": 0.29,
+     "steps": [
+      "實際的中心是兩對角線的交點，直線畫出來仍是直線，所以 $M$ 在畫面上是 $\\overline{AC}$ 與 $\\overline{BD}$ 的交點。",
+      "直線 $AC$：$y=\\dfrac12x$；直線 $BD$：$y=-\\dfrac25(x-12)$。",
+      "$\\dfrac12x=-\\dfrac25x+\\dfrac{24}5$，$x=\\dfrac{16}3$，$y=\\dfrac83$。"
+     ],
+     "mistake": "把四個頂點的坐標平均，得到 $\\left(\\dfrac{11}2,2\\right)$；透視圖裡往深處的方向不能取平均。",
+     "hints": [
+      "正方形的中心可以用哪兩條線找到？",
+      "那兩條線畫出來仍是直線。",
+      "求 $\\overline{AC}$ 與 $\\overline{BD}$ 的交點。"
+     ],
+     "check": "到地平線的距離：前緣 8、後緣 4，中間應是倒數的平均 $\\dfrac12\\left(\\dfrac18+\\dfrac14\\right)=\\dfrac3{16}$，距離 $\\dfrac{16}3$，$y=8-\\dfrac{16}3=\\dfrac83$。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "在廣場中心 $M$ 立一根鉛直旗桿，高度是廣場邊長的一半。已知同一深度處，鉛直線段與平行畫面的水平線段，畫在畫面上的縮小倍數相同。旗桿在畫面上的長度為何？",
+     "options": {
+      "1": "$2$",
+      "2": "$3$",
+      "3": "$4$",
+      "4": "$4.5$",
+      "5": "$6$"
+     },
+     "answer": "3",
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "在前緣的深度，邊長畫成 $\\overline{AB}=12$，所以旗桿若立在前緣會畫成 6。",
+      "畫出的長度與底部到地平線的鉛直距離成正比：前緣是 8，$M$ 是 $8-\\dfrac83=\\dfrac{16}3$。",
+      "旗桿畫出的長度是 $6\\times\\dfrac{16/3}{8}=4$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人用 $M$ 的 $y$ 坐標算倍數 $\\dfrac{8/3}8=\\dfrac13$；倍數要用到**地平線**的距離算。",
+      "2": "選這個的人用後緣 $\\overline{DC}$ 的深度：$\\dfrac12\\times6=3$；旗桿在中心，不在後緣。",
+      "3": "在 $M$ 的深度，縮小倍數是前緣的 $\\dfrac{16/3}{8}=\\dfrac23$，$6\\times\\dfrac23=4$。",
+      "4": "選這個的人把前緣的 6 與後緣的 3 取平均；往深處的縮小倍數不是等差。",
+      "5": "選這個的人用前緣的長度，沒有把旗桿搬到中心的深度。"
+     },
+     "mistake": "用平均的方式估計中間的縮小倍數。",
+     "hints": [
+      "旗桿若立在前緣，會畫多長？",
+      "從前緣移到 $M$，縮小的倍數由到地平線的距離決定。",
+      "先求 $M$ 在畫面上到地平線的距離，和前緣比較得到縮小倍數。"
+     ],
+     "check": "過 $M$ 畫水平線，與 $\\overline{AD}$、$\\overline{BC}$ 交於 $x=\\dfrac43$ 與 $x=\\dfrac{28}3$，寬度 8 代表邊長，一半就是 4。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "stem": "設直線 $AC$ 與地平線交於 $W$，$E$、$F$ 分別為廣場 $\\overline{AB}$、$\\overline{BC}$ 實際中點在畫面上的位置。(i) 求 $W$ 的坐標。(ii) 求 $E$、$F$ 的坐標，並驗證直線 $EF$ 也通過 $W$。（非選擇題）",
+     "model_answer": "(i) 直線 $AC$ 通過 $(0,0)$ 與 $(8,4)$，方程式是 $y=\\dfrac12x$。令 $y=8$，得 $x=16$，所以 $W(16,8)$。\n\n(ii) $\\overline{AB}$ 與畫面平行，中點畫出來仍是中點，所以 $E(6,0)$。$\\overline{BC}$ 往深處延伸，中點 $F$ 要利用中心：過廣場中心且平行 $\\overline{AB}$ 的線會通過 $\\overline{BC}$ 的中點，這條線畫出來是水平線 $y=\\dfrac83$。直線 $BC$ 是 $y=-(x-12)$，令 $y=\\dfrac83$，得 $x=\\dfrac{28}3$，$F\\left(\\dfrac{28}3,\\dfrac83\\right)$。\n\n直線 $EF$ 的斜率是 $\\dfrac{8/3}{28/3-6}=\\dfrac{8/3}{10/3}=\\dfrac45$，方程式是 $y=\\dfrac45(x-6)$。代入 $x=16$，$y=\\dfrac45\\cdot10=8$，所以 $W$ 在直線 $EF$ 上。實際廣場中 $\\overline{EF}$ 平行 $\\overline{AC}$，畫面上兩線交於地平線上的同一點 $W$，符合消失點的規則。",
+     "self_check": [
+      "求出直線 $AC$ 並得到 $W(16,8)$",
+      "說明 $\\overline{AB}$ 與畫面平行，所以 $E$ 是 $(6,0)$",
+      "用過中心的水平線（或其他正確作圖）求出 $F\\left(\\dfrac{28}3,\\dfrac83\\right)$，沒有直接取 $B,C$ 坐標的平均",
+      "求出直線 $EF$ 並驗證 $W$ 在上面"
+     ],
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.12,
+     "steps": [
+      "直線 $AC$：$y=\\dfrac12x$，與 $y=8$ 交於 $W(16,8)$。",
+      "$E$ 是與畫面平行線段的中點，$E(6,0)$。",
+      "$F$ 在直線 $BC$ 上，且與 $M$ 同高：$F\\left(\\dfrac{28}3,\\dfrac83\\right)$。",
+      "$EF$ 的斜率 $\\dfrac45$，$x=16$ 時 $y=8$，通過 $W$。"
+     ],
+     "mistake": "把 $F$ 取成 $B$、$C$ 坐標的平均 $(10,2)$，結果直線 $EF$ 不通過 $W$。",
+     "hints": [
+      "哪一個中點可以直接取平均？哪一個不行？",
+      "過 $M$ 的水平線與 $\\overline{BC}$ 的交點就是 $F$。",
+      "由 $E$、$F$ 求出直線 $EF$ 的方程式，再把 $W$ 的坐標代入，看等式是否成立。"
+     ],
+     "check": "用空間投影程式：取眼睛高 8、深度與倒數距離對應，算出 $F$ 與 $W$ 的坐標相同。若誤用 $(10,2)$，斜率 $\\dfrac12$，$x=16$ 時 $y=5$，不通過 $W$。"
+    }
+   ]
+  },
+  {
+   "key": "t04",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）為了分析一張筆直公路的照片，研究人員利用以下事實：空間中一直線上依序四點 $A,B,C,D$ 拍成照片後，數值 $R=\\dfrac{\\overline{AC}}{\\overline{BC}}\\div\\dfrac{\\overline{AD}}{\\overline{BD}}$ 不會改變。公路旁有三根標竿 $A,B,C$，實際上 $B$ 距 $A$ 10 公尺、$C$ 距 $A$ 20 公尺。照片中把公路邊線當成數線，$A,B,C$ 的坐標為 $0,6,8$，一輛車 $D$ 的坐標為 $10$。實際上 $D$ 距離 $A$ 多少公尺？",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "5",
+       "0"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "scale"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "照片中：$\\dfrac{\\overline{AC}}{\\overline{BC}}=\\dfrac82=4$，$\\dfrac{\\overline{AD}}{\\overline{BD}}=\\dfrac{10}4=\\dfrac52$，$R=4\\div\\dfrac52=\\dfrac85$。",
+      "設實際 $\\overline{AD}=s$：$\\dfrac{\\overline{AC}}{\\overline{BC}}=\\dfrac{20}{10}=2$，$\\dfrac{\\overline{AD}}{\\overline{BD}}=\\dfrac s{s-10}$。",
+      "$2\\div\\dfrac s{s-10}=\\dfrac85$，即 $10(s-10)=8s$，$s=50$。"
+     ],
+     "mistake": "用照片上的比例直接換算：由 8 對應 20 公尺推得 10 對應 25 公尺；往深處的距離在照片上不是等比例。",
+     "hints": [
+      "先用照片坐標算出 $R$。",
+      "設實際距離為 $s$，用同一個式子表示 $R$。",
+      "實際的 $\\overline{BD}$ 比 $s$ 少 $10$；令兩個 $R$ 相等，去分母後解 $s$。"
+     ],
+     "check": "消失點法：等間距點的坐標 $0,6,8$ 對應消失點 12，到消失點距離的倒數每 10 公尺增加 $\\dfrac1{12}$；$D$ 的距離 2，倒數 $\\dfrac6{12}$，增加 5 個單位，正是 50 公尺。"
+    }
+   ]
+  },
+  {
+   "key": "t05",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "坐標平面上 $A(1,12)$、$B(9,12)$，點 $P$ 在圓 $x^2+y^2=9$ 上移動，則 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ 的最小值為何？",
+     "fill": {
+      "template": "\\square\\square",
+      "cells": [
+       "8",
+       "4"
+      ]
+     },
+     "skills": [
+      "dot",
+      "length_sq",
+      "vec_ops"
+     ],
+     "est_p": 0.18,
+     "steps": [
+      "設 $M$ 為 $\\overline{AB}$ 的中點 $(5,12)$，$\\overrightarrow{PA}=\\overrightarrow{PM}+\\overrightarrow{MA}$、$\\overrightarrow{PB}=\\overrightarrow{PM}-\\overrightarrow{MA}$。",
+      "相乘得 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2=\\overline{PM}^2-16$。",
+      "$\\overline{OM}=\\sqrt{25+144}=13$，圓半徑 3，所以 $\\overline{PM}$ 最小是 $10$。",
+      "最小值是 $100-16=84$。"
+     ],
+     "mistake": "設 $P(x,y)$ 直接展開後不會處理兩個變數；先拆到中點，就只剩一個距離。",
+     "hints": [
+      "把 $\\overrightarrow{PA}$、$\\overrightarrow{PB}$ 都拆成經過 $\\overline{AB}$ 中點的兩段。",
+      "相乘後會剩下 $\\overline{PM}^2$ 減去一個固定的數，其中 $M$ 是 $\\overline{AB}$ 的中點。",
+      "先求圓心 $O$ 到 $M$ 的距離，再想圓上的點離 $M$ 最近時是多少。"
+     ],
+     "check": "$P=\\left(\\dfrac{15}{13},\\dfrac{36}{13}\\right)$ 代入：$\\overrightarrow{PM}=\\dfrac{10}{13}(5,12)$，內積 $100-16=84$；程式沿圓取樣最小值約 84.00。"
+    }
+   ]
+  },
+  {
+   "key": "t06",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "設 $P$ 為 $\\triangle ABC$ 內部一點，滿足 $2\\overrightarrow{PA}+3\\overrightarrow{PB}+5\\overrightarrow{PC}=\\vec{0}$，直線 $AP$ 與 $\\overline{BC}$ 交於 $D$。試選出正確的選項。",
+     "options": {
+      "1": "$\\overrightarrow{AP}=\\dfrac3{10}\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$",
+      "2": "$\\overline{BD}:\\overline{DC}=3:5$",
+      "3": "$\\overline{AP}:\\overline{PD}=4:1$",
+      "4": "$\\triangle PAB$ 的面積是 $\\triangle ABC$ 的 $\\dfrac12$",
+      "5": "$\\triangle PBC$ 是 $\\triangle PAB$、$\\triangle PBC$、$\\triangle PCA$ 中面積最大的"
+     },
+     "answer": [
+      "1",
+      "3",
+      "4"
+     ],
+     "skills": [
+      "lin_comb",
+      "section",
+      "vec_ops"
+     ],
+     "est_p": 0.24,
+     "steps": [
+      "$\\overrightarrow{PA}=-\\overrightarrow{AP}$、$\\overrightarrow{PB}=\\overrightarrow{AB}-\\overrightarrow{AP}$、$\\overrightarrow{PC}=\\overrightarrow{AC}-\\overrightarrow{AP}$，代入得 $10\\overrightarrow{AP}=3\\overrightarrow{AB}+5\\overrightarrow{AC}$，(1) 正確。",
+      "$\\overrightarrow{AP}=\\dfrac8{10}\\left(\\dfrac38\\overrightarrow{AB}+\\dfrac58\\overrightarrow{AC}\\right)$，括號內係數和為 1，就是 $\\overrightarrow{AD}$。",
+      "所以 $\\overline{BD}:\\overline{DC}=5:3$，(2) 錯誤；$\\overline{AP}:\\overline{AD}=4:5$，$\\overline{AP}:\\overline{PD}=4:1$，(3) 正確。",
+      "$\\triangle PAB$ 佔 $\\dfrac12$，(4) 正確；$\\triangle PCA$ 佔 $\\dfrac3{10}$、$\\triangle PBC$ 佔 $\\dfrac15$，(5) 錯誤。"
+     ],
+     "option_notes": {
+      "1": "把三個向量都改成從 $A$ 出發，整理得 $10\\overrightarrow{AP}=3\\overrightarrow{AB}+5\\overrightarrow{AC}$。",
+      "2": "選這個的人把係數照順序當成比例；$\\overrightarrow{AD}=\\dfrac38\\overrightarrow{AB}+\\dfrac58\\overrightarrow{AC}$，$D$ 靠近 $C$，$\\overline{BD}:\\overline{DC}=5:3$。",
+      "3": "$\\overrightarrow{AP}=\\dfrac45\\overrightarrow{AD}$，所以 $\\overline{AP}:\\overline{PD}=4:1$。",
+      "4": "$\\overrightarrow{AP}$ 中 $\\overrightarrow{AC}$ 的係數是 $\\dfrac12$，$P$ 到 $\\overline{AB}$ 的距離是 $C$ 的一半。",
+      "5": "選這個的人以為係數越小、面積越大；$\\overrightarrow{PA}$ 的係數 2 最小，對應的 $\\triangle PBC$ 只佔 $\\dfrac{\\overline{PD}}{\\overline{AD}}=\\dfrac15$，是最小的。"
+     },
+     "mistake": "把分點公式的係數照順序當成線段比，沒有交叉。",
+     "hints": [
+      "全部改寫成從 $A$ 出發的向量。",
+      "把 $\\overrightarrow{AP}$ 提出一個倍數，讓剩下的係數和為 1，就得到 $\\overrightarrow{AD}$。",
+      "$\\triangle PAB$ 與 $\\triangle ABC$ 同底，比較兩個高。"
+     ],
+     "check": "取 $A(0,0)$、$B(10,0)$、$C(0,10)$，$P(3,5)$：$2\\overrightarrow{PA}+3\\overrightarrow{PB}+5\\overrightarrow{PC}=(-6,-10)+(21,-15)+(-15,25)=(0,0)$；三塊面積 $\\triangle PAB=25$、$\\triangle PCA=15$、$\\triangle PBC=10$。"
+    }
+   ]
+  },
+  {
+   "key": "t07",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "坐標平面上，$\\vec{a}=(3,1)$、$\\vec{b}=(1,2)$。已知向量 $\\vec{v}$ 滿足 $\\vec{v}\\cdot\\vec{a}>0$ 且 $\\vec{v}\\cdot\\vec{b}<0$，除此之外沒有其他資訊。試選出與 $\\vec{v}$ 的內積**一定**大於 $0$ 的向量。",
+     "options": {
+      "1": "$(1,-3)$",
+      "2": "$(5,0)$",
+      "3": "$(-1,3)$",
+      "4": "$(3,2)$",
+      "5": "$(2,-1)$"
+     },
+     "answer": [
+      "1",
+      "2",
+      "5"
+     ],
+     "skills": [
+      "dot",
+      "lin_comb"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "把每個選項寫成 $x\\vec{a}+y\\vec{b}$，內積可以分配：$\\vec{v}\\cdot(x\\vec{a}+y\\vec{b})=x(\\vec{v}\\cdot\\vec{a})+y(\\vec{v}\\cdot\\vec{b})$。",
+      "已知 $\\vec{v}\\cdot\\vec{a}$ 是正的、$\\vec{v}\\cdot\\vec{b}$ 是負的。所以 $x>0$、$y<0$ 時，兩項都是正的，內積一定大於 0。",
+      "解聯立得 $(1,-3)=\\vec{a}-2\\vec{b}$、$(5,0)=2\\vec{a}-\\vec{b}$、$(2,-1)=\\vec{a}-\\vec{b}$，都符合，(1)(2)(5) 正確。",
+      "$(-1,3)=-\\vec{a}+2\\vec{b}$，兩項都是負的，內積一定小於 0，(3) 錯誤。",
+      "$(3,2)=\\dfrac45\\vec{a}+\\dfrac35\\vec{b}$，一項正、一項負，無法確定。例如 $\\vec{v}=(1,-1)$ 時內積是 $1$，$\\vec{v}=(1,-2)$ 時內積是 $-1$，(4) 錯誤。"
+     ],
+     "option_notes": {
+      "1": "$(1,-3)=\\vec{a}-2\\vec{b}$，內積是「正數」減「2 倍的負數」，一定大於 0。",
+      "2": "$(5,0)=2\\vec{a}-\\vec{b}$，內積是「2 倍的正數」減「負數」，一定大於 0。",
+      "3": "選這個的人把正負號看反；$(-1,3)=-\\vec{a}+2\\vec{b}$，內積一定小於 0。",
+      "4": "選這個的人覺得 $(3,2)$ 和 $\\vec{a}$ 方向接近，內積就會同號；它含有正的 $\\vec{b}$ 成分，$\\vec{v}=(1,-2)$ 時內積是 $-1$。",
+      "5": "$(2,-1)=\\vec{a}-\\vec{b}$，內積是「正數」減「負數」，一定大於 0。"
+     },
+     "mistake": "只挑一個符合條件的 $\\vec{v}$ 代入，看到內積為正就選。代一個例子只能推翻「一定」，不能證明「一定」。",
+     "hints": [
+      "不必求出 $\\vec{v}$，只要知道兩個內積的正負。",
+      "把選項寫成 $x\\vec{a}+y\\vec{b}$，再把內積分配進去。",
+      "$x$、$y$ 的正負各要怎樣，兩項才會都是正的？"
+     ],
+     "check": "第二種方法：符合條件的 $\\vec{v}$ 都能寫成 $s(1,-3)+t(2,-1)$（$s,t>0$），邊界方向分別與 $\\vec{a}$、$\\vec{b}$ 垂直；五個選項與 $(1,-3)$、$(2,-1)$ 的內積依序是 $(10,5)$、$(5,10)$、$(-10,-5)$、$(-3,4)$、$(5,5)$，只有 (1)(2)(5) 兩個都是正的。程式隨機取樣的結果相同。"
+    }
+   ]
+  },
+  {
+   "key": "t08",
+   "tier": "top",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）三個村莊 $A,B,C$ 之間，$\\overline{AB}=6$ 公里、$\\overline{AC}=4$ 公里、$\\angle BAC=60^\\circ$。基地台 $T$ 到三個村莊的距離相等。若 $\\overrightarrow{AT}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$，則 $x$、$y$ 之值為何？（化為最簡分數）",
+     "fill": {
+      "template": "x=\\frac{\\square}{\\square},\\ y=\\frac{\\square}{\\square}",
+      "cells": [
+       "4",
+       "9",
+       "1",
+       "6"
+      ]
+     },
+     "skills": [
+      "proj",
+      "dot",
+      "lin_comb"
+     ],
+     "est_p": 0.13,
+     "steps": [
+      "$T$ 在 $\\overline{AB}$ 的中垂線上，$\\overrightarrow{AT}$ 在 $\\overrightarrow{AB}$ 上的正射影長是 3，所以 $\\overrightarrow{AT}\\cdot\\overrightarrow{AB}=3\\cdot6=18$；同理 $\\overrightarrow{AT}\\cdot\\overrightarrow{AC}=2\\cdot4=8$。",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=6\\cdot4\\cdot\\dfrac12=12$。",
+      "把 $\\overrightarrow{AT}$ 代入：$36x+12y=18$、$12x+16y=8$，即 $6x+2y=3$、$3x+4y=2$。",
+      "解得 $x=\\dfrac49$、$y=\\dfrac16$。"
+     ],
+     "mistake": "把等距離的點當成重心，寫成 $x=y=\\dfrac13$。重心到三頂點的距離通常不相等。",
+     "hints": [
+      "到 $A$、$B$ 等距離的點，在 $\\overline{AB}$ 上的投影落在哪裡？",
+      "求出 $\\overrightarrow{AT}\\cdot\\overrightarrow{AB}$ 與 $\\overrightarrow{AT}\\cdot\\overrightarrow{AC}$。",
+      "把 $\\overrightarrow{AT}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$ 分別與兩個向量做內積，解聯立方程式。"
+     ],
+     "check": "取 $A(0,0)$、$B(6,0)$、$C(2,2\\sqrt3)$，$T=\\left(3,\\dfrac{\\sqrt3}3\\right)$，到三點的距離平方都是 $\\dfrac{28}3$。"
+    }
+   ]
+  },
+  {
+   "key": "t09",
+   "tier": "top",
+   "stem": "（假設情境）停車場平面圖上，監視器裝在 $A(0,1)$，兩個出口在 $B(3,5)$ 與 $C(12,10)$。為了讓兩個出口在畫面中左右對稱，鏡頭的正前方必須平分 $\\angle BAC$。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "監視器鏡頭的正前方應朝向下列哪一個向量的方向？",
+     "options": {
+      "1": "$(1,1)$",
+      "2": "$(39,31)$",
+      "3": "$(15,13)$",
+      "4": "$(9,5)$",
+      "5": "$(-1,1)$"
+     },
+     "answer": "1",
+     "skills": [
+      "vec_basic",
+      "vec_ops"
+     ],
+     "est_p": 0.28,
+     "steps": [
+      "$\\overrightarrow{AB}=(3,4)$，長 5；$\\overrightarrow{AC}=(12,9)$，長 15。",
+      "兩個單位向量 $\\left(\\dfrac35,\\dfrac45\\right)$ 與 $\\left(\\dfrac45,\\dfrac35\\right)$ 等長，以它們為鄰邊的平行四邊形是菱形，對角線平分夾角。",
+      "相加得 $\\left(\\dfrac75,\\dfrac75\\right)$，方向是 $(1,1)$。"
+     ],
+     "option_notes": {
+      "1": "兩個單位向量 $\\left(\\dfrac35,\\dfrac45\\right)$、$\\left(\\dfrac45,\\dfrac35\\right)$ 相加得 $\\left(\\dfrac75,\\dfrac75\\right)$，與 $(1,1)$ 同方向。",
+      "2": "選這個的人把兩個向量各**乘上**自己的長度再相加：$5(3,4)+15(12,9)=(195,155)$，應該是除以長度。",
+      "3": "選這個的人直接加 $\\overrightarrow{AB}+\\overrightarrow{AC}$，得到的是中線方向；兩邊不等長時，它會偏向較長的邊。",
+      "4": "選這個的人用了 $\\overrightarrow{BC}$ 的方向。",
+      "5": "選這個的人求成與角平分線垂直的方向。"
+     },
+     "mistake": "直接把兩邊的向量相加；長度不同時，對角線不會平分夾角。",
+     "hints": [
+      "菱形的對角線會平分角，平行四邊形不一定。",
+      "先把兩個方向都縮成長度 1。",
+      "把兩個單位向量相加。"
+     ],
+     "check": "$(1,1)$ 與 $(3,4)$、$(12,9)$ 夾角的餘弦分別是 $\\dfrac7{5\\sqrt2}$ 與 $\\dfrac{21}{15\\sqrt2}=\\dfrac7{5\\sqrt2}$，相等。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "stem": "兩個出口 $B$、$C$ 之間是一道直線圍牆 $\\overline{BC}$，鏡頭中心線與圍牆交於 $D$。求 $D$ 的坐標與 $\\overline{BD}:\\overline{DC}$，並與 $\\overline{AB}:\\overline{AC}$ 比較。（非選擇題）",
+     "model_answer": "設 $D$ 為鏡頭中心線與 $\\overline{BC}$ 的交點。由第 1 題，$\\overrightarrow{AD}=t(1,1)$，所以 $D(t,\\ 1+t)$。\n\n$B(3,5)$、$C(12,10)$，$\\overrightarrow{BC}=(9,5)$，設 $\\overrightarrow{BD}=s\\,\\overrightarrow{BC}$，則 $D(3+9s,\\ 5+5s)$。\n\n比較坐標：$t=3+9s$、$1+t=5+5s$。相減得 $1=2-4s$，$s=\\dfrac14$，$t=\\dfrac{21}4$。所以 $D\\left(\\dfrac{21}4,\\dfrac{25}4\\right)$。\n\n$\\overrightarrow{BD}=\\dfrac14\\overrightarrow{BC}$，因此 $\\overline{BD}:\\overline{DC}=1:3$。而 $\\overline{AB}:\\overline{AC}=5:15=1:3$，兩個比相等。",
+     "self_check": [
+      "用 $\\overrightarrow{AD}=t(1,1)$ 表示 $D$",
+      "用 $\\overline{BC}$ 上的參數（或直線方程式）表示 $D$，並解聯立方程式",
+      "得到 $D\\left(\\dfrac{21}4,\\dfrac{25}4\\right)$",
+      "得到 $\\overline{BD}:\\overline{DC}=1:3$，並與 $\\overline{AB}:\\overline{AC}=1:3$ 比較"
+     ],
+     "skills": [
+      "section",
+      "lin_comb",
+      "vec_basic"
+     ],
+     "est_p": 0.22,
+     "steps": [
+      "$D=(t,1+t)$，也等於 $(3+9s,5+5s)$。",
+      "解得 $s=\\dfrac14$、$t=\\dfrac{21}4$，$D\\left(\\dfrac{21}4,\\dfrac{25}4\\right)$。",
+      "$\\overline{BD}:\\overline{DC}=1:3=\\overline{AB}:\\overline{AC}$。"
+     ],
+     "mistake": "把 $\\overrightarrow{AD}=\\left(\\dfrac{21}4,\\dfrac{21}4\\right)$ 直接當成 $D$ 的坐標，忘了 $A$ 是 $(0,1)$。",
+     "hints": [
+      "$D$ 同時在兩條線上，各用一個參數表示。",
+      "$A$ 是 $(0,1)$，記得加回起點。",
+      "$D$ 的兩種寫法，$x$ 坐標、$y$ 坐標各自相等，列出兩個方程式解參數。"
+     ],
+     "check": "分點公式：$\\dfrac{3B+C}4=\\left(\\dfrac{9+12}4,\\dfrac{15+10}4\\right)=\\left(\\dfrac{21}4,\\dfrac{25}4\\right)$，相同。"
+    }
+   ]
+  },
+  {
+   "key": "t10",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/t10.svg",
+     "alt": "正五邊形 ABCDE，AB 在下方，畫出對角線 AC 與 EC"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "如圖，正五邊形 $ABCDE$ 的對角線與邊長的比為黃金比例 $\\dfrac{1+\\sqrt5}2$，且 $\\overline{EC}\\parallel\\overline{AB}$。若 $\\overrightarrow{AC}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AE}$，則 $x+y$ 之值為何？[[FIG:1]]",
+     "options": {
+      "1": "$\\dfrac{1+\\sqrt5}2$",
+      "2": "$2$",
+      "3": "$\\sqrt5$",
+      "4": "$\\dfrac{3+\\sqrt5}2$",
+      "5": "$1+\\sqrt5$"
+     },
+     "answer": "4",
+     "skills": [
+      "scale",
+      "vec_ops",
+      "lin_comb"
+     ],
+     "est_p": 0.27,
+     "steps": [
+      "從 $A$ 走到 $C$，可以先到 $E$：$\\overrightarrow{AC}=\\overrightarrow{AE}+\\overrightarrow{EC}$。",
+      "$\\overline{EC}$ 是對角線，與 $\\overline{AB}$ 平行且同方向，所以 $\\overrightarrow{EC}=\\dfrac{1+\\sqrt5}2\\overrightarrow{AB}$。",
+      "$x=\\dfrac{1+\\sqrt5}2$、$y=1$，和是 $\\dfrac{3+\\sqrt5}2$。"
+     ],
+     "option_notes": {
+      "1": "選這個的人只算到 $\\overrightarrow{EC}=\\dfrac{1+\\sqrt5}2\\overrightarrow{AB}$，忘了再加上 $\\overrightarrow{AE}$ 的係數 1。",
+      "2": "選這個的人以為 $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AE}$；相加得到的點不是 $C$。",
+      "3": "選這個的人把 $y$ 當成「邊長比對角線」的 $\\dfrac{\\sqrt5-1}2$，與 $x$ 相加得 $\\sqrt5$；$\\overrightarrow{AE}$ 的係數其實是 1。",
+      "4": "$\\overrightarrow{AC}=\\overrightarrow{AE}+\\overrightarrow{EC}=\\dfrac{1+\\sqrt5}2\\overrightarrow{AB}+\\overrightarrow{AE}$，係數和是 $\\dfrac{3+\\sqrt5}2$。",
+      "5": "選這個的人把兩個係數都當成 $\\dfrac{1+\\sqrt5}2$。"
+     },
+     "mistake": "沒有利用 $\\overline{EC}\\parallel\\overline{AB}$，想用坐標或角度硬算。",
+     "hints": [
+      "$\\overrightarrow{AC}$ 可以拆成經過 $E$ 的兩段。",
+      "$\\overrightarrow{EC}$ 與 $\\overrightarrow{AB}$ 平行，長度比是多少？",
+      "把兩段合起來，比較 $\\overrightarrow{AB}$、$\\overrightarrow{AE}$ 前面的係數，再相加。"
+     ],
+     "check": "程式取正五邊形頂點坐標解聯立方程式，得 $x\\approx1.618$、$y=1.000$，和約 $2.618$。"
+    }
+   ]
+  },
+  {
+   "key": "t11",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/t11.svg",
+     "alt": "畫布坐標平面：地平線 y=8 上有消失點 V(6,8)；空間點 (0,6,0) 畫在 x=2 處，氣球畫在 (7,6)，它正下方的地面點畫在 (7,4)"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "（假設情境）動畫師用單點透視法，把坐標空間的場景畫在畫布的坐標平面上，$z=0$ 是地面，並遵守以下規則：\n(一) 空間中的點 $(x,0,z)$ 畫在畫布的 $(x,z)$。\n(二) 空間中與 $y$ 軸平行的直線，畫出來都通過消失點 $V(6,8)$。\n(三) 空間中與 $x$ 軸、$z$ 軸平行的直線，畫出來分別是水平線與鉛直線；其他直線畫出來也仍是直線。\n已知地面上的點 $(0,6,0)$ 畫在 $\\left(2,\\dfrac83\\right)$。有一顆氣球畫在 $(7,6)$，它正下方的地面點畫在 $(7,4)$，如圖。求氣球在空間中的坐標。[[FIG:1]]",
+     "fill": {
+      "template": "(\\square,\\square\\square,\\square)",
+      "cells": [
+       "8",
+       "1",
+       "2",
+       "4"
+      ]
+     },
+     "skills": [
+      "perspective",
+      "similar"
+     ],
+     "est_p": 0.1,
+     "steps": [
+      "先求 $x$ 坐標。正下方的地面點在通過 $(x,0,0)$ 且平行 $y$ 軸的直線上，畫布上這條線由 $(x,0)$ 通到 $V(6,8)$。畫到高度 4，剛好走了一半，所以 $\\dfrac{x+6}2=7$，$x=8$。",
+      "再求高度。氣球在通過 $(8,0,z)$ 且平行 $y$ 軸的直線上，畫布上由 $(8,z)$ 通到 $V$。氣球與正下方的地面點在同一深度，也是走了一半：$\\dfrac{z+8}2=6$，$z=4$。",
+      "最後求深度，利用地面上的直線 $y=x$（$z=0$），它通過 $(0,0,0)$ 與 $(6,6,0)$。$(6,6,0)$ 畫在哪裡？它與 $(0,6,0)$ 同深度，所以在水平線 $y=\\dfrac83$ 上；又在由 $(6,0)$ 通到 $V$ 的線 $x=6$ 上，所以畫在 $\\left(6,\\dfrac83\\right)$。這條地面直線畫出來就是 $y=\\dfrac49x$。",
+      "氣球正下方的點畫在高度 4，與它同深度的地面點都畫在水平線 $y=4$ 上。代入 $y=\\dfrac49x$ 得 $(9,4)$，它也走了一半，實際的 $x$ 坐標滿足 $\\dfrac{x+6}2=9$，$x=12$。這個點在直線 $y=x$ 上，所以深度是 12。",
+      "氣球的坐標是 $(8,12,4)$。"
+     ],
+     "mistake": "以為深度和「走了幾分之幾」成正比：走 $\\dfrac13$ 是 6，走 $\\dfrac12$ 就是 9。往深處的距離在畫布上不是等比例，要用地面上的斜線或倒數來求。",
+     "hints": [
+      "三個坐標分開求。先看正下方的地面點，它是從 $x$ 軸上哪一點往 $V$ 走過去的？",
+      "同一深度的點，從前方往 $V$ 走的比例都相同；由正下方的點畫在高度 $4$，可以算出這個比例。",
+      "求深度時，畫出地面上的直線 $y=x$：它通過原點和 $(6,6,0)$，再看它與畫布上的水平線 $y=4$ 交於何處。"
+     ],
+     "check": "倒數法：深度 $0$、$6$ 的點，畫出後到 $V$ 的距離分別是起點的 $1$、$\\dfrac23$ 倍，倒數是 $1$、$\\dfrac32$，深度每增加 6，倒數增加 $\\dfrac12$；氣球的倍數是 $\\dfrac12$，倒數是 $2$，深度為 $12$。用投影公式把 $(8,12,4)$ 與 $(8,12,0)$ 代回，得 $(7,6)$ 與 $(7,4)$。"
+    }
+   ]
+  },
+  {
+   "key": "t12",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/t12.svg",
+     "alt": "坐標平面上的兩段手臂：由原點 O 到 A 長 5，由 A 到 P 長 3"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "multi",
+     "stem": "（假設情境）如圖，平面機械手臂的底座固定在原點 $O$，$\\overline{OA}=5$、$\\overline{AP}=3$，兩段手臂都可以自由轉到任何方向（允許重疊），$P$ 為末端。試選出正確的選項。[[FIG:1]]",
+     "options": {
+      "1": "$P$ 可以到達點 $(6,5)$",
+      "2": "$P$ 可以到達點 $(1,1)$",
+      "3": "所有 $P$ 點形成以 $O$ 為圓心、半徑為 $8$ 的圓盤（含內部）",
+      "4": "當 $P$ 在 $(7,0)$ 時，$\\overrightarrow{OA}$ 與 $\\overrightarrow{AP}$ 的夾角為 $60^\\circ$",
+      "5": "所有 $P$ 點形成的區域面積為 $60\\pi$"
+     },
+     "answer": [
+      "1",
+      "4",
+      "5"
+     ],
+     "skills": [
+      "length_sq",
+      "dot"
+     ],
+     "est_p": 0.26,
+     "steps": [
+      "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\overrightarrow{AP}$，兩段長 5 與 3，$|\\overrightarrow{OP}|$ 介於 $5-3=2$ 與 $5+3=8$ 之間，且中間每個長度、每個方向都做得到。",
+      "$P$ 的區域是內半徑 2、外半徑 8 的圓環：(1) 正確，(2)(3) 錯誤，面積 $64\\pi-4\\pi=60\\pi$，(5) 正確。",
+      "$|\\overrightarrow{OP}|=7$：$49=25+2\\,\\overrightarrow{OA}\\cdot\\overrightarrow{AP}+9$，內積 $\\dfrac{15}2$，$\\cos\\theta=\\dfrac12$，(4) 正確。"
+     ],
+     "option_notes": {
+      "1": "到 $O$ 的距離是 $\\sqrt{61}\\approx7.81$，在 2 與 8 之間。",
+      "2": "選這個的人只檢查有沒有超過 8；$\\sqrt2<2$，太靠近 $O$，兩臂反向折疊也只能到 2。",
+      "3": "選這個的人忽略最短距離；中間半徑 2 以內的部分到不了，是一個圓環。",
+      "4": "$49=25+9+2\\cdot15\\cos\\theta$，$\\cos\\theta=\\dfrac12$。",
+      "5": "圓環面積 $\\pi(8^2-2^2)=60\\pi$。"
+     },
+     "mistake": "把 $\\angle OAP$ 當成兩向量的夾角；$\\overrightarrow{OA}$ 與 $\\overrightarrow{AP}$ 頭尾相接，夾角是它的補角。",
+     "hints": [
+      "$\\overrightarrow{OP}$ 是兩個長度固定的向量相加。",
+      "最長、最短各是多少？中間的長度都做得到嗎？",
+      "(4) 把 $|\\overrightarrow{OA}+\\overrightarrow{AP}|=7$ 平方展開。"
+     ],
+     "check": "程式讓兩段手臂各轉一圈取樣，$\\overline{OP}$ 的最小值 2、最大值 8；餘弦定理得 $\\angle OAP=120^\\circ$，補角是 $60^\\circ$。"
+    }
+   ]
+  },
+  {
+   "key": "t13",
+   "tier": "top",
+   "stem": null,
+   "figures": [
+    {
+     "src": "figures/vector_ratio/t13.svg",
+     "alt": "寬 8、長 12 的長方形卡片，左下角 O 摺到右邊界上的 P 點，P 離右下角 4；虛線為原來的角，粗線為摺痕"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "fill",
+     "stem": "一張寬 $8$ 公分、長 $12$ 公分的長方形卡片，把左下角 $O$ 摺到右邊界上的 $P$ 點，$P$ 離右下角 $4$ 公分，如圖。[[FIG:1]] 摺痕的長度是多少公分？（化為最簡根式）",
+     "fill": {
+      "template": "\\square\\sqrt{\\square}",
+      "cells": [
+       "5",
+       "5"
+      ]
+     },
+     "skills": [
+      "perp_para",
+      "length_sq"
+     ],
+     "est_p": 0.2,
+     "steps": [
+      "摺過去的角和原來的角對摺痕對稱，所以摺痕是 $\\overline{OP}$ 的中垂線。取 $O$ 為原點、下邊界為 $x$ 軸，則 $P(8,4)$。",
+      "摺痕通過中點 $(4,2)$，並與 $\\overrightarrow{OP}=(8,4)$ 垂直：$8(x-4)+4(y-2)=0$，即 $2x+y=10$。",
+      "與下邊界 $y=0$ 交於 $(5,0)$，與左邊界 $x=0$ 交於 $(0,10)$。$5\\le8$、$10\\le12$，兩點都在卡片的邊上。",
+      "摺痕長 $=\\sqrt{5^2+10^2}=5\\sqrt5$ 公分。"
+     ],
+     "mistake": "把摺痕當成 $\\overline{OP}$，算成 $\\sqrt{8^2+4^2}=4\\sqrt5$。",
+     "hints": [
+      "摺過去之後，$O$ 和 $P$ 對摺痕有什麼關係？",
+      "把左下角放在原點，寫出 $P$ 的坐標與摺痕的方程式。",
+      "求摺痕和下邊界、左邊界的交點。"
+     ],
+     "check": "設摺痕碰到下邊界的點離 $O$ 為 $s$，摺過去後長度不變，$s^2=(8-s)^2+4^2$，得 $s=5$。同樣在左邊界，$h^2=8^2+(h-4)^2$，得 $h=10$。"
+    }
+   ]
+  }
+ ]
+}

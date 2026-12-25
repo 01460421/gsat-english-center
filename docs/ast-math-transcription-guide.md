@@ -2,7 +2,7 @@
 
 把官方題本轉成 `data/exams/parsed-math/ast-math{a,b}-{學年度}.json`。格式見 [`math-exam-json-schema.md`](math-exam-json-schema.md)（§分科測驗、§tags.units），這裡只寫步驟和容易出錯的地方。
 
-目前有的卷子：數學甲 111–115、數學乙 114–115。數學乙從 114 學年度開始考，111–113 沒有卷子，不是漏抓。
+目前有的卷子：數學甲 111–115、數學乙 114–115。分科測驗的數學乙從 114 學年度開始考，111–113 沒有卷子，不是漏抓。101–110 是舊課綱的指定科目考試，題型與流程不同，看 [`ast-math-old-guide.md`](ast-math-old-guide.md)。
 
 ## 不能做的事
 

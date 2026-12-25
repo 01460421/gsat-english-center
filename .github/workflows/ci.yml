@@ -1,10 +1,11 @@
 # CI：每個 PR 與 push 到 main 都會跑，不需要任何 secrets。
 #
-# 分成兩個 job：
-#   app    前端與 Worker 的型別檢查、單元測試（含 Worker 的 CORS／Origin 安全測試）、建置、Playwright 煙霧測試。
+# 分成三個 job：
+#   app    前端與 Worker 的型別檢查、單元測試（含 Worker 的 CORS／Origin 安全測試）、建置、Playwright 煙霧測試的第 1 份。
 #          `npm test` 不讀 data/（讀 data/ 的測試放在 packages/shared 與 apps/web 的 vitest data 專案）；
 #          例外是建置：apps/web 的 prebuild（scripts/build-data.mjs）會把 data/vocab、data/exams 轉成前端資料檔，
 #          資料不符合前端契約時「建置」這一步會失敗，但排在它前面的型別檢查與單元測試結果不受影響。
+#   e2e    Playwright 煙霧測試的第 2、3 份：全部放在 app 裡跑會超過 20 分鐘。三份合起來才是全部，改份數時兩邊的 --shard 要一起改。
 #   exams  data/ 的檢查：tools/validate_exam.py（gsat-exam/v1 格式）、tools/validate_bank.py（AI 題庫 gsat-bank/v1）、
 #          tools/validate_publisher.py（出版社題組 gsat-pub/v1；另跑它與 difficulty_bands 的單元測試）與 `npm run test:data`
 #          （實際 JSON 能不能安全地當成 @gsat/shared 的 TypeScript 型別使用；web 的本站自組模擬考用真實題庫組卷）。
@@ -58,13 +59,50 @@ jobs:
 
       # 測的是上一步建置好的 apps/web/dist；後端用 page.route 假造，不需要啟動 wrangler。
       - name: 煙霧測試
-        run: npm run test:e2e -w @gsat/web
+        run: npm run test:e2e -w @gsat/web -- --shard=1/3
 
       - name: 上傳 Playwright 報告
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-1
+          path: apps/web/playwright-report/
+          retention-days: 7
+
+  e2e:
+    name: 煙霧測試 ${{ matrix.shard }}/3
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [2, 3]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: 安裝套件（依 package-lock.json）
+        run: npm ci
+
+      - name: 建置前端
+        run: npm run build -w @gsat/web
+
+      - name: 安裝 Playwright 的 Chromium
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+
+      - name: 煙霧測試
+        run: npm run test:e2e -w @gsat/web -- --shard=${{ matrix.shard }}/3
+
+      - name: 上傳 Playwright 報告
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ matrix.shard }}
           path: apps/web/playwright-report/
           retention-days: 7
 
@@ -74,6 +112,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # 只改提示的檢查要和 main 比對
 
       # 只用 Python 標準函式庫，ubuntu-latest 內建的 python3 就夠。
       # data/exams/parsed/ 沒有任何檔案時，檢查工具會印「沒有找到要檢查的檔案」並以 0 結束，不會讓 CI 失敗；
@@ -86,6 +126,16 @@ jobs:
       - name: 檢查 data/bank/v1（validate_bank.py）
         if: ${{ !cancelled() }}
         run: python3 tools/validate_bank.py --all
+
+      # 已經合併的題庫檔案只能改提示，而且要登記（data/bank/README.md §2.1）。
+      # PR 和 main 比；push 到 main 時 main 就是自己，所以和推送之前的那一次比。
+      - name: 檢查已合併的題組只改了提示（check_hint_corrections.py）
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'origin/main' }}
+        run: |
+          python3 tools/check_hint_corrections.py --base "$BASE"
+          python3 -m unittest tools/tests/test_check_hint_corrections.py
 
       # 出版社題組（gsat-pub/v1，docs/design/weak-paper.md §8.8）：契約、open_key、形狀、D8、歷屆原題。
       # data/publisher 不存在或沒有檔案時印訊息並以 0 結束。
@@ -100,6 +150,14 @@ jobs:
         run: |
           python3 -m unittest tools/tests/test_validate_publisher.py tools/tests/test_difficulty_bands.py
           python3 tools/validate_publisher.py --sources tools/tests/data/publisher-sources.json tools/tests/data/publisher/pub-test/v1/cloze/advanced/pb.cz.5a6b7c@1.json tools/tests/data/publisher/pub-test/v1/mixed/advanced/pb.mx.7a8b9c@1.json
+
+      # 學測國綜歷屆試題與詳解（docs/chinese-exam-json-schema.md）：和轉錄稿同步、題數、配分、答案、標記、著作權登記。
+      - name: 檢查 data/exams/parsed-chinese、chinese-solutions
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:chinese
+          npm run validate:chinese
+          npm run validate:chinese-solutions
 
       # 社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）：題數、配分、答案、標記、圖檔。
       - name: 檢查 data/exams/parsed-social（validate_social_exam.py）
@@ -122,7 +180,7 @@ jobs:
         run: |
           python3 tools/validate_math_exam.py --all
           python3 tools/validate_math_solutions.py --all
-          python3 -m unittest tools/tests/test_math_tools.py tools/tests/test_math_ast.py
+          python3 -m unittest tools/tests/test_math_tools.py tools/tests/test_math_ast.py tools/tests/test_math_ast_old.py
 
       # grammar-patterns.json 的歷屆翻譯題代碼要能對上題庫的 exam id 與題號（tools/link_grammar_refs.py 補上 exam_id／no）。
       - name: 檢查句型資料的翻譯題代碼都對得上題庫（link_grammar_refs.py --check）
@@ -143,6 +201,11 @@ jobs:
       - name: 安裝套件（依 package-lock.json）
         if: ${{ !cancelled() }}
         run: npm ci
+
+      # 各科單元的複習與題庫（docs/subject-content-guide.md）：每個單元都要有重點、例題、自測；公式要用 KaTeX，所以放在 npm ci 後面。
+      - name: 檢查 data/subjects 的單元內容（validate_subject_content.mjs）
+        if: ${{ !cancelled() }}
+        run: npm run validate:content
 
       # 自然科歷屆試題與詳解（docs/science-exam-json-schema.md）：放在 npm ci 後面，因為每段公式要用 KaTeX 排版。
       # 還沒轉錄的考卷只列數量，不算錯。

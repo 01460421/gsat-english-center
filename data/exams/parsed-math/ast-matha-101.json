@@ -1,0 +1,907 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-101",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 101,
+ "session": "regular",
+ "title": "101學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/101/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/101/paper-2.doc"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/101/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/101/stats-1.xls",
+   "data/raw/ceec/ast-matha/101/stats-2.xls",
+   "data/raw/ceec/ast-matha/101/stats-3.xls",
+   "data/raw/ceec/ast-matha/101/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/101/scoring-1.pdf",
+   "data/raw/ceec/ast-matha/101/scoring-2.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 7,
+  "answer_card_rows": [
+   10,
+   15
+  ],
+  "constructed_points": [
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    4,
+    4,
+    4
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給7分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、(3)），同時必須寫出演算過程或理由，否則將予扣分甚至給零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占30分）",
+   "instructions": "說明：第1題至第5題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 30,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "令$f(x)=x(x-1)(x^{3}-2)$，試問有多少個實數$a$滿足$\\int_{0}^{a} f'(x)dx=0$？",
+       "options": {
+        "1": "1個",
+        "2": "2個",
+        "3": "3個",
+        "4": "4個",
+        "5": "5個"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.83,
+        "Pl": 0.29,
+        "D": 0.54,
+        "options": {
+         "1": 0.09,
+         "2": 0.28,
+         "3": 0.55,
+         "4": 0.06,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "某公司員工中有15%為行政人員，35%為技術人員，50%為研發人員。這些員工中，60%的行政人員有大學文憑，40%的技術人員有大學文憑，80%的研發人員有大學文憑。從有大學文憑的員工中隨機抽選一人，他（或她）是技術人員的機率是下列哪一個選項？",
+       "options": {
+        "1": "$\\frac{2}{9}$",
+        "2": "$\\frac{1}{3}$",
+        "3": "$\\frac{4}{9}$",
+        "4": "$\\frac{1}{5}$",
+        "5": "$\\frac{2}{5}$"
+       },
+       "answer": "1",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.93,
+        "Ph": 1.0,
+        "Pl": 0.81,
+        "D": 0.19,
+        "options": {
+         "1": 0.93,
+         "2": 0.01,
+         "3": 0.03,
+         "4": 0.01,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "作某項科學實驗共有三種可能結果$A$、$B$、$C$，其發生的機率分別為$p_{A}=\\log_{2}a$、$p_{B}=\\log_{4}a$、$p_{C}=\\log_{8}a$；其中$a$為一正實數。試問$p_{A}$為下列哪一個選項？",
+       "options": {
+        "1": "$\\frac{5}{9}$",
+        "2": "$\\frac{6}{11}$",
+        "3": "$\\frac{7}{13}$",
+        "4": "$\\frac{8}{15}$",
+        "5": "$\\frac{9}{17}$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.86,
+        "Ph": 1.0,
+        "Pl": 0.63,
+        "D": 0.37,
+        "options": {
+         "1": 0.02,
+         "2": 0.86,
+         "3": 0.05,
+         "4": 0.05,
+         "5": 0.01
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "stem": "已知方陣$\\begin{bmatrix}a & b & c \\\\ d & e & f \\\\ g & h & i\\end{bmatrix}$的反方陣為$\\begin{bmatrix}a' & b' & c' \\\\ d' & e' & f' \\\\ g' & h' & i'\\end{bmatrix}$。試問下列哪一個選項為$\\begin{bmatrix}g & h & i \\\\ a & b & c \\\\ d & e & f\\end{bmatrix}$的反方陣？",
+       "options": {
+        "1": "$\\begin{bmatrix}a' & b' & c' \\\\ d' & e' & f' \\\\ g' & h' & i'\\end{bmatrix}$",
+        "2": "$\\begin{bmatrix}a' & d' & g' \\\\ b' & e' & h' \\\\ c' & f' & i'\\end{bmatrix}$",
+        "3": "$\\begin{bmatrix}g' & h' & i' \\\\ a' & b' & c' \\\\ d' & e' & f'\\end{bmatrix}$",
+        "4": "$\\begin{bmatrix}g' & a' & d' \\\\ h' & b' & e' \\\\ i' & c' & f'\\end{bmatrix}$",
+        "5": "$\\begin{bmatrix}c' & a' & b' \\\\ f' & d' & e' \\\\ i' & g' & h'\\end{bmatrix}$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.5,
+        "Ph": 0.79,
+        "Pl": 0.2,
+        "D": 0.59,
+        "options": {
+         "1": 0.1,
+         "2": 0.02,
+         "3": 0.29,
+         "4": 0.09,
+         "5": 0.5
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "stem": "當$(x,y)$在直線$2x+y=3$上變動時，關於$K=9^{x}+3^{y}$的敘述，試問下列哪個選項是正確的？",
+       "options": {
+        "1": "$K$有最大值28、最小值$6\\sqrt{3}$",
+        "2": "$K$有最大值28、但沒有最小值",
+        "3": "$K$沒有最大值、但有最小值12",
+        "4": "$K$沒有最大值、但有最小值$6\\sqrt{3}$",
+        "5": "$K$沒有最大值也沒有最小值"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.57,
+        "Ph": 0.89,
+        "Pl": 0.23,
+        "D": 0.66,
+        "options": {
+         "1": 0.07,
+         "2": 0.07,
+         "3": 0.15,
+         "4": 0.57,
+         "5": 0.14
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占32分）",
+   "instructions": "說明：第6題至第9題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$0\\le \\theta<2\\pi$，且方程式$x^{2}-a=0$之兩根恰為$\\sin \\theta$與$\\cos \\theta$。請選出正確的選項。",
+       "options": {
+        "1": "$\\tan \\theta=1$",
+        "2": "$\\sin (\\theta+\\frac{\\pi}{4})=0$",
+        "3": "$\\sin 2\\theta=-1$",
+        "4": "$a=\\frac{1}{2}$",
+        "5": "滿足題設的$\\theta$只有一個"
+       },
+       "answer": [
+        "2",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.58,
+        "Ph": 0.8,
+        "Pl": 0.34,
+        "D": 0.46,
+        "T": 0.39,
+        "options": {
+         "1": 0.27,
+         "2": 0.72,
+         "3": 0.72,
+         "4": 0.82,
+         "5": 0.18
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "平面上有一$\\Delta ABC$，$G$為$\\Delta ABC$的重心。$O$、$D$為此平面上的相異二點，且滿足$\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}$。請選出正確的選項。",
+       "options": {
+        "1": "$O$、$G$、$D$三點共線",
+        "2": "$\\overline{OD}=2\\overline{OG}$",
+        "3": "$\\overrightarrow{AD}+\\overrightarrow{BD}+\\overrightarrow{CD}=2\\overrightarrow{OD}$",
+        "4": "$G$位於$\\Delta ABC$的內部",
+        "5": "$D$位於$\\Delta ABC$的外部"
+       },
+       "answer": [
+        "1",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.43,
+        "Ph": 0.65,
+        "Pl": 0.24,
+        "D": 0.41,
+        "T": 0.18,
+        "options": {
+         "1": 0.77,
+         "2": 0.29,
+         "3": 0.58,
+         "4": 0.84,
+         "5": 0.48
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "已知一個$n$次實係數多項式$f(x)$滿足下列性質：\n當$x<0$時，$f'(x)<0$且$f''(x)>0$；\n當$0<x<1$時，$f'(x)<0$且$f''(x)<0$；\n當$1<x<4$時，$f'(x)<0$且$f''(x)>0$；\n當$x>4$時，$f'(x)>0$且$f''(x)>0$。\n請選出正確的選項。",
+       "options": {
+        "1": "$f'(2)>f'(3)$",
+        "2": "$f(x)$在$x=4$時有最小值",
+        "3": "$f(x)$的圖形只有一個反曲點",
+        "4": "$n$可能為3",
+        "5": "$f(x)$的最高次項係數必為正"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivative_apps"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.85,
+        "Pl": 0.24,
+        "D": 0.61,
+        "T": 0.36,
+        "options": {
+         "1": 0.36,
+         "2": 0.81,
+         "3": 0.23,
+         "4": 0.31,
+         "5": 0.8
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "multi",
+       "stem": "如圖所示，正立方體的邊長為2，其中點$E$為原點，點$F$、點$H$、點$A$的坐標分別為$(2,0,0),(0,2,0),(0,0,2)$。令$\\Omega$表示四面體$CBGD$與四面體$BAFC$相交所形成的四面體。請選出正確的選項。（註：四面體的體積為$\\frac{1}{3}\\times$底面積$\\times$高）",
+       "options": {
+        "1": "$\\Omega$有一頂點坐標為$(1,1,2)$",
+        "2": "$\\Omega$有一稜線其方向向量為$(1,0,-1)$",
+        "3": "$\\Omega$有兩個側面互相垂直",
+        "4": "$\\Omega$僅有一個側面是正三角形",
+        "5": "$\\Omega$的體積為$\\frac{2}{3}$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "q9",
+         "kind": "diagram",
+         "alt": "坐標空間中的正立方體ABCD−EFGH示意圖。E為原點，x軸正向由E經F指向左前方，y軸正向由E經H指向右方，z軸正向由E經A指向上方。上底面四個頂點依序為A、B、C、D，下底面四個頂點依序為E、F、G、H；A、B、C、D分別在E、F、G、H的正上方。稜AE、EF、EH被遮住，以虛線表示，其餘各稜為實線。",
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           206,
+           153,
+           390,
+           346
+          ]
+         },
+         "file": "data/exams/figures-math/ast-matha-101/q9.png",
+         "width": 492,
+         "height": 526
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space",
+         "space_line_plane",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.82,
+        "Pl": 0.36,
+        "D": 0.46,
+        "T": 0.39,
+        "options": {
+         "1": 0.85,
+         "2": 0.71,
+         "3": 0.79,
+         "4": 0.21,
+         "5": 0.27
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占14分）",
+   "instructions": "說明：1.第A題與第B題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號（10–15）。 2.每題完全答對給7分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 14,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "A",
+       "type": "fill",
+       "stem": "設$a,b,c,d,e$為實數。已知一次方程組$\\begin{cases}ax+3y+5z=b \\\\ y+cz=0 \\\\ 2y+dz=e\\end{cases}$的解的圖形是坐標空間中包含$x$軸的一個平面，則[[FILL]]。（化成最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_system",
+         "space_line_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3",
+         "10-4"
+        ],
+        "official_cells": [
+         "10",
+         "11",
+         "12",
+         "13"
+        ],
+        "template": "a=[[10-1]],\\ b=[[10-2]],\\ c=\\frac{[[10-3]]}{[[10-4]]}",
+        "answer_cells": {
+         "10-1": "0",
+         "10-2": "0",
+         "10-3": "5",
+         "10-4": "3"
+        },
+        "answer_latex": "a=0,\\ b=0,\\ c=\\frac{5}{3}"
+       },
+       "stats": {
+        "P": 0.39,
+        "Ph": 0.81,
+        "Pl": 0.05,
+        "D": 0.76
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "B",
+       "type": "fill",
+       "stem": "空間中，以$\\overline{AB}$為共同邊的兩正方形$ABCD$、$ABEF$，其邊長皆為4。已知內積$\\overrightarrow{AD}\\cdot \\overrightarrow{AF}=11$，則$\\overrightarrow{AC}\\cdot \\overrightarrow{AE}=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 7,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2"
+        ],
+        "official_cells": [
+         "14",
+         "15"
+        ],
+        "template": "[[11-1]][[11-2]]",
+        "answer_cells": {
+         "11-1": "2",
+         "11-2": "7"
+        },
+        "answer_latex": "27"
+       },
+       "stats": {
+        "P": 0.38,
+        "Ph": 0.78,
+        "Pl": 0.04,
+        "D": 0.74
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、(3)），同時必須寫出演算過程或理由，否則將予扣分甚至給零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "設$f$為一實係數多項式函數。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "設$\\langle a_{n}\\rangle$為一數列，其中$a_{n}=\\frac{f(n)}{n^{4}}$。若$\\lim_{n\\to \\infty}a_{n}=5$，試求$f$的次數與最高次項係數。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "若$\\lim_{x\\to 0}\\frac{f(x)}{x}=3$，試求$f$的函數圖形在$x=0$時的切線方程式。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_continuity",
+         "derivatives"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "若$f$滿足上面(1)與(2)的假設，且$f''(0)=2$，試求$\\int_{-1}^{1} f(x)dx$之值。（5分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "在$\\Delta ABC$中，$D$為$\\overline{BC}$邊上一點且$\\overline{AD}$平分$\\angle BAC$。已知$\\overline{BD}=5$、$\\overline{DC}=7$，且$\\angle ABC=60^{\\circ}$。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試求$\\sin \\angle ACB$之值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試求$\\sin \\angle BAC$之值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試求$\\overline{AB}$邊之長。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，舊版 .doc 先以 LibreOffice 轉 .docx，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第7題 stem、選項(3)：Word 轉檔的向量變成無法辨識的殘留 → 依 PDF 補成向量 OD＝OA＋OB＋OC 與 AD＋BD＋CD＝2OD；選項(2) 刪去多餘的空距",
+   "第8題 stem：四個條件依 PDF 各自分行",
+   "第9題：PDF 的「（註：四面體的體積為…）」獨立印在五個選項之後，不屬於選項(5)，移到題幹末尾；圖改由 PDF 裁切",
+   "選填A、B題：Word 版讀不出作答格（圈號10–15），依 PDF 補上；A 題的 a、b、c 三個作答處合併成一個 [[FILL]]，格式寫在 template",
+   "選填B題 stem：Word 轉檔的向量遺失 → 依 PDF 補成 AD·AF＝11、AC·AE",
+   "一(3) stem：刪去積分上限多餘的空距"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

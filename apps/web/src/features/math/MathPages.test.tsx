@@ -206,6 +206,22 @@ describe('分科測驗（數學甲、數學乙）', () => {
     expect(screen.getByTestId('where')).toHaveTextContent(/^\/math$/);
   });
 
+  it('題組共用題文的 [[TABLE:1]] 換成表格，畫在原本的位置', async () => {
+    const table = { caption: null, rows: [['甲型', '20']] };
+    const section = MINI_AST.sections[1] as (typeof MINI_AST.sections)[number];
+    const before = section.groups[0] as (typeof section.groups)[number];
+    section.groups[0] = { ...before, stem: '成本如下表：\n[[TABLE:1]]\n售價另計。', tables: [table] };
+    try {
+      await renderAt('/math/ast-matha-111');
+      await userEvent.click(await screen.findByRole('button', { name: '開始作答' }));
+      const box = screen.getByText('成本如下表：').closest('div')!;
+      expect(box.textContent).toMatch(/成本如下表：.*甲型.*20.*售價另計。/s);
+      expect(document.body.textContent).not.toContain('[[TABLE');
+    } finally {
+      section.groups[0] = before;
+    }
+  });
+
   it('作答與成績：8 分多選部分給分顯示 4.8，單格選填用題號圈號，回到數學甲列表', async () => {
     const user = userEvent.setup();
     await renderAt('/math/ast-matha-111');

@@ -1,0 +1,457 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-107",
+ "note": "本站自撰詳解。solver_a：撰寫者只看題本影像解完全卷並先存檔。solver_b：第二位解題者在另一個工作階段只看題本影像解題並先存檔，存檔前沒有看詳解、solver_a、任何答案或統計檔。兩份答案第 1–19 題全部一致。本卷沒有收到官方選擇（填）題答案檔，所以 check.official 都是 null，試題檔的答案由兩位一致的結果填入。兩位都存檔並確認一致之後，才併入官方統計檔：選項分析標的正確選項和第 1–8 題的答案相同；第 9–11 題（選填）的統計只有答對率，沒有答案可以核對。第 12–19 題（非選擇題）官方不公布答案，只比對兩位解題者。比對時另依題本影像逐題核對過題目與詳解。第 1–11 題的難度依官方答對率，非選擇題的難度是本站估計；示範作答與評分重點是本站自己寫的。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "矩陣的乘法（循環移動坐標）",
+   "unit_tags": [
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.83,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$A$ 的作用是把三個分量往上移一格，最上面的移到最下面。$A^2$ 就是連續做兩次，不必先求出 $A$。\n\n**詳解**\n\n1. 由條件，$A$ 把第一、二、三個分量 $a,b,c$ 變成 $b,c,a$。\n2. 第一次：$$A\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}=\\begin{bmatrix}0\\\\-1\\\\1\\end{bmatrix}$$\n3. 第二次：$$A^2\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}=A\\begin{bmatrix}0\\\\-1\\\\1\\end{bmatrix}=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$$\n\n**答案**：(2)\n\n**選項說明**：移動位置不會改變三個數本身，結果一定由 $1,0,-1$ 組成。\n\n- (1)(3) 錯：出現兩個 $1$，沒有 $-1$，不可能是 $1,0,-1$ 重新排列。\n- (4) 錯：$0,1,-1$ 是把原來的第一、二個分量對調，不是往上移兩格。\n- (5) 錯：$-1,0,1$ 是把原來的順序上下顛倒，也不是往上移兩格。\n\n**驗算（寫出 $A$）**：$a,b,c$ 是任意實數，由此可寫出 $$A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\1&0&0\\end{bmatrix},\\quad A^2=\\begin{bmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{bmatrix}$$ 直接相乘同樣得到第一、二、三個分量是 $-1,1,0$。\n\n**常見錯誤**\n\n- 只做一次就停下來，得到 $0,-1,1$。選項裡沒有這一個，看到時要回頭檢查次數。\n- 移動方向弄反。題目是「第二個分量移到第一個位置」，也就是往上移。",
+   "answer_display": "(2)",
+   "check": {
+    "official": null,
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "平面向量的線性組合、二次函數的最大值",
+   "unit_tags": [
+    "vector_plane",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.59,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$f(x)$ 只和 $P$ 的橫坐標有關，先求出 $x$ 的範圍。$x^2$ 最大時，$x$ 是離 $0$ 最遠的那一端，不一定是最大的 $x$。\n\n**詳解**\n\n1. $\\overrightarrow{OP}=a(2,3)+b(-1,3)$，橫坐標是 $x=2a-b$。\n2. $-1\\le a\\le1$，所以 $-2\\le2a\\le2$；$0\\le b\\le4$，所以 $-4\\le-b\\le0$。\n3. $a$ 和 $b$ 可以各自選，相加得 $-6\\le x\\le2$，兩端都取得到：$a=-1,b=4$ 時 $x=-6$；$a=1,b=0$ 時 $x=2$。\n4. 在 $-6\\le x\\le2$ 中，$x^2$ 的最大值是 $(-6)^2=36$，所以 $f(x)$ 的最大值是 $36+5=41$。\n\n**答案**：(4)\n\n**選項說明**\n\n- (1) 錯：$5$ 是 $x=0$ 時的值，是最小值。\n- (2) 錯：$9$ 是代 $x=2$ 的值。$x=2$ 雖然是最大的 $x$，但 $-6$ 離 $0$ 更遠。\n- (3) 錯：$30$ 是 $x=-5$ 時的值，區域內還有更大的。\n- (5) 錯：$f(x)=54$ 需要 $x=\\pm7$，超出範圍。\n\n**常見錯誤**\n\n- 直接代 $x$ 的最大值 $2$。$f(x)=x^2+5$ 在負數那邊是 $x$ 愈小、函數值愈大。\n- 求 $-b$ 的範圍時沒有變號，把 $x$ 的範圍寫成 $-2\\le x\\le6$。這樣雖然也會算出 $41$，但範圍是錯的。",
+   "answer_display": "(4)",
+   "check": {
+    "official": null,
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "條件機率（貝氏定理）",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.9,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：已經知道挑到的是「皮卡丘」，樣本空間只剩三家廠商的「皮卡丘」。三家進貨總數相同，所以各家「皮卡丘」的數量比就是比例的比。\n\n**詳解**\n\n1. 三家進貨總數相同，每隻玩偶來自 $A,B,C$ 的機率都是 $\\dfrac13$。\n2. 挑到「皮卡丘」的機率：$$\\frac13\\times\\frac14+\\frac13\\times\\frac25+\\frac13\\times\\frac12=\\frac13\\times\\frac{5+8+10}{20}=\\frac13\\times\\frac{23}{20}$$\n3. 來自 $C$ 而且是「皮卡丘」的機率：$\\dfrac13\\times\\dfrac12=\\dfrac13\\times\\dfrac{10}{20}$。\n4. 條件機率：$$\\frac{\\frac13\\times\\frac{10}{20}}{\\frac13\\times\\frac{23}{20}}=\\frac{10}{23}$$\n\n**答案**：(3)\n\n**選項說明**\n\n- (1) 錯：$\\dfrac13$ 是還不知道是哪一種玩偶時，來自 $C$ 的機率。$C$ 的「皮卡丘」比例最高，知道是「皮卡丘」之後，機率應該比 $\\dfrac13$ 大。\n- (2) 錯：$\\dfrac25=\\dfrac{10}{25}$，分母不是三家的總和 $23$。\n- (4) 錯：$\\dfrac{10}{19}$ 的分母是 $19$，也不是三家的總和 $5+8+10=23$。\n- (5) 錯：$\\dfrac59=\\dfrac{10}{18}$，只把 $B$、$C$ 相加，漏掉 $A$ 的 $5$。\n\n**快解**：假設每家都進 $20$ 隻，「皮卡丘」分別有 $5$、$8$、$10$ 隻，共 $23$ 隻，其中 $10$ 隻來自 $C$。\n\n**常見錯誤**：直接回答 $\\dfrac12$。那是「已知來自 $C$，是皮卡丘」的機率；題目問的是「已知是皮卡丘，來自 $C$」，條件和結果對調了。",
+   "answer_display": "(3)",
+   "check": {
+    "official": null,
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "multi",
+   "unit": "定積分與黎曼和、梯形的面積比較",
+   "unit_tags": [
+    "integrals",
+    "integral_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.46,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：把 $B,C,D$ 看成 $10$ 個寬度是 $1$ 的長方形或梯形的面積和。$f(x)$ 在 $0\\le x\\le10$ 遞減，而且圖形向下彎（凹口向下），大小關係就能由圖判斷。\n\n**詳解**\n\n1. $0\\le x\\le10$ 時，$f(x)\\ge f(10)=399>0$，圖形在 $x$ 軸上方，所以定積分 $A$ 等於面積。\n2. $B$ 用每一小段的**左**端點當高，$C$ 用**右**端點當高。$f(x)$ 遞減，左端點比曲線高、右端點比曲線低，所以 $C<A<B$。\n3. $D$ 的每一項是梯形面積，$D=\\dfrac{B+C}2$，所以 $C<D<B$。\n4. $f''(x)=-2<0$，圖形凹口向下，連接曲線上兩點的線段在曲線下方，梯形比曲線下的面積小，所以 $D<A$。\n5. 合起來是 $C<D<A<B$。\n\n**選項分析**\n\n- (1) 對：$f(x)$ 在這段都是正的，$A$ 就是所圍區域的面積。\n- (2) 錯：$B-C=f(0)-f(10)=100>0$，所以 $B>C$。\n- (3) 錯：左端點的長方形超出曲線，$B>A$。\n- (4) 對：$D$ 是 $B$、$C$ 的平均，而 $C<B$，所以 $C<D$。\n- (5) 錯：梯形在曲線下方，$A>D$。\n\n**答案**：(1)(4)\n\n**驗算（直接計算）**：$A=4990-\\dfrac{1000}3=\\dfrac{13970}3\\approx4656.7$，$B=4990-285=4705$，$C=4990-385=4605$，$D=\\dfrac{4705+4605}2=4655$，和上面的順序相同。\n\n**常見錯誤**\n\n- 以為左端點的和一定比較小。那是遞增函數的情形，這裡的 $f(x)$ 遞減。\n- 認為梯形是平均，所以 $D=A$。$D$ 和 $A$ 只差 $\\dfrac53$，很接近但不相等，要用凹口方向判斷大小。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": null,
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "對數函數的圖形與直線",
+   "unit_tags": [
+    "exp_log",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.57,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：中點在 $x$ 軸上，表示兩個 $y$ 坐標相加是 $0$。對數相加變成真數相乘，得到 $ac=1$。\n\n**詳解**\n\n1. $P,Q$ 在圖形上，$b=\\log_2a$、$d=\\log_2c$，$a,c$ 都是正數，且 $a\\ne c$。\n2. 中點在 $x$ 軸上：$\\dfrac{b+d}2=0$，所以 $\\log_2a+\\log_2c=\\log_2(ac)=0$，$ac=1$。\n3. 中點 $\\left(\\dfrac{a+c}2,0\\right)$ 在 $L$ 上，所以 $L$ 的 $x$ 截距就是 $\\dfrac{a+c}2$。\n4. 由算幾不等式，$\\dfrac{a+c}2\\ge\\sqrt{ac}=1$，等號只在 $a=c$ 時成立。$P,Q$ 是不同的兩點，所以 $\\dfrac{a+c}2>1$。\n\n**選項分析**\n\n- (1) 對：$\\log_2x$ 遞增，橫坐標大的點縱坐標也大，$P,Q$ 連線的斜率是正的。\n- (2) 錯：由 $d=-b$ 只能得到 $bd=-b^2$，不一定是 $-1$。例如 $P\\left(\\dfrac14,-2\\right)$、$Q(4,2)$，$bd=-4$。\n- (3) 對：見步驟 2。\n- (4) 錯：取 $P\\left(\\dfrac12,-1\\right)$、$Q(2,1)$，斜率是 $\\dfrac{2}{3/2}=\\dfrac43$，$y$ 截距是 $1-\\dfrac43\\times2=-\\dfrac53$，小於 $-1$。\n- (5) 對：見步驟 3、4。\n\n**答案**：(1)(3)(5)\n\n**常見錯誤**\n\n- 看到 $ac=1$ 就以為 $bd=-1$。$b+d=0$ 是相加的關係；乘積是 $bd=-b^2$，會隨 $b$ 改變，只有 $b=\\pm1$ 時才是 $-1$。\n- 只取 $\\dfrac12$ 和 $2$ 這一組檢查，剛好 $bd=-1$，就誤選 (2)。舉例可以用來說明選項錯，不能用來證明選項對。",
+   "answer_display": "(1)(3)(5)",
+   "check": {
+    "official": null,
+    "solver_a": "1,3,5",
+    "solver_b": "1,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "空間向量的外積、平行六面體的體積",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.54,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：外積的長度是 $|\\overrightarrow a||\\overrightarrow b|\\sin\\theta$，方向和兩個向量都垂直。先由長度求 $\\sin\\theta$，注意 $\\cos\\theta$ 可能是正的，也可能是負的。\n\n**詳解**\n\n1. $|\\overrightarrow c|=|\\overrightarrow a||\\overrightarrow b|\\sin\\theta=16\\sin\\theta=4$，所以 $\\sin\\theta=\\dfrac14$，$\\cos\\theta=\\pm\\dfrac{\\sqrt{15}}4$。\n2. $\\overrightarrow c=\\overrightarrow a\\times\\overrightarrow b$，所以 $\\overrightarrow c$ 和 $\\overrightarrow a$、$\\overrightarrow b$ 都垂直。\n3. $\\overrightarrow d=\\overrightarrow a\\times\\overrightarrow c$，所以 $\\overrightarrow d$ 和 $\\overrightarrow a$、$\\overrightarrow c$ 都垂直。又 $\\overrightarrow a\\perp\\overrightarrow c$，$|\\overrightarrow d|=4\\times4\\times\\sin90^\\circ=16$。\n4. 取坐標：$\\overrightarrow a=(4,0,0)$、$\\overrightarrow b=(4\\cos\\theta,1,0)$，則 $\\overrightarrow c=(0,0,4)$、$\\overrightarrow d=\\overrightarrow a\\times\\overrightarrow c=(0,-16,0)$，都符合題意。\n\n**選項分析**\n\n- (1) 錯：$\\sin\\theta=\\dfrac14$，$\\cos\\theta=\\pm\\dfrac{\\sqrt{15}}4$。\n- (2) 對：體積 $=\\left|(\\overrightarrow a\\times\\overrightarrow b)\\cdot\\overrightarrow c\\right|=\\overrightarrow c\\cdot\\overrightarrow c=16$。\n- (3) 對：$\\overrightarrow a\\perp\\overrightarrow c$、$\\overrightarrow a\\perp\\overrightarrow d$、$\\overrightarrow c\\perp\\overrightarrow d$ 都成立。\n- (4) 錯：$|\\overrightarrow d|=16$。\n- (5) 錯：$\\overrightarrow b\\cdot\\overrightarrow d=-16$，夾角的餘弦是 $\\dfrac{-16}{4\\times16}=-\\dfrac14$，不等於 $\\cos\\theta=\\pm\\dfrac{\\sqrt{15}}4$，所以夾角不是 $\\theta$。\n\n**答案**：(2)(3)\n\n**常見錯誤**\n\n- 把 $\\dfrac14$ 當成 $\\cos\\theta$。外積的長度用正弦，內積才用餘弦。\n- 體積算成 $4\\times4\\times4=64$。$\\overrightarrow a$ 和 $\\overrightarrow b$ 不垂直，底面積是 $|\\overrightarrow a\\times\\overrightarrow b|=4$，高是 $|\\overrightarrow c|=4$。",
+   "answer_display": "(2)(3)",
+   "check": {
+    "official": null,
+    "solver_a": "2,3",
+    "solver_b": "2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "複數平面、餘弦定理與複數相除",
+   "unit_tags": [
+    "complex_numbers",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.33,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$|z_2-z_1|$ 是 $\\overline{AB}$，三邊長都知道，用餘弦定理求 $\\angle AOB$。$\\dfrac{z_2}{z_1}$ 的輻角是由 $\\overrightarrow{OA}$ 轉到 $\\overrightarrow{OB}$ 的角，順時針、逆時針都有可能。\n\n**詳解**\n\n1. $\\overline{OA}=2$、$\\overline{OB}=3$、$\\overline{AB}=\\sqrt5$，$\\cos\\angle AOB=\\dfrac{4+9-5}{2\\times2\\times3}=\\dfrac23$。\n2. $\\left|\\dfrac{z_2}{z_1}\\right|=\\dfrac32$，輻角是 $\\pm\\theta$，其中 $\\theta=\\angle AOB$，$\\sin\\theta=\\dfrac{\\sqrt5}3$。\n3. $a=\\dfrac32\\cos\\theta=1$，$b=\\pm\\dfrac32\\sin\\theta=\\pm\\dfrac{\\sqrt5}2$。\n4. 條件只固定了 $A,B$ 的相對位置，整個三角形 $OAB$ 可以繞 $O$ 旋轉，$z_1$ 的輻角可以是任意角。\n\n**選項分析**\n\n- (1) 對：見步驟 1。\n- (2) 錯：$|z_1+z_2|^2+|z_1-z_2|^2=2(4+9)=26$，所以 $|z_1+z_2|=\\sqrt{26-5}=\\sqrt{21}$。\n- (3) 對：$a=1>0$。\n- (4) 錯：$z_1=2$、$z_2=2-\\sqrt5i$ 符合條件，這時 $b=-\\dfrac{\\sqrt5}2<0$。\n- (5) 對：取 $z_1=2i$、$\\dfrac{z_2}{z_1}=1+\\dfrac{\\sqrt5}2i$，則 $z_2=-\\sqrt5+2i$，$|z_2|=3$、$|z_2-z_1|=\\sqrt5$ 都符合。這時 $B(-\\sqrt5,2)$、$C\\left(1,\\dfrac{\\sqrt5}2\\right)$，$\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=-\\sqrt5+\\sqrt5=0$，$\\angle BOC=\\dfrac\\pi2$。\n\n**答案**：(1)(3)(5)\n\n**看懂 (5)**：$C$ 的輻角等於 $B$ 的輻角減去 $A$ 的輻角，所以 $\\overrightarrow{OB}$ 和 $\\overrightarrow{OC}$ 相差的角就是 $z_1$ 的輻角。$z_1$ 在虛軸上時，$\\angle BOC$ 就是直角。\n\n**常見錯誤**\n\n- 認為 $B$ 一定在 $A$ 的逆時針方向，誤選 (4)。題目只給長度，$B$ 可以在 $\\overrightarrow{OA}$ 的任一側。\n- 把 $z_1$ 固定在正實軸上，得到 $\\angle BOC=0$，就說 (5) 不可能。題目問的是「可能」，只要找到一個例子就成立。",
+   "answer_display": "(1)(3)(5)",
+   "check": {
+    "official": null,
+    "solver_a": "1,3,5",
+    "solver_b": "1,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "函數的極限（左、右極限）",
+   "unit_tags": [
+    "limits_continuity"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.32,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$x\\ne0$ 時 $\\dfrac{|x|}x$ 只有 $1$（$x>0$）和 $-1$（$x<0$）兩種值，而且和 $\\dfrac x{|x|}$ 相等。它的平方永遠是 $1$，但它自己在 $x\\to0$ 時沒有極限。\n\n**詳解**\n\n1. 令 $s(x)=\\dfrac{|x|}x=\\dfrac x{|x|}$，$s(x)^2=1$。\n2. 令 $g(x)=f(x)s(x)$，已知 $\\displaystyle\\lim_{x\\to0}g(x)=L$ 存在。\n3. 兩邊乘以 $s(x)$，得 $f(x)=g(x)s(x)$。$x\\to0^+$ 時 $f(x)\\to L$，$x\\to0^-$ 時 $f(x)\\to-L$。\n\n**選項分析**\n\n- (1) 對：$\\left(\\dfrac x{|x|}\\right)^2=1$，極限是 $1$。\n- (2) 對：$\\dfrac x{|x|}=\\dfrac{|x|}x$，這就是已知的極限，等於 $L$。\n- (3) 錯：$(f(x)+1)\\dfrac x{|x|}=g(x)+s(x)$，右極限是 $L+1$，左極限是 $L-1$，不會相等，所以一定不存在。\n- (4) 錯：左、右極限是 $-L$ 和 $L$，$L\\ne0$ 時不存在。例如 $f(x)=\\dfrac x{|x|}$，已知的極限是 $1$，但 $\\displaystyle\\lim_{x\\to0}f(x)$ 不存在。\n- (5) 對：$f(x)^2=g(x)^2s(x)^2=g(x)^2$，極限是 $L^2$。\n\n**答案**：(1)(2)(5)\n\n**常見錯誤**\n\n- 用 $f(x)=x$ 之類的函數檢查，發現 (4) 成立就選。這時 $L=0$，是特別的情形；要改用 $L\\ne0$ 的例子再檢查。\n- 看到 $\\dfrac x{|x|}$ 就認為極限不存在，誤刪 (1)、(2)。要先化簡整個式子，再判斷左、右極限。",
+   "answer_display": "(1)(2)(5)",
+   "check": {
+    "official": null,
+    "solver_a": "1,2,5",
+    "solver_b": "1,2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "圓的方程式、弦長與弦心距",
+   "unit_tags": [
+    "circle"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.68,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：圓心在 $x=2$ 上，設成 $(2,k)$。弦在 $x$ 軸上，弦心距是 $|k|$，用「半徑平方＝弦心距平方＋半弦長平方」。\n\n**詳解**\n\n1. 設圓心 $(2,k)$、半徑 $r$。弦長 $6$，半弦長是 $3$，所以 $r^2=k^2+3^2$。\n2. 圓通過 $P(0,-5)$，所以 $r^2=(2-0)^2+(k+5)^2$。\n3. 兩式相等：$$k^2+9=4+k^2+10k+25$$ 得 $10k=-20$，$k=-2$。\n4. $r^2=(-2)^2+9=13$，$r=\\sqrt{13}$。\n\n**答案**：$\\sqrt{13}$（⑨ 填 $1$，⑩ 填 $3$）\n\n**驗算**：圓是 $(x-2)^2+(y+2)^2=13$。代 $(0,-5)$：$4+9=13$，符合。代 $y=0$：$(x-2)^2=9$，$x=-1$ 或 $5$，相距 $6$，符合。\n\n**常見錯誤**\n\n- 用整個弦長 $6$ 列畢氏定理，寫成 $r^2=k^2+36$。圓心到弦的垂線會平分弦，要用一半的 $3$。\n- 把 $P(0,-5)$ 到圓心的鉛直距離寫成 $k-5$。應該是 $k-(-5)=k+5$。",
+   "answer_display": "$\\sqrt{13}$",
+   "check": {
+    "official": null,
+    "solver_a": {
+     "9-1": "1",
+     "9-2": "3"
+    },
+    "solver_b": {
+     "9-1": "1",
+     "9-2": "3"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "二項分布與期望值",
+   "unit_tags": [
+    "binomial",
+    "random_variable"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.29,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：每一局失誤與否互相獨立、機率相同，$X$ 是二項分布，$p_k=C^9_kp^k(1-p)^{9-k}$，期望值是 $9p$。由已知的等式求出 $p$ 就好。\n\n**詳解**\n\n1. 令 $q=1-p$。$C^9_4=C^9_5=126$，$C^9_6=84$，所以 $$126p^4q^5+126p^5q^4=\\frac{45}8\\times84p^6q^3$$\n2. 左邊提出公因式：$126p^4q^4(q+p)=126p^4q^4$，因為 $p+q=1$。\n3. $0<p<1$，兩邊可以除以 $p^4q^3$：$126q=\\dfrac{945}2p^2$，再除以 $126$，得 $q=\\dfrac{15}4p^2$。\n4. 代 $q=1-p$：$15p^2+4p-4=0$，$(5p-2)(3p+2)=0$，$p=\\dfrac25$ 或 $-\\dfrac23$（不合）。\n5. 期望值 $E(X)=9p=\\dfrac{18}5$。\n\n**答案**：$\\dfrac{18}5$（⑪ 填 $1$，⑫ 填 $8$，⑬ 填 $5$）\n\n**驗算**：$p=\\dfrac25$、$q=\\dfrac35$ 時，$\\dfrac{15}4p^2=\\dfrac{15}4\\times\\dfrac4{25}=\\dfrac35=q$，符合。\n\n**常見錯誤**\n\n- 求出 $p=\\dfrac25$ 就填答。題目問的是失誤局數的期望值，要再乘以 $9$。\n- 忘了組合數，直接用 $p^4q^5+p^5q^4=\\dfrac{45}8p^6q^3$ 去解。\n- 沒有先提出 $p+q=1$，展開成高次方程式，計算變得很複雜。",
+   "answer_display": "$\\dfrac{18}5$",
+   "check": {
+    "official": null,
+    "solver_a": {
+     "10-1": "1",
+     "10-2": "8",
+     "10-3": "5"
+    },
+    "solver_b": {
+     "10-1": "1",
+     "10-2": "8",
+     "10-3": "5"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "圓周角與正弦定理",
+   "unit_tags": [
+    "trigonometry",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.44,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$\\overline{AB}$、$\\overline{CD}$ 是同一個圓的弦，用正弦定理換成圓周角。$\\overline{AC}\\perp\\overline{BD}$ 讓這兩個圓周角互餘。\n\n**詳解**\n\n1. 設 $\\overline{AC}$ 和 $\\overline{BD}$ 交於 $K$，$\\angle AKD=90^\\circ$。直角三角形 $AKD$ 中，$\\angle KAD+\\angle KDA=90^\\circ$，也就是 $\\angle CAD+\\angle ADB=90^\\circ$。\n2. 圓的直徑是 $7$。在 $\\triangle ABD$ 用正弦定理：$\\overline{AB}=7\\sin\\angle ADB=5$，所以 $\\sin\\angle ADB=\\dfrac57$。\n3. 在 $\\triangle ACD$ 用正弦定理：$\\overline{CD}=7\\sin\\angle CAD=7\\sin(90^\\circ-\\angle ADB)=7\\cos\\angle ADB$。\n4. $\\angle ADB$ 是銳角，$\\cos\\angle ADB=\\sqrt{1-\\dfrac{25}{49}}=\\dfrac{2\\sqrt6}7$。\n5. $\\overline{CD}=7\\times\\dfrac{2\\sqrt6}7=2\\sqrt6$。\n\n**答案**：$2\\sqrt6$（⑭ 填 $2$，⑮ 填 $6$）\n\n**快解**：由步驟 2、3，$\\overline{AB}^2+\\overline{CD}^2=7^2(\\sin^2\\angle ADB+\\cos^2\\angle ADB)=49$，等於直徑的平方。所以 $\\overline{CD}=\\sqrt{49-25}=\\sqrt{24}=2\\sqrt6$。\n\n**另解（作直徑）**：作直徑 $\\overline{AE}$。$\\angle ABE=\\angle ACE=90^\\circ$，所以 $\\overline{EC}\\perp\\overline{AC}$。又 $\\overline{BD}\\perp\\overline{AC}$，$\\overline{EC}$ 和 $\\overline{BD}$ 平行，兩條平行弦所夾的弧相等，$\\overline{BE}=\\overline{CD}$。（若 $E$ 剛好就是 $C$，$\\overline{AC}$ 是直徑，會平分和它垂直的弦 $\\overline{BD}$，所以 $\\overline{BC}=\\overline{CD}$，結論相同。）直角三角形 $ABE$ 中，$\\overline{BE}=\\sqrt{7^2-5^2}=2\\sqrt6$。\n\n**常見錯誤**\n\n- 照圖估計，以為 $\\overline{AC}$ 是直徑。題目說明圖不是依實際比例，也沒有給圓心位置。這樣做雖然會算出同樣的 $2\\sqrt6$，但那只是其中一種特別情形，不是完整的理由。\n- 正弦定理的 $2R$ 用成半徑 $\\dfrac72$，得到 $\\sin\\angle ADB=\\dfrac{10}7>1$，不可能。",
+   "answer_display": "$2\\sqrt6$",
+   "check": {
+    "official": null,
+    "solver_a": {
+     "11-1": "2",
+     "11-2": "6"
+    },
+    "solver_b": {
+     "11-1": "2",
+     "11-2": "6"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "空間坐標、點到平面的距離",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：正立方體從 $A$ 出發的三條稜兩兩垂直，拿來當坐標軸最方便。設稜長是 $s$，把平面 $BDE$ 的方程式和 $\\overline{AG}$ 都寫出來。\n\n**詳解**\n\n1. 設稜長 $s>0$。以 $A$ 為原點，$\\overrightarrow{AB}$、$\\overrightarrow{AD}$、$\\overrightarrow{AE}$ 的方向為 $x,y,z$ 軸正向，則 $B(s,0,0)$、$D(0,s,0)$、$E(0,0,s)$、$G(s,s,s)$。\n2. $B,D,E$ 三點都滿足 $x+y+z=s$，三點不共線，所以平面 $BDE$ 就是 $x+y+z=s$。\n3. $A(0,0,0)$ 到平面 $BDE$ 的距離是 $$\\frac{|0+0+0-s|}{\\sqrt{1^2+1^2+1^2}}=\\frac s{\\sqrt3}=\\frac{\\sqrt3}3s$$\n4. $\\overline{AG}=\\sqrt{s^2+s^2+s^2}=\\sqrt3s$，它的三分之一是 $\\dfrac{\\sqrt3}3s$，和步驟 3 相等。\n\n**答案**：得證。\n\n**另解（用體積）**：四面體 $ABDE$ 的體積是 $\\dfrac13\\times\\dfrac{s^2}2\\times s=\\dfrac{s^3}6$。$\\triangle BDE$ 是邊長 $\\sqrt2s$ 的正三角形，面積是 $\\dfrac{\\sqrt3}4\\times2s^2=\\dfrac{\\sqrt3}2s^2$。設所求距離是 $h$，$\\dfrac13\\times\\dfrac{\\sqrt3}2s^2\\times h=\\dfrac{s^3}6$，得 $h=\\dfrac s{\\sqrt3}=\\dfrac13\\overline{AG}$。\n\n**本站示範作答**：設稜長為 $s$，取 $A(0,0,0)$、$B(s,0,0)$、$D(0,s,0)$、$E(0,0,s)$、$G(s,s,s)$。平面 $BDE$ 的方程式為 $x+y+z=s$，$A$ 到此平面的距離為 $\\dfrac{|-s|}{\\sqrt3}=\\dfrac{\\sqrt3}3s$。又 $\\overline{AG}=\\sqrt3s$，所以距離為 $\\dfrac13\\overline{AG}$，得證。\n\n**常見錯誤**\n\n- 直接說「$\\overline{AG}$ 被平面分成三等分」就結束。這正是要證明的事，要算出距離或說明理由。\n- 只取稜長 $1$，沒有說明為什麼可以。用一般的 $s$，或補一句「長度等比例放大，比值不變」。\n\n**評分重點（本站整理）**\n\n- 建立坐標系（或用體積），正確寫出 $B,D,E,G$ 的位置或所需的長度。\n- 正確求出平面 $BDE$ 的方程式，或四面體的體積與 $\\triangle BDE$ 的面積。\n- 算出距離是 $\\dfrac{\\sqrt3}3s$。\n- 算出 $\\overline{AG}=\\sqrt3s$，比較得到三分之一。",
+   "answer_display": "證明題（見詳解）",
+   "check": {
+    "official": null,
+    "solver_a": "已證：設 A 為原點、稜長 s，平面 BDE 為 x+y+z=s，距離 s/√3，AG=√3s，故距離＝AG/3",
+    "solver_b": "證明題：設邊長 s，d(A,BDE)=s/√3，AG=√3 s，故為 1/3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "直線與平面垂直（向量內積）",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：要證明一個向量垂直平面，只要證明它和平面上**兩個不平行**的向量都垂直。\n\n**詳解**\n\n1. 沿用上一小題的坐標：$A(0,0,0)$、$B(s,0,0)$、$D(0,s,0)$、$E(0,0,s)$、$G(s,s,s)$，$s>0$。\n2. $\\overrightarrow{AG}=(s,s,s)$，$\\overrightarrow{BD}=(-s,s,0)$，$\\overrightarrow{BE}=(-s,0,s)$。\n3. $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=-s^2+s^2+0=0$，$\\overrightarrow{AG}\\cdot\\overrightarrow{BE}=-s^2+0+s^2=0$。\n4. $\\overrightarrow{BD}$ 和 $\\overrightarrow{BE}$ 是平面 $BDE$ 上兩個不平行的向量，$\\overrightarrow{AG}$ 和它們都垂直，所以 $\\overrightarrow{AG}$ 和平面 $BDE$ 垂直。\n\n**答案**：得證。\n\n**另解（法向量）**：平面 $BDE$ 是 $x+y+z=s$，法向量是 $(1,1,1)$。$\\overrightarrow{AG}=s(1,1,1)$ 和法向量平行，所以垂直平面 $BDE$。\n\n**本站示範作答**：$\\overrightarrow{AG}=(s,s,s)$，$\\overrightarrow{BD}=(-s,s,0)$，$\\overrightarrow{BE}=(-s,0,s)$。因為 $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=0$、$\\overrightarrow{AG}\\cdot\\overrightarrow{BE}=0$，且 $\\overrightarrow{BD}$、$\\overrightarrow{BE}$ 不平行，所以 $\\overrightarrow{AG}$ 垂直平面 $BDE$。\n\n**常見錯誤**\n\n- 只檢查 $\\overrightarrow{AG}\\perp\\overrightarrow{BD}$ 就下結論。和平面上一條直線垂直，不一定和平面垂直。\n- 把 $\\overrightarrow{BD}$ 寫成 $B$ 的坐標減 $D$ 的坐標。方向相反時內積仍是 $0$，結論不受影響，但寫法要和符號一致。\n\n**評分重點（本站整理）**\n\n- 正確寫出 $\\overrightarrow{AG}$ 與平面上兩個不平行的向量（或平面的法向量）。\n- 算出兩個內積都是 $0$（或說明 $\\overrightarrow{AG}$ 與法向量平行），並寫出結論。",
+   "answer_display": "證明題（見詳解）",
+   "check": {
+    "official": null,
+    "solver_a": "已證：AG·BD=0、AG·BE=0，且 BD、BE 不平行，故 AG 垂直平面 BDE",
+    "solver_b": "證明題：AG·BD=0 且 AG·BE=0，故垂直",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "點到平面的距離公式",
+   "unit_tags": [
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：先把平面方程式移項成 $2x+2y-z+7=0$，再代點到平面的距離公式。\n\n**詳解**\n\n1. 平面 $BDE$：$2x+2y-z+7=0$，法向量 $(2,2,-1)$，長度 $\\sqrt{4+4+1}=3$。\n2. $A(2,2,6)$ 到平面的距離：$$\\frac{|2\\times2+2\\times2-6+7|}3=\\frac{|9|}3=3$$\n\n**答案**：$3$\n\n**本站示範作答**：平面 $BDE$ 為 $2x+2y-z+7=0$，$A(2,2,6)$ 到此平面的距離為 $\\dfrac{|4+4-6+7|}{\\sqrt{2^2+2^2+(-1)^2}}=\\dfrac93=3$。\n\n**常見錯誤**\n\n- 移項時符號弄錯，代成 $2x+2y-z-7$，得到 $\\dfrac{|-5|}3=\\dfrac53$。等號右邊是 $-7$，移到左邊要變成 $+7$。\n- 忘了除以法向量的長度 $3$，回答 $9$。\n\n**評分重點（本站整理）**\n\n- 正確代入點到平面的距離公式。\n- 算出距離是 $3$。",
+   "answer_display": "$3$",
+   "check": {
+    "official": null,
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "空間直線與平面的交點、向量的倍數",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：由前面的小題，$\\overline{AG}$ 和平面 $BDE$ 垂直，而且 $A$ 到平面的距離是 $\\overline{AG}$ 的三分之一。所以先求 $A$ 在平面上的垂足 $T$，再用 $\\overrightarrow{AG}=3\\overrightarrow{AT}$。\n\n**詳解**\n\n1. $\\overrightarrow{AG}$ 和平面 $BDE$ 垂直，所以直線 $AG$ 的方向可以取法向量 $(2,2,-1)$。設 $T(2+2t,2+2t,6-t)$ 是直線 $AG$ 和平面 $BDE$ 的交點。\n2. 代入 $2x+2y-z=-7$：$$2(2+2t)+2(2+2t)-(6-t)=-7$$ 即 $2+9t=-7$，$t=-1$，所以 $T(0,0,7)$，$\\overrightarrow{AT}=(-2,-2,1)$。\n3. 說明 $T$ 在 $A$ 和 $G$ 之間：第 (1) 小題的坐標中，直線 $AG$ 上的點是 $(k,k,k)$，代入 $x+y+z=s$ 得 $k=\\dfrac s3$，交點是 $\\left(\\dfrac s3,\\dfrac s3,\\dfrac s3\\right)$，所以 $\\overrightarrow{AG}=3\\overrightarrow{AT}$。\n4. $\\overrightarrow{AG}=3(-2,-2,1)=(-6,-6,3)$，$G=(2-6,\\,2-6,\\,6+3)=(-4,-4,9)$。\n\n**答案**：$G(-4,-4,9)$\n\n**驗算**：$\\overline{AG}=\\sqrt{36+36+9}=9$，是距離 $3$ 的三倍。$G$ 代入 $2x+2y-z+7$ 得 $-8-8-9+7=-18$，$A$ 代入得 $9$，一負一正，$A$ 和 $G$ 在平面的兩側；$G$ 到平面的距離是 $\\dfrac{18}3=6$，$3+6=9$，符合。\n\n**本站示範作答**：由 (1)、(2)，$\\overrightarrow{AG}$ 為平面 $BDE$ 的法向量方向，且 $\\overline{AG}=3\\times3=9$，故 $\\overrightarrow{AG}=\\pm\\dfrac93(2,2,-1)=\\pm(6,6,-3)$。由 (1) 的坐標，$A(0,0,0)$ 與 $G(s,s,s)$ 代入 $x+y+z-s$ 分別得 $-s$ 與 $2s$，$A$、$G$ 在平面的兩側。$A$ 代入 $2x+2y-z+7$ 得 $9>0$，$G$ 代入須小於 $0$。取正號時 $G(8,8,3)$，代入得 $36>0$，不合；取負號時 $G(-4,-4,9)$，代入得 $-18<0$，符合。所以 $G(-4,-4,9)$。\n\n**常見錯誤**\n\n- 直接用法向量 $(2,2,-1)$ 的正方向，得到 $G(8,8,3)$。這個點和 $A$ 在平面的同一側，距離平面反而更遠。方向要由「$A$、$G$ 在平面兩側」決定。\n- 求出 $T(0,0,7)$ 就當成 $G$，或用 $2\\overrightarrow{AT}$ 求成對稱點 $(-2,-2,8)$。$\\overline{AT}$ 只是 $\\overline{AG}$ 的三分之一。\n\n**評分重點（本站整理）**\n\n- 用 $\\overrightarrow{AG}$ 和平面 $BDE$ 垂直，寫出方向是 $(2,2,-1)$ 的倍數。\n- 用長度關係得到 $\\overline{AG}=9$（或 $\\overrightarrow{AG}=3\\overrightarrow{AT}$）。\n- 說明怎麼決定正負方向（求出垂足，或用平面兩側）。\n- 得到 $G(-4,-4,9)$。",
+   "answer_display": "$G(-4,-4,9)$",
+   "check": {
+    "official": null,
+    "solver_a": "(-4,-4,9)",
+    "solver_b": "(−4,−4,9)",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "三次函數的圖形與極值",
+   "unit_tags": [
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：用 $f'(x)$ 的正負找出遞增、遞減的區間和極值點，再用 $f''(x)$ 找反曲點，最後描幾個點連成平滑曲線。\n\n**詳解**\n\n1. $f'(x)=-3x^2-6x=-3x(x+2)$，$f'(x)=0$ 的解是 $x=-2$ 和 $x=0$。\n2. 判斷正負：\n   - $x<-2$：$f'(x)<0$，遞減。\n   - $-2<x<0$：$f'(x)>0$，遞增。\n   - $x>0$：$f'(x)<0$，遞減。\n3. $f(-2)=8-12+3=-1$，$x=-2$ 有極小值，極小值點是 $(-2,-1)$。$f(0)=3$，$x=0$ 有極大值，極大值點是 $(0,3)$。\n4. $f''(x)=-6x-6$，$x<-1$ 時為正，凹口向上；$x>-1$ 時為負，凹口向下。反曲點是 $(-1,1)$。\n5. 再取兩點：$f(-3)=27-27+3=3$，$f(1)=-1-3+3=-1$。\n\n**圖形畫法**\n\n- 坐標軸：$x$ 軸至少畫 $-3$ 到 $1$，$y$ 軸至少畫 $-1$ 到 $3$，兩軸標上刻度。\n- 描出五個點 $(-3,3)$、$(-2,-1)$、$(-1,1)$、$(0,3)$、$(1,-1)$，並在 $(-2,-1)$、$(0,3)$ 旁邊寫上坐標。\n- $x<-2$：從左上方往右下降，凹口向上，到 $(-2,-1)$ 是平滑的谷底。\n- $-2<x<0$：往右上升，經過反曲點 $(-1,1)$ 後凹口改為向下，到 $(0,3)$ 是平滑的山頂。$(0,3)$ 也是和 $y$ 軸的交點。\n- $x>0$：往右下一直下降，凹口向下。\n- 兩端超出五個點繼續延伸，左端往左上、右端往右下。\n- 和 $x$ 軸有三個交點，分別在 $-3$ 與 $-2$、$-2$ 與 $-1$、$0$ 與 $1$ 之間，約是 $-2.5$、$-1.3$、$0.9$。\n- 檢查：圖形對稱於反曲點 $(-1,1)$，例如 $(-2,-1)$ 和 $(0,3)$、$(-3,3)$ 和 $(1,-1)$ 都以它為中點。\n\n**答案**：極小值點 $(-2,-1)$，極大值點 $(0,3)$，圖形照上面的畫法。\n\n**本站示範作答**：$f'(x)=-3x(x+2)$。$x<-2$ 時 $f'(x)<0$，$-2<x<0$ 時 $f'(x)>0$，$x>0$ 時 $f'(x)<0$，所以在 $(-2,-1)$ 有極小值，在 $(0,3)$ 有極大值。（作圖：畫出坐標軸，描 $(-3,3)$、$(-2,-1)$、$(-1,1)$、$(0,3)$、$(1,-1)$，連成平滑曲線，標出兩個極值點的坐標，曲線兩端向左上、右下延伸。）\n\n**常見錯誤**\n\n- 看到三次函數就畫成左下到右上。首項係數是 $-1$，圖形是左上到右下。\n- 只寫極值 $-1$ 和 $3$，沒有在圖上標出點的坐標。\n- 用折線連接，或把極值點畫成尖角。導數是 $0$，圖形在那裡是平的。\n\n**評分重點（本站整理）**\n\n- 正確求出 $f'(x)$ 與兩個臨界點。\n- 判斷遞增、遞減，指出極大、極小。\n- 在圖上標出 $(-2,-1)$ 與 $(0,3)$。\n- 圖形的走向、兩端方向和三個 $x$ 截距的大致位置正確。",
+   "answer_display": "極小值點 $(-2,-1)$、極大值點 $(0,3)$（圖形畫法見詳解）",
+   "check": {
+    "official": null,
+    "solver_a": "極小值點 (-2,-1)、極大值點 (0,3)；圖形左上右下，反曲點 (-1,1)",
+    "solver_b": "極大值點 (0,3)，極小值點 (−2,−1)；反曲點 (−1,1)；左上右下的三次圖形",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "勘根定理（實根的位置）",
+   "unit_tags": [
+    "polynomial",
+    "limits_continuity"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：多項式函數的圖形連續，兩個整數的函數值一正一負，中間就有實根。把整數點代進去看符號。\n\n**詳解**\n\n1. 計算整數點的函數值：$f(-3)=3$、$f(-2)=-1$、$f(-1)=1$、$f(0)=3$、$f(1)=-1$。\n2. $f(-3)f(-2)<0$，$-3$ 與 $-2$ 之間有根；$f(-2)f(-1)<0$，$-2$ 與 $-1$ 之間有根；$f(0)f(1)<0$，$0$ 與 $1$ 之間有根。\n3. 三次方程式最多有三個實根，所以每個區間恰有一個。由小到大排列就是 $a_1,a_2,a_3$。\n\n**答案**：$-3<a_1<-2$，$-2<a_2<-1$，$0<a_3<1$\n\n**本站示範作答**：$f(-3)=3>0$、$f(-2)=-1<0$、$f(-1)=1>0$、$f(0)=3>0$、$f(1)=-1<0$。由勘根定理，$f(x)=0$ 在 $(-3,-2)$、$(-2,-1)$、$(0,1)$ 內各有一實根。三次方程式至多三實根，所以 $-3<a_1<-2<a_2<-1$，$0<a_3<1$。\n\n**常見錯誤**\n\n- 計算 $f(-3)$ 時弄錯符號：$-(-3)^3=27$，$-3\\times(-3)^2=-27$，所以 $f(-3)=3$。\n- $f(-1)$ 和 $f(0)$ 都是正的，不能說 $-1$ 與 $0$ 之間有根。\n\n**評分重點（本站整理）**\n\n- 算出各整數點的函數值，指出變號的位置。\n- 三個根的區間都寫對。",
+   "answer_display": "$-3<a_1<-2$、$-2<a_2<-1$、$0<a_3<1$",
+   "check": {
+    "official": null,
+    "solver_a": "a1 在 -3 與 -2 之間，a2 在 -2 與 -1 之間，a3 在 0 與 1 之間",
+    "solver_b": "−3<a1<−2，−2<a2<−1，0<a3<1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "constructed",
+   "unit": "三次函數的圖形與水平線的交點個數",
+   "unit_tags": [
+    "functions",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$f(x)=k$ 的相異實根個數，就是圖形 $y=f(x)$ 和水平線 $y=k$ 的交點個數。只要比較 $k$ 和極小值 $-1$、極大值 $3$ 的大小。\n\n**詳解**\n\n1. 由 (1)，$f(x)$ 在 $x\\le-2$ 由無限大遞減到 $-1$，在 $-2\\le x\\le0$ 由 $-1$ 遞增到 $3$，在 $x\\ge0$ 由 $3$ 遞減到負無限大。\n2. 所以交點個數是：\n   - $k<-1$：只在 $x>0$ 的那一段有 $1$ 個。\n   - $-1<k<3$：三段各有 $1$ 個，共 $3$ 個。\n3. 由 (2)，$-3<a_1<-2$，$a_1<-1$，所以 $f(x)=a_1$ 有 $1$ 個實根。\n4. $-2<a_2<-1$，$a_2<-1$，所以 $f(x)=a_2$ 有 $1$ 個實根。\n5. $0<a_3<1$，$-1<a_3<3$，所以 $f(x)=a_3$ 有 $3$ 個相異實根。\n\n**答案**：$f(x)=a_1$ 有 $1$ 個，$f(x)=a_2$ 有 $1$ 個，$f(x)=a_3$ 有 $3$ 個\n\n**本站示範作答**：$f(x)=k$ 的相異實根個數等於 $y=f(x)$ 與 $y=k$ 的交點個數。$f(x)$ 的極小值為 $-1$、極大值為 $3$，圖形左上右下。因為 $a_1<a_2<-1$，水平線 $y=a_1$、$y=a_2$ 在極小值點下方，和圖形各只有 $1$ 個交點；因為 $-1<0<a_3<1<3$，水平線 $y=a_3$ 介於極小值與極大值之間，和圖形有 $3$ 個交點。所以依序有 $1$、$1$、$3$ 個相異實根。\n\n**常見錯誤**\n\n- 把 $a_1,a_2,a_3$ 當成 $x$ 坐標，畫成鉛直線。$f(x)=a_1$ 是函數值等於 $a_1$，要畫水平線 $y=a_1$。\n- 只知道 $a_2$ 在 $-2$ 與 $-1$ 之間，沒有拿它和極小值 $-1$ 比較，就認為有 $3$ 個交點。\n\n**評分重點（本站整理）**\n\n- 說明實根個數等於圖形和水平線的交點個數。\n- 用極小值 $-1$、極大值 $3$ 當分界。\n- 說明 $a_1,a_2$ 都小於 $-1$，各有 $1$ 個實根。\n- 說明 $a_3$ 在 $-1$ 與 $3$ 之間，有 $3$ 個相異實根。",
+   "answer_display": "依序有 $1$、$1$、$3$ 個相異實根",
+   "check": {
+    "official": null,
+    "solver_a": "f(x)=a1 有 1 個、f(x)=a2 有 1 個、f(x)=a3 有 3 個",
+    "solver_b": "f(x)=a1：1 個；f(x)=a2：1 個；f(x)=a3：3 個",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "constructed",
+   "unit": "合成函數方程式的實根個數",
+   "unit_tags": [
+    "functions",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：令 $t=f(x)$，$f(f(x))=0$ 就是 $f(t)=0$，所以 $t$ 是 $a_1,a_2,a_3$ 其中之一。把上一小題三個方程式的根合起來數。\n\n**詳解**\n\n1. 令 $t=f(x)$。$f(t)=0$ 的實根是 $a_1,a_2,a_3$，所以 $f(f(x))=0$ 等價於 $f(x)=a_1$、$f(x)=a_2$ 或 $f(x)=a_3$。\n2. 由 (3)，三個方程式分別有 $1$、$1$、$3$ 個相異實根。\n3. 每個 $x$ 只對應一個函數值，而 $a_1,a_2,a_3$ 互不相同，所以三個方程式不會有共同的根。\n4. 相異實根共有 $1+1+3=5$ 個。\n\n**答案**：$5$ 個\n\n**本站示範作答**：$f(f(x))=0$ 等價於 $f(x)=a_1$ 或 $f(x)=a_2$ 或 $f(x)=a_3$。由 (3) 分別有 $1$、$1$、$3$ 個相異實根。因為 $a_1,a_2,a_3$ 相異，這些根不會重複，所以共有 $1+1+3=5$ 個相異實根。\n\n**常見錯誤**\n\n- 以為九次方程式就有 $9$ 個實根。九次方程式最多有 $9$ 個相異實根，實際個數可能比較少。\n- 回答 $3$ 個，只數了 $t$ 的個數。題目問的是 $x$。\n\n**評分重點（本站整理）**\n\n- 把 $f(f(x))=0$ 換成 $f(x)=a_1,a_2,a_3$ 三個方程式。\n- 說明各方程式的根不重複，相加得到 $5$ 個。",
+   "answer_display": "$5$ 個",
+   "check": {
+    "official": null,
+    "solver_a": "5 個",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

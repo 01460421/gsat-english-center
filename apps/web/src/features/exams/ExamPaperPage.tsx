@@ -16,13 +16,16 @@ import { ExamPdfDownload } from '../pdf/ExamPdfDownload';
 import { officialAskExtras, recordOutcomesOnce } from '../assistant/entries';
 import { examOutcomes, isAssistableQuestion } from '../assistant/outcomeBuilders';
 import { useAssistantEnabled } from '../assistant/lib/useAssistantEnabled';
+import { PastPaper } from '../study/PastPaper';
 import { useChatOpen } from '../chat/lib/access';
 import { examTeachRefs, withChatAsk } from '../chat/teach/chatAsk';
 import { AttemptContext, useAttemptSelector } from './AttemptContext';
-import { AttemptStore, clearAttempt, loadAttempt, type AttemptMode } from './attempt';
+import { AttemptStore, clearAttempt, hasProgress, loadAttempt, type AttemptMode } from './attempt';
+import { switchView } from './startView';
 import { ExamContext } from './ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from './QuestionExtras';
 import { isNewSystem } from './labels';
+import { scoreExam } from './scoring';
 import { compactTitleCls } from './components/AttemptBar';
 import { DataErrorBoundary } from './components/DataErrorBoundary';
 import { ExamToolbar } from './components/ExamToolbar';
@@ -218,6 +221,7 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
       <ExamToolbar exam={exam} />
       {submittedAt !== null && <ResultSummary exam={exam} headingRef={resultHeadingRef} onRestart={onClear} />}
       {submittedAt !== null && <ExamPdfDownload exam={exam} defaultIncludeAnswerKey />}
+      <PastPaper paper={exam.id} score={(answers) => scoreExam(exam, answers).outcomes} />
       <SectionNav />
       <AssistExtras exam={exam}>
         <ExamPaper />
@@ -229,18 +233,19 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
 }
 
 function ExamSession({ exam }: { exam: Exam }) {
-  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean }>(() => {
+  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadAttempt(exam.id);
-    return { store: saved ? new AttemptStore(saved) : null, resumed: saved !== null };
+    return { store: saved ? new AttemptStore(saved) : null, resumed: saved !== null, round: 0 };
   });
 
   const start = (mode: AttemptMode, timeLimitSec: number | null) => {
-    setSession({ store: AttemptStore.start(exam.id, mode, timeLimitSec), resumed: false });
+    const store = AttemptStore.start(exam.id, mode, timeLimitSec);
+    switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
   };
   const clear = () => {
-    clearAttempt(exam.id);
-    setSession({ store: null, resumed: false });
-    window.scrollTo({ top: 0 });
+    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
+    const other = clearAttempt(exam.id, session.store?.getState().startedAt) ? null : loadAttempt(exam.id);
+    switchView(() => setSession((s) => ({ store: other && new AttemptStore(other), resumed: other !== null, round: s.round + 1 })));
   };
 
   if (!session.store) {
@@ -263,7 +268,7 @@ function ExamSession({ exam }: { exam: Exam }) {
   return (
     <AttemptContext value={session.store}>
       <ExamHeader exam={exam} compact />
-      <ActiveSession exam={exam} store={session.store} resumed={session.resumed} onClear={clear} />
+      <ActiveSession key={session.round} exam={exam} store={session.store} resumed={session.resumed} onClear={clear} />
     </AttemptContext>
   );
 }

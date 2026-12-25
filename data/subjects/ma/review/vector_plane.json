@@ -1,0 +1,676 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ma",
+ "unit": "vector_plane",
+ "overview": "向量是「有大小、也有方向」的量，可以想成從一點走到另一點的位移。這個單元學兩件事：一是用兩個向量的組合說出平面上任何一點的位置（線性組合、分點公式），二是用內積處理長度、角度、垂直和投影。學會之後，很多幾何題不用想輔助線，直接計算就能做完；後面的空間向量也是同一套想法多一個坐標。",
+ "exam_focus": "111 到 115 學年度的數學A，每年都有用到平面向量的題目，多半是多選題和選填題，也出現在第貳部分的混合題組。考過的重點有：用係數比較三角形面積、分點加上內積求邊長比、兩個方向的正射影長反推向量、角平分線與中線的交點、由兩邊向量推梯形的面積與夾角、向量和直線垂直的條件。選填題偏難，官方答對率大約在 0.06 到 0.25；多選題得分率約 0.19 到 0.45。題目常把向量和三角比、相似形、面積放在一起，單獨套一個公式就能答完的很少。同樣的單元在數學B 的試卷上，則考過內積的正負、弦與內積、由係數範圍判斷點的位置。本頁標「只有數學A」的部分，準備數學B 時可以跳過。",
+ "prerequisites": [
+  "直角坐標：兩點距離、中點、直線的斜率與方程式（見「直線與不等式」）",
+  "廣義角的三角比，特殊角 $30^\\circ,45^\\circ,60^\\circ,120^\\circ,135^\\circ,150^\\circ$ 的 $\\cos$ 值（見「三角」）",
+  "餘弦定理與三角形面積公式 $\\dfrac12ab\\sin C$（見「三角」）",
+  "國中幾何：平行四邊形、重心、角平分線的比例、相似三角形",
+  "解二元一次聯立方程式；二次函數配方求最小值"
+ ],
+ "skills": [
+  {
+   "id": "vec_basic",
+   "name": "向量的坐標、長度與加減"
+  },
+  {
+   "id": "combo",
+   "name": "線性組合：換起點與求係數"
+  },
+  {
+   "id": "section",
+   "name": "分點公式與三點共線"
+  },
+  {
+   "id": "area_ratio",
+   "name": "由係數看面積比"
+  },
+  {
+   "id": "region",
+   "name": "由係數範圍畫出終點的區域"
+  },
+  {
+   "id": "dot",
+   "name": "內積的定義、坐標算法與運算性質"
+  },
+  {
+   "id": "angle",
+   "name": "用內積求長度與夾角"
+  },
+  {
+   "id": "perp_par",
+   "name": "判斷平行與垂直"
+  },
+  {
+   "id": "proj",
+   "name": "正射影與投影長"
+  },
+  {
+   "id": "det_area",
+   "name": "用二階行列式求面積"
+  },
+  {
+   "id": "ineq",
+   "name": "三角不等式與柯西不等式"
+  },
+  {
+   "id": "coord",
+   "name": "設坐標或選中點來化簡幾何題"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "向量＝終點減起點",
+   "body": "向量只記「往哪個方向、走多遠」，不記起點在哪裡。所以平行移動之後還是同一個向量。",
+   "points": [
+    "先分清楚三種寫法：$\\overrightarrow{AB}$ 是向量；$|\\overrightarrow{AB}|$ 是它的長度；$\\overline{AB}$ 是線段，寫在算式裡也代表長度，所以 $|\\overrightarrow{AB}|=\\overline{AB}$。",
+    "$A(x_1,y_1)$、$B(x_2,y_2)$，則 $\\overrightarrow{AB}=(x_2-x_1,\\,y_2-y_1)$，長度 $|\\overrightarrow{AB}|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。",
+    "反過來，已知起點和向量，終點＝起點＋向量。",
+    "$\\overrightarrow{BA}=-\\overrightarrow{AB}$，字母對調就變號。",
+    "和 $\\vec v$ 同方向、長度為 $1$ 的向量是 $\\dfrac{\\vec v}{|\\vec v|}$（單位向量）。",
+    "長度為 $0$ 的向量叫零向量 $\\vec0$，起點和終點是同一點。"
+   ],
+   "skill": "vec_basic",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "加法接起來，減法連終點",
+   "body": "加法是「先走一段，再走一段」；減法是「從後面那個的終點，指到前面那個的終點」。",
+   "points": [
+    "頭尾相接：$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$，中間的 $B$ 會消掉。",
+    "同起點相加，得到平行四邊形的對角線：圖左的 $\\vec a+\\vec b$。",
+    "同起點相減：$\\overrightarrow{OA}-\\overrightarrow{OB}=\\overrightarrow{BA}$，箭頭指向被減的 $A$：圖右的 $\\vec a-\\vec b$。",
+    "換起點最常用這一式：$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$。"
+   ],
+   "skill": "vec_basic",
+   "figure": {
+    "src": "figures/vector_plane/r1.svg",
+    "alt": "左圖是同起點的兩向量 a、b 與平行四邊形對角線 a+b；右圖是同樣的 a、b，從 B 指向 A 的向量為 a−b。"
+   },
+   "table": null
+  },
+  {
+   "title": "線性組合：兩個不平行的向量，就能表示整個平面",
+   "body": "$\\vec a,\\vec b$ 不平行時，平面上每個向量都能寫成 $x\\vec a+y\\vec b$，而且 $(x,y)$ **只有一組**。",
+   "points": [
+    "選來表示其他向量的這兩個不平行的向量，下面叫做**基本向量**。",
+    "已知坐標：列出 $x$、$y$ 兩個分量的方程式，解聯立。例如 $(4,5)=x(1,2)+y(2,1)$：$x+2y=4$、$2x+y=5$，得 $x=2,\\ y=1$。",
+    "沒有坐標：全部改寫成從同一點出發的兩個向量，再比較係數。",
+    "比較係數的前提是兩個向量不平行（而且都不是零向量）。",
+    "看到 $3\\overrightarrow{PA}+4\\overrightarrow{PB}+5\\overrightarrow{PC}=\\vec0$，先把起點全部換成 $A$。方法是 $\\overrightarrow{PB}=\\overrightarrow{AB}-\\overrightarrow{AP}$、$\\overrightarrow{PC}=\\overrightarrow{AC}-\\overrightarrow{AP}$、$\\overrightarrow{PA}=-\\overrightarrow{AP}$。"
+   ],
+   "skill": "combo",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "分點公式：係數交叉，和為 1",
+   "body": "$P$ 在線段 $\\overline{AB}$ 上，$\\overline{AP}:\\overline{PB}=m:n$，則 $\\overrightarrow{OP}=\\dfrac{n}{m+n}\\overrightarrow{OA}+\\dfrac{m}{m+n}\\overrightarrow{OB}$。圖中 $m:n=2:3$。",
+   "points": [
+    "不用死背：$\\overrightarrow{OP}=\\overrightarrow{OA}+\\dfrac{m}{m+n}\\overrightarrow{AB}$，展開就是公式。",
+    "檢查法：$P$ 靠近哪一點，那一點的係數就比較大。",
+    "$P$ 在直線 $AB$ 上，等於 $\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$ 且 $x+y=1$（$O$ 不在直線 $AB$ 上）。",
+    "係數有負的，表示 $P$ 在線段的延長線上。例如 $-\\dfrac13\\overrightarrow{OA}+\\dfrac43\\overrightarrow{OB}$：$P$ 在 $\\overline{AB}$ 過 $B$ 的延長線上，$\\overline{AP}:\\overline{PB}=4:1$。"
+   ],
+   "skill": "section",
+   "figure": {
+    "src": "figures/vector_plane/r2.svg",
+    "alt": "三角形 OAB，P 在線段 AB 上，AP 與 PB 的長度比為 2 比 3，從 O 向 A、P、B 畫出三個向量。"
+   },
+   "table": null
+  },
+  {
+   "title": "求交點：同一點寫兩次",
+   "body": "交點同時在兩條線上，每條線各給一個條件。",
+   "points": [
+    "方法一：把交點沿兩條線各寫一次，比較係數，解聯立。",
+    "方法二（較快）：把 $\\overrightarrow{AP}$ 改用「另一條線的兩個端點」來表示，令係數和為 $1$。例如 $E$ 在 $\\overline{AC}$ 上且 $\\overrightarrow{AC}=2\\overrightarrow{AE}$，$P$ 在 $\\overline{BE}$ 上：$x\\overrightarrow{AB}+y\\overrightarrow{AC}=x\\overrightarrow{AB}+2y\\overrightarrow{AE}$，所以 $x+2y=1$。",
+    "角平分線交對邊：$\\overline{BD}:\\overline{DC}=\\overline{AB}:\\overline{AC}$。內心要用兩次。",
+    "重心：$\\overrightarrow{AG}=\\dfrac13\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$；中點：$\\overrightarrow{AM}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$。",
+    "更快的做法：題目**只問係數、分點比或面積比**時，可以直接令 $A(0,0),B(1,0),C(0,1)$，$P$ 的坐標就是 $(x,y)$。問到長度、角度、內積時不能這樣設，因為圖形的形狀變了。"
+   ],
+   "skill": "section",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "係數就是面積比",
+   "body": "$P$ 在 $\\triangle ABC$ 內，$\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，則 $\\triangle PAC$、$\\triangle PAB$、$\\triangle PBC$ 各占全部的 $x$、$y$、$1-x-y$。",
+   "points": [
+    "理由：$\\triangle PAB$ 和 $\\triangle ABC$ 同底 $\\overline{AB}$，高的比只看往 $\\overrightarrow{AC}$ 方向走了多少，就是 $y$。",
+    "圖中 $x=\\dfrac3{10},y=\\dfrac12$，所以下方的 $\\triangle PAB$ 占 $\\dfrac12$。係數和三角形是**交叉**配的。",
+    "若 $p\\overrightarrow{PA}+q\\overrightarrow{PB}+r\\overrightarrow{PC}=\\vec0$（$p,q,r$ 都是正數），則 $P$ 在三角形內，$\\triangle PBC:\\triangle PCA:\\triangle PAB=p:q:r$。每個頂點的係數，配的是對面那一塊；反過來由面積比也能寫出這個式子。"
+   ],
+   "skill": "area_ratio",
+   "figure": {
+    "src": "figures/vector_plane/r6.svg",
+    "alt": "三角形 ABC 內一點 P，三塊小三角形標示占全部面積的比例：PAB 為 1/2、PAC 為 3/10、PBC 為 1/5，AP 延長交 BC 於 D。"
+   },
+   "table": null
+  },
+  {
+   "title": "係數的正負，決定在哪一區",
+   "body": "$O,A,B$ 不共線，$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$：$y=0$ 是直線 $OA$，$x=0$ 是直線 $OB$，$x+y=1$ 是直線 $AB$。三條線把平面分成七區。",
+   "points": [
+    "$x>0,\\ y>0,\\ x+y<1$：三角形內部。",
+    "$0\\le x\\le1,\\ 0\\le y\\le1$：以 $\\overrightarrow{OA},\\overrightarrow{OB}$ 為鄰邊的平行四邊形。",
+    "其他範圍：先找邊界的端點，把頂點連起來。例如 $x,y\\ge0,\\ x+2y\\le2$ 的頂點是 $O$、$2\\overrightarrow{OA}$ 的終點和 $B$。",
+    "$P$ 在多邊形區域內移動時，$x+y$、$2x-y$ 這種**一次式**的最大、最小值會出現在頂點；$xy$ 或 $\\overline{OP}$ 的最小值不一定，要另外檢查邊的中間。"
+   ],
+   "skill": "region",
+   "figure": {
+    "src": "figures/vector_plane/r3.svg",
+    "alt": "直線 OA、OB、AB 把平面分成七區，每一區標出 x、y 的正負以及 x+y 與 1 的大小關係。"
+   },
+   "table": null
+  },
+  {
+   "title": "$x+y=k$ 是一組平行線",
+   "body": "$x+y$ 固定時，$P$ 在一條和 $AB$ 平行的直線上；$k>0$ 時，$k$ 越大，離 $O$ 越遠。",
+   "points": [
+    "$x+y=k$ 這條線，是把直線 $AB$ 以 $O$ 為中心縮放 $k$ 倍（$k>0$）。$k=0$ 時通過 $O$；$k<0$ 時在 $O$ 的另一側。",
+    "圖中 $x+y=2$ 通過 $2\\overrightarrow{OA}$、$2\\overrightarrow{OB}$ 的終點。",
+    "三角形內部 $x+y=\\dfrac23$ 的線段，長度是 $\\overline{AB}$ 的 $\\dfrac23$，到 $\\overline{AB}$ 的距離是高的 $\\dfrac13$。"
+   ],
+   "skill": "region",
+   "figure": {
+    "src": "figures/vector_plane/r7.svg",
+    "alt": "從 O 出發的向量 OA、OB，以及兩條平行線：通過 A、B 的 x+y=1，與通過兩倍處的 x+y=2。"
+   },
+   "table": null
+  },
+  {
+   "title": "內積：長度乘長度乘 cos，結果是一個數",
+   "body": "$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta=a_1b_1+a_2b_2$。兩種算法相等，題目給什麼就用哪一種。",
+   "points": [
+    "夾角 $\\theta$ 要把兩個向量移到**同一個起點**看，$0^\\circ\\le\\theta\\le180^\\circ$。$\\overrightarrow{AB}$ 和 $\\overrightarrow{BC}$ 的夾角是 $180^\\circ-\\angle B$。",
+    "兩個向量都不是零向量時，正負先判斷：正是銳角（或同向），$0$ 是垂直，負是鈍角（或反向）。",
+    "可以分配、可以交換；但**不能約分**：$\\vec a\\ne\\vec0$ 時，$\\vec a\\cdot\\vec b=\\vec a\\cdot\\vec c$ 只能推出 $\\vec a\\perp(\\vec b-\\vec c)$ 或 $\\vec b=\\vec c$。"
+   ],
+   "skill": "dot",
+   "figure": {
+    "src": "figures/vector_plane/r4.svg",
+    "alt": "三組同起點的向量 a、b，夾角依序為銳角、直角、鈍角，下方標示內積大於 0、等於 0、小於 0。"
+   },
+   "table": null
+  },
+  {
+   "title": "看到長度，先平方",
+   "body": "$|\\vec v|^2=\\vec v\\cdot\\vec v$。凡是 $|2\\vec a+3\\vec b|$ 這種長度，平方之後就能展開。",
+   "points": [
+    "$|x\\vec a+y\\vec b|^2=x^2|\\vec a|^2+2xy\\,\\vec a\\cdot\\vec b+y^2|\\vec b|^2$。",
+    "已知 $\\vec a+\\vec b+\\vec c=\\vec0$ 和三個長度，想求 $\\vec a\\cdot\\vec b$，就把 $\\vec c$ 移到另一邊再平方。",
+    "求 $|\\vec a+t\\vec b|$ 的最小值：平方後對 $t$ 配方，最後記得開根號。"
+   ],
+   "skill": "angle",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "平行看比例，垂直看內積",
+   "body": "平行是「分量成比例」，垂直是「內積為 $0$」。表中 $\\vec a,\\vec b$ 都不是零向量。",
+   "points": [
+    "直線 $ax+by+c=0$ 的法向量是 $(a,b)$，方向向量是 $(b,-a)$。所以「向量和直線**垂直**」等於「向量和 $(a,b)$ **平行**」，不要直接令內積為 $0$。",
+    "把 $(p,q)$ 轉 $90^\\circ$ 得 $(-q,p)$ 或 $(q,-p)$：對調，其中一個變號。",
+    "夾角是鈍角：內積 $<0$，**還要排除反向**（$180^\\circ$）。是銳角：內積 $>0$，還要排除同向（$0^\\circ$）。"
+   ],
+   "skill": "perp_par",
+   "figure": null,
+   "table": {
+    "head": [
+     "關係",
+     "向量的寫法",
+     "坐標 $(a_1,a_2)$、$(b_1,b_2)$"
+    ],
+    "rows": [
+     [
+      "平行",
+      "$\\vec a=t\\vec b$（$\\vec b\\ne\\vec0$）",
+      "$a_1b_2-a_2b_1=0$"
+     ],
+     [
+      "垂直",
+      "$\\vec a\\cdot\\vec b=0$",
+      "$a_1b_1+a_2b_2=0$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "正射影：影子落在哪裡",
+   "body": "$\\vec a$ 在 $\\vec b$ 上的正射影是 $\\vec p=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\,\\vec b$。它是**向量**；它的長度是 $\\dfrac{|\\vec a\\cdot\\vec b|}{|\\vec b|}$。",
+   "points": [
+    "夾角是鈍角時，影子落在 $\\vec b$ 的反方向（圖右）。",
+    "記法：先算有正負的影子長 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|}$，再乘上 $\\vec b$ 方向的單位向量 $\\dfrac{\\vec b}{|\\vec b|}$。已知**正射影長**要反推向量時，內積的正負兩種情形都要考慮。",
+    "內積相等，等於在同一個方向上的影子相同。",
+    "外心 $O$ 投影到每一邊都落在中點，所以 $\\overrightarrow{AO}\\cdot\\overrightarrow{AB}=\\dfrac12\\overline{AB}^2$。",
+    "$\\vec v$ 等於它在兩個**互相垂直**方向上的正射影相加。方向不垂直就不成立。"
+   ],
+   "skill": "proj",
+   "figure": {
+    "src": "figures/vector_plane/r5.svg",
+    "alt": "左圖 a 與 b 夾銳角，a 的正射影 p 與 b 同向；右圖夾鈍角，正射影 p 與 b 反向，虛線為垂線。"
+   },
+   "table": null
+  },
+  {
+   "title": "只有數學A：行列式求面積、兩個不等式",
+   "body": "把 $\\vec a=(a_1,a_2)$、$\\vec b=(b_1,b_2)$ 從同一點畫出，以它們為鄰邊的平行四邊形（稱為兩向量「張出」的平行四邊形），面積是 $\\left|\\begin{vmatrix}a_1&a_2\\\\b_1&b_2\\end{vmatrix}\\right|=|a_1b_2-a_2b_1|$，三角形是一半。行列式與下面兩個不等式是 11 年級 A 類的範圍。",
+   "points": [
+    "沒有坐標時用 $\\sqrt{|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2}$，也是平行四邊形面積。它由 $|\\vec a||\\vec b|\\sin\\theta$ 推得，數學B 也能用。",
+    "$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，$x$ 的範圍長 $p$、$y$ 的範圍長 $q$，區域面積是 $pq$ 乘以 $\\overrightarrow{OA},\\overrightarrow{OB}$ 的平行四邊形面積。",
+    "四邊形面積 $=\\dfrac12$（兩條對角線向量的行列式的絕對值）。",
+    "柯西不等式：$|\\vec a\\cdot\\vec b|\\le|\\vec a||\\vec b|$，因為 $|\\cos\\theta|\\le1$。$x^2+y^2$ 固定時，用它求 $ax+by$ 的最大、最小值，最後要檢查等號（兩向量平行）做不做得到。",
+    "三角不等式：$\\big||\\vec a|-|\\vec b|\\big|\\le|\\vec a+\\vec b|\\le|\\vec a|+|\\vec b|$。反向時等於左邊，同向時等於右邊；不平行時兩邊都不會相等。"
+   ],
+   "skill": "det_area",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "固定兩點，先找中點",
+   "body": "題目有 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$，而且 $A,B$ 固定、$P$ 在動：取 $\\overline{AB}$ 的中點 $M$，$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2$。",
+   "points": [
+    "兩個向量相加也找中點：$\\overrightarrow{PA}+\\overrightarrow{PB}=2\\overrightarrow{PM}$。",
+    "於是「內積的最大最小」變成「$P$ 到 $M$ 的距離最大最小」。",
+    "圖形有直角（正方形、長方形、直角三角形）就設坐標；只有邊長和夾角，就選同一個頂點出發的兩個向量當基本向量。",
+    "為什麼中點有用：$\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0$，展開時中間項會消失。若題目是 $\\overline{PA}^2+2\\,\\overline{PB}^2$，同樣的道理要改取滿足 $\\overrightarrow{GA}+2\\overrightarrow{GB}=\\vec0$ 的 $G$。"
+   ],
+   "skill": "coord",
+   "figure": {
+    "src": "figures/vector_plane/r8.svg",
+    "alt": "P 向固定兩點 A、B 各畫一個向量，M 為 AB 的中點，PM 以虛線連接。"
+   },
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "兩點決定的向量",
+   "formula": "$\\overrightarrow{AB}=(x_2-x_1,\\,y_2-y_1)$",
+   "meaning": "終點坐標減起點坐標，代表從 $A$ 到 $B$ 的位移。",
+   "condition": "順序不能反；反過來就差一個負號。"
+  },
+  {
+   "term": "向量的長度",
+   "formula": "$|\\vec a|=\\sqrt{a_1^2+a_2^2}$",
+   "meaning": "畢氏定理。單位向量是 $\\dfrac{\\vec a}{|\\vec a|}$。",
+   "condition": "零向量沒有確定的方向，不能化成單位向量。"
+  },
+  {
+   "term": "分點公式",
+   "formula": "$\\overrightarrow{OP}=\\dfrac{n\\overrightarrow{OA}+m\\overrightarrow{OB}}{m+n}$",
+   "meaning": "$\\overline{AP}:\\overline{PB}=m:n$ 時，$P$ 的位置。係數交叉相配。",
+   "condition": "$P$ 在線段 $\\overline{AB}$ 上；$O$ 可以是任何一點。"
+  },
+  {
+   "term": "三點共線",
+   "formula": "$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB},\\ x+y=1$",
+   "meaning": "$P$ 在直線 $AB$ 上。",
+   "condition": "$O,A,B$ 不共線時，兩者可以互推。"
+  },
+  {
+   "term": "重心",
+   "formula": "$\\overrightarrow{OG}=\\dfrac13(\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC})$",
+   "meaning": "坐標就是三個頂點坐標的平均；也可寫成 $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0$。",
+   "condition": "任何三角形都成立。"
+  },
+  {
+   "term": "內積的定義",
+   "formula": "$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta$",
+   "meaning": "一個向量的長度，乘以另一個在它方向上（有正負）的投影。",
+   "condition": "$\\theta$ 是移到同起點後的夾角；有零向量時內積定為 $0$。"
+  },
+  {
+   "term": "內積的坐標算法",
+   "formula": "$\\vec a\\cdot\\vec b=a_1b_1+a_2b_2$",
+   "meaning": "同位置相乘再相加，結果是一個數，不是向量。",
+   "condition": "需要直角坐標。"
+  },
+  {
+   "term": "夾角",
+   "formula": "$\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$",
+   "meaning": "由內積反求角度。先看正負判斷銳角或鈍角。",
+   "condition": "兩向量都不是零向量，$0^\\circ\\le\\theta\\le180^\\circ$。"
+  },
+  {
+   "term": "組合向量的長度",
+   "formula": "$|x\\vec a+y\\vec b|^2=x^2|\\vec a|^2+2xy\\,\\vec a\\cdot\\vec b+y^2|\\vec b|^2$",
+   "meaning": "像乘法公式一樣展開，中間項是內積。",
+   "condition": "算完要開根號才是長度。"
+  },
+  {
+   "term": "垂直條件",
+   "formula": "$\\vec a\\cdot\\vec b=0$",
+   "meaning": "夾角 $90^\\circ$。和直線 $ax+by+c=0$ 垂直的向量是 $(a,b)$ 的倍數。",
+   "condition": "要先確定兩個都不是零向量，才能說夾角是直角。"
+  },
+  {
+   "term": "平行條件",
+   "formula": "$a_1b_2-a_2b_1=0$",
+   "meaning": "分量成比例，$\\vec a=t\\vec b$；$t>0$ 同向，$t<0$ 反向。",
+   "condition": "用比例式 $\\dfrac{a_1}{b_1}=\\dfrac{a_2}{b_2}$ 時，分母不能是 $0$。"
+  },
+  {
+   "term": "正射影",
+   "formula": "$\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\,\\vec b$",
+   "meaning": "$\\vec a$ 在 $\\vec b$ 上的影子，是一個向量；長度為 $\\dfrac{|\\vec a\\cdot\\vec b|}{|\\vec b|}$。",
+   "condition": "$\\vec b\\ne\\vec0$。題目問「正射影」還是「正射影長」要看清楚。"
+  },
+  {
+   "term": "面積（只有數學A）",
+   "formula": "$\\dfrac12|a_1b_2-a_2b_1|$",
+   "meaning": "兩向量張出的三角形面積；不除以 $2$ 就是平行四邊形面積。",
+   "condition": "兩向量要從同一點出發。"
+  },
+  {
+   "term": "柯西不等式（只有數學A）",
+   "formula": "$(a_1b_1+a_2b_2)^2\\le(a_1^2+a_2^2)(b_1^2+b_2^2)$",
+   "meaning": "由 $|\\cos\\theta|\\le1$ 得到。常用來求 $ax+by$ 在 $x^2+y^2$ 固定時的最大、最小值。",
+   "condition": "等號在兩向量平行時成立，要檢查做不做得到。"
+  },
+  {
+   "term": "三角不等式（只有數學A）",
+   "formula": "$\\big||\\vec a|-|\\vec b|\\big|\\le|\\vec a+\\vec b|\\le|\\vec a|+|\\vec b|$",
+   "meaning": "三角形兩邊之和大於第三邊、兩邊之差小於第三邊。",
+   "condition": "右邊等號在同向時成立，左邊等號在反向時成立。"
+  },
+  {
+   "term": "中點與內積",
+   "formula": "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2$",
+   "meaning": "$M$ 為 $\\overline{AB}$ 中點。把內積變成距離。",
+   "condition": "由 $\\overrightarrow{PA}=\\overrightarrow{PM}+\\overrightarrow{MA}$、$\\overrightarrow{PB}=\\overrightarrow{PM}-\\overrightarrow{MA}$ 相乘得到，考試時可以自己推。"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "$\\triangle ABC$ 中，$\\overline{AB}=4$、$\\overline{AC}=6$、$\\angle BAC=60^\\circ$，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD}:\\overline{DC}=1:2$。求 $\\overline{AD}$。",
+   "figure": {
+    "src": "figures/vector_plane/r9.svg",
+    "alt": "三角形 ABC，AB 長 4、AC 長 6、角 A 為 60 度，D 在 BC 上靠近 B，畫出向量 AD。"
+   },
+   "steps": [
+    "選從 $A$ 出發的 $\\overrightarrow{AB},\\overrightarrow{AC}$ 當基本向量，因為它們的長度和夾角都知道。$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times6\\times\\dfrac12=12$。",
+    "$D$ 靠近 $B$，所以 $\\overrightarrow{AD}=\\dfrac23\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}=\\dfrac13(2\\overrightarrow{AB}+\\overrightarrow{AC})$。",
+    "平方：$|\\overrightarrow{AD}|^2=\\dfrac19(4\\times16+4\\times12+36)=\\dfrac{148}9$。",
+    "$\\overline{AD}=\\dfrac{\\sqrt{148}}3=\\dfrac{2\\sqrt{37}}3$。"
+   ],
+   "answer": "$\\dfrac{2\\sqrt{37}}3$",
+   "takeaway": "分點公式負責「寫出來」，平方負責「算出來」。求三角形內任何一條線段的長度都是這兩步。",
+   "skill": "angle"
+  },
+  {
+   "stem": "坐標平面上有 $A(1,2)$、$B(7,10)$、$C(11,2)$。求 $C$ 在直線 $AB$ 上的垂足 $H$，以及 $C$ 到直線 $AB$ 的距離。",
+   "figure": null,
+   "steps": [
+    "$\\overrightarrow{AB}=(6,8)$，方向可以簡化成 $\\vec d=(3,4)$；$\\overrightarrow{AC}=(10,0)$。",
+    "$\\overrightarrow{AH}$ 是 $\\overrightarrow{AC}$ 在 $\\vec d$ 上的正射影：$\\dfrac{30}{25}(3,4)=\\left(\\dfrac{18}5,\\dfrac{24}5\\right)$。",
+    "$H=A+\\overrightarrow{AH}=\\left(\\dfrac{23}5,\\dfrac{34}5\\right)$。",
+    "距離：$\\overline{AC}=10$，$\\overline{AH}=\\dfrac{30}5=6$，由畢氏定理 $\\overline{CH}=8$。"
+   ],
+   "answer": "$H\\left(\\dfrac{23}5,\\dfrac{34}5\\right)$，距離 $8$",
+   "takeaway": "正射影是位移，要加上起點才是垂足坐標。方向向量先約成最簡，計算會輕鬆很多。",
+   "skill": "proj"
+  },
+  {
+   "stem": "$\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上且 $\\overline{AD}:\\overline{DB}=2:1$，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC}=1:1$，$\\overline{BE}$ 與 $\\overline{CD}$ 交於 $P$。(1) 用 $\\overrightarrow{AB},\\overrightarrow{AC}$ 表示 $\\overrightarrow{AP}$。(2) $\\triangle PBC$ 占 $\\triangle ABC$ 面積的幾分之幾？",
+   "figure": null,
+   "steps": [
+    "設 $\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$。已知 $\\overrightarrow{AB}=\\dfrac32\\overrightarrow{AD}$、$\\overrightarrow{AC}=2\\overrightarrow{AE}$。",
+    "$B,P,E$ 共線：改用 $\\overrightarrow{AB},\\overrightarrow{AE}$ 表示，$\\overrightarrow{AP}=x\\overrightarrow{AB}+2y\\overrightarrow{AE}$，所以 $x+2y=1$。",
+    "$C,P,D$ 共線：改用 $\\overrightarrow{AD},\\overrightarrow{AC}$ 表示，$\\overrightarrow{AP}=\\dfrac32x\\overrightarrow{AD}+y\\overrightarrow{AC}$，所以 $\\dfrac32x+y=1$。",
+    "解聯立：$x=\\dfrac12$、$y=\\dfrac14$。",
+    "$\\triangle PBC$ 占 $1-x-y=\\dfrac14$。"
+   ],
+   "answer": "(1) $\\overrightarrow{AP}=\\dfrac12\\overrightarrow{AB}+\\dfrac14\\overrightarrow{AC}$；(2) $\\dfrac14$",
+   "takeaway": "交點題的固定做法：每一條線換成它自己的兩個端點，係數和各等於 $1$，兩個方程式解兩個未知數。",
+   "skill": "section"
+  },
+  {
+   "stem": "$P$ 為 $\\triangle ABC$ 內一點，$\\triangle PBC:\\triangle PCA:\\triangle PAB=3:4:2$，直線 $AP$ 交 $\\overline{BC}$ 於 $D$。(1) 用 $\\overrightarrow{AB},\\overrightarrow{AC}$ 表示 $\\overrightarrow{AP}$。(2) 求 $\\overline{BD}:\\overline{DC}$ 與 $\\overline{AP}:\\overline{PD}$。",
+   "figure": null,
+   "steps": [
+    "全部是 $3+4+2=9$ 份。$\\overrightarrow{AB}$ 的係數看不含 $B$ 的 $\\triangle PCA$，是 $\\dfrac49$；$\\overrightarrow{AC}$ 的係數看不含 $C$ 的 $\\triangle PAB$，是 $\\dfrac29$。",
+    "所以 $\\overrightarrow{AP}=\\dfrac49\\overrightarrow{AB}+\\dfrac29\\overrightarrow{AC}$。",
+    "$\\overrightarrow{AD}$ 和 $\\overrightarrow{AP}$ 同方向，但 $D$ 在 $\\overline{BC}$ 上，係數和要是 $1$。現在的和是 $\\dfrac69=\\dfrac23$，所以 $\\overrightarrow{AD}=\\dfrac32\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$。",
+    "$D$ 靠近 $B$，$\\overline{BD}:\\overline{DC}=1:2$；$\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AD}$，$\\overline{AP}:\\overline{PD}=2:1$。"
+   ],
+   "answer": "(1) $\\overrightarrow{AP}=\\dfrac49\\overrightarrow{AB}+\\dfrac29\\overrightarrow{AC}$；(2) $\\overline{BD}:\\overline{DC}=1:2$，$\\overline{AP}:\\overline{PD}=2:1$",
+   "takeaway": "面積比和係數可以互換。係數和就是 $\\overline{AP}$ 占 $\\overline{AD}$ 的比例；除以係數和，就得到 $D$ 的位置。",
+   "skill": "area_ratio"
+  },
+  {
+   "stem": "坐標平面上 $A(-4,0)$、$B(4,0)$，$P$ 在直線 $3x+4y=25$ 上移動。求 $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ 的最小值。",
+   "figure": null,
+   "steps": [
+    "$A,B$ 固定，中點 $M$ 是原點，$\\overline{MA}=4$。",
+    "$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=\\overline{PM}^2-\\overline{MA}^2=\\overline{PM}^2-16$。",
+    "$\\overline{PM}$ 最小就是原點到直線的距離：$\\dfrac{|0+0-25|}{\\sqrt{9+16}}=5$。",
+    "最小值 $25-16=9$，這時 $P=(3,4)$。"
+   ],
+   "answer": "$9$",
+   "takeaway": "兩個固定點、一個動點的內積，先找中點，題目就變成「點到直線的距離」。",
+   "skill": "coord"
+  },
+  {
+   "stem": "設 $O$ 為原點，$A(2,0)$、$B(1,2)$，$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，其中 $0\\le x\\le2$、$1\\le y\\le2$。求 $P$ 點形成區域的面積，以及 $\\overline{OP}$ 的最大值。（面積用行列式，屬於數學A 的範圍）",
+   "figure": null,
+   "steps": [
+    "基本平行四邊形面積 $=|2\\times2-0\\times1|=4$。",
+    "$x$ 的範圍長 $2$、$y$ 的範圍長 $1$，區域面積 $4\\times2\\times1=8$。",
+    "四個頂點 $(x,y)=(0,1),(2,1),(2,2),(0,2)$，$P$ 依序為 $(1,2),(5,2),(6,4),(2,4)$。",
+    "最遠的點一定是頂點：距離平方為 $5,29,52,20$，最大 $\\sqrt{52}=2\\sqrt{13}$。"
+   ],
+   "answer": "面積 $8$，$\\overline{OP}$ 最大值 $2\\sqrt{13}$",
+   "takeaway": "把 $x,y$ 想成斜的坐標格子：面積是「格數乘以每格面積」，最遠的點在頂點。若問最近，還要檢查邊的中間。",
+   "skill": "region"
+  },
+  {
+   "stem": "銳角 $\\triangle ABC$ 中，$\\overline{AB}=5$、$\\overline{AC}=6$，外心為 $O$，$\\overrightarrow{AO}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，且 $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=20$。求 $x,y$。",
+   "figure": null,
+   "steps": [
+    "兩個未知數，用兩個內積當條件：把式子兩邊分別和 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 做內積。",
+    "外心的投影在中點：$\\overrightarrow{AO}\\cdot\\overrightarrow{AB}=\\dfrac{25}2$、$\\overrightarrow{AO}\\cdot\\overrightarrow{AC}=\\dfrac{36}2=18$。",
+    "$\\begin{cases}25x+20y=\\dfrac{25}2\\\\20x+36y=18\\end{cases}$，第一式化簡為 $10x+8y=5$，第二式為 $10x+18y=9$。",
+    "相減 $10y=4$，$y=\\dfrac25$，$x=\\dfrac{5-\\frac{16}5}{10}=\\dfrac9{50}$。"
+   ],
+   "answer": "$x=\\dfrac9{50}$，$y=\\dfrac25$",
+   "takeaway": "想求線性組合的係數，但沒有共線條件時，就拿內積當方程式。外心、垂心、垂足都能這樣做。",
+   "skill": "proj"
+  },
+  {
+   "stem": "（只有數學A）實數 $x,y$ 滿足 $3x+4y=10$，求 $x^2+y^2$ 的最小值，以及這時的 $x,y$。",
+   "figure": null,
+   "steps": [
+    "把 $3x+4y$ 看成內積：$(3,4)\\cdot(x,y)=10$，而 $x^2+y^2$ 是 $(x,y)$ 長度的平方。",
+    "柯西不等式：$10^2\\le(3^2+4^2)(x^2+y^2)$，所以 $x^2+y^2\\ge\\dfrac{100}{25}=4$。",
+    "等號在 $(x,y)$ 與 $(3,4)$ 平行時成立：設 $x=3t,\\ y=4t$，代入 $25t=10$，$t=\\dfrac25$，$x=\\dfrac65,\\ y=\\dfrac85$，做得到。"
+   ],
+   "answer": "最小值 $4$，這時 $x=\\dfrac65,\\ y=\\dfrac85$",
+   "takeaway": "檢查：原點到直線 $3x+4y=10$ 的距離是 $\\dfrac{10}5=2$，平方正好是 $4$。柯西不等式和點到直線的距離是同一件事，數學B 可以用距離來做。",
+   "skill": "ineq"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "正三角形中，$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=$ 邊長平方乘以 $\\cos60^\\circ$。",
+   "why": "看到 $\\angle B=60^\\circ$ 就拿來用，沒有檢查兩個向量是不是同起點。",
+   "right": "$\\overrightarrow{AB}$ 指進 $B$、$\\overrightarrow{BC}$ 從 $B$ 出去，夾角是 $120^\\circ$，內積是負的。"
+  },
+  {
+   "wrong": "$\\overline{AP}:\\overline{PB}=2:3$，所以 $\\overrightarrow{OP}=\\dfrac25\\overrightarrow{OA}+\\dfrac35\\overrightarrow{OB}$。",
+   "why": "把比例照順序抄，沒有交叉。",
+   "right": "$P$ 靠近 $A$，$\\overrightarrow{OA}$ 的係數要比較大：$\\dfrac35\\overrightarrow{OA}+\\dfrac25\\overrightarrow{OB}$。"
+  },
+  {
+   "wrong": "$\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，所以 $\\triangle PAB$ 占 $x$。",
+   "why": "名字裡有 $B$ 就配 $x$。",
+   "right": "$\\triangle PAB$ 以 $\\overline{AB}$ 為底，高由 $\\overrightarrow{AC}$ 的係數決定，占的是 $y$。"
+  },
+  {
+   "wrong": "兩線交點 $P$ 在三角形內部，$\\overrightarrow{AP}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$，所以 $x+y=1$。",
+   "why": "只記得「係數和為 $1$」，沒有看 $P$ 在哪一條直線上。",
+   "right": "$x+y=1$ 只在 $P$ 位於直線 $BC$ 上時成立。$P$ 在 $\\overline{BE}$ 上，就要先換成 $\\overrightarrow{AB},\\overrightarrow{AE}$，那時的係數和才是 $1$。"
+  },
+  {
+   "wrong": "$\\overrightarrow{AC}=4\\overrightarrow{AE}$，所以 $\\overline{AE}:\\overline{EC}=1:4$。",
+   "why": "把「部分比全部」看成「部分比剩下的部分」。",
+   "right": "$\\overline{AC}$ 有 $4$ 份、$\\overline{AE}$ 占 $1$ 份，剩下 $\\overline{EC}$ 是 $3$ 份，$\\overline{AE}:\\overline{EC}=1:3$。"
+  },
+  {
+   "wrong": "$\\vec a\\cdot\\vec b=\\vec a\\cdot\\vec c$，兩邊約掉 $\\vec a$，得 $\\vec b=\\vec c$。",
+   "why": "把內積當成數字相乘。",
+   "right": "移項得 $\\vec a\\cdot(\\vec b-\\vec c)=0$，也可能只是 $\\vec a$ 和 $\\vec b-\\vec c$ 垂直。"
+  },
+  {
+   "wrong": "內積小於 $0$，就是鈍角。",
+   "why": "忘了反向（$180^\\circ$）的內積也是負的。",
+   "right": "鈍角的條件是內積 $<0$ 而且不反向。題目有未知數 $t$ 時，要把反向的 $t$ 排除。"
+  },
+  {
+   "wrong": "$|\\vec a-2\\vec b|^2=|\\vec a|^2-4|\\vec a||\\vec b|+4|\\vec b|^2$。",
+   "why": "中間項直接乘長度，漏了 $\\cos\\theta$。",
+   "right": "中間項是 $-4\\,\\vec a\\cdot\\vec b=-4|\\vec a||\\vec b|\\cos\\theta$。"
+  },
+  {
+   "wrong": "求垂足時，把正射影 $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|^2}\\vec b$ 當成垂足的坐標。",
+   "why": "忘了向量是位移。",
+   "right": "垂足＝起點＋正射影。另外，分母是 $|\\vec b|^2$，不是 $|\\vec b|$。"
+  },
+  {
+   "wrong": "直線 $2x-5y+3=0$ 的方向是 $(2,-5)$。",
+   "why": "看到係數就當方向。",
+   "right": "$(2,-5)$ 是法向量，和直線垂直。方向向量是 $(5,2)$。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$A(2,-3)$、$B(-1,5)$，$\\overrightarrow{AB}=$？",
+   "a": "$(-3,8)$",
+   "why": "終點減起點：$(-1-2,\\,5+3)$。",
+   "skill": "vec_basic"
+  },
+  {
+   "q": "$\\overrightarrow{OA}-\\overrightarrow{OB}$ 等於 $\\overrightarrow{AB}$ 還是 $\\overrightarrow{BA}$？",
+   "a": "$\\overrightarrow{BA}$",
+   "why": "減法的箭頭指向被減的那個點。",
+   "skill": "vec_basic"
+  },
+  {
+   "q": "和 $(3,-4)$ 反方向的單位向量是什麼？",
+   "a": "$\\left(-\\dfrac35,\\dfrac45\\right)$",
+   "why": "長度是 $5$，除以 $5$ 後變號。",
+   "skill": "vec_basic"
+  },
+  {
+   "q": "$(5,4)=x(1,2)+y(1,-1)$，$x,y$ 各是多少？",
+   "a": "$x=3,\\ y=2$",
+   "why": "$x+y=5$、$2x-y=4$，相加得 $3x=9$。",
+   "skill": "combo"
+  },
+  {
+   "q": "$P$ 在 $\\overline{AB}$ 上，$\\overline{AP}:\\overline{PB}=1:3$，$\\overrightarrow{OP}$ 中 $\\overrightarrow{OA}$ 的係數是多少？",
+   "a": "$\\dfrac34$",
+   "why": "$P$ 靠近 $A$，$\\overrightarrow{OA}$ 的係數比較大。",
+   "skill": "section"
+  },
+  {
+   "q": "$\\overrightarrow{OP}=\\dfrac25\\overrightarrow{OA}+k\\overrightarrow{OB}$，且 $A,B,P$ 共線（$O$ 不在直線 $AB$ 上），$k=$？",
+   "a": "$\\dfrac35$",
+   "why": "共線時係數和為 $1$。",
+   "skill": "section"
+  },
+  {
+   "q": "$P$ 在 $\\triangle ABC$ 內，$\\overrightarrow{AP}=\\dfrac15\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}$，$\\triangle PAB$ 占全部面積的多少？",
+   "a": "$\\dfrac12$",
+   "why": "底是 $\\overline{AB}$，高看 $\\overrightarrow{AC}$ 的係數。",
+   "skill": "area_ratio"
+  },
+  {
+   "q": "$\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}$，$x>0,\\ y>0,\\ x+y>1$，$P$ 和 $O$ 在直線 $AB$ 的同側還是異側？",
+   "a": "異側",
+   "why": "$O$ 對應 $x+y=0$，小於 $1$；$x+y>1$ 在另一側。",
+   "skill": "region"
+  },
+  {
+   "q": "$(3,-2)\\cdot(4,5)=$？",
+   "a": "$2$",
+   "why": "$12-10=2$。",
+   "skill": "dot"
+  },
+  {
+   "q": "$|\\vec a|=2$、$|\\vec b|=5$、夾角 $120^\\circ$，$\\vec a\\cdot\\vec b=$？",
+   "a": "$-5$",
+   "why": "$2\\times5\\times\\left(-\\dfrac12\\right)$。",
+   "skill": "dot"
+  },
+  {
+   "q": "$|\\vec a|=|\\vec b|=1$，夾角 $60^\\circ$，$|\\vec a+\\vec b|=$？",
+   "a": "$\\sqrt3$",
+   "why": "平方得 $1+2\\times\\dfrac12+1=3$，再開根號。",
+   "skill": "angle"
+  },
+  {
+   "q": "$(k,3)$ 與 $(6,-4)$ 垂直，$k=$？",
+   "a": "$2$",
+   "why": "$6k-12=0$。",
+   "skill": "perp_par"
+  },
+  {
+   "q": "直線 $3x+4y=7$ 的一個方向向量是什麼？",
+   "a": "$(4,-3)$（或它的非零倍數）",
+   "why": "法向量 $(3,4)$ 對調後，其中一個變號。",
+   "skill": "perp_par"
+  },
+  {
+   "q": "向量 $(k,3)$ 與直線 $2x-y=1$ 垂直，$k=$？",
+   "a": "$-6$",
+   "why": "和直線垂直，就和法向量 $(2,-1)$ 平行：$(k,3)=-3(2,-1)$。",
+   "skill": "perp_par"
+  },
+  {
+   "q": "$(5,0)$ 在 $(3,4)$ 上的正射影是什麼？",
+   "a": "$\\left(\\dfrac95,\\dfrac{12}5\\right)$",
+   "why": "$\\dfrac{15}{25}(3,4)$。",
+   "skill": "proj"
+  },
+  {
+   "q": "（數學A）$(3,1)$ 與 $(2,4)$ 張出的三角形面積是多少？",
+   "a": "$5$",
+   "why": "$\\dfrac12|3\\times4-1\\times2|=5$。",
+   "skill": "det_area"
+  },
+  {
+   "q": "（數學A）$x^2+y^2=4$，$3x+4y$ 的最大值是多少？",
+   "a": "$10$",
+   "why": "$(x,y)\\cdot(3,4)\\le2\\times5$。",
+   "skill": "ineq"
+  },
+  {
+   "q": "$A,B$ 固定，$\\overline{AB}=2$，$M$ 為中點，$\\overline{PM}=3$，$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=$？",
+   "a": "$8$",
+   "why": "$\\overline{PM}^2-\\overline{MA}^2=9-1$。",
+   "skill": "coord"
+  }
+ ],
+ "last_minute": [
+  "向量是終點減起點；求點的坐標，要再加回起點。",
+  "分點公式係數交叉：靠近誰，誰的係數大；共線時係數和為 $1$。",
+  "$\\triangle PAB$ 的面積看 $\\overrightarrow{AC}$ 的係數，$\\triangle PAC$ 看 $\\overrightarrow{AB}$ 的係數。",
+  "夾角要移到同起點：$\\overrightarrow{AB}$ 和 $\\overrightarrow{BC}$ 夾的是 $\\angle B$ 的補角。",
+  "看到長度先平方；算完記得開根號。",
+  "鈍角要「內積 $<0$」加上「不反向」。",
+  "正射影的分母是 $|\\vec b|^2$；問的是向量還是長度，看清楚。",
+  "兩個固定點、一個動點的內積，先找中點。"
+ ],
+ "sources": [
+  "站內 111–115 學年度學測數學A、數學B 試卷與官方答對率、得分率（data/exams/parsed-math，用於確認考法，未引用題目）",
+  "https://www.fhehs.tp.edu.tw/wp-content/uploads/doc/fh210/114核心課程計畫-11年級數學.pdf（11 年級 A、B 類平面向量、三角不等式與柯西不等式學習內容的範圍，2026-12-24 查證）",
+  "站內課綱整理 docs/research/10-math-gsat.md（平面向量的面積與行列式屬於 11 年級 A 類）",
+  "例題、自測、題庫與圖形皆為本站自編，數值由程式驗算"
+ ]
+}

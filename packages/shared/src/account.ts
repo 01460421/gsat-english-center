@@ -5,6 +5,7 @@
  * 後端把資料表的值直接放進回應，不另做對照表。
  */
 import { isAssistSubjectAvailabilityList, type AssistSubjectAvailabilityRaw } from './features';
+import type { TutorExport } from './tutor';
 
 /** 角色（users.role）。 */
 export const USER_ROLES = ['student', 'admin'] as const;
@@ -157,6 +158,10 @@ export interface MeResponseSignedIn {
    * 前端的開關判斷：features.chat === true || me.chat_preview === true。
    */
   chat_preview?: true;
+  /** 聊天讀單元題的管理員預覽（docs/design/tutor.md §9）：AI_TUTOR 是 admin、使用者是管理員時才有。 */
+  tutor_preview?: true;
+  /** 家教進度同步的管理員預覽（docs/design/tutor.md §8）：TUTOR_SYNC 是 admin、使用者是管理員時才有。 */
+  tutor_sync_preview?: true;
 }
 
 export type MeResponse = MeResponseAnonymous | MeResponseSignedIn;
@@ -229,6 +234,8 @@ export interface MeExport {
    * 內容失敗次數、meta、提示版本、注入旗標不匯出。沒有任何範文時不帶這個欄位（回應和作文範文上線前相同）。
    */
   exemplars?: unknown[];
+  /** 家教進度（docs/design/tutor.md §8）：課、複習、計畫與偏好；沒有任何資料時不帶。 */
+  tutor?: TutorExport;
 }
 
 /**
@@ -362,6 +369,8 @@ export interface AdminHealthResponse {
    * 後端一定會帶；宣告成選填只是為了讓舊的測試假資料不必改。
    */
   ops_events?: { open: number; open_errors: number };
+  /** 家教進度過期還沒刪的列數（docs/design/tutor.md §8）；表還沒建好時沒有。清理每分鐘最多刪 200 列，持續不是 0 才要查。 */
+  tutor_expired_rows?: number;
 }
 
 /** POST /api/admin/ai/pause */

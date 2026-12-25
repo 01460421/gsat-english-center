@@ -12,4 +12,6 @@ export const EXPECTED_MIGRATIONS: readonly string[] = [
   '0004_learning_assistant.sql',
   // 作文範文的一張表（docs/design/model-essays.md §6.1）。
   '0005_essay_exemplars.sql',
+  // AI 家教進度的一張表（docs/design/tutor.md §8）。
+  '0006_tutor.sql',
 ];

@@ -26,7 +26,7 @@ import { FillInput, fillAnswerLatex } from './FillInput';
 import { MathFigureView, MathTableView } from './Figures';
 import { MathText, Tex } from './MathText';
 
-/** key：卷子頁是題號，依單元練習加卷子 id（itemScope.ts）。 */
+/** key：卷子頁是題號，依主題挑歷屆題加卷子 id（itemScope.ts）。 */
 export function mathItemAnchorId(key: string): string {
   return `mq-${key}`;
 }
@@ -43,21 +43,24 @@ function asList(v: string | readonly string[] | undefined): string[] {
 /** 作答格後面要跟著作答格同一行的標點。 */
 const TRAILING_PUNCT = /^[。，、；：？！）」』]+/;
 
-/** 題幹：文字與公式、[[FILL]] 的位置畫作答格式（小方框），[[TABLE:k]] 畫表格；沒有標位置的表格接在後面。 */
-function Stem({ item }: { item: MathItem }) {
-  const tokens = splitMathStem(item.stem);
-  const placed = referencedTables(item.stem);
+/** 題幹：文字與公式、[[FILL]] 的位置畫作答格式（小方框），[[TABLE:k]] 畫表格；沒有標位置的表格接在後面。題組的共用題文也用這一個；換行照題本。 */
+function Stem({ stem, tables, fill }: Pick<MathItem, 'stem' | 'tables' | 'fill'>) {
+  const tokens = splitMathStem(stem);
+  const placed = referencedTables(stem);
   const nodes: ReactNode[] = [];
   let inline: ReactNode[] = [];
   const flush = (key: string) => {
-    if (inline.length > 0) nodes.push(<p key={key} className="leading-relaxed break-words">{inline}</p>);
+    if (inline.length > 0) nodes.push(<p key={key} className="leading-relaxed break-words whitespace-pre-line">{inline}</p>);
     inline = [];
   };
   // 作答格後面緊接的標點（「為□□。」的「。」）和作答格綁在同一行，窄螢幕不會讓標點單獨掉到下一行。
   let carry = '';
   tokens.forEach((t, i) => {
     if (t.kind === 'text') {
-      const text = carry !== '' ? t.text.slice(carry.length) : t.text;
+      let text = carry !== '' ? t.text.slice(carry.length) : t.text;
+      // 表格自成一段：前後的換行與空白不再多空一行。
+      if (tokens[i - 1]?.kind === 'table') text = text.trimStart();
+      if (tokens[i + 1]?.kind === 'table') text = text.trimEnd();
       carry = '';
       if (text !== '') inline.push(<MathText key={i} text={text} />);
     } else if (t.kind === 'fill') {
@@ -66,7 +69,7 @@ function Stem({ item }: { item: MathItem }) {
       const box = (
         <span className={`mx-0.5 inline-block rounded bg-surface-2 px-1 align-middle whitespace-normal ${carry !== '' ? 'max-w-[calc(100%-1.5em)]' : 'max-w-full'}`}>
           <span className="sr-only">（作答格）</span>
-          {item.fill ? <Tex tex={fillFormatInline(item)} /> : '＿＿'}
+          {fill ? <Tex tex={fillAnswerLatex(fill, [])} /> : '＿＿'}
         </span>
       );
       inline.push(
@@ -81,20 +84,15 @@ function Stem({ item }: { item: MathItem }) {
       );
     } else {
       flush(`p${i}`);
-      const table = item.tables[t.index - 1];
+      const table = tables[t.index - 1];
       if (table) nodes.push(<MathTableView key={`t${i}`} table={table} index={t.index} />);
     }
   });
   flush('end');
-  item.tables.forEach((table, i) => {
+  tables.forEach((table, i) => {
     if (!placed.has(i + 1)) nodes.push(<MathTableView key={`rest${i}`} table={table} index={i + 1} />);
   });
   return <div className="space-y-2">{nodes}</div>;
-}
-
-function fillFormatInline(item: MathItem): string {
-  // 題幹裡只畫空方框（格號在下面的作答區），版面比較接近題本。
-  return item.fill ? fillAnswerLatex(item.fill, []) : '';
 }
 
 function ChoiceOptions({ item, locked, showFeedback }: { item: MathItem; locked: boolean; showFeedback: boolean }) {
@@ -260,7 +258,7 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
   const { showFeedback, locked } = useQuestionState(key);
   const headingId = useId();
   const note = scope?.note(item.label);
-  // 依單元練習的頁面沒有大題標題，題目直接在頁面標題下面一層。
+  // 依主題挑歷屆題的頁面沒有大題標題，題目直接在頁面標題下面一層。
   const Heading = scope ? 'h2' : 'h3';
   return (
     <article id={mathItemAnchorId(key)} aria-labelledby={headingId} tabIndex={-1} className="scroll-mt-16 lg:scroll-mt-2 border-t border-line pt-5 pb-9">
@@ -272,7 +270,7 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
           {MATH_ITEM_TYPE_LABELS[item.type]}・{formatPoints(item.points)} 分{note && `・${note}`}
         </span>
       </header>
-      <Stem item={item} />
+      <Stem stem={item.stem} tables={item.tables} fill={item.fill} />
       {item.figures.map((f) => (
         <MathFigureView key={f.id} figure={f} />
       ))}
@@ -292,7 +290,7 @@ export function MathItemCard({ item, selfAssess }: { item: MathItem; selfAssess?
   );
 }
 
-/** 題組：共用文字、圖、表在上方，小題逐一列出。note 接在題組說明後面（依單元練習只列出部分小題時）。 */
+/** 題組：共用文字、圖、表在上方，小題逐一列出。note 接在題組說明後面（依主題挑歷屆題只列出部分小題時）。 */
 export function MathGroupView({ group, note, renderSelfAssess }: { group: MathGroup; note?: ReactNode; renderSelfAssess?: (item: MathItem) => ReactNode }) {
   const scope = useMathItemScope();
   const hasStimulus = group.stem !== null || group.figures.length > 0 || group.tables.length > 0;
@@ -307,16 +305,9 @@ export function MathGroupView({ group, note, renderSelfAssess }: { group: MathGr
             {group.group_label}
           </p>
         )}
-        {group.stem && (
-          <p className="leading-relaxed break-words">
-            <MathText text={group.stem} />
-          </p>
-        )}
+        <Stem stem={group.stem ?? ''} tables={group.tables} />
         {group.figures.map((f) => (
           <MathFigureView key={f.id} figure={f} />
-        ))}
-        {group.tables.map((t, i) => (
-          <MathTableView key={i} table={t} index={i + 1} />
         ))}
         {note && <p className="mt-3 text-meta text-muted">{note}</p>}
       </div>

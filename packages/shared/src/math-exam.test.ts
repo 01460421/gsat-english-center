@@ -125,6 +125,30 @@ describe('gradeFill（每格全對才給分）', () => {
   });
 });
 
+describe('指定科目考試（101–110）', () => {
+  it('官方列了其他正確答案時，每一組都算對；混著填不算', () => {
+    const fill = {
+      cells: ['11-1', '11-2'],
+      official_cells: ['16', '17'],
+      template: '[[11-1]],[[11-2]]',
+      answer_cells: { '11-1': '3', '11-2': '1' },
+      alt_answer_cells: [{ '11-1': '9', '11-2': '0' }],
+      answer_latex: '3,1',
+    };
+    const q = item({ type: 'fill', points: 7, fill });
+    expect(gradeFill(q, ['3', '1']).earned).toBe(7);
+    expect(gradeFill(q, ['9', '0']).earned).toBe(7);
+    expect(gradeFill(q, ['9', '1'])).toMatchObject({ earned: 0, status: 'wrong', wrong: 1 });
+  });
+  it('8 分的多選題：5 個選項錯 1、2 個得 4.8、1.6；101 數學乙只有 4 個選項，錯 1 個得 4 分', () => {
+    const five = item({ type: 'multi', options: OPTS, answer: ['1', '2'], points: 8 });
+    expect([['1', '2'], ['1'], ['3'], ['3', '4']].map((a) => gradeMulti(five, a).earned)).toEqual([8, 4.8, 0, 0]);
+    expect(gradeMulti(five, ['1', '3']).earned).toBe(1.6);
+    const four = item({ type: 'multi', options: { '1': 'a', '2': 'b', '3': 'c', '4': 'd' }, answer: ['1', '2'], points: 8 });
+    expect([['1', '2'], ['1'], ['1', '3']].map((a) => gradeMulti(four, a).earned)).toEqual([8, 4, 0]);
+  });
+});
+
 describe('gradeMathItem／isMathAnswered', () => {
   it('非選擇題不自動給分', () => {
     const q = item({ type: 'constructed', points: 6, constructed: { official_answer_stored: false, has_drawing: false } });
@@ -198,7 +222,7 @@ describe('分科測驗的考科與單元', () => {
   });
 });
 
-describe('依單元練習', () => {
+describe('依主題挑歷屆題', () => {
   it('每個單元剛好在一個主題裡；高三選修的兩組就是 MATH_GRADE12_UNITS', () => {
     const listed = MATH_UNIT_THEMES.flatMap((t) => [...t.units]);
     expect([...listed].sort()).toEqual([...MATH_UNITS].sort());

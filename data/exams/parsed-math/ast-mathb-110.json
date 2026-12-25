@@ -1,0 +1,941 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-110",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 110,
+ "session": "regular",
+ "title": "110學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/110/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/110/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/110/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/110/stats-1.xls",
+   "data/raw/ceec/ast-matha/110/stats-2.xls",
+   "data/raw/ceec/ast-matha/110/stats-3.xls",
+   "data/raw/ceec/ast-matha/110/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/110/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   74,
+   26
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   13
+  ],
+  "constructed_points": [
+   [
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    6
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，該部分不予計分。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占74分）",
+   "points": 74,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占26分）",
+   "points": 26,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請劃記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "下列選項分別為甲、乙、丙、丁、戊等五個地區1至10歲（以整數計）兒童罹患某疾病的人數散佈圖。試選出罹患某疾病的人數與年齡相關係數值最大的選項。",
+       "options": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "options_figures": {
+        "1": {
+         "id": "q1-1",
+         "kind": "graph",
+         "alt": "甲區的散佈圖：橫軸是年齡，刻度由0到12，每2一格；縱軸是人數，刻度由0到105，每15一格。共10個點，年齡1到10歲的人數依序約為50、52、50、48、50、50、53、47、50、49。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           98.3,
+           294.3,
+           271.0,
+           433.7
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-110/q1-1.png",
+         "width": 476,
+         "height": 386
+        },
+        "2": {
+         "id": "q1-2",
+         "kind": "graph",
+         "alt": "乙區的散佈圖：橫軸是年齡，刻度由0到12，每2一格；縱軸是人數，刻度由0到105，每15一格。共10個點，年齡1到10歲的人數依序約為97、89、81、73、65、57、49、41、33、25。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           310.0,
+           294.3,
+           483.6,
+           434.5
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-110/q1-2.png",
+         "width": 480,
+         "height": 389
+        },
+        "3": {
+         "id": "q1-3",
+         "kind": "graph",
+         "alt": "丙區的散佈圖：橫軸是年齡，刻度由0到12，每2一格；縱軸是人數，刻度由0到105，每15一格。共10個點，年齡1到10歲的人數依序約為10、36、27、20、40、66、58、71、90、85。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           99.9,
+           457.4,
+           273.6,
+           586.1
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-110/q1-3.png",
+         "width": 481,
+         "height": 357
+        },
+        "4": {
+         "id": "q1-4",
+         "kind": "graph",
+         "alt": "丁區的散佈圖：橫軸是年齡，刻度由0到12，每2一格；縱軸是人數，刻度由0到105，每15一格。共10個點，年齡1到10歲的人數依序約為23、26、29、32、35、38、41、44、47、50。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           312.5,
+           462.5,
+           487.9,
+           588.7
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-110/q1-4.png",
+         "width": 485,
+         "height": 348
+        },
+        "5": {
+         "id": "q1-5",
+         "kind": "graph",
+         "alt": "戊區的散佈圖：橫軸是年齡，刻度由0到12，每2一格；縱軸是人數，刻度由0到105，每15一格。共10個點，年齡1到10歲的人數依序約為55、83、92、97、100、100、97、92、83、55。",
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           104.2,
+           608.6,
+           285.4,
+           741.1
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-110/q1-5.png",
+         "width": 503,
+         "height": 367
+        }
+       },
+       "stats": {
+        "P": 0.49,
+        "Ph": 0.76,
+        "Pl": 0.2,
+        "D": 0.56,
+        "options": {
+         "1": 0.02,
+         "2": 0.18,
+         "3": 0.28,
+         "4": 0.49,
+         "5": 0.03
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "已知實係數二次多項式函數$f(x)$滿足$f(-1)=k$，$f(1)=9k$，$f(3)=-15k$，其中$k>0$。設函數$y=f(x)$圖形頂點的$x$坐標為$a$，試選出正確的選項。",
+       "options": {
+        "1": "$a\\le-1$",
+        "2": "$-1<a<1$",
+        "3": "$a=1$",
+        "4": "$1<a<3$",
+        "5": "$3\\le a$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.8,
+        "Pl": 0.27,
+        "D": 0.53,
+        "options": {
+         "1": 0.12,
+         "2": 0.52,
+         "3": 0.08,
+         "4": 0.23,
+         "5": 0.05
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "某公司舉辦年終抽獎活動，每人從編號分別為1至6的六張牌中隨機抽取兩張。假設每張牌抽到的機會均相等，且規則如下：\n（一）若這兩張牌的號碼之和是奇數，則可得獎金100元，此時抽獎結束；\n（二）若號碼之和為偶數，就將這兩張牌丟掉，再從剩下的四張牌中隨機抽取兩張牌，且其號碼之和為奇數，則可得獎金50元，其他情形則沒有獎金，此時抽獎結束。\n依上述規則，試求每人參加此抽獎活動的獎金期望值為多少元？",
+       "options": {
+        "1": "50",
+        "2": "70",
+        "3": "72",
+        "4": "80",
+        "5": "100"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.45,
+        "Ph": 0.77,
+        "Pl": 0.19,
+        "D": 0.58,
+        "options": {
+         "1": 0.09,
+         "2": 0.45,
+         "3": 0.25,
+         "4": 0.16,
+         "5": 0.05
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占32分）",
+   "instructions": "說明：第4題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項劃記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "設$a=\\log_{2}8$，$b=\\log_{3}1$，$c=\\log_{0.5}8$，試選出正確的選項。",
+       "options": {
+        "1": "$b=0$",
+        "2": "$a+b+c>0$",
+        "3": "$a>b>c$",
+        "4": "$a^{2}>b^{2}>c^{2}$",
+        "5": "$2^{a}>3^{b}>(\\frac{1}{2})^{c}$"
+       },
+       "answer": [
+        "1",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.72,
+        "Ph": 0.97,
+        "Pl": 0.32,
+        "D": 0.65,
+        "T": 0.64,
+        "options": {
+         "1": 0.81,
+         "2": 0.27,
+         "3": 0.86,
+         "4": 0.11,
+         "5": 0.16
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "某便利商店將甲、乙、丙三個積木模型和$a$、$b$、$c$、$d$、$e$五個角色公仔，共八個玩具，分成兩袋販售。每袋均裝有四個玩具，其分裝的原則如下：\n（一）甲和$a$必須裝在同一袋。\n（二）每袋至少裝有一個積木模型。\n（三）$d$和$e$必須裝在不同袋。\n根據以上敘述，試選出正確的選項。",
+       "options": {
+        "1": "每袋至少裝有兩個角色公仔",
+        "2": "乙和丙必裝在不同袋",
+        "3": "如果乙和$d$裝在同一袋，則丙和$e$必裝在同一袋",
+        "4": "如果乙和$d$裝在不同袋，則$b$和$c$必裝在不同袋",
+        "5": "如果$b$和$c$裝在不同袋，則乙和丙必裝在同一袋"
+       },
+       "answer": [
+        "1",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting",
+         "logic_set"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.73,
+        "Ph": 0.9,
+        "Pl": 0.53,
+        "D": 0.37,
+        "T": 0.57,
+        "options": {
+         "1": 0.91,
+         "2": 0.13,
+         "3": 0.24,
+         "4": 0.15,
+         "5": 0.86
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "已知實數數列$\\langle a_{n}\\rangle$滿足$a_{1}=1$，$a_{n+1}=\\frac{2n+1}{2n-1}a_{n}$，$n$為正整數。試選出正確的選項。",
+       "options": {
+        "1": "$a_{2}=3$",
+        "2": "$a_{4}=9$",
+        "3": "$\\langle a_{n}\\rangle$為等比數列",
+        "4": "$\\sum_{n=1}^{20} a_{n}=400$",
+        "5": "$\\lim_{n\\to \\infty}\\frac{a_{n}}{n}=2$"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "sequence",
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "選項(5)是一般數列的極限，領綱列在數學甲，數學乙只列無窮等比級數；選項(1)–(4)照樣能練"
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.91,
+        "Pl": 0.44,
+        "D": 0.47,
+        "T": 0.48,
+        "options": {
+         "1": 0.91,
+         "2": 0.07,
+         "3": 0.14,
+         "4": 0.82,
+         "5": 0.65
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "已知某人每次飛鏢射中的機率皆為$\\frac{1}{2}$，且每次射飛鏢的結果均互相獨立。試從下列選項中，選出發生機率為$\\frac{1}{2}$的事件。",
+       "options": {
+        "1": "連續射2次飛鏢，恰射中1次",
+        "2": "連續射4次飛鏢，恰射中2次",
+        "3": "連續射4次飛鏢，射中的總次數為奇數",
+        "4": "連續射6次飛鏢，在第1次沒有射中的條件下，第2次有射中",
+        "5": "連續射6次飛鏢，在前2次恰射中1次的條件下，後4次恰射中2次"
+       },
+       "answer": [
+        "1",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "binomial",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.86,
+        "Pl": 0.19,
+        "D": 0.67,
+        "T": 0.33,
+        "options": {
+         "1": 0.87,
+         "2": 0.26,
+         "3": 0.66,
+         "4": 0.59,
+         "5": 0.31
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：1.第A至C題，將答案劃記在答案卡之「選擇（填）題答案區」所標示的列號（8–13）。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "數線上有原點$O$及三點$A(-2)$、$B(10)$、$C(x)$，其中$x$為實數。\n已知線段$\\overline{BC}$、$\\overline{AC}$、$\\overline{OB}$長度大小關係為$\\overline{BC}<\\overline{AC}<\\overline{OB}$，則$x$的最大範圍為[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2"
+        ],
+        "official_cells": [
+         "8",
+         "9"
+        ],
+        "template": "[[8-1]]<x<[[8-2]]",
+        "answer_cells": {
+         "8-1": "4",
+         "8-2": "8"
+        },
+        "answer_latex": "4<x<8"
+       },
+       "stats": {
+        "P": 0.58,
+        "Ph": 0.89,
+        "Pl": 0.24,
+        "D": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "設矩陣$A=\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}1 & 0 \\\\ 0 & 6\\end{bmatrix}\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}^{-1}$，$B=\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}6 & 0 \\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}^{-1}$，其中$\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}^{-1}$為矩陣$\\begin{bmatrix}1 &-2 \\\\ 0 & 1\\end{bmatrix}$的反方陣。若$A+B=\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$，則$a+b+c+d=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "official_cells": [
+         "10",
+         "11"
+        ],
+        "template": "[[9-1]][[9-2]]",
+        "answer_cells": {
+         "9-1": "1",
+         "9-2": "4"
+        },
+        "answer_latex": "14"
+       },
+       "stats": {
+        "P": 0.69,
+        "Ph": 0.96,
+        "Pl": 0.33,
+        "D": 0.63
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "已知一個不均勻銅板，投擲時出現正面的機率為$\\frac{1}{3}$，出現反面的機率為$\\frac{2}{3}$。今在坐標平面上有一顆棋子，依投擲此銅板的正反面結果，前進至下一個位置，規則如下：\n（一）若擲出為正面，則從目前位置依著向量$(-1,2)$的方向與長度，前進至下一個位置；\n（二）若擲出為反面，則從目前位置依著向量$(1,0)$的方向與長度，前進至下一個位置。\n例如：棋子目前位置在坐標$(2,4)$，若擲出反面，則棋子前進至坐標$(3,4)$。\n假設棋子以原點$(0,0)$為起始點，依上述規則，連續投擲此銅板6次，且每次投擲均互相獨立，則經過6次移動後，棋子停在坐標([[FILL]])的機率最大。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "binomial",
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "official_cells": [
+         "12",
+         "13"
+        ],
+        "template": "[[10-1]],[[10-2]]",
+        "answer_cells": {
+         "10-1": "2",
+         "10-2": "4"
+        },
+        "answer_latex": "2,4"
+       },
+       "stats": {
+        "P": 0.46,
+        "Ph": 0.77,
+        "Pl": 0.25,
+        "D": 0.52
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占26分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，該部分不予計分。每一子題配分標於題末。",
+   "points_total": 26,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "坐標平面上有兩點$A(-3,4)$，$B(3,2)$及一條直線$L$。已知$A$、$B$兩點在直線$L$的兩側且$\\overrightarrow{n}=(4,-3)$是直線$L$的法向量。設$A$點到直線$L$的距離為$B$點到直線$L$的距離的5倍。根據上述，試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{AB}$與向量$\\overrightarrow{n}$的內積。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 12,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "試求直線$L$的方程式。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line",
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "設$P$點在直線$L$上且$\\overline{PA}=\\overline{PB}$，試求$P$點坐標。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "已知某廠商生產甲、乙兩型電動車所需的成本有電池、馬達、其他等三大類，甲、乙兩型的各類成本如下表（單位：萬元）：\n[[TABLE:1]]\n今該廠商甲、乙兩型電動車售價的算式為「電池成本的$x$倍」、「馬達成本的$y$倍」與「其他成本的$\\frac{x+y}{2}$倍」之總和，即\n售價＝電池成本$\\times x$＋馬達成本$\\times y$＋其他成本$\\times\\frac{x+y}{2}$\n其中倍數$x$、$y$需滿足「$1\\le x\\le 2$，$1\\le y\\le 2$，且甲、乙兩型電動車的售價均不超過200萬元」。\n該廠商為了區隔產品，希望甲、乙兩型電動車的售價差距最大。根據上述資訊，試回答下列問題。",
+     "figures": [],
+     "tables": [
+      {
+       "caption": null,
+       "rows": [
+        [
+         "",
+         "電池成本",
+         "馬達成本",
+         "其他成本"
+        ],
+        [
+         "甲型",
+         "56",
+         "26",
+         "48"
+        ],
+        [
+         "乙型",
+         "40",
+         "20",
+         "56"
+        ]
+       ]
+      }
+     ],
+     "items": [
+      {
+       "no": 14,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試寫出甲、乙兩型電動車的售價（以$x$、$y$的式子來表示），並說明「甲型電動車的售價必定高於乙型電動車的售價」。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming",
+         "data_modeling"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試在坐標平面上，畫出滿足題幹條件$(x,y)$的可行解區域，並以斜線標示該區域。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試求當倍數$x$、$y$分別為多少時，甲、乙兩型電動車的售價差距最大？此時甲、乙兩型電動車的售價差距為多少萬元？（6分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第1題：五張散佈圖的座標軸、標題與選項號在 Word 版是分散的圖片與文字方塊，骨架把部分圖片放進題幹 → 依 PDF 裁成五個選項的圖（options_figures）",
+   "第3、5題與選填A、C題 stem、第二大題 stem：規則（一）（二）（三）與各段依 PDF 換行",
+   "選填B題：「a+b+c+d=」在題本印在作答格外面 → 移回題幹，作答格只留⑩⑪",
+   "選填A–C題：作答格依 PDF 圈號 8–13 寫成 template",
+   "第二大題 stem：售價算式的乘號依 PDF 寫進公式"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

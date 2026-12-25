@@ -1,0 +1,926 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "reading_detail",
+ "overview": "這個單元練三件事：回文章找到寫著答案的那一句（細節）、從寫出來的事再往前推一步（推論）、看出 it、them、this 說的是誰或哪件事（指涉）。三種題的共同規則是**答案一定有依據**，指得出文中哪一句才能選。閱讀測驗大部分的分數在這裡，混合題也用同樣的能力。",
+ "exam_focus": "看過 111–115 年試卷：閱讀測驗每年 3 篇，每篇約 290–370 字、4 題，共 12 題 24 分。五年 60 題照本站的分類，**細節題 31 題**（含判斷敘述真假、問原因、排順序、NOT 題，以及每年一題選圖片或地圖），**指涉 7 題，推論 5 題**，另有 2 題問段落或引文的目的、1 題分辨事實與意見；其餘是主旨、結構與字義，另見別的單元。指涉題平均答對率約 49%，是各類中最低的。113 年第 44 題（指涉）與 115 年第 38 題（選航線圖）選某個錯誤選項的人比選正解的還多。常見問法：Which of the following is true …?、What does “them” refer to?、What can be inferred …?、Which is NOT mentioned …?",
+ "prerequisites": [
+  "能找出長句的主詞和動詞（不熟的先看「句子結構」與「子句與關係詞」單元）",
+  "認得 but、however、although、because、instead 等詞的方向（不熟的先看「轉折詞與連貫」單元）",
+  "認得第 1–4 級的常用單字；遇到生字能先猜方向（不熟的先看「從上下文判斷字義」單元）",
+  "能用一句話說出每段在講什麼（不熟的先看「閱讀：主旨與結構」單元）"
+ ],
+ "skills": [
+  {
+   "id": "question_type",
+   "name": "讀題幹、分題型"
+  },
+  {
+   "id": "locate",
+   "name": "用關鍵字回文定位"
+  },
+  {
+   "id": "paraphrase",
+   "name": "認出同義改寫"
+  },
+  {
+   "id": "verify",
+   "name": "逐段核對敘述真假"
+  },
+  {
+   "id": "trap",
+   "name": "拆穿錯誤選項的手法"
+  },
+  {
+   "id": "number_order",
+   "name": "處理數字、時間與順序"
+  },
+  {
+   "id": "not_item",
+   "name": "解 NOT 題"
+  },
+  {
+   "id": "reference",
+   "name": "找出代名詞指的名詞"
+  },
+  {
+   "id": "reference_idea",
+   "name": "看出 this 指的整件事與換名說法"
+  },
+  {
+   "id": "inference",
+   "name": "只推一步的推論"
+  },
+  {
+   "id": "purpose",
+   "name": "判斷作者目的、事實與意見"
+  },
+  {
+   "id": "visual",
+   "name": "把文字對到圖片或地圖"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "五步驟：先回文章，再看選項",
+   "body": "考場上最常見的失分方式是：文章讀完，憑印象在四個選項裡選一個「好像有看過的」。改成照圖中的順序做，**選項放到最後才比**。",
+   "points": [
+    "第 3 步多讀前後各一句，因為答案常分在兩句：前一句說事情，後一句說結果。",
+    "找不到依據時，先刪掉和文章矛盾的，剩下的再回去找，不要從頭重讀整篇。",
+    "時間建議：一篇連題目約 8–9 分鐘；一題卡超過 2 分鐘就先做記號，做完再回來。"
+   ],
+   "skill": "question_type",
+   "figure": {
+    "src": "figures/reading_detail/steps.svg",
+    "alt": "五步驟流程：看題幹分題型、回文章定位、前後各多讀一句、先說出答案、逐項核對依據"
+   },
+   "table": null
+  },
+  {
+   "title": "看題幹，決定要怎麼讀",
+   "body": "不同問法，要做的事不一樣。先認出題型，才知道答案該在一句話裡，還是要合好幾段。",
+   "points": [
+    "題幹有 according to the passage，就算你的常識知道別的答案，也要照文章。",
+    "題幹指定段落時（in the second paragraph），先只看那一段，但代名詞的答案可能在前一段。"
+   ],
+   "skill": "question_type",
+   "figure": null,
+   "table": {
+    "head": [
+     "題幹",
+     "這題在問",
+     "怎麼做"
+    ],
+    "rows": [
+     [
+      "Which … is true?",
+      "敘述真假",
+      "四個選項各找一次依據"
+     ],
+     [
+      "Why did …?／What is the goal of …?",
+      "原因、目的",
+      "找 because、so that、to＋動詞"
+     ],
+     [
+      "Which is NOT mentioned?",
+      "沒寫到的",
+      "有寫的打勾，剩下的就是答案"
+     ],
+     [
+      "What does “it” refer to?",
+      "指涉",
+      "讀前一句，代回去檢查"
+     ],
+     [
+      "What can be inferred?",
+      "推論",
+      "找出一句依據，只推一步"
+     ],
+     [
+      "What field of study does the research belong to?",
+      "把研究內容歸類",
+      "用一句話說出研究在量什麼、問什麼（人的感受與行為、教學、生物、天氣……），再對學科名稱"
+     ],
+     [
+      "Which question can the passage answer?",
+      "文中有沒有這個資訊",
+      "把四個選項當成問題，各回文章找答案，找得到的才留"
+     ],
+     [
+      "In what order …?",
+      "先後順序",
+      "每件事旁邊寫年代"
+     ],
+     [
+      "Which picture／map shows …?",
+      "文字對圖",
+      "把描述列成條件，逐圖刪"
+     ],
+     [
+      "What can we learn from the passage?",
+      "細節或推論都可能",
+      "當成 true 題做"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "定位：用不會被改寫的字去找",
+   "body": "選項裡的一般動詞、形容詞多半換過說法，拿去原文找會找不到。**人名、地名、年代、數字、專有名詞很少換**，用它們找最快。",
+   "points": [
+    "先圈題幹的關鍵字；題幹沒有，就圈選項裡的。",
+    "同一個名字出現好幾次時，要全部看過。115 年第 37 題的正解要合兩個日期：1914 年 8 月出發，1916 年 8 月才救回全員，所以「超過兩年」。",
+    "讀第一遍時，在每段旁邊寫 2–4 個字（例如「發明」「缺點」），回頭找就知道去哪一段。"
+   ],
+   "skill": "locate",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "正解多半是改寫，不是照抄",
+   "body": "選項出現和原文一模一樣的字，不代表它對；正解常是字換過、意思沒變。遇到選項先問：**它說的事，和原文那句是同一件嗎？**",
+   "points": [
+    "換字：換成同義字，或換成範圍較大的類別（shoes、hats 鞋帽 → clothing 衣物）。",
+    "換句型：主動變被動、原因和結果對調位置。",
+    "反說：not easy → difficult；never miss → always attend。",
+    "濃縮：原文兩三句話，選項用一個抽象的字講完。"
+   ],
+   "skill": "paraphrase",
+   "figure": null,
+   "table": {
+    "head": [
+     "文章怎麼寫",
+     "選項可以怎麼說",
+     "改寫方式"
+    ],
+    "rows": [
+     [
+      "He had to sell the farm because he could not pay his debts.（他還不出債，只好賣掉農場）",
+      "Money problems forced him to give up his land.",
+      "換字、換句型"
+     ],
+     [
+      "The museum lets in anyone under twelve for nothing.（博物館讓未滿十二歲的人免費入場）",
+      "Young children do not have to pay to get in.",
+      "換字、反說"
+     ],
+     [
+      "The birds build their nests in the same tree year after year.（鳥每年都在同一棵樹上築巢）",
+      "The birds reuse their nesting place.",
+      "濃縮"
+     ],
+     [
+      "Few guests stayed until the end.（很少客人待到最後）",
+      "Most guests left early.",
+      "反說"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "判斷真假：把選項切成幾段來核對",
+   "body": "一個敘述只要**有一小段錯，整句就錯**。把選項切成「誰／做什麼／對象／時間、地點、原因」，一段一段和原文對。",
+   "points": [
+    "例：原文 The mayor asked two engineers to redesign the bridge in 2015.（市長請兩位工程師重新設計橋。）選項 Two engineers designed the bridge in 2015. 切開核對：engineers ○、2015 ○、designed ×（原文是 redesign「重新設計」，而且只說「請他們做」，沒說做完了）。",
+    "最容易漏看的是主詞和動詞：做事的人換了，或「建議」變成「完成」。",
+    "四個選項都要看完。看到第一個順眼的就選，常會漏掉更準的那個。"
+   ],
+   "skill": "verify",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "錯誤選項的六種手法",
+   "body": "錯誤選項幾乎都從原文的字改出來，所以才會「好像有看過」。認出手法就能說出它錯在哪裡。表中的原文是：Until last year, some of the older nurses taught new staff at the hospital without extra pay.（到去年為止，醫院有些資深護理師無償帶新人。）",
+   "points": [
+    "圖中六題的錯誤選項都吸走四分之一以上的考生，橘色就是那個選項。",
+    "看到自己選的答案和原文用字太像時，再核對一次。",
+    "**訂正時不要只抄答案**，寫三件事：依據是哪一句、我選的選項錯在哪個字、它是六種手法的哪一種。寫滿十題，就看得出自己最常被哪一種騙。"
+   ],
+   "skill": "trap",
+   "figure": {
+    "src": "figures/reading_detail/exam.svg",
+    "alt": "111 年第 36、41 題，113 年第 44 題，114 年第 45 題，115 年第 38、40 題的正解與最多人選的錯誤選項選答率長條圖"
+   },
+   "table": {
+    "head": [
+     "手法",
+     "錯誤選項的樣子",
+     "錯在哪裡"
+    ],
+    "rows": [
+     [
+      "換主角",
+      "New staff taught the older nurses.",
+      "教的人和學的人對調"
+     ],
+     [
+      "換範圍",
+      "All the older nurses taught new staff.",
+      "some 變成 all"
+     ],
+     [
+      "換時間",
+      "Older nurses still teach new staff for free.",
+      "until last year 表示現在不同了"
+     ],
+     [
+      "加因果",
+      "The nurses quit because they were not paid.",
+      "辭職和原因都沒有提到"
+     ],
+     [
+      "說反",
+      "The nurses received extra money for teaching.",
+      "without extra pay 正好相反"
+     ],
+     [
+      "無中生有",
+      "The hospital hired more doctors last year.",
+      "話題有關，文中沒寫"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "盯住「多少」和「多肯定」的字",
+   "body": "選項常只改一個小字，意思就變了。讀到這類字，先圈起來。",
+   "points": [
+    "絕對的字（all、never、only、always、the first、the most）要有原文撐腰才能選。但**不是看到就刪**：原文真的說 the first，它就對。",
+    "文章說 may、might，選項寫成 will 或已經發生，就太肯定了。",
+    "the first … 和 the oldest … still standing 不同：後者只是「現在還在的裡面最老」，115 年第 39 題有 35% 的人在這裡失分。"
+   ],
+   "skill": "trap",
+   "figure": null,
+   "table": {
+    "head": [
+     "字",
+     "真正的意思",
+     "容易誤解成"
+    ],
+    "rows": [
+     [
+      "up to 95%",
+      "最多 95%",
+      "剛好 95%"
+     ],
+     [
+      "almost／nearly half",
+      "快到一半，還沒到",
+      "超過一半"
+     ],
+     [
+      "barely passed",
+      "勉強及格（有過）",
+      "沒有及格"
+     ],
+     [
+      "no more than ten",
+      "最多十個（也常帶「才十個」的語氣）",
+      "超過十個"
+     ],
+     [
+      "not all birds fly",
+      "有些鳥不會飛",
+      "所有的鳥都不會飛"
+     ],
+     [
+      "until 2010",
+      "2010 年以後就不是了",
+      "到現在還是"
+     ],
+     [
+      "not … until 2010",
+      "2010 年才開始",
+      "2010 年就停止了"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "數字、時間與順序：在旁邊寫年代",
+   "body": "文章不一定照時間寫，常先講現在再倒回過去。排順序時，**不要用出現的先後，要在每件事旁邊寫年代或先後**。圖中的四件事出自本單元例題三，文章寫的順序和真正的順序剛好完全相反。",
+   "points": [
+    "倒回去的信號：had＋過去分詞、before、earlier、replaced（取代的東西比較晚出現）、dated from。",
+    "相對時間要自己算：three years later、a century earlier、at the age of 15。",
+    "the 19th century 是 1801–1900 年；in the 1870s 是 1870–1879 年。",
+    "排序題先找最確定的「第一個」或「最後一個」，常能一次刪掉兩個選項。"
+   ],
+   "skill": "number_order",
+   "figure": {
+    "src": "figures/reading_detail/order.svg",
+    "alt": "左欄是短文提到四件事的順序，右欄是依年代排好的順序，用線連起來，兩邊次序相反"
+   },
+   "table": null
+  },
+  {
+   "title": "NOT 題：有寫的打勾，剩下的才是答案",
+   "body": "NOT 題有三個依據、一個沒有依據。把四個選項都回文章找，找到就打勾並記下哪一句。**留下來的選項，通常是「合理但沒寫」的事。**",
+   "points": [
+    "先把題幹的 NOT 圈起來。漏看 NOT 的人，會選到第一個找到依據的選項。",
+    "選項也會改寫：文章寫 bandages and face masks，選項可能寫 medical supplies。找意思，不是找一樣的字。",
+    "例子常藏在同一句的列舉裡（A, B, and C），要讀到句點。",
+    "「沒提到」和「說反了」不同：問 NOT mentioned 找沒寫的；問 NOT true 找和文章矛盾的。"
+   ],
+   "skill": "not_item",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "代名詞：看單複數，代回去，再看意思",
+   "body": "it、they、them、one、those 指的東西，多半在同一句前半或前一句，但**離得最近的名詞不一定對**。選好後一定要代回原句讀一次。",
+   "points": [
+    "第一步看單複數：it 找單數，they／them 通常找複數。例外：不知道性別的一個人也可以用 they，例如 If a student is late, **they** must sign in. they＝a student。",
+    "第二步看位置：前面的動詞後，接人還是接東西？115 年第 40 題講城堡的守軍熟悉樓梯，能很快 retreat up **them**（沿著它們往上退），後面要接能「往上走」的東西，所以是樓梯，不是攻擊的人。",
+    "同一句裡的兩個代名詞可以指不同的東西，要分開看。",
+    "偶爾代名詞在前、名詞在後：When it was finished, the tower was the tallest in the city. 的 it 是 the tower。",
+    "有些 it 沒有指前面任何東西：It is raining.（天氣）、It is hard **to say no**.（it 代替後面的 to say no）。"
+   ],
+   "skill": "reference",
+   "figure": {
+    "src": "figures/reading_detail/reference.svg",
+    "alt": "兩個例句：they 逐一代回三個名詞檢查；This 要代回整件事，不是單一名詞"
+   },
+   "table": null
+  },
+  {
+   "title": "this 常指整件事；同一個東西也會換名字",
+   "body": "句首的 This，或 this＋名詞（this change、this approach），常把**前面一句或好幾句濃縮起來**。英文又不喜歡重複，同一個東西會一直換名字。",
+   "points": [
+    "做法：問「是什麼造成後面這個結果？」把前面濃縮成一句中文，再找選項。",
+    "this＋名詞時，先看那個名詞的種類。113 年第 44 題 this pioneering procedure，procedure 是「做法、手術」，所以要找前面那次手術（植皮），不是找文中那個漁業計畫。這題答對率只有 27%。",
+    "錯誤選項常是：前句的某個名詞、造成的結果、還沒發生的事。",
+    "換名字的例子：the piano → the instrument → the old giant。111 年第 42 題、112 年第 46 題都要選出一整組換名說法；一組裡有一個不對，整組就不對。",
+    "也可以是動作：Is it possible to feed everyone? Scientists hope to make **it** happen. it＝to feed everyone。",
+    "逗號後面的 which 也可以指整句：The road was closed, **which** made us late. which＝道路封閉這件事。"
+   ],
+   "skill": "reference_idea",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "推論：有依據，而且只走一步",
+   "body": "推論題的答案不會直接寫出來，但你說得出「因為文中這句，所以……」。可以用人人都懂的常識當橋（旅館全滿 → 來的人很多）；**要自己補一個文中沒有的原因或事件，就是想太多。**",
+   "points": [
+    "兩種常見的推法：把兩句話合起來；或想「如果這句是真的，還有什麼一定也對？」",
+    "113 年第 42 題：文章說他的水彩是當地第一批彩色圖像，又有同行者拍的照片，合起來可推出彩色照片在當時不普遍。",
+    "常見的錯：用常識代替文章、把可能說成一定、把一個例子說成全部。",
+    "正解的語氣常較保留（may、probably、likely），但這只是參考，仍要找依據。",
+    "進階：把不相鄰的兩段合起來推，或分清楚「可能發生」和「真的發生了」。例題十一兩種都有。",
+    "也會要你**歸類**。114 年第 39 題問文中的研究屬於哪個學門：看研究在問什麼，不看地點和對象。例如研究「教室的顏色會不會讓人更專心」，地點雖然是學校，問的卻是人的注意力和行為，最接近 psychology（心理學），不是 education（教育學）。"
+   ],
+   "skill": "inference",
+   "figure": {
+    "src": "figures/reading_detail/inference.svg",
+    "alt": "同一句原文的四種敘述：文中寫明、推一步、想太多、相反，各附理由"
+   },
+   "table": null
+  },
+  {
+   "title": "作者為什麼寫這句？是事實還是意見？",
+   "body": "問 Why does the author mention／quote …，答案不是那句話的內容，而是**它替哪個論點服務**。論點多半在例子的前一句；前面沒有，就看後一句。",
+   "points": [
+    "例子用來說明，引言用來加強，數字用來證明，對手的看法用來反駁。",
+    "事實可以查證（年代、數量、發生過的事）；意見是評價、預測或希望。111 年第 46 題問哪一個是意見不是事實，正解帶有 may（可能）。",
+    "may、should、the best、I believe 是意見的線索，不是保證，還是要問「查得到嗎？」。「某人在 1990 年說過這句話」查得到，所以是事實，就算他說的內容是意見。"
+   ],
+   "skill": "purpose",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "選圖題：把文字列成條件，一條刪一張",
+   "body": "每年都有一題四張圖選一張（112 年是在同一張地圖上選位置）。**不要先看圖找感覺**，先從文章抄出 2–4 個條件，再逐一刪。",
+   "points": [
+    "外觀題：列出形狀、數量、方向、位置（two arms、on top of、45 degrees）。",
+    "地圖題：在圖上依序點出地名，每一段標方向；最後確認**起點、終點、誰在移動**。",
+    "115 年第 38 題問的是「船」的航線。船沉了以後，船員搭小艇去求救的路不算，有 44% 的人把它算進去。",
+    "英文方向字：off the coast of（在岸外的海上）、via（經由）、round the cape（繞過海角）、inland（往內陸）。"
+   ],
+   "skill": "visual",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "according to the passage",
+   "formula": null,
+   "meaning": "根據本文",
+   "condition": "答案要在文中找得到，不靠自己的常識"
+  },
+  {
+   "term": "It can be inferred that …",
+   "formula": null,
+   "meaning": "可以推論出……",
+   "condition": "文中沒有直接寫，但有依據。作者暗示是 imply／suggest，讀者推論是 infer，題目問法不同，做法一樣"
+  },
+  {
+   "term": "refer to",
+   "formula": null,
+   "meaning": "指的是",
+   "condition": "What does “it” refer to? 是指涉題；be referred to as 是「被稱為」"
+  },
+  {
+   "term": "NOT mentioned／EXCEPT",
+   "formula": null,
+   "meaning": "沒有提到／除了……以外",
+   "condition": "找沒依據的那一個；NOT true 則找和文章矛盾的"
+  },
+  {
+   "term": "be true about／of",
+   "formula": null,
+   "meaning": "關於……，何者正確",
+   "condition": "四個選項都要核對"
+  },
+  {
+   "term": "the former … the latter …",
+   "formula": null,
+   "meaning": "前者……後者……",
+   "condition": "照前面出現的次序對應；respectively（分別地）也是照次序"
+  },
+  {
+   "term": "one／ones",
+   "formula": null,
+   "meaning": "同類的一個／一些",
+   "condition": "不一定是原來那個：My phone broke, so I bought a new one. it 才是同一個"
+  },
+  {
+   "term": "that of／those of",
+   "formula": null,
+   "meaning": "……的（同一類東西）",
+   "condition": "The climate of Taipei is wetter than that of Taichung. that＝the climate"
+  },
+  {
+   "term": "as well as／along with",
+   "formula": null,
+   "meaning": "以及",
+   "condition": "列舉的信號，NOT 題要把後面的項目也算進去"
+  },
+  {
+   "term": "rather than／instead of",
+   "formula": null,
+   "meaning": "而不是",
+   "condition": "後面接的是沒選、不成立的那一個，錯誤選項常拿它來騙人"
+  },
+  {
+   "term": "credit A with B／credit B to A",
+   "formula": null,
+   "meaning": "把 B 歸功於 A",
+   "condition": "The idea is credited to Ms. Lin. 想出點子的是 Ms. Lin"
+  },
+  {
+   "term": "replace／give way to",
+   "formula": null,
+   "meaning": "A replaces B：A 取代 B；A gives way to B：A 被 B 取代",
+   "condition": "兩者方向相反，判斷先後時先看誰是新的"
+  },
+  {
+   "term": "lead to／result from",
+   "formula": null,
+   "meaning": "導致／由……造成",
+   "condition": "A leads to B：A 是因；A results from B：B 是因"
+  },
+  {
+   "term": "not … until",
+   "formula": null,
+   "meaning": "直到……才……",
+   "condition": "It did not open until 2005. 2005 年才開"
+  },
+  {
+   "term": "no longer／used to",
+   "formula": null,
+   "meaning": "不再／以前（現在不同了）",
+   "condition": "選項若寫成現在仍然如此，就錯了"
+  },
+  {
+   "term": "date back to／date from",
+   "formula": null,
+   "meaning": "起源於、可追溯到",
+   "condition": "後面接起源的時間：The temple dates back to 1650. 廟是 1650 年就有的"
+  },
+  {
+   "term": "account for",
+   "formula": null,
+   "meaning": "占（比例）；說明原因",
+   "condition": "看後面：接百分比是「占」，接事情是「說明」"
+  },
+  {
+   "term": "most likely／probably",
+   "formula": null,
+   "meaning": "很可能",
+   "condition": "題幹有這兩個字，多半要推論，選依據最強的"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "【定位與改寫】（內容為假設情境）\nThe town library in Millbrook used to charge ten cents a day for late books. Last year, it dropped the fines altogether. Staff had worried that readers would then keep books forever, but the opposite happened: more than two thousand long-overdue books came back within three months. Many borrowers admitted that they had stayed away because they were embarrassed about the money they owed.\n\nWhy had many borrowers stopped visiting the library?\n(A) They felt ashamed of their unpaid fines.\n(B) They had lost the books they borrowed.\n(C) They were unhappy with the library’s new policy.\n(D) They wanted to keep the books for good.",
+   "figure": null,
+   "steps": [
+    "先確認單字：fine 罰款；drop 取消；overdue 逾期的；admit 承認；embarrassed 不好意思的；owe 欠。",
+    "題幹的 stopped visiting 在文中寫成 stayed away，答案就在最後一句的 because 後面。",
+    "先用中文說：因為欠錢，不好意思來。",
+    "(A) felt ashamed of their unpaid fines：embarrassed → ashamed，the money they owed → unpaid fines，全是改寫，正確。",
+    "(B) 用想像補原因：書逾期很久，就猜書弄丟了。但書後來還回來了。",
+    "(C) 時間弄反：新政策是取消罰款，之後大家反而回來。",
+    "(D) 換主角：keep books forever 是館員擔心的事，不是借書的人不來的原因。"
+   ],
+   "answer": "(A)",
+   "takeaway": "找到 because 後面那句，再找「字不同、意思相同」的選項。出現原文字眼的 (D) 反而是陷阱。",
+   "skill": "paraphrase"
+  },
+  {
+   "stem": "【NOT 題】（內容為假設情境）\nWhen the old bus station in Elmwood was turned into an indoor market, its designers kept as much of the building as they could. The ticket windows are now food stalls, and the passengers’ wooden benches have become dining tables. During the day, sunlight pours in through a new glass roof, so the lamps are rarely switched on. Rain that falls on the roof is stored underground and used to flush the toilets. On weekends, local bands perform where buses used to park.\n\nWhich of the following is NOT mentioned as a way the market saves resources?\n(A) Giving old furniture a new use.\n(B) Using rainwater.\n(C) Relying on natural light.\n(D) Selling food grown nearby.",
+   "figure": null,
+   "steps": [
+    "先確認單字：stall 攤位；bench 長椅；store 儲存；flush 沖（馬桶）；resource 資源。",
+    "圈出 NOT，也圈出範圍：saves resources（節省資源）。",
+    "(A) 長椅變成餐桌 → 有寫，打勾。",
+    "(B) 雨水存起來沖馬桶 → 有寫，打勾。",
+    "(C) 白天靠陽光，很少開燈 → 有寫，打勾。",
+    "(D) 文中有 food stalls，也有 local，但 local 說的是樂團；沒有說食物在附近種植。這是把兩個地方的字拼在一起，所以是答案。"
+   ],
+   "answer": "(D)",
+   "takeaway": "有寫的打勾，剩下的才是答案。沒寫到的選項，常用文中出現過的字拼出來。",
+   "skill": "not_item"
+  },
+  {
+   "stem": "【時間順序】（內容為假設情境）\nThe stone bridge at Carrow is the third bridge to stand at this spot. In 1968, a flood destroyed part of it, and engineers had to turn to the original drawings to repair the damage. Those drawings dated from 1891, the year the stone bridge was built to replace an iron one that had rusted after barely thirty years. Before the iron bridge, travelers had relied on a wooden one, which burned down in 1857.\n\nIn what order did the following events take place?\na. The wooden bridge was lost in a fire.\nb. A flood damaged the stone bridge.\nc. The stone bridge was built.\nd. The iron bridge became badly rusted.\n(A) b → c → d → a\n(B) a → d → c → b\n(C) a → c → d → b\n(D) d → a → c → b",
+   "figure": null,
+   "steps": [
+    "先確認單字：flood 洪水；date from 源自（某年）；rust 生鏽；barely 才、勉強；rely on 依靠。",
+    "每件事旁邊寫年代：b＝1968，c＝1891，a＝1857。",
+    "d 沒有年代，用關係推：石橋蓋來取代（replace）生鏽的鐵橋，所以鐵橋先鏽壞，才蓋石橋，d 在 c 前面。鐵橋又蓋在木橋之後，所以 d 在 a 後面。",
+    "排好：a（1857）→ d（1891 以前）→ c（1891）→ b（1968）。",
+    "(A) 照文章出現的順序排，剛好整個倒過來。",
+    "(C) 看到 replace 卻弄反先後，以為石橋蓋好後鐵橋才生鏽。",
+    "(D) 沒注意 Before the iron bridge，把木橋當成比鐵橋晚。"
+   ],
+   "answer": "(B)",
+   "takeaway": "文章出現的順序不等於時間順序。先寫年代，沒有年代的用 replace、before、had＋過去分詞推。",
+   "skill": "number_order"
+  },
+  {
+   "stem": "【判斷真假】（內容為假設情境）\nHana Reyes opened her bicycle workshop in 2012 in a former bakery. In the first year, she worked alone and barely earned enough to pay the rent. Business picked up only after she began offering free Saturday classes, in which customers learned to fix flat tires themselves. Friends warned that the classes would drive customers away. Instead, people who had learned the basics came back with bigger jobs they could not handle, and they brought their neighbors along. Today the workshop employs six mechanics, four of whom first walked in as Saturday students.\n\nWhich of the following is true about the workshop?\n(A) It did well from the very beginning.\n(B) Customers paid a small fee for the Saturday classes.\n(C) More than half of its mechanics once took the classes.\n(D) Hana’s friends encouraged her to start the classes.",
+   "figure": null,
+   "steps": [
+    "先確認單字：workshop 工作坊；barely 勉強；pick up 好轉；flat tire 爆胎；drive … away 趕走；employ 僱用。",
+    "(A) 原文：第一年勉強付得出房租。barely 是「勉強」，和 did well 相反。選它的人只看到後來生意變好，忽略 from the very beginning。",
+    "(B) 原文是 free Saturday classes。漏看 free，或憑經驗以為上課要錢。",
+    "(C) 六位技師中有四位曾是週六的學生，4/6 超過一半，正確。",
+    "(D) 原文 Friends warned …，是警告會趕走客人，方向相反。"
+   ],
+   "answer": "(C)",
+   "takeaway": "每個選項各找一句原文。正解常把數字換成 more than half、most 這類說法。",
+   "skill": "verify"
+  },
+  {
+   "stem": "【代名詞指名詞】（內容為假設情境）\nVolunteers at a wildlife center feed baby owls with hand puppets shaped like adult birds. The puppets hide the volunteers’ faces, because chicks that get used to people may later fly toward danger without fear. When the chicks are eight weeks old, the volunteers move the birds into a larger cage with branches and tall grass. Live mice are let in at night, and the young owls soon learn to catch **them** without any help.\n\nWhat does “them” refer to?\n(A) Branches.\n(B) Mice.\n(C) Owls.\n(D) Volunteers.",
+   "figure": null,
+   "steps": [
+    "先確認單字：puppet 手偶；chick 幼鳥；cage 籠子；mice 老鼠（mouse 的複數）；owl 貓頭鷹。",
+    "them 是複數，前面有 catch：要找「可以被抓的東西」。",
+    "代回去：the young owls learn to catch the mice，貓頭鷹學會抓老鼠，通順。前半句也說老鼠是特地放進來的。",
+    "(A) 樹枝也是複數，但貓頭鷹不需要學「抓到」樹枝；只看單複數的人會選。",
+    "(C) 離 them 最近，但牠們是抓東西的主詞，不會是自己抓自己（那要用 themselves）。",
+    "(D) 整段一直在講志工，就選了主角；代回去變成貓頭鷹抓志工，不通。"
+   ],
+   "answer": "(B)",
+   "takeaway": "最近的名詞是主詞時，後面的受詞 them 通常不是它。代回去讀一次就知道。",
+   "skill": "reference"
+  },
+  {
+   "stem": "【this 指整件事】（內容為假設情境）\nBy the 1990s, the fishing village of Sorrel Bay had lost most of its young people to the city. With no one left to repair them, the wooden houses along the harbor began to fall apart. In 2009, a retired teacher offered to rent one out for a single coin a month, on condition that the tenant fix the roof within a year. Eleven neighbors soon followed her example. **This** has brought forty new residents, most of them artists and carpenters, to the village.\n\nWhat does “This” refer to?\n(A) The loss of young people.\n(B) The repair work on the harbor.\n(C) The renting out of old houses at a very low price.\n(D) The arrival of artists and carpenters.",
+   "figure": null,
+   "steps": [
+    "先確認單字：harbor 港口；fall apart 崩壞；rent … out 出租；on condition that 條件是；tenant 房客。",
+    "問：是什麼「帶來了四十位新居民」？",
+    "前兩句：老師用一個月一枚硬幣的租金出租房子，十一位鄰居跟著做。濃縮成「很便宜地出租老房子」→ (C)。",
+    "(A) 前面確實提到，但年輕人離開不會帶來新居民，因果相反。",
+    "(B) 租約要求修的是屋頂，不是港口；把 repair 和 harbor 兩個字拼在一起。",
+    "(D) 藝術家和木匠搬來是 This 造成的結果，不是 This 本身。"
+   ],
+   "answer": "(C)",
+   "takeaway": "問自己：是什麼造成後面的結果？把前面一兩句濃縮，再去找選項。",
+   "skill": "reference_idea"
+  },
+  {
+   "stem": "【同一個東西的不同說法】（內容為假設情境）\nThe Lantern, a narrow wooden boat built in 1926, spent forty years carrying letters between the islands of the north coast. Crossing the strait in winter was risky, but the sturdy craft never missed a delivery. When a bridge opened in 1966, the vessel was sold to a farmer, who kept tools in its cabin. Today, after careful repairs, the old lady of the strait is open to the public as a floating museum.\n\nWhich set of words is used to refer to the Lantern?\n(A) boat, craft, vessel, museum\n(B) boat, craft, cabin, museum\n(C) craft, strait, vessel, lady\n(D) boat, bridge, vessel, lady",
+   "figure": null,
+   "steps": [
+    "先確認單字：strait 海峽；sturdy 堅固的；craft 船；vessel 船；cabin 船艙。",
+    "用「它就是 the Lantern 嗎？」一個一個問。",
+    "是的有：boat、craft（船）、vessel（船）、lady（the old lady of the strait 是擬人說法）、museum（現在以博物館的身分開放）。",
+    "(A) 四個都是，正確。",
+    "(B) cabin 是船上的船艙，只是一部分。把「有關」當成「就是」。",
+    "(C) strait 是它航行的海峽。lady 對了，但一組有一個錯就整組錯。不認識 strait 的人容易放過它。",
+    "(D) bridge 是後來取代它工作的橋。"
+   ],
+   "answer": "(A)",
+   "takeaway": "刪去法最快：找到一個不是的，整組就刪。craft 除了「工藝」，也有「船、飛行器」的意思。",
+   "skill": "reference_idea"
+  },
+  {
+   "stem": "【推論】（內容為假設情境）\nEvery weekday at 5:40 a.m., Mr. Ong unlocks his noodle stall at Harbor Station. He has no sign and no website, and he takes only cash. By nine his pots are empty, and he pulls down the shutter. When a food magazine offered to print a full-page story about him last year, he politely asked the reporter to write about someone else. “I can only cook two hundred bowls,” he said. “If more people come, I will simply have to say sorry more often.”\n\nWhat can be inferred about Mr. Ong?\n(A) He makes the best noodles in the city.\n(B) He does not feel the need for more customers.\n(C) He is going to hire someone so that he can cook more.\n(D) He was upset by what the magazine had written about him.",
+   "figure": null,
+   "steps": [
+    "先確認單字：stall 攤位；shutter 鐵捲門；politely 有禮貌地；bowl 碗。",
+    "找依據：他婉拒報導，理由是只煮得出兩百碗，人多了只能一直道歉。",
+    "推一步：現在的客人就夠了，不想要更多 → (B)。",
+    "(A) 每天賣完、有雜誌想報導，就推成「全市最好」。文中沒有和別家比較，想太多。",
+    "(C) 從「煮不夠」自己接上「請人幫忙」。文中沒有這個打算，他的態度是維持現狀。",
+    "(D) 看到拒絕就以為生氣。他是 politely 拒絕，而且那篇報導根本沒寫成。"
+   ],
+   "answer": "(B)",
+   "takeaway": "推論題也要指得出句子。說得出「因為他說……，所以……」才選。",
+   "skill": "inference"
+  },
+  {
+   "stem": "【選地圖】（內容為假設情境）\nIn June, scientists on Kellan Island fitted a green turtle named Nori with a small tracking tag and released her at Dawn Beach, on the island’s east coast. Instead of heading straight out to sea, Nori stayed close to the shore. She swam north, rounded the cape at the top of the island, and then followed the west coast all the way down to Moss Bay. There, after nineteen days, the signal stopped moving: the tag had come loose and was resting on the seabed. In August, a crew from Port Hale, on the south coast, caught the tag in their net and carried it home. That is why the last dot on the scientists’ map lies in Port Hale, a place Nori may never have visited.\n\nWhich map shows the route Nori took while she was wearing the tag?（○ 是起點，× 是終點）",
+   "figure": {
+    "src": "figures/reading_detail/map.svg",
+    "alt": "同一座島的四張地圖 (A) 到 (D)，標有 Dawn Beach、Moss Bay、Port Hale 與北方，各畫一條不同的路線"
+   },
+   "steps": [
+    "先確認單字：tag 追蹤器；release 放走；cape 海角；signal 訊號；come loose 鬆脫；seabed 海底。",
+    "圈出題目的條件：Nori 的路線、while she was wearing the tag（還戴著追蹤器的時候）。",
+    "列條件：起點 Dawn Beach（東岸）→ 往北 → 繞過島北端的海角 → 沿西岸南下 → 終點 Moss Bay，追蹤器在這裡脫落。",
+    "(B) 四個條件都符合。",
+    "(A) 終點畫到 Port Hale。那一段是漁船帶著追蹤器走的，不是海龜游的，移動的主角換了。",
+    "(C) 起點、終點都對，但從南邊繞，和 swam north 相反。",
+    "(D) 只讀到 rounded the cape 就停，漏掉後半句 followed the west coast。"
+   ],
+   "answer": "(B)",
+   "takeaway": "地圖題核對三件事：起點和終點、每段方向、移動的是誰。",
+   "skill": "visual"
+  },
+  {
+   "stem": "【整組練習一】建議先自己做，限時 9 分鐘。\nLook at almost anything in your room—your sneakers, your desk lamp, your phone—and chances are that it once crossed an ocean in a steel box. The shipping container has no engine, no screen, and no moving parts except its doors, yet few inventions have done more to change the way the world trades.\n\nUntil the 1950s, loading a ship was slow, back-breaking work. Sacks, barrels, and wooden crates were carried aboard piece by piece by large teams of dockworkers. A vessel could spend as much time tied up in port as it did at sea, and goods were often damaged or stolen along the way. Malcom McLean, an American who ran a trucking company, saw a simpler way: lift the whole truck body, without its wheels, onto the ship. In April 1956, the Ideal X, an old oil tanker he had rebuilt, left New Jersey with fifty-eight metal boxes on deck. When it reached Houston, trucks were waiting to carry **them** off to customers. Loading loose cargo by hand had cost nearly six dollars a ton; with the new method, the figure fell to less than twenty cents.\n\nThe idea did not conquer the world overnight. At first, shipping companies used boxes of different sizes, which meant that one firm’s containers often did not fit on another’s ships. Only after international standards were agreed on, beginning in the late 1960s, could the same box travel easily by ship, train, and truck without being opened on the way.\n\n**The change** created losers as well as winners. Cranes now did in hours what had once taken days, and thousands of dockworkers lost their jobs. Old ports in the middle of crowded cities, such as San Francisco, had little room for cranes and rows of boxes, and much of their business moved to places like Oakland, across the bay, where land was easier to find. Shoppers, by contrast, gained. With shipping so cheap, a factory no longer needed to be near its customers, and a T-shirt could be sewn on one continent and sold on another. The plain steel box may be the least noticed traveler on the planet, but it has redrawn the map of world trade.\n\n1. What does “them” in the second paragraph refer to?\n(A) The boxes.\n(B) The customers.\n(C) The trucks.\n(D) The wheels.\n\n2. Which of the following statements is true?\n(A) The Ideal X was newly built to carry containers.\n(B) At first, containers from different companies were all the same size.\n(C) San Francisco had more open land for containers than Oakland.\n(D) Loading by hand cost over twenty times as much per ton as loading containers.\n\n3. What does “The change” in the last paragraph refer to?\n(A) The agreement on container sizes.\n(B) The spread of container shipping.\n(C) The move of factories to other continents.\n(D) The loss of jobs at the docks.\n\n4. Which of the following can be inferred from the passage?\n(A) McLean’s trucking company closed after 1956.\n(B) Most dockworkers found new jobs in Oakland.\n(C) Containers made it harder to steal goods on the way.\n(D) Goods are now made close to where they are sold.",
+   "figure": null,
+   "steps": [
+    "先確認單字：crate 木箱；dockworker 碼頭工人；tanker 油輪；cargo 貨物；conquer 征服；standard 標準；crane 起重機。",
+    "**第 1 題 → (A)**。卡車在休士頓等著把什麼載走？船上運來的五十八個金屬箱子。(C) 離得最近，但 trucks 是載東西的主詞。(B) customers 是送達的對象，代回去變成「把顧客載給顧客」。(D) 前面說車身是 without its wheels 吊上船的，輪子不在船上。",
+    "**第 2 題 → (D)**。人工約 6 美元，貨櫃不到 0.2 美元，6 ÷ 0.2 = 30，所以超過二十倍。(A) 是改裝的舊油輪（old … rebuilt）。(B) 說反：一開始尺寸不同。(C) 兩個地方對調：Oakland 才有土地。",
+    "**第 3 題 → (B)**。這一段接著說起重機取代人力、港口搬家、運費變便宜，這些是整個「貨櫃運輸普及」造成的，所以要濃縮第二、三段。(A) 是上一段最後談到的事，離得最近，但只統一尺寸說明不了起重機取代人力，它只是普及的一個條件。(C)(D) 都是這個改變造成的結果，寫在後面。",
+    "**第 4 題 → (C)**。把兩處合起來：以前貨物一件件搬，常被偷；後來箱子可以一路不打開。推一步：路上比較難偷。(A) 文中沒有提到他的公司後來怎樣。(B) 搬到 Oakland 的是港口的生意，不是工人。(D) 和 no longer needed to be near its customers 相反。"
+   ],
+   "answer": "1. (A)　2. (D)　3. (B)　4. (C)",
+   "takeaway": "The change、this approach 這種「概括名詞」，要看後面整段在談什麼的影響，不能只抓上一句。",
+   "skill": "verify"
+  },
+  {
+   "stem": "【整組練習二，較難】建議先自己做，限時 10 分鐘。\nIn 1877, the Italian astronomer Giovanni Schiaparelli drew a map of Mars that showed a network of thin, dark lines. He called them “canali,” an Italian word for channels of any kind. In English, however, the word was widely turned into “canals,” and the difference mattered: a channel needs only nature, while a canal needs a builder.\n\nNo one took the idea further than Percival Lowell, a wealthy American who set up an observatory in Arizona in 1894. In three books, he described a dying civilization that was bringing water from the icy poles to its drying fields. The public was thrilled. Many astronomers were not, for they had looked for the lines and could not find them.\n\nIn 1903, the astronomer Edward Maunder and a school principal, J. E. Evans, published the results of a simple test. They had asked schoolboys to copy a picture of Mars. It contained small dots and patches, but no canals. Yet boys who sat far enough away joined the scattered marks into neat lines. **This** suggested that an honest observer could draw canals that were not there. Lowell was not impressed. The test, he replied, showed only what might be happening at the telescope, not what actually was. It was a fair point, but it did nothing to prove that the canals were real.\n\nWhat the debate needed was a better view. In 1909, Eugène Antoniadi observed Mars through the largest telescope in Europe, at a time when the air was unusually still. Where others had drawn lines, he saw irregular natural detail. Even so, a map printed in the United States as late as 1962 still showed canals. Three years later, the spacecraft Mariner 4 flew past the planet. Its pictures covered only about one percent of the surface, but they showed craters, not canals. Lowell had died in 1916, a believer to the end. His observatory has lasted better than his theory: in 1930, it was there that Pluto was discovered.\n\n1. What does “This” in the third paragraph refer to?\n(A) The picture of Mars had no canals in it.\n(B) The boys were seated at different distances.\n(C) Distant viewers drew lines that the picture did not contain.\n(D) Lowell refused to accept the results of the test.\n\n2. What did Lowell mean by his reply to the test?\n(A) Showing that a mistake is possible does not show that it was made.\n(B) Schoolboys are less careful than trained astronomers.\n(C) The picture given to the boys was not a true copy of Mars.\n(D) The test had proved that the canals on Mars were real.\n\n3. Which of the following is true according to the passage?\n(A) Schiaparelli’s term showed that he thought the lines had been dug.\n(B) Maps of Mars stopped showing canals because of Antoniadi’s work.\n(C) Mariner 4 took pictures of most of the surface of Mars.\n(D) Lowell did not live to see the pictures taken by Mariner 4.\n\n4. Which of the following can be inferred from the passage?\n(A) Lowell knew that the lines he described did not exist.\n(B) A telescope that does not show fine detail may make spots look like lines.\n(C) Lowell was running the observatory when Pluto was found.\n(D) Most astronomers believed in the canals until 1965.",
+   "figure": null,
+   "steps": [
+    "先確認單字：astronomer 天文學家；observatory 天文台；civilization 文明；patch 斑塊；scattered 分散的；irregular 不規則的；crater 坑洞。",
+    "**第 1 題 → (C)**。問：什麼事「顯示誠實的人也可能畫出不存在的運河」？是前一句整件事：坐得夠遠的男孩把分散的點連成線。(A) 只是實驗的條件，光是圖上沒有運河，看不出人會畫錯。(B) 也是條件，少了「畫出線」這個結果。(D) 是後面才發生的事。",
+    "**第 2 題 → (A)**。依據是 showed only what **might be** happening …, not what **actually was**：實驗證明「有可能看錯」，沒有證明「天文學家真的看錯了」。(B)(C) 都是聽起來合理的反駁，但文中的 Lowell 沒有這樣說，是讀者替他補的。(D) 文章接著說這個回答 did nothing to prove that the canals were real，他也沒說實驗證明了運河存在。",
+    "**第 3 題 → (D)**。合兩個年代：Lowell 1916 年過世；Mariner 4 是 1962 年的 three years later，也就是 1965 年。(A) canali 可以指任何一種水道，看不出他認為是挖出來的。(B) Even so 後面說 1962 年的地圖還有運河。(C) only about one percent，只拍到約百分之一。",
+    "**第 4 題 → (B)**。合第三、四段：男孩坐遠了、看不清細節，就把點連成線；Antoniadi 用更大的望遠鏡、空氣又穩定，別人畫線的地方他看到的是不規則的細節。兩件事指向同一個解釋：看不清楚時，點會像線。選項用 may，沒有說得太滿。(A) 和 a believer to the end 矛盾，他是真的相信。(C) Pluto 1930 年才發現，他 1916 年已過世。(D) 文中沒說大多數人相信，第二段反而說許多天文學家找不到那些線；1965 年是照片拍到的年份，不是大家改變想法的年份。"
+   ],
+   "answer": "1. (C)　2. (A)　3. (D)　4. (B)",
+   "takeaway": "難的地方不在單字，在分清楚「條件和結果」、「可能和真的」，並把不相鄰的兩段合起來。選項聽起來有道理時，問一句：這是文章說的，還是我替他說的？",
+   "skill": "inference"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "讀完整篇，不回文章，憑印象選。",
+   "why": "以為讀過就記得，又怕時間不夠。錯誤選項都用文中的字寫成，印象最容易被騙。",
+   "right": "題目要能指出依據在哪一句。定位只看一兩句，比重讀整篇快。"
+  },
+  {
+   "wrong": "選項的字和原文一樣，就選它。",
+   "why": "把「看過這個字」當成「意思相同」。",
+   "right": "核對主詞、動詞、對象和時間。正解多半換過說法，字越像越要多看一眼。"
+  },
+  {
+   "wrong": "選項是真的、合理的，所以選。",
+   "why": "用自己的常識作答，忘了題目問的是 according to the passage。",
+   "right": "文章沒寫、也推不出來的，再有道理都不選。"
+  },
+  {
+   "wrong": "代名詞就是指離它最近的名詞。",
+   "why": "這個方法有時會對，就當成規則。115 年第 40 題的 them 有 32% 的人選 attackers，正解 stairs 只有 38%。",
+   "right": "先看單複數，再看前面的動詞或介系詞後面能接什麼，最後代回去。"
+  },
+  {
+   "wrong": "句首的 This 指前一句的某個名詞。",
+   "why": "習慣把 this 當成「這個東西」。",
+   "right": "問「是什麼造成後面的結果？」把前一兩句濃縮成一件事。"
+  },
+  {
+   "wrong": "推論題就是要想得深一點，所以選文中沒寫、聽起來最有道理的。",
+   "why": "把「推論」當成「發揮想像」。",
+   "right": "推論只走一步，而且說得出「因為文中這句，所以……」。"
+  },
+  {
+   "wrong": "推論題的選項在文中找不到，就全部刪掉。",
+   "why": "把推論題當成細節題找原句。",
+   "right": "找的是依據，不是原句。先刪掉和文章矛盾的，再看哪一個能由一兩句話推出來。"
+  },
+  {
+   "wrong": "文章先寫的事先發生。",
+   "why": "中文故事多半照時間說，英文說明文常先講結果再倒回去。",
+   "right": "在每件事旁邊寫年代；看 had＋過去分詞、before、replace 判斷先後。"
+  },
+  {
+   "wrong": "看到 the first、only、all 就刪掉。",
+   "why": "聽過「絕對的字都是錯的」這種口訣。",
+   "right": "回去看原文。原文真的這樣說，它就對；原文是 some、one of the first，才是錯的。"
+  },
+  {
+   "wrong": "NOT 題選了第一個在文中找到的選項。",
+   "why": "做到一半忘了題目問的是「沒有提到的」。",
+   "right": "先圈 NOT，四個選項旁邊各寫 ○ 或 ×，最後選 ×。"
+  },
+  {
+   "wrong": "地圖題把文中提到的地方全部連起來。",
+   "why": "以為每個地名都是路線的一部分，沒注意換了移動的人。115 年第 38 題有 44% 的人把船員求救的路也當成船的航線。",
+   "right": "先問題目要誰的路線、到什麼時候為止，再畫。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "題幹是 Which of the following is NOT true?，要找哪一種選項？",
+   "a": "和文章內容矛盾的那一個。",
+   "why": "NOT mentioned 找沒寫的，NOT true 找說錯的。",
+   "skill": "not_item"
+  },
+  {
+   "q": "回文章找答案時，圈哪些字最好找？",
+   "a": "人名、地名、年代、數字、專有名詞。",
+   "why": "這些字很少被改寫。",
+   "skill": "locate"
+  },
+  {
+   "q": "原文 Few seats were empty. 選項 The hall was almost full. 對嗎？",
+   "a": "對。",
+   "why": "few（很少）空位＝幾乎坐滿，是反說的改寫。",
+   "skill": "paraphrase"
+  },
+  {
+   "q": "原文 Leo was asked to lead the team, but he turned down the offer. 選項 Leo became the team leader. 對嗎？",
+   "a": "錯。",
+   "why": "turned down 是「拒絕」。只讀前半句會上當。",
+   "skill": "verify"
+  },
+  {
+   "q": "原文 Some doctors suggest a short nap after lunch. 選項 Doctors agree that a nap after lunch is necessary. 錯在哪裡？",
+   "a": "some 變成全部，suggest（建議）變成 necessary（必須）。",
+   "why": "範圍和肯定程度都被加強了。",
+   "skill": "trap"
+  },
+  {
+   "q": "原文 The oldest clock still working in the town was made in 1702. 可以說它是鎮上第一座鐘嗎？",
+   "a": "不行。",
+   "why": "只說「還在走的裡面最老」，更早的可能已經壞了。",
+   "skill": "trap"
+  },
+  {
+   "q": "The shop did not open on Sundays until 2015. 2018 年的星期天有開嗎？",
+   "a": "有，2015 年起星期天才開（文中沒有說後來又改變）。",
+   "why": "not … until＝直到……才……。",
+   "skill": "number_order"
+  },
+  {
+   "q": "In 1990 the school moved; ten years earlier, it had added a pool. 泳池哪一年蓋的？",
+   "a": "1980 年。",
+   "why": "earlier 往前算；had added 也表示比搬家早。",
+   "skill": "number_order"
+  },
+  {
+   "q": "LED lamps replaced gas lamps in the park. 哪一種燈先用？",
+   "a": "gas lamps（煤氣燈）。",
+   "why": "A replaces B：A 是新的，B 是舊的。",
+   "skill": "number_order"
+  },
+  {
+   "q": "The cats knocked over the vases because they were fighting. they 指誰？",
+   "a": "the cats。",
+   "why": "會打架的是貓；換成花瓶，意思不通。離得最近的名詞不一定對。",
+   "skill": "reference"
+  },
+  {
+   "q": "The farmers washed the carrots and sold them at the market. them 指什麼？",
+   "a": "the carrots。",
+   "why": "sold 的對象是紅蘿蔔，farmers 是賣東西的人。",
+   "skill": "reference"
+  },
+  {
+   "q": "My umbrella broke, so I borrowed one from Amy. one 指原來那把傘嗎？",
+   "a": "不是，是另一把傘。",
+   "why": "one 指同類的一個；it 才指同一個。",
+   "skill": "reference"
+  },
+  {
+   "q": "Tickets went on sale at noon and sold out in six minutes. This surprised even the band. This 指什麼？",
+   "a": "票六分鐘就賣完這件事。",
+   "why": "讓樂團驚訝的是整件事，不是 tickets 這個名詞。",
+   "skill": "reference_idea"
+  },
+  {
+   "q": "題目問 this method 指什麼，選項有一個人名、一個地點、一種做法，先看哪一個？",
+   "a": "做法。",
+   "why": "this 後面的名詞已經告訴你種類，method 是方法。",
+   "skill": "reference_idea"
+  },
+  {
+   "q": "The bus broke down, which made Nina miss her exam. which 指什麼？",
+   "a": "公車拋錨這件事。",
+   "why": "害她錯過考試的是整件事，不是 the bus 這個名詞。逗號後的 which 可以指前面整句。",
+   "skill": "reference_idea"
+  },
+  {
+   "q": "原文 Every hotel in town was full that weekend. 能推出 The town had many visitors that weekend. 嗎？",
+   "a": "可以。",
+   "why": "全部客滿，所以外地人很多，只推一步。",
+   "skill": "inference"
+  },
+  {
+   "q": "原文 Every hotel in town was full that weekend. 能推出 The hotels were cheap. 嗎？",
+   "a": "不行。",
+   "why": "客滿的原因可能很多，文中沒有提到價格。",
+   "skill": "inference"
+  },
+  {
+   "q": "原文 She closed the letter without reading the last page. 能推出 The letter made her angry. 嗎？",
+   "a": "不行。",
+   "why": "沒讀完的原因文中沒說，生氣是自己補的。",
+   "skill": "inference"
+  },
+  {
+   "q": "The Pacific is the largest ocean. 和 The Pacific is the most beautiful ocean. 哪一句是意見？",
+   "a": "第二句。",
+   "why": "大小可以測量查證，美不美是個人評價。",
+   "skill": "purpose"
+  },
+  {
+   "q": "段落說 Small changes can save a lot of water. For example, one hotel … 作者為什麼提到旅館？",
+   "a": "用來說明「小改變能省很多水」。",
+   "why": "例子替前面的論點服務，目的題要選那個論點。",
+   "skill": "purpose"
+  },
+  {
+   "q": "The old school lies just south of the river, facing the bridge. 學校在河的北邊還是南邊？",
+   "a": "南邊。",
+   "why": "south of the river＝在河的南方。",
+   "skill": "visual"
+  },
+  {
+   "q": "The ship sailed from Oslo to Lisbon via London. 終點是哪裡？",
+   "a": "Lisbon（里斯本）。",
+   "why": "via 是「經由」，London 是中途站。",
+   "skill": "visual"
+  },
+  {
+   "q": "題幹有 most likely 或 inferred，答案會照抄原文嗎？",
+   "a": "通常不會，要根據線索推一步。",
+   "why": "這兩個字表示文章沒有直接寫。",
+   "skill": "question_type"
+  },
+  {
+   "q": "選項前半句對、後半句錯，算對還是錯？",
+   "a": "錯。",
+   "why": "敘述的每一段都要成立，有一段錯就整句錯。",
+   "skill": "verify"
+  }
+ ],
+ "last_minute": [
+  "每個答案都要能指出「文中哪一句」。",
+  "用人名、年代、地名定位，前後各多讀一句。",
+  "true 題切開核對：誰、做什麼、對象、時間、範圍。",
+  "it、them 先看單複數，再代回去；最近的名詞不一定對。",
+  "This 常是整件事：問「什麼造成後面的結果？」",
+  "推論只走一步；沒依據、要自己補故事的不選。",
+  "圈出 NOT；有寫的打勾，剩下的才是答案。",
+  "地圖題核對起點、終點、方向，還有移動的是誰。"
+ ],
+ "sources": [
+  "111–115 學年度學科能力測驗英文考科試題、選擇題答案與各選項選答率（官方公布）；題型數量為本站分類後自行統計",
+  "十二年國民基本教育課程綱要語文領域－英語文，學習表現 3-Ⅴ-13、3-Ⅴ-14、9-Ⅴ-1",
+  "火星「運河」（1903 年實驗的座位距離各資料寫得不詳細，短文只寫「坐得夠遠」）：https://en.wikipedia.org/wiki/Martian_canals 、https://en.wikipedia.org/wiki/Percival_Lowell 、https://en.wikipedia.org/wiki/Mariner_4 、https://www.skeptic.org.uk/1991/01/from-the-archive-martian-waterways-the-story-of-the-canals-of-mars/ （2026-12-24 查閱）",
+  "貨櫃運輸：https://en.wikipedia.org/wiki/Malcom_McLean 、https://en.wikipedia.org/wiki/Containerization （2026-12-24 查閱）"
+ ]
+}

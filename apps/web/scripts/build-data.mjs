@@ -17,15 +17,19 @@
  *   data/bank/topic-plan*.json             題庫的主題規劃（自組模擬考的主題鍵；可以不存在）
  *   data/sources.json                      題目來源登記（本站題庫與出版社的出處句、授權範圍、到期日；可以不存在＝只有本站題庫）
  *   data/publisher/{來源}/v1/…             出版社模考的正規化檔（gsat-pub/v1；可以不存在，docs/design/weak-paper.md §8.4）
+ *   data/subjects/                         單元：{科目}/ 的 units.json、review/、bank-src/、figures/、runs/，complete.json（標成寫完的單元）、unit-map.json（歷屆試題標籤 → 單元）、hint-review.json（人看過的提示）
  *   data/zh-writing/prompts.json           國寫範文獨立頁的歷屆國寫題目（111–115 每年知性、情意各一；gsat-zh-writing-prompts/v1）
  *   data/exams/parsed-math/*.json          數學歷屆試題（學測、分科測驗）（gsat-math-exam/v1，docs/math-exam-json-schema.md）；圖在 data/exams/figures-math/
  *   data/exams/math-solutions/{id}.json    數學本站詳解（另一條流程產生；可以不存在＝該卷顯示「詳解準備中」）
  *   data/exams/math-manifest.json          數學官方檔案清單（試題、答案、答題卷的官方網址）
  *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
+ *   data/foundation/unit-links.json        單元 → 先備的基礎能力（可以不存在）
  *   data/exams/social-solutions/{id}.json  社會科本站詳解（gsat-social-solutions/v1，docs/social-solutions-guide.md；可以不存在）
  *   data/exams/social-units.json           社會科詳解的單元清單
  *   data/exams/parsed-science/*.json       自然科歷屆試題（學測自然與分科物理、化學、生物；gsat-science-exam/v1，docs/science-exam-json-schema.md）；
  *                                          圖在 data/exams/figures-science/，本站詳解在 data/exams/science-solutions/{id}.json
+ *   data/exams/parsed-chinese/*.json       學測國綜歷屆試題（gsat-chinese-exam/v1，docs/chinese-exam-json-schema.md）；圖在 data/exams/figures-chinese/，
+ *                                          本站詳解在 data/exams/chinese-solutions/{id}.json，選文的作者在 chinese-passages.json，下架的選文在 chinese-unpublish.jsonl
  *   （新增輸入路徑時，根目錄 vercel.json 的 ignoreCommand 要一起加，否則只改那個路徑的提交不會重新建置；
  *    Vercel 限制 ignoreCommand 最多 256 字，超過時部署一建立就失敗，路徑太多就改列上層目錄）
  *
@@ -54,13 +58,18 @@
  *                        規則在 scripts/lib/item-sources.mjs（docs/design/weak-paper.md §8.3、§7.6）
  *   teach/english.json   聊天教學的候選索引：可以在對話裡當場作答的英文單選題（題號代號、技能、考的字、答對率；不含題目文字），
  *                        規則在 scripts/lib/teach-index.mjs（docs/design/chat-teaching.md），型別在 packages/shared/src/chat-teach.ts
- *   math/index.json、math/{id}.json、math/units.json（依單元練習的題目索引）、math/solutions/{id}.json、math/figures/{id}/*.png
+ *   math/index.json、math/{id}.json、math/units.json（依主題挑歷屆題的題目索引）、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
  *   social/index.json、social/{id}.json、social/solutions/{id}.json、social/units.json、social/unit-items.json、social/figures/{id}/*
  *                        學測社會科歷屆試題：卷子摘要、卷子內容、本站詳解、單元清單、每題的單元與圖檔。規則在 scripts/lib/social-data.mjs；前端型別在 packages/shared/src/social-exam.ts
  *   science/index.json、science/{id}.json、science/solutions/{id}.json、science/figures/{id}/*
  *                        自然科歷屆試題：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/science-data.mjs；前端型別在 src/features/science/data.ts
+ *   chinese/index.json、chinese/{id}.json、chinese/solutions/{id}.json、chinese/search.json、chinese/figures/{id}/*
+ *                        國綜歷屆試題：卷子摘要、卷子內容、本站詳解、全文搜尋與圖檔。規則在 scripts/lib/chinese-data.mjs；前端型別在 src/features/chinese/data.ts
+ *   units/index.json、terms.json、by-bank.json、by-paper/{卷子}.json、{科}/{單元}/review.json、bank.json、more.json、units/figures/{科}/{單元}/*.svg
+ *                        單元：清單與狀態、名詞索引、題庫練習與歷屆試題對到哪些單元、每個單元的複習內容、題庫、歷屆題連結與圖。
+ *                        規則在 scripts/lib/units-data.mjs、tutor-data.mjs；前端型別在 src/data/units.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *
@@ -91,11 +100,9 @@ import { FONTS_DIR, bankPrintableCoverage, checkFontCoverage, vocabPrintableCove
 import {
   BANK_SELECT_SCRIPT,
   BankSelectError,
-  OFFICIAL_RUN_WORDS,
   PUBLISHER_SKIP_REASON_LABELS,
   readUnpublish,
   selectPublisherGroups,
-  wordRuns,
 } from '../../../packages/shared/scripts/bank-select.mjs';
 import { BANK_DATA_SCRIPT, BankDataError, SKIP_REASON_LABELS, buildBankData, practiceGroupPath, publisherAnswerKey } from './lib/bank-data.mjs';
 import {
@@ -112,9 +119,13 @@ import {
 import { BANK_MOCK_LETTERS_SCRIPT } from './lib/bank-mock-letters.mjs';
 import { BANK_MOCK_POOL_SCRIPT, BankMockPoolError, MOCK_POOL_PATH, buildMockPool, mockPoolLogLines, readTopicPlans } from './lib/bank-mock-pool.mjs';
 import { BANK_MOCK_THEMES_SCRIPT } from './lib/bank-mock-themes.mjs';
+import { CHINESE_DATA_SCRIPT, ChineseDataError, buildChineseData } from './lib/chinese-data.mjs';
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
 import { SCIENCE_DATA_SCRIPT, ScienceDataError, buildScienceData } from './lib/science-data.mjs';
 import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
+import { UnitsDataError, buildUnitsData } from './lib/units-data.mjs';
+import { jsonProblem } from './lib/json-error.mjs';
+import { OFFICIAL_TEXT_SCRIPT, STRIPPED_QUESTION_FIELDS, TRANSLATION_STRIPPED_FIELDS, isExamFile, officialTextProblems, officialTranslationTexts, safePatterns } from './lib/official-text.mjs';
 import { BANK_PAPER_SKILLS_SCRIPT, PAPER_SKILLS_PATH, buildPaperSkills } from './lib/bank-paper-skills.mjs';
 import { TEACH_INDEX_MAX_BYTES, TEACH_INDEX_PATH, TEACH_INDEX_SCRIPT, buildTeachIndex } from './lib/teach-index.mjs';
 import { SCORE_SCALES_SCRIPT, ScoreScalesError, buildScoreScales } from './lib/score-scales.mjs';
@@ -174,12 +185,23 @@ const MATH_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'math-solutions');
 const MATH_MANIFEST_FILE = path.join(DATA_DIR, 'exams', 'math-manifest.json');
 /** 學測社會科歷屆試題（docs/social-exam-json-schema.md）。 */
 const SOCIAL_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-social');
+/** 單元的內容、對照表與人看過的提示（docs/design/one-study.md §5.3）。環境變數 GSAT_SUBJECTS_DIR 可以改指到別的目錄（例如內容還在另一個工作目錄時的預覽）。 */
+const SUBJECTS_DIR = process.env.GSAT_SUBJECTS_DIR ? path.resolve(process.env.GSAT_SUBJECTS_DIR) : path.join(DATA_DIR, 'subjects');
 /** 社會科本站詳解（陸續寫入，可以不存在）與單元清單（docs/social-solutions-guide.md）。 */
 const SOCIAL_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'social-solutions');
 const SOCIAL_UNITS_FILE = path.join(DATA_DIR, 'exams', 'social-units.json');
 /** 自然科歷屆試題與本站詳解（docs/science-exam-json-schema.md）。 */
 const SCIENCE_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-science');
 const SCIENCE_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'science-solutions');
+/** 國綜歷屆試題、本站詳解、選文的作者與下架清單（docs/chinese-exam-json-schema.md、docs/design/chinese.md）。 */
+const CHINESE_PARSED_DIR = path.join(DATA_DIR, 'exams', 'parsed-chinese');
+const CHINESE_SOLUTIONS_DIR = path.join(DATA_DIR, 'exams', 'chinese-solutions');
+const CHINESE_PASSAGES_FILE = path.join(DATA_DIR, 'exams', 'chinese-passages.json');
+const CHINESE_UNPUBLISH_FILE = path.join(DATA_DIR, 'exams', 'chinese-unpublish.jsonl');
+/** 單元對照歷屆試題用的目錄。 */
+const EXAMS_DIR = path.join(DATA_DIR, 'exams');
+/** 基礎能力（還沒有這個資料夾時，單元頁只列先備觀念）。 */
+const FOUNDATION_DIR = path.join(DATA_DIR, 'foundation');
 /** 寫作題庫的 SVG 清理（版本雜湊用：清理規則改了，輸出就可能改變）。 */
 const SVG_SANITIZE_SCRIPT = path.join(REPO_ROOT, 'packages', 'shared', 'scripts', 'svg-sanitize.mjs');
 /** PDF 字型的缺字檢查（版本雜湊用：自組模擬考的組卷池依它判斷題本缺字的題組）。 */
@@ -216,35 +238,10 @@ const QUESTION_MODES = new Set([
 ]);
 
 /**
- * 試題檔中不輸出的小題欄位。
- * scoring_notes 是大考中心非選擇題評分原則的逐字全文：04 文件 §4 判斷評分原則受著作權保護，
- * 「不轉載全文……App 內只摘要重點並附連結」。前端改用 official_files 連到官方評分原則 PDF。
- */
-const STRIPPED_QUESTION_FIELDS = ['scoring_notes'];
-
-/**
- * 中譯英（mode: translation）小題另外不輸出的欄位：大考中心的官方參考譯文與其整理形式。
- * 站主決定 D8（docs/ROADMAP.md 決策表）：公開網站不顯示官方中譯英參考譯文（著作權風險，04 文件 §4.3），
- * 只顯示本站自撰的譯文並附官方評分原則連結。靜態檔任何人都下載得到，所以不能只在畫面上藏起來，資料檔本身就不能有。
- * 原始資料 data/exams/parsed 照舊保留，之後只在後端當 AI 批改的參考。
- * 選擇題代號答案、混合題填充／簡答的官方答案不受影響（題目本身的一部分，且多為一兩個字）。
- */
-const TRANSLATION_STRIPPED_FIELDS = ['answer', 'accepted_answers', 'answer_segments', 'answer_variants', 'answer_is_composite'];
-
-/** 官方譯文比對的最短長度：太短的片段（"Scientists are"）可能正常出現在別處，比對只會誤判。 */
-const OFFICIAL_TRANSLATION_MIN_MATCH = 20;
-
-/**
  * 中譯英小題的 tags 裡不輸出的鍵：topic 是整理資料時用英文寫的題意摘要，常常直接抄官方譯文的片段
  * （ref-102-b 中譯英1 的 topic 和官方譯文有連續 10 個字相同）。畫面用不到，乾脆不輸出。
  */
 const TRANSLATION_STRIPPED_TAGS = ['topic'];
-
-/**
- * 輸出的任何字串和官方譯文有這麼多個連續單字相同就算轉載（D8）。整句比對抓不到「改寫一兩個字、其餘照抄」的情況；
- * 太短（4、5 個字）又會誤判 "it is important for us" 這類常見片語。
- */
-const OFFICIAL_TRANSLATION_RUN_WORDS = OFFICIAL_RUN_WORDS;
 
 /** manifest 的 subkind → 畫面上的檔案名稱（manifest 的 label 各年寫法不一，參考試卷甚至只寫「英文」）。 */
 const OFFICIAL_FILE_LABELS = {
@@ -264,14 +261,6 @@ const OFFICIAL_FILE_LABELS = {
 };
 
 const EXAM_KIND_ORDER = { gsat: 0, ast: 1, reference: 2 };
-
-/** exams/ 底下不是單份考卷的檔案（列表、級分對照）；其餘 exams/*.json 都是 {id}.json。 */
-const EXAM_DIR_NON_EXAM_FILES = new Set(['index.json', 'score-scales.json']);
-
-/** 輸出路徑是不是單份考卷（exams/{id}.json）。 @param {string} rel */
-function isExamFile(rel) {
-  return rel.startsWith('exams/') && !EXAM_DIR_NON_EXAM_FILES.has(rel.slice('exams/'.length));
-}
 
 // ---------------------------------------------------------------------------
 // 輸入資料的型別（只描述這裡會讀的欄位；完整格式見 data/vocab/lexicon-report.md、docs/exam-json-schema.md）
@@ -331,7 +320,7 @@ function readJson(file) {
   try {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new BuildDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
+    throw new BuildDataError(`${relative(file)} 不是合法的 JSON：${jsonProblem(err)}`);
   }
 }
 
@@ -692,17 +681,12 @@ function examDetail(raw, manifestByPath, file) {
   const target = exam === 'reference' && (paperItem?.target === 'gsat' || paperItem?.target === 'ast') ? paperItem.target : null;
   const verified = isObject(extraction) && typeof extraction.verified_by === 'string' && extraction.verified_by !== '';
 
-  // 中譯英的句型提示（tags.patterns）偶爾直接抄了官方譯文的片段當例句（ref-102-a 中譯英2）：
-  // 和官方譯文有連續 OFFICIAL_TRANSLATION_RUN_WORDS 個單字相同的提示不輸出（D8），並提醒資料維護者改寫。
-  const officialRuns = new Set(officialTranslationTexts(raw).flatMap((t) => wordRuns(t)));
+  const officialTexts = officialTranslationTexts(raw);
   /** @param {JsonObject} q @param {unknown} patterns */
-  const safePatterns = (q, patterns) => {
-    if (!Array.isArray(patterns)) return patterns;
-    return patterns.filter((p) => {
-      if (typeof p !== 'string' || !wordRuns(p).some((r) => officialRuns.has(r))) return true;
-      console.warn(`[build-data] 注意：${at} 第 ${String(q.label)} 題的句型提示含官方譯文片段，不輸出（請改寫資料）：${p.slice(0, 60)}`);
-      return false;
-    });
+  const patternsOf = (q, patterns) => {
+    const safe = safePatterns(patterns, officialTexts, `${at} 第 ${String(q.label)} 題`);
+    for (const w of safe.warnings) console.warn(`[build-data] 注意：${w}`);
+    return safe.patterns;
   };
 
   const outSections = /** @type {JsonObject[]} */ (sections).map((s) => {
@@ -728,7 +712,7 @@ function examDetail(raw, manifestByPath, file) {
               ? Object.fromEntries(
                   Object.entries(v)
                     .filter(([tk]) => !dropTag(tk))
-                    .map(([tk, tv]) => [tk, q.mode === 'translation' && tk === 'patterns' ? safePatterns(q, tv) : tv]),
+                    .map(([tk, tv]) => [tk, q.mode === 'translation' && tk === 'patterns' ? patternsOf(q, tv) : tv]),
                 )
               : v;
         }
@@ -757,113 +741,13 @@ function examDetail(raw, manifestByPath, file) {
 }
 
 /**
- * 原始試題裡中譯英的官方譯文字串（answer、accepted_answers、answer_variants），給輸出後的比對用。
- * @param {JsonObject} raw
- * @returns {string[]}
- */
-function officialTranslationTexts(raw) {
-  /** @type {string[]} */
-  const texts = [];
-  for (const s of /** @type {JsonObject[]} */ (raw.sections)) {
-    for (const g of /** @type {JsonObject[]} */ (s.groups)) {
-      for (const q of /** @type {JsonObject[]} */ (g.questions)) {
-        if (q.mode !== 'translation') continue;
-        for (const v of [q.answer, q.accepted_answers, q.answer_variants].flat()) {
-          if (typeof v === 'string' && v.trim().length >= OFFICIAL_TRANSLATION_MIN_MATCH) texts.push(v.trim());
-        }
-      }
-    }
-  }
-  return texts;
-}
-
-// 連續 n 字的片段（wordRuns）與切字規則在 packages/shared/scripts/bank-select.mjs：寫作題庫的選題用同一套，兩邊判斷才會一致。
-
-/** JSON 裡所有的字串值（不含鍵）。 @param {unknown} value @param {string[]} [out] */
-function stringValues(value, out = []) {
-  if (typeof value === 'string') out.push(value);
-  else if (Array.isArray(value)) for (const v of value) stringValues(v, out);
-  else if (isObject(value)) for (const v of Object.values(value)) stringValues(v, out);
-  return out;
-}
-
-/**
- * 輸出的字串和官方譯文共用 OFFICIAL_TRANSLATION_RUN_WORDS 個以上連續單字的地方。
- * @param {unknown} parsed  輸出的 JSON（物件）
- * @param {string[]} officialTexts
- * @returns {string[]}  命中的片段（含是哪一段輸出文字）
- */
-function sharedWordRuns(parsed, officialTexts) {
-  const runs = new Set(officialTexts.flatMap((t) => wordRuns(t)));
-  if (runs.size === 0) return [];
-  /** @type {string[]} */
-  const hits = [];
-  for (const text of stringValues(parsed)) {
-    const hit = wordRuns(text).find((r) => runs.has(r));
-    if (hit) hits.push(`「${hit}」（${text.slice(0, 40)}…）`);
-  }
-  return hits;
-}
-
-/**
- * 輸出前的最後一道檢查（D8）：直接看「要寫出去的 JSON 字串」，不信任上面的刪除邏輯。
- *   1. 每份考卷的中譯英小題都不能有 TRANSLATION_STRIPPED_FIELDS 或 scoring_notes；
- *   2. 原始資料裡的官方譯文整句不能出現在輸出的任何地方（防止之後有人把譯文搬進 explanation、tags 之類的新欄位）；
- *   3. 輸出的任何字串都不能和官方譯文有連續 OFFICIAL_TRANSLATION_RUN_WORDS 個單字相同（抓「改幾個字、其餘照抄」）。
- *      考卷檔對照該份考卷的譯文；彙整型的檔案（寫作練習索引、題庫、試題索引）對照所有考卷的譯文。
- * 任何一項不符就讓建置失敗。
+ * 輸出前的最後一道檢查（D8，lib/official-text.mjs）：不符就讓建置失敗。錯誤訊息只有位置，沒有譯文。
  * @param {Map<string, string>} files  相對路徑 → 輸出內容
  * @param {Map<string, string[]>} officialTextsById  考卷 id → 原始官方譯文
  */
 function assertNoOfficialTranslations(files, officialTextsById) {
-  /** @type {string[]} */
-  const problems = [];
-  const allOfficialTexts = [...officialTextsById.values()].flat();
-  for (const [rel, content] of files) {
-    if (!isExamFile(rel)) {
-      // 單字檔（vocab/）只有詞彙表與 Tatoeba 例句，又是最大的幾個檔案，不逐句比對。
-      if (rel.startsWith('vocab/')) continue;
-      // 彙整型的檔案（寫作練習的索引、題庫、試題索引、級分對照）：任何一份考卷的官方譯文都不能出現。
-      for (const text of allOfficialTexts) {
-        if (content.includes(JSON.stringify(text).slice(1, -1))) problems.push(`${rel} 含有官方中譯英參考譯文：「${text.slice(0, 40)}…」`);
-      }
-      for (const hit of sharedWordRuns(JSON.parse(content), allOfficialTexts)) problems.push(`${rel} 和官方中譯英參考譯文有連續 ${OFFICIAL_TRANSLATION_RUN_WORDS} 個單字相同：${hit}`);
-      if (rel.startsWith('writing/')) {
-        // 寫作練習的題目物件也不能帶受保護欄位。
-        const banned = [...TRANSLATION_STRIPPED_FIELDS, ...STRIPPED_QUESTION_FIELDS];
-        const parsed = /** @type {JsonObject} */ (JSON.parse(content));
-        for (const set of Array.isArray(parsed.sets) ? /** @type {JsonObject[]} */ (parsed.sets) : []) {
-          for (const item of Array.isArray(set.items) ? /** @type {JsonObject[]} */ (set.items) : []) {
-            const found = banned.filter((k) => Object.hasOwn(item, k));
-            if (found.length > 0) problems.push(`${rel} ${String(set.exam_id)} 第 ${String(item.label)} 題含有不能公開的欄位：${found.join('、')}`);
-          }
-        }
-      }
-      continue;
-    }
-    const exam = /** @type {JsonObject} */ (JSON.parse(content));
-    for (const s of /** @type {JsonObject[]} */ (exam.sections)) {
-      for (const g of /** @type {JsonObject[]} */ (s.groups)) {
-        for (const q of /** @type {JsonObject[]} */ (g.questions)) {
-          const banned = [...(q.mode === 'translation' ? TRANSLATION_STRIPPED_FIELDS : []), ...STRIPPED_QUESTION_FIELDS];
-          const found = banned.filter((k) => Object.hasOwn(q, k));
-          if (found.length > 0) problems.push(`${rel} 第 ${String(q.label)} 題含有不能公開的欄位：${found.join('、')}`);
-        }
-      }
-    }
-    const examOfficial = officialTextsById.get(String(exam.id)) ?? [];
-    for (const text of examOfficial) {
-      // 輸出是 JSON.stringify 的結果，比對前把譯文用同樣方式跳脫（引號、反斜線）。
-      if (content.includes(JSON.stringify(text).slice(1, -1))) {
-        problems.push(`${rel} 含有官方中譯英參考譯文：「${text.slice(0, 40)}…」`);
-      }
-    }
-    for (const hit of sharedWordRuns(exam, examOfficial)) problems.push(`${rel} 和官方中譯英參考譯文有連續 ${OFFICIAL_TRANSLATION_RUN_WORDS} 個單字相同：${hit}`);
-  }
-  check(
-    problems.length === 0,
-    `公開資料檔不能含大考中心的中譯英官方參考譯文（站主決定 D8）：\n${problems.map((p) => `  - ${p}`).join('\n')}`,
-  );
+  const problems = officialTextProblems(files, officialTextsById);
+  check(problems.length === 0, `公開資料檔不能含大考中心的中譯英官方參考譯文（站主決定 D8）：\n${problems.map((p) => `  - ${p}`).join('\n')}`);
 }
 
 /** @param {JsonObject} q */
@@ -1128,10 +1012,21 @@ function main() {
   check(social.papers.length > 0, `${relative(SOCIAL_PARSED_DIR)} 裡沒有任何社會科試題檔`);
   const science = buildScienceData({ parsedDir: SCIENCE_PARSED_DIR, solutionsDir: SCIENCE_SOLUTIONS_DIR, repoRoot: REPO_ROOT, relative });
   check(science.papers.length > 0, `${relative(SCIENCE_PARSED_DIR)} 裡沒有任何自然科試題檔`);
+  const chinese = buildChineseData({
+    parsedDir: CHINESE_PARSED_DIR,
+    solutionsDir: CHINESE_SOLUTIONS_DIR,
+    passagesFile: CHINESE_PASSAGES_FILE,
+    unpublishFile: CHINESE_UNPUBLISH_FILE,
+    repoRoot: REPO_ROOT,
+    relative,
+  });
+  check(chinese.papers.length > 0, `${relative(CHINESE_PARSED_DIR)} 裡沒有任何國綜試題檔`);
+  const units = buildUnitsData({ subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, practice: bank.groups, relative });
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
     ...(registry.exists ? [SOURCES_FILE] : []),
     SCRIPT_PATH,
+    OFFICIAL_TEXT_SCRIPT,
     BANK_DATA_SCRIPT,
     BANK_SELECT_SCRIPT,
     WRITING_BANK_SCRIPT,
@@ -1150,6 +1045,9 @@ function main() {
     ...social.inputs,
     SCIENCE_DATA_SCRIPT,
     ...science.inputs,
+    CHINESE_DATA_SCRIPT,
+    ...chinese.inputs,
+    ...units.inputs,
     // 字型子集改變會改變哪些題組因為題本缺字不能組新卷（docs/design/bank-mock.md §7.6），資料版本要跟著變。
     ...fontVersionInputs(),
     INPUTS.lexicon,
@@ -1222,6 +1120,16 @@ function main() {
   for (const d of science.papers) emit(`science/${d.id}.json`, d);
   for (const s of science.solutions) emit(`science/solutions/${s.id}.json`, { version, ...s });
   for (const [rel, source] of science.assets) assetOutputs.set(rel, source);
+  // 國綜歷屆試題（scripts/lib/chinese-data.mjs）：摘要、每卷內容、本站詳解、全文搜尋、圖檔。
+  emit('chinese/index.json', { version, count: chinese.summaries.length, papers: chinese.summaries });
+  for (const d of chinese.papers) emit(`chinese/${d.id}.json`, d);
+  for (const s of chinese.solutions) emit(`chinese/solutions/${s.id}.json`, { version, ...s });
+  emit('chinese/search.json', { version, count: chinese.search.length, rows: chinese.search });
+  for (const [rel, source] of chinese.assets) assetOutputs.set(rel, source);
+  // 單元（scripts/lib/units-data.mjs）：清單、名詞索引、歷屆試題與題庫練習的對照、每個單元的複習、題庫與歷屆題、圖檔。
+  for (const [rel, value] of units.files) emit(rel, { version, ...value });
+  for (const [rel, source] of units.assets) assetOutputs.set(rel, source);
+  for (const w of units.warnings) console.warn(`[build-data] 注意：單元 ${w}`);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
   assertWritingBankOutputs(outputs, writingBank.corpus);
@@ -1260,10 +1168,16 @@ function main() {
       math_items: math.summaries.reduce((n, s) => n + s.question_count, 0),
       social_papers: social.summaries.length,
       social_items: social.summaries.reduce((n, s) => n + s.question_count, 0),
+      units: units.count.units,
+      units_ready: units.count.full,
+      unit_items: units.count.items,
       science_papers: science.summaries.length,
       science_items: science.summaries.reduce((n, s) => n + s.question_count, 0),
+      chinese_papers: chinese.summaries.length,
+      chinese_items: chinese.summaries.reduce((n, s) => n + s.question_count, 0),
     },
-    files: fileSizes,
+    // 單元檔有幾百個，只列全站共用的那幾份。
+    files: Object.fromEntries(Object.entries(fileSizes).filter(([rel]) => !rel.startsWith('units/') || !rel.slice('units/'.length).includes('/'))),
   });
 
   // 先寫到暫存目錄再整個換掉：中途失敗不會留下新舊混雜的資料，刪掉的考卷也不會殘留舊檔。
@@ -1326,10 +1240,30 @@ function main() {
     `[build-data] 社會：${social.summaries.length} 份卷子（${social.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${social.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${social.assets.size} 張；social/{id}.json 合計 ${formatBytes(socialFiles.bytes)}（gzip ${formatBytes(socialFiles.gzip)}）`,
   );
+  const unitGzip = (/** @type {(rel: string) => boolean} */ pick) => formatBytes(Math.max(0, ...Object.entries(fileSizes).filter(([rel]) => rel.startsWith('units/') && pick(rel)).map(([, f]) => f.gzip_bytes)));
+  const unitFiles = sum((rel) => rel.startsWith('units/'));
+  console.log(
+    `[build-data] 單元：${units.count.units} 個，寫好 ${units.count.full}、部分 ${units.count.partial}；${units.count.items} 題、圖 ${units.assets.size} 張；合計 ${formatBytes(unitFiles.bytes)}（gzip ${formatBytes(unitFiles.gzip)}，不含圖）；` +
+      `gzip 最大的：清單 ${unitGzip((f) => f === 'units/index.json')}、名詞 ${unitGzip((f) => f === 'units/terms.json')}、複習 ${unitGzip((f) => f.endsWith('/review.json'))}、題庫 ${unitGzip((f) => f.endsWith('/bank.json'))}、` +
+      `歷屆題 ${unitGzip((f) => f.endsWith('/more.json'))}、by-paper ${unitGzip((f) => f.startsWith('units/by-paper/'))}、by-bank ${unitGzip((f) => f === 'units/by-bank.json')}`,
+  );
+  const paperSum = (/** @type {(p: typeof units.papers[number]) => number} */ f) => units.papers.reduce((n, p) => n + f(p), 0);
+  console.log(`[build-data] 歷屆試題對單元：${units.papers.length} 份卷子 ${paperSum((p) => p.total)} 題，對到 ${paperSum((p) => p.mapped)}、現行課程不考 ${paperSum((p) => p.out)}、對不到 ${paperSum((p) => p.unmapped.length)}`);
+  for (const p of units.papers) if (p.unmapped.length > 0) console.log(`  ${p.paper}：對不到 ${p.unmapped.length}／${p.total} 題（${p.unmapped.join('、')}）`);
+  const numbered = units.hintTodo.filter((t) => t.why.includes('states_number')).length;
+  console.log(`[build-data] 提示：洩漏答案而不發布的有 ${units.hintTodo.length - numbered} 處，另有 ${numbered} 處寫了數字答案要人看過；人看過、確認不是洩漏的有 ${units.hintsCleared} 處`);
+  // 待改的提示清單給寫手用，要的時候才寫（建置不改版控裡的檔案）：GSAT_HINT_TODO_FILE=/某處/hint-todo.json
+  if (process.env.GSAT_HINT_TODO_FILE) writeFileSync(path.resolve(process.env.GSAT_HINT_TODO_FILE), `${JSON.stringify(units.hintTodo, null, 1)}\n`);
   const scienceFiles = sum((rel) => rel.startsWith('science/') && rel !== 'science/index.json');
   console.log(
     `[build-data] 自然：${science.summaries.length} 份卷子（${science.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
       `本站詳解 ${science.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${science.assets.size} 張；science/ 合計 ${formatBytes(scienceFiles.bytes)}（gzip ${formatBytes(scienceFiles.gzip)}）`,
+  );
+  const chineseFiles = sum((rel) => rel.startsWith('chinese/') && rel !== 'chinese/index.json');
+  console.log(
+    `[build-data] 國綜：${chinese.summaries.length} 份卷子（${chinese.summaries.reduce((n, s) => n + s.question_count, 0)} 題）、` +
+      `本站詳解 ${chinese.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${chinese.assets.size} 張、下架選文 ${chinese.summaries.reduce((n, s) => n + s.removed_passages, 0)} 篇；` +
+      `chinese/ 合計 ${formatBytes(chineseFiles.bytes)}（gzip ${formatBytes(chineseFiles.gzip)}）`,
   );
   console.log(`[build-data] 完成，用時 ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }
@@ -1441,7 +1375,9 @@ try {
     err instanceof ItemSourcesError ||
     err instanceof MathDataError ||
     err instanceof SocialDataError ||
-    err instanceof ScienceDataError
+    err instanceof ScienceDataError ||
+    err instanceof ChineseDataError ||
+    err instanceof UnitsDataError
   ) {
     console.error(`[build-data] 錯誤：${err.message}`);
     process.exit(1);

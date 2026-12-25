@@ -1,0 +1,1287 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-115",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對，全部相同。非選擇題的示範作答與自評要點由本站撰寫；兩人結論相同，但第18、20、23、24、25題，第二位解題前已看過第一位的結論摘要，所以另由第三位只看題文與圖表獨立解題，結論也相同，記在各題的 flags。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "已知初速、末速和位移，要求加速度，而且題目沒有給時間，就用不含時間的公式 $v^2=v_0^2+2a_xx$。",
+      "steps": [
+        "列出已知：$v_0=30\\ \\mathrm{m/s}$、$v=25\\ \\mathrm{m/s}$、位移 $x=50\\ \\mathrm{m}$，加速度是 $-a$。",
+        "代入 $v^2=v_0^2-2ax$：$25^2=30^2-2a\\times50$。",
+        "整理得 $a=\\frac{900-625}{100}=2.75\\ \\mathrm{m/s^2}\\approx2.8\\ \\mathrm{m/s^2}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "若 $a=1.0\\ \\mathrm{m/s^2}$，要滑行 $\\frac{275}{2}\\approx138\\ \\mathrm{m}$ 才降到 $25\\ \\mathrm{m/s}$，超過50 m。"
+        },
+        "B": {
+          "select": true,
+          "reason": "$a=2.75\\ \\mathrm{m/s^2}$，四捨五入為 $2.8\\ \\mathrm{m/s^2}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "若 $a=4.0\\ \\mathrm{m/s^2}$，約34 m 就已降到 $25\\ \\mathrm{m/s}$，到照相器時會更慢。"
+        },
+        "D": {
+          "select": false,
+          "reason": "這是漏掉公式中的2，算成 $\\frac{275}{50}=5.5\\ \\mathrm{m/s^2}$ 得到的結果。"
+        },
+        "E": {
+          "select": false,
+          "reason": "若 $a=8.0\\ \\mathrm{m/s^2}$，約17 m 就已降到 $25\\ \\mathrm{m/s}$，減速太快。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $2ax$ 寫成 $ax$，答案剛好大一倍，會誤選D。另外，計算時要用m/s，不能直接代入108和90。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "單擺週期由 $g$ 決定，而均勻球體表面的 $g$ 和「密度×半徑」成正比。",
+      "steps": [
+        "行星質量 $M=\\rho\\cdot\\frac43\\pi R^3$，代入 $g=\\frac{GM}{R^2}$，得 $g=\\frac43\\pi G\\rho R$，所以 $g\\propto\\rho R$。",
+        "同一個單擺的擺長 $\\ell$ 不變，$T=2\\pi\\sqrt{\\frac{\\ell}{g}}$，所以 $T\\propto\\frac{1}{\\sqrt{\\rho R}}$。",
+        "$\\frac{T_{\\text{火}}}{T}=\\sqrt{\\frac{g_{\\text{地}}}{g_{\\text{火}}}}=\\sqrt{\\frac{6400\\times5.5}{3400\\times3.9}}\\approx1.63$。",
+        "檢查方向：火星的 $g$ 比較小，單擺擺得比較慢，週期應該大於 $T$，合理。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "這是 $\\frac{g_{\\text{地}}}{g_{\\text{火}}}$，少開了根號。"
+        },
+        "B": {
+          "select": false,
+          "reason": "這是 $\\frac{g_{\\text{火}}}{g_{\\text{地}}}$，比值倒過來，也少開了根號。"
+        },
+        "C": {
+          "select": true,
+          "reason": "$T\\propto\\frac{1}{\\sqrt{\\rho R}}$，比值是 $\\sqrt{\\frac{6400\\times5.5}{3400\\times3.9}}$，正確。"
+        },
+        "D": {
+          "select": false,
+          "reason": "根號內上下顛倒，結果小於 $T$，和火星重力較弱、擺動較慢不合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "半徑的比放對了，但密度的比顛倒。$g$ 和密度、半徑都是成正比，兩者要放在同一側。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只記得 $g=\\frac{GM}{R^2}$，就以為半徑愈大 $g$ 愈小。題目給的是密度，$M$ 本身含有 $R^3$，約分後 $g\\propto\\rho R$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "「剛好能到無窮遠」表示力學能總和是零，由此求出脫離速率，再把質量換成密度和半徑。",
+      "steps": [
+        "力學能守恆：$\\frac12mv^2-\\frac{GMm}{R}=0$，得 $v=\\sqrt{\\frac{2GM}{R}}$。",
+        "代入 $M=\\frac43\\pi\\rho R^3$：$v=\\sqrt{\\frac{8\\pi G\\rho}{3}}\\,R$，所以 $v\\propto R\\sqrt{\\rho}$。",
+        "$\\frac{v_{\\text{火}}}{v}=\\frac{3400\\sqrt{3.9}}{6400\\sqrt{5.5}}\\approx0.45$。火星比較小、密度也比較小，比較容易脫離，合理。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "$v\\propto R\\sqrt{\\rho}$：密度開根號，半徑不開根號，正確。"
+        },
+        "B": {
+          "select": false,
+          "reason": "火星與地球的位置顛倒，會得到比 $v$ 大的速率。"
+        },
+        "C": {
+          "select": false,
+          "reason": "這是 $\\sqrt{\\frac{g_{\\text{火}}}{g_{\\text{地}}}}$。脫離速率是 $\\sqrt{2gR}$，還漏了一個 $\\sqrt R$ 的比。"
+        },
+        "D": {
+          "select": false,
+          "reason": "這是第2題的週期比 $\\sqrt{\\frac{g_{\\text{地}}}{g_{\\text{火}}}}$，不是速率比，而且大於1。"
+        },
+        "E": {
+          "select": false,
+          "reason": "這是重力加速度的比 $\\frac{g_{\\text{火}}}{g_{\\text{地}}}$，不是脫離速率的比。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把第2題的 $\\sqrt{\\rho R}$ 直接搬過來用，忘了脫離速率 $\\sqrt{2gR}$ 裡還有一個 $R$，因而誤選C。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "先把行星處測到的「每單位面積功率」乘上整個球面，得到恆星的總功率，再用 $E=mc^2$ 換成質量。",
+      "steps": [
+        "恆星向四面八方發光。以恆星為球心、$R$ 為半徑的球面，每單位面積都接收到功率 $P$，球面積是 $4\\pi R^2$。",
+        "恆星每單位時間放出的能量是 $4\\pi R^2P$。",
+        "由 $\\Delta E=\\Delta m\\,c^2$，每單位時間損失的質量是 $\\frac{4\\pi R^2P}{c^2}$。",
+        "單位檢查：$\\frac{\\mathrm{J/s}}{\\mathrm{m^2/s^2}}=\\mathrm{kg/s}$，正確。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "面積只算半個球面 $2\\pi R^2$，而且把除以 $c^2$ 寫成乘以 $c^2$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "總功率 $4\\pi R^2P$ 正確，但能量換質量要除以 $c^2$，不是乘。"
+        },
+        "C": {
+          "select": false,
+          "reason": "單位面積功率要乘以面積才是總功率，這裡卻除以面積，$c^2$ 的位置也錯了。"
+        },
+        "D": {
+          "select": false,
+          "reason": "同樣把乘以面積寫成除以面積，$c^2$ 也應該在分母。"
+        },
+        "E": {
+          "select": true,
+          "reason": "總功率 $4\\pi R^2P$ 除以 $c^2$，正是每單位時間損失的質量。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $P$ 當成恆星的總功率。題目說的是「每單位面積」，要先乘以半徑 $R$ 的球面積。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "天線長度是波長的四分之一，先反推波長，再用 $f=\\frac{c}{\\lambda}$ 求頻率。",
+      "steps": [
+        "$\\lambda=4\\times4\\ \\mathrm{cm}=16\\ \\mathrm{cm}=0.16\\ \\mathrm{m}$。",
+        "$f=\\frac{c}{\\lambda}=\\frac{3.0\\times10^{8}}{0.16}\\approx1.9\\times10^{9}\\ \\mathrm{Hz}=1.9\\ \\mathrm{GHz}$。",
+        "1.9 GHz落在500 MHz～5 GHz之間。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "這個範圍的波長是0.6 m～6 m，四分之一波長的天線要15 cm～150 cm，太長。"
+        },
+        "B": {
+          "select": true,
+          "reason": "這個範圍對應的天線長度約1.5 cm～15 cm，包含4 cm。"
+        },
+        "C": {
+          "select": false,
+          "reason": "對應的天線長度約1.5 mm～15 mm，比4 cm短。"
+        },
+        "D": {
+          "select": false,
+          "reason": "對應的天線長度約0.15 mm～1.5 mm，太短。"
+        },
+        "E": {
+          "select": false,
+          "reason": "對應的天線長度不到0.15 mm，太短。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把倍數弄反，用 $\\lambda=\\frac{4}{4}=1\\ \\mathrm{cm}$，得到30 GHz而誤選C；或忘了把cm換成m。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "電池放電時 $V=\\varepsilon-Ir$。在 $V$-$I$ 圖上，縱軸截距是電動勢，斜率的絕對值是內電阻。",
+      "steps": [
+        "$V=\\varepsilon-Ir$ 是一條直線：$I=0$ 時 $V=\\varepsilon$，斜率是 $-r$。",
+        "看截距：P線的起點比Q線高，所以 $\\varepsilon_\\mathrm{P}>\\varepsilon_\\mathrm{Q}$。",
+        "看斜率：P的截距約為Q的1.5倍，但到達橫軸的電流是Q的2倍多，所以P的斜率約只有Q的0.7倍。Q線比較陡，$r_\\mathrm{Q}>r_\\mathrm{P}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "內電阻的比較正確，但Q線的縱軸截距比較低，$\\varepsilon_\\mathrm{Q}$ 應該比較小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "兩個比較都相反。"
+        },
+        "C": {
+          "select": true,
+          "reason": "Q的截距較低，所以電動勢較小；Q線較陡，所以內電阻較大。"
+        },
+        "D": {
+          "select": false,
+          "reason": "電動勢的比較正確，但Q線比較陡，內電阻應該比較大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "兩條線的截距和斜率都不同，電動勢和內電阻都不會相等。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到P線比較長或位置比較高，就以為P的內電阻比較大。內電阻要看傾斜的程度，不是看高度或長度。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "理想變壓器的電壓比等於匝數比，比較時要先看清楚那個電壓是跨在哪幾匝線圈上。",
+      "steps": [
+        "由圖2，$N_1$ 兩端是110 V，$N_2$ 兩端也是110 V，兩段合起來是220 V。",
+        "$\\frac{N}{N_1}=\\frac{6600}{110}=60$，同理 $\\frac{N}{N_2}=60$。",
+        "$\\frac{N}{N_1+N_2}=\\frac{6600}{220}=30$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "上下顛倒。主線圈電壓較高，匝數應該較多，$\\frac{N}{N_1}$ 要大於1。"
+        },
+        "B": {
+          "select": true,
+          "reason": "$N_1$ 對應110 V，$\\frac{N}{N_1}=\\frac{6600}{110}=60$，正確。"
+        },
+        "C": {
+          "select": false,
+          "reason": "$\\frac{N}{N_2}$ 應該是60，這裡寫成了倒數。"
+        },
+        "D": {
+          "select": false,
+          "reason": "$N_1+N_2$ 對應220 V，比值應該是30，不是60。"
+        },
+        "E": {
+          "select": false,
+          "reason": "應該是30。這裡不但寫成倒數，數值也不對。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "沒看出 $N_1+N_2$ 對應的是220 V，把110 V的匝數比60套上去，誤選D。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "感應電動勢由磁通量的變化率決定。先看磁通量何時增加、何時減少（決定正負），再看邊界附近的磁場是不是零（決定曲線的形狀）。",
+      "steps": [
+        "線圈在 $t=0$ 時全部在磁場外，順時針轉動。$0$ 到 $\\frac T2$ 之間，上方的半徑先轉入右側，進入磁場的面積一直增加；$t=\\frac T2$ 時整個線圈都在右側。",
+        "$\\frac T2$ 到 $T$ 之間，線圈逐漸轉出磁場，磁通量一直減少。前半週期磁通量增加、後半週期減少，所以兩個半週期的感應電動勢正負相反。",
+        "再看大小。感應電動勢可以看成那條「正在掃過磁場的半徑」切割磁力線產生的：圓弧沿著自己的方向滑動，不切割磁力線；另一條半徑還在虛線左側，那裡沒有磁場。$t=0$ 時，這條半徑在虛線上，圖3下半部顯示虛線處 $B=0$，所以電動勢從零開始。",
+        "半徑愈往右轉，經過的磁場愈強，電動勢隨之變大；約在 $\\frac T4$，半徑水平伸入磁場最深處，電動勢最大。之後半徑轉回虛線，電動勢又降回零。",
+        "後半週期由另一條半徑重複同樣的過程，但磁通量是減少的，所以約在 $\\frac{3T}{4}$ 出現一個相反方向的峰。題目沒有規定哪個方向是正，所以只要看兩個峰是否反向。符合這些特徵的是D。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "方波表示一進入磁場，電動勢就是定值，這要磁場均勻、而且在邊界突然變化才會發生。本題虛線處 $B=0$ 且逐漸增強，電動勢應從零開始。"
+        },
+        "B": {
+          "select": false,
+          "reason": "$t=0$ 時電動勢就有很大的正值，和虛線處 $B=0$ 不合。"
+        },
+        "C": {
+          "select": false,
+          "reason": "$t=0$ 時電動勢最大，也和虛線處 $B=0$ 不合；而且前半週期磁通量一直增加，電動勢不該在途中變號。"
+        },
+        "D": {
+          "select": true,
+          "reason": "電動勢從零開始，前半週期一個峰、後半週期一個反向的峰，在 $\\frac T2$ 附近接近零，都符合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "兩個峰的方向相同，表示磁通量一直在增加。但後半週期線圈轉出磁場，磁通量減少，電動勢必須反向。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「線圈轉入磁場」就套用均勻磁場的結論，誤選方波A，沒有注意圖3下半部的 $B$-$x$ 圖：磁場在邊界是零，再逐漸變強。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "先由靜止的油滴1判斷電荷的正負，再用磁力的方向比較三個油滴的重力。",
+      "steps": [
+        "油滴1靜止，電力必須向上抵消重力。電場向下而電力向上，所以油滴帶負電。設電量量值為 $q$，則 $m_1g=qE$。",
+        "油滴2、3都沿水平方向直線運動，鉛直方向的合力是零。先看向右的油滴2。磁場射入紙面時，向右運動的正電荷受磁力向上；油滴帶負電，磁力向下。力平衡：$m_2g+qv_2B=qE$，所以 $m_2<m_1$。",
+        "油滴3向左運動，磁力方向和油滴2相反，向上。力平衡：$m_3g=qE+qv_3B$，所以 $m_3>m_1$。",
+        "合起來 $m_3>m_1>m_2$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "$m_1>m_2$ 正確，但油滴3多了向上的磁力，能支撐更大的重量，$m_3$ 應該最大。"
+        },
+        "B": {
+          "select": false,
+          "reason": "$m_3$ 應大於 $m_1$，不會排在 $m_1$ 後面。"
+        },
+        "C": {
+          "select": false,
+          "reason": "油滴2受到向下的磁力，質量應該最小，不是最大。"
+        },
+        "D": {
+          "select": false,
+          "reason": "順序完全相反，這是把電荷當成正電判斷磁力的結果。"
+        },
+        "E": {
+          "select": true,
+          "reason": "油滴3的磁力向上、油滴2的磁力向下，所以 $m_3>m_1>m_2$，正確。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用右手定則判斷後，忘了油滴帶負電、磁力要反向，誤選D。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "只有 $\\alpha$ 衰變會改變質量數，所以先用質量數求 $\\alpha$ 衰變的次數，再用原子序求 $\\beta$ 衰變的次數。",
+      "steps": [
+        "一次 $\\alpha$ 衰變：質量數減4、原子序減2。一次 $\\beta$ 衰變：質量數不變、原子序加1。",
+        "質量數從232變成228，減少4，所以有1次 $\\alpha$ 衰變。",
+        "原子序：$90-2\\times1+n_\\beta=90$，得 $n_\\beta=2$。",
+        "所以是一次 $\\alpha$ 衰變、兩次 $\\beta$ 衰變。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "只有 $\\beta$ 衰變時質量數仍是232，不會變成228。"
+        },
+        "B": {
+          "select": false,
+          "reason": "質量數仍是232，而且原子序會變成92。"
+        },
+        "C": {
+          "select": false,
+          "reason": "質量數對了，但原子序變成88，不是釷。"
+        },
+        "D": {
+          "select": true,
+          "reason": "質量數 $232-4=228$，原子序 $90-2+2=90$，都符合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "兩次 $\\alpha$ 衰變會使質量數變成224，不是228。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到前後都是釷、原子序沒變，就以為沒有 $\\beta$ 衰變而選C，忘了 $\\alpha$ 衰變會使原子序減2，需要兩次 $\\beta$ 衰變補回來。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "光電流曲線要看兩個地方：截止電壓看光子能量（波長），飽和電流看每秒的光子數（光強度）。",
+      "steps": [
+        "截止電壓：$eV_s=\\frac{hc}{\\lambda}-W$。圖中 $\\lambda_2$ 的曲線往左延伸得更遠，截止電壓量值較大，所以光子能量較大、波長較短：$\\lambda_1>\\lambda_2$。",
+        "飽和電流和每秒產生的光電子數成正比。每顆光子激發光電子的機率相同，所以也和每秒的光子數 $n$ 成正比。圖中 $\\lambda_1$ 的飽和電流較大，$n_1>n_2$。",
+        "光強度 $\\propto n\\cdot\\frac{hc}{\\lambda}$。兩個波長相差不大，每顆光子的能量差不多，光子數多的那一個光強度就大：$I_1>I_2$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "飽和電流得 $I_1>I_2$，截止電壓得 $\\lambda_1>\\lambda_2$，兩項都正確。"
+        },
+        "B": {
+          "select": false,
+          "reason": "兩項都相反。"
+        },
+        "C": {
+          "select": false,
+          "reason": "光強度正確，但 $\\lambda_2$ 的截止電壓較大，波長應該較短。"
+        },
+        "D": {
+          "select": false,
+          "reason": "波長正確，但 $\\lambda_1$ 的飽和電流較大，光強度應該較大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "波長相同時截止電壓也會相同，但圖中兩條曲線的起點不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把截止電壓量值大誤認為波長長。截止電壓愈大，光子能量愈大，波長愈短。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "multi",
+      "key_idea": "罐子絕熱，沒有熱量進來；罐內氣體膨脹、把前方的氣體推出去，要用自己的內能作功。同時，氣體分子正在跑出去，分子數也在減少。",
+      "steps": [
+        "先看一直留在罐內的那些氣體，它們的分子數固定。罐子絕熱，$Q=0$；它們膨脹，把前方的氣體推出噴嘴，作正功，所以這部分氣體的內能減少。",
+        "分子數固定時，理想氣體的內能和絕對溫度成正比，所以留在罐內的氣體溫度下降。不能只說「罐內總內能減少，所以溫度下降」，因為分子跑掉也會使總內能減少。",
+        "整個罐子來看，分子數 $N$ 減少、溫度 $T$ 下降，總內能減少。由 $PV=NkT$，罐子體積 $V$ 不變，壓力也下降。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述錯誤。體積固定，分子數和溫度都減少，壓力會變小。"
+        },
+        "B": {
+          "select": true,
+          "reason": "敘述正確。留在罐內的氣體在絕熱下膨脹作功，內能減少，溫度下降。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述錯誤。分子數變少，溫度也下降，罐內氣體的內能減少。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述錯誤。氣體噴出罐外，罐內的分子數減少。"
+        },
+        "E": {
+          "select": true,
+          "reason": "敘述正確。高壓氣體向外膨脹、推開外界空氣，作正功。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「絕熱」當成「溫度不變」。絕熱只是沒有熱量進出，對外作功時溫度仍會下降。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BE",
+        "solver_a": "BE",
+        "solver_b": "BE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "把兩件事分開看：推升力的大小和方向決定機身往哪裡移動，旋翼的轉向決定機身會不會自轉。",
+      "steps": [
+        "四具旋翼都把空氣往下推，由作用與反作用，空氣對四具旋翼的推升力都向上。懸停時總推升力等於重力，加大推升力，合力就向上。",
+        "旋翼轉動時，機身會受到反方向的轉動作用。甲、丙和乙、丁轉向相反，總角動量可以互相抵消，機身就不會在水平面上打轉。",
+        "推升力垂直於機身平面。機身傾斜時，推升力跟著傾斜，產生指向較低那一側的水平分力。左高右低就向右移動，前高後低就向後移動。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "敘述正確。懸停時推升力等於重力，再增加推升力，合力向上，機身由靜止向上運動。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述錯誤。不管轉向如何，每具旋翼都把空氣往下推，推升力都向上，不會互相抵消；若抵消了反而會掉下來。"
+        },
+        "C": {
+          "select": true,
+          "reason": "敘述正確。兩對旋翼的角動量方向相反、互相抵消，機身就不會在圖7的平面旋轉。"
+        },
+        "D": {
+          "select": true,
+          "reason": "敘述正確。左高右低時，推升力往右傾斜，水平分力向右。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述錯誤。前高後低時，推升力往後傾斜，水平分力向後，機身會向後行進。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為「哪一邊推力大，就往哪一邊跑」。推力大的一側會抬高，機身其實朝較低的一側移動，和D、E對照著看就不會弄反。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACD",
+        "solver_a": "ACD",
+        "solver_b": "ACD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "兩個彈簧完全相同、壓縮量也相同，所以相同的是彈力和彈性位能，質量不同造成其他量不同。",
+      "steps": [
+        "設彈力常數為 $k$，質量為 $m_{\\text{甲}}=m$、$m_{\\text{乙}}=4m$。彈簧作功都是 $W=\\frac12kd^2$，所以離開彈簧時的動能相同。",
+        "釋放瞬間彈力都是 $kd$，$a=\\frac{kd}{m}$，所以 $a_{\\text{甲}}:a_{\\text{乙}}=4:1$。",
+        "從壓縮 $d$ 到自然長度是簡諧運動的四分之一週期，$t=\\frac14\\cdot2\\pi\\sqrt{\\frac mk}\\propto\\sqrt m$，所以 $t_{\\text{甲}}:t_{\\text{乙}}=1:2$。",
+        "動量 $p=\\sqrt{2mK}$，$K$ 相同時 $p\\propto\\sqrt m$，所以 $p_{\\text{甲}}:p_{\\text{乙}}=1:2$。也可以用衝量檢查：兩者的彈力都從 $kd$ 降到零，隨時間變化的形狀相同，只是乙的時間拉長為2倍，所以衝量是2倍，動量也是2倍。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "敘述正確。彈簧相同、壓縮量相同，作功都是 $\\frac12kd^2$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述錯誤。時間和 $\\sqrt m$ 成正比，比是 $1:2$，乙比較久。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述錯誤。釋放瞬間受力相同，加速度和質量成反比，比是 $4:1$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "敘述正確。動能相同時 $p\\propto\\sqrt m$，比是 $1:2$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述錯誤。彈簧作的功相同，由靜止釋放，動能比是 $1:1$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把速率比 $2:1$ 當成加速度比而選C。先寫 $kd=ma$，就會看到加速度比是 $4:1$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AD",
+        "solver_a": "AD",
+        "solver_b": "AD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "串聯的a、c電流相同，用 $P=I^2R$ 比；a、c整條支路和b並聯、電壓相同，用 $P=\\frac{V^2}{R}$ 比。",
+      "steps": [
+        "設電池電壓為 $V$。b直接跨在 $V$ 上：$P_\\mathrm{b}=\\frac{V^2}{R_\\mathrm{b}}$。",
+        "a、c串聯後跨在 $V$ 上，總功率 $P_\\mathrm{a}+P_\\mathrm{c}=\\frac{V^2}{R_\\mathrm{a}+R_\\mathrm{c}}$。",
+        "因為 $R_\\mathrm{a}+R_\\mathrm{c}>R_\\mathrm{a}>R_\\mathrm{b}$，所以 $P_\\mathrm{b}>P_\\mathrm{a}+P_\\mathrm{c}$，b比a、c加起來還大。",
+        "a、c電流相同，$R_\\mathrm{a}>R_\\mathrm{c}$，所以 $P_\\mathrm{a}>P_\\mathrm{c}$。結論是 $P_\\mathrm{b}>P_\\mathrm{a}>P_\\mathrm{c}$。",
+        "用數字檢查：$R_\\mathrm{a}=3$、$R_\\mathrm{b}=2$、$R_\\mathrm{c}=1$、$V=1$ 時，$P_\\mathrm{a}=0.1875$、$P_\\mathrm{b}=0.5$、$P_\\mathrm{c}=0.0625$，符合。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "$P_\\mathrm{b}$ 比 $P_\\mathrm{a}+P_\\mathrm{c}$ 還大，所以 $P_\\mathrm{a}<P_\\mathrm{b}$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "串聯電流相同，電阻大的功率大，$P_\\mathrm{a}>P_\\mathrm{c}$，正確。"
+        },
+        "C": {
+          "select": false,
+          "reason": "$P_\\mathrm{c}$ 是三者中最小的，$P_\\mathrm{c}<P_\\mathrm{b}$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "$P_\\mathrm{b}>P_\\mathrm{a}>P_\\mathrm{c}$，正確。"
+        },
+        "E": {
+          "select": true,
+          "reason": "$P_\\mathrm{b}=\\frac{V^2}{R_\\mathrm{b}}>\\frac{V^2}{R_\\mathrm{a}+R_\\mathrm{c}}>P_\\mathrm{a}$，正確。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到 $R_\\mathrm{a}$ 最大就以為 $P_\\mathrm{a}$ 最大。$P=I^2R$ 只能用來比較電流相同的電阻，b和a的電流不同，不能這樣比。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "multi",
+      "key_idea": "電子加速後先求動能，再求動量，最後用 $\\lambda=\\frac hp$ 求物質波波長；屏幕上最稀疏的地方就是干涉的暗紋。",
+      "steps": [
+        "電位能轉成動能：$K=eV$。",
+        "由 $K=\\frac{p^2}{2m}$，得 $p=\\sqrt{2meV}$。",
+        "物質波波長 $\\lambda=\\frac hp=\\frac{h}{\\sqrt{2meV}}$。",
+        "屏幕上路徑差約為 $\\frac{dy}{L}$。暗紋的路徑差是 $\\frac12\\lambda$、$\\frac32\\lambda$、……。$y_1$ 是中央亮紋上方第一條暗紋，$y_1=\\frac{\\lambda L}{2d}$；$y_2$ 是第二條，$y_2=\\frac{3\\lambda L}{2d}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "動能是 $eV$，不含質量；$meV$ 連單位都不是能量。"
+        },
+        "B": {
+          "select": true,
+          "reason": "由 $eV=\\frac{p^2}{2m}$，$p=\\sqrt{2meV}$，正確。"
+        },
+        "C": {
+          "select": false,
+          "reason": "應該是 $\\lambda=\\frac{h}{\\sqrt{2meV}}$，根號要在分母，$m$ 也要和 $2eV$ 相乘。"
+        },
+        "D": {
+          "select": false,
+          "reason": "$\\frac{\\lambda L}{d}$ 是第一條亮紋（電子最密）的位置，第一條暗紋在 $\\frac{\\lambda L}{2d}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "第二條暗紋的路徑差是 $\\frac32\\lambda$，$y_2=\\frac{3\\lambda L}{2d}$，正確。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $y_1$、$y_2$ 當成亮紋，寫成 $\\frac{\\lambda L}{d}$、$\\frac{2\\lambda L}{d}$。題目說的是落點「最為稀疏」，那是暗紋。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BE",
+        "solver_a": "BE",
+        "solver_b": "BE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "multi",
+      "key_idea": "波耳模型只要兩個條件：庫侖力當向心力，角動量是 $\\frac{nh}{2\\pi}$。把其中的質量改大，看每個量怎麼變。",
+      "steps": [
+        "列式：$\\frac{ke^2}{r^2}=\\frac{mv^2}{r}$，$mvr=\\frac{h}{2\\pi}$（基態 $n=1$）。",
+        "第一式乘以 $r^2$ 得 $mv^2r=ke^2$，除以第二式得 $v=\\frac{2\\pi ke^2}{h}$，和質量無關。",
+        "所以 $r=\\frac{h}{2\\pi mv}\\propto\\frac1m$。緲子質量約為電子的200倍，軌道半徑約為 $\\frac{1}{200}$。",
+        "總能量 $E=-\\frac12mv^2\\propto-m$，約為 $-13.6\\times200\\ \\mathrm{eV}\\approx-2.7\\times10^{3}\\ \\mathrm{eV}$，比一般氫原子更低。",
+        "週期 $\\frac{2\\pi r}{v}\\propto\\frac1m$，約為 $\\frac{1}{200}$；庫侖力 $\\frac{ke^2}{r^2}\\propto m^2$，約為 $4\\times10^{4}$ 倍。",
+        "以上把原子核視為不動。若考慮原子核也會動，200倍會變成約180倍，但大小關係不變。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "敘述正確。$r\\propto\\frac1m$，質量大，軌道半徑小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述錯誤。能量是負的，$-2.7\\times10^{3}\\ \\mathrm{eV}$ 小於 $-13.6\\ \\mathrm{eV}$，基態能量較小（較低），只是量值較大。"
+        },
+        "C": {
+          "select": true,
+          "reason": "敘述正確。速率相同、軌道較小，繞一圈的時間較短。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述錯誤。電量相同但距離較近，庫侖力較大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述錯誤。基態角動量都是 $\\frac{h}{2\\pi}$，和質量無關，兩者相等。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到能量的量值變成200倍就選B。束縛態的能量是負值，量值愈大，能量愈低。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AC",
+        "solver_a": "AC",
+        "solver_b": "AC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "constructed",
+      "key_idea": "紙帶上有兩件事要先弄清楚：第 $n$ 個點和第1個點之間有 $n-1$ 個間隔，每個間隔 $\\frac{1}{50}\\ \\mathrm{s}$；第1個點是剛開始動的瞬間，初速是零。",
+      "steps": [
+        "算時間。從第1個點起，第6個點經過5個間隔，$t_6=0.10\\ \\mathrm{s}$；第8個點 $t_8=0.14\\ \\mathrm{s}$；第11個點 $t_{11}=0.20\\ \\mathrm{s}$。",
+        "設第1個點在刻度 $x_1$，由靜止等加速落下：$x=x_1+\\frac12a_{\\text{甲}}t^2$。第1個點的刻度不知道，所以把兩個點相減，消去 $x_1$。",
+        "用第6、11兩點：$19.0-5.5=\\frac12a_{\\text{甲}}(0.20^2-0.10^2)$，即 $13.5=0.015\\,a_{\\text{甲}}$，得 $a_{\\text{甲}}=900\\ \\mathrm{cm/s^2}$。",
+        "用第6、8兩點檢查：$a_{\\text{甲}}=\\frac{2\\times4.3}{0.14^2-0.10^2}\\approx896\\ \\mathrm{cm/s^2}$，相當一致。",
+        "另一種做法是用平均速度：第6到第8點 $\\frac{4.3}{0.04}=107.5\\ \\mathrm{cm/s}$，是第7點的瞬時速度；第8到第11點 $\\frac{9.2}{0.06}\\approx153.3\\ \\mathrm{cm/s}$，是兩點時間中點的瞬時速度。兩個時刻相隔 $0.05\\ \\mathrm{s}$，$a_{\\text{甲}}\\approx\\frac{45.8}{0.05}\\approx9.2\\times10^{2}\\ \\mathrm{cm/s^2}$。這個做法用到較短的間距，讀數誤差的影響比較大，所以和900略有差別。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "第6、11個點距第1個點的時間是 $t_6=\\frac{5}{50}=0.10\\ \\mathrm{s}$、$t_{11}=\\frac{10}{50}=0.20\\ \\mathrm{s}$。金屬塊由靜止落下，$19.0-5.5=\\frac12a_{\\text{甲}}(0.20^2-0.10^2)$，所以 $a_{\\text{甲}}=\\frac{2\\times13.5}{0.030}=900\\ \\mathrm{cm/s^2}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "用「間隔數＝點數差」和 $\\frac{1}{50}\\ \\mathrm{s}$ 算出正確的時間"
+            },
+            {
+              "points": 2,
+              "text": "列出正確的等加速度關係式：由靜止起算的位移差，或用兩段平均速度求加速度"
+            },
+            {
+              "points": 1,
+              "text": "算出約 $900\\ \\mathrm{cm/s^2}$（用平均速度法得約 $917\\ \\mathrm{cm/s^2}$ 也合理），並寫出單位"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把「第6個點」當成經過6個間隔，時間寫成 $0.12\\ \\mathrm{s}$、$0.22\\ \\mathrm{s}$，會得到約 $794\\ \\mathrm{cm/s^2}$。另外，不能把5.5 cm直接當成位移，因為第1個點不在刻度0。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "約900 $\\mathrm{cm/s^2}$",
+        "solver_b": "約900 $\\mathrm{cm/s^2}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題文、圖與表解題，寫下答案前沒看過前兩位的結論或詳解，答案是：取 $t$＝0.10、0.14、0.20 s 三點，由靜止起算得約900 $\\mathrm{cm/s^2}$。和前兩位的結論相同，獨立解題的疑慮已排除。"
+        }
+      ]
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "有了加速度，從已知的第6個點往回推5個間隔的位移，就是第1個點的位置。",
+      "steps": [
+        "第1個點到第6個點經過 $0.10\\ \\mathrm{s}$，初速為零，位移是 $\\frac12\\times900\\times0.10^2=4.5\\ \\mathrm{cm}$。",
+        "第1個點的刻度是 $5.5-4.5=1.0\\ \\mathrm{cm}$。",
+        "用第11個點檢查：$1.0+\\frac12\\times900\\times0.20^2=19.0\\ \\mathrm{cm}$，和圖上相符。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "若起點在0，由第6點得加速度 $1100\\ \\mathrm{cm/s^2}$，第11點應在22.0 cm，和19.0 cm不合。"
+        },
+        "B": {
+          "select": false,
+          "reason": "若起點在0.5，由第6點得加速度 $1000\\ \\mathrm{cm/s^2}$，第11點應在20.5 cm，不合。"
+        },
+        "C": {
+          "select": true,
+          "reason": "起點在1.0時，加速度是 $900\\ \\mathrm{cm/s^2}$，第11點在19.0 cm，符合。"
+        },
+        "D": {
+          "select": false,
+          "reason": "若起點在1.5，由第6點得加速度 $800\\ \\mathrm{cm/s^2}$，第11點應在17.5 cm，不合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "若起點在2.0，由第6點得加速度 $700\\ \\mathrm{cm/s^2}$，第11點應在16.0 cm，不合。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為第1個點一定對齊直尺的0。直尺只是放在紙帶旁邊讀數，起點要用計算推回去。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "constructed",
+      "key_idea": "金屬塊受到向下的重力和向上的阻力。兩次實驗的 $g$ 和 $f$ 都一樣，兩條式子剛好可以解兩個未知數。",
+      "steps": [
+        "取向下為正，合力等於質量乘以加速度。甲：$Mg-f=Ma_{\\text{甲}}$；乙：$mg-f=ma_{\\text{乙}}$。",
+        "兩式相減消去 $f$：$(M-m)g=Ma_{\\text{甲}}-ma_{\\text{乙}}$。",
+        "代入第18題的 $a_{\\text{甲}}=900\\ \\mathrm{cm/s^2}$：$g=\\frac{170\\times900-50\\times700}{170-50}=\\frac{118000}{120}\\approx983\\ \\mathrm{cm/s^2}$。",
+        "檢查：$f=170\\times(983.3-900)\\approx1.4\\times10^{4}\\ \\mathrm{g\\cdot cm/s^2}$（約 $0.14\\ \\mathrm{N}$），代回乙實驗 $50\\times(983.3-700)$ 也是同一個值。$g$ 比兩個加速度都大，合理。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "取向下為正：甲實驗 $Mg-f=Ma_{\\text{甲}}$，乙實驗 $mg-f=ma_{\\text{乙}}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出重力向下、阻力向上，合力是重力減去阻力"
+            },
+            {
+              "points": 1,
+              "text": "合力等於各自的質量乘以加速度，甲、乙兩式的符號沒有混用"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 4,
+          "answer": "兩式相減得 $(M-m)g=Ma_{\\text{甲}}-ma_{\\text{乙}}$，所以 $g=\\frac{170\\times900-50\\times700}{170-50}\\approx983\\ \\mathrm{cm/s^2}$（約 $9.8\\ \\mathrm{m/s^2}$）。",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "知道兩次實驗的 $f$ 相同，把兩式聯立並消去 $f$"
+            },
+            {
+              "points": 1,
+              "text": "正確代入170 g、50 g、700 $\\mathrm{cm/s^2}$ 和自己在第18題算出的 $a_{\\text{甲}}$"
+            },
+            {
+              "points": 1,
+              "text": "得到約 $983\\ \\mathrm{cm/s^2}$ 並寫出單位（第18題若得917，這裡約為 $1.0\\times10^{3}\\ \\mathrm{cm/s^2}$）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "直接把 $a_{\\text{甲}}$ 和 $a_{\\text{乙}}$ 平均當成 $g$。兩個加速度都因阻力而偏小，平均後還是偏小。也不要把 $f$ 寫成和質量成正比，題目說 $f$ 是固定的。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$Mg-f=Ma_{\\text{甲}}$、$mg-f=ma_{\\text{乙}}$；$g$ 約983 $\\mathrm{cm/s^2}$",
+        "solver_b": "$Mg-f=Ma_{\\text{甲}}$、$mg-f=ma_{\\text{乙}}$；$g$ 約983 $\\mathrm{cm/s^2}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題文、圖與表解題，寫下答案前沒看過前兩位的結論或詳解，答案是：$Mg-f=Ma_{\\text{甲}}$、$mg-f=ma_{\\text{乙}}$，$g$ 約983 $\\mathrm{cm/s^2}$。和前兩位的結論相同，獨立解題的疑慮已排除。"
+        }
+      ]
+    },
+    {
+      "no": 21,
+      "type": "single",
+      "key_idea": "伏特計和待測物並聯，安培計和待測物串聯，100 Ω保護電阻也要和M串聯，而且可變電阻要真的能改變M的電壓。",
+      "steps": [
+        "要量M兩端的電位差，伏特計的兩端要接在M的兩端，也就是並聯。",
+        "要量流過M的電流，安培計要和M在同一條路徑上，也就是串聯。",
+        "M、100 Ω與安培計串聯後，要接到可變電阻的滑動接點，移動接點才能改變M兩端的電壓。同時符合這些條件的是C。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "安培計和100 Ω並聯。安培計的內電阻很小，等於把100 Ω短路，失去保護作用。"
+        },
+        "B": {
+          "select": false,
+          "reason": "伏特計串聯在電路中。伏特計內電阻很大，電路幾乎沒有電流，也量不到M兩端的電位差。"
+        },
+        "C": {
+          "select": true,
+          "reason": "伏特計與M並聯，安培計、100 Ω與M串聯，並由滑動接點調整電壓，正確。"
+        },
+        "D": {
+          "select": false,
+          "reason": "兩個電表的位置對調。安培計和M並聯，會把M短路；伏特計串聯，使電路幾乎沒有電流。"
+        },
+        "E": {
+          "select": false,
+          "reason": "伏特計量的是可變電阻的一段，不是M；而且M的支路直接接在電池兩端，移動接點不會改變M的電壓。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只檢查「伏特計有沒有並聯」就選A。安培計也要檢查：它必須串聯，內電阻很小，和電阻並聯幾乎等於把那個電阻短路。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "縱軸要是流過M的電流，橫軸要是M兩端的電位差。先看每個伏特計跨在哪些元件上，再找出和M電流相同的地方。",
+      "steps": [
+        "$V_1$ 跨在「M與100 Ω串聯」的整條支路上，$V_2$ 只跨在100 Ω上。所以M兩端的電位差是 $V=V_1-V_2$。",
+        "M和100 Ω串聯，電流相同：$I=\\frac{V_2}{100\\ \\Omega}$。D正確。",
+        "也可以從可變電阻求電流。可變電阻右段的電阻是 $1000\\ \\Omega-R_\\mathrm{V}$，兩端的電壓是 $\\varepsilon-V_1$，所以流過右段的電流是 $\\frac{\\varepsilon-V_1}{1000\\ \\Omega-R_\\mathrm{V}}$。",
+        "這個電流在滑動接點分成兩路：一路走可變電阻左段，大小是 $\\frac{V_1}{R_\\mathrm{V}}$；另一路走M。所以 $I=\\frac{\\varepsilon-V_1}{1000\\ \\Omega-R_\\mathrm{V}}-\\frac{V_1}{R_\\mathrm{V}}$。E正確。",
+        "以上把伏特計視為理想電表（電流可忽略），也忽略電池的內電阻。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "橫軸正確，但 $\\frac{V_1}{R_\\mathrm{V}}$ 是流過可變電阻左段的電流，不是流過M的電流。"
+        },
+        "B": {
+          "select": false,
+          "reason": "橫軸正確，但 $V_1$ 是M與100 Ω的總電壓，除以100 Ω會高估電流，應該用 $V_2$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "$V_1-V_2$ 是M的電壓，除以 $R_\\mathrm{V}$ 沒有對應到任何一段的電流；$\\varepsilon-V_2$ 也不是M的電壓。"
+        },
+        "D": {
+          "select": true,
+          "reason": "100 Ω與M串聯，$\\frac{V_2}{100\\ \\Omega}$ 就是M的電流；$V_1-V_2$ 是M的電壓，正確。"
+        },
+        "E": {
+          "select": true,
+          "reason": "右段電流減去左段電流，剩下的就是流過M的電流；橫軸也正確。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看出D就停下來。這是多選題，E雖然式子長，用滑動接點的電流守恆逐項檢查就能看懂。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "DE",
+        "solver_a": "DE",
+        "solver_b": "DE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "constructed",
+      "key_idea": "先由每一筆數據各算一個電阻值，再求平均；A類不確定度是平均值的標準差，等於樣本標準差除以 $\\sqrt n$。",
+      "steps": [
+        "各筆電阻：$R_1=\\frac{0.62}{2.0\\times10^{-3}}=310\\ \\Omega$，$R_2=\\frac{1.80}{6.0\\times10^{-3}}=300\\ \\Omega$，$R_3=\\frac{2.90}{10.0\\times10^{-3}}=290\\ \\Omega$。",
+        "平均：$\\bar R=\\frac{310+300+290}{3}=300\\ \\Omega$。",
+        "樣本標準差的分母是 $n-1$：$s=\\sqrt{\\frac{10^2+0^2+(-10)^2}{3-1}}=10\\ \\Omega$。",
+        "A類不確定度：$u_A=\\frac{s}{\\sqrt n}=\\frac{10}{\\sqrt3}\\approx5.8\\ \\Omega$。結果可以寫成 $R=(300\\pm6)\\ \\Omega$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "三筆的電阻分別是 $310\\ \\Omega$、$300\\ \\Omega$、$290\\ \\Omega$，平均電阻值是 $300\\ \\Omega$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "用 $R=\\frac VI$ 算出三個電阻值，而且mA有換成A"
+            },
+            {
+              "points": 1,
+              "text": "平均得到 $300\\ \\Omega$，有寫單位"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2,
+          "answer": "$u_A=\\sqrt{\\frac{\\sum(R_i-\\bar R)^2}{n(n-1)}}=\\sqrt{\\frac{10^2+0^2+10^2}{3\\times2}}\\approx5.8\\ \\Omega$（約 $6\\ \\Omega$）。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "列出正確的式子：分母用 $n-1$ 求標準差，再除以 $\\sqrt n$"
+            },
+            {
+              "points": 1,
+              "text": "得到約 $5.8\\ \\Omega$（或 $6\\ \\Omega$），有寫單位"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "算到標準差 $10\\ \\Omega$ 就停下來，忘了再除以 $\\sqrt3$；或把標準差的分母寫成 $n$，得到 $8.2\\ \\Omega$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "300 Ω；約5.8 Ω",
+        "solver_b": "300 Ω；約5.8 Ω",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題文、圖與表解題，寫下答案前沒看過前兩位的結論或詳解，答案是：平均 300 Ω，A 類不確定度約5.8 Ω。和前兩位的結論相同，獨立解題的疑慮已排除。"
+        }
+      ]
+    },
+    {
+      "no": 24,
+      "type": "constructed",
+      "key_idea": "相鄰兩層反射的光互相干涉，路徑差是波長的整數倍時最亮。關鍵是算出乙比甲多走了多少路。",
+      "steps": [
+        "枝幹表面不平坦，所以鉛直射入的光也會往斜的方向反射。兩道光都由同樣的枝幹反射，反射時的相位變化相同，互相抵消，所以只要看路徑差。",
+        "設層距 $d=230\\ \\mathrm{nm}$。乙比甲往下多走 $d$；反射後，乙沿著和鉛直線夾 $\\theta$ 的方向離開，再多走 $d\\cos\\theta$。甲在上層的邊緣、乙緊鄰在旁，兩道光的水平間隔可以忽略。所以路徑差是 $d(1+\\cos\\theta)$。",
+        "（a）$\\theta=0^\\circ$：路徑差 $2d=460\\ \\mathrm{nm}=m\\lambda$。$m=1$ 得460 nm，在可見光範圍；$m=2$ 得230 nm，不是可見光。所以最亮的是460 nm，是藍光。",
+        "（b）$\\theta=37^\\circ$：路徑差 $230\\times(1+0.8)=414\\ \\mathrm{nm}$。$m=1$ 得414 nm，在可見光範圍，$m=2$ 不在。比460 nm小，所以波長變小。",
+        "夾角愈大，$\\cos\\theta$ 愈小，路徑差愈短，最亮的波長也愈短，這就是換角度看顏色會改變的原因。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "路徑差是 $2\\times230=460\\ \\mathrm{nm}$。完全相長干涉時 $460\\ \\mathrm{nm}=m\\lambda$，可見光範圍內只有 $m=1$，$\\lambda=460\\ \\mathrm{nm}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出路徑差是 $2d$，而且等於波長的整數倍"
+            },
+            {
+              "points": 1,
+              "text": "得到460 nm，並確認在可見光範圍內"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "answer": "變小。乙比甲多走 $d+d\\cos37^\\circ=230\\times1.8=414\\ \\mathrm{nm}$，路徑差比（a）的460 nm短，所以相長干涉的波長變成約414 nm，小於460 nm。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "判斷為「變小」"
+            },
+            {
+              "points": 1,
+              "text": "說明路徑差是 $d(1+\\cos\\theta)$，去程走 $d$、回程走 $d\\cos\\theta$"
+            },
+            {
+              "points": 1,
+              "text": "說明角度變大使路徑差變短，波長跟著變短（算出約414 nm更完整）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把路徑差寫成 $2d\\cos\\theta$，算成368 nm。那是入射角和反射角相等的情形；本題光是鉛直入射，只有回程是斜的。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "460 nm；變小（約414 nm）",
+        "solver_b": "460 nm；變小（約414 nm）",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題文、圖與表解題，寫下答案前沒看過前兩位的結論或詳解，答案是：(a) 460 nm；(b) 變小，約414 nm。和前兩位的結論相同，獨立解題的疑慮已排除。"
+        }
+      ]
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "酒精使光在枝幹間的波長變短，要用「折射率×路徑」的光程差來列相長干涉條件。",
+      "steps": [
+        "光在酒精中的波長是 $\\frac{\\lambda}{n}$，其中 $\\lambda$ 是空氣中的波長。",
+        "垂直反射時，多走的路徑仍是 $2d=460\\ \\mathrm{nm}$，但這段路在酒精裡。相長干涉：$2d=m\\frac{\\lambda}{n}$，也就是 $2nd=m\\lambda$。",
+        "$2nd=2\\times1.36\\times230\\approx626\\ \\mathrm{nm}$。$m=1$ 得 $\\lambda\\approx626\\ \\mathrm{nm}$，是可見光；$m=2$ 得約313 nm，不是可見光。",
+        "光從酒精進入空氣時頻率不變，所以在空氣中看到最亮的是約626 nm的紅橙光，翅膀不再是藍色。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "酒精中的波長是 $\\frac{\\lambda}{1.36}$。相長干涉時 $2\\times230=m\\frac{\\lambda}{1.36}$，$m=1$ 得 $\\lambda=1.36\\times460\\approx626\\ \\mathrm{nm}$；$m=2$ 得約313 nm，不在可見光範圍。所以光強度最大的可見光波長約為626 nm。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "知道光在酒精中的波長變成 $\\frac{\\lambda}{n}$，或光程要乘以折射率"
+            },
+            {
+              "points": 2,
+              "text": "列出垂直反射的相長干涉條件 $2nd=m\\lambda$"
+            },
+            {
+              "points": 1,
+              "text": "算出約626 nm，並確認它是可見光"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把折射率除錯邊，算成 $\\frac{460}{1.36}\\approx338\\ \\mathrm{nm}$。460 nm是酒精「裡面」的波長，換回空氣中要乘以1.36，會變長。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "約626 nm",
+        "solver_b": "約626 nm",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者（solver_c）只看題文、圖與表解題，寫下答案前沒看過前兩位的結論或詳解，答案是：約626 nm。和前兩位的結論相同，獨立解題的疑慮已排除。"
+        }
+      ]
+    },
+    {
+      "no": 26,
+      "type": "single",
+      "key_idea": "O點到兩狹縫的距離相等，原本是亮紋。酒精使其中一道光多出光程差 $(n-1)r$，讓它等於半波長就變成暗紋。",
+      "steps": [
+        "酒精半球的球心在狹縫上，從狹縫發出的光都沿著半徑走，在酒精中的路徑長都是 $r$，離開球面時垂直界面，不會偏折。",
+        "同樣長度 $r$ 的路，在酒精中光程是 $nr$，在空氣中是 $r$，所以兩道光的光程差是 $(n-1)r=0.36r$。",
+        "O點是暗紋的條件：$0.36r=(m+\\frac12)\\lambda$，$m=0,1,2,\\ldots$。",
+        "取 $m=0$：$r=\\frac{250\\ \\mathrm{nm}}{0.36}\\approx694\\ \\mathrm{nm}\\approx0.70\\ \\mathrm{\\mu m}$。下一個 $m=1$ 是約2.08 μm，選項中沒有。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "光程差 $0.36\\times0.70=0.252\\ \\mathrm{\\mu m}$，約是半個波長，O點為暗紋。"
+        },
+        "B": {
+          "select": false,
+          "reason": "光程差約0.378 μm，約 $0.76\\lambda$，介於暗紋和亮紋之間。"
+        },
+        "C": {
+          "select": false,
+          "reason": "光程差約0.504 μm，約1個波長，O點為亮紋。"
+        },
+        "D": {
+          "select": false,
+          "reason": "光程差約0.63 μm，約 $1.26\\lambda$，不是半波長的奇數倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "光程差約1.008 μm，約2個波長，O點為亮紋。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用整個波長列式 $(n-1)r=\\lambda$ 而選C，那是亮紋的條件。另一個常見錯誤是把光程差寫成 $nr$，忘了另一道光在空氣中也走了同樣的 $r$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

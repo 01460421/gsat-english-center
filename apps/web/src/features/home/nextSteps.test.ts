@@ -11,6 +11,7 @@ const stats = (over: { cards?: number; dueNow?: number; mistakes?: number } = {}
   mistakes: over.mistakes ?? 0,
 });
 const item = (key: string): ContinueItem => ({ key, kind: 'exam', title: '115 學測', detail: '已答 1 題', to: `/exams/${key}`, at: 1 });
+const due = (units: number, skills = 0) => ({ units, skills });
 const keys = (steps: { key: string }[]) => steps.map((s) => s.key);
 
 describe('computeNextSteps', () => {
@@ -21,6 +22,14 @@ describe('computeNextSteps', () => {
 
   it('做到一半的排第一，該複習的單字排在第二份做到一半的前面；最多四個', () => {
     expect(keys(computeNextSteps([item('a'), item('b'), item('c')], stats({ cards: 9, dueNow: 4, mistakes: 2 }), emptyHistory()))).toEqual(['a', 'due', 'b', 'c']);
+  });
+
+  it('今天的複習排在單字後面，沒有到期就不出現；有到期時一定排得進去', () => {
+    expect(keys(computeNextSteps([item('a')], stats({ cards: 9, dueNow: 4, mistakes: 2 }), emptyHistory(), due(3)))).toEqual(['a', 'due', 'today', 'mistakes']);
+    expect(keys(computeNextSteps([item('a'), item('b'), item('c')], stats({ dueNow: 4 }), emptyHistory(), due(1)))).toEqual(['a', 'due', 'today', 'b']);
+    expect(computeNextSteps([], stats(), emptyHistory(), due(3))[0]).toMatchObject({ to: '/review/today', title: '今天的複習', detail: '上次沒做對的題，和學過的單元' });
+    expect(keys(computeNextSteps([], stats(), emptyHistory(), due(0, 2)))).toContain('today');
+    expect(keys(computeNextSteps([], stats(), emptyHistory(), due(0)))).not.toContain('today');
   });
 
   it('只有該複習的單字：單字是主要的下一步，並寫出字數', () => {

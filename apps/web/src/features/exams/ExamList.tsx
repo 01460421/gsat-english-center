@@ -10,9 +10,10 @@
  */
 import { Check } from 'lucide-react';
 import { use, useId, useMemo } from 'react';
-import { useLocation, useSearchParams } from 'react-router';
+import { useLocation } from 'react-router';
 import { SECTION_TYPE_LABELS, examShortName, type ExamIndex, type ExamSummary } from '../../data/exams';
 import { useIsDesktop } from '../../lib/media';
+import { useLatestParams } from '../../lib/useLatestParams';
 import { attemptProgress, loadAttempt } from './attempt';
 import { ExamTable, examGroups } from './ExamTable';
 import { isNewSystem } from './labels';
@@ -134,7 +135,7 @@ function showChecked(row: HTMLElement | null) {
 /** indexPromise 由頁面在 Suspense 外建立並保持同一個物件（理由見 ExamPaperPage 的 examPromise）。 */
 export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promise<ExamIndex>; view?: 'cards' | 'table' }) {
   const index = use(indexPromise);
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLatestParams();
   const location = useLocation();
   const yearId = useId();
   const detailed = useIsDesktop();
@@ -148,19 +149,20 @@ export function ExamList({ indexPromise, view = 'cards' }: { indexPromise: Promi
   const shown = activeOnly ? onlyInProgress(byYear) : byYear;
 
   const update = (next: { kind?: KindFilter; year?: number | null; activeOnly?: boolean }) => {
-    const p = new URLSearchParams(params);
-    const k = next.kind ?? kind;
-    if (k === 'all') p.delete('kind');
-    else p.set('kind', k);
-    const y = next.year === undefined ? year : next.year;
-    if (y === null) p.delete('year');
-    else p.set('year', String(y));
-    if (next.activeOnly !== undefined) {
-      if (next.activeOnly) p.set('progress', 'active');
-      else p.delete('progress');
-    }
     // replace：篩選不必各佔一筆瀏覽紀錄，按「上一頁」應該回到進列表之前的頁面。
-    setParams(p, { replace: true });
+    setParams((p) => {
+      const k = next.kind ?? kind;
+      if (k === 'all') p.delete('kind');
+      else p.set('kind', k);
+      const y = next.year === undefined ? year : next.year;
+      if (y === null) p.delete('year');
+      else p.set('year', String(y));
+      if (next.activeOnly !== undefined) {
+        if (next.activeOnly) p.set('progress', 'active');
+        else p.delete('progress');
+      }
+      return p;
+    });
   };
 
   const resume = kind === 'all' && year === null && !activeOnly ? <ResumeExam exams={index.exams} listSearch={location.search} /> : null;

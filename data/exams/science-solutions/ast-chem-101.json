@@ -1,0 +1,1500 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-chem-101",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題都相符（第24題官方公布兩種答案都給分，兩位的結果都是其中一種）。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "容器耐壓只有 200 大氣壓。先算出「如果不破，壓力最高會到多少」；只要超過 200，容器在升到 200 大氣壓左右時就破了。",
+   "steps": [
+    "莫耳數：$\\mathrm{KNO_3}$ $21.8$ mol、C $\\frac{360}{12}=30$ mol、S $10.6$ mol。",
+    "反應式的係數比是 $2:3:1$。各除以係數：$\\frac{21.8}{2}=10.9$、$\\frac{30}{3}=10$、$\\frac{10.6}{1}=10.6$，最小的是 C，所以 C 是限量試劑。",
+    "$30$ mol 的 C 生成 $\\mathrm{N_2}$ $10$ mol、$\\mathrm{CO_2}$ $30$ mol，氣體共 $40$ mol。",
+    "若容器不破，$1000$ K 時 $P=\\frac{nRT}{V}=\\frac{40\\times0.08205\\times1000}{8.2}\\approx400$ 大氣壓，超過耐壓 $200$ 大氣壓。",
+    "壓力由常壓一路往上升，升到約 $200$ 大氣壓時容器就爆炸，所以爆炸時的壓力最接近 $200$ 大氣壓，選 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$100$ 大氣壓還在耐壓範圍內，容器不會破。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。氣體夠多，壓力升到耐壓上限約 $200$ 大氣壓時容器就爆炸。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。壓力還沒升到 $300$ 大氣壓，容器就已經破了。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$400$ 大氣壓是容器不破時才會達到的最大壓力，那是第 2 題的情形。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。就算容器不破，壓力最高也只有約 $400$ 大氣壓。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出 $400$ 大氣壓就直接選 (D)。題目問的是「爆炸時」的壓力，要和容器的耐壓比較。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "耐壓 500 大氣壓，要先確認容器會不會破。先找限量試劑，再算氣體總莫耳數，最後代入理想氣體方程式。",
+   "steps": [
+    "找限量試劑：$\\frac{21.8}{2}=10.9$、$\\frac{30}{3}=10$、$\\frac{10.6}{1}=10.6$，C 最小，C 是限量試劑。",
+    "氣體只有 $\\mathrm{N_2}$ 和 $\\mathrm{CO_2}$（$\\mathrm{K_2S}$ 是固體）。每 $3$ mol 的 C 生成 $1+3=4$ mol 氣體，所以 $n=30\\times\\frac{4}{3}=40$ mol。",
+    "最高溫 $1000$ K 時，$P=\\frac{40\\times0.08205\\times1000}{8.2}\\approx400$ 大氣壓。",
+    "$400<500$，容器不會破，所以最大壓力就是約 $400$ 大氣壓，選 (D)。容器內原有的空氣只多出幾個大氣壓，不影響選項。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。這大約是只算到 $\\mathrm{N_2}$（$10$ mol）的壓力，漏了 $\\mathrm{CO_2}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這是第 1 題容器的耐壓上限，和這一題無關。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。這大約是只算到 $\\mathrm{CO_2}$（$30$ mol）的壓力，漏了 $\\mathrm{N_2}$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。氣體 $40$ mol，在 $8.2$ L、$1000$ K 時約 $400$ 大氣壓。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$500$ 大氣壓是容器的耐壓，反應產生的氣體不夠多，達不到這個壓力。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒有找限量試劑，或把固體的 $\\mathrm{K_2S}$ 也算進氣體。用莫耳數直接比大小會以為 S 最少，要先除以係數再比。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "先看位置：同一週期越往右、同一族越往上，非金屬性越強、電負度越大、游離能越大。",
+   "steps": [
+    "B、Al、Ga 在第 13 族，P、As 在第 15 族。",
+    "P 和 As 都比較靠右，其中 P 在 As 的上方，所以 P 的非金屬性質最強，(D) 對。",
+    "其他選項逐一檢查：As 是類金屬；電負度最大的不會是左下方的 Ga；第 13 族中 B 在最上面，第一游離能反而比 Al、Ga 大。",
+    "氫氧化鋁是兩性氫氧化物：$\\mathrm{Al(OH)_3+3H^+\\rightarrow Al^{3+}+3H_2O}$，$\\mathrm{Al(OH)_3+OH^-\\rightarrow Al(OH)_4^-}$，酸和強鹼都能溶解它。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。As（砷）是類金屬，不是金屬元素。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。Ga 是金屬，在這五個元素的左下方，電負度比 B、P、As 都小。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。B 在第 13 族最上面，第一游離能比 Al、Ga 大；五個元素中最小的是 Al 或 Ga（兩者很接近）。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。P 在這五個元素中最靠右上，非金屬性質最強。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。氫氧化鋁是兩性的，可溶於酸，也可溶於強鹼（例如氫氧化鈉溶液）。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到氫氧化鋁難溶於水，就以為它不溶於鹼。鋁的氧化物和氫氧化物都是兩性的，要記得。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "質量相同時，比「每 1 克能中和多少莫耳的 $\\mathrm{H^+}$」，也就是每莫耳能吃掉的 $\\mathrm{H^+}$ 除以式量。",
+   "steps": [
+    "$\\mathrm{NaHCO_3}$：$1$ mol 中和 $1$ mol $\\mathrm{H^+}$，每克 $\\frac{1}{84}\\approx0.012$ mol。",
+    "$\\mathrm{CaCO_3}$：$1$ mol 中和 $2$ mol，每克 $\\frac{2}{100}=0.020$ mol。",
+    "$\\mathrm{Mg(OH)_2}$：$1$ mol 中和 $2$ mol，每克 $\\frac{2}{58}\\approx0.034$ mol。",
+    "$\\mathrm{AlPO_4}$：就算 $\\mathrm{PO_4^{3-}}$ 完全變成 $\\mathrm{H_3PO_4}$，最多也只有 $\\frac{3}{122}\\approx0.025$ mol。",
+    "$\\mathrm{[Al(H_2O)_5(OH)]SO_4}$：只有 $1$ 個 $\\mathrm{OH^-}$，每克 $\\frac{1}{230}\\approx0.004$ mol。最大的是 $\\mathrm{Mg(OH)_2}$，選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。每克只能中和約 $0.012$ mol 的 HCl。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。每克約 $0.020$ mol，比 $\\mathrm{Mg(OH)_2}$ 少。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。式量小，又能提供 $2$ 個 $\\mathrm{OH^-}$，每克約 $0.034$ mol，最多。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。用最多的情形估計也只有約 $0.025$ mol，仍比 $\\mathrm{Mg(OH)_2}$ 少。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。式量大又只有 $1$ 個 $\\mathrm{OH^-}$，每克約 $0.004$ mol，最少。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只比每莫耳能中和多少，忘了題目說的是「相同質量」，要再除以式量。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "碳有 6 個電子、4 個價電子。把碳的部分扣掉，剩下的就是 $n$ 個 X 的電子數和價電子數。",
+   "steps": [
+    "設 X 的原子序是 $Z$、價電子數是 $v$。電子總數：$6+nZ=74$，得 $nZ=68$。",
+    "價電子總數：$4+nv=32$，得 $nv=28$。",
+    "$n$ 要同時整除 $68$ 和 $28$，在選項中可以是 $1$、$2$、$4$。",
+    "$n=1$ 時 $v=28$，$n=2$ 時 $v=14$，主族元素的價電子不會超過 $8$，不合。",
+    "$n=4$ 時 $Z=17$、$v=7$，正好是氯，分子是 $\\mathrm{CCl_4}$，選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$n=1$ 時每個 X 要有 $28$ 個價電子，不可能。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$n=2$ 時 $Z=34$（Se），價電子是 $6$ 個，但算式要求 $14$ 個，不合。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$68$ 不能被 $3$ 整除，原子序不是整數。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。$n=4$ 時 X 的原子序是 $17$、價電子 $7$ 個，是氯，兩個條件都符合。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$68$ 不能被 $5$ 整除，原子序不是整數。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "忘了先扣掉碳的 6 個電子和 4 個價電子，直接用 $74$、$32$ 去除。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "產物達到同一個濃度所需的時間越短，反應越快，所以反應速率和時間成反比。再用「只改變一個濃度」的兩組來比。",
+   "steps": [
+    "平均速率 $=\\frac{0.0042}{t}$。三組的速率依序是 $0.0070$、$0.028$、$0.014$ M/s，比是 $1:4:2$。",
+    "比第 1、2 組：$[\\mathrm{Y}]$ 相同，$[\\mathrm{X}]$ 變 $2$ 倍，速率變 $4$ 倍，$2^m=4$，所以對 X 是二級。",
+    "比第 2、3 組：$[\\mathrm{X}]$ 相同，$[\\mathrm{Y}]$ 變一半，速率也變一半，所以對 Y 是一級。",
+    "速率 $=k[\\mathrm{X}]^2[\\mathrm{Y}]$，選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。若和 $[\\mathrm{X}]$ 成正比，$[\\mathrm{X}]$ 加倍時速率只會變 $2$ 倍，但實際是 $4$ 倍。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$[\\mathrm{Y}]$ 減半時所需時間變成 $2$ 倍，速率和 $[\\mathrm{Y}]$ 有關。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$[\\mathrm{X}]$ 加倍速率變 $4$ 倍，$[\\mathrm{Y}]$ 減半速率變一半。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。濃度越大，所需時間越短，速率越快，不是成反比；而且對 Y 是一次方。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。這是把時間當成速率。時間和 $[\\mathrm{X}]^2$、$[\\mathrm{Y}]$ 成反比，速率才是成正比。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「所需時間」直接當成反應速率，結果選到成反比的 (E)。時間越短，速率越大。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "沸點和凝固點看不出變化，表示濃度太稀，不能用。只有滲透壓量得到數值，所以用 $\\pi=CRT$ 求莫耳濃度，再換成分子量。",
+   "steps": [
+    "換單位：$\\pi=\\frac{7.6}{760}=0.010$ 大氣壓。",
+    "$C=\\frac{\\pi}{RT}=\\frac{0.010}{0.08205\\times298}\\approx4.1\\times10^{-4}$ M。",
+    "$0.1\\%$ 的水溶液很稀，密度約 $1$ g/mL，所以 $1$ L 溶液約 $1000$ g，含樹脂約 $1.0$ g。",
+    "分子量 $\\approx\\frac{1.0}{4.1\\times10^{-4}}\\approx2.4\\times10^3$，最接近 $2500$，選 (B)。",
+    "檢查：凝固點只下降約 $1.86\\times4.1\\times10^{-4}\\approx0.0008$ ℃，所以表中只看得到 $0.0$ ℃，沒有矛盾。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。分子量 $1500$ 時，滲透壓約 $12$ mmHg，和測得的 $7.6$ mmHg 不符。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。由滲透壓算出約 $2.4\\times10^3$，最接近 $2500$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。分子量 $3500$ 時，滲透壓只有約 $5.3$ mmHg。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。分子量 $4500$ 時，滲透壓只有約 $4.1$ mmHg。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。分子量 $5500$ 時，滲透壓只有約 $3.4$ mmHg。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到題目給 $K_\\mathrm{b}$、$K_\\mathrm{f}$ 就想用沸點或凝固點算。大分子溶液的莫耳濃度很小，沸點和凝固點的變化幾乎量不到，要用滲透壓。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "反應熱 = 斷鍵吸收的能量 − 生成鍵放出的能量。莫耳生成熱要算到「生成 1 莫耳 $\\mathrm{NF_3}$」。",
+   "steps": [
+    "平衡反應式：$\\mathrm{N_2(g)+3F_2(g)\\rightarrow2NF_3(g)}$。",
+    "斷鍵：$1$ 個 N≡N 和 $3$ 個 F－F，$940+3\\times150=1390$ kJ。",
+    "生成鍵：$2$ 個 $\\mathrm{NF_3}$ 共有 $6$ 個 N－F，$6\\times270=1620$ kJ。",
+    "生成 $2$ mol $\\mathrm{NF_3}$ 的 $\\Delta H=1390-1620=-230$ kJ。",
+    "生成 $1$ mol 時 $\\Delta H=\\frac{-230}{2}=-115$ kJ，選 (E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。生成 $3$ 個 N－F 最多只放出 $3\\times270=810$ kJ，再扣掉斷鍵要吸收的能量，不可能放熱到 $820$ kJ。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這是把 $\\mathrm{N_2}$ 當成 N－N 單鍵：$\\frac{160+450}{2}-810=-505$。$\\mathrm{N_2}$ 是參鍵。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。斷鍵要吸收 $\\frac{940+450}{2}=695$ kJ，放出的是 $810$ kJ，相差只有 $115$ kJ，不是 $425$ kJ。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。這是生成 $2$ mol $\\mathrm{NF_3}$ 的反應熱，還要除以 $2$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。每生成 $1$ mol $\\mathrm{NF_3}$ 放熱 $115$ kJ。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出 $-230$ 就停下來。那是 2 莫耳 $\\mathrm{NF_3}$ 的反應熱，莫耳生成熱要除以 2。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "標準還原電位越大，左邊的物質越容易得電子，氧化力越強；它的產物就越不容易失電子，還原力越弱。",
+   "steps": [
+    "還原電位排序：$\\mathrm{MnO_2}$（$1.23$ V）$>\\mathrm{NO_3^-}$（$0.96$ V）$>\\mathrm{N_2}$（$-0.23$ V）。",
+    "氧化力就照這個順序：$\\mathrm{MnO_2>NO_3^->N_2}$，(A)(B) 都不對。",
+    "還原力看右邊的產物，順序相反：$\\mathrm{N_2H_5^+>NO>Mn^{2+}}$，選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$\\mathrm{NO_3^-}$ 的還原電位比 $\\mathrm{N_2}$ 大，氧化力也比 $\\mathrm{N_2}$ 強。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。順序完全相反，$\\mathrm{N_2}$ 的還原電位最小，氧化力最弱。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$\\mathrm{N_2H_5^+}$ 的氧化電位是 $+0.23$ V，最容易失電子；$\\mathrm{Mn^{2+}}$ 最不容易。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。這是把還原力排成和還原電位相同的順序，剛好相反。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$\\mathrm{NO}$ 的氧化電位是 $-0.96$ V，比 $\\mathrm{N_2H_5^+}$ 的 $+0.23$ V 小，還原力較弱。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "搞混左右兩邊。還原半反應式的左邊是氧化劑、右邊是還原劑；電位越大，左邊越強、右邊越弱。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "用滴定數據算出 1 個維生素 C 失去幾個電子，就知道環上有幾個羥基變成羰基。",
+   "steps": [
+    "維生素 C：$\\frac{1.76}{176}=0.0100$ mol。",
+    "碘：$0.200\\times0.05000=0.0100$ mol。$\\mathrm{I_2+2e^-\\rightarrow2I^-}$，得到 $0.0200$ mol 電子。",
+    "所以每個維生素 C 失去 $2$ 個電子。題目說環上每個羥基變成羰基時失去 $1$ 個電子，因此環上的 $2$ 個羥基都變成 C＝O。",
+    "側鏈的兩個 OH 沒有變，環也沒有打開，產物是 (B)，分子式是 $\\mathrm{C_6H_6O_6}$，比維生素 C（$\\mathrm{C_6H_8O_6}$）少 $2$ 個 H。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。環上還留著一個 OH，只有一個變成羰基。而且這個結構的分子式和維生素 C 相同，等於沒有被氧化。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。環上兩個羥基都變成羰基，側鏈不變，共失去 2 個電子。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。側鏈上的一個 OH 也變成羰基，失去的電子超過 2 個。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。側鏈的兩個 OH 都被氧化了，失去的電子更多，和滴定結果不符。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。側鏈被氧化，環也打開了，不是失去 2 個電子的產物。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為 1 莫耳碘只得到 1 莫耳電子，而選到只變一個羥基的 (A)。$\\mathrm{I_2}$ 變成 2 個 $\\mathrm{I^-}$，要得到 2 個電子。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "題目要選不正確的敘述。順式的兩個羧基靠得近，容易形成分子內氫鍵；反式排列對稱，分子間氫鍵多，熔點較高。",
+   "steps": [
+    "順丁烯二酸的兩個羧基在雙鍵同側，距離近，會形成分子內氫鍵，分子間的氫鍵因此變少。",
+    "反丁烯二酸的兩個羧基在兩側，氫鍵幾乎都在分子之間，分子又對稱、排列緊密，所以熔點較高（約 $287$ ℃，順式約 $135$ ℃）。(B) 說反式較低，不正確。",
+    "兩者加 1 莫耳氫氣後雙鍵變單鍵，單鍵可以自由旋轉，都得到丁二酸，(D) 正確。",
+    "兩者都有羧基，水溶液都呈酸性，(E) 正確。選不正確的 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "不選。敘述正確：順式除了分子內氫鍵，另外的 OH 和 C＝O 也會和別的分子形成分子間氫鍵。"
+    },
+    "B": {
+     "select": true,
+     "reason": "要選。敘述不正確：反丁烯二酸的分子間氫鍵較多、排列較緊密，熔點高於順丁烯二酸。"
+    },
+    "C": {
+     "select": false,
+     "reason": "不選。敘述正確：順式的兩個羧基在同一側，距離近，容易形成分子內氫鍵。"
+    },
+    "D": {
+     "select": false,
+     "reason": "不選。敘述正確：加氫後雙鍵消失，兩者都變成丁二酸。"
+    },
+    "E": {
+     "select": false,
+     "reason": "不選。敘述正確：$0.1$ g 都能溶在 $100$ mL 水中，兩者都是酸，廣用試紙呈酸性的顏色。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為順式「有分子內氫鍵」所以吸引力較大、熔點較高。分子內氫鍵不會拉住別的分子，反而讓分子間氫鍵變少。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "single",
+   "key_idea": "看圖先分清楚：$a$ 是反應物的能量，$d$ 是生成物的能量，$b$ 是反應物到最高點的能量差，$c$ 是最高點本身的能量。",
+   "steps": [
+    "甲：生成物的能量 $d$ 低於反應物的能量 $a$，多出來的能量放出，是放熱反應，甲對。",
+    "乙：$\\Delta E=$ 生成物 $-$ 反應物 $=d-a$，是負值。乙寫成 $a-d$，錯。",
+    "丙：正反應的活化能是從反應物升到最高點的能量差，圖上標為 $b$，丙對。",
+    "甲、丙正確，選 (E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲正確，但丙也正確。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。乙的符號相反，應該是 $\\Delta E=d-a$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。丙正確，但甲也正確。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。乙不正確。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。甲、丙都正確。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $\\Delta E$ 寫成「大減小」。能量變化一律是「生成物減反應物」，放熱反應的 $\\Delta E$ 是負的。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "multi",
+   "key_idea": "球數等於原子數，竹籤數等於共價鍵數：單鍵 1 支、雙鍵 2 支、參鍵 3 支。再想每個分子的形狀。",
+   "steps": [
+    "甲烷 $\\mathrm{CH_4}$：$5$ 個原子、$4$ 個 C－H，需要 $5$ 個球、$4$ 支竹籤。",
+    "丙烷 $\\mathrm{C_3H_8}$：$11$ 個原子；$2$ 個 C－C 加 $8$ 個 C－H，共 $10$ 支竹籤。",
+    "乙炔 $\\mathrm{C_2H_2}$：$4$ 個原子；$2$ 個 C－H 加參鍵 $3$ 支，共 $5$ 支竹籤，形狀是直線。",
+    "乙烯 $\\mathrm{C_2H_4}$：$6$ 個原子；$4$ 個 C－H 加雙鍵 $2$ 支，共 $6$ 支竹籤，所有原子共平面。",
+    "碳原子比氫原子大，所以碳球要用比較大的。選 (B)(C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲烷只有 $4$ 個 C－H 鍵，用 $4$ 支竹籤。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$3+8=11$ 個球，$2+8=10$ 支竹籤。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。碳有兩層電子，氫只有一層，碳原子比較大。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。球心成一直線是對的，但參鍵要 $3$ 支竹籤，共需 $2+3=5$ 支。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$4+2=6$ 支竹籤，乙烯的 $6$ 個原子在同一平面。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只看 (D) 後半句「呈一直線」就選。要連竹籤的數目一起檢查，參鍵算 3 支。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCE",
+    "solver_a": "BCE",
+    "solver_b": "BCE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "multi",
+   "key_idea": "乙烯是最小的烯類：常溫是氣體，雙鍵的碳是 $\\mathrm{sp^2}$ 混成，雙鍵可以加成，也可以聚合。",
+   "steps": [
+    "乙烯 $\\mathrm{C_2H_4}$ 分子小、分子間作用力弱，沸點約 $-104$ ℃，常溫常壓下是氣體，(A) 錯。",
+    "每個碳接 3 個原子，形成平面三角形，是 $\\mathrm{sp^2}$ 混成，(C) 對。",
+    "雙鍵可以進行加成反應：加水得到乙醇（$\\mathrm{C_2H_4+H_2O\\rightarrow C_2H_5OH}$，酸催化），所以 (E) 對、(D) 錯。",
+    "許多乙烯分子互相加成就是聚乙烯，(B) 對。選 (B)(C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。乙烯常溫常壓下是氣體，所以才能在空氣中擴散、催熟旁邊的水果。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。乙烯加成聚合得到聚乙烯（PE），用來做塑膠袋等。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。雙鍵的碳以三個 $\\mathrm{sp^2}$ 混成軌域形成 σ 鍵，剩下的 p 軌域形成 π 鍵。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。乙烯在酸催化下和水加成，可以製造乙醇，這是工業製法之一。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。雙鍵可以和氫、鹵素、水等進行加成反應。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「不能」沒注意，把 (D) 當成正確。乙烯加水製乙醇是課本的重要反應。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BCE",
+    "solver_a": "BCE",
+    "solver_b": "BCE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "multi",
+   "key_idea": "逐一想：這個試劑會和哪一種官能基反應？題目給的物質有沒有那種官能基？",
+   "steps": [
+    "(A) 溴的四氯化碳溶液檢驗 C＝C。環己烯有雙鍵，溴被加成，紅棕色褪去。",
+    "(B) 斐林試劑檢驗醛基。丙醇是醇，沒有醛基，仍是藍色。",
+    "(C) 氯化鐵檢驗酚類（OH 直接接在苯環上）。柳酸是鄰羥基苯甲酸，有酚的 OH，呈紫色。",
+    "(D) 酮不容易被氧化。丁酮沒有醛基，過錳酸鉀的紫色不會明顯改變。",
+    "(E) 2-甲基-2-丙醇是三級醇，接 OH 的碳上沒有 H，不會被二鉻酸鉀氧化，仍是橙色。選 (A)(C)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。溴和環己烯的雙鍵加成，紅棕色消失。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。斐林試劑和醛類反應產生紅色的氧化亞銅，丙醇沒有醛基，不反應。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。柳酸有酚的羥基，遇到鐵（III）離子呈紫色。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。酮類不容易被過錳酸鉀氧化，沒有明顯的顏色變化。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。三級醇不會被二鉻酸鉀氧化，溶液維持橙色。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「醇」就以為能被二鉻酸鉀氧化。一級、二級醇可以，三級醇不行，要先數接 OH 的碳上有沒有 H。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AC",
+    "solver_a": "AC",
+    "solver_b": "AC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "multi",
+   "key_idea": "兩個條件都和氣體係數差 $\\Delta n$ 有關：體積變大，平衡往氣體多的一邊移動；$\\frac{K_\\mathrm{p}}{K_\\mathrm{c}}=(RT)^{\\Delta n}$。",
+   "steps": [
+    "甲：增加體積使反應向右，表示右邊的氣體莫耳數較多，$\\Delta n>0$。",
+    "乙：溫度由 $300$ K 變 $600$ K，$\\frac{K_\\mathrm{p}}{K_\\mathrm{c}}=(RT)^{\\Delta n}$ 變成 $2^{\\Delta n}$ 倍。要變成 $2$ 倍，$\\Delta n=1$。",
+    "各反應的 $\\Delta n$（只算氣體）：(A) $2-1=1$；(B) $4-2=2$；(C) $2-3=-1$；(D) $1-0=1$；(E) $1-2=-1$。",
+    "只有 (A)(D) 的 $\\Delta n=1$，選 (A)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。$\\Delta n=1$，兩個條件都符合。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$\\Delta n=2$，符合甲，但比值會變成 $2^2=4$ 倍。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$\\Delta n=-1$，增加體積會向左移動，比值變成一半。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。固體不算，只有 $\\mathrm{CO_2}$ 是氣體，$\\Delta n=1$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$\\Delta n=-1$，增加體積會向左移動，比值變成一半。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只檢查（甲）就把 (B) 也選進來。(B) 的 $\\Delta n=2$，比值會變成 $4$ 倍，不符合（乙）。另外，$\\Delta n$ 只算氣體的係數；(D) 就算誤把固體算進去也剛好得到 $1$，但方法是錯的，換一題就會算錯。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AD",
+    "solver_a": "AD",
+    "solver_b": "AD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "multi",
+   "key_idea": "溶質的量已經固定，濃度只看溶液體積。液面還沒到 500 mL 的刻度，體積較小，濃度就較大。",
+   "steps": [
+    "氫氧化鈉的式量是 $40$，$\\frac{10.0}{40}=0.25$ mol。",
+    "如果體積正好是 $500$ mL，濃度是 $\\frac{0.25}{0.500}=0.5$ M。",
+    "圖中的液面在刻度線下方，體積略小於 $500$ mL，所以濃度略高於 $0.5$ M，(C) 對、(B) 錯。",
+    "要得到 $0.5$ M，只要加蒸餾水到刻度線，溶質不變、體積變成 $500$ mL，(D) 對、(E) 錯。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$10.0$ g 氫氧化鈉只有 $0.25$ mol。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。液面還沒到刻度線，體積小於 $500$ mL，濃度不是 $0.5$ M。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$0.25$ mol 溶在略少於 $500$ mL 的溶液中，濃度略高於 $0.5$ M。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。加蒸餾水到 $500$ mL 的刻度線，濃度就是 $0.5$ M。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。再加氫氧化鈉會使溶質超過 $0.25$ mol，濃度更高。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "(A) 把濃度 0.5 M 當成 0.5 莫耳。莫耳數要用質量除以式量，或濃度乘以體積。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CD",
+    "solver_a": "CD",
+    "solver_b": "CD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "multi",
+   "key_idea": "金是很不活潑的金屬。還原電位高代表離子容易得電子，金屬本身不容易失電子。",
+   "steps": [
+    "金不溶於濃硝酸，要用王水（濃鹽酸和濃硝酸體積比 3:1）才能溶解，(A) 錯。",
+    "$\\mathrm{Au^{3+}}$ 的還原電位高，表示金不容易被氧化，化性不活潑，(B) 錯。",
+    "純金很軟，加入銅形成合金，原子大小不同使原子層不容易滑動，硬度增加，(C) 對。",
+    "奈米粒子的表面積比例大，表面原子多，化性比較活潑，可以當催化劑，(D) 對。",
+    "純金是 $24$ 開。$18$ 開金的含金量是 $480\\times\\frac{18}{24}=360$ mg，(E) 錯。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。濃硝酸溶不了金，要用王水。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。還原電位高，表示金不容易失去電子，化性很不活潑。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。金和銅形成合金後，硬度比純金大。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。奈米金的表面原子比例高，化性比一般的金活潑，可以催化反應。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$480\\times\\frac{18}{24}=360$ mg，不是 $320$ mg。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "(B) 看到「還原電位高」就想成「活潑」。金屬越活潑，它的離子的還原電位越低。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CD",
+    "solver_a": "CD",
+    "solver_b": "CD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "multi",
+   "key_idea": "分子只有 1 個 N 和 3 個 O，又至少有 2 個羥基。用掉 2 個 O 之後只剩 1 個 O，看哪個官能基還放得下。",
+   "steps": [
+    "「多個羥基」表示至少有 2 個 －OH，用掉至少 2 個 O，剩下最多 1 個 O。(E) 一定有。",
+    "$\\mathrm{-NO_2}$ 要 $2$ 個 O，加上 $2$ 個羥基共 $4$ 個 O，超過 $3$ 個，不可能。",
+    "$\\mathrm{-COOH}$ 也要 $2$ 個 O，同樣超過，不可能。",
+    "題本印的 $\\mathrm{-COONH_2}$ 有 $2$ 個 O，也放不下。",
+    "$\\mathrm{RNHR'}$（二級胺）只用到 $1$ 個 N，不用 O，可以有。選 (C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。硝基要 $2$ 個 O，加上至少 $2$ 個羥基會需要 $4$ 個 O，分子只有 $3$ 個。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這個寫法不是常見的官能基，疑似印錯，常見的醯胺是 $\\mathrm{-CONH_2}$。題本印的這個原子團有 $2$ 個 O，加上至少 $2$ 個羥基就超過 $3$ 個 O。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。二級胺只需要 $1$ 個 N，不佔用 O。萊克多巴胺確實是二級胺。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。羧基要 $2$ 個 O，加上至少 $2$ 個羥基會超過 $3$ 個 O。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。題目已經說分子中有多個羥基。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "被陌生的藥名嚇到，或只看有沒有 N。這題不用背結構，數 O 和 N 的個數就能判斷。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CE",
+    "solver_a": "CE",
+    "solver_b": "CE",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "選項 (B) 題本印的是 $\\mathrm{-COONH_2}$，不是常見的官能基寫法。本站照題本印的式子判斷：它有 $2$ 個 O，放不下。如果把它看成醯胺 $\\mathrm{-CONH_2}$（只有 $1$ 個 O），光靠數原子不能排除，但萊克多巴胺真正的結構含二級胺和三個羥基，沒有醯胺，答案仍是 (C)(E)。"
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "type": "multi",
+   "key_idea": "三種化合物都有 C＝C，所以都能加成、都能聚合。接著看氯的位置和對稱性，判斷極性和加氫後的產物。",
+   "steps": [
+    "三者的分子式相同、結構不同，是同分異構物；第二、三個是順反異構物。(B) 對。",
+    "三者都有 C＝C，可以和溴加成使溴褪色，也可以進行加成聚合。(A)(D) 對。",
+    "反-1,2-二氯乙烯的兩個 C－Cl 鍵極性大小相等、方向相反，互相抵消，偶極矩是零，極性最小。(C) 錯。",
+    "加氫後，1,1-二氯乙烯變成 1,1-二氯乙烷；順式和反式的 1,2-二氯乙烯都變成 1,2-二氯乙烷，因為單鍵可以旋轉。只有兩種產物，(E) 錯。選 (A)(B)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。三者都有 C＝C，都能和溴進行加成反應而褪色。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。分子式都是 $\\mathrm{C_2H_2Cl_2}$，結構不同。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。反式的鍵極性互相抵消，是非極性分子，極性最小。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。三者都有 C＝C，可以加成聚合。實際上 1,1-二氯乙烯最常用來聚合，1,2-二氯乙烯較不容易；題目問的是有沒有這種反應的可能。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。順式和反式加氫後是同一種 1,2-二氯乙烷，只有兩種產物。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為三種反應物加氫就有三種產物。雙鍵變成單鍵後可以旋轉，順反異構就消失了。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ABD",
+    "solver_a": "ABD",
+    "solver_b": "ABD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 21,
+   "type": "multi",
+   "key_idea": "先用滴定反應式的係數比 $\\mathrm{MnO_4^-:Fe^{2+}=1:5}$ 算純度，再想「恆等於」的關係是不是整個滴定過程都成立。",
+   "steps": [
+    "用掉的 $\\mathrm{MnO_4^-}$：$0.001\\times0.02500=2.5\\times10^{-5}$ mol。",
+    "$\\mathrm{Fe^{2+}}$：$5\\times2.5\\times10^{-5}=1.25\\times10^{-4}$ mol，$\\mathrm{FeSO_4}$ 的質量是 $1.25\\times10^{-4}\\times152=0.019$ g。",
+    "純度 $=\\frac{0.019}{0.095}\\times100\\%=20\\%$，(C) 對。",
+    "$\\mathrm{Fe^{3+}}$ 和 $\\mathrm{Mn^{2+}}$ 都是生成物，題目又說不純物不含反應式中的離子，所以一開始都沒有；每生成 $1$ 個 $\\mathrm{Mn^{2+}}$ 就有 $5$ 個 $\\mathrm{Fe^{3+}}$，所以全程 $[\\mathrm{Fe^{3+}}]=5[\\mathrm{Mn^{2+}}]$，(A) 對。",
+    "$\\mathrm{Fe^{2+}}$ 是瓶中剩下的反應物，$\\mathrm{MnO_4^-}$ 一滴入就用掉，兩者的剩餘量沒有固定比例，(B) 錯。",
+    "反應要消耗 $8$ 個 $\\mathrm{H^+}$，加硫酸主要是提供酸性，(D) 錯；鹽酸的 $\\mathrm{Cl^-}$ 會被過錳酸根氧化，使 $\\mathrm{KMnO_4}$ 用量偏多，(E) 錯。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。兩者都只由這個反應生成，在同一溶液中，濃度比就是係數比 $5:1$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。兩者都是反應物。終點前 $\\mathrm{Fe^{2+}}$ 還有很多，$\\mathrm{MnO_4^-}$ 卻幾乎是零，比例不固定。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$\\mathrm{FeSO_4}$ 有 $0.019$ g，佔 $0.095$ g 的 $20\\%$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。加硫酸主要是提供反應需要的 $\\mathrm{H^+}$，讓 $\\mathrm{MnO_4^-}$ 還原成 $\\mathrm{Mn^{2+}}$，不是防止 $\\mathrm{Fe^{2+}}$ 沉澱。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$\\mathrm{Cl^-}$ 會被 $\\mathrm{MnO_4^-}$ 氧化成 $\\mathrm{Cl_2}$，滴定結果會偏高，不能用鹽酸代替。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把係數比套到反應物的剩餘濃度上而選 (B)。係數比說的是「反應掉」和「生成」的量，不是剩下的量。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AC",
+    "solver_a": "AC",
+    "solver_b": "AC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 22,
+   "type": "multi",
+   "key_idea": "溫度固定時 $K_\\mathrm{sp}$ 不變。要讓草酸鋇溶得更多，就要把 $\\mathrm{Ba^{2+}}$ 或 $\\mathrm{C_2O_4^{2-}}$ 從溶液中拿走。",
+   "steps": [
+    "加 $\\mathrm{Ba^{2+}}$ 或 $\\mathrm{C_2O_4^{2-}}$：同離子效應，平衡向左，溶解度變小。",
+    "加 $\\mathrm{H^+}$：草酸是弱酸，$\\mathrm{H^++C_2O_4^{2-}\\rightleftharpoons HC_2O_4^-}$，$\\mathrm{C_2O_4^{2-}}$ 減少，平衡向右，溶解度變大。",
+    "加 $\\mathrm{Ca^{2+}}$：$\\mathrm{CaC_2O_4}$ 的 $K_\\mathrm{sp}=1.0\\times10^{-9}$ 比草酸鋇的 $1.0\\times10^{-6}$ 小很多，$\\mathrm{C_2O_4^{2-}}$ 會和 $\\mathrm{Ca^{2+}}$ 沉澱而減少，草酸鋇再溶解。",
+    "加水：固體會多溶一些，但飽和時的濃度仍是 $\\sqrt{1.0\\times10^{-6}}=1.0\\times10^{-3}$ M，溶解度不變。選 (D)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。加水只是讓溶液變多、溶掉的總量變多，飽和濃度（溶解度）不變。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$\\mathrm{Ba^{2+}}$ 是同離子，會使平衡向左，溶解度變小。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$\\mathrm{C_2O_4^{2-}}$ 是同離子，會使平衡向左，溶解度變小。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。$\\mathrm{H^+}$ 和 $\\mathrm{C_2O_4^{2-}}$ 結合成 $\\mathrm{HC_2O_4^-}$，平衡向右，溶解度變大。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$\\mathrm{Ca^{2+}}$ 使 $\\mathrm{C_2O_4^{2-}}$ 沉澱成更難溶的 $\\mathrm{CaC_2O_4}$，草酸鋇因此繼續溶解。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「溶掉的總量」和「溶解度」混在一起而多選 (A)。溶解度是飽和時的濃度，溫度不變、沒有別的反應時，加水不會改變它。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "DE",
+    "solver_a": "DE",
+    "solver_b": "DE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "multi",
+   "key_idea": "能當氧化劑，表示鐵的氧化數還能降低，所以是 +3 的鐵，不是 +2。先把化學式定出來，再看每個選項。",
+   "steps": [
+    "$[\\mathrm{Fe(CN)_6}]$ 中的鐵常見 $+2$ 或 $+3$。$+3$ 的鐵可以得到電子變成 $+2$，所以能當氧化劑的是 $\\mathrm{K_3[Fe(CN)_6]}$，$n=3$，(A) 錯。",
+    "配位子是 $\\mathrm{CN^-}$，電子點式是 $[:\\mathrm{C\\equiv N}:]^-$，C 和 N 上各有一對孤電子對，共兩對，(B) 對。",
+    "維生素 C 是還原劑，可以把 $[\\mathrm{Fe(CN)_6}]^{3-}$ 還原成 $[\\mathrm{Fe(CN)_6}]^{4-}$，(C) 對。",
+    "$\\mathrm{Fe}$ 是 $[\\mathrm{Ar}]3d^64s^2$，先失去 $4s$ 的 $2$ 個電子，再失去 $1$ 個 $3d$ 電子，$\\mathrm{Fe^{3+}}$ 是 $[\\mathrm{Ar}]3d^5$，(D) 錯。",
+    "還原後得到 $[\\mathrm{Fe(CN)_6}]^{4-}$（黃血鹽的陰離子），很穩定，(E) 錯。選 (B)(C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。鐵是 $+3$，$n=3$。$n=4$ 時鐵是 $+2$，一般是當還原劑。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$\\mathrm{CN^-}$ 的 C 和 N 上各有一對孤電子對。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。維生素 C 是還原劑，會和這個氧化劑反應。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$\\mathrm{Fe^{3+}}$ 是 $[\\mathrm{Ar}]3d^5$。過渡金屬失去電子時，先失去 $4s$ 的電子。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。生成的 $[\\mathrm{Fe(CN)_6}]^{4-}$ 是很穩定的錯離子。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "寫 $\\mathrm{Fe^{3+}}$ 的電子組態時從 $3d$ 拿走三個電子，變成 $3d^34s^2$。形成陽離子時要先拿走 $4s$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BC",
+    "solver_a": "BC",
+    "solver_b": "BC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 24,
+   "type": "multi",
+   "key_idea": "胺基酸同時有酸性的羧基和鹼性的胺基。味精是中和掉一個羧基的鈉鹽，要想它在水中真正以什麼形式存在。",
+   "steps": [
+    "麩胺酸有胺基，也有羧基，兩者接在同一個碳上，是胺基酸；多一個羧基只是側鏈的一部分，(A) 錯。",
+    "羧基可以和鹼反應，$\\mathrm{-NH_2}$ 可以和酸反應，所以是兩性的，(B) 錯。",
+    "兩個胺基酸分子縮合脫去 1 個水，形成 1 個肽鍵，(C) 對。",
+    "羧酸的 $K_\\mathrm{a}$ 是 $10^{-3}$ 和 $10^{-5}$ 左右，中性時（$[\\mathrm{H^+}]=10^{-7}$）兩個羧基都幾乎解離成 $\\mathrm{-COO^-}$；胺基則接上 $\\mathrm{H^+}$ 變成 $\\mathrm{-NH_3^+}$。所以主要形式是 $\\mathrm{{}^-OOCCH_2CH_2CH(NH_3^+)COO^-}$，(E) 對。",
+    "(D) 要小心：這個離子可以放出 $\\mathrm{H^+}$（$\\mathrm{-NH_3^+}$），也可以接受 $\\mathrm{H^+}$（$\\mathrm{-COO^-}$）。$[\\mathrm{H^+}]\\approx\\sqrt{K_\\mathrm{a2}K_\\mathrm{a3}}$，其中 $K_\\mathrm{a3}$ 是 $\\mathrm{-NH_3^+}$ 的解離常數，約 $2\\times10^{-10}$（題目沒有給，這是補充資料），得 pH 約 $7$，接近中性。本站的結果是 (C)(E)。",
+    "官方答案是「CDE 或 CE」都給分，也就是 (D) 選或不選都算對。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。只要同一分子有胺基和羧基就是胺基酸，羧基可以不只一個。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。分子有胺基，可以和酸反應；胺基酸是兩性物質。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。兩個胺基酸縮合，脫去一個水分子，形成一個肽鍵。"
+    },
+    "D": {
+     "select": false,
+     "reason": "本站判斷不選，但官方兩種都給分。只用「弱酸的鈉鹽」來想會認為是弱鹼性；把 $\\mathrm{-NH_3^+}$ 也算進來，水溶液的 pH 約 $7$，接近中性。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。中性時兩個羧基都解離成 $\\mathrm{-COO^-}$，胺基接上 $\\mathrm{H^+}$ 成為 $\\mathrm{-NH_3^+}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為鈉鹽中只有一個羧基解離、胺基仍是 $\\mathrm{-NH_2}$。實際上另一個羧基的 $\\mathrm{H^+}$ 會轉移到胺基上。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CDE|CE",
+    "solver_a": "CE",
+    "solver_b": "CE",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "官方答案檔公布「CDE 或 CE」均給分。本站獨立解題的結果是 CE，是其中一種。和另一種的差別只在 (D)：味精水溶液的 pH 約 7，本站認為說成中性比弱鹼性恰當；若只依「弱酸與強鹼的鹽」推論，會得到弱鹼性。"
+    }
+   ]
+  },
+  {
+   "no": 25,
+   "type": "constructed",
+   "key_idea": "這是把表格的數據畫成圖。四個點幾乎在同一直線上，用直尺畫最接近的直線，並延長到 $N=0$。",
+   "steps": [
+    "X 軸是碳數 $N$，由 $0$ 開始，至少畫到 $10$（第 3 小題要用）；Y 軸是 $-\\Delta H$，單位 kJ/mol，由 $0$ 到約 $7000$，每大格 $1000$。",
+    "點出 $(5,3509)$、$(6,4163)$、$(7,4817)$、$(8,5470)$。",
+    "相鄰兩點的差是 $654$、$654$、$653$，幾乎相等，所以是一條直線。用直尺畫線，向左延長到 $N=0$，和 Y 軸交在約 $240$；向右延長到 $N=10$，約 $6780$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "以 $N$ 為橫軸（由 $0$ 開始）、$-\\Delta H$（kJ/mol）為縱軸，標出刻度與單位。點出 $(5,3509)$、$(6,4163)$、$(7,4817)$、$(8,5470)$ 四點，用直尺畫一條通過四點的直線，向左延長到縱軸，截距約 $240$ kJ/mol，不通過原點。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "兩軸的名稱、單位與刻度正確，橫軸由 $N=0$ 開始，四個點的位置正確"
+      },
+      {
+       "points": 1,
+       "text": "用一條直線連接四點，並延長到縱軸，截距略大於零"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "硬把直線畫過原點。要照四個點的走向延長，截距約 240，雖然很小但不是零。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "以四點 $(5,3509)$、$(6,4163)$、$(7,4817)$、$(8,5470)$ 作直線，延長到 $N=0$，截距約 $240$ kJ/mol",
+    "solver_b": "橫軸 $N$ 由 $0$ 起、縱軸 $-\\Delta H$（kJ/mol），描四點連成一直線並向左延長，截距約 $241$ kJ/mol",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "$a$ 是直線的斜率，就是每多一個碳（多一個 $\\mathrm{CH_2}$）燃燒熱增加多少；$b$ 是截距。",
+   "steps": [
+    "斜率：用頭尾兩點，$a=\\frac{5470-3509}{8-5}=\\frac{1961}{3}\\approx653.7$，最接近的整數是 $654$。",
+    "把 $a=654$ 代回：$3509-654\\times5=239$；$4163-654\\times6=239$；$4817-654\\times7=239$；$5470-654\\times8=238$。所以 $b\\approx239$。",
+    "檢查：若用未進位的 $a=653.7$ 計算，$b=3509-653.7\\times5\\approx241$。截距是兩個大數相減，會受 $a$ 的進位影響，所以 $b$ 在 $238$ 到 $241$ 都是合理的結果。把 $a=654$、$b=239$ 代回四個點，誤差最多只有 $1$ kJ/mol。",
+    "斜率要用相距較遠的兩點求。如果只取 $N=7$、$8$ 兩點，會得到 $a=653$、$b=246$，截距就偏離了，因為兩點越近，數據的小誤差影響越大。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$a=\\frac{5470-3509}{8-5}\\approx654$（kJ/mol），$b=3509-654\\times5=239$（kJ/mol），即 $-\\Delta H\\approx654N+239$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "由兩點或多點求出斜率 $a\\approx654$，並列出算式"
+      },
+      {
+       "points": 1,
+       "text": "代回求出截距 $b\\approx239$（因計算方法不同，$238$ 到 $241$ 都可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "直接用 $\\frac{3509}{5}$ 當斜率。那樣等於假設直線通過原點，但這條直線有截距。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$a\\approx654$，$b\\approx239$（用最小平方法得 $a=653.7$、$b=240.7$）",
+    "solver_b": "$a=654$，$b=241$（最小平方法 $a=653.7$、$b=240.7$）；若先把 $a$ 取成 $654$ 再代點，$b$ 是 $238$ 到 $239$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 27,
+   "type": "constructed",
+   "key_idea": "把直線延長到 $N=10$，讀出縱軸的數值；也可以用第 2 小題的式子計算來檢查。",
+   "steps": [
+    "在橫軸 $N=10$ 處往上，和延長的直線相交，把交點標出來。",
+    "用算式檢查：$-\\Delta H=654\\times10+239=6779$ kJ/mol。",
+    "也可以從 $N=8$ 往右推兩個碳：$5470+2\\times654=6778$ kJ/mol，結果一致，大約是 $6.78\\times10^3$ kJ/mol。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "1",
+     "points": 1,
+     "answer": "在延長的直線上，標出 $N=10$、$-\\Delta H$ 約 $6780$ kJ/mol 的點，也就是 $(10,6780)$ 附近。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "點在延長的直線上，橫坐標是 $10$，縱坐標約 $6780$"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "points": 1,
+     "answer": "$-\\Delta H\\approx6.78\\times10^3$ kJ/mol（計算值約 $6779$ kJ/mol）。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出約 $6780$ kJ/mol，或和自己圖上讀出的數值相符的大約值（從圖上讀，$6700$ 到 $6850$ 之間都合理）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把 $N=5$ 的數值乘以 $2$，得到 $7018$。因為有截距，燃燒熱和碳數不是正比，不能直接加倍。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$(10,6779)$ 附近；$-\\Delta H$ 約 $6.78\\times10^3$ kJ/mol",
+    "solver_b": "在延長線上點出 $(10,6780)$ 附近；$-\\Delta H\\approx6.78\\times10^3$ kJ/mol（計算值 $6778$）",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 28,
+   "type": "constructed",
+   "key_idea": "把 $N=0$ 代進烷類的通式 $\\mathrm{C}_N\\mathrm{H}_{2N+2}$，看看剩下什麼，就知道截距代表什麼。",
+   "steps": [
+    "直鏈烷類的通式是 $\\mathrm{C}_N\\mathrm{H}_{2N+2}$，可以看成 $\\mathrm{H-(CH_2)}_N\\mathrm{-H}$：$N$ 個 $\\mathrm{CH_2}$，兩端再各接一個 H。",
+    "每多一個 $\\mathrm{CH_2}$，燃燒熱增加約 $654$ kJ，這是斜率。",
+    "$N=0$ 時沒有碳，但通式還剩下兩端的兩個 H，也就是 $\\mathrm{H_2}$。所以截距大約代表 $1$ mol $\\mathrm{H_2}$ 的燃燒熱，不是零。",
+    "檢查：$\\mathrm{H_2}$ 燃燒生成液態水的燃燒熱實際約 $286$ kJ/mol（補充資料），和外插得到的 $240$ 左右同一個數量級。這是由直線外插的近似值，不會完全相等。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "烷類的通式是 $\\mathrm{C}_N\\mathrm{H}_{2N+2}$，$N=0$ 時相當於 $\\mathrm{H_2}$。直線在縱軸的截距，近似於 $1$ 莫耳 $\\mathrm{H_2}$ 的燃燒熱；也就是烷類除了 $N$ 個 $\\mathrm{CH_2}$ 之外，還多出兩端的 $2$ 個 H，它們燃燒也會放熱，所以截距不是零。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "指出 $N=0$ 時通式變成 $\\mathrm{H_2}$（或烷類比 $N$ 個 $\\mathrm{CH_2}$ 多出 $2$ 個 H）"
+      },
+      {
+       "points": 1,
+       "text": "說明截距近似於 $\\mathrm{H_2}$（多出的 $2$ 個 H）的燃燒熱，所以不是零"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只寫「實驗誤差」。四個點非常接近直線，截距約 240 遠大於點的偏差，有它的化學意義。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$N=0$ 時 $\\mathrm{C}_N\\mathrm{H}_{2N+2}$ 為 $\\mathrm{H_2}$，截距近似 $1$ mol $\\mathrm{H_2}$ 的燃燒熱",
+    "solver_b": "直鏈烷可看成 $n$ 個 $\\mathrm{CH_2}$ 加上兩端的 $2$ 個 H，截距相當於 $N=0$ 時的 $\\mathrm{H_2}$ 燃燒放出的熱，所以不是零",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 29,
+   "type": "constructed",
+   "key_idea": "先認出 X 和 Y：黑紫色、易碎、會冒出紅紫色氣體的非金屬是碘；銀灰色、用在電池的金屬是鋅。",
+   "steps": [
+    "Y 是黑紫色固體，受熱變成紅紫色氣體，又是急救箱裡的東西（碘酒、優碘），所以是碘。",
+    "X 是銀灰色金屬粉末，常用在電池（乾電池的負極），能從水溶液中電解析出，所以是鋅。鎂和鋁不能從水溶液中電解析出，不符合步驟五。",
+    "鋅失去 $2$ 個電子變成 $\\mathrm{Zn^{2+}}$，$\\mathrm{I_2}$ 得到 $2$ 個電子變成 $2\\mathrm{I^-}$，生成溶在水中的碘化鋅。水讓兩種固體能充分接觸，使反應變快；它不是主要的反應物。",
+    "寫出狀態並檢查平衡：$\\mathrm{Zn(s)+I_2(s)\\rightarrow ZnI_2(aq)}$，左右各 $1$ 個 Zn、$2$ 個 I。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "$\\mathrm{Zn(s)+I_2(s)\\rightarrow ZnI_2(aq)}$（也可以寫成 $\\mathrm{Zn(s)+I_2(s)\\rightarrow Zn^{2+}(aq)+2I^-(aq)}$）。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "反應物是鋅和碘，生成物是碘化鋅，而且已經平衡"
+      },
+      {
+       "points": 1,
+       "text": "狀態標示正確：Zn 與 $\\mathrm{I_2}$ 是 s，$\\mathrm{ZnI_2}$ 是 aq"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把水當成反應物，寫成鋅和水產生氫氣。題目看到的是紅紫色氣體（碘蒸氣），水的作用是讓反應物接觸。也不要忘了寫狀態。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\mathrm{Zn(s)+I_2(s)\\rightarrow ZnI_2(aq)}$",
+    "solver_b": "$\\mathrm{Zn(s)+I_2(s)\\rightarrow ZnI_2(aq)}$（生成物也可以寫成 $\\mathrm{Zn^{2+}(aq)+2I^-(aq)}$）",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 30,
+   "type": "constructed",
+   "key_idea": "反應放出很多熱，沒反應的碘受熱變成氣體，碰到較冷的瓶壁又變回來。",
+   "steps": [
+    "步驟二的反應劇烈放熱，把一部分還沒反應的碘加熱成紅紫色的碘蒸氣。",
+    "碘蒸氣碰到溫度較低的瓶壁，凝結附著在上面。瓶壁上同時有水氣凝結，碘薄薄一層又沾了水，看起來是黃褐色。",
+    "步驟五電極上的黃褐色固體也是碘，兩處的顏色互相對應。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "是碘（$\\mathrm{I_2}$）。反應放熱使部分的碘昇華，碘蒸氣碰到較冷的瓶壁後凝結附著。",
+     "scoring_points": [
+      {
+       "points": 2,
+       "text": "寫出是碘或 $\\mathrm{I_2}$（只寫「碘化物」或「碘化鋅」不算）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "寫成碘化鋅。碘化鋅是無色的，而且會溶在水中，不會先變成氣體再附著到瓶壁上。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "碘 $\\mathrm{I_2}$（昇華後凝結在瓶壁，沾水呈黃褐色）",
+    "solver_b": "碘 $\\mathrm{I_2}$：反應放熱使碘昇華，再於瓶壁凝結附著",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 31,
+   "type": "constructed",
+   "key_idea": "黃褐色消失，表示碘被用掉了。看看瓶底還剩什麼能和它反應。",
+   "steps": [
+    "算一下誰過量：鋅 $\\frac{5}{65.4}\\approx0.076$ mol，碘 $\\frac{5}{254}\\approx0.020$ mol，兩者以 $1:1$ 反應，鋅過量很多。瓶底的銀灰色粉末就是剩下的鋅。",
+    "碘被水沖到瓶底，和鋅接觸，繼續反應：$\\mathrm{Zn(s)+I_2\\rightarrow Zn^{2+}(aq)+2I^-(aq)}$。",
+    "$\\mathrm{Zn^{2+}}$ 和 $\\mathrm{I^-}$ 在水中都是無色的，碘用完後，溶液就變成無色透明。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "瓶底還有過量的鋅。黃褐色的碘洗入溶液後，和鋅繼續反應，被還原成 $\\mathrm{I^-}$：$\\mathrm{Zn+I_2\\rightarrow Zn^{2+}+2I^-}$。生成的 $\\mathrm{Zn^{2+}}$ 和 $\\mathrm{I^-}$（碘化鋅溶液）都是無色的，所以溶液變成無色。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "指出碘和瓶底剩餘的鋅繼續反應"
+      },
+      {
+       "points": 1,
+       "text": "指出生成的 $\\mathrm{Zn^{2+}}$ 與 $\\mathrm{I^-}$（或碘化鋅溶液）是無色的"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "寫「碘溶在水裡被稀釋，所以看不出顏色」。碘的水溶液仍有黃褐色；而且題目說瓶底還有銀灰色粉末，就是在提示有鋅可以反應。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "碘與過量的鋅反應，生成無色的 $\\mathrm{Zn^{2+}}$ 與 $\\mathrm{I^-}$",
+    "solver_b": "瓶底過量的鋅把洗下的碘還原成 $\\mathrm{I^-}$，生成的 $\\mathrm{Zn^{2+}}$ 與 $\\mathrm{I^-}$ 都是無色",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 32,
+   "type": "constructed",
+   "key_idea": "澄清液是碘化鋅溶液，裡面有 $\\mathrm{Zn^{2+}}$ 和 $\\mathrm{I^-}$。陽極發生氧化，陰極發生還原；再用電極上的顏色檢查。",
+   "steps": [
+    "電解 $\\mathrm{ZnI_2(aq)}$。金絲和鉑絲都是不活潑的電極，在這裡不參加反應。",
+    "陽極氧化：$\\mathrm{I^-}$ 失去電子，變成黃褐色的碘，$\\mathrm{2I^-(aq)\\rightarrow I_2(s)+2e^-}$。",
+    "陰極還原：$\\mathrm{Zn^{2+}}$ 得到電子，析出銀灰色的鋅，$\\mathrm{Zn^{2+}(aq)+2e^-\\rightarrow Zn(s)}$。",
+    "對照題目：電極上分別是黃褐色固體（碘，急救箱）和銀灰色固體（鋅，電池），都符合。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "1",
+     "points": 1,
+     "answer": "$\\mathrm{2I^-(aq)\\rightarrow I_2(s)+2e^-}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 $\\mathrm{I^-}$ 氧化成 $\\mathrm{I_2}$，電子數與電荷平衡"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "points": 1,
+     "answer": "$\\mathrm{Zn^{2+}(aq)+2e^-\\rightarrow Zn(s)}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出 $\\mathrm{Zn^{2+}}$ 還原成 Zn，電子數與電荷平衡"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把陽極和陰極寫反。記「陽氧陰還」：陽極氧化、陰極還原，電池和電解都一樣。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "陽極 $\\mathrm{2I^-\\rightarrow I_2+2e^-}$；陰極 $\\mathrm{Zn^{2+}+2e^-\\rightarrow Zn}$",
+    "solver_b": "陽極 $\\mathrm{2I^-(aq)\\rightarrow I_2(s)+2e^-}$；陰極 $\\mathrm{Zn^{2+}(aq)+2e^-\\rightarrow Zn(s)}$",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

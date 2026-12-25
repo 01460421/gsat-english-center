@@ -18,8 +18,11 @@
   agree 為 false 的題目必須有 flags（severity：resolved＝已複核、說明差異；owner_review＝待站主決定）。
 - flags 說明某位解題者解題前看過答案（「未看答案」「盲解」）時，要用 not_blind 列出是哪一位；
   網站只把 solver_b 沒看過答案的題目標成「已獨立驗算」。
-- 舊課綱卷每一題都要有 curriculum_108（gsat_scope：in／partial／out；後兩種 outside_topic 要說明超出的是什麼）；
-  108 課綱與分科測驗的卷子不可以有。
+- 舊課綱學測卷每一題都要有 curriculum_108（gsat_scope：in／partial／out；後兩種 outside_topic 要說明超出的是什麼）；
+  108 課綱與分科測驗的卷子不可以有。指定科目考試（ast-math{a,b}-101…110）也不可以有：範圍寫在試題檔的 syllabus。
+- 試題檔 answer_key.status 是 solved（官方答案檔不使用，例如 ast-matha-107）：check.official 必須是 null，
+  agree 等於「解題者 A＝解題者 B＝試題檔的答案」。
+- data/exams/math-drafts/{id}.solution.json（還沒發布的詳解）和同一個資料夾的試題草稿比對。
 - 選填題詳解要提到每一格：寫「題號-格號」，或題本的圈號（fill.official_cells，⑭⑮…）。
 - 粗體：同一行裡（公式以外）的 ** 要成對，否則網頁會顯示出星號。
 - solution_md 有「解題關鍵」「詳解」「答案」段落；多選題逐一說明 (1)–(5)；非選擇題有「評分重點」。
@@ -37,6 +40,9 @@ import re
 import shutil
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARSED = os.path.join(ROOT, "data", "exams", "parsed-math")
@@ -109,11 +115,11 @@ def cell_names(fill, i):
 
 
 def check_scope(r, w, x, old_era):
-    """curriculum_108：舊課綱卷必填，其他卷不可以有。"""
+    """curriculum_108：舊課綱學測卷必填，其他卷不可以有。"""
     c = x.get("curriculum_108")
     if not old_era:
         if c is not None:
-            r.err(f"{w}: 只有舊課綱卷可以有 curriculum_108")
+            r.err(f"{w}: 只有舊課綱學測卷可以有 curriculum_108")
         return
     if not isinstance(c, dict) or c.get("gsat_scope") not in SCOPES:
         r.err(f"{w}: 缺 curriculum_108，或 gsat_scope 不是 {sorted(SCOPES)}")
@@ -167,13 +173,15 @@ def validate(path, jobs):
     if d.get("schema") != SCHEMA:
         r.err(f"schema 應為 {SCHEMA}")
     pid = d.get("paper_id")
-    ppath = os.path.join(PARSED, f"{pid}.json")
+    drafts = os.path.dirname(os.path.abspath(path)) == spec.DRAFT_DIR
+    ppath = os.path.join(spec.DRAFT_DIR, f"{pid}.json") if drafts else os.path.join(PARSED, f"{pid}.json")
     if not os.path.exists(ppath):
         r.err(f"找不到歷屆試題 {ppath}")
         return r
     with open(ppath, encoding="utf-8") as fh:
         paper = json.load(fh)
-    old_era = paper.get("era") == "舊課綱"
+    old_era = paper.get("era") == "舊課綱" and paper.get("exam") == "gsat"
+    solved = (paper.get("answer_key") or {}).get("status") == "solved"
     want = {}
     for s in paper["sections"]:
         for g in s["groups"]:
@@ -214,6 +222,10 @@ def validate(path, jobs):
             if dif.get("official_p") != stats_p:
                 r.err(f"{w}: difficulty.official_p {dif.get('official_p')} ≠ 試題 stats.P {stats_p}"
                       "（重跑 tools/merge_math_stats.py 或更正詳解）")
+            # 多選題的官方數字是得分率（有部分給分），不能寫成答對率。
+            basis = "官方得分率（多選）" if t == "multi" else "官方答對率"
+            if dif.get("official_p") is not None and dif.get("basis") != basis:
+                r.err(f"{w}: difficulty.basis 應為「{basis}」，現在是「{dif.get('basis')}」")
         md = x["solution_md"]
         check_text(r, f"{w}.solution_md", md, jobs)
         check_text(r, f"{w}.answer_display", x["answer_display"], jobs)
@@ -221,7 +233,7 @@ def validate(path, jobs):
             if f"**{sec}**" not in (md or ""):
                 r.err(f"{w}: solution_md 缺「{sec}」段落")
         if t == "multi":
-            for k in "12345":
+            for k in it["options"]:
                 if f"({k})" not in md:
                     r.err(f"{w}: 多選題沒有說明選項 ({k})")
         if t == "fill":
@@ -242,10 +254,14 @@ def validate(path, jobs):
             r.err(f"{w}: check 欄位不完整")
             continue
         off = official_key(it)
-        if ck["official"] != off:
+        if solved:
+            if ck["official"] is not None:
+                r.err(f"{w}: 這一卷沒有使用官方答案，check.official 應為 null")
+        elif ck["official"] != off:
             r.err(f"{w}: check.official {ck['official']} ≠ 官方答案 {off}")
         if t != "constructed":
-            expect = (ck["solver_a"] == off and ck["solver_b"] == off)
+            right = [off] + ((it.get("fill") or {}).get("alt_answer_cells") or [])
+            expect = (ck["solver_a"] in right and ck["solver_b"] in right)
             if ck["agree"] is not expect:
                 r.err(f"{w}: check.agree 應為 {expect}")
         elif not isinstance(ck["agree"], bool):

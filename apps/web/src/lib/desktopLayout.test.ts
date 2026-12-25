@@ -55,8 +55,8 @@ describe('desktopWidthMode', () => {
 
   it('側邊欄「歷屆試題」和頁面上的分頁同一個順序', () => {
     const group = SIDEBAR_NAV.find((item) => item.children?.some((c) => c.path === '/exams'));
-    expect(group?.children?.map((c) => c.path)).toEqual(['/exams', '/math', '/social', '/science', '/mock']);
-    expect(EXAM_TABS.map((t) => t.path)).toEqual(['/exams', '/math', '/social', '/science', '/mock']);
+    expect(group?.children?.map((c) => c.path)).toEqual(['/exams', '/math', '/chinese', '/social', '/science', '/mock']);
+    expect(EXAM_TABS.map((t) => t.path)).toEqual(['/exams', '/math', '/chinese', '/social', '/science', '/mock']);
   });
 
   it('作文範文：兩條規則在 :examId 之前（結果頁是工作區；docs/design/model-essays.md §8.3）', () => {

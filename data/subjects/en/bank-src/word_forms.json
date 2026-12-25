@@ -1,0 +1,785 @@
+{
+ "schema": "gsat-bank-src/v1",
+ "subject": "en",
+ "unit": "word_forms",
+ "note": "只有起步用的短題（一句、兩句或一小段）；進階與頂標仍由 data/bank/v1 的題組轉，建置時兩邊合在一起，不可以互相取代。",
+ "groups": [
+  {
+   "key": "s01",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "The ______ of the school play made everyone happy.",
+     "options": {
+      "A": "succeed",
+      "B": "successful",
+      "C": "success",
+      "D": "successfully"
+     },
+     "answer": "C",
+     "skills": [
+      "noun_form",
+      "pos_slot"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "空格在 The 和 of 中間，要放名詞。",
+      "四個字裡只有一個是名詞，意思是「成功」。",
+      "整句：學校戲劇的成功讓大家很開心。"
+     ],
+     "option_notes": {
+      "A": "succeed 是動詞，The 後面不能直接放動詞。",
+      "B": "successful 是形容詞，後面要有名詞，但空格後面是 of。",
+      "C": "The ___ of 中間要名詞，success 是名詞「成功」。",
+      "D": "successfully 是副詞，不能放在 The 和 of 中間。"
+     },
+     "mistake": "看到中文「成功的」就填形容詞，沒有看 The 和 of 的位置。",
+     "hints": [
+      "看空格前後的兩個字：The 和 of。",
+      "The ＿＿ of … 是「……的＿＿」，中間要放哪種詞性？",
+      "字尾 -ful 常是形容詞，-fully 常是副詞。先刪這兩個，再分辨剩下的兩個。"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s02",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "The soup is very hot, so please be ______ when you drink it.",
+     "options": {
+      "A": "care",
+      "B": "careful",
+      "C": "carefully",
+      "D": "cares"
+     },
+     "answer": "B",
+     "skills": [
+      "adj_form",
+      "pos_slot"
+     ],
+     "est_p": 0.88,
+     "steps": [
+      "空格前是 be 動詞，要形容詞說明主詞的樣子。",
+      "-ful 是形容詞字尾。",
+      "be careful 就是「要小心」。"
+     ],
+     "option_notes": {
+      "A": "care 是動詞或名詞，be 後面要形容詞來說人怎麼樣。",
+      "B": "be 後面接形容詞，careful 是「小心的」。",
+      "C": "carefully 是副詞，用來修飾動作，例如 drink it carefully。",
+      "D": "cares 是動詞加 s，前面已經有 be，不能再放一個。"
+     },
+     "mistake": "中文說「小心地喝」就填副詞，但這裡的動詞是 be。",
+     "hints": [
+      "空格前面是哪個字？它後面常接哪種詞性？",
+      "be 後面說「人是什麼樣子」，和說「怎麼做動作」不同。",
+      "分辨字尾 -ful 和 -fully：哪一個說人，哪一個說動作？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s03",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "The nurse closed the door ______ because the baby was sleeping.",
+     "options": {
+      "A": "quiet",
+      "B": "quietness",
+      "C": "more quiet",
+      "D": "quietly"
+     },
+     "answer": "D",
+     "skills": [
+      "adv_form"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "句子已經完整：The nurse closed the door。",
+      "空格要說明怎麼關門，用副詞。",
+      "形容詞 quiet 加 -ly 變成副詞。"
+     ],
+     "option_notes": {
+      "A": "quiet 是形容詞，不能用來說明 closed 這個動作。",
+      "B": "quietness 是名詞，不能直接放在這裡說明怎麼關門。",
+      "C": "more quiet 還是形容詞，只是加了比較的意思。",
+      "D": "closed 是動作，用副詞 quietly 說明怎麼關門。"
+     },
+     "mistake": "把 quiet 直接放在句尾，忘了說明動作要用副詞。",
+     "hints": [
+      "先遮住空格，The nurse closed the door 這句完整嗎？",
+      "空格在說明 closed 這個動作是怎麼做的。",
+      "說明動作要用副詞。許多副詞的字尾長什麼樣子？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s04",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "My brother is good at ______ funny stories.",
+     "options": {
+      "A": "telling",
+      "B": "tell",
+      "C": "tells",
+      "D": "told"
+     },
+     "answer": "A",
+     "skills": [
+      "verb_slot"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "at 是介系詞。",
+      "介系詞後面要接名詞或 V-ing。",
+      "tell 改成 V-ing，後面再接 funny stories。"
+     ],
+     "option_notes": {
+      "A": "at 是介系詞，後面的動詞要用 V-ing。",
+      "B": "介系詞後面不能直接放原形動詞。",
+      "C": "tells 是現在式，但句子已經有動詞 is。",
+      "D": "told 是過去式，也不能放在介系詞 at 後面。"
+     },
+     "mistake": "看到主詞 My brother 是一個人，就加 s，沒注意前面已經有 is。",
+     "hints": [
+      "空格前面的 at 是哪一種詞？",
+      "句子已經有動詞 is，空格不能再放帶時態的動詞。",
+      "介系詞後面要放動詞時，要用哪個字形？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s05",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Every Sunday, my uncle ______ fresh fish at the market.",
+     "options": {
+      "A": "selling",
+      "B": "to sell",
+      "C": "sells",
+      "D": "sale"
+     },
+     "answer": "C",
+     "skills": [
+      "verb_slot",
+      "pos_slot"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "my uncle 是主詞，後面還沒有動詞。",
+      "Every Sunday 說固定做的事，用現在式。",
+      "主詞是第三人稱單數，動詞要加 s。"
+     ],
+     "option_notes": {
+      "A": "selling 前面沒有 is，不能單獨當句子的動詞。",
+      "B": "to sell 不能當句子的主要動詞。",
+      "C": "主詞是一個人，Every Sunday 表示固定做的事，動詞加 s。",
+      "D": "sale 是名詞，放進去句子就沒有動詞了。"
+     },
+     "mistake": "看到 V-ing 就當成動詞，忘了前面要有 be 動詞。",
+     "hints": [
+      "句子的主詞是誰？句子裡有動詞了嗎？",
+      "Every Sunday 表示固定會做的事，用哪個時態？",
+      "my uncle 是一個人。現在式的動詞要怎麼改？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s06",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Cold air came in through the ______ window all night.",
+     "options": {
+      "A": "break",
+      "B": "broken",
+      "C": "breaks",
+      "D": "broke"
+     },
+     "answer": "B",
+     "skills": [
+      "adj_form",
+      "verb_slot"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "空格在 the 和 window 中間，要用形容詞。",
+      "窗戶是「被打破的」，用過去分詞當形容詞。",
+      "break 的三個形式是 break、broke 和過去分詞，要選第三個。"
+     ],
+     "option_notes": {
+      "A": "break 是原形動詞，不能放在 window 前面說明它。",
+      "B": "過去分詞當形容詞，broken window 是「破掉的窗戶」。",
+      "C": "breaks 是現在式動詞，但句子的動詞是 came。",
+      "D": "broke 是過去式動詞，不能放在 the 和名詞中間。"
+     },
+     "mistake": "分不清過去式和過去分詞，以為兩個都能放在名詞前面。",
+     "hints": [
+      "空格在 the 和 window 中間，要說明 window 是什麼樣子。",
+      "窗戶是自己去打破東西，還是被打破？",
+      "動詞 break 有三個形式：原形、過去式、過去分詞。哪一個能當形容詞用？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s07",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "The movie was so ______ that I fell asleep after ten minutes.",
+     "options": {
+      "A": "bored",
+      "B": "bore",
+      "C": "bores",
+      "D": "boring"
+     },
+     "answer": "D",
+     "skills": [
+      "adj_form"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "was so 後面要形容詞，剩下 -ed 和 -ing 兩種。",
+      "主詞是 The movie，它讓人產生感覺。",
+      "讓人有某種感覺的用 -ing，自己有感覺的用 -ed。"
+     ],
+     "option_notes": {
+      "A": "bored 是「覺得無聊」，說的是人的感覺，電影不會覺得無聊。",
+      "B": "bore 是動詞，前面已經有 was。",
+      "C": "bores 是動詞加 s，不能接在 was so 後面。",
+      "D": "電影讓人覺得無聊，用 -ing 的形容詞。"
+     },
+     "mistake": "想到自己看電影覺得無聊就選 -ed，沒有看主詞是電影。",
+     "hints": [
+      "was so ＿＿ that 中間要放哪種詞性？",
+      "-ed 和 -ing 都能當形容詞，差別在誰有感覺。",
+      "主詞是電影。電影是「有感覺的」，還是「讓人有感覺的」？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s08",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "It is ______ to stand so close to the train, so please step back.",
+     "options": {
+      "A": "safe",
+      "B": "safely",
+      "C": "unsafe",
+      "D": "safety"
+     },
+     "answer": "C",
+     "skills": [
+      "prefix",
+      "adj_form"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "It is ___ to … 中間要形容詞，剩下兩個字。",
+      "後半句請人往後退，表示站在那裡有危險。",
+      "加了 un- 的字才是「不安全的」。"
+     ],
+     "option_notes": {
+      "A": "詞性對，但意思相反；安全就不用請人往後退。",
+      "B": "safely 是副詞，is 後面這裡要形容詞。",
+      "C": "字首 un- 表示「不」，「不安全」才會請人往後退。",
+      "D": "safety 是名詞；It is ___ to stand 這個句型要形容詞。"
+     },
+     "mistake": "只看詞性就選，沒有讀後半句檢查意思。",
+     "hints": [
+      "先看 It is ＿＿ to … 這個句型，中間要哪種詞性？",
+      "詞性對的有兩個，意思相反，要用後半句來決定。",
+      "後面請人 step back，表示站在那裡好還是不好？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s09",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "These flowers smell ______, so I put them next to my bed.",
+     "options": {
+      "A": "sweet",
+      "B": "sweetly",
+      "C": "sweetness",
+      "D": "more sweetly"
+     },
+     "answer": "A",
+     "skills": [
+      "adj_form",
+      "pos_slot"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "smell 這裡是「聞起來」，說明主詞 flowers。",
+      "把 smell 換成 are 也說得通，表示後面要用形容詞。",
+      "四個字裡只有一個是形容詞。"
+     ],
+     "option_notes": {
+      "A": "smell 在這裡是「聞起來」，後面接形容詞說明花的樣子。",
+      "B": "花不是在做「聞」的動作，所以不用副詞。",
+      "C": "sweetness 是名詞，不能接在這裡的 smell 後面。",
+      "D": "more sweetly 還是副詞，也不對。"
+     },
+     "mistake": "背了「動詞後面用副詞」，忘了 smell、taste、look 後面可以接形容詞。",
+     "hints": [
+      "smell 在這裡是「去聞」還是「聞起來」？",
+      "把 smell 換成 are 試試看，如果通順，後面就和 be 動詞一樣。",
+      "These flowers are ＿＿. 你會放哪種詞性？"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s10",
+   "tier": "basic",
+   "stem": null,
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "The city plans to ______ the road so that two buses can pass at the same time.",
+     "options": {
+      "A": "wide",
+      "B": "widen",
+      "C": "width",
+      "D": "widely"
+     },
+     "answer": "B",
+     "skills": [
+      "verb_build",
+      "verb_slot"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "plans to 後面要接原形動詞，後面還有受詞 the road。",
+      "四個字裡只有一個是動詞。",
+      "形容詞加字尾 -en，表示「使變得……」。"
+     ],
+     "option_notes": {
+      "A": "wide 是形容詞或副詞，plans to 後面要動詞。",
+      "B": "字尾 -en 可以把形容詞變動詞，widen 是「使變寬」。",
+      "C": "width 是名詞「寬度」，不能當動作。",
+      "D": "widely 是副詞，放進去 to 後面就沒有動詞了。"
+     },
+     "mistake": "中文想「把路變寬」就填「寬」，忘了 to 後面要動詞。",
+     "hints": [
+      "空格在 plans to 後面，後面又有 the road，要放哪種詞性？",
+      "先找出形容詞、名詞和副詞，把它們刪掉。",
+      "有些形容詞加上字尾會變成「使變得……」的動詞，例如 short 變成 shorten。"
+     ],
+     "check": "把四個選項逐一放回句子，核對詞性與意思，只有一個成立。"
+    }
+   ]
+  },
+  {
+   "key": "s11",
+   "tier": "basic",
+   "stem": "Mr. Lee teaches art at our school, and his classes are always full.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nMr. Lee is an art ______.",
+     "accepted": [
+      "teacher"
+     ],
+     "skills": [
+      "noun_form",
+      "form_fill"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "an art 後面要名詞，說明 Mr. Lee 是做什麼的。",
+      "短文說他 teaches art，找到動詞 teach。",
+      "動詞加 -er 變成「做這件事的人」：teacher。"
+     ],
+     "mistake": "填 teaches 或 teaching：找對了字，但空格要的是「人」，字形要改。",
+     "hints": [
+      "空格前面是 an art，要放哪種詞性？",
+      "短文裡哪個動詞說出 Mr. Lee 在學校做的事？",
+      "很多動詞加上字尾 -er，就變成「做這件事的人」。把找到的動詞先還原成原形再加。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s12",
+   "tier": "basic",
+   "stem": "It rained all day, so the children could not play outside.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nIt was a ______ day, and the children stayed inside.",
+     "accepted": [
+      "rainy"
+     ],
+     "skills": [
+      "adj_form",
+      "form_fill"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "空格在 a 和 day 中間，要形容詞。",
+      "短文說 It rained all day，找到 rain。",
+      "rain 加 -y 變成形容詞 rainy「下雨的」。"
+     ],
+     "mistake": "填 rain 或 rained：rain 是名詞或動詞，rained 是過去式，放在 day 前面都要改成形容詞。",
+     "hints": [
+      "空格在 a 和 day 中間，要說明那是什麼樣的一天。",
+      "短文裡哪個字說出那天的天氣？",
+      "天氣的字常加一個字母變成形容詞，例如 wind 變成 windy。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s13",
+   "tier": "basic",
+   "stem": "The runner was quick, and no one could catch her.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nShe ran so ______ that no one could catch her.",
+     "accepted": [
+      "quickly"
+     ],
+     "skills": [
+      "adv_form",
+      "form_fill"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "空格說明 ran 這個動作，要副詞。",
+      "短文用 quick 形容這位跑者。",
+      "quick 加 -ly 變成副詞 quickly。"
+     ],
+     "mistake": "直接抄 quick：短文裡它說明人，這裡要說明動作，正式寫法要改成副詞。",
+     "hints": [
+      "空格是在說明 She，還是在說明 ran 這個動作？",
+      "短文裡哪個字形容這位跑者？",
+      "說明動作要用副詞。把找到的形容詞加上最常見的副詞字尾。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s14",
+   "tier": "basic",
+   "stem": "Ann saves money every month. She wants to buy a guitar next year.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nAnn hopes to buy a guitar by ______ money every month.",
+     "accepted": [
+      "saving"
+     ],
+     "skills": [
+      "verb_slot",
+      "form_fill"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "by 是介系詞，後面的動詞要用 V-ing。",
+      "短文說 Ann saves money every month，動詞是 save。",
+      "save 去掉字尾 e 再加 -ing，寫成 saving。"
+     ],
+     "mistake": "填 saves 或 save：忘了介系詞 by 後面要用 V-ing；也有人拼成 saveing。",
+     "hints": [
+      "空格前面的 by 是哪一種詞？後面的動詞要用什麼字形？",
+      "在短文裡找 money every month 前面的動詞。",
+      "介系詞後面用 V-ing。注意字尾是 e 的動詞，加 -ing 前要先做什麼？"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s15",
+   "tier": "basic",
+   "stem": "Someone stole my bike last night, so I walked to school today.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nMy bike was ______ last night.",
+     "accepted": [
+      "stolen"
+     ],
+     "skills": [
+      "verb_slot",
+      "form_fill"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "主詞是 My bike，它是「被偷」，用 was＋過去分詞。",
+      "短文的動詞是 stole，原形是 steal。",
+      "steal 的過去分詞是 stolen，不是規則變化。"
+     ],
+     "mistake": "直接抄 stole：它是過去式，was 後面表示「被」要用過去分詞。",
+     "hints": [
+      "主詞換成 My bike 了。腳踏車是做動作的，還是被怎麼樣？",
+      "短文裡哪個動詞說出腳踏車發生的事？它是過去式。",
+      "was 後面要用過去分詞。想一想這個動詞的三個形式，第三個怎麼拼？"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s16",
+   "tier": "basic",
+   "stem": "The two brothers decided to move to Canada, and their parents were surprised.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nThe brothers' ______ to move to Canada surprised their parents.",
+     "accepted": [
+      "decision"
+     ],
+     "skills": [
+      "noun_form",
+      "form_fill"
+     ],
+     "est_p": 0.72,
+     "steps": [
+      "The brothers' 後面要名詞，而且它是 surprised 的主詞。",
+      "短文說 decided to move，動詞是 decide。",
+      "decide 的名詞是 decision「決定」。"
+     ],
+     "mistake": "填 decided 或 decide：所有格後面要名詞；也有人拼成 decition。",
+     "hints": [
+      "The brothers' 是「這對兄弟的」，後面要放哪種詞性？",
+      "短文裡哪個字後面也接著 to move to Canada？",
+      "把那個動詞變成名詞。字尾 -de 的動詞變名詞時常寫成 -sion，例如 divide 變成 division。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s17",
+   "tier": "basic",
+   "stem": "At noon, there was only one child in the park. By three o'clock, twenty more had arrived.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nAt three o'clock, there were more than twenty ______ in the park.",
+     "accepted": [
+      "children"
+     ],
+     "skills": [
+      "noun_form",
+      "form_fill"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "twenty 後面要複數名詞。",
+      "短文說 one child，後來又多了二十個。",
+      "child 的複數是 children，不是加 s。"
+     ],
+     "mistake": "填 child 或 childs：數字大於一要用複數，而這個字的複數是不規則變化。",
+     "hints": [
+      "空格前面的數字是 twenty，名詞要用單數還是複數？",
+      "短文裡 one 後面的那個名詞是什麼？",
+      "這個名詞的複數不加 s，是特別的變化。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s18",
+   "tier": "basic",
+   "stem": "This map was a great help to us on our trip.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nThis map was very ______ to us on our trip.",
+     "accepted": [
+      "helpful"
+     ],
+     "skills": [
+      "adj_form",
+      "form_fill"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "was very 後面要形容詞。",
+      "短文說 a great help，help 在這裡是名詞。",
+      "help 加 -ful 變成形容詞 helpful「有幫助的」。"
+     ],
+     "mistake": "直接抄 help 或 great：help 不能接在 very 後面；great 雖然是形容詞，但 very great to us 沒有說出「有幫助」的意思。",
+     "hints": [
+      "空格前面是 very，後面沒有名詞，要放哪種詞性？",
+      "短文裡 great 後面的那個名詞是什麼？",
+      "名詞加上表示「充滿」的字尾會變成形容詞，例如 care 變成 careful。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s19",
+   "tier": "basic",
+   "stem": "Dan was not happy with his room because it was too small.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nDan was ______ with his room because it was too small.",
+     "accepted": [
+      "unhappy"
+     ],
+     "skills": [
+      "prefix",
+      "form_fill"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "was 後面要形容詞，短文有 happy。",
+      "短文說 not happy，新句子裡沒有 not。",
+      "把「不」的意思放進字裡，加字首 un-，寫成 unhappy。"
+     ],
+     "mistake": "直接抄 happy：少了 not，意思就變成滿意了。",
+     "hints": [
+      "比較短文和新句子，新句子少了哪個字？",
+      "少了那個字，意思會相反，要想辦法把「不」放進空格裡。",
+      "有些形容詞前面加上兩個字母就變成相反的意思，例如 kind 變成 unkind。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  },
+  {
+   "key": "s20",
+   "tier": "basic",
+   "stem": "Every night, Grandpa reads the newspaper in his old chair.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "short",
+     "stem": "從上面的短文中找出最適當的單詞（word），視句型結構作適當的字形變化，填入空格。限填一個單詞。\nGrandpa enjoys ______ the newspaper in his old chair every night.",
+     "accepted": [
+      "reading"
+     ],
+     "skills": [
+      "verb_slot",
+      "form_fill"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "句子已經有動詞 enjoys。",
+      "enjoy 後面接動詞時要用 V-ing。",
+      "短文的動詞是 reads，原形 read，加 -ing 變成 reading。"
+     ],
+     "mistake": "填 reads 或 to read：句子已經有 enjoys，而且 enjoy 後面要用 V-ing，不用 to。",
+     "hints": [
+      "新句子已經有一個動詞 enjoys，空格不能再放帶 s 的動詞。",
+      "短文裡 the newspaper 前面是哪個動詞？",
+      "enjoy 後面的動詞要用哪個字形？想想 enjoy＿＿ music 你會怎麼寫。"
+     ],
+     "check": "把填好的字放回句子，核對詞性、時態、單複數與短文的意思；再試短文裡其他的字，都不能同時合文法又合意思。"
+    }
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@
  *   social/{id}.json               一份卷子（去掉 sources、extraction；圖去掉 PDF 座標，file 換成相對 /data/ 的路徑）
  *   social/solutions/{id}.json     本站詳解（data/exams/social-solutions/{id}.json；沒有詳解檔時 items 是空的）
  *   social/units.json              詳解用的單元清單（data/exams/social-units.json）
- *   social/unit-items.json         每一題屬於哪些單元（依單元練習用；詳解還沒公開的題目也列，只有單元、沒有答案與詳解）
+ *   social/unit-items.json         每一題屬於哪些單元（依主題挑歷屆題用；詳解還沒公開的題目也列，只有單元、沒有答案與詳解）
  *   social/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-social/ 原樣複製；照片是 .jpg）
  *
  * 官方非選擇題參考答案、評分原則、評分標準不輸出：試題檔本來就不收（tools/validate_social_exam.py 擋），這裡輸出前再檢查一次。
@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊。 */
 export const SOCIAL_DATA_SCRIPT = fileURLToPath(import.meta.url);
@@ -281,7 +282,7 @@ function readJson(file, relative) {
   try {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new SocialDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
+    throw new SocialDataError(`${relative(file)} 不是合法的 JSON：${jsonProblem(err)}`);
   }
 }
 

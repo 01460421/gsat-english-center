@@ -1,0 +1,820 @@
+{
+  "schema": "gsat-units/v1",
+  "subject": "ch",
+  "name": "分科化學",
+  "units": [
+    {
+      "code": "stoich_solution",
+      "name": "化學計量與溶液",
+      "order": 1,
+      "skills": [
+        {
+          "id": "mole",
+          "name": "莫耳與質量、粒子、體積的換算"
+        },
+        {
+          "id": "formula",
+          "name": "由數據求實驗式與分子式"
+        },
+        {
+          "id": "balance",
+          "name": "平衡反應式與係數比"
+        },
+        {
+          "id": "limiting",
+          "name": "判斷限量試劑與剩餘量"
+        },
+        {
+          "id": "yield",
+          "name": "純度與產率"
+        },
+        {
+          "id": "chain",
+          "name": "連續反應、混合物與原子守恆"
+        },
+        {
+          "id": "conc",
+          "name": "各種濃度的定義與換算"
+        },
+        {
+          "id": "dilute",
+          "name": "溶液的配製、稀釋與混合"
+        },
+        {
+          "id": "ion",
+          "name": "離子濃度與電中性"
+        },
+        {
+          "id": "titration",
+          "name": "滴定的計量與反滴定"
+        },
+        {
+          "id": "graph",
+          "name": "讀圖求計量關係"
+        },
+        {
+          "id": "solub",
+          "name": "溶解度與結晶析出"
+        }
+      ]
+    },
+    {
+      "code": "gas",
+      "name": "氣體",
+      "order": 2,
+      "skills": [
+        {
+          "id": "pressure_measure",
+          "name": "用壓力計與液柱求氣體壓力"
+        },
+        {
+          "id": "gas_laws",
+          "name": "看出不變量，用三大定律列比例"
+        },
+        {
+          "id": "ideal_gas_eq",
+          "name": "用 PV=nRT 求未知量並配對單位"
+        },
+        {
+          "id": "density_molar_mass",
+          "name": "由密度與質量求莫耳質量"
+        },
+        {
+          "id": "partial_pressure",
+          "name": "用莫耳分率與體積求分壓"
+        },
+        {
+          "id": "mixing_connected",
+          "name": "處理容器連通與混合"
+        },
+        {
+          "id": "reaction_pressure",
+          "name": "用分壓或體積做反應計量"
+        },
+        {
+          "id": "gas_over_water",
+          "name": "處理排水集氣與飽和蒸氣"
+        },
+        {
+          "id": "gas_graphs",
+          "name": "判讀並轉換氣體關係圖"
+        },
+        {
+          "id": "particle_model",
+          "name": "用粒子模型解釋氣體行為"
+        },
+        {
+          "id": "real_gas",
+          "name": "比較真實氣體與理想氣體"
+        },
+        {
+          "id": "gas_collection",
+          "name": "選擇氣體的收集法與乾燥劑"
+        }
+      ]
+    },
+    {
+      "code": "phase_solution",
+      "name": "相變與溶液性質",
+      "order": 3,
+      "skills": [
+        {
+          "id": "phase_diagram",
+          "name": "讀相圖並判斷相變"
+        },
+        {
+          "id": "heating_curve",
+          "name": "讀加熱曲線與計算相變熱"
+        },
+        {
+          "id": "vapor_pressure",
+          "name": "判斷飽和蒸氣壓與液體是否用完"
+        },
+        {
+          "id": "boiling",
+          "name": "由外壓決定沸點"
+        },
+        {
+          "id": "raoult",
+          "name": "用拉午耳定律算蒸氣壓與組成"
+        },
+        {
+          "id": "deviation",
+          "name": "判斷正負偏差與共沸"
+        },
+        {
+          "id": "colligative",
+          "name": "算粒子總數與凡特何夫因數"
+        },
+        {
+          "id": "freeze_boil",
+          "name": "計算沸點上升與凝固點下降"
+        },
+        {
+          "id": "osmosis",
+          "name": "計算滲透壓並判斷水的流向"
+        },
+        {
+          "id": "molar_mass",
+          "name": "由依數性質求分子量"
+        },
+        {
+          "id": "henry",
+          "name": "用亨利定律算氣體溶解度"
+        },
+        {
+          "id": "colloid",
+          "name": "分辨真溶液與膠體溶液"
+        }
+      ]
+    },
+    {
+      "code": "atom_periodic",
+      "name": "原子結構與週期性",
+      "order": 4,
+      "skills": [
+        {
+          "id": "bohr_spectrum",
+          "name": "用氫原子能階計算光譜的能量與波長"
+        },
+        {
+          "id": "quantum_orbital",
+          "name": "用量子數判斷軌域種類、個數與容量"
+        },
+        {
+          "id": "config_rule",
+          "name": "依填入規則寫出基態電子組態"
+        },
+        {
+          "id": "config_ion",
+          "name": "寫出離子與鉻、銅等例外的組態"
+        },
+        {
+          "id": "excited_state",
+          "name": "分辨基態、激發態與不可能的組態"
+        },
+        {
+          "id": "zeff",
+          "name": "用有效核電荷與遮蔽解釋趨勢"
+        },
+        {
+          "id": "radius_trend",
+          "name": "比較原子與離子的半徑"
+        },
+        {
+          "id": "ie_trend",
+          "name": "解釋第一游離能的趨勢與例外"
+        },
+        {
+          "id": "ie_successive",
+          "name": "由連續游離能判斷價電子數"
+        },
+        {
+          "id": "ea_en",
+          "name": "比較電子親和力與電負度"
+        },
+        {
+          "id": "element_id",
+          "name": "由線索推出元素並預測性質"
+        },
+        {
+          "id": "isotope_mass",
+          "name": "處理同位素、平均原子量與質譜"
+        }
+      ]
+    },
+    {
+      "code": "bond_structure",
+      "name": "化學鍵與分子結構",
+      "order": 5,
+      "skills": [
+        {
+          "id": "lewis",
+          "name": "畫路易斯結構、算形式電荷"
+        },
+        {
+          "id": "octet",
+          "name": "判斷八隅體的例外與配位共價鍵"
+        },
+        {
+          "id": "resonance",
+          "name": "寫共振結構、求平均鍵級"
+        },
+        {
+          "id": "vsepr",
+          "name": "用價層電子對互斥判斷形狀與鍵角"
+        },
+        {
+          "id": "hybrid",
+          "name": "判斷混成軌域，數 σ 鍵與 π 鍵"
+        },
+        {
+          "id": "polarity",
+          "name": "由形狀判斷分子極性"
+        },
+        {
+          "id": "bond_param",
+          "name": "比較與使用鍵長、鍵能、鍵級"
+        },
+        {
+          "id": "ionic",
+          "name": "比較晶格能，用能量步驟求晶格能"
+        },
+        {
+          "id": "solid",
+          "name": "由性質辨認固體種類"
+        },
+        {
+          "id": "imf",
+          "name": "用分子間作用力比較沸點"
+        },
+        {
+          "id": "hbond",
+          "name": "判斷氫鍵：分子間、分子內、和水"
+        }
+      ]
+    },
+    {
+      "code": "thermochem",
+      "name": "熱化學",
+      "order": 6,
+      "skills": [
+        {
+          "id": "enthalpy_sign",
+          "name": "判斷吸熱、放熱與反應熱的正負號"
+        },
+        {
+          "id": "thermo_eq",
+          "name": "讀寫熱化學反應式並依係數換算熱量"
+        },
+        {
+          "id": "standard_heat",
+          "name": "分辨標準莫耳生成熱與標準莫耳燃燒熱"
+        },
+        {
+          "id": "formation_calc",
+          "name": "用生成熱或燃燒熱求反應熱"
+        },
+        {
+          "id": "hess",
+          "name": "用赫斯定律組合反應式"
+        },
+        {
+          "id": "bond_energy",
+          "name": "用鍵能估算反應熱"
+        },
+        {
+          "id": "calorimetry",
+          "name": "用卡計數據求反應熱並分析誤差"
+        },
+        {
+          "id": "energy_diagram",
+          "name": "讀焓的變化圖與反應路徑圖"
+        },
+        {
+          "id": "energy_cycle",
+          "name": "用能量循環分析離子固體的生成與溶解"
+        },
+        {
+          "id": "fuel_compare",
+          "name": "比較燃料的放熱量與二氧化碳排放量"
+        }
+      ]
+    },
+    {
+      "code": "kinetics",
+      "name": "反應速率",
+      "order": 7,
+      "skills": [
+        {
+          "id": "rate_def",
+          "name": "用係數比換算各物質的反應速率"
+        },
+        {
+          "id": "init_rate",
+          "name": "用初速率法求速率定律式"
+        },
+        {
+          "id": "rate_const",
+          "name": "求速率常數並寫對單位"
+        },
+        {
+          "id": "order_graph",
+          "name": "由數據或圖形判斷反應級數"
+        },
+        {
+          "id": "half_life",
+          "name": "用半生期計算一級反應"
+        },
+        {
+          "id": "gas_pressure",
+          "name": "用總壓追蹤氣體反應"
+        },
+        {
+          "id": "energy_diagram",
+          "name": "讀、畫能量變化圖"
+        },
+        {
+          "id": "collision_temp",
+          "name": "用碰撞學說解釋溫度的影響"
+        },
+        {
+          "id": "factors",
+          "name": "判斷濃度、表面積、壓力等因素的影響"
+        },
+        {
+          "id": "catalyst",
+          "name": "說明催化劑與酵素的作用"
+        },
+        {
+          "id": "mechanism",
+          "name": "由反應機構推速率定律式"
+        },
+        {
+          "id": "rate_exp",
+          "name": "分析秒錶反應等速率實驗"
+        }
+      ]
+    },
+    {
+      "code": "equilibrium",
+      "name": "化學平衡",
+      "order": 8,
+      "skills": [
+        {
+          "id": "dynamic",
+          "name": "動態平衡與達平衡的判斷"
+        },
+        {
+          "id": "k_expression",
+          "name": "寫平衡常數式（固體、純液體不寫）"
+        },
+        {
+          "id": "k_combine",
+          "name": "反應式改變時平衡常數的換算"
+        },
+        {
+          "id": "kp_kc",
+          "name": "Kp 與 Kc 的換算"
+        },
+        {
+          "id": "q_compare",
+          "name": "用 Q 與 K 判斷反應方向"
+        },
+        {
+          "id": "ice",
+          "name": "列表求平衡常數與平衡量"
+        },
+        {
+          "id": "approx",
+          "name": "平衡常數很大或很小時的處理"
+        },
+        {
+          "id": "shift",
+          "name": "濃度、壓力、體積、鈍氣對平衡的影響"
+        },
+        {
+          "id": "temp_cat",
+          "name": "溫度與催化劑的影響"
+        },
+        {
+          "id": "graph",
+          "name": "判讀平衡的圖形"
+        },
+        {
+          "id": "fraction",
+          "name": "解離度、佔據比例與平均分子量"
+        },
+        {
+          "id": "k_experiment",
+          "name": "平衡的實驗與比色法"
+        }
+      ]
+    },
+    {
+      "code": "solubility",
+      "name": "溶解平衡",
+      "order": 9,
+      "skills": [
+        {
+          "id": "ksp_expr",
+          "name": "寫溶度積常數的表示式，說明飽和的意義"
+        },
+        {
+          "id": "s_ksp",
+          "name": "莫耳溶解度與溶度積常數互換"
+        },
+        {
+          "id": "compare",
+          "name": "比較不同鹽類的溶解度"
+        },
+        {
+          "id": "q_test",
+          "name": "用離子積判斷會不會沉澱"
+        },
+        {
+          "id": "common_ion",
+          "name": "計算同離子效應"
+        },
+        {
+          "id": "ph_effect",
+          "name": "判斷並計算酸鹼對溶解度的影響"
+        },
+        {
+          "id": "selective",
+          "name": "分步沉澱、離子分離與沉澱轉化"
+        },
+        {
+          "id": "residual",
+          "name": "沉澱後剩餘離子的濃度"
+        },
+        {
+          "id": "complex",
+          "name": "錯離子使沉澱溶解"
+        },
+        {
+          "id": "rules",
+          "name": "沉澱規則與離子鑑定"
+        },
+        {
+          "id": "measure",
+          "name": "測定溶度積常數的實驗與誤差"
+        },
+        {
+          "id": "factors",
+          "name": "溫度、攪拌、顆粒大小與固體量的影響"
+        }
+      ]
+    },
+    {
+      "code": "acid_base",
+      "name": "酸鹼",
+      "order": 10,
+      "skills": [
+        {
+          "id": "conj",
+          "name": "共軛酸鹼對與布–洛學說"
+        },
+        {
+          "id": "ph",
+          "name": "pH、pOH 與水的離子積"
+        },
+        {
+          "id": "mix",
+          "name": "強酸強鹼的稀釋與混合"
+        },
+        {
+          "id": "weak",
+          "name": "弱酸弱鹼的解離平衡"
+        },
+        {
+          "id": "strength",
+          "name": "比較酸鹼強度與反應方向"
+        },
+        {
+          "id": "poly",
+          "name": "多質子酸的逐步解離"
+        },
+        {
+          "id": "salt",
+          "name": "鹽類的水解"
+        },
+        {
+          "id": "buffer",
+          "name": "緩衝溶液"
+        },
+        {
+          "id": "titr",
+          "name": "滴定的計量、操作與誤差"
+        },
+        {
+          "id": "curve",
+          "name": "讀懂滴定曲線"
+        },
+        {
+          "id": "indic",
+          "name": "選擇指示劑"
+        },
+        {
+          "id": "graph",
+          "name": "讀濃度、比例與導電度的圖"
+        }
+      ]
+    },
+    {
+      "code": "redox_electro",
+      "name": "氧化還原與電化學",
+      "order": 11,
+      "skills": [
+        {
+          "id": "ox_num",
+          "name": "判定元素的氧化數"
+        },
+        {
+          "id": "agent",
+          "name": "辨認氧化劑、還原劑與自身氧化還原"
+        },
+        {
+          "id": "balance",
+          "name": "平衡酸性與鹼性溶液的氧化還原反應式"
+        },
+        {
+          "id": "titration",
+          "name": "用電子數做氧化還原滴定計算"
+        },
+        {
+          "id": "strength",
+          "name": "由反應方向或電位比較氧化力與還原力"
+        },
+        {
+          "id": "cell",
+          "name": "判斷化學電池的兩極、電子與離子流向"
+        },
+        {
+          "id": "emf",
+          "name": "用標準還原電位求電壓並判斷自發"
+        },
+        {
+          "id": "cell_shift",
+          "name": "判斷濃度改變對電壓的影響"
+        },
+        {
+          "id": "battery",
+          "name": "說明乾電池、鉛蓄電池與燃料電池"
+        },
+        {
+          "id": "electrolysis",
+          "name": "判斷電解時兩極的產物"
+        },
+        {
+          "id": "faraday",
+          "name": "用法拉第定律連接電量與產物的量"
+        },
+        {
+          "id": "plating",
+          "name": "應用於電鍍、精煉與防蝕"
+        }
+      ]
+    },
+    {
+      "code": "elements_complex",
+      "name": "元素與配位化合物",
+      "order": 12,
+      "skills": [
+        {
+          "id": "periodic_oxide",
+          "name": "判斷氧化物的酸鹼性與酸酐"
+        },
+        {
+          "id": "s_metal",
+          "name": "說明鈉、鎂、鈣及其化合物的反應"
+        },
+        {
+          "id": "aluminum",
+          "name": "說明鋁的製備、兩性與保護膜"
+        },
+        {
+          "id": "iron",
+          "name": "說明煉鐵過程並分辨兩種鐵離子"
+        },
+        {
+          "id": "transition",
+          "name": "說明過渡元素的共通性質與離子顏色"
+        },
+        {
+          "id": "nonmetal",
+          "name": "說明碳、矽、氮、硫化合物的製備與性質"
+        },
+        {
+          "id": "halogen",
+          "name": "比較鹵素與鹵化物的性質"
+        },
+        {
+          "id": "complex_charge",
+          "name": "由電荷求錯合物的氧化數與化學式"
+        },
+        {
+          "id": "coord_number",
+          "name": "由配位基的牙數求配位數"
+        },
+        {
+          "id": "complex_eq",
+          "name": "用錯離子的形成做計量與平衡判斷"
+        },
+        {
+          "id": "ion_test",
+          "name": "由沉澱、顏色、焰色辨認離子"
+        },
+        {
+          "id": "material",
+          "name": "用基本觀念讀懂合金與新材料"
+        }
+      ]
+    },
+    {
+      "code": "organic",
+      "name": "有機化合物",
+      "order": 13,
+      "skills": [
+        {
+          "id": "struct_read",
+          "name": "看懂結構式，求分子式、不飽和度並找出官能基"
+        },
+        {
+          "id": "naming",
+          "name": "用系統命名法寫名稱、由名稱畫結構"
+        },
+        {
+          "id": "isomer",
+          "name": "列出結構異構物與順、反異構物"
+        },
+        {
+          "id": "hydrocarbon",
+          "name": "判斷烷、烯、炔的反應與產物"
+        },
+        {
+          "id": "aromatic",
+          "name": "說明苯環的結構與芳香族、酚的反應"
+        },
+        {
+          "id": "alcohol",
+          "name": "分辨醇的級數、氧化與脫水產物"
+        },
+        {
+          "id": "carbonyl",
+          "name": "分辨醛與酮的反應"
+        },
+        {
+          "id": "acid_ester",
+          "name": "判斷羧酸、酯的生成與水解產物"
+        },
+        {
+          "id": "amine_amide",
+          "name": "分辨胺與醯胺的結構和性質"
+        },
+        {
+          "id": "physical",
+          "name": "用分子間作用力比較沸點與溶解度"
+        },
+        {
+          "id": "identify",
+          "name": "用檢驗試劑推出結構或分離混合物"
+        },
+        {
+          "id": "org_calc",
+          "name": "有機反應的計量、燃燒分析與產率"
+        }
+      ]
+    },
+    {
+      "code": "polymer_bio",
+      "name": "聚合物與生物分子",
+      "order": 14,
+      "skills": [
+        {
+          "id": "monomer",
+          "name": "由重複單元找出單體"
+        },
+        {
+          "id": "poly_type",
+          "name": "判斷加成聚合與縮合聚合"
+        },
+        {
+          "id": "poly_calc",
+          "name": "計算聚合度、分子量與脫水量"
+        },
+        {
+          "id": "poly_property",
+          "name": "由鏈的結構推論塑膠與橡膠性質"
+        },
+        {
+          "id": "carbohydrate",
+          "name": "分辨醣類並判斷還原性"
+        },
+        {
+          "id": "amino_charge",
+          "name": "判斷胺基酸在不同 pH 的電荷"
+        },
+        {
+          "id": "peptide",
+          "name": "數肽鍵並拆解胜肽"
+        },
+        {
+          "id": "protein_structure",
+          "name": "說明蛋白質的結構層次與變性"
+        },
+        {
+          "id": "enzyme",
+          "name": "判讀酵素催化的實驗數據"
+        },
+        {
+          "id": "nucleic",
+          "name": "核酸的組成與鹼基配對"
+        },
+        {
+          "id": "lipid",
+          "name": "計算油脂的皂化與不飽和度"
+        },
+        {
+          "id": "bio_test",
+          "name": "用試劑鑑別生物分子"
+        }
+      ]
+    },
+    {
+      "code": "lab",
+      "name": "實驗與探究",
+      "order": 15,
+      "skills": [
+        {
+          "id": "safety",
+          "name": "安全守則、試劑取用與廢液處理"
+        },
+        {
+          "id": "measure",
+          "name": "選擇量器、讀數與有效數字"
+        },
+        {
+          "id": "separate",
+          "name": "分離與純化方法的選擇與操作"
+        },
+        {
+          "id": "gas_prep",
+          "name": "氣體的製備、收集與除雜質"
+        },
+        {
+          "id": "titration",
+          "name": "酸鹼滴定的操作與標定"
+        },
+        {
+          "id": "redox_titr",
+          "name": "氧化還原滴定與逆滴定"
+        },
+        {
+          "id": "identify",
+          "name": "離子與有機物的鑑定推理"
+        },
+        {
+          "id": "colorimetry",
+          "name": "比色法與檢量線"
+        },
+        {
+          "id": "design",
+          "name": "控制變因與設計對照組"
+        },
+        {
+          "id": "data_graph",
+          "name": "處理數據與作圖"
+        },
+        {
+          "id": "error",
+          "name": "判斷誤差的方向"
+        },
+        {
+          "id": "evidence",
+          "name": "由證據下結論並評估限制"
+        }
+      ]
+    }
+  ]
+}

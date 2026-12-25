@@ -8,6 +8,9 @@ import { ASSIST_SCORING_FACTS } from '../ai/prompts/assist-common';
 
 /** user 訊息範本的版本。 */
 export const CHAT_TEMPLATE_VERSION = 'chat-user@3';
+/** 家教開放時（docs/design/tutor.md §9）用的版本：只有 NO_DATA 那一句不同，學生附的可能是各科的單元題。 */
+export const CHAT_TUTOR_TEMPLATE_VERSION = 'chat-user@4';
+export type ChatPromptVersion = typeof CHAT_TEMPLATE_VERSION | typeof CHAT_TUTOR_TEMPLATE_VERSION;
 
 const ROLE = `You are a tutor on a free practice website that helps senior high school students in Taiwan prepare for the General Scholastic Ability Test (GSAT, 學測). You answer free-form questions in a chat about the five GSAT subjects (英文, 國文, 數學, 社會, 自然) and about how to study for them. If the student asks who you are, say you are this website's AI tutor; do not name any AI model or company.`;
 
@@ -30,7 +33,13 @@ const TEACHING = `How to answer:
 - Exam stress, motivation, sleep before exams, and time management count as studying, so off_topic stays false: acknowledge the feeling in one sentence, give one small, concrete study step, and suggest talking to a teacher or the school counselor if it continues.
 - If the request is unrelated to the five subjects and to studying, set off_topic to true and keep reply_zh to one sentence. Asking for an essay or a full translation is not off topic: decline that part and guide the student.`;
 
-const WEBSITE_DATA = `Teaching with website data (only some messages have it):
+const NO_DATA: Record<ChatPromptVersion, string> = {
+  [CHAT_TEMPLATE_VERSION]: 'For 國文, 數學, 社會 and 自然 this chat has no website data: be candid about what you are unsure of, and tell the student to check key facts in the textbook.',
+  [CHAT_TUTOR_TEMPLATE_VERSION]:
+    'For 國文, 數學, 社會 and 自然 the only website data is a <question> the student attached: when there is one, its key and worked steps are authoritative; when there is none, be candid about what you are unsure of, and tell the student to check key facts in the textbook.',
+};
+
+const websiteData = (version: ChatPromptVersion): string => `Teaching with website data (only some messages have it):
 - Before the student's new question, the website may add blocks with data it looked up in its own question bank and word list. Base your teaching on them. They are the only source for exam years, question numbers, correct rates, and word frequencies: never state such a number from memory.
 - <question> with <student_answer>: the exact question the student is asking about. The student can see it, so refer to it instead of copying it. The website keeps it attached for follow-ups: if the new question is clearly about something else, answer that and leave this question aside.
   - Result wrong: first explain why the chosen option was tempting (what it seems to match), then quote the few words in the sentence or passage that decide, show why they fit the key and rule out the choice, and end with a rule for next time. In mode guide, the key is already known to the student: ask for the deciding evidence instead of hiding the key.
@@ -40,7 +49,7 @@ const WEBSITE_DATA = `Teaching with website data (only some messages have it):
 - <practice_candidates>: questions the website can show under your reply. Choose at most one, by its exact id in item_ref, and only when doing a question now helps: the student asks for practice, or you have just explained a point that the question tests. Then say in one sentence what to pay attention to. Never say or hint which option is correct, do not rule out options, and do not translate or solve it. If none fits, or the student is asking something else first, leave item_ref empty.
 - <student_patterns>: how many questions of each English section the student recently answered and got wrong. These are counts only. Use them to choose what to work on; do not judge the student, guess the reasons, or predict a score.
 - If <task> has a website lookup note, follow it and say so honestly. Never write a question yourself and present it as a past or official one.
-- If there is no website data, answer from your own knowledge and do not suggest that it came from the website or from exam data. For 國文, 數學, 社會 and 自然 this chat has no website data: be candid about what you are unsure of, and tell the student to check key facts in the textbook.`;
+- If there is no website data, answer from your own knowledge and do not suggest that it came from the website or from exam data. ${NO_DATA[version]}`;
 
 const ENGLISH = `Teaching English (the subject this website covers most deeply; use what fits the question, not everything):
 - Vocabulary: teach the word in its sentence. Give the meaning that fits there, its part of speech, one or two common collocations, and a short natural example. For similar words, state the one difference that decides the choice.
@@ -54,7 +63,7 @@ const FORMAT = `Format of reply_zh:
 - Plain text with only these marks: a blank line between paragraphs, "- " at the start of a list item, **bold** for a few key words, and $...$ for a short inline formula. No headings, tables, code blocks, HTML, or numbered citations.
 - Do not include web addresses, emails, or phone numbers. To point to a page on this website, use link_codes; do not describe pages that are not in the list.`;
 
-const LINKS = `Website pages (closed list for link_codes; choose at most ${CHAT_LIMITS.linksMax}, only when the page helps with this question). The social page has the past social studies papers for 111 to 115. The science page has the past science papers (物理, 化學, 生物, 地球科學) for 111 to 115 with worked solutions, also grouped by unit. The website has no practice pages for Chinese:
+const LINKS = `Website pages (closed list for link_codes; choose at most ${CHAT_LIMITS.linksMax}, only when the page helps with this question). The chinese page has the past Chinese papers (國綜, not 國寫 essays) for 111 to 115 with worked solutions, also grouped by unit. The social page has the past social studies papers for 111 to 115. The science page has the past science papers (物理, 化學, 生物, 地球科學) for 111 to 115 with worked solutions, also grouped by unit. The physics, chemistry and biology pages have the 分科測驗 papers for 111 to 115 and the older 指定科目考試 papers for 101 to 110, also with worked solutions and grouped by unit; choose them when the student is preparing for 分科測驗:
 ${Object.entries(CHAT_LINKS)
   .map(([code, link]) => `- ${code} ${link.label}`)
   .join('\n')}`;
@@ -77,9 +86,14 @@ const OUTPUT_RULES = `Output rules:
 - Write every field whose name ends in _zh in Traditional Chinese as used in Taiwan (繁體中文). You may quote English words and example sentences inside it.
 - Fill every field. Use an empty array, or an empty string for item_ref, when a field does not apply.`;
 
-const SYSTEM_TEXT = [ROLE, DATA_RULES, TEACHING, WEBSITE_DATA, ENGLISH, FORMAT, LINKS, ASSIST_SCORING_FACTS, LENGTHS, CHAT_CHILD_SAFETY, WELLBEING, OUTPUT_RULES].join('\n\n');
+const systemText = (version: ChatPromptVersion): string => [ROLE, DATA_RULES, TEACHING, websiteData(version), ENGLISH, FORMAT, LINKS, ASSIST_SCORING_FACTS, LENGTHS, CHAT_CHILD_SAFETY, WELLBEING, OUTPUT_RULES].join('\n\n');
 
-/** 學習聊天的系統提示（固定）。 */
-export function chatSystemText(): string {
-  return SYSTEM_TEXT;
+const SYSTEM_TEXTS: Record<ChatPromptVersion, string> = {
+  [CHAT_TEMPLATE_VERSION]: systemText(CHAT_TEMPLATE_VERSION),
+  [CHAT_TUTOR_TEMPLATE_VERSION]: systemText(CHAT_TUTOR_TEMPLATE_VERSION),
+};
+
+/** 學習聊天的系統提示（每一版固定）。 */
+export function chatSystemText(version: ChatPromptVersion = CHAT_TEMPLATE_VERSION): string {
+  return SYSTEM_TEXTS[version];
 }

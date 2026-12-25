@@ -11,6 +11,7 @@ import {
   TEACH_SECTIONS,
   TIERS,
   sourceStatus,
+  tutorTierOf,
   type SourceRegistry,
   type TeachIndexEntry,
   type TeachIndexFile,
@@ -57,11 +58,11 @@ function signature(e: TeachIndexEntry): string | null {
   return e.s !== 'reading' && e.w.length >= 4 ? [...e.w].sort().join('|') : null;
 }
 
-/** 題庫看難度；歷屆用全國答對率換算，沒有答對率是 null。 */
+/** 題庫看難度；歷屆用全國答對率換算（門檻全站同一組，見 shared 的 tutorTierOf），沒有答對率是 null。 */
 export function effectiveTier(e: Pick<TeachIndexEntry, 't' | 'p'>): Tier | null {
   if (e.t !== null) return e.t;
   if (e.p === null) return null;
-  return e.p >= 65 ? 'basic' : e.p >= 45 ? 'advanced' : 'top';
+  return tutorTierOf(e.p / 100);
 }
 
 /**

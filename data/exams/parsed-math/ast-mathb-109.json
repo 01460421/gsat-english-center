@@ -1,0 +1,923 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-109",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 109,
+ "session": "regular",
+ "title": "109學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/109/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/109/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/109/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/109/stats-1.xls",
+   "data/raw/ceec/ast-matha/109/stats-2.xls",
+   "data/raw/ceec/ast-matha/109/stats-3.xls",
+   "data/raw/ceec/ast-matha/109/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/109/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   74,
+   26
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   7,
+   16
+  ],
+  "constructed_points": [
+   [
+    4,
+    5,
+    4
+   ],
+   [
+    2,
+    4,
+    3,
+    4
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占74分）",
+   "points": 74,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占26分）",
+   "points": 26,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "矩陣$\\begin{bmatrix}-1 & 0 \\\\ 1 & -1\\end{bmatrix}^{5}$與下列哪一個矩陣相等？",
+       "options": {
+        "1": "$\\begin{bmatrix}-1 & 0 \\\\ -5 & -1\\end{bmatrix}$",
+        "2": "$\\begin{bmatrix}1 & 0 \\\\ -5 & 1\\end{bmatrix}$",
+        "3": "$\\begin{bmatrix}-1 & 5 \\\\ 0 & -1\\end{bmatrix}$",
+        "4": "$\\begin{bmatrix}1 & 0 \\\\ 5 & 1\\end{bmatrix}$",
+        "5": "$\\begin{bmatrix}-1 & 0 \\\\ 5 & -1\\end{bmatrix}$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.81,
+        "Ph": 0.96,
+        "Pl": 0.57,
+        "D": 0.39,
+        "options": {
+         "1": 0.05,
+         "2": 0.06,
+         "3": 0.05,
+         "4": 0.04,
+         "5": 0.81
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "某畢業班由8位同學負責畢旅規劃，分成A、B、C三組，且三組分別由3人、3人、2人組成。8位同學每人都會被分配到其中一組，且甲、乙兩位同學一定要在同一組。這8位同學總共有幾種分組方式？",
+       "options": {
+        "1": "140種",
+        "2": "150種",
+        "3": "160種",
+        "4": "170種",
+        "5": "180種"
+       },
+       "answer": "1",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.51,
+        "Ph": 0.74,
+        "Pl": 0.23,
+        "D": 0.51,
+        "options": {
+         "1": 0.51,
+         "2": 0.09,
+         "3": 0.24,
+         "4": 0.04,
+         "5": 0.11
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "為了瞭解IQ和腦容量是否有關，一項小型研究利用核磁共振測量了5個人的腦容量（以10,000像素為單位），連同他們的IQ列表如下：\n[[TABLE:1]]\n已知上表中的$X$之平均值為$\\mu_{X}=94$，$Y$之平均值為$\\mu_{Y}=97$，腦容量$(X)$與IQ$(Y)$的相關係數為$r_{X,Y}$。根據上述表格，試判斷$r_{X,Y}$的值最可能是下列哪一個選項？",
+       "options": {
+        "1": "$r_{X,Y}\\le -1$",
+        "2": "$-1<r_{X,Y}<-0.5$",
+        "3": "$r_{X,Y}=0$",
+        "4": "$0<r_{X,Y}<0.5$",
+        "5": "$r_{X,Y}\\ge 1$"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "腦容量$(X)$",
+           "90",
+           "95",
+           "91",
+           "88",
+           "106"
+          ],
+          [
+           "IQ$(Y)$",
+           "90",
+           "100",
+           "112",
+           "80",
+           "103"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.86,
+        "Pl": 0.4,
+        "D": 0.46,
+        "options": {
+         "1": 0.03,
+         "2": 0.11,
+         "3": 0.09,
+         "4": 0.66,
+         "5": 0.11
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占24分）",
+   "instructions": "說明：第4題至第6題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "設$f(x)$為二次實係數多項式函數且$f(x)=0$沒有實根。試選出正確的選項。",
+       "options": {
+        "1": "$f(0)>0$",
+        "2": "$f(1)f(2)>0$",
+        "3": "若$f(x)-1=0$有實根，則$f(x)-2=0$有實根",
+        "4": "若$f(x)-1=0$有重根，則$f(x)-\\frac{1}{2}=0$沒有實根",
+        "5": "若$f(x)-1=0$有兩相異實根，則$f(x)-\\frac{1}{2}=0$有實根"
+       },
+       "answer": [
+        "2",
+        "3",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.52,
+        "Ph": 0.86,
+        "Pl": 0.24,
+        "D": 0.62,
+        "T": 0.35,
+        "options": {
+         "1": 0.21,
+         "2": 0.76,
+         "3": 0.69,
+         "4": 0.72,
+         "5": 0.33
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "數列$a_{1},a_{2},\\cdots$中，其奇數項是一個公比為$\\frac{1}{3}$的等比數列，而偶數項是一個公比為$\\frac{1}{2}$的等比數列，且$a_{1}=3,a_{2}=2$。試選出正確的選項。",
+       "options": {
+        "1": "$a_{4}>a_{5}>a_{6}>a_{7}$",
+        "2": "$\\frac{a_{10}}{a_{11}}>10$",
+        "3": "$\\lim_{n\\to \\infty}a_{n}=0$",
+        "4": "$\\lim_{n\\to \\infty}\\frac{a_{n+1}}{a_{n}}=0$",
+        "5": "$\\sum_{n=1}^{100} a_{n}>9$"
+       },
+       "answer": [
+        "2",
+        "3"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "sequence",
+         "limits_series"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "選項(3)(4)的一般數列極限不在現行數學乙的學習內容，只列無窮等比級數；其餘選項仍可練"
+       },
+       "stats": {
+        "P": 0.57,
+        "Ph": 0.8,
+        "Pl": 0.29,
+        "D": 0.51,
+        "T": 0.37,
+        "options": {
+         "1": 0.13,
+         "2": 0.79,
+         "3": 0.79,
+         "4": 0.33,
+         "5": 0.32
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "有一種在數線上移動一個棋子的遊戲，移動棋子的方式是以投擲一顆公正骰子來決定，其規則如下：\n（一）當所擲點數為1點時，棋子不移動。\n（二）當所擲點數為3或5點時，棋子向左（負向）移動「該點數減1」單位。\n（三）當所擲點數為偶數時，棋子向右（正向）移動「該點數的一半」單位。\n第一次擲骰子時，棋子以原點當起點。第二次開始，棋子以前一次棋子所在位置為該次的起點。例如，投擲骰子二次，第一、二次分別擲出點數為$5$點、$2$點時，該棋子先向左移動4單位至坐標$-4$，再向右移動1單位至坐標$-3$。試選出正確的選項。",
+       "options": {
+        "1": "投擲骰子一次，棋子與原點距離為2的機率為$\\frac{1}{2}$",
+        "2": "投擲骰子一次，棋子的坐標之期望值為$0$",
+        "3": "投擲骰子二次，棋子的坐標有可能為$-5$",
+        "4": "投擲骰子二次，在所擲兩次之點數和為奇數的情形下，棋子的坐標為正的機率為$\\frac{4}{9}$",
+        "5": "投擲骰子三次，棋子在原點的機率為$\\left(\\frac{1}{6}\\right)^{3}$"
+       },
+       "answer": [
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.83,
+        "Pl": 0.32,
+        "D": 0.51,
+        "T": 0.4,
+        "options": {
+         "1": 0.09,
+         "2": 0.74,
+         "3": 0.14,
+         "4": 0.71,
+         "5": 0.37
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占32分）",
+   "instructions": "說明：1.第A至D題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號（7–16）。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "A",
+       "type": "fill",
+       "stem": "坐標平面上有一個多邊形區域$\\Gamma$（含邊界），如圖所示。若$k>0$，直線$7x+2y=k$與兩坐標軸圍成一個三角形區域，使得多邊形區域$\\Gamma$落在此三角形區域（含邊界）內，則最小正實數$k=$[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [
+        {
+         "id": "q7",
+         "kind": "diagram",
+         "alt": "坐標平面上的多邊形區域Γ（灰色，含邊界）：六個頂點依序為原點O、(0,5)、(1,6)、(4,5)、(6,2)、(4,0)，再回到O，相鄰頂點以線段相連。左邊界在y軸上，由O到(0,5)；下邊界在x軸上，由O到(4,0)。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           381,
+           309,
+           530,
+           448
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-109/q7.png",
+         "width": 395,
+         "height": 377
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "7-1",
+         "7-2"
+        ],
+        "official_cells": [
+         "7",
+         "8"
+        ],
+        "template": "[[7-1]][[7-2]]",
+        "answer_cells": {
+         "7-1": "4",
+         "7-2": "6"
+        },
+        "answer_latex": "46"
+       },
+       "stats": {
+        "P": 0.36,
+        "Ph": 0.76,
+        "Pl": 0.03,
+        "D": 0.73
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "B",
+       "type": "fill",
+       "stem": "若隨機變數$X$的可能值為1、2、3、4，其出現的機率$P(X=k)$與$\\frac{1}{k}$成正比，則機率$P(X=3)$為[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2",
+         "8-3"
+        ],
+        "official_cells": [
+         "9",
+         "10",
+         "11"
+        ],
+        "template": "\\frac{[[8-1]]}{[[8-2]][[8-3]]}",
+        "answer_cells": {
+         "8-1": "4",
+         "8-2": "2",
+         "8-3": "5"
+        },
+        "answer_latex": "\\frac{4}{25}"
+       },
+       "stats": {
+        "P": 0.38,
+        "Ph": 0.85,
+        "Pl": 0.01,
+        "D": 0.84
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "C",
+       "type": "fill",
+       "stem": "一家公司僅有經理、秘書、業務三位成員，若只有秘書加薪$10\\%$，則全公司薪資總支出增加$3\\%$；若只有業務加薪$20\\%$，則全公司薪資總支出增加$4\\%$。如果只有經理減薪$15\\%$，那麼全公司薪資總支出將減少[[FILL]]$\\%$。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_system",
+         "data_modeling"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "official_cells": [
+         "12",
+         "13"
+        ],
+        "template": "[[9-1]].[[9-2]]",
+        "answer_cells": {
+         "9-1": "7",
+         "9-2": "5"
+        },
+        "answer_latex": "7.5"
+       },
+       "stats": {
+        "P": 0.41,
+        "Ph": 0.75,
+        "Pl": 0.1,
+        "D": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "D",
+       "type": "fill",
+       "stem": "坐標平面上有一梯形，四個頂點分別為$A(0,0),B(1,0),P,Q$，其中過$P,Q$兩點的直線方程式為$y=2x+4$，下圖為示意圖。若$Q$點的坐標為$(a,2a+4)$，其中實數$a\\ge 0$，則梯形$ABPQ$的面積為[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [
+        {
+         "id": "q10",
+         "kind": "diagram",
+         "alt": "梯形ABPQ示意圖（不是依比例繪製）：水平的x軸向右，軸上由左到右標示A(0,0)、B(1,0)，沒有畫y軸。一條由左下往右上的斜直線在A的左邊與x軸相交，Q、P都在這條直線上且在x軸上方，P在Q的右上方。線段AQ與線段BP都由x軸往右上方延伸到這條直線，兩線段畫成方向相同，BP比AQ長。",
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           170,
+           446,
+           416,
+           580
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-109/q10.png",
+         "width": 677,
+         "height": 364
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "official_cells": [
+         "14",
+         "15",
+         "16"
+        ],
+        "template": "\\frac{[[10-1]]}{[[10-2]]}a+[[10-3]]",
+        "answer_cells": {
+         "10-1": "5",
+         "10-2": "2",
+         "10-3": "5"
+        },
+        "answer_latex": "\\frac{5}{2}a+5"
+       },
+       "stats": {
+        "P": 0.18,
+        "Ph": 0.48,
+        "Pl": 0.0,
+        "D": 0.48
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占26分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。",
+   "points_total": 26,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "傳染病在發生初期時，由於大部分人未感染且無抗體，所以總感染人數大都以指數形式成長。在「初始感染人數為$P_{0}$，且每位已感染者平均一天會傳染給$r$位未感染者」的前提下，$n$天後感染到此疾病的總人數$P_{n}$可以表示為\n$P_{n}=P_{0}(1+r)^{n}$，其中$P_{0}\\ge 1$且$r>0$。\n試回答下列問題：",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "已知$A=\\frac{\\log P_{5}-\\log P_{2}}{3}$，$B=\\frac{\\log P_{8}-\\log P_{6}}{2}$，試說明$A=B$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 12,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "已知某傳染病初期符合上述數學模型且每隔$16$天總感染人數會增加為$10$倍，試求$\\frac{P_{20}}{P_{17}}\\times \\frac{P_{8}}{P_{6}}\\times \\frac{P_{5}}{P_{2}}$的值。（5分）",
+       "options": null,
+       "answer": null,
+       "points": 5,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "承(2)，試求$\\frac{\\log P_{20}-\\log P_{17}}{3}$的值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "在坐標平面上，兩平行直線$L_{1},L_{2}$的斜率都是2且距離為5，又點$A(2,-1)$是$L_{1}$在第四象限的一點，點$B$是$L_{2}$在第二象限的一點且$\\overline{AB}=5$。已知直線$L_{3}$的斜率為$3$，通過點$A$且交$L_{2}$於點$C$，試回答下列問題：",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試求直線$AB$的斜率。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{AB}$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 16,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試求內積$\\overrightarrow{AB}\\cdot \\overrightarrow{AC}$的值。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(4)",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{AC}$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第1題 選項(2)(4)：骨架的矩陣有多餘間隔與不同的括號寫法 → 依 PDF 統一為 bmatrix",
+   "第3題：相關係數下標裡多餘的 LaTeX 間隔刪除",
+   "第4題 stem：Word 版第一個公式無法轉換 → 依 PDF 補上「f(x)」；公式前後多餘間隔刪除",
+   "第5題 stem、選項(2)：多餘的 LaTeX 間隔刪除",
+   "第6題、第一大題 stem：規則（一）（二）（三）與獨立一行的公式依 PDF 換行",
+   "第A題：骨架把「k=」放進作答格 → 依 PDF 移回題幹；圖連同頂點坐標從 PDF 裁切，刪除殘留標記",
+   "第C題：百分號在題本印在作答格外 → 移回題幹；作答格依 PDF 含印好的小數點（⑫.⑬）",
+   "第D題：坐標裡的多餘間隔刪除；圖從 PDF 裁切；作答格依 PDF 含印好的「a+」",
+   "一(2)(3)：公式開頭多餘的 LaTeX 間隔刪除",
+   "二(3)：內積的點在 Word 版是全形文字「．」→ 併入同一公式",
+   "選填A–D題：作答格依 PDF 圈號 7–16 寫成 template"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

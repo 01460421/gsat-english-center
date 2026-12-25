@@ -13,9 +13,11 @@
   tools/science_import/papers.json        每份考卷的大題結構、配分、PDF 雜湊
   tools/science_import/answer-keys.json   官方選擇題答案（轉錄稿不寫答案，由這裡填入）
   tools/science_import/stats.json         官方答對率與鑑別度
-  --src                                   題本資料夾，找 {src}/{nat|phy|chem|bio}/{年}-paper.pdf（或 {年}_paper）
+  --src                                   題本資料夾，找 {src}/{nat|phy|chem|bio}/{年}-paper.pdf（或 {年}_paper）；
+                                          101–110 的檔名照 papers.json 的 sources.paper.name，例如 {src}/phy/101/….pdf
 
-輸出：data/exams/parsed-science/{id}.json、data/exams/figures-science/{id}/*、data/exams/parsed-science-todo.json。
+輸出：data/exams/parsed-science/{id}.json、data/exams/figures-science/{id}/*、待決事項 data/exams/parsed-science-todo.json
+（101–110 是每份考卷一個檔案 data/exams/parsed-science-todo/{id}.json，好幾個人同時匯入也不會改到同一個檔案）。
 裁圖需要 pdftoppm 與 PIL；--no-figures、--check 只用標準函式庫。
 
 不收：官方非選擇題參考答案、評分原則。非選擇題只有題目、配分、作答方式與作答表格。
@@ -35,9 +37,10 @@ import tempfile
 # python3 -I 不會把這個資料夾放進 sys.path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from science_common import (DRAFTS, EXAM_SCHEMA, FIGURES_REL, PARSED, ROOT, Config, clean_text, dump, image_size,  # noqa: E402
-                            paper_meta, read_json, stem_points, write_json)
+                            paper_meta, paper_session, read_json, stem_points, write_json)
 
 TODO = os.path.join(ROOT, "data", "exams", "parsed-science-todo.json")
+TODO_OLD = os.path.join(ROOT, "data", "exams", "parsed-science-todo")  # 舊課程考卷：每份一個檔案
 DPI = 250
 PAD = 6
 MAX_WIDTH = 1000
@@ -49,7 +52,7 @@ SCORING = {
 }
 DRAFT_KEYS = {"paper", "transcriber_note", "reference", "groups", "corrections", "todo", "pages_checked", "reviewed"}
 GROUP_KEYS = {"label", "stem", "figures", "tables", "items"}
-ITEM_KEYS = {"no", "type", "field", "units", "stem", "options", "options_figures", "select_count", "points", "constructed", "figures", "tables"}
+ITEM_KEYS = {"no", "label", "out_of_syllabus", "type", "field", "units", "stem", "options", "options_figures", "select_count", "points", "constructed", "figures", "tables"}
 FIG_KEYS = {"label", "kind", "alt", "page", "bbox_pt", "mask_pt", "rights_note", "max_width", "photo", "removed"}
 TABLE_KEYS = {"caption", "kind", "header_rows", "rows", "merges", "note"}
 CONSTRUCTED_KEYS = {"sheet_only", "parts"}
@@ -96,10 +99,11 @@ def load_draft(pid, folder=DRAFTS):
 
 def find_pdf(sources, name, sha256):
     """在 --src 找題本；雜湊要和 papers.json 相同。"""
-    folder, file = name.split("/")
+    folder, _, file = name.rpartition("/")
     year = file.split("-")[0]
+    others = [] if "/" in folder else [f"{folder}/{year}_paper", f"{year}_paper"]  # 101–110 的檔名照原檔，不猜
     for src in sources:
-        for rel in (name, f"{folder}/{year}_paper", file, f"{year}_paper"):
+        for rel in (name, file, *others):
             path = os.path.join(src, rel)
             if os.path.isfile(path):
                 with open(path, "rb") as f:
@@ -215,17 +219,34 @@ class Importer:
         no = q.get("no")
         at = f"{self.pid} 第 {no} 題"
         known(at, q, ITEM_KEYS)
-        key = self.cfg.key(self.pid).get(no)
-        want = "constructed" if key == "／" else "single" if key and len(key) == 1 else "multi"
+        key = self.cfg.key(self.pid).get(no) or ""
+        old, reg = self.cfg.old(self.pid), self.cfg.constructed(self.pid).get(no)
+        accepted = key.split("|")
+        if key == "／":
+            want = "constructed"
+        elif sec["type"] in ("single", "multi"):
+            want = sec["type"]  # 多選題可能只有一個正確選項，看大題，不看答案有幾個字母
+        elif old and len(accepted[0]) == 1 and len(q.get("options") or q.get("options_figures") or {}) == 5:
+            want = "multi"  # 舊生物的閱讀題、實驗題：單選 4 個選項、多選 5 個
+        else:
+            want = "single" if len(accepted[0]) == 1 else "multi"
         if q.get("type") != want:
             raise DraftError(f"{at}：轉錄稿寫 {q.get('type')}，但官方答案檔這題是 {want}")
+        label = reg["label"] if reg else str(no)
+        if (reg and q.get("label") != label) or q.get("label", label) != label:
+            raise DraftError(f"{at}：label 應該是「{label}」（題本的大題與子題編號），轉錄稿寫 {q.get('label')}")
+        reason = q.get("out_of_syllabus")
+        if old and "out_of_syllabus" not in q:
+            raise DraftError(f"{at}：缺 out_of_syllabus；現行課程還學得到寫 null，學不到寫理由")
+        if reason is not None and not (old and isinstance(reason, str)):
+            raise DraftError(f"{at}：out_of_syllabus 要是 null 或理由（字串），而且只有 101–110 的考卷能用")
         stem, figures, tables = self.block(at, f"f{no}", q, "answer_form" if want == "constructed" else "data")
-        out = {"no": no, "label": str(no), "type": want, "field": q.get("field"), "stem": stem or "", "options": None, "answer": None}
+        out = {"no": no, "label": label, "type": want, "field": q.get("field"), "stem": stem or "", "options": None, "answer": None}
         if want == "constructed":
             c = q.get("constructed") or {}
             known(f"{at} constructed", c, CONSTRUCTED_KEYS)
             parts = [{"label": p.get("label"), "points": p.get("points"), "response": p.get("response")} for p in c.get("parts") or []]
-            out["points"] = q.get("points") or stem_points(out["stem"])
+            out["points"] = reg["points"] if reg else q.get("points") or stem_points(out["stem"])
             out["tags"] = {"units": q.get("units") or []}
             out["constructed"] = {"official_answer_stored": False, "has_drawing": any("draw" in (p["response"] or []) for p in parts),
                                   "sheet_only": bool(c.get("sheet_only")), "parts": parts}
@@ -237,12 +258,21 @@ class Importer:
                 out["options_figures"] = {k: self.figure(at, f"o{no}{k.lower()}", f) for k, f in pics.items()}
             if want == "multi":
                 out["select_count"] = q.get("select_count")
-            out["answer"] = list(key) if want == "multi" else key
-            out["points"] = q.get("points") or sec["choice_points"] or stem_points(out["stem"])
+            as_answer = list if want == "multi" else str
+            if key == "*":
+                out["grading"] = {"void": True, "note": self.cfg.notes[self.pid][str(no)]}
+            else:
+                out["answer"] = as_answer(accepted[0])
+                if len(accepted) > 1:
+                    out["grading"] = {"accepted": [as_answer(a) for a in accepted], "note": self.cfg.notes[self.pid][str(no)]}
+            each = sec["choice_points"]
+            out["points"] = q.get("points") or (each[want] if isinstance(each, dict) else each) or stem_points(out["stem"])
             out["tags"] = {"units": q.get("units") or []}
             s = (self.cfg.stats.get(self.pid) or {}).get(str(no))
             if s:
                 out["stats"] = {"P": s[0], "D": s[1]}
+        if reason is not None:
+            out["out_of_syllabus"] = clean_text(reason)
         out["figures"], out["tables"] = figures, tables
         return out
 
@@ -250,6 +280,11 @@ class Importer:
         nos = [q.get("no") for q in g["items"]]
         stem, figures, tables = self.block(f"{self.pid} 題組 {nos[0]}–{nos[-1]}", f"g{nos[0]}", g)
         label = g.get("label") or (f"{nos[0]}-{nos[-1]}題為題組" if stem is not None else None)
+        reg = self.cfg.constructed(self.pid)
+        if big := sorted({reg[n]["label"].split("、")[0] for n in nos if n in reg}):
+            if len(big) > 1 or len([n for n in nos if n in reg]) != len(nos):
+                raise DraftError(f"{self.pid} 題組 {nos[0]}–{nos[-1]}：非選擇題一個大題放一個 group，不能混到別的大題")
+            label = f"第{big[0]}大題" if stem is not None else None
         return {"id": gid, "group_label": label, "stem": stem, "figures": figures, "tables": tables, "items": [self.item(q, sec) for q in g["items"]]}
 
     def paper(self, pid, draft, partial=False):
@@ -283,8 +318,8 @@ class Importer:
             stem, figures, tables = self.block(f"{pid} 參考資料", "r", draft["reference"])
             reference = {"stem": stem, "figures": figures, "tables": tables}
         return {
-            "schema": EXAM_SCHEMA, "id": pid, "exam": exam, "subject": subject, "year": year, "session": "regular",
-            "title": conf["title"], "time_minutes": conf["time_minutes"], "full_score": conf["full_score"],
+            "schema": EXAM_SCHEMA, "id": pid, "exam": exam, "subject": subject, "year": year, "session": paper_session(pid),
+            **({"curriculum": conf["curriculum"]} if conf.get("curriculum") else {}), "title": conf["title"], "time_minutes": conf["time_minutes"], "full_score": conf["full_score"],
             "sources": conf["sources"], "scoring_rules": SCORING, "reference": reference, "parts": parts, "sections": sections,
             "extraction": {
                 "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
@@ -348,6 +383,13 @@ def todo_file(pids, folder=DRAFTS):
     }
 
 
+def same_file(path, value):
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        return f.read() == dump(value)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="自然科轉錄稿 → gsat-science-exam/v1")
     ap.add_argument("--paper", action="append", default=[], help="考卷 id，例如 gsat-nat-115、ast-phy-114（可重複）")
@@ -386,8 +428,7 @@ def main(argv=None):
         paper = imp.paper(pid, draft, a.partial)
         path = os.path.join(a.out if a.out else PARSED, pid + ".json")
         if a.check:
-            old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-            if old != dump(paper):
+            if not same_file(path, paper):
                 stale.append(path)
             continue
         write_json(path, paper)
@@ -396,15 +437,20 @@ def main(argv=None):
               f"非選擇 {sum(i['type'] == 'constructed' for i in items)}）")
     if a.preview or a.partial:
         return 0
-    todo = todo_file(have, a.drafts)
+    new = [p for p in have if not cfg.old(p)]
+    todos = {os.path.join(TODO_OLD, p + ".json"): todo_file([p], a.drafts) for p in pids if cfg.old(p)}
+    if a.all or any(p in new for p in pids):
+        todos[TODO] = todo_file(new, a.drafts)
     if a.check:
-        if have and (not os.path.exists(TODO) or open(TODO, encoding="utf-8").read() != dump(todo)):
-            stale.append(TODO)
+        for path, todo in todos.items():
+            if have and not same_file(path, todo):
+                stale.append(path)
         for p in stale:
             print(f"和轉錄稿不同步，請重跑匯入：{os.path.relpath(p, ROOT)}")
         print(f"檢查 {len(pids)} 份轉錄稿")
         return 1 if stale else 0
-    write_json(TODO, todo)
+    for path, todo in todos.items():
+        write_json(path, todo)
     return 0
 
 

@@ -1,0 +1,1415 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-phy-101",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "能量沒有損失，每週期通過任何一個完整球面的總能量都一樣；分攤到的面積變大，單位面積的能量才變小。",
+   "steps": [
+    "波源每週期送出的能量固定，又沒有轉成其他形式，所以先通過甲球面的能量，之後會全部通過乙球面，總能量相等。",
+    "球面積是$4\\pi r^2$，甲、乙面積比$R^2:(2R)^2=1:4$，所以單位面積通過的能量比是$4:1$。",
+    "波長$\\lambda=\\frac{v}{f}$。在同樣的空氣中波速相同，頻率由波源決定，也相同，所以兩處波長比是$1:1$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。波速與頻率都相同，波長比是$1:1$，和距離無關。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。波長不會隨距離變短，兩處的波長相等。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。能量沒有損失，通過甲球面的能量都會再通過乙球面，每週期的總能量相等。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。總能量相等，但乙的面積是甲的4倍，單位面積分到的能量只有甲的$\\frac14$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。單位面積的能量和$r^2$成反比，比值是$4:1$，不是$2:1$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「總能量」和「單位面積的能量」混在一起。前者不隨距離改變，後者和距離平方成反比；選E則是把平方反比誤當成一次反比。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "波長與振幅從圖上讀，頻率由振盪次數換算成每秒幾次，再用$v=f\\lambda$求波速。",
+   "steps": [
+    "圖上3 cm、15 cm、27 cm都是曲線由下往上通過平衡位置的點，相鄰兩點相差一個波長，$\\lambda=12\\ \\mathrm{cm}$。",
+    "位移的最大值是2 cm，所以振幅是2 cm。",
+    "每分鐘振盪12次，$f=\\frac{12}{60}=0.20\\ \\mathrm{Hz}$，週期$T=5.0\\ \\mathrm{s}$。",
+    "波速$v=f\\lambda=0.20\\times12=2.4\\ \\mathrm{cm/s}$。",
+    "由3 cm到27 cm共24 cm，時間$\\frac{24}{2.4}=10\\ \\mathrm{s}$，正好是兩個週期。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。相鄰的同相點是3 cm與15 cm，波長是$15-3=12\\ \\mathrm{cm}$；15 cm只是位置坐標。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。振幅是平衡位置到波峰的距離2 cm；4 cm是波峰到波谷的高度差。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。12次是每「分鐘」的次數，頻率是$\\frac{12}{60}=0.20\\ \\mathrm{Hz}$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。$v=0.20\\times12=2.4\\ \\mathrm{cm/s}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。距離24 cm是兩個波長，需要兩個週期，也就是10 s。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把圖上標示的3到9當成一個波長。曲線在3 cm往上、在9 cm往下通過平衡位置，兩點只差半個波長。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "橫波的介質只上下振動。兩個形狀相同、上下顛倒的脈波完全重疊時，位移處處抵消，但質點的速度沒有抵消。",
+   "steps": [
+    "繩波是橫波，波形沿$x$方向前進，繩上各小段只沿$y$方向上下運動。",
+    "兩個三角形底邊與高度都相同、一上一下，完全重疊時合位移$H$與$-H$相消，各處的位移都是零，細繩成一直線。",
+    "用質點速度檢查動能：向右的甲脈波，前半段的繩正在上升、後半段正在下降。向左且上下顛倒的乙脈波，重疊時左半段在下降、右半段在上升，和甲在同一處的方向相同。",
+    "所以重疊的瞬間，質點速度是兩者相加，不是零。此時能量是動能，沒有消失，兩脈波接著會各自照原來的樣子繼續前進。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。沿$x$方向移動的是波形，小段細繩只上下（沿$y$方向）運動。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。脈波經過的小段細繩正在上升或下降，有速度就有動能。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。兩脈波大小相同、上下相反，完全重疊時合位移處處為零，細繩成一直線。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。重疊時位移相消，但質點的速度相加，動能不是零，反而是全部能量所在。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。波相遇後各自照原來的波形與速度繼續前進，重疊只是一瞬間。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到細繩變直，就以為波不見了、動能也是零。位移為零不代表速度為零，就像單擺通過最低點時偏移是零，速率卻最大。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "光纖的軸心折射率比外層大，光斜射到交界面時入射角大於臨界角，就會一再全反射而留在軸心裡。",
+   "steps": [
+    "全反射有兩個條件：光由折射率大的介質射向折射率小的介質，而且入射角大於臨界角。所以軸心的折射率一定要比外圍大。",
+    "光在軸心與外層的交界面上一次又一次全反射，沿著光纖前進，能量損失很少。",
+    "光纖裡傳的是光，不是導線中的電流，外界的電磁波不容易在裡面造成干擾。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。光在軸心與外層的交界面不斷全反射，因此能沿著光纖傳播。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。光電效應是光照射金屬打出電子，可用在接收端偵測光，不是光在光纖中傳播的原理。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。光纖是絕緣的玻璃或塑膠，用光傳訊號，不容易受周圍電磁波影響，這正是它的優點。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。其他光源的光只要入射角度合適，也能在光纖中傳播；雷射只是通訊上常用的光源。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。要能全反射，軸心的折射率必須比外圍部分大。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把折射率的大小記反。可以想「光要被關在裡面」：由大折射率射向小折射率才可能全反射，所以裡面大、外面小。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "等速下降時動能不變，減少的重力位能全部變成熱，由珠子吸收。用「每秒」來列能量關係最快。",
+   "steps": [
+    "等速度下降，合力為零，空氣阻力的量值等於重力$mg$。",
+    "每單位時間下降$v$，阻力產生熱的功率是$P=mg\\cdot v$。",
+    "珠子每單位時間吸收的熱是$ms\\frac{\\Delta T}{\\Delta t}$，兩者相等：$mgv=ms\\frac{\\Delta T}{\\Delta t}$。",
+    "質量消去，得$\\frac{\\Delta T}{\\Delta t}=\\frac{gv}{s}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。等號兩邊都有$m$，會消去，結果不含質量。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。由$mgv=ms\\frac{\\Delta T}{\\Delta t}$得到$\\frac{gv}{s}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$v$愈大產生的熱愈多沒錯，但$g$應該在分子，而且質量會消去。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。這個式子表示比熱愈大升溫愈快、落得愈快升溫愈慢，都和事實相反。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$g$愈大，阻力作功愈多，升溫應該愈快，$g$要在分子。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把動能$\\frac12mv^2$當成產生的熱。等速下降時動能沒有改變，變成熱的是重力位能，每秒$mgv$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "用$PV=NkT$求分子數。胎內的絕對壓力是外界1大氣壓再加上多出的3大氣壓。",
+   "steps": [
+    "胎內壓力$P=1+3=4$大氣壓$=4\\times1.01\\times10^5=4.04\\times10^5\\ \\mathrm{N/m^2}$。",
+    "體積換成SI單位：10公升$=1.0\\times10^{-2}\\ \\mathrm{m^3}$。",
+    "$N=\\frac{PV}{kT}=\\frac{4.04\\times10^5\\times1.0\\times10^{-2}}{1.38\\times10^{-23}\\times300}\\approx9.8\\times10^{23}$。",
+    "約為$10^{24}$個。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。計算值約$9.8\\times10^{23}$，比$10^{10}$多了約14個數量級。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。比計算值小了約4個數量級。$10^{20}$個分子在300 K只能在10公升中產生約41 Pa的壓力。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$N\\approx9.8\\times10^{23}\\approx10^{24}$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。比計算值大了約4個數量級，10公升的容器中不會有這麼多分子。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。比計算值大了約6個數量級。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "體積忘了把公升換成$\\mathrm{m^3}$（1公升是$10^{-3}\\ \\mathrm{m^3}$）。另外，胎內壓力要用4大氣壓，不是3大氣壓；這題只問數量級，用3大氣壓雖然選得出來，觀念仍然不對。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "同一裝置中，雙狹縫的條紋間距$\\Delta y=\\frac{\\lambda L}{d}$和波長成正比，比較三種色光的波長就好。",
+   "steps": [
+    "狹縫到屏幕的距離$L$與兩狹縫的間距$d$都相同，所以$\\Delta y\\propto\\lambda$。",
+    "可見光的波長由長到短是紅、橙、黃、綠、藍、紫，因此$\\lambda_{\\text{紅}}>\\lambda_{\\text{綠}}>\\lambda_{\\text{藍}}$。",
+    "條紋間距由大到小就是紅、綠、藍。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。綠光的波長比藍光長，綠光的條紋間距應該排在藍光前面。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。波長是紅大於綠、綠大於藍，間距的順序相同。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。這是波長由小到大的順序，剛好相反。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。紅光的波長最長，間距最大，應該排第一。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。藍光的波長在三者中最短，間距應該最小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把波長和頻率的順序弄反。藍光的頻率高、波長短，條紋比較密。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "只受原子力時，合力作的功等於動能變化。看力的正負：力和運動同方向就加速，反方向就減速。",
+   "steps": [
+    "P到Q之間$F>0$，力沿$+x$方向，乙由靜止開始向$+x$加速，動能一直增加。",
+    "到Q點時$F=0$，乙此時速率不是零，會繼續向$+x$前進。",
+    "過了Q點$F<0$，力沿$-x$方向，和運動方向相反，乙開始減速，動能減少。",
+    "所以動能在Q點最大。用面積看也一樣：$F$對$x$圖線下的面積是作的功，累積到Q點最大，之後加進來的是負的面積。",
+    "再看R點：圖線在P到Q之間和橫軸圍的面積，明顯大於Q到R之間的面積，所以乙到R點時還有動能，會繼續向$+x$前進。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。到Q點以前力都作正功，過Q點後力作負功，因此Q點的動能最大。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。R點在吸引力量值最大的位置附近，不是動能最大。由Q到R力一直作負功，動能已經變小。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。Q點的合力是零，但乙到達時速率最大，由慣性繼續前進，不會停住。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。乙第一次到R點時還有動能，不會停下來；而且R點的合力不是零，乙不可能在那裡保持靜止。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。乙由P出發，第一次到達R點時是向$+x$方向運動；只有之後折返再經過R點，速度才指向$-x$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「合力為零」想成「靜止」。合力為零代表加速度為零、速度在這一瞬間不變；而力由正變負的地方，正是速率最大的地方。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "等速爬坡，牽引力等於重力沿斜面的分力；再用$P=Fv$求速率，最後把m/s換成公里/小時。",
+   "steps": [
+    "等速度前進，沿斜面方向合力為零：$F=mg\\sin7^\\circ=2000\\times10\\times0.12=2400\\ \\mathrm{N}$。",
+    "由$P=Fv$得$v=\\frac{80000}{2400}\\approx33.3\\ \\mathrm{m/s}$。",
+    "換算：$33.3\\times3.6=120$公里/小時。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。60公里/小時約16.7 m/s，只需要約40000瓦特，是題目功率的一半。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。80公里/小時約22.2 m/s，只需要約53000瓦特。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。90公里/小時是25 m/s，只需要60000瓦特。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。100公里/小時約27.8 m/s，只需要約67000瓦特。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$v=\\frac{80000}{2400}\\ \\mathrm{m/s}\\approx33.3\\ \\mathrm{m/s}=120$公里/小時。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "算出33.3以後忘了換單位。$1\\ \\mathrm{m/s}=3.6$公里/小時，要乘以3.6。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "水平方向：推力減去動摩擦力等於$ma$。在月球上正向力是$m\\cdot\\frac g6$，質量則不變。",
+   "steps": [
+    "鉛直方向平衡：$N=m\\cdot\\frac g6=\\frac{mg}{6}$。",
+    "動摩擦力$f_k=\\mu_kN=0.5\\times\\frac{mg}{6}=\\frac{mg}{12}$。",
+    "水平方向$F-f_k=ma=2mg$。",
+    "$F=2mg+\\frac{mg}{12}=\\frac{25}{12}mg$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。這是用地球的重力算摩擦力，$2mg+0.5mg=\\frac52mg$，忘了月球的重力只有$\\frac16$。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。$F=2mg+\\frac{1}{12}mg=\\frac{25}{12}mg$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。這是把摩擦力的方向弄反，算成$2mg-\\frac{1}{12}mg$。推力要克服摩擦力，應該相加。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$\\frac56mg$比合力$2mg$還小，不可能產生$2g$的加速度。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。$2mg$是合力，沒有把動摩擦力算進去。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "題目的加速度$2g$中的$g$是地球表面的值，不要再除以6。只有月球上的重量（以及正向力、摩擦力）才要用$\\frac g6$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "圓管靜止，基座受到的力等於「圓管重量加上質點壓圓管的力」。所以只要比較質點在最低點與最高點對圓管的作用力，而且要注意方向。",
+   "steps": [
+    "最低點：管壁對質點向上的力$N_1$滿足$N_1-mg=\\frac{mv_0^2}{r}$，$N_1=mg+\\frac{mv_0^2}{r}$。質點對圓管的力向下。設管重$W$，圓管施於基座向下的力是$W+mg+\\frac{mv_0^2}{r}$。",
+    "最高點速率$v$由力學能守恆求：$\\frac12mv^2=\\frac12mv_0^2-mg(2r)$，$v^2=v_0^2-4gr$。",
+    "設最高點時管壁對質點向下的力為$N_2$：$N_2+mg=\\frac{mv^2}{r}$，$N_2=\\frac{mv_0^2}{r}-5mg$。質點對圓管的力向上，所以圓管施於基座向下的力是$W-N_2=W-\\frac{mv_0^2}{r}+5mg$。",
+    "相減：$\\left(W+mg+\\frac{mv_0^2}{r}\\right)-\\left(W+5mg-\\frac{mv_0^2}{r}\\right)=\\frac{2mv_0^2}{r}-4mg$。",
+    "檢查：能繞完整圈，要有$v_0^2\\ge4gr$，差值至少是$4mg$，是正的。如果$N_2$算出來是負的，表示力向上，代入同一個式子仍然成立。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。兩個位置的差是$\\frac{2mv_0^2}{r}-4mg$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這是把最高點的速率誤寫成$v^2=v_0^2+4gr$。質點上升時速率變小，應該是$v^2=v_0^2-4gr$，結果是減$4mg$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。只算了最低點的向心力項，漏掉質點在最高點對圓管的作用。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。這是把最高點的速率也當成$v_0$。質點升高$2r$，速率會變小。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。兩個位置質點對圓管的力，大小和方向都不同，差值不會是零。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "直接把$N_1$與$N_2$相減，得到$6mg$。這兩個力對圓管的方向相反：在最低點往下壓，在最高點往上頂，計算對基座的力時要帶正負號，$N_2$是用減的。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "single",
+   "key_idea": "外力的合力為零，系統動量守恆。兩質點的質量與速率都相同，合動量沿$x$軸，所以兩者的速度對稱分布在$x$軸兩側。",
+   "steps": [
+    "設甲、乙的速度和$x$軸的夾角分別是$\\alpha$、$\\beta$。$y$方向的總動量是零：$mv\\sin\\alpha=mv\\sin\\beta$，兩者在$x$軸的兩側。",
+    "兩個動量的量值相同，合向量又沿著$x$軸，所以夾角相等，$\\alpha=\\beta=\\theta$。",
+    "$x$方向：$2mv\\cos\\theta=(2m)\\frac v2$。",
+    "$\\cos\\theta=\\frac12$，$\\theta=60^\\circ$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。若夾角都是$0^\\circ$，兩質點同方向同速率，碰後的速率會是$v$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。$30^\\circ$時碰後的速率是$v\\cos30^\\circ\\approx0.87v$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。$45^\\circ$時碰後的速率是$v\\cos45^\\circ\\approx0.71v$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。$v\\cos60^\\circ=\\frac v2$，和題目相符。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。若夾角是$90^\\circ$，$x$方向的動量是零，結合後會靜止。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "用動能守恆去算。兩質點結合成一體是完全非彈性碰撞，動能會減少，只有動量守恆可以用。另外，兩質點速度之間的夾角是$120^\\circ$，題目問的是甲和$x$軸的夾角。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "single",
+   "key_idea": "分別算出兩個點電荷在各點產生的電場，再用向量相加。離電荷近，而且兩個電場同方向的地方，合電場最大。",
+   "steps": [
+    "令$E_0=\\frac{kq}{(1\\ \\mathrm m)^2}$，$q=2\\ \\mathrm{\\mu C}$，各點都用$E_0$來比較。",
+    "戊：離P、R都是1 m，正電荷的電場向右，負電荷的電場也向右，合電場$2E_0$。",
+    "丁：離P、R的距離都是$\\sqrt{1^2+0.5^2}=\\sqrt{1.25}\\ \\mathrm m$，各產生$\\frac{E_0}{1.25}=0.8E_0$。鉛直分量抵消，水平分量相加：$2\\times0.8E_0\\times\\frac{1}{\\sqrt{1.25}}\\approx1.43E_0$。",
+    "乙：離P、R都是$\\sqrt2\\ \\mathrm m$，各產生$0.5E_0$，合電場$2\\times0.5E_0\\times\\frac{1}{\\sqrt2}\\approx0.71E_0$。",
+    "甲：P在正下方1 m，產生向上的$E_0$；R距離$\\sqrt5\\ \\mathrm m$，產生$0.2E_0$，方向指向R（右下方）。合電場$\\sqrt{(0.2\\times\\frac{2}{\\sqrt5})^2+(1-0.2\\times\\frac{1}{\\sqrt5})^2}E_0\\approx0.93E_0$。丙和甲對稱，量值相同。",
+    "比較：$2E_0>1.43E_0>0.93E_0>0.71E_0$，戊最大。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲離R較遠，而且R的電場會抵消一部分P的電場，合電場約$0.93E_0$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。乙離兩電荷都是$\\sqrt2\\ \\mathrm m$，合電場約$0.71E_0$，是五點中最小的。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。丙和甲的情況對稱，量值也是約$0.93E_0$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。丁的合電場約$1.43E_0$，比戊小，因為距離較遠，而且兩電場不是完全同方向。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。戊離兩電荷都是1 m，兩電場都向右，直接相加是$2E_0$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為正、負電荷在中點的電場會互相抵消。電場的方向是正電荷向外、負電荷向內，在兩者之間兩個電場都指向負電荷，是相加的；中點為零的是電位。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "single",
+   "key_idea": "等量正負電荷連線的中垂線（面）上，每一點到兩電荷等距，電位都相等；取無限遠為零時就是零。",
+   "steps": [
+    "X是兩電荷的中點，到$+Q$與$-Q$等距，電位$\\frac{kQ}{r}-\\frac{kQ}{r}=0$。",
+    "丙、丁在X的正上方與正下方，位於兩電荷連線的中垂線上，到兩電荷也等距，電位同樣是零。",
+    "甲靠近$+Q$，電位比X高；乙靠近$-Q$，電位比X低。",
+    "所以和X電位相同的是丙、丁。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。甲的電位比X高，乙的電位比X低，兩點都不和X相同。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。丁和X等電位，但乙靠近負電荷，電位比X低。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。丙和X等電位，但甲靠近正電荷，電位比X高。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。丁和X等電位，但甲的電位比X高。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。丙、丁在中垂線上，到兩電荷等距，電位和X相同。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「四點和X等距離」就以為電位相同。電位看的是到兩個電荷的距離，不是到X的距離。甲、乙的電位量值相同但一正一負，也不相等。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "single",
+   "key_idea": "要直線通過，電力與磁力必須大小相等、方向相反。先由電池極性判斷電場方向，再判斷磁力方向；電荷變號時兩個力會同時反向。",
+   "steps": [
+    "電池符號中，長而細的線是正極，短而粗的線是負極。圖(A)、(B)、(D)的下板接正極，電場向上；圖(C)、(E)的上板接正極，電場向下。",
+    "速度向右時，正電荷的磁力方向：磁場穿入紙面時向上，磁場穿出紙面時向下。負電荷則相反。",
+    "正、負電荷一起判斷：改變電荷的正負，電力和磁力都會反向，所以只要$\\vec v\\times\\vec B$和$\\vec E$反方向，正、負電荷都能直線通過。",
+    "電場向上時，磁場必須穿出紙面；電場向下時，磁場必須穿入紙面。五個圖中只有(D)符合。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。電場向上，$q$受的電力向上；磁場穿入紙面，磁力也向上。兩力同方向，會向上偏。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。粒子帶$-q$，電力向下；磁場穿入紙面，磁力也向下，會向下偏。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。上板為正，電場向下，$-q$受的電力向上；磁場穿出紙面，$-q$受的磁力也向上，會向上偏。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。下板為正，電場向上，$q$受的電力向上；磁場穿出紙面，磁力向下。兩力反方向，速率適當時就能直線通過。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。上板為正，電場向下，$q$受的電力向下；磁場穿出紙面，磁力也向下，會向下偏。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把電池的正負極看反，或是判斷負電荷的磁力時忘了把右手定則的結果反過來。建議一律先用正電荷判斷，確定兩力反方向，再看電荷：正負都成立。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "single",
+   "key_idea": "直線通過時電力等於磁力，$qE=qvB$；平行板間的均勻電場$E=\\frac Vd$。",
+   "steps": [
+    "平行板間的電場$E=\\frac Vd$。",
+    "兩力平衡：$q\\frac Vd=qvB$。",
+    "電量消去，$v=\\frac{V}{Bd}$。這就是它叫「速度」選擇器的原因：能不能直線通過只看速度，和電量、質量無關。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。這是正確答案的倒數，單位是s/m，不是速率。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。由$q\\frac Vd=qvB$得$v=\\frac{V}{Bd}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。電量會消去，而且磁場愈強，需要的速率應該愈小，$B$要在分母。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。多了一個$q$。電力與磁力都和$q$成正比，電量應該消去。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。電量應該消去，而且電壓愈大，需要的速率愈大，$V$應該在分子。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把電場寫成$Vd$，或是忘了把兩邊的$q$消掉。最後用單位檢查：$\\frac{V}{Bd}=\\frac EB$，單位要是m/s。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "single",
+   "key_idea": "有沒有感應電流，看通過線圈的磁通量有沒有改變。長直導線的磁場$B=\\frac{\\mu_0I}{2\\pi r}$只和到導線的距離有關。",
+   "steps": [
+    "導線右側的磁場垂直穿入紙面，量值和到導線的距離成反比，沿$y$方向各處相同。",
+    "線圈沿$+y$方向移動，各邊到導線的距離不變，磁通量不變，感應電流是零。",
+    "線圈沿$+x$方向移動，離導線愈來愈遠，磁場變弱，穿入紙面的磁通量減少，會產生順時針方向的感應電流。",
+    "設線圈沿$y$方向的邊長是$b$，左、右兩邊到導線的距離是$x$、$x+a$。感應電動勢是$\\frac{\\mu_0Ibv}{2\\pi}\\left(\\frac1x-\\frac{1}{x+a}\\right)$，隨$x$增大而變小，不是定值。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。沿著導線方向平移，到導線的距離不變，磁通量不變，沒有感應電流。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。往右遠離導線，磁場變弱，磁通量減少，有感應電流。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。沿$+y$方向移動時磁通量不變，感應電流一直是零。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。感應電流不是零沒錯，但離導線愈遠，磁場的變化愈小，感應電流會愈來愈小，不是定值。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。長直導線的磁場沿$y$方向不變，感應電流是零。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為「線圈在磁場中移動，就一定有感應電流」。線圈沿$+y$方向移動時，左右兩邊和速度平行，不切割磁場；上下兩邊雖然都切割磁場，但兩邊的感應電動勢大小相等，在迴路中互相抵消，所以沒有感應電流。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "single",
+   "key_idea": "導線下落產生感應電流，磁力永遠阻礙運動，而且隨速率變大。當磁力增加到等於重力，就等速下落。",
+   "steps": [
+    "導線的速率是$v$時，感應電動勢$\\varepsilon=Blv$，電流$i=\\frac{Blv}{R}$。",
+    "依冷次定律，磁力向上阻礙下落，量值$F_B=ilB=\\frac{B^2l^2v}{R}$。",
+    "運動方程式：$mg-\\frac{B^2l^2v}{R}=ma$。剛放開時$v=0$，$a=g$；速率變大，磁力變大，加速度變小。",
+    "磁力等於重力時$a=0$，速率達到最大值$v_{\\text{終}}=\\frac{mgR}{B^2l^2}$，之後等速下落。",
+    "速率沒有超過終端速度的機會：愈接近終端速度，加速度愈接近零，所以不會先超過再減速。（嚴格來說是愈來愈接近終端速度，過了一段時間就可以當成等速。）"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。磁力隨速率增加，合力愈來愈小，加速度不是定值。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。如果導線靜止，就沒有感應電流和磁力，重力會讓它再往下落，不可能停住。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。先加速，磁力等於重力後以最大速率等速下落。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。磁力只能阻礙運動，不會推著導線反向上升。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。加速度隨著速率增加而逐漸減到零，速率單調增加到終端速度，不會先超過再減速。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為阻力會讓物體停下來。磁力是跟著速率產生的，速率變小磁力就變小，所以結果是等速，不是靜止；這和雨滴受空氣阻力而有終端速度很像。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "single",
+   "key_idea": "題目問「錯誤」的敘述。「高溫」超導體的高溫是和早期的超導體比較，臨界溫度仍然遠低於室溫。",
+   "steps": [
+    "超導體有兩個重要性質：溫度低於臨界溫度時電阻消失，以及把外加磁場排除在外。",
+    "最早發現的超導現象，是水銀在約4 K（液態氦的溫度）時電阻消失。",
+    "後來發現的銅氧化物等材料，臨界溫度可以高於液態氮的沸點77 K，例如約90 K，因此稱為高溫超導體。但90 K約是攝氏零下180度，離室溫還很遠。",
+    "所以(D)的敘述錯誤，要選(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "不選，敘述正確。1911年科學家用液態氦冷卻水銀，發現電阻消失，是首次發現超導現象。"
+    },
+    "B": {
+     "select": false,
+     "reason": "不選，敘述正確。超導體會排除外加磁場，和磁鐵之間產生排斥，可以應用在磁浮。"
+    },
+    "C": {
+     "select": false,
+     "reason": "不選，敘述正確。輸電的損耗是$I^2R$，超導體的電阻是零，可以減少這項損耗。"
+    },
+    "D": {
+     "select": true,
+     "reason": "要選，敘述錯誤。高溫超導體的臨界溫度雖然比早期的超導體高，仍然遠低於室溫，必須冷卻才有超導現象。"
+    },
+    "E": {
+     "select": false,
+     "reason": "不選，敘述正確。兩位物理學家以含釔、鋇、銅的氧化物，做出臨界溫度約90 K、高於液態氮溫度的超導體。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒有看清楚題目問的是「錯誤」的敘述，或是把「高溫超導」的高溫當成日常生活說的高溫。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "single",
+   "key_idea": "先算經過幾個半衰期。每過一個半衰期，${}^{14}\\mathrm{C}$減半，${}^{12}\\mathrm{C}$不變，所以比值也減半。",
+   "steps": [
+    "$\\frac{22920}{5730}=4$，經過4個半衰期。",
+    "${}^{14}\\mathrm{C}$剩下原來的$\\left(\\frac12\\right)^4=\\frac{1}{16}$，${}^{12}\\mathrm{C}$的含量不變。",
+    "比值$=\\frac{1.2\\times10^{-12}}{16}=7.5\\times10^{-14}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。這是把原比值乘以16。${}^{14}\\mathrm{C}$會衰變減少，比值不可能變大。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。這是把原比值乘以4，方向和倍數都不對。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。這是活體的比值，沒有考慮死亡後的衰變。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。這是把原比值除以4，把「4個半衰期」誤當成變成$\\frac14$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。$1.2\\times10^{-12}\\times\\frac{1}{16}=7.5\\times10^{-14}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把4個半衰期算成除以4。每個半衰期都是「再減半」，4次之後是$\\frac12\\times\\frac12\\times\\frac12\\times\\frac12=\\frac{1}{16}$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 21,
+   "type": "multi",
+   "key_idea": "合力為零時加速度為零，物體只能靜止或作等速度運動。題目問的是「不可能」的情形。",
+   "steps": [
+    "由$\\vec F=m\\vec a$，合力為零就是$\\vec a=0$，速度的大小與方向都不變。",
+    "速度不變有兩種情形：一直是零（靜止），或保持定值（等速度運動）。這兩種都可能。",
+    "等加速度運動、拋物線運動和自由落體都有不為零的加速度，合力不可能是零，所以要選這三個。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "不選。靜止時加速度為零，合力為零時可能發生。"
+    },
+    "B": {
+     "select": false,
+     "reason": "不選。等速度運動的加速度是零，正是合力為零時可能的運動。"
+    },
+    "C": {
+     "select": true,
+     "reason": "要選。等加速度運動的加速度是不為零的定值，合力一定不是零。"
+    },
+    "D": {
+     "select": true,
+     "reason": "要選。軌跡為拋物線，速度的方向一直在改變，有加速度，合力不是零。"
+    },
+    "E": {
+     "select": true,
+     "reason": "要選。自由落體受到重力，加速度是$g$，合力不是零。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒有看清楚題目問「不可能」，選成A、B。另外，等速度運動和等速率運動不同：等速率圓周運動的方向一直改變，合力也不是零。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CDE",
+    "solver_a": "CDE",
+    "solver_b": "CDE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 22,
+   "type": "multi",
+   "key_idea": "以$O$點為參考點，作用線通過$O$點的力都沒有力矩。剩下$F$和兩個接觸點的靜摩擦力，三者的力矩和必須是零。",
+   "steps": [
+    "逐一檢查力矩：重力$W$作用在$O$點，水平力$f$沿著半徑通過$O$點，地板與牆壁的正向力都指向$O$點，這些力的力矩都是零。",
+    "$F$作用在圓柱最左側，方向鉛直向上，和$O$點的水平距離是$R$，力矩量值是$FR$，方向為順時針。",
+    "靜力平衡時合力矩為零，所以地板與牆壁的靜摩擦力合起來的力矩量值是$FR$，方向為逆時針。",
+    "鉛直方向的平衡：設牆壁的靜摩擦力向上為$f_w$，地板的正向力是$N$，則$F+f_w+N=W$。$F$不一定等於$W$，例如$f_w\\ge0$而且地板仍有正向力時，$F$就小於$W$。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "對。只有$F$和靜摩擦力對$O$點有力矩，合力矩為零，所以靜摩擦力的總力矩量值等於$FR$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "錯。如果靜摩擦力的總力矩是零，就沒有力矩可以抵消$F$的力矩，圓柱會開始轉動。"
+    },
+    "C": {
+     "select": true,
+     "reason": "對。$F$的作用線是鉛直線，到$O$點的垂直距離正好是半徑$R$，力矩量值是$FR$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "錯。$W$作用在重心$O$點，力臂是零，力矩是零。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。鉛直方向還有地板的正向力和牆壁的靜摩擦力，$F$不一定等於$W$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到圖上$F$向上、$W$向下，就認為兩者相等。圓柱還和地板、牆壁接觸，要把所有的力都畫出來，才能寫平衡式。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AC",
+    "solver_a": "AC",
+    "solver_b": "AC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "multi",
+   "key_idea": "相鄰暗紋的距離就是條紋間距，用$\\Delta y=\\frac{\\lambda L}{d}$求出波長，再判斷顏色與氫原子發光的原理。",
+   "steps": [
+    "$\\lambda=\\frac{d\\Delta y}{L}=\\frac{(100\\times10^{-6})(6.56\\times10^{-3})}{1.00}=6.56\\times10^{-7}\\ \\mathrm m=656\\ \\mathrm{nm}$。",
+    "通過濾光鏡的光來自氫燈，所以氫燈的光含有656 nm的成分。這是可見光中的紅光。",
+    "氫原子的能階不連續。原子由高能階躍遷到低能階時放出光子，光子能量等於兩能階的能量差，只有特定的值，所以光譜是一條條分開的亮線。",
+    "狹縫$\\mathrm{S_0}$的作用，是讓光由一個很窄的地方射出，再繞射照到兩個狹縫，使兩狹縫的光有固定的相位關係，才看得到清楚的干涉條紋。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。$\\mathrm{S_0}$是為了讓到達雙狹縫的光有固定的相位關係（同調），不是另外做一個單狹縫實驗。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。由條紋間距算出通過濾光鏡的光波長是656 nm，這個光來自氫燈。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。656 nm是紅光，濾光鏡要讓紅光通過，應該是紅色。藍光的波長約450到490 nm。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。原子由高能階躍遷到低能階時，把能量差以光子的形式放出。"
+    },
+    "E": {
+     "select": true,
+     "reason": "對。能階不連續，放出的光子能量只有特定的值，因此是不連續光譜（明線光譜）。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把相鄰暗紋的距離當成半個條紋間距。相鄰兩暗紋與相鄰兩亮紋的距離相同，都是$\\frac{\\lambda L}{d}$；只有相鄰的一亮一暗才是一半。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BDE",
+    "solver_a": "BDE",
+    "solver_b": "BDE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 24,
+   "type": "multi",
+   "key_idea": "兩端是節點的駐波，長度$a$正好放得下$n$個半波長。求出物質波波長，再用$p=\\frac h\\lambda$求動量與動能。",
+   "steps": [
+    "由圖11，$n=1$時$a$等於半個波長，$n=2$時$a$等於一個波長，所以$a=n\\frac\\lambda2$，$\\lambda=\\frac{2a}{n}$。",
+    "物質波的動量$p=\\frac h\\lambda=\\frac{nh}{2a}$。",
+    "電子的動能$E_K=\\frac{p^2}{2m}=\\frac{1}{2m}\\left(\\frac{nh}{2a}\\right)^2$。",
+    "檢查：$n$愈大，波長愈短，動量與動能愈大，合理。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "錯。物質波是粒子本身的波動性質，不是電場與磁場的振盪，所以不是電磁波。"
+    },
+    "B": {
+     "select": true,
+     "reason": "對。由$a=n\\frac\\lambda2$得$\\lambda=\\frac{2a}{n}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "錯。代入$n=1$會得到$\\lambda=\\frac a2$，和圖上$n=1$時$\\lambda=2a$不合；而且$n$愈大波長應該愈短。"
+    },
+    "D": {
+     "select": true,
+     "reason": "對。$p=\\frac h\\lambda=\\frac{nh}{2a}$，代入$E_K=\\frac{p^2}{2m}$就得到這個式子。"
+    },
+    "E": {
+     "select": false,
+     "reason": "錯。這是用錯誤的波長$\\frac{na}{2}$算出來的，會變成$n$愈大動能愈小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把光子的能量公式$E=\\frac{hc}{\\lambda}$用在電子上。電子有質量，要先由$p=\\frac h\\lambda$求動量，再用$E_K=\\frac{p^2}{2m}$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BD",
+    "solver_a": "BD",
+    "solver_b": "BD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 25,
+   "type": "constructed",
+   "key_idea": "電流天平像一根槓桿：一端是小掛勾的重量，另一端是導線在磁場中受的磁力，兩邊的力矩相等時就水平平衡。",
+   "steps": [
+    "螺線管通電流$I_2$，管內產生沿軸方向的磁場$B$。",
+    "U形導線通電流$I_1$。長度$\\ell_\\mathrm a$的兩邊和磁場平行，不受磁力；前端長度$\\ell_\\mathrm b$的一段和磁場垂直，受到量值$F_B=I_1\\ell_\\mathrm bB$的磁力，方向在鉛直方向。",
+    "小掛勾掛在另一端，重量$w$向下。要能平衡，$\\ell_\\mathrm b$受的磁力也必須向下；如果向上，只要把$I_1$或$I_2$其中一個反向即可。",
+    "通電前天平已經歸零，所以通電後只要磁力的力矩和$w$的力矩量值相等、方向相反，天平就維持水平。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 2,
+     "answer": "螺線管通電流$I_2$後，管內產生沿軸方向的磁場$B$。U形導線的前端$\\ell_\\mathrm b$通有電流$I_1$，而且和磁場垂直，受到鉛直方向的磁力$F_B=I_1\\ell_\\mathrm bB$；兩側$\\ell_\\mathrm a$和磁場平行，不受磁力。調整電流的方向使磁力向下，當磁力對支點的力矩和另一端小掛勾重量$w$對支點的力矩量值相等、方向相反時，合力矩為零，天平維持水平平衡。（若兩端的力臂相等，則$I_1\\ell_\\mathrm bB=w$。）",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明通電流$I_1$的導線（$\\ell_\\mathrm b$段）在螺線管電流$I_2$產生的磁場中受到磁力$I_1\\ell_\\mathrm bB$"
+      },
+      {
+       "points": 1,
+       "text": "說明磁力的力矩和小掛勾重量的力矩量值相等、方向相反，合力矩為零（先說明兩力臂相等，再寫磁力等於小掛勾重量，也可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只寫「磁力等於重力」而沒有提到力矩。天平是繞支點轉動的裝置，平衡條件是合力矩為零；只有兩邊的力臂相等時，兩力才相等。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "導線前端$\\ell_\\mathrm b$受磁力$I_1\\ell_\\mathrm bB$，它的力矩和小掛勾重量$w$的力矩等值反向，合力矩為零",
+    "solver_b": "導線前端$\\ell_\\mathrm b$受鉛直向下的磁力$I_1\\ell_\\mathrm bB$，對支點的力矩和小掛勾重量$w$的力矩等值反向；兩力臂相等時$w=I_1\\ell_\\mathrm bB$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "平衡時磁力和小掛勾的總重量成正比，$I_1$固定，所以小掛勾個數可以代表磁場$B$的大小。圖線如果是通過原點的直線，就表示$B$和$I_2$成正比。",
+   "steps": [
+    "以$I_2$（安培）為橫軸，由0到3.0；小掛勾個數為縱軸，由0到6。描出$(0.5,1)$、$(1.0,2)$、$(1.4,3)$、$(2.1,4)$、$(2.5,5)$五點。",
+    "通電前天平已經歸零，沒有掛勾也沒有電流時是平衡的，所以圖線應該通過原點。",
+    "用直尺畫一條通過原點、最接近五點的直線。斜率約每安培2.0個（例如直線通過$(2.5,5.0)$附近），1.4與2.1安培的兩點分別在直線的上方與下方一點，是實驗誤差。",
+    "徒手畫線，斜率在每安培1.9到2.1個之間都合理。也可以把小掛勾個數放橫軸、$I_2$放縱軸，這時斜率約是每個0.5安培，結論相同。",
+    "由平衡條件，小掛勾總重量$w$和$I_1\\ell_\\mathrm bB$成正比。$I_1$與$\\ell_\\mathrm b$固定，因此$w\\propto B$，也就是小掛勾個數$\\propto B$。",
+    "圖線顯示小掛勾個數$\\propto I_2$，所以$B\\propto I_2$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 5,
+     "answer": "作圖（本站示範，用文字描述）：橫軸為$I_2$（安培），刻度由0到3.0；縱軸為小掛勾個數，刻度由0到6。描出$(0.5,1)$、$(1.0,2)$、$(1.4,3)$、$(2.1,4)$、$(2.5,5)$五點，再畫一條通過原點、最接近五點的直線，斜率約每安培2.0個。結論：平衡時小掛勾的總重量$w$和導線受的磁力$I_1\\ell_\\mathrm bB$成正比，$I_1$固定，所以小掛勾個數和磁場量值$B$成正比。圖線是通過原點的直線，表示小掛勾個數和$I_2$成正比，因此螺線管內磁場的量值和$I_2$成正比，$B\\propto I_2$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "兩個座標軸（哪一個量放橫軸都可以）標出物理量、單位與均勻的刻度"
+      },
+      {
+       "points": 1,
+       "text": "五個數據點的位置都正確"
+      },
+      {
+       "points": 1,
+       "text": "畫出通過原點（或原點附近）、最接近五點的直線，不是逐點連成折線"
+      },
+      {
+       "points": 1,
+       "text": "說明$I_1$固定時，小掛勾個數（總重量）和磁場量值成正比"
+      },
+      {
+       "points": 1,
+       "text": "寫出結論：螺線管內的磁場量值和$I_2$成正比"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把五個點用折線一一連起來。測量有誤差，要畫的是一條最能代表整體趨勢的直線。另外，結論只寫「$I_2$愈大，磁場愈大」不夠，要寫出「成正比」。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "小掛勾個數對$I_2$是通過原點的直線，斜率約每安培2.0個；$I_1$固定時個數$\\propto B$，所以$B\\propto I_2$",
+    "solver_b": "小掛勾個數對$I_2$的圖線通過原點附近，斜率約每安培1.9到2.0個；$I_1$固定時個數$\\propto B$，所以$B$和$I_2$成正比",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 27,
+   "type": "constructed",
+   "key_idea": "導線前端$\\ell_\\mathrm b$就是磁場的「探針」。固定兩個電流，改變前端在螺線管內的位置，每個位置平衡時的小掛勾重量就代表該處的磁場。",
+   "steps": [
+    "受磁力的只有前端$\\ell_\\mathrm b$，所以天平測到的是前端所在位置的磁場。",
+    "控制變因：$I_1$與$I_2$固定不變。操縱變因：前端在軸上的位置$x$。應變變因：平衡所需的小掛勾總重量$w$。",
+    "移動天平，使前端由管口沿軸一步一步伸到管中央，再到導線能到達的最深處；每次移動後先斷電歸零，再通電測量$w$。",
+    "兩力臂相等時$B(x)=\\frac{w(x)}{I_1\\ell_\\mathrm b}$；就算力臂不等，$w(x)$也和$B(x)$成正比。畫出$w$對$x$的圖，就是磁場沿軸方向的分布。",
+    "另一種做法是固定小掛勾與$I_2$，改調$I_1$：平衡時$I_1B$是定值，$B$和$\\frac{1}{I_1}$成正比，也能得到分布。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "（1）固定電流天平的電流$I_1$與螺線管的電流$I_2$。（2）沿螺線管的軸方向移動電流天平，使U形導線的前端$\\ell_\\mathrm b$位在管內不同的位置，記錄前端到管口的距離$x$；每次移動後，未通電時先把天平歸零。（3）通電後增減小掛勾，使天平恢復水平，記錄小掛勾的總重量$w$。（4）因為$I_1$與$\\ell_\\mathrm b$固定，平衡時$w$和該處的磁場$B$成正比（兩力臂相等時$B=\\frac{w}{I_1\\ell_\\mathrm b}$），所以畫出$w$對$x$的關係圖，就得到磁場沿軸方向的分布。也可以固定小掛勾與$I_2$，改調$I_1$使天平平衡，這時$B$和$\\frac{1}{I_1}$成正比。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明控制變因：固定$I_1$與$I_2$（改調$I_1$的做法則是固定小掛勾與$I_2$）"
+      },
+      {
+       "points": 1,
+       "text": "沿軸方向移動天平，改變導線前端$\\ell_\\mathrm b$在螺線管內的位置，並記錄各個位置"
+      },
+      {
+       "points": 1,
+       "text": "每個位置都調整小掛勾（或$I_1$）使天平平衡，用$w$（和$B$成正比）的變化得到磁場的分布（改調$I_1$時用$\\frac{1}{I_1}$的變化）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "移動位置時又同時改變$I_2$。$I_2$一變，管內的磁場就跟著變，不能分辨是位置還是電流造成的差別。改變位置時，螺線管的電流要保持固定。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "固定$I_1$、$I_2$，移動天平改變前端$\\ell_\\mathrm b$沿軸的位置$x$，各位置調小掛勾至平衡，由$w(x)\\propto B(x)$得到分布",
+    "solver_b": "固定$I_1$、$I_2$，沿軸移動天平改變前端$\\ell_\\mathrm b$的位置$x$，每個位置先歸零再通電調小掛勾至平衡，由$B=\\frac{w}{I_1\\ell_\\mathrm b}$得到各處的$B$，作$B$對$x$的圖",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 28,
+   "type": "constructed",
+   "key_idea": "質心把兩物體的連線分成和質量成反比的兩段：$M$到質心的距離，乘以$M$，等於$m$到質心的距離乘以$m$。",
+   "steps": [
+    "彈簧未受力，兩木塊質心的距離是$L$，$M$到$C$是$d$，$m$到$C$是$L-d$。",
+    "由質心的定義：$Md=m(L-d)$。",
+    "移項得$(M+m)d=mL$，所以$d=\\frac{mL}{M+m}$。",
+    "檢查：$M$很大時$d$接近零，質心靠近$M$；$M=m$時$d=\\frac L2$，都合理。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "以$M$的質心為原點，向右為正，$m$的位置是$L$。質心位置$d=\\frac{M\\times0+m\\times L}{M+m}=\\frac{mL}{M+m}$。",
+     "scoring_points": [
+      {
+       "points": 2,
+       "text": "正確列出質心的關係式，例如$Md=m(L-d)$"
+      },
+      {
+       "points": 1,
+       "text": "得到$d=\\frac{mL}{M+m}$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "寫成$d=\\frac{ML}{M+m}$。這是$m$到質心的距離。質心一定比較靠近質量大的物體，用$M$很大的極端情形檢查就能發現錯誤。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$d=\\frac{mL}{M+m}$",
+    "solver_b": "$d=\\frac{mL}{M+m}$",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 29,
+   "type": "constructed",
+   "key_idea": "沒有摩擦，力學能守恆。放開時全部是彈性位能$\\frac12k(\\Delta L)^2$；動能等於位能時，彈性位能剛好是總能量的一半。",
+   "steps": [
+    "$m$固定，$M$向左移動$\\Delta L$，彈簧伸長$\\Delta L$。由靜止放開，總力學能$E=\\frac12k(\\Delta L)^2$。",
+    "設此時彈簧的伸長量是$x$，彈性位能$\\frac12kx^2$，動能和它相等，所以$2\\times\\frac12kx^2=\\frac12k(\\Delta L)^2$。",
+    "$x^2=\\frac{(\\Delta L)^2}{2}$，$\\left|x\\right|=\\frac{\\Delta L}{\\sqrt2}=\\frac{\\sqrt2}{2}\\Delta L$。",
+    "彈簧伸長時，伸長量是$\\frac{\\Delta L}{\\sqrt2}$。$M$通過平衡點後，在另一側壓縮量為$\\frac{\\Delta L}{\\sqrt2}$時，動能也等於位能。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 4,
+     "answer": "桌面無摩擦，力學能守恆。放開時$M$靜止，總能量$E=\\frac12k(\\Delta L)^2$。設動能等於彈性位能時彈簧的伸長量為$x$，則$\\frac12Mv^2=\\frac12kx^2$，代入$\\frac12Mv^2+\\frac12kx^2=\\frac12k(\\Delta L)^2$，得$kx^2=\\frac12k(\\Delta L)^2$，$x=\\frac{\\Delta L}{\\sqrt2}$（約$0.71\\Delta L$）。補充：在平衡點的另一側，彈簧壓縮$\\frac{\\Delta L}{\\sqrt2}$時也符合條件。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出總力學能是$\\frac12k(\\Delta L)^2$"
+      },
+      {
+       "points": 2,
+       "text": "利用力學能守恆與動能等於位能，列出$2\\times\\frac12kx^2=\\frac12k(\\Delta L)^2$"
+      },
+      {
+       "points": 1,
+       "text": "得到伸長量$\\frac{\\Delta L}{\\sqrt2}$（寫成$\\frac{\\sqrt2}{2}\\Delta L$、約$0.71\\Delta L$，或另外寫出壓縮時的$-\\frac{\\Delta L}{\\sqrt2}$，都可以）"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "以為動能等於位能時，伸長量是一半的$\\frac{\\Delta L}{2}$。彈性位能和伸長量的平方成正比，伸長量一半時位能只剩$\\frac14$，動能是位能的3倍。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\frac{\\Delta L}{\\sqrt2}$（另一側壓縮量也是$\\frac{\\Delta L}{\\sqrt2}$）",
+    "solver_b": "$\\frac{\\Delta L}{\\sqrt2}$（另一側壓縮時是$-\\frac{\\Delta L}{\\sqrt2}$）",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 30,
+   "type": "constructed",
+   "key_idea": "系統沒有水平外力，又由靜止放開，質心不動。兩木塊離開平衡位置的距離和質量成反比，兩者相加等於彈簧的伸長量。",
+   "steps": [
+    "設放開瞬間$M$向左偏離平衡位置$A$，$m$向右偏離平衡位置$A'$。",
+    "彈簧的伸長量是兩者的和：$A+A'=\\Delta L$。",
+    "質心位置不變：$MA=mA'$，所以$A'=\\frac{MA}{m}$。",
+    "代入得$A\\left(1+\\frac Mm\\right)=\\Delta L$，$A=\\frac{m}{M+m}\\Delta L$。",
+    "放開時兩木塊都靜止，這個位置就是各自簡諧運動的端點，所以$A$就是$M$的振幅。",
+    "用第1小題檢查：彈簧長度是$L+\\Delta L$時，$M$到$C$的距離是$\\frac{m(L+\\Delta L)}{M+m}$，減去平衡時的$\\frac{mL}{M+m}$，也得到$\\frac{m\\Delta L}{M+m}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 3,
+     "answer": "質心$C$固定不動，所以任何時刻$M$到$C$的距離都是彈簧長度的$\\frac{m}{M+m}$倍。平衡時這個距離是$\\frac{mL}{M+m}$；彈簧伸長$\\Delta L$時是$\\frac{m(L+\\Delta L)}{M+m}$。兩木塊由靜止放開，此時是$M$運動的端點，因此$M$的振幅$A=\\frac{m(L+\\Delta L)}{M+m}-\\frac{mL}{M+m}=\\frac{m}{M+m}\\Delta L$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明兩木塊偏離平衡位置的距離之和等於$\\Delta L$（或寫出彈簧長度是$L$與$L+\\Delta L$的兩個狀態）"
+      },
+      {
+       "points": 1,
+       "text": "利用質心不動列出$MA=mA'$（或寫出$M$到$C$的距離是彈簧長度的$\\frac{m}{M+m}$倍）"
+      },
+      {
+       "points": 1,
+       "text": "得到$A=\\frac{m}{M+m}\\Delta L$"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "直接寫振幅是$\\Delta L$。$\\Delta L$是彈簧的總伸長量，由兩個木塊分攤；質量大的木塊移動得少，所以$M$的振幅和對方的質量$m$成正比。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "$\\frac{m\\Delta L}{M+m}$",
+    "solver_b": "$\\frac{m\\Delta L}{M+m}$",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

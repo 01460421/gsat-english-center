@@ -22,6 +22,8 @@
  *      只退點數、不改這一輪），標成失敗；不修的話那段對話不能接著問、不能刪，也永遠不會到期。
  *   4. 作文範文的到期清理（purgeExpiredExemplars）：最後一次更新後 180 天的 exemplar_sets，每次最多 200 列；進行中的不刪。
  *      共用快取的範文由第 3 步的共用快取清理一起處理。
+ *   5. 家教進度的到期清理（purgeTutor；docs/design/tutor.md §8）：每次最多 200 列。失敗時寫一筆 ops_events（一天最多一筆），
+ *      後台健康頁另外列出過期還沒刪的列數。
  *
  * 觸發點（盡量常跑、但不影響回應時間）：
  *   - 每一個 /api/* 請求（housekeeping 中介層，回應之後用 waitUntil 跑；每個 isolate 每分鐘最多一次）
@@ -33,6 +35,7 @@ import { ASSIST_TASKS, CHAT_TURN_TASK, EXEMPLAR_TASKS } from '@gsat/shared';
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from '../env';
 import { nowSeconds } from '../time';
+import { purgeExpiredTutor } from '../tutor/repo';
 import { refundForOp } from './guard';
 import { opsEvent } from './ledger';
 
@@ -227,6 +230,26 @@ export async function purgeExpiredExemplars(db: D1Database, nowMs: number): Prom
   }
 }
 
+/** 家教進度的到期清理；失敗不影響其他步，一天寫一筆維運事件（只有錯誤的種類）。 */
+export async function purgeTutor(db: D1Database, nowMs: number): Promise<number> {
+  const now = nowSeconds(nowMs);
+  try {
+    return await purgeExpiredTutor(db, now);
+  } catch (err) {
+    console.error('家教進度的到期清理失敗', err);
+    const detail = JSON.stringify({ error: err instanceof Error ? err.name : 'unknown' });
+    await db
+      .prepare(
+        `INSERT INTO ops_events (kind, severity, detail_json, created_at)
+         SELECT 'tutor_purge_failed', 'warn', ?1, ?2 WHERE NOT EXISTS (SELECT 1 FROM ops_events WHERE kind = 'tutor_purge_failed' AND created_at > ?3)`,
+      )
+      .bind(detail, now, now - 86_400)
+      .run()
+      .catch((e: unknown) => console.error('寫入 ops_events 失敗', 'tutor_purge_failed', e));
+    return 0;
+  }
+}
+
 /** 每一件都跑；任何錯誤只記 log，不影響呼叫端。 */
 export async function runHousekeeping(db: D1Database, nowMs: number): Promise<void> {
   try {
@@ -242,6 +265,7 @@ export async function runHousekeeping(db: D1Database, nowMs: number): Promise<vo
   await repairOrphanChatTurns(db, nowMs);
   await purgeExpiredAssist(db, nowMs);
   await purgeExpiredExemplars(db, nowMs);
+  await purgeTutor(db, nowMs);
 }
 
 let lastRunAt = 0;

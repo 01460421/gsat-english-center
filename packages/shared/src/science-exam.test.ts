@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   SCIENCE_UNITS,
   gradeScienceItem,
+  scienceOptionMark,
   gradeScienceMulti,
   gradeScienceSingle,
   isScienceItem,
@@ -12,6 +13,7 @@ import {
   parseScienceText,
   referencedScienceMedia,
   scienceAnswerText,
+  scienceInSyllabus,
   sciencePlainText,
   scienceUnitField,
   scoreSciencePaper,
@@ -86,6 +88,34 @@ describe('整份卷子', () => {
   });
 });
 
+describe('101–110 的考卷：官方特別公布的給分方式、超出現行課程的題目', () => {
+  const voided: ScienceItem = { ...single, answer: null, grading: { void: true, note: '無答案' } };
+  const either: ScienceItem = { ...single, answer: 'A', grading: { accepted: ['A', 'B'], note: '都給分' } };
+  const eitherMulti: ScienceItem = { ...multi, answer: ['B', 'E'], grading: { accepted: [['B', 'E'], ['A', 'B', 'E']], note: '都給分' } };
+
+  it('無答案的題目沒作答也得分，但不進單元統計', () => {
+    expect(gradeScienceItem(voided, undefined)).toMatchObject({ earned: 2, status: 'correct' });
+    const one = { sections: [{ ...paper.sections[0]!, groups: [{ ...paper.sections[0]!.groups[0]!, items: [voided] }] }] };
+    const s = scoreSciencePaper(one, {});
+    expect(s).toMatchObject({ earned: 2, autoMax: 2, units: {}, fields: {} });
+  });
+
+  it('好幾種答案都給分，多選取最有利的一種', () => {
+    expect([undefined, 'A', 'B', 'C'].map((a) => (gradeScienceItem(either, a) as { earned: number }).earned)).toEqual([0, 2, 2, 0]);
+    expect(gradeScienceItem(eitherMulti, ['A', 'B', 'E'])).toMatchObject({ earned: 2, status: 'correct' });
+    expect(gradeScienceItem(eitherMulti, ['A', 'B'])).toMatchObject({ earned: 1.2, status: 'partial', wrong: 1 });
+  });
+
+  it('答案文字、型別檢查、課程範圍', () => {
+    expect([voided, either, eitherMulti].map(scienceAnswerText)).toEqual(['無答案，一律給分', '(A)或(B)', '(B)(E)或(A)(B)(E)']);
+    expect([voided, either, eitherMulti].every(isScienceItem)).toBe(true);
+    expect(isScienceItem({ ...voided, answer: 'A' })).toBe(false);
+    expect(isScienceItem({ ...single, answer: null })).toBe(false);
+    expect(isScienceItem({ ...either, grading: { accepted: ['A', 'Z'], note: '' } })).toBe(false);
+    expect([single, { ...single, out_of_syllabus: '現行課程沒有教' }].map(scienceInSyllabus)).toEqual([true, false]);
+  });
+});
+
 describe('題文', () => {
   it('公式先切出來，裡面的 < 不是標籤；樣式會帶到公式', () => {
     expect(parseScienceText('若$a<b$，<u><b>不</b>可$x$</u>\n[[FIG:1]][[TABLE:2]]')).toEqual([
@@ -105,6 +135,28 @@ describe('題文', () => {
     expect(sciencePlainText('<i>Homo sapiens</i>與$\\mathrm{H_2O}$\n\n[[FIG:1]]\n如圖')).toBe('Homo sapiens與$\\mathrm{H_2O}$\n如圖');
     expect(sciencePlainText('<script>x</script>')).toBe('<script>x</script>');
     expect(referencedScienceMedia('[[FIG:1]]a[[TABLE:1]]')).toEqual({ tables: new Set([1]), figures: new Set([1]) });
+  });
+});
+
+describe('看答案後每個選項的標記', () => {
+  const marks = (item: ScienceItem, answer: string | string[] | undefined) => Object.keys(item.options ?? {}).sort().map((l) => scienceOptionMark(item, answer, l)).join(' ');
+  it('單選：兩個答案都給分時，選哪一個都算對，另一個標「也給分」；沒作答時兩個都標出來', () => {
+    const either: ScienceItem = { ...single, answer: 'A', grading: { accepted: ['A', 'B'], note: '' } };
+    expect(scienceOptionMark(either, 'B', 'B')).toBe('correct');
+    expect(scienceOptionMark(either, 'B', 'A')).toBe('also');
+    expect(scienceOptionMark(either, 'C', 'C')).toBe('wrong');
+    expect(scienceOptionMark(either, 'C', 'A')).toBe('missed');
+    expect(['A', 'B', 'C'].map((l) => scienceOptionMark(either, undefined, l))).toEqual(['missed', 'missed', 'neutral']);
+  });
+  it('多選：照得分最高的那一種；拿滿分時沒有漏選與選錯', () => {
+    const item: ScienceItem = { ...multi, options: { A: '', B: '', C: '', D: '', E: '' }, answer: ['B', 'E'], grading: { accepted: [['B', 'E'], ['A', 'B', 'E']], note: '' } };
+    expect(marks(item, ['A', 'B', 'E'])).toBe('correct correct neutral neutral correct');
+    expect(marks(item, ['B', 'E'])).toBe('neutral correct neutral neutral correct');
+    expect(marks(item, ['A', 'B'])).toBe('correct correct neutral neutral missed');
+    expect(marks(item, undefined)).toBe('neutral missed neutral neutral missed');
+  });
+  it('公布無答案：不標對錯', () => {
+    expect(marks({ ...single, answer: null, grading: { void: true, note: '' } }, 'C')).not.toMatch(/correct|wrong|missed/);
   });
 });
 
@@ -130,6 +182,9 @@ describe('型別檢查', () => {
     };
     expect(isScienceSolutionFile(file)).toBe(true);
     expect(isScienceSolutionFile({ ...file, items: [{ ...file.items[0], options: null }] })).toBe(false);
+    expect(isScienceSolutionFile({ ...file, items: [{ ...file.items[0], disputed: ['A'] }] })).toBe(true);
+    expect(isScienceSolutionFile({ ...file, items: [{ ...file.items[0], disputed: ['Z'] }] })).toBe(false);
+    expect(isScienceSolutionFile({ ...file, items: [{ ...file.items[0], disputed: [] }] })).toBe(false);
   });
 });
 

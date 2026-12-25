@@ -1,0 +1,761 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "ma",
+ "name": "學測數學A",
+ "units": [
+  {
+   "code": "numbers",
+   "name": "數與式",
+   "order": 1,
+   "skills": [
+    {
+     "id": "real_class",
+     "name": "判別有理數與無理數"
+    },
+    {
+     "id": "decimal",
+     "name": "循環小數與分數互換"
+    },
+    {
+     "id": "estimate",
+     "name": "根式估算與比大小"
+    },
+    {
+     "id": "radical",
+     "name": "化簡根式與有理化"
+    },
+    {
+     "id": "identity",
+     "name": "乘法公式與因式分解（含三次）"
+    },
+    {
+     "id": "fraction_expr",
+     "name": "分式的運算"
+    },
+    {
+     "id": "interval",
+     "name": "數線、區間與分點"
+    },
+    {
+     "id": "abs_meaning",
+     "name": "用距離理解絕對值"
+    },
+    {
+     "id": "abs_ineq",
+     "name": "解絕對值方程式與不等式"
+    },
+    {
+     "id": "am_gm",
+     "name": "算幾不等式求最大最小"
+    },
+    {
+     "id": "integer_model",
+     "name": "整數解計數與週期情境"
+    },
+    {
+     "id": "sci_notation",
+     "name": "科學記號與誤差"
+    }
+   ]
+  },
+  {
+   "code": "exp_log",
+   "name": "指數與對數",
+   "order": 2,
+   "skills": [
+    {
+     "id": "exp_laws",
+     "name": "指數律與分數、負數指數"
+    },
+    {
+     "id": "log_def",
+     "name": "對數的定義與指數、對數互換"
+    },
+    {
+     "id": "log_laws",
+     "name": "對數律"
+    },
+    {
+     "id": "change_base",
+     "name": "一般底的對數與換底公式（數學A）"
+    },
+    {
+     "id": "exp_graph",
+     "name": "指數函數的圖形與大小比較"
+    },
+    {
+     "id": "log_graph",
+     "name": "對數函數的圖形與定義域"
+    },
+    {
+     "id": "exp_log_eq",
+     "name": "解指數、對數的方程式與不等式"
+    },
+    {
+     "id": "growth_model",
+     "name": "按比例成長與衰退"
+    },
+    {
+     "id": "digits",
+     "name": "常用對數、科學記號與位數"
+    },
+    {
+     "id": "log_scale",
+     "name": "對數尺度與取對數後的直線"
+    },
+    {
+     "id": "log_sequence",
+     "name": "指數、對數與數列的轉換"
+    }
+   ]
+  },
+  {
+   "code": "poly_func",
+   "name": "多項式函數",
+   "order": 3,
+   "skills": [
+    {
+     "id": "division",
+     "name": "除法原理：除式、商式、餘式的關係"
+    },
+    {
+     "id": "remainder_factor",
+     "name": "餘式定理與因式定理"
+    },
+    {
+     "id": "taylor",
+     "name": "連續綜合除法：改寫成 (x−h) 的多項式"
+    },
+    {
+     "id": "remainder_ops",
+     "name": "餘式的運算與高次式降次"
+    },
+    {
+     "id": "interpolation",
+     "name": "用函數值與條件設出多項式"
+    },
+    {
+     "id": "quadratic",
+     "name": "二次函數的配方、圖形與最大最小值"
+    },
+    {
+     "id": "discriminant",
+     "name": "判別式與恆正、恆負"
+    },
+    {
+     "id": "cubic_center",
+     "name": "三次函數的標準式與對稱中心"
+    },
+    {
+     "id": "cubic_local",
+     "name": "三次函數的局部與整體樣子"
+    },
+    {
+     "id": "transform",
+     "name": "圖形的平移、伸縮與對稱"
+    },
+    {
+     "id": "roots_graph",
+     "name": "由根與圖形寫出多項式"
+    },
+    {
+     "id": "poly_inequality",
+     "name": "多項式不等式"
+    }
+   ]
+  },
+  {
+   "code": "line_ineq",
+   "name": "直線與不等式",
+   "order": 4,
+   "skills": [
+    {
+     "id": "slope",
+     "name": "斜率、斜角與截距"
+    },
+    {
+     "id": "line_eq",
+     "name": "求直線方程式"
+    },
+    {
+     "id": "para_perp",
+     "name": "平行與垂直"
+    },
+    {
+     "id": "intersect",
+     "name": "交點與三線關係"
+    },
+    {
+     "id": "distance",
+     "name": "點線距離與平行線距離"
+    },
+    {
+     "id": "reflect",
+     "name": "投影點、對稱點與角平分線"
+    },
+    {
+     "id": "family",
+     "name": "含參數的直線與恆過定點"
+    },
+    {
+     "id": "half_plane",
+     "name": "二元一次不等式的半平面"
+    },
+    {
+     "id": "region",
+     "name": "聯立不等式的區域"
+    },
+    {
+     "id": "area",
+     "name": "直線與圖形面積"
+    },
+    {
+     "id": "model",
+     "name": "把情境翻成直線或不等式"
+    }
+   ]
+  },
+  {
+   "code": "circle",
+   "name": "圓",
+   "order": 5,
+   "skills": [
+    {
+     "id": "std_form",
+     "name": "由圓心與半徑寫出、讀懂標準式"
+    },
+    {
+     "id": "general_form",
+     "name": "一般式配方與判斷是不是圓"
+    },
+    {
+     "id": "find_circle",
+     "name": "由條件求圓的方程式"
+    },
+    {
+     "id": "point_circle",
+     "name": "判斷點在圓內、圓上或圓外"
+    },
+    {
+     "id": "line_circle",
+     "name": "用距離判斷直線與圓的關係"
+    },
+    {
+     "id": "chord",
+     "name": "弦心距與弦長"
+    },
+    {
+     "id": "tangent",
+     "name": "切線方程式與切線段長"
+    },
+    {
+     "id": "distance_extreme",
+     "name": "圓上的點的最大最小值"
+    },
+    {
+     "id": "symmetry_geometry",
+     "name": "用圓的對稱與直角性質簡化問題"
+    },
+    {
+     "id": "circle_region",
+     "name": "圓盤、半圓與區域面積"
+    },
+    {
+     "id": "circle_model",
+     "name": "把情境或條件翻譯成圓"
+    }
+   ]
+  },
+  {
+   "code": "sequence",
+   "name": "數列級數與遞迴",
+   "order": 6,
+   "skills": [
+    {
+     "id": "arith_term",
+     "name": "等差數列的通項、中項與公差"
+    },
+    {
+     "id": "arith_sum",
+     "name": "等差級數求和"
+    },
+    {
+     "id": "geo_term",
+     "name": "等比數列的通項、中項與公比"
+    },
+    {
+     "id": "geo_sum",
+     "name": "有限等比級數求和"
+    },
+    {
+     "id": "seq_judge",
+     "name": "判斷數列類型與變換後的數列"
+    },
+    {
+     "id": "sum_to_term",
+     "name": "由前n項和求一般項"
+    },
+    {
+     "id": "sigma",
+     "name": "Σ記號與求和公式"
+    },
+    {
+     "id": "recur_read",
+     "name": "讀懂遞迴式、逐項推算與找週期"
+    },
+    {
+     "id": "recur_solve",
+     "name": "由遞迴式求一般項"
+    },
+    {
+     "id": "induction",
+     "name": "數學歸納法"
+    },
+    {
+     "id": "seq_model",
+     "name": "把情境寫成數列或遞迴"
+    },
+    {
+     "id": "exp_log_link",
+     "name": "數列與指數、對數的結合"
+    }
+   ]
+  },
+  {
+   "code": "logic_count",
+   "name": "邏輯、集合與計數",
+   "order": 7,
+   "skills": [
+    {
+     "id": "logic_stmt",
+     "name": "寫出「且、或、所有、至少」的否定"
+    },
+    {
+     "id": "cond",
+     "name": "判斷充分、必要、充要條件"
+    },
+    {
+     "id": "set_ops",
+     "name": "集合的符號、運算與文氏圖"
+    },
+    {
+     "id": "inc_exc",
+     "name": "取捨原理與人數的最大最小值"
+    },
+    {
+     "id": "enum",
+     "name": "有系統的窮舉與樹狀圖"
+    },
+    {
+     "id": "add_mul",
+     "name": "判斷用加法原理或乘法原理"
+    },
+    {
+     "id": "perm",
+     "name": "直線排列：相鄰、不相鄰、限制位置"
+    },
+    {
+     "id": "comb",
+     "name": "組合：選人與分組"
+    },
+    {
+     "id": "same_items",
+     "name": "有相同物的排列與走方格"
+    },
+    {
+     "id": "partition",
+     "name": "相同物的分配（用隔板與組合）"
+    },
+    {
+     "id": "cases",
+     "name": "分類討論與反面計算"
+    },
+    {
+     "id": "binomial",
+     "name": "二項式展開與組合數的關係"
+    }
+   ]
+  },
+  {
+   "code": "probability",
+   "name": "機率",
+   "order": 8,
+   "skills": [
+    {
+     "id": "sample_space",
+     "name": "寫出等可能的樣本空間"
+    },
+    {
+     "id": "classical",
+     "name": "用排列組合算古典機率"
+    },
+    {
+     "id": "event_ops",
+     "name": "餘事件、和事件與交集"
+    },
+    {
+     "id": "draw",
+     "name": "抽籤與抽球（放回、不放回）"
+    },
+    {
+     "id": "conditional",
+     "name": "條件機率"
+    },
+    {
+     "id": "tree_mult",
+     "name": "樹狀圖：沿路相乘、分路相加"
+    },
+    {
+     "id": "bayes",
+     "name": "貝氏定理：由結果回推原因"
+    },
+    {
+     "id": "contingency",
+     "name": "列聯表與比例的分母"
+    },
+    {
+     "id": "independence",
+     "name": "獨立事件的判斷與應用"
+    },
+    {
+     "id": "repeated",
+     "name": "重複試驗與「第幾次才……」"
+    },
+    {
+     "id": "expectation",
+     "name": "期望值與決策"
+    },
+    {
+     "id": "process",
+     "name": "逐步變化的機率"
+    }
+   ]
+  },
+  {
+   "code": "statistics",
+   "name": "數據分析",
+   "order": 9,
+   "skills": [
+    {
+     "id": "center",
+     "name": "平均數、中位數與眾數"
+    },
+    {
+     "id": "percentile",
+     "name": "百分位數與四分位距"
+    },
+    {
+     "id": "sd",
+     "name": "變異數與標準差"
+    },
+    {
+     "id": "linear_transform",
+     "name": "換單位與一次變換"
+    },
+    {
+     "id": "standardize",
+     "name": "標準化與 z 分數"
+    },
+    {
+     "id": "merge",
+     "name": "合併、增加或刪除資料"
+    },
+    {
+     "id": "scatter",
+     "name": "判讀散布圖"
+    },
+    {
+     "id": "corr",
+     "name": "相關係數的意義與計算"
+    },
+    {
+     "id": "regression",
+     "name": "迴歸直線（最適直線）"
+    },
+    {
+     "id": "least_squares",
+     "name": "最小平方法與誤差"
+    },
+    {
+     "id": "log_fit",
+     "name": "取對數後的散布圖"
+    },
+    {
+     "id": "growth_rate",
+     "name": "平均成長率"
+    }
+   ]
+  },
+  {
+   "code": "trig",
+   "name": "三角",
+   "order": 10,
+   "skills": [
+    {
+     "id": "radian",
+     "name": "弧度、弧長與扇形面積"
+    },
+    {
+     "id": "trig_ratio",
+     "name": "直角三角形與三角測量"
+    },
+    {
+     "id": "general_angle",
+     "name": "廣義角、極坐標與化角"
+    },
+    {
+     "id": "identities",
+     "name": "平方關係與商數關係"
+    },
+    {
+     "id": "law_sines",
+     "name": "正弦定理與外接圓"
+    },
+    {
+     "id": "law_cosines",
+     "name": "餘弦定理"
+    },
+    {
+     "id": "triangle_area",
+     "name": "三角形的面積"
+    },
+    {
+     "id": "trig_graph",
+     "name": "三角函數的圖形與週期模型"
+    },
+    {
+     "id": "sum_diff",
+     "name": "和差角公式（數學A）"
+    },
+    {
+     "id": "double_half",
+     "name": "倍角與半角公式（數學A）"
+    },
+    {
+     "id": "superpose",
+     "name": "正弦與餘弦的疊合（數學A）"
+    },
+    {
+     "id": "trig_eq",
+     "name": "三角方程式與不等式"
+    }
+   ]
+  },
+  {
+   "code": "vector_plane",
+   "name": "平面向量",
+   "order": 11,
+   "skills": [
+    {
+     "id": "vec_basic",
+     "name": "向量的坐標、長度與加減"
+    },
+    {
+     "id": "combo",
+     "name": "線性組合：換起點與求係數"
+    },
+    {
+     "id": "section",
+     "name": "分點公式與三點共線"
+    },
+    {
+     "id": "area_ratio",
+     "name": "由係數看面積比"
+    },
+    {
+     "id": "region",
+     "name": "由係數範圍畫出終點的區域"
+    },
+    {
+     "id": "dot",
+     "name": "內積的定義、坐標算法與運算性質"
+    },
+    {
+     "id": "angle",
+     "name": "用內積求長度與夾角"
+    },
+    {
+     "id": "perp_par",
+     "name": "判斷平行與垂直"
+    },
+    {
+     "id": "proj",
+     "name": "正射影與投影長"
+    },
+    {
+     "id": "det_area",
+     "name": "用二階行列式求面積"
+    },
+    {
+     "id": "ineq",
+     "name": "三角不等式與柯西不等式"
+    },
+    {
+     "id": "coord",
+     "name": "設坐標或選中點來化簡幾何題"
+    }
+   ]
+  },
+  {
+   "code": "space_vector",
+   "name": "空間概念與空間向量",
+   "order": 12,
+   "skills": [
+    {
+     "id": "solid_sense",
+     "name": "線與面的位置關係"
+    },
+    {
+     "id": "three_perp",
+     "name": "線面垂直與三垂線定理"
+    },
+    {
+     "id": "dihedral",
+     "name": "線面夾角與兩面角"
+    },
+    {
+     "id": "coords",
+     "name": "空間坐標、投影點與對稱點"
+    },
+    {
+     "id": "distance",
+     "name": "空間中的距離"
+    },
+    {
+     "id": "vec_ops",
+     "name": "向量運算、分點、共線與共面"
+    },
+    {
+     "id": "dot",
+     "name": "內積、夾角與垂直"
+    },
+    {
+     "id": "projection",
+     "name": "正射影與柯西不等式"
+    },
+    {
+     "id": "cross",
+     "name": "外積、法線方向與面積"
+    },
+    {
+     "id": "volume",
+     "name": "行列式與平行六面體體積"
+    },
+    {
+     "id": "solid",
+     "name": "長方體、角錐、展開與截面"
+    },
+    {
+     "id": "model",
+     "name": "情境與動點的最值"
+    }
+   ]
+  },
+  {
+   "code": "plane_line",
+   "name": "空間中的平面與直線",
+   "order": 13,
+   "skills": [
+    {
+     "id": "normal_vector",
+     "name": "求平面的法向量"
+    },
+    {
+     "id": "plane_eq",
+     "name": "由條件寫出平面方程式"
+    },
+    {
+     "id": "special_plane",
+     "name": "讀懂特殊平面與截距"
+    },
+    {
+     "id": "line_eq",
+     "name": "直線的參數式、比例式與兩面式"
+    },
+    {
+     "id": "line_plane_rel",
+     "name": "直線與平面的關係和交點"
+    },
+    {
+     "id": "line_line_rel",
+     "name": "兩直線平行、相交或歪斜的判斷"
+    },
+    {
+     "id": "point_plane_dist",
+     "name": "點到平面與平行平面的距離"
+    },
+    {
+     "id": "projection",
+     "name": "投影點、對稱點與最短路徑"
+    },
+    {
+     "id": "line_dist",
+     "name": "點到直線與兩直線間的距離"
+    },
+    {
+     "id": "angle",
+     "name": "兩平面、直線與平面的夾角"
+    },
+    {
+     "id": "space_model",
+     "name": "在立體圖形或情境中建立坐標"
+    }
+   ]
+  },
+  {
+   "code": "matrix_system",
+   "name": "矩陣與線性方程組",
+   "order": 14,
+   "skills": [
+    {
+     "id": "row_reduce",
+     "name": "增廣矩陣的列運算與高斯消去法"
+    },
+    {
+     "id": "solution_type",
+     "name": "判斷方程組解的個數與表示所有解"
+    },
+    {
+     "id": "word_system",
+     "name": "把情境列成方程組"
+    },
+    {
+     "id": "matrix_basic",
+     "name": "矩陣的階數、相等、加減與係數積"
+    },
+    {
+     "id": "matrix_mul",
+     "name": "矩陣乘法與運算規則"
+    },
+    {
+     "id": "matrix_power",
+     "name": "方陣的次方與找規律"
+    },
+    {
+     "id": "inverse2",
+     "name": "二階反方陣與解矩陣方程式"
+    },
+    {
+     "id": "column_view",
+     "name": "用行向量與線性組合看矩陣"
+    },
+    {
+     "id": "map_area",
+     "name": "線性變換的圖形與面積倍率"
+    },
+    {
+     "id": "rot_reflect",
+     "name": "旋轉矩陣與鏡射矩陣"
+    },
+    {
+     "id": "scale_shear",
+     "name": "伸縮矩陣與推移矩陣"
+    },
+    {
+     "id": "transition",
+     "name": "轉移矩陣與穩定狀態"
+    }
+   ]
+  }
+ ]
+}

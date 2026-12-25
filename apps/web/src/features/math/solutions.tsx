@@ -1,5 +1,5 @@
 /**
- * 本站詳解（docs/design/math.md §6）：看答案（練習模式）或交卷後才下載 /data/math/solutions/{id}.json。依單元練習只下載看過答案的那幾卷。
+ * 本站詳解（docs/design/math.md §6）：看答案（練習模式）或交卷後才下載 /data/math/solutions/{id}.json。依主題挑歷屆題只下載看過答案的那幾卷。
  * 還沒有詳解的題目顯示「詳解準備中」；詳解檔載入失敗只影響詳解區，題目與批改照常。
  */
 import { mathUnitItemKey, mathUnitLabel, type MathItem, type MathSolution } from '@gsat/shared';
@@ -38,11 +38,11 @@ function reviewLabel(sol: MathSolution): string {
   return sol.independent ? 'AI 撰寫・已獨立驗算' : 'AI 撰寫・已重新驗算';
 }
 
-/** 舊課綱的題目超出現行學測範圍時，先說明再看詳解。 */
-function ScopeNote({ scope }: { scope: NonNullable<MathSolution['scope']> }) {
+/** 舊課綱的題目超出現行考試範圍時，先說明再看詳解。exam：學測，或分科測驗（指定科目考試的題目）。 */
+function ScopeNote({ scope, exam }: { scope: NonNullable<MathSolution['scope']>; exam: string }) {
   return (
     <p className="text-meta">
-      <strong className="font-semibold">{scope.level === 'out' ? '現行學測不考這個主題' : '部分內容超出現行學測範圍'}</strong>：<MathText text={scope.topic} />。
+      <strong className="font-semibold">{scope.level === 'out' ? `現行${exam}不考這個主題` : `部分內容超出現行${exam}範圍`}</strong>：<MathText text={scope.topic} />。
     </p>
   );
 }
@@ -62,10 +62,10 @@ function SolutionBody({ promise, item }: { promise: Promise<MathSolutions>; item
       <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta text-muted">
         <span className="font-semibold text-fg">本站詳解</span>
         <span>{reviewLabel(sol)}</span>
-        {sol.unit && <span>單元：{mathUnitLabel(sol.unit)}</span>}
+        {sol.unit && <span>主題：<MathText text={mathUnitLabel(sol.unit)} /></span>}
         {sol.difficulty && <span>{sol.difficulty}</span>}
       </p>
-      {sol.scope && <ScopeNote scope={sol.scope} />}
+      {sol.scope && <ScopeNote scope={sol.scope} exam={item.syllabus ? '分科測驗' : '學測'} />}
       <MathMarkdown md={sol.solution_md} />
       {/* 詳解本文已經有「答案」段落時不再重複。 */}
       {sol.answer_display && !sol.solution_md.includes('**答案**') && (

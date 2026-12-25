@@ -13,6 +13,8 @@
  *   - 404 → SiteDataError('gone')（題庫題已改版、舊版不再發布）；其他錯誤 → 'unreachable'。路由換成 409／502。
  *   - 報告（WP-C）另外讀三份索引重建推薦候選：bank/index.json、writing/bank/index.json、exams/index.json。
  *   - 聊天教學（docs/design/chat-teaching.md）另外讀候選索引 teach/english.json（約 0.7 MB，同樣的大小上限與快取）。
+ *   - 聊天讀單元題（docs/design/tutor.md §9）讀 units/{科目}/{單元}/bank.json：路徑只由 parseTutorRef 認得的代號拼成。這裡只查
+ *     檔案層的形狀，每一題的欄位由 chat/teach/unit.ts 在用到時檢查，一題壞掉不影響同單元的其他題。
  *   - 出版社題（pb.…，docs/design/weak-paper.md §9.6）：題組檔一定帶 source（守衛在 shared）；授權狀態讀 bank/sources.json
  *     （同樣的快取；到期日由呼叫端每次和今天比，所以就算靜態站沒有重建，過了 ends_on 也會停用）。
  */
@@ -24,10 +26,12 @@ import {
   isTeachRef,
   isPracticeGroupFileCore,
   isSourceRegistry,
+  isTutorUnitRef,
   type PracticeGroupFileCore,
   type SourceRegistry,
   type TeachIndexEntry,
   type TeachIndexFile,
+  type TutorUnitRef,
 } from '@gsat/shared';
 import { ApiError } from '../errors';
 
@@ -169,6 +173,8 @@ export interface SiteData {
   sourceRegistry(): Promise<SourceRegistry>;
   /** 聊天教學的候選索引（teach/english.json）。 */
   teachIndex(): Promise<TeachIndexFile>;
+  /** 一個單元的題庫（units/{科目}/{單元}/bank.json）；題目還沒檢查。 */
+  unitItems(unit: TutorUnitRef): Promise<unknown[]>;
 }
 
 export interface SiteDataOptions {
@@ -339,6 +345,11 @@ export function createSiteData(options: SiteDataOptions): SiteData {
     },
     async teachIndex() {
       return getJson('teach/english.json', isTeachIndex);
+    },
+    async unitItems(unit) {
+      if (!isTutorUnitRef(unit)) throw new SiteDataError('gone', '單元代號格式不對');
+      const guard = (v: unknown): v is { items: unknown[] } => isRecord(v) && v['subject'] === unit.subject && v['unit'] === unit.unit && Array.isArray(v['items']);
+      return (await getJson(`units/${unit.subject}/${unit.unit}/bank.json`, guard)).items;
     },
   };
 }

@@ -6,6 +6,7 @@
  *     d1_migrations 不存在（例如用 d1 execute 手動建表）時 applied＝[]、ok＝false。
  *   - §6.3 啟動檢查（三條大小關係，src/config.ts 的 startupChecks）＋第 4 條「任一條 error 級不成立：後台紅燈、
  *     寫 ops_events(severity='error')、拒絕新的 AI 核准」。ops_events 24 小時內只寫一筆（未確認的還在就不重複寫）。
+ *   - 家教進度過期還沒刪的列數（docs/design/tutor.md §8；一直不是 0 表示清理沒有在跑）。
  *   - AI：全站暫停、名額、已核准人數；未確認的維運事件數。
  */
 import type { AdminHealthResponse } from '@gsat/shared';
@@ -14,6 +15,7 @@ import type { Env } from '../env';
 import { isAiPaused } from '../features';
 import { nowSeconds } from '../time';
 import { approvalsAllowed, countApprovedStudents } from '../account/approval';
+import { expiredTutorRows } from '../tutor/repo';
 import { EXPECTED_MIGRATIONS } from './migrations';
 
 /** 啟動檢查失敗的維運事件代碼。 */
@@ -47,7 +49,7 @@ export async function buildHealth(env: Env, config: AppConfig): Promise<AdminHea
   }
 
   const applied = await appliedMigrations(db);
-  const [paused, approved, ops] = await Promise.all([
+  const [paused, approved, ops, tutorExpired] = await Promise.all([
     isAiPaused(env),
     countApprovedStudents(db),
     db
@@ -55,6 +57,7 @@ export async function buildHealth(env: Env, config: AppConfig): Promise<AdminHea
         "SELECT COUNT(*) AS open, COALESCE(SUM(CASE WHEN severity = 'error' THEN 1 ELSE 0 END), 0) AS open_errors FROM ops_events WHERE acked_at IS NULL",
       )
       .first<{ open: number; open_errors: number }>(),
+    expiredTutorRows(db, now),
   ]);
 
   return {
@@ -76,5 +79,6 @@ export async function buildHealth(env: Env, config: AppConfig): Promise<AdminHea
     approvals_allowed: allowed,
     ai: { paused, approval_cap: config.ai.approvalCap, approved },
     ops_events: { open: ops?.open ?? 0, open_errors: ops?.open_errors ?? 0 },
+    ...(tutorExpired === null ? {} : { tutor_expired_rows: tutorExpired }),
   };
 }

@@ -1,0 +1,1386 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-phy-109",
+ "exam": "ast",
+ "subject": "physics",
+ "year": 109,
+ "session": "regular",
+ "curriculum": "pre108",
+ "title": "109學年度指定科目考試物理考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "phy/109/08-109指考物理科-定稿.pdf",
+   "sha256": "0f20a22037c148a60e834e772cc09d0bd72c42c4360124c8be8143b4f1690490"
+  },
+  "answer": {
+   "name": "phy/109/08-109指考物理選擇題答案.pdf",
+   "sha256": "7c342fc71ae0cd6b6a1eb635f1ab269ba6c2f901a04bad4487356060112ea31b"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": null,
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（占80分）",
+   "points": 80,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占20分）",
+   "points": 20,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第20題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得3分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 60,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": "1-2題為題組",
+     "stem": "新型冠狀病毒與流感病毒可使人類感染致病，甚至危害生命，因此必須防止病毒傳播。進出公共場所用額溫槍量測額溫、戴口罩及利用紫外線消滅病毒等都是可行的措施。回答第1-2題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "physics",
+       "stem": "新型冠狀病毒防疫期間，常使用額溫槍量測人體額溫，下列敘述何者正確？",
+       "options": {
+        "A": "額溫槍量測額溫的物理原理與偵測宇宙背景輻射類似",
+        "B": "額溫槍偵測的主要波段為紫外線範圍",
+        "C": "額溫槍偵測到主要波段的輻射強度越強，表示額溫越低",
+        "D": "額溫槍偵測到最大輻射強度的輻射頻率，隨額溫升高而變小",
+        "E": "額溫槍需與額頭表面皮膚達熱平衡才能準確量測額溫"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_induction"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "physics",
+       "stem": "表面沾有流感病毒的口罩，可使用波長為253.7 nm的紫外線−C照射，破壞病毒的去氧核糖核酸（DNA）及核糖核酸（RNA）結構，達到消滅病毒的效果。若以強度為$6{,}600\\ \\mathrm{\\mu W/cm^2}$的紫外線−C垂直照射口罩表面2.0 s，則兩秒鐘內每平方公分的紫外線−C光子數約為若干？（普朗克常數$h=6.63\\times10^{-34}\\ \\mathrm{J\\cdot s}$，光速$c=3.0\\times10^{8}\\ \\mathrm{m/s}$）",
+       "options": {
+        "A": "$2.4\\times10^{13}$",
+        "B": "$6.4\\times10^{14}$",
+        "C": "$8.4\\times10^{15}$",
+        "D": "$1.7\\times10^{16}$",
+        "E": "$9.6\\times10^{17}$"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "physics",
+       "stem": "X射線應用於醫學影像及晶體結構分析，其頻率範圍約在$3\\times10^{17}\\ \\mathrm{Hz}$至$3\\times10^{19}\\ \\mathrm{Hz}$。下列有關X射線的敘述何者正確？（光速$c=3.0\\times10^{8}\\ \\mathrm{m/s}$）",
+       "options": {
+        "A": "X射線可顯示骨骼結構影像，是由於波的干涉所產生",
+        "B": "X射線可顯示晶體結構，是由於其高穿透力特性所產生",
+        "C": "X射線的路徑不受磁場與電場的影響",
+        "D": "用狹縫間距為0.1 mm的雙狹縫即可觀察到X射線的干涉條紋",
+        "E": "氫原子光譜的來曼系就有X射線的頻率"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern",
+         "phy_optics",
+         "phy_induction"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "physics",
+       "stem": "一質點作週期運動，經測量發現，位移平方的平均等於$X^2$，動量平方的平均等於$P^2$，總力學能等於$E$，下列何者的因次與週期相同？",
+       "options": {
+        "A": "$\\sqrt{X^2P^2}/E$",
+        "B": "$X^2P^2/E$",
+        "C": "$\\sqrt{X^2E^2}/P^2$",
+        "D": "$E\\sqrt{X^2/P^2}$",
+        "E": "$E\\sqrt{P^2/X^2}$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_measurement"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "physics",
+       "stem": "一顆落地前沒有旋轉的網球落在水平地面前瞬間的速度為（$v_x,\\ -v_y$），其中$v_x,v_y>0$，落地反彈後瞬間的速度為（$v'_x,v'_y$），其中$v'_x,v'_y>0$，如圖1所示。若網球和地面間有摩擦力，忽略空氣阻力，則下列有關網球反彈後運動的敘述何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$v'_x>v_x$，且網球以逆時針方向旋轉",
+        "B": "$v'_x>v_x$，且網球以順時針方向旋轉",
+        "C": "$v'_x<v_x$，且網球以逆時針方向旋轉",
+        "D": "$v'_x<v_x$，且網球以順時針方向旋轉",
+        "E": "$v'_x<v_x$，且網球並不旋轉"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "phy_momentum"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f5a",
+         "label": "圖1",
+         "kind": "diagram",
+         "alt": "網球運動的側視圖。水平地面是一條橫線。虛線軌跡從左上方以接近水平的方向出發，向右下方彎落到地面，箭頭指向落地點；再從落地點往右上方彎起，箭頭指向右方空中的一個圓形，代表反彈後的網球。反彈後球的高度比軌跡左端低。圖中沒有標示球的旋轉方向。",
+         "file": "data/exams/figures-science/ast-phy-109/f5a.png",
+         "width": 679,
+         "height": 217,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           329.5,
+           130,
+           526,
+           197.5
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "physics",
+       "stem": "學生為探討磁場對腦部神經組織的影響及臨床醫學應用，查閱網頁資訊得知：「利用可耐高電流的金屬線圈，放置頭部上方約數公分處，並施以線圈約千安培、歷時約幾毫秒的脈衝電流，如圖2所示（脈衝電流以$I$表示，脈衝電流時間以$\\Delta t$表示）。電流流經線圈產生瞬間的高強度脈衝磁場，磁場穿過頭顱對腦部特定區域產生應電場及應電流，而對腦神經產生電刺激作用。」以下學生討論的內容，何者較合理？\n[[FIG:1]]",
+       "options": {
+        "A": "甲生：脈衝電流$I$流經線圈會產生高強度的磁場，是電磁感應所造成",
+        "B": "乙生：脈衝電流$I$在線圈產生的脈衝磁場，會在線圈周圍空間產生應電場，是電流磁效應所造成",
+        "C": "丙生：若將脈衝電流改為穩定的直流電流，可持續對腦神經產生電刺激作用",
+        "D": "丁生：脈衝電流通過線圈後的一段時間，通過腦部特定區域的磁通量仍維持固定",
+        "E": "戊生：若脈衝電流最大強度不變，但縮短脈衝電流時間$\\Delta t$，則在腦部產生的應電場及應電流會增強"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_induction"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f6a",
+         "label": "圖2",
+         "kind": "diagram",
+         "alt": "人頭部的側面輪廓，臉朝右。頭頂正上方有一個水平放置的環形線圈，線圈左側接出兩條平行的引線；線圈外側的弧形箭頭表示電流方向：遠側向左、近側向右，引線上方的箭頭向左、下方的箭頭向右。頭部左上方有一個小的波形圖，標示$I$，電流從零升起一個尖峰後回到零，尖峰的時間寬度標示為$\\Delta t$，橫軸箭頭向右。",
+         "file": "data/exams/figures-science/ast-phy-109/f6a.png",
+         "width": 409,
+         "height": 513,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           396,
+           230,
+           534,
+           380
+          ]
+         },
+         "rights_check": true
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "physics",
+       "stem": "某卡車的水平載貨廂的長度為3.0 m，上面載有一裝滿衛生紙的紙箱，其長、寬、高皆為0.50 m，緊貼前方駕駛室背面放置，如圖3所示。卡車在水平道路上由靜止開始，以加速度$1.2\\ \\mathrm{m/s^2}$往前方行駛10 s，已知紙箱和載貨廂底部間的動摩擦係數為0.10、靜摩擦係數為0.11，取重力加速度為$10.0\\ \\mathrm{m/s^2}$，若載貨廂後方的擋板沒有關上，則下列敘述何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "紙箱自始至終都不會掉出載貨廂",
+        "B": "紙箱在卡車開始行駛後3秒至4秒間會掉出載貨廂",
+        "C": "紙箱在卡車開始行駛後4秒至5秒間會掉出載貨廂",
+        "D": "紙箱在卡車開始行駛後5秒至6秒間會掉出載貨廂",
+        "E": "紙箱在卡車開始行駛後6秒至7秒間會掉出載貨廂"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "phy_kinematics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f7a",
+         "label": "圖3",
+         "kind": "diagram",
+         "alt": "卡車側視圖，車頭在右，右方的空心箭頭向右，表示行駛方向。駕駛室左側是平的載貨廂，從左端到駕駛室背面的長度標示3.0 m。標示「紙箱」的方形箱子放在載貨廂最右端，右側貼著駕駛室背面。",
+         "file": "data/exams/figures-science/ast-phy-109/f7a.png",
+         "width": 589,
+         "height": 282,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           368.5,
+           558,
+           539,
+           642
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "physics",
+       "stem": "若行星繞行恆星的軌道可視為圓形軌道，表1所列行星軌道運動的物理量均與其軌道半徑$R$的$N$次方成正比，例如行星週期$T\\propto R^{3/2}$，即$N=3/2$。下列$N_1$、$N_2$與$N_3$的大小關係何者正確？\n[[TABLE:1]]",
+       "options": {
+        "A": "$N_3>N_1>N_2$",
+        "B": "$N_3>N_2>N_1$",
+        "C": "$N_1>N_2>N_3$",
+        "D": "$N_2>N_1>N_3$",
+        "E": "$N_2>N_3>N_1$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_gravitation",
+         "phy_momentum",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表1",
+         "kind": "data",
+         "header_rows": 1,
+         "rows": [
+          [
+           "物理量",
+           "繞行週期$T$",
+           "繞行速率$V$",
+           "動能$K$",
+           "相對軌道圓心的角動量$L$"
+          ],
+          [
+           "$N$",
+           "3/2",
+           "$N_1$",
+           "$N_2$",
+           "$N_3$"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "physics",
+       "stem": "一直徑為$d$的圓柱狀銅棒，加工製成半徑為$R$、間隙為$x$的開口圓環狀零件，如圖4所示。若均勻加熱該零件，則下列有關$x$、$R$和$d$長度變化的敘述何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "$x$、$R$和$d$皆不變",
+        "B": "$x$減少，$R$和$d$增加",
+        "C": "$x$和$R$減少，$d$增加",
+        "D": "$d$減少，$x$和$R$增加",
+        "E": "$x$、$R$和$d$皆增加"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_thermal"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f9a",
+         "label": "圖4",
+         "kind": "diagram",
+         "alt": "用細銅棒彎成的圓環，正上方有一個開口，開口兩端的間隙寬度標示$x$。圓心有一個黑點，從圓心向右到圓環內緣的箭頭標示半徑$R$。圓環最下方用上下兩個相對的箭頭標出銅棒的粗細$d$。",
+         "file": "data/exams/figures-science/ast-phy-109/f9a.png",
+         "width": 376,
+         "height": 456,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           414,
+           251,
+           528,
+           384
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "physics",
+       "stem": "一體積可變的密閉容器內裝有可視為理想氣體的定量氦氣，當氣體的體積為$V_0$、溫度為絕對溫度$T_0$時，氣體分子的方均根速率為$v_0$。經由某一過程達到熱平衡後，氣體的體積變為$V_0/2$、溫度變為$4T_0$，則此時氣體分子的方均根速率為何？",
+       "options": {
+        "A": "$v_0/2$",
+        "B": "$v_0$",
+        "C": "$2v_0$",
+        "D": "$4v_0$",
+        "E": "$8v_0$"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_thermal"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "physics",
+       "stem": "進行「載流導線的磁效應」的示範實驗時，將導線連接可變電阻及電源後，卻沒有看到指北針的指針偏轉，下列使用三用電表檢修該實驗電路的方式，何者<u><b>不正確</b></u>？",
+       "options": {
+        "A": "為測量導線電阻值，先選擇三用電表的電阻檔，再將兩支量測棒碰觸短路，作歸零校正",
+        "B": "將導線連接電源後，再以電阻檔量測導線電阻，確定導線是否為斷路",
+        "C": "三用電表和電源並聯，以電壓檔量測，確定電源有電壓輸出",
+        "D": "三用電表測得電壓和電阻值，計算電流的大小是否足夠使指針偏轉",
+        "E": "三用電表和電路串聯，以電流檔量測，確定迴路上有電流通過"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_circuits",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g11",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "field": "physics",
+       "stem": "某城市的輕軌電車自上方電線引電，其引電構造側視圖，如圖5所示，電線連接直流高壓電源，在空中沿水平延伸，可視為一載流長直導線。若電線離地面3 m且電流為150 A，為探討電線的高電流產生的磁場是否對行人有害，試計算在其正下方1.5 m處所產生磁場的量值，約為該處地球磁場的幾倍？（該處的地球磁場約$0.5\\times10^{-4}\\ \\mathrm{T}$，磁導率約$4\\pi\\times10^{-7}\\ \\mathrm{T\\cdot m/A}$）\n[[FIG:1]]",
+       "options": {
+        "A": "40",
+        "B": "4.0",
+        "C": "0.4",
+        "D": "0.04",
+        "E": "0.004"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_magnetism"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f12a",
+         "label": "圖5",
+         "kind": "diagram",
+         "alt": "輕軌電車的側視圖。最上方是一條水平的粗線，標示「電線」。電車車廂是下方的長方形，底部有兩個車輪；車廂頂部有一個折線形的引電架，往上碰到電線。",
+         "file": "data/exams/figures-science/ast-phy-109/f12a.png",
+         "width": 431,
+         "height": 272,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           396,
+           666,
+           522,
+           745
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g12",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "field": "physics",
+       "stem": "有一雙狹縫裝置，其狹縫間距為$d$，屏幕與雙狹縫平行、距離為$L$，以一束綠色雷射光經空氣垂直射入雙狹縫，在屏幕上相鄰兩亮紋間距為$x_1$。若改在平靜的水中進行上述實驗，其餘條件皆相同，在屏幕上相鄰兩亮紋間距為$x_2$，則$x_2/x_1$之值為何？（已知水的折射率為4/3）",
+       "options": {
+        "A": "3/2",
+        "B": "4/3",
+        "C": "1",
+        "D": "3/4",
+        "E": "2/3"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g13",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "single",
+       "field": "physics",
+       "stem": "兩塊完全相同的直角三角形玻璃塊，將其中一塊倒置，使其斜面互相平行，且兩平行斜面間的灰色區域填入某種均勻透明介質，如圖6所示。以一道雷射光束由左方垂直入射，若不考慮所有的反射光線，則右方哪些線條是可能的折射光線？\n[[FIG:1]]",
+       "options": {
+        "A": "1、2、3中的任一條都有可能",
+        "B": "4、5、6中的任一條都有可能",
+        "C": "7、8、9中的任一條都有可能",
+        "D": "1、4、7中的任一條都有可能",
+        "E": "3、6、9中的任一條都有可能"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f14a",
+         "label": "圖6",
+         "kind": "diagram",
+         "alt": "兩塊直角三角形玻璃塊與中間的灰色斜帶合成一個長方形。左下玻璃塊的直角在長方形左下角，右上玻璃塊的直角在右上角，兩斜面互相平行，都從左上往右下傾斜。標示「雷射光束」的水平箭頭從左方射到左側鉛直面的中央高度。右側鉛直面上有上、中、下三個出射點，中間的點和入射光束同高。每個點各畫出三條箭頭：上方的點射出1（斜向上）、4（水平）、7（斜向下）；中間的點射出2（斜向上）、5（水平）、8（斜向下）；下方的點射出3（斜向上）、6（水平）、9（斜向下）。",
+         "file": "data/exams/figures-science/ast-phy-109/f14a.png",
+         "width": 705,
+         "height": 325,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           311.5,
+           209.5,
+           518,
+           303
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g14",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "single",
+       "field": "physics",
+       "stem": "長笛與單簧管為常見的管樂器，長笛的管柱兩端皆為開口，單簧管的管柱一端封閉而另一端開口。吹奏時，透過按壓管柱的音孔，可改變管內空氣柱長度，當吹氣通過簧片或管口產生聲音的頻率與空氣柱振動頻率相同時，會發生共振並在管內空氣柱形成駐波。若忽略聲音駐波的管口修正量，當長笛吹奏出基音的頻率與單簧管第一泛音的頻率相同時，此時長笛空氣柱長度為單簧管空氣柱長度的幾倍？",
+       "options": {
+        "A": "1/2",
+        "B": "2/3",
+        "C": "3/4",
+        "D": "4/3",
+        "E": "3/2"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g15",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "field": "physics",
+       "stem": "已知氫原子的能階公式為$E_n=-13.6/n^2\\ \\mathrm{eV}$，其中$n$為主量子數。一個動能為12.3 eV的電子與基態的氫原子發生碰撞，下列何者可能為激發後的氫原子所發出的光子能量？",
+       "options": {
+        "A": "0.7 eV",
+        "B": "1.5 eV",
+        "C": "1.9 eV",
+        "D": "12.3 eV",
+        "E": "12.8 eV"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_modern"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g16",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "single",
+       "field": "physics",
+       "stem": "核反應：$\\text{甲}\\rightarrow\\text{乙}+\\text{丙}$，產生的乙、丙粒子垂直經過出紙面方向的均勻磁場之軌跡紀錄，如圖7所示。若忽略重力與空氣阻力，已知乙、丙的電量大小相同，且對應軌跡的圓弧半徑比$R_{\\text{乙}}:R_{\\text{丙}}=5:3$，則甲、乙、丙三粒子動量的量值比$p_{\\text{甲}}:p_{\\text{乙}}:p_{\\text{丙}}$為何？\n[[FIG:1]]",
+       "options": {
+        "A": "$8:5:3$",
+        "B": "$8:3:5$",
+        "C": "$2:5:3$",
+        "D": "$2:3:5$",
+        "E": "$1:1:1$"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_magnetism",
+         "phy_momentum"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f17a",
+         "label": "圖7",
+         "kind": "diagram",
+         "alt": "虛線長方形區域內布滿規則排列的黑點，表示磁場區域。甲的軌跡是鉛直向下的直線箭頭，從上方到達長方形上緣。從這一點起有兩條弧線，起始方向都向下：乙向左下方彎，半徑較大，末端箭頭朝左；丙向右下方彎，半徑較小，末端箭頭朝右。",
+         "file": "data/exams/figures-science/ast-phy-109/f17a.png",
+         "width": 336,
+         "height": 390,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           425.5,
+           519,
+           526,
+           632.5
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g17",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "single",
+       "field": "physics",
+       "stem": "實驗室常因應用上的需要而自行設計分壓器。圖8為以兩串聯電阻$R_1$、$R_2$和一電壓源$V_\\mathrm{in}$組成分壓器的電路，其中$R_1=75\\ \\Omega$及$V_\\mathrm{in}=100\\ \\mathrm{V}$，若負載$R_\\mathrm{L}$的電壓$V_\\mathrm{out}$為25 V，且流經$R_\\mathrm{L}$的電流為900 mA，則$R_2$的電阻值為何？\n[[FIG:1]]",
+       "options": {
+        "A": "$25\\ \\Omega$",
+        "B": "$75\\ \\Omega$",
+        "C": "$100\\ \\Omega$",
+        "D": "$175\\ \\Omega$",
+        "E": "$250\\ \\Omega$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_circuits"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f18a",
+         "label": "圖8",
+         "kind": "circuit",
+         "alt": "虛線框標示「分壓器」，框內電壓源$V_\\mathrm{in}$（電池符號，最上面是長線、最下面是短線）的兩端接到串聯的電阻$R_1$（上）與$R_2$（下），形成一個迴路。$R_1$與$R_2$的接點拉出一條導線到右方，$R_2$的下端也拉出一條導線到右方，兩條導線上各有一個端點，端點間的電壓標示為$V_\\mathrm{out}$。虛線框外的負載電阻$R_\\mathrm{L}$接在這兩條導線之間。",
+         "file": "data/exams/figures-science/ast-phy-109/f18a.png",
+         "width": 450,
+         "height": 343,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           395.5,
+           674,
+           526,
+           772.8
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g18",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "single",
+       "field": "physics",
+       "stem": "水平面上有一圓盤半徑為$R$，圓盤邊緣放置一質點，圓盤和質點一起繞圓盤中心旋轉，如圖9所示，若圓盤角速度超過$\\omega$時，質點就會脫離圓盤。設重力加速度為$g$，當質點和圓盤一起旋轉時，下列敘述何者正確？\n[[FIG:1]]",
+       "options": {
+        "A": "質點與圓盤間無摩擦力",
+        "B": "質點與圓盤間動摩擦力提供質點向心力",
+        "C": "質點與圓盤間靜摩擦力作負功",
+        "D": "質點與圓盤間動摩擦力作負功",
+        "E": "質點與圓盤間靜摩擦係數$\\mu_s\\le R\\omega^2/g$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_newton",
+         "phy_kinematics",
+         "phy_energy"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f19a",
+         "label": "圖9",
+         "kind": "diagram",
+         "alt": "圓盤的俯視圖。圓心有一個黑點，圓盤最右側的邊緣上有一個較大的黑點代表質點，圓心到質點的虛線標示半徑$R$。質點右上方的弧形箭頭沿圓周往左上彎，表示逆時針旋轉。",
+         "file": "data/exams/figures-science/ast-phy-109/f19a.png",
+         "width": 398,
+         "height": 376,
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           413,
+           107,
+           530,
+           216
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g19",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 20,
+       "label": "20",
+       "type": "single",
+       "field": "physics",
+       "stem": "蘇花公路山區改善路段（簡稱蘇花改）已全線通車，包含隧道內的部分路段，行車最高速限於2020年6月20日正式調整至70公里/小時。目前的科技，可以在長隧道內每隔一段區間建置一個具有自動化設備的偵測點，以兩固定點間之平均速率偵測是否超速。有一輛汽車駛入一長直隧道內，隧道內某段區間的兩偵測點間距離為4.2公里，該車之車尾通過第一個偵測點時的速率為66公里/小時，汽車以等加速運動行駛36秒後速率達到74公里/小時，接著以等速率行駛60秒，然後以等減速運動行駛。為使汽車在兩偵測點間之平均速率不超過最高速限70公里/小時，該車之車尾通過第二個偵測點時的最高速率為何？",
+       "options": {
+        "A": "60公里/小時",
+        "B": "62公里/小時",
+        "C": "64公里/小時",
+        "D": "66公里/小時",
+        "E": "68公里/小時"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_kinematics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第21題至第24題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇題答案區」。各題之選項獨立判定，所有選項均答對者，得5分；答錯1個選項者，得3分；答錯2個選項者，得1分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 21,
+       "label": "21",
+       "type": "multi",
+       "field": "physics",
+       "stem": "籃球比賽中，進攻球隊的當家射手運球在三分線外，突然急停跳投，以與水平面夾角$\\theta$（$\\cos\\theta=\\frac{4}{5}$）的仰角、初速$v_0=9.00\\ \\mathrm{m/s}$將籃球投出，並通過籃框中心入網，已知籃框距離水平地面的高度$H=3.05\\ \\mathrm{m}$，籃球被投出時，距離地面高度$h$、與籃框中心點的水平距離$d=7.20\\ \\mathrm{m}$，若將籃球視為質點，且忽略籃球的旋轉與空氣阻力，則下列有關籃球運動狀態的描述哪些正確？（重力加速度$g=10.0\\ \\mathrm{m/s^2}$）",
+       "options": {
+        "A": "在運動的過程中，籃球的動能守恆",
+        "B": "籃球投出時的初始速率比其通過籃框中心時的速率大",
+        "C": "籃球從被投出至運動軌跡最高點經過的時間約0.72 s",
+        "D": "籃球從被投出至通過籃框中心經過的時間約1.00 s",
+        "E": "籃球被投出時，距離地面高度$h$約2.65 m"
+       },
+       "answer": [
+        "B",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_energy"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "physics",
+       "stem": "下列有關聲波的敘述，哪些正確？",
+       "options": {
+        "A": "探測魚群的聲納主要是利用聲波的反射性質來探測水中魚群的位置",
+        "B": "聲波由水中傳入空氣中時，其波長變長",
+        "C": "若月球上空有東西爆炸，在爆炸處附近的太空人聽不到爆炸聲",
+        "D": "甲的聲音低沉但較大聲，乙的聲音尖銳但較小聲。在無風的環境，兩人站在與丙等距離的兩個地點同時向丙喊話，丙會先聽到甲的聲音再聽到乙的聲音",
+        "E": "日常生活中聲波的繞射現象比可見光的繞射現象容易顯現，主要原因是聲波的波長與一般物體的尺度較為接近，而可見光的波長太短"
+       },
+       "answer": [
+        "A",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_waves"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 23,
+       "label": "23",
+       "type": "multi",
+       "field": "physics",
+       "stem": "智慧型手機的照相裝置主要包括兩部分：鏡頭透鏡和位於成像平面的感光元件。為了使遠近不同的物體均能成像於感光元件上，透鏡和感光元件之間的距離，需靠手機的自動控制機件，使其在4.0 mm到4.5 mm之間變動。已知照相裝置可以將無窮遠處的物體透過透鏡成像於感光元件上，若鏡頭透鏡可視為單一薄透鏡，且透鏡的焦距固定，則下列敘述哪些正確？",
+       "options": {
+        "A": "鏡頭透鏡為凹透鏡",
+        "B": "鏡頭透鏡的焦距約為4.0 mm",
+        "C": "鏡頭前的物體在感光元件上所成的像為正立實像",
+        "D": "鏡頭前的物體，只要其物距大於36 mm，都可以清楚對焦",
+        "E": "當物距為4.0 m時，透鏡和感光元件之間的距離為4.5 mm"
+       },
+       "answer": [
+        "B",
+        "D"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_optics"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "multi",
+       "field": "physics",
+       "stem": "高速鐵路列車通常使用磁剎車系統。磁剎車工作原理可簡述如下：將磁鐵的N極靠近一塊正在以逆時鐘方向旋轉的圓形鋁盤，使磁力線垂直射入（以×表示）鋁盤內，鋁盤隨即減速，如圖10所示。圖中磁鐵左方鋁盤的甲區域（虛線區域）朝磁鐵方向運動，磁鐵右方鋁盤的乙區域（虛線區域）朝離開磁鐵方向運動。下列有關鋁盤磁剎車的敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "鋁盤甲區域的應電流會產生穿出紙面的應磁場",
+        "B": "鋁盤乙區域的應電流會產生穿出紙面的應磁場",
+        "C": "磁場與應電流之間的作用力，會產生將鋁盤減速旋轉的淨力矩",
+        "D": "應電流在鋁盤產生的熱能，是將鋁盤減速的最主要原因",
+        "E": "若將實心鋁盤換成布滿小空洞的鋁盤，則磁鐵對空洞鋁盤所產生的減速效果與實心鋁盤相同"
+       },
+       "answer": [
+        "A",
+        "C"
+       ],
+       "select_count": null,
+       "points": 5,
+       "tags": {
+        "units": [
+         "phy_induction",
+         "phy_magnetism"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f24a",
+         "label": "圖10",
+         "kind": "diagram",
+         "alt": "大圓代表鋁盤，盤內上方的弧形箭頭從右往左彎，表示逆時針旋轉。圓心的黑點標示「鋁盤轉軸」。轉軸正下方、靠近鋁盤下緣有一個較小的實線圓，標示「磁鐵」，圓內畫有排成4列4行的×。磁鐵左、右兩側各有一個虛線橢圓，分別標示甲區域、乙區域，兩個橢圓都有一部分和磁鐵的圓重疊。",
+         "file": "data/exams/figures-science/ast-phy-109/f24a.png",
+         "width": 569,
+         "height": 569,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           370.5,
+           487,
+           535,
+           652
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分：非選擇題",
+   "instructions": "本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（1、2、……），若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。作答時不必抄題，但必須寫出計算過程或理由，否則將酌予扣分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "第一大題",
+     "stem": "兩物體碰撞並與彈簧作用的運動：",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 25,
+       "label": "一、1",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "大小相同的甲、乙兩個均勻物體，質量分別為$3m$、$m$。甲物體自靜止沿固定於地面的光滑曲面下滑後，與靜止在光滑水平地面上的乙物體發生正面彈性碰撞，如圖11所示。若甲物體的質心下降高度為$h$，重力加速度為$g$，則碰撞後瞬間，甲、乙兩物體的速率各為多少？（以$m$、$g$、$h$表示）（4分）\n[[FIG:1]]",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "phy_momentum",
+         "phy_energy"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [
+        {
+         "id": "f25a",
+         "label": "圖11",
+         "kind": "diagram",
+         "alt": "水平地面左端有一個固定的曲面，從左上方往右下方彎，末端與地面平滑相接。甲是曲面頂端的黑色圓球；曲面底端有一個虛線圓，右側有向右的箭頭，表示甲滑到地面時的位置與運動方向。甲在頂端時球心與虛線圓球心的高度差標示為$h$。乙是地面上的灰色圓球，靜止在虛線圓的右方。",
+         "file": "data/exams/figures-science/ast-phy-109/f25a.png",
+         "width": 609,
+         "height": 249,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           130.5,
+           177.5,
+           306,
+           249.9
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 26,
+       "label": "一、2",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "承第1小題，碰撞後隔一段時間，當甲、乙兩物體相距$r$時，乙物體恰正向接觸前方一處於自然長度、力常數為$k$、右端固定於牆壁之理想彈簧（其質量可忽略不計），如圖12所示。乙物體壓縮彈簧後反彈，當作簡諧運動的彈簧第一次恢復至原自然長度時，乙物體恰與甲物體發生第二次碰撞。\n[[FIG:1]]\n（a）乙物體剛接觸彈簧時，甲、乙兩物體間的距離$r$為何？（以$m$、$g$、$h$、$k$表示）（3分）\n（b）在乙物體與甲物體發生第二次碰撞前，從彈簧開始接觸乙物體至彈簧到達最大壓縮量時，彈力對乙物體所作的功與最大壓縮量之值各為何？（以$m$、$g$、$h$、$k$表示）（3分）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "tags": {
+        "units": [
+         "phy_kinematics",
+         "phy_energy"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": "a",
+          "points": 3,
+          "response": [
+           "calculate"
+          ]
+         },
+         {
+          "label": "b",
+          "points": 3,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [
+        {
+         "id": "f26a",
+         "label": "圖12",
+         "kind": "diagram",
+         "alt": "水平地面上，左邊是黑色圓球甲，右邊是灰色圓球乙。甲的右緣到乙的左緣的距離標示為$r$。乙的右側剛好接觸一條水平彈簧的左端，彈簧右端固定在鉛直的牆壁上。",
+         "file": "data/exams/figures-science/ast-phy-109/f26a.png",
+         "width": 558,
+         "height": 250,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           339,
+           177,
+           500,
+           249.5
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "第二大題",
+     "stem": "物理老師在課堂介紹平行板的等電位線與電場，同學為探討其他形狀電極等電位線與電場的分布情形，向實驗室借用到3個圓柱形金屬電極（圓柱直徑3公分、高度5公分）、1條長條形金屬電極（長、寬、高各為30公分、3公分、5公分）、2組金屬探針、1台直流電源供應器（0~15 V）、數條導線、數張方格紙，欲進行「等電位線與電場」的實驗。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 27,
+       "label": "二、1",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "除上述所列，尚需要哪些必要的實驗器材，才能完成等電位線與電場的實驗？（列出至少兩項器材名稱）。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "phy_electrostatics",
+         "sci_inquiry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 28,
+       "label": "二、2",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "實驗器材架設完畢後，寫出如何以金屬探針量測得到等電位線，並說明如何繪出電力線的方法。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_electrostatics",
+         "sci_inquiry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 3,
+          "response": [
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 29,
+       "label": "二、3",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "若兩圓柱形金屬電極相距20公分，左邊圓柱為正極、右邊圓柱為負極（相對位置的俯視圖，如圖13所示），畫出兩圓柱形金屬電極四周的等電位線與電力線的分布情形（以虛線代表等電位線，以實線代表電力線）。（3分）\n[[FIG:1]]",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "tags": {
+        "units": [
+         "phy_electrostatics"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 3,
+          "response": [
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [
+        {
+         "id": "f29a",
+         "label": "圖13",
+         "kind": "diagram",
+         "alt": "俯視圖。左邊的圓標示＋，右邊的圓標示−，兩圓一樣大，直徑都標示3 cm。兩圓心的水平距離標示20 cm。",
+         "file": "data/exams/figures-science/ast-phy-109/f29a.png",
+         "width": 715,
+         "height": 157,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           106,
+           693,
+           314,
+           741
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 30,
+       "label": "二、4",
+       "type": "constructed",
+       "field": "physics",
+       "stem": "根據平行板電極與圓柱電極的實驗，推論並畫出一個圓柱形與一條長條形金屬電極之間的電力線分布情形（圓柱形與長條形金屬電極相距20公分，左邊長條形金屬為正極、右邊圓柱形金屬為負極，相對位置的俯視圖，如圖14所示）。（2分）\n[[FIG:1]]",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "phy_electrostatics"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [
+        {
+         "id": "f30a",
+         "label": "圖14",
+         "kind": "diagram",
+         "alt": "俯視圖。左邊是直立的細長長方形，裡面由上到下標滿＋，長度標示30 cm。右邊是一個小圓，標示−，直徑標示3 cm，高度約在長條的中央。長條中心線到圓心的水平距離標示20 cm。",
+         "file": "data/exams/figures-science/ast-phy-109/f30a.png",
+         "width": 511,
+         "height": 375,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           346,
+           658,
+           496,
+           768
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [
+   "第 24 題題幹用「╳」表示磁力線射入紙面，改用一般的乘號「×」。"
+  ],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

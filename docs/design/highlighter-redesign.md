@@ -36,21 +36,21 @@
 
 ## 3. 導覽
 
-**桌機側邊欄 6 項**（可收合成圖示欄，記憶狀態沿用）：
+**桌機側邊欄 7 項**（第 6 項「基礎能力」與它的子項見 one-study.md §4.1）（可收合成圖示欄，記憶狀態沿用）：
 
 1. 首頁 `/`
 2. 學習聊天 `/chat`（學習助手 `/assistant` 在開關打開時是它的子項）
 3. 單字 `/words`（有到期的字時顯示數量）
 4. 題型練習：題庫練習 `/practice`、詞彙題、綜合測驗、文意選填、篇章結構、閱讀測驗、混合題
 5. 寫作：寫作練習 `/writing`、中譯英 `/translation`、英文作文 `/composition`、國寫範文（開關打開時）
-6. 歷屆試題：英文 `/exams`、數學 `/math`、社會 `/social`、自然 `/science`、模擬考 `/mock`（和頁面上的分頁同一份 `EXAM_TABS`，順序不會不同）
+6. 歷屆試題：英文 `/exams`、數學 `/math`、國文 `/chinese`、社會 `/social`、自然 `/science`、模擬考 `/mock`（和頁面上的分頁同一份 `EXAM_TABS`，順序不會不同）
 
 有子項的按一下展開，目前頁所在的那組自動展開。底部：帳號列（頭像、暱稱、AI 點數）與選單（設定、關於、主題、鍵盤快捷鍵）；未登入時是登入按鈕，主題等工具仍找得到。鍵盤、焦點與 aria 行為照現有標準。
 
 **手機底部 5 項**：首頁、聊天、單字、題型練習（`/practice`）、歷屆試題（`/exams`）。沒有「更多」。
 - 頂端列只有品牌（或返回）與頭像；頭像開選單：帳號、設定、關於、主題，學習助手開關打開時也在這裡。未登入時是「登入」與同一個選單鈕。
 - `/practice` 是題型練習的入口頁：六種題型＋難度，下面是「寫作」一組（中譯英、英文作文、寫作紀錄…）。
-- `/exams`、`/math`、`/social`、`/science`、`/mock` 頁首共用一列分頁（英文、數學、社會、自然、模擬考），桌機也有。
+- `/exams`、`/math`、`/chinese`、`/social`、`/science`、`/mock` 頁首共用一列分頁（英文、數學、國文、社會、自然、模擬考），桌機也有。
 - 對話裡（`/chat/:id`）不顯示底部導覽，左上返回對話列表。
 - **每一個既有頁面都要到得了**，測試要列舉 `PAGES` 逐一驗證。
 
@@ -78,7 +78,7 @@
 
 | 要做的事 | 用 | 重點 |
 | --- | --- | --- |
-| 頁首 | `PageHeader`（`ModulePage.tsx`）：`page, actions, tabs, summary` | 說明 30 字以內顯示一行，更長自動收進「說明」；`summary={null}` 就沒有。`/exams`、`/math`、`/social`、`/science`、`/mock` 自動帶 `ExamTabs`，不要自己再放 |
+| 頁首 | `PageHeader`（`ModulePage.tsx`）：`page, actions, tabs, summary` | 說明 30 字以內顯示一行，更長自動收進「說明」；`summary={null}` 就沒有。`/exams`、`/math`、`/chinese`、`/social`、`/science`、`/mock` 自動帶 `ExamTabs`，不要自己再放 |
 | 一段內容 | `Section`（`Card.tsx`）：`title, aside, note, divided, level` | 段與段之間一條線；頁面第一段給 `divided={false}` |
 | 同類的東西一列一個 | `Rows`＋`Row`：`to, title, note, end, start` | 考卷、題型、批改紀錄。整列是連結時給 `to`；`end` 放進度或分數。分組標題用 `rowsGroupCls` |
 | 淡底小區塊 | `Card variant="callout"` 或 `calloutCls` | 空白狀態、出處。一頁兩三塊就好，不要排成牆 |

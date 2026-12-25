@@ -1,0 +1,423 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-105",
+ "note": "本站自撰詳解。solver_a：撰寫者只看題本影像解完全卷並先存檔的答案。solver_b：第二位解題者只看題本另行解題並先存檔的答案，存檔前未看詳解、solver_a 與官方答案。兩份存檔後才與官方選擇（填）題答案比對，全部一致。非選擇題只比對 solver_a 與 solver_b，也全部一致；示範作答與評分重點是本站自己寫的。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "對數方程式與真數條件",
+   "unit_tags": [
+    "exp_log",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.62,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：先寫出真數都要大於 $0$，再把對數方程式化成二次方程式。二次方程式的兩個根都要通過真數的檢查。\n\n**詳解**\n\n1. 真數條件：$a>0$、$x>0$、$a-x>0$，也就是 $0<x<a$。\n2. $\\log\\dfrac ax=\\log(a-x)$，所以 $\\dfrac ax=a-x$，整理得 $x^2-ax+a=0$。\n3. 有兩個相異實根：$a^2-4a>0$。因為 $a>0$，所以 $a>4$。\n4. $a>4$ 時，兩根的和是 $a>0$、積是 $a>0$，所以兩根都是正數；兩個正數加起來等於 $a$，所以每一個都小於 $a$，都符合真數條件。\n5. 選項中只有 $a=5$ 大於 $4$。\n\n**答案**：(5)\n\n**選項分析**\n\n- (1)(2)(3) 錯：$a=1$、$2$、$3$ 時 $a^2-4a$ 依序是 $-3$、$-4$、$-3$，都小於 $0$，沒有實數解。\n- (4) 錯：$a=4$ 時方程式是 $(x-2)^2=0$，只有 $x=2$ 一個解。\n- (5) 對：$a=5$ 時 $x=\\dfrac{5\\pm\\sqrt5}2$，約為 $3.62$ 和 $1.38$，都在 $0$ 和 $5$ 之間。\n\n**常見錯誤**\n\n- 把 $\\log a-\\log x$ 寫成 $\\log(a-x)$，以為等式永遠成立。相減的對數要合併成 $\\log\\dfrac ax$。\n- 選 (4)：把判別式等於 $0$ 也算成兩個解。題目要「兩相異」實數解，判別式要大於 $0$。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "廣義角的三角函數值比較",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.55,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$2.6\\pi$ 和 $0.6\\pi=108^\\circ$ 是同界角。先看正負號，再估大小。\n\n**詳解**\n\n1. $2.6\\pi-2\\pi=0.6\\pi=108^\\circ$，在第二象限，所以 $\\sin$ 為正，$\\cos$、$\\tan$ 為負。\n2. $\\cos108^\\circ=-\\sin18^\\circ$，約 $-0.31$；$\\sin108^\\circ=\\cos18^\\circ$，約 $0.95$。\n3. $\\cot\\theta=\\dfrac{\\cos\\theta}{\\sin\\theta}$，所以 $\\cot108^\\circ\\approx\\dfrac{-0.309}{0.951}\\approx-0.325$，和 $\\cos108^\\circ$ 只差約 $0.016$。\n\n**補充（現行課綱沒有的記號）**：$\\cot\\theta=\\dfrac1{\\tan\\theta}$、$\\sec\\theta=\\dfrac1{\\cos\\theta}$、$\\csc\\theta=\\dfrac1{\\sin\\theta}$。\n\n**答案**：(3)\n\n**選項分析**\n\n- (1) 錯：$\\sin108^\\circ\\approx0.95$，是正數，差很多。\n- (2) 錯：$\\tan108^\\circ=-\\tan72^\\circ\\approx-3.08$。\n- (3) 對：$\\cot108^\\circ\\approx-0.325$。\n- (4) 錯：$\\sec108^\\circ=\\dfrac1{\\cos108^\\circ}\\approx-3.24$。\n- (5) 錯：$\\csc108^\\circ=\\dfrac1{\\sin108^\\circ}\\approx1.05$，是正數。\n\n**快解**：不必算出數值。$\\sin108^\\circ$ 很接近 $1$，所以 $\\cot108^\\circ=\\dfrac{\\cos108^\\circ}{\\sin108^\\circ}$ 和 $\\cos108^\\circ$ 很接近。$\\tan108^\\circ$、$\\sec108^\\circ$ 都小於 $-1$，$\\sin108^\\circ$、$\\csc108^\\circ$ 都是正數，全部可以刪去。\n\n**常見錯誤**：把倒數和原來的數想成差不多，選了 (4)。$\\cos108^\\circ$ 的絕對值小於 $1$，取倒數後絕對值會大於 $1$，離得很遠。",
+   "answer_display": "(3)",
+   "check": {
+    "official": "3",
+    "solver_a": "3",
+    "solver_b": "3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "平面向量的內積",
+   "unit_tags": [
+    "vector_plane",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.51,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ 可以由三邊長求出，其他選項都能用 $\\overrightarrow{AB}$ 和 $\\overrightarrow{AC}$ 表示。\n\n**詳解**\n\n1. 由餘弦定理，$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{\\overline{AB}^2+\\overline{AC}^2-\\overline{BC}^2}2=\\dfrac{25+36-64}2=-\\dfrac32$。\n2. $\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=\\overline{AB}^2=25$。\n3. $\\overrightarrow{CB}=\\overrightarrow{AB}-\\overrightarrow{AC}$，所以 $\\overrightarrow{AB}\\cdot\\overrightarrow{CB}=25-\\left(-\\dfrac32\\right)=\\dfrac{53}2=26.5$。\n4. 反方向的向量，內積差一個負號。比較五個值，最大的是 $26.5$。\n\n**答案**：(4)\n\n**選項分析**\n\n- (1) 錯：內積是 $-1.5$（$\\angle A$ 是鈍角）。\n- (2) 錯：內積是 $1.5$。\n- (3) 錯：內積是 $-26.5$，是最小的。\n- (4) 對：內積是 $26.5$。\n- (5) 錯：內積是 $25$，比 $26.5$ 小。\n\n**快解（正射影）**：和 $\\overrightarrow{AB}$ 的內積，等於 $5$ 乘上該向量在 $\\overrightarrow{AB}$ 方向的有向投影長。$\\angle A$ 是鈍角，$C$ 在直線 $AB$ 上的垂足落在 $A$ 的外側，所以 $\\overrightarrow{CB}$ 的投影比 $\\overline{AB}$ 還長，內積比 $25$ 大。\n\n**常見錯誤**\n\n- 選 (5)：以為和自己同方向的內積一定最大。內積還要看長度，$\\overrightarrow{CB}$ 雖然方向有偏，但長度是 $8$。\n- 選 (3)：把 $\\angle B$ 當成 $\\overrightarrow{AB}$ 和 $\\overrightarrow{BC}$ 的夾角。兩個向量要從同一個起點看，它們的夾角是 $180^\\circ-\\angle B$，內積是負的。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "二次函數與直線相切",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.3,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：相切表示聯立後的二次方程式有重根，也就是判別式等於 $0$。求出 $a$、$b$ 的關係，再把切點坐標算出來。\n\n**詳解**\n\n1. 聯立：$ax^2+bx=ax+b$，即 $ax^2+(b-a)x-b=0$，其中 $a\\ne0$。\n2. 判別式 $=(b-a)^2+4ab=(a+b)^2$。相切時為 $0$，所以 $b=-a$。\n3. 代回得 $ax^2-2ax+a=0$，即 $a(x-1)^2=0$，切點的 $x$ 坐標是 $1$。\n4. $y=a\\cdot1+b=a+b=0$，切點是 $(1,0)$。\n\n**答案**：(1)\n\n**選項分析**\n\n- (1) 對：切點 $(1,0)$ 在 $x$ 軸上。\n- (2) 錯：切點的 $x$ 坐標是 $1$，不是 $0$。\n- (3)(4)(5) 錯：不論 $a$ 是正是負，切點都是 $(1,0)$。它在坐標軸上，不屬於任何象限。\n\n**快解（因式分解）**：$ax^2+bx-ax-b=(x-1)(ax+b)$，兩個交點的 $x$ 坐標是 $1$ 和 $-\\dfrac ba$。相切就是兩個相等，所以 $x=1$、$a+b=0$，切點的 $y$ 坐標 $a+b=0$。\n\n**常見錯誤**：約四成的考生選了 (5)，比選對的人還多。看到開口方向由 $a$ 決定，就以為切點的位置也要分 $a>0$ 和 $a<0$。要真的把 $b=-a$ 代進去求 $y$，會發現 $a$ 消掉了。",
+   "answer_display": "(1)",
+   "check": {
+    "official": "1",
+    "solver_a": "1",
+    "solver_b": "1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "平面方程式、點到平面的距離",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.61,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：平面上離原點最近的點，就是原點到平面的垂足，所以 $\\overrightarrow{OP}$ 是平面的法向量。先寫出平面方程式。\n\n**詳解**\n\n1. $\\overrightarrow{OP}=(2,2,1)$ 是平面 $E$ 的一個法向量，長度是 $3$。\n2. $E$ 通過 $P(2,2,1)$：$2(x-2)+2(y-2)+(z-1)=0$，即 $2x+2y+z=9$。\n3. 用方程式逐項檢查。\n\n**選項分析**\n\n- (1) 錯：法向量要和 $(2,2,1)$ 平行，$(1,-1,0)$ 不是它的倍數。其實 $(1,-1,0)\\cdot(2,2,1)=0$，它是和平面 $E$ 平行的向量。\n- (2) 對：從 $P$ 到 $(4,4,2)$ 的向量是 $(2,2,1)$，和 $E$ 垂直，所以 $P$ 也是 $(4,4,2)$ 到 $E$ 的垂足，是最近的點。\n- (3) 對：代入得 $0+0+9=9$，在平面上。\n- (4) 錯：距離是 $\\dfrac{|2\\cdot2+2\\cdot2-8-9|}{\\sqrt{2^2+2^2+1^2}}=\\dfrac93=3$。\n- (5) 錯：直線的方向向量是 $(2,2,-8)$，和法向量的內積是 $4+4-8=0$，所以直線和 $E$ 平行或在 $E$ 上。原點代入得 $0\\ne9$，不在 $E$ 上，因此直線和 $E$ 平行，不相交。\n\n**答案**：(2)(3)\n\n**驗算**：(5) 的直線平行於 $E$，線上每一點到 $E$ 的距離都相同。原點的距離是 $\\overline{OP}=3$，和 (4) 算出的 $3$ 一致。\n\n**常見錯誤**\n\n- (4) 忘了除以法向量的長度 $3$，直接寫成 $9$。\n- (5) 覺得空間中的直線和平面「總會碰到」。要先檢查方向向量和法向量的內積，內積是 $0$ 就不是只交一點的情形。",
+   "answer_display": "(2)(3)",
+   "check": {
+    "official": "2,3",
+    "solver_a": "2,3",
+    "solver_b": "2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "線性變換與二階方陣",
+   "unit_tags": [
+    "matrix"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.53,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$C$ 和 $A$、$D$ 和 $B$ 都對稱於原點，也就是 $C=-A$、$D=-B$。線性變換滿足 $M(-X)=-MX$，不必真的求出 $M$ 就能判斷。\n\n**詳解**\n\n1. 把點寫成行向量。$MA=B$，$MB=C=-A$。\n2. $M^2A=MB=-A$，$M^2B=M(-A)=-B$。$A$、$B$ 不平行，平面上的向量都能用它們組合，所以 $M^2=-I$。\n3. 用這兩點逐項檢查。\n\n**選項分析**\n\n- (1) 錯：鏡射做兩次會回到原位，$M^2$ 應該是 $I$，但這裡 $M^2=-I$。\n- (2) 對：左邊矩陣的兩行是 $A$、$B$，乘上 $M$ 後兩行變成 $B(3,2)$、$C(-3,2)$，就是右邊的矩陣。\n- (3) 對：$MC=M(-A)=-B=D$，$MD=M(-B)=-(-A)=A$。\n- (4) 錯：由 (2) 取行列式，$\\det M\\cdot12=12$，所以 $\\det M=1$。\n- (5) 對：$M^3=M^2M=-IM=-M$。\n\n**答案**：(2)(3)(5)\n\n**驗算（求出 $M$）**：$$M=\\begin{bmatrix}3&-3\\\\2&2\\end{bmatrix}\\begin{bmatrix}3&3\\\\-2&2\\end{bmatrix}^{-1}=\\begin{bmatrix}0&-\\frac32\\\\\\frac23&0\\end{bmatrix}$$ 代入 $A(3,-2)$ 得 $(3,2)$，代入 $B(3,2)$ 得 $(-3,2)$，正確；行列式是 $0-\\left(-\\dfrac32\\right)\\cdot\\dfrac23=1$。\n\n**常見錯誤**\n\n- (1)(4) 看到 $A$、$B$ 對稱於 $x$ 軸，就認為 $M$ 是鏡射、行列式是 $-1$。鏡射會把 $B$ 送回 $A$，但題目說 $B$ 送到 $C$。\n- 也不要以為 $M$ 是旋轉 $90^\\circ$。$M$ 不是旋轉矩陣，只是連做兩次剛好等於旋轉 $180^\\circ$。",
+   "answer_display": "(2)(3)(5)",
+   "check": {
+    "official": "2,3,5",
+    "solver_a": "2,3,5",
+    "solver_b": "2,3,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "等比數列的和、數列的極限",
+   "unit_tags": [
+    "sequence",
+    "limits_series"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.48,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$A$、$B$ 的位置各是一個等比級數的和。先寫出兩點的位置，再取平均得到 $c_n$ 的一般式。\n\n**詳解**\n\n1. 第 $n$ 秒時 $A$ 的位置：$1+\\dfrac12+\\cdots+\\dfrac1{2^{n-1}}=2-\\dfrac2{2^n}$。\n2. $B$ 往負向移動的總距離：$4+\\dfrac43+\\cdots+\\dfrac4{3^{n-1}}=6-\\dfrac6{3^n}$，所以 $B$ 的位置是 $8-6+\\dfrac6{3^n}=2+\\dfrac6{3^n}$。\n3. 中點：$c_n=\\dfrac12\\left(2-\\dfrac2{2^n}+2+\\dfrac6{3^n}\\right)=2-\\dfrac1{2^n}+\\dfrac3{3^n}$。\n\n**選項分析**\n\n- (1) 對：$c_1=2-\\dfrac12+1=\\dfrac52$。直接看也可以：第 $1$ 秒 $A$ 在 $1$、$B$ 在 $4$，中點是 $\\dfrac52$。\n- (2) 錯：$c_2=2-\\dfrac14+\\dfrac13=\\dfrac{25}{12}$，比 $c_1=\\dfrac{30}{12}$ 小。\n- (3) 錯：$c_3=2-\\dfrac18+\\dfrac19=\\dfrac{143}{72}$，$c_4=2-\\dfrac1{16}+\\dfrac1{27}=\\dfrac{853}{432}$。相鄰的差依序是 $-\\dfrac5{12}$、$-\\dfrac7{72}$、$-\\dfrac5{432}$，比值是 $\\dfrac7{30}$ 和 $\\dfrac5{42}$，不相等。\n- (4) 對：$\\dfrac1{2^n}$ 和 $\\dfrac3{3^n}$ 都趨近 $0$，所以 $\\displaystyle\\lim_{n\\to\\infty}c_n=2$。\n- (5) 錯：$c_{1000}-2=\\dfrac3{3^{1000}}-\\dfrac1{2^{1000}}$。因為 $\\left(\\dfrac32\\right)^{1000}>3$，所以 $\\dfrac3{3^{1000}}<\\dfrac1{2^{1000}}$，$c_{1000}<2$。\n\n**答案**：(1)(4)\n\n**常見錯誤**\n\n- (3) 認為 $A$、$B$ 的移動距離都是等比數列，中點每次的位移也會是等比數列。公比不同（$\\dfrac12$ 和 $\\dfrac13$）的兩個等比數列相加減，一般不會是等比數列。\n- (5) 看到 $c_1$、$c_2$ 都大於 $2$，就以為 $c_n$ 一直從上方接近 $2$。$c_3$ 已經小於 $2$ 了：$\\dfrac3{3^n}$ 變小得比 $\\dfrac1{2^n}$ 快，$n$ 大時由 $-\\dfrac1{2^n}$ 決定正負。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "fill",
+   "unit": "條件機率（擲銅板）",
+   "unit_tags": [
+    "probability",
+    "binomial"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.23,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：條件機率 $=\\dfrac{\\text{兩件事同時發生的機率}}{\\text{條件的機率}}$。「曾經出現過正面」就是至少一次正面，用「兩次都是反面」的反面來算比較快。\n\n**詳解**\n\n1. 設 $A$ 是「最初兩次至少一次正面」，$B$ 是「$8$ 次恰好 $3$ 次正面」。\n2. $P(A)=1-\\left(\\dfrac12\\right)^2=\\dfrac34$。在全部 $2^8=256$ 種結果中佔 $192$ 種。\n3. $B$ 有 $C^8_3=56$ 種。其中最初兩次都是反面的，$3$ 次正面都在後面 $6$ 次，有 $C^6_3=20$ 種。所以 $A$ 和 $B$ 同時發生的有 $56-20=36$ 種。\n4. $P(B\\mid A)=\\dfrac{36}{192}=\\dfrac3{16}$。\n\n**答案**：$\\dfrac3{16}$（⑧ 填 $3$，⑨ 填 $1$，⑩ 填 $6$）\n\n**驗算（直接分類）**：最初兩次剛好 $1$ 次正面，有 $2\\times C^6_2=30$ 種；剛好 $2$ 次正面，有 $1\\times C^6_1=6$ 種。合計 $36$ 種，和上面相同。\n\n**常見錯誤**\n\n- 忘了除以條件的機率，寫成 $\\dfrac{36}{256}=\\dfrac9{64}$。這是同時發生的機率，不是條件機率。\n- 把「曾經出現過正面」看成「剛好一次正面」或「第一次就是正面」。兩次都是正面也算在內。",
+   "answer_display": "$\\dfrac3{16}$",
+   "check": {
+    "official": {
+     "8-1": "3",
+     "8-2": "1",
+     "8-3": "6"
+    },
+    "solver_a": {
+     "8-1": "3",
+     "8-2": "1",
+     "8-3": "6"
+    },
+    "solver_b": {
+     "8-1": "3",
+     "8-2": "1",
+     "8-3": "6"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "空間向量的外積與三階行列式",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.72,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：這個行列式就是 $(\\overrightarrow u\\times\\overrightarrow v)\\cdot\\overrightarrow w$。又因為 $\\overrightarrow w$ 平行 $\\overrightarrow u\\times\\overrightarrow v$，可以設 $\\overrightarrow w=k(\\overrightarrow u\\times\\overrightarrow v)$，只剩一個未知數 $k$。\n\n**詳解**\n\n1. $\\overrightarrow u\\times\\overrightarrow v=(2\\cdot(-1)-3\\cdot0,\\ 3\\cdot1-1\\cdot(-1),\\ 1\\cdot0-2\\cdot1)=(-2,4,-2)$。\n2. 設 $\\overrightarrow w=k(-2,4,-2)$。把行列式對第三列展開，得 $-2x+4y-2z=-12$。\n3. 代入：$k\\left[(-2)^2+4^2+(-2)^2\\right]=24k=-12$，所以 $k=-\\dfrac12$。\n4. $\\overrightarrow w=-\\dfrac12(-2,4,-2)=(1,-2,1)$。\n\n**答案**：$(1,-2,1)$（⑪ 填 $1$，⑫ 填 $-$，⑬ 填 $2$，⑭ 填 $1$）\n\n**驗算**：$-2\\cdot1+4\\cdot(-2)-2\\cdot1=-12$，符合。$\\overrightarrow w\\cdot\\overrightarrow u=1-4+3=0$、$\\overrightarrow w\\cdot\\overrightarrow v=1+0-1=0$，和 $\\overrightarrow u$、$\\overrightarrow v$ 都垂直，也符合。\n\n**常見錯誤**\n\n- 外積的第二個分量正負號寫反，得到 $(-2,-4,-2)$。算完用內積檢查是否和 $\\overrightarrow u$、$\\overrightarrow v$ 垂直，馬上能發現。\n- 行列式的值 $-12$ 只看成體積，取成 $12$。這裡要保留負號，否則方向會相反。",
+   "answer_display": "$(1,-2,1)$",
+   "check": {
+    "official": {
+     "9-1": "1",
+     "9-2": "-",
+     "9-3": "2",
+     "9-4": "1"
+    },
+    "solver_a": {
+     "9-1": "1",
+     "9-2": "-",
+     "9-3": "2",
+     "9-4": "1"
+    },
+    "solver_b": {
+     "9-1": "1",
+     "9-2": "-",
+     "9-3": "2",
+     "9-4": "1"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "複數平面上的距離",
+   "unit_tags": [
+    "complex_numbers"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.47,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：設 $z=x+yi$，條件只限制了虛部，所以 $z$ 在複數平面上是一條水平線。$|\\sqrt7+8i-z|$ 是點 $\\sqrt7+8i$ 到 $z$ 的距離，最小值就是點到這條線的距離。\n\n**詳解**\n\n1. 設 $z=x+yi$（$x$、$y$ 為實數），$z-\\overline z=2yi=-3i$，所以 $y=-\\dfrac32$，$x$ 可以是任意實數。\n2. $\\sqrt7+8i-z=(\\sqrt7-x)+\\left(8+\\dfrac32\\right)i=(\\sqrt7-x)+\\dfrac{19}2i$。\n3. 絕對值是 $\\sqrt{(\\sqrt7-x)^2+\\left(\\dfrac{19}2\\right)^2}\\ge\\dfrac{19}2$，在 $x=\\sqrt7$ 時等號成立。\n4. 最小值是 $\\dfrac{19}2$。\n\n**答案**：$\\dfrac{19}2$（⑮ 填 $1$，⑯ 填 $9$，⑰ 填 $2$）\n\n**快解（看圖）**：$z$ 在水平線 $y=-\\dfrac32$ 上，點 $(\\sqrt7,8)$ 到這條線的鉛直距離是 $8-\\left(-\\dfrac32\\right)=\\dfrac{19}2$。$\\sqrt7$ 不影響答案。\n\n**常見錯誤**\n\n- 把 $z-\\overline z$ 算成 $yi$，得到 $y=-3$、答案 $11$。實部消掉後剩下的是 $2yi$。\n- 負號沒處理好，算成 $8-\\dfrac32=\\dfrac{13}2$。直線在實軸下方，點在實軸上方，距離要相加。",
+   "answer_display": "$\\dfrac{19}2$",
+   "check": {
+    "official": {
+     "10-1": "1",
+     "10-2": "9",
+     "10-3": "2"
+    },
+    "solver_a": {
+     "10-1": "1",
+     "10-2": "9",
+     "10-3": "2"
+    },
+    "solver_b": {
+     "10-1": "1",
+     "10-2": "9",
+     "10-3": "2"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "期望值（指針轉動的狀態變化）",
+   "unit_tags": [
+    "probability",
+    "random_variable"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.45,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：和的期望值等於各次期望值的和。每次停的標號只有 $0$ 或 $1$，所以每次的期望值就是「停在 $1$ 的機率」。只要依序求出三次停在 $1$ 的機率。\n\n**詳解**\n\n1. 設 $p_n$ 是第 $n$ 次停在 $1$ 的機率，遊戲前停在 $1$，$p_0=1$。\n2. 要停在 $1$，可以是上次在 $1$ 而留下，或上次在 $0$ 而換過來，所以 $p_{n+1}=\\dfrac14p_n+\\dfrac34(1-p_n)$。\n3. $p_1=\\dfrac14$。\n4. $p_2=\\dfrac14\\cdot\\dfrac14+\\dfrac34\\cdot\\dfrac34=\\dfrac{10}{16}=\\dfrac58$。\n5. $p_3=\\dfrac14\\cdot\\dfrac58+\\dfrac34\\cdot\\dfrac38=\\dfrac{14}{32}=\\dfrac7{16}$。\n6. 期望值 $=p_1+p_2+p_3=\\dfrac4{16}+\\dfrac{10}{16}+\\dfrac7{16}=\\dfrac{21}{16}$。\n\n**答案**：$\\dfrac{21}{16}$（⑱ 填 $2$，⑲ 填 $1$，⑳ 填 $1$，㉑ 填 $6$）\n\n**驗算（列出 8 種情形，機率的分母都是 $64$）**\n\n- 和為 $3$：$111$ 的分子是 $1$。\n- 和為 $2$：$110$ 是 $3$、$101$ 是 $9$、$011$ 是 $9$，合計 $21$。\n- 和為 $1$：$100$ 是 $3$、$010$ 是 $27$、$001$ 是 $9$，合計 $39$。\n- 和為 $0$：$000$ 是 $3$。\n\n分子總和 $1+21+39+3=64$。期望值 $=\\dfrac{3\\cdot1+2\\cdot21+1\\cdot39}{64}=\\dfrac{84}{64}=\\dfrac{21}{16}$，相同。\n\n**常見錯誤**\n\n- 把三次當成獨立，每次都用 $\\dfrac14$，得到 $\\dfrac34$。$\\dfrac14$ 是「和上一次相同」的機率，不是「停在 $1$」的機率。\n- 把遊戲前的 $1$ 也加進去，得到 $\\dfrac{37}{16}$。題目只計算轉動後的三次。",
+   "answer_display": "$\\dfrac{21}{16}$",
+   "check": {
+    "official": {
+     "11-1": "2",
+     "11-2": "1",
+     "11-3": "1",
+     "11-4": "6"
+    },
+    "solver_a": {
+     "11-1": "2",
+     "11-2": "1",
+     "11-3": "1",
+     "11-4": "6"
+    },
+    "solver_b": {
+     "11-1": "2",
+     "11-2": "1",
+     "11-3": "1",
+     "11-4": "6"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "圓的切線長（旁切圓）",
+   "unit_tags": [
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：從圓外一點到圓的兩條切線段等長。$A$、$B$、$C$ 三個點各用一次。\n\n**詳解**\n\n1. 由 $B$ 作的兩條切線段等長：$\\overline{BD}=\\overline{BF}=x$。\n2. $D$ 在 $\\overline{BC}$ 上，所以 $\\overline{CD}=\\overline{BC}-\\overline{BD}=4-x$。\n3. 由 $C$ 作的兩條切線段等長：$\\overline{CE}=\\overline{CD}=4-x$。$C$ 在 $A$、$E$ 之間，所以 $\\overline{AE}=5+(4-x)=9-x$。\n4. $B$ 在 $A$、$F$ 之間，所以 $\\overline{AF}=6+x$。由 $A$ 作的兩條切線段等長：$9-x=6+x$，得 $x=\\dfrac32$。\n\n**答案**：$\\overline{BD}=x$，$\\overline{CD}=4-x$，$\\overline{AE}=9-x$（或 $6+x$），$x=\\dfrac32$\n\n**驗算**：$\\overline{AE}=\\overline{AF}=\\dfrac{15}2$，剛好是三角形周長 $4+5+6=15$ 的一半。因為 $\\overline{AE}+\\overline{AF}=(5+\\overline{CD})+(6+\\overline{BD})=5+6+4=15$。\n\n**本站示範作答**：圓外一點到圓的兩切線段等長，故 $\\overline{BD}=\\overline{BF}=x$，$\\overline{CD}=4-x$，$\\overline{CE}=\\overline{CD}=4-x$，$\\overline{AE}=\\overline{AC}+\\overline{CE}=9-x$。又 $\\overline{AF}=\\overline{AB}+\\overline{BF}=6+x$，且 $\\overline{AE}=\\overline{AF}$，所以 $9-x=6+x$，$x=\\dfrac32$。\n\n**常見錯誤**\n\n- 把圓當成三角形的內切圓，寫成 $\\overline{AE}=5-\\overline{CE}$。圖上的圓在三角形外面，$E$ 在 $\\overline{AC}$ 的延長線上，要用加的。\n- 只寫 $\\overline{AE}=\\overline{AF}=6+x$ 就停下來。用 $6+x$ 表示 $\\overline{AE}$ 也是正確的，但要求出 $x$，還需要從 $C$ 這一邊得到的 $\\overline{AE}=9-x$，兩式相等才能解。\n\n**評分重點（本站整理）**\n\n- 說明用到「圓外一點到圓的兩切線段等長」。\n- 正確寫出 $\\overline{BD}$、$\\overline{CD}$、$\\overline{AE}$（$\\overline{AE}$ 寫成 $9-x$ 或 $6+x$ 都對）。\n- 由 $\\overline{AE}=\\overline{AF}$（或同樣意思的式子）列式，求出 $x=\\dfrac32$。",
+   "answer_display": "$\\overline{BD}=x$，$\\overline{CD}=4-x$，$\\overline{AE}=9-x$（或 $6+x$），$x=\\dfrac32$",
+   "check": {
+    "official": null,
+    "solver_a": "BD=x、CD=4−x、AE=9−x；x=3/2",
+    "solver_b": "BD=x, CD=4−x, AE=6+x（亦=9−x）, x=3/2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "分點公式與向量的線性組合",
+   "unit_tags": [
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$D$ 在 $\\overline{BC}$ 上，由 (1) 知道 $\\overline{BD}:\\overline{CD}$，直接用分點公式。\n\n**詳解**\n\n1. 由 (1)，$\\overline{BD}=\\dfrac32$、$\\overline{CD}=4-\\dfrac32=\\dfrac52$，所以 $\\overline{BD}:\\overline{CD}=3:5$。\n2. $\\overrightarrow{BD}=\\dfrac38\\overrightarrow{BC}=\\dfrac38(\\overrightarrow{AC}-\\overrightarrow{AB})$。\n3. $\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BD}=\\dfrac58\\overrightarrow{AB}+\\dfrac38\\overrightarrow{AC}$。\n4. $\\overrightarrow{AB}$ 和 $\\overrightarrow{AC}$ 不平行，表示法只有一種，所以 $\\alpha=\\dfrac58$、$\\beta=\\dfrac38$。\n\n**答案**：$\\alpha=\\dfrac58,\\ \\beta=\\dfrac38$\n\n**驗算**：$\\alpha+\\beta=1$，符合 $D$ 在直線 $BC$ 上。$D$ 離 $B$ 比較近，所以 $\\overrightarrow{AB}$ 的係數比較大，也合理。\n\n**本站示範作答**：由 (1)，$\\overline{BD}:\\overline{CD}=\\dfrac32:\\dfrac52=3:5$，$D$ 在 $\\overline{BC}$ 上，由分點公式 $\\overrightarrow{AD}=\\dfrac{5\\overrightarrow{AB}+3\\overrightarrow{AC}}8=\\dfrac58\\overrightarrow{AB}+\\dfrac38\\overrightarrow{AC}$。因為 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 不平行，所以 $\\alpha=\\dfrac58$、$\\beta=\\dfrac38$。\n\n**常見錯誤**\n\n- 分點公式的比例放反，寫成 $\\alpha=\\dfrac38$、$\\beta=\\dfrac58$。$\\overrightarrow{AB}$ 要乘上「對面那一段」$\\overline{CD}$ 的比例。\n- 以為 $D$ 是角平分線和 $\\overline{BC}$ 的交點，用 $\\overline{AB}:\\overline{AC}=6:5$ 去分。$D$ 是切點，$A$、$D$、圓心 $O$ 並不在一直線上。\n\n**評分重點（本站整理）**\n\n- 用 (1) 的結果求出 $\\overline{BD}:\\overline{CD}=3:5$。\n- 正確使用分點公式，或寫成 $\\overrightarrow{AB}+\\dfrac38\\overrightarrow{BC}$ 再整理。\n- 得到 $\\alpha=\\dfrac58$、$\\beta=\\dfrac38$。",
+   "answer_display": "$\\alpha=\\dfrac58,\\ \\beta=\\dfrac38$",
+   "check": {
+    "official": null,
+    "solver_a": "α=5/8、β=3/8",
+    "solver_b": "α=5/8, β=3/8",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "三次函數的圖形與最高次項係數",
+   "unit_tags": [
+    "polynomial",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$x=2$ 在區間 $0\\le x\\le3$ 的內部，又是最大值發生的地方，所以圖形在這裡是一個「山頂」，碰到直線 $y=12$ 之後往下彎。\n\n**詳解**\n\n1. $f(0)=f(2)=12$，在 $0\\le x\\le3$ 之中其他地方都有 $f(x)<12$。\n2. 從 $(0,12)$ 出發，圖形先往下，到 $0$ 和 $2$ 之間某一點的最低處，再往上回到 $(2,12)$。\n3. $(2,12)$ 是局部最高點，$f'(2)=0$，之後到 $x=3$ 一路往下。\n4. 三次函數的 $f'(x)$ 是二次式，最多兩個實根：一個在 $0$ 和 $2$ 之間（局部最低點），另一個是 $2$（局部最高點）。所以 $x>2$ 之後不會再轉彎，圖形會一直往右下方走，$x$ 很大時 $f(x)$ 是很大的負數。\n5. 三次函數往右走到底是由最高次項 $ax^3$ 決定，往右下方走表示 $a<0$。\n\n**圖形畫法**（在答案卷上畫這條曲線）\n\n- 坐標軸：$x$ 軸標出 $2$ 和 $3$，$y$ 軸標出 $12$。畫一條水平虛線 $y=12$ 幫助對齊。\n- 描出並標示兩個點 $(0,12)$ 和 $(2,12)$，都在虛線上。\n- $0<x<2$：曲線從 $(0,12)$ 直接往右下走（在起點不是平的），在 $0$ 和 $2$ 之間有一個平滑的最低點，再往上回到 $(2,12)$。\n- $x=2$：曲線和虛線相切，是平滑的山頂，不穿過虛線。\n- $2<x\\le3$：一路往右下，畫到 $x=3$。\n- 彎曲方向：最低點附近凹口向上，$(2,12)$ 附近凹口向下，中間只改變一次。\n- 整條曲線在 $0\\le x\\le3$ 只有 $(0,12)$、$(2,12)$ 兩點碰到虛線，其他都在虛線下方。\n- 題目問的是「可能的」圖形，最低點的高度不必準確，也不用標出和 $x$ 軸的交點。\n\n**答案**：圖形由 $(0,12)$ 先降後升，在 $(2,12)$ 和直線 $y=12$ 相切，再一路下降；$a<0$\n\n**另解（用因式說明）**：$f(x)-12$ 有根 $0$，而且在 $x=2$ 碰到 $0$ 卻不變號，所以 $2$ 是二重根，$f(x)-12=ax(x-2)^2$。在 $0<x<3$、$x\\ne2$ 時 $x(x-2)^2>0$，但 $f(x)-12<0$，所以 $a<0$。\n\n**驗算（做完 (2) 再回來看）**：由另解的式子，$f'(x)=a(x-2)(3x-2)$，所以最低點一定在 $x=\\dfrac23$。(2) 會求出 $a=-12$，這時 $f\\left(\\dfrac23\\right)=-\\dfrac{20}9$、$f(3)=-24$，圖形的確是先降、後升、再降。想畫得準，可以描 $(0,12)$、$\\left(\\dfrac23,-\\dfrac{20}9\\right)$、$(1,0)$、$\\left(\\dfrac43,\\dfrac{44}9\\right)$、$(2,12)$、$(3,-24)$，其中 $\\left(\\dfrac43,\\dfrac{44}9\\right)$ 是反曲點。\n\n**本站示範作答**：（圖：曲線由 $(0,12)$ 下降，在 $0$ 與 $2$ 之間達到局部最低點後上升，在 $(2,12)$ 達到局部最高點，再下降到 $x=3$。）因為 $f'(x)$ 是二次式，最多兩個實根，已經用在兩個局部極值點上，所以 $x>2$ 時 $f(x)$ 一直遞減。三次函數向右持續下降，故最高次項係數 $a$ 為負。\n\n**常見錯誤**\n\n- 把 $(2,12)$ 畫成尖角，或畫成穿過 $y=12$ 繼續往上。多項式的圖形是平滑的，而且 $12$ 是最大值，不能超過。\n- 只因為「最大值是正的」就說 $a$ 為正。$a$ 的正負要由圖形往右的走向判斷。\n- 把 $x=0$ 也當成 $f'(0)=0$。$x=0$ 是區間的端點，最大值發生在端點時，微分不必是 $0$。\n\n**評分重點（本站整理）**\n\n- 圖上標出 $(0,12)$ 和 $(2,12)$。\n- 圖形先降後升再降，在 $(2,12)$ 是平滑的最高點，且在 $0\\le x\\le3$ 沒有超過 $12$。\n- 由 $x>2$ 之後持續下降（或由 $ax(x-2)^2<0$）說明 $a$ 為負。",
+   "answer_display": "$a<0$（圖形畫法見詳解）",
+   "check": {
+    "official": null,
+    "solver_a": "a<0（圖形在 x=0、x=2 達到高度 12，其餘在 0≤x≤3 都低於 12）",
+    "solver_b": "a<0（負）；圖形由 (0,12) 下降再上升，在 (2,12) 與 y=12 相切，之後下降",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "多項式的重根、積分與微分的關係",
+   "unit_tags": [
+    "equation_roots",
+    "derivative_apps",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：由 (1)，$f(x)-12$ 在 $x=0$ 和 $x=2$ 都是 $0$，而且 $x=2$ 是最高點，所以是二重根。另外由積分的條件得 $G'(x)=f(x)$，$G$ 在 $x=1$ 有極值就表示 $f(1)=0$。\n\n**詳解**\n\n1. $f(0)-12=0$、$f(2)-12=0$，所以 $x=0$ 和 $x=2$ 是 $f(x)-12=0$ 的根。\n2. $x=2$ 在區間的內部，是局部最大值，所以 $f'(2)=0$。$f(x)-12$ 和它的導函數在 $x=2$ 都是 $0$，$x=2$ 是重根。\n3. $f(x)-12$ 是三次多項式，最多三個根（重根重複計算），所以 $x=0$ 是單根、$x=2$ 是二重根，沒有別的根：$f(x)-12=ax(x-2)^2$。\n4. 由 $\\displaystyle\\int_0^xf(t)\\,dt=G(x)-G(0)=G(x)$（$x\\ge0$）及微積分基本定理，$G'(x)=f(x)$。\n5. 多項式 $G(x)$ 在 $x=1$ 有極值，所以 $G'(1)=f(1)=0$。\n6. $f(1)=a\\cdot1\\cdot(1-2)^2+12=a+12=0$，得 $a=-12$。\n\n**答案**：實數解為 $x=0$ 和 $x=2$（二重根）；$a=-12$\n\n**驗算**：$a=-12<0$，和 (1) 一致。$f(x)=-12x(x-2)^2+12=-12(x-1)(x^2-3x+1)$，$f$ 在 $x=1$ 由負變正，所以 $G$ 在 $x=1$ 真的有極值（局部最小）。\n\n**本站示範作答**：$f(0)=f(2)=12$，且 $x=2$ 為區間內部的最大值發生處，故 $f'(2)=0$，$x=2$ 為 $f(x)-12=0$ 的重根。$f(x)-12$ 為三次式，所以實數解為 $x=0$ 與 $x=2$（二重根），$f(x)-12=ax(x-2)^2$。又 $G'(x)=f(x)$，$G$ 在 $x=1$ 有極值，故 $f(1)=0$，$a+12=0$，$a=-12$。\n\n**常見錯誤**\n\n- 只寫 $x=0$、$x=2$，沒有標出 $2$ 是二重根；或寫成 $f(x)-12=ax(x-2)$，次數不對。\n- 把「$G$ 在 $x=1$ 有極值」用成 $f'(1)=0$。$G$ 的導函數是 $f$，所以是 $f(1)=0$。\n- 寫成 $f(1)=12$ 或忘了加回 $12$，得到 $a=0$。\n\n**評分重點（本站整理）**\n\n- 求出兩個根，說明 $x=2$ 是二重根的理由。\n- 寫出 $f(x)=ax(x-2)^2+12$。\n- 說明 $G'(x)=f(x)$，由 $G$ 在 $x=1$ 有極值得到 $f(1)=0$。\n- 求出 $a=-12$。",
+   "answer_display": "$x=0$、$x=2$（二重根）；$a=-12$",
+   "check": {
+    "official": null,
+    "solver_a": "x=0、x=2（二重根）；a=−12",
+    "solver_b": "x=0（單根）、x=2（二重根）；a=−12",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "多項式的積分與閉區間上的最小值",
+   "unit_tags": [
+    "integrals",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：在閉區間求最小值，要比較「區間內 $G'(x)=0$ 的點」和「兩個端點」。先把 $f(x)$ 積分得到 $G(x)$。\n\n**詳解**\n\n1. 由 (2)，$f(x)=-12x(x-2)^2+12=-12x^3+48x^2-48x+12$。\n2. $G'(x)=f(x)$ 且 $G(0)=0$，所以 $G(x)=-3x^4+16x^3-24x^2+12x$。\n3. $f(1)=0$，提出 $(x-1)$：$f(x)=-12(x-1)(x^2-3x+1)$。根為 $x=1$ 和 $x=\\dfrac{3\\pm\\sqrt5}2$，在 $0\\le x\\le2$ 之中的是 $r=\\dfrac{3-\\sqrt5}2\\approx0.38$ 和 $1$。\n4. 看 $f$ 的正負，也就是 $G$ 的增減：\n   - $0\\le x<r$：$f(x)>0$，$G$ 遞增。\n   - $r<x<1$：$f(x)<0$，$G$ 遞減。\n   - $1<x\\le2$：$f(x)>0$，$G$ 遞增。\n5. 所以最小值只可能在 $x=0$ 或 $x=1$。$G(0)=0$，$G(1)=-3+16-24+12=1$。\n6. 比較得最小值是 $G(0)=0$。\n\n**答案**：$0$（發生在 $x=0$）\n\n**驗算**：$G(2)=-48+128-96+24=8$。用積分檢查：$\\displaystyle\\int_0^1f(x)\\,dx=-3+16-24+12=1$，是正數，所以 $G(1)$ 確實比 $G(0)$ 大。\n\n**本站示範作答**：$f(x)=-12x^3+48x^2-48x+12$，$G(0)=0$，故 $G(x)=-3x^4+16x^3-24x^2+12x$。$G'(x)=f(x)=-12(x-1)(x^2-3x+1)$，在 $0\\le x\\le2$ 的根為 $r=\\dfrac{3-\\sqrt5}2$ 與 $1$。$G$ 在 $[0,r]$ 遞增、$[r,1]$ 遞減、$[1,2]$ 遞增，所以最小值為 $G(0)$ 與 $G(1)$ 中較小者。$G(0)=0$、$G(1)=1$，故最小值為 $0$。\n\n**常見錯誤**\n\n- 看到 $G$ 在 $x=1$ 有局部最小值，就答 $G(1)=1$。局部最小不一定是整個區間的最小，端點一定要一起比較。\n- 積分時忘了用 $G(0)=0$ 決定常數，或漏掉 $f(x)$ 的常數項 $12$，少了 $12x$。\n- 求出 $r=\\dfrac{3-\\sqrt5}2$ 後硬代進四次式。這一點是局部最大，看增減就知道不用算。\n\n**評分重點（本站整理）**\n\n- 寫出 $f(x)$ 的展開式並正確積分，用 $G(0)=0$ 得到 $G(x)$。\n- 找出 $0\\le x\\le2$ 之中 $f(x)=0$ 的點，並判斷增減（或說明哪些點要比較）。\n- 比較端點和 $x=1$ 的函數值。\n- 得到最小值 $0$。",
+   "answer_display": "$0$（發生在 $x=0$）",
+   "check": {
+    "official": null,
+    "solver_a": "0（在 x=0）",
+    "solver_b": "0（在 x=0）",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

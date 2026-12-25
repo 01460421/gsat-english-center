@@ -3,7 +3,7 @@
  * 讀寫都包 try/catch，理由同 features/exams/attempt.ts 檔頭。
  */
 import { scoreSocialPaper } from '@gsat/shared';
-import { AttemptStore, createAttempt, isEmptyAnswer, parseAttempt, type AttemptMode, type AttemptPersistence, type AttemptState } from '../exams/attempt';
+import { AttemptStore, clearStoredAttempt, createAttempt, isEmptyAnswer, localAttemptPersistence, type AttemptMode, type AttemptState } from '../exams/attempt';
 import type { SocialPaper } from './data';
 
 export function socialAttemptKey(paperId: string): string {
@@ -11,24 +11,10 @@ export function socialAttemptKey(paperId: string): string {
 }
 
 export function loadSocialAttempt(paperId: string): AttemptState | null {
-  try {
-    const text = window.localStorage.getItem(socialAttemptKey(paperId));
-    return text === null ? null : parseAttempt(JSON.parse(text), paperId);
-  } catch {
-    return null;
-  }
+  return socialAttemptPersistence.load(paperId);
 }
 
-export const socialAttemptPersistence: AttemptPersistence = {
-  save(state) {
-    try {
-      window.localStorage.setItem(socialAttemptKey(state.examId), JSON.stringify(state));
-      return true;
-    } catch {
-      return false;
-    }
-  },
-};
+export const socialAttemptPersistence = localAttemptPersistence(socialAttemptKey);
 
 /** 非選擇題自我檢查勾了哪幾點：題目的鍵 → 勾選的序號。和作答分開存，不影響計分。 */
 export type SelfChecks = Readonly<Record<string, readonly number[]>>;
@@ -57,7 +43,7 @@ export function saveSelfCheck(attemptId: string, itemKey: string, checked: reado
   writeSelfChecks(attemptId, { ...loadSelfChecks(attemptId), [itemKey]: checked });
 }
 
-/** 依單元練習：所有單元共用一筆紀錄（一題可以屬於兩個單元），題目的鍵是「115-8」。 */
+/** 依主題挑歷屆題：所有主題共用一筆紀錄（一題可以屬於兩個主題），題目的鍵是「115-8」。 */
 export const UNIT_ATTEMPT_ID = 'social-units';
 
 export function openUnitAttempt(): AttemptStore {
@@ -65,29 +51,24 @@ export function openUnitAttempt(): AttemptStore {
   return new AttemptStore(saved ?? createAttempt(UNIT_ATTEMPT_ID, 'practice', null), true, socialAttemptPersistence);
 }
 
-/** 重做一個單元：只清這些題目的作答與自我檢查，其他單元不動。 */
-export function resetUnitItems(store: AttemptStore, keys: readonly string[]): AttemptStore {
+/** 重做一個主題：只清這些題目的作答與自我檢查，其他主題不動。從儲存裡最新的改，另一個分頁剛寫的不會被蓋掉。 */
+export function resetUnitItems(store: AttemptStore, keys: readonly string[]): void {
   const drop = new Set(keys);
-  const keep = <T>(record: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(record).filter(([k]) => !drop.has(k)));
-  const s = store.getState();
-  const next = { ...s, answers: keep(s.answers), revealed: s.revealed.filter((k) => !drop.has(k)), updatedAt: new Date().toISOString() };
-  writeSelfChecks(UNIT_ATTEMPT_ID, keep(loadSelfChecks(UNIT_ATTEMPT_ID)));
-  return new AttemptStore(next, socialAttemptPersistence.save(next), socialAttemptPersistence);
+  writeSelfChecks(UNIT_ATTEMPT_ID, Object.fromEntries(Object.entries(loadSelfChecks(UNIT_ATTEMPT_ID)).filter(([k]) => !drop.has(k))));
+  store.reset(keys);
 }
 
-export function clearSocialAttempt(paperId: string): void {
-  try {
-    window.localStorage.removeItem(socialAttemptKey(paperId));
-    window.localStorage.removeItem(selfCheckKey(paperId));
-  } catch {
-    // 刪不掉也無妨：下次開始作答會整筆覆寫。
-  }
+/** shown：畫面上那一次的 startedAt；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
+export function clearSocialAttempt(paperId: string, shown?: string): boolean {
+  return clearStoredAttempt(socialAttemptPersistence, paperId, shown, [selfCheckKey(paperId)]);
 }
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */
 export function submitSocialAttempt(store: AttemptStore, paper: SocialPaper, reason: 'manual' | 'timeout'): void {
-  const score = scoreSocialPaper(paper, store.getState().answers);
-  store.submit(reason, { earned: score.earned, autoMax: score.autoMax });
+  store.submit(reason, (answers) => {
+    const score = scoreSocialPaper(paper, answers);
+    return { earned: score.earned, autoMax: score.autoMax };
+  });
 }
 
 /** 列表頁的進度：作答中（已答幾題）或已交卷（單選得分）。 */

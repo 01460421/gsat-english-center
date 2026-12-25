@@ -1,8 +1,8 @@
 /**
  * 聊天裡的作答卡（docs/design/chat-teaching.md §3）：AI 只給題目代號，題幹、選項、答案都從站內公開資料讀出，對錯由程式批改。
  *
- * 選項是單選鈕樣式的按鈕：點一下就作答。方向鍵只移動焦點、不作答（原生 radio 的方向鍵會直接改選，等於一按就交卷），
- * 按 Enter 或空白鍵才作答。作答後選項用 aria-disabled 而不是 disabled，焦點留在原來的選項上。
+ * 先選，再按「對答案」（和考卷、題庫、單元家教一樣；手機誤觸不會直接交卷）。選項是單選鈕樣式的按鈕：方向鍵只移動焦點，
+ * 按 Enter 或空白鍵才選。作答後選項用 aria-disabled 而不是 disabled，焦點回到選的那一個選項。
  * 作答不寫進練習紀錄（理由見 useTeachAnswers.ts）。
  */
 import { prefersReducedMotion } from '../../../components/desktop/scroll';
@@ -81,12 +81,16 @@ function Placeholder({ answered }: { answered: boolean }) {
 function Options({
   item,
   chosen,
+  picked,
   disabled,
   labelledBy,
   onAnswer,
 }: {
   item: TeachItem;
+  /** 對過答案的。 */
   chosen: string | null;
+  /** 選了、還沒對答案的。 */
+  picked: string | null;
   disabled: boolean;
   labelledBy: string;
   onAnswer: (choice: string) => void;
@@ -118,15 +122,17 @@ function Options({
   return (
     <div role="radiogroup" aria-labelledby={labelledBy} onKeyDown={onKeyDown} className="-mx-3 grid gap-1">
       {letters.map((letter, i) => {
-        const checked = letter === chosen;
+        const checked = letter === (chosen ?? picked);
         const right = chosen !== null && letter === question.answer;
-        const wrong = checked && !right;
+        const wrong = chosen !== null && checked && !right;
         const tone = right ? 'bg-ok-soft text-ok' : wrong ? 'bg-bad-soft text-bad' : '';
         const bubble = right
           ? 'border-ok bg-ok text-bg'
           : wrong
             ? 'border-bad bg-bad text-bg'
-            : 'border-line-strong';
+            : checked
+              ? 'border-primary bg-primary text-on-primary'
+              : 'border-line-strong';
         return (
           <button
             key={letter}
@@ -179,6 +185,8 @@ function ReadyCard({
   const outcome = chosen === null ? null : scoreQuestion(question, chosen);
   const isRight = outcome?.kind === 'auto' && outcome.status === 'correct';
   const stemId = useId();
+  const [picked, setPicked] = useState<string | null>(null);
+  const [hint, setHint] = useState('');
   const [passageOpen, setPassageOpen] = useState(false);
   const [locate, setLocate] = useState<{ label: string; n: number } | null>(null);
   // 剛在這裡作答就直接展開解析；重新開啟舊對話時先收起來，不讓對話變得很長。
@@ -237,11 +245,41 @@ function ReadyCard({
         <div id={stemId} className={question.stem ? 'font-exam text-xl leading-relaxed wrap-anywhere lg:text-[1.375rem]' : 'font-semibold'}>
           {question.stem ? <RichText text={question.stem} variant="inline" lang="en" /> : `文章第 ${question.label} 格要填哪一個？`}
         </div>
-        {chosen === null && <p className="mt-1 text-meta text-muted">點選項就會對答案。</p>}
       </div>
 
       <div>
-        <Options item={item} chosen={chosen} disabled={disabled} labelledBy={stemId} onAnswer={onAnswer} />
+        <Options
+          item={item}
+          chosen={chosen}
+          picked={picked}
+          disabled={disabled}
+          labelledBy={stemId}
+          onAnswer={(letter) => {
+            setPicked(letter);
+            setHint('');
+          }}
+        />
+        {chosen === null && (
+          <div className="mt-3">
+            <button
+              type="button"
+              aria-disabled={disabled || undefined}
+              onClick={() => {
+                if (disabled) return;
+                if (picked === null) return setHint('還沒有選答案。');
+                // 按鈕馬上會消失：焦點回到選的那一個選項。
+                root.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus({ preventScroll: true });
+                onAnswer(picked);
+              }}
+              className={btn(current ? 'primary' : 'secondary', 'lg')}
+            >
+              對答案
+            </button>
+            <p role="status" className="mt-2 text-meta font-semibold text-bad empty:mt-0">
+              {hint}
+            </p>
+          </div>
+        )}
 
         {/* 一直留在畫面上，內容改變時螢幕閱讀器才會念。 */}
         <div role="status" className={chosen === null ? 'sr-only' : 'mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'} data-testid="teach-result">

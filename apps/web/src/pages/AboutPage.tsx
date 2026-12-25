@@ -50,13 +50,13 @@ const CREDITS: Credit[] = [
       <>
         大學入學考試中心 歷屆試題（
         <ExternalLink href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634">學科能力測驗</ExternalLink>、
-        <ExternalLink href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650">指定科目考試</ExternalLink>）
+        <ExternalLink href="https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650">指定科目考試</ExternalLink>、分科測驗）
       </>
     ),
-    usage: '歷屆試題庫、題型分析與單字的歷屆出現頻率。',
+    usage: '英文、數學、國文、社會、自然（含分科測驗與指定科目考試的數學、物理、化學、生物）的歷屆試題，題型分析與單字的歷屆出現頻率。',
     license:
       '依法令舉行之考試試題依著作權法第 9 條第 1 項第 5 款不得為著作權之標的。試題中引用的第三方文章、非選擇題評分原則與考生作文佳作仍屬原權利人，本站不轉載其全文。',
-    notice: '試題來源：大學入學考試中心 各學年度學科能力測驗、指定科目考試英文考科；出現頻率依歷屆試題統計（本站計算）',
+    notice: '試題來源：大學入學考試中心 各學年度學科能力測驗、分科測驗、指定科目考試；單字的出現頻率依英文考科歷屆試題統計（本站計算）',
   },
   {
     name: <ExternalLink href="https://github.com/skywind3000/ECDICT">ECDICT</ExternalLink>,
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <div className={pageBodyCls}>
         <SideSection title={`關於${APP_NAME}`}>
           <p>
-            {APP_NAME}是為台灣高中生打造的學測英文備考網頁 App，涵蓋單字、各題型練習、歷屆試題與模擬考。AI 功能（題庫出題與解析、中譯英與作文批改、手寫作文辨識）使用 Anthropic 的 Claude。
+            {APP_NAME}是為台灣高中生打造的學測備考網頁 App。英文涵蓋單字、各題型練習、歷屆試題與模擬考；數學、國文、社會、自然提供歷屆試題（包括分科測驗的數學、物理、化學、生物），可以整份作答或依主題挑歷屆題。「單元複習」把每一科分成單元，有重點、例題與分級練習；「今天的複習」排好上次沒做對的題和學過的單元。題庫出題與解析、中譯英與作文批改、手寫作文辨識使用外部的 AI 服務。
           </p>
           <p className="mt-3 text-meta text-muted">
             本站與大學入學考試中心沒有任何關係，也未經其授權或背書。「大考中心」「大學入學考試中心」「CEEC」為財團法人大學入學考試中心基金會的註冊商標。
@@ -144,7 +144,9 @@ export default function AboutPage() {
         <SideSection title="AI 生成內容">
           <ul className="space-y-2 [&>li]:ml-5 [&>li]:list-disc">
             <li>題庫練習的文章與題目由 AI 撰寫，不是原文轉載；閱讀測驗與部分混合題是參考事實資料寫成的，選文下方會列出參考資料。</li>
+            <li>單元複習的重點、例題與練習題由 AI 編寫，沒有經過老師審查。</li>
             <li>題庫的解析與全文中譯、中譯英與作文的 AI 批改評語、修正版與參考改寫由 AI 產生，僅供參考；AI 對事實的陳述可能有誤，重要資訊請再查證。</li>
+            <li>數學、國文、社會、自然歷屆試題的詳解、語譯與非選擇題的示範作答由 AI 撰寫，不是官方解答；有疑義的地方會在題目旁註明。</li>
             <li>發音使用瀏覽器內建的語音合成，聲音依你的裝置而定。</li>
           </ul>
         </SideSection>

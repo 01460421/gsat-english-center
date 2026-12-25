@@ -1,0 +1,1381 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "connectors",
+ "overview": "這個單元教你看出句子和句子之間的關係，並用對的字把關係說清楚。這些字課本常叫「轉承詞」或「轉折語」，除了「但是」，也包括因果、補充、舉例等關係。文章是一句接一句推進的，看懂 however、therefore、this 這些接縫，就能預測下一句會說什麼。綜合測驗、篇章結構、閱讀測驗和作文都用得到。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①綜合測驗：五年共 50 題，直接考轉折詞的有 4 題：112 年第 15 題 Despite（答對率 53%）、114 年第 15 題 thus（57%）、115 年第 11 題 it turns out（29%）和第 19 題 as such（31%）。101 到 110 年的 150 題裡有 21 題，考過 however、on the other hand、in other words、and yet 等，最難的是 109 年第 19 題 otherwise（16%）。115 年的兩題都放在句子中間，字也比較少見。另外，111 年第 16 題 other than（21%）考「除了……以外」。②篇章結構：每年 4 個空格，要靠指代、舉例、轉折詞和主題句找位置；115 年有 5 個選項、多一句用不到。③閱讀測驗：113 年第 46 題、114 年第 38 題要把一個句子放到適合的段落；112 到 115 年每年都有指涉題，例如 113 年第 44 題（27%）、114 年第 45 題（42%）。④中譯英：113 年考「除了……也……」，111 年考「不是……而是……」。",
+ "prerequisites": [
+  "分得出子句（有主詞和動詞）和片語；不熟的話，先看「句子結構」單元",
+  "知道 because、although、when 會帶出副詞子句；不熟的話，先看「子句與關係詞」單元",
+  "認得常見連接字的中文意思，例如 however、because、for example"
+ ],
+ "skills": [
+  {
+   "id": "relation",
+   "name": "判斷前後句的關係"
+  },
+  {
+   "id": "form",
+   "name": "連接詞、介系詞與連接副詞的用法"
+  },
+  {
+   "id": "contrast",
+   "name": "轉折與對比"
+  },
+  {
+   "id": "concession",
+   "name": "讓步"
+  },
+  {
+   "id": "cause",
+   "name": "原因、結果與目的"
+  },
+  {
+   "id": "addition",
+   "name": "補充與遞進"
+  },
+  {
+   "id": "restate",
+   "name": "舉例、換句話說與強調"
+  },
+  {
+   "id": "condition",
+   "name": "條件與替代"
+  },
+  {
+   "id": "sequence",
+   "name": "時間、順序與總結"
+  },
+  {
+   "id": "reference",
+   "name": "指代與重複的線索"
+  },
+  {
+   "id": "ordering",
+   "name": "還原句子順序"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先蓋住空格，看前後兩句的關係",
+   "body": "轉折詞不會創造關係，它只是把兩句原本就有的關係說出來。所以先不要看選項，先用中文說出後句和前句是什麼關係。",
+   "points": [
+    "第一步，把空格前一句和後一句各縮成幾個字。例：湯很難看／味道很好。",
+    "第二步，在中間填一個中文詞：但是、所以、而且、例如、也就是說。哪個最順？",
+    "第三步，看選項裡哪一個是這種關係，再檢查詞性和標點。",
+    "後句可能不只一句。空格在段落開頭時，要拿整個上一段和這一段比。",
+    "進階：關係要從事實判斷，不能只看正面或負面的字。The bus is slow. It is also crowded. 兩句都是缺點，方向相同，是補充，不是轉折。"
+   ],
+   "skill": "relation",
+   "figure": {
+    "src": "figures/connectors/relations.svg",
+    "alt": "五列例句，分別示範轉折、因果、補充、舉例、換句話說的前後句關係"
+   },
+   "table": {
+    "head": [
+     "中文試填",
+     "關係",
+     "代表字"
+    ],
+    "rows": [
+     [
+      "但是、不過",
+      "轉折",
+      "however、but、yet"
+     ],
+     [
+      "雖然、儘管",
+      "讓步",
+      "although、despite、even so"
+     ],
+     [
+      "所以、因此",
+      "結果",
+      "therefore、thus、as a result"
+     ],
+     [
+      "而且、此外",
+      "補充",
+      "moreover、in addition、besides"
+     ],
+     [
+      "例如",
+      "舉例",
+      "for example、for instance"
+     ],
+     [
+      "也就是說",
+      "換句話說",
+      "in other words、that is"
+     ],
+     [
+      "否則、除非",
+      "條件",
+      "otherwise、unless"
+     ],
+     [
+      "同時、後來",
+      "時間",
+      "meanwhile、eventually"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "同一個意思有三種接法",
+   "body": "although、despite、however 都能表示「雖然……但是」，後面的結構卻不同。意思對了還要看文法，這是最快的刪選項方法。「子句」是有主詞和動詞的一段，例如 it rained；「名詞」這裡也包括 the heavy rain 這種一整串的說法。",
+   "points": [
+    "連接詞（although、because、while、unless）後面接「主詞＋動詞」，並把兩個子句連成一句。",
+    "介系詞（despite、because of、due to）後面接名詞或 V-ing，不能直接接「主詞＋動詞」。",
+    "連接副詞（however、therefore、moreover）不能把兩個句子連成一句。前面要有句號或分號，後面通常有逗號。",
+    "however 可以移到句中：The plan, **however**, was too expensive. 讀題時把它搬回句首，關係就清楚了。",
+    "快速刪選項：兩個選項如果關係和詞性都一樣，例如 therefore 和 thus，單選題不可能兩個都對，可以先放一邊，看另外兩個。",
+    "進階：despite 要接子句時，用 despite the fact that＋主詞＋動詞。although、while、once、unless 後面的「主詞＋be 動詞」和主要子句同一個主詞時可以省略：**Although tired**, she kept working.（＝ Although she was tired）"
+   ],
+   "skill": "form",
+   "figure": {
+    "src": "figures/connectors/forms.svg",
+    "alt": "同一個意思的三個例句：連接詞接子句，介系詞接名詞，連接副詞另起一句"
+   },
+   "table": {
+    "head": [
+     "關係",
+     "連接詞＋子句",
+     "介系詞＋名詞",
+     "連接副詞，＋句子"
+    ],
+    "rows": [
+     [
+      "讓步／轉折",
+      "although、though、even though",
+      "despite、in spite of",
+      "however、nevertheless、even so"
+     ],
+     [
+      "原因",
+      "because、since、as",
+      "because of、due to、thanks to",
+      "（沒有直接對應的常用字）"
+     ],
+     [
+      "結果",
+      "so（對等連接詞）",
+      "—",
+      "therefore、thus、as a result"
+     ],
+     [
+      "對比",
+      "while、whereas",
+      "unlike、in contrast to",
+      "in contrast、on the other hand"
+     ],
+     [
+      "補充",
+      "and（對等連接詞）",
+      "besides、in addition to",
+      "besides、in addition、moreover"
+     ],
+     [
+      "條件",
+      "if、unless、as long as",
+      "without、in case of",
+      "otherwise"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "轉折與對比：五組字不能互換",
+   "body": "中文都可能翻成「相反」或「反而」，但這五組字問的是不同的問題。",
+   "points": [
+    "however：後句和你讀完前句的預期不同。最常用，範圍也最廣。",
+    "on the other hand：同一件事換一面看。兩面都成立，例如優點和缺點。",
+    "on the contrary：前句先否定一個說法（常有 not），後句說出相反的事實。",
+    "instead：前面有一個沒做、沒選的 A，後面是真的做了的 B。instead of、rather than 後面接的則是沒選的 A：She walked **rather than** wait for the bus.",
+    "進階：in contrast／by contrast 拿兩個不同的對象比：Cats sleep most of the day. **By contrast**, horses sleep only a few hours. 兩者都對，沒有誰反駁誰。"
+   ],
+   "skill": "contrast",
+   "figure": {
+    "src": "figures/connectors/contrast.svg",
+    "alt": "四組例句比較 however、on the other hand、on the contrary、instead 的用法"
+   },
+   "table": {
+    "head": [
+     "字詞",
+     "填入前先問",
+     "例子"
+    ],
+    "rows": [
+     [
+      "however",
+      "結果出乎預期嗎？",
+      "The exam was hard. **However**, everyone passed."
+     ],
+     [
+      "on the other hand",
+      "是同一件事的另一面嗎？",
+      "The job pays well. **On the other hand**, it leaves her no free time."
+     ],
+     [
+      "on the contrary",
+      "前句是在否定某個說法嗎？",
+      "The room was not cold. **On the contrary**, it was uncomfortably hot."
+     ],
+     [
+      "instead",
+      "有沒有「沒選的 A」？",
+      "She didn’t complain. **Instead**, she looked for a solution."
+     ],
+     [
+      "in contrast",
+      "是在比兩個對象嗎？",
+      "The north is green. The south, **in contrast**, is mostly desert."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "讓步：承認前面，但結論不受影響",
+   "body": "讓步是「我知道有這個不利條件，結果還是這樣」。重點永遠在主要子句那一邊。",
+   "points": [
+    "Although the shop is small, it sells everything. 作者真正想說的是東西很齊全。閱讀時，態度看主要子句。",
+    "even though 說的是**事實**（真的發燒了）；even if 說的是**假設或不確定的事**（就算發燒）。",
+    "nevertheless、nonetheless、even so 是連接副詞，意思是「儘管如此」，後句是在前句的不利條件下仍成立的事。",
+    "although 和 but 只留一個；although 和 still、yet（副詞）可以同時出現：Although it was late, she **still** called.",
+    "進階：while 放句首常等於 although：While the idea is good, it costs too much. 考題常考這個意思，不要只想到「當……時候」。"
+   ],
+   "skill": "concession",
+   "figure": null,
+   "table": {
+    "head": [
+     "字詞",
+     "後面接",
+     "例子"
+    ],
+    "rows": [
+     [
+      "although、though、even though",
+      "子句（事實）",
+      "Even though he had a fever, he went to work."
+     ],
+     [
+      "even if",
+      "子句（假設）",
+      "Even if it snows, the train will run."
+     ],
+     [
+      "despite、in spite of",
+      "名詞／V-ing",
+      "Despite losing the first set, she won the match."
+     ],
+     [
+      "nevertheless、even so",
+      "逗號＋完整句",
+      "The tickets were expensive. Even so, they sold out."
+     ],
+     [
+      "regardless of",
+      "名詞（不管……）",
+      "The park is open to all, regardless of age."
+     ],
+     [
+      "no matter＋wh-",
+      "子句",
+      "No matter how late it is, he answers every message."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "因果：先分清楚誰是原因",
+   "body": "because 後面是原因，therefore 後面是結果。中文可以隨意調換順序，英文要看清楚空格站在哪一邊。",
+   "points": [
+    "測試法：分別在兩句前面加「因為」和「所以」。空格後面那句是「所以」的，填 therefore、thus、as a result；是「因為」的，填 because、since。",
+    "句中逗號後的 for 可以表示「因為」：She walked quickly, **for** it was getting dark. 這個 for 是連接詞，後面有主詞和動詞。",
+    "thus 常放在動詞前或過去分詞前：The old bridge was **thus** closed. 後面接 V-ing 表示連帶的結果：The dam broke, **thus** flooding the valley.",
+    "so that 連在一起，後面有 can、could、will、would 時多半是目的「以便」；中間夾形容詞或副詞的 so … that 是「如此……以致於」：The box was **so** heavy **that** nobody could lift it.",
+    "after all 是「畢竟」，後面補上理由，方向和 as a result 相反：Be patient with her. **After all**, she is only four.",
+    "進階：時間先後不等於因果。The clock struck ten. The phone rang. 沒有證據時，不能填 as a result。"
+   ],
+   "skill": "cause",
+   "figure": null,
+   "table": {
+    "head": [
+     "空格後面是",
+     "用哪一類",
+     "例子"
+    ],
+    "rows": [
+     [
+      "原因（子句）",
+      "because、since、as、for",
+      "The road is closed because a tree has fallen."
+     ],
+     [
+      "原因（名詞）",
+      "because of、due to、owing to、thanks to",
+      "Thanks to the donation, the school has a new kitchen."
+     ],
+     [
+      "結果（完整句）",
+      "therefore、thus、as a result、consequently、for this reason",
+      "A tree has fallen. As a result, the road is closed."
+     ],
+     [
+      "目的",
+      "so that＋子句、in order to＋原形",
+      "She whispered so that the baby would not wake."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "補充：後句要和前句站在同一邊",
+   "body": "in addition、moreover、furthermore、besides 後面要有**新的資訊**，而且方向和前句相同。",
+   "points": [
+    "檢查法：兩句能不能放進同一張清單？例如「這間公寓的優點：離車站近、採光好」。能，才是補充。",
+    "moreover、furthermore 用在同一個論點的第二個理由，語氣比 also 重；also 最中性，常放在動詞前。",
+    "besides 當副詞是「此外」；當介系詞是「除了……還有」。except 是「除了……都」，把那一個排除。",
+    "更糟的一件事可以用 to make matters worse 或 worse still。",
+    "進階：後句如果只是把前句說得更白，沒有新資訊，要用 in other words；如果後句比前句更強、更進一步，用 in fact。"
+   ],
+   "skill": "addition",
+   "figure": null,
+   "table": {
+    "head": [
+     "字詞",
+     "意思",
+     "例子"
+    ],
+    "rows": [
+     [
+      "besides＋名詞",
+      "除了……還有（算進去）",
+      "Besides French, she speaks Thai.（兩種都會）"
+     ],
+     [
+      "except",
+      "除了……都（排除）",
+      "Everyone except Leo passed.（Leo 沒過）"
+     ],
+     [
+      "except for",
+      "整體如此，只有一點例外",
+      "The hall was silent except for the clock."
+     ],
+     [
+      "other than",
+      "除了……以外；不同於",
+      "The shop sells nothing other than tea."
+     ],
+     [
+      "as well as",
+      "以及；重點在前面的項目",
+      "The app shows bus times as well as prices."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "舉例、換句話說、強調：看後句變具體還是不變",
+   "body": "這三類的方向都和前句相同，最容易混在一起。分辨方法是看範圍大小。",
+   "points": [
+    "for example：前句是一般說法，後句是其中一個例子，範圍**變小**。",
+    "in other words、that is：前句和後句說的是同一件事，範圍**不變**，後句通常更白話。",
+    "in fact：後句補上更強的事實，或糾正一般人的想法。The hotel is old. **In fact**, it was built before the railway. indeed 用法相近，但只用來加強前句，不用來糾正。",
+    "in short、to sum up：前面是好幾點，後句把它們**合成一點**。",
+    "進階：such as 後面接名詞，不接完整句；for example 後面可以接完整句，也可以插在句中。"
+   ],
+   "skill": "restate",
+   "figure": {
+    "src": "figures/connectors/scope.svg",
+    "alt": "以沙漠動物為例，箭頭往下指向三個例子，往右指向同義說法，三個例子再合成一句"
+   },
+   "table": {
+    "head": [
+     "字詞",
+     "後句和前句比",
+     "例子"
+    ],
+    "rows": [
+     [
+      "for example",
+      "更小、更具體",
+      "Many cities reuse old buildings. For example, one former bank is now a library."
+     ],
+     [
+      "namely",
+      "前句只說有幾個或哪一類，後面直接說出是什麼",
+      "Only one student was late, namely Ben."
+     ],
+     [
+      "in other words",
+      "一樣大，換個說法",
+      "She is an only child. In other words, she has no brothers or sisters."
+     ],
+     [
+      "in fact",
+      "更強，或糾正想法",
+      "It looks like a fruit shop. In fact, it is a bakery."
+     ],
+     [
+      "in short",
+      "把很多點合成一點",
+      "It was cheap, quiet, and clean. In short, it was perfect."
+     ],
+     [
+      "especially／in particular",
+      "從一群裡挑出最突出的",
+      "Birds love this lake, especially in winter."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "條件：unless、otherwise、as long as",
+   "body": "這一組要注意肯定和否定。中文讀起來順，邏輯卻可能剛好相反。",
+   "points": [
+    "unless ＝ if … not（除非）：You can’t enter **unless** you have a ticket. ＝ You can’t enter **if** you **don’t** have a ticket.",
+    "otherwise 指「如果不這樣做」，後面是不這樣做的結果：Hurry up; **otherwise**, we’ll miss the train. 放在 would 和動詞中間時，意思是「要不是這樣，本來會……」：The ramp helps visitors who would **otherwise** have to turn back.（沒有坡道，他們就得折返）",
+    "as long as、provided that 是「只要」；in case 是「以防」，說的是事先準備。",
+    "條件句表示未來時，if、unless、as long as 後面用現在式：unless it **rains**，不寫 will rain。",
+    "進階：in case 和 if 不同。Take a coat **in case** it gets cold.（先帶著備用）／Put on a coat **if** it gets cold.（冷了才穿）"
+   ],
+   "skill": "condition",
+   "figure": null,
+   "table": {
+    "head": [
+     "字詞",
+     "中文",
+     "換句檢查"
+    ],
+    "rows": [
+     [
+      "unless",
+      "除非",
+      "改成 if … not，意思不變就對"
+     ],
+     [
+      "otherwise",
+      "否則",
+      "前面加「如果不這樣」，後句要是壞結果或另一種結果"
+     ],
+     [
+      "as long as",
+      "只要",
+      "改成 if，意思差不多就對"
+     ],
+     [
+      "in case",
+      "以防萬一",
+      "前面是現在先做的準備"
+     ],
+     [
+      "even if",
+      "就算",
+      "有沒有這個條件，結果都一樣"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "一個字有好幾個意思",
+   "body": "考題喜歡考常見字比較少見的意思。看到下面這些字，先看它後面接什麼、前後是什麼關係。",
+   "points": [
+    "while 後面是正在進行的背景動作時，是「當……時」；兩句做對比時，是「而」；放句首帶出一個優點或一個事實，再接相反的重點時，是「雖然」。",
+    "since 後面是過去的時間點，主要子句用完成式，是「自從」；後面是大家都知道的事，是「既然、因為」。",
+    "yet 放兩句中間是「但是」；放否定句是「還沒」，放問句句尾是「已經……了嗎」。",
+    "once 接子句是「一旦」；放在過去式動詞前後是「曾經」。",
+    "進階：however 後面緊接形容詞或副詞，沒有逗號，意思是「無論多麼」：However hard he tried, the door would not open."
+   ],
+   "skill": "relation",
+   "figure": null,
+   "table": {
+    "head": [
+     "字",
+     "意思一",
+     "意思二"
+    ],
+    "rows": [
+     [
+      "while",
+      "While I was cooking, the lights went out.（當……時）",
+      "Some shops close on Mondays, while others never close.（而）"
+     ],
+     [
+      "since",
+      "I have lived here since 2015.（自從）",
+      "Since you know the way, please lead us.（既然）"
+     ],
+     [
+      "as",
+      "As the sun rose, the fog cleared.（隨著、當）",
+      "As it was Sunday, the bank was closed.（因為）"
+     ],
+     [
+      "yet",
+      "It is a small shop, yet it is always full.（但是）",
+      "Has the mail come yet?（已經……了嗎）"
+     ],
+     [
+      "still",
+      "He is still asleep.（仍在）",
+      "The plan is risky. Still, it is worth trying.（儘管如此）"
+     ],
+     [
+      "once",
+      "Once you learn to swim, you never forget.（一旦）",
+      "This hall was once a factory.（曾經）"
+     ],
+     [
+      "for",
+      "We waited for an hour.（持續）",
+      "He stayed home, for he was ill.（因為，較正式）"
+     ],
+     [
+      "otherwise",
+      "Wear gloves; otherwise, your hands will hurt.（否則）",
+      "These books would otherwise be thrown away.（要不是這樣，本來會）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "時間、順序與總結",
+   "body": "時間詞告訴你這一句該放在前面還是後面，做篇章結構和句子排序時特別有用。",
+   "points": [
+    "起點：at first、initially、originally 多半暗示**後來改變了**，要往後找 but、now、today、later。",
+    "過程：then、next、afterward、meanwhile（同時）、since then（從那時到現在，常配完成式）。",
+    "終點：eventually、finally、in the end 表示經過一段時間才有結果；at last 帶有「等了好久終於」的心情。",
+    "列舉：first、second、another、still others、finally。看到 Another 或 Others，前面一定已經有第一個。",
+    "進階：in the end 是「最後結果是」，at the end of＋名詞是「在……的末尾」；at last 不等於 lastly（列舉的最後一點）。"
+   ],
+   "skill": "sequence",
+   "figure": null,
+   "table": {
+    "head": [
+     "看到",
+     "往哪裡找",
+     "找什麼"
+    ],
+    "rows": [
+     [
+      "at first、originally",
+      "後文",
+      "but、now、today，或不同的情況"
+     ],
+     [
+      "another、also、as well",
+      "前文",
+      "同一類的第一件事"
+     ],
+     [
+      "others、still others",
+      "前文",
+      "some、many 開頭的句子"
+     ],
+     [
+      "since then",
+      "前文",
+      "一個明確的時間或事件"
+     ],
+     [
+      "thus、as a result",
+      "前文",
+      "造成這個結果的原因"
+     ],
+     [
+      "such、this＋名詞",
+      "前文",
+      "能被這個名詞概括的內容"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "沒有轉折詞也能連貫：指代、重複、換字",
+   "body": "多數句子之間沒有轉折詞，靠的是同一個東西一直被提到。選句題的線索大多在這裡。",
+   "points": [
+    "代名詞：they、it、them 往前找單複數相同的名詞，再填回去讀一遍。",
+    "this／these／such＋名詞：把上一句的內容打包成一個名詞，例如 this habit、such changes。前文一定要有能對應的內容。",
+    "重複或換字：同一個東西換不同名稱，例如 the old bridge → the structure → it。",
+    "冠詞：第一次出現用 a，再次提到用 the。A stranger knocked. **The** man was wet. 這兩句不能對調。但是 the sun、the kitchen 這種大家一聽就知道是哪一個的東西，第一次出現也用 the，不能只靠 the 排順序。",
+    "進階：this 單獨出現時，常指前面**整件事**，不只是前一個名詞。The river froze early. **This** worried the fishermen. 指的是河提早結冰。"
+   ],
+   "skill": "reference",
+   "figure": {
+    "src": "figures/connectors/chain.svg",
+    "alt": "四個句子的段落，用顏色和箭頭標出代名詞、this 加名詞和重複關鍵字的對應"
+   },
+   "table": null
+  },
+  {
+   "title": "選句填空與句子排序的做法",
+   "body": "把每個句子當成一塊拼圖：句首的字接前面，句尾的內容接後面。先處理線索最明顯的，不必照順序做。",
+   "points": [
+    "先讀空格**後面**的句子。後句若以 For example、They、Instead 開頭，空格裡就要有被舉例的說法、they 指的人、沒做的 A。",
+    "再看選項開頭。However（後面有逗號）、Also、This、Another 開頭的句子幾乎不會是整篇的第一句，因為前面要先有對象。",
+    "空格在段首，多半是主題句，要能蓋住整段；在段尾，可能是小結，也可能引出下一段。",
+    "填好後把整段讀一遍，檢查三件事：主題有沒有跳開、代名詞有沒有對象、轉折詞的關係通不通。",
+    "真題怎麼考：112 年第 31 題（41%），空格後一句有 however，說的是科學家的新發現，所以空格要放相反的舊看法。113 年第 32 題（33%），後一句以 They nevertheless 開頭，再下一句是 Others，所以空格要有一群人，而且說法和後面的提醒方向相反。有 41% 的人選了 For example 開頭的選項，那句只有一位跑者，they 對不上。",
+    "進階：115 年的篇章結構有五個選項、四個空格，會多一句。剩下的那句也要說得出它為什麼放不進去。"
+   ],
+   "skill": "ordering",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "高難度的連接語：從真題學",
+   "body": "近五年的綜合測驗只有四題直接考轉折詞，其中 115 年的兩題都只有約三成答對。再往前看，109 年第 19 題 otherwise 只有 16% 答對，三個錯誤選項各有兩到三成的人選，正解反而最少人選。這些題難在意思，也難在它插在句子中間。",
+   "points": [
+    "otherwise：放在 would 後面是「要不是這樣，本來會」。先找前面出現了什麼幫助或改變，再想「如果沒有它」：The night bus carries nurses who would **otherwise** walk home in the dark.",
+    "it turns out：結果發現，帶出令人意外的事實。常插在兩個逗號中間。",
+    "as such：以這種身分、就這種性質來說。前面一定有一個名詞可以代回去：He is the captain and, **as such**, speaks for the team.（as such ＝ as the captain）也有人把它當成「因此」用，但考試先用「代回名詞」檢查。",
+    "if so：如果真是這樣。前面是一個問題或猜測。",
+    "in that：在於、因為，後面接子句：This lamp is unusual **in that** it needs no wires.",
+    "by then：到那時，前面要有明確的時間點，動詞常用完成式。",
+    "插在句中的空格，先把它拿掉，讀懂整句，再把選項放回句首試一次。",
+    "進階：遇到不熟的選項，先用熟悉的字刪。115 年第 11 題有 32% 的人選 in other words，但後句說的是新發現，並沒有把前句換一種說法。"
+   ],
+   "skill": "relation",
+   "figure": {
+    "src": "figures/connectors/exam.svg",
+    "alt": "四題真題的長條圖，比較正確選項和最多人誤選選項的選答比例"
+   },
+   "table": null
+  },
+  {
+   "title": "自己寫作時：少而準",
+   "body": "轉折詞的作用是讓讀者不用猜。每句都放一個，反而看不出重點。",
+   "points": [
+    "句子之間若用代名詞或重複關鍵字就很清楚，不必再加轉折詞。",
+    "同一段不要一直用 And、But、So 開頭。可以把兩句合成一句：用 although、because、which 或分詞。",
+    "中文的「雖然……但是」「因為……所以」是一對，英文只留一個。",
+    "however、therefore 前面是句號或分號；只用逗號連接兩個完整句是錯的。",
+    "進階：把關係寫在動詞裡更精簡。The rain was heavy, so the match was put off. → The heavy rain **delayed** the match."
+   ],
+   "skill": "form",
+   "figure": null,
+   "table": {
+    "head": [
+     "想說的關係",
+     "中譯英與作文好用的寫法"
+    ],
+    "rows": [
+     [
+      "雖然",
+      "Although＋子句, 主要子句／Despite＋名詞, 主要子句"
+     ],
+     [
+      "因此",
+      "…. As a result, …／…, so …"
+     ],
+     [
+      "除了……也……",
+      "In addition to＋名詞／V-ing, 主詞 also＋動詞"
+     ],
+     [
+      "不是……而是……",
+      "not A but B（A、B 詞性相同）"
+     ],
+     [
+      "隨著",
+      "As＋子句／With＋名詞"
+     ],
+     [
+      "這樣一來",
+      "In this way, …"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "however",
+   "formula": null,
+   "meaning": "然而、不過。後句和預期不同。例：The box was small. **However**, it was very heavy.",
+   "condition": "是副詞，前面用句號或分號；也能插在句中，兩邊加逗號"
+  },
+  {
+   "term": "although／though",
+   "formula": null,
+   "meaning": "雖然。後面接子句。例：**Although** he was tired, he kept walking.",
+   "condition": "不和 but 並用；though 還能放句尾當「不過」：It was fun, though."
+  },
+  {
+   "term": "despite／in spite of",
+   "formula": null,
+   "meaning": "儘管。例：**Despite** the noise, she fell asleep.",
+   "condition": "接名詞或 V-ing；despite 後面不加 of"
+  },
+  {
+   "term": "nevertheless／even so",
+   "formula": null,
+   "meaning": "儘管如此。例：It was risky. **Even so**, they went ahead.",
+   "condition": "前句要是不利條件，後句仍然成立"
+  },
+  {
+   "term": "even though／even if",
+   "formula": null,
+   "meaning": "前者「雖然（事實）」，後者「就算（假設）」。例：**Even though** it is raining, they are playing.（正在下雨）／**Even if** it rains, they will play.（還不知道會不會下）",
+   "condition": "even 不能單獨當連接詞：不寫 Even it rains"
+  },
+  {
+   "term": "on the other hand",
+   "formula": null,
+   "meaning": "另一方面。例：The house is old. **On the other hand**, it is close to school.",
+   "condition": "兩面都成立；前面可以有 on the one hand，也可以沒有"
+  },
+  {
+   "term": "on the contrary",
+   "formula": null,
+   "meaning": "恰恰相反。例：I’m not angry. **On the contrary**, I’m grateful.",
+   "condition": "前面要有一個被推翻的說法，句子裡常有 not；單純比較兩個對象用 in contrast"
+  },
+  {
+   "term": "in contrast／by contrast",
+   "formula": null,
+   "meaning": "相較之下。例：The first film was slow. The second, **by contrast**, was full of action.",
+   "condition": "接名詞時寫 in contrast to＋名詞"
+  },
+  {
+   "term": "instead／instead of",
+   "formula": null,
+   "meaning": "改為；而不是。例：They walked **instead of** driving.",
+   "condition": "instead 是副詞；instead of 接名詞或 V-ing"
+  },
+  {
+   "term": "while／whereas",
+   "formula": null,
+   "meaning": "而（對比）。例：Tom likes tea, **while** his sister prefers coffee.",
+   "condition": "while 還有「當……時」和「雖然」；whereas 主要表對比"
+  },
+  {
+   "term": "because／because of",
+   "formula": null,
+   "meaning": "因為。例：We left early **because of** the storm.",
+   "condition": "because 接子句，because of 接名詞；because 不和 so 並用"
+  },
+  {
+   "term": "therefore／thus／hence",
+   "formula": null,
+   "meaning": "因此。例：The data were wrong. **Therefore**, the test was repeated.",
+   "condition": "是副詞；thus 還可接 V-ing 表示連帶結果"
+  },
+  {
+   "term": "as a result／as a result of",
+   "formula": null,
+   "meaning": "結果；因為。例：**As a result of** the flood, many roads were closed.",
+   "condition": "as a result 後面是結果；as a result of 後面是原因，方向相反"
+  },
+  {
+   "term": "so that",
+   "formula": null,
+   "meaning": "為了、以便。例：Speak up **so that** everyone can hear.",
+   "condition": "表目的時常配 can、could、will、would"
+  },
+  {
+   "term": "moreover／furthermore",
+   "formula": null,
+   "meaning": "而且、更進一步。例：The plan is slow. **Moreover**, it is costly.",
+   "condition": "要有新資訊，方向和前句相同"
+  },
+  {
+   "term": "besides",
+   "formula": null,
+   "meaning": "副詞「此外」；介系詞「除了……還有」。例：**Besides** the piano, he plays the drums.（兩種都會）",
+   "condition": "except 是排除，besides 是加上"
+  },
+  {
+   "term": "in addition／in addition to",
+   "formula": null,
+   "meaning": "此外；除了……還有。例：**In addition to** cooking, he bakes bread.",
+   "condition": "to 是介系詞，後面接名詞或 V-ing"
+  },
+  {
+   "term": "for example／such as",
+   "formula": null,
+   "meaning": "例如。例：Some fruits, **such as** mangoes, bruise easily.",
+   "condition": "such as 只接名詞；for example 可接完整句"
+  },
+  {
+   "term": "in other words／that is",
+   "formula": null,
+   "meaning": "換句話說、也就是說。例：The museum is free on Mondays. **In other words**, you don’t need a ticket that day.",
+   "condition": "前後說的是同一件事，沒有新資訊"
+  },
+  {
+   "term": "in fact",
+   "formula": null,
+   "meaning": "事實上。補上更強的事實，或糾正想法。例：He looks shy. **In fact**, he loves talking.",
+   "condition": "可以和前句同方向，也可以反方向，要看上下文"
+  },
+  {
+   "term": "in short／to sum up",
+   "formula": null,
+   "meaning": "簡單說、總之。例：The room was dark, cold, and noisy. **In short**, nobody could study there.",
+   "condition": "前面要有好幾點可以合併"
+  },
+  {
+   "term": "unless",
+   "formula": null,
+   "meaning": "除非，等於 if … not。例：Don’t call **unless** it is urgent.",
+   "condition": "子句裡不再加 not；表未來用現在式"
+  },
+  {
+   "term": "otherwise",
+   "formula": null,
+   "meaning": "否則；要不是這樣，本來會。例：Write it down; **otherwise**, you’ll forget.",
+   "condition": "是副詞，不能只用逗號連接兩句；would otherwise＋動詞是「本來會」"
+  },
+  {
+   "term": "in case／in case of",
+   "formula": null,
+   "meaning": "以防；萬一發生。例：**In case of** fire, use the stairs.",
+   "condition": "in case 接子句，in case of 接名詞"
+  },
+  {
+   "term": "meanwhile",
+   "formula": null,
+   "meaning": "同時；在這段時間。例：Dad cooked. **Meanwhile**, we set the table.",
+   "condition": "是副詞；要接子句用 while"
+  },
+  {
+   "term": "eventually／in the end",
+   "formula": null,
+   "meaning": "最後、終於（經過一段過程）。例：They argued for an hour and **eventually** agreed.",
+   "condition": "不等於「可能會」；eventually 表示真的發生了"
+  },
+  {
+   "term": "since then",
+   "formula": null,
+   "meaning": "從那時起。例：She moved in 2019. **Since then**, she has made many friends.",
+   "condition": "主要動詞常用現在完成式"
+  },
+  {
+   "term": "thanks to",
+   "formula": null,
+   "meaning": "多虧、由於。例：**Thanks to** the map, we found the cave.",
+   "condition": "多半接好的原因；to 後面接名詞"
+  },
+  {
+   "term": "it turns out (that)",
+   "formula": null,
+   "meaning": "結果發現。例：The noise, **it turns out**, came from a loose window.",
+   "condition": "帶出意外的事實；過去的事也可寫 it turned out"
+  },
+  {
+   "term": "as such",
+   "formula": null,
+   "meaning": "以這種身分、就這種性質來說。例：Rice is a daily food here and, **as such**, must stay cheap.",
+   "condition": "前面要有能代回去的名詞"
+  },
+  {
+   "term": "likewise／similarly",
+   "formula": null,
+   "meaning": "同樣地。例：Plants need rest. **Similarly**, people need sleep.",
+   "condition": "前後是兩個不同的對象，做法或道理相同"
+  },
+  {
+   "term": "not … but …",
+   "formula": null,
+   "meaning": "不是……而是……。例：The key is **not** speed **but** care.",
+   "condition": "but 兩邊的詞性和結構要相同"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "判斷兩句的關係，從 however、as a result、for example、moreover 各選一次填入（句首大寫）。\n(1) The team had lost its best player to injury. ______, it won the final by twenty points.\n(2) The only bridge was closed for repairs. ______, drivers had to take the longer mountain road.\n(3) Many desert animals avoid the heat of the day. ______, the fennec fox stays in its burrow until evening.\n(4) The apartment is only a short walk from the station. ______, it has a large kitchen and plenty of sunlight.",
+   "figure": null,
+   "steps": [
+    "(1) 少了主力／大勝。結果和預期不同，中文試填「但是」，選 However。",
+    "(2) 橋關閉／改走山路。前面是原因，後面是結果，試填「所以」，選 As a result。",
+    "(3) 許多沙漠動物／其中一種狐狸。後句範圍變小，試填「例如」，選 For example。",
+    "(4) 離車站近／廚房大、採光好。兩個都是優點，可以放進同一張清單，選 Moreover。",
+    "檢查：把 (1) 換成 As a result，會變成「因為少了主力，所以大勝」，不合理。"
+   ],
+   "answer": "(1) However　(2) As a result　(3) For example　(4) Moreover",
+   "takeaway": "先說出中文關係，再看英文選項。每個答案都要能講出「前句是什麼、後句是什麼」。",
+   "skill": "relation"
+  },
+  {
+   "stem": "______ a broken heating system and only half of its usual crew, the theater opened its new show on schedule.\n(A) Although　(B) In spite of　(C) Nevertheless　(D) Owing to",
+   "figure": null,
+   "steps": [
+    "單字：crew 工作人員；on schedule 準時、照原定時間。",
+    "先看結構：空格到逗號之間是 a broken heating system and only half of its usual crew，只有名詞，沒有動詞，要填介系詞，剩 (B)、(D)。",
+    "再看關係：暖氣壞了、人手只有一半，都是不利條件，演出卻準時開始，是讓步，選 (B)。",
+    "(A) 的錯：意思對，但 although 後面要有主詞和動詞，不能只接一串名詞。",
+    "(C) 的錯：意思也接近，但 nevertheless 是副詞，不能帶一個名詞。",
+    "(D) 的錯：owing to 是「由於」，會變成「因為暖氣壞了，所以準時開演」。"
+   ],
+   "answer": "(B) In spite of",
+   "takeaway": "先用詞性刪掉一半，再用意思決定。中文意思相同的字，常常只有一個放得進去。",
+   "skill": "form"
+  },
+  {
+   "stem": "The island has no rivers, and its wells turn salty in summer. ______, every house is built with a sloping roof that guides rainwater into a stone tank.\n(A) Otherwise　(B) Nevertheless　(C) Therefore　(D) Similarly",
+   "figure": null,
+   "steps": [
+    "前句：沒有河，井水夏天變鹹，等於缺淡水。",
+    "後句：每間房子都用屋頂收集雨水。這是缺水帶來的做法，屬於結果，選 (C)。",
+    "(A) 的錯：otherwise 是「如果不這樣」，會變成「如果島上有水，就會收集雨水」，剛好相反。",
+    "(B) 的錯：看到 no、salty 這些負面字就選轉折。但收集雨水正是合理的反應，沒有出乎預期。",
+    "(D) 的錯：similarly 要有兩個相似的對象，這裡只有同一座島。"
+   ],
+   "answer": "(C) Therefore",
+   "takeaway": "判斷因果時問：後句是不是因為前句才發生？不要被負面的字帶去選轉折。",
+   "skill": "cause"
+  },
+  {
+   "stem": "The old ferry is slow and has room for only twelve people. ______, it does not run on weekends.\n(A) Besides　(B) Instead　(C) In other words　(D) Therefore",
+   "figure": null,
+   "steps": [
+    "單字：ferry 渡輪；room 在這裡是「空間、位子」，不是房間。",
+    "前句說了渡輪的兩個缺點：慢、座位少。後句又加一個：週末不開。",
+    "三件事能放進同一張「缺點清單」，方向相同，而且週末不開是新資訊，選 (A)。",
+    "(B) 的錯：看到後句有 not 就想到「反而」。instead 要有「沒做 A，改做 B」，這裡沒有替代的做法。",
+    "(C) 的錯：只注意到方向相同。換句話說不能有新資訊，慢和座位少並不等於週末不開。",
+    "(D) 的錯：把連在一起的兩件事當成因果。慢和座位少不是週末停開的原因。"
+   ],
+   "answer": "(A) Besides",
+   "takeaway": "方向相同時再問一次：後句有沒有新資訊？有新的一點就是補充，沒有就是換句話說。",
+   "skill": "addition"
+  },
+  {
+   "stem": "The clay pot was ______ made for storing rice. Over the years, however, people found other uses for it, and today it is sold mainly as a flower vase.\n(A) eventually　(B) finally　(C) recently　(D) originally",
+   "figure": null,
+   "steps": [
+    "往後讀，找時間線：Over the years, however …、today …。用途經過很多年才改變。",
+    "空格是時間線的起點，填「原本」，選 (D)。",
+    "(A) 的錯：eventually 是經過一段時間後的結果，應該放在終點。",
+    "(B) 的錯：finally 也是終點。選它的人只看空格這一句，覺得「終於做好了」說得通。",
+    "(C) 的錯：如果是最近才做的，就不會有 over the years 的改變。"
+   ],
+   "answer": "(D) originally",
+   "takeaway": "空格在時間線的哪一段，要看後文的 but、however、today 才知道。",
+   "skill": "sequence"
+  },
+  {
+   "stem": "Among seahorses, the female places her eggs in a pouch on the male’s body, and he carries them until they hatch. ______, it is the father who becomes pregnant.\n(A) On the contrary　(B) For example　(C) Even so　(D) In other words",
+   "figure": null,
+   "steps": [
+    "單字：seahorse 海馬；pouch 育兒袋；hatch 孵化；pregnant 懷孕的。",
+    "前句：雄海馬把卵帶在身上直到孵化。後句：懷孕的是爸爸。",
+    "兩句說的是同一件事，後句更白話，範圍沒有變大或變小，選 (D)。",
+    "(A) 的錯：覺得「爸爸懷孕」和常識相反就選它。但 on the contrary 要推翻前一句談到的說法，這裡後句沒有推翻前句，兩句說的是同一件事。",
+    "(B) 的錯：後句沒有縮小成某一種海馬或某一次的例子。",
+    "(C) 的錯：even so 的後句要在不利條件下仍成立，這裡沒有不利條件。"
+   ],
+   "answer": "(D) In other words",
+   "takeaway": "後句沒有新資訊，只是把前句說得更白，就是「換句話說」。",
+   "skill": "restate"
+  },
+  {
+   "stem": "The seeds of some mountain flowers will not sprout ______ they first go through several weeks of cold.\n(A) unless　(B) otherwise　(C) as long as　(D) in case",
+   "figure": null,
+   "steps": [
+    "單字：sprout 發芽；go through 經歷。",
+    "句意：有些高山花的種子要先受冷幾週才會發芽。",
+    "把空格換成 if … not 檢查：will not sprout **if** they do **not** go through cold，意思正確，選 (A)。",
+    "(B) 的錯：otherwise 是副詞，不能把兩個子句連成一句。",
+    "(C) 的錯：只注意到「條件」，沒注意前面的 not。填 as long as 會變成「只要受冷就不發芽」，意思相反。",
+    "(D) 的錯：in case 是「以防」，前面要是事先做的準備，種子不發芽不是準備。"
+   ],
+   "answer": "(A) unless",
+   "takeaway": "句子裡有 not 時，把 unless 換成 if … not 讀一遍，避免肯定否定弄反。",
+   "skill": "condition"
+  },
+  {
+   "stem": "寫出粗體字在句中的意思。\n(1) **While** the castle looks ancient, it was built in 1985.\n(2) **While** the bread was baking, she washed the dishes.\n(3) **Since** the last bus had already left, we walked home.\n(4) It has not rained here **since** May.\n(5) **Once** the paint dries, you can hang the picture.\n(6) The museum was **once** a prison.",
+   "figure": null,
+   "steps": [
+    "(1) 看起來古老／1985 年才蓋。兩句相反，while 是「雖然」。",
+    "(2) was baking 是進行中的背景動作，while 是「當……的時候」。",
+    "(3) 末班車開走是走路回家的原因，而且主要動詞 walked 是過去式，沒有用完成式，since 是「因為」。",
+    "(4) 後面是時間點 May，動詞用 has rained，since 是「自從」。",
+    "(5) 後面接子句，once 是「一旦」。",
+    "(6) 在 be 動詞 was 後面，沒有帶子句，once 是「曾經」。"
+   ],
+   "answer": "(1) 雖然　(2) 當……的時候　(3) 因為、既然　(4) 自從　(5) 一旦　(6) 曾經",
+   "takeaway": "常見字的意思由它後面的結構和前後關係決定，不能只背第一個中文。",
+   "skill": "relation"
+  },
+  {
+   "stem": "The new rule has not made the streets any quieter. ______, they are now noisier than ever.\n(A) On the other hand　(B) As a result　(C) On the contrary　(D) For instance",
+   "figure": null,
+   "steps": [
+    "前句有 not，否定了「街道變安靜」這個說法。後句說出事實：比以前更吵。",
+    "先否定、再說相反的事實，用 (C)。這裡也可以用 in fact，但選項沒有。",
+    "(A) 的錯：把它當成萬用的「相反」。on the other hand 要說同一件事的另一面，兩面都成立，例如「比較吵，但比較安全」。",
+    "(B) 的錯：「沒有變安靜」不會造成「更吵」，兩句說的是同一個狀況。",
+    "(D) 的錯：後句是整體情況，沒有舉出某一條街或某一晚。"
+   ],
+   "answer": "(C) On the contrary",
+   "takeaway": "前句有 not，後句把真相推到另一邊，就是 on the contrary。",
+   "skill": "contrast"
+  },
+  {
+   "stem": "Planting trees along a city street sounds like a simple job: dig a hole, put in a young tree, and water it. Choosing the right kind of tree, ___(1)___, calls for careful planning. Some trees grow fast but have shallow roots, ___(2)___ a strong typhoon can easily knock them down. Others give good shade but drop heavy fruit on parked cars. ___(3)___, a careful planner will plant a few trees on one street first and watch them for several years before using them across the city.\n(1) (A) therefore　(B) in short　(C) likewise　(D) however\n(2) (A) so　(B) unless　(C) for　(D) although\n(3) (A) By contrast　(B) For this reason　(C) In other words　(D) Otherwise",
+   "figure": null,
+   "steps": [
+    "單字：shallow 淺的；knock down 吹倒、撞倒；shade 樹蔭。",
+    "(1) 前句：聽起來簡單。後句：需要仔細規劃。方向相反，選 (D)。however 插在主詞和動詞中間，把它搬到句首讀就清楚。選 (A) 的人把「需要規劃」當成結果；選 (B) 的人以為在總結，但「需要規劃」沒有合併前面的步驟，說的是相反的事；選 (C) 的人沒看到 simple 和 careful 的對比。",
+    "(2) 根淺是原因，被颱風吹倒是結果，空格後面是結果，選 (A)。選 (C) 的人知道是因果，但 for 後面要接原因，方向反了；(B) 會變成「除非颱風能吹倒它們」；(D) 會變成「雖然會被吹倒」，和前面的缺點接不起來。",
+    "(3) 前面列出樹種的各種問題，後面是因此採取的做法：先試種再推廣，選 (B)。(A) 要比較兩個對象；(C) 要說同一件事，但試種是新資訊；選 (D) 的人只看到後面在提防問題，但 otherwise 後面要接「不這樣做的壞結果」，這裡接的是做法本身。",
+    "讀一遍檢查：聽起來簡單，但選樹要規劃；有的會倒，有的掉果實；因此先試種。順。"
+   ],
+   "answer": "(1) (D) however　(2) (A) so　(3) (B) For this reason",
+   "takeaway": "短文裡的每一個轉折詞，都要能說出它連的是哪兩件事；連的對象可能是前面好幾句。",
+   "skill": "relation"
+  },
+  {
+   "stem": "三題各自獨立，選出最適合的答案。\n(1) The lighthouse was the first thing sailors saw after weeks at sea, and, ______, it came to stand for home itself.\n(A) even so　(B) as such　(C) after all　(D) for instance\n(2) The library lends tools to neighbors who would ______ buy a drill, use it once, and leave it in a drawer.\n(A) moreover　(B) namely　(C) therefore　(D) otherwise\n(3) Everyone blamed the new oven for the smell in the school kitchen. The real cause, ______, was a bag of old onions behind the fridge.\n(A) in other words　(B) for instance　(C) it turned out　(D) above all",
+   "figure": null,
+   "steps": [
+    "單字：stand for 象徵；drill 電鑽；blame A for B 把 B 怪在 A 頭上。",
+    "(1) 把前面的名詞代回空格：as such ＝ as the first thing sailors saw，以「水手第一眼看到的東西」這個身分，燈塔成了家的象徵。代得通，選 (B)。",
+    "(1) 的錯誤選項：even so 是轉折，但兩件事方向一致；after all 後面要補理由，這裡接的是結果；for instance 要舉例，後句說的還是同一座燈塔。",
+    "(2) 前面的幫助是「圖書館借工具」。想一想沒有它會怎樣：鄰居本來會自己買電鑽，用一次就丟在抽屜。這是「要不是這樣，本來會」，選 (D)。",
+    "(2) 的錯誤選項：therefore 會變成「因為借得到，所以去買」，不合理；moreover 要再加一點，這裡沒有第一點；namely 後面要直接說出是什麼人或什麼東西，不能放在 would 和動詞中間。",
+    "(3) 前句是大家以為的原因，後句是真正的原因，而且令人意外，選 (C)。",
+    "(3) 的錯誤選項：in other words 要求前後意思相同，但「烤箱」和「洋蔥」是不同的原因；for instance 要從很多個裡舉一個，真正的原因只有一個；above all 是「最重要的是」，前面沒有好幾點可以比。"
+   ],
+   "answer": "(1) (B) as such　(2) (D) otherwise　(3) (C) it turned out",
+   "takeaway": "句中的連接語各有一個檢查問題：as such 代得回哪個名詞？otherwise 是「沒有什麼」就會這樣？it turned out 推翻了誰原本的想法？",
+   "skill": "reference"
+  },
+  {
+   "stem": "第一句已經排好，把 (A) 到 (E) 排成通順的段落（虛構的小鎮故事）。\nEvery winter, the town of Alder Creek spent a large sum of money clearing snow from Main Street.\n(A) This plan sounded strange, but a small test on one block kept the ground dry all winter.\n(B) To cut the cost, the mayor asked a group of high school students for ideas.\n(C) Since then, the town has had only one complaint: every cat in Alder Creek now sleeps on Main Street.\n(D) They suggested sending waste heat from the town’s bakery through pipes under the road.\n(E) Encouraged by the result, the town built a larger system the following year.",
+   "figure": null,
+   "steps": [
+    "單字：block 街區；waste heat 廢熱，烤麵包後多出來的熱；pipe 管線。",
+    "先圈每句開頭的線索：This plan、the cost、Since then、They、the result。它們都要往前找對象。",
+    "the cost 指第一句的 a large sum of money，所以第一個是 (B)。",
+    "They 指 students，內容是「建議」，接在 asked … for ideas 後面，是 (D)。",
+    "This plan 指用麵包店的熱氣融雪，接 (A)。(A) 提到一次小測試。",
+    "the result 指測試成功，接 (E)，建了更大的系統。",
+    "Since then 要有明確的時間點，指系統建好以後；has had 是完成式，把時間拉到現在，(C) 放最後。",
+    "常見的錯：把 (C) 接在 (A) 後面。但 (C) 說全街都有貓，這時加熱的不只一個街區；而且 (E) 的 the result 會離測試太遠。"
+   ],
+   "answer": "(B) → (D) → (A) → (E) → (C)",
+   "takeaway": "句首的指代詞和時間詞就是接縫。每接一句，都要指得出它對應前面哪個字。",
+   "skill": "ordering"
+  },
+  {
+   "stem": "從 (A) 到 (E) 選出適合的句子填入 (1) 到 (4)，每個選項最多用一次，有一個用不到（虛構的校園故事）。\nWhen Ms. Lin asked her class to write to strangers by hand, nobody looked pleased. ___(1)___ Most of the students had never bought a stamp, and some were not even sure where to put the address.\nThe strangers were residents of a nursing home across the river. ___(2)___ Each student was given one resident’s first name and a single fact, such as “used to drive a train” or “keeps three birds.” The letter had to ask about that fact, and nothing typed was allowed.\nThe replies began to arrive in the second week. ___(3)___ Instead, they told long stories, asked questions of their own, and sometimes corrected the students’ spelling.\nNot every pair had much in common. ___(4)___ When the project was about to end in June, all but two of the students asked for more paper.\n(A) The residents did not just send back a polite line or two.\n(B) Their reaction was easy to understand.\n(C) Even so, hardly anyone wanted to stop writing.\n(D) The rules of the project were simple.\n(E) As a result, the nursing home stopped accepting letters.",
+   "figure": null,
+   "steps": [
+    "單字：resident 住在那裡的人；nursing home 安養院；typed 打字的；have much in common 有很多共同點；all but two 除了兩個以外全部。",
+    "先做 (3)，線索最清楚：後句是 Instead, they told long stories …。前面要有「沒做的事」，而且 they 指回信的人，選 (A)。",
+    "(4) 前句是「不是每一組都合得來」，後句是幾乎全班都想繼續寫，中間要「儘管如此」，選 (C)。",
+    "(1) 後面兩件事（沒買過郵票、不知道地址寫哪裡）在解釋為什麼大家不高興，所以前面說「這種反應很好理解」，選 (B)。Their reaction ＝ nobody looked pleased。",
+    "(2) 後面在說明怎麼進行（每人拿到一個名字和一件事、不可以打字），前面用「規則很簡單」引出，選 (D)。",
+    "剩下 (E)：放在 (4) 的話，「沒有共同點」不會讓安養院拒收信，後面學生還要更多信紙也說不通。選它的人只看到 nursing home 重複就填。",
+    "讀一遍，每個 they、their、the project 都有對象，完成。"
+   ],
+   "answer": "(1) B　(2) D　(3) A　(4) C　（E 用不到）",
+   "takeaway": "先看空格後面那一句的開頭。Instead、理由、說明，都在告訴你空格裡應該有什麼。",
+   "skill": "ordering"
+  },
+  {
+   "stem": "中譯英：儘管票價上漲，許多年輕人仍然選擇搭火車，因為沿途的風景很美。",
+   "figure": null,
+   "steps": [
+    "找關係：票價上漲（讓步）／仍選擇火車（主要的話）／風景美（原因）。",
+    "「儘管」用 although 接子句，或 despite 接名詞。「仍然」用 still，可以和 although 一起出現；不可再加 but。",
+    "「票價上漲」說的是到現在的變化：ticket prices **have risen**。",
+    "「選擇搭火車」：choose to travel by train。",
+    "「沿途的風景」：the scenery along the way。scenery 不可數，動詞用 is。",
+    "常見錯誤：Although …, but …（兩個連接詞）；Despite ticket prices have risen（介系詞後面接了子句）；because the scenery are beautiful（單複數）。"
+   ],
+   "answer": "Although ticket prices have risen, many young people still choose to travel by train because the scenery along the way is beautiful.\n另一種：Despite the rise in ticket prices, many young people still choose to travel by train because of the beautiful scenery along the way.",
+   "takeaway": "翻譯先畫出關係，再決定用連接詞還是介系詞。同一句可以練習兩種寫法。",
+   "skill": "concession"
+  },
+  {
+   "stem": "改寫這段作文，讓句子更連貫，不必增加太多轉折詞。\nI wanted to learn to cook. But I was afraid of fire. And my grandmother knew this. So she let me start with cold dishes. And then I was not afraid. And now I can cook five dishes.",
+   "figure": null,
+   "steps": [
+    "找問題：六句裡有五句用 But、And、So 開頭，每句一樣短，看不出哪裡是重點。",
+    "合併相反的兩句：Although I wanted to learn to cook, I was afraid of fire.",
+    "用代名詞接：My grandmother knew this and let me start with cold dishes. 這裡的 this 指我怕火，不需要 so。",
+    "加時間線：After a few weeks, my fear had faded, …。my fear 是把前面的 afraid 換成名詞，句子就扣在一起。",
+    "最後說現在的結果：and now I can cook five dishes on my own.",
+    "檢查：真正的連接字只剩 although、and，其他靠 this、my fear 和時間詞。"
+   ],
+   "answer": "參考寫法：Although I wanted to learn to cook, I was afraid of fire. My grandmother knew this and let me start with cold dishes. After a few weeks, my fear had faded, and now I can cook five dishes on my own.",
+   "takeaway": "先用代名詞、換字和時間詞連接，真的需要說明關係時才加轉折詞。",
+   "skill": "reference"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Although it was late, but we kept talking.",
+   "why": "中文習慣說「雖然……但是」，就把兩個字都翻出來。",
+   "right": "英文的連接詞一次用一個：Although it was late, we kept talking. 或 It was late, but we kept talking. because 和 so 也一樣。"
+  },
+  {
+   "wrong": "Despite it was raining, we went out.",
+   "why": "只背了 despite ＝ 雖然，沒記後面的結構。",
+   "right": "despite 是介系詞，接名詞或 V-ing：Despite the rain, we went out. 要接子句就用 although。"
+  },
+  {
+   "wrong": "The shop was closed, however, we found another one.",
+   "why": "把 however 當成 but，以為它能連接兩個句子。",
+   "right": "however 是副詞。寫成 The shop was closed; however, we found another one. 或改用句號。therefore、moreover、otherwise 也一樣。"
+  },
+  {
+   "wrong": "看到前後都有負面的字，就選 however 或 nevertheless。",
+   "why": "用好壞的感覺判斷，沒有比較兩句的內容。",
+   "right": "兩個缺點放在一起是補充（moreover）；為了應付缺點而採取的做法是結果（therefore）。只有後句和預期不同才是轉折。"
+  },
+  {
+   "wrong": "用 on the contrary 比較兩個不同的人或地方：My brother is tall. On the contrary, I am short.",
+   "why": "字典都寫「相反」，就當成同一個字。",
+   "right": "on the contrary 是反駁一個說法，前面常有 not。比較兩個對象用 in contrast 或 while。"
+  },
+  {
+   "wrong": "看到後句有細節，就選 for example。",
+   "why": "以為比較長、比較具體的句子一定是例子。",
+   "right": "例子必須是前句的一部分。後句若和前句說同一件事，用 in other words；若是另一個新理由，用 moreover。"
+  },
+  {
+   "wrong": "as a result 和 as a result of 看成一樣。",
+   "why": "兩個都有「結果」，沒有注意 of 後面是原因。",
+   "right": "The road flooded. As a result, school closed.（後面是結果）／As a result of the flood, school closed.（flood 是原因）"
+  },
+  {
+   "wrong": "You won’t pass unless you don’t study.",
+   "why": "想說「除非你念書」，又照中文「如果不」多加一個 not。",
+   "right": "unless 本身已經有「如果不」的意思：You won’t pass unless you study."
+  },
+  {
+   "wrong": "看到 while 就翻成「當……的時候」，看到 since 就翻成「自從」，看到 otherwise 就翻成「否則」。",
+   "why": "只記得最先學到的意思。",
+   "right": "看兩句的關係。兩句相反，while 是「雖然」或「而」；後面是大家知道的理由，since 是「既然」；would otherwise＋動詞，otherwise 是「要不是這樣，本來會」。"
+  },
+  {
+   "wrong": "選句填空只看主題字，選項和文章有同一個名詞就填。",
+   "why": "同一篇的句子主題本來就相同，重複的名詞不能證明位置。",
+   "right": "檢查接縫：選項開頭的 this、they、also 對得到前一句嗎？空格後一句的開頭，對得到選項嗎？"
+  },
+  {
+   "wrong": "把 at last 當成「最後一點」：At last, I want to thank my teacher.",
+   "why": "中文都說「最後」。",
+   "right": "列舉的最後一點用 finally 或 lastly。at last 是等了很久「終於」：At last, the rain stopped."
+  },
+  {
+   "wrong": "作文每一句都用 Moreover、Therefore 開頭，覺得比較高級。",
+   "why": "把轉折詞當成加分的裝飾。",
+   "right": "轉折詞要說出真的關係，關係不對反而讓人看不懂。沒有必要時，用代名詞或重複關鍵字連接。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "The phone is eight years old. It still works perfectly. 兩句之間填中文，是「所以」「但是」還是「例如」？",
+   "a": "但是",
+   "why": "用了八年，一般會以為常出問題，結果卻很好用，和預期不同。",
+   "skill": "relation"
+  },
+  {
+   "q": "The lift is slow. It is often out of order. 中間適合 however 還是 moreover？",
+   "a": "moreover",
+   "why": "兩句都是缺點，方向相同，是補充。",
+   "skill": "relation"
+  },
+  {
+   "q": "While he admits the plan is risky, he supports it. 這裡的 while 是什麼意思？",
+   "a": "雖然",
+   "why": "承認有風險／仍然支持，兩邊相反。",
+   "skill": "relation"
+  },
+  {
+   "q": "______ the snow, the shops stayed open. 填 Although 還是 Despite？",
+   "a": "Despite",
+   "why": "the snow 是名詞，後面沒有動詞。",
+   "skill": "form"
+  },
+  {
+   "q": "It was hot, therefore we stayed inside. 標點怎麼改？",
+   "a": "It was hot; therefore, we stayed inside.（或用句號分開）",
+   "why": "therefore 是副詞，不能只用逗號連接兩個完整句。",
+   "skill": "form"
+  },
+  {
+   "q": "The concert was canceled ______ the singer lost her voice. 填 because 還是 because of？",
+   "a": "because",
+   "why": "後面是「主詞＋動詞」：the singer lost。",
+   "skill": "form"
+  },
+  {
+   "q": "Snakes are cold-blooded; birds, ______, are warm-blooded. 填 on the contrary 還是 in contrast？",
+   "a": "in contrast",
+   "why": "拿蛇和鳥兩個對象比，沒有反駁任何說法。",
+   "skill": "contrast"
+  },
+  {
+   "q": "He didn’t give up. ______, he tried a new method. 填 Instead 還是 However？",
+   "a": "Instead",
+   "why": "沒做 A（放棄），改做 B（換方法）。",
+   "skill": "contrast"
+  },
+  {
+   "q": "The task isn’t easy. ______, it is the hardest one we have had. 填 On the contrary 還是 On the other hand？",
+   "a": "On the contrary",
+   "why": "前句否定「容易」，後句說出相反的事實。",
+   "skill": "contrast"
+  },
+  {
+   "q": "______ I had a million dollars, I would not buy that car. 填 Even though 還是 Even if？",
+   "a": "Even if",
+   "why": "我沒有一百萬，是假設。",
+   "skill": "concession"
+  },
+  {
+   "q": "The movie got poor reviews. ______, it made a lot of money. 填 Even so 還是 As a result？",
+   "a": "Even so",
+   "why": "評價差是不利條件，賣座仍然成立。",
+   "skill": "concession"
+  },
+  {
+   "q": "Although she was new, but she led the team well. 哪裡錯？",
+   "a": "刪掉 but（或刪掉 Although）",
+   "why": "一個連接詞就能連兩個子句。",
+   "skill": "concession"
+  },
+  {
+   "q": "The river flooded ______ heavy rain. 填 as a result 還是 as a result of？",
+   "a": "as a result of",
+   "why": "後面的大雨是原因，而且是名詞。",
+   "skill": "cause"
+  },
+  {
+   "q": "Don’t be too hard on him. ______, it was his first day at work. 填 After all 還是 As a result？",
+   "a": "After all",
+   "why": "後句是「不要苛責他」的理由，不是結果。",
+   "skill": "cause"
+  },
+  {
+   "q": "The lock was broken, thus ______ (allow) the dog to escape. 動詞用什麼形式？",
+   "a": "allowing",
+   "why": "thus＋V-ing 表示前面那件事帶來的結果。",
+   "skill": "cause"
+  },
+  {
+   "q": "Everyone ______ Amy came; she was sick. 填 except 還是 besides？",
+   "a": "except",
+   "why": "Amy 沒來，要排除。",
+   "skill": "addition"
+  },
+  {
+   "q": "In addition to ______ (teach) math, she coaches the swimming team. 動詞用什麼形式？",
+   "a": "teaching",
+   "why": "in addition to 的 to 是介系詞，後面接 V-ing。",
+   "skill": "addition"
+  },
+  {
+   "q": "He is bilingual. ______, he speaks two languages. 填 In other words 還是 Moreover？",
+   "a": "In other words",
+   "why": "兩句說同一件事，沒有新資訊。",
+   "skill": "restate"
+  },
+  {
+   "q": "I looked everywhere for my glasses. They were on my head, ______. 填 it turned out 還是 in other words？",
+   "a": "it turned out",
+   "why": "後句是意外的發現，不是把前句換個說法。",
+   "skill": "restate"
+  },
+  {
+   "q": "I like sports, such as I play tennis. 怎麼改？",
+   "a": "I like sports, such as tennis.",
+   "why": "such as 後面接名詞，不接完整句。",
+   "skill": "restate"
+  },
+  {
+   "q": "You can’t borrow the book ______ you have a library card. 填 if 還是 unless？",
+   "a": "unless",
+   "why": "除非有證，否則不能借：can’t … if you do not have。",
+   "skill": "condition"
+  },
+  {
+   "q": "The free bus serves villagers who would otherwise walk to school. 這裡的 otherwise 是什麼意思？",
+   "a": "要不是有這班免費公車，本來會",
+   "why": "would otherwise＋動詞，說的是沒有前面那個幫助時的情況。",
+   "skill": "condition"
+  },
+  {
+   "q": "I’ll write down the number ______ I forget it. 填 in case 還是 if？",
+   "a": "in case",
+   "why": "先寫下來，以防忘記。",
+   "skill": "condition"
+  },
+  {
+   "q": "At first, the villagers disliked the tower. 後面最可能接同樣的態度，還是不同的態度？",
+   "a": "不同的態度，例如 but now they are proud of it",
+   "why": "at first 暗示後來改變。",
+   "skill": "sequence"
+  },
+  {
+   "q": "She moved to Tainan in 2018. Since then, she ______ (open) two cafés. 動詞用什麼時態？",
+   "a": "has opened",
+   "why": "since then 從過去延續到現在，用現在完成式。",
+   "skill": "sequence"
+  },
+  {
+   "q": "段落裡出現 Others say …，前面通常有哪一類開頭的句子？",
+   "a": "Some／Many（people）say … 之類的句子",
+   "why": "others 表示「另一些」，前面要先有第一群。",
+   "skill": "sequence"
+  },
+  {
+   "q": "The lake dried up last summer. This forced the birds to leave. This 指什麼？",
+   "a": "湖去年夏天乾掉這件事",
+   "why": "this 可以指前面整件事；逼走鳥的是乾涸，不是「湖」。",
+   "skill": "reference"
+  },
+  {
+   "q": "She is a doctor and, as such, is trusted by the whole village. as such 換回原文是什麼？",
+   "a": "as a doctor（以醫生的身分）",
+   "why": "as such 代回前面的名詞 a doctor。",
+   "skill": "reference"
+  },
+  {
+   "q": "(a) The man was soaked. (b) A man knocked on our door last night. 哪一句在前？",
+   "a": "(b)",
+   "why": "第一次提到用 a man，再次提到才用 the man。",
+   "skill": "ordering"
+  },
+  {
+   "q": "空格後一句是 They nevertheless admit that the work is hard. 空格裡的句子要有什麼？",
+   "a": "一群人（they 的對象），而且說的是這份工作好的一面",
+   "why": "they 往前找複數的人；nevertheless 表示前後方向相反。",
+   "skill": "ordering"
+  },
+  {
+   "q": "空格後一句是 For instance, one school turned its roof into a garden. 空格裡應該是一般說法，還是另一個例子？",
+   "a": "一般說法，例如 Many schools are finding new uses for empty space.",
+   "why": "for instance 前面要有能被舉例的概括句。",
+   "skill": "ordering"
+  }
+ ],
+ "last_minute": [
+  "先說出前後兩句的中文關係，再看選項。",
+  "空格後面有主詞和動詞才用連接詞；只有名詞用介系詞；前面斷句、後面有逗號用副詞。",
+  "兩個缺點是補充，為了應付缺點而採取的做法是結果，結果出乎預期才是轉折。",
+  "on the contrary 反駁說法，on the other hand 說另一面，in contrast 比兩個對象，instead 改選 B。",
+  "for example 變小，in other words 一樣大，in short 合起來。",
+  "unless 換成 if … not 讀一遍；otherwise 前面想成「如果不這樣」，would otherwise 是「本來會」。",
+  "選句題先看空格後一句的開頭，再看選項開頭；this、they、such 都要找得到對象。",
+  "寫作時 although 不加 but，because 不加 so，however 前面不能只用逗號。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題、選擇題答案與官方公布的答對率；101 至 110 學年度綜合測驗（題數由本站整理計算）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）；本站句型與連接詞清單 data/curriculum/grammar-patterns.json",
+  "Purdue OWL, Commas vs. Semicolons in Compound Sentences（以搜尋摘要核對）： https://owl.purdue.edu/owl/general_writing/punctuation/commas/commas_vs_semicolons.html",
+  "British Council LearnEnglish, Contrasting ideas（以搜尋摘要核對）： https://learnenglish.britishcouncil.org/free-resources/grammar/c1/contrasting-ideas",
+  "Test-English, On the other hand vs On the contrary（以搜尋摘要核對）： https://test-english.com/grammar-points/shorts/on-the-other-hand-vs-on-the-contrary-grammar-shorts/",
+  "Dictionary.com, as such（以搜尋摘要核對）： https://www.dictionary.com/browse/as-such"
+ ]
+}

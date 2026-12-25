@@ -1,0 +1,970 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-matha-109",
+ "exam": "ast",
+ "subject": "ast_math_a",
+ "era": "舊課綱",
+ "year": 109,
+ "session": "regular",
+ "title": "109學年度指定科目考試數學甲考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-matha/109/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-matha/109/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-matha/109/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/109/stats-1.xls",
+   "data/raw/ceec/ast-matha/109/stats-2.xls",
+   "data/raw/ceec/ast-matha/109/stats-3.xls",
+   "data/raw/ceec/ast-matha/109/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-matha/109/scoring.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 6,
+  "answer_card_rows": [
+   9,
+   19
+  ],
+  "constructed_points": [
+   [
+    2,
+    2,
+    4,
+    4
+   ],
+   [
+    2,
+    2,
+    4,
+    4
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "已知$45^{\\circ}<\\theta<50^{\\circ}$，且設$a=1-\\cos^{2}\\theta$、$b=\\frac{1}{\\cos \\theta}-\\cos \\theta$、$c=\\frac{\\tan \\theta}{\\tan^{2}\\theta+1}$。關於$a,b,c$三個數值的大小，試選出正確的選項。",
+       "options": {
+        "1": "$a<b<c$",
+        "2": "$a<c<b$",
+        "3": "$b<a<c$",
+        "4": "$b<c<a$",
+        "5": "$c<a<b$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.55,
+        "Ph": 0.81,
+        "Pl": 0.26,
+        "D": 0.55,
+        "options": {
+         "1": 0.08,
+         "2": 0.15,
+         "3": 0.11,
+         "4": 0.1,
+         "5": 0.55
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "有$A,B$兩個箱子，其中$A$箱有$6$顆白球與$4$顆紅球，$B$箱有$8$顆白球與$2$顆藍球。現有三種抽獎方式（各箱中每顆球被抽取的機率相同）：\n（一）先在$A$箱中抽取一球，若抽中紅球則停止，若抽到白球則再從$B$箱中抽取一球；\n（二）先在$B$箱中抽取一球，若抽中藍球則停止，若抽到白球則再從$A$箱中抽取一球；\n（三）同時分別在$A,B$箱中各抽取一球。\n給獎方式為：在紅、藍這兩種色球當中，若只抽到紅球得$50$元獎金；若只抽到藍球得$100$元獎金；若兩種色球都抽到，則仍只得$100$元獎金；若都沒抽到，則無獎金。將上列（一）、（二）、（三）這3種抽獎方式所得獎金的期望值分別記為$E_{1}$、$E_{2}$、$E_{3}$，試選出正確的選項。",
+       "options": {
+        "1": "$E_{1}>E_{2}>E_{3}$",
+        "2": "$E_{1}=E_{2}>E_{3}$",
+        "3": "$E_{2}=E_{3}>E_{1}$",
+        "4": "$E_{1}=E_{3}>E_{2}$",
+        "5": "$E_{3}>E_{2}>E_{1}$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "random_variable"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.85,
+        "Pl": 0.32,
+        "D": 0.53,
+        "options": {
+         "1": 0.04,
+         "2": 0.13,
+         "3": 0.61,
+         "4": 0.05,
+         "5": 0.17
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "根據實驗統計，某種細菌繁殖，其數量平均每$3.5$小時會擴增為$2.4$倍。假設實驗室的試管一開始有此種細菌1000隻，根據指數函數模型，試問大約在多少小時後此種細菌的數量會到達$4\\times 10^{10}$隻左右？（註：$\\log 2\\approx 0.3010$，$\\log 3\\approx 0.4771$）",
+       "options": {
+        "1": "$63$小時",
+        "2": "$70$小時",
+        "3": "$77$小時",
+        "4": "$84$小時",
+        "5": "$91$小時"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.64,
+        "Ph": 0.92,
+        "Pl": 0.3,
+        "D": 0.62,
+        "options": {
+         "1": 0.1,
+         "2": 0.64,
+         "3": 0.12,
+         "4": 0.09,
+         "5": 0.04
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第4題至第8題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "在坐標平面上，設$O$為原點，且$A$、$B$為異於$O$的相異兩點。令$C_{1},C_{2},C_{3}$為平面上三個點，且滿足$\\overrightarrow{OC_{n}}=\\overrightarrow{OA}+n\\overrightarrow{OB}$，$n=1,2,3$，試選出正確的選項。",
+       "options": {
+        "1": "$\\overrightarrow{OC_{1}}\\ne \\overrightarrow{0}$",
+        "2": "$\\overline{OC_{1}}<\\overline{OC_{2}}<\\overline{OC_{3}}$",
+        "3": "$\\overrightarrow{OC_{1}}\\cdot \\overrightarrow{OA}<\\overrightarrow{OC_{2}}\\cdot \\overrightarrow{OA}<\\overrightarrow{OC_{3}}\\cdot \\overrightarrow{OA}$",
+        "4": "$\\overrightarrow{OC_{1}}\\cdot \\overrightarrow{OB}<\\overrightarrow{OC_{2}}\\cdot \\overrightarrow{OB}<\\overrightarrow{OC_{3}}\\cdot \\overrightarrow{OB}$",
+        "5": "$C_{1},C_{2},C_{3}$在同一直線上"
+       },
+       "answer": [
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.65,
+        "Pl": 0.16,
+        "D": 0.49,
+        "T": 0.17,
+        "options": {
+         "1": 0.32,
+         "2": 0.65,
+         "3": 0.26,
+         "4": 0.7,
+         "5": 0.8
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "對一實數$a$，以$[a]$表示不大於$a$的最大整數，例如：$[1.2]=\\left[\\sqrt{2}\\right]=1$，$[-1.2]=-2$。\n考慮無理數$\\theta=\\sqrt{10001}$，試選出正確的選項。",
+       "options": {
+        "1": "$a-1<[a]\\le a$對任意實數$a$均成立",
+        "2": "數列$b_{n}=\\frac{[n\\theta]}{n}$發散，$n$為正整數",
+        "3": "數列$c_{n}=\\frac{[-n\\theta]}{n}$發散，$n$為正整數",
+        "4": "數列$d_{n}=n\\left[\\frac{\\theta}{n}\\right]$發散，$n$為正整數",
+        "5": "數列$e_{n}=n\\left[\\frac{-\\theta}{n}\\right]$發散，$n$為正整數"
+       },
+       "answer": [
+        "1",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.32,
+        "Ph": 0.44,
+        "Pl": 0.19,
+        "D": 0.25,
+        "T": 0.07,
+        "options": {
+         "1": 0.81,
+         "2": 0.43,
+         "3": 0.48,
+         "4": 0.41,
+         "5": 0.5
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$F(x)$、$f(x)$皆為實係數多項式函數。已知$F'(x)=f(x)$，試選出正確的選項。",
+       "options": {
+        "1": "若$a\\ge 0$，則$F(a)-F(0)=\\int_{0}^{a} f(t)\\,dt$",
+        "2": "若$F(x)$除以$x$的商式為$Q(x)$，則$Q(0)=f(0)$",
+        "3": "若$f(x)$可被$x+1$整除，則$F(x)-F(0)$可被$(x+1)^{2}$整除",
+        "4": "若對所有實數$x$，$F(x)\\ge \\frac{x^{2}}{2}$都成立，則對所有實數$x$，$f(x)\\ge x$也都成立",
+        "5": "若對所有$x>0$，$f(x)\\ge x$都成立，則對所有$x>0$，$F(x)\\ge \\frac{x^{2}}{2}$也都成立"
+       },
+       "answer": [
+        "1",
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals",
+         "derivative_apps",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.31,
+        "Ph": 0.44,
+        "Pl": 0.19,
+        "D": 0.25,
+        "T": 0.08,
+        "options": {
+         "1": 0.82,
+         "2": 0.54,
+         "3": 0.32,
+         "4": 0.54,
+         "5": 0.46
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "在複數平面上，設$O$為原點，且$A$、$B$分別表示坐標為複數$z$、$z+1$的點。已知點$A$、點$B$都在以$O$為圓心的單位圓上，試選出正確的選項。",
+       "options": {
+        "1": "直線$AB$與實數軸平行",
+        "2": "$\\Delta OAB$為直角三角形",
+        "3": "點$A$在第二象限",
+        "4": "$z^{3}=1$",
+        "5": "坐標為$1+\\frac{1}{z}$的點也在同一單位圓上"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "complex_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.44,
+        "Ph": 0.73,
+        "Pl": 0.19,
+        "D": 0.54,
+        "T": 0.24,
+        "options": {
+         "1": 0.77,
+         "2": 0.29,
+         "3": 0.4,
+         "4": 0.61,
+         "5": 0.64
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "stem": "設二階實係數方陣$A$代表坐標平面的一個鏡射變換且滿足$A^{3}=\\begin{bmatrix}0 & -1 \\\\ -1 & 0\\end{bmatrix}$；另設二階實係數方陣$B$代表坐標平面的一個（以原點為中心的）旋轉變換且滿足$B^{3}=\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}$，試選出正確的選項。",
+       "options": {
+        "1": "$A$恰有三種可能",
+        "2": "$B$恰有三種可能",
+        "3": "$AB=BA$",
+        "4": "二階方陣$AB$代表坐標平面的一個旋轉變換",
+        "5": "$BABA=\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$"
+       },
+       "answer": [
+        "2",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.29,
+        "Ph": 0.49,
+        "Pl": 0.15,
+        "D": 0.34,
+        "T": 0.12,
+        "options": {
+         "1": 0.29,
+         "2": 0.58,
+         "3": 0.49,
+         "4": 0.57,
+         "5": 0.65
+        },
+        "omit": 0.01
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占18分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (9–19)。 2.每題完全答對給6分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "A",
+       "type": "fill",
+       "stem": "在坐標空間中，設$O$為原點，且點$P$為三平面$x-3y-5z=0$、$x-3y+2z=0$、$x+y=t$的交點，其中$t>0$。若$\\overline{OP}=10$，則$t=$[[FILL]]。（化成最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "9",
+         "10",
+         "11"
+        ],
+        "template": "[[9-1]]\\sqrt{[[9-2]][[9-3]]}",
+        "answer_cells": {
+         "9-1": "4",
+         "9-2": "1",
+         "9-3": "0"
+        },
+        "answer_latex": "4\\sqrt{10}"
+       },
+       "stats": {
+        "P": 0.54,
+        "Ph": 0.9,
+        "Pl": 0.14,
+        "D": 0.76
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "B",
+       "type": "fill",
+       "stem": "考慮坐標平面上相異三點$A$、$B$、$C$，其中點$A$為$(1,1)$。分別以線段$\\overline{AB}$、$\\overline{AC}$為直徑作圓，此兩圓交於點$A$及點$P(4,2)$。已知$\\overline{PB}=3\\sqrt{10}$且點$B$在第四象限，則點$B$的坐標為([[FILL]])。",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "circle",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2",
+         "10-3"
+        ],
+        "official_cells": [
+         "12",
+         "13",
+         "14"
+        ],
+        "template": "[[10-1]],[[10-2]][[10-3]]",
+        "answer_cells": {
+         "10-1": "7",
+         "10-2": "-",
+         "10-3": "7"
+        },
+        "answer_latex": "7,-7"
+       },
+       "stats": {
+        "P": 0.39,
+        "Ph": 0.7,
+        "Pl": 0.11,
+        "D": 0.59
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "C",
+       "type": "fill",
+       "stem": "有一個三角形公園，其三頂點為$O$、$A$、$B$，在頂點$O$處有一座$150$公尺高的觀景台，某人站在觀景台上觀測地面上另兩個頂點$A$、$B$與$\\overline{AB}$的中點$C$，測得其俯角分別為$30^{\\circ}$、$60^{\\circ}$、$45^{\\circ}$。則此三角形公園的面積為[[FILL]]平方公尺。（化成最簡根式）",
+       "options": null,
+       "answer": null,
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "trigonometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "11-1",
+         "11-2",
+         "11-3",
+         "11-4",
+         "11-5"
+        ],
+        "official_cells": [
+         "15",
+         "16",
+         "17",
+         "18",
+         "19"
+        ],
+        "template": "[[11-1]][[11-2]][[11-3]][[11-4]]\\sqrt{[[11-5]]}",
+        "answer_cells": {
+         "11-1": "7",
+         "11-2": "5",
+         "11-3": "0",
+         "11-4": "0",
+         "11-5": "2"
+        },
+        "answer_latex": "7500\\sqrt{2}"
+       },
+       "stats": {
+        "P": 0.15,
+        "Ph": 0.38,
+        "Pl": 0.01,
+        "D": 0.37
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)、……），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，其後果由考生自行承擔。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "坐標平面上，由$A$、$B$、$C$、$D$四點所決定的「貝茲曲線」（Bézier curve）指的是次數不超過$3$的多項式函數，其圖形通過$A,D$兩點，且在點$A$的切線通過點$B$，在點$D$的切線通過點$C$。令$y=f(x)$是由$A(0,0)$、$B(1,4)$、$C(3,2)$、$D(4,0)$四點所決定的「貝茲曲線」，試回答下列問題。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "設$y=f(x)$的圖形在點$D$的切線方程式為$y=ax+b$，其中$a,b$為實數。求$a,b$之值。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "試證明多項式$f(x)$可以被$x^{2}-4x$所整除。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "試求$f(x)$。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "derivatives",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 15,
+       "label": "一(4)",
+       "type": "constructed",
+       "stem": "求定積分$\\int_{2}^{6} \\left|8f(x)\\right|\\,dx$之值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "integrals"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "一個邊長為1的正立方體$ABCD-EFGH$，點$P$為稜邊$\\overline{CG}$的中點，點$Q$、$R$分別在稜邊$\\overline{BF}$、$\\overline{DH}$上，且$A,Q,P,R$為一平行四邊形的四個頂點，如下圖所示。\n今設定坐標系，使得$D$、$A$、$C$、$H$的坐標分別為$(0,0,0)$、$(1,0,0)$、$(0,1,0)$、$(0,0,1)$，且$\\overline{BQ}=t$，試回答下列問題。",
+     "figures": [
+      {
+       "id": "q16",
+       "kind": "diagram",
+       "alt": "正立方體ABCD−EFGH的斜視圖：底面ABCD中，A在左前、B在右前、C在右後、D在左後；頂面E、F、G、H依序在A、B、C、D的正上方。P在稜邊CG上、Q在稜邊BF上、R在稜邊DH上，Q與R都畫在所在稜邊的下半段。實線連接A與Q、Q與P，虛線連接P與R、R與A，圍成四邊形AQPR；另有虛線連接A與P。看不見的稜邊DA、DC、DH也畫成虛線。圖上沒有標長度與坐標軸。",
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         226,
+         300,
+         370,
+         430
+        ]
+       },
+       "file": "data/exams/figures-math/ast-matha-109/q16.png",
+       "width": 384,
+       "height": 354
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "試求點$P$的坐標。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 17,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "試求向量$\\overrightarrow{AR}$（以$t$的式子來表示）。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 18,
+       "label": "二(3)",
+       "type": "constructed",
+       "stem": "試證明四角錐$G-AQPR$的體積是一個定值（與$t$無關），並求此定值。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_space",
+         "geometry"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 19,
+       "label": "二(4)",
+       "type": "constructed",
+       "stem": "當$t=\\frac{1}{4}$時，求點$G$到平行四邊形$AQPR$所在平面的距離。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "space_line_plane",
+         "vector_space"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第1、5、6、7題，選填C題，一：刪去公式裡多餘的空距",
+   "第2、5題，二 stem：依 PDF 的分行換行",
+   "第4題 stem 與選項(1)(3)(4)：Word 版把點 C 的下標寫成向量名稱裡的一般字（OCn、OC1…）→ 依 PDF 改成下標；內積的點與不等號併入同一個公式",
+   "第8題：統一矩陣的空格，元素與正負號依 PDF",
+   "選填A–C題：作答格依 PDF 圈號9–19補上；A 題的 t= 移到題幹；B 題兩個作答處合併成一個 [[FILL]]，括號留在題幹",
+   "一(4) stem：公式裡的 \\quad 改為一般空距，絕對值範圍依 PDF",
+   "二(4) stem：Word 版的圖與文字方塊殘留移除；圖屬於整個大題，改放大題的 figures，從 PDF 裁切"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

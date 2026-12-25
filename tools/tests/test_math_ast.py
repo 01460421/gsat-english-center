@@ -138,7 +138,7 @@ class AstValidatorTest(unittest.TestCase):
     def test_mathb_starts_in_114_and_unregistered_year(self):
         d = make_paper("ast-mathb-114")
         d.update(id="ast-mathb-113", year=113)
-        self.check(d, "數學乙從 114 學年度才有")
+        self.check(d, "沒有 113 學年度的數學乙")
         d.update(id="ast-mathb-116", year=116)
         self.check(d, "AST_MIXED 還沒有這份卷子")
 
@@ -182,7 +182,7 @@ class AstValidatorTest(unittest.TestCase):
         self.check(d, "template 的格子與 cells 不一致")
         d = make_paper("ast-matha-115")
         del item(d, 1)["options"]["5"]
-        self.check(d, "5 個選項")
+        self.check(d, "應有 5 個選項")
 
     def test_repo_ast_papers_pass(self):
         for p in sorted((ROOT / "data/exams/parsed-math").glob("ast-*.json")):
@@ -225,7 +225,8 @@ class AstSourcesTest(unittest.TestCase):
     def test_list_titles(self):
         self.assertEqual(fcm.ast_exam_of("115學年度分科測驗－數學甲"), "ast-matha")
         self.assertEqual(fcm.ast_exam_of("114學年度分科測驗－數學乙"), "ast-mathb")
-        for other in ("110學年度指定科目考試－數學甲", "115學年度分科測驗－物理", "115學年度分科測驗－公民與社會"):
+        self.assertEqual(fcm.ast_exam_of("110學年度指定科目考試－數學甲"), "ast-matha")
+        for other in ("109學年度指定科目考試（補考）－數學甲", "115學年度分科測驗－物理", "115學年度分科測驗－公民與社會"):
             self.assertIsNone(fcm.ast_exam_of(other))
 
     def test_manifest_has_every_registered_paper(self):

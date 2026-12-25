@@ -1,0 +1,1308 @@
+{
+ "schema": "gsat-science-solutions/v1",
+ "paper_id": "ast-phy-111",
+ "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對，全部相同。非選擇題的示範作答與給分點是本站自擬，兩人結論相同；其中第24題，第二位解題前看過第一位的結論摘要，所以另請第三位只看試題本獨立解題，結論也相同。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "key_idea": "用 $F=ma$ 檢查：$1\\ \\mathrm{N}$ 是讓 $1\\ \\mathrm{kg}$ 的物體產生 $1\\ \\mathrm{m/s^2}$ 加速度的力。",
+   "steps": [
+    "由 $F=ma$，$1\\ \\mathrm{N}=1\\ \\mathrm{kg}\\times1\\ \\mathrm{m/s^2}$。",
+    "每個選項先把質量換成公斤、加速度換成 $\\mathrm{m/s^2}$，再相乘。",
+    "(A) 到 (E) 依序是 $1.0\\times10^{-5}$、$9.8$、$1.0$、約 $9.8\\times10^{-3}$、約 $9.8\\ \\mathrm{N}$，所以選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$1.0\\times10^{-3}\\ \\mathrm{kg}\\times1.0\\times10^{-2}\\ \\mathrm{m/s^2}=1.0\\times10^{-5}\\ \\mathrm{N}$，太小。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$1.0\\times9.8=9.8\\ \\mathrm{N}$，這大約是 $1\\ \\mathrm{kg}$ 物體的重量。"
+    },
+    "C": {
+     "select": true,
+     "reason": "$1.0\\times1.0=1.0\\ \\mathrm{N}$，正好是牛頓的定義。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$1.0\\times10^{-3}\\times9.8\\approx9.8\\times10^{-3}\\ \\mathrm{N}$，太小。"
+    },
+    "E": {
+     "select": false,
+     "reason": "$1.0\\times9.8\\approx9.8\\ \\mathrm{N}$，約是 $1.0\\ \\mathrm{N}$ 的十倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「$1$ 公斤重」當成 $1\\ \\mathrm{N}$。$1$ 公斤重約等於 $9.8\\ \\mathrm{N}$。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "key_idea": "先用力學能守恆求甲球碰撞前的速率，再用「等質量、一維彈性碰撞會交換速度」。",
+   "steps": [
+    "軌道光滑，甲球下滑時力學能守恆：$mgH=\\frac{1}{2}mv^2$，所以 $v=\\sqrt{2gH}$，方向向右。",
+    "碰撞時動量守恆：$v=v_1+v_2$。總動能守恆：$v^2=v_1^2+v_2^2$。",
+    "把第一式平方，再減去第二式，得 $v_1v_2=0$。",
+    "乙球被撞後一定會向右動，$v_2\\neq0$，所以 $v_1=0$、$v_2=\\sqrt{2gH}$，選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "動量守恆，但碰撞後總動能只剩一半。這是兩球黏在一起的完全非彈性碰撞。"
+    },
+    "B": {
+     "select": false,
+     "reason": "碰撞後總動量是 $0$，不等於碰撞前的 $m\\sqrt{2gH}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "總動能雖然等於 $mgH$，但兩球速度相反，總動量是 $0$，違反動量守恆。"
+    },
+    "D": {
+     "select": true,
+     "reason": "動量與動能都守恆，兩球剛好交換速度。"
+    },
+    "E": {
+     "select": false,
+     "reason": "碰撞後總動量是 $m\\sqrt{gH}$，比碰撞前的 $m\\sqrt{2gH}$ 小；總動能也只剩一半。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只檢查動能或只檢查動量。彈性碰撞兩個條件都要符合。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "key_idea": "改從單車上看。汽車以相對速度 $7.00\\ \\mathrm{m/s}$ 靠近，只要在 $24.5\\ \\mathrm{m}$ 內讓相對速度降到零，就不會相撞。",
+   "steps": [
+    "單車等速前進，以單車為參考坐標時，汽車的加速度仍是 $-a$。",
+    "汽車相對於單車的初速是 $10.0-3.00=7.00\\ \\mathrm{m/s}$。",
+    "剛好不相撞時，走完相對距離 $24.5\\ \\mathrm{m}$，相對速度剛好是 $0$：$0=(7.00)^2-2a\\times24.5$。",
+    "所以 $a=\\frac{49.0}{49.0}=1.00\\ \\mathrm{m/s^2}$，$a$ 要大於這個值，選 (C)。",
+    "用地面坐標檢查：煞車 $7.0\\ \\mathrm{s}$ 後汽車速度降到 $3.0\\ \\mathrm{m/s}$，汽車走了 $45.5\\ \\mathrm{m}$，單車走了 $21.0\\ \\mathrm{m}$，剛好相差 $24.5\\ \\mathrm{m}$。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "把單車當成靜止。單車其實也在前進，不需要這麼大的加速度。"
+    },
+    "B": {
+     "select": false,
+     "reason": "汽車速度確實只要降到 $3.00\\ \\mathrm{m/s}$，但它在這段時間走的距離不是 $24.5\\ \\mathrm{m}$，還要加上單車前進的距離。"
+    },
+    "C": {
+     "select": true,
+     "reason": "相對初速和相對距離的用法都正確。"
+    },
+    "D": {
+     "select": false,
+     "reason": "展開 $(10.0-3.00)^2$ 時漏了 $(3.00)^2$ 這一項。"
+    },
+    "E": {
+     "select": false,
+     "reason": "漏了 $(3.00)^2$，分母也少了 $2$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "速度用相對速度，距離卻用地面上的距離，或是反過來。同一條式子的速度、距離、加速度要用同一個參考坐標。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "key_idea": "重錘減少的重力位能全部轉換成水的內能，使水溫上升：$2mgh=Mc\\Delta T$。",
+   "steps": [
+    "忽略重錘落下時的動能和容器吸收的熱量，兩個重錘減少的位能都由水吸收：$2\\times0.42\\times10\\times1.0=8.4\\ \\mathrm{J}$。",
+    "$2.0\\ \\mathrm{L}$ 的水質量是 $2.0\\ \\mathrm{kg}$，比熱 $4.2\\ \\mathrm{kJ/(kg\\cdot K)}=4200\\ \\mathrm{J/(kg\\cdot K)}$。",
+    "$\\Delta T=\\frac{8.4}{2.0\\times4200}=0.0010\\ \\mathrm{K}$，選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "$8.4\\ \\mathrm{J}$ 只能讓 $2.0\\ \\mathrm{kg}$ 的水升高 $0.0010\\ \\mathrm{K}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "需要 $84\\ \\mathrm{J}$，是重錘所能提供的 $10$ 倍。"
+    },
+    "C": {
+     "select": false,
+     "reason": "需要 $840\\ \\mathrm{J}$，是重錘所能提供的 $100$ 倍。"
+    },
+    "D": {
+     "select": false,
+     "reason": "需要 $8400\\ \\mathrm{J}$。如果忘了比熱的單位是千焦耳，就會算出這個值。"
+    },
+    "E": {
+     "select": false,
+     "reason": "需要 $84000\\ \\mathrm{J}$，差了 $10^4$ 倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "漏看比熱單位裡的「千」，答案差 $1000$ 倍。也有人只算一個重錘。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "single",
+   "key_idea": "磁場和線圈平面平行，沒有磁力線穿過線圈，所以磁通量一直是零。",
+   "steps": [
+    "磁通量 $\\Phi=BA\\cos\\theta$，$\\theta$ 是磁場和線圈平面「法線」的夾角。磁場平行於線圈平面，$\\theta=90^\\circ$，$\\Phi=0$。",
+    "磁場大小雖然隨時間改變，$\\Phi$ 仍然一直是 $0$，所以兩線圈的感應電動勢都是 $0$，應電流也都是 $0$。",
+    "沒有電流，磁場對線圈就沒有磁力。",
+    "電阻和導線長度成正比：甲長 $\\pi d\\approx3.14d$，乙長 $4d$，所以甲的電阻比較小。",
+    "只有「應電流甲＝乙」正確，兩者都是零，選 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "同樣的銅線，電阻和長度成正比。甲長 $\\pi d$，乙長 $4d$，應該是甲＜乙。"
+    },
+    "B": {
+     "select": true,
+     "reason": "兩線圈的磁通量都沒有改變，應電流都是 $0$，所以相等。"
+    },
+    "C": {
+     "select": false,
+     "reason": "磁場平行於線圈平面，兩者的磁通量都是 $0$，和面積大小無關。"
+    },
+    "D": {
+     "select": false,
+     "reason": "兩線圈都沒有電流，受到的磁力都是 $0$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "磁通量變化率都是 $0$，感應電動勢都是 $0$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「磁場隨時間變化」就直接認為有感應電動勢，沒有先看磁場的方向。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "single",
+   "key_idea": "基音時整條絃是半個波長：$f=\\frac{v}{2L}$。張力不變波速就不變，絃長減半，頻率加倍。",
+   "steps": [
+    "兩端固定的絃發基音時，$L=\\frac{\\lambda}{2}$，所以 $f_0=\\frac{v}{2L}$。",
+    "張力和絃的線密度都沒有改變，波速 $v$ 不變。",
+    "按住中點後，振動的絃長變成 $\\frac{L}{2}$：$f_0^{\\prime}=\\frac{v}{2(L/2)}=\\frac{v}{L}=2f_0$，選 (D)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "頻率應該變高。絃長要變成原來的 $4$ 倍，頻率才會是 $0.25$ 倍。"
+    },
+    "B": {
+     "select": false,
+     "reason": "把反比當成正比。絃長減半時，頻率是加倍。"
+    },
+    "C": {
+     "select": false,
+     "reason": "不變的是波速，不是頻率。"
+    },
+    "D": {
+     "select": true,
+     "reason": "絃長減半、波速不變，頻率是 $2$ 倍，也就是 $504\\ \\mathrm{Hz}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "頻率和絃長成反比，不是和絃長的平方成反比。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「頻率和絃長成反比」記成正比。可以想想吉他：按住絃、讓它變短，聲音會變高。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "single",
+   "key_idea": "氣體動力論的基本關係是 $P=\\frac{1}{3}\\rho v^2$，$v$ 是方均根速率。再用單位檢查其他選項。",
+   "steps": [
+    "設分子數為 $N$、每個分子質量為 $m$、體積為 $V$。氣體動力論得到 $PV=\\frac{1}{3}Nmv^2$。",
+    "密度 $\\rho=\\frac{Nm}{V}$，所以 $P=\\frac{1}{3}\\rho v^2$，選 (C)。",
+    "分子的總移動動能是 $\\frac{1}{2}Nmv^2=\\frac{3}{2}PV=\\frac{3}{2}nRT$。單原子理想氣體的內能就是這個值。",
+    "注意題目的小寫 $v$ 是速率，不是體積。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "單原子理想氣體是 $U=\\frac{3}{2}nRT$，少了係數 $\\frac{3}{2}$。雙原子等氣體的分子還有轉動動能，係數更大，也不會是 $1$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "這裡的 $v$ 是方均根速率，不是體積。壓力乘以速率的單位也不是能量。單原子理想氣體正確的寫法是 $U=\\frac{3}{2}PV$。"
+    },
+    "C": {
+     "select": true,
+     "reason": "由 $PV=\\frac{1}{3}Nmv^2$ 兩邊除以體積就得到。"
+    },
+    "D": {
+     "select": false,
+     "reason": "係數應該是 $\\frac{1}{3}$。$\\frac{1}{3}$ 來自分子在三個方向上的運動機會相等。"
+    },
+    "E": {
+     "select": false,
+     "reason": "理想氣體方程式要用體積 $V$，這裡的 $v$ 是速率，單位也不合。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "沒看題目定義的符號，把 $v$ 當成體積，於是選了 (B) 或 (E)。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "single",
+   "key_idea": "每經過一個半衰期，數量乘以 $\\frac{1}{2}$。先算兩者各經過幾個半衰期，再相減。",
+   "steps": [
+    "${}^{235}\\mathrm{U}$ 經過的半衰期數：$\\frac{5.94}{0.704}\\approx8.44$，剩下 $2^{-8.44}$。",
+    "${}^{238}\\mathrm{U}$ 經過的半衰期數：$\\frac{5.94}{4.47}\\approx1.33$，剩下 $2^{-1.33}$。",
+    "起初數量相同，所以比值是 $\\frac{2^{-8.44}}{2^{-1.33}}=2^{-(8.44-1.33)}\\approx2^{-7.11}$。",
+    "最接近 $2^{-7}$，選 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "比 ${}^{235}\\mathrm{U}$ 自己剩下的比例 $2^{-8.44}$ 還小。${}^{238}\\mathrm{U}$ 也會衰變，比值只會比 $2^{-8.44}$ 大。"
+    },
+    "B": {
+     "select": true,
+     "reason": "指數是 $-(8.44-1.33)\\approx-7.1$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "兩者半衰期數的差約是 $7.1$，不是 $5$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "兩者半衰期數的差約是 $7.1$，不是 $3$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "兩者半衰期數的差約是 $7.1$，不是 $1$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "只算 ${}^{235}\\mathrm{U}$ 的衰變，忘了 ${}^{238}\\mathrm{U}$ 也在減少；或是把兩個指數相加。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "single",
+   "key_idea": "找一個同時需要「像波一樣散開」和「像粒子一樣一份一份被吸收」的現象。",
+   "steps": [
+    "(A) 的光向四周傳播，這要用波來說明；但另一個氫原子可以一次吸收「全部」能量，這要用光子來說明。",
+    "如果光只是波，能量會散到四面八方，遠處的小原子只能收到一點點。如果光只是粒子，就不能說它同時向四周傳播。",
+    "其他選項的折射、干涉、直進、反射，都可以只用波動說明，所以選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "向四周傳播是波動性，能量整份被吸收是粒子性，兩者都需要。"
+    },
+    "B": {
+     "select": false,
+     "reason": "大氣各層的折射率不同，光線因而彎曲。只用波動就能解釋折射。"
+    },
+    "C": {
+     "select": false,
+     "reason": "明暗條紋是波的疊加，只用波動就能解釋。"
+    },
+    "D": {
+     "select": false,
+     "reason": "粒子可以直進；電磁波也可以在真空中直進。只用其中一種就能解釋。"
+    },
+    "E": {
+     "select": false,
+     "reason": "反射可以用波動解釋，也可以用粒子碰撞解釋，不必同時用兩種。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到「干涉條紋」就聯想到波粒二象性而選 (C)。單就條紋來說，波動已經足夠解釋；要討論到光子一顆一顆到達，才需要二象性。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "single",
+   "key_idea": "把水球分成兩個透鏡來想：外圈是會聚透鏡，內圈是發散透鏡。物體在遠處，兩個透鏡各自成一個像。",
+   "steps": [
+    "外圈的光只經過水，像實心水球一樣會聚。物體在很遠處，光線會聚在水球右側的焦點 F 附近，成倒立的實像。",
+    "人眼在右側很遠處，比實像還遠。光線在實像位置會聚後再散開，進入眼睛，所以看得到這個倒立實像。",
+    "中央的光經過空氣泡，題目說它類似發散透鏡。發散透鏡對遠處的物體成正立、縮小的虛像，像在透鏡左側。",
+    "題目的「注意」說，就算遮住氣泡，外圈仍能完整成像，表示外圈和內圈各自成像。所以兩個像都看得到，選 (E)。",
+    "用近軸光線逐面計算檢查：設水球半徑為 $R$、氣泡半徑為 $r$，通過中央的光所對應的焦距 $f$（從 O 量起）滿足 $\\frac{1}{f}=\\frac{1}{2}\\left(\\frac{1}{R}-\\frac{1}{r}\\right)$。$r<R$，所以 $f$ 一定是負的，中央部分必定發散，結論相同。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "這只考慮了內圈的發散透鏡，漏了外圈的水。"
+    },
+    "B": {
+     "select": false,
+     "reason": "外圈成的倒立像是光線真正會聚而成的實像，不是虛像；也漏了內圈的像。"
+    },
+    "C": {
+     "select": false,
+     "reason": "遠處物體經單一會聚透鏡所成的實像是倒立的。"
+    },
+    "D": {
+     "select": false,
+     "reason": "這只考慮了外圈的會聚透鏡，漏了內圈的氣泡。"
+    },
+    "E": {
+     "select": true,
+     "reason": "內圈發散，成正立虛像；外圈會聚，成倒立實像。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為一個物體只會有一個像。這裡不同區域的光走不同的路，所以會同時看到兩個像。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "single",
+   "key_idea": "組合不確定度要同時考慮重複測量的 A 類，和米尺刻度造成的 B 類：$u=\\sqrt{u_A^2+u_B^2}$。",
+   "steps": [
+    "A 類是平均值的標準差：$u_A^2=\\frac{s^2}{N}$，$N=4$。表中的標準差平方 $s^2$ 還要除以 $4$。",
+    "米尺最小刻度是 $1\\ \\mathrm{mm}$，以均勻分布估計，$u_B=\\frac{1}{2\\sqrt{3}}\\ \\mathrm{mm}$，所以 $u_B^2=\\frac{1}{12}\\ \\mathrm{mm^2}$。這就是表格最右欄的來源。",
+    "直徑：$u=\\sqrt{\\frac{0.1533333}{4}+0.083333}\\approx0.35\\ \\mathrm{mm}$。",
+    "高度：$u=\\sqrt{\\frac{0.2666667}{4}+0.083333}=\\sqrt{0.1500}\\approx0.39\\ \\mathrm{mm}$。",
+    "所以高度寫成 $(100.60\\pm0.39)\\ \\mathrm{mm}$，選 (C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$0.2$ 只是直徑的 A 類不確定度 $\\sqrt{0.1533333/4}\\approx0.20$，漏了米尺刻度的部分。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$0.5$ 是用 $\\sqrt{0.1533333+0.083333}\\approx0.49$ 算出來的，忘了把標準差平方除以 $4$。正確值約 $0.35$。"
+    },
+    "C": {
+     "select": true,
+     "reason": "$\\sqrt{0.2666667/4+0.083333}\\approx0.39$，A 類和 B 類都有考慮。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$0.26$ 只是高度的 A 類不確定度 $\\sqrt{0.2666667/4}\\approx0.26$，漏了米尺刻度的部分。"
+    },
+    "E": {
+     "select": false,
+     "reason": "體積和長度的單位不同，不能直接相加。$V=\\frac{\\pi}{4}D^2H$ 要用相對不確定度合成：$\\frac{u_V}{V}=\\sqrt{\\left(\\frac{2u_D}{D}\\right)^2+\\left(\\frac{u_H}{H}\\right)^2}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "忘了把標準差平方除以測量次數，或只算 A 類、B 類其中一種。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "C",
+    "solver_a": "C",
+    "solver_b": "C",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "multi",
+   "key_idea": "兩箱都是等速，所以各自的合力是零。先畫上箱的力，再畫下箱的力。下箱向左時，上箱會被細繩拉向右。",
+   "steps": [
+    "上箱向右滑，下箱給它向左的動摩擦力 $\\mu m_1g$。等速，所以繩張力 $T=\\mu m_1g$。",
+    "下箱在鉛直方向：地面正向力 $N=(m_1+m_2)g$。",
+    "下箱在水平方向：向左是 $F$；向右有張力 $T=\\mu m_1g$、上箱給的摩擦力 $\\mu m_1g$、地面摩擦力 $\\mu(m_1+m_2)g$。",
+    "合力為零：$F=\\mu m_1g+\\mu m_1g+\\mu(m_1+m_2)g=\\mu(3m_1+m_2)g$。",
+    "滑輪受到兩段繩子向左的拉力，共 $2T$，所以支架的力 $F^{\\prime}=2\\mu m_1g$，小於 $F$。",
+    "上箱受到的張力和摩擦力大小相等、方向相反，但不在同一條線上，會形成力偶。要不轉動，鉛直力必須提供相反的力矩。所以選 (A)(B)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "細繩是水平的，不影響鉛直方向。地面要支撐兩箱的重量。"
+    },
+    "B": {
+     "select": true,
+     "reason": "下箱上、下表面都有摩擦力，再加上繩張力，合計 $\\mu(3m_1+m_2)g$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "張力作用在上箱側面，摩擦力作用在底面，兩力反向、不共線，是一組力偶，力矩不為零。"
+    },
+    "D": {
+     "select": false,
+     "reason": "上箱不轉動，總力矩要為零。水平力的力矩不是零，鉛直力就要有相反的力矩。也就是正向力的作用點會偏離重心正下方。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$F^{\\prime}=2\\mu m_1g$，而 $F=3\\mu m_1g+\\mu m_2g$，所以 $F^{\\prime}$ 一定比較小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "漏掉上箱給下箱的摩擦力，或漏掉下箱右側的繩張力。另外，合力為零不代表力矩為零。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "ABE",
+    "solver_a": "ABE",
+    "solver_b": "ABE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "multi",
+   "key_idea": "U、D 等電位，所以 T 到兩板的電位差相等。用 $\\Delta V=Ed$ 比電場，電場比就是電量比。",
+   "steps": [
+    "U、D 都接地，電位都是 $0$，所以 $E_\\mathrm{UT}\\times2d=E_\\mathrm{DT}\\times3d$，得 $E_\\mathrm{UT}=1.5E_\\mathrm{DT}$。",
+    "電力線數目和電場成正比，也和電量成正比，所以 U 板的感應電量是 D 板的 $1.5$ 倍。",
+    "由 T 發出的電力線全部落在 U、D 上，所以 $Q_\\mathrm{U}=-0.6Q$、$Q_\\mathrm{D}=-0.4Q$。",
+    "T 帶正電，受到 U 向上的吸引和 D 向下的吸引。U 帶的負電比較多，所以合力向上。",
+    "因此選 (C)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "倒過來了。D、T 間距較大而電位差相同，所以電場較小，是 U、T 間的 $\\frac{2}{3}$ 倍。"
+    },
+    "B": {
+     "select": false,
+     "reason": "電力線數目和電場成正比，終止於 U 的是終止於 D 的 $1.5$ 倍。"
+    },
+    "C": {
+     "select": true,
+     "reason": "U 板的感應負電荷較多，向上的吸引力比較大。"
+    },
+    "D": {
+     "select": false,
+     "reason": "只有 T 在正中間時兩邊才會平衡。現在 T 比較靠近 U，合力不為零。"
+    },
+    "E": {
+     "select": true,
+     "reason": "兩板電量比等於電場比，也就是 $0.6Q:0.4Q=1.5$。這裡比的是電量的大小。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把「電位差相等」當成「電場相等」。電位差相等時，間距越小，電場越大。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "CE",
+    "solver_a": "CE",
+    "solver_b": "CE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "multi",
+   "key_idea": "先用冷次定律決定應電流的方向，再看電流從電阻的哪一端流入。流入端的電位比較高。",
+   "steps": [
+    "感應電動勢大小是磁通量變化率：$\\varepsilon=1.0\\ \\mathrm{V}$。",
+    "迴路總電阻是 $0.6+0.4=1.0\\ \\mathrm{k\\Omega}$，所以 $I=\\frac{1.0}{1000}=1\\ \\mathrm{mA}$。",
+    "指入紙面的磁通量增加，應電流的磁場要指出紙面，所以電流是逆時針：A→D→C→B→A。",
+    "右邊的電阻，電流由 B 流向 A，B 端電位較高。伏特計 $\\mathrm{V_1}$ 正極接 A，所以 $V_1=-(1\\ \\mathrm{mA})(0.6\\ \\mathrm{k\\Omega})=-0.6\\ \\mathrm{V}$。",
+    "左邊的電阻，電流由 D 流向 C，D 端電位較高。伏特計 $\\mathrm{V_2}$ 正極接 D，所以 $V_2=(1\\ \\mathrm{mA})(0.4\\ \\mathrm{k\\Omega})=0.4\\ \\mathrm{V}$。",
+    "每個伏特計和它旁邊的電阻圍成的迴路裡沒有磁通量，所以讀數就是該電阻兩端的電壓。選 (A)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "$I=\\frac{1.0\\ \\mathrm{V}}{1.0\\ \\mathrm{k\\Omega}}=1\\ \\mathrm{mA}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "單位算錯。電阻是千歐姆，電流是毫安培。"
+    },
+    "C": {
+     "select": false,
+     "reason": "兩個電阻不同，通過的電流相同，電壓大小不會相等；$V_1$ 也應該是負的。"
+    },
+    "D": {
+     "select": true,
+     "reason": "逆時針電流在 AB 段由 B 流向 A，在 DC 段由 D 流向 C，所以 $V_1$ 為負、$V_2$ 為正。"
+    },
+    "E": {
+     "select": false,
+     "reason": "$V_1$ 的正負號錯了。電流由 B 流向 A，A 端電位較低。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "認為 A、D 用導線相連，B、C 也用導線相連，所以 $V_1$ 一定等於 $V_2$。迴路內的磁通量在改變，兩個伏特計量到的結果可以不同。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AD",
+    "solver_a": "AD",
+    "solver_b": "AD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "multi",
+   "key_idea": "同向平行電流互相吸引，所以每條導線都被拉向筒內。把其他導線的吸引力沿半徑方向相加，再除以面積。",
+   "steps": [
+    "取其中一條導線。其他 $n-1$ 條電流都和它同向，都會吸引它。由對稱性，切線方向的分力互相抵消，合力指向筒軸，也就是向筒內。",
+    "設某條導線和它相距 $x$，每單位長度的吸引力是 $\\frac{\\mu_0i^2}{2\\pi x}$。兩條導線都在半徑 $R$ 的圓上，這個力在半徑方向的分量要乘以 $\\frac{x}{2R}$，得到 $\\frac{\\mu_0i^2}{4\\pi R}$，和 $x$ 無關。",
+    "其他 $n-1$ 條的貢獻都一樣大。$n$ 遠大於 $1$，所以每條導線每單位長度受到的合力約是 $\\frac{n\\mu_0i^2}{4\\pi R}$。",
+    "每單位長度的圓筒有 $n$ 條導線，面積是 $2\\pi R$，所以 $\\left\\lvert\\overrightarrow{P}\\right\\rvert=\\frac{n}{2\\pi R}\\times\\frac{n\\mu_0i^2}{4\\pi R}=\\frac{\\mu_0(ni)^2}{8\\pi^2R^2}=\\frac{\\mu_0I^2}{8\\pi^2R^2}$。",
+    "它和 $I^2$ 成正比，和 $R^2$ 成反比，選 (B)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "同向電流互相吸引，不是互相排斥，所以不會向外。"
+    },
+    "B": {
+     "select": true,
+     "reason": "其他導線的吸引力合起來指向筒軸。"
+    },
+    "C": {
+     "select": false,
+     "reason": "是和 $R^2$ 成反比。筒越粗，磁場越弱，電流也分散得越開。"
+    },
+    "D": {
+     "select": false,
+     "reason": "磁場和 $I$ 成正比，受力的電流也和 $I$ 成正比，兩者相乘是 $I^2$。"
+    },
+    "E": {
+     "select": true,
+     "reason": "$\\left\\lvert\\overrightarrow{P}\\right\\rvert=\\frac{\\mu_0I^2}{8\\pi^2R^2}$。電流加倍，力變成 $4$ 倍。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把同向電流和同性電荷弄混。同性電荷相斥，但同向的平行電流相吸。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BE",
+    "solver_a": "BE",
+    "solver_b": "BE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "multi",
+   "key_idea": "光穿過平行板後方向不變，只是看起來離板比較近。這個位移和物體離板多遠無關，只和板厚與折射率有關。",
+   "steps": [
+    "正視時入射角很小。厚度 $h$ 的平板，從另一側看，視深是 $\\frac{h}{n}$。",
+    "板厚看起來少了 $h-\\frac{h}{n}$，板後的物體也就整體靠近這麼多：$\\Delta=h\\left(1-\\frac{1}{n}\\right)$。",
+    "推導：光線以小角 $\\theta$ 進入平板，在板內的角度約 $\\frac{\\theta}{n}$。側向少偏了 $h\\theta-\\frac{h\\theta}{n}$，除以 $\\theta$ 就是沿視線方向的位移。",
+    "式子裡沒有格線到板面的距離，所以每條水平格線的位移都相同。",
+    "由 $\\frac{\\Delta}{h}=1-\\frac{1}{n}$ 可以求出 $n=\\frac{1}{1-\\Delta/h}$，選 (D)(E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "位移 $h\\left(1-\\frac{1}{n}\\right)$ 和格線的遠近無關。"
+    },
+    "B": {
+     "select": false,
+     "reason": "位移和厚度 $h$ 成正比，板越厚位移越大。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$\\frac{h}{n}$ 是平板的視厚度，不是位移。位移是真實厚度減去視厚度。"
+    },
+    "D": {
+     "select": true,
+     "reason": "真實厚度 $h$ 減去視厚度 $\\frac{h}{n}$，就是位移。"
+    },
+    "E": {
+     "select": true,
+     "reason": "比值等於 $1-\\frac{1}{n}$，只含一個未知數 $n$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把視深公式的 $\\frac{h}{n}$ 直接當成位移。用 $n=1$ 檢查：沒有平板時位移應該是零，只有 (D) 符合。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "DE",
+    "solver_a": "DE",
+    "solver_b": "DE",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "multi",
+   "key_idea": "碰撞後停下來，表示動能全部變成激發能。先算 $n=1$ 到 $n=2$ 的能量差，再用動量守恆和能量守恆。",
+   "steps": [
+    "$E_2-E_1=13.606\\times\\left(1-\\frac{1}{4}\\right)\\approx10.204\\ \\mathrm{eV}$，正好等於光子能量，所以兩個原子都被激發到 $n=2$。",
+    "碰撞後兩原子都停止，總動量是 $0$。動量守恆，碰撞前總動量也是 $0$：兩原子質量相同，速率相等、方向相反。",
+    "碰撞前總動能等於兩個原子的激發能 $2\\times10.204\\ \\mathrm{eV}$，所以每個原子的動能是 $10.204\\ \\mathrm{eV}$。",
+    "$v=\\sqrt{\\frac{2\\times10.204\\times1.602\\times10^{-19}}{1.67\\times10^{-27}}}\\approx4.42\\times10^4\\ \\mathrm{m/s}=44.2\\ \\mathrm{km/s}$。",
+    "光子波長約 $\\frac{1240}{10.204}\\approx122\\ \\mathrm{nm}$，是紫外線。所以選 (A)(D)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "$10.204\\ \\mathrm{eV}$ 就是 $n=2$ 與 $n=1$ 的能量差。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$3.4\\ \\mathrm{eV}$ 是 $n=2$ 氫原子的游離能。碰撞前每個原子的動能是 $10.204\\ \\mathrm{eV}$。"
+    },
+    "C": {
+     "select": false,
+     "reason": "碰撞後都靜止，總動量是 $0$，所以碰撞前的總動量也是 $0$。"
+    },
+    "D": {
+     "select": true,
+     "reason": "速率約 $44\\ \\mathrm{km/s}$，大於 $30\\ \\mathrm{km/s}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "波長約 $122\\ \\mathrm{nm}$，屬於紫外線。可見光的光子能量大約是 $1.6$ 到 $3.3\\ \\mathrm{eV}$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "看到動能很大，就認為總動量不是零。動量有方向，兩個原子迎面相撞時可以互相抵消。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "AD",
+    "solver_a": "AD",
+    "solver_b": "AD",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 18,
+   "type": "multi",
+   "key_idea": "兩筒都絕熱，內能的改變只看氣體有沒有對外作功。A 筒的氣體推動活塞有作功；B 筒向真空膨脹沒有作功。",
+   "steps": [
+    "熱力學第一定律：絕熱時沒有熱量進出，內能的減少等於氣體對外作的功。",
+    "A 筒：氣體推動活塞，對外作正功，內能減少。理想氣體的內能只和溫度有關，所以 $T_\\mathrm{A}<T_0$。",
+    "B 筒：右室是真空，氣體膨脹時沒有推動任何物體，作功為零，內能不變，所以 $T_\\mathrm{B}=T_0$。",
+    "合起來是 $T_0=T_\\mathrm{B}>T_\\mathrm{A}$，選 (B)(C)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "自由膨脹沒有作功，也沒有吸放熱，溫度不變。"
+    },
+    "B": {
+     "select": true,
+     "reason": "內能不變，理想氣體的溫度就不變。"
+    },
+    "C": {
+     "select": true,
+     "reason": "氣體對活塞作功，又沒有熱量補充，內能減少、溫度下降。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$T_\\mathrm{B}=T_0$，而 $T_\\mathrm{A}<T_0$，所以是 $T_\\mathrm{A}<T_\\mathrm{B}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "兩筒最後的體積相同，但 A 筒的氣體有作功、B 筒沒有，溫度不同。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "以為「膨脹一定會降溫」。要看氣體有沒有對外作功，不是只看體積有沒有變大。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "BC",
+    "solver_a": "BC",
+    "solver_b": "BC",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 19,
+   "type": "single",
+   "key_idea": "地球繞質心 C 做圓周運動，太陽的引力就是向心力。引力用日地距離 $R$，圓周半徑要用地球到 C 的距離。",
+   "steps": [
+    "地球受到太陽的引力：$\\frac{GMm}{R^2}$。",
+    "地球的圓周半徑是 $\\frac{MR}{M+m}$，向心力是 $m\\cdot\\frac{MR}{M+m}\\cdot\\omega^2$。",
+    "兩者相等：$\\frac{GMm}{R^2}=\\frac{mMR}{M+m}\\omega^2$。",
+    "消去 $Mm$，得 $\\omega^2=G\\frac{M+m}{R^3}$，選 (B)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "$r$ 是地球到 $\\mathrm{L_2}$ 的距離。日地互繞的角速率和 $\\mathrm{L_2}$ 的位置無關，要用 $R$。"
+    },
+    "B": {
+     "select": true,
+     "reason": "地球受到的太陽引力等於它繞 C 的向心力，由此直接得到。"
+    },
+    "C": {
+     "select": false,
+     "reason": "距離用錯，也漏了太陽質量 $M$。"
+    },
+    "D": {
+     "select": false,
+     "reason": "漏了太陽質量 $M$。$M$ 遠大於 $m$，算出來的角速率會小很多。"
+    },
+    "E": {
+     "select": false,
+     "reason": "距離應該用 $R$，質量應該是 $M+m$。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把引力公式裡的距離和圓周運動的半徑當成同一個。引力用兩物體的距離 $R$，向心加速度用到質心的距離 $\\frac{MR}{M+m}$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "B",
+    "solver_a": "B",
+    "solver_b": "B",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 20,
+   "type": "single",
+   "key_idea": "在 $\\mathrm{L_2}$ 的小物體同時受到太陽和地球的引力，兩力都指向 C。合起來就是它繞 C 轉動的向心力。",
+   "steps": [
+    "小物體到太陽的距離是 $R+r$，到地球的距離是 $r$。兩個引力都指向左邊的日、地方向，所以相加。",
+    "單位質量受到的引力是 $G\\left[\\frac{M}{(R+r)^2}+\\frac{m}{r^2}\\right]$。",
+    "它繞 C 轉，圓周半徑是「C 到地心」加「地心到 $\\mathrm{L_2}$」：$\\frac{MR}{M+m}+r$。",
+    "向心加速度是 $\\left(\\frac{MR}{M+m}+r\\right)\\omega^2$，兩者相等，選 (A)。"
+   ],
+   "options": {
+    "A": {
+     "select": true,
+     "reason": "左邊是兩個引力相加，右邊的半徑是 $\\mathrm{L_2}$ 到 C 的距離，都正確。"
+    },
+    "B": {
+     "select": false,
+     "reason": "$R$ 是日地距離，不是 $\\mathrm{L_2}$ 繞 C 的半徑。"
+    },
+    "C": {
+     "select": false,
+     "reason": "$R+r$ 是 $\\mathrm{L_2}$ 到太陽的距離。題目強調靜止的是質心 C，不是太陽。"
+    },
+    "D": {
+     "select": false,
+     "reason": "$r$ 是 $\\mathrm{L_2}$ 到地心的距離。小物體是繞 C 轉，不是繞地球轉。"
+    },
+    "E": {
+     "select": false,
+     "reason": "$\\frac{mR}{M+m}$ 是太陽到 C 的距離，不是地球到 C 的距離。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把太陽當成轉動中心而選 (C)。題目說只有質心 C 可以視為靜止，圓周半徑要從 C 量起。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "A",
+    "solver_a": "A",
+    "solver_b": "A",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 21,
+   "type": "constructed",
+   "key_idea": "比較兩點的位置：在 $\\mathrm{L_2}$，太陽和地球都在同一側；在 $\\mathrm{L_1}$，望遠鏡夾在太陽和地球中間。",
+   "steps": [
+    "JWST 怕的是熱輻射。主要來源是太陽，其次是地球和月球。",
+    "$\\mathrm{L_2}$ 在地球公轉軌道外側。從那裡看，太陽、地球、月球大致在同一個方向，一面遮陽板就能同時擋住。",
+    "$\\mathrm{L_1}$ 在太陽和地球之間。太陽在一側，地球和月球在另一側，只擋一側不夠。",
+    "背對太陽和地球的那一側沒有強熱源，所以 $\\mathrm{L_2}$ 可以觀察的天空範圍比較廣。",
+    "$\\mathrm{L_2}$ 離太陽也比 $\\mathrm{L_1}$ 遠。用題目的式子計算，$r$ 都約是 $1.5\\times10^6\\ \\mathrm{km}$，$\\mathrm{L_1}$ 的太陽輻射強度約比 $\\mathrm{L_2}$ 高 $4\\%$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": null,
+     "points": 4,
+     "answer": "優點一：在 $\\mathrm{L_2}$，太陽、地球和月球都大致位於望遠鏡的同一側，只要在這一側裝遮陽板，就能同時擋住它們的熱輻射，讓望遠鏡保持低溫。在 $\\mathrm{L_1}$，太陽和地球分別在兩側，不容易同時擋住。\n優點二：在 $\\mathrm{L_2}$，背對太陽和地球的一側沒有強熱源遮擋或干擾，可以觀察廣闊的宇宙空間。在 $\\mathrm{L_1}$，兩側都有熱源，可觀察的方向受到較多限制。\n（也可以寫：$\\mathrm{L_2}$ 離太陽比 $\\mathrm{L_1}$ 遠，受到的太陽輻射較弱。）",
+     "scoring_points": [
+      {
+       "points": 2,
+       "text": "說明一項 $\\mathrm{L_2}$ 的優點，並和 $\\mathrm{L_1}$ 比較。例如太陽、地球、月球在同一側，可用同一面遮陽板擋住。"
+      },
+      {
+       "points": 2,
+       "text": "說明另一項不同的優點。例如背向太陽和地球的觀察範圍較廣，或離太陽較遠、輻射較弱。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "只寫「離太陽比較遠、比較冷」一項，或把同一個優點換句話說兩次。另一種錯誤是認為 $\\mathrm{L_2}$ 永遠在地球的影子裡，所以完全照不到太陽。JWST 其實在 $\\mathrm{L_2}$ 附近繞行，仍要靠遮陽板。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "太陽、地球、月球在同一側，容易一起遮擋；背側觀察範圍廣；離太陽較遠",
+    "solver_b": "太陽、地球、月球在同一側，一面遮陽板就能擋住；背側的天空不受遮擋，觀察範圍廣；離太陽稍遠，輻射較弱",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 22,
+   "type": "single",
+   "key_idea": "光量子的能量和頻率成正比：$E=hf$。",
+   "steps": [
+    "愛因斯坦的光量子論：每個光子的能量是 $E=hf$。",
+    "又因為 $c=f\\lambda$，也可以寫成 $E=\\frac{hc}{\\lambda}$。",
+    "和選項比對，只有 (D) 正確。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "多乘了一個 $c$，應該是 $E=\\frac{hc}{\\lambda}$。"
+    },
+    "B": {
+     "select": false,
+     "reason": "光子能量和波長成反比，不是成正比；單位也不是能量。"
+    },
+    "C": {
+     "select": false,
+     "reason": "光子能量和波長成反比；單位也不是能量。"
+    },
+    "D": {
+     "select": true,
+     "reason": "$h$ 的單位是 $\\mathrm{J\\cdot s}$，乘以頻率的 $\\mathrm{s^{-1}}$ 剛好是 $\\mathrm{J}$。"
+    },
+    "E": {
+     "select": false,
+     "reason": "多乘了一次 $f$，單位變成 $\\mathrm{J/s}$，不是能量。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $E=\\frac{hc}{\\lambda}$ 記成 $\\frac{hc^2}{\\lambda}$。用單位檢查就能發現。",
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "D",
+    "solver_a": "D",
+    "solver_b": "D",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 23,
+   "type": "constructed",
+   "key_idea": "要量的是截止電壓，所以電源要「阻擋」光電子：發出電子的金屬接正極，收集電子的極板接負極。再把截止電壓和頻率的關係寫成直線。",
+   "steps": [
+    "一種接法是讓光電管和伏特計並聯，放在上方兩個並聯的方格。伏特計才會量到光電管兩端的電壓。",
+    "可調直流電壓源和安培計串聯，放在下方兩個方格。把伏特計視為理想電表（幾乎沒有電流通過），安培計量到的就是光電流。",
+    "另一種接法是把電壓源和伏特計放在上方並聯，光電管和安培計放在下方串聯。安培計視為理想電表（電壓幾乎為零），伏特計的讀數同樣是光電管兩端的電壓。",
+    "決定極性：圖例中待測金屬在左、極板在右。要讓光電子減速，左端（金屬）電位要高，右端（極板）電位要低。所以電源的正極（長線）朝左，負極（短線）朝右；伏特計的＋在左、－在右。",
+    "決定安培計的極性（以第一種接法為例）：光電子由金屬飛向極板，電流方向和電子相反。在下方的外電路中，電流由左向右流，所以安培計的＋在左、－在右。",
+    "光電流剛好降到零時的電壓是截止電壓 $V_0$，這時 $eV_0=hf-W$，$W$ 是金屬的功函數。",
+    "兩邊除以 $e$，並用 $f=\\frac{c}{\\lambda}$：$V_0=\\frac{h}{e}f-\\frac{W}{e}$。同一金屬的 $W$ 不變，所以 $V_0-f$ 圖是直線，斜率就是 $\\frac{h}{e}$。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "1",
+     "points": 2,
+     "answer": "畫法（左右方向和圖11相同）：\n上方兩個並聯的方格：一格畫光電管，待測金屬在左、極板在右；另一格畫直流伏特計，＋在左、－在右。\n下方兩個串聯的方格：一格畫可調直流電壓源，長線（正極）在左、短線（負極）在右；另一格畫直流安培計，＋在左、－在右。\n這樣待測金屬接到電源正極，極板接到電源負極，電壓會阻擋光電子。\n（光電管與伏特計可以對調，電壓源與安培計也可以對調，只要極性方向不變。另一種接法也合理：上方並聯電壓源與伏特計，下方串聯光電管與安培計；待測金屬、電源正極、伏特計的＋仍都在左側，這時安培計的＋在右、－在左。）",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "連接正確：伏特計能量到光電管兩端的電壓，安培計能量到光電流。例如光電管與伏特計並聯，電壓源與安培計串聯。"
+      },
+      {
+       "points": 1,
+       "text": "極性正確：待測金屬接電源正極、極板接電源負極，伏特計的＋接在待測金屬那一端。"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "points": 2,
+     "answer": "對每一種波長的入射光，調整電壓源，改變加在光電管兩端的（反向）電壓，使電路的光電流逐漸減小到剛好為零。記錄此時伏特計的讀數，就是該波長的截止電壓 $V_0$。\n由 $eV_0=h\\frac{c}{\\lambda}-W$，得 $V_0=\\frac{h}{e}\\left(\\frac{c}{\\lambda}\\right)-\\frac{W}{e}$。用各波長的 $V_0$ 對頻率 $f=\\frac{c}{\\lambda}$ 作圖，直線的斜率就是 $\\frac{h}{e}$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "改變光電管兩端的電壓，使光電流剛好降為零。"
+      },
+      {
+       "points": 1,
+       "text": "取得各波長對應的截止電壓 $V_0$，可再由 $V_0$ 對頻率的直線斜率求 $\\frac{h}{e}$。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "把電源接成加速光電子的方向：金屬接負極、極板接正極。這樣電流不會因為電壓增加而降到零，量不到截止電壓。另一個錯誤是改變光的強度；強度只影響光電流大小，不影響截止電壓。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "(1) 光電管與伏特計並聯，電壓源與安培計串聯，待測金屬接電源正極；(2) 改變電壓，使光電流降為零，取得截止電壓",
+    "solver_b": "(1) 待測金屬接電源正極、極板接負極，伏特計的＋在金屬側，光電管與安培計串聯或與伏特計並聯都可以；(2) 改變反向電壓，使光電流剛好為零，記錄各波長的截止電壓",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "原詳解只列出光電管與伏特計並聯的接法。電壓源與伏特計並聯、光電管與安培計串聯也能正確測量，已補上，兩種接法的極性原則相同。"
+    }
+   ]
+  },
+  {
+   "no": 24,
+   "type": "constructed",
+   "key_idea": "截止電壓就是光電流降到零時的電壓，也就是趨勢線和橫軸的交點。$V_0-f$ 圖的斜率是 $\\frac{h}{e}$。",
+   "steps": [
+    "看圖12 的橫軸，每小格是 $0.02\\ \\mathrm{V}$。讀三條趨勢線和橫軸（光電流 $0$）的交點。",
+    "$546.1\\ \\mathrm{nm}$ 約 $0.49\\ \\mathrm{V}$，$433.9\\ \\mathrm{nm}$ 約 $1.05\\ \\mathrm{V}$，$365.0\\ \\mathrm{nm}$ 約 $1.62\\ \\mathrm{V}$。",
+    "以頻率 $f$ 為橫軸、$V_0$ 為縱軸，畫出三個點，再畫一條最接近三點的直線。",
+    "由 $V_0=\\frac{h}{e}f-\\frac{W}{e}$，斜率就是 $\\frac{h}{e}$。",
+    "用直線上相距較遠的兩點：$\\frac{1.62-0.49}{(8.22-5.49)\\times10^{14}}\\approx4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$。",
+    "若用最小平方法求最接近三點的直線，斜率也約是 $4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$，和公認值 $4.14\\times10^{-15}\\ \\mathrm{V\\cdot s}$ 很接近。",
+    "不要只用相鄰兩點求斜率。只用前兩點約得 $3.9\\times10^{-15}$，只用後兩點約得 $4.4\\times10^{-15}$，讀圖誤差的影響比較大。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "1",
+     "points": 2,
+     "answer": "$\\lambda=546.1\\ \\mathrm{nm}$（$f=5.49\\times10^{14}\\ \\mathrm{Hz}$）：$V_0\\approx0.49\\ \\mathrm{V}$\n$\\lambda=433.9\\ \\mathrm{nm}$（$f=6.91\\times10^{14}\\ \\mathrm{Hz}$）：$V_0\\approx1.05\\ \\mathrm{V}$\n$\\lambda=365.0\\ \\mathrm{nm}$（$f=8.22\\times10^{14}\\ \\mathrm{Hz}$）：$V_0\\approx1.62\\ \\mathrm{V}$\n（讀圖值，相差約 $0.01$ 到 $0.02\\ \\mathrm{V}$ 屬合理範圍，例如第一個讀成 $0.50\\ \\mathrm{V}$ 也可以。）",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "知道截止電壓是光電流為零時的電壓，讀趨勢線和橫軸的交點。"
+      },
+      {
+       "points": 1,
+       "text": "三個讀數都合理，約為 $0.49$ 到 $0.50$、$1.05$、$1.62\\ \\mathrm{V}$，各相差 $0.01$ 到 $0.02\\ \\mathrm{V}$ 都可以。"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "points": 2,
+     "answer": "橫軸標示 $f$（$10^{14}\\ \\mathrm{Hz}$），縱軸標示 $V_0$（$\\mathrm{V}$），刻度均勻。\n標出三點：$(5.49,\\ 0.49)$、$(6.91,\\ 1.05)$、$(8.22,\\ 1.62)$。\n畫一條最接近三點的直線，斜率為正。把直線延長，約在 $f=4.3\\times10^{14}\\ \\mathrm{Hz}$ 處和橫軸相交。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "兩軸都有物理量、單位和均勻刻度，三個數據點位置正確。"
+      },
+      {
+       "points": 1,
+       "text": "畫出最接近三點的一條直線，不是逐點連成折線。"
+      }
+     ]
+    },
+    {
+     "label": "3",
+     "points": 2,
+     "answer": "由 $eV_0=hf-W$，得 $V_0=\\frac{h}{e}f-\\frac{W}{e}$，所以 $V_0-f$ 圖的斜率是 $\\frac{h}{e}$。\n$\\frac{h}{e}=\\frac{1.62-0.49}{(8.22-5.49)\\times10^{14}}\\approx4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "說明 $V_0-f$ 圖的斜率等於 $\\frac{h}{e}$，並正確列出斜率的式子。"
+      },
+      {
+       "points": 1,
+       "text": "用自己畫的直線算出約 $4.1\\times10^{-15}$（因讀圖不同，$4.0\\times10^{-15}$ 到 $4.3\\times10^{-15}$ 都合理），單位 $\\mathrm{V\\cdot s}$（或 $\\mathrm{J\\cdot s/C}$）正確。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "直接用一點的 $\\frac{V_0}{f}$ 當作 $\\frac{h}{e}$。直線不通過原點，要用兩點的差求斜率。另一個錯誤是漏了頻率的 $10^{14}$。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "(1) 約 $0.49$、$1.05$、$1.62\\ \\mathrm{V}$；(2) 斜率為正的直線；(3) 約 $4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$",
+    "solver_b": "(1) 約 $0.50$、$1.05$、$1.62\\ \\mathrm{V}$；(2) 斜率為正的直線；(3) 約 $4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：$0.50$、$1.05$、$1.62\\ \\mathrm{V}$，正斜率直線，$\\frac{h}{e}\\approx4.1\\times10^{-15}\\ \\mathrm{V\\cdot s}$。與前兩位相差在讀圖誤差內。第三位建議的合理範圍已寫進自評要點。"
+    }
+   ]
+  },
+  {
+   "no": 25,
+   "type": "single",
+   "key_idea": "先算聲波波長，再和開口寬度比較。題幹說 $\\frac{\\lambda}{a}>1$ 時，張角可達 $180^\\circ$。",
+   "steps": [
+    "波長 $\\lambda=\\frac{340}{3000}\\approx0.113\\ \\mathrm{m}=11.3\\ \\mathrm{cm}$。",
+    "開口寬度 $a=6\\ \\mathrm{cm}$，$\\frac{\\lambda}{a}\\approx1.9$，大於 $1$。",
+    "$\\sin\\theta_1=1.9$ 無解，依題幹說明，開口近似於一個點，聲波在前方的張角可達 $180^\\circ$，選 (E)。"
+   ],
+   "options": {
+    "A": {
+     "select": false,
+     "reason": "張角 $20^\\circ$ 需要 $\\frac{\\lambda}{a}=\\sin10^\\circ\\approx0.17$，也就是開口遠大於波長，和這裡不符。"
+    },
+    "B": {
+     "select": false,
+     "reason": "張角 $30^\\circ$ 需要 $\\frac{\\lambda}{a}=\\sin15^\\circ\\approx0.26$，和這裡的 $1.9$ 不符。"
+    },
+    "C": {
+     "select": false,
+     "reason": "張角 $50^\\circ$ 需要 $\\frac{\\lambda}{a}=\\sin25^\\circ\\approx0.42$，和這裡的 $1.9$ 不符。"
+    },
+    "D": {
+     "select": false,
+     "reason": "張角 $90^\\circ$ 需要 $\\frac{\\lambda}{a}=\\sin45^\\circ\\approx0.71$，和這裡的 $1.9$ 不符。"
+    },
+    "E": {
+     "select": true,
+     "reason": "波長約是開口的 $1.9$ 倍，沒有強度極小的方向，聲波散布到整個前方。"
+    }
+   },
+   "parts": null,
+   "common_mistake": "把 $\\frac{a}{\\lambda}$ 和 $\\frac{\\lambda}{a}$ 顛倒，算出 $\\sin\\theta=0.53$，得到約 $64^\\circ$ 的張角。",
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": "E",
+    "solver_a": "E",
+    "solver_b": "E",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 26,
+   "type": "constructed",
+   "key_idea": "把 $w$ 和 $h$ 分別當成水平、鉛直方向的狹縫寬度。開口越窄，繞射散得越開，所以要水平方向散開，寬度 $w$ 反而要小。",
+   "steps": [
+    "水平方向的狹縫寬度是 $w$，第一個強度極小的角度 $\\theta_w$ 滿足 $\\sin\\theta_w=\\frac{\\lambda}{w}$。",
+    "鉛直方向的狹縫寬度是 $h$，$\\sin\\theta_h=\\frac{\\lambda}{h}$。",
+    "聲波主要分布在水平張角 $2\\theta_w$ 和鉛直張角 $2\\theta_h$ 的範圍內。",
+    "要讓水平方向散得很開，$w$ 要接近或小於 $\\lambda$。$w<\\lambda$ 時張角可達 $180^\\circ$。",
+    "要讓鉛直方向集中，$h$ 要比 $\\lambda$ 大，而且越大越集中。",
+    "$\\theta_w>\\theta_h$ 就是 $\\frac{\\lambda}{w}>\\frac{\\lambda}{h}$，所以 $w<h$。",
+    "要驗證，就要在水平面和鉛直面上，分別測量不同角度的聲音強度，找出第一個極小值的角度，再和理論值比較。"
+   ],
+   "options": null,
+   "parts": [
+    {
+     "label": "1",
+     "points": 3,
+     "answer": "模型：聲波通過矩形開口時會繞射，$w$ 和 $h$ 分別決定水平和鉛直方向的分散程度。\n水平方向：$\\sin\\theta_w=\\frac{\\lambda}{w}$，張角為 $2\\theta_w$。\n鉛直方向：$\\sin\\theta_h=\\frac{\\lambda}{h}$，張角為 $2\\theta_h$。\n（$\\theta_w$、$\\theta_h$ 是水平、鉛直方向第一個強度極小處和正前方的夾角。）\n要使聲音在水平方向廣泛散開，$w$ 應接近或小於波長（$w\\lesssim\\lambda$；若 $w<\\lambda$，水平張角可達 $180^\\circ$）。要避免能量向上、向下散失，$h$ 應大於波長（$h>\\lambda$）。\n水平分散角大於鉛直分散角時，$\\frac{\\lambda}{w}>\\frac{\\lambda}{h}$，所以 $w<h$。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "寫出水平方向的關係式 $\\sin\\theta_w=\\frac{\\lambda}{w}$（或 $w\\lesssim\\lambda$），並說明 $w$ 接近、小於 $\\lambda$ 時水平方向散得很開。"
+      },
+      {
+       "points": 1,
+       "text": "寫出鉛直方向的關係式 $\\sin\\theta_h=\\frac{\\lambda}{h}$（或 $h>\\lambda$），並說明 $h$ 大於 $\\lambda$ 時鉛直方向較集中。"
+      },
+      {
+       "points": 1,
+       "text": "由分散角的比較得到 $w<h$。"
+      }
+     ]
+    },
+    {
+     "label": "2",
+     "points": 3,
+     "answer": "讓擴音器發出頻率固定的聲音，聲波波長為 $\\lambda$。以開口中心為圓心，在距離固定為 $L$ 的圓弧上移動聲級計（分貝計），$L$ 要遠大於 $w$ 與 $h$。\n(i) 在通過開口中心的水平面上，測量和正前方夾角為 $\\alpha$ 處的聲音強度 $I(\\alpha)$，找出第一個強度極小的角度 $\\theta_w$。\n(ii) 在通過開口中心的鉛直面上，測量和正前方夾角為 $\\beta$ 處的聲音強度 $I(\\beta)$，找出第一個強度極小的角度 $\\theta_h$。\n比較 $2\\theta_w$ 和 $2\\theta_h$。若 $2\\theta_w>2\\theta_h$，並符合 $\\sin\\theta_w=\\frac{\\lambda}{w}$、$\\sin\\theta_h=\\frac{\\lambda}{h}$，就驗證了模型。若 $w<\\lambda$，水平方向找不到極小值，則應看到聲音分布到整個前方。",
+     "scoring_points": [
+      {
+       "points": 1,
+       "text": "指出要測量的是聲音強度，並記錄對應的角度（或位置）。"
+      },
+      {
+       "points": 1,
+       "text": "在水平面和鉛直面上分別測量，並保持距離、聲源頻率與強度不變。"
+      },
+      {
+       "points": 1,
+       "text": "說明如何由數據得到兩個方向的分散角並比較，所用符號都有定義。"
+      }
+     ]
+    }
+   ],
+   "common_mistake": "憑直覺認為開口越寬，聲音散得越開，於是寫成 $w>h$。繞射正好相反：開口相對於波長越窄，散得越開。第 (2) 題常見的錯誤是只量一個方向，或只量正前方一個位置。",
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "check": {
+    "official": null,
+    "solver_a": "(1) $\\sin\\theta_w=\\frac{\\lambda}{w}$、$\\sin\\theta_h=\\frac{\\lambda}{h}$，$w<h$；(2) 在水平與鉛直方向測量聲音強度隨角度的分布，比較兩個張角",
+    "solver_b": "(1) $\\sin\\theta_w=\\frac{\\lambda}{w}$、$\\sin\\theta_h=\\frac{\\lambda}{h}$，$w\\lesssim\\lambda<h$，所以 $w<h$；(2) 固定距離，在水平面與鉛直面分別測量不同角度的聲音強度，找第一個極小值的角度來比較",
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "題目要求列出關係式，原給分點卻允許只用文字說明。已改為要寫出關係式並說明意義，示範作答的結論不變。"
+    }
+   ]
+  }
+ ]
+}

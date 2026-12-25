@@ -20,7 +20,7 @@ async function accountSection() {
 }
 
 describe('設定頁的完成狀態', () => {
-  it('頁首沒有「開發中」；學習偏好連到每日學習，「開發中」只標在還沒做的那一行', async () => {
+  it('頁首沒有「開發中」；學習偏好連到每日學習，不列還沒做的功能', async () => {
     mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': { user: null } });
     renderApp('/settings');
     const h1 = await screen.findByRole('heading', { level: 1, name: '設定' }, { timeout: 5000 });
@@ -28,9 +28,7 @@ describe('設定頁的完成狀態', () => {
     expect(screen.queryByText(/這個模組還在開發中/)).not.toBeInTheDocument();
     const prefs = within(screen.getByRole('region', { name: '學習偏好' }));
     expect(prefs.getByRole('link', { name: '單字的「每日學習」' })).toHaveAttribute('href', '/words?tab=study');
-    const badges = screen.getAllByText('開發中');
-    expect(badges).toHaveLength(1);
-    expect(badges[0]?.parentElement).toHaveTextContent('複習提醒時間、發音聲音的選擇');
+    expect(screen.queryByText('開發中')).not.toBeInTheDocument();
   });
 });
 

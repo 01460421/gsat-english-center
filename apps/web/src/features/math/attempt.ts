@@ -2,12 +2,12 @@
  * 數學卷子的作答紀錄（本機 localStorage），沿用英文歷屆試題的 AttemptStore（features/exams/attempt.ts）：
  * 同一套鎖定規則（交卷後全部鎖、練習模式看過答案的題目鎖）、每秒寫回用時、續作。只有儲存的鍵不同：
  *   gsat-math-attempt:v1:{paperId}   作答（單選 "3"、多選 ["2","4"]、選填 ["1","","-"]，見 @gsat/shared math-exam.ts）
- *                                    依單元練習的 paperId 是 math-units，全部單元共用一筆，題目的鍵是「gsat-matha-115:3」
+ *                                    依主題挑歷屆題的 paperId 是 math-units，全部主題共用一筆，題目的鍵是「gsat-matha-115:3」
  *   gsat-math-self:v1:{paperId}      非選擇題的自評分數（交卷後才填，所以不放在作答紀錄裡：交卷後作答紀錄是鎖住的）
  *
  * localStorage 在無痕模式、被封鎖的網站資料裡會丟例外，讀寫一律包 try/catch（理由同 features/exams/attempt.ts 檔頭）。
  */
-import { AttemptStore, createAttempt, isEmptyAnswer, parseAttempt, type AttemptMode, type AttemptPersistence, type AttemptState } from '../exams/attempt';
+import { AttemptStore, clearStoredAttempt, createAttempt, isEmptyAnswer, localAttemptPersistence, type AttemptMode, type AttemptState } from '../exams/attempt';
 
 const ATTEMPT_PREFIX = 'gsat-math-attempt:v1:';
 const SELF_PREFIX = 'gsat-math-self:v1:';
@@ -17,32 +17,14 @@ export function mathAttemptKey(paperId: string): string {
 }
 
 export function loadMathAttempt(paperId: string): AttemptState | null {
-  try {
-    const text = window.localStorage.getItem(mathAttemptKey(paperId));
-    return text === null ? null : parseAttempt(JSON.parse(text), paperId);
-  } catch {
-    return null;
-  }
+  return mathAttemptPersistence.load(paperId);
 }
 
-export const mathAttemptPersistence: AttemptPersistence = {
-  save(state) {
-    try {
-      window.localStorage.setItem(mathAttemptKey(state.examId), JSON.stringify(state));
-      return true;
-    } catch {
-      return false;
-    }
-  },
-};
+export const mathAttemptPersistence = localAttemptPersistence(mathAttemptKey);
 
-export function clearMathAttempt(paperId: string): void {
-  try {
-    window.localStorage.removeItem(mathAttemptKey(paperId));
-    window.localStorage.removeItem(`${SELF_PREFIX}${paperId}`);
-  } catch {
-    // 刪不掉也無妨：下次開始作答會整筆覆寫。
-  }
+/** shown：畫面上那一次的 startedAt；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
+export function clearMathAttempt(paperId: string, shown?: string): boolean {
+  return clearStoredAttempt(mathAttemptPersistence, paperId, shown, [`${SELF_PREFIX}${paperId}`]);
 }
 
 export function startMathAttempt(paperId: string, mode: AttemptMode, timeLimitSec: number | null): AttemptStore {
@@ -87,7 +69,22 @@ export function saveSelfScores(paperId: string, scores: SelfScores): boolean {
   }
 }
 
-/** 依單元練習：所有單元共用一筆紀錄（一題可以屬於兩三個單元），和整份卷子的作答分開。 */
+/**
+ * 改一題的自評（undefined 是取消），回傳畫面要顯示的整份。從儲存裡最新的改：別的分頁剛評的不會被蓋掉，
+ * 在別的分頁清除的也不會寫回去。存不進去時從畫面上的 shown 改，只留在畫面上。
+ */
+export function saveSelfScore(id: string, key: string, score: number | undefined, shown: SelfScores): SelfScores {
+  const patch = (from: SelfScores): SelfScores => {
+    const next = { ...from };
+    if (score === undefined) delete next[key];
+    else next[key] = score;
+    return next;
+  };
+  const next = patch(loadSelfScores(id));
+  return saveSelfScores(id, next) ? next : patch(shown);
+}
+
+/** 依主題挑歷屆題：所有主題共用一筆紀錄（一題可以屬於兩三個主題），和整份卷子的作答分開。 */
 export const UNIT_ATTEMPT_ID = 'math-units';
 
 export function openUnitAttempt(): AttemptStore {
@@ -99,12 +96,9 @@ export function seenUnitItems(): ReadonlySet<string> {
   return new Set(loadMathAttempt(UNIT_ATTEMPT_ID)?.revealed ?? []);
 }
 
-/** 重做一個單元：只清這些題目的作答與自評，其他單元不動。 */
-export function resetUnitItems(store: AttemptStore, keys: readonly string[]): AttemptStore {
+/** 重做一個主題：只清這些題目的作答與自評，其他主題不動。從儲存裡最新的改，另一個分頁剛寫的不會被蓋掉。 */
+export function resetUnitItems(store: AttemptStore, keys: readonly string[]): void {
   const drop = new Set(keys);
-  const keep = <T>(record: Readonly<Record<string, T>>) => Object.fromEntries(Object.entries(record).filter(([k]) => !drop.has(k)));
-  const s = store.getState();
-  const next = { ...s, answers: keep(s.answers), revealed: s.revealed.filter((k) => !drop.has(k)), updatedAt: new Date().toISOString() };
-  saveSelfScores(UNIT_ATTEMPT_ID, keep(loadSelfScores(UNIT_ATTEMPT_ID)));
-  return new AttemptStore(next, mathAttemptPersistence.save(next), mathAttemptPersistence);
+  saveSelfScores(UNIT_ATTEMPT_ID, Object.fromEntries(Object.entries(loadSelfScores(UNIT_ATTEMPT_ID)).filter(([k]) => !drop.has(k))));
+  store.reset(keys);
 }

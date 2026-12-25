@@ -1,29 +1,32 @@
 /**
- * 作答到檢討的共用畫面：整份卷子（SciencePaperPage）與單元題組（ScienceUnitPage）都用這一個。
- *   練習模式  逐題看答案與詳解，可以依領域、單元、難度篩選。
+ * 作答到檢討的共用畫面：整份卷子（SciencePaperPage）與主題題組（ScienceUnitPage）都用這一個。
+ *   練習模式  逐題看答案與詳解，可以依領域、主題、難度篩選。
  *   考試模式  整份倒數計時，交卷前不能看答案、也不能篩選（題目全部列出）；交卷後可以篩選來檢討。
  */
+import { scoreSciencePaper } from '@gsat/shared';
 import { Suspense, use, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { useSearchParams } from 'react-router';
 import { Alert } from '../../components/ui/Alert';
 import { btn } from '../../components/ui/buttons';
 import { calloutCls } from '../../components/ui/Card';
 import { forgetFailedLoads } from '../../data/client';
+import { useLatestParams } from '../../lib/useLatestParams';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
-import { AttemptStore, type AttemptMode } from '../exams/attempt';
+import { AttemptStore, hasProgress, type AttemptMode } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import { switchView } from '../exams/startView';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { loadKatex } from '../math/katex';
 import { useContentWidth } from '../../lib/contentWidth';
-import { clearScienceAttempt, loadScienceAttempt, scienceAttemptPersistence, submitScienceAttempt } from './attempt';
+import { PastPaper } from '../study/PastPaper';
+import { clearScienceAttempt, loadScienceAttempt, scienceAttemptPersistence, scienceSelfScores, submitScienceAttempt } from './attempt';
 import { FilterBar } from './components/FilterBar';
-import { PaperSections, ReferenceBlock, SourceNote, goToScienceItem, useScienceSections } from './components/PaperParts';
+import { PaperSections, ReferenceBlock, ReferenceButton, SourceNote, goToScienceItem, useScienceSections } from './components/PaperParts';
 import { ResultSummary } from './components/ResultSummary';
 import { NO_FILTER, filterParams, filterSections, parseFilter, type ScienceFilter } from './filter';
-import { SelfScoreProvider } from './selfScores';
-import { setItems, type ScienceSet } from './sets';
+import { SelfScoreProvider } from '../exams/selfScores';
+import { hasNationalRates, pastPlace, setItems, type ScienceSet } from './sets';
 import { SolutionsProvider } from './solutions';
 import '../math/math.css';
 
@@ -37,19 +40,26 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
   // 作答中一題接一題（reading）；成績和列表同寬。
   useContentWidth(submitted ? 'standard' : 'reading');
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLatestParams();
   const canFilter = submitted || mode === 'practice';
   const parsed = parseFilter(params);
-  // 不能用的條件（作答中還沒有對錯、單元題組沒有單元可選）不算，網址上有也不理。
+  // 不能用的條件（作答中還沒有對錯、主題題組沒有主題可選）不算，網址上有也不理。
   const filter: ScienceFilter = canFilter ? { ...parsed, ...(set.kind === 'unit' && { field: null, unit: null }), miss: submitted && parsed.miss } : NO_FILTER;
   const { field, unit, level, miss } = filter;
   // 沒選「沒拿滿分」時篩選和作答無關：作答一次不必重算整份。
   const answers = miss ? allAnswers : undefined;
   const sections = useMemo(() => filterSections(set.sections, { field, unit, level, miss }, answers), [set, field, unit, level, miss, answers]);
   const items = useMemo(() => setItems(set), [set]);
+  const rates = useMemo(() => hasNationalRates(set), [set]);
   const bar = useScienceSections(sections);
   const shown = setItems({ sections }).length;
-  const setFilter = (next: ScienceFilter) => setParams(filterParams(params, next), { replace: true, preventScrollReset: true });
+  const setFilter = (picked: ScienceFilter) => setParams((p) => filterParams(p, picked), { preventScrollReset: true });
+  /** 成績裡的題號連結：那一題被篩選藏起來時，先列出全部再跳過去。 */
+  const jump = (label: string) => {
+    if (goToScienceItem(label)) return;
+    flushSync(() => setFilter(NO_FILTER));
+    goToScienceItem(label);
+  };
 
   const onSubmit = useCallback(
     (reason: 'manual' | 'timeout') => {
@@ -60,7 +70,7 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
     },
     [store, set],
   );
-  const what = set.kind === 'unit' ? '這個單元' : '這份卷子';
+  const what = set.kind === 'unit' ? '這個主題' : '這份卷子';
   return (
     <SolutionsProvider set={set}>
       <div className="space-y-6">
@@ -86,17 +96,21 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
           currentId={bar.currentId}
           onJump={goToScienceItem}
           onSubmit={onSubmit}
+          extra={set.reference && <ReferenceButton reference={set.reference} />}
+          sheetTop={set.reference && <ReferenceButton reference={set.reference} inSheet />}
         />
         {submitted && (
           <ResultSummary
             set={set}
             headingRef={headingRef}
+            onJump={jump}
             actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？清除後無法復原。`} />}
           />
         )}
+        <PastPaper paper={set.kind === 'paper' ? set.id : undefined} place={(key) => pastPlace(set.subject, key)} score={(answers) => scoreSciencePaper(set, answers).items} />
         <div className="space-y-8">
           <ReferenceBlock reference={set.reference} />
-          {canFilter && <FilterBar items={items} filter={filter} onChange={setFilter} shown={shown} submitted={submitted} byUnit={set.kind === 'paper'} />}
+          {canFilter && <FilterBar items={items} filter={filter} onChange={setFilter} shown={shown} submitted={submitted} byUnit={set.kind === 'paper'} rates={rates} />}
           {shown === 0 ? (
             <div className={calloutCls}>
               <p>{miss ? '沒有符合條件的題目：這個範圍的選擇題都拿滿分了。' : `${what}沒有符合條件的題目。`}</p>
@@ -113,14 +127,14 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
             </div>
           )}
         </div>
-        <SourceNote title={sourceTitle} />
+        <SourceNote title={sourceTitle} rates={rates} />
       </div>
     </SolutionsProvider>
   );
 }
 
 /**
- * setup：還沒開始作答時的畫面（選練習或考試模式）；不給就直接開始練習（單元題組）。
+ * setup：還沒開始作答時的畫面（選練習或考試模式）；不給就直接開始練習（主題題組）。
  * header：開始作答後頁首縮成一行，題目才看得到。
  */
 export function ScienceSession({
@@ -135,30 +149,36 @@ export function ScienceSession({
   sourceTitle: string;
 }) {
   const direct = setup === undefined;
+  const rates = useMemo(() => hasNationalRates(set), [set]);
   const begin = (mode: AttemptMode, limitSec: number | null) => AttemptStore.start(set.id, mode, limitSec, scienceAttemptPersistence);
   const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadScienceAttempt(set.id);
-    if (saved) return { store: new AttemptStore(saved, true, scienceAttemptPersistence), resumed: Object.keys(saved.answers).length > 0 || saved.revealed.length > 0, round: 0 };
+    if (saved) return { store: new AttemptStore(saved, true, scienceAttemptPersistence), resumed: hasProgress(saved), round: 0 };
     return { store: direct ? begin('practice', null) : null, resumed: false, round: 0 };
   });
+  const start = (mode: AttemptMode, limitSec: number | null) => {
+    const store = begin(mode, limitSec);
+    switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
+  };
   const clear = () => {
-    clearScienceAttempt(set.id);
-    setSession((s) => ({ store: direct ? begin('practice', null) : null, resumed: false, round: s.round + 1 }));
-    window.scrollTo({ top: 0 });
+    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
+    const other = clearScienceAttempt(set.id, session.store?.getState().startedAt) ? null : loadScienceAttempt(set.id);
+    const store = other ? new AttemptStore(other, true, scienceAttemptPersistence) : direct ? begin('practice', null) : null;
+    switchView(() => setSession((s) => ({ store, resumed: other !== null && hasProgress(other), round: s.round + 1 })));
   };
   return (
     <>
       {header(session.store !== null)}
       {session.store ? (
         <AttemptContext value={session.store}>
-          <SelfScoreProvider key={session.round} setId={set.id}>
+          <SelfScoreProvider key={session.round} storage={scienceSelfScores} setId={set.id}>
             <ActiveSession set={set} resumed={session.resumed} sourceTitle={sourceTitle} onClear={clear} />
           </SelfScoreProvider>
         </AttemptContext>
       ) : (
         <div className="space-y-8">
-          {setup?.((mode, limitSec) => setSession((s) => ({ store: begin(mode, limitSec), resumed: false, round: s.round })))}
-          <SourceNote title={sourceTitle} />
+          {setup?.(start)}
+          <SourceNote title={sourceTitle} rates={rates} />
         </div>
       )}
     </>

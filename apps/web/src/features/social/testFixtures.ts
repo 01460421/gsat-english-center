@@ -53,7 +53,7 @@ export const MINI_SOCIAL_INDEX: SocialIndex = {
   ],
 };
 
-/** 另一年的卷子：第 2 題和 115 的第 2 題同一個單元，題號也一樣。 */
+/** 另一年的卷子：第 2 題和 115 的第 2 題同一個主題，題號也一樣。 */
 export const MINI_SOCIAL_114: SocialPaper = {
   ...structuredClone(MINI_SOCIAL), id: 'gsat-social-114', year: 114, title: '114學年度學科能力測驗社會考科',
   sections: structuredClone(MINI_SOCIAL.sections.slice(0, 1)),
@@ -91,10 +91,10 @@ export const MINI_SOLUTIONS_114: SocialSolutions = { version: 'test', id: 'gsat-
 export const MINI_UNITS: SocialUnits = {
   version: 'test', count: 4,
   units: [
-    { id: 'his.Da', subject: 'history', stage: 'senior', theme: '現代國家的形塑', name: '歷史單元' },
+    { id: 'his.Da', subject: 'history', stage: 'senior', theme: '現代國家的形塑', name: '歷史主題' },
     { id: 'geo.Ac', subject: 'geography', stage: 'senior', theme: '地理技能', name: '地圖' },
-    { id: 'geo.Bb-4', subject: 'geography', stage: 'junior', theme: '區域特色', name: '沒考過的單元' },
-    { id: 'civ.Bh', subject: 'civics', stage: 'senior', theme: '社會生活', name: '公民單元' },
+    { id: 'geo.Bb-4', subject: 'geography', stage: 'junior', theme: '區域特色', name: '沒考過的主題' },
+    { id: 'civ.Bh', subject: 'civics', stage: 'senior', theme: '社會生活', name: '公民主題' },
   ],
 };
 

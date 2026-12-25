@@ -17,8 +17,10 @@ import { AI_STATUS_LABELS, ROLE_LABELS } from '../../features/account/labels';
 import { displayNameOf, loginNext } from '../../features/account/LoginButton';
 import { AiStatusBadge, GMAIL_HINT, SoonBadge } from '../../features/account/ui';
 import { usePageFeatureFlags } from '../../features/assistant/lib/useAssistantEnabled';
+import { leave } from '../../features/study/leave';
+import { LeaveOptions } from '../../features/study/LeaveOptions';
 import { clearLocalWritingData } from '../../features/writing/lib/drafts';
-import { apiPost, loginHref, signedIn, useFeatures, useMe } from '../../lib/api';
+import { loginHref, signedIn, useFeatures, useMe } from '../../lib/api';
 import { errorMessage } from '../../lib/apiErrors';
 import { MENU_PAGES, PHONE_MENU_PAGES, enabledItems, getPage, type PagePath } from '../../modules';
 import { PageIcon } from '../icons';
@@ -120,6 +122,8 @@ function Menu({
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** 登出時也清掉這台的學習紀錄；每次打開選單都從不勾開始。 */
+  const [wipe, setWipe] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -154,7 +158,7 @@ function Menu({
     setBusy(true);
     setError(null);
     try {
-      await apiPost('/auth/logout');
+      await leave('/auth/logout', wipe);
     } catch (err) {
       setBusy(false);
       setError(`登出失敗：${errorMessage(err)}`);
@@ -210,7 +214,10 @@ function Menu({
         aria-label={name === null ? '選單' : `${name}（帳號選單）`}
         data-tip={sidebar && !wide && !open ? (name ?? '選單') : undefined}
         data-tip-side={sidebar && !collapsed ? 'top' : 'right'}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          setWipe(false);
+          setOpen((v) => !v);
+        }}
         className={
           wide
             ? 'flex min-h-11 w-full items-center gap-2.5 rounded-nav px-2 py-1 text-left font-medium hover:bg-surface-2 aria-expanded:bg-surface-2'
@@ -298,6 +305,7 @@ function Menu({
             )}
             {me && (
               <li className="mt-1 border-t border-line pt-1">
+                <LeaveOptions wipe={wipe} onWipe={setWipe} className="px-3 py-1" />
                 <button type="button" onClick={logout} disabled={busy} className={itemCls}>
                   <LogOut aria-hidden="true" className={iconCls} />
                   {busy ? '登出中…' : '登出'}

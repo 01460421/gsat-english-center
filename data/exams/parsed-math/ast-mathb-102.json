@@ -1,0 +1,1039 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-102",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 102,
+ "session": "regular",
+ "title": "102學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/102/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/102/paper-2.docx"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/102/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/102/stats-1.xls",
+   "data/raw/ceec/ast-matha/102/stats-2.xls",
+   "data/raw/ceec/ast-matha/102/stats-3.xls",
+   "data/raw/ceec/ast-matha/102/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/102/scoring-1.pdf",
+   "data/raw/ceec/ast-mathb/102/scoring-2.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   76,
+   24
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 5,
+  "multi_partial_scores": [
+   8.0,
+   4.8,
+   1.6,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   14
+  ],
+  "constructed_points": [
+   [
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    12
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號(一、二)與子題號((1)、(2)、……)，同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占76分）",
+   "points": 76,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占24分）",
+   "points": 24,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占12分）",
+   "instructions": "說明：第1題至第2題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 12,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "設$a,b,c$為實數，且二次多項式$f(x)=ax(x-1)+bx(x-3)+c(x-1)(x-3)$滿足$f(0)=6$、$f(1)=2$、$f(3)=-2$。請問$a+b+c$等於下列哪一個選項？",
+       "options": {
+        "1": "$0$",
+        "2": "$\\frac{2}{3}$",
+        "3": "$1$",
+        "4": "$-\\frac{1}{2}$",
+        "5": "$-\\frac{4}{3}$"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.92,
+        "Ph": 0.99,
+        "Pl": 0.8,
+        "D": 0.19,
+        "options": {
+         "1": 0.02,
+         "2": 0.92,
+         "3": 0.02,
+         "4": 0.02,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "綜合數種糧食的【糧食自給率】定義為$\\frac{A}{B}$，其中$A$為「每一種糧食之國內生產量乘以該糧食每單位產生熱量之後的總和」，$B$為「每一種糧食之國內消費量乘以該糧食每單位產生熱量之後的總和」。已知甲、乙、丙三種糧食相關數據如下表：[[TABLE:1]]請問綜合甲、乙、丙這三種糧食的【糧食自給率】最接近下列哪一個選項？",
+       "options": {
+        "1": "37%",
+        "2": "39%",
+        "3": "41%",
+        "4": "43%",
+        "5": "45%"
+       },
+       "answer": "2",
+       "points": 6,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "糧食",
+           "國內生產量 (單位：千公噸)",
+           "國內消費量 (單位：千公噸)",
+           "單位糧食產生的熱量 (單位：大卡／每百公克)"
+          ],
+          [
+           "甲",
+           "1000",
+           "1200",
+           "300"
+          ],
+          [
+           "乙",
+           "280",
+           "320",
+           "100"
+          ],
+          [
+           "丙",
+           "100",
+           "1000",
+           "600"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "real_numbers",
+         "data_modeling"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.92,
+        "Pl": 0.35,
+        "D": 0.57,
+        "options": {
+         "1": 0.07,
+         "2": 0.66,
+         "3": 0.1,
+         "4": 0.08,
+         "5": 0.09
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占40分）",
+   "instructions": "說明：第3題至第7題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4.8分；答錯2個選項者，得1.6分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 40,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "multi",
+       "stem": "坐標平面上兩點$(4,1)$和$(5,9)$在直線$3x-y-k=0$的兩側，其中$k$為整數。請選出正確的選項。",
+       "options": {
+        "1": "滿足上式的$k$最少有5個",
+        "2": "所有滿足上式的$k$的總和是35",
+        "3": "所有滿足上式的$k$中，最小的是7",
+        "4": "所有滿足上式的$k$的平均是9",
+        "5": "所有滿足上式的$k$中，奇數與偶數的個數相同"
+       },
+       "answer": [
+        "3",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "coordinate_line"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.63,
+        "Ph": 0.96,
+        "Pl": 0.26,
+        "D": 0.7,
+        "T": 0.56,
+        "options": {
+         "1": 0.27,
+         "2": 0.21,
+         "3": 0.8,
+         "4": 0.23,
+         "5": 0.78
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "下列有關循環小數的敘述中，請選出正確的選項。",
+       "options": {
+        "1": "$0.\\overline{7}+0.\\overline{3}=0.\\overline{6}+0.\\overline{4}$",
+        "2": "$0.\\overline{72}+0.\\overline{28}=1.\\overline{1}$",
+        "3": "$0.\\overline{7}+0.\\overline{3}=1$",
+        "4": "$0.\\overline{5}+0.\\overline{5}=1.\\overline{1}$",
+        "5": "$0.4\\overline{9}=0.5$"
+       },
+       "answer": [
+        "1",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "limits_series",
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.68,
+        "Ph": 0.89,
+        "Pl": 0.45,
+        "D": 0.44,
+        "T": 0.45,
+        "options": {
+         "1": 0.94,
+         "2": 0.15,
+         "3": 0.12,
+         "4": 0.86,
+         "5": 0.63
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "某研究所處理個人申請入學，其甄選總成績係採計測驗A分數及測驗B分數各占50%。50位申請同學依甄選總成績高低排序，錄取前20名。現依准考證號碼順序，將這些同學的成績列表如下：(例如，第一位同學的測驗A分數及測驗B分數分別為93分及28分)[[TABLE:1]]所有學生測驗A分數的平均數為97.38，而測驗B分數的平均數為40.22。現從甄選總成績、測驗A分數及測驗B分數之中任選兩種成績作散佈圖，圖甲及圖乙為其中之二；兩圖中各有50個資料點，每一點代表一位同學；兩個橫軸與縱軸之單位長可能皆不相同。請選出正確的選項。",
+       "options": {
+        "1": "圖乙的橫軸為測驗A分數",
+        "2": "圖乙的縱軸為甄選總成績",
+        "3": "圖甲的橫軸為甄選總成績",
+        "4": "若只以測驗B分數高低錄取20位同學（不採計測驗A分數），錄取的同學與以甄選總成績高低錄取的同學完全相同",
+        "5": "甄選總成績的平均數為97.38及40.22的平均數"
+       },
+       "answer": [
+        "1",
+        "2",
+        "4",
+        "5"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "q5a",
+         "kind": "graph",
+         "alt": "圖甲：散佈圖。縱軸刻度標示55、60、65、70、75、80、85；橫軸有7個等距刻度，但沒有標示數值，兩軸都沒有寫名稱。50個資料點由左下到右上，大致沿一條直線排列。以最左邊的刻度為第1個刻度、相鄰刻度的間隔為1，部分點的（橫軸位置，縱軸高度）約為：(0.8,52)、(0.9,52.5)、(1.1,53.5)、(1.3,56.5)、(1.5,55.5)、(2.1,59.5)、(2.8,59.5)、(2.8,60.5)、(2.8,63)、(3.4,65)、(4,69)、(4,70)、(4.6,72)、(5.3,74.5)、(5.3,76.5)、(6,80)、(6.6,81)、(6.7,82.5)；最右邊的三個點上下對齊，都在橫軸位置7.2，高度約82.5、84、86。",
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           88,
+           584,
+           308,
+           788
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-102/q5a.png",
+         "width": 599,
+         "height": 553
+        },
+        {
+         "id": "q5b",
+         "kind": "graph",
+         "alt": "圖乙：散佈圖。縱軸刻度標示55、60、65、70、75、80、85；橫軸有5個等距刻度，但沒有標示數值，兩軸都沒有寫名稱。50個資料點排成五直行，由左而右各行的高度約為：第一行在第1個刻度左邊半格，只有1點，59.5；第二行在第1、2個刻度正中間，58.5、60.5、65.5、82.5；第三行在第3個刻度，52、52.5、53.5、55.5、59.5、61、62.5、63、65、65.5、69.5、73.5、74.5、81、84；第四行在第4個刻度，57、58、59.5、63、64、65、66.5、68、69、72、74、75.5、76、76.5、77.5、78.5、82.5；第五行在第5個刻度，56.5、61、66.5、69.5、70、76、76.5、77.5、79、79.5、80、80.5、86。",
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           314,
+           584,
+           534,
+           788
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-102/q5b.png",
+         "width": 599,
+         "height": 554
+        }
+       ],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "測驗A",
+           "93",
+           "98",
+           "100",
+           "100",
+           "100",
+           "98",
+           "96",
+           "96",
+           "98",
+           "96",
+           "96",
+           "98",
+           "98"
+          ],
+          [
+           "測驗B",
+           "28",
+           "50",
+           "59",
+           "22",
+           "52",
+           "67",
+           "30",
+           "15",
+           "46",
+           "11",
+           "72",
+           "21",
+           "59"
+          ],
+          [
+           "測驗A",
+           "93",
+           "100",
+           "100",
+           "100",
+           "100",
+           "98",
+           "98",
+           "96",
+           "98",
+           "100",
+           "96",
+           "100",
+           "96"
+          ],
+          [
+           "測驗B",
+           "24",
+           "13",
+           "53",
+           "33",
+           "61",
+           "57",
+           "55",
+           "26",
+           "35",
+           "40",
+           "9",
+           "60",
+           "23"
+          ],
+          [
+           "測驗A",
+           "96",
+           "96",
+           "96",
+           "100",
+           "100",
+           "96",
+           "98",
+           "98",
+           "91",
+           "100",
+           "96",
+           "100",
+           "98"
+          ],
+          [
+           "測驗B",
+           "66",
+           "29",
+           "34",
+           "58",
+           "55",
+           "35",
+           "16",
+           "28",
+           "28",
+           "72",
+           "51",
+           "39",
+           "40"
+          ],
+          [
+           "測驗A",
+           "98",
+           "96",
+           "96",
+           "93",
+           "98",
+           "96",
+           "98",
+           "98",
+           "98",
+           "98",
+           "93",
+           "",
+           ""
+          ],
+          [
+           "測驗B",
+           "18",
+           "43",
+           "8",
+           "38",
+           "32",
+           "53",
+           "38",
+           "53",
+           "30",
+           "54",
+           "72",
+           "",
+           ""
+          ]
+         ],
+         "note": "由左而右、由上而下，每兩列（測驗A、測驗B）為一組，同一欄上下兩個分數屬於同一位同學；最後一組只有11位，右邊兩欄空白。"
+        }
+       ],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.3,
+        "Ph": 0.49,
+        "Pl": 0.16,
+        "D": 0.33,
+        "T": 0.11,
+        "options": {
+         "1": 0.61,
+         "2": 0.56,
+         "3": 0.48,
+         "4": 0.47,
+         "5": 0.7
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "想要了解選民對某候選人真正的支持度(支持率)$p$，四家媒體所做的民意調查結果如下表所示：[[TABLE:1]]其中$\\widehat{p}$表示抽樣支持度，$\\widehat{\\sigma}=\\sqrt{\\frac{\\widehat{p}(1-\\widehat{p})}{n}}$，$n$為抽樣人數。請選出正確的選項。",
+       "options": {
+        "1": "在95%的信心水準之下，媒體$A$抽樣所得$p$的信賴區間為[0.28, 0.32]",
+        "2": "如果媒體$B$抽樣的人數與媒體$A$相同，則$\\widehat{\\sigma}_{B}$大於0.02",
+        "3": "媒體$C$抽樣人數約為媒體$A$抽樣人數的兩倍",
+        "4": "媒體$A$的抽樣支持度比媒體$B$的抽樣支持度更接近候選人真正的支持度$p$",
+        "5": "在95%的信心水準之下，至少有一家媒體抽樣所得$p$的信賴區間會包含真正的支持度$p$"
+       },
+       "answer": [
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [
+        {
+         "caption": null,
+         "rows": [
+          [
+           "",
+           "媒體$A$",
+           "媒體$B$",
+           "媒體$C$",
+           "媒體$D$"
+          ],
+          [
+           "$\\widehat{p}$",
+           "0.30",
+           "0.40",
+           "0.30",
+           "0.28"
+          ],
+          [
+           "$\\widehat{\\sigma}$",
+           "0.02",
+           "$\\widehat{\\sigma}_{B}$",
+           "0.01",
+           "0.01"
+          ]
+         ]
+        }
+       ],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "out",
+        "reason": "抽樣推論與信賴區間：108 課綱已刪除；選項(2)(3)只用題目給的公式，仍可練"
+       },
+       "stats": {
+        "P": 0.4,
+        "Ph": 0.63,
+        "Pl": 0.2,
+        "D": 0.43,
+        "T": 0.14,
+        "options": {
+         "1": 0.29,
+         "2": 0.84,
+         "3": 0.24,
+         "4": 0.42,
+         "5": 0.58
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "已知二階方陣$A=\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$滿足$A\\begin{bmatrix}1 \\\\ 1\\end{bmatrix}=\\begin{bmatrix}5 \\\\ 2\\end{bmatrix}$，$A\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}=\\begin{bmatrix}7 \\\\ 4\\end{bmatrix}$。請選出正確的選項。",
+       "options": {
+        "1": "$A$的行列式(值)為6",
+        "2": "$A^{2}=5A-6\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$",
+        "3": "$A^{-1}=\\begin{bmatrix}2 & -2 \\\\ 0 & 3\\end{bmatrix}$",
+        "4": "$A\\begin{bmatrix}1 \\\\ 3\\end{bmatrix}=\\begin{bmatrix}9 \\\\ 6\\end{bmatrix}$",
+        "5": "$\\begin{bmatrix}1 & 1\\end{bmatrix}A=\\begin{bmatrix}5 & 7\\end{bmatrix}$"
+       },
+       "answer": [
+        "1",
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "partial",
+        "reason": "選項(1)的行列式不在現行數學乙範圍；其餘選項的矩陣乘法與二階反方陣照樣能練"
+       },
+       "stats": {
+        "P": 0.7,
+        "Ph": 0.94,
+        "Pl": 0.39,
+        "D": 0.55,
+        "T": 0.54,
+        "options": {
+         "1": 0.82,
+         "2": 0.83,
+         "3": 0.28,
+         "4": 0.89,
+         "5": 0.09
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號 (8–14)。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "從玫瑰、菊花、杜鵑、蘭花、山茶、水仙、繡球等七盆花中選出四盆靠在牆邊排成一列，其中杜鵑及山茶都被選到，且此兩盆花位置相鄰的排法有[[FILL]]種。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2",
+         "8-3"
+        ],
+        "official_cells": [
+         "8",
+         "9",
+         "10"
+        ],
+        "template": "[[8-1]][[8-2]][[8-3]]",
+        "answer_cells": {
+         "8-1": "1",
+         "8-2": "2",
+         "8-3": "0"
+        },
+        "answer_latex": "120"
+       },
+       "stats": {
+        "P": 0.61,
+        "Ph": 0.93,
+        "Pl": 0.24,
+        "D": 0.69
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "袋中有3顆白球與1顆黑球，每次隨機從袋中抽出1球，袋中每一球被抽到的機率皆相同，抽出後不放回，直到抽中黑球時遊戲結束。若在第$k$次抽到黑球，則得到$k$元獎金。此遊戲可獲得獎金的數學期望值為[[FILL]]元（化為最簡分數）。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2"
+        ],
+        "official_cells": [
+         "11",
+         "12"
+        ],
+        "template": "\\frac{[[9-1]]}{[[9-2]]}",
+        "answer_cells": {
+         "9-1": "5",
+         "9-2": "2"
+        },
+        "answer_latex": "\\frac{5}{2}"
+       },
+       "stats": {
+        "P": 0.66,
+        "Ph": 0.97,
+        "Pl": 0.22,
+        "D": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "在坐標平面上，設$O$為原點，向量$\\overrightarrow{a}=(1,2)$，$\\overrightarrow{b}=(2,1)$，$\\overrightarrow{c}=(1,1)$，$\\overrightarrow{d}=(-1,1)$。$P$為平面上的動點，令點集合$A=\\{P|\\overrightarrow{OP}=x\\overrightarrow{a}+y\\overrightarrow{b}$且$0\\le x\\le 1$且$0\\le y\\le 1\\}$，點集合$B=\\{P|\\overrightarrow{OP}=x\\overrightarrow{c}+y\\overrightarrow{d}$且$0\\le x\\le 1$且$0\\le y\\le 1\\}$，則區域$A\\cap B$的面積為[[FILL]]（化為最簡分數）。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "vector_plane"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "official_cells": [
+         "13",
+         "14"
+        ],
+        "template": "\\frac{[[10-1]]}{[[10-2]]}",
+        "answer_cells": {
+         "10-1": "1",
+         "10-2": "3"
+        },
+        "answer_latex": "\\frac{1}{3}"
+       },
+       "stats": {
+        "P": 0.22,
+        "Ph": 0.54,
+        "Pl": 0.04,
+        "D": 0.5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占24分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號(一、二)與子題號((1)、(2)、……)，同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": "已知$\\log 2\\approx 0.3010$，$\\log 3\\approx 0.4771$。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一(1)",
+       "type": "constructed",
+       "stem": "請以對數律計算$\\log 1.5$（不必四捨五入）。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 12,
+       "label": "一(2)",
+       "type": "constructed",
+       "stem": "請以對數律計算$\\log(1.5)^{60}$（不必四捨五入）。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "一(3)",
+       "type": "constructed",
+       "stem": "請問$(1.5)^{60}$的整數部分是幾位數？請說明理由。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 14,
+       "label": "一(4)",
+       "type": "constructed",
+       "stem": "請問$(1.5)^{60}$的整數部分中，最左邊的數字是幾？請說明理由。（3分）",
+       "options": null,
+       "answer": null,
+       "points": 3,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "二",
+       "type": "constructed",
+       "stem": "某工廠使用三種貴金屬元素合成兩種合金，其中每單位的甲合金是由5公克的$A$金屬、3公克的$B$金屬以及3公克的$C$金屬組成，而每單位的乙合金是由3公克的$A$金屬、6公克的$B$金屬與3公克的$C$金屬所組成。已知甲、乙合金每單位的獲利分別為600、700元。若工廠此次進了1000公克的$A$金屬、1020公克的$B$金屬與660公克的$C$金屬投入生產這兩種合金，試問甲、乙兩種合金各應生產多少單位，才能獲得最大利潤？又此時利潤為多少？（12分）",
+       "options": null,
+       "answer": null,
+       "points": 12,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第2、3、6題、選填B、C題、第二大題：題本以斜體排印的單字母變數與代號（A、B、C、D、k、p、n、O、P）在 Word 版是一般文字 → 依 PDF 寫成公式；第5題的測驗 A、測驗 B 題本是正體，維持一般文字",
+   "第2題表格：表頭兩行合成一行，刪去轉檔產生的斜線",
+   "第5題：圖甲、圖乙在題本印在五個選項之後，不屬於選項(5)；骨架誤接在選項(5)的圖與文字方塊刪去，改由 PDF 裁成兩張圖",
+   "第5題表格：最後兩欄空白格依 PDF 保留，讀法寫在 note",
+   "第7題選項(3)(4)：骨架的矩陣括號與負號排版有誤 → 依 PDF 改為 bmatrix",
+   "選填C題、一(2) stem：刪去公式裡多餘的空距",
+   "選填A–C題：作答格依 PDF 圈號 8–14 寫成 template"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}

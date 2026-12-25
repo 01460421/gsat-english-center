@@ -31,6 +31,10 @@
 .katex .vlist > span > :not(.pstrut) {
   pointer-events: auto;
 }
+/* 用陣列畫的化學結構式：一欄是一個原子或一條鍵，欄距縮小，手機上整個放得下。 */
+.tex-structure .katex .arraycolsep {
+  width: 0.12em !important;
+}
 /* 列印時不要截斷長公式。 */
 @media print {
   .math-long,

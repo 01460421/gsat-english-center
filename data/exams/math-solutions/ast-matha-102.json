@@ -1,0 +1,443 @@
+{
+  "schema": "gsat-math-solutions/v1",
+  "paper_id": "ast-matha-102",
+  "note": "本站自撰詳解，非選擇題的示範解答與評分重點都是本站整理，不是官方內容。solver_a：撰寫者只看題本 PDF 手解並先存檔的答案，存檔後才打開官方選擇（填）題答案。solver_b：第二位解題者在另一個工作階段只看題本 PDF 解題並先存檔的答案，存檔前沒有看詳解、solver_a 與官方答案。第 1–11 題兩份答案都與官方選擇（填）題答案一致；第 12–18 題（非選擇題）官方不公布答案，只比對兩位解題者，也都一致。比對時另依題本影像逐題核對過題目與詳解。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "unit": "複數的四則運算與絕對值",
+      "unit_tags": [
+        "complex_numbers"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.7,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：把 $z$ 當成一般的未知數，去分母、移項，解出 $z$ 再求絕對值。\n\n**詳解**\n\n1. 去分母：$z-2=i(z+2)=iz+2i$。\n2. 含 $z$ 的項移到同一邊：$(1-i)z=2+2i$。\n3. $z=\\dfrac{2(1+i)}{1-i}=\\dfrac{2(1+i)^2}{(1-i)(1+i)}=\\dfrac{2\\cdot2i}{2}=2i$。\n4. $|z|=|2i|=2$。\n\n**答案**：(5)\n\n**驗算**：$z=2i$ 時，$\\dfrac{2i-2}{2i+2}=\\dfrac{i-1}{i+1}=\\dfrac{(i-1)(1-i)}{(1+i)(1-i)}=\\dfrac{2i}{2}=i$，符合。\n\n**另解（只看長度）**：兩邊取絕對值得 $|z-2|=|z+2|$，$z$ 到 $2$ 和到 $-2$ 一樣遠，所以 $z$ 在虛軸上，設 $z=ki$。代入 $z-2=i(z+2)$ 得 $-2+ki=-k+2i$，所以 $k=2$，$|z|=2$。\n\n**各選項的錯因**\n\n- (1)：這是計算錯誤才會得到的值；$z=2i$，沒有 $\\dfrac12$。\n- (2)：把 $\\dfrac1{|1-i|}=\\dfrac{\\sqrt2}2$ 當成答案，漏乘分子的長度 $2\\sqrt2$。\n- (3)：把右邊的 $|i|=1$ 當成 $|z|$；那是整個分式的絕對值。\n- (4)：只算了 $|1-i|=\\sqrt2$，忘記它是分母。$|z|=\\dfrac{|2+2i|}{|1-i|}=\\dfrac{2\\sqrt2}{\\sqrt2}=2$。\n\n**常見錯誤**：移項時把 $z-iz$ 寫成 $(1+i)z$，會得到 $z=2$。這時雖然 $|z|$ 也是 $2$，但 $z=2$ 會讓分子變成 $0$，並不符合題目。解完一定要代回去檢查。",
+      "answer_display": "(5)",
+      "check": {
+        "official": "5",
+        "solver_a": "5",
+        "solver_b": "5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "unit": "對數函數的圖形、換底公式",
+      "unit_tags": [
+        "exp_log"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.58,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：$\\overline{PQ}$ 和 $\\overline{RS}$ 都在鉛直線上，互相平行，所以四邊形是梯形，高就是兩條鉛直線的距離。\n\n**詳解**\n\n1. $x=2$：$P(2,\\log_{10}2)$、$Q(2,\\log_22)=(2,1)$，$\\overline{PQ}\\approx1-0.3010=0.6990$。\n2. $x=10$：$R(10,\\log_{10}10)=(10,1)$、$S(10,\\log_210)$。換底得 $\\log_210=\\dfrac1{\\log_{10}2}\\approx\\dfrac1{0.3010}\\approx3.322$，所以 $\\overline{RS}\\approx2.322$。\n3. 梯形的高是 $10-2=8$。\n4. 面積 $\\approx\\dfrac12(0.699+2.322)\\times8=4\\times3.021\\approx12.08$，最接近 $12$。\n\n**答案**：(3)\n\n**各選項的錯因**\n\n- (1)、(2)：比 $12.08$ 少了 $1$ 以上。只用 $\\log_210>3$ 粗估 $\\overline{RS}\\approx2$，會得到大約 $10.8$，誤選 (2)；$0.322$ 這一段乘上 $4$ 就超過 $1$，不能丟掉。\n- (3)：對，$12.08$ 和 $12$ 只差 $0.08$。\n- (4)、(5)：比 $12.08$ 多了將近 $1$ 或更多。把 $\\overline{PQ}$ 直接當成 $1$（忘了減掉 $\\log_{10}2$），會得到約 $13.3$，誤選 (4)。\n\n**常見錯誤**：想用積分求兩條曲線之間的面積。題本特別把「四邊形」加粗、畫底線：$PQSR$ 的四邊都是**線段**，不是曲線，用梯形公式就好。",
+      "answer_display": "(3)",
+      "check": {
+        "official": "3",
+        "solver_a": "3",
+        "solver_b": "3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "unit": "古典機率、隨機變數的機率分布",
+      "unit_tags": [
+        "probability",
+        "counting",
+        "random_variable"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.65,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：較小號碼是 $k$，表示一球是 $k$、另一球從比 $k$ 大的號碼裡選，有 $8-k$ 種。\n\n**詳解**\n\n1. 一次取兩球，共有 $C^8_2=28$ 種，每種機會相同。\n2. $X=k$ 時，另一球是 $k+1,k+2,\\dots,8$ 其中之一，所以 $p_k=\\dfrac{8-k}{28}$。\n3. 解 $\\dfrac{8-k}{28}>\\dfrac15$：$8-k>5.6$，$k<2.4$，所以 $k=1,2$。\n4. 檢查：$p_1=\\dfrac7{28}=0.25$、$p_2=\\dfrac6{28}\\approx0.214$，都大於 $0.2$；$p_3=\\dfrac5{28}\\approx0.179$，小於 $0.2$。\n\n**答案**：(2)\n\n**驗算**：$p_1+p_2+\\cdots+p_8=\\dfrac{7+6+5+4+3+2+1+0}{28}=1$，機率總和正確。\n\n**各選項的錯因**\n\n- (1)：只算到 $p_1$，漏掉 $p_2=\\dfrac3{14}>\\dfrac15$。\n- (3)、(4)、(5)：$p_k$ 隨 $k$ 變大而變小，$p_3$ 已經小於 $\\dfrac15$，後面的更小，不會再有。\n\n**常見錯誤**：分母用 $8\\times7=56$（有順序），分子卻用沒有順序的 $8-k$，算成 $\\dfrac7{56}$，結果變成一個也沒有。分子、分母的算法要一致。",
+      "answer_display": "(2)",
+      "check": {
+        "official": "2",
+        "solver_a": "2",
+        "solver_b": "2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "unit": "三階行列式、古典機率（奇偶性）",
+      "unit_tags": [
+        "probability",
+        "counting",
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.53,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：對角線都是 $0$，行列式展開後只剩兩項：$ade+bcf$。再看兩個乘積的奇偶。\n\n**詳解**\n\n1. 三階行列式有六項，含對角線元素的都是 $0$，剩下\n$$\\begin{vmatrix}0&a&b\\\\c&0&d\\\\e&f&0\\end{vmatrix}=ade+bcf$$\n2. $a,b,c,d,e,f$ 是 $1$ 到 $6$ 的排列，恰有三個奇數 $1,3,5$ 和三個偶數 $2,4,6$。\n3. 三數的乘積是奇數，要三個都是奇數。奇數只有三個，所以 $ade$ 和 $bcf$ 不可能同時是奇數。\n4. 行列式值是奇數，就是「一奇一偶」，也就是三個奇數全部在 $\\{a,d,e\\}$，或全部在 $\\{b,c,f\\}$。\n5. 把三個奇數的位置看成從六個位置選三個：共有 $C^6_3=20$ 種，符合的有 $2$ 種，機率是 $\\dfrac2{20}=\\dfrac1{10}$。\n\n**答案**：(2)\n\n**驗算（直接數排列）**：符合的有 $2\\times3!\\times3!=72$ 種，全部 $6!=720$ 種，$\\dfrac{72}{720}=\\dfrac1{10}$。\n\n**各選項的錯因**\n\n- (1)：只算了奇數全在 $\\{a,d,e\\}$ 的情形，漏掉全在 $\\{b,c,f\\}$ 的另一種。\n- (3)：以為奇數、偶數各占一半。乘積很容易變成偶數，不能這樣猜。\n- (4)：$\\dfrac9{10}$ 是行列式值為**偶數**的機率。\n- (5)：$\\dfrac{19}{20}$ 是 (1) 的餘事件，同樣漏了一種情形，而且求成相反的事件。\n\n**常見錯誤**：展開時把正負號弄錯，寫成 $ade-bcf$。這題只看奇偶，加或減不影響答案；但如果要求行列式的值就會出錯，兩項其實都是正號。",
+      "answer_display": "(2)",
+      "check": {
+        "official": "2",
+        "solver_a": "2",
+        "solver_b": "2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "multi",
+      "unit": "直線的斜率、多項式函數（插值）、圓",
+      "unit_tags": [
+        "polynomial",
+        "coordinate_line",
+        "circle"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.53,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：先算斜率，看哪些點共線。$\\overline{AB}$ 的斜率是 $\\dfrac12$，$\\overline{BD}$ 的斜率是 $\\dfrac{3-1}{4-0}=\\dfrac12$，所以 $A$、$B$、$D$ 三點在同一直線上。\n\n**詳解**\n\n1. 直線 $AB$：$y=\\dfrac12x+1$。代入 $D$：$\\dfrac12\\cdot4+1=3$，$D$ 在線上。代入 $C$：$\\dfrac12\\cdot2+1=2\\ne1$，$C$ 不在線上。\n2. 四點的 $x$ 坐標 $-2,0,2,4$ 都不同，可以討論通過它們的多項式函數。\n\n**選項分析**\n\n- (1) 錯：$C$ 不在直線 $AB$ 上，沒有直線同時通過 $A$、$B$、$C$。\n- (2) 錯：$A$、$B$、$D$ 共線，一條直線和一個圓最多交於兩點，所以沒有圓通過這三點。\n- (3) 對：設 $y=px^2+qx+r$。代入 $B$ 得 $r=1$；代入 $C$ 得 $4p+2q=0$；代入 $D$ 得 $16p+4q=2$。解得 $p=\\dfrac14$、$q=-\\dfrac12$，只有 $y=\\dfrac14x^2-\\dfrac12x+1$ 一個，而且 $p\\ne0$，確實是二次。\n- (4) 對：次數不超過三次、又通過 $B$、$C$、$D$ 的多項式，減去 (3) 的二次式後，在 $x=0,2,4$ 的值都是 $0$，由因式定理，差一定是 $k\\,x(x-2)(x-4)$，所以 $y=\\dfrac14x^2-\\dfrac12x+1+k\\,x(x-2)(x-4)$。代入 $A(-2,0)$：$1+1+1-48k=0$，$k=\\dfrac1{16}$，只有一個，而且 $k\\ne0$，確實是三次。\n- (5) 對：取直線 $AB$（含 $A$、$B$、$D$），再過 $C$ 作它的平行線 $y=\\dfrac12x$，兩條合起來就包含四點。\n\n**答案**：(3)(4)(5)\n\n**常見錯誤**：背「三點決定一圓」就選 (2)。這句話要加上「不共線」。同樣地，(3)、(4) 也要檢查領導係數不是 $0$，否則「恰有一個二次（三次）」就不成立。",
+      "answer_display": "(3)(4)(5)",
+      "check": {
+        "official": "3,4,5",
+        "solver_a": "3,4,5",
+        "solver_b": "3,4,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "multi",
+      "unit": "平面方程式、三元一次聯立方程式",
+      "unit_tags": [
+        "space_line_plane",
+        "linear_system"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.49,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：把 $z=1$ 代入三個方程式，先求出 $c$，再把聯立方程式解完整。\n\n**詳解**\n\n1. $z=1$ 代入 $E_3$：$x=1-c$。\n2. 代入 $E_1$：$y=c-cx=c-c(1-c)=c^2$。\n3. 代入 $E_2$：$c\\cdot c^2+1=0$，$c^3=-1$。$c$ 是實數，所以 $c=-1$。\n4. 這時三個平面是 $E_1$：$-x+y=-1$，$E_2$：$-y+z=0$，$E_3$：$x-z=1$。\n5. 由 $E_2$ 得 $y=z$，由 $E_3$ 得 $x=1+z$，代入 $E_1$：$-(1+z)+z=-1$，恆成立。\n6. 所以交點是 $(1+t,t,t)$，$t$ 為任意實數，三平面交於一條直線。\n\n**選項分析**\n\n- (1) 對：取 $t=0$ 就是 $(1,0,0)$。其實不管 $c$ 是多少，代入都成立。\n- (2) 對：整條直線上的點都是交點，有無窮多個。\n- (3) 錯：三個法向量 $(-1,1,0)$、$(0,-1,1)$、$(1,0,-1)$ 兩兩不平行，沒有兩個平面重合。\n- (4) 錯：$c=-1$。如果 $c=1$，第 3 步會變成 $1+1=0$，矛盾。\n- (5) 對：取 $t=2$，交點是 $(3,2,2)$。\n\n**答案**：(1)(2)(5)\n\n**另解（用兩個交點判斷）**：$(1,0,0)$ 一定是交點，題目又說有一個交點的 $z$ 坐標是 $1$，這是兩個不同的點。三個平面有兩個共同點，就會包含通過這兩點的整條直線。這條直線上 $z$ 坐標不是固定的，每個實數都會出現，所以 (1)(2)(5) 都對。\n\n**常見錯誤**：以為「無窮多個交點」就一定有平面重合，誤選 (3)。三個不同的平面也可以像書頁一樣，共用同一條直線。",
+      "answer_display": "(1)(2)(5)",
+      "check": {
+        "official": "1,2,5",
+        "solver_a": "1,2,5",
+        "solver_b": "1,2,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "multi",
+      "unit": "勘根定理、函數的極限、等比數列的收斂",
+      "unit_tags": [
+        "limits_continuity",
+        "limits_series",
+        "equation_roots"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.61,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：先用勘根定理找出三個根的位置，再用「$r,r^2,r^3,\\dots$ 收斂的條件是 $-1<r\\le1$」判斷。\n\n**詳解**\n\n1. 代入整數：$f(-2)=-8-4+4+1=-7$，$f(-1)=-1-1+2+1=1$，$f(0)=1$，$f(1)=1-1-2+1=-1$，$f(2)=8-4-4+1=1$。\n2. 函數值變號的地方有根：$(-2,-1)$、$(0,1)$、$(1,2)$ 各有一個。三次方程式最多三個實根，所以 $-2<a<-1$、$0<b<1$、$1<c<2$。\n\n**選項分析**\n\n- (1) 錯：$x\\to1$ 時分子 $f(x)\\to f(1)=-1$，分母 $x-1\\to0$，分式的絕對值會無限變大，極限不存在。\n- (2) 對：$0<b<1$。\n- (3) 錯：$a<-1$，$a^n$ 正負交替，而且絕對值越來越大，發散。\n- (4) 對：$0<b<1$，$b^n\\to0$，收斂。\n- (5) 錯：$c>1$，$c^n$ 無限變大，發散。\n\n**答案**：(2)(4)\n\n**常見錯誤**：看到 $\\dfrac{f(x)}{x-1}$ 就認為可以約分，誤選 (1)。只有 $f(1)=0$ 時 $f(x)$ 才有因式 $x-1$，這裡 $f(1)=-1\\ne0$。另外，$r^n$ 收斂不是只看 $r<1$，$r<-1$ 也會發散，所以 (3) 不能選。",
+      "answer_display": "(2)(4)",
+      "check": {
+        "official": "2,4",
+        "solver_a": "2,4",
+        "solver_b": "2,4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "multi",
+      "unit": "三角函數的圖形、週期與疊合",
+      "unit_tags": [
+        "trigonometry",
+        "functions"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.54,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：$f(x)\\ge0$，把它平方就能去掉絕對值的麻煩：\n$$[f(x)]^2=\\sin^2x+\\cos^2x+2|\\sin x\\cos x|=1+|\\sin2x|$$\n\n**詳解**：因為 $0\\le|\\sin2x|\\le1$，所以 $1\\le[f(x)]^2\\le2$，$1\\le f(x)\\le\\sqrt2$。再用這個式子判斷每一項。\n\n**選項分析**\n\n- (1) 對：$|\\sin(-x)|=|\\sin x|$、$|\\cos(-x)|=|\\cos x|$，所以 $f(-x)=f(x)$。\n- (2) 對：$|\\sin2x|=1$ 時（例如 $x=\\dfrac\\pi4$）$f(x)=\\sqrt2$，是最大值。\n- (3) 錯：最小值是 $1$，例如 $f(0)=0+1=1$。$\\sin x$ 和 $\\cos x$ 不會同時是 $0$，$f$ 不可能等於 $0$。\n- (4) 錯：$0<\\dfrac\\pi{10}<\\dfrac\\pi9<\\dfrac\\pi4$。在 $0\\le x\\le\\dfrac\\pi4$，$2x$ 由 $0$ 到 $\\dfrac\\pi2$，$\\sin2x$ 遞增，所以 $f$ 遞增，$f\\left(\\dfrac\\pi{10}\\right)<f\\left(\\dfrac\\pi9\\right)$。\n- (5) 錯：$f\\left(x+\\dfrac\\pi2\\right)=|\\cos x|+|-\\sin x|=f(x)$，週期不超過 $\\dfrac\\pi2$。又 $f(x)=1$ 只發生在 $\\sin2x=0$，也就是 $x=\\dfrac{k\\pi}2$（$k$ 為整數），相鄰兩個差 $\\dfrac\\pi2$，不會有更小的週期。所以最小正週期是 $\\dfrac\\pi2$，不是 $\\pi$。\n\n**答案**：(1)(2)\n\n**常見錯誤**：$|\\sin x|$ 和 $|\\cos x|$ 的週期都是 $\\pi$，就以為相加後也是 $\\pi$，誤選 (5)。相加後 $\\pi$ 仍然是**一個**週期，但不一定是**最小**的。這裡平移 $\\dfrac\\pi2$ 剛好讓兩項互換，總和不變。",
+      "answer_display": "(1)(2)",
+      "check": {
+        "official": "1,2",
+        "solver_a": "1,2",
+        "solver_b": "1,2",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "multi",
+      "unit": "空間向量的內積、外積與夾角",
+      "unit_tags": [
+        "vector_space"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.37,
+        "basis": "官方得分率（多選）"
+      },
+      "solution_md": "**解題關鍵**：兩個向量的長度都是定值：$|\\overrightarrow u|=\\sqrt{a^2+b^2}=1$，$|\\overrightarrow v|=\\sqrt{c^2+d^2+1}=\\sqrt2$。所以會變的只有內積 $\\overrightarrow u\\cdot\\overrightarrow v=ac+bd$。\n\n**詳解**\n\n1. 設 $(a,b)=(\\cos\\alpha,\\sin\\alpha)$、$(c,d)=(\\cos\\beta,\\sin\\beta)$，則 $ac+bd=\\cos(\\alpha-\\beta)$，範圍是 $-1$ 到 $1$，兩端都取得到。\n2. $ad-bc=\\cos\\alpha\\sin\\beta-\\sin\\alpha\\cos\\beta=\\sin(\\beta-\\alpha)$，範圍也是 $-1$ 到 $1$。\n\n**選項分析**\n\n- (1) 對：$z$ 軸正向取 $(0,0,1)$，夾角的餘弦是 $\\dfrac{1}{\\sqrt2\\cdot1}$，夾角恆為 $45^\\circ$。\n- (2) 錯：$\\overrightarrow u\\cdot\\overrightarrow v=ac+bd$ 的最大值是 $1$，發生在 $(a,b)=(c,d)$。\n- (3) 對：夾角的餘弦是 $\\dfrac{ac+bd}{\\sqrt2}$，最小值是 $-\\dfrac1{\\sqrt2}$，這時夾角最大，是 $135^\\circ$，發生在 $(c,d)=(-a,-b)$。\n- (4) 錯：$ad-bc$ 最大只有 $1$，不可能是 $\\dfrac54$。\n- (5) 對：$|\\overrightarrow u\\times\\overrightarrow v|=|\\overrightarrow u||\\overrightarrow v|\\sin\\theta=\\sqrt2\\sin\\theta\\le\\sqrt2$。當 $ac+bd=0$，例如 $\\overrightarrow u=(1,0,0)$、$\\overrightarrow v=(0,1,1)$ 時 $\\theta=90^\\circ$，等號成立。\n\n**答案**：(1)(3)(5)\n\n**常見錯誤**：用 $\\overrightarrow u\\cdot\\overrightarrow v\\le|\\overrightarrow u||\\overrightarrow v|=\\sqrt2$ 就選 (2)。等號要兩向量同方向才成立，但 $\\overrightarrow u$ 的 $z$ 分量是 $0$，$\\overrightarrow v$ 的 $z$ 分量是 $1$，永遠不會同方向。說「最大值」之前一定要檢查等號取不取得到；(5) 的等號取得到，(2) 的取不到。",
+      "answer_display": "(1)(3)(5)",
+      "check": {
+        "official": "1,3,5",
+        "solver_a": "1,3,5",
+        "solver_b": "1,3,5",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "fill",
+      "unit": "餘弦定理、直線與平面垂直",
+      "unit_tags": [
+        "trigonometry",
+        "space_line_plane"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": 0.71,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：$\\overline{CD}$ 垂直平面 $ABC$，所以 $\\overline{CD}\\perp\\overline{AC}$，$\\Delta ACD$ 是直角三角形。先在底面求 $\\overline{AC}$，再用畢氏定理。\n\n**詳解**\n\n1. $\\angle ABC$ 是銳角，$\\cos\\angle ABC=\\sqrt{1-\\dfrac{16}{25}}=\\dfrac35$。\n2. 餘弦定理：$\\overline{AC}^2=10^2+10^2-2\\cdot10\\cdot10\\cdot\\dfrac35=200-120=80$。\n3. $\\angle ACD=90^\\circ$，所以 $\\overline{AD}^2=\\overline{AC}^2+\\overline{CD}^2=80+100=180$。\n4. $\\overline{AD}=\\sqrt{180}=6\\sqrt5$。\n\n**答案**：$\\overline{AD}=6\\sqrt5$（⑩ 填 $6$，⑪ 填 $5$）\n\n**驗算（坐標）**：取 $B(0,0,0)$、$C(10,0,0)$、$A(6,8,0)$、$D(10,0,10)$，則 $\\overline{AB}=10$、$\\sin\\angle ABC=\\dfrac8{10}=\\dfrac45$，$\\overline{AD}=\\sqrt{4^2+8^2+10^2}=\\sqrt{180}=6\\sqrt5$。\n\n**常見錯誤**\n\n- 沒用「銳角」這個條件，取 $\\cos\\angle ABC=-\\dfrac35$，得到 $\\overline{AD}^2=320+100=420$，不能化成題目的格式。\n- 把 $\\overline{BD}=10\\sqrt2$ 當成 $\\overline{AD}$。直角在 $C$，要用的是 $\\overline{AC}$，不是 $\\overline{BC}$。",
+      "answer_display": "$6\\sqrt5$",
+      "check": {
+        "official": {
+          "10-1": "6",
+          "10-2": "5"
+        },
+        "solver_a": {
+          "10-1": "6",
+          "10-2": "5"
+        },
+        "solver_b": {
+          "10-1": "6",
+          "10-2": "5"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "fill",
+      "unit": "圓與直線的位置關係",
+      "unit_tags": [
+        "circle",
+        "coordinate_line"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": 0.48,
+        "basis": "官方答對率"
+      },
+      "solution_md": "**解題關鍵**：先畫圖，看圓經過哪些象限。圓只在第一、二象限，所以兩個交點要一個在 $y$ 軸左邊、一個在 $y$ 軸右邊。\n\n**詳解**\n\n1. 配方：$(x+2)^2+\\left(y-\\dfrac72\\right)^2=\\dfrac{25}4$，圓心 $\\left(-2,\\dfrac72\\right)$，半徑 $\\dfrac52$。\n2. 圓上 $y$ 的最小值是 $\\dfrac72-\\dfrac52=1>0$，所以圓在 $x$ 軸上方；$x$ 的最大值是 $-2+\\dfrac52=\\dfrac12>0$，所以圓跨過 $y$ 軸，落在第一、二象限。\n3. 圓和 $y$ 軸的交點：令 $x=0$，$y^2-7y+10=0$，$y=2$ 或 $5$。\n4. 直線 $y=m(x+3)$ 通過 $(-3,0)$，和 $y$ 軸交於 $(0,3m)$。\n5. 兩交點在 $y$ 軸兩側，表示連接它們的弦穿過 $y$ 軸，而且穿過的點在圓的**內部**，所以 $2<3m<5$。反過來，只要 $(0,3m)$ 在圓內，直線在這一點的左右兩邊就各和圓交於一點，正好一個在第二象限、一個在第一象限。\n6. 得 $\\dfrac23<m<\\dfrac53$。兩端點不合：$m=\\dfrac23$ 或 $\\dfrac53$ 時，有一個交點落在 $y$ 軸上，不屬於任何象限。\n\n**答案**：$a=\\dfrac23$、$b=\\dfrac53$（⑫ 填 $2$、⑬ 填 $3$、⑭ 填 $5$、⑮ 填 $3$）\n\n**驗算（代數）**：把 $y=m(x+3)$ 代入圓的方程式，得 $(1+m^2)x^2+(6m^2-7m+4)x+(9m^2-21m+10)=0$。兩交點的 $x$ 坐標一正一負，就是兩根的積 $\\dfrac{9m^2-21m+10}{1+m^2}<0$；分母 $1+m^2$ 恆正，所以只要看分子：$9m^2-21m+10=(3m-2)(3m-5)<0$，得 $\\dfrac23<m<\\dfrac53$，相同。\n\n**常見錯誤**：只求「直線和圓有兩個交點」的範圍（圓心到直線的距離小於半徑）。這只保證有兩個交點，兩點可能都在第二象限，範圍會太大。",
+      "answer_display": "$a=\\dfrac23,\\ b=\\dfrac53$",
+      "check": {
+        "official": {
+          "11-1": "2",
+          "11-2": "3",
+          "11-3": "5",
+          "11-4": "3"
+        },
+        "solver_a": {
+          "11-1": "2",
+          "11-2": "3",
+          "11-3": "5",
+          "11-4": "3"
+        },
+        "solver_b": {
+          "11-1": "2",
+          "11-2": "3",
+          "11-3": "5",
+          "11-4": "3"
+        },
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "constructed",
+      "unit": "多項式函數的正負",
+      "unit_tags": [
+        "polynomial"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：左邊的 $p(x)$ 不會是負的，右邊的 $-1-x^2$ 一定是負的，兩個用 $0$ 隔開。\n\n**詳解**\n\n1. 設 $p(x)=a_nx^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0$，題目說每個 $a_k\\ge0$。\n2. 當 $x\\ge1$ 時，$x^k\\ge1>0$，所以每一項 $a_kx^k\\ge0$，相加得 $p(x)\\ge0$。\n3. 又 $x^2\\ge0$，所以 $-1-x^2\\le-1<0$。\n4. 因此對所有 $x\\ge1$，$p(x)\\ge0>-1-x^2$，得證。\n\n**答案**：$x\\ge1$ 時 $p(x)\\ge0$ 而 $-1-x^2<0$，所以 $p(x)>-1-x^2$。\n\n**常見錯誤**：只代入 $x=1$ 或幾個數字檢查。題目要的是「所有的 $x\\ge1$」，要用一般的 $x$ 說明。也不要寫成 $p(x)>0$：係數可以是 $0$，由題目給的係數條件只能說 $p(x)\\ge0$（這樣已經夠用）。\n\n**評分重點（本站整理）**\n\n- 由「係數都 $\\ge0$」和「$x\\ge1$」說明 $p(x)\\ge0$。\n- 指出 $-1-x^2<0$，並把兩個不等式接起來得到結論。",
+      "answer_display": "因為 $x\\ge1$ 時 $p(x)\\ge0>-1-x^2$（說明見詳解）",
+      "check": {
+        "official": null,
+        "solver_a": "已證：x≥1 時 p(x)≥0，而 −1−x²≤−2<0",
+        "solver_b": "證明：x≥1 時 p(x)≥0>−1−x²",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "constructed",
+      "unit": "多項式的定積分",
+      "unit_tags": [
+        "integrals"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：$-1-x^2$ 的一個反導函數是 $-x-\\dfrac{x^3}3$，代入上下限相減。\n\n**詳解**\n\n$$\\int_1^t(-1-x^2)\\,dx=\\left[-x-\\frac{x^3}3\\right]_1^t=\\left(-t-\\frac{t^3}3\\right)-\\left(-1-\\frac13\\right)=-\\frac{t^3}3-t+\\frac43$$\n\n**答案**：$-\\dfrac{t^3}3-t+\\dfrac43$\n\n**驗算**：$t=1$ 時，$-\\dfrac13-1+\\dfrac43=0$，上下限相同，積分是 $0$，正確。對 $t$ 微分得 $-t^2-1$，和被積函數相同。\n\n**常見錯誤**：減去下限時負號沒有全部變號，寫成 $-t-\\dfrac{t^3}3-1-\\dfrac13$。下限代入得 $-\\dfrac43$，減去它要變成 $+\\dfrac43$。用 $t=1$ 代回去，結果不是 $0$ 就表示算錯。\n\n**評分重點（本站整理）**\n\n- 寫出正確的反導函數 $-x-\\dfrac{x^3}3$。\n- 正確代入上下限 $t$ 與 $1$ 並相減。\n- 整理得 $-\\dfrac{t^3}3-t+\\dfrac43$。",
+      "answer_display": "$-\\dfrac{t^3}3-t+\\dfrac43$",
+      "check": {
+        "official": null,
+        "solver_a": "−t³/3−t+4/3",
+        "solver_b": "−t³/3−t+4/3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "constructed",
+      "unit": "定積分與面積",
+      "unit_tags": [
+        "integral_apps"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：$t=1$ 時，左右兩條直線 $x=1$、$x=t$ 重合，夾出的面積是 $0$。\n\n**詳解**\n\n1. 由 (1)，$x\\ge1$ 時 $y=p(x)$ 在 $y=-1-x^2$ 的上方，所以面積是 $\\displaystyle\\int_1^t\\left[p(x)-(-1-x^2)\\right]dx=t^4+t^3+t^2+t+C$，對所有 $t\\ge1$ 成立。\n2. 令 $t=1$：左邊上下限相同，等於 $0$；右邊是 $1+1+1+1+C$。\n3. 所以 $4+C=0$，$C=-4$。\n\n**答案**：$C=-4$\n\n**常見錯誤**：令 $t=0$ 得 $C=0$。題目只說 $t\\ge1$ 時這個面積式子成立，$t=0$ 不在範圍內，不能代。\n\n**評分重點（本站整理）**\n\n- 說明 $t=1$ 時區域的面積（或定積分）是 $0$。\n- 代入 $t=1$，得 $4+C=0$，$C=-4$。",
+      "answer_display": "$C=-4$",
+      "check": {
+        "official": null,
+        "solver_a": "C=−4",
+        "solver_b": "C=−4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "constructed",
+      "unit": "定積分與面積、微積分基本定理",
+      "unit_tags": [
+        "integral_apps",
+        "integrals",
+        "derivatives"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：面積是「上函數減下函數」的定積分。用 (2)、(3) 求出 $\\displaystyle\\int_1^tp(x)\\,dx$，再對 $t$ 微分就得到 $p(t)$。\n\n**詳解**\n\n1. 由 (1)，$p(x)$ 在上方，所以 $\\displaystyle\\int_1^tp(x)\\,dx-\\int_1^t(-1-x^2)\\,dx=t^4+t^3+t^2+t-4$。\n2. 代入 (2) 的結果：\n$$\\int_1^tp(x)\\,dx=t^4+t^3+t^2+t-4+\\left(-\\frac{t^3}3-t+\\frac43\\right)=t^4+\\frac23t^3+t^2-\\frac83$$\n3. 兩邊對 $t$ 微分，由微積分基本定理，$t>1$ 時 $p(t)=4t^3+2t^2+2t$。\n4. $p$ 是多項式，和 $4t^3+2t^2+2t$ 在無限多個 $t$ 的值相等，所以兩個多項式相同：$p(x)=4x^3+2x^2+2x$。\n5. 檢查條件：各項係數 $4,2,2,0$ 都大於或等於 $0$，符合題意。\n\n**答案**：$p(x)=4x^3+2x^2+2x$\n\n**驗算**：$p(x)+1+x^2=4x^3+3x^2+2x+1$，$\\displaystyle\\int_1^t(4x^3+3x^2+2x+1)\\,dx=\\left[x^4+x^3+x^2+x\\right]_1^t=t^4+t^3+t^2+t-4$，和題目相同。\n\n**另解（直接微分面積）**：面積式子對 $t$ 微分得 $p(t)-(-1-t^2)=4t^3+3t^2+2t+1$，移項得 $p(t)=4t^3+2t^2+2t$。這個做法用不到 $C$，可以拿來檢查。\n\n**常見錯誤**：把面積寫成 $\\displaystyle\\int_1^t\\left[p(x)+(-1-x^2)\\right]dx$，或減去 $-1-x^2$ 時忘記變號，會得到 $4x^3+4x^2+2x+2$。下方的函數是負的，減去它等於加上 $1+x^2$。\n\n**評分重點（本站整理）**\n\n- 用「上減下」正確列出面積的定積分，並說明上下關係來自 (1)。\n- 代入 (2)、(3)，求出 $\\displaystyle\\int_1^tp(x)\\,dx=t^4+\\dfrac23t^3+t^2-\\dfrac83$，或直接對面積式微分。\n- 用微積分基本定理（或比較係數）求出 $p(x)=4x^3+2x^2+2x$。",
+      "answer_display": "$p(x)=4x^3+2x^2+2x$",
+      "check": {
+        "official": null,
+        "solver_a": "p(x)=4x³+2x²+2x",
+        "solver_b": "p(x)=4x³+2x²+2x",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "constructed",
+      "unit": "線性變換的矩陣",
+      "unit_tags": [
+        "matrix"
+      ],
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：$A(1,0)$、$B(0,1)$ 剛好是兩個標準單位向量。它們的像直接就是矩陣的第一行和第二行（直的）。\n\n**詳解**\n\n1. 設 $M=\\begin{bmatrix}p&q\\\\r&s\\end{bmatrix}$。\n2. $M\\begin{bmatrix}1\\\\0\\end{bmatrix}=\\begin{bmatrix}p\\\\r\\end{bmatrix}=\\begin{bmatrix}1\\\\\\sqrt2\\end{bmatrix}$，所以 $p=1$、$r=\\sqrt2$。\n3. $M\\begin{bmatrix}0\\\\1\\end{bmatrix}=\\begin{bmatrix}q\\\\s\\end{bmatrix}=\\begin{bmatrix}-1\\\\\\sqrt2\\end{bmatrix}$，所以 $q=-1$、$s=\\sqrt2$。\n\n**答案**：$M=\\begin{bmatrix}1&-1\\\\\\sqrt2&\\sqrt2\\end{bmatrix}$\n\n**常見錯誤**：把 $A'$、$B'$ 的坐標橫著放成兩列，寫成 $\\begin{bmatrix}1&\\sqrt2\\\\-1&\\sqrt2\\end{bmatrix}$。用行向量的乘法時，點的像要直著放。寫完把 $(1,0)$ 乘回去，看看是不是 $(1,\\sqrt2)$。\n\n**評分重點（本站整理）**\n\n- 由 $A$、$B$ 的像列出矩陣各元的關係。\n- 寫出正確的矩陣，元素的位置（行、列）不能放反。",
+      "answer_display": "$\\begin{bmatrix}1&-1\\\\\\sqrt2&\\sqrt2\\end{bmatrix}$",
+      "check": {
+        "official": null,
+        "solver_a": "M=[[1,−1],[√2,√2]]（列）",
+        "solver_b": "M=[[1,−1],[√2,√2]]",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "constructed",
+      "unit": "線性變換的線性性質、重心",
+      "unit_tags": [
+        "matrix",
+        "vector_plane"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：重心的位置向量是三頂點位置向量的平均。矩陣乘法有分配律，也可以把常數提出來，所以「先平均再變換」和「先變換再平均」結果一樣。\n\n**詳解**\n\n1. 以原點為起點，把點 $A$、$B$、$C$ 的坐標寫成行向量 $\\vec a$、$\\vec b$、$\\vec c$。三點不共線，$\\Delta ABC$ 的重心 $G$ 的坐標是 $\\vec g=\\dfrac13(\\vec a+\\vec b+\\vec c)$。\n2. 用矩陣 $M$ 作用：\n$$M\\vec g=M\\left(\\frac13(\\vec a+\\vec b+\\vec c)\\right)=\\frac13\\left(M\\vec a+M\\vec b+M\\vec c\\right)$$\n3. $M\\vec a$、$M\\vec b$、$M\\vec c$ 分別是 $A'$、$B'$、$C'$ 的坐標，所以 $M\\vec g$ 是這三點坐標的平均。\n4. 由 (1)，$\\det M=1\\cdot\\sqrt2-(-1)\\cdot\\sqrt2=2\\sqrt2\\ne0$，所以 $A'$、$B'$、$C'$ 也不共線，$\\Delta A'B'C'$ 確實是三角形，它的重心就是三頂點坐標的平均。\n5. 因此 $M$ 把 $\\Delta ABC$ 的重心映射至 $\\Delta A'B'C'$ 的重心，得證。\n\n**答案**：$M\\left(\\dfrac{\\vec a+\\vec b+\\vec c}3\\right)=\\dfrac{M\\vec a+M\\vec b+M\\vec c}3$，得證。\n\n**驗算（用坐標算一次）**：設 $C(h,k)$，則 $C'(h-k,\\sqrt2h+\\sqrt2k)$。$G\\left(\\dfrac{1+h}3,\\dfrac{1+k}3\\right)$ 的像是 $\\left(\\dfrac{h-k}3,\\dfrac{\\sqrt2(2+h+k)}3\\right)$；而 $A'$、$B'$、$C'$ 的平均是 $\\left(\\dfrac{1-1+h-k}3,\\dfrac{\\sqrt2+\\sqrt2+\\sqrt2h+\\sqrt2k}3\\right)$，兩者相同。把這個計算寫完整，也是一個正確的證明。\n\n**常見錯誤**：代一個特別的 $C$（例如 $(1,1)$）算出相同就說得證。$C$ 是直線 $AB$ 外的任意一點，要用一般的坐標或向量來寫。\n\n**評分重點（本站整理）**\n\n- 正確寫出重心是三頂點坐標的平均。\n- 用線性性質（或用一般的 $C(h,k)$ 計算）得到 $M\\vec g$ 等於 $A'$、$B'$、$C'$ 的平均。\n- 結論清楚說出它就是 $\\Delta A'B'C'$ 的重心，而且 $C$ 沒有取特例。",
+      "answer_display": "已證明：$M$ 把 $\\Delta ABC$ 的重心映射至 $\\Delta A'B'C'$ 的重心（見詳解）",
+      "check": {
+        "official": null,
+        "solver_a": "已證：由線性，M((A+B+C)/3)=(A′+B′+C′)/3",
+        "solver_b": "證明：由線性，M((A+B+C)/3)=(A′+B′+C′)/3",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "constructed",
+      "unit": "線性變換的面積比、點到直線的距離",
+      "unit_tags": [
+        "matrix",
+        "vector_plane"
+      ],
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "solution_md": "**解題關鍵**：線性變換後，面積變成原來的 $|\\det M|$ 倍。有了 $\\Delta A'B'C'$ 的面積，再以 $\\overline{A'B'}$ 為底，高就是所求的距離。\n\n**詳解**\n\n1. $\\det M=1\\cdot\\sqrt2-(-1)\\cdot\\sqrt2=2\\sqrt2$。\n2. $\\Delta A'B'C'$ 的面積 $=2\\sqrt2\\times3=6\\sqrt2$。\n3. $\\overline{A'B'}$ 連接 $(1,\\sqrt2)$ 與 $(-1,\\sqrt2)$，長度是 $2$。\n4. 設 $C'$ 到直線 $A'B'$ 的距離是 $h$，$\\dfrac12\\cdot2\\cdot h=6\\sqrt2$，所以 $h=6\\sqrt2$。\n\n**答案**：$6\\sqrt2$\n\n**驗算（用坐標）**：設 $C(m,n)$。直線 $AB$ 是 $x+y=1$，$\\overline{AB}=\\sqrt2$，$\\Delta ABC$ 的面積 $=\\dfrac12\\cdot\\sqrt2\\cdot\\dfrac{|m+n-1|}{\\sqrt2}=\\dfrac12|m+n-1|=3$，所以 $|m+n-1|=6$。直線 $A'B'$ 是 $y=\\sqrt2$，$C'$ 的 $y$ 坐標是 $\\sqrt2(m+n)$，距離是 $\\sqrt2|m+n-1|=6\\sqrt2$，相同。\n\n**常見錯誤**\n\n- 先求 $C$ 到直線 $AB$ 的距離 $3\\sqrt2$，再乘 $\\det M=2\\sqrt2$，得到 $12$。$\\det M$ 是**面積**的倍率，不是長度的倍率。\n- 以為面積不變，直接用 $3$ 去算，得到 $3$。\n\n**評分重點（本站整理）**\n\n- 求出 $\\det M=2\\sqrt2$，並得到 $\\Delta A'B'C'$ 的面積 $6\\sqrt2$（或用一般坐標求出關係式）。\n- 求出 $\\overline{A'B'}=2$。\n- 用面積公式求出距離 $6\\sqrt2$。",
+      "answer_display": "$6\\sqrt2$",
+      "check": {
+        "official": null,
+        "solver_a": "6√2",
+        "solver_b": "6√2",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

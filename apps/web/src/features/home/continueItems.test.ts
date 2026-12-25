@@ -7,6 +7,8 @@ import { attemptStorageKey, createAttempt, type AttemptState } from '../exams/at
 import { MOCK_PAPERS } from '../mock/papers';
 import { activeKey, createRecord, recordKey } from '../mock/storage';
 import { PRACTICE_HISTORY_KEY, resetPracticeHistoryForTests } from '../practice/history';
+import { resetStoreForTests } from '../review/store';
+import { reloadTutorStore, writeRecord } from '../tutor/store';
 import { draftKey, promptEditDraftKey } from '../writing/lib/drafts';
 import { CONTINUE_LIMIT, SUBMIT_GRACE_MS, collectContinueItems } from './continueItems';
 
@@ -24,6 +26,50 @@ function examAttempt(examId: string, minutes: number, answers: Record<string, st
 
 beforeEach(() => {
   resetPracticeHistoryForTests();
+});
+
+describe('單元練習做到一半', () => {
+  const session = (over: object = {}) => ({ refs: ['a', 'b', 'c'], revs: ['r', 'r', 'r'], mode: 'each', label: '穩定基礎', name: '指數與對數', answers: { a: ['A'] }, hints: {}, checked: ['a'], accepted: [], self: {}, saved: ['a'], finished: false, at: 5, ...over });
+  const put = (sessions: object) => localStorage.setItem('gsat-unit-practice:v1', JSON.stringify(sessions));
+  beforeEach(() => {
+    localStorage.clear();
+    reloadTutorStore();
+    resetStoreForTests();
+  });
+  it('一個單元一列、回到同一份；做完的、沒動筆的不算', () => {
+    put({ 'ma/exp_log:free': session(), 'ma/exp_log:test:top': session({ at: 3 }), 'so/his01:free': session({ finished: true }), 'so/his02:free': session({ answers: {}, checked: [] }) });
+    expect(collectContinueItems(T0)).toEqual([{ key: 'unit:ma/exp_log', kind: 'unit', title: '指數與對數', detail: '穩定基礎練習還有 2 題', to: '/review/ma/exp_log/practice?go=1', at: 5 }]);
+  });
+  it.each([
+    ['test:top', { mode: 'all', label: '超越頂標小測', checked: [] }, '超越頂標小測還有 2 題', 'practice?tier=top&test=1'],
+    ['test:top', { mode: 'all', label: '超越頂標小測', checked: [], answers: { a: ['A'], b: ['B'], c: ['C'] } }, '超越頂標小測寫完了，還沒對答案', 'practice?tier=top&test=1'],
+    ['mistakes:unit:ma.exp_log.b01#1', { label: '重做錯題' }, '重做錯題還有 2 題', 'practice?mistakes=1&item=unit%3Ama.exp_log.b01%231'],
+    ['write', { label: '寫一寫' }, '寫一寫還有 2 題', 'practice?write=1'],
+    ['quick', { label: '基礎題' }, '基礎題還有 2 題', ''],
+  ])('%s', (key, over, detail, path) => {
+    put({ [`ma/exp_log:${key}`]: session(over) });
+    expect(collectContinueItems(T0)[0]).toMatchObject({ detail, to: `/review/ma/exp_log${path && `/${path}`}` });
+  });
+  it('以前存的沒有單元名稱：照樣列', () => {
+    put({ 'ma/exp_log:free': session({ name: undefined }) });
+    expect(collectContinueItems(T0)[0]).toMatchObject({ title: '單元練習' });
+  });
+});
+
+describe('單元家教上到一半的課', () => {
+  const lesson = (step: string) => ({ mode: 'full', step, level: null, attempts: [], current: null, forgot: [], outcome: null }) as never;
+  beforeEach(() => {
+    localStorage.clear();
+    reloadTutorStore();
+  });
+  it('家教打開時才列；最近的一堂，寫科目與停在哪一步；上完的不算', () => {
+    writeRecord('lesson', 'so/his01', lesson('explain'));
+    expect(collectContinueItems(T0)).toEqual([]);
+    localStorage.setItem('gsat-tutor-preview', '1');
+    expect(collectContinueItems(T0)).toEqual([{ key: 'lesson:so/his01', kind: 'lesson', title: '社會的單元課', detail: '上次停在「講重點」', to: '/review/so/his01/lesson', at: expect.any(Number) }]);
+    writeRecord('lesson', 'so/his01', lesson('done'));
+    expect(collectContinueItems(T0)).toEqual([]);
+  });
 });
 
 describe('collectContinueItems', () => {

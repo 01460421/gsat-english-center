@@ -231,7 +231,7 @@
 
 - `data/social/solutions/{id}.json`：`{ version, id, count, items: { "8": {…} } }`。只輸出 `passed`、`resolved` 的題目，去掉 `check`、`flags`；沒有詳解檔時 `items` 是空的。
 - `data/social/units.json`：單元清單。
-- `data/social/unit-items.json`：每一題的單元（依單元練習用）。還沒公開的題目也列，但只有單元，沒有詳解。
+- `data/social/unit-items.json`：每一題的單元（依主題挑歷屆題用）。還沒公開的題目也列，但只有單元，沒有詳解。
 - `data/social/index.json` 每一卷多了 `solution_count`。
 
 型別是 `packages/shared/src/social-solutions.ts` 的 `SocialSolution`。

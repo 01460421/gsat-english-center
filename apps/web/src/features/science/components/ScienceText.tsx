@@ -6,6 +6,7 @@
 import { parseScienceText, referencedScienceMedia, type ScienceFigure, type ScienceTable, type ScienceToken } from '@gsat/shared';
 import { Fragment, type ReactNode } from 'react';
 import { Tex } from '../../math/components/MathText';
+import { breakableMathrm, isLongTex, isStructure, keepScientific, splitTail } from '../tex';
 import { ScienceFigureView, ScienceTableView } from './Media';
 
 type TextPart = Extract<ScienceToken, { kind: 'text' }>;
@@ -21,12 +22,34 @@ function styled(part: InlinePart, body: ReactNode): ReactNode {
 
 /** 緊接在公式後面的標點：和公式綁在同一行，窄螢幕不會讓「。」單獨掉到下一行。 */
 const TRAILING_PUNCT = /^[。，、；：？！）」』]+/;
-/** 太長的公式要能自己折行，不綁。 */
-const GLUE_MAX_TEX = 28;
+/** 公式前面的左括號、寫到一半的化學鍵（Si—$\mathrm{CH_3}$）：同樣綁在一起，不會單獨留在行尾。 */
+const OPENING_PUNCT = /(?:[（「『]+|[A-Za-z0-9()]+[—＝≡])$/;
+/** 太長的公式要能自己折行，不整條綁；只把最後一段和標點綁在一起（splitTail）。 */
+const gluesNext = (next: InlinePart | undefined): boolean => next?.kind === 'math' && !isLongTex(next.tex);
 
 /** 行內的 \frac 會縮成小字（選項只有一個分數時幾乎看不清楚）；自成一行的文字改用正常大小。上、下標裡的照舊。 */
 export function fullSizeFractions(tex: string): string {
   return tex.replace(/(?<![\^_]\{?)\\frac(?![a-zA-Z])/g, '\\dfrac');
+}
+
+/** 不從中間折開的字：化學鍵（C＝C、Si—H）、官能基（-COOH）、數字和單位（1.0 L）。太長的不綁，窄螢幕才放得下。 */
+const KEEP_WHOLE = /[A-Za-z0-9()]*(?:[＝≡—-][A-Za-z][A-Za-z0-9()]*)+|\d[\d.]* [A-Za-zμ°]{1,4}(?![A-Za-z])/g;
+const KEEP_MAX = 14;
+
+function textNodes(text: string): ReactNode {
+  const out: ReactNode[] = [];
+  let from = 0;
+  for (const m of text.matchAll(KEEP_WHOLE)) {
+    if (m[0].length > KEEP_MAX) continue;
+    out.push(
+      text.slice(from, m.index),
+      <span key={m.index} className="whitespace-nowrap">
+        {m[0]}
+      </span>,
+    );
+    from = m.index + m[0].length;
+  }
+  return out.length === 0 ? text : [...out, text.slice(from)];
 }
 
 function inlineNodes(parts: readonly InlinePart[], big = false): ReactNode[] {
@@ -34,20 +57,51 @@ function inlineNodes(parts: readonly InlinePart[], big = false): ReactNode[] {
   let skip = '';
   parts.forEach((p, i) => {
     if (p.kind === 'text') {
-      const text = p.text.slice(skip.length);
+      const text = p.text.slice(skip.length).replace(gluesNext(parts[i + 1]) ? OPENING_PUNCT : /$^/, '');
       skip = '';
-      if (text !== '') out.push(<Fragment key={i}>{styled(p, text)}</Fragment>);
+      if (text !== '') out.push(<Fragment key={i}>{styled(p, textNodes(text))}</Fragment>);
       return;
     }
     const next = parts[i + 1];
-    const punct = next?.kind === 'text' && p.tex.length <= GLUE_MAX_TEX ? (TRAILING_PUNCT.exec(next.text)?.[0] ?? '') : '';
+    const long = isLongTex(p.tex);
+    const tex = keepScientific(long ? breakableMathrm(p.tex) : p.tex);
+    const trailing = next?.kind === 'text' ? (TRAILING_PUNCT.exec(next.text)?.[0] ?? '') : '';
+    const split = long && trailing !== '' ? splitTail(tex) : null;
+    const punct = long && split === null && !isStructure(tex) ? '' : trailing;
     skip = punct;
-    const math = styled(p, <Tex tex={big ? fullSizeFractions(p.tex) : p.tex} />);
+    const before = parts[i - 1];
+    const open = before?.kind === 'text' && gluesNext(p) ? (OPENING_PUNCT.exec(before.text)?.[0] ?? '') : '';
+    const draw = (t: string) => styled(p, <Tex tex={big ? fullSizeFractions(t) : t} fit />);
+    if (split) {
+      out.push(
+        <Fragment key={i}>
+          {draw(split[0])}
+          <span className="whitespace-nowrap">
+            {draw(split[1])}
+            {punct}
+          </span>
+        </Fragment>,
+      );
+      return;
+    }
+    if (isStructure(tex)) {
+      // 結構式很高：自成一行，前後的句子才不會被它從中間切開。
+      out.push(
+        <span key={i} className="tex-structure my-1 block whitespace-nowrap">
+          {open}
+          {draw(tex)}
+          {punct}
+        </span>,
+      );
+      return;
+    }
+    const math = draw(tex);
     out.push(
-      punct === '' ? (
+      punct === '' && open === '' ? (
         <Fragment key={i}>{math}</Fragment>
       ) : (
         <span key={i} className="whitespace-nowrap">
+          {open}
           {math}
           {punct}
         </span>

@@ -205,7 +205,7 @@ describe('Section、Rows、ExamTabs 與 PageHeader', () => {
         <ExamTabs current="/math" />
       </MemoryRouter>,
     );
-    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['英文', '數學', '社會', '自然', '模擬考']);
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['英文', '數學', '國文', '社會', '自然', '模擬考']);
     expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('數學');
   });
 

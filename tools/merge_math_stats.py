@@ -20,6 +20,10 @@
 | gsat-mathb-{111..}（數學B） | gsat-matha（數A、數B 合併檔只掛在 gsat-matha 下一次） | 數學B |
 | ast-matha-{111..}（分科數學甲） | ast-matha | 數學甲 |
 | ast-mathb-{114..}（分科數學乙） | ast-matha（合併檔只掛在 ast-matha 下一次） | 數學乙 |
+| ast-math{a,b}-{101..110}（指定科目考試） | ast-matha | 數甲、數乙 |
+
+還在 data/exams/math-drafts/ 的卷子（指定科目考試的草稿）直接給 id，會寫回草稿檔。
+ast-matha-107 的答案只由解題得到：選項分析標了正確選項，等於官方答案，所以選擇題答案還沒填好以前不讀統計檔。
 
 各考科版面相同（題號、P、Ph、Pl、…、T、D；選項分析每題 T／H／L 三列、正確選項前加「*」），
 只差在 108 課綱的表只列選擇（填）題：非選擇題（constructed）不在表上，也不寫 stats。
@@ -76,11 +80,15 @@ def stats_files(exam, year):
 SOURCES = {s: (c["stats_exam"], c["stats_sheet"]) for s, c in spec.SUBJECTS.items()}
 
 
+# 指定科目考試（101–110）的工作表用簡稱
+SHEET_ALIASES = {"數學甲": "數甲", "數學乙": "數乙"}
+
+
 def math_sheet(path, sheet="數學"):
     import xlrd  # 只讀儲存格
     book = xlrd.open_workbook(os.path.join(ROOT, path))
     for sh in book.sheets():
-        if sh.name.strip() == sheet:
+        if sh.name.strip() in (sheet, SHEET_ALIASES.get(sheet)):
             return [[str(c.value).strip() for c in sh.row(r)] for r in range(sh.nrows)]
     raise SystemExit(f"{path}: 找不到「{sheet}」工作表")
 
@@ -128,11 +136,15 @@ def read_oa(rows):
 
 
 def merge(doc_id):
-    path = os.path.join(PARSED, doc_id + ".json")
+    path = spec.paper_path(doc_id)
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     if doc.get("subject") not in SOURCES:
         raise SystemExit(f"{doc_id}: 不認得的 subject {doc.get('subject')}")
+    if any(it["type"] in ("single", "multi") and not it["answer"]
+           for s in doc["sections"] for g in s["groups"] for it in g["items"]):
+        raise SystemExit(f"{doc_id}: 還有選擇題沒有答案；兩位解題者的答案都存檔、填進卷子之後才能併入統計"
+                         "（選項分析標了正確選項）")
     exam, sheet = SOURCES[doc["subject"]]
     files = stats_files(exam, doc["year"])
     if "pd_table" not in files:

@@ -1,5 +1,5 @@
 /**
- * 題目放在哪一頁：卷子頁只有一卷，題號就是作答紀錄的鍵；依單元練習把五年的題目放在同一頁，題號會重複，鍵前面加年度（「115-8」）。
+ * 題目放在哪一頁：卷子頁只有一卷，題號就是作答紀錄的鍵；依主題挑歷屆題把五年的題目放在同一頁，題號會重複，鍵前面加年度（「115-8」）。
  */
 import { createContext, use } from 'react';
 
@@ -20,6 +20,11 @@ export function useSocialScope(): SocialScope {
 
 export function mixedItemKey(year: number, label: string): string {
   return `${year}-${label}`;
+}
+/** 上面那個鍵是哪一份卷子的哪一題。 */
+export function pastPlace(key: string): readonly [paper: string, label: string] {
+  const at = key.indexOf('-');
+  return [`gsat-social-${key.slice(0, at)}`, key.slice(at + 1)];
 }
 
 /** 作答紀錄與錨點用的鍵。 */

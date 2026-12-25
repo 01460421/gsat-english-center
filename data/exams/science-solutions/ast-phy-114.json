@@ -1,0 +1,1294 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-114",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對，全部相同。非選擇題的示範作答與給分點是本站自擬；第二位解題前看過第一位的結論摘要，所以另請第三位只看試題本獨立解題，結論也相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "把每位科學家和他真正解決的問題配對：普朗克對黑體輻射、愛因斯坦對光電效應、波耳對氫原子光譜、德布羅意對物質波、薛丁格與海森堡對完整的量子力學。",
+      "steps": [
+        "普朗克（1900年）假設能量是一份一份的，解釋的是黑體輻射。氫原子光譜要等到波耳（1913年）才解釋成功。",
+        "波耳模型談的是電子在原子核外的軌道與能階，沒有處理原子核內部。",
+        "德布羅意的$\\lambda=\\frac{h}{p}$對所有具有動量的物質都成立，電子只是最早驗證的例子之一。",
+        "薛丁格和海森堡的理論可以算出氫原子電子的能階，以及電子在空間各處出現的機率分布，所以(E)正確。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。普朗克的量子論解釋的是黑體輻射，不是氫原子光譜。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。物質波適用於所有物質粒子，中子、原子、分子都做過繞射或干涉實驗。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。波耳模型的量子化能階屬於核外電子，和原子核的組成、核衰變無關。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。量子力學只能算出電子落在各處的機率。單一電子會落在哪一點無法預測，大量電子累積後才看得出干涉條紋。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。量子力學用波函數描述電子的機率分布，並得出不連續的能量。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「量子」和「氫原子光譜」就配在一起而選(A)。普朗克提出量子的概念，用它解釋氫光譜的是波耳。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "同一種氣體，溫度愈高，分子速率分布的峰愈往右移、愈矮、愈寬；曲線下的面積是分子總數，不會變。",
+      "steps": [
+        "最可能速率（峰的位置）與$\\sqrt{\\frac{T}{M}}$成正比，$M$是分子量。四條曲線都是氦氣，$M$相同，所以只要比峰的左右位置就能比溫度。",
+        "圖中峰的位置由左到右是甲、乙、丙、丁，所以溫度是丁＞丙＞乙＞甲。",
+        "平均動能$\\frac{3}{2}kT$和方均根速率$\\sqrt{\\frac{3RT}{M}}$都隨溫度增加，順序也是丁＞丙＞乙＞甲。",
+        "縱軸是每單位速率的分子數，乘上速率間隔再全部加起來就是分子總數。四條曲線都是1莫耳，所以面積相等。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。峰的位置愈靠右，溫度愈高，順序是丁＞丙＞乙＞甲。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。平均動能與絕對溫度成正比，應該是丁＞丙＞乙＞甲，選項剛好相反。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。面積代表分子總數，都是1莫耳，四條相等。峰比較高的曲線同時也比較窄。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。方均根速率與$\\sqrt{T}$成正比，溫度不同就不相等，丁最大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。氮的分子量（28）比氦（4）大，同溫下分子跑得比較慢，曲線會往左移並變高、變窄。兩者相同的是平均動能，不是速率分布。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「峰最高」看成「溫度最高」。峰高只表示速率集中，溫度要看峰在橫軸上的位置。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "拉塞福散射中，讓$\\alpha$粒子偏轉的是原子核正電荷的庫侖斥力（電磁交互作用），不是強作用。題目要選錯誤的敘述。",
+      "steps": [
+        "當時的湯木生模型認為正電荷均勻散布在整個原子裡，這樣$\\alpha$粒子只會有很小的偏轉。拉塞福用散射實驗檢驗這個想法。",
+        "結果是大部分$\\alpha$粒子幾乎直線穿過，表示原子內部大多是空的；極少數被大角度反彈，表示正電荷和大部分質量集中在很小的區域，也就是原子核。",
+        "強作用的範圍只有約$10^{-15}\\ \\mathrm{m}$。以能量約5 MeV的$\\alpha$粒子正對金原子核為例，因庫侖斥力停下來時，距離核心約$5\\times10^{-14}\\ \\mathrm{m}$，還碰不到強作用的範圍，所以反彈要用庫侖斥力解釋。(D)是錯誤的敘述。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述正確，不選。實驗就是要檢驗正電荷在原子內是不是均勻分布。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述正確，不選。原子內大部分是空的，所以多數$\\alpha$粒子直接穿過。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述正確，不選。只有極少數正對原子核的$\\alpha$粒子會被反彈。"
+        },
+        "D": {
+          "select": true,
+          "reason": "敘述錯誤，要選。反彈來自$\\alpha$粒子與金原子核都帶正電而產生的庫侖斥力，不是強作用。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述正確，不選。大角度散射的結果使拉塞福推論出原子核存在。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "沒注意題目問的是「錯誤」；或者看到「原子核」就想到強作用。強作用要在核子幾乎相碰的距離才明顯。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "同一條輕繩、滑輪無摩擦，繩上各處張力都等於$F$。動滑輪由兩段繩子往上拉，所以物體受到的向上拉力是$2F$。",
+      "steps": [
+        "右邊是固定在天花板的定滑輪，只改變施力方向；左邊是掛著物體的動滑輪。",
+        "繩子的張力$T=F=mg$。把動滑輪和物體看成一個整體，左右兩段繩子各往上拉$T$，向下只有重力$mg$（滑輪質量不計）。",
+        "牛頓第二定律（向上為正）：$2T-mg=ma$，$2mg-mg=ma$，得$a=g$，方向向上。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。要靜止或等速，需要$2F=mg$，也就是$F=\\frac{1}{2}mg$。現在的施力是它的兩倍。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。加速度為$\\frac{1}{4}g$時，需要$2F=\\frac{5}{4}mg$，$F=\\frac{5}{8}mg$，和題目不合。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。加速度為$\\frac{1}{2}g$時，需要$2F=\\frac{3}{2}mg$，$F=\\frac{3}{4}mg$，和題目不合。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。合力是$2mg-mg=mg$，所以$a=g$，方向向上。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是只算向上的拉力$2mg$，忘了扣掉重力。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到$F=mg$就以為和重力平衡而選(A)。先數一數有幾段繩子直接拉著動滑輪，這題是兩段。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "衛星繞行星的向心力由萬有引力提供，可得$M=\\frac{4\\pi^2r^3}{GT^2}$。題目沒給$G$，所以拿地球和月球當基準，用比例算。",
+      "steps": [
+        "由$\\frac{GMm}{r^2}=m\\frac{4\\pi^2}{T^2}r$，衛星質量$m$消去，得$M=\\frac{4\\pi^2r^3}{GT^2}$，也就是$M$與$\\frac{r^3}{T^2}$成正比。",
+        "距離比$\\frac{1.2\\times10^{6}}{3.6\\times10^{5}}=\\frac{10}{3}$，週期比$\\frac{14}{28}=\\frac{1}{2}$。",
+        "$\\frac{M_{\\text{土}}}{M_{\\text{地}}}=\\frac{(10/3)^3}{(1/2)^2}\\approx37\\times4\\approx148$。",
+        "$M_{\\text{土}}\\approx148\\times6.0\\times10^{24}\\approx8.9\\times10^{26}\\ \\mathrm{kg}$，最接近$10^{27}\\ \\mathrm{kg}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$10^{23}\\ \\mathrm{kg}$只和泰坦衛星本身的質量同一個數量級，不是土星。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$10^{25}\\ \\mathrm{kg}$只有地球的約1.7倍，但算出來的倍率約148倍。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。算出的$8.9\\times10^{26}\\ \\mathrm{kg}$最接近$10^{27}\\ \\mathrm{kg}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$10^{29}\\ \\mathrm{kg}$比算出的結果大約100倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$10^{31}\\ \\mathrm{kg}$比算出的結果大約一萬倍，已經超過太陽的質量（約$2\\times10^{30}\\ \\mathrm{kg}$）。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把週期比放反。寫成$37\\times\\frac{1}{4}$會得到約$5.6\\times10^{25}\\ \\mathrm{kg}$，容易誤選(B)。距離相近時，週期愈短表示引力愈強，行星質量愈大。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "先算出週期，再看1.5 s是幾個週期，把運動切成四個四分之一週期來判斷位置和方向。",
+      "steps": [
+        "$T=2\\pi\\sqrt{\\frac{L}{g}}=2\\pi\\sqrt{\\frac{0.20}{9.8}}\\approx0.90\\ \\mathrm{s}$。",
+        "$\\frac{1.5}{0.90}\\approx1.67$，也就是走完1個完整週期後，再走約$0.67T$。",
+        "從平衡位置向右出發：$0$到$\\frac{1}{4}T$向右到右端，$\\frac{1}{4}T$到$\\frac{1}{2}T$由右端回到平衡位置，$\\frac{1}{2}T$到$\\frac{3}{4}T$由平衡位置向左到左端，$\\frac{3}{4}T$到$T$由左端回到平衡位置。",
+        "$0.67T$落在$\\frac{1}{2}T$到$\\frac{3}{4}T$之間，擺錘在平衡位置左側，正往左端移動。離平衡位置愈來愈遠，動能轉成位能，速率減少。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。向左且加速發生在$\\frac{1}{4}T$到$\\frac{1}{2}T$之間（由右端回到平衡位置）。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$0.67T$時擺錘已通過平衡位置，正往左端移動，速率逐漸減少。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。向右且減速發生在$0$到$\\frac{1}{4}T$之間。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。向右且加速發生在$\\frac{3}{4}T$到$T$之間。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。簡諧運動的速度一直在變，不會等速。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看小數部分0.67就當成「過了一半多一點，正在回程」，沒有畫出四個階段。建議先畫出來，再把$0.67T$標上去。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "等速前進時動能不變，電池提供的功率等於克服重力的功率加上克服空氣阻力的功率，再用$P=IV$求電流。",
+      "steps": [
+        "克服重力的功率：$\\frac{mgh}{t}=\\frac{720\\times10\\times200}{120}=12000\\ \\mathrm{W}$。",
+        "克服空氣阻力的功率：$fv=600\\times20=12000\\ \\mathrm{W}$。",
+        "總功率$P=24000\\ \\mathrm{W}$，所以$I=\\frac{P}{V}=\\frac{24000}{1200}=20\\ \\mathrm{A}$。",
+        "驗算：斜面路徑長$20\\times120=2400\\ \\mathrm{m}$，重力沿斜面的分力是$7200\\times\\frac{200}{2400}=600\\ \\mathrm{N}$，牽引力是$600+600=1200\\ \\mathrm{N}$，功率$1200\\times20=24000\\ \\mathrm{W}$，相同。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。5.0 A只提供6000 W，連克服重力都不夠。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。10 A提供12000 W，只夠重力或空氣阻力其中一項。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。15 A提供18000 W，少於需要的24000 W。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$\\frac{24000\\ \\mathrm{W}}{1200\\ \\mathrm{V}}=20\\ \\mathrm{A}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。25 A提供30000 W，超過需要的功率，車子會加速，不是等速。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只算重力或只算阻力，得到10 A而選(B)。另一個錯誤是用高度200 m去乘空氣阻力，阻力作功要用沿斜面走的2400 m。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "磁力提供向心力：$qvB=mv\\omega$，得$\\omega=\\frac{qB}{m}$，只和電荷、磁場、質量有關，和速率、半徑無關。",
+      "steps": [
+        "電子的電荷量值是$e$，$\\omega_m=\\frac{eB}{m}$。",
+        "$+n$價離子的電荷量值是$ne$，$\\omega_M=\\frac{neB}{M}$。",
+        "兩者相除：$\\frac{\\omega_m}{\\omega_M}=\\frac{eB}{m}\\times\\frac{M}{neB}=\\frac{M}{nm}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。質量放反了，也漏掉離子的電荷是$ne$。角頻率和質量成反比。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$n$的位置對，但質量放反了。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$\\frac{\\omega_m}{\\omega_M}=\\frac{M}{nm}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這是$\\frac{\\omega_M}{\\omega_m}$，整個比值顛倒了。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$n$放錯位置。離子電荷愈大，$\\omega_M$愈大，比值應該愈小，所以$n$在分母。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "比值上下顛倒。可以用常識檢查：電子輕很多，轉得快很多，所以比值應該遠大於1，$M$要在分子。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "線圈往前走時，所在處的磁場改變，穿過線圈的磁通量就隨時間改變。用$\\varepsilon=NA\\frac{\\lvert\\Delta B\\rvert}{\\Delta t}$，其中$\\Delta t=\\frac{\\Delta x}{v}$。",
+      "steps": [
+        "磁場隨$x$均勻變化，走$\\Delta x$花的時間是$\\Delta t=\\frac{\\Delta x}{v}$，所以$\\varepsilon=NA\\frac{\\lvert\\Delta B\\rvert}{\\Delta x}v$。",
+        "換單位：$A=0.20\\ \\mathrm{cm^2}=0.20\\times10^{-4}\\ \\mathrm{m^2}=2.0\\times10^{-5}\\ \\mathrm{m^2}$，$\\varepsilon=1.0\\times10^{-3}\\ \\mathrm{V}$。",
+        "$v=\\frac{\\varepsilon\\,\\Delta x}{NA\\lvert\\Delta B\\rvert}=\\frac{1.0\\times10^{-3}\\times1.0}{1000\\times2.0\\times10^{-5}\\times0.50}=0.10\\ \\mathrm{m/s}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。代入得$0.10\\ \\mathrm{m/s}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。速率1.0 m/s時，感應電動勢會是10 mV。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。速率10 m/s時，感應電動勢會是0.10 V，是測量值的100倍。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。速率100 m/s時，感應電動勢會是1.0 V；漏掉匝數1000就會得到這個答案。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。速率1.0 km/s時，感應電動勢會是10 V，是測量值的一萬倍。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "$1\\ \\mathrm{cm^2}=10^{-4}\\ \\mathrm{m^2}$，常被寫成$10^{-2}\\ \\mathrm{m^2}$。另外，匝數1000不要漏乘。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "單狹縫的第$n$暗紋滿足$b\\sin\\theta=n\\lambda$（$b$是縫寬）。兩條暗紋重合，表示$\\theta$相同。",
+      "steps": [
+        "波長$\\lambda$的第二暗紋：$b\\sin\\theta=2\\lambda$。",
+        "波長$\\lambda'$的第三暗紋：$b\\sin\\theta=3\\lambda'$。",
+        "狹縫相同、位置重合，所以$2\\lambda=3\\lambda'$，得$\\lambda:\\lambda'=3:2$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。代入$\\lambda=2$、$\\lambda'=1$，$2\\lambda=4$、$3\\lambda'=3$，不相等。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。代入$\\lambda=3$、$\\lambda'=2$，兩邊都是6。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。代入$\\lambda=1$、$\\lambda'=2$，$2\\lambda=2$、$3\\lambda'=6$，不相等。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。把級數比直接當成波長比。代入得$2\\lambda=4$、$3\\lambda'=9$，不相等。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。代入$\\lambda=4$、$\\lambda'=3$，$2\\lambda=8$、$3\\lambda'=9$，不相等。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「第二」和「第三」就寫2：3。同一個位置上，級數愈小的那個波長愈長，所以比值要反過來。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "光電方程式$K=\\frac{hc}{\\lambda}-W$。光子能量變成$\\frac{4}{3}$倍，但功函數$W$不變，所以最大動能增加的倍率比$\\frac{4}{3}$更大。",
+      "steps": [
+        "紅光：$\\frac{hc}{640}=K+W$（波長以nm表示）。",
+        "藍光的光子能量是紅光的$\\frac{640}{480}=\\frac{4}{3}$倍。",
+        "$K'=\\frac{4}{3}(K+W)-W=\\frac{4}{3}K+\\frac{1}{3}W$。",
+        "因為$W>0$，所以$K'>\\frac{4}{3}K$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。紅光已經能打出光電子，藍光的光子能量更高，一定也可以。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。只有$W=0$時才會剛好是$\\frac{4K}{3}$，但金屬的功函數大於零。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$K'=\\frac{4}{3}K+\\frac{1}{3}W$，大於$\\frac{4K}{3}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。波長變短，光子能量變大，動能應該增加，不會變小。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。最大動能由光的頻率決定，換了波長就會改變。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為最大動能和光子能量成正比而選(B)。和頻率成正比的是光子能量$hf$，扣掉$W$之後就不成正比了。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "波耳氫原子：$r_n=n^2R$，$E_n=\\frac{E}{n^2}$（$E$是負值），而且電位能是總能量的2倍、動能是總能量的負值。",
+      "steps": [
+        "$n=3$時，半徑是$3^2R=9R$，能量是$\\frac{E}{9}$。",
+        "在每個軌道上，庫侖力提供向心力，可得動能$K_n=-E_n$、電位能$U_n=2E_n$。",
+        "從$n=3$到$n=1$：總能量由$\\frac{E}{9}$降到$E$，減少$\\frac{8}{9}\\lvert E\\rvert$，以光子放出。",
+        "動能增加$\\frac{8}{9}\\lvert E\\rvert$，電位能減少$\\frac{16}{9}\\lvert E\\rvert$。電位能的減少量是動能增加量的2倍，多出來的就是光子的能量。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。能量與$n^2$成反比，應該是$\\frac{E}{9}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。半徑與$n^2$成正比，應該是$9R$，不是$6R$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。半徑與$n^2$成正比，不是與$n$成正比，應該是$9R$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。躍遷時放出光子，電子的動能與電位能總和會減少，不守恆。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。電位能減少$\\frac{16}{9}\\lvert E\\rvert$，動能只增加$\\frac{8}{9}\\lvert E\\rvert$，差額由光子帶走。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把力學能守恆套到躍遷上而選(D)。電子躍遷會放出或吸收光子，要把光子的能量一起算進去。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "水吸收的熱$Q=mc\\Delta T$，效率100%時等於消耗的電能；時間$t=\\frac{Q}{P}$。溫差都是70℃，所以電能只看水量，時間看「水量除以功率」。",
+      "steps": [
+        "取水的比熱約$4.2\\ \\mathrm{kJ/(kg\\cdot{}^\\circ C)}$，每公升水升溫70℃需要約294 kJ。",
+        "各自裝滿：甲1.0 L需294 kJ、費時$\\frac{294000}{1500}=196\\ \\mathrm{s}$；乙1.5 L需441 kJ、費時$\\frac{441000}{1000}=441\\ \\mathrm{s}$。",
+        "各自500 mL：兩者都需147 kJ；甲費時98 s，乙費時147 s。",
+        "甲900 mL：$\\frac{264600}{1500}=176.4\\ \\mathrm{s}$；乙600 mL：$\\frac{176400}{1000}=176.4\\ \\mathrm{s}$。兩者相同。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。電能比等於水量比，是1.0：1.5＝2：3，選項剛好寫反。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。甲約196 s，乙約441 s，時間不同。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。水量和溫差都相同，需要的熱相同，效率又都是100%，所以電能相同。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。需要的熱相同，但甲的功率較大，時間只有乙的$\\frac{2}{3}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。水量比900：600＝3：2，功率比1500：1000也是3：2，時間相同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為功率大的電器一定比較耗電。功率只決定多快加熱完；把等量的水加熱到同樣溫度，用掉的電能一樣多。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "水平面光滑，兩木塊合起來水平方向不受外力，所以不論是否為彈性碰撞，總動量都守恆；彈性碰撞再加上「分開的相對速率等於接近的相對速率」。非彈性碰撞的分開速率比較小，最小可以是0（黏在一起）。",
+      "steps": [
+        "設運動的木塊質量是$m_1$，靜止的是$m_2$，而且$m_1\\neq m_2$。令$\\lvert v_1-v_2\\rvert=ev$，$e$介於0與1之間，$e=1$是彈性碰撞。",
+        "由動量守恆$m_1v=m_1v_1+m_2v_2$，解得$v_1=\\frac{m_1-em_2}{m_1+m_2}v$，$v_2=\\frac{(1+e)m_1}{m_1+m_2}v$。",
+        "彈性碰撞（$e=1$）：$v_1=\\frac{m_1-m_2}{m_1+m_2}v$，$v_2=\\frac{2m_1}{m_1+m_2}v$。兩質量不同，所以兩者都不為零。",
+        "非彈性碰撞（$e<1$）：$\\lvert v_1-v_2\\rvert=ev<v$；完全非彈性時$e=0$，兩木塊黏在一起，相對速度為零。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。非彈性碰撞時，若$m_1=em_2$，則$v_1=0$。例如$m_2=2m_1$、$e=0.5$，原本運動的木塊碰後就停住。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。彈性碰撞要$m_1=m_2$才會有一塊停下來，題目說質量不同，所以$v_1$、$v_2$都不為零。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。彈性碰撞前後的相對速率相等，碰前的相對速率是$v$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。完全非彈性碰撞時兩木塊黏在一起，$\\lvert v_1-v_2\\rvert=0$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。非彈性碰撞損失動能，分開的相對速率比$v$小。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把彈性碰撞的結論推到所有碰撞而選(A)。判斷「無論」「必」這類敘述時，試著找一個反例，例如黏在一起或其中一塊停住。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BC",
+        "solver_a": "BC",
+        "solver_b": "BC",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "原詳解寫「動量守恆永遠成立」，沒有說條件。已改為水平面光滑、水平方向不受外力，所以總動量守恆；結論不變。"
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "地面光滑，甲、乙合起來水平方向不受外力，總動量守恆。摩擦力使快的乙減速、慢的甲加速，直到兩者速度相同為止。",
+      "steps": [
+        "乙比甲快，乙受到向左的摩擦力而減速，甲受到向右的摩擦力而加速。兩者同速後不再相對滑動，摩擦力消失，速度就不再改變。",
+        "動量守恆：$2m\\cdot v+m\\cdot2v=3m\\cdot v_{\\text{共}}$，得$v_{\\text{共}}=\\frac{4v}{3}$。",
+        "所以甲由$v$加速到最大$\\frac{4v}{3}$，乙由$2v$減速到最小$\\frac{4v}{3}$。",
+        "初動能$\\frac{1}{2}(2m)v^2+\\frac{1}{2}m(2v)^2=3mv^2$，末動能$\\frac{1}{2}(3m)\\left(\\frac{4v}{3}\\right)^2=\\frac{8}{3}mv^2$，最多損失$\\frac{1}{3}mv^2$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。甲的初速率就是$v$，而且一直在加速，最大值不可能只有$\\frac{2v}{3}$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。兩者同速時甲最快，速率是$\\frac{4v}{3}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。乙減速到和甲同速就停止減速，最小是$\\frac{4v}{3}$，不會降到$\\frac{2v}{3}$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。乙的最小速率就是共同速率$\\frac{4v}{3}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。達到共同速度時損失最多，$3mv^2-\\frac{8}{3}mv^2=\\frac{1}{3}mv^2$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為有摩擦力，兩塊最後都會停下來。地面光滑，這裡的摩擦力是甲、乙之間的內力，不會改變總動量，兩塊最後會一起以$\\frac{4v}{3}$前進。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "multi",
+      "key_idea": "先由電池正極定電流方向，再由轉動方向定磁力方向，最後用$\\vec{F}=I\\vec{L}\\times\\vec{B}$反推磁場，決定哪一端是N極。",
+      "steps": [
+        "電流從電池上方的正極流出，沿兩側銅線往下，經磁鐵回到電池下方的負極。所以右側是P到Q，左側是R到S，都是向下。",
+        "由上往下看順時針轉：圖中右側的銅線要往讀者的方向（出紙面）移動，左側的銅線往紙面內移動。所以PQ段受力向讀者。",
+        "PQ段的電流向下、受力向讀者。用右手定則試：電流向下、磁場向右（遠離電池）時，受力正好指向讀者。所以右側的磁場有向外的水平分量。",
+        "PQ段在磁鐵的上方外側。磁力線從N極出來後向上、向外散開，磁場在這裡有向外的分量，表示磁鐵上端是N極，也就是N極較靠近電池。",
+        "檢查左側：R到S電流也向下，磁場水平分量向左（也是遠離電池），受力指向紙面內，和順時針轉動一致。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。電流由上方正極沿銅線往下流，在右側是由P到Q。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。左側的電流同樣由上往下，應該是由R到S。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。銅線所在處的磁場要有向外的分量，才會順時針轉，所以磁鐵上端（靠近電池）是N極。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。如果N極靠近桌面，銅線處的磁場水平分量會指向電池，銅線會逆時針轉，和觀察不合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。磁場從磁鐵向四周散開，P點的水平分量向右，R點的水平分量向左，方向不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為兩側電流一上一下，像一般線圈馬達那樣形成迴路。這裡左右兩條是並聯，電流都向下；兩側磁場的水平分量相反，受力才會相反而轉動。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AC",
+        "solver_a": "AC",
+        "solver_b": "AC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "multi",
+      "key_idea": "先用右手定則找出線圈處的磁場方向，再用冷次定律決定應電流：磁通量增加，應電流的磁場要抵抗增加，線圈也會被推離導線。",
+      "steps": [
+        "導線電流向上。右手拇指向上，四指環繞的方向在導線左側是穿出紙面，所以線圈內的磁場穿出紙面。",
+        "電流增加，穿出紙面的磁通量增加。應電流要在線圈內產生進入紙面的磁場，所以是順時針。",
+        "順時針時，線圈靠近導線的右邊電流向下，和長直導線的電流相反，互相排斥，受力向左。",
+        "線圈左邊的電流向上，受到向右的吸引力，但那裡離導線較遠、磁場較弱。上下兩邊的力大小相等、方向相反，互相抵消。所以合力向左。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。磁通量向外且增加，應電流是順時針。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。逆時針的應電流會產生向外的磁場，等於幫助磁通量增加，違反冷次定律。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。電流隨時間增加，磁場和磁通量也跟著改變，一定有感應電動勢。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。靠近導線的一邊受到較大的排斥力，合力向左，遠離導線。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。向右是靠近導線，會讓磁通量增加得更多，和冷次定律不合。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "線圈在導線的左邊，不是右邊，磁場方向要重新判斷，直接套「導線右邊的磁場進入紙面」就會選成逆時針。也可以快速檢查：磁通量增加時，線圈會往磁場弱的地方移動。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AD",
+        "solver_a": "AD",
+        "solver_b": "AD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "multi",
+      "key_idea": "要支持「普遍存在於所有原子內」，證據必須顯示：換了材料或換了產生方式，得到的都是同一種粒子。",
+      "steps": [
+        "先分清楚兩件事：證明陰極射線帶電或有能量，並不等於證明它存在於所有原子裡。",
+        "(C)換不同的氣體、不同的陰極材料，荷質比都一樣，表示這種粒子不屬於某一種特定物質，各種物質裡都有。",
+        "(D)光電效應是用光從金屬打出帶電粒子，方法完全不同，得到的粒子性質卻相同，表示不同的方法從不同物質取出的是同一種粒子。",
+        "(A)、(B)、(E)都只說明有放電、有射線或有電荷流動，沒有比較不同物質，不能推到所有原子。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "不能支持。輝光是管內氣體被激發後放出的光，和射線粒子是否存在於所有原子無關。"
+        },
+        "B": {
+          "select": false,
+          "reason": "不能支持。螢光只說明有東西從陰極射到對面的管壁，並把能量交給螢光物質。"
+        },
+        "C": {
+          "select": true,
+          "reason": "能支持。荷質比不隨氣體種類和陰極材料改變，表示各種物質都含有相同的粒子。"
+        },
+        "D": {
+          "select": true,
+          "reason": "能支持。陰極射線與光電效應是兩種不同的產生方式，卻得到相同的粒子，表示它是物質共有的組成。"
+        },
+        "E": {
+          "select": false,
+          "reason": "不能支持。能產生電流只說明粒子帶電，離子也能產生電流。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "漏選(D)，或把所有「正確的現象」都選進來。題目問的是哪些證據能推到「所有原子」，不是哪些現象真的會發生。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CD",
+        "solver_a": "CD",
+        "solver_b": "CD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "constructed",
+      "key_idea": "車輪鎖死後在地面上滑動，讓車子減速的是輪胎和地面間的動摩擦力，係數用$\\mu_\\mathrm{kt}=0.50$。",
+      "steps": [
+        "題目給了四個係數，先選對：車輪不轉、在地面滑動，所以用「輪胎和地面」的「動」摩擦係數0.50。",
+        "水平地面上，兩輪的正向力總和等於總重量$mg=100\\times10=1000\\ \\mathrm{N}$，動摩擦力總和$f=0.50\\times1000=500\\ \\mathrm{N}$。",
+        "動摩擦力作的負功等於動能變化：$-fd=0-\\frac{1}{2}mv^2$。",
+        "$d=\\frac{\\frac{1}{2}\\times100\\times4.0^2}{500}=\\frac{800}{500}=1.6\\ \\mathrm{m}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "車輪鎖死，輪胎在地面上滑動，減速的力是輪胎與地面間的動摩擦力：$f=\\mu_\\mathrm{kt}mg=0.50\\times100\\times10=500\\ \\mathrm{N}$。由功能定理$fd=\\frac{1}{2}mv^2$，得$d=\\frac{v^2}{2\\mu_\\mathrm{kt}g}=\\frac{4.0^2}{2\\times0.50\\times10}=1.6\\ \\mathrm{m}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明用輪胎與地面間的動摩擦係數0.50"
+            },
+            {
+              "points": 1,
+              "text": "寫出動摩擦力500 N，或減速度$5.0\\ \\mathrm{m/s^2}$"
+            },
+            {
+              "points": 1,
+              "text": "列出功能定理或等加速度公式"
+            },
+            {
+              "points": 1,
+              "text": "算出1.6 m，數值與單位都正確"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "用靜摩擦係數0.80，會得到1.0 m。只要輪胎相對地面滑動，就要用動摩擦係數。也不要把煞車片的係數用進來，車輪已經不轉，煞車片和輪胎之間沒有相對滑動。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "1.6 m",
+        "solver_b": "$d=\\frac{v^2}{2\\mu_\\mathrm{kt}g}=1.6\\ \\mathrm{m}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：1.6 m。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "type": "constructed",
+      "key_idea": "車輪還在轉，煞車片在輪胎面上滑動，用$\\mu_\\mathrm{kb}=0.40$。車子的動能全部由煞車片與輪胎間的動摩擦力消耗。",
+      "steps": [
+        "車輪沒有鎖死，煞車片壓在轉動的輪胎面上，兩者相對滑動，動摩擦力總和$f=\\mu_\\mathrm{kb}N=0.40\\times200.0=80\\ \\mathrm{N}$。",
+        "輪胎在地面上滾動而不滑動，所以車子前進多少距離$d$，輪胎表面滑過煞車片的長度也是$d$，摩擦力消耗的能量是$fd$。",
+        "地面對輪胎的靜摩擦力作用在瞬間靜止的接觸點，不消耗能量。",
+        "$fd=\\frac{1}{2}mv^2$，$d=\\frac{\\frac{1}{2}\\times100\\times4.0^2}{80}=\\frac{800}{80}=10\\ \\mathrm{m}$。",
+        "檢查：車輪質量不計，地面的靜摩擦力總和也是80 N，遠小於最大靜摩擦力$0.80\\times1000=800\\ \\mathrm{N}$，輪胎確實不會滑動。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "煞車片與轉動中的輪胎相對滑動，動摩擦力$f=\\mu_\\mathrm{kb}N=0.40\\times200.0=80\\ \\mathrm{N}$。輪胎在地面上滾動不滑動，車子前進$d$時，輪胎面也滑過煞車片$d$。車子的動能全部由這個摩擦力消耗：$fd=\\frac{1}{2}mv^2$，$80\\times d=\\frac{1}{2}\\times100\\times4.0^2=800\\ \\mathrm{J}$，得$d=10\\ \\mathrm{m}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明用煞車片與輪胎間的動摩擦係數0.40"
+            },
+            {
+              "points": 1,
+              "text": "算出動摩擦力80 N"
+            },
+            {
+              "points": 1,
+              "text": "列出摩擦力作功等於動能減少量"
+            },
+            {
+              "points": 1,
+              "text": "算出10 m，數值與單位都正確"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "用靜摩擦係數0.60算成120 N，會得到約6.7 m。「沒有鎖死」表示輪胎還在煞車片下方滑過去，所以煞車片這邊是動摩擦；滾動不滑的是輪胎和地面之間，那邊才是靜摩擦。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "10 m",
+        "solver_b": "$\\mu_\\mathrm{kb}Nd=\\frac{1}{2}mv^2$，$80d=800$，$d=10\\ \\mathrm{m}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：10 m。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 21,
+      "type": "constructed",
+      "key_idea": "等電位線上任兩點的電位差是0。固定一支探針，移動另一支，把儀表讀值為0的點連起來，就是一條等電位線。",
+      "steps": [
+        "（a）要測「兩點間有沒有電位差」，儀表M可以用伏特計，兩端各接一支探針。也可以用檢流計：兩點沒有電位差時，沒有電流流過，讀值是0 A。",
+        "（a）P1固定接觸碳板上的一點，P2在碳板上移動。伏特計讀0 V時，P2接觸的點和P1等電位，把這個點記下來。重複找出許多點，連成平滑曲線，就是通過P1的等電位線。",
+        "（a）想畫下一條，就把P1換到另一個位置，再做一次。",
+        "（b）電力線由高電位的電極出發，到低電位的電極結束。圖中虛線從A附近延伸到B附近，是電力線。",
+        "（b）等電位線和電力線處處垂直。圖中實線圍繞A或B，不連接兩個電極，並且與虛線垂直，所以實線是等電位線。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 3,
+          "answer": "探針安排：P1固定接觸碳板上某一點，P2在碳板上移動，接觸不同的點。儀表M：伏特計。讀值：0 V。讀值為0 V時，P2所在的點與P1等電位；把所有讀值為0 V的點連成平滑曲線，就得到一條等電位線。（儀表M也可以寫檢流計，讀值就要寫0 A，也就是指針不偏轉。）",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "一支探針固定、另一支移動，並註明P1、P2各是哪一支"
+            },
+            {
+              "points": 1,
+              "text": "寫出伏特計或檢流計（能測微小電流的安培計也可以）"
+            },
+            {
+              "points": 1,
+              "text": "讀值寫0，單位和所選的儀表相符：伏特計是0 V，檢流計或安培計是0 A"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2,
+          "answer": "勾選「實線」。電力線由電位高的電極A出發，到電位低的電極B，圖中的虛線正是由A連到B，所以虛線是電力線。等電位線必須與電力線垂直，實線各自圍繞A或B，並與虛線垂直，所以實線是等電位線。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "勾選實線"
+            },
+            {
+              "points": 1,
+              "text": "理由寫出一個可以判斷的依據：電力線由一個電極連到另一個電極，或等電位線圍繞電極並與電力線垂直"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "（a）只寫「量電位差」，沒有寫哪支探針固定、讀值是多少。（b）理由只寫「等電位線和電力線垂直」不夠，這只說明兩組線互相垂直，還要說出虛線連接兩電極，才分得出哪一組是電力線。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "P1固定、P2移動；伏特計；0 V。實線",
+        "solver_b": "（a）P1固定、P2移動，用伏特計找讀值0 V的點連成線；（b）實線，因為虛線連接A、B兩電極，是電力線，實線與它垂直",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：（a）P1固定、P2移動，用檢流計（讀值0 A）或伏特計（讀值0 V）；（b）實線。方法與結論相同；前兩位示範用伏特計，第三位以檢流計為主，兩種儀表都合理，已一併寫進示範作答與自評要點。"
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "type": "constructed",
+      "key_idea": "電場方向是電力線的切線方向，由高電位指向低電位；電力線愈密（等電位線也愈密）的地方，電場愈強。",
+      "steps": [
+        "先定正負：圖8的電池符號長線是正極，接到A；短線是負極，經電阻接到B。所以A的電位高，B的電位低，電力線由A出發、到B結束。",
+        "（a）C點在Y軸上，是通過它的虛線最高的地方，切線是水平的。電力線由A走向B，所以C點的電場向右（$+X$方向）。",
+        "（a）D點在X軸上、A的左邊。電場由A向外，所以D點的電場向左（$-X$方向）。B會把D點的電場往右拉，但B離D較遠，影響較小，合起來仍向左。",
+        "（b）E、F在同一條等電位線上，不能用電位比較。改看線的疏密：E點靠近兩電極中間，附近的虛線與實線都很密；F點在外側，附近的線都比較疏。所以E點的電場較大。",
+        "（b）也可以用距離檢查：E點離A、B兩電極都比F點近，電場應該較強。把A、B當成薄碳板上的一正一負兩個點電極，用圖上量到的位置估算，E點的電場大約是F點的3到4倍，和疏密的判斷一致。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "C點：從C畫一個水平向右的箭頭（$+X$方向），和通過C的虛線相切。D點：從D畫一個水平向左的箭頭（$-X$方向），沿X軸指向遠離A的方向。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "C點的箭頭水平向右"
+            },
+            {
+              "points": 1,
+              "text": "D點的箭頭水平向左"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2,
+          "answer": "E點電場量值＞F點電場量值。E點附近的電力線（虛線）比F點附近密集，電力線愈密，電場愈強，所以E點的電場較大。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "填入＞"
+            },
+            {
+              "points": 1,
+              "text": "理由寫出E點附近的電力線較密；或寫相鄰等電位線在E點附近間隔較小，相同電位差下電場較大"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "D點畫成向右。判斷時要回到「電場由正極A向外」，D在A的左邊，向外就是向左。（b）常有人因為E、F在同一條等電位線上就填「＝」，但電位相等不代表電場相等。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "C向+X、D向-X；E點＞F點",
+        "solver_b": "（a）C向$+X$、D向$-X$；（b）E點電場量值＞F點電場量值，E點附近的電力線較密，而且離A、B都較近",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：C點向$+X$、D點向$-X$；E點電場量值＞F點電場量值。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "實驗能直接測到的是電位差，所以先得到等電位線，再畫出與它垂直的電力線。碳板會導電，電流沿著電場方向流。",
+      "steps": [
+        "(A)伏特計只能找出等電位的點，電力線是依「與等電位線垂直」畫出來的，所以順序正確。",
+        "(B)碳板中的電流沿電場方向，由高電位流向低電位，和等電位線垂直。",
+        "(C)A、B是電流流入與流出碳板的地方，電力線從A出發，到B結束。",
+        "(D)A、B對原點對稱、電位一高一低。Y軸上每一點到A、B的距離相等，兩電極的影響剛好抵消，所以整條Y軸和O點等電位。",
+        "(E)金屬的電阻太小，接上後板上各處幾乎等電位，測不出電位差。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。測量得到的是等電位線，電力線是依垂直關係畫出來的。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。沿等電位線沒有電位差，電流不會沿著它流。電流沿電力線方向，和等電位線垂直。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。電力線由接正極的A出發，到接負極的B結束，都會連到A、B兩個接觸點。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。Y軸是A、B連線的中垂線，由對稱性可知，軸上各點的電位都等於O點的電位，也就是零。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。換成金屬導體後，板上各點的電位幾乎相同，畫不出等電位線。這個實驗需要導電但有適當電阻的材料。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為圖中的虛線有些沒有畫到A、B，就選(C)。那只是圖沒有畫完，電力線要從正極出發、到負極結束。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AD",
+        "solver_a": "AD",
+        "solver_b": "AD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "光從空氣進入水中，頻率不變，波速變慢，波長跟著變短。",
+      "steps": [
+        "頻率由光源決定，換介質時不變；光子能量$E=hf$也就不變。",
+        "水的折射率$n>1$，光速變成$\\frac{c}{n}$，變慢。",
+        "由$v=f\\lambda$，頻率不變、波速變慢，波長變成$\\frac{\\lambda}{n}$，變短。",
+        "水會吸收光，強度依$I=I_0e^{-\\alpha z}$隨距離減弱，不會增大。",
+        "補充：水對193 nm光的折射率約1.44，水中波長約$\\frac{193}{1.44}\\approx134\\ \\mathrm{nm}$，比157 nm還短，所以能做出更細的線路。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。波長變成原來的$\\frac{1}{n}$，變短。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。光子能量$hf$只看頻率，頻率不變，能量就不變。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。光進入另一種介質時頻率不變。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。水會吸收光，傳播愈遠，強度愈弱。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。水中的光速是$\\frac{c}{n}$，比空氣中慢。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到波長變短，就用$E=\\frac{hc}{\\lambda}$推論能量變大。式子裡的$c$和$\\lambda$都是真空中的值，在水中兩者以同樣比例變小，能量不變。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "single",
+      "key_idea": "光要能穿過水才有用。看圖10中哪個波長的衰減係數特別大，那個波長的光一進水就被吸收光了。",
+      "steps": [
+        "在圖10的橫軸找到五個波長，讀出衰減係數$\\alpha$。",
+        "13.5 nm：$\\alpha$在$10^{6}$到$10^{7}\\ \\mathrm{m^{-1}}$之間。強度降到約0.37倍的距離是$\\frac{1}{\\alpha}$，還不到$10^{-6}\\ \\mathrm{m}$，也就是不到1微米。",
+        "193 nm：$\\alpha$大約是10多$\\mathrm{m^{-1}}$，要走好幾公分才會降到0.37倍，薄薄一層水影響不大。",
+        "248 nm、365 nm、436 nm：$\\alpha$都小於$1\\ \\mathrm{m^{-1}}$，吸收更少。所以最不適用的是13.5 nm。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "要選。衰減係數約$10^{6}$到$10^{7}\\ \\mathrm{m^{-1}}$，光在水中走不到1微米就大幅減弱，到不了晶圓。"
+        },
+        "B": {
+          "select": false,
+          "reason": "不選。193 nm的衰減係數約10多$\\mathrm{m^{-1}}$，可以穿過薄水層；題文也說廠商就是用它加上純水。"
+        },
+        "C": {
+          "select": false,
+          "reason": "不選。248 nm的衰減係數小於$1\\ \\mathrm{m^{-1}}$，水幾乎不吸收。"
+        },
+        "D": {
+          "select": false,
+          "reason": "不選。365 nm的衰減係數約在$10^{-1}\\ \\mathrm{m^{-1}}$附近，水幾乎不吸收。"
+        },
+        "E": {
+          "select": false,
+          "reason": "不選。436 nm接近圖中的最低點，在這五個波長中吸收最少。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為波長最短、解析度最好的就最適合。這題問的是「加水」適不適用，要先看光能不能穿過水。另外縱軸是對數，每一格差10倍，不要當成等差來讀。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "$e^{-1}\\approx0.37$，所以「強度至少剩0.37倍」就是$\\alpha z\\le1$。$z=0.10\\ \\mathrm{m}$時，$\\alpha\\le10\\ \\mathrm{m^{-1}}$，再到圖10找曲線低於$10^{1}$的範圍。",
+      "steps": [
+        "條件：$\\frac{I}{I_0}=e^{-\\alpha z}\\ge0.37\\approx e^{-1}$，所以$\\alpha z\\le1$。",
+        "換單位：$z=10\\ \\mathrm{cm}=0.10\\ \\mathrm{m}$，得$\\alpha\\le\\frac{1}{0.10}=10\\ \\mathrm{m^{-1}}$。",
+        "在圖10的縱軸$10^{1}$畫一條水平線，曲線在這條線以下的波長都符合條件。",
+        "左邊交點：在100 nm右方，幾乎就在200 nm的刻度線上，$\\lambda_\\mathrm{L}\\approx200\\ \\mathrm{nm}$（放大量測約196 nm）。",
+        "右邊交點：在$1\\ \\mathrm{\\mu m}$刻度線的左邊一點，靠近900 nm的刻度，$\\lambda_\\mathrm{H}\\approx900\\ \\mathrm{nm}$（放大量測約920 nm）。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "由$I=I_0e^{-\\alpha z}$，$\\frac{I}{I_0}\\ge0.37\\approx e^{-1}$，得$\\alpha z\\le1$。$z=10\\ \\mathrm{cm}=0.10\\ \\mathrm{m}$，所以$\\alpha\\le10\\ \\mathrm{m^{-1}}$。在圖10中找衰減係數等於$10^{1}\\ \\mathrm{m^{-1}}$的兩個交點，左邊約200 nm，右邊約900 nm，兩者之間的曲線都低於$10^{1}$。所以$\\lambda_\\mathrm{L}\\approx200\\ \\mathrm{nm}$，$\\lambda_\\mathrm{H}\\approx900\\ \\mathrm{nm}$，即約$200\\ \\mathrm{nm}<\\lambda<900\\ \\mathrm{nm}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "由0.37約等於$e^{-1}$得到$\\alpha z\\le1$"
+            },
+            {
+              "points": 1,
+              "text": "把10 cm換成0.10 m，算出$\\alpha\\le10\\ \\mathrm{m^{-1}}$"
+            },
+            {
+              "points": 1,
+              "text": "由圖讀出$\\lambda_\\mathrm{L}$約200 nm（讀成190到205 nm都合理）"
+            },
+            {
+              "points": 1,
+              "text": "由圖讀出$\\lambda_\\mathrm{H}$約900 nm（讀成880到950 nm都合理）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "直接用$z=10$算出$\\alpha=0.1$，忘了縱軸單位是1/m，要先把公分換成公尺。讀圖時也要注意對數刻度：100 nm右邊的第一條格線是200 nm，$1\\ \\mathrm{\\mu m}$左邊的第一條格線是900 nm。$\\lambda_\\mathrm{H}$也不要寫成$1\\ \\mathrm{\\mu m}$，曲線在那裡已經明顯高於$10^{1}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "約200 nm到900 nm",
+        "solver_b": "$\\alpha\\le10\\ \\mathrm{m^{-1}}$；自圖量得交點約195 nm與917 nm，取刻度為$\\lambda_\\mathrm{L}\\approx200\\ \\mathrm{nm}$、$\\lambda_\\mathrm{H}\\approx900\\ \\mathrm{nm}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：約200 nm到900 nm。三人相同。第三位建議的讀圖合理範圍已寫進自評要點。"
+        }
+      ]
+    }
+  ]
+}

@@ -101,7 +101,7 @@ export function contractSource({ dataDir, srcDir, parts = CONTRACT_PARTS }) {
     summary.push('題庫索引', `${groupFiles.length} 個 AI 題組`);
   }
   if (parts.includes('math')) {
-    // 數學歷屆試題（scripts/lib/math-data.mjs）：卷子摘要、依單元練習的題目索引、每一卷與它的詳解。
+    // 數學歷屆試題（scripts/lib/math-data.mjs）：卷子摘要、依主題挑歷屆題的題目索引、每一卷與它的詳解。
     const papers = readdirSync(path.join(dataDir, 'math')).filter((f) => /-\d+\.json$/.test(f)).sort();
     lines.push(`import type { MathIndex, MathPaper, MathSolutions, MathUnitIndex } from ${JSON.stringify(path.join(srcDir, 'math'))};`);
     lines.push(`export const mathIndex: MathIndex = ${JSON.stringify(read('math/index.json'))};`);

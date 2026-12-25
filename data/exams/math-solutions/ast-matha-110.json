@@ -1,0 +1,442 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-110",
+ "note": "本站自撰詳解。獨立驗算以 solver_b 與 solver_c 為準：兩位各在另一個工作階段只看試題卷解完全卷並先存檔，存檔前沒有看詳解、別人的答案與官方答案。solver_a（撰寫者）也是先看題本解完才和官方選擇（填）題答案比對，但答案檔是看到官方答案之後才補存，所以不當作獨立驗算的依據；補存時沒有改過答案。第 1–11 題三份答案都與官方相同；第 12–17 題（非選擇題）官方不公布答案，只比對三份答案，全部一致，沒有需要重解的題目。check 只列 solver_a、solver_b，solver_c 的答案在 math-drafts/ast-matha-110.solver-c.json。比對時另依題本影像逐題核對過題目與詳解。非選擇題的難度是本站估計，示範作答與評分重點是本站自己寫的。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "指數函數、對數與直線",
+   "unit_tags": [
+    "exp_log",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.56,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把點代入 $y=10^x$，兩邊取常用對數，就會得到 $\\log y_0$ 和 $x_0$ 的一次關係式。\n\n**詳解**\n\n1. 點 $(10x_0,100y_0)$ 在 $y=10^x$ 上，所以 $100y_0=10^{10x_0}$。\n2. 兩邊取 $\\log$：$\\log100+\\log y_0=10x_0$，也就是 $2+\\log y_0=10x_0$。\n3. 移項得 $\\log y_0=10x_0-2$，所以點 $(x_0,\\log y_0)$ 在直線 $y=10x-2$ 上。\n4. $a=10$、$b=-2$，$2a-b=20+2=22$。\n\n**答案**：(5)\n\n**選項分析**\n\n- (4) 錯：$18=20-2$，是把 $b=-2$ 代進 $2a-b$ 時漏了負負得正。\n- (1)(2)(3) 錯：由 $a=10$、$b=-2$ 算出的值是 $22$，不是 $4$、$9$、$15$。\n- (5) 對：$2\\times10-(-2)=22$。\n\n**驗算**：取 $x_0=0.2$，$100y_0=10^2$，$y_0=1$、$\\log y_0=0$；直線 $y=10x-2$ 在 $x=0.2$ 時也是 $0$，相符。\n\n**常見錯誤**\n\n- 把 $\\log(100y_0)$ 寫成 $100\\log y_0$。相乘取對數要變成相加：$\\log100+\\log y_0$。\n- 看到 $b=-2$，最後卻算成 $20-2=18$。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "全機率與快篩檢驗",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.59,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：顯示紅色有兩個來源：真的超標而顯示紅色，以及沒有超標卻顯示紅色。把兩部分的機率相加，等於 $7.8\\%$。\n\n**詳解**\n\n1. 設實際超標的比率是 $r$（$r=p\\%$），沒有超標的比率是 $1-r$。\n2. 超標者有 $75\\%$ 顯示紅色。沒有超標者有 $95\\%$ 顯示黃色，所以有 $5\\%$ 顯示紅色。\n3. $$0.75r+0.05(1-r)=0.078$$\n4. $0.7r=0.028$，$r=0.04$，所以 $p=4$。\n\n**答案**：(2)\n\n**選項分析**\n\n- (1) 錯：$p=4$ 不在 $1\\le p<3$。\n- (2) 對：$3\\le4<5$。\n- (3) 錯：$p=4$ 小於 $5$。\n- (4) 錯：$p=4$ 小於 $7$。題目給的 $7.8$ 是檢驗顯示紅色的百分比，不是實際超標的百分比。\n- (5) 錯：若只算 $0.75r=0.078$，會得到 $p=10.4$ 而選到這裡。這樣漏掉了沒有超標卻顯示紅色的那些。\n\n**驗算**：假設有 $1000$ 隻，$40$ 隻超標，其中 $30$ 隻顯示紅色；$960$ 隻沒有超標，其中 $48$ 隻顯示紅色。合計 $78$ 隻，正好是 $7.8\\%$。\n\n**常見錯誤**\n\n- 把沒有超標時顯示紅色的比率也當成 $95\\%$。$95\\%$ 是顯示黃色。\n- 忘了偽陽性（沒有超標卻顯示紅色）那一項。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "黎曼和與定積分求極限",
+   "unit_tags": [
+    "limits_series",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.18,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：把 $n^{10}$ 拆成 $n^9\\cdot n$，括號裡就變成 $\\left(\\dfrac kn\\right)^9$ 乘上寬度 $\\dfrac1n$ 的黎曼和。注意 $k$ 一直加到 $2n$，所以積分範圍是 $0$ 到 $2$。\n\n**詳解**\n\n1. $$\\frac1{n^{10}}\\left[1^9+2^9+\\cdots+(2n)^9\\right]=\\sum_{k=1}^{2n}\\left(\\frac kn\\right)^9\\cdot\\frac1n$$\n2. $k=1$ 到 $2n$ 時，$\\dfrac kn$ 從 $\\dfrac1n$ 走到 $2$，每段寬 $\\dfrac1n$。$x^9$ 是連續函數，$n\\to\\infty$ 時這個和趨近 $\\displaystyle\\int_0^2x^9\\,dx$。\n3. $\\displaystyle\\int_0^2x^9\\,dx=\\left[\\frac{x^{10}}{10}\\right]_0^2=\\frac{2^{10}}{10}$。\n4. 乘回 $10^{10}$：$10^{10}\\times\\dfrac{2^{10}}{10}=10^9\\times2^{10}$。\n\n**答案**：(4)\n\n**選項分析**\n\n- (1) 錯：$10^9$ 是把上限當成 $1$（只加到 $n^9$）的結果。\n- (2) 錯：$10^9\\times(2^{10}-1)$ 對應 $\\displaystyle\\int_1^2x^9\\,dx$，少了 $1^9$ 到 $n^9$ 那一段。\n- (3) 錯：$2^9\\times(10^{10}-1)=2^9\\times10^{10}-2^9$，大約是正確值的 $5$ 倍（和 (5) 只差 $2^9$）。它把 $2$ 和 $10$ 的次方弄反，又多減了一項。\n- (4) 對。\n- (5) 錯：$2^9\\times10^{10}=5\\times(2^{10}\\times10^9)$，是正確值的 $5$ 倍。\n\n**常見錯誤**\n\n- 看到 $\\dfrac1n$ 就把積分範圍寫成 $0$ 到 $1$。要看 $\\dfrac kn$ 最後走到哪裡，這題是 $\\dfrac{2n}n=2$。\n- 積分後忘了除以 $10$。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "multi",
+   "unit": "轉移矩陣與穩定狀態",
+   "unit_tags": [
+    "matrix",
+    "data_modeling"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.58,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：先寫出隔天的人數比例。隔天自備的人，來自「今天自備而沒有改變的 $90\\%$」和「今天外食而改為自備的 $20\\%$」。\n\n**詳解**\n\n1. $x_{n+1}=0.9x_n+0.2y_n$，$y_{n+1}=0.1x_n+0.8y_n$。\n2. 每天 $x_n+y_n=1$，代入 $y_n=1-x_n$，得 $x_{n+1}=0.7x_n+0.2$。\n3. 判斷 (4)(5) 時用第 2 步的一個變數的式子最快。\n\n**選項分析**\n\n- (1) 錯：應為 $y_1=0.1x_0+0.8y_0$。外食的人有 $20\\%$ 改為自備，留下的是 $80\\%$。\n- (2) 對：就是第 1 步的兩個式子寫成矩陣。\n- (3) 對：$\\dfrac{x_0}{y_0}=\\dfrac21$ 時 $x_0=\\dfrac23$、$y_0=\\dfrac13$，$x_1=0.7\\times\\dfrac23+0.2=\\dfrac23$，比例沒有改變。之後每一天的算法相同，所以一直是 $\\dfrac21$。\n- (4) 錯：取 $x_0=0.45$、$y_0=0.55$，則 $x_1=0.7\\times0.45+0.2=0.515$、$y_1=0.485$，變成 $y_1<x_1$。\n- (5) 錯：取 $x_0=0.6$、$y_0=0.4$，則 $x_1=0.62>x_0$。只有 $x_0>\\dfrac23$ 時才有 $x_0>x_1$。\n\n**答案**：(2)(3)\n\n**常見錯誤**\n\n- 把轉移矩陣寫成橫的加起來是 $1$。這題的向量寫成直行，矩陣每一「直行」的和要是 $1$：$0.9+0.1=1$、$0.2+0.8=1$。\n- 以為自備比較多，自備就會減少。比例會往 $x=\\dfrac23$ 靠近，$x_0$ 在 $\\dfrac12$ 和 $\\dfrac23$ 之間時還會增加。",
+   "answer_display": "(2)(3)",
+   "check": {
+    "official": "2,3",
+    "solver_a": "2,3",
+    "solver_b": "2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "多項式的除法原理與餘式",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.38,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：除以 $x^n-1$ 時，可以把 $x^n$ 換成 $1$ 來求餘式。另外記得：餘式的次數只要「小於」除式的次數，不一定剛好少一次。\n\n**詳解**\n\n設 $f(x)=ax^5+bx^4+cx^3+dx^2+ex+k$，$a\\ne0$。\n\n1. 除以 $x-1$：餘式是常數 $f(1)$。\n2. 除以 $x^2-1$：把 $x^2$ 換成 $1$，$r_2(x)=(a+c+e)x+(b+d+k)$。\n3. 除以 $x^3-1$：把 $x^3$ 換成 $1$，$r_3(x)=(a+d)x^2+(b+e)x+(c+k)$。\n4. 除以 $x^5-1$：$r_5(x)=bx^4+cx^3+dx^2+ex+(a+k)$。\n5. 除以 $x^6-1$：$f(x)$ 只有五次，次數比除式小，所以 $r_6(x)=f(x)$。\n\n**選項分析**\n\n- (1) 對：這就是餘式定理。\n- (2) 錯：一次項係數 $a+c+e$ 可能是 $0$。例如 $f(x)=x^5-x+1$，$r_2(x)=1$，不是一次多項式。\n- (3) 對：$f(x)=(x^4-1)Q(x)+r_4(x)$，而 $x^4-1=(x^2-1)(x^2+1)$ 能被 $x^2-1$ 整除，所以 $f(x)$ 和 $r_4(x)$ 除以 $x^2-1$ 的餘式相同，都是 $r_2(x)$。\n- (4) 錯：$r_6(x)=f(x)$ 是五次，$r_5(x)$ 最多四次，不可能相等。\n- (5) 錯：取 $f(x)=x^5$，符合 $f(-x)=-f(x)$。但 $r_3(x)=x^2$，$r_3(-x)=x^2\\ne-x^2$。\n\n**答案**：(1)(3)\n\n**常見錯誤**\n\n- 認為除以二次式的餘式一定是一次式。餘式也可能是常數，甚至是 $0$。\n- 認為 $f(x)$ 是奇函數，餘式也會是奇函數。除式 $x^3-1$ 不是奇函數也不是偶函數，這個性質不會保留下來。",
+   "answer_display": "(1)(3)",
+   "check": {
+    "official": "1,3",
+    "solver_a": "1,3",
+    "solver_b": "1,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "銅板試驗的機率與條件機率",
+   "unit_tags": [
+    "probability"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.51,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：從 $0$ 出發，每次加 $1$ 或加 $3$，機率各 $\\dfrac12$。要戳到 $m$ 號，前一次一定在 $m-1$ 號或 $m-3$ 號。\n\n**詳解**\n\n1. $p_1=\\dfrac12$（第一次正面）。\n2. $p_2$：只能是「正、正」，$p_2=\\dfrac14$。\n3. $p_3$：第一次就反面，機率 $\\dfrac12$；或「正、正、正」，機率 $\\dfrac18$。$p_3=\\dfrac58$。\n4. $p_4$：由 $3$ 號加 $1$，或由 $1$ 號加 $3$。戳到 $3$ 號最晚在第三次，戳到 $1$ 號在第一次，後面都還有機會再擲，所以 $p_4=\\dfrac12p_3+\\dfrac12p_1=\\dfrac5{16}+\\dfrac14=\\dfrac9{16}$。\n5. 若擲了 $k$ 次、其中 $j$ 次反面，號碼是 $k+2j$。\n   - $8$ 號：要 $k+2j=8$，所以 $k$ 是偶數。$k=2$ 時 $j=3$，反面次數比投擲次數還多，不合。只有 $k=4$、$j=2$，$p_8=\\dfrac{C^4_2}{16}=\\dfrac38$。\n   - $10$ 號：前三次最大只到 $9$。只有 $k=4$、$j=3$，$p_{10}=\\dfrac{C^4_3}{16}=\\dfrac14$。\n\n**選項分析**\n\n- (1) 對：$p_2=\\dfrac14$。\n- (2) 錯：$p_3=\\dfrac58$，$\\dfrac12$ 漏了「正、正、正」。\n- (3) 對：見第 4 步。\n- (4) 對：$\\dfrac38>\\dfrac14$。\n- (5) 錯：$3$ 號、$4$ 號都戳到，是戳到 $3$ 號後下一次正面，機率 $\\dfrac58\\times\\dfrac12=\\dfrac5{16}$。條件機率是 $\\dfrac{5/16}{9/16}=\\dfrac59$。\n\n**答案**：(1)(3)(4)\n\n**常見錯誤**\n\n- 求 $p_3$ 時只想到第一次反面，漏掉連續三次正面。\n- 把 (5) 看成「由 $3$ 號或 $1$ 號來，各占一半」。擲銅板的機率一樣，但 $p_3$ 和 $p_1$ 不同，所以占的比例不同。",
+   "answer_display": "(1)(3)(4)",
+   "check": {
+    "official": "1,3,4",
+    "solver_a": "1,3,4",
+    "solver_b": "1,3,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "導函數的正負與函數的遞增",
+   "unit_tags": [
+    "derivatives",
+    "derivative_apps",
+    "functions"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.37,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$f'(x)>x^2+1.1>0$ 直接告訴我們 $f$ 是嚴格遞增。至於 $F$ 和 $[f(x)]^2$，要看 $f$ 的正負，而 $f$ 一定有取負值的地方。\n\n**詳解**\n\n1. $f'(x)>0$ 對所有實數成立，所以 $f(x)$ 遞增。\n2. $f(x)$ 是多項式。$f'(x)$ 恆大於 $x^2+1.1$，所以 $f'(x)$ 不是常數，而且恆正，次數一定是偶數。因此 $f(x)$ 的次數是奇數，領導係數是正的，$x\\to-\\infty$ 時 $f(x)\\to-\\infty$，一定有取負值的地方。\n3. 反例都可以用 $f'(x)=x^2+2$，取 $f(x)=\\dfrac{x^3}3+2x$。它符合 $x^2+2>x^2+1.1$。\n\n**選項分析**\n\n- (1) 錯：$f'(x)=x^2+2$ 在 $x<0$ 時遞減。條件只說 $f'(x)$ 夠大，沒有說它愈來愈大。\n- (2) 對：$f'(x)>0$。\n- (3) 錯：$F'(x)=f(x)$，由第 2 步，$f(x)$ 有取負值的區間，$F(x)$ 在那裡遞減。\n- (4) 錯：$\\left([f(x)]^2\\right)'=2f(x)f'(x)$，$f'(x)>0$，所以在 $f(x)<0$ 的地方導函數是負的，$[f(x)]^2$ 在那裡遞減。\n- (5) 對：若 $x_1<x_2$，則 $f(x_1)<f(x_2)$；再套一次 $f$，得 $f(f(x_1))<f(f(x_2))$。\n\n**答案**：(2)(5)\n\n**常見錯誤**\n\n- 把「$f'(x)$ 是正的」看成「$f'(x)$ 遞增」。前者說的是 $f$ 遞增，後者說的是 $f''(x)\\ge0$。\n- 以為遞增函數平方後還是遞增。例如 $y=x$ 遞增，$y=x^2$ 在 $x<0$ 時遞減。",
+   "answer_display": "(2)(5)",
+   "check": {
+    "official": "2,5",
+    "solver_a": "2,5",
+    "solver_b": "2,5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "multi",
+   "unit": "複數平面與平行四邊形",
+   "unit_tags": [
+    "complex_numbers",
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.43,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：平行四邊形的對角線互相平分，所以 $z_1+z_3=z_2+z_4$。把複數的差看成邊或對角線的向量來判斷。\n\n**詳解**\n\n1. 四點依序連成平行四邊形，$z_1$ 和 $z_3$ 相對、$z_2$ 和 $z_4$ 相對，兩條對角線的中點相同，所以 $z_1+z_3=z_2+z_4$。\n2. 移項得 $z_1-z_2=-(z_3-z_4)$，也就是一組對邊平行、等長。\n3. 找反例時取 $z_1=0$、$z_2=2$、$z_3=3+i$、$z_4=1+i$，符合 $z_1+z_3=z_2+z_4$，而且四點不在同一直線上。\n\n**選項分析**\n\n- (1) 錯：用上面的例子，$(z_1-z_3)(z_2-z_4)=(-3-i)(1-i)=-4+2i$，不是實數。\n- (2) 對：$z_1-z_2+z_3-z_4=(z_1+z_3)-(z_2+z_4)=0$，是實數。\n- (3) 錯：用上面的例子，和是 $6+2i$。\n- (4) 對：四點相異，$z_3-z_4\\ne0$，由第 2 步，比值是 $-1$。\n- (5) 錯：用上面的例子，$\\left(\\dfrac{1-i}{-3-i}\\right)^2=\\dfrac{-2i}{8+6i}=\\dfrac{-3-4i}{25}$，不是實數。兩條對角線不平行，所以比值不會是實數；平方要是實數，比值必須是純虛數，也就是對角線互相垂直（菱形），一般的平行四邊形不一定成立。\n\n**答案**：(2)(4)\n\n**常見錯誤**\n\n- 只用菱形或正方形檢查，誤以為 (5) 對。題目說的是一般的平行四邊形。\n- 沒注意「依序」，把 $z_1$、$z_2$ 當成對角的頂點。",
+   "answer_display": "(2)(4)",
+   "check": {
+    "official": "2,4",
+    "solver_a": "2,4",
+    "solver_b": "2,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "餘弦定理與三角形的最大角",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.71,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：最大內角對最長邊。列出能構成三角形的取法，用餘弦定理分別求 $\\cos\\theta$，再比較大小。\n\n**詳解**\n\n1. 四個數取三個有四種，都符合「兩小邊的和大於最大邊」，其中最小的情形 $6+8=14>12$。\n2. 逐一計算最大角的餘弦：\n   - $6,8,10$：$\\dfrac{36+64-100}{2\\times6\\times8}=0$\n   - $6,8,12$：$\\dfrac{36+64-144}{2\\times6\\times8}=\\dfrac{-44}{96}=-\\dfrac{11}{24}$\n   - $6,10,12$：$\\dfrac{36+100-144}{2\\times6\\times10}=\\dfrac{-8}{120}=-\\dfrac1{15}$\n   - $8,10,12$：$\\dfrac{64+100-144}{2\\times8\\times10}=\\dfrac{20}{160}=\\dfrac18$\n3. 最小的是 $-\\dfrac{11}{24}$。\n\n**答案**：$\\dfrac{-11}{24}$（⑨ 填 $-$，⑩ 填 $1$，⑪ 填 $1$，⑫ 填 $2$，⑬ 填 $4$）\n\n**常見錯誤**\n\n- 把「$\\cos\\theta$ 最小」想成「$\\theta$ 最小」。在 $0^\\circ$ 到 $180^\\circ$ 之間，角度愈大，餘弦愈小。\n- 沒有化成最簡分數，$\\dfrac{-44}{96}$ 要約去 $4$。\n- 用錯邊：分子要減的是最長邊的平方。",
+   "answer_display": "$\\dfrac{-11}{24}$",
+   "check": {
+    "official": {
+     "9-1": "-",
+     "9-2": "1",
+     "9-3": "1",
+     "9-4": "2",
+     "9-5": "4"
+    },
+    "solver_a": {
+     "9-1": "-",
+     "9-2": "1",
+     "9-3": "1",
+     "9-4": "2",
+     "9-5": "4"
+    },
+    "solver_b": {
+     "9-1": "-",
+     "9-2": "1",
+     "9-3": "1",
+     "9-4": "2",
+     "9-5": "4"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "圓與直線相交的弦長",
+   "unit_tags": [
+    "circle",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.4,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：弦長的一半、圓心到弦的距離、半徑構成直角三角形。先求圓心到第一條直線的距離，再用兩平行線的距離求圓心到第二條直線的距離。\n\n**詳解**\n\n1. 第一條弦長 $8$，一半是 $4$，圓心到 $x+y=0$ 的距離 $d_1=\\sqrt{12^2-4^2}=\\sqrt{128}=8\\sqrt2$。\n2. 兩直線平行，距離是 $\\dfrac{|24-0|}{\\sqrt{1^2+1^2}}=12\\sqrt2$。\n3. $8\\sqrt2<12\\sqrt2$，所以圓心不會在 $x+y=24$ 的外側。圓心到 $x+y=24$ 的距離 $d_2$ 只剩兩種可能：\n   - 圓心在兩直線之間：$d_2=12\\sqrt2-8\\sqrt2=4\\sqrt2$。\n   - 圓心在 $x+y=0$ 的另一側：$d_2=12\\sqrt2+8\\sqrt2=20\\sqrt2>12$，直線和圓不相交，不合。\n4. $\\overline{PQ}=2\\sqrt{12^2-(4\\sqrt2)^2}=2\\sqrt{144-32}=2\\sqrt{112}=8\\sqrt7$。\n\n**答案**：$8\\sqrt7$（⑭ 填 $8$，⑮ 填 $7$）\n\n**驗算**：取圓心 $(8,8)$。它到 $x+y=0$ 的距離是 $\\dfrac{16}{\\sqrt2}=8\\sqrt2$，到 $x+y=24$ 的距離是 $\\dfrac8{\\sqrt2}=4\\sqrt2$，相符。\n\n**常見錯誤**\n\n- 把弦長 $8$ 直接當成一半來算。畢氏定理用的是半弦長 $4$。\n- 最後忘了乘 $2$，得到 $4\\sqrt7$。\n- 把兩直線的距離寫成 $24$，忘了除以 $\\sqrt2$。",
+   "answer_display": "$8\\sqrt7$",
+   "check": {
+    "official": {
+     "10-1": "8",
+     "10-2": "7"
+    },
+    "solver_a": {
+     "10-1": "8",
+     "10-2": "7"
+    },
+    "solver_b": {
+     "10-1": "8",
+     "10-2": "7"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "平面向量的分點與線性組合",
+   "unit_tags": [
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.25,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：以 $A$ 為起點，把 $\\overrightarrow{AE}$、$\\overrightarrow{AF}$ 都寫成 $\\overrightarrow{AC}$、$\\overrightarrow{AD}$ 的組合，再相減。\n\n**詳解**\n\n1. $\\overline{AE}=\\dfrac32\\overline{EC}$，即 $\\overline{AE}:\\overline{EC}=3:2$，所以 $\\overrightarrow{AE}=\\dfrac35\\overrightarrow{AC}$。\n2. $\\overrightarrow{AB}$ 和 $\\overrightarrow{DC}$ 同方向，$\\overrightarrow{AB}=\\dfrac25\\overrightarrow{DC}=\\dfrac25(\\overrightarrow{AC}-\\overrightarrow{AD})$。\n3. $\\overline{BF}:\\overline{FD}=2:3$，由分點公式 $\\overrightarrow{AF}=\\dfrac35\\overrightarrow{AB}+\\dfrac25\\overrightarrow{AD}$。\n4. 代入第 2 步：$$\\overrightarrow{AF}=\\frac6{25}(\\overrightarrow{AC}-\\overrightarrow{AD})+\\frac25\\overrightarrow{AD}=\\frac6{25}\\overrightarrow{AC}+\\frac4{25}\\overrightarrow{AD}$$\n5. $\\overrightarrow{FE}=\\overrightarrow{AE}-\\overrightarrow{AF}=\\left(\\dfrac{15}{25}-\\dfrac6{25}\\right)\\overrightarrow{AC}-\\dfrac4{25}\\overrightarrow{AD}=\\dfrac9{25}\\overrightarrow{AC}-\\dfrac4{25}\\overrightarrow{AD}$。\n\n**答案**：$\\alpha=\\dfrac9{25}$、$\\beta=\\dfrac{-4}{25}$（⑯ 填 $9$，⑰ 填 $2$，⑱ 填 $5$；⑲ 填 $-$，⑳ 填 $4$，㉑ 填 $2$，㉒ 填 $5$）\n\n**驗算**：取 $A(0,5)$、$B(2,5)$、$C(4,0)$、$D(-1,0)$，則 $E(2.4,2)$、$F(0.8,3)$，$\\overrightarrow{FE}=(1.6,-1)$。又 $\\dfrac9{25}(4,-5)-\\dfrac4{25}(-1,-5)=(1.6,-1)$，相符。\n\n**常見錯誤**\n\n- 分點公式的係數放反。$F$ 離 $B$ 比較近，$\\overrightarrow{AB}$ 的係數要比較大，是 $\\dfrac35$。\n- 算成 $\\overrightarrow{EF}$，兩個係數的正負號都相反。\n- 由 $\\overline{AE}=\\dfrac32\\overline{EC}$ 直接寫 $\\overrightarrow{AE}=\\dfrac32\\overrightarrow{AC}$。$\\overline{EC}$ 不是整段 $\\overline{AC}$。",
+   "answer_display": "$\\alpha=\\dfrac9{25}$、$\\beta=\\dfrac{-4}{25}$",
+   "check": {
+    "official": {
+     "11-1": "9",
+     "11-2": "2",
+     "11-3": "5",
+     "11-4": "-",
+     "11-5": "4",
+     "11-6": "2",
+     "11-7": "5"
+    },
+    "solver_a": {
+     "11-1": "9",
+     "11-2": "2",
+     "11-3": "5",
+     "11-4": "-",
+     "11-5": "4",
+     "11-6": "2",
+     "11-7": "5"
+    },
+    "solver_b": {
+     "11-1": "9",
+     "11-2": "2",
+     "11-3": "5",
+     "11-4": "-",
+     "11-5": "4",
+     "11-6": "2",
+     "11-7": "5"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "外積與四面體的體積",
+   "unit_tags": [
+    "vector_space",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$\\overrightarrow{AH}$ 的前兩項和平面 $E$ 平行，第三項 $3(\\overrightarrow{AB}\\times\\overrightarrow{AC})$ 和平面 $E$ 垂直，所以高就是第三項的長度。\n\n**詳解**\n\n1. $\\overrightarrow{AB}=(1,0,-1)$，$\\overrightarrow{AC}=(0,2,1)$。\n2. $\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2,-1,2)$，長度是 $\\sqrt{4+1+4}=3$。\n3. 底面積：$\\triangle ABC=\\dfrac12\\times3=\\dfrac32$。\n4. 高：$\\left|3(\\overrightarrow{AB}\\times\\overrightarrow{AC})\\right|=3\\times3=9$。\n5. 體積 $=\\dfrac13\\times\\dfrac32\\times9=\\dfrac92$。\n\n**答案**：$\\dfrac92$\n\n**驗算**：體積也等於 $\\dfrac16\\left|\\overrightarrow{AH}\\cdot(\\overrightarrow{AB}\\times\\overrightarrow{AC})\\right|$。前兩項和外積的內積是 $0$，剩下 $\\dfrac16\\times3\\times3^2=\\dfrac92$，相同。\n\n**本站示範作答**：$\\overrightarrow{AB}=(1,0,-1)$、$\\overrightarrow{AC}=(0,2,1)$，$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2,-1,2)$，長度為 $3$，故 $\\triangle ABC$ 的面積為 $\\dfrac32$。因為 $\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$ 與平面 $E$ 平行，而 $3(\\overrightarrow{AB}\\times\\overrightarrow{AC})$ 與平面 $E$ 垂直，所以 $H$ 到平面 $E$ 的距離為 $3\\times3=9$。體積為 $\\dfrac13\\times\\dfrac32\\times9=\\dfrac92$。\n\n**常見錯誤**\n\n- 把 $\\left|\\overrightarrow{AH}\\right|$ 當成高。$\\overrightarrow{AH}$ 不和平面垂直，只有外積那一項才是垂直的部分。\n- 忘了三角形面積要乘 $\\dfrac12$，得到 $9$。\n- 外積中間那個分量的正負號算錯。可以和 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 各做一次內積，都要是 $0$。\n\n**評分重點（本站整理）**\n\n- 求出 $\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2,-1,2)$ 和底面積 $\\dfrac32$。\n- 說明高是垂直平面的那一部分的長度，得到 $9$；或用內積公式列出體積。\n- 算出體積 $\\dfrac92$。",
+   "answer_display": "$\\dfrac92$",
+   "check": {
+    "official": null,
+    "solver_a": "9/2",
+    "solver_b": "9/2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "點對平面的對稱點",
+   "unit_tags": [
+    "vector_space",
+    "space_line_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：對平面 $E$ 對稱時，平行平面的部分不變，垂直平面的部分變成相反方向。所以只要把 $\\overrightarrow{AH}$ 的第三項變號。\n\n**詳解**\n\n1. $\\overrightarrow{AH'}=\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}-3(\\overrightarrow{AB}\\times\\overrightarrow{AC})$。\n2. 平行部分：$\\dfrac23(1,0,-1)-\\dfrac13(0,2,1)=\\left(\\dfrac23,-\\dfrac23,-1\\right)$。\n3. 垂直部分：$-3(2,-1,2)=(-6,3,-6)$。\n4. $\\overrightarrow{AH'}=\\left(-\\dfrac{16}3,\\dfrac73,-7\\right)$。\n5. $H'=(0,-1,-1)+\\left(-\\dfrac{16}3,\\dfrac73,-7\\right)=\\left(-\\dfrac{16}3,\\dfrac43,-8\\right)$。\n\n**答案**：$H'\\left(-\\dfrac{16}3,\\dfrac43,-8\\right)$\n\n**驗算**：$H=\\left(\\dfrac{20}3,-\\dfrac{14}3,4\\right)$，$\\overline{HH'}$ 的中點是 $\\left(\\dfrac23,-\\dfrac53,-2\\right)$。平面 $E$ 是 $2x-y+2z=-1$，代入中點：$\\dfrac43+\\dfrac53-4=-1$，中點在平面上。又 $\\overrightarrow{H'H}=(12,-6,12)=6(2,-1,2)$ 和平面垂直，相符。\n\n**本站示範作答**：$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(2,-1,2)$ 是平面 $E$ 的法向量，而 $\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$ 與平面 $E$ 平行。$H'$ 與 $H$ 對稱於平面 $E$，所以 $\\overrightarrow{AH'}=\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}-3(\\overrightarrow{AB}\\times\\overrightarrow{AC})=\\left(\\dfrac23,-\\dfrac23,-1\\right)-(6,-3,6)=\\left(-\\dfrac{16}3,\\dfrac73,-7\\right)$。由 $A(0,-1,-1)$ 得 $H'\\left(-\\dfrac{16}3,\\dfrac43,-8\\right)$。\n\n**常見錯誤**\n\n- 把 $\\overrightarrow{AH'}$ 的分量當成 $H'$ 的坐標，忘了加上 $A$ 的坐標。\n- 三項全部變號。那是對 $A$ 點的對稱點，不是對平面的對稱點。\n- 從 $\\overrightarrow{AH}$ 只減一次 $3(\\overrightarrow{AB}\\times\\overrightarrow{AC})$，得到的是投影點，不是對稱點。\n\n**評分重點（本站整理）**\n\n- 用到「連線垂直平面、中點在平面上」，或直接把垂直的部分變號。\n- 正確算出 $\\overrightarrow{AH'}$，或求出投影點 $\\left(\\dfrac23,-\\dfrac53,-2\\right)$。\n- 寫出 $H'$ 的坐標。",
+   "answer_display": "$\\left(-\\dfrac{16}3,\\dfrac43,-8\\right)$",
+   "check": {
+    "official": null,
+    "solver_a": "(−16/3, 4/3, −8)",
+    "solver_b": "(−16/3, 4/3, −8)",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "投影點與三角形內部的判斷",
+   "unit_tags": [
+    "vector_space",
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$H'$ 的投影點就是去掉垂直部分後的點。平面上一點要在三角形 $ABC$ 內部，寫成 $\\overrightarrow{AP}=s\\overrightarrow{AB}+t\\overrightarrow{AC}$ 時，必須 $s>0$、$t>0$、$s+t<1$。\n\n**詳解**\n\n1. 設 $H'$ 在平面 $E$ 的投影點是 $P$。去掉和平面垂直的部分，得 $\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$。\n2. $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 不平行，所以這個表示法只有一種：$s=\\dfrac23$、$t=-\\dfrac13$。\n3. $t<0$，表示 $P$ 和 $C$ 在直線 $AB$ 的不同側。三角形內部的點都和 $C$ 在直線 $AB$ 的同一側，所以 $P$ 不在內部。\n\n**答案**：投影點不在 $\\triangle ABC$ 的內部。\n\n**本站示範作答**：$H'$ 與 $H$ 對稱於平面 $E$，兩點的投影點相同，設為 $P$。因為 $3(\\overrightarrow{AB}\\times\\overrightarrow{AC})$ 與平面 $E$ 垂直，所以 $\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$。若 $P$ 在 $\\triangle ABC$ 的內部，則 $\\overrightarrow{AP}=s\\overrightarrow{AB}+t\\overrightarrow{AC}$，其中 $s>0$、$t>0$、$s+t<1$。但 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 不平行，係數唯一，而 $t=-\\dfrac13<0$，所以 $P$ 不在 $\\triangle ABC$ 的內部。\n\n**常見錯誤**\n\n- 只檢查 $s+t=\\dfrac13<1$ 就說在內部。三個條件 $s>0$、$t>0$、$s+t<1$ 都要成立。\n- 只寫「不在內部」而沒有理由。題目要求說明理由，要指出 $\\overrightarrow{AC}$ 的係數是負的。\n\n**評分重點（本站整理）**\n\n- 寫出投影點滿足 $\\overrightarrow{AP}=\\dfrac23\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$，或求出投影點 $\\left(\\dfrac23,-\\dfrac53,-2\\right)$。\n- 說出點在三角形內部時係數要符合的條件。\n- 由係數 $-\\dfrac13<0$ 說明不在內部。",
+   "answer_display": "不在內部",
+   "check": {
+    "official": null,
+    "solver_a": "不在內部；投影點 = A+(2/3)AB−(1/3)AC，AC 的係數為負",
+    "solver_b": "否，不在內部；AP=(2/3)AB−(1/3)AC，AC 係數為負，P 與 C 在直線 AB 異側",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "多項式方程式與圖形的交點",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：交點的 $x$ 坐標，就是兩個函數相等時的解。\n\n**詳解**\n\n1. $m=2$ 時，$x^3-4x^2+5x=2x$。\n2. 移項：$x^3-4x^2+3x=0$。\n3. 因式分解：$x(x-1)(x-3)=0$，得 $x=0,1,3$，都符合 $x\\ge0$。\n\n**答案**：$x=0$、$1$、$3$\n\n**驗算**：$x=1$ 時 $1-4+5=2=2\\times1$；$x=3$ 時 $27-36+15=6=2\\times3$；$x=0$ 時兩邊都是 $0$。\n\n**本站示範作答**：令 $x^3-4x^2+5x=2x$，得 $x^3-4x^2+3x=0$，即 $x(x-1)(x-3)=0$，故三個交點的 $x$ 坐標為 $0$、$1$、$3$。\n\n**常見錯誤**\n\n- 兩邊直接約去 $x$，漏掉 $x=0$。要先移項再因式分解。\n- 移項時正負號錯，寫成 $x^3-4x^2+7x=0$。\n\n**評分重點（本站整理）**\n\n- 列出 $x^3-4x^2+5x=2x$。\n- 因式分解，寫出三個解 $0$、$1$、$3$。",
+   "answer_display": "$0$、$1$、$3$",
+   "check": {
+    "official": null,
+    "solver_a": "0、1、3",
+    "solver_b": "0, 1, 3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "兩圖形所圍的面積",
+   "unit_tags": [
+    "integral_apps"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：三個交點把區域分成 $0\\le x\\le1$ 和 $1\\le x\\le3$ 兩塊。先判斷每一塊哪個圖形在上面，分開積分再相加。\n\n**詳解**\n\n1. $\\Gamma$ 的函數減去 $L$ 的函數，差是 $(x^3-4x^2+5x)-2x=x^3-4x^2+3x=x(x-1)(x-3)$。\n2. $0<x<1$ 時，差是正的，$\\Gamma$ 在上；$1<x<3$ 時，差是負的，$L$ 在上。\n3. 反導函數取 $G(x)=\\dfrac{x^4}4-\\dfrac{4x^3}3+\\dfrac{3x^2}2$，則 $G(0)=0$，$G(1)=\\dfrac14-\\dfrac43+\\dfrac32=\\dfrac5{12}$，$G(3)=\\dfrac{81}4-36+\\dfrac{27}2=-\\dfrac94$。\n4. 第一塊：$G(1)-G(0)=\\dfrac5{12}$。\n5. 第二塊：$-[G(3)-G(1)]=\\dfrac94+\\dfrac5{12}=\\dfrac{32}{12}$。\n6. 面積 $=\\dfrac5{12}+\\dfrac{32}{12}=\\dfrac{37}{12}$。\n\n**答案**：$\\dfrac{37}{12}$\n\n**本站示範作答**：由 (1)，$\\Gamma$ 與 $L$ 交於 $x=0,1,3$，且 $(x^3-4x^2+5x)-2x=x(x-1)(x-3)$ 在 $0<x<1$ 為正、在 $1<x<3$ 為負。故面積為 $$\\int_0^1(x^3-4x^2+3x)\\,dx-\\int_1^3(x^3-4x^2+3x)\\,dx=\\frac5{12}+\\frac83=\\frac{37}{12}$$\n\n**常見錯誤**\n\n- 從 $0$ 直接積到 $3$ 再取絕對值，得到 $\\dfrac94$。兩塊一正一負會抵消，一定要分段。\n- 積分的函數忘了減掉直線 $2x$。\n\n**評分重點（本站整理）**\n\n- 判斷兩段區間哪個圖形在上面，列出兩個積分或含絕對值的積分。\n- 正確求出反導函數。\n- 算出兩塊面積並相加，得到 $\\dfrac{37}{12}$。",
+   "answer_display": "$\\dfrac{37}{12}$",
+   "check": {
+    "official": null,
+    "solver_a": "37/12",
+    "solver_b": "37/12",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "三次函數與直線的交點個數",
+   "unit_tags": [
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$\\Gamma$ 和 $L$ 都通過原點，$x=0$ 一定是交點。所以另外要有兩個相異的「正」根，問題變成二次方程式兩根都是正數的條件。\n\n**詳解**\n\n1. $x^3-4x^2+5x=mx$，移項得 $x\\left(x^2-4x+5-m\\right)=0$。\n2. $x=0$ 是一個交點，所以 $x^2-4x+5-m=0$ 要有兩個相異的正根。\n3. 兩根相異：判別式 $16-4(5-m)>0$，得 $m>1$。\n4. 兩根都是正的：兩根和 $4>0$ 已經成立，還要兩根積 $5-m>0$，得 $m<5$。\n5. 合起來是 $1<m<5$，所以 $a=1$、$b=5$。\n\n**答案**：$a=1$、$b=5$\n\n**驗算**：$m=2$ 在範圍內，(1) 確實有三個交點。$m=1$ 時方程式是 $x(x-2)^2=0$，只有兩個相異的根。$m=5$ 時是 $x^2(x-4)=0$，也只有兩個相異的根。兩個端點都不能取。\n\n**另解（看圖形）**：$x\\ne0$ 時 $m=x^2-4x+5=(x-2)^2+1$。在 $x>0$ 的範圍，水平線 $y=m$ 要和這個拋物線交於兩點。頂點是 $(2,1)$，在 $x=0$ 的高度是 $5$，所以 $1<m<5$。\n\n**本站示範作答**：令 $x^3-4x^2+5x=mx$，得 $x(x^2-4x+5-m)=0$，$x=0$ 為其中一個交點。在 $x\\ge0$ 有三個相異交點，等價於 $x^2-4x+5-m=0$ 有兩個相異正根。由判別式 $16-4(5-m)>0$ 得 $m>1$；兩根和為 $4>0$，由兩根積 $5-m>0$ 得 $m<5$。故 $1<m<5$，$a=1$、$b=5$。\n\n**常見錯誤**\n\n- 只用判別式，得到 $m>1$ 就停下來。$m>5$ 時有一個根是負的，不在 $x\\ge0$ 的範圍。\n- 忘了 $x=0$ 已經是一個交點，讓二次方程式也有 $0$ 這個根（$m=5$），這樣交點只剩兩個。\n\n**評分重點（本站整理）**\n\n- 提出因式 $x$，說明 $x=0$ 是交點，另外要有兩個相異正根。\n- 用判別式得到 $m>1$。\n- 用兩根積為正得到 $m<5$，並寫出 $a=1$、$b=5$。",
+   "answer_display": "$a=1$、$b=5$",
+   "check": {
+    "official": null,
+    "solver_a": "a=1、b=5",
+    "solver_b": "a=1, b=5",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

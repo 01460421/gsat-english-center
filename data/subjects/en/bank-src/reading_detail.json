@@ -1,0 +1,861 @@
+{
+ "schema": "gsat-bank-src/v1",
+ "subject": "en",
+ "unit": "reading_detail",
+ "note": "只有起步用的短題（一句、兩句或一小段）；進階與頂標仍由 data/bank/v1 的題組轉，建置時兩邊合在一起，不可以互相取代。",
+ "groups": [
+  {
+   "key": "s01",
+   "tier": "basic",
+   "stem": "The swimming pool is closed on Mondays, but on other days it opens at six in the morning.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "When can people NOT use the pool at all?",
+     "options": {
+      "A": "On Fridays.",
+      "B": "On Mondays.",
+      "C": "On Saturdays.",
+      "D": "On Sundays."
+     },
+     "answer": "B",
+     "skills": [
+      "locate"
+     ],
+     "est_p": 0.88,
+     "steps": [
+      "題目有 NOT，要找不能使用的日子。",
+      "closed 是關閉，後面接 on Mondays。",
+      "其他日子早上六點就開，所以只有星期一不能用。"
+     ],
+     "option_notes": {
+      "A": "on other days it opens，其他日子都有開，星期五也包括在內。",
+      "B": "closed on Mondays 直接說星期一不開。",
+      "C": "句子沒有說星期六休息，它屬於 other days。",
+      "D": "句子沒有說星期日休息，它屬於 other days。"
+     },
+     "mistake": "沒看到 NOT，找成有開放的日子。",
+     "hints": [
+      "先圈出題目裡的 NOT，再想要找哪個字：開還是關？",
+      "but 把句子分成兩半，一半說不開的日子，一半說會開的日子。",
+      "找到 closed 這個字，看它後面接哪一天。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s02",
+   "tier": "basic",
+   "stem": "Emma gave her cousins some oranges and asked them not to eat too many before dinner.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What does \"them\" refer to?",
+     "options": {
+      "A": "The oranges.",
+      "B": "The dinners.",
+      "C": "Her parents.",
+      "D": "Her cousins."
+     },
+     "answer": "D",
+     "skills": [
+      "reference"
+     ],
+     "est_p": 0.8,
+     "steps": [
+      "them 是複數，前面有兩個複數名詞：cousins 和 oranges。",
+      "asked them not to eat：能被要求、又會吃東西的是人。",
+      "代回去：asked her cousins not to eat too many，通順。"
+     ],
+     "option_notes": {
+      "A": "水果不能被要求不要吃東西，代回去不通。",
+      "B": "dinner 在 them 後面，而且晚餐也不能聽人說話。",
+      "C": "句子裡沒有提到她的父母。",
+      "D": "Emma 請表兄弟姊妹不要吃太多，代回去意思通。"
+     },
+     "mistake": "選了離 them 最近的 oranges，沒有代回去檢查。",
+     "hints": [
+      "them 是複數。先在它前面找出複數的名詞。",
+      "看 them 前面的動詞 asked：誰才能「被要求」？",
+      "把找到的每個名詞代回 asked ＿＿ not to eat，看哪一個說得通。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s03",
+   "tier": "basic",
+   "stem": "Because of the strong wind, the boat trip was put off until Sunday.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What happened to the boat trip?",
+     "options": {
+      "A": "It was moved to a later day.",
+      "B": "It ended early on Sunday.",
+      "C": "It was too short for the visitors.",
+      "D": "It began in a strong wind."
+     },
+     "answer": "A",
+     "skills": [
+      "paraphrase"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "Because of the strong wind 是原因：風太大。",
+      "put off 是「延後」，until Sunday 說延到哪一天。",
+      "換句話說，就是改到比較晚的日子。"
+     ],
+     "option_notes": {
+      "A": "put off until Sunday 是延到星期日，也就是改到比較晚的日子。",
+      "B": "句子說延到星期日，沒有說提早結束。",
+      "C": "句子沒有提到行程長短。",
+      "D": "因為風大才延期，所以沒有在大風中出發。"
+     },
+     "mistake": "不知道 put off 的意思，看到 Sunday 或 strong wind 就選有相同字的。",
+     "hints": [
+      "找到 trip 後面的動詞片語 put off。",
+      "風很大時，坐船的行程通常會怎麼處理？",
+      "until Sunday 說新的時間。這個時間和原本的比，是更早還是更晚？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s04",
+   "tier": "basic",
+   "stem": "Leo called his aunt after dinner, and then he did his homework before going to bed.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What did Leo do last?",
+     "options": {
+      "A": "He had dinner.",
+      "B": "He called his aunt.",
+      "C": "He went to bed.",
+      "D": "He did his homework."
+     },
+     "answer": "C",
+     "skills": [
+      "number_order"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "after dinner：先吃晚餐，再打電話。",
+      "and then：打完電話才寫作業。",
+      "before going to bed：寫完作業才睡覺，所以最後是睡覺。"
+     ],
+     "option_notes": {
+      "A": "after dinner 表示打電話前就吃完晚餐了，它最早。",
+      "B": "打電話在晚餐後，但在寫作業前。",
+      "C": "before going to bed 表示寫完作業才睡覺，這是最後一件事。",
+      "D": "寫作業之後還有睡覺，不是最後。"
+     },
+     "mistake": "看到 before 就以為後面的事先發生。",
+     "hints": [
+      "圈出三個表示先後的字：after、then、before。",
+      "A before B 的意思是 A 先發生，B 後發生。",
+      "把四件事排成一列。注意 homework 和 going to bed 哪個在後面。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s05",
+   "tier": "basic",
+   "stem": "When Sue opened the door, she saw wet umbrellas everywhere and people drying their hair.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What is most likely true?",
+     "options": {
+      "A": "It was raining outside.",
+      "B": "Sue was selling umbrellas.",
+      "C": "The people were cutting their hair.",
+      "D": "The door was broken."
+     },
+     "answer": "A",
+     "skills": [
+      "inference"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "線索一：wet umbrellas，雨傘是濕的。",
+      "線索二：people drying their hair，大家的頭髮也濕了。",
+      "兩個線索都指向外面在下雨。"
+     ],
+     "option_notes": {
+      "A": "雨傘是濕的、大家在擦乾頭髮，最合理的原因是外面下雨。",
+      "B": "她只是看到雨傘，沒有說她在賣。",
+      "C": "drying 是弄乾，不是剪頭髮。",
+      "D": "她開了門，沒有說門壞了。"
+     },
+     "mistake": "只抓到 umbrellas 或 hair 一個字，沒有把兩個線索合起來看。",
+     "hints": [
+      "注意兩個字：wet 和 drying。",
+      "推論要能說「因為句子裡有……，所以……」。",
+      "什麼天氣會讓雨傘和頭髮同時弄濕？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s06",
+   "tier": "basic",
+   "stem": "A ticket costs 200 dollars for adults and half that price for children under twelve.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "How much does a ticket cost for a ten-year-old child?",
+     "options": {
+      "A": "50 dollars.",
+      "B": "100 dollars.",
+      "C": "200 dollars.",
+      "D": "400 dollars."
+     },
+     "answer": "B",
+     "skills": [
+      "number_order"
+     ],
+     "est_p": 0.84,
+     "steps": [
+      "十歲屬於 children under twelve。",
+      "half that price 的 that price 指大人的 200 元。",
+      "200 的一半就是孩子的票價。"
+     ],
+     "option_notes": {
+      "A": "這是把價錢分成四份，half 只要分成兩份。",
+      "B": "十歲小於十二歲，付大人票價 200 元的一半。",
+      "C": "這是大人的票價。",
+      "D": "half 是一半，不是兩倍。"
+     },
+     "mistake": "看到句中唯一的數字 200 就選，沒有讀 half。",
+     "hints": [
+      "十歲屬於句子裡的哪一種人？",
+      "half that price 的 that price 指前面哪個數字？",
+      "half 是「一半」。用前面那個數字算算看。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s07",
+   "tier": "basic",
+   "stem": "The new coffee shop serves breakfast all day. It has free Internet, but it does not take credit cards.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Which of the following is true about the coffee shop?",
+     "options": {
+      "A": "It sells breakfast only in the morning.",
+      "B": "People must pay to use the Internet there.",
+      "C": "People cannot pay by credit card there.",
+      "D": "It has been open for many years."
+     },
+     "answer": "C",
+     "skills": [
+      "verify"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "把選項一個一個和原文對照。",
+      "all day、free、new 分別和三個選項相反。",
+      "does not take credit cards 是不收信用卡，只有這個說法相符。"
+     ],
+     "option_notes": {
+      "A": "all day 是整天都賣，不是只有早上。",
+      "B": "free Internet 表示上網免費。",
+      "C": "does not take credit cards 就是不收信用卡。",
+      "D": "文中說它是 new，剛開不久。"
+     },
+     "mistake": "看到 breakfast、Internet 就覺得對，沒有比對 all day 和 free。",
+     "hints": [
+      "四個選項分別說早餐、網路、付錢方式、開店多久，各找到對應的字。",
+      "選項的意思要和原文相同，只有相同的字還不夠。",
+      "先用 all day 和 free 檢查前兩個說法，再用同樣的方法檢查剩下的。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s08",
+   "tier": "basic",
+   "stem": "The teacher showed the students three old maps. They were so thin that no one was allowed to touch them.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What does \"They\" refer to?",
+     "options": {
+      "A": "The students.",
+      "B": "The teachers.",
+      "C": "The visitors.",
+      "D": "The old maps."
+     },
+     "answer": "D",
+     "skills": [
+      "reference"
+     ],
+     "est_p": 0.79,
+     "steps": [
+      "They 是複數，前一句的複數名詞有 students 和 maps。",
+      "後面說 so thin（很薄）、不准摸。",
+      "舊地圖薄、怕摸壞，代回去合理。"
+     ],
+     "option_notes": {
+      "A": "學生是不能摸東西的人；代回去變成「不准摸學生」，不通。",
+      "B": "文中只有一位老師，是單數，不能用 They。",
+      "C": "文中沒有提到 visitors。",
+      "D": "很薄、怕被摸壞的是舊地圖，代回去通順。"
+     },
+     "mistake": "以為 They 一定指人，就選學生。",
+     "hints": [
+      "They 是複數，先在前一句找複數名詞。",
+      "再看後面怎麼形容它：thin，而且不准人碰。",
+      "把找到的名詞代進 ＿＿ were so thin that no one was allowed to touch them。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s09",
+   "tier": "basic",
+   "stem": "Last month, the town planted two hundred trees along the main road. This has made the road cooler and more beautiful.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What does \"This\" refer to?",
+     "options": {
+      "A": "The main road.",
+      "B": "Planting the trees.",
+      "C": "The cool weather.",
+      "D": "The end of the month."
+     },
+     "answer": "B",
+     "skills": [
+      "reference_idea"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "This 後面說 has made the road cooler，它是造成改變的原因。",
+      "前一句說的事是鎮上種了兩百棵樹。",
+      "所以 This 指的是「種樹」這整件事。"
+     ],
+     "option_notes": {
+      "A": "馬路是被改變的東西，不是造成改變的原因。",
+      "B": "種了兩百棵樹這件事，讓馬路變涼、變漂亮。",
+      "C": "變涼是結果，不是原因，天氣也沒有提到。",
+      "D": "時間本身不會讓馬路變漂亮。"
+     },
+     "mistake": "把 This 當成「這條路」，但路是被改變的東西。",
+     "hints": [
+      "This 是後面動詞 has made 的主詞，它造成了什麼結果？",
+      "句首的 This 常指前一句說的整件事，不一定是一個名詞。",
+      "問自己：上個月做了什麼，馬路才會變涼又變漂亮？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s10",
+   "tier": "basic",
+   "stem": "On our farm visit, we fed the sheep, picked apples, and made cheese. We were too tired to ride the horses.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Which of the following did the visitors NOT do?",
+     "options": {
+      "A": "Feed the sheep.",
+      "B": "Pick apples.",
+      "C": "Make cheese.",
+      "D": "Ride the horses."
+     },
+     "answer": "D",
+     "skills": [
+      "not_item"
+     ],
+     "est_p": 0.82,
+     "steps": [
+      "題目問沒有做的事。",
+      "第一句的三件事都做了：餵羊、摘蘋果、做起司。",
+      "第二句 too tired to ride：太累了，所以沒騎馬。"
+     ],
+     "option_notes": {
+      "A": "fed 是 feed 的過去式，有餵羊。",
+      "B": "picked apples，有摘蘋果。",
+      "C": "made cheese，有做起司。",
+      "D": "too tired to ride 是太累而不能騎，所以沒有騎馬。"
+     },
+     "mistake": "看到 ride the horses 出現在文中就以為有做，沒注意 too tired to。",
+     "hints": [
+      "先圈出 NOT，再把四件事一個一個打勾。",
+      "第一句列出三件做過的事。",
+      "注意第二句的 too … to …，這個句型表示有做還是沒做？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s11",
+   "tier": "basic",
+   "stem": "Mr. Wu looked at the empty shelves and smiled. He had made sixty cakes that morning, and it was only noon.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What is most likely true?",
+     "options": {
+      "A": "Mr. Wu's cakes sold very fast.",
+      "B": "Mr. Wu forgot to make cakes.",
+      "C": "Mr. Wu's store was closed all morning.",
+      "D": "Mr. Wu bought sixty cakes for a party."
+     },
+     "answer": "A",
+     "skills": [
+      "inference"
+     ],
+     "est_p": 0.78,
+     "steps": [
+      "早上做了六十個蛋糕。",
+      "才中午，架子就空了，而且他笑了。",
+      "合理的推論是蛋糕很快就賣完了。"
+     ],
+     "option_notes": {
+      "A": "早上做了六十個，中午架子就空了，他還笑了，表示賣得很快。",
+      "B": "He had made sixty cakes，他有做。",
+      "C": "架子空了又笑，表示有客人來買，不像沒開門。",
+      "D": "文中說他做了蛋糕，不是買；也沒提到派對。"
+     },
+     "mistake": "看到 empty 就想到壞事，沒注意他笑了。",
+     "hints": [
+      "把三個線索連起來：empty、sixty、only noon。",
+      "他笑了，所以架子空了對他是好事還是壞事？",
+      "從早上到中午的時間不長。這麼多蛋糕去哪裡了？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s12",
+   "tier": "basic",
+   "stem": "Nina did not run in the race because her foot hurt. She stood by the road and gave water to the runners instead.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Why did Nina not run in the race?",
+     "options": {
+      "A": "She was too thirsty.",
+      "B": "She had a pain in her foot.",
+      "C": "She got there too late.",
+      "D": "She was afraid of the crowd."
+     },
+     "answer": "B",
+     "skills": [
+      "locate",
+      "paraphrase"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "題目問原因，找 because。",
+      "because her foot hurt：因為腳痛。",
+      "選項用 a pain in her foot 換句話說。"
+     ],
+     "option_notes": {
+      "A": "water 是她拿給跑者的，不是她口渴。",
+      "B": "her foot hurt 就是腳會痛，換了一種說法。",
+      "C": "文中沒有說她遲到。",
+      "D": "文中沒有說她怕人多。"
+     },
+     "mistake": "看到 water 就選口渴，沒有讀 because 後面。",
+     "hints": [
+      "題目用 Why 問，原文哪個字後面會寫原因？",
+      "選項不一定用原文的字，要找意思相同的。",
+      "讀 because 後面的三個字，用中文說一次，再對選項。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s13",
+   "tier": "basic",
+   "stem": "Rita's Bike Shop opened in 1998. At first, it only sold bikes. In 2005, Rita began to fix bikes, too, and in 2012 she started to rent them to visitors. Today, more people rent bikes from her than buy them.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "When did Rita start to rent bikes to visitors?",
+     "options": {
+      "A": "In 1998.",
+      "B": "In 2005.",
+      "C": "In 2012.",
+      "D": "In 2020."
+     },
+     "answer": "C",
+     "skills": [
+      "number_order"
+     ],
+     "est_p": 0.86,
+     "steps": [
+      "題目的關鍵字是 rent 和 visitors。",
+      "文中 rent them to visitors 前面寫著年份。",
+      "其他兩個年份分別是開店和開始修車。"
+     ],
+     "option_notes": {
+      "A": "這是開店的年份。",
+      "B": "這是開始修車的年份。",
+      "C": "in 2012 she started to rent them，就是開始出租的年份。",
+      "D": "文中沒有這個年份。"
+     },
+     "mistake": "找到年份就選，沒有確認那一年發生的是哪件事。",
+     "hints": [
+      "用題目的 rent 和 visitors 回文中找同樣的字。",
+      "文中有三個年份，各配一件事：開店、修車、出租。",
+      "在每個年份旁邊寫下那年開始做的事，再看題目問哪一件。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    },
+    {
+     "no": 2,
+     "type": "single",
+     "stem": "Which of the following is true about the shop today?",
+     "options": {
+      "A": "It no longer sells any bikes.",
+      "B": "More people rent bikes than buy them there.",
+      "C": "It only fixes bikes that Rita sold.",
+      "D": "Visitors can use its bikes for free."
+     },
+     "answer": "B",
+     "skills": [
+      "verify"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "題目問 today，看最後一句 Today, …。",
+      "more people rent bikes from her than buy them：租的人比買的人多。",
+      "有人買，表示還在賣；rent 要付錢，所以不是免費。"
+     ],
+     "option_notes": {
+      "A": "還是有人買車（buy them），所以仍然在賣。",
+      "B": "最後一句說租車的人比買車的人多，意思相同。",
+      "C": "文中說 Rita 會修車，沒有說只修自己賣的。",
+      "D": "rent 是付錢租用，不是免費。"
+     },
+     "mistake": "看到租車的人比較多，就以為店裡已經不賣車。",
+     "hints": [
+      "題目有 today，回文中找到同一個字開頭的句子。",
+      "那一句在比較兩種客人，看是哪兩種。",
+      "more … than … 表示前面的比後面的多。前面是哪一種客人？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s14",
+   "tier": "basic",
+   "stem": "Ken wanted to make a video about his village. First, he drew a simple plan on paper. Then he listened to ten neighbors' stories before he started filming. He added music last, after he had cut the video down to five minutes.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What did Ken do just before he started filming?",
+     "options": {
+      "A": "He added some music.",
+      "B": "He drew a plan on paper.",
+      "C": "He made the video shorter.",
+      "D": "He listened to his neighbors."
+     },
+     "answer": "D",
+     "skills": [
+      "number_order"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "順序：畫計畫 → 聽鄰居的故事 → 拍攝 → 剪短 → 加音樂。",
+      "題目問拍攝的前一步。",
+      "拍攝前一步是聽鄰居說故事。"
+     ],
+     "option_notes": {
+      "A": "added music last，音樂是最後才加的。",
+      "B": "畫計畫是第一步，後面還聽了鄰居的故事才開拍。",
+      "C": "剪短是拍完之後的事。",
+      "D": "listened to … stories before he started filming，聽完就開始拍。"
+     },
+     "mistake": "看到 First 就選，沒注意題目問的是拍攝的前一步。",
+     "hints": [
+      "找到 started filming 這句，再看它前面的事。",
+      "before、after、last 都在說先後；先把五件事排成一列。",
+      "First 是第一步，Then 是第二步。拍攝緊接在哪一步後面？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s15",
+   "tier": "basic",
+   "stem": "Every evening, a brown dog waits outside the train station for its owner. The workers there know the animal well and give it water on hot days. When the six o'clock train comes in, the loyal friend runs to the gate.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What does \"the loyal friend\" refer to?",
+     "options": {
+      "A": "A station worker.",
+      "B": "The dog's owner.",
+      "C": "The brown dog.",
+      "D": "The train driver."
+     },
+     "answer": "C",
+     "skills": [
+      "reference_idea"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "第一句：棕色的狗每天在車站外等主人。",
+      "第二句的 the animal 也是指這隻狗。",
+      "第三句火車來了，跑到門口的還是等主人的狗。"
+     ],
+     "option_notes": {
+      "A": "工作人員是給水的人，沒有等人。",
+      "B": "主人坐火車回來，是狗在等的人。",
+      "C": "每天等主人、火車進站就跑到門口的，是那隻狗；animal 也是指牠。",
+      "D": "文中沒有提到火車司機。"
+     },
+     "mistake": "看到 friend 就以為一定是人。",
+     "hints": [
+      "第三句的這個角色做了什麼動作？為什麼要跑到門口？",
+      "作者常換不同的說法稱呼同一個角色，第二句的 the animal 就是一例。",
+      "第一句說誰每天在等？那個角色看到火車來會怎麼做？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s16",
+   "tier": "basic",
+   "stem": "Some people say our town needs more parking lots. The town now has 300 parking spaces. In my opinion, the town should spend its money on buses, because buses are better for everyone.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Which of the following is a fact that can be checked, not an opinion?",
+     "options": {
+      "A": "There are 300 parking spaces in the town.",
+      "B": "The town needs more parking lots.",
+      "C": "The town should spend its money on buses.",
+      "D": "Buses are better for everyone."
+     },
+     "answer": "A",
+     "skills": [
+      "purpose"
+     ],
+     "est_p": 0.7,
+     "steps": [
+      "事實可以用數或查的方法確認，看法則每個人可能不同。",
+      "第一句有 Some people say，第三句有 In my opinion，都是看法。",
+      "第二句說有幾個停車位，數得出來，是事實。"
+     ],
+     "option_notes": {
+      "A": "數一數就能知道有沒有 300 個，可以查證。",
+      "B": "Some people say 表示這是一些人的看法。",
+      "C": "In my opinion 和 should 表示這是作者的看法。",
+      "D": "better for everyone 是作者的評價，每個人想法可能不同。"
+     },
+     "mistake": "覺得有道理的就當成事實；有道理的看法仍然是看法。",
+     "hints": [
+      "找出表示看法的字：Some people say、In my opinion、should。",
+      "事實可以用數、量、查資料的方法確認。",
+      "三句話裡，哪一句沒有任何表示看法的字？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s17",
+   "tier": "basic",
+   "stem": "Grace checked her phone again. No message. The food on the table was getting cold, and it was already nine o'clock. She put one of the two plates back in the kitchen and sat down to eat.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "What is most likely true?",
+     "options": {
+      "A": "Grace was waiting for someone who did not come.",
+      "B": "Grace was cooking for a big party.",
+      "C": "Grace's phone was broken.",
+      "D": "Grace did not like the food."
+     },
+     "answer": "A",
+     "skills": [
+      "inference"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "一直看手機、沒有訊息：她在等消息。",
+      "原本有兩個盤子：應該有另一個人要一起吃。",
+      "九點了，她收走一個盤子自己吃：那個人沒有來。"
+     ],
+     "option_notes": {
+      "A": "兩個盤子、一直看手機、最後收走一個自己吃，表示等的人沒來。",
+      "B": "桌上只有兩個盤子，不像很多人的派對。",
+      "C": "No message 是沒有訊息，不是手機壞了。",
+      "D": "她最後坐下來吃，沒有說不喜歡。"
+     },
+     "mistake": "只用 No message 一個線索，就推成手機壞了。",
+     "hints": [
+      "注意盤子的數量，前後有什麼不同？",
+      "把手機、時間、盤子三個線索合起來，只往前推一步。",
+      "原本要幾個人吃飯？後來幾個人吃？"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s18",
+   "tier": "basic",
+   "stem": "Welcome to Green Lake Camp! Each tent has two beds and a small lamp. Hot showers are open from five to ten in the evening. Please keep your food in the boxes near the kitchen, because monkeys sometimes visit at night. Fires are allowed only on the beach.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Which of the following is NOT mentioned?",
+     "options": {
+      "A": "Where to keep food.",
+      "B": "When people can take a hot shower.",
+      "C": "How much a tent costs.",
+      "D": "What is in each tent."
+     },
+     "answer": "C",
+     "skills": [
+      "not_item"
+     ],
+     "est_p": 0.76,
+     "steps": [
+      "把四個選項一個一個回文中找。",
+      "帳篷裡的東西、洗澡時間、食物放哪裡，都有寫。",
+      "找不到價錢，所以沒提到的是費用。"
+     ],
+     "option_notes": {
+      "A": "有寫：放在廚房旁邊的箱子裡。",
+      "B": "有寫：晚上五點到十點。",
+      "C": "整段沒有任何價錢。",
+      "D": "有寫：兩張床和一盞小燈。"
+     },
+     "mistake": "看到 tent 就覺得有提到，沒有看問的是價錢還是裡面的東西。",
+     "hints": [
+      "先圈 NOT，再在每個選項旁邊畫 ○（有寫）或 ×（沒寫）。",
+      "每一句各說一件事：帳篷、洗澡、食物、生火。",
+      "選項裡有帳篷的有兩個。回到 Each tent has … 那句，看它說了帳篷的哪一件事。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  },
+  {
+   "key": "s19",
+   "tier": "basic",
+   "stem": "Bees do more than make honey. When they fly from flower to flower, they carry a yellow powder on their bodies, and this helps many plants produce fruit. Some farmers even rent boxes of bees in spring. Without bees, apples would be harder to grow.",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "stem": "Why do some farmers most likely rent bees?",
+     "options": {
+      "A": "To sell more honey.",
+      "B": "To keep birds away.",
+      "C": "To make the flowers smell sweet.",
+      "D": "To help their plants produce fruit."
+     },
+     "answer": "D",
+     "skills": [
+      "locate",
+      "inference"
+     ],
+     "est_p": 0.74,
+     "steps": [
+      "租蜜蜂那句的前一句說：蜜蜂幫助許多植物結果實。",
+      "後一句說：沒有蜜蜂，蘋果比較難種。",
+      "所以農夫租蜜蜂是為了讓植物結果實。"
+     ],
+     "option_notes": {
+      "A": "第一句說蜜蜂不只會做蜂蜜，後面談的是另一種用處，沒有說農夫要賣蜂蜜。",
+      "B": "文中沒有提到鳥。",
+      "C": "文中說蜜蜂帶著花粉飛，沒有說花的味道。",
+      "D": "前一句說蜜蜂能幫植物結果實，接著就說農夫租蜜蜂，理由在這裡。"
+     },
+     "mistake": "看到蜜蜂就想到蜂蜜，但第一句的 more than 表示重點在後面。",
+     "hints": [
+      "找到 rent boxes of bees 這句，再讀它的前一句和後一句。",
+      "理由不一定用 because 寫出來，前後句會告訴你。",
+      "後一句說沒有蜜蜂時，什麼會變難？反過來想農夫要什麼。"
+     ],
+     "check": "把四個選項逐一對照原文：正解指得出依據的句子，其他三個各有原文相反、只對到一小部分或沒有提到的地方。"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /**
- * 篩選題目：領域、單元、難度，交卷後多一個「沒拿滿分」。條件放在網址（?field=physics&unit=phy_newton&level=2&miss=1），
+ * 篩選題目：領域、主題、難度，交卷後多一個「沒拿滿分」。條件放在網址（?field=physics&unit=phy_newton&level=2&miss=1），
  * 重新整理、分享連結都還在。難度是本站詳解標的三級，非選擇題與沒有全國統計的分科測驗也有。
  */
 import {
@@ -79,7 +79,7 @@ export interface UnitGroup {
   units: { unit: string; name: string; count: number }[];
 }
 
-/** 單元 → 題數，依領域分組、照單元清單的順序；沒有題目的不列。 */
+/** 主題 → 題數，依領域分組、照主題清單的順序；沒有題目的不列。 */
 export function groupUnits(counts: Readonly<Record<string, number>>): UnitGroup[] {
   const out = new Map<ScienceField | 'common', UnitGroup['units']>();
   for (const [unit, name] of Object.entries(SCIENCE_UNIT_LABELS)) {

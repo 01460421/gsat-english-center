@@ -21,23 +21,31 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from science_common import PARSED, SOLUTIONS, SOLUTIONS_SCHEMA, Config, Report, finish_katex, print_reports, read_json  # noqa: E402
+from science_common import PARSED, SOLUTIONS, SOLUTIONS_SCHEMA, Config, Report, finish_katex, item_key, print_reports, read_json  # noqa: E402
 from validate_science_exam import check_text  # noqa: E402
 
 LEVELS = {"穩定基礎", "進階練習", "超越頂標"}
 SEVERITIES = {"resolved", "owner_review"}
 FORBIDDEN = re.compile(r"大考中心|考試中心|ceec|評分原則|參考答案|claude|anthropic|\bopus\b|\bsonnet\b|\bhaiku\b|gpt|gemini|openai", re.I)
 KEYS = {"no", "type", "key_idea", "steps", "options", "parts", "common_mistake", "difficulty", "check", "flags"}
+OPTIONAL = {"disputed"}  # 有爭議的選項，頁面在題目旁顯示
 
 
 def official(item):
-    return "".join(item["answer"]) if item["answer"] else None
+    """官方答案：「C」「BE」；兩種答案都給分是「A|B」，官方公布無答案是「*」；非選擇題 None。"""
+    key = item_key(item)
+    return None if key == "／" else key
+
+
+def same_answer(item, a, b):
+    """兩位解題者的答案相同，而且官方也給分（官方公布無答案時，兩人相同就算）。"""
+    return a == b and (official(item) == "*" or a in official(item).split("|"))
 
 
 def check_solution(r, x, it, jobs):
     at = f"第 {it['no']} 題"
-    if set(x) != KEYS:
-        r.err(f"{at}：欄位不對，缺 {sorted(KEYS - set(x))}，多 {sorted(set(x) - KEYS)}")
+    if set(x) - OPTIONAL != KEYS:
+        r.err(f"{at}：欄位不對，缺 {sorted(KEYS - set(x))}，多 {sorted(set(x) - KEYS - OPTIONAL)}")
         return
     if x["type"] != it["type"]:
         r.err(f"{at}：type {x['type']} 和試題 {it['type']} 不同")
@@ -86,20 +94,23 @@ def check_solution(r, x, it, jobs):
                 continue
             text(f"({k}) reason", o["reason"], 4)
         chosen = "".join(k for k, o in opts.items() if o.get("select") is True)
-        if chosen != official(it):
-            r.err(f"{at}：理由選的是 {chosen or '（無）'}，官方答案是 {official(it)}")
+        key = official(it)
+        if key != "*" and chosen not in key.split("|"):
+            r.err(f"{at}：理由選的是 {chosen or '（無）'}，官方答案是 {key}")
+        if ("|" in key or key == "*") and not x["flags"]:
+            r.err(f"{at}：官方公布這題無答案或好幾種答案都給分，要在 flags 說明原因")
     dif, p = x["difficulty"] or {}, (it.get("stats") or {}).get("P")
     if set(dif) != {"level", "official_p", "basis"} or dif["level"] not in LEVELS:
         r.err(f"{at}：difficulty 要有 level（{'、'.join(sorted(LEVELS))}）、official_p、basis")
     elif dif["official_p"] != p or dif["basis"] != ("本站估計" if p is None else "官方答對率"):
         r.err(f"{at}：official_p 應該是 {p}，basis 應該是「{'本站估計' if p is None else '官方答對率'}」")
     ck, flags = x["check"] or {}, x["flags"]
-    if set(ck) != {"official", "solver_a", "solver_b", "agree"} or not isinstance(ck["agree"], bool) or not ck["solver_a"] or not ck["solver_b"]:
+    if set(ck) - {"verified"} != {"official", "solver_a", "solver_b", "agree"} or not isinstance(ck["agree"], bool) or not ck["solver_a"] or not ck["solver_b"]:
         r.err(f"{at}：check 要有 official、solver_a、solver_b、agree")
         return
     if ck["official"] != official(it):
         r.err(f"{at}：check.official 應該是 {official(it)}")
-    if it["type"] != "constructed" and ck["agree"] != (ck["solver_a"] == ck["solver_b"] == official(it)):
+    if it["type"] != "constructed" and ck["agree"] != same_answer(it, ck["solver_a"], ck["solver_b"]):
         r.err(f"{at}：check.agree 和實際比對結果不同")
     if it["type"] == "constructed":
         for k in ("solver_a", "solver_b"):
@@ -114,6 +125,28 @@ def check_solution(r, x, it, jobs):
             text("flags", f.get("detail"), 4)
     if not ck["agree"] and not flags:
         r.err(f"{at}：解題結果不一致，要在 flags 說明")
+    if "verified" in ck and (ck["verified"] is not False or not flags):
+        r.err(f"{at}：check.verified 只在不能寫「已獨立驗算」時寫 false，並在 flags 說明原因")
+    if "disputed" in x:
+        check_disputed(r, at, x, it)
+
+
+def check_disputed(r, at, x, it):
+    """disputed：有爭議的選項代號，由小到大；要有 owner_review，而且不能漏掉解題者和官方不同的選項。"""
+    letters = x["disputed"]
+    if it["type"] == "constructed":
+        r.err(f"{at}：非選擇題不能有 disputed，其他可接受的答案寫在 parts 與 steps")
+        return
+    if not isinstance(letters, list) or not letters or any(k not in it["options"] for k in letters) or letters != sorted(set(letters)):
+        r.err(f"{at}：disputed 要列出選項代號，由小到大，不重複")
+        return
+    if not any(isinstance(f, dict) and f.get("severity") == "owner_review" for f in x["flags"]):
+        r.err(f"{at}：有 disputed 就要有一項 owner_review 的 flags")
+    key = official(it)
+    if key != "*" and "|" not in key:
+        differ = {k for s in ("solver_a", "solver_b") for k in it["options"] if (k in x["check"][s]) != (k in key)}
+        if differ - set(letters):
+            r.err(f"{at}：disputed 漏了解題結果和官方不同的選項 {sorted(differ - set(letters))}")
 
 
 def validate(sol, paper, name="", jobs=None, partial=False):

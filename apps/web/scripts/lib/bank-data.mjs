@@ -64,6 +64,7 @@ import { fileURLToPath } from 'node:url';
 import { BankSelectError, selectBankGroups } from '../../../../packages/shared/scripts/bank-select.mjs';
 import { questionSkills } from './bank-paper-skills.mjs';
 import { sourceRefText } from './item-sources.mjs';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊（輸出格式改了，版本才會跟著變）。 */
 export const BANK_DATA_SCRIPT = fileURLToPath(import.meta.url);
@@ -474,7 +475,7 @@ function readFactSheetReferences(file, at) {
   try {
     sheet = JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new BankDataError(`${at}：事實單不是合法的 JSON（${err instanceof Error ? err.message : String(err)}）`);
+    throw new BankDataError(`${at}：事實單不是合法的 JSON（${jsonProblem(err)}）`);
   }
   check(isObject(sheet) && Array.isArray(sheet.sources), `${at}：事實單沒有 sources 陣列`);
   /** @type {Set<unknown>} */

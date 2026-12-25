@@ -1,0 +1,888 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "context_meaning",
+ "overview": "這個單元練習兩件事：句子挖了一個空，能靠前後文推出該填什麼意思的字；文章裡遇到不認識的字，能靠前後文猜出它的意思。兩件事用的是同一套方法：找線索、先預測、再代回檢查。單字背得再多，考場上還是會遇到生字或熟字的新意思，所以這個能力整份考卷都用得到。",
+ "exam_focus": "看過 111–115 年試卷，這個能力出現在三個地方。(1) **詞彙題**：每年第 1–10 題，每題 1 分，都是一到兩句話挖一個空，四個選項詞性相同，所以要靠意思分勝負。五年平均答對率大約在 41%–57%；50 題裡有 10 題，選某個錯誤選項的人比選正解的人還多，其中不少題的選項翻成中文很接近，要靠搭配才分得開。(2) **閱讀測驗的字義題**：每題 2 分，問某個字「closest in meaning to」哪一個，或作者用某個說法是什麼意思；111、113、114 年各一題，115 年兩題，112 年沒有直接問字義的題目。另外，111 年第 42 題、112 年第 46 題要找出文中指同一樣東西的一組說法，也是靠上下文認字。(3) **混合題**：111、112、114 年都給一段英文解釋，要你從文章找出意思相同的單詞或片語，2 分；115 年改成問某個人用哪個片語描述店家的「uniqueness」。綜合測驗和文意選填也用到同樣的判斷，解題步驟另見那兩個單元。",
+ "prerequisites": [
+  "認得第 1–4 級的常用單字：線索字都看不懂就無從推起，先補單字",
+  "能找出句子的主詞、動詞、受詞（不熟的先看「句子結構」單元）",
+  "能從空格位置判斷要名詞、動詞、形容詞還是副詞（不熟的先看「詞性與字形變化」單元）",
+  "認得 although、while、because、so … that 等連接詞（不熟的先看「轉折詞與連貫」單元）"
+ ],
+ "skills": [
+  {
+   "id": "predict",
+   "name": "先預測再看選項"
+  },
+  {
+   "id": "definition",
+   "name": "用定義、改寫與舉例線索"
+  },
+  {
+   "id": "contrast",
+   "name": "用對比與轉折線索"
+  },
+  {
+   "id": "cause",
+   "name": "用因果與結果線索"
+  },
+  {
+   "id": "polarity",
+   "name": "判斷正負方向與程度"
+  },
+  {
+   "id": "fit",
+   "name": "檢查主詞、受詞與搭配"
+  },
+  {
+   "id": "near_syn",
+   "name": "分辨中文相近的選項"
+  },
+  {
+   "id": "polysemy",
+   "name": "認出熟字的新意思"
+  },
+  {
+   "id": "word_parts",
+   "name": "用字根字首當旁證"
+  },
+  {
+   "id": "figurative",
+   "name": "推出片語與比喻的意思"
+  },
+  {
+   "id": "substitute",
+   "name": "把選項代回文章驗證"
+  },
+  {
+   "id": "locate",
+   "name": "由英文解釋找回文章中的字"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "五步驟：先預測，再看選項",
+   "body": "先看選項，腦袋會被四個中文意思牽著走，每個都覺得「好像可以」。**把選項遮住，自己先填一個中文詞**，再打開選項找最接近的。預測不必漂亮，只要方向對：變多或變少、好或壞、人或物。",
+   "points": [
+    "預測填不出來，代表線索還沒找到，回去再讀一次，不要急著看選項。",
+    "打開選項後，不認識的字先留著。如果認識的三個都不合，剩下那個就是答案。",
+    "最後一定要代回去，把整句話讀完。",
+    "卡住時的捷徑：只看空格和它旁邊的名詞、介系詞，常能先刪掉一兩個。還是選不出來就先做記號往下寫，一題 1 分，不要占掉閱讀的時間。"
+   ],
+   "skill": "predict",
+   "figure": {
+    "src": "figures/context_meaning/f1.svg",
+    "alt": "流程圖：遮住選項、圈出線索、自己填一個詞、打開選項、代回檢查，共五步"
+   },
+   "table": {
+    "head": [
+     "做錯以後：錯在哪",
+     "怎麼看出來",
+     "下次怎麼做"
+    ],
+    "rows": [
+     [
+      "沒找到線索",
+      "說不出是哪幾個字讓你選這個答案",
+      "讀到句點，先圈線索再打開選項"
+     ],
+     [
+      "方向反了",
+      "你選的字和正解意思相反",
+      "先圈 but、unlike、no longer 這類字"
+     ],
+     [
+      "程度不對",
+      "方向相同，但你選的字太強或太弱",
+      "找數字和細節：還剩多少？多嚴重？"
+     ],
+     [
+      "中文通、英文不配",
+      "兩個字的中文幾乎一樣",
+      "把空格和名詞縮成短語，記一個常見搭配"
+     ],
+     [
+      "字不認識，或只認得一個意思",
+      "查字典才知道正解的意思",
+      "連同例句記下來；熟字要另外記新意思"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "線索有六類，先問自己是哪一類",
+   "body": "題目的句子通常會留下線索，讓四個選項裡只有一個最合理。讀完句子先問：**是哪幾個字讓我知道空格的意思？**指得出來，才算有根據。\n圖中示範一題：Unlike most of his classmates, who spend every cent they get, Leo is quite ______; he has already saved enough to buy a bicycle.（Leo 的同學拿到多少花多少，他卻已經存到買腳踏車的錢。）選項是 (A) generous (B) thrifty (C) wealthy (D) greedy：Unlike 說明方向相反，分號後面再用事實確認，兩個線索都指向「省錢」，所以選 thrifty（節儉的）。",
+   "points": [
+    "一句裡常有兩個線索，兩個都要符合。",
+    "線索可能在空格後面，甚至在下一句，所以一定要讀到句點。",
+    "選 generous（大方）的人看到「花錢」就想到大方，沒看到 Unlike 說 Leo 和愛花錢的同學相反。",
+    "選 wealthy（富有）的人只看到「有錢買腳踏車」，但那筆錢是存來的，句子沒有說他家裡有錢。",
+    "選 greedy（貪心）的人只抓到「和錢有關」，但存錢不等於貪心。"
+   ],
+   "skill": "predict",
+   "figure": {
+    "src": "figures/context_meaning/f2.svg",
+    "alt": "例句 Unlike most of his classmates 一句，標出三處線索，並說明每處線索指向的方向"
+   },
+   "table": {
+    "head": [
+     "線索",
+     "信號",
+     "例句（粗體字的意思可以推出來）"
+    ],
+    "rows": [
+     [
+      "定義、改寫",
+      "that is、or、破折號、同位語",
+      "The talk was **tedious**—that is, so long and dull that people fell asleep.（這場演講冗長乏味，也就是又長又悶，聽到有人睡著。）"
+     ],
+     [
+      "舉例",
+      "such as、for example、including",
+      "**Perishable** foods, such as milk and fresh fish, must be kept cold.（牛奶、鮮魚這類容易腐壞的食物要冷藏。）"
+     ],
+     [
+      "對比",
+      "but、unlike、while、although",
+      "Unlike his talkative sister, Ray is **reserved** and seldom speaks in class.（Ray 不像愛講話的姊妹，他話少內向，上課很少開口。）"
+     ],
+     [
+      "因果",
+      "because、so … that、as a result",
+      "The path was so **slippery** that three hikers fell within ten minutes.（小路太滑，十分鐘內就有三個登山客跌倒。）"
+     ],
+     [
+      "補充說明",
+      "分號、冒號、下一句",
+      "The crowd was **orderly**; no one pushed, and no one shouted.（人群很守秩序，沒有人推擠，也沒有人大叫。）"
+     ],
+     [
+      "常識情境",
+      "人、地、動作的細節",
+      "Grandpa **squinted** at the tiny print on the medicine bottle.（爺爺瞇著眼看藥瓶上的小字。）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "定義、改寫與舉例：答案就寫在旁邊",
+   "body": "作者怕讀者不懂，會馬上換一種說法。看到破折號（—）、逗號夾住的一段、that is、in other words、or，就往旁邊讀，那一段就是解釋。",
+   "points": [
+    "同位語（緊跟在名詞後面、用逗號隔開的說明）：The **curator**, the person in charge of the museum’s collection, showed us around.（館長、策展人）",
+    "or 可能是「也就是」：**Hypertension**, or high blood pressure, often has no early signs.（高血壓）前後有逗號、說的是同一件事時，or 不是「或者」。",
+    "舉例要找共同點：hammers, drills, and saws 的共同點是「工具」，不是「危險」。"
+   ],
+   "skill": "definition",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "先定方向：同方向還是反方向",
+   "body": "連接詞決定空格的方向。**先判斷方向，再談意思**：方向錯了，字義再像也不對。反轉方向的不只有 but，否定詞、時間對照、「看起來和其實不同」也會。",
+   "points": [
+    "同方向：線索是壞的，空格也偏壞。",
+    "反方向：線索是壞的，空格就偏好。",
+    "while 有兩個意思：「當……的時候」和「然而」。兩邊在比較兩個人或兩件事時，是「然而」。",
+    "否定字：hardly、rarely、barely、no longer、far from。The new rule is **far from** popular＝不受歡迎。",
+    "時間對照：once … now、used to、at first … later。",
+    "長得像、意思相反：**anything but** ＝「一點也不」，**nothing but** ＝「只有、不過是」。The trip was anything but cheap. 是「一點也不便宜」。",
+    "冒號、破折號後面多半是同方向的說明。分號（;）常是說明，也可能把兩件相反的事並排，例如 Tom loves crowds; his brother avoids them. 要讀內容再決定。",
+    "表面與實際：supposedly、seemingly、turned out to。前面說的往往不是真的。in fact 要看前文：前面說「看似、據說」時是反轉，否則常只是加強同一個意思。",
+    "兩個反轉會抵消：Although the exam was **not** easy, most students found it **manageable**（應付得來的）. 「不容易」再轉一次，空格偏正面。"
+   ],
+   "skill": "contrast",
+   "figure": {
+    "src": "figures/context_meaning/f4.svg",
+    "alt": "兩格對照：because、so 等詞讓空格和線索同方向；although、but 等詞讓空格和線索相反，各附一句例句"
+   },
+   "table": null
+  },
+  {
+   "title": "因果線索：從結果倒推原因",
+   "body": "so … that、because、as a result 等都能把「原因」和「結果」接起來。結果寫得很具體時，倒推回去就知道空格要多強、往哪個方向。",
+   "points": [
+    "The soup was so ______ that Amy drank three glasses of water.（湯太……，Amy 喝了三杯水。）結果是口渴，倒推：太鹹（salty）或太辣（spicy）。",
+    "兩個都通時，考題會多給一個線索，例如 the cook must have dropped the whole salt jar in（廚師一定把整罐鹽倒進去了），答案就只剩 salty。**沒有讀完就選，等於少用一個線索。**"
+   ],
+   "skill": "cause",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "正負與程度：同方向還要夠力",
+   "body": "方向對了，還要看強弱。「變少」有 decrease（減少）、plunge（暴跌）、disappear（消失），句子裡的數字和細節會決定用哪一個。",
+   "points": [
+    "還剩一些，就不能選「消失、完全、從不」這類說死的字。",
+    "even、barely、only 常用來提示程度。",
+    "考「字義最接近」時，錯誤選項常常是方向相同、程度太強的字。"
+   ],
+   "skill": "polarity",
+   "figure": null,
+   "table": {
+    "head": [
+     "較弱",
+     "較強",
+     "用強的那個字需要的線索"
+    ],
+    "rows": [
+     [
+      "dislike 不喜歡",
+      "detest 痛恨",
+      "連提到都受不了"
+     ],
+     [
+      "surprised 驚訝",
+      "stunned 震驚",
+      "說不出話來"
+     ],
+     [
+      "damaged 受損",
+      "destroyed 摧毀",
+      "整個重蓋，無法修復"
+     ],
+     [
+      "cool 涼",
+      "freezing 極冷",
+      "結冰、手腳失去知覺"
+     ],
+     [
+      "decrease 減少",
+      "plunge 暴跌",
+      "短時間內掉了一大半"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "中文翻得通，不代表英文能用",
+   "body": "這是詞彙題最大的失分來源。中文一個「提供」「嚴重」「空的」，英文分成好幾個字，各有自己的搭配對象。圖中三題，選橘色錯誤選項的人都比選正解的人多。",
+   "points": [
+    "113 年第 8 題：contain 是「裡面裝有」，裝的是成分或東西；旅館「保證有、帶來」好服務，用 promise。",
+    "114 年第 9 題：address 是「對……演講」或「處理」；句中說的是總統用「出席」讓典禮增光，用 grace。",
+    "115 年第 10 題：harsh 修飾批評、懲罰、天氣；「深切的憂慮」說 grave concerns。",
+    "112 年第 4 題考貨架空了：bare 28%、blank 31%、hollow 30%，三個中文都是「空的」。架上沒有東西用 bare。",
+    "有些題線索不多，考的是固定說法，例如 stand the test of time（經得起時間考驗，113 年第 5 題）、elbow one’s way（用手肘擠過去，115 年第 9 題）。這種題推理只能刪選項，沒背過就要去補「搭配詞與片語」單元。"
+   ],
+   "skill": "near_syn",
+   "figure": {
+    "src": "figures/context_meaning/f3.svg",
+    "alt": "三題詞彙題各選項的選答率長條圖：113 年第 8 題、114 年第 9 題、115 年第 10 題，每題最多人選的都是錯誤選項"
+   },
+   "table": null
+  },
+  {
+   "title": "常混淆的近義字：用「配什麼」來分",
+   "body": "搭配就是英文裡習慣放在一起用的字。背單字時不要只記中文，要記**一個常一起出現的字**。",
+   "points": [
+    "猶豫時不要問「中文通不通」，要問「這個字我看過它配什麼」。"
+   ],
+   "skill": "near_syn",
+   "figure": null,
+   "table": {
+    "head": [
+     "中文",
+     "英文與常見搭配"
+    ],
+    "rows": [
+     [
+      "空的",
+      "a **blank** page（沒寫字）／**bare** walls（沒有掛東西、沒有遮蓋）／a **hollow** tree（中間是空的）／a **vacant** seat（沒人用）"
+     ],
+     [
+      "微弱、模糊",
+      "a **faint** sound（聽不太到）／a **vague** answer（說得不清楚）／**blurred** vision（看不清楚）"
+     ],
+     [
+      "重的、嚴重的",
+      "**heavy** traffic／a **severe** drought／**harsh** criticism／a **grave** mistake"
+     ],
+     [
+      "提供、給",
+      "**offer** help（主動提出）／**provide** food for sb.（供應）／**supply** electricity to a city（持續供應）"
+     ],
+     [
+      "原本的、最初的",
+      "the **original** plan（原來那一個）／the **initial** cost（一開始的）"
+     ],
+     [
+      "拒絕",
+      "**refuse** to answer／**reject** a proposal／**decline** an invitation（婉拒）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "檢查主詞和受詞：誰對什麼做這件事",
+   "body": "動詞題代回去時，把它縮成「誰＋動詞＋什麼」。形容詞題縮成「形容詞＋名詞」。句子變短，不合的地方就看得出來。",
+   "points": [
+    "長句 The museum, which reopened last May, ______ over ten thousand visitors a week. 縮成 the museum ______ visitors：attracts（吸引）可以，invents（發明）不行。",
+    "主詞也會刪選項：The meeting **lasted** two hours. 不能用 spent，因為 spend 時間的要是人，會議不會「花」時間。",
+    "115 年第 6 題，害羞的男孩「______ the thought of 上台演講」：選 stresses 的有 30%，比正解 dreads（害怕）的 29% 還多。stress 會讓人想到「壓力」，但 stress the thought 是「強調這個想法」，意思不通。",
+    "介系詞也是線索：空格後是 with 時，provide（provide sb. with sth.）就比 offer 合理。",
+    "副詞題看它修飾誰：potentially dangerous 是「可能有危險」，不是「很危險」。"
+   ],
+   "skill": "fit",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "熟字生義：最簡單的字最危險",
+   "body": "看到認識的字卻覺得句子怪，**先懷疑它有別的意思**，不要硬翻。近年詞彙題的正解有不少是這種字：counter（112 年），due、stand、credit（113 年），produce、grace（114 年），tight、elbow、grave（115 年）。",
+   "points": [
+    "最快的線索是詞性：平常當名詞的字出現在動詞的位置，意思就變了。",
+    "同一套方法：先遮住這個字，用上下文填中文，再回頭想它為什麼有這個意思。"
+   ],
+   "skill": "polysemy",
+   "figure": null,
+   "table": {
+    "head": [
+     "字",
+     "熟悉的意思",
+     "考試會用的意思與例句"
+    ],
+    "rows": [
+     [
+      "address",
+      "地址",
+      "處理：The city must **address** the shortage of clean water.（市府必須處理缺乏乾淨用水的問題。）"
+     ],
+     [
+      "observe",
+      "觀察",
+      "遵守、過（節日）：Visitors must **observe** the rules of the temple.（參觀者必須遵守廟裡的規定。）"
+     ],
+     [
+      "due",
+      "到期的",
+      "預定到達的：The train is **due** at 6:15.（火車預定 6:15 到。）"
+     ],
+     [
+      "stand",
+      "站",
+      "忍受、經得起：Few houses could **stand** such a strong earthquake.（很少房子經得起那麼強的地震。）"
+     ],
+     [
+      "credit",
+      "信用、學分",
+      "功勞、讚許：Give Amy **credit** for the idea.（這個點子要歸功於 Amy。）"
+     ],
+     [
+      "produce",
+      "生產",
+      "農產品（名詞）：This shop sells fresh local **produce**.（這家店賣新鮮的在地農產品。）"
+     ],
+     [
+      "grave",
+      "墳墓",
+      "嚴重的：The driver made a **grave** mistake.（司機犯了嚴重的錯。）"
+     ],
+     [
+      "counter",
+      "櫃臺",
+      "反駁、對抗：She **countered** his argument with facts.（她用事實反駁他的論點。）"
+     ],
+     [
+      "yield",
+      "產出",
+      "讓步、讓路：Drivers must **yield** to people crossing the street.（駕駛必須禮讓過馬路的人。）"
+     ],
+     [
+      "novel",
+      "小說",
+      "新奇的：He found a **novel** way to reuse old tires.（他想出重複利用舊輪胎的新奇方法。）"
+     ],
+     [
+      "accommodate",
+      "提供住宿",
+      "容納、配合需要：The hall can **accommodate** 300 guests.（大廳可容納 300 位賓客。）"
+     ],
+     [
+      "circulate",
+      "循環",
+      "流傳、流通：A false story began to **circulate** at school.（一個不實的說法開始在學校流傳。）"
+     ],
+     [
+      "witness",
+      "目擊者",
+      "見證（主詞可以是時代或地方）：The 1990s **witnessed** the rise of the Internet.（1990 年代見證了網路的興起。）"
+     ],
+     [
+      "draft",
+      "一陣冷風、徵兵",
+      "草稿：She changed the ending in her second **draft**.（她在第二版草稿改了結局。）"
+     ],
+     [
+      "agreeable",
+      "同意的",
+      "好相處的、宜人的：Our new neighbor is quiet and **agreeable**.（新鄰居安靜又好相處。）"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "字根字首是旁證，不是證據",
+   "body": "字首可以幫你決定方向，但**一定要用上下文確認**。111 年第 45 題問 replicated，四個選項全部以 re- 開頭，只靠字首分不出來。",
+   "points": [
+    "較可靠：in-／im-／un-／dis-（不）、mis-（錯誤地）、over-（過度）、-less（沒有）、-able（可以被……的）。",
+    "有例外：**invaluable** 是「非常寶貴」（價值高到無法估計），不是「沒有價值」；**indifferent** 是「冷漠、不在乎」，不是「沒有不同」；**priceless** 是「無價、極珍貴」。",
+    "正確順序：先用上下文預測，再看字首合不合。"
+   ],
+   "skill": "word_parts",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "片語與比喻：照字面讀不通，就看結果",
+   "body": "比喻考的不是背過沒有，而是能不能看懂前後的事情。先把片語遮住，問：**發生了什麼事？作者的態度是好是壞？**113 年的 a lightbulb moment、115 年的 exacerbated the situation 都能這樣推；115 年那題連選項都是慣用語。",
+   "points": [
+    "照字面翻的選項通常是陷阱。",
+    "The two sisters are poles apart: one saves every coin, and the other spends without thinking. 一個每塊錢都存，一個花錢不想，冒號後面說兩人完全不同，所以 poles apart＝截然不同。",
+    "He **cut corners** by using cheap paint, and the wall began to peel within a month.（他用便宜的油漆，牆不到一個月就開始剝落。）結果不好，所以是「偷工減料」。"
+   ],
+   "skill": "figurative",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "閱讀字義題：把選項代回去",
+   "body": "問 closest in meaning 時，題目問的是**這個字在這篇文章裡**的意思，不是字典的第一個意思。",
+   "points": [
+    "找到那個字，讀它的前一句、本句、後一句。線索還是不夠，就把整段讀完。",
+    "遮住它，用中文填一個詞。",
+    "把四個選項逐一代回，前後都要通。只有「和文章主題有關」還不夠。",
+    "115 年第 45 題的 a blip 要靠下一句才推得出來。文章談地圖「北方朝上」的習慣，下一句說我們現在又回到古代的做法，可見這個習慣只是一時的，答案是 A temporary state。這題答對率 39%。",
+    "less A and more B 是「與其說是 A，不如說是 B」；little more than 是「只不過是」。這類說法會直接透露作者的態度。"
+   ],
+   "skill": "substitute",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "混合題：由英文解釋找回文章的字",
+   "body": "給你一段英文解釋，要你從文章抄出意思相同的字。關鍵是**解釋的寫法會透露詞性**。",
+   "points": [
+    "解釋以 a place、a person、protection 等名詞開頭→找名詞；以 to V、V-ing 開頭→找動詞；以 having、willing、able 開頭→多半找形容詞。",
+    "看題目要 word（一個單詞）還是 phrase（片語），多抄少抄都不行。",
+    "看清楚指定的範圍：某一段、某個人的話。",
+    "照抄原文的拼法；只有題目說要「作適當的字形變化」時才改字形。"
+   ],
+   "skill": "locate",
+   "figure": null,
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "that is / in other words",
+   "formula": null,
+   "meaning": "也就是說；後面是前面那個字的白話解釋",
+   "condition": "線索和空格同方向"
+  },
+  {
+   "term": "X, or Y,",
+   "formula": null,
+   "meaning": "X，也就是 Y（用逗號隔開，介紹同一樣東西的另一個名稱）",
+   "condition": "沒有逗號、列出兩個選擇時才是「或者」"
+  },
+  {
+   "term": "such as / including",
+   "formula": null,
+   "meaning": "例如、包括；從例子的共同點推出類別",
+   "condition": "要找全部例子都有的特點，不能只看一個"
+  },
+  {
+   "term": "unlike / while / whereas",
+   "formula": null,
+   "meaning": "不像……／然而；兩邊的情形相反",
+   "condition": "while 也可能是「當……時」，看兩邊是不是在對比"
+  },
+  {
+   "term": "although / despite",
+   "formula": null,
+   "meaning": "雖然、儘管；和主要子句的結果相反",
+   "condition": "although 後接子句，despite 後接名詞或 V-ing"
+  },
+  {
+   "term": "so … that / such … that",
+   "formula": null,
+   "meaning": "如此……以至於；從 that 後的結果倒推空格的程度",
+   "condition": "結果愈誇張，空格的字要愈強"
+  },
+  {
+   "term": "instead of / rather than",
+   "formula": null,
+   "meaning": "而不是；前後兩件事只取一件",
+   "condition": "空格常和被取代的那件事相反或不同"
+  },
+  {
+   "term": "no longer / once … now",
+   "formula": null,
+   "meaning": "不再／以前……現在；過去和現在相反",
+   "condition": "先分清楚空格說的是過去還是現在"
+  },
+  {
+   "term": "hardly / barely / rarely",
+   "formula": null,
+   "meaning": "hardly 幾乎不；barely 勉強、差一點就不；rarely 很少",
+   "condition": "字面沒有 not，意思偏否定；111 年第 7 題就用 barely 接空格"
+  },
+  {
+   "term": "supposedly / seemingly",
+   "formula": null,
+   "meaning": "據說、看似；暗示實際上可能不是這樣",
+   "condition": "112 年第 10 題的正解就是 supposedly"
+  },
+  {
+   "term": "turn out (to be)",
+   "formula": null,
+   "meaning": "結果是、後來發現是",
+   "condition": "前面的想法常和後面的事實不同"
+  },
+  {
+   "term": "closest in meaning to",
+   "formula": null,
+   "meaning": "和……意思最接近",
+   "condition": "問的是文章裡的意思，要代回去檢查"
+  },
+  {
+   "term": "pay off",
+   "formula": null,
+   "meaning": "（努力、計畫）有了好結果",
+   "condition": "也可以是「還清（債務）」，看受詞與上下文"
+  },
+  {
+   "term": "give rise to / bring about",
+   "formula": null,
+   "meaning": "引起、造成",
+   "condition": "後面接結果；和 result from（由……造成）方向相反"
+  },
+  {
+   "term": "in short supply",
+   "formula": null,
+   "meaning": "供應不足、短缺",
+   "condition": "short 在這裡是「不夠」，不是「短的」"
+  },
+  {
+   "term": "invaluable / priceless",
+   "formula": null,
+   "meaning": "非常寶貴的",
+   "condition": "有否定的字首或字尾，意思卻是「價值極高」"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "【定義線索】The guide explained that the vase was extremely ______; even a light touch could break it into pieces.\n(A) fragile　(B) ancient　(C) valuable　(D) decorative",
+   "figure": null,
+   "steps": [
+    "遮住選項。分號後面說「輕輕一碰就會碎」，這是在解釋空格。",
+    "預測：「容易破的」。打開選項，fragile（易碎的）最接近。",
+    "(B) ancient（古老的）：看到 guide、vase 就想到博物館古物的人會選，但「古老」不能解釋「一碰就碎」。",
+    "(C) valuable（貴重的）：把「不能碰」想成「因為很貴」。句子說的是會破，不是會賠錢。",
+    "(D) decorative（裝飾用的）：只想到花瓶的用途，和分號後面無關。",
+    "句意：導覽員說這個花瓶非常易碎，輕輕一碰就可能碎掉。"
+   ],
+   "answer": "(A) fragile",
+   "takeaway": "分號後面常是空格的說明。四個選項都能形容花瓶，只有一個能接上後半句。",
+   "skill": "definition"
+  },
+  {
+   "stem": "【對比線索】Although the twins look exactly alike, their personalities are ______: one loves noisy parties, while the other would rather stay home with a book.\n(A) similar　(B) contrasting　(C) pleasant　(D) stable",
+   "figure": null,
+   "steps": [
+    "Although 表示方向相反：長得像→個性不像。",
+    "冒號後面用 while 列出兩個人的不同，再次確認。預測：「不一樣的」。",
+    "(B) contrasting（截然不同的）符合兩個線索。",
+    "(A) similar（相似的）：只看到 look exactly alike，漏看 Although。",
+    "(C) pleasant（討人喜歡的）：把題目當成一般的個性描述，沒有用到任何線索。",
+    "(D) stable（穩定的）：覺得可以形容個性就選，但冒號後面沒有提到情緒穩不穩定。",
+    "句意：這對雙胞胎雖然長得一模一樣，個性卻截然不同：一個愛熱鬧的派對，另一個寧可在家看書。"
+   ],
+   "answer": "(B) contrasting",
+   "takeaway": "先圈出 Although，再決定方向。沒有用到線索的選項，再通順也不是答案。",
+   "skill": "contrast"
+  },
+  {
+   "stem": "【因果線索】After three months without rain, the reservoir had ______ to a muddy pool, so the city began to limit water use.\n(A) expanded　(B) flowed　(C) shrunk　(D) leaked",
+   "figure": null,
+   "steps": [
+    "原因：三個月沒下雨。結果：剩一個泥水池、開始限水。",
+    "預測：「變小」。縮成短句：the reservoir had ______ to a pool。",
+    "(C) shrunk（縮小，shrink 的過去分詞）加 to，表示縮小到什麼程度，正確。",
+    "(A) expanded（擴大）：認得這個字和「大小」有關，但方向相反。",
+    "(B) flowed（流動）：看到水就想到「流」。水庫本身不會流走，流的是水。",
+    "(D) leaked（漏）：把水變少想成漏水。題目的原因是沒下雨，而且 leak to 不能表示「縮小成」。",
+    "句意：三個月沒下雨，水庫縮小成一個泥水池，所以市府開始限水。"
+   ],
+   "answer": "(C) shrunk",
+   "takeaway": "原因、結果、介系詞 to 三個線索一起看，才能排除同樣和水有關的字。",
+   "skill": "cause"
+  },
+  {
+   "stem": "【近義字】From the bottom of the dry well came a ______ voice calling for help; the rescuers had to hold their breath to hear it.\n(A) vague　(B) scarce　(C) minor　(D) faint",
+   "figure": null,
+   "steps": [
+    "分號後面：要屏住呼吸才聽得到。預測：「很小聲的」。",
+    "四個選項中文都有「少、小、不清楚」的感覺，要看哪一個能配 voice。",
+    "(D) faint（微弱的）常配 sound、voice、smell、light，正確。",
+    "(A) vague（含糊的）：把「聽不清楚」和「說得不清楚」混在一起。vague 形容答案、記憶、概念。",
+    "(B) scarce（稀少的）：想成「微少」。scarce 指數量不足，例如 water is scarce。",
+    "(C) minor（次要的、輕微的）：想成「小的」。minor 形容問題、受傷、角色的重要程度，不形容音量。",
+    "句意：枯井底下傳來微弱的呼救聲，救難人員得屏住呼吸才聽得到。"
+   ],
+   "answer": "(D) faint",
+   "takeaway": "中文都通時，把空格和名詞單獨拿出來：a ______ voice，問自己看過哪一個。",
+   "skill": "near_syn"
+  },
+  {
+   "stem": "【熟字生義】Even after ten years abroad, Lin’s family still ______ the custom of not sweeping the floor on Lunar New Year’s Day.\n(A) watches　(B) observes　(C) notices　(D) examines",
+   "figure": null,
+   "steps": [
+    "Even after ten years abroad 和 still：過了很久還是一樣。預測：「保持、遵守」。",
+    "受詞是 the custom（習俗），縮成 observe the custom。",
+    "(B) observe 除了「觀察」，還有「遵守（規定、習俗）、慶祝（節日）」的意思，正確。",
+    "(A) watches（看著）：以為 observe 只有「觀察」的意思，就覺得 watch 也一樣可以。但看著習俗不等於照著做。",
+    "(C) notices（注意到）：注意到習俗，不能說明十年來怎麼做。",
+    "(D) examines（檢查、研究）：把這家人當成在研究習俗，句子沒有這個意思。",
+    "句意：即使在國外住了十年，Lin 一家仍遵守大年初一不掃地的習俗。"
+   ],
+   "answer": "(B) observes",
+   "takeaway": "如果每個選項用熟悉的意思都怪怪的，就想想哪一個字還有別的意思。",
+   "skill": "polysemy"
+  },
+  {
+   "stem": "【隱藏的轉折】The ______ simple puzzle turned out to be a nightmare: three math teachers worked on it all afternoon and still could not solve it.\n(A) extremely　(B) equally　(C) frequently　(D) seemingly",
+   "figure": null,
+   "steps": [
+    "turned out to 表示「結果發現」，冒號後面說三位數學老師花了一個下午還解不出來。",
+    "所以「簡單」不是真的。空格要讓 simple 變成「看起來簡單」。預測：「看似」。",
+    "(D) seemingly（看似、表面上）暗示和事實不同，正確。",
+    "(A) extremely（極度地）：看到 simple 就想加強語氣，但這等於承認題目真的很簡單，和後面矛盾。",
+    "(B) equally（同樣地）：想成「一樣簡單」。句子只提到一道謎題，沒有另一個可以比較的東西。",
+    "(C) frequently（經常地）：frequently 說的是次數；謎題的難度不會「經常簡單」，後面也沒有提到頻率。",
+    "句意：看似簡單的謎題結果是一場惡夢，三位數學老師花了一個下午還是解不出來。"
+   ],
+   "answer": "(D) seemingly",
+   "takeaway": "看到 turned out 時，前面的說法常常是假象。副詞題要問：它讓後面的字變成什麼意思？",
+   "skill": "contrast"
+  },
+  {
+   "stem": "【閱讀字義題，內容為假設情境】\nFor decades, the Riverside Cinema was the place to be on a Saturday night. Tickets sold out by noon, and latecomers had to stand at the back. Then came home video and, later, streaming services. Audiences **dwindled** year after year; by 2019, the manager was sometimes showing a film to three people in a hall built for five hundred. Rather than close its doors, the cinema turned half of its seats into a café and invited film lovers to choose the weekly program. The gamble paid off: last winter, the line once again reached the street corner.\n\nWhich of the following is closest in meaning to “dwindled”?\n(A) Complained.　(B) Disappeared.　(C) Decreased.　(D) Wandered.",
+   "figure": null,
+   "steps": [
+    "讀前後句：以前票中午就賣完；影片和串流出現後，到 2019 年有時只剩三個人看。",
+    "year after year 表示一年一年慢慢變化。遮住 dwindled，填「愈來愈少」。",
+    "(C) Decreased（減少）代回去通順，正確。",
+    "(A) Complained（抱怨）：知道是壞事，就猜觀眾不高興，但沒有任何句子說觀眾抱怨。",
+    "(B) Disappeared（消失）：方向對、程度太強。還有三個人在看，而且一次消失就不會「一年又一年」。",
+    "(D) Wandered（閒逛、徘徊）：只因為字形和 dwindled 有點像，或想成觀眾跑去別的地方。",
+    "文章大意：老戲院曾經場場客滿，影片和串流出現後觀眾逐年減少；它把一半座位改成咖啡館、讓影迷選片，去年冬天又大排長龍。"
+   ],
+   "answer": "(C) Decreased.",
+   "takeaway": "方向相同時比程度：還剩三個人，就不是「消失」。",
+   "skill": "substitute"
+  },
+  {
+   "stem": "【混合題型，內容為假設情境】\nMei: I took my grandmother’s radio to the monthly repair café. A retired engineer fixed it in an hour and refused to take a single dollar. What surprised me most was how patient he was with my endless questions.\nJason: I used to throw things away the moment they stopped working. Now I bring them here first. My fan turned out to need nothing but a new screw! The volunteers are generous with their time, and they never make beginners feel foolish.\n\n(1) Which **word** in Jason’s post means “willing to give more than is usual or expected”?\n(2) Which **phrase** in Jason’s post means “as soon as”?",
+   "figure": null,
+   "steps": [
+    "第 (1) 題：解釋的意思是「願意給得比一般或預期的多」，以 willing 開頭，要找形容詞；範圍是 Jason 的留言，只能寫一個字。",
+    "Jason 用的形容詞有 new、generous、foolish。志工願意付出很多時間，意思是「大方、慷慨」→ generous。",
+    "寫 patient 的人看錯範圍，那是 Mei 的留言，而且意思是「有耐心」。寫 volunteers 的人只想到「願意付出的人」，但它是名詞，和 willing 開頭的解釋詞性不合。",
+    "第 (2) 題：as soon as（一……就……）後面接句子。Jason 說東西「一壞就丟」：the moment they stopped working → the moment。",
+    "第 (2) 題寫 used to 的人只抓到「和時間有關」；used to 是「以前常常」，代回去不通。",
+    "Jason 那段的大意：以前東西一壞就丟，現在會先拿來這裡修；電風扇原來只需要一顆新螺絲（nothing but＝只有）。志工很願意付出時間，也不會讓新手覺得自己很笨。"
+   ],
+   "answer": "(1) generous　(2) the moment",
+   "takeaway": "先看解釋的詞性，再看指定範圍，最後代回去：throw things away as soon as they stopped working，意思不變。",
+   "skill": "locate"
+  },
+  {
+   "stem": "【片語與作者態度，較難；內容為假設情境】\nLast spring, a clothing chain announced that every one of its stores would collect used clothes for recycling. The bright green boxes by the entrance drew praise from reporters and shoppers alike. A year later, a student group asked where the clothes had gone. Less than two percent had been turned into new cloth; most of the rest had been shipped abroad and dumped. Meanwhile, the chain was putting out more new designs each month than ever before. The boxes, the students concluded, were little more than **window dressing**. What was needed, they wrote, was a promise to produce less.\n\nWhat do the students mean by “window dressing”?\n(A) A small step in the right direction.　(B) An effort made mainly for show.　(C) A display that helps sell clothes.　(D) A plan announced too late.",
+   "figure": null,
+   "steps": [
+    "先定態度。little more than 是「只不過是」，下一句又說真正需要的是別的做法，所以學生的評價是負面的。",
+    "再找為什麼負面：箱子漂亮又受稱讚，但回收成新布的不到 2%，公司推出的新款還比以前多。表面好看，實際沒有改變。",
+    "遮住 window dressing，填「做做樣子」。答案 (B) 主要是做給人看的。",
+    "(A) 朝正確方向的一小步：只看到「不到 2% 也算有做」。但這是肯定的評價，和 little more than 的口氣不合；而且新款愈出愈多，方向並沒有變對。",
+    "(C) 幫助賣衣服的陳列：把 window 和 dressing 照字面想成櫥窗、服裝。短文沒有說箱子讓衣服賣得更好，學生不滿的是沒有真的減少浪費。",
+    "(D) 太晚宣布的計畫：看到 A year later 就想到「太晚」。那是學生去追問的時間，沒有人批評宣布得晚。",
+    "文章大意：服飾連鎖店設箱回收舊衣，受到稱讚；一年後學生發現衣服大多運到國外丟棄，公司新款反而更多，所以認為箱子只是做樣子，真正該做的是少生產。"
+   ],
+   "answer": "(B) An effort made mainly for show.",
+   "takeaway": "難的片語題，線索分散在好幾句。先用 little more than 這類說法判斷作者態度，再找「表面」和「實際」差在哪裡。",
+   "skill": "figurative"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "四個選項都先翻成中文，哪個最順就選哪個。",
+   "why": "中文一個詞常對到好幾個英文字，所以錯誤選項翻起來也順。113 年第 8 題說旅館「帶來」好服務，有 58% 的人選 contains，只有 15% 選到 promises。",
+   "right": "先預測，再把空格和它的主詞、受詞或名詞縮成短句，檢查英文裡能不能這樣配。"
+  },
+  {
+   "wrong": "讀到空格就停下來選答案。",
+   "why": "以為線索都在空格前面。",
+   "right": "讀到句點，也讀下一句。分號、冒號、破折號後面常常就是解釋。"
+  },
+  {
+   "wrong": "看到認識的字就選，不認識的字先刪掉。",
+   "why": "認識的字讓人安心，但正解可能是你不熟的字，也可能是熟字的另一個意思。",
+   "right": "不認識的先留著。認識的字連別的意思都想過、還是不合時，就選不認識的那一個。"
+  },
+  {
+   "wrong": "只抓主題：句子講水就選「流」，講錢就選「富有」。",
+   "why": "把「和題目有關」當成「符合句意」。",
+   "right": "問自己：是哪幾個字支持這個答案？指不出來就還沒做完。"
+  },
+  {
+   "wrong": "看到 although、unlike、no longer 還是照原方向填。",
+   "why": "眼睛只看名詞和動詞，跳過連接詞和否定詞。",
+   "right": "讀題時先圈出這些字，再決定空格是同方向還是反方向。"
+  },
+  {
+   "wrong": "字義題選「完全消失」「非常痛恨」這種更強的字。",
+   "why": "方向對了就放心，沒有比程度。",
+   "right": "用文章裡的數字和細節量一量：還剩多少？有多嚴重？"
+  },
+  {
+   "wrong": "用字首直接決定意思，例如把 invaluable 當成「沒有價值」。",
+   "why": "背了 in- 是「不」，就套在每一個字上。",
+   "right": "字首只當旁證。先用上下文預測，兩者衝突時相信上下文。"
+  },
+  {
+   "wrong": "片語照字面翻，例如把 cut corners 當成「剪掉角落」。",
+   "why": "每個字都認識，就沒發現它是一個整體。",
+   "right": "照字面讀起來很怪時，遮住整個片語，看前因後果和作者態度，再填中文。"
+  },
+  {
+   "wrong": "混合題要求一個 word，卻抄了一整個片語；或抄了別人留言裡的字。",
+   "why": "急著找意思，沒看清楚題目限制。",
+   "right": "動筆前確認三件事：word 還是 phrase、哪一段或誰的話、要不要改字形。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "看詞彙題時，為什麼要先遮住選項？",
+   "a": "先用線索預測意思，才不會被四個選項的中文牽著走。",
+   "why": "選項的中文常常都讀得通，沒有預測就沒有判斷標準。",
+   "skill": "predict"
+  },
+  {
+   "q": "The new tent is waterproof; that is, ______. 空格該接「很輕」還是「不會漏水」的意思？",
+   "a": "不會漏水。例如 rain cannot get through it。",
+   "why": "that is 後面是改寫前面的 waterproof。",
+   "skill": "definition"
+  },
+  {
+   "q": "Citrus fruits, such as oranges, lemons, and grapefruits, are rich in vitamin C. citrus 是哪一類？",
+   "a": "柑橘類。",
+   "why": "從三個例子的共同點推出類別，不是「所有水果」。",
+   "skill": "definition"
+  },
+  {
+   "q": "Unlike the crowded main beach, the small bay behind the hill is ______. (peaceful / popular)",
+   "a": "peaceful（寧靜的）",
+   "why": "Unlike 表示和 crowded（擁擠）相反。popular 會讓人多，方向錯了。",
+   "skill": "contrast"
+  },
+  {
+   "q": "The instructions were anything but clear; I had to read them five times. 說明寫得清楚嗎？",
+   "a": "一點也不清楚。",
+   "why": "anything but＝一點也不。分號後面說讀了五次，也支持這個方向。",
+   "skill": "contrast"
+  },
+  {
+   "q": "Ken was so ______ after the 30-hour journey that he fell asleep in the taxi. (exhausted / excited)",
+   "a": "exhausted（筋疲力盡的）",
+   "why": "由結果「在計程車上睡著」倒推原因。excited（興奮的）只想到出國旅行。",
+   "skill": "cause"
+  },
+  {
+   "q": "The price fell from 900 dollars to 150 dollars overnight. 用 slipped 還是 plunged 比較合適？",
+   "a": "plunged（暴跌）",
+   "why": "一夜之間掉了八成多，程度很強。slip 是稍微下滑。",
+   "skill": "polarity"
+  },
+  {
+   "q": "He can barely swim. 他游得好不好？",
+   "a": "不好，勉強會一點點。",
+   "why": "barely 是「勉強、差一點就不」，沒有 not，意思卻偏否定。",
+   "skill": "polarity"
+  },
+  {
+   "q": "This drink ______ no sugar. 用 contains 還是 promises？",
+   "a": "contains（含有）",
+   "why": "飲料裡面「裝有」某種成分，用 contain。",
+   "skill": "fit"
+  },
+  {
+   "q": "The flight to Tokyo ______ about three hours. 用 spends 還是 takes？",
+   "a": "takes",
+   "why": "中文說「花三小時」，但 spend 時間的主詞要是人；航程、工作這類事情用 take。",
+   "skill": "fit"
+  },
+  {
+   "q": "「一棵中間是空的樹」是 a blank tree 還是 a hollow tree？",
+   "a": "a hollow tree",
+   "why": "hollow 指內部中空；blank 指紙張或畫面上沒有內容。",
+   "skill": "near_syn"
+  },
+  {
+   "q": "「嚴重塞車」是 harsh traffic 還是 heavy traffic？",
+   "a": "heavy traffic",
+   "why": "交通量大用 heavy；harsh 是嚴厲、嚴苛，不形容車流。",
+   "skill": "near_syn"
+  },
+  {
+   "q": "The government must address the housing problem. address 在這裡是什麼意思？",
+   "a": "處理、設法解決",
+   "why": "受詞是 problem，不是信封或聽眾。",
+   "skill": "polysemy"
+  },
+  {
+   "q": "My uncle drives into town every Saturday to sell his produce. produce 在這裡是什麼詞性、什麼意思？",
+   "a": "名詞，農產品",
+   "why": "在所有格 his 後面、當 sell 的受詞，只能是名詞。",
+   "skill": "polysemy"
+  },
+  {
+   "q": "She was indifferent to the news; she did not even look up from her phone. indifferent 是「沒有不同」還是「不在乎」？",
+   "a": "不在乎、冷漠",
+   "why": "分號後面說她連頭都沒抬。字首 in- 不能單獨決定意思。",
+   "skill": "word_parts"
+  },
+  {
+   "q": "We are all in the same boat: none of us has finished the report. in the same boat 是什麼意思？",
+   "a": "處境相同",
+   "why": "冒號後面說大家都還沒寫完，情況一樣；和真的船無關。",
+   "skill": "figurative"
+  },
+  {
+   "q": "The mayor’s speech was brief, but it touched on every major issue in the city. touched on 最接近 solved 還是 mentioned？",
+   "a": "mentioned（提到）",
+   "why": "代回去檢查：簡短的演講可以「提到」每個議題，不可能「解決」每個議題。",
+   "skill": "substitute"
+  },
+  {
+   "q": "題目給的解釋是 “a place where ships are built”，要找什麼詞性的字？",
+   "a": "名詞",
+   "why": "解釋以 a place 開頭，指的是地點，例如 shipyard（造船廠）。",
+   "skill": "locate"
+  }
+ ],
+ "last_minute": [
+  "遮住選項，先用中文填一個詞，再打開選項。",
+  "圈出 although、unlike、but、so … that、no longer，先定方向，再談意思。",
+  "讀到句點，也看下一句；分號、冒號、破折號後面常是解釋。",
+  "中文都通時，縮成「誰＋動詞＋什麼」或「形容詞＋名詞」，看英文配不配。推不出來的，多半是固定說法。",
+  "認識的字放進去很怪，想想它有沒有別的意思；不認識的字先留著，不要先刪。",
+  "字義題要代回原文，還要比程度：「減少」不是「消失」。",
+  "混合題找字：看詞性、看範圍、看要 word 還是 phrase。"
+ ],
+ "sources": [
+  "111–115 學年度學科能力測驗英文考科試題、選擇題答案與各選項選答率（官方公布）",
+  "十二年國民基本教育課程綱要語文領域－英語文，學習表現 3-Ⅴ-12、3-Ⅴ-14、9-Ⅴ-2（https://www.naer.edu.tw）",
+  "高中英文參考詞彙表（字彙級別核對）"
+ ]
+}

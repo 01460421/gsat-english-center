@@ -1,6 +1,6 @@
 # 自然科歷屆試題 JSON 格式（`gsat-science-exam/v1`）與詳解格式（`gsat-science-solutions/v1`）
 
-學測自然（111 起）與分科測驗物理、化學、生物（111 起）共用一種格式。每份考卷一個檔案：`data/exams/parsed-science/{id}.json`，圖檔在 `data/exams/figures-science/{id}/`，本站詳解在 `data/exams/science-solutions/{id}.json`。
+學測自然（111 起）、分科測驗物理、化學、生物（111 起）與指定科目考試的同三科（101–110）共用一種格式。每份考卷一個檔案：`data/exams/parsed-science/{id}.json`，圖檔在 `data/exams/figures-science/{id}/`，本站詳解在 `data/exams/science-solutions/{id}.json`。
 
 格式沿用社會科的 [`gsat-social-exam/v1`](social-exam-json-schema.md)（parts／sections／groups／items、表格合併、圖、標記），加上多選題與官方的部分給分、`$…$` 公式、領域與單元標籤、非選擇題的小題配分、封面參考資料。要轉錄考卷的人請看[轉錄指南](science-transcription-guide.md)。
 
@@ -10,6 +10,8 @@
 | 分科物理 | `ast-phy-{學年度}` | `ast` | `physics` | 100 分／80 分鐘 | 每年 26 |
 | 分科化學 | `ast-chem-{學年度}` | `ast` | `chemistry` | 100 分／80 分鐘 | 30、31、27、31、30 |
 | 分科生物 | `ast-bio-{學年度}` | `ast` | `biology` | 100 分／80 分鐘 | 47、48、49、49、49 |
+
+101–110 的 id 是 `ast-phy-101` 到 `ast-bio-110`，109 補考是 `ast-phy-109r`、`ast-chem-109r`、`ast-bio-109r`；`exam` 也是 `ast`，滿分與時間相同，多出的欄位見[101–110 的考卷](#101110-的考卷)。
 
 ## 工具
 
@@ -22,11 +24,11 @@
 | `npm run test:science` | 工具的單元測試 |
 | `tools/science_import/drafts/{id}.json` | 轉錄稿，是唯一要人工編輯的檔案 |
 | `tools/science_import/papers.json` | 每份考卷的大題結構、配分、說明文字、官方 PDF 的 SHA-256 |
-| `tools/science_import/answer-keys.json` | 官方選擇題答案；依題號排列、空格分開，`／` 是非選擇題 |
+| `tools/science_import/answer-keys.json` | 官方選擇題答案；依題號排列、空格分開，`／` 是非選擇題，`BE\|ABE` 是兩種答案都給分，`*` 是官方公布無答案；`notes` 是後兩種的原因 |
 | `tools/science_import/stats.json` | 官方答對率與鑑別度（目前只有學測自然） |
 | `tools/science_import/units.json` | 單元清單 |
 
-不要直接改 `parsed-science/`，下次匯入會被蓋掉。`validate:science` 對還沒轉錄的考卷只列數量；五年都做完之後，把 `--require gsat-nat` 加進 npm script，之後少了檔案就會擋下來。
+不要直接改 `parsed-science/`，下次匯入會被蓋掉。學測自然與分科三科的五年都已匯入，npm script 帶 `--require gsat-nat --require ast-`，少了檔案就會擋下來。
 
 **不收錄的東西**：官方的非選擇題參考答案與評分原則。非選擇題只記題目、配分、作答方式與作答表格。validator 看到 `rubric`、`reference_answer` 等欄位，或文字裡出現官方機構名稱，就報 error。
 
@@ -102,7 +104,7 @@
 | `explain` | 用文字說明理由、方法或現象 |
 | `draw` | 畫圖、作圖、在圖上標示、畫結構式 |
 
-### 計分（題本封面，20 份考卷相同）
+### 計分（111–115 題本封面，20 份考卷相同）
 
 - 單選：答對得全分；答錯、未作答、劃記多於一個選項，0 分。
 - 多選：$n$ 個選項各自判定，全對得全分，答錯 $k$ 個得該題分數的 $\frac{n-2k}{n}$；低於 0 或所有選項都沒作答，0 分。
@@ -110,6 +112,29 @@
 - 非選擇題不自動給分。
 
 程式在 `packages/shared/src/science-exam.ts`：`gradeScienceSingle`、`gradeScienceMulti`、`scoreSciencePaper`（另外分領域、分單元統計）。
+
+## 101–110 的考卷
+
+舊課程的指定科目考試，`papers.json` 的 `curriculum` 是 `pre108`。和 111 起的格式相同，多了這些：
+
+| 欄位 | 內容 |
+|---|---|
+| 頂層 `curriculum` | `"pre108"`；111 起沒有這個欄位 |
+| 頂層 `session` | 補考（109r）是 `"makeup"`，其他是 `"regular"`。補考的 `year` 也是 109，畫面與網址要用 `id` 分辨 |
+| `item.label` | 非選擇題是題本的大題與子題「一、2」，`no` 接在選擇題後面。**畫面顯示題號用 `label`，不用 `no`** |
+| `group_label` | 非選擇題的大題是「第一大題」 |
+| `item.out_of_syllabus` | 現行課程學不到時才有，值是給學生看的理由。整份考卷照常出題；依主題挑歷屆題、單元統計與推薦題目要略過，用 `scienceInSyllabus()` 判斷 |
+| `item.grading` | 官方特別公布的給分：`{ "void": true, "note": "…" }` 是無答案、全部給分（`answer` 是 `null`）；`{ "accepted": ["A", "B"], "note": "…" }` 是幾種答案都給分（第一種和 `answer` 相同，多選每一種是陣列）。`note` 要顯示給學生 |
+
+大題結構（`papers.json`）多了：
+
+| 欄位 | 內容 |
+|---|---|
+| `choice_points` | 同一大題單選與多選不同分時是 `{ "single": 2, "multi": 3 }`（101–105 生物閱讀題） |
+| `partial_credit` | 題本印的多選得分：全對、答錯 1 個、答錯 2 個。測試確認和 $\frac{n-2k}{n}$（$n=5$）相同 |
+| `items` | 非選擇題各子題的 `no`、`label`、`points`。題本有些只印大題的總分，所以配分以這裡為準 |
+
+封面只有考試時間、作答方式與化學的參考資料，計分規則印在各大題的說明，已經存在 `instructions`。待決事項每份考卷一個檔案：`data/exams/parsed-science-todo/{id}.json`。單元標籤用同一份清單。
 
 ## 文字與公式
 
@@ -279,7 +304,12 @@
 - `options[].select` 是**要不要選這個選項**，不是敘述對不對。題目問「何者錯誤」時，敘述錯的選項才是 `true`。`reason` 要說清楚敘述本身對或錯、為什麼。
 - `parts` 的示範作答與給分點是本站自己寫的，配分加總要等於小題配分。
 - `check`：兩位解題者各自解題，寫的是解題當下的答案，解題時不看官方答案。選擇題的 `agree` 要等於「兩人都和官方相同」；非選擇題 `official` 是 `null`，`agree` 表示兩人的結論相同。
+- `check.verified`：只在這題**不能寫「已獨立驗算」**時寫 `false`，平常不寫。用在兩種情況：解題者事先看過結論，又沒有第三位補做；或沒看過答案的解題者沒有解出官方答案。原因寫在 `flags`。
+- 網站上的「已獨立驗算」：`agree` 是 `true`，或 `flags` 全部是 `resolved`；只要有一條 `owner_review` 或 `verified: false` 就不寫。
+- 官方公布好幾種答案都給分時，`check.official` 寫 `A|B`，選到其中一種就算和官方相同；官方公布無答案時寫 `*`，兩位相同就是 `agree`。這兩種都要有 `flags` 說明原因。
 - `agree` 是 `false` 時一定要有 `flags`：`resolved` 是重新解題後已經釐清，`owner_review` 是還沒解決、要站主決定。
+- `disputed`（可省略，只用在選擇題）：有爭議的選項代號，由小到大，例如 `["C","D"]`。官方答案以外還有說得通的讀法時一定要寫，頁面靠它在題目旁說明。計分照官方答案，`options` 的 `select` 也照官方答案；`steps` 與該選項的 `reason` 要直接寫「有爭議」和兩種讀法。有這個欄位時要有一項 `owner_review` 的 `flags`，而且要包含兩位解題者和官方不同的所有選項。兩位都答對、但選項仍有爭議的題目（例如 `ast-chem-110` 第 9 題）從 `check` 看不出來，只能靠這個欄位。
+- 非選擇題有別的可接受答案時，寫在 `steps` 與 `scoring_points`，不用 `disputed`。
 - `level`：`穩定基礎`、`進階練習`、`超越頂標`。`official_p` 等於試題的 `stats.P`；沒有統計時是 `null`，`basis` 寫「本站估計」。
 
 TypeScript 型別是 `ScienceSolutionFile`，檢查用 `isScienceSolutionFile()`。
@@ -293,4 +323,4 @@ TypeScript 型別是 `ScienceSolutionFile`，檢查用 `isScienceSolutionFile()`
 1. `papers.json` 加大題結構、說明文字、兩個 PDF 的雜湊；說明文字照題本抄。
 2. `answer-keys.json` 加一行，直接看官方答案檔抄；有統計就加 `stats.json`。
 3. 照[轉錄指南](science-transcription-guide.md)寫轉錄稿、匯入、複核。
-4. `test_science_tools.py` 裡的考卷份數（20）跟著改，然後跑 `npm run test:science`、`npm run validate:science`、`npm run test:data -w @gsat/shared`。
+4. `test_science_tools.py` 裡的考卷份數（53）跟著改，然後跑 `npm run test:science`、`npm run validate:science`、`npm run test:data -w @gsat/shared`。

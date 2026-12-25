@@ -16,9 +16,13 @@ JSON 骨架（docs/math-exam-json-schema.md）。
   python3 -I tools/build_math_exam.py --subject old --year 110 [--docx PATH]
   python3 -I tools/build_math_exam.py --subject ast-a --year 115   # 分科測驗數學甲（111 起）
   python3 -I tools/build_math_exam.py --subject ast-b --year 115   # 分科測驗數學乙（114 起）
+  python3 -I tools/build_math_exam.py --subject ast-a --year 105   # 指定科目考試（101–110，舊課綱）→ math-drafts/
 
 分科測驗（id ast-matha-*、ast-mathb-*）：骨架把題本的作答格換成 `[[FILL]]`，看得出的答案版面放在
 `fill.template` 當草稿（格子寫成 `[[?]]`）。看過 PDF 後用 `apply_cell_template()` 填入正式的 template。
+指定科目考試（--subject ast-a／ast-b，101–110 學年度）：第壹部分是單選、多選、選填 A、B、C…（答案卡列號接在
+多選題後面連號），第貳部分是兩大題非選擇題（section type `constructed`，小題 label「一(1)」）。骨架寫到
+data/exams/math-drafts/，不碰 parsed-math；轉錄、解題、發布的步驟見 docs/ast-math-old-guide.md。
 只有一格的選填題（題本把格子印成題號的圈號，答案檔也只寫題號，例如 111 數學甲第 12 題）在
 `fill.official_cells` 記題號，網站就照題本顯示⑫。骨架的題型與配分會和
 tools/math_exam_spec.py 登記的卷面結構比對，不符就停下來。
@@ -48,7 +52,7 @@ import math_exam_spec as spec  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "exams", "math-manifest.json")
-OUT_DIR = os.path.join(ROOT, "data", "exams", "parsed-math")
+OUT_DIR = spec.PARSED_DIR
 SCHEMA = spec.SCHEMA
 # --subject 的代號 → subject
 CLI_SUBJECTS = {"a": "math_a", "b": "math_b", "old": "math", "ast-a": "ast_math_a", "ast-b": "ast_math_b"}
@@ -224,8 +228,8 @@ def build(subject, year):
     cfg = spec.SUBJECTS[CLI_SUBJECTS[subject]]
     exam = cfg["prefix"]
     is_ast = cfg["exam"] == "ast"
-    if year < cfg["year_min"]:
-        raise SystemExit(f"{cfg['label']}從 {cfg['year_min']} 學年度才有")
+    if year < cfg["year_min"] or year in spec.AST_NO_PAPER.get(CLI_SUBJECTS[subject], ()):
+        raise SystemExit(f"沒有 {year} 學年度的{cfg['label']}")
     src = manifest_sources(exam, year, cfg["stats_exam"])
     if not src["paper"] or not src["paper_word"] or not src["answer"]:
         raise SystemExit(f"manifest 沒有 {exam} {year} 的題本、Word 版或答案"
@@ -467,7 +471,7 @@ def check_ast_structure(doc):
 # ---------------------------------------------------------------------------
 # 舊課綱學測數學（100–110）：gsat-math-{學年度}
 # ---------------------------------------------------------------------------
-OLD_ANS_RX = re.compile(r"(?<![\d,])(\d{1,2})[ \t]+([1-5](?:,?[1-5])*|[0-9]|－|–|−|-|±)(?=[ \t]|$)", re.M)
+OLD_ANS_RX = re.compile(r"(?<![\d,])(\d{1,2})[ \t]+([1-5](?:,?[1-5])*|[0-9]|－|–|—|−|-|±)(?=[ \t]|$)", re.M)
 OLD_FILL_RX = re.compile(r"^((?:\[\[(?:IMG|TXBX) [^\]]*\]\]\s*)*)([A-Z])[.．]\s*\t?(.*)$")
 OLD_POINTS_RX = re.compile(r"答對(?:者)?[，,]?\s*(?:得|給)\s*(\d+)\s*分")
 
@@ -487,7 +491,7 @@ def parse_answer_text_old(txt, n_mc):
     mc, cells = {}, {}
     for m in OLD_ANS_RX.finditer(txt):
         k, v = int(m.group(1)), m.group(2)
-        if v in ("－", "–", "−"):
+        if v in ("－", "–", "—", "−"):
             v = "-"
         if k <= n_mc:
             val = [c for c in v if c.isdigit()]
@@ -734,22 +738,316 @@ def build_old(year, docx=None):
     return doc, stats, warns
 
 
+# ---------------------------------------------------------------------------
+# 指定科目考試數學甲／數學乙（101–110，舊課綱）：ast-math{a,b}-{101..110}
+# ---------------------------------------------------------------------------
+AST_OLD_PART_RX = re.compile(r"^第([壹貳])部分[：:、]\s*(非?選擇題).*?占\s*(\d+)\s*分")
+AST_OLD_NOTE_RX = re.compile(r"^[─—–\-\s]*以下是?第貳部分的非選擇題|^\[\[TXBX 背面[還尚]有試題\]\]$|^背面[還尚]有試題$")
+# 圖、文字方塊、排成矩陣的表格可能排在題號前面；104 數學甲的 Word 版第一大題的編號是「1.」（PDF 是「一.」）
+AST_OLD_BIG_RX = re.compile(r"^((?:\[\[(?:IMG|TXBX) [^\]]*\]\]\s*|\$\\begin\{matrix\}[^$]*\$\s*)*)"
+                            r"([一二三四五]|\d(?=\.))\s*[.．、]\s*(.*)$")
+AST_OLD_SUB_RX = re.compile(r"^((?:\[\[(?:IMG|TXBX) [^\]]*\]\]\s*)*)[（(]\s*(\d)\s*[)）]\s*(.*)$")
+AST_OLD_POINTS_RX = re.compile(r"[（(]\s*(\d+)\s*分\s*[)）]")
+ROW_RX = re.compile(r"\$?○(\d{1,2})\$?")
+ROW_MARK_RX = re.compile(r"\[\[(?:BOX[^\]]*|ROW \d+)\]\]")
+
+
+def circled(n):
+    return chr(0x2460 + n - 1) if n <= 20 else chr(0x3251 + n - 21)
+
+
+def rows_to_fill(stem):
+    """選填題幹的作答格（Word 的 [[BOX …]] 或「○8」）→ 一個 [[FILL]]；回傳 (stem, template 草稿)。
+
+    草稿用答案卡列號寫（`[[8]]`）；Word 版看不出列號的寫 `[[?]]`，要看 PDF 補。
+    """
+    stem = ROW_RX.sub(r"[[ROW \1]]", stem)
+    marks = list(ROW_MARK_RX.finditer(stem))
+    if not marks:
+        return stem, None
+    a, b = marks[0].start(), marks[-1].end()
+    if stem[:a].count("$") % 2:
+        a = stem.rfind("$", 0, a)
+    if stem[b:].count("$") % 2:
+        b = stem.find("$", b) + 1
+    guess = ROW_MARK_RX.sub(lambda m: "[[%s]]" % (re.sub(r"\D", "", m.group(0)) if "ROW" in m.group(0) else "?"),
+                            stem[a:b]).replace("$", "")
+    return clean(stem[:a] + "[[FILL]]" + stem[b:]), guess
+
+
+def ast_old_rules(sections):
+    """各大題說明 → 計分規則（照題本文字）。"""
+    rules = {}
+    for typ, rx in (("single", r"(各題答對.*)$"), ("multi", r"(各題之選項獨立判定.*)$"),
+                    ("fill", r"(每題完全答對.*)$"), ("constructed", r"(答案必須寫在.*)$")):
+        for sec in sections:
+            m = re.search(rx, sec["instructions"] or "") if sec["type"] == typ else None
+            if m:
+                rules[typ] = clean(m.group(1))
+    return rules
+
+
+def check_ast_old_rules(doc_id, sections):
+    """題本說明寫的題號範圍、配分、部分給分、選項數、列號，要和 AST_OLD_LAYOUT 登記的相同。"""
+    lay = spec.AST_OLD_LAYOUT[doc_id]
+    text = {s["type"]: re.sub(r"\s", "", s["instructions"] or "") for s in sections}
+    n1, n2 = lay["single"][0], lay["multi"][0]
+    partial = [p for p in spec.multi_partial_scores(lay["multi"][1], lay["multi_options"])[1:] if p]
+    want = {
+        "single": [f"第1題至第{n1}題", "每題有5個選項", f"得{lay['single'][1]}分"],
+        "multi": [f"第{n1 + 1}題至第{n1 + n2}題", f"每題有{lay['multi_options']}個選項", f"得{lay['multi'][1]}分"]
+        + [f"答錯{k}個選項者，得{p:g}分" for k, p in enumerate(partial, 1)],
+        "fill": [f"每題完全答對給{lay['fill'][1]}分"],
+        "constructed": ["本部分共有二大題"],
+    }
+    bad = [f"{t}：說明沒有「{w}」" for t, ws in want.items() for w in ws if w not in text.get(t, "")]
+    m = re.search(r"列號[（(](\d+)\D+(\d+)[)）]", text.get("fill", ""))
+    if not m or (int(m.group(1)), int(m.group(2))) != tuple(lay["rows"]):
+        bad.append(f"fill：列號 {m and m.group(0)} ≠ {lay['rows']}")
+    if bad:
+        raise ValueError(f"{doc_id}: 題本說明與 AST_OLD_LAYOUT 不符：{bad}")
+
+
+def ast_old_sections(lines, doc_id):
+    """Word 草稿的行 → (parts, sections)。題號、子題只在符合登記結構時切開，避免把題幹裡的 (1)(2) 當成子題。"""
+    lay = spec.AST_OLD_LAYOUT[doc_id]
+    parts, sections = [], []
+    cur_part = cur_sec = cur_group = cur_item = None
+    buf, reading_instr = [], False
+    no, letter, big = 0, 0, 0
+
+    def flush():
+        nonlocal cur_item, buf
+        target, body = cur_item, buf
+        cur_item, buf = None, []
+        if target is None:
+            if cur_group is not None and body:  # 大題的共同題幹
+                body, tables = extract_tables(body)
+                cur_group["stem"] = clean(" ".join(x.strip() for x in body)) or None
+                cur_group["tables"] = tables
+            return
+        body, target["tables"] = extract_tables(body)
+        for tb in target["tables"]:
+            tb["rows"] = [[ROW_RX.sub(lambda m: circled(int(m.group(1))), c) for c in row] for row in tb["rows"]]
+        if target["type"] in ("single", "multi"):
+            stem_lines, opts = split_options(body)
+            target["stem"] = clean(" ".join(stem_lines))
+            target["options"] = {k: clean(v) for k, v in opts.items()} or None
+        else:
+            target["stem"] = clean(" ".join(body))
+        if target["type"] == "fill":
+            target["stem"], guess = rows_to_fill(target["stem"])
+            target["fill"] = {"cells": [], "official_cells": [], "template": guess,
+                              "answer_cells": {}, "answer_latex": None}
+        if target["type"] == "constructed":
+            pts = [int(x) for x in AST_OLD_POINTS_RX.findall(target["stem"])]
+            target["points"] = pts[-1] if pts else None
+
+    def new_group(label=None):
+        nonlocal cur_group
+        cur_group = {"id": f"{cur_sec['id']}g{len(cur_sec['groups']) + 1}", "group_label": label, "stem": None,
+                     "figures": [], "tables": [], "items": []}
+        cur_sec["groups"].append(cur_group)
+
+    def new_item(typ, label, points, first):
+        nonlocal cur_item, buf, no
+        no += 1
+        cur_item = {"no": no, "label": label, "type": typ, "stem": None, "options": None, "answer": None,
+                    "points": points}
+        if typ == "constructed":
+            cur_item["constructed"] = {"official_answer_stored": False, "has_drawing": None}
+        cur_item.update({"figures": [], "tables": [], "tags": {"units": []},
+                         "syllabus": {"scope": None, "reason": None}})
+        cur_group["items"].append(cur_item)
+        buf = [first] if first.strip() else []
+
+    def new_section(typ, title, pts):
+        nonlocal cur_sec, cur_group
+        cur_sec = {"id": f"s{len(sections) + 1}", "type": typ, "title": title, "instructions": None,
+                   "points_total": pts, "groups": []}
+        sections.append(cur_sec)
+        cur_part["sections"].append(cur_sec["id"])
+        cur_group = None
+
+    for ln in lines:
+        s = ln.strip()
+        if AST_OLD_NOTE_RX.match(s):
+            continue
+        pm = AST_OLD_PART_RX.match(s)
+        if pm:
+            flush()
+            cur_part = {"title": clean(s), "points": int(pm.group(3)), "instructions": None, "sections": []}
+            parts.append(cur_part)
+            cur_sec = cur_group = None
+            reading_instr = False
+            if pm.group(1) == "貳":
+                new_section("constructed", clean(s), int(pm.group(3)))
+            continue
+        if cur_part is None:
+            continue
+        sm = SEC_RX.match(s) if cur_part["title"].startswith("第壹") else None
+        if sm:
+            flush()
+            new_section(SEC_TYPE[sm.group(2)], clean(s), int(sm.group(3)))
+            reading_instr = False
+            continue
+        if cur_sec is None or not s:
+            continue
+        typ = cur_sec["type"]
+        if s.startswith("說明") and not cur_sec["groups"]:
+            cur_sec["instructions"] = clean(s)
+            reading_instr = True
+            continue
+        if typ == "constructed":
+            bm = AST_OLD_BIG_RX.match(s)
+            if bm and big < len(lay["constructed"]) and bm.group(2) in (spec.CN_BIG[big], str(big + 1)):
+                flush()
+                reading_instr = False
+                new_group(spec.CN_BIG[big])
+                big += 1
+                rest = bm.group(1) + bm.group(3)
+                if len(lay["constructed"][big - 1]) == 1:
+                    new_item(typ, cur_group["group_label"], None, rest)
+                else:
+                    buf = [rest] if rest.strip() else []
+                continue
+            km = AST_OLD_SUB_RX.match(s) if cur_group is not None else None
+            n_sub = len(cur_group["items"]) if cur_group is not None else 0
+            if km and int(km.group(2)) == n_sub + 1 <= len(lay["constructed"][big - 1]) > 1:
+                flush()
+                if km.group(1):  # 圖排在子題前面：放到共同題幹，由轉錄者依 PDF 決定位置
+                    cur_group["stem"] = clean((cur_group["stem"] or "") + " " + km.group(1))
+                new_item(typ, f"{cur_group['group_label']}({km.group(2)})", None, km.group(3))
+                continue
+        elif typ == "fill":
+            fm = OLD_FILL_RX.match(s)
+            if fm and fm.group(2) == chr(ord("A") + letter):
+                flush()
+                reading_instr = False
+                letter += 1
+                new_group()
+                new_item(typ, fm.group(2), lay["fill"][1], fm.group(1) + fm.group(3))
+                continue
+        else:
+            im = ITEM_RX.match(s)
+            if im and int(im.group(2)) == no + 1:
+                flush()
+                reading_instr = False
+                new_group()
+                new_item(typ, str(no + 1), lay[typ][1], im.group(1) + im.group(3))
+                continue
+        if reading_instr:
+            cur_sec["instructions"] = clean(cur_sec["instructions"] + " " + s)
+        elif cur_group is not None:
+            buf.append(ln)
+    flush()
+    return parts, sections
+
+
+LETTER_OPS_RX = re.compile(r"(?:\\operatorname\{[A-Za-z]\}){2,}")
+KNOWN_OPS = {"sin", "cos", "tan", "cot", "sec", "csc", "log", "ln", "lim", "max", "min", "det"}
+
+
+def join_letter_ops(v):
+    """舊 Word 檔把 cos 轉成三個單字母的 \\operatorname：合併成 \\cos。逐一套到整份骨架的字串。"""
+    if isinstance(v, dict):
+        return {k: join_letter_ops(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [join_letter_ops(x) for x in v]
+    if not isinstance(v, str):
+        return v
+
+    def one(m):
+        name = "".join(re.findall(r"\{([A-Za-z])\}", m.group(0)))
+        if name not in KNOWN_OPS:
+            return "\\operatorname{%s}" % name
+        return "\\" + name + (" " if v[m.end():m.end() + 1].isalnum() else "")
+    return LETTER_OPS_RX.sub(one, v)
+
+
+def build_ast_old(subject, year, docx=None):
+    subj = CLI_SUBJECTS[subject]
+    cfg = spec.SUBJECTS[subj]
+    exam = cfg["prefix"]
+    doc_id = f"{exam}-{year}"
+    held = doc_id in spec.AST_KEY_MISSING
+    src = manifest_sources(exam, year, cfg["stats_exam"])
+    if held:
+        src["answer"] = []
+    if not src["paper"] or not src["paper_word"] or (not held and not src["answer"]):
+        raise SystemExit(f"manifest 沒有 {doc_id} 的題本、Word 版或答案（先跑 tools/fetch_ceec_math.py）")
+    word = docx or os.path.join(ROOT, src["paper_word"][0])
+    if word.lower().endswith(".doc"):
+        raise SystemExit(f"{doc_id}: 官方 Word 檔是舊版 .doc，先用 LibreOffice 轉成 .docx 再用 --docx 指定")
+    text, stats, warns = dd.draft(word)
+    parts, sections = ast_old_sections(_unwrap_instruction_tables(text.split("\n")), doc_id)
+    got = [(it["no"], it["label"], it["type"], it["points"]) for s in sections for g in s["groups"] for it in g["items"]]
+    want = spec.expected_ast_old_items(doc_id)
+    if got != want:
+        diff = [f"{g} ≠ {w}" for g, w in zip(got, want) if g != w]
+        raise ValueError(f"{doc_id}: 骨架結構與題本不符（{len(got)}／{len(want)} 題）：{diff}")
+    check_ast_old_rules(doc_id, sections)
+
+    lay = spec.AST_OLD_LAYOUT[doc_id]
+    fill_key = None
+    if not held:
+        n_mc = lay["single"][0] + lay["multi"][0]
+        mc, fill_key = parse_answer_key_old(os.path.join(ROOT, src["answer"][0]), n_mc)
+        rows = [str(i) for i in range(lay["rows"][0], lay["rows"][1] + 1)]
+        if sorted(mc, key=int) != [str(i) for i in range(1, n_mc + 1)] or sorted(fill_key, key=int) != rows:
+            raise ValueError(f"{doc_id}: 答案檔的題號或列號不齊：{sorted(mc)}／{sorted(fill_key)}")
+        fill_key = {r: fill_key[r] for r in rows}
+        for sec in sections[:2]:
+            for g in sec["groups"]:
+                for it in g["items"]:
+                    v = mc[str(it["no"])]
+                    if it["type"] == "single" and len(v) != 1:
+                        raise ValueError(f"{doc_id} 第{it['no']}題：單選答案 {v}")
+                    it["answer"] = v if it["type"] == "multi" else v[0]
+    m = re.search(r"考試時間[：:]\s*(\d+)\s*分鐘", text)
+    doc = {
+        "schema": SCHEMA, "id": doc_id, "exam": cfg["exam"], "subject": subj, "era": "舊課綱", "year": year,
+        "session": "regular", "title": spec.title_of(subj, year),
+        "time_minutes": int(m.group(1)) if m else None, "full_score": 100,
+        "sources": {k: v for k, v in src.items() if v},
+        "answer_key": spec.answer_key_of(doc_id),
+        "paper_layout": spec.ast_old_paper_layout(doc_id),
+        "scoring_rules": ast_old_rules(sections),
+        "parts": parts, "sections": sections, "reference_formulas": [],
+        "extraction": {
+            "method": "tools/docx_math_draft.py（官方 Word 版題本"
+                      + ("，舊版 .doc 先以 LibreOffice 轉 .docx" if docx else "")
+                      + "，MathType→LaTeX）產生骨架，"
+                      + ("選擇（填）題答案只由解題得到；" if held else "選擇（填）題答案取自 answer.pdf（pdftotext）；")
+                      + "逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+            "corrections": [], "issues": [], "verified_by": None,
+        },
+    }
+    doc["parts"], doc["sections"] = join_letter_ops(parts), join_letter_ops(sections)
+    if fill_key:
+        doc["_fill_key"] = fill_key
+    return doc, stats, warns
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--subject", choices=list(CLI_SUBJECTS), required=True,
                     help="a＝數學A、b＝數學B（111 起）；old＝舊課綱學測數學（100–110）；"
-                         "ast-a＝分科測驗數學甲（111 起）、ast-b＝數學乙（114 起）")
-    ap.add_argument("--docx", help="舊課綱：改用這個 .docx（例如由官方 .doc 轉出）")
+                         "ast-a＝分科測驗數學甲（111 起）、ast-b＝數學乙（114 起）；101–110 是指定科目考試")
+    ap.add_argument("--docx", help="舊課綱（學測、指定科目考試）：改用這個 .docx（例如由官方 .doc 轉出）")
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--out")
     ap.add_argument("--force", action="store_true", help="覆寫已人工校對過的檔案")
     a = ap.parse_args(argv)
     if a.subject == "old":
         doc, stats, warns = build_old(a.year, a.docx)
+    elif CLI_SUBJECTS[a.subject] in spec.AST_SUBJECTS and a.year in spec.AST_OLD_YEARS:
+        doc, stats, warns = build_ast_old(a.subject, a.year, a.docx)
     else:
         doc, stats, warns = build(a.subject, a.year)
-    out = a.out or os.path.join(OUT_DIR, doc["id"] + ".json")
+    out_dir = spec.DRAFT_DIR if spec.is_ast_old(doc["id"]) else OUT_DIR
+    out = a.out or os.path.join(out_dir, doc["id"] + ".json")
     if os.path.exists(out) and not a.force and not a.out:
         print(f"{out} 已存在（可能已人工校對）；要覆寫請加 --force，或用 --out 另存", file=sys.stderr)
         return 1

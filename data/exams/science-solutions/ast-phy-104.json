@@ -1,0 +1,1434 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-104",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24題全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "水面是閉口端，每次共鳴時水面都在駐波的波節上。相鄰兩個波節相距半個波長，所以相鄰兩次共鳴的水面差是$\\frac{\\lambda}{2}$。",
+      "steps": [
+        "一端閉口的空氣柱共鳴時，$H_1\\approx\\frac{\\lambda}{4}$、$H_2\\approx\\frac{3\\lambda}{4}$、$H_3\\approx\\frac{5\\lambda}{4}$。",
+        "實際上管口的波腹在管口外面一點點，所以每個$H$都比上面的值略小，差一個相同的管口修正量。",
+        "相減就能消去修正量：$H_2-H_1=\\frac{\\lambda}{2}$，$H_3-H_1=\\lambda$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。第一次共鳴時$H_1$約為$\\frac{\\lambda}{4}$，不是一個波長。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$2H_1$約為$\\frac{\\lambda}{2}$，只有半個波長，而且還帶有管口修正的誤差。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。相鄰兩次共鳴的距離是$\\frac{\\lambda}{2}$，要再乘以2才是波長。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。第一次到第三次共鳴，水面下降兩個$\\frac{\\lambda}{2}$，剛好是一個波長，管口修正量也消掉了。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\frac{H_3-H_1}{2}$是半個波長。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為每聽到一次共鳴就是隔一個波長而選(C)。相鄰波節只差半個波長。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "吸收的熱量相同時，由$Q=mc\\Delta T$得$c=\\frac{Q}{m\\Delta T}$，所以$m\\Delta T$最小的材料比熱最大。",
+      "steps": [
+        "五個材料的$Q$都相同，比熱$c$和$m\\Delta T$成反比。",
+        "算出$m\\Delta T$（單位g·K）：甲$3.0\\times10.0=30$；乙$4.0\\times4.0=16$；丙$6.0\\times15.0=90$；丁$8.0\\times6.0=48$；戊$10.0\\times10.0=100$。",
+        "乙的16最小，所以乙的比熱最大。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$m\\Delta T=30$，比乙大，比熱是乙的$\\frac{16}{30}$倍。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$m\\Delta T=16$是五個裡最小的，比熱最大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$m\\Delta T=90$，比熱是乙的$\\frac{16}{90}$倍。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$m\\Delta T=48$，比熱是乙的三分之一。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$m\\Delta T=100$最大，比熱反而最小。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看溫度上升值或只看質量。兩個量都會影響，一定要相乘後再比較。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "先用「隔板靜止代表兩室壓力相等」求出左室溫度，再用「絕熱又沒有作功，總內能不變」求最後溫度。",
+      "steps": [
+        "設右室有$N$個原子、體積$V$，左室有$3N$個原子、體積$2V$，左室溫度為$T_\\text{左}$。",
+        "隔板平衡，兩室壓力相等。由$P=\\frac{NkT}{V}$：$\\frac{3NkT_\\text{左}}{2V}=\\frac{NkT}{V}$，得$T_\\text{左}=\\frac{2}{3}T$。",
+        "容器絕熱，又沒有對氣體作功，所以總內能不變。單原子理想氣體的內能是$\\frac{3}{2}NkT$：$\\frac{3}{2}(3N)k\\cdot\\frac{2}{3}T+\\frac{3}{2}NkT=\\frac{3}{2}(4N)kT_\\text{末}$。",
+        "整理得$2T+T=4T_\\text{末}$，$T_\\text{末}=\\frac{3}{4}T$。這個值介於$\\frac{2}{3}T$和$T$之間，合理。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。左室原本的溫度比右室低，混合後不可能仍是$T$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。以原子個數加權平均：$\\frac{3\\times\\frac{2}{3}T+1\\times T}{4}=\\frac{3}{4}T$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac{2}{3}T$是左室原來的溫度，不是混合後的溫度。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。末溫一定介於兩室原來的溫度$\\frac{2}{3}T$與$T$之間，$\\frac{T}{2}$太低。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\frac{T}{3}$比兩室原來的溫度都低，不可能。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把兩室溫度直接平均，得到$\\frac{5}{6}T$。左室的原子數是右室的3倍，要用原子個數加權。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "由圖上的$s$和$d$求出折射角的正弦值，再用折射定律求折射率。上、下兩面平行，所以光線在兩面的角度都一樣。",
+      "steps": [
+        "磚內光線走的斜邊長是$\\sqrt{d^2+s^2}$，折射角$\\theta$滿足$\\sin\\theta=\\frac{s}{\\sqrt{d^2+s^2}}$。",
+        "折射定律：$1\\times\\sin45^\\circ=n\\sin\\theta$，所以$n=\\frac{\\sin45^\\circ}{\\sin\\theta}=\\frac{\\sqrt{d^2+s^2}}{\\sqrt{2}\\,s}$。",
+        "一部分光在下表面直接反射，反射角$45^\\circ$。另一部分進入磚內，在上表面以相同的角$\\theta$反射，回到下表面時入射角仍是$\\theta$，折射回空氣的角度又是$45^\\circ$。",
+        "兩道回到入射區的光，和法線的夾角都是$45^\\circ$，而且都往同一側走，所以互相平行。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\frac{d}{s}=\\frac{1}{\\tan\\theta}$，沒有用到入射角，不是折射率。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。少了$\\sin45^\\circ=\\frac{1}{\\sqrt{2}}$這個因數，正確值是$\\frac{\\sqrt{d^2+s^2}}{\\sqrt{2}\\,s}$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。上、下表面平行，在下表面直接反射的光，和在上表面反射後再折射出來的光，出射角都是$45^\\circ$，所以平行。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。全反射只會在光由折射率大的介質射向折射率小的介質時發生。光由空氣進入磚，增大入射角也不會全反射。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。折射率由材質和光的頻率決定，和厚度無關。$d$增大時$s$會按比例增大，$n$不變。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算到$\\frac{1}{\\sin\\theta}$就選(B)，忘了分子是$\\sin45^\\circ$而不是1。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "光由空氣進入水中，頻率不變、波速變小，所以波長變短；雙狹縫的條紋寬度和波長成正比，條紋變窄。",
+      "steps": [
+        "光的頻率由光源決定，換介質不會改變。",
+        "水的折射率$n>1$，水中光速$v=\\frac{c}{n}$變小，波長$\\lambda'=\\frac{\\lambda}{n}$變短。",
+        "亮紋寬度$\\Delta Y=\\frac{\\lambda L}{d}$，狹縫間距$d$與屏的距離$L$都沒變，所以$\\Delta Y_2=\\frac{\\Delta Y_1}{n}<\\Delta Y_1$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。頻率由光源決定，進入水中不變。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。頻率不變、光速變小，由$\\lambda=\\frac{v}{f}$知波長變短。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。水的折射率大於空氣，水中光速較小。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。波長變成$\\frac{1}{n}$倍，亮紋寬度也變成$\\frac{1}{n}$倍，所以變窄。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。條紋寬度和波長成正比，水中波長較短，條紋不會變寬。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "記成「進入水中後頻率改變」。換介質時，不變的是頻率，改變的是波速和波長。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "全反射的條件是：光由折射率大的介質射向折射率小的介質，而且入射角大於臨界角。光要留在纖芯裡，纖芯的折射率就要比包層大。",
+      "steps": [
+        "圖3中的光在纖芯與包層的界面來回反射，光是由纖芯射向包層。",
+        "要發生全反射，纖芯的折射率必須大於包層的折射率，入射角還要大於臨界角。",
+        "只要彎曲得不太厲害，入射角仍大於臨界角，光就能沿著彎曲的光纖前進。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。全反射看的是纖芯和包層的折射率差，不需要沿著前進方向改變折射率。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。理由同(A)，沿著光傳播的方向，折射率保持均勻就可以。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。圖3的光纖本身就是彎的。只要入射角仍大於臨界角，光就能繼續全反射前進。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。真空的折射率是1，比包層小。光由真空射向包層不會全反射，會有光折射進包層而漏掉，訊號變弱。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。光由纖芯射向包層時，包層折射率較小才會發生全反射。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把兩層的折射率大小記反。記住：光要被關在「折射率大」的那一層裡面。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "不計空氣阻力時力學能守恆，$K=E-mgh$，所以$K$對$h$是一條斜率為負的直線；球先上升再下降，圖線會折返。",
+      "steps": [
+        "題目沒有提到空氣阻力，先當作可以忽略。離手後只受重力，$K+mgh=E$固定，$K=E-mgh$。橫軸是$h$，圖線是斜率$-mg$的直線。",
+        "上升時$h$變大、$K$變小，沿直線往右下走到最高點。因為是斜向拋出，最高點仍有水平速度，$K$不是0。",
+        "下降時$h$變小、$K$變大，沿同一條直線往左上折返。",
+        "籃框比出手的位置高，所以球進籃框時還沒有回到出手的高度，折返的線段比較短。符合的是(A)。",
+        "照這個算法，(A)的來回兩段應該完全重疊，但題本把兩段稍微畫開，折返的一段略低，題本沒有說明原因。若考慮空氣阻力，力學能會漸漸減少，在同一高度，下降時的$K$比上升時小，折返的一段也會在下方。兩種想法都選(A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。先往右下降，到最高點後往左上折返，終點的$h$比起點大、$K$比起點小，兩段都接近直線。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這張圖的$h$一直增加，而且一開始$K$隨$h$變大，不符合力學能守恆。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$K$和$h$是直線關係，不是彎曲的線；而且這張圖在下降的過程$K$還繼續變小，甚至降到0。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這張圖的$h$一直增加，沒有下降的過程，而且後半段高度變大、動能也變大，不合理。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這張圖一開始高度變小，和向斜上方拋出不符；而且高度變小時動能也變小，也不合理。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把橫軸看成時間而選(D)。動能對「時間」的圖才是先減後增的曲線，這題橫軸是高度。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "不計空氣阻力時，(A)的來回兩段應該重疊，題本卻畫成分開的兩段。重看題本影像後，其他四張圖的走向都不合，答案仍是(A)。原本只寫在常見錯誤裡，已移到解題步驟，並補上有空氣阻力時的情形。"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "輪胎鎖死後，動摩擦力使車子作等減速運動，$a=\\mu_kg$；已知初速和剎車距離，就能求末速。",
+      "steps": [
+        "水平方向只有動摩擦力：$\\mu_kmg=ma$，$a=\\mu_kg=0.8\\times10=8\\ \\mathrm{m/s^2}$，方向和速度相反。",
+        "$v^2=v_0^2-2ad=20^2-2\\times8\\times16=400-256=144$。",
+        "所以$v=12\\ \\mathrm{m/s}$。也可以用功能原理：$\\frac{1}{2}mv^2=\\frac{1}{2}mv_0^2-\\mu_kmgd$，結果相同，車的質量會消掉。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。要停下來需要$\\frac{20^2}{2\\times8}=25\\ \\mathrm{m}$，剎車痕只有16 m，車還沒停。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。代入$v=6$時$v_0^2-v^2=364$，不等於$2ad=256$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$v^2=400-256=144$，$v=12\\ \\mathrm{m/s}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。剎車後的速率不可能比原來的20 m/s大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。剎車後的速率不可能比原來的20 m/s大。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算出$2ad=256$就開根號得到16，或忘了開根號。要先用$v_0^2$去減，再開根號。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "先用克卜勒第三定律由週期比求軌道半徑比，再用圓軌道的力學能$E=-\\frac{GMm}{2r}$求能量差。",
+      "steps": [
+        "同步衛星的週期是24小時，原來的週期是180分鐘，也就是3小時，週期比是8。",
+        "克卜勒第三定律$T^2\\propto r^3$：$\\left(\\frac{r}{R}\\right)^3=8^2=64$，所以$r=4R$。",
+        "圓軌道衛星的動能是$\\frac{GMm}{2r}$，位能是$-\\frac{GMm}{r}$，力學能是$E=-\\frac{GMm}{2r}$。",
+        "所需的最小能量等於力學能的增加量：$\\Delta E=-\\frac{GMm}{2(4R)}-\\left(-\\frac{GMm}{2R}\\right)=\\frac{GMm}{2R}\\left(1-\\frac{1}{4}\\right)=\\frac{3GMm}{8R}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$r=4R$，力學能差是$\\frac{3GMm}{8R}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。若把新軌道半徑誤當成$2R$，才會得到$\\frac{GMm}{4R}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\frac{GMm}{2R}$是讓衛星由原軌道剛好脫離地球所需的能量，不是移到同步軌道。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。兩個軌道的力學能都是負的，要相減；若把兩者的量值相加，才會得到$\\frac{5GMm}{8R}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\frac{3GMm}{4R}$只是重力位能的增加量。軌道變高時動能減少$\\frac{3GMm}{8R}$，所以實際需要的能量只有一半。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只算位能差就選(E)。衛星在較高的軌道上跑得較慢，動能會減少，要用總力學能來算。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "靜力平衡要同時滿足兩件事：合力為零（不會移動得愈來愈快），合力矩為零（不會轉得愈來愈快）。",
+      "steps": [
+        "由牛頓第二定律，有加速度就一定有合力。等加速直線運動和等速圓周運動都有加速度，所以合力都不是0。",
+        "靜力平衡的物體靜止不動，合力和合力矩都是0。",
+        "反過來，合力和合力矩都是0，只能說物體的運動狀態不變，它可能靜止，也可能作等速度運動或等角速度轉動。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。等加速直線運動的加速度不是0，由$\\vec{F}=m\\vec{a}$知合力不是0。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。等速圓周運動有向心加速度，合力指向圓心，不是0。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。靜力平衡的條件就是合力為0、合力矩也為0。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。物體也可能正在作等速度運動或等角速度轉動，不一定靜止。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。合力指向圓心，對圓心的力矩是0；若參考點不在圓心，合力的作用線通常不通過那一點，力矩就不是0，而且會隨位置改變。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把(C)和(D)當成同一句話。「靜力平衡則合力、合力矩為0」是對的，反過來不一定對。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "分兩段看：甲先和乙彈性碰撞，乙再推著彈簧和丙作用。丙的速率最大是在彈簧恢復原長的時候。",
+      "steps": [
+        "甲（$m$）撞靜止的乙（$2m$），正面彈性碰撞後乙的速度：$v_\\text{乙}=\\frac{2m}{m+2m}v=\\frac{2}{3}v$；甲的速度：$\\frac{m-2m}{m+2m}v=-\\frac{1}{3}v$，向左彈回，不會再追上乙。",
+        "乙以$\\frac{2}{3}v$向右碰到彈簧。彈簧被壓縮時，一直推著丙向右加速，直到彈簧恢復原長為止，這時丙最快。",
+        "由開始接觸到彈簧恢復原長，乙、丙系統的動量和動能都守恆，等於一次彈性碰撞。乙、丙質量相等，速度互相交換，丙的最大速度是$\\frac{2}{3}v$，乙停下來。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。沒有哪個時刻會讓丙的最大速率是這個值。若甲、乙、丙最後黏在一起，共同速度才是$\\frac{1}{5}v$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。代入動量與動能守恆，乙得到的速度是$\\frac{2}{3}v$，之後和丙交換速度，不會是$\\frac{2}{5}v$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。由$m$、$2m$的彈性碰撞公式得到的是$\\frac{2}{3}v$，不是$\\frac{1}{2}v$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。乙得到$\\frac{2}{3}v$，再經彈簧全部交給質量相等的丙。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。甲、乙質量不同，甲沒有把全部的動能給乙，乙的速度不到$v$，丙也不可能達到$v$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為彈簧壓縮最多時丙最快。那時乙、丙速度相同，都是$\\frac{1}{3}v$，彈簧還在推丙，丙會繼續加速。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "電荷四周一定有電場，運動的電荷還會產生磁場；運動的磁鐵除了磁場，還會有感應電場；光本身就是電磁波。",
+      "steps": [
+        "靜止的電荷只產生電場。電荷在運動時等於有電流，四周同時有電場和磁場。",
+        "磁鐵本身就有磁場。磁鐵移動時，空間各點的磁場隨時間改變，會產生感應電場。",
+        "光是電磁波，由互相垂直、隨時間變化的電場與磁場組成，所以有光子就伴隨著電場與磁場。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。運動的電子等於電流，四周也有磁場。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。質子帶正電，四周一定有電場。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。磁鐵四周一定有磁場；它在移動，所以還有感應電場。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。靜止的電子四周有電場，沒有因運動而產生的磁場，這個選項剛好說反。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。光是電磁波，同時帶有電場與磁場。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為光子不帶電就沒有電場和磁場。電磁波的電場與磁場互相產生，不需要附近有電荷。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "single",
+      "key_idea": "由粒子向下彎知道受力向下，再用右手定則求出導線左側的磁場方向，最後推出電流方向。負電粒子的受力要反過來。",
+      "steps": [
+        "粒子向右飛，一開始向下偏，所以磁力方向向下。",
+        "若粒子帶正電，$\\vec{F}=q\\vec{v}\\times\\vec{B}$，$\\vec{v}$向右、$\\vec{F}$向下，$\\vec{B}$必須射出紙面。",
+        "粒子在導線左側。右手拇指指向電流，四指彎曲方向是磁場：電流向上時，導線左側的磁場射出紙面；電流向下時，左側的磁場進入紙面。",
+        "所以正電粒子對應電流由下往上；負電粒子（電子，以及高中課程所說的$\\beta$粒子，也就是$\\beta^-$）受力相反，對應電流由上往下。",
+        "光子（$\\gamma$粒子）不帶電，不受磁力，不會偏折。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\alpha$粒子帶正電，要向下偏，電流必須由下往上。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\beta$粒子就是電子，帶負電，向下偏時導線左側的磁場進入紙面，電流由上往下。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\gamma$粒子是光子，不帶電，在磁場中不會偏折，路徑不會是圖5的樣子。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。電子帶負電，和$\\beta$粒子相同，電流應該由上往下。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。光子不帶電，不會因磁場偏折。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用右手定則時忘了電子帶負電，方向整個相反而選(D)。(B)和(D)講的其實是同一種粒子，兩個選項電流方向相反，只有一個會對。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "$\\beta$粒子依高中課程的用法指電子（$\\beta^-$）。若是帶正電的$\\beta^+$，(B)的電流方向會相反，五個選項就都不成立，所以這題只能照電子來解。已在步驟註明。"
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "type": "single",
+      "key_idea": "平行板之間的電場是均勻的，$E=\\frac{V}{d}$，位置在正中央也一樣；靜電力$F=qE$。",
+      "steps": [
+        "板的邊長0.50 m遠大於間距1.0 mm，板間可以看成均勻電場。",
+        "$E=\\frac{V}{d}=\\frac{100}{1.0\\times10^{-3}}=1.0\\times10^{5}\\ \\mathrm{V/m}$。",
+        "$F=qE=1.6\\times10^{-19}\\times1.0\\times10^{5}=1.6\\times10^{-14}\\ \\mathrm{N}$，方向指向正極板。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。兩板帶異性電，在正中央產生的電場方向相同，會相加，不會抵消。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$1.6\\times10^{-17}\\ \\mathrm{N}$是把間距當成1.0 m算出來的，忘了把1.0 mm換成$1.0\\times10^{-3}\\ \\mathrm{m}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$4.0\\times10^{-16}$和$F=\\frac{qV}{d}$算出的值不同，板的面積不需要用來計算。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$3.2\\times10^{-15}$和$F=\\frac{qV}{d}$算出的值不同。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$F=\\frac{qV}{d}=1.6\\times10^{-14}\\ \\mathrm{N}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「正中央」就以為受力抵消而選(A)。負極板把電子推開、正極板把電子拉過去，兩者的作用同方向。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "single",
+      "key_idea": "充電時，充電器的正極接電池的正極，兩個電壓方向相反，推動電流的只有兩者的差。",
+      "steps": [
+        "充電器和電池同極相接，迴路中淨電壓是$2.0-1.5=0.5\\ \\mathrm{V}$。",
+        "充電器的端電壓等於電池電壓：$\\varepsilon-Ir=V$，$2.0-2.5I=1.5$。",
+        "$I=\\frac{2.0-1.5}{2.5}=0.20\\ \\mathrm{A}$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。3.0和$\\frac{2.0-1.5}{2.5}$算出的值不同；若是$2.0\\times1.5$，單位也不是安培。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。2.0是電動勢的數值，不是電流。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。把兩個電壓相加，$\\frac{2.0+1.5}{2.5}=1.4$，等於把電池接反了，這不是充電。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$I=\\frac{0.5}{2.5}=0.20\\ \\mathrm{A}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。只有電池電壓等於2.0 V時，電流才是0。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把兩個電壓相加選(C)。充電時電流從電池正極流入，電池的電壓是在抵抗充電器，要相減。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "single",
+      "key_idea": "粒子在電極板間直線前進，代表電力和磁力平衡，可以求出速率；穿過小孔後只受磁力，作圓周運動，$d$是直徑。",
+      "steps": [
+        "板間沒有偏向：$qE=qvB$，得$v=\\frac{E}{B}$。",
+        "檢查方向：若$q>0$，電力向上；磁場射出紙面、速度向右，磁力向下，兩者確實可以抵消。",
+        "穿過小孔後只剩磁力：$qvB=\\frac{mv^2}{r}$，$m=\\frac{qBr}{v}$。",
+        "由圖6，粒子走半圈後打在阻隔板上，$d$是直徑，$r=\\frac{d}{2}$。",
+        "代入$v=\\frac{E}{B}$：$m=\\frac{qB\\cdot\\frac{d}{2}}{\\frac{E}{B}}=\\frac{qdB^2}{2E}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$m=\\frac{qBr}{v}$，代入$r=\\frac{d}{2}$、$v=\\frac{E}{B}$即得。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這個式子的單位不是質量。由$m=\\frac{qBr}{v}$代入$v=\\frac{E}{B}$，$E$應該在分母，$B$應該是平方。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$d$愈大表示半徑愈大、質量愈大，$d$不應該在分母。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$qEd$是電力乘以距離，單位是焦耳，不是質量。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$qBd$的單位是動量的單位，不是質量。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把$d$當成半徑，算出$\\frac{qdB^2}{E}$。圖6的軌跡是半圓，小孔到偵測位置是直徑。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "single",
+      "key_idea": "由波形圖讀出波長，由波速求出週期；再用「波往左傳，P點接下來會變成右邊那一點的位移」判斷P點往上或往下動。",
+      "steps": [
+        "由圖7，一個完整的波由$x=0$到$x=2.0\\ \\mathrm{m}$，$\\lambda=2.0\\ \\mathrm{m}$。",
+        "週期$T=\\frac{\\lambda}{v}=\\frac{2.0}{5.0}=0.40\\ \\mathrm{s}$，所以(A)、(B)、(E)的週期都不對。",
+        "波向$-x$傳播，波形整個往左移。$t=0.20\\ \\mathrm{s}$時P點$y=0$，它右邊的位移是正的，所以下一刻P點的位移變成正的，也就是正在向上。",
+        "在$t=0.20\\ \\mathrm{s}$時$y=0$且往上的圖是(C)。往回推半個週期，$t=0$時$y=0$且往下，也和(C)相同。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。週期是2.0 s，把橫軸的距離直接當成時間了。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。週期是2.0 s，和$T=0.40\\ \\mathrm{s}$不合。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。週期0.40 s，而且在$t=0.20\\ \\mathrm{s}$時$y=0$，接著向上。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。週期對，但在$t=0.20\\ \\mathrm{s}$時接著向下，那是波往$+x$傳播時的情形。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。週期是0.20 s，只有正確值的一半。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "圖7是$t=0.20\\ \\mathrm{s}$的波形，不是$t=0$。如果忘了這一點，就會去找$t=0$時向上的圖而選(D)。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "single",
+      "key_idea": "角動量量子化是$mvr=n\\frac{h}{2\\pi}$。這題半徑固定，所以速率和$n$成正比，動能和$n^2$成正比。",
+      "steps": [
+        "$mvr=\\frac{nh}{2\\pi}$，$r$固定，$v_n=\\frac{nh}{2\\pi mr}\\propto n$。",
+        "$K_n=\\frac{1}{2}mv_n^2=n^2\\frac{h^2}{8\\pi^2mr^2}\\propto n^2$。",
+        "最低動能是$n=1$，$K_1=\\varepsilon$。第一受激態是$n=2$，$K_2=2^2\\varepsilon=4\\varepsilon$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$2\\varepsilon$是把動能當成和$n$成正比；和$n$成正比的是速率。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。第一受激態$n=2$，動能是$2^2\\varepsilon$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$K_n=n^2\\varepsilon$，$n$是整數時不會出現$6\\varepsilon$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$9\\varepsilon$是$n=3$，也就是第二受激態。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$K_n=n^2\\varepsilon$，$n$是整數時不會出現$12\\varepsilon$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "直接套氫原子的$\\frac{1}{n^2}$。氫原子的軌道半徑會隨$n$變大，這題半徑固定，結果不同。另外，第一受激態是$n=2$，不是$n=1$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "single",
+      "key_idea": "有質量的粒子用$\\lambda=\\frac{h}{p}=\\frac{h}{\\sqrt{2mK}}$，光子用$\\lambda=\\frac{hc}{E}$，兩個公式不能混用。",
+      "steps": [
+        "由$K=\\frac{p^2}{2m}$得$p=\\sqrt{2mK}$。$\\alpha$粒子：$\\lambda_\\alpha=\\frac{h}{\\sqrt{2(4m)E}}=\\frac{h}{\\sqrt{8mE}}$。",
+        "中子：$\\lambda_n=\\frac{h}{\\sqrt{2mE}}$。",
+        "光子：$E=\\frac{hc}{\\lambda}$，$\\lambda_\\gamma=\\frac{hc}{E}$。",
+        "三者同乘$\\frac{\\sqrt{E}}{h}$：$\\frac{1}{\\sqrt{8m}}:\\frac{1}{\\sqrt{2m}}:\\frac{c}{\\sqrt{E}}$，而$\\frac{c}{\\sqrt{E}}=\\frac{1}{\\sqrt{E/c^2}}$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$\\alpha$粒子、中子用$\\sqrt{2mE}$，光子用$\\frac{hc}{E}$，約去共同因數後就是這個比。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。前兩項的比雖然對，但少了$\\sqrt{2}$，和第三項的比就不對了。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。前兩項少了$\\sqrt{2}$，第三項的$c$也應該是$c^2$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。前兩項的根號內應該是$8m$和$2m$，$16m$和$4m$多了2倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。前兩項的根號內應該是$8m$和$2m$，$16m$和$4m$多了2倍，第三項的$c$也應該是$c^2$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看$\\alpha$粒子和中子的比是$1:2$，五個選項這個比都成立，分不出來。要連同光子一起約去相同的因數，$\\sqrt{2}$不能隨便丟掉。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "single",
+      "key_idea": "比較每加一種遮蔽物，粒子數少了多少：紙只擋$\\alpha$，鋁板擋$\\alpha$和$\\beta$，鉛板還會擋掉大約一半的$\\gamma$。",
+      "steps": [
+        "放一張紙：$402-362=40$，粒子數變少，表示有$\\alpha$粒子，每分鐘約40個。",
+        "換成5 mm鋁板：仍是362。鋁板能擋住$\\alpha$和$\\beta$，結果和紙相同，表示沒有$\\beta$粒子。",
+        "剩下的362個能穿過鋁板，是$\\gamma$。換成25 mm鉛板後，應該剩約$\\frac{362}{2}=181$個，和測得的178接近。",
+        "所以放射源放出$\\alpha$及$\\gamma$。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。若只有$\\alpha$，放一張紙後就應該接近0，實際上還有362個。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。若只有$\\beta$，5 mm鋁板應該能完全擋住，實際上還有362個。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\alpha$和$\\beta$都會被鋁板擋住，鋁板後應該接近0。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。有$\\alpha$粒子才會被一張紙擋掉40個；而且若有$\\beta$，鋁板的讀數應該比紙的更少。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。紙擋掉$\\alpha$，鋁板沒有再多擋，鉛板使$\\gamma$減少約一半，三項都符合。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為三種遮蔽物是一層一層疊上去的。題目是「分別」擋，每次只放一種，要各自和沒有遮蔽時比較。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "multi",
+      "key_idea": "單擺小角度週期$T=2\\pi\\sqrt{\\frac{L}{g}}$，彈簧振子週期$T=2\\pi\\sqrt{\\frac{m}{k}}$。公式裡沒有的量就不影響週期。",
+      "steps": [
+        "單擺的週期只和擺長$L$、重力加速度$g$有關，和擺錘質量無關。",
+        "彈簧振子的週期只和物體質量$m$、力常數$k$有關，和振幅無關。",
+        "$L$變大，單擺週期變長；$m$變大，彈簧振子週期變長；$k$變大，彈簧振子週期變短。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$T=2\\pi\\sqrt{\\frac{L}{g}}$，擺長變長，週期變長。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。單擺小角度的週期和擺錘質量無關。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。簡諧運動的週期和振幅無關。振幅大，走的路長，但速率也按比例變大。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$T=2\\pi\\sqrt{\\frac{m}{k}}$，$k$變大表示彈簧較硬，週期變短。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$m$變大，加速度變小，週期變長。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把單擺和彈簧振子的質量效果記混。單擺的回復力是重力的分力，質量會消掉；彈簧的回復力和質量無關，質量不會消掉。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "頻譜上只有1、3、5、7、9 kHz，是基頻的奇數倍，這是一端開口、一端閉口空氣柱的特徵。",
+      "steps": [
+        "最低的頻率是1 kHz，這是基頻。基頻波長$\\lambda_1=\\frac{v}{f_1}=\\frac{340}{1000}=0.34\\ \\mathrm{m}=34\\ \\mathrm{cm}$。",
+        "兩端開口的空氣柱，1、2、3、4……倍的泛音都會有；圖8只有奇數倍，所以是一端開口、一端閉口。",
+        "一端閉口的基頻滿足$L=\\frac{\\lambda_1}{4}=\\frac{34}{4}=8.5\\ \\mathrm{cm}$。",
+        "溫度降低時，聲速變小。空氣柱長度固定，駐波的波長不變，由$f=\\frac{v}{\\lambda}$，頻率跟著降低。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。音色由基頻和各個泛音的強度比例共同決定，3、5、7、9 kHz的聲音也有影響。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\lambda_1=\\frac{340}{1000}=0.34\\ \\mathrm{m}=34\\ \\mathrm{cm}$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。只有奇數倍的頻率，符合一端開口、一端閉口的空氣柱。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。管長是基頻波長的四分之一，等於8.5 cm。17 cm是把它當成兩端開口時的長度。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。溫度降低，聲速變小；管長不變，波長不變，所以頻率降低。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算長度時習慣用$L=\\frac{\\lambda}{2}$而選(D)。要先由泛音是不是只有奇數倍，判斷管子的種類。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "金屬棒等速度滑行，產生的是固定不變的應電動勢，主線圈的電流是直流。變壓器要有變化的磁通量才能工作，所以副線圈沒有電。",
+      "steps": [
+        "應電動勢$\\varepsilon=BLv=0.50\\times0.20\\times2.0=0.20\\ \\mathrm{V}$，是定值。",
+        "主線圈接的是穩定直流，穩定後線圈中的磁通量不變，理想線圈的電阻是0，不會分掉電壓。主線圈迴路的電阻只有金屬棒的0.40 Ω，$I=\\frac{0.20}{0.40}=0.50\\ \\mathrm{A}$。",
+        "剛開始滑動的很短時間裡，電流由0增加，鐵芯的磁通量會變化，副線圈會有短暫的應電動勢。題目問的是等速度滑行時的情形，本題以電流已經穩定來判斷。",
+        "方向：棒向右移，棒與主線圈之間的迴路面積變小，進入紙面的磁通量減少。由冷次定律，應電流要補充進入紙面的磁場，所以是順時鐘（棒上由Q流向P）。",
+        "主線圈電流固定，鐵芯中的磁通量不變，副線圈的應電動勢是0，電流是0，消耗的電功率也是0。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。進入紙面的磁通量減少，應電流產生進入紙面的磁場來補充，方向是順時鐘。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$I=\\frac{BLv}{R}=\\frac{0.20}{0.40}=0.50\\ \\mathrm{A}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。磁通量不隨時間變化，副線圈的應電動勢是0。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。副線圈沒有應電動勢，也就沒有應電流。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。副線圈的電動勢和電流都是0，10 Ω電阻消耗的功率也是0。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「變壓器2:1」就直接套電壓比，算出副線圈0.10 V。變壓器只能轉換交流或變動的電流，等速度滑行產生的是穩定直流。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BE",
+        "solver_a": "BE",
+        "solver_b": "BE",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題目沒有寫明電流已經穩定。剛開始滑動時電流由0增加，副線圈會有短暫的應電動勢；以穩定後的狀態判斷，兩位解題者都得到(B)(E)，和官方答案相同。已在步驟寫出這個前提。"
+        }
+      ]
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "靜止的原子核衰變時沒有外力，總動量守恆，仍是0；兩個碎片動量大小相等，所以速率和質量成反比。",
+      "steps": [
+        "$\\alpha$衰變放出氦核，質量數4；剩下的原子核質量數是$212-4=208$。反應式：${}^{212}_{83}\\mathrm{Bi}\\rightarrow{}^{208}_{81}\\mathrm{Tl}+{}^{4}_{2}\\mathrm{He}$。",
+        "衰變前總動量是0，衰變後$m_\\alpha v_\\alpha=m_\\text{子}v_\\text{子}$，方向相反。",
+        "$\\frac{v_\\alpha}{v_\\text{子}}=\\frac{m_\\text{子}}{m_\\alpha}\\approx\\frac{208}{4}=52$。",
+        "衰變前原子核靜止，沒有動能；衰變後兩個碎片都有動能。這些能量來自減少的質量，$\\Delta E=\\Delta mc^2$，所以力學能不守恆，守恆的是包含質能的總能量。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。衰變過程的作用力都是內力，沒有外力，總動量守恆。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。部分質量（靜止能量）轉換成動能，系統的動能增加，力學能不守恆。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。動量大小相等，質量差52倍，速率不會相等。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。速率比等於質量的反比，$\\frac{208}{4}=52$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。速率比由質量反比決定，約是52，不是105。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用衰變前的質量數212去除以4，得到53，或看到「能量守恆」就認為力學能守恆。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AD",
+        "solver_a": "AD",
+        "solver_b": "AD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "找等電位點的方法是：兩支探針之間接檢流計，電流為0就代表兩點電位相同。所以電源接電極，檢流計接探針，分成兩個部分。",
+      "steps": [
+        "電源的工作是在測試盤上建立電位差，所以電源的兩端用導線分別接到電極D1、D2，讓電流通過導電的測試盤。",
+        "檢流計要偵測兩支探針之間有沒有電流，所以檢流計的兩端分別接到探針P1、P2，也就是三者串聯。",
+        "P1、P2的針尖都接觸測試盤，放在D1、D2以外的位置。若兩點電位不同，會有電流流過檢流計；電位相同時，檢流計讀數是0。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "作圖（本站示範，用文字描述）：\n1. 畫出測試盤，盤內左邊標電極D1、右邊標電極D2。\n2. 由電源的正極畫一條導線接到D1，由電源的負極畫一條導線接到D2（兩極對調也可以）。\n3. 在旁邊畫檢流計G，由G的一端畫導線接到探針P1，由另一端畫導線接到探針P2。\n4. 把P1、P2的針尖畫在測試盤上，位在D1、D2之間或附近的兩個不同位置，並標出P1、P2。\n檢流計這一條線路不要直接接到電源。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "電源的兩端分別接到電極D1和D2（正、負極對調也可以）"
+            },
+            {
+              "points": 1,
+              "text": "檢流計的兩端分別接到探針P1和P2（P1、P2對調也可以）"
+            },
+            {
+              "points": 1,
+              "text": "標出兩支探針的位置，針尖都接觸測試盤，而且沒有直接接在電極或電源上"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把檢流計串聯在電源和電極之間。這樣量到的是通過測試盤的總電流，不能比較兩點的電位。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "電源兩端接 D1、D2；檢流計串接 P1、P2，兩探針都接觸測試盤",
+        "solver_b": "電源兩極分別接 D1、D2；檢流計兩端分別接 P1、P2，兩探針尖端都接觸測試盤",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "檢流計讀數為0，代表P1、P2兩點電位相等。固定P1、移動P2，找出許多這樣的點再連起來，就是通過P1的等電位線。",
+      "steps": [
+        "P1不動，它所在位置的電位就固定了。",
+        "移動P2，當檢流計的指針不偏轉（讀數為0）時，P2和P1之間沒有電流，兩點電位相等，記下P2的位置。",
+        "只有兩個點不能決定曲線的形狀，所以要找很多個點，再畫成平滑的曲線。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "（本站示範）移動探針P2，使P2接觸測試盤的不同位置，當檢流計的讀數為零時，記錄P2的位置；重複這個動作，找出多個使檢流計讀數為零的P2位置，再把這些點和P1的位置連成一條平滑的線",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出移動探針P2（P1保持不動）"
+            },
+            {
+              "points": 1,
+              "text": "寫出以檢流計讀數為零作為等電位的判斷，並記錄P2的位置（寫「指針不偏轉」或「沒有電流通過」也可以）"
+            },
+            {
+              "points": 1,
+              "text": "寫出找出多個點，並和P1的位置連成一條線"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「移動P2到檢流計為零」就停了。只有一個點畫不出等電位線，要寫出重複找多個點再連線。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "移動 P2 找檢流計讀數為零的多個位置並記錄，再與 P1 位置連成平滑線",
+        "solver_b": "移動 P2 找檢流計讀數為零的位置並記錄，重複找出多點，與 P1 的位置連成平滑曲線",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "電力線由正電極出發、到負電極結束，每一點的電力線都和等電位線垂直。先畫出電力線的方向，再畫垂直的等電位線。",
+      "steps": [
+        "甲在正電極的左側，和兩電極在同一直線上。甲離正電極近，電場指離正電極，所以電力線水平向左，等電位線在甲點是鉛直的，略微彎曲、圍向正電極。",
+        "乙在兩電極連線的中點附近。正電極的電場向右，負電極的電場也向右，所以電力線水平向右；等電位線是鉛直的直線（中垂線）。",
+        "丙在兩電極之間偏上、靠近負電極的左上方。電力線由正電極往上彎過來，經過丙點時已經往下彎向負電極，所以方向是向右下；等電位線和它垂直，由左下往右上，圍向負電極。",
+        "丁在負電極的右下方。電場指向負電極，所以電力線經過丁點時方向是向左上；等電位線和它垂直，由左下往右上，圍向負電極。",
+        "角度不必算得很準。把兩電極看成兩個點來估算，丙點的電力線約在水平線下方$24^\\circ$到$32^\\circ$，丁點約在水平線上方$32^\\circ$到$37^\\circ$。真正的測試盤邊緣會讓靠近盤邊的電力線轉向，例如丁點可能更陡。方向畫對、兩線垂直，才是重點。",
+        "最後檢查：四個點的電力線和等電位線都互相垂直，箭頭由正電極指向負電極的方向，電力線不能相交。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "作圖（本站示範，用文字描述）：先畫正電極（左）、負電極（右），再依圖11的位置標出甲、乙、丙、丁。\n電力線用實線加箭頭，等電位線用虛線，在每一點都畫出垂直記號。\n甲：電力線水平，箭頭向左（離開正電極）；等電位線是通過甲的鉛直短線，稍微彎向正電極。\n乙：電力線水平，箭頭向右；等電位線是通過乙的鉛直短線，是直的。\n丙：電力線是由正電極向上拱起、再彎向負電極的曲線，在丙點箭頭向右下；等電位線通過丙，和電力線垂直，由左下往右上，彎向負電極。\n丁：電力線由右下方彎向負電極，在丁點箭頭向左上；等電位線通過丁，和電力線垂直，由左下往右上，彎向負電極。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "甲：電力線箭頭水平向左，等電位線在甲點和它垂直"
+            },
+            {
+              "points": 1,
+              "text": "乙：電力線箭頭水平向右，等電位線在乙點和它垂直"
+            },
+            {
+              "points": 1,
+              "text": "丙：電力線箭頭向右下、彎向負電極，等電位線在丙點和它垂直（箭頭明顯向右下就可以，角度不必相同）"
+            },
+            {
+              "points": 1,
+              "text": "丁：電力線箭頭向左上、指向負電極，等電位線在丁點和它垂直（箭頭明顯向左上就可以，角度不必相同）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把甲點的箭頭畫成向右。甲在正電極的外側，電場是離開正電極的方向，也就是向左。另一個常見錯誤是丁點的箭頭畫成離開負電極。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "甲：電力線水平向左、等位線鉛直；乙：向右、鉛直直線；丙：向右下趨向負極；丁：向左上指向負極；各等位線與電力線垂直",
+        "solver_b": "甲：電力線向左、等電位線鉛直；乙：向右、鉛直；丙：向右下；丁：向左上進入負極；各等電位線與電力線垂直",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "兩位解題者的方向相同。第二位估算丙、丁的角度時，不同的電場模型會得到不同的值，所以自我檢查只看方向和兩線是否垂直，不看角度。這個標準是本站自訂。"
+        }
+      ]
+    },
+    {
+      "no": 28,
+      "type": "constructed",
+      "key_idea": "把金屬塊當成一個點，找出所有碰到它的東西：斜面（給正向力和摩擦力）、水平推力，再加上地球的重力，一共四個力。",
+      "steps": [
+        "重力$mg=5.5\\times10=55\\ \\mathrm{N}$，鉛直向下。",
+        "正向力$N$，垂直斜面、指離斜面。圖12的斜面左高右低，所以$N$指向右上。",
+        "金屬塊沿斜面往右下滑，動摩擦力$f_k$和滑動方向相反，沿斜面向上，也就是指向左上。",
+        "水平力$F$，由圖12知道是水平向左。",
+        "等速度運動時合力是0，這是下一小題列式的依據，不要另外畫一個「下滑力」。",
+        "箭頭長短可以在算完下一小題後核對：$mg=55\\ \\mathrm{N}$、$N=50\\ \\mathrm{N}$、$f_k=25\\ \\mathrm{N}$、$F=10\\ \\mathrm{N}$。題目只要求畫出方向和名稱，長短大致合理就可以。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "作圖（本站示範，用文字描述）：畫一個點代表金屬塊，由這個點畫出四個箭頭。\n1. 重力$mg$：鉛直向下。\n2. 正向力$N$：垂直斜面向外，指向右上，和鉛直方向夾$37^\\circ$。\n3. 動摩擦力$f_k$：沿斜面向上，指向左上，和水平方向夾$37^\\circ$。\n4. 水平力$F$：水平向左。\n每個箭頭旁邊寫上力的名稱。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "重力：鉛直向下，並標名稱"
+            },
+            {
+              "points": 1,
+              "text": "正向力：垂直斜面向外，並標名稱"
+            },
+            {
+              "points": 1,
+              "text": "動摩擦力：沿斜面向上，並標名稱"
+            },
+            {
+              "points": 1,
+              "text": "水平力F：水平向左，並標名稱"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "多畫一個沿斜面向下的「下滑力」。那是重力的分力，已經包含在$mg$裡，不能再畫一次。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "重力(鉛直向下)、正向力(垂直斜面向外)、動摩擦力(沿斜面向上)、水平力F(向左)",
+        "solver_b": "重力（鉛直向下）、正向力（垂直斜面向外）、動摩擦力（沿斜面向上）、水平力F（向左）",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "constructed",
+      "key_idea": "等速度下滑，合力為零。把力分成沿斜面和垂直斜面兩個方向列式；水平力會把金屬塊壓向斜面，所以正向力比$mg\\cos37^\\circ$大。",
+      "steps": [
+        "$\\sin37^\\circ=0.60$，$\\cos37^\\circ=0.80$，重力$mg=55\\ \\mathrm{N}$。",
+        "垂直斜面：$N=mg\\cos37^\\circ+F\\sin37^\\circ=44+0.60F$。",
+        "沿斜面：重力的分力向下，$F$的分力和動摩擦力向上：$mg\\sin37^\\circ=F\\cos37^\\circ+\\mu_kN$。",
+        "代入：$33=0.80F+0.50(44+0.60F)=1.10F+22$，$F=10\\ \\mathrm{N}$。",
+        "檢查：$N=44+6=50\\ \\mathrm{N}$，$f_k=25\\ \\mathrm{N}$，$8+25=33$，符合。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "（本站示範）金屬塊等速度下滑，合力為零。\n垂直斜面方向：$N=mg\\cos37^\\circ+F\\sin37^\\circ=55\\times0.80+0.60F=44+0.60F$\n沿斜面方向：$mg\\sin37^\\circ=F\\cos37^\\circ+\\mu_kN$\n$55\\times0.60=0.80F+0.50\\times(44+0.60F)$\n$33=1.10F+22$，得$F=10\\ \\mathrm{N}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "垂直斜面方向的平衡式正確，正向力包含$F\\sin37^\\circ$"
+            },
+            {
+              "points": 1,
+              "text": "沿斜面方向的平衡式正確，摩擦力和$F$的分力都沿斜面向上"
+            },
+            {
+              "points": 1,
+              "text": "算出$F=10\\ \\mathrm{N}$，有單位（寫10.0 N也可以）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "直接寫$N=mg\\cos37^\\circ$，漏掉$F$垂直斜面的分力，會算出$F=13.75\\ \\mathrm{N}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "10 N",
+        "solver_b": "10 N",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "constructed",
+      "key_idea": "功等於力乘以位移，再乘以兩者夾角的餘弦。這題$F$有一個分力沿斜面向上，和下滑的位移相反，所以作負功。",
+      "steps": [
+        "上一小題得到$F=10\\ \\mathrm{N}$，水平向左。位移沿斜面向下（右下方），大小2.0 m。",
+        "$F$沿斜面方向的分力是$F\\cos37^\\circ=10\\times0.80=8.0\\ \\mathrm{N}$，方向沿斜面向上，和位移相反。",
+        "$W=-F\\cos37^\\circ\\times d=-8.0\\times2.0=-16\\ \\mathrm{J}$。也可以寫成$W=Fd\\cos143^\\circ$。",
+        "檢查：重力作功$33\\times2.0=66\\ \\mathrm{J}$，摩擦力作功$-25\\times2.0=-50\\ \\mathrm{J}$，正向力不作功，總功$66-50-16=0$，和等速度（動能不變）相符。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "（本站示範）$F$沿斜面的分力為$F\\cos37^\\circ=10\\times0.80=8.0\\ \\mathrm{N}$，方向沿斜面向上，和位移方向相反。\n$W=-F\\cos37^\\circ\\times d=-8.0\\times2.0=-16\\ \\mathrm{J}$\n水平力$F$對金屬塊作功$-16\\ \\mathrm{J}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "正確找出$F$沿位移方向的分力$F\\cos37^\\circ$，或寫出夾角$143^\\circ$"
+            },
+            {
+              "points": 1,
+              "text": "知道$F$的分力和位移方向相反，功是負的"
+            },
+            {
+              "points": 1,
+              "text": "算出$-16\\ \\mathrm{J}$，有單位（漏掉負號時，只扣上一個給分點，不重複扣分）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "漏掉負號寫成16 J。金屬塊往下滑，$F$的分力往上頂，方向相反，一定是負功。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "−16 J",
+        "solver_b": "−16 J",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

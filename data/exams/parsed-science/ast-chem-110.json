@@ -1,0 +1,1487 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-chem-110",
+ "exam": "ast",
+ "subject": "chemistry",
+ "year": 110,
+ "session": "regular",
+ "curriculum": "pre108",
+ "title": "110學年度指定科目考試化學考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "chem/110/09-110指考化學試卷定稿.pdf",
+   "sha256": "e3c9a18c7e7ff64997d6e4a1de701f15969ad402c69d6e7255baa187d8a4d98a"
+  },
+  "answer": {
+   "name": "chem/110/09-110指考化學選擇題答案.pdf",
+   "sha256": "96d0e68a23d6eae485fadccbd75a70ed22b712120518e42787d4e05dd3ccf0d1"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": {
+  "stem": "說明：下列資料，可供回答問題之參考\n一、元素週期表（1～36號元素）\n[[FIG:1]]\n二、理想氣體常數$R=0.0820\\ \\mathrm{L\\ atm\\ K^{-1}mol^{-1}}=8.31\\ \\mathrm{J\\ K^{-1}mol^{-1}}$",
+  "figures": [
+   {
+    "id": "ra",
+    "label": null,
+    "kind": "table_image",
+    "alt": "元素週期表，列出1到36號元素，每格由上而下是原子序、元素符號、原子量。第一週期：第1族1 H 1.0，第18族2 He 4.0。第二週期：第1、2族3 Li 6.9、4 Be 9.0，第13到18族5 B 10.8、6 C 12.0、7 N 14.0、8 O 16.0、9 F 19.0、10 Ne 20.2。第三週期：第1、2族11 Na 23.0、12 Mg 24.3，第13到18族13 Al 27.0、14 Si 28.1、15 P 31.0、16 S 32.1、17 Cl 35.5、18 Ar 40.0。第四週期：第1到18族依序為19 K 39.1、20 Ca 40.1、21 Sc 45.0、22 Ti 47.9、23 V 50.9、24 Cr 52.0、25 Mn 54.9、26 Fe 55.8、27 Co 58.9、28 Ni 58.7、29 Cu 63.5、30 Zn 65.4、31 Ga 69.7、32 Ge 72.6、33 As 74.9、34 Se 79.0、35 Br 79.9、36 Kr 83.8。",
+    "file": "data/exams/figures-science/ast-chem-110/ra.png",
+    "width": 1000,
+    "height": 441,
+    "source": {
+     "page": 1,
+     "bbox_pt": [
+      72,
+      500,
+      524,
+      699.5
+     ]
+    }
+   }
+  ],
+  "tables": []
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（占80分）",
+   "points": 80,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占20分）",
+   "points": 20,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第16題，每題有5個選項，其中只有一個是正確或最適當的選項，請劃記在答案卡之「選擇題答案區」。各題答對者，得3分；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+   "points_total": 48,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "當原子的電子由激發態躍遷至基態時，會將多餘的能量以光的形式釋出，這種現象為電子躍遷的一種。氫原子在下列哪一種主量子數$n$之間的電子躍遷，所產生光譜的波長最短？",
+       "options": {
+        "A": "$n=4\\rightarrow n=2$",
+        "B": "$n=3\\rightarrow n=1$",
+        "C": "$n=4\\rightarrow n=3$",
+        "D": "$n=3\\rightarrow n=2$",
+        "E": "$n=2\\rightarrow n=1$"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_atomic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "張同學以0.100 M的NaOH水溶液滴定未知濃度的50.0 mL鹽酸溶液甲，當滴入48.0 mL的NaOH溶液時，發覺忘了加入酚酞指示劑。待加入指示劑後，發現溶液已呈現桃紅色。於是進行反滴定，先加入1.80 mL的0.100 M鹽酸溶液後，再滴入0.20 mL的NaOH溶液，即達到滴定終點，則此鹽酸溶液甲的濃度（M）為何？",
+       "options": {
+        "A": "0.093",
+        "B": "0.103",
+        "C": "0.156",
+        "D": "0.186",
+        "E": "0.206"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "甲、乙、丙、丁為四個氣態鹵化氫分子，其化學鍵的鍵能與鍵長的關係如圖1所示。針對這四個分子與鹵化氫的對應關係，下表選項中，哪一個最合理？\n[[FIG:1]]",
+       "options": {
+        "A": "甲：HI；乙：HBr；丙：HCl；丁：HF",
+        "B": "甲：HF；乙：HCl；丙：HBr；丁：HI",
+        "C": "甲：HCl；乙：HF；丙：HBr；丁：HI",
+        "D": "甲：HI；乙：HBr；丙：HF；丁：HCl",
+        "E": "甲：HF；乙：HI；丙：HBr；丁：HCl"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_bonding"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f3a",
+         "label": "圖1",
+         "kind": "chart",
+         "alt": "散布圖，橫軸是鍵長（pm），標出100、120、140、160；縱軸是鍵能（kJ/mol），標出300、400、500、600。圖上有四個點，由左到右是：丁，鍵長約92，鍵能約565；丙，鍵長約127，鍵能約425；乙，鍵長約141，鍵能約360；甲，鍵長約161，鍵能約295。",
+         "file": "data/exams/figures-science/ast-chem-110/f3a.png",
+         "width": 727,
+         "height": 459,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           277,
+           425,
+           498,
+           562
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "在1952年的第一次氫彈試爆中，首次發現了原子序99的鑀（Es）元素，已知此人造元素同位素Es-253的半生期為20.5天。若是能取得0.20 mg的Es-253，立即與配位基進行合成及純化，得到的錯合物產率為70%，經過10天後，則此錯合物中含有衰變後殘餘的Es-253量約為多少（mg）？",
+       "options": {
+        "A": "0.18",
+        "B": "0.16",
+        "C": "0.14",
+        "D": "0.12",
+        "E": "0.10"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_kinetics",
+         "chem_atomic",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "有一容器裝有$\\mathrm{X_2}$、$\\mathrm{Y_2}$兩種雙原子的氣體分子，其莫耳數比為1:2，在定溫定壓下反應，反應完成後體積變為原來的1/2，若該反應只有一種產物，並且為氣體，則該氣體產物的分子式可能為何？",
+       "options": {
+        "A": "$\\mathrm{X_2Y}$",
+        "B": "XY",
+        "C": "$\\mathrm{XY_2}$",
+        "D": "$\\mathrm{X_3Y_2}$",
+        "E": "$\\mathrm{X_2Y_3}$"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "chem_states"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列有關各物質的分子間主要作用力的敘述，何者正確？",
+       "options": {
+        "A": "$\\mathrm{BF_3}$主要作用力為偶極-偶極作用力",
+        "B": "Xe主要作用力為分散力",
+        "C": "$\\mathrm{H_2}$主要作用力為氫鍵",
+        "D": "$\\mathrm{C_2H_4}$主要作用力為共價鍵",
+        "E": "HCl主要作用力為離子鍵"
+       },
+       "answer": "B",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "蘇同學做實驗時，有下列的操作：甲、將氫氧化鈉溶液，用燒杯對準管口，加入滴定管中；乙、將水徐徐倒入濃硫酸中並快速攪拌溶液；丙、實驗結束，將剩餘乾淨未用的藥品分別倒回原有藥瓶中；丁、將氫氧化鈉廢液先行中和再排放入水槽；戊、實驗結束，將所有使用過的藥品先予以混合，再倒入專用廢液桶中。上述有關實驗的敘述，何者正確？",
+       "options": {
+        "A": "甲",
+        "B": "乙",
+        "C": "丙",
+        "D": "丁",
+        "E": "戊"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g8",
+     "group_label": "8-9題為題組",
+     "stem": "新冠病毒猖獗，使用含氯的非酒精性消毒劑甚多，也常發生意外。圖2為定溫下，某濃度的溶液中$\\mathrm{Cl_2}$、HOCl及$\\mathrm{OCl^-}$三個物種的含量（%），隨pH值不同而變化的曲線。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g8a",
+       "label": "圖2",
+       "kind": "chart",
+       "alt": "曲線圖，橫軸是pH，由1到10；縱軸是含量，標出20%、40%、60%、80%、100%。圖中有三條曲線。$\\mathrm{Cl_2}$是虛線：pH 1時約80%，pH 2時約50%，pH 3時約20%，pH 4時約5%，pH約5以後接近0%。HOCl是點線：pH 1時約20%，pH 2時約50%，pH 3時約80%，pH約5時最高，約100%，pH 7時約75%，pH約7.5時約50%，pH 8時約25%，pH約9以後接近0%。$\\mathrm{OCl^-}$是實線：pH約5以前接近0%，pH 7時約25%，pH約7.5時約50%，pH 8時約75%，pH 10時約100%。$\\mathrm{Cl_2}$與HOCl的曲線在pH約2相交，HOCl與$\\mathrm{OCl^-}$的曲線在pH約7.5相交。",
+       "file": "data/exams/figures-science/ast-chem-110/g8a.png",
+       "width": 1000,
+       "height": 432,
+       "source": {
+        "page": 3,
+        "bbox_pt": [
+         199,
+         361,
+         511,
+         496
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列有關$\\mathrm{Cl_2}$及HOCl的敘述，何者<u><b>錯誤</b></u>？",
+       "options": {
+        "A": "$\\mathrm{Cl_2}$能溶於pH＝5的水溶液",
+        "B": "$\\mathrm{Cl_2}$溶於pH＝1的水溶液會生成$\\mathrm{Cl^-}$",
+        "C": "$\\mathrm{Cl_2}$溶於pH＝2的水溶液反應中，會生成$\\mathrm{OCl^-}$",
+        "D": "$\\mathrm{Cl_2}$溶於pH＝2的水溶液，消失的$\\mathrm{Cl_2}$全部轉化成HOCl",
+        "E": "$\\mathrm{Cl_2}$溶於pH＝2的水溶液反應中，$\\mathrm{Cl_2}$是氧化劑，也是還原劑"
+       },
+       "answer": "D",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_acid_base"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 9,
+       "label": "9",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "已知$\\mathrm{OCl^-}$及HOCl的標準還原電位表如下：\n$\\mathrm{HOCl+H^++e^-\\rightarrow\\frac{1}{2}Cl_2+H_2O}$　　$E^\\circ=+1.61\\ \\mathrm{V}$\n$\\mathrm{OCl^-+H_2O+2e^-\\rightarrow Cl^-+2OH^-}$　　$E^\\circ=+0.81\\ \\mathrm{V}$\n下列有關$\\mathrm{Cl_2}$、NaOCl及HOCl的敘述，何者正確？",
+       "options": {
+        "A": "HOCl的$\\mathrm{p}K_\\mathrm{a}$值約為7.5",
+        "B": "NaOCl可用於洗手消毒",
+        "C": "HOCl及NaOCl均為鹼性化合物",
+        "D": "相同濃度的溶液，HOCl比NaOCl還原力強",
+        "E": "NaOCl的溶液在低於pH 5的條件下，會有$\\mathrm{Cl_2}$產生"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_redox"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "王同學欲進行化學電池實驗，查出4種半電池標準還原電位，如表1所示，並取得相關的純水、鹽橋、燒杯、鹽類及電極。王同學取出兩種半電池，並以鹽橋連結組合後，構成化學電池，如圖3所示。\n[[TABLE:1]]\n[[FIG:1]]\n下列實驗條件及其結果的敘述，何者正確？",
+       "options": {
+        "A": "測得電壓為0.57 V的電池中，銅片為正極",
+        "B": "鎳鋅電池中，鎳片為陽極",
+        "C": "鎳鉛電池所測得電壓會大於0.36 V",
+        "D": "將鹽橋移除改用銅線，仍可組成電池",
+        "E": "將半電池的金屬換成石墨，仍可組成電池"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f10a",
+         "label": "圖3",
+         "kind": "apparatus",
+         "alt": "化學電池裝置。左、右兩個燒杯各裝有溶液，溶液中各插一片金屬片；左邊的金屬片接電線，上方標示「－」，右邊的金屬片接電線，上方標示「＋」。一支倒U形的鹽橋兩端分別浸在兩杯溶液中。兩條電線都接到左側的電表，電表顯示0.57。圖中沒有標示金屬片與溶液的種類。",
+         "file": "data/exams/figures-science/ast-chem-110/f10a.png",
+         "width": 604,
+         "height": 368,
+         "source": {
+          "page": 4,
+          "bbox_pt": [
+           337,
+           131,
+           514,
+           238
+          ]
+         },
+         "rights_check": true
+        }
+       ],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表1",
+         "kind": "data",
+         "header_rows": 1,
+         "rows": [
+          [
+           "還原半電池電位",
+           "鹽類",
+           "電極"
+          ],
+          [
+           "$\\mathrm{Zn^{2+}}$　$E^\\circ=-0.76\\ \\mathrm{V}$",
+           "硝酸鋅",
+           "鋅片"
+          ],
+          [
+           "$\\mathrm{Ni^{2+}}$　$E^\\circ=-0.23\\ \\mathrm{V}$",
+           "硝酸鎳",
+           "鎳片"
+          ],
+          [
+           "$\\mathrm{Pb^{2+}}$　$E^\\circ=-0.13\\ \\mathrm{V}$",
+           "硝酸鉛",
+           "鉛片"
+          ],
+          [
+           "$\\mathrm{Cu^{2+}}$　$E^\\circ=0.34\\ \\mathrm{V}$",
+           "硝酸銅",
+           "銅片"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s1g10",
+     "group_label": "11-12題為題組",
+     "stem": "曾有少數廠商於食品中添加塑化劑DEHP，當做起雲劑使用。DEHP是一種環境荷爾蒙，已經證實對人體有害，圖4為DEHP的分子結構。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g11a",
+       "label": "圖4",
+       "kind": "structure",
+       "alt": "鍵線結構。一個苯環上相鄰的兩個碳各接一個相同的基團：接在苯環上的碳以雙鍵接一個氧，另以單鍵接一個氧；這個單鍵的氧再接$\\mathrm{CH_2}$，$\\mathrm{CH_2}$接一個CH，這個CH上接有一個乙基（$\\mathrm{-CH_2CH_3}$）與一個直鏈的丁基（$\\mathrm{-CH_2CH_2CH_2CH_3}$）。",
+       "file": "data/exams/figures-science/ast-chem-110/g11a.png",
+       "width": 405,
+       "height": 330,
+       "source": {
+        "page": 4,
+        "bbox_pt": [
+         405,
+         379,
+         527,
+         474.5
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "根據結構，DEHP應屬於下列哪一種官能基化合物？",
+       "options": {
+        "A": "酮類",
+        "B": "醛類",
+        "C": "酯類",
+        "D": "酚類",
+        "E": "醚類"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 12,
+       "label": "12",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "下列有關DEHP的敘述，哪一個選項正確？",
+       "options": {
+        "A": "分子內有6個碳具有$\\mathrm{sp^2}$混成軌域",
+        "B": "具有分子間氫鍵",
+        "C": "與斐林試液反應會產生紅色沉澱",
+        "D": "與多侖試劑反應會產生銀鏡現象",
+        "E": "水解後可得鄰苯二甲酸與2-乙基-1-己醇"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g11",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "室溫下，將3.0克的氮氣與6.0克的氯氣注入一個密閉容器內。假設氮氣與氯氣均可視為理想氣體，下列有關容器內氮氣與氯氣的敘述，何者正確？",
+       "options": {
+        "A": "原子數比為1:1",
+        "B": "分子數比為1:1",
+        "C": "莫耳數比為1:1",
+        "D": "氣體分子的平均速率比為1:1",
+        "E": "氣體分子的平均動能比為1:1"
+       },
+       "answer": "E",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_states",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g12",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "已知HCOOH與$\\mathrm{CH_3COOH}$的$K_\\mathrm{a}$分別為$1.8\\times10^{-4}$與$1.8\\times10^{-5}$。實驗桌上有4杯水溶液，分別為（1）0.1 M的$\\mathrm{CH_3COOH}$、（2）0.1 M的$\\mathrm{CH_3COONa}$、（3）0.1 M的HCOOH與（4）0.1 M的HCOONa。若將等體積（1）與（2）混合得溶液甲，等體積（1）與（3）混合得溶液乙，等體積（1）與（4）混合得溶液丙，則溶液甲、乙與丙的$[\\mathrm{CH_3COOH}]$由小至大的順序為何？",
+       "options": {
+        "A": "甲＜乙＜丙",
+        "B": "乙＜甲＜丙",
+        "C": "丙＜乙＜甲",
+        "D": "甲＜丙＜乙",
+        "E": "丙＜甲＜乙"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_equilibrium"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g13",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 15,
+       "label": "15",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "蛋白質及胜肽均由胺基酸組成，是食品中的必要營養，也是構成人體組織的要素及體內諸多激素、酵素、抗體等成分。有一小分子胜肽，其化學結構如圖5所示，則此胜肽由幾個胺基酸縮合而成？\n[[FIG:1]]",
+       "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6",
+        "E": "7"
+       },
+       "answer": "A",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_biopolymer"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f15a",
+         "label": "圖5",
+         "kind": "structure",
+         "alt": "鍵線結構。主鏈由左到右依序是：$\\mathrm{H_2N}$、CH、CO、NH、CH、CO、NH、CH、COOH，其中CO是以雙鍵接氧的碳。第一個CH另接$\\mathrm{-CH_2CH_2CH_2CH_2NH_2}$；第二個CH另接$\\mathrm{-CH_2COOH}$；第三個CH另接$\\mathrm{-CH_2CONH_2}$，其中的碳以雙鍵接氧、以單鍵接$\\mathrm{NH_2}$。",
+         "file": "data/exams/figures-science/ast-chem-110/f15a.png",
+         "width": 531,
+         "height": 289,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           379,
+           125,
+           534,
+           210
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g14",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "有六種有機化合物，分子式如下：（甲）$\\mathrm{C_6H_{12}Cl_2}$、（乙）$\\mathrm{C_6H_{13}ClO}$、（丙）$\\mathrm{C_6H_{13}N}$、（丁）$\\mathrm{C_6H_{12}}$、（戊）$\\mathrm{C_6H_{12}BrCl}$、（己）$\\mathrm{C_6H_{12}O}$。經由實驗分析，得知其中有一種化合物具有雙鍵。下列相關敘述中，何者<u><b>不正確</b></u>？",
+       "options": {
+        "A": "甲、戊為鹵烷",
+        "B": "乙可能為醚類",
+        "C": "可能有3種化合物為環狀結構",
+        "D": "具有雙鍵的化合物可能是醛或酮",
+        "E": "丁若可使過錳酸鉀溶液褪色，則為烯類"
+       },
+       "answer": "C",
+       "points": 3,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第17題至第24題，每題有5個選項，其中至少有一個是正確的選項，請將正確選項劃記在答案卡之「選擇題答案區」。各題之選項獨立判定，所有選項均答對者，得4分；答錯1個選項者，得2.4分；答錯2個選項者，得0.8分；答錯多於2個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 17,
+       "label": "17",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "鋁熱劑的主要成分為鋁及氧化鐵，先以火焰槍或鎂帶加熱引發後，二者進行反應，產生熔融態的鐵，可供焊接之用。下列相關化學反應的敘述，哪些正確？",
+       "options": {
+        "A": "反應為放熱反應",
+        "B": "反應有氧氣參與",
+        "C": "反應屬於氧化還原反應",
+        "D": "此反應中，鋁比鐵較易失去電子",
+        "E": "在反應中鋁為氧化劑，氧化鐵為還原劑"
+       },
+       "answer": [
+        "A",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_thermo"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "古代人們發現，取自於柳樹中的柳酸，構造如圖6所示，可以用來止痛及治療風濕。但是，柳酸會造成胃部不適。可利用柳酸與醋酸或乙酐的反應製得乙醯柳酸，就是阿司匹靈。\n[[FIG:1]]\n下列有關乙醯柳酸的敘述，哪些正確？",
+       "options": {
+        "A": "常溫下乙醯柳酸易溶於水中",
+        "B": "柳酸和乙醯柳酸均有分子內氫鍵",
+        "C": "乙醯柳酸有5個$\\pi$鍵及17個$\\sigma$鍵",
+        "D": "柳酸的羥基和醋酸的羧基進行反應，是一種酯化反應",
+        "E": "柳酸和乙酐反應，以濃硫酸作為催化劑，可製備乙醯柳酸"
+       },
+       "answer": [
+        "B",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_bonding"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f18a",
+         "label": "圖6",
+         "kind": "structure",
+         "alt": "鍵線結構。一個苯環上相鄰的兩個碳，一個接OH，另一個接一個碳；這個碳以雙鍵接氧、以單鍵接OH。",
+         "file": "data/exams/figures-science/ast-chem-110/f18a.png",
+         "width": 193,
+         "height": 196,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           457,
+           667,
+           515,
+           724
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "有一化學反應式：$a\\,\\text{甲}\\mathrm{(aq)}+b\\,\\text{乙}\\mathrm{(aq)}\\rightarrow c\\,\\text{丙}\\mathrm{(s)}+d\\,\\text{丁}\\mathrm{(aq)}$，其中甲、乙、丙、丁為四種化合物代號，$a$、$b$、$c$、$d$為平衡係數。若以2 M甲溶液，分別和1 M乙溶液進行多次反應，得到表2的數據。\n[[TABLE:1]]\n根據表2中的數據，試問下列敘述，哪些正確？",
+       "options": {
+        "A": "實驗一至三的3個實驗中，甲溶液為過量",
+        "B": "實驗三至五中，實驗四中的乙溶液尚未過量",
+        "C": "由實驗三至四可知，只要（40/3）mL的乙溶液，即可恰好與20 mL甲溶液完全反應",
+        "D": "若改用0.3 M甲溶液50 mL，則需0.25 M乙溶液30 mL，才能恰好完全反應",
+        "E": "若取足夠的0.25 M乙溶液與50 mL的0.3 M甲溶液完全反應，則可得0.375 g的丙沉澱"
+       },
+       "answer": [
+        "A",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "chem_solutions"
+        ]
+       },
+       "figures": [],
+       "tables": [
+        {
+         "id": "t1",
+         "caption": "表2",
+         "kind": "data",
+         "header_rows": 1,
+         "rows": [
+          [
+           "次別",
+           "2 M甲溶液用量（mL）",
+           "1 M乙溶液用量（mL）",
+           "丙沉澱量（g）"
+          ],
+          [
+           "實驗一",
+           "20",
+           "4",
+           "0.30"
+          ],
+          [
+           "實驗二",
+           "20",
+           "8",
+           "0.60"
+          ],
+          [
+           "實驗三",
+           "20",
+           "12",
+           "0.90"
+          ],
+          [
+           "實驗四",
+           "20",
+           "16",
+           "1.00"
+          ],
+          [
+           "實驗五",
+           "20",
+           "20",
+           "1.00"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 20,
+       "label": "20",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "將一顆市售維他命C（分子式$\\mathrm{C_6H_8O_6}$，分子量＝176）加水使其完全溶解，配製成100 mL溶液。取此溶液20 mL置入一錐形瓶中，加入適量的澱粉液作為指示劑，需用12 mL的0.10 M碘液滴定，達到滴定終點，維他命C與碘的化學反應式如下：\n$\\mathrm{C_6H_8O_6(aq)+I_2(aq)\\rightarrow C_6H_6O_6(aq)+2H^+(aq)+2I^-(aq)}$\n下列敘述，哪些正確？",
+       "options": {
+        "A": "滴定終點時錐形瓶內溶液的pH值上升",
+        "B": "反應中，碘為氧化劑",
+        "C": "反應中每莫耳維他命C分子釋出2莫耳電子",
+        "D": "當藍色不再消失，表示錐形瓶中溶液含有少許過量的碘",
+        "E": "此顆市售維他命C中約含有500 mg的維他命C"
+       },
+       "answer": [
+        "B",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_stoichiometry",
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 21,
+       "label": "21",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "細胞培養液中的溶氧量不易偵測，但利用某些特定錯合物的螢光則可以測得。於溶液中，錯合物的螢光訊號強度，會隨氧氣的濃度增加而下降。某一個釕錯合物，即有此種性質，其化學式為$\\mathrm{[RuL_3]Cl_2}$，其中，Ru與三個配位基L錯合。圖7為配位基L的結構式。\n[[FIG:1]]\n下列有關此錯合物的敘述，哪些正確？",
+       "options": {
+        "A": "Ru為+2價離子",
+        "B": "配位基L是單牙基",
+        "C": "$\\mathrm{[RuL_3]Cl_2}$為6配位的錯合物",
+        "D": "錯合物具有21個雙鍵",
+        "E": "硝酸銀溶液和錯合物溶液作用可產生沉澱"
+       },
+       "answer": [
+        "A",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_bonding"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f21a",
+         "label": "圖7",
+         "kind": "structure",
+         "alt": "左右對稱的鍵線結構。中間是三個並在一起的六員環：中央的六員環，左下的邊與左邊的六員環共用，右下的邊與右邊的六員環共用。左、右兩個六員環各有五個碳和一個氮，兩個氮在圖的下方並排相鄰，各接在與中央的環共用的碳上；中央的環六個都是碳。這三個環畫出的雙鍵是：中央的環最上方的邊有一個；左邊的環有三個，其中一個就是與中央的環共用的邊；右邊的環有三個，都不在共用的邊上。左、右兩個環各再以單鍵接一個苯環，接的位置是與氮相對的碳；每個苯環畫三個雙鍵。",
+         "file": "data/exams/figures-science/ast-chem-110/f21a.png",
+         "width": 382,
+         "height": 244,
+         "source": {
+          "page": 6,
+          "bbox_pt": [
+           398,
+           666,
+           511,
+           738
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 22,
+       "label": "22",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "聚乳酸是一種環境友善、可降解的聚合物，可由單體甲或單體乙聚合而成，其結構如圖8。\n[[FIG:1]]\n下列相關的敘述，哪些正確？",
+       "options": {
+        "A": "聚乳酸為聚醚類聚合物",
+        "B": "聚乳酸不易溶於水",
+        "C": "單體乙可直接經由縮合反應脫水生成聚乳酸",
+        "D": "使用等莫耳數的單體甲及單體乙分別進行聚合，可生成等重量的聚乳酸",
+        "E": "使用等重量的單體甲及單體乙分別進行聚合，後者可生成較重的聚乳酸"
+       },
+       "answer": [
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_biopolymer",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f22a",
+         "label": "圖8",
+         "kind": "structure",
+         "alt": "三個鍵線結構，由左到右標示聚乳酸、單體甲、單體乙。聚乳酸：長鏈的一段，兩端以波浪線表示繼續延伸，鏈上重複四次相同的單位，依序是氧、接有$\\mathrm{CH_3}$的CH、以雙鍵接氧的碳。單體甲：$\\mathrm{CH_3}$接CH，CH上接OH，並接COOH。單體乙：一個六員環，環上依序是氧、接有$\\mathrm{CH_3}$的CH、以雙鍵接氧的碳、氧、接有$\\mathrm{CH_3}$的CH、以雙鍵接氧的碳。",
+         "file": "data/exams/figures-science/ast-chem-110/f22a.png",
+         "width": 1000,
+         "height": 238,
+         "source": {
+          "page": 7,
+          "bbox_pt": [
+           131,
+           102,
+           474,
+           184
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g7",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 23,
+       "label": "23",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "乙醇為一種生質燃料，可由葡萄糖經生物發酵作用生成。葡萄糖可從光合作用產生，以澱粉或纖維素形式儲存。葡萄糖發酵時除產生乙醇外，也同時生成產物甲。已知相關分子的莫耳生成熱分別為二氧化碳：−393.5、乙醇：−277.7、葡萄糖：−1260、水：−285.8（kJ/mol）。\n下列相關的敘述，哪些選項正確？",
+       "options": {
+        "A": "產物甲為水",
+        "B": "葡萄糖發酵生成乙醇為放熱反應",
+        "C": "從澱粉及纖維素產生葡萄糖，均需經過水解",
+        "D": "葡萄糖經過發酵，所產生的乙醇與產物甲，兩者莫耳數相同",
+        "E": "葡萄糖發酵取得的乙醇，其燃燒的反應熱，比直接將原本的葡萄糖燃燒所產生的熱量多"
+       },
+       "answer": [
+        "B",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_thermo",
+         "chem_biopolymer",
+         "chem_applied"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g8",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 24,
+       "label": "24",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "去年（2020）諾貝爾化學獎頒發給兩位女性科學家，分別是艾曼紐爾•夏本提爾與珍妮佛•道納。她們發現了CRISPR/Cas9基因剪刀的技術，可以精準地剪接去氧核糖核酸（DNA）。這種技術可用於各種生物科技上，例如育種、醫藥和治療上。下列有關DNA的敘述，哪些正確？",
+       "options": {
+        "A": "DNA之立體結構為雙股螺旋",
+        "B": "DNA與RNA分子具有4種相同的含氮鹼基",
+        "C": "DNA是以核苷酸為單體所聚合而成的巨大分子",
+        "D": "DNA分子中的核糖含有六個碳原子",
+        "E": "DNA分子鹼基間的氫鍵作用力，是其形成立體結構的重要因素之一"
+       },
+       "answer": [
+        "A",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_biopolymer"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分：非選擇題",
+   "instructions": "本部分共有三大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二、三）與子題號（1、2、……），作答時不必抄題，若因字跡潦草、未標示題號、標錯題號等原因，致評閱人員無法清楚辨識，該部分不予計分。計算題必須寫出計算過程，最後答案應連同單位劃線標出。作答使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 20,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "第一大題",
+     "stem": "張老師與學生討論有關解題時的推理及類比思維方法後，給了學生一個有關物質的質量、原子量、分子量以及莫耳數的題目。\n室溫時，某混合氣體G，無色無味無毒，是由兩種氣體X與Y等莫耳數混合而成，且G中X與Y的質量比為7:8。其中，液態X可作為儲存疫苗的冷劑；某些新冠肺炎的患者，藉由高壓Y氣體以維持生命。\n然後張老師再給了一道新題目：在80℃時，混合氣體R是無色，也是由兩種氣體P與Q等莫耳數混合而成，R中P與Q的質量比也是7:8，但是兩者皆為有毒氣體，而且降低到室溫後，其中之一會變成液體。另外，氣體P是瓦斯燃燒不完全時，容易產生的氣體；氣體Q則為醇類。\n根據這些敘述，回答下列問題。（共4分）",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 25,
+       "label": "一、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出X與Y的分子式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_stoichiometry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 26,
+       "label": "一、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出P與Q的分子式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "第二大題",
+     "stem": "取12.0 mg的某一含碳、氫、氧的化合物甲，經完全燃燒後，得26.4 mg的$\\mathrm{CO_2}$及14.4 mg的$\\mathrm{H_2O}$。另取12.0 g的甲，在1.0 L的容器加熱，當完全氣化時，測得容器的溫度為127℃，壓力為6.56 atm。\n根據這些實驗結果，回答下列問題。（共8分）",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 27,
+       "label": "二、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出化合物甲的實驗式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_stoichiometry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula",
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 28,
+       "label": "二、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出化合物甲的分子量。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_states",
+         "chem_stoichiometry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 29,
+       "label": "二、3",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出化合物甲的分子式，並畫出化合物甲之所有可能的結構異構物。（4分）",
+       "options": null,
+       "answer": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_stoichiometry"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 4,
+          "response": [
+           "formula",
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": "第三大題",
+     "stem": "丹麥今年啟動了氨氣工業生產的綠色程序，使用固態氧離子電解槽（SOEC），過程中不需要高成本的空氣分離，圖9為其裝置示意圖。將適當比例的空氣和水蒸氣通入陰極，兩者均進行電解，氧氣生成$\\mathrm{O^{2-}}$，水蒸氣產生$\\mathrm{H_2}$和$\\mathrm{O^{2-}}$。氧離子薄膜只允許氧離子（$\\mathrm{O^{2-}}$）通過，並在陽極反應。已知SOEC電解水的效率可達80%，在通入莫耳數比為1:3的空氣和水蒸氣後，經電解生成甲和乙兩部分的氣體。甲含有未反應的水蒸氣，將甲通過除水裝置後，直接導入哈柏法製程，即可製造氨。\n[[FIG:1]]\n根據這些實驗結果，回答下列問題。（共8分）",
+     "figures": [
+      {
+       "id": "g30a",
+       "label": "圖9",
+       "kind": "diagram",
+       "alt": "裝置示意圖。中央的長方形上方標示SOEC，由上到下分成三層：陰極、氧離子薄膜、陽極。左側有空氣與水蒸氣兩個向右的箭頭進入陰極，箭頭下方標示「固態氧離子電解槽效率80%」。氧離子薄膜上標示$\\mathrm{O^{2-}}$，並有一個由陰極指向陽極的向下箭頭。右側有兩個向右離開的箭頭，由陰極出來的標示甲，由陽極出來的標示乙。",
+       "file": "data/exams/figures-science/ast-chem-110/g30a.png",
+       "width": 962,
+       "height": 251,
+       "source": {
+        "page": 8,
+        "bbox_pt": [
+         240,
+         542,
+         520,
+         621
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 30,
+       "label": "三、1",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出甲部分的氣體中，除了水蒸氣外，所含兩種主要氣體的化學式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 31,
+       "label": "三、2",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出兩種在實驗室中用於吸收水蒸氣的常用化合物的化學式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_lab"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 32,
+       "label": "三、3",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出陽極的係數平衡電化學半反應式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 33,
+       "label": "三、4",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "已知SOEC電解水的效率可達80%。由化學計量的觀點，說明在此效率下，需要通入莫耳數比為1:3的空氣和水蒸氣的原因。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "chem_redox",
+         "chem_applied"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [
+   "第2題題幹第一個「0.100M」，題本數字與單位之間沒有空格，這裡統一加一個空格。",
+   "第3題的選項在題本是一張表格，橫列是(A)到(E)，直欄是甲、乙、丙、丁；這裡改寫成「甲：HI；乙：HBr；丙：HCl；丁：HF」的文字選項，內容不變。",
+   "第8-9題題組：題本把圖2與說明印在第8題裡，第9題也要用到，所以移到題組的共用題文；文字沒有改。"
+  ],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "reviewed": true
+ }
+}

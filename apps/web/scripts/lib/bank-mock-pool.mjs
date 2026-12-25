@@ -36,6 +36,7 @@ import { BANK_FILENAME_PATTERN, BANK_SCHEMA, PUBLISHER_FILENAME_PATTERN, PUBLISH
 import { publisherExplanationItems } from './bank-data.mjs';
 import { answerFingerprints, swappablePairs } from './bank-mock-letters.mjs';
 import { themeKeys, topicPlanIndex } from './bank-mock-themes.mjs';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊。 */
 export const BANK_MOCK_POOL_SCRIPT = fileURLToPath(import.meta.url);
@@ -251,7 +252,7 @@ export function readTopicPlans(files, relative = (f) => f) {
     try {
       plans.push(JSON.parse(readFileSync(file, 'utf8')));
     } catch (err) {
-      warnings.push(`${relative(file)} 不是合法的 JSON，自組模擬考的主題鍵先不用這個檔案：${err instanceof Error ? err.message : String(err)}`);
+      warnings.push(`${relative(file)} 不是合法的 JSON，自組模擬考的主題鍵先不用這個檔案：${jsonProblem(err)}`);
     }
   }
   return { plans, warnings };

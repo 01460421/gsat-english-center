@@ -1,0 +1,875 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "bi",
+ "name": "分科生物",
+ "units": [
+  {
+   "code": "cell_transport",
+   "name": "細胞構造與物質運輸",
+   "order": 1,
+   "skills": [
+    {
+     "id": "biomolecule",
+     "name": "細胞的分子組成與檢測"
+    },
+    {
+     "id": "membrane_model",
+     "name": "流體鑲嵌模型與膜的流動性"
+    },
+    {
+     "id": "membrane_protein",
+     "name": "膜蛋白的種類與功能"
+    },
+    {
+     "id": "organelle",
+     "name": "由胞器推細胞的功能"
+    },
+    {
+     "id": "endomembrane",
+     "name": "內膜系統與蛋白質的運送"
+    },
+    {
+     "id": "cytoskeleton",
+     "name": "細胞骨架與細胞運動"
+    },
+    {
+     "id": "prok_euk",
+     "name": "原核、動物、植物細胞的比較"
+    },
+    {
+     "id": "passive",
+     "name": "簡單擴散與促進性擴散"
+    },
+    {
+     "id": "osmosis",
+     "name": "滲透作用與質壁分離"
+    },
+    {
+     "id": "active",
+     "name": "主動運輸與離子濃度差"
+    },
+    {
+     "id": "bulk",
+     "name": "胞吞作用與胞吐作用"
+    },
+    {
+     "id": "transport_data",
+     "name": "判讀運輸與細胞實驗的資料"
+    }
+   ]
+  },
+  {
+   "code": "enzyme_metabolism",
+   "name": "酵素與能量代謝",
+   "order": 2,
+   "skills": [
+    {
+     "id": "enzyme_basic",
+     "name": "酵素的本質、專一性與作用機制"
+    },
+    {
+     "id": "enzyme_factor",
+     "name": "判斷溫度、pH、濃度對酵素的影響"
+    },
+    {
+     "id": "inhibition",
+     "name": "分辨抑制劑的類型與回饋抑制"
+    },
+    {
+     "id": "atp_energy",
+     "name": "ATP 與細胞的能量轉換"
+    },
+    {
+     "id": "glycolysis_ferment",
+     "name": "糖解作用與發酵"
+    },
+    {
+     "id": "mito_resp",
+     "name": "丙酮酸氧化與克氏循環"
+    },
+    {
+     "id": "etc_chemi",
+     "name": "電子傳遞鏈與化學滲透"
+    },
+    {
+     "id": "light_reaction",
+     "name": "光反應的電子傳遞與產物"
+    },
+    {
+     "id": "carbon_fix",
+     "name": "固碳反應（卡爾文循環）"
+    },
+    {
+     "id": "photo_factor",
+     "name": "光合作用速率、淨值與限制因素"
+    },
+    {
+     "id": "pigment_hill",
+     "name": "光合色素層析與希爾反應"
+    },
+    {
+     "id": "exp_design",
+     "name": "實驗設計與數據判讀"
+    }
+   ]
+  },
+  {
+   "code": "cell_division",
+   "name": "細胞分裂",
+   "order": 3,
+   "skills": [
+    {
+     "id": "cycle",
+     "name": "細胞週期與各期長度的推算"
+    },
+    {
+     "id": "mitosis_phases",
+     "name": "辨認有絲分裂各時期"
+    },
+    {
+     "id": "spindle",
+     "name": "紡錘絲與染色體的移動"
+    },
+    {
+     "id": "cytokinesis",
+     "name": "動、植物的細胞質分裂"
+    },
+    {
+     "id": "counting",
+     "name": "計算染色體、染色分體與 DNA 分子數"
+    },
+    {
+     "id": "meiosis",
+     "name": "減數分裂的兩次分離"
+    },
+    {
+     "id": "variation",
+     "name": "互換、獨立分配與染色體變異"
+    },
+    {
+     "id": "nondisjunction",
+     "name": "推論無分離發生的時間"
+    },
+    {
+     "id": "karyotype",
+     "name": "判讀染色體核型"
+    },
+    {
+     "id": "fate",
+     "name": "分化、衰老、凋亡與癌變"
+    },
+    {
+     "id": "experiment",
+     "name": "實驗設計與數據判讀"
+    }
+   ]
+  },
+  {
+   "code": "genetics",
+   "name": "遺傳",
+   "order": 4,
+   "skills": [
+    {
+     "id": "mendel",
+     "name": "用分離律與試交推論基因型"
+    },
+    {
+     "id": "two_gene",
+     "name": "用獨立分配律計算多對基因的機率"
+    },
+    {
+     "id": "dominance",
+     "name": "判斷中間型、共顯性、複等位基因與致死比例"
+    },
+    {
+     "id": "interaction",
+     "name": "分析兩對以上基因控制同一性狀的比例"
+    },
+    {
+     "id": "sex_linked",
+     "name": "分析性聯遺傳與正反交結果"
+    },
+    {
+     "id": "pedigree",
+     "name": "由譜系圖判斷遺傳方式並計算機率"
+    },
+    {
+     "id": "linkage",
+     "name": "由試交比例判斷聯鎖與染色體上的組合"
+    },
+    {
+     "id": "recomb_map",
+     "name": "計算互換率並排出基因順序"
+    },
+    {
+     "id": "chrom_theory",
+     "name": "用染色體學說解釋遺傳法則"
+    },
+    {
+     "id": "mutation",
+     "name": "判斷染色體變異、無分離與基因突變"
+    },
+    {
+     "id": "seed",
+     "name": "判斷種子各部位的基因型與母系遺傳"
+    },
+    {
+     "id": "data",
+     "name": "化簡雜交數據並設計雜交實驗"
+    }
+   ]
+  },
+  {
+   "code": "gene_expression",
+   "name": "基因表現與調控",
+   "order": 5,
+   "skills": [
+    {
+     "id": "genetic_material",
+     "name": "DNA 是遺傳物質與半保留複製"
+    },
+    {
+     "id": "transcription",
+     "name": "轉錄：由模板股寫出 mRNA"
+    },
+    {
+     "id": "rna_processing",
+     "name": "真核 mRNA 的修飾與剪接"
+    },
+    {
+     "id": "codon",
+     "name": "讀框與密碼子表的使用"
+    },
+    {
+     "id": "translation",
+     "name": "核糖體與 tRNA 的分工"
+    },
+    {
+     "id": "pro_vs_euk",
+     "name": "原核與真核基因表現的比較"
+    },
+    {
+     "id": "mutation",
+     "name": "判斷基因突變對蛋白質的影響"
+    },
+    {
+     "id": "operon",
+     "name": "操縱組的調控與突變株推理"
+    },
+    {
+     "id": "euk_regulation",
+     "name": "真核基因調控與表觀遺傳資料判讀"
+    },
+    {
+     "id": "expression_data",
+     "name": "由 mRNA、蛋白質數據找出調控環節"
+    }
+   ]
+  },
+  {
+   "code": "biotech",
+   "name": "生物技術",
+   "order": 6,
+   "skills": [
+    {
+     "id": "restriction",
+     "name": "限制酶與黏性末端"
+    },
+    {
+     "id": "vector_screen",
+     "name": "載體與菌落的篩選"
+    },
+    {
+     "id": "recombinant",
+     "name": "重組 DNA 的操作流程"
+    },
+    {
+     "id": "pcr",
+     "name": "聚合酶連鎖反應"
+    },
+    {
+     "id": "gel",
+     "name": "膠體電泳的判讀"
+    },
+    {
+     "id": "probe_blot",
+     "name": "探針與三種墨點法"
+    },
+    {
+     "id": "transgenic",
+     "name": "基因轉殖動物與植物"
+    },
+    {
+     "id": "silence_edit",
+     "name": "RNA 干擾與基因編輯"
+    },
+    {
+     "id": "clone_stem",
+     "name": "複製技術與幹細胞"
+    },
+    {
+     "id": "dna_id",
+     "name": "DNA 鑑定、定序與基因體"
+    },
+    {
+     "id": "biotech_apply",
+     "name": "生物技術的應用與爭議"
+    },
+    {
+     "id": "exp_design",
+     "name": "生技實驗的設計與資料判讀"
+    }
+   ]
+  },
+  {
+   "code": "plant_transport",
+   "name": "植物構造與運輸",
+   "order": 7,
+   "skills": [
+    {
+     "id": "tissue",
+     "name": "植物組織與輸導細胞的辨認"
+    },
+    {
+     "id": "meristem",
+     "name": "分生組織與長高、長粗"
+    },
+    {
+     "id": "root_structure",
+     "name": "根的構造與側根、根毛"
+    },
+    {
+     "id": "stem_structure",
+     "name": "莖的構造、單雙子葉判別與年輪"
+    },
+    {
+     "id": "leaf_structure",
+     "name": "葉的構造與環境適應"
+    },
+    {
+     "id": "organ",
+     "name": "器官的特化與判別"
+    },
+    {
+     "id": "root_path",
+     "name": "質外體、共質體途徑與卡氏帶"
+    },
+    {
+     "id": "mineral",
+     "name": "礦物質吸收、菌根與根瘤"
+    },
+    {
+     "id": "xylem_flow",
+     "name": "水往上運：根壓、蒸散拉力與內聚力"
+    },
+    {
+     "id": "stomata",
+     "name": "氣孔開閉的機制與影響因素"
+    },
+    {
+     "id": "phloem_flow",
+     "name": "韌皮部運輸與壓力流學說"
+    },
+    {
+     "id": "plant_data",
+     "name": "運輸實驗的設計與資料判讀"
+    }
+   ]
+  },
+  {
+   "code": "plant_growth",
+   "name": "植物生殖、生長與環境反應",
+   "order": 8,
+   "skills": [
+    {
+     "id": "flower",
+     "name": "花的構造與傳粉方式"
+    },
+    {
+     "id": "gametophyte",
+     "name": "配子形成與雙重受精"
+    },
+    {
+     "id": "fruit_seed",
+     "name": "果實與種子的來源"
+    },
+    {
+     "id": "germination",
+     "name": "種子的休眠與萌發"
+    },
+    {
+     "id": "asexual",
+     "name": "無性生殖與組織培養"
+    },
+    {
+     "id": "auxin_exp",
+     "name": "生長素發現史的實驗推理"
+    },
+    {
+     "id": "tropism",
+     "name": "向性與傾性運動"
+    },
+    {
+     "id": "hormones",
+     "name": "五類植物激素的功能"
+    },
+    {
+     "id": "hormone_interact",
+     "name": "激素的比例與拮抗"
+    },
+    {
+     "id": "photoperiod",
+     "name": "光週期與開花"
+    },
+    {
+     "id": "phytochrome",
+     "name": "光敏素的轉換"
+    },
+    {
+     "id": "data",
+     "name": "實驗設計與資料判讀"
+    }
+   ]
+  },
+  {
+   "code": "circulation_respiration",
+   "name": "循環與呼吸",
+   "order": 9,
+   "skills": [
+    {
+     "id": "blood_path",
+     "name": "體循環與肺循環的路徑"
+    },
+    {
+     "id": "heart_structure",
+     "name": "心臟的構造與瓣膜"
+    },
+    {
+     "id": "cardiac_cycle",
+     "name": "心搏週期、心音與心電圖"
+    },
+    {
+     "id": "heart_control",
+     "name": "心搏的節律與調控"
+    },
+    {
+     "id": "vessel",
+     "name": "血管的構造與血流速度"
+    },
+    {
+     "id": "pressure",
+     "name": "血壓與影響血壓的因素"
+    },
+    {
+     "id": "exchange_lymph",
+     "name": "微血管交換與淋巴回流"
+    },
+    {
+     "id": "blood",
+     "name": "血液的組成"
+    },
+    {
+     "id": "breathing",
+     "name": "呼吸運動與肺容積"
+    },
+    {
+     "id": "gas_transport",
+     "name": "氣體交換與運輸"
+    },
+    {
+     "id": "breath_control",
+     "name": "呼吸的調控與恆定"
+    },
+    {
+     "id": "animal_compare",
+     "name": "不同動物的循環與呼吸構造"
+    }
+   ]
+  },
+  {
+   "code": "digestion_excretion",
+   "name": "消化與排泄",
+   "order": 10,
+   "skills": [
+    {
+     "id": "digest_tract",
+     "name": "消化道各段的構造與功能"
+    },
+    {
+     "id": "digest_juice",
+     "name": "消化腺與消化液的成分"
+    },
+    {
+     "id": "nutrient_digest",
+     "name": "三大養分的消化過程"
+    },
+    {
+     "id": "absorb_path",
+     "name": "小腸的吸收與兩條運輸路線"
+    },
+    {
+     "id": "gut_control",
+     "name": "消化的神經與激素調節"
+    },
+    {
+     "id": "liver_role",
+     "name": "肝臟、膽汁與肝門循環"
+    },
+    {
+     "id": "n_waste",
+     "name": "含氮廢物與各類動物的排泄構造"
+    },
+    {
+     "id": "nephron_struct",
+     "name": "腎臟與腎元的構造"
+    },
+    {
+     "id": "urine_form",
+     "name": "過濾、再吸收與分泌"
+    },
+    {
+     "id": "urine_conc",
+     "name": "尿液的濃縮與亨耳氏管"
+    },
+    {
+     "id": "fluid_balance",
+     "name": "體液、血壓與電解質的激素調節"
+    },
+    {
+     "id": "renal_data",
+     "name": "判讀腎臟與消化的實驗資料"
+    }
+   ]
+  },
+  {
+   "code": "immunity",
+   "name": "免疫",
+   "order": 11,
+   "skills": [
+    {
+     "id": "barrier",
+     "name": "第一道防線：屏障與化學性防禦"
+    },
+    {
+     "id": "innate_cell",
+     "name": "吞噬細胞、自然殺手細胞與肥大細胞"
+    },
+    {
+     "id": "inflammation",
+     "name": "發炎反應、干擾素與補體"
+    },
+    {
+     "id": "apc_mhc",
+     "name": "抗原呈現與 MHC"
+    },
+    {
+     "id": "t_cell",
+     "name": "細胞媒介型免疫（輔助 T、胞毒 T）"
+    },
+    {
+     "id": "b_cell",
+     "name": "體液免疫（B 細胞、漿細胞）"
+    },
+    {
+     "id": "antibody",
+     "name": "抗體的構造、種類與作用方式"
+    },
+    {
+     "id": "memory_vaccine",
+     "name": "二次反應、疫苗與主動／被動免疫"
+    },
+    {
+     "id": "blood_type",
+     "name": "血型、凝集反應與輸血"
+    },
+    {
+     "id": "allergy_auto",
+     "name": "過敏、自體免疫與排斥作用"
+    },
+    {
+     "id": "immunodef",
+     "name": "免疫缺失（AIDS、SCID）"
+    },
+    {
+     "id": "exp_immuno",
+     "name": "免疫實驗與數據判讀"
+    }
+   ]
+  },
+  {
+   "code": "nervous",
+   "name": "神經、感覺與運動",
+   "order": 12,
+   "skills": [
+    {
+     "id": "neuron",
+     "name": "神經元的構造與訊息方向"
+    },
+    {
+     "id": "membrane",
+     "name": "膜電位與動作電位"
+    },
+    {
+     "id": "conduction",
+     "name": "衝動在軸突上的傳導"
+    },
+    {
+     "id": "synapse",
+     "name": "突觸傳遞"
+    },
+    {
+     "id": "cns",
+     "name": "腦與脊髓的分工"
+    },
+    {
+     "id": "reflex",
+     "name": "反射弧"
+    },
+    {
+     "id": "autonomic",
+     "name": "自律神經的調節"
+    },
+    {
+     "id": "receptor",
+     "name": "感覺受器的分類與訊息編碼"
+    },
+    {
+     "id": "eye",
+     "name": "視覺"
+    },
+    {
+     "id": "ear",
+     "name": "聽覺與平衡覺"
+    },
+    {
+     "id": "muscle",
+     "name": "肌肉的構造與收縮"
+    },
+    {
+     "id": "nerve_data",
+     "name": "判讀神經與肌肉的實驗資料"
+    }
+   ]
+  },
+  {
+   "code": "endocrine_reproduction",
+   "name": "內分泌與動物生殖",
+   "order": 13,
+   "skills": [
+    {
+     "id": "hormone_type",
+     "name": "激素的種類與作用方式"
+    },
+    {
+     "id": "feedback",
+     "name": "負回饋與正回饋"
+    },
+    {
+     "id": "pituitary_axis",
+     "name": "下視丘與腦垂腺前後葉"
+    },
+    {
+     "id": "thyroid_calcium",
+     "name": "甲狀腺、副甲狀腺與血鈣"
+    },
+    {
+     "id": "adrenal_stress",
+     "name": "腎上腺與壓力反應"
+    },
+    {
+     "id": "blood_sugar",
+     "name": "血糖的恆定與糖尿病"
+    },
+    {
+     "id": "water_salt",
+     "name": "水分、鈉與血壓的激素調節"
+    },
+    {
+     "id": "male_repro",
+     "name": "男性生殖與精子的形成"
+    },
+    {
+     "id": "female_cycle",
+     "name": "女性生殖與月經週期"
+    },
+    {
+     "id": "embryo",
+     "name": "受精、著床與胚胎發育"
+    },
+    {
+     "id": "repro_tech",
+     "name": "避孕與生殖技術"
+    },
+    {
+     "id": "endo_experiment",
+     "name": "內分泌實驗與數據判讀"
+    }
+   ]
+  },
+  {
+   "code": "evolution_diversity",
+   "name": "演化與多樣性",
+   "order": 14,
+   "skills": [
+    {
+     "id": "origin",
+     "name": "說明生命起源與內共生假說"
+    },
+    {
+     "id": "theory",
+     "name": "比較拉馬克、達爾文、現代綜合論與中性理論"
+    },
+    {
+     "id": "evidence",
+     "name": "判讀化石、構造與分子的演化證據"
+    },
+    {
+     "id": "hardy",
+     "name": "用哈溫定律計算頻率並判斷族群是否在演化"
+    },
+    {
+     "id": "selection",
+     "name": "判斷天擇、性擇的類型與結果"
+    },
+    {
+     "id": "drift",
+     "name": "區分遺傳漂變、基因流與突變"
+    },
+    {
+     "id": "speciation",
+     "name": "判斷生殖隔離與種化方式"
+    },
+    {
+     "id": "tree",
+     "name": "判讀與建構親緣關係樹"
+    },
+    {
+     "id": "convergence",
+     "name": "區分同源、同功與趨同演化"
+    },
+    {
+     "id": "classify",
+     "name": "應用二名法與三域特徵做分類"
+    },
+    {
+     "id": "diversity",
+     "name": "辨認陸生植物類群與生物多樣性指標"
+    },
+    {
+     "id": "data",
+     "name": "由實驗與數據推論演化的原因"
+    }
+   ]
+  },
+  {
+   "code": "ecology",
+   "name": "生態",
+   "order": 15,
+   "skills": [
+    {
+     "id": "pop_traits",
+     "name": "族群大小、密度與估算"
+    },
+    {
+     "id": "growth",
+     "name": "族群成長曲線與調節"
+    },
+    {
+     "id": "life_table",
+     "name": "存活曲線與年齡結構"
+    },
+    {
+     "id": "interaction",
+     "name": "種間的交互作用"
+    },
+    {
+     "id": "niche",
+     "name": "生態區位與競爭"
+    },
+    {
+     "id": "community",
+     "name": "群集結構：優勢種、關鍵種與多樣性"
+    },
+    {
+     "id": "succession",
+     "name": "演替與擾動"
+    },
+    {
+     "id": "energy",
+     "name": "食物網與能量流轉"
+    },
+    {
+     "id": "cycles",
+     "name": "碳循環與氮循環"
+    },
+    {
+     "id": "biodiversity",
+     "name": "生物多樣性與臺灣的生態系"
+    },
+    {
+     "id": "threats",
+     "name": "棲地零碎化、外來種、汙染與保育"
+    },
+    {
+     "id": "data",
+     "name": "實驗設計與資料判讀"
+    }
+   ]
+  },
+  {
+   "code": "lab",
+   "name": "實驗與探究",
+   "order": 16,
+   "skills": [
+    {
+     "id": "question_hypothesis",
+     "name": "提出假說並寫出預測"
+    },
+    {
+     "id": "variables",
+     "name": "分辨操縱、應變與控制變因"
+    },
+    {
+     "id": "controls",
+     "name": "設計對照組並解讀其意義"
+    },
+    {
+     "id": "replicate",
+     "name": "重複、隨機與取樣"
+    },
+    {
+     "id": "read_data",
+     "name": "判讀圖表、誤差線與顯著差異"
+    },
+    {
+     "id": "quant_calc",
+     "name": "實驗中的換算：倍率、稀釋與密度"
+    },
+    {
+     "id": "microscope",
+     "name": "顯微鏡操作與測量"
+    },
+    {
+     "id": "slide_prep",
+     "name": "製作玻片與染色"
+    },
+    {
+     "id": "tissue_id",
+     "name": "解剖與構造的辨認"
+    },
+    {
+     "id": "chem_test",
+     "name": "成分檢測、層析、萃取與血型檢驗"
+    },
+    {
+     "id": "enzyme_gas",
+     "name": "酵素與發酵的產氣實驗"
+    },
+    {
+     "id": "infer_limit",
+     "name": "由證據下結論，並指出限制"
+    }
+   ]
+  }
+ ]
+}

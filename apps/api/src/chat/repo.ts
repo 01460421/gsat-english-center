@@ -6,10 +6,13 @@
  * 輪數以完成的 turn 計，不動 assist_cases.followups（CHECK 上限是 8）。
  * meta_json（上限 4,096 字元）：送出時是 task＋about（題目代號與選項）＋weak（錯題次數）；結算時換成 task＋版本與計數＋about＋出過的題目代號，
  * weak 用完就丟。題目文字從來不存。
+ * 家教對這位學生開放時（docs/design/tutor.md §9）另外記 prompt（提示版本），about 可能是單元題（unit:），多選另有 answer。
  */
 import { CHAT_LIMITS, CHAT_SOURCE, CHAT_SUBJECTS, CHAT_TURN_TASK, isTeachRef, type ChatAbout, type ChatMessage, type ChatMode, type ChatReplyView, type ChatSubject, type ChatThreadDetail, type ChatThreadSummary, type ChatWeakSpot } from '@gsat/shared';
 import { ApiError } from '../errors';
 import { failureOf, loadTurns, type TurnRow } from '../assist/repo';
+import { CHAT_TEMPLATE_VERSION, CHAT_TUTOR_TEMPLATE_VERSION, type ChatPromptVersion } from './prompt';
+import { isUnitRef } from './teach/unit';
 import { parseJson } from '../submissions/repo';
 
 export interface ThreadRow {
@@ -67,15 +70,36 @@ export function toThreadSummary(row: ThreadRow): ChatThreadSummary {
   return { id: row.id, title: row.title, subject: chatSubjectOf(row.ref_json), rounds: row.rounds, updated_at: row.updated_at };
 }
 
-/** 送出時的 meta_json。 */
-export function queuedMeta(about: ChatAbout | null, weak: readonly ChatWeakSpot[]): string {
-  return JSON.stringify({ task: CHAT_TURN_TASK, ...(about ? { about: { ref: about.ref, choice: about.choice } } : {}), ...(weak.length > 0 ? { weak } : {}) });
+/**
+ * 這一題存成什麼樣子（題目代號、選項；多選另有排序過的 answer）。meta_json 與「問的是同一題」的比對（aboutKey）用同一支，
+ * 順序也一樣，兩邊的字串才對得上。
+ */
+const storedAbout = (a: ChatAbout): ChatAbout => ({ ref: a.ref, choice: a.choice, ...(a.answer ? { answer: a.answer } : {}), ...(a.rev ? { rev: a.rev } : {}) });
+
+/** 比對「問的是同一題」用的字串：和 json_extract(meta_json, '$.about') 取出來的一樣（沒附題目是 null）。 */
+export const aboutKey = (about: ChatAbout | null): string | null => (about ? JSON.stringify(storedAbout(about)) : null);
+
+/** 送出時的 meta_json。prompt 只在不是線上那一版提示時記：排隊中切換開關，仍照送出時那一版處理。 */
+export function queuedMeta(about: ChatAbout | null, weak: readonly ChatWeakSpot[], prompt: ChatPromptVersion = CHAT_TEMPLATE_VERSION): string {
+  return JSON.stringify({
+    task: CHAT_TURN_TASK,
+    ...(about ? { about: storedAbout(about) } : {}),
+    ...(weak.length > 0 ? { weak } : {}),
+    ...(prompt !== CHAT_TEMPLATE_VERSION ? { prompt } : {}),
+  });
+}
+
+/** 這一輪要用哪一版提示（沒有記、或不認得的都是線上那一版）。 */
+export function promptOf(metaJson: string | null): ChatPromptVersion {
+  return parseJson<{ prompt?: unknown }>(metaJson)?.prompt === CHAT_TUTOR_TEMPLATE_VERSION ? CHAT_TUTOR_TEMPLATE_VERSION : CHAT_TEMPLATE_VERSION;
 }
 
 /** 這一輪問的是哪一題（沒有、或內容不對時是 null）。 */
 export function aboutOf(metaJson: string | null): ChatAbout | null {
-  const a = parseJson<{ about?: { ref?: unknown; choice?: unknown } }>(metaJson)?.about;
-  return isTeachRef(a?.ref) ? { ref: a.ref, choice: typeof a.choice === 'string' ? a.choice : null } : null;
+  const a = parseJson<{ about?: { ref?: unknown; choice?: unknown; answer?: unknown; rev?: unknown } }>(metaJson)?.about;
+  if (typeof a?.ref !== 'string' || !(isTeachRef(a.ref) || isUnitRef(a.ref))) return null;
+  const answer = Array.isArray(a.answer) ? a.answer.filter((x): x is string => typeof x === 'string') : [];
+  return { ref: a.ref, choice: typeof a.choice === 'string' ? a.choice : null, ...(answer.length > 0 ? { answer } : {}), ...(typeof a.rev === 'string' ? { rev: a.rev } : {}) };
 }
 
 /** 這一輪附的錯題次數（送出時已經檢查過）。 */

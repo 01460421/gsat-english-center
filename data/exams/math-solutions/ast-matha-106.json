@@ -1,0 +1,447 @@
+{
+ "schema": "gsat-math-solutions/v1",
+ "paper_id": "ast-matha-106",
+ "note": "本站自撰詳解。solver_a：只看試題卷解題、全部存檔後才開啟官方選擇（填）題答案。solver_b：第二位解題者在另一個工作階段只看試題卷解題並先存檔，存檔前沒有看詳解、solver_a 與官方答案。第 1–11 題兩份答案都與官方相同；第 D 題有兩組正確答案，兩位解題者都求出兩組，官方也都接受。第 12–17 題（非選擇題）官方不公布答案，只比對兩位解題者，全部一致。比對時另依題本影像逐題核對過題目與詳解。非選擇題的難度是本站估計；「評分重點」由本站依解題步驟整理。",
+ "items": [
+  {
+   "no": 1,
+   "type": "single",
+   "unit": "古典機率（二位數的計數）",
+   "unit_tags": [
+    "probability",
+    "counting"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.77,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：全部的二位數有 $90$ 個。固定十位數字，數出比它大的個位數字有幾個，再加起來。\n\n**詳解**\n\n1. 二位正整數是 $10$ 到 $99$，共 $90$ 個，每個數被選到的機會相同。\n2. 十位數字是 $1$ 時，個位可以是 $2$ 到 $9$，有 $8$ 個；十位是 $2$ 時有 $7$ 個；依此類推，十位是 $8$ 時有 $1$ 個，十位是 $9$ 時有 $0$ 個。\n3. 符合的數共有 $8+7+6+\\cdots+1=36$ 個。\n4. $p=\\dfrac{36}{90}=0.4$，在 $0.33\\le p<0.44$ 內。\n\n**答案**：(2)\n\n**選項說明**：五個範圍互不重疊，$0.4$ 只落在 (2)，所以 (1)(3)(4)(5) 都不合。\n\n**快解**：個位比十位大時，十位不會是 $0$，所以符合的數就是從 $1$ 到 $9$ 取兩個不同數字、小的放十位，有 $C^9_2=36$ 個。\n\n**常見錯誤**\n\n- 以為「小於」和「大於」各占一半，得到 $p$ 接近 $0.5$ 而選 (3)。十位不能是 $0$、個位可以是 $0$，兩邊不對稱：十位大於個位的有 $45$ 個，相等的有 $9$ 個，小於的只有 $36$ 個。\n- 分母用 $100$ 或 $99$。這樣算出的 $0.36$ 雖然也在 (2)，但樣本空間是錯的。",
+   "answer_display": "(2)",
+   "check": {
+    "official": "2",
+    "solver_a": "2",
+    "solver_b": "2",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 2,
+   "type": "single",
+   "unit": "指數與根式（估計範圍）",
+   "unit_tags": [
+    "real_numbers",
+    "exp_log"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.61,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$a^3=10$ 是已知的整數，先把 $a^5$ 拆出 $a^3$，只剩 $a^2$ 要估計。\n\n**詳解**\n\n1. $a^5=a^3\\cdot a^2=10a^2$。所以要判斷 $a^2$ 落在哪裡，再乘以 $10$。\n2. $a^2=\\sqrt[3]{10^2}=\\sqrt[3]{100}$。\n3. 選項的界線除以 $10$ 是 $2.5,3,3.5,4,4.5,5$。計算 $4.5^3=91.125$、$5^3=125$，得 $4.5^3<100<5^3$。\n4. 所以 $4.5<a^2<5$，$45<a^5<50$。\n\n**答案**：(5)\n\n**選項說明**：(1)(2)(3)(4) 的範圍都在 $45$ 以下，但 $a^5>45$，所以都不合。\n\n**另解（用對數）**：$\\log a^5=\\dfrac53\\approx1.6667$，而 $\\log45=\\log9+\\log5\\approx0.9542+0.6990=1.6532$，$\\log50=1+\\log5\\approx1.6990$，所以 $45<a^5<50$。\n\n**常見錯誤**：太早取近似值，例如用 $a\\approx2.1$ 算 $2.1^5\\approx40.8$ 而選 (4)。$2.1^3=9.261$，比 $10$ 小不少，誤差經過五次方會放大。$a$ 其實約為 $2.154$，$a^5\\approx46.4$。",
+   "answer_display": "(5)",
+   "check": {
+    "official": "5",
+    "solver_a": "5",
+    "solver_b": "5",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 3,
+   "type": "single",
+   "unit": "三角函數（圖形的交點、二倍角公式）",
+   "unit_tags": [
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.25,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：交點的 $x$ 坐標就是方程式 $3\\sin x=2\\sin2x$ 的解。用二倍角公式後**提出 $\\sin x$，不可以直接約掉**。\n\n**詳解**\n\n1. $3\\sin x=2\\sin2x=4\\sin x\\cos x$，移項得 $\\sin x(3-4\\cos x)=0$。\n2. $\\sin x=0$：在 $0\\le x\\le2\\pi$ 中有 $x=0,\\ \\pi,\\ 2\\pi$，共 $3$ 個。\n3. $\\cos x=\\dfrac34$：$0<\\dfrac34<1$，第一象限、第四象限各有一個，共 $2$ 個。\n4. $\\cos x=\\dfrac34$ 時 $\\sin x\\ne0$，和前面三個不重複。合計 $3+2=5$ 個。\n\n**答案**：(4)\n\n**選項說明**\n\n- (1) $2$ 個：約掉 $\\sin x$，只剩 $\\cos x=\\dfrac34$ 的兩個解。\n- (2) $3$ 個：只算 $\\sin x=0$ 的三個解。\n- (3) $4$ 個：少算一個，例如漏了端點 $0$ 或 $2\\pi$。\n- (5) $6$ 個：方程式只有上面 $5$ 個解。\n\n**看圖檢查**：在 $x=0$ 右邊一點，$2\\sin2x\\approx4x$ 比 $3\\sin x\\approx3x$ 高；到 $x=\\dfrac\\pi2$ 時，$2\\sin2x=0$ 比 $3$ 低。所以兩圖形在 $0$ 和 $\\dfrac\\pi2$ 之間一定還有一個交點。\n\n**常見錯誤**：這題有四成的考生選 (2)，漏掉中間的兩個交點。只憑草圖很容易看不出 $0$ 到 $\\dfrac\\pi2$ 之間的交點，要解方程式確認。",
+   "answer_display": "(4)",
+   "check": {
+    "official": "4",
+    "solver_a": "4",
+    "solver_b": "4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 4,
+   "type": "single",
+   "unit": "微積分基本定理、導數的幾何意義",
+   "unit_tags": [
+    "derivatives",
+    "derivative_apps",
+    "integrals"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.55,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$f''$ 的反導函數是 $f'$，所以 $\\displaystyle\\int_1^4f''(x)\\,dx=f'(4)-f'(1)$。不必求出 $f(x)$，只要兩個點的切線斜率。\n\n**詳解**\n\n1. $f(x)$ 是多項式，在 $x=1$ 有極大值，所以 $f'(1)=0$。\n2. 切線方程式改寫成 $y-f(4)=-5(x-4)$，斜率是 $-5$，所以 $f'(4)=-5$。\n3. $\\displaystyle\\int_1^4f''(x)\\,dx=f'(4)-f'(1)=-5-0=-5$。\n\n**答案**：(1)\n\n**選項說明**\n\n- (2) $-3$、(4) $3$：和極大值 $3$ 有關，但 $f(1)=3$ 在這題用不到。\n- (3) $0$：只有 $f'(4)=f'(1)$ 時才會是 $0$。\n- (5) $5$：切線斜率的正負號看錯，或上下限相減的順序弄反。\n\n**常見錯誤**\n\n- 看到 $+5(x-4)$ 就說斜率是 $5$。要先移項成 $y-f(4)=m(x-4)$ 再讀出 $m$。\n- 把 $\\displaystyle\\int_1^4f''(x)\\,dx$ 寫成 $f(4)-f(1)$。積分一次只會從 $f''$ 回到 $f'$。",
+   "answer_display": "(1)",
+   "check": {
+    "official": "1",
+    "solver_a": "1",
+    "solver_b": "1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 5,
+   "type": "multi",
+   "unit": "平面向量（內積、夾角與長度）",
+   "unit_tags": [
+    "vector_plane"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.7,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：垂直就是內積為 $0$，由此求出兩向量的長度比，再取一組簡單的坐標，五個選項都能直接算。\n\n**詳解**\n\n1. $\\overrightarrow u\\cdot(\\overrightarrow u+\\overrightarrow v)=0$，即 $|\\overrightarrow u|^2+|\\overrightarrow u||\\overrightarrow v|\\cos120^\\circ=0$。\n2. $|\\overrightarrow u|^2=\\dfrac12|\\overrightarrow u||\\overrightarrow v|$。$\\overrightarrow u$ 不是零向量，所以 $|\\overrightarrow v|=2|\\overrightarrow u|$。\n3. 夾角與長度的大小關係不受旋轉、鏡射、放大縮小影響，可以取 $\\overrightarrow u=(1,0)$，$\\overrightarrow v=2(\\cos120^\\circ,\\sin120^\\circ)=(-1,\\sqrt3)$。\n4. $\\overrightarrow u+\\overrightarrow v=(0,\\sqrt3)$，$\\overrightarrow u-\\overrightarrow v=(2,-\\sqrt3)$。\n\n**選項分析**\n\n- (1) 錯：$|\\overrightarrow v|=2|\\overrightarrow u|$，倍數關係相反。\n- (2) 對：$\\overrightarrow v\\cdot(\\overrightarrow u+\\overrightarrow v)=3$，$\\cos\\theta=\\dfrac{3}{2\\cdot\\sqrt3}=\\dfrac{\\sqrt3}2$，夾角是 $30^\\circ$。\n- (3) 對：$\\overrightarrow u\\cdot(\\overrightarrow u-\\overrightarrow v)=2>0$，而且兩向量不平行，夾角是銳角。\n- (4) 錯：$\\overrightarrow v\\cdot(\\overrightarrow u-\\overrightarrow v)=-2-3=-5<0$，夾角是鈍角。\n- (5) 錯：$|\\overrightarrow u+\\overrightarrow v|=\\sqrt3$，$|\\overrightarrow u-\\overrightarrow v|=\\sqrt{4+3}=\\sqrt7$，前者較小。\n\n**答案**：(2)(3)\n\n**快解**：畫三角形，從 $O$ 先走 $\\overrightarrow u$ 再走 $\\overrightarrow v$。$\\overrightarrow u\\perp(\\overrightarrow u+\\overrightarrow v)$，所以是直角三角形，$\\overrightarrow v$ 是斜邊，$\\overrightarrow u$ 與 $\\overrightarrow v$ 之間的內角是 $180^\\circ-120^\\circ=60^\\circ$，另一個角就是 $30^\\circ$。\n\n**常見錯誤**\n\n- 把 $\\cos120^\\circ$ 寫成 $\\dfrac12$，得到負的長度比，接著又忽略負號。\n- 用首尾相接的圖看夾角時，把三角形的內角 $60^\\circ$ 當成兩向量的夾角。求向量夾角要把起點移到同一點。",
+   "answer_display": "(2)(3)",
+   "check": {
+    "official": "2,3",
+    "solver_a": "2,3",
+    "solver_b": "2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 6,
+   "type": "multi",
+   "unit": "複數（極式、棣美弗定理與方程式的根）",
+   "unit_tags": [
+    "complex_numbers"
+   ],
+   "difficulty": {
+    "level": "超越頂標",
+    "official_p": 0.27,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：$z^n$ 和 $z^{-n}$ 互為倒數。把 $z^n$ 看成一個未知數，方程式會變成完全平方式，得到 $z^n=-1$。\n\n**詳解**\n\n1. 令 $w=z^n$，$w\\ne0$。$w+\\dfrac1w+2=0$ 兩邊乘以 $w$，得 $w^2+2w+1=(w+1)^2=0$，所以 $z^n=-1$。\n2. 反過來，$z^n=-1$ 時 $z^{-n}=-1$，原式 $=-1-1+2=0$，兩者等價。\n3. 由棣美弗定理，$z^n=r^n(\\cos n\\theta+i\\sin n\\theta)$，而 $-1=\\cos\\pi+i\\sin\\pi$。所以 $r^n=1$，$n\\theta=(2k+1)\\pi$，$k$ 為整數。也就是 $n\\theta$ 是 $\\pi$ 的**奇數**倍。\n\n**選項分析**\n\n- (1) 對：$r>0$ 且 $r^n=1$，所以 $r=1$。\n- (2) 錯：$n=2$ 時 $z=i$，$z^2+z^{-2}+2=-1-1+2=0$，符合。\n- (3) 錯：$z^n=-1$ 恰有 $n$ 個不同的根，不是 $2n$ 個。例如 $n=1$ 時只有 $z=-1$ 一個。\n- (4) 對：取 $n=7$，$7\\times\\dfrac{3\\pi}7=3\\pi$，是 $\\pi$ 的奇數倍。\n- (5) 錯：若 $\\theta=\\dfrac{4\\pi}7$，要有 $\\dfrac{4n}7$ 為奇數，即 $4n=7\\times(\\text{奇數})$。左邊是偶數、右邊是奇數，不可能。\n\n**答案**：(1)(4)\n\n**常見錯誤**\n\n- 有六成多的考生選了 (3)。原方程式乘上 $z^n$ 後是 $2n$ 次方程式，但它是 $(z^n+1)^2=0$，每個根都重複兩次，**不同的**根只有 $n$ 個。\n- (5) 只檢查 $n=7$ 得到 $4\\pi$ 不合就停下來。$n$ 可以是任何正整數，要像上面用奇偶說明所有的 $n$ 都不行。",
+   "answer_display": "(1)(4)",
+   "check": {
+    "official": "1,4",
+    "solver_a": "1,4",
+    "solver_b": "1,4",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 7,
+   "type": "multi",
+   "unit": "三次函數的切線與反曲點",
+   "unit_tags": [
+    "polynomial",
+    "derivatives",
+    "derivative_apps"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.32,
+    "basis": "官方得分率（多選）"
+   },
+   "solution_md": "**解題關鍵**：圖形的交點就是 $f(x)-g(x)=0$ 的實根。在 $x=1$ 相切表示 $1$ 至少是二重根；沒有別的交點，就逼得它是三重根。\n\n**詳解**\n\n1. $g(x)$ 至多一次，所以 $h(x)=f(x)-g(x)$ 仍是三次多項式，首項係數和 $f(x)$ 相同，設為 $k>0$。\n2. 在 $x=1$ 相切：$h(1)=0$ 且 $h'(1)=0$，所以 $(x-1)^2$ 是 $h(x)$ 的因式，$h(x)=k(x-1)^2(x-b)$，$b$ 為實數。\n3. $x=b$ 也是交點。題目說只有一個交點，所以 $b=1$，$f(x)-g(x)=k(x-1)^3$。\n4. 微分：$f'(x)-g'(x)=3k(x-1)^2$，$f''(x)-g''(x)=6k(x-1)$。因為 $g(x)$ 至多一次，$g''(x)=0$。\n\n**選項分析**\n\n- (1) 對：$x=1$ 是切點，兩圖形都通過，$f(1)=g(1)$。\n- (2) 對：直線是切線，$f'(1)=g'(1)$。\n- (3) 對：$f''(1)=6k(1-1)+0=0$。\n- (4) 錯：$f'(a)=g'(a)$ 即 $3k(a-1)^2=0$，只有 $a=1$。\n- (5) 錯：$f''(a)=g''(a)$ 即 $6k(a-1)=0$，只有 $a=1$。\n\n**答案**：(1)(2)(3)\n\n**舉例檢查**：$f(x)=(x-1)^3$、$g(x)=0$。$x$ 軸在 $x=1$ 與圖形相切並穿過圖形，只有這一個交點，$x=1$ 正是反曲點。\n\n**常見錯誤**\n\n- 只有約三分之一的考生選了 (3)。相切只能保證 (1)(2)；(3) 要靠「只有一個交點」這個條件，它表示切點是反曲點。\n- 以為切線一定在曲線的同一側。在反曲點的切線會穿過曲線，仍然是切線。",
+   "answer_display": "(1)(2)(3)",
+   "check": {
+    "official": "1,2,3",
+    "solver_a": "1,2,3",
+    "solver_b": "1,2,3",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 8,
+   "type": "fill",
+   "unit": "機率與期望值（單淘汰賽）",
+   "unit_tags": [
+    "probability",
+    "random_variable"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": 0.6,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：孝班要先贏第一場（對忠班）才會有獎學金。之後決賽贏得 $6000$ 元、輸得 $4000$ 元。\n\n**詳解**\n\n1. 第一場對忠班：孝班勝的機率是 $\\dfrac15$（忠班勝的機率 $\\dfrac45$，合起來是 $1$）。輸了就淘汰，得 $0$ 元。\n2. 決賽的對手是仁班或愛班。不論是哪一班，孝班勝的機率都是 $\\dfrac15$，輸的機率是 $\\dfrac45$。\n3. 得冠軍的機率是 $\\dfrac15\\times\\dfrac15=\\dfrac1{25}$；得亞軍的機率是 $\\dfrac15\\times\\dfrac45=\\dfrac4{25}$。\n4. 期望值：$$6000\\times\\frac1{25}+4000\\times\\frac4{25}=240+640=880$$\n\n**答案**：$880$ 元（⑧ 填 $8$，⑨ 填 $8$，⑩ 填 $0$）\n\n**快解**：進決賽就先有 $4000$ 元，再贏多 $2000$ 元。期望值 $=\\dfrac15\\left(4000+\\dfrac15\\times2000\\right)=\\dfrac15\\times4400=880$。\n\n**常見錯誤**\n\n- 只算冠軍的 $240$ 元，漏掉亞軍也有獎學金。\n- 亞軍的機率寫成 $\\dfrac45$，忘了要先乘上贏第一場的 $\\dfrac15$。\n- 把仁、愛兩班比賽的 $\\dfrac12$ 乘進去之後，只算其中一個對手。兩個對手的情形合起來是 $\\dfrac12+\\dfrac12=1$，結果不變。",
+   "answer_display": "$880$（元）",
+   "check": {
+    "official": {
+     "8-1": "8",
+     "8-2": "8",
+     "8-3": "0"
+    },
+    "solver_a": {
+     "8-1": "8",
+     "8-2": "8",
+     "8-3": "0"
+    },
+    "solver_b": {
+     "8-1": "8",
+     "8-2": "8",
+     "8-3": "0"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 9,
+   "type": "fill",
+   "unit": "直線的斜率與三角形面積",
+   "unit_tags": [
+    "coordinate_line",
+    "geometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.56,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$\\dfrac34\\times\\left(-\\dfrac43\\right)=-1$，所以 $L_1\\perp L_2$。三角形是直角三角形，$L$ 上長 $30$ 的線段是斜邊。\n\n**詳解**\n\n1. $L_1$、$L_2$ 斜率相乘是 $-1$，兩線垂直，交點是直角頂點。\n2. $L$ 是水平線，$L_1$ 的斜率 $\\dfrac34$ 就是它和 $L$ 夾角 $\\alpha$ 的正切：$\\tan\\alpha=\\dfrac34$，所以 $\\sin\\alpha=\\dfrac35$、$\\cos\\alpha=\\dfrac45$。\n3. 兩股長是 $30\\cos\\alpha=24$ 和 $30\\sin\\alpha=18$。\n4. 面積 $=\\dfrac12\\times24\\times18=216$。\n\n**答案**：$216$（⑪ 填 $2$，⑫ 填 $1$，⑬ 填 $6$）\n\n**另解（求高）**：設交點到 $L$ 的距離是 $d$。由兩個斜率，$L$ 上兩段水平長分別是 $\\dfrac43d$ 和 $\\dfrac34d$，$$\\frac43d+\\frac34d=\\frac{25}{12}d=30$$ 得 $d=\\dfrac{72}5$，面積 $=\\dfrac12\\times30\\times\\dfrac{72}5=216$。\n\n**常見錯誤**\n\n- 把 $30$ 當成其中一股。$30$ 在水平線 $L$ 上，它的對角是 $L_1$ 與 $L_2$ 的夾角，也就是直角，所以是斜邊。\n- 水平長和鉛直長弄反：斜率 $\\dfrac34$ 是「鉛直比水平」，高 $d$ 對應的水平長是 $d\\div\\dfrac34=\\dfrac43d$。",
+   "answer_display": "$216$",
+   "check": {
+    "official": {
+     "9-1": "2",
+     "9-2": "1",
+     "9-3": "6"
+    },
+    "solver_a": {
+     "9-1": "2",
+     "9-2": "1",
+     "9-3": "6"
+    },
+    "solver_b": {
+     "9-1": "2",
+     "9-2": "1",
+     "9-3": "6"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 10,
+   "type": "fill",
+   "unit": "格子點的計數、數列的極限",
+   "unit_tags": [
+    "limits_series",
+    "coordinate_line"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.33,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：$x$ 方向很長，$y$ 只會是 $0,1,2,3$。沿著水平線一層一層數，每一層都是一排連續的整數點。\n\n**詳解**\n\n1. 直線改寫成 $x=2n(3-y)$。區域內的點滿足 $y\\ge0$、$0\\le x\\le2n(3-y)$。\n2. 逐層計數，兩端都包含，所以要加 $1$：\n   - $y=0$：$0\\le x\\le6n$，有 $6n+1$ 個。\n   - $y=1$：$0\\le x\\le4n$，有 $4n+1$ 個。\n   - $y=2$：$0\\le x\\le2n$，有 $2n+1$ 個。\n   - $y=3$：只有 $x=0$，有 $1$ 個。\n3. $a_n=(6n+1)+(4n+1)+(2n+1)+1=12n+4$。\n4. $\\displaystyle\\lim_{n\\to\\infty}\\frac{a_n}n=\\lim_{n\\to\\infty}\\left(12+\\frac4n\\right)=12$。\n\n**答案**：$12$（⑭ 填 $1$，⑮ 填 $2$）\n\n**常見錯誤**\n\n- 用三角形面積代替格子點數：面積是 $\\dfrac12\\times6n\\times3=9n$，會得到 $9$。這個三角形的高固定是 $3$，不會隨 $n$ 變大，邊界上的點占的比例很大，不能忽略。\n- 漏掉 $x$ 軸上的 $6n+1$ 個點，得到 $6$。題目說包含邊界。",
+   "answer_display": "$12$",
+   "check": {
+    "official": {
+     "10-1": "1",
+     "10-2": "2"
+    },
+    "solver_a": {
+     "10-1": "1",
+     "10-2": "2"
+    },
+    "solver_b": {
+     "10-1": "1",
+     "10-2": "2"
+    },
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 11,
+   "type": "fill",
+   "unit": "兩平面的夾角（法向量）",
+   "unit_tags": [
+    "space_line_plane",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": 0.4,
+    "basis": "官方答對率"
+   },
+   "solution_md": "**解題關鍵**：兩平面的夾角由法向量的內積計算。夾角取 $0^\\circ$ 到 $90^\\circ$，所以內積要**加絕對值**，去掉絕對值時有兩種情形。\n\n**詳解**\n\n1. 三個平面的法向量是 $\\overrightarrow n=(a,b,c)$、$(1,0,0)$、$(1,\\sqrt3,0)$，長度分別是 $\\sqrt{12}=2\\sqrt3$、$1$、$2$。\n2. 和 $x=0$ 夾 $60^\\circ$：$\\dfrac{|a|}{2\\sqrt3}=\\dfrac12$，得 $|a|=\\sqrt3$，$a^2=3$。\n3. 和 $x+\\sqrt3y=0$ 夾 $60^\\circ$：$\\dfrac{|a+\\sqrt3b|}{2\\sqrt3\\times2}=\\dfrac12$，得 $|a+\\sqrt3b|=2\\sqrt3$。\n4. $(a,b,c)$ 和 $(-a,-b,-c)$ 是同一個平面，平方也相同，所以取 $a=\\sqrt3$ 就夠了：$\\sqrt3+\\sqrt3b=\\pm2\\sqrt3$，即 $1+b=\\pm2$，$b=1$ 或 $b=-3$。\n5. 用 $c^2=12-a^2-b^2$：\n   - $b=1$：$b^2=1$，$c^2=12-3-1=8$。\n   - $b=-3$：$b^2=9$，$c^2=12-3-9=0$，這時 $c=0$。\n6. 檢查第二組：平面是 $\\sqrt3x-3y=0$，即 $x-\\sqrt3y=0$。它和 $x=0$ 的夾角餘弦是 $\\dfrac12$，和 $x+\\sqrt3y=0$ 的夾角餘弦是 $\\dfrac{|1-3|}{2\\times2}=\\dfrac12$，都是 $60^\\circ$，符合題意。\n\n**答案**：$(a^2,b^2,c^2)=(3,1,8)$（⑯ 填 $3$，⑰ 填 $1$，⑱ 填 $8$），或 $(3,9,0)$（⑯ 填 $3$，⑰ 填 $9$，⑱ 填 $0$）\n\n**兩組答案都算對**：題目沒有規定 $a,b,c$ 都不是 $0$，所以 $c=0$ 的平面也合題意。官方公布的答案也同時接受這兩組，填任一組都可以，但一格一格混著填（例如 $3,1,0$）不行。\n\n**常見錯誤**\n\n- 漏了絕對值，只解 $a+\\sqrt3b=2\\sqrt3$ 和 $a=\\sqrt3$，就只看到第一組。這次填第一組仍然得分，但換成「求所有解」就不完整。\n- 忘了 $(1,\\sqrt3,0)$ 的長度是 $2$，分母少乘 $2$。",
+   "answer_display": "$(3,1,8)$ 或 $(3,9,0)$",
+   "check": {
+    "official": {
+     "11-1": "3",
+     "11-2": "1",
+     "11-3": "8"
+    },
+    "solver_a": {
+     "11-1": "3",
+     "11-2": "1",
+     "11-3": "8"
+    },
+    "solver_b": {
+     "11-1": "3",
+     "11-2": "1",
+     "11-3": "8"
+    },
+    "agree": true
+   },
+   "flags": [
+    {
+     "severity": "resolved",
+     "detail": "這一題有兩組正確答案 (3,1,8) 與 (3,9,0)。兩位解題者都在看官方答案之前就求出兩組，官方也把兩組都列為正確；check 的格子只能記一組，記的是第一組，第二組在題目檔的 alt_answer_cells。"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "type": "constructed",
+   "unit": "矩陣（旋轉變換）、二倍角公式",
+   "unit_tags": [
+    "matrix",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "穩定基礎",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$A$ 的形狀是 $\\begin{bmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{bmatrix}$，是旋轉矩陣。轉兩次，$\\angle P_1OP_3=2\\theta$。\n\n**詳解**\n\n1. $\\left(\\dfrac45\\right)^2+\\left(\\dfrac35\\right)^2=1$，取 $\\cos\\theta=\\dfrac45$、$\\sin\\theta=\\dfrac35$，$\\theta$ 是銳角。$A$ 表示以原點為中心，逆時針旋轉 $\\theta$。\n2. $P_1$ 轉 $\\theta$ 到 $P_2$，再轉 $\\theta$ 到 $P_3$，所以由 $\\overrightarrow{OP_1}$ 到 $\\overrightarrow{OP_3}$ 共轉了 $2\\theta$。\n3. $\\sin\\theta=\\dfrac35<\\dfrac{\\sqrt2}2$，所以 $\\theta<45^\\circ$，$2\\theta<90^\\circ$，$\\angle P_1OP_3$ 就是 $2\\theta$。\n4. $\\sin2\\theta=2\\sin\\theta\\cos\\theta=2\\times\\dfrac35\\times\\dfrac45=\\dfrac{24}{25}$。\n\n**答案**：$\\dfrac{24}{25}$\n\n**另解（直接平方）**：$A^2=\\dfrac1{25}\\begin{bmatrix}7&-24\\\\24&7\\end{bmatrix}$，也是旋轉矩陣，正弦值在左下角，是 $\\dfrac{24}{25}$。\n\n**常見錯誤**\n\n- 只轉一次，寫成 $\\dfrac35$。\n- 把 $\\sin2\\theta$ 算成 $2\\sin\\theta=\\dfrac65$。正弦值超過 $1$，一定有錯。\n\n**評分重點（本站整理）**\n\n- 說明 $A$ 是旋轉矩陣，寫出 $\\cos\\theta=\\dfrac45$、$\\sin\\theta=\\dfrac35$。\n- 說明 $\\angle P_1OP_3=2\\theta$（或算出 $A^2$）。\n- 用二倍角公式得到 $\\dfrac{24}{25}$。",
+   "answer_display": "$\\dfrac{24}{25}$",
+   "check": {
+    "official": null,
+    "solver_a": "24/25",
+    "solver_b": "24/25",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 13,
+   "type": "constructed",
+   "unit": "旋轉變換、三角形面積公式",
+   "unit_tags": [
+    "matrix",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：旋轉不改變長度，$\\overline{OP_1}=\\overline{OP_2}=\\overline{OP_3}=a$。把要求的三角形用以 $O$ 為頂點的三個三角形加減出來。\n\n**詳解**\n\n1. 沿用 $\\cos\\theta=\\dfrac45$、$\\sin\\theta=\\dfrac35$、$\\sin2\\theta=\\dfrac{24}{25}$。\n2. $\\triangle OP_1P_2$ 和 $\\triangle OP_2P_3$ 的面積都是 $\\dfrac12a^2\\sin\\theta=\\dfrac3{10}a^2$。\n3. $\\triangle OP_1P_3$ 的面積是 $\\dfrac12a^2\\sin2\\theta=\\dfrac{12}{25}a^2$。\n4. $P_1,P_2,P_3$ 在以 $O$ 為圓心、半徑 $a$ 的圓上，$P_2$ 在劣弧 $P_1P_3$ 上，所以 $O$ 和 $P_2$ 在直線 $P_1P_3$ 的兩側，四邊形 $OP_1P_2P_3$ 被對角線 $\\overline{P_1P_3}$ 分成 $\\triangle OP_1P_3$ 和 $\\triangle P_1P_2P_3$。\n5. 面積：$$\\begin{aligned}\\triangle P_1P_2P_3&=2\\times\\frac3{10}a^2-\\frac{12}{25}a^2\\\\[2pt]&=\\frac{15-12}{25}a^2=\\frac{3a^2}{25}\\end{aligned}$$\n\n**答案**：$\\dfrac{3a^2}{25}$\n\n**驗算（坐標）**：旋轉整個圖形不影響面積，取 $P_1(a,0)$，則 $P_2\\left(\\dfrac45a,\\dfrac35a\\right)$、$P_3\\left(\\dfrac7{25}a,\\dfrac{24}{25}a\\right)$。$\\overrightarrow{P_1P_2}=\\left(-\\dfrac a5,\\dfrac{3a}5\\right)$，$\\overrightarrow{P_1P_3}=\\left(-\\dfrac{18a}{25},\\dfrac{24a}{25}\\right)$，面積 $=\\dfrac12\\left|-\\dfrac{24}{125}+\\dfrac{54}{125}\\right|a^2=\\dfrac{3a^2}{25}$，相同。\n\n**常見錯誤**\n\n- 把 $\\triangle OP_1P_3$ 的面積 $\\dfrac{12}{25}a^2$ 當成 $\\triangle P_1P_2P_3$ 的面積。\n- 只用一個 $\\triangle OP_1P_2$ 去減，得到負的面積。\n\n**評分重點（本站整理）**\n\n- 說明三點到原點的距離都是 $a$。\n- 正確寫出以 $O$ 為頂點的三角形面積，或正確寫出三點坐標。\n- 說明面積怎麼相加減，得到 $\\dfrac{3a^2}{25}$。",
+   "answer_display": "$\\dfrac{3a^2}{25}$",
+   "check": {
+    "official": null,
+    "solver_a": "3a²/25",
+    "solver_b": "3a²/25",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 14,
+   "type": "constructed",
+   "unit": "旋轉變換、二次函數的最小值",
+   "unit_tags": [
+    "matrix",
+    "polynomial"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：由上一題，面積是 $\\dfrac3{25}a^2$，所以只要求 $a^2=\\overline{OP_1}^2$ 的最小值。令 $t=x^2$，就變成二次函數。\n\n**詳解**\n\n1. 設 $P_1\\left(x,\\dfrac1{10}x^2-10\\right)$。圖形不通過原點（$x=0$ 時 $y=-10$），所以 $P_1\\ne O$，符合題意。\n2. $a^2=x^2+\\left(\\dfrac{x^2}{10}-10\\right)^2$。令 $t=x^2\\ge0$：$$\\begin{aligned}a^2&=t+\\frac{t^2}{100}-2t+100\\\\[2pt]&=\\frac1{100}t^2-t+100\\\\[2pt]&=\\frac1{100}(t-50)^2+75\\end{aligned}$$\n3. $t=50$ 在 $t\\ge0$ 的範圍內，這時 $x=\\pm5\\sqrt2$、$y=-5$，$a^2$ 有最小值 $75$。\n4. 面積的最小值是 $\\dfrac3{25}\\times75=9$。\n\n**答案**：$9$\n\n**驗算**：$P_1(5\\sqrt2,-5)$ 到原點的距離平方是 $50+25=75$，符合。\n\n**另解（用 $y$ 表示）**：$x^2=10y+100$，$y\\ge-10$，$a^2=10y+100+y^2=(y+5)^2+75$，$y=-5$ 時最小值是 $75$。\n\n**常見錯誤**\n\n- 以為拋物線的頂點 $(0,-10)$ 離原點最近，用 $a^2=100$ 得到 $12$。\n- 把 $75$ 當成 $a$，再平方一次。$75$ 已經是 $a^2$。\n- 沒有檢查 $t=50$ 是否滿足 $t\\ge0$（用 $y$ 時是 $y\\ge-10$）。\n\n**評分重點（本站整理）**\n\n- 把面積的最小值化成 $a^2$ 的最小值。\n- 正確寫出 $a^2$ 的函數，並配方或微分求出最小值 $75$。\n- 說明最小值發生的位置在允許的範圍內。\n- 寫出面積的最小值 $9$。",
+   "answer_display": "$9$",
+   "check": {
+    "official": null,
+    "solver_a": "9",
+    "solver_b": "9",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 15,
+   "type": "constructed",
+   "unit": "空間向量的內積",
+   "unit_tags": [
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：$P_0$ 和 $P_4$ 隔了 $4$ 個頂點，剛好是圓的直徑兩端。兩點的 $x,y$ 坐標互為相反數，$z$ 坐標都是 $h$。\n\n**詳解**\n\n1. 設圓的半徑是 $r$。圓心 $(0,0,h)$ 到 $O$ 的距離是 $h$，$\\overline{OP_0}=1$，由畢氏定理 $r^2+h^2=1$，$r^2=1-h^2$。\n2. 正八邊形相鄰頂點的圓心角是 $45^\\circ$，$P_0$ 到 $P_4$ 是 $4\\times45^\\circ=180^\\circ$，所以 $\\overline{P_0P_4}$ 是直徑。\n3. 設 $P_0(p,q,h)$，$p^2+q^2=r^2$，則 $P_4(-p,-q,h)$。\n4. 內積：$$\\begin{aligned}\\overrightarrow{OP_0}\\cdot\\overrightarrow{OP_4}&=-p^2-q^2+h^2\\\\[2pt]&=h^2-r^2=h^2-(1-h^2)\\\\[2pt]&=2h^2-1\\end{aligned}$$\n\n**答案**：$2h^2-1$\n\n**另解（餘弦定理）**：$\\overline{P_0P_4}^2=4r^2=4(1-h^2)$，$\\overrightarrow{OP_0}\\cdot\\overrightarrow{OP_4}=\\dfrac{1+1-4(1-h^2)}2=2h^2-1$。\n\n**檢查極端值**：$h=1$ 時所有點都在 $(0,0,1)$，內積是 $1$；$h=0$ 時兩向量方向相反，內積是 $-1$。代入都符合。\n\n**常見錯誤**\n\n- 把 $1$ 當成圓的半徑。$1$ 是 $O$ 到頂點的長度，圓的半徑是 $\\sqrt{1-h^2}$。\n- 只算水平部分得到 $-(1-h^2)$，漏掉 $z$ 坐標的 $h^2$。\n\n**評分重點（本站整理）**\n\n- 求出圓半徑的平方 $1-h^2$。\n- 說明 $P_0$、$P_4$ 是直徑的兩端（坐標關係或距離正確）。\n- 計算內積得到 $2h^2-1$。",
+   "answer_display": "$2h^2-1$",
+   "check": {
+    "official": null,
+    "solver_a": "2h²−1",
+    "solver_b": "2h²−1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 16,
+   "type": "constructed",
+   "unit": "正多邊形面積、角錐體積",
+   "unit_tags": [
+    "geometry",
+    "trigonometry"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：把正八邊形從圓心切成 $8$ 個全等的等腰三角形，腰長是圓的半徑，頂角是 $45^\\circ$。\n\n**詳解**\n\n1. 圓半徑 $r$ 滿足 $r^2=1-h^2$。\n2. 底面積 $=8\\times\\dfrac12r^2\\sin45^\\circ=2\\sqrt2\\,r^2=2\\sqrt2(1-h^2)$。\n3. $O$ 到平面 $z=h$ 的距離是 $h$，就是角錐的高。\n4. $V(h)=\\dfrac13\\times2\\sqrt2(1-h^2)\\times h=\\dfrac{2\\sqrt2}3h(1-h^2)$。\n\n**答案**：$V(h)=\\dfrac{2\\sqrt2}3h(1-h^2)=\\dfrac{2\\sqrt2}3(h-h^3)$，$0\\le h\\le1$（$h=0$ 或 $h=1$ 時角錐退化，體積是 $0$）\n\n**常見錯誤**\n\n- 用側面三角形 $OP_0P_1$ 的腰長 $1$ 去算底面積。底面的三角形頂點是圓心 $(0,0,h)$，不是 $O$。\n- 用圓面積 $\\pi r^2$ 代替正八邊形的面積。\n\n**評分重點（本站整理）**\n\n- 底面積正確：$2\\sqrt2(1-h^2)$。\n- 高是 $h$，代入角錐體積公式得到 $V(h)=\\dfrac{2\\sqrt2}3h(1-h^2)$。",
+   "answer_display": "$V(h)=\\dfrac{2\\sqrt2}3h(1-h^2)$（$0\\le h\\le1$）",
+   "check": {
+    "official": null,
+    "solver_a": "V(h)=(2√2/3)h(1−h²)",
+    "solver_b": "V(h)=(2√2/3)h(1−h²)，0≤h≤1",
+    "agree": true
+   },
+   "flags": []
+  },
+  {
+   "no": 17,
+   "type": "constructed",
+   "unit": "導函數的應用（給定範圍的最大值）",
+   "unit_tags": [
+    "derivatives",
+    "derivative_apps",
+    "vector_space"
+   ],
+   "difficulty": {
+    "level": "進階練習",
+    "official_p": null,
+    "basis": "本站估計"
+   },
+   "solution_md": "**解題關鍵**：先把「夾角不超過 $90^\\circ$」換成 $h$ 的範圍，再在這個範圍內用導函數判斷增減。$V(h)$ 的極大點不在範圍裡，最大值會在端點。\n\n**詳解**\n\n1. 兩向量長度都是 $1$，夾角 $\\varphi$ 滿足 $\\cos\\varphi=\\overrightarrow{OP_0}\\cdot\\overrightarrow{OP_4}=2h^2-1$。\n2. 夾角不超過 $90^\\circ$，即 $\\cos\\varphi\\ge0$，$2h^2-1\\ge0$。又 $0\\le h\\le1$，所以 $\\dfrac{\\sqrt2}2\\le h\\le1$。\n3. $V(h)=\\dfrac{2\\sqrt2}3(h-h^3)$，$V'(h)=\\dfrac{2\\sqrt2}3(1-3h^2)$。\n4. 在 $\\dfrac{\\sqrt2}2\\le h\\le1$ 中，$h^2\\ge\\dfrac12$，$1-3h^2\\le-\\dfrac12<0$，所以 $V'(h)<0$，$V(h)$ 遞減。\n5. 最大值發生在左端點 $h=\\dfrac{\\sqrt2}2$：$$V\\left(\\frac{\\sqrt2}2\\right)=\\frac{2\\sqrt2}3\\times\\frac{\\sqrt2}2\\times\\left(1-\\frac12\\right)=\\frac13$$\n\n**答案**：最大值是 $\\dfrac13$，在 $h=\\dfrac{\\sqrt2}2$（夾角剛好 $90^\\circ$）時發生\n\n**常見錯誤**\n\n- 直接解 $V'(h)=0$ 得 $h=\\dfrac{\\sqrt3}3$，回答 $\\dfrac{4\\sqrt6}{27}$。$\\left(\\dfrac{\\sqrt3}3\\right)^2=\\dfrac13<\\dfrac12$，這時 $\\cos\\varphi=-\\dfrac13$，夾角大於 $90^\\circ$，不合條件。\n- 夾角的條件寫反，得到 $h\\le\\dfrac{\\sqrt2}2$。$h$ 愈大，頂點愈靠近 $z$ 軸，夾角愈小。\n- 只代入端點 $h=\\dfrac{\\sqrt2}2$，沒有說明函數在範圍內遞減。\n\n**評分重點（本站整理）**\n\n- 由內積的正負號得到 $\\dfrac{\\sqrt2}2\\le h\\le1$。\n- 正確求出 $V'(h)$，並說明在這個範圍內 $V'(h)<0$、$V(h)$ 遞減。\n- 指出最大值在 $h=\\dfrac{\\sqrt2}2$ 發生，算出 $\\dfrac13$。",
+   "answer_display": "最大值 $\\dfrac13$（$h=\\dfrac{\\sqrt2}2$ 時）",
+   "check": {
+    "official": null,
+    "solver_a": "h=√2/2 時最大，V=1/3",
+    "solver_b": "1/3",
+    "agree": true
+   },
+   "flags": []
+  }
+ ]
+}

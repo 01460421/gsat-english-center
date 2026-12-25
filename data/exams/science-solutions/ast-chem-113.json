@@ -1,0 +1,1294 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-chem-113",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自獨立解題，再和官方答案比對，21 題兩人都和官方相同。非選擇題的示範作答與給分點是本站自擬，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "先認出原子序 $4$ 的元素是鈹，寫出電子組態，再看移走第幾個電子時會動到內層電子。游離能會在那裡突然變得很大。",
+      "steps": [
+        "${}^{9}_{4}\\mathrm{X}$ 的原子序是 $4$，是鈹（Be），電子組態 $1s^22s^2$，有 $2$ 個價電子。",
+        "同一個原子的游離能一定逐次增加：$E_1<E_2<E_3$，因為離子所帶的正電越多，越難再拿走電子。先刪掉 (B)(C)。",
+        "$E_1$、$E_2$ 移走的是 $2s$ 的價電子；$E_3$ 要移走內層 $1s$ 的電子，離核近、受到的吸引力強得多，數值會暴增。",
+        "所以圖形要「前兩根矮、第三根特別高」。只有 (A) 的 $E_3$（約 $14.8$）是 $E_2$（約 $1.8$）的 $8$ 倍左右，選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$E_1<E_2$ 且差距不大，$E_3$ 要移走 $1s$ 內層電子，約為 $E_2$ 的 $8$ 倍。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。圖中 $E_3<E_2$，但同一原子的游離能一定逐次增加。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。圖中游離能逐次減少，趨勢相反。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。雖然逐次增加，但 $E_3$ 只有 $E_2$ 的 $1.5$ 倍左右，看不出移走內層電子時的暴增。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。最大的跳躍出現在 $E_1$ 到 $E_2$（約 $3.3$ 倍），$E_3$ 只有 $E_2$ 的 $1.5$ 倍，和 $2$ 個價電子的鈹不符。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只記得「游離能逐次增加」就在 (A)(D)(E) 之間猜。還要找出突增的位置：價電子拿完之後的下一個游離能才會暴增。另外，五張圖的縱軸刻度不同，要讀數值，不能只比柱子的高度。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "先把三個分子的路易斯結構畫出來：每個 N 有 $5$ 個價電子，要滿足八隅體。畫完後數孤對、數鍵、看混成，每個選項都能直接判斷。",
+      "steps": [
+        "$\\mathrm{N_2}$：價電子 $10$ 個，$\\mathrm{N\\equiv N}$，兩個 N 各有 $1$ 對孤對。鍵結電子對 $3$ 對，孤對 $2$ 對。",
+        "$\\mathrm{N_2H_2}$：價電子 $12$ 個，$\\mathrm{H-N=N-H}$，兩個 N 各有 $1$ 對孤對。鍵結電子對 $2+2=4$ 對，孤對 $2$ 對。",
+        "$\\mathrm{N_2H_4}$：價電子 $14$ 個，$\\mathrm{H_2N-NH_2}$，兩個 N 各有 $1$ 對孤對。鍵結電子對 $1+4=5$ 對，孤對 $2$ 對。",
+        "孤對數都是 $2$；鍵結電子對 $3<4<5$；N 與 N 之間依序是參鍵、雙鍵、單鍵，所以鍵長 $\\mathrm{N_2}<\\mathrm{N_2H_2}<\\mathrm{N_2H_4}$。",
+        "$\\mathrm{N_2H_2}$ 的 N 以 $sp^2$ 混成並以雙鍵相連，雙鍵不能自由旋轉，四個原子在同一平面，選 (E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。三個分子的孤對電子都是 $2$ 對（每個 N 各 $1$ 對）。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。鍵結電子對依序是 $3$、$4$、$5$ 對，大小順序正好相反。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。鍵數越多鍵長越短：參鍵＜雙鍵＜單鍵，順序應為 $\\mathrm{N_2}<\\mathrm{N_2H_2}<\\mathrm{N_2H_4}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\mathrm{N_2H_4}$ 的每個 N 接 $3$ 個原子、另有 $1$ 對孤對，是 $sp^3$ 混成，鍵角接近 $109.5^\\circ$，不是 $120^\\circ$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。兩個 N 都是 $sp^2$ 混成，中間是雙鍵，四個原子共平面。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(B) 常被看成「N 與 N 之間的鍵數」。題目問的是整個分子鍵結電子對的總數，N−H 鍵也要算進去。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "滴定要準，靠三件事：體積讀得準、標準溶液的濃度沒有跑掉、停在真正的終點。拿這三點去檢查每一句敘述。",
+      "steps": [
+        "（甲）水溶液在滴定管中呈凹液面，讀數時視線要和液面最低處同高，正確。",
+        "（乙）洗乾淨的滴定管內壁可能還有水，會稀釋滴定溶液，所以要先用滴定溶液潤洗，正確。",
+        "（丙）NaOH 固體容易潮解，也會吸收空氣中的 $\\mathrm{CO_2}$，秤得的質量不全是 NaOH。剛配好的溶液濃度不準，要先用標準酸（例如鄰苯二甲酸氫鉀）標定，錯誤。",
+        "（丁）剛開始變色常只是滴入處局部過鹼，搖一搖顏色就消失。要到搖勻後顏色維持約 $30$ 秒不褪，才算到達終點，錯誤。",
+        "正確的是（甲）（乙），選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。（甲）的讀法和（乙）的潤洗都是正確操作。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。（乙）正確，但（丙）錯：NaOH 溶液要先標定，才知道準確濃度。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。（甲）正確，但（丙）錯：NaOH 會潮解並吸收 $\\mathrm{CO_2}$，剛配好的濃度不可靠。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。（甲）正確，但（丁）錯：顏色要搖勻後仍維持約 $30$ 秒，才能停止滴定。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。（丙）與（丁）都不正確。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把（丁）當成正確。前半句「不斷搖動」沒有錯，錯在「一旦開始變色就停止」，這時通常還沒到終點。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "這是一串接力反應：前一步的產物是下一步的反應物。從 $\\mathrm{O_2}$ 開始，把莫耳數一步一步傳到 $\\mathrm{S_2O_3^{2-}}$。",
+      "steps": [
+        "第二式：$1$ 莫耳 $\\mathrm{O_2}$ 生成 $2$ 莫耳 $\\mathrm{MnO_2}$。",
+        "第三式：$1$ 莫耳 $\\mathrm{MnO_2}$ 生成 $1$ 莫耳 $\\mathrm{I_2}$，所以有 $2$ 莫耳 $\\mathrm{I_2}$。",
+        "第四式：$1$ 莫耳 $\\mathrm{I_2}$ 消耗 $2$ 莫耳 $\\mathrm{S_2O_3^{2-}}$，所以共消耗 $2\\times2=4$ 莫耳。",
+        "用電子數驗算：$\\mathrm{O_2}$ 變成兩個 $-2$ 價的 O，得到 $4$ 個電子；每個 $\\mathrm{S_2O_3^{2-}}$ 失去 $1$ 個電子，所以比是 $1:4$。選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。各步的比例要相乘：$2\\times1\\times2=4$，得不到 $6$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$\\mathrm{O_2}$ 得到 $4$ 個電子，每個 $\\mathrm{S_2O_3^{2-}}$ 失去 $1$ 個電子，比例是 $1:4$，不是 $1:5$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$1$ 莫耳 $\\mathrm{O_2}$ → $2$ 莫耳 $\\mathrm{MnO_2}$ → $2$ 莫耳 $\\mathrm{I_2}$ → 消耗 $4$ 莫耳 $\\mathrm{S_2O_3^{2-}}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。只有 $3$ 莫耳 $\\mathrm{S_2O_3^{2-}}$ 時，只能提供 $3$ 莫耳電子，不夠對應 $1$ 莫耳 $\\mathrm{O_2}$ 的 $4$ 莫耳電子。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是 $1$ 莫耳 $\\mathrm{I_2}$ 消耗的量，但 $1$ 莫耳 $\\mathrm{O_2}$ 會產生 $2$ 莫耳 $\\mathrm{I_2}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只看最後一式的係數 $2$ 就選 (E)，漏掉第二式中 $1$ 個 $\\mathrm{O_2}$ 會生成 $2$ 個 $\\mathrm{MnO_2}$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "從滴定的硫代硫酸鈉倒推回去：先用第4題的 $1:4$ 求 $10.0$ mL 溶液裡的氧，再放大到整個 $100$ mL，最後除以<u>水樣</u>的體積 $97.0$ mL。",
+      "steps": [
+        "滴定用掉的 $\\mathrm{S_2O_3^{2-}}$：$0.015\\ \\mathrm{M}\\times0.52\\ \\mathrm{mL}=7.8\\times10^{-3}$ 毫莫耳。題目給的這個數值，單位是毫莫耳。",
+        "對應的 $\\mathrm{O_2}$：$\\frac{7.8\\times10^{-3}}{4}=1.95\\times10^{-3}$ 毫莫耳，這是 $10.0$ mL 溶液中的量。",
+        "整個 $100$ mL 容量瓶裡有 $1.95\\times10^{-3}\\times\\frac{100}{10.0}=1.95\\times10^{-2}$ 毫莫耳。",
+        "這些氧全部來自 $97.0$ mL 水樣：$\\frac{1.95\\times10^{-2}\\ \\text{毫莫耳}}{97.0\\ \\mathrm{mL}}\\approx2.0\\times10^{-4}\\ \\mathrm{M}$，選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。約是正確值的一半，相當於把莫耳比當成 $1:8$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\frac{7.8\\times10^{-3}}{4}\\times10\\div97.0\\approx2.0\\times10^{-4}\\ \\mathrm{M}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。這是把莫耳比當成 $1:2$ 的結果，漏掉 $1$ 莫耳 $\\mathrm{O_2}$ 會生成 $2$ 莫耳 $\\mathrm{MnO_2}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。約是正確值的 $3$ 倍，和 $1:4$ 的莫耳比不符。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。這是沒有除以 $4$ 的結果，把 $\\mathrm{S_2O_3^{2-}}$ 的莫耳數當成 $\\mathrm{O_2}$ 的莫耳數。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "忘記除以 $4$，或除錯倍數。直接用 $\\frac{7.8\\times10^{-3}}{10.0}$ 會得到 $7.8\\times10^{-4}$，剛好接近 (E)，但那是硫代硫酸鈉換算的濃度，不是氧的。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "一次檢查兩個性質：溶解度，還有水溶液的酸鹼性。每個選項只要有一個物質不符就刪掉，先找最容易判斷的那一個。",
+      "steps": [
+        "甲要「可溶、酸性」：可溶的弱酸，或弱鹼陽離子的鹽。$\\mathrm{CH_3COOH}$ 符合。",
+        "乙要「難溶、鹼性」：難溶的氫氧化物最典型，$\\mathrm{Mg(OH)_2}$ 難溶，但溶解的那一點點會放出 $\\mathrm{OH^-}$。",
+        "丙要「可溶、中性」：強酸強鹼的鹽，例如 NaCl、$\\mathrm{Na_2SO_4}$（極接近中性）。",
+        "三個都符合的只有 (E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。丙的 $\\mathrm{Na_2CO_3}$ 雖可溶，但 $\\mathrm{CO_3^{2-}}$ 會水解，溶液呈鹼性。另外，苯甲酸在 25℃ 的溶解度也很小。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。甲、丙符合，但乙的 $\\mathrm{NaHCO_3}$ 是可溶的鈉鹽，不是難溶。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。甲的 AgCl 難溶且溶液接近中性；乙的 KCl 可溶且中性，都不符。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。乙的 $\\mathrm{MgSO_4}$ 可溶；丙的 NaOH 是強鹼，pH 遠大於 $7$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$\\mathrm{CH_3COOH}$ 可溶、酸性；$\\mathrm{Mg(OH)_2}$ 難溶、鹼性；NaCl 可溶、中性。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「難溶」就以為溶液一定是中性。難溶不是完全不溶，$\\mathrm{Mg(OH)_2}$ 的飽和溶液 pH 約 $10$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "先用滲透壓 $\\pi=C_\\mathrm{M}RT$ 求蛋白質的莫耳質量，再用鐵的重量百分比算出每莫耳蛋白質含多少克鐵，除以 $56.0$ 就是莫耳數。",
+      "steps": [
+        "把 $C_\\mathrm{M}=\\frac{w}{MV}$ 代入 $\\pi=C_\\mathrm{M}RT$，得 $M=\\frac{wRT}{\\pi V}$。",
+        "單位要一致：$\\pi=\\frac{5.5}{760}$ atm，$V=0.0100$ L，$T=298$ K，$R=0.082$。",
+        "$M=\\frac{0.20\\times0.082\\times298\\times760}{5.5\\times0.0100}\\approx6.75\\times10^4\\ \\mathrm{g/mol}$。題目給的 $6.75\\times10^7$ 把 $0.20\\times0.082$ 寫成 $20\\times82$（多了 $10^5$ 倍），又還沒除以體積 $0.0100$（要再乘 $10^2$），所以 $6.75\\times10^7\\times10^{-5}\\times10^2=6.75\\times10^4$，結果一致。",
+        "每莫耳蛋白質含鐵 $6.75\\times10^4\\times0.33\\%\\approx223$ g。",
+        "$\\frac{223}{56.0}\\approx3.98\\approx4$ 莫耳，選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$5$ 莫耳鐵有 $280$ g，占 $6.75\\times10^4$ g 的 $0.41\\%$，和 $0.33\\%$ 不符。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\frac{6.75\\times10^4\\times0.0033}{56.0}\\approx3.98$，約 $4$ 莫耳。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$3$ 莫耳鐵只占約 $0.25\\%$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$2$ 莫耳鐵只占約 $0.17\\%$，只有題目的一半。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$1$ 莫耳鐵只占約 $0.083\\%$。若蛋白質只含 $1$ 個鐵，莫耳質量會是約 $1.7\\times10^4$，和滲透壓的結果不符。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "$0.33\\%$ 忘了是百分比，或溶液體積沒有換成公升。算完先看看合不合理：蛋白質的莫耳質量通常是數萬，得到幾百或幾千萬就是單位錯了。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "multi",
+      "key_idea": "前兩項是溶解度的單位換算。後三項都在考「同離子效應」：兩種鹽有共同離子時，兩邊的溶解度都會變小，要判斷溶液對哪一種鹽已經飽和、是誰先析出。",
+      "steps": [
+        "(A) 每公升溶解 $4.8\\times10^{-5}\\times128\\approx6.1\\times10^{-3}$ g；溶液極稀，$1$ 公升約含 $1000$ g 水，所以每 $100.0$ g 水約溶 $6.1\\times10^{-4}$ g。",
+        "(B) $\\mathrm{CaC_2O_4(s)\\rightleftharpoons Ca^{2+}+C_2O_4^{2-}}$，$K_\\mathrm{sp}=s^2=(4.8\\times10^{-5})^2\\approx2.3\\times10^{-9}$。",
+        "(C) $34.2$ g KCl 與 $74.5$ g $\\mathrm{CaCl_2}$ 各自剛好可以讓 $100.0$ g 水飽和。兩者都有 $\\mathrm{Cl^-}$，放在一起時 $\\mathrm{Cl^-}$ 濃度更高，溶解度都下降，所以不能全部溶解。",
+        "(D) $130.0$ g 飽和草酸鉀溶液含 $30.0$ g 草酸鉀，約 $0.18$ 莫耳；$3$ g $\\mathrm{CaCl_2}$ 約 $0.027$ 莫耳。$[\\mathrm{Ca^{2+}}][\\mathrm{C_2O_4^{2-}}]$ 遠大於 $K_\\mathrm{sp}$，一定有草酸鈣沉澱。",
+        "(E) $134.2$ g 飽和 KCl 溶液對 KCl 已飽和，對草酸鉀則離飽和很遠。$1.0$ g 草酸鉀溶解後 $\\mathrm{K^+}$ 增加，使 KCl 析出，所以剩下的固體是 KCl。",
+        "選 (A)(B)(C)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$4.8\\times10^{-5}\\times128\\times\\frac{100}{1000}\\approx6.1\\times10^{-4}$ g。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。解離出的 $\\mathrm{Ca^{2+}}$ 與 $\\mathrm{C_2O_4^{2-}}$ 濃度相等，$K_\\mathrm{sp}=s^2\\approx2.3\\times10^{-9}$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。兩種鹽共有 $\\mathrm{Cl^-}$，因同離子效應，溶解度都比單獨溶解時小，無法同時完全溶解。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。會產生草酸鈣沉澱，因為離子濃度的乘積遠大於 $2.3\\times10^{-9}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。前半句對，溶液內有固體；但固體是因 $\\mathrm{K^+}$ 增加而析出的 KCl，$1.0$ g 草酸鉀可以溶解。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(E) 看到「還有固體」就以為是最後加入的東西溶不掉。溶液只對 KCl 飽和，草酸鉀可以溶；它帶進來的 $\\mathrm{K^+}$ 才讓原本溶解的 KCl 跑出來。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABC",
+        "solver_a": "ABC",
+        "solver_b": "ABC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "multi",
+      "key_idea": "反應式能相加，反應熱就能相加（赫斯定律）。生成熱則要看清定義：由最穩定狀態的<u>元素</u>生成 $1$ 莫耳化合物的反應熱，元素本身的生成熱是 $0$。",
+      "steps": [
+        "第一式加第三式：兩邊的 $\\mathrm{4NH_3}$ 消去，正好得到第二式，所以 $\\mathrm{\\Delta H_2=\\Delta H_1+\\Delta H_3}$。",
+        "第一式是由元素 $\\mathrm{N_2}$、$\\mathrm{H_2}$ 生成 $4$ 莫耳 $\\mathrm{NH_3}$，所以 $\\mathrm{\\Delta H_1}$ 是 $\\mathrm{NH_3}$ 莫耳生成熱的 $4$ 倍。",
+        "第二式除了 $4$ 莫耳 $\\mathrm{NO_2}$，還生成 $6$ 莫耳 $\\mathrm{H_2O(g)}$，兩者的生成熱都要算。",
+        "第三式：$\\mathrm{\\Delta H}$＝生成物的生成熱總和－反應物的生成熱總和，$\\mathrm{O_2}$ 的生成熱是 $0$，正好是 (E) 的寫法。選 (A)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。第一式與第三式相加，消去 $\\mathrm{4NH_3}$ 後就是第二式。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。第一式減第三式得不到第二式，應該是相加。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。第一式由元素生成 $4$ 莫耳 $\\mathrm{NH_3(g)}$，反應熱是莫耳生成熱的 $4$ 倍。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。少了 $6$ 莫耳 $\\mathrm{H_2O(g)}$ 的生成熱，要再加上 $[\\mathrm{H_2O(g)}\\text{的莫耳生成熱}]\\times6$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。生成物的生成熱總和減去反應物的生成熱總和，$\\mathrm{O_2(g)}$ 的生成熱是 $0$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(D) 漏看第二式右邊的 $\\mathrm{6H_2O(g)}$。用生成熱求反應熱時，每一種生成物都要乘上係數再加起來。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACE",
+        "solver_a": "ACE",
+        "solver_b": "ACE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "multi",
+      "key_idea": "先算不飽和度：$\\mathrm{C_4H_8O_2}$ 比飽和的 $\\mathrm{C_4H_{10}O_2}$ 少 $2$ 個 H，所以恰有「一個雙鍵或一個環」。每個選項都試著畫出一個實際的結構。",
+      "steps": [
+        "不飽和度 $=\\frac{2\\times4+2-8}{2}=1$，也就是只能有一個 $\\mathrm{C=C}$、一個 $\\mathrm{C=O}$ 或一個環。",
+        "羧酸：$\\mathrm{(CH_3)_2CHCOOH}$，2-甲基丙酸，共 $4$ 個碳，符合。",
+        "二醇：不飽和度用在 $\\mathrm{C=C}$，例如 $\\mathrm{HOCH_2CH=CHCH_2OH}$，雙鍵兩端的碳各接兩個不同的基團，有順反異構物。",
+        "酯：乙酸丙酯是 $\\mathrm{CH_3COOCH_2CH_2CH_3}$，有 $5$ 個碳，不符。$4$ 個碳的是乙酸乙酯、丙酸甲酯、甲酸丙酯等。",
+        "環：環丁烷接兩個羥基（環丁二醇）就是 $\\mathrm{C_4H_8O_2}$，有四員環。",
+        "羥基本身不占不飽和度，所以可以和一個 $\\mathrm{C=O}$ 並存，例如 $\\mathrm{HOCH_2CH_2COCH_3}$。選 (A)(B)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。2-甲基丙酸 $\\mathrm{(CH_3)_2CHCOOH}$ 的分子式就是 $\\mathrm{C_4H_8O_2}$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。例如 $\\mathrm{HOCH_2CH=CHCH_2OH}$ 有順式與反式。題目說「可能」，舉得出一個就成立。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。乙酸丙酯的分子式是 $\\mathrm{C_5H_{10}O_2}$，多了一個 $\\mathrm{CH_2}$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。例如環丁烷-1,2-二醇，環是四員環，分子式是 $\\mathrm{C_4H_8O_2}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。例如 $4$-羥基-2-丁酮 $\\mathrm{HOCH_2CH_2COCH_3}$，同時有羥基與羰基。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(E) 以為羥基用掉了不飽和度。羥基只有單鍵，不占不飽和度；連羧酸本身都同時有 $\\mathrm{C=O}$ 和 OH。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABD",
+        "solver_a": "ABD",
+        "solver_b": "ABD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "multi",
+      "key_idea": "配位數就是直接和中心金屬相連的配位原子有幾個。圖上從金屬出發數線，再認出每個配位基是什麼。",
+      "steps": [
+        "數 Ni：四條線都接到 S，配位數是 $4$。",
+        "數 Fe：三條線接到 C，兩條線接到 S，配位數是 $5$。",
+        "Fe 上的三個含碳配位基：兩個是 $\\mathrm{C\\equiv N}$，也就是 $\\mathrm{CN^-}$；一個是 $\\mathrm{C\\equiv O}$，也就是 CO。",
+        "中間兩個 S 同時連到 Fe 和 Ni，叫做架橋配位。硫有多對孤對電子，才能把不同的孤對分別給兩個金屬。",
+        "圖2的半胱胺酸有 $\\mathrm{NH_2}$、COOH 與 SH，是一個胺基酸，還沒有和別的胺基酸形成醯胺鍵。選 (A)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。Ni 接 $4$ 個 S，配位數是 $4$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。Fe 接 $3$ 個 C 和 $2$ 個 S，配位數是 $5$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。Fe 上有兩個 $\\mathrm{CN^-}$ 和一個 CO。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。半胱胺酸是胺基酸，只有胺基與羧基，沒有醯胺鍵；許多胺基酸以醯胺鍵（肽鍵）連接後才是蛋白質。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。S 有多對孤對電子，圖1中間的兩個 S 就同時配位在 Fe 與 Ni 上。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "覺得鐵的錯合物通常是六配位，就直接選 (B)。要以圖上的連線為準，這裡的 Fe 只接了 $5$ 個原子。另外，參鍵 $\\mathrm{C\\equiv N}$ 只有 C 接到 Fe，算一個配位。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACE",
+        "solver_a": "ACE",
+        "solver_b": "ACE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "multi",
+      "key_idea": "稀釋弱酸時，解離<u>百分率</u>變大，但離子的<u>濃度</u>仍然變小。平衡常數只和溫度有關。先抓住 $[\\mathrm{H^+}]\\approx\\sqrt{CK_\\mathrm{a}}$，其他都能推出來。",
+      "steps": [
+        "$[\\mathrm{H^+}]\\approx\\sqrt{CK_\\mathrm{a}}$，濃度 $C$ 變成 $\\frac{1}{10}$，$[\\mathrm{H^+}]$ 變成約 $\\frac{1}{\\sqrt{10}}$，所以 pH 增加約 $0.5$。",
+        "25℃ 時 $[\\mathrm{H^+}][\\mathrm{OH^-}]=10^{-14}$ 不變，$[\\mathrm{H^+}]$ 變小，$[\\mathrm{OH^-}]$ 就變大。",
+        "醋酸解離出的 $[\\mathrm{CH_3COO^-}]\\approx[\\mathrm{H^+}]$，跟著變小。",
+        "由 $K_\\mathrm{a}=\\frac{[\\mathrm{H^+}][\\mathrm{CH_3COO^-}]}{[\\mathrm{CH_3COOH}]}$ 得 $\\frac{[\\mathrm{CH_3COO^-}]}{[\\mathrm{CH_3COOH}]}=\\frac{K_\\mathrm{a}}{[\\mathrm{H^+}]}$，$[\\mathrm{H^+}]$ 變小，比值變大。",
+        "用 $K_\\mathrm{a}\\approx1.8\\times10^{-5}$ 驗算：$1.0$ M 時 pH 約 $2.37$，比值約 $0.0043$；$0.1$ M 時 pH 約 $2.88$，比值約 $0.0135$。選 (A)(B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$[\\mathrm{H^+}]$ 變小，pH 變大。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。溫度不變，$[\\mathrm{H^+}][\\mathrm{OH^-}]$ 是定值，$[\\mathrm{H^+}]$ 變小則 $[\\mathrm{OH^-}]$ 變大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$[\\mathrm{CH_3COO^-}]\\approx\\sqrt{CK_\\mathrm{a}}$，濃度變稀，數值變小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$K_\\mathrm{a}$ 只隨溫度改變，稀釋時不變。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。比值等於 $\\frac{K_\\mathrm{a}}{[\\mathrm{H^+}]}$，$[\\mathrm{H^+}]$ 變小，比值變大，也就是解離百分率變大。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "由「稀釋使平衡往解離方向移動」就說 $[\\mathrm{CH_3COO^-}]$ 增加。解離出的莫耳數確實增加，但體積變成 $10$ 倍，濃度還是下降。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "先平衡反應式，才能寫對平衡常數的次方。算莫耳數時溫度要用 K；$K_\\mathrm{p}$ 與 $K_\\mathrm{c}$ 的關係看氣體係數差 $\\Delta n$。",
+      "steps": [
+        "平衡反應式：$\\mathrm{N_2(g)+3F_2(g)\\rightleftharpoons2NF_3(g)}$，係數總和 $1+3+2=6$。",
+        "總壓等於分壓相加：$0.040+0.060+0.700=0.800$ atm。",
+        "$T=527+273=800$ K，$n_{\\mathrm{N_2}}=\\frac{PV}{RT}=\\frac{0.040\\times0.656}{0.082\\times800}=4.0\\times10^{-4}$ 莫耳。",
+        "$K_\\mathrm{p}=\\frac{(0.700)^2}{0.040\\times(0.060)^3}=\\frac{0.49}{8.64\\times10^{-6}}\\approx5.67\\times10^4$。",
+        "$\\Delta n=2-(1+3)=-2$，由 $K_\\mathrm{p}=K_\\mathrm{c}(RT)^{\\Delta n}$ 得 $K_\\mathrm{c}=K_\\mathrm{p}(RT)^2$。$RT=65.6$ 大於 $1$，所以 $K_\\mathrm{c}>K_\\mathrm{p}$。選 (A)(B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。最簡整係數是 $1$、$3$、$2$，總和為 $6$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$0.040+0.060+0.700=0.800$ atm。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。溫度要換成 $800$ K，正確是 $4.0\\times10^{-4}$ 莫耳；$6.1\\times10^{-4}$ 是誤用 $527$ 算出來的。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$K_\\mathrm{p}\\approx5.67\\times10^4$，不是 $5.67\\times10^2$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$K_\\mathrm{c}=K_\\mathrm{p}(RT)^2$，而 $RT\\approx65.6>1$，所以 $K_\\mathrm{c}$ 較大。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $527$ 直接當成絕對溫度代入，會得到 $6.1\\times10^{-4}$，正是 (C) 的陷阱。(D) 則是十的次方算錯，前面的 $5.67$ 對，不代表整個數值對。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "把流程圖的每一步翻成性質：能不能溶於水、有沒有醛基（銀鏡反應）、會不會揮發、能不能被 $\\mathrm{KMnO_4}$ 氧化。一步一步把名單分成兩半。",
+      "steps": [
+        "加水：正己烷是非極性分子，不溶於水，所以甲是正己烷。",
+        "多侖試劑：葡萄糖和乙醛有銀鏡反應，所以乙、丙是這兩個；乙醇和丙酮沒有，是丁、戊。",
+        "滴在玻璃片上靜置：乙醛沸點約 20℃，很快揮發，體積減少，所以乙是乙醛；葡萄糖不揮發，丙是葡萄糖。",
+        "酸性 $\\mathrm{KMnO_4}$：乙醇是一級醇，會被氧化，使紫色褪去，所以丁是乙醇；丙酮不易被氧化，戊是丙酮。",
+        "對照選項，選 (A)(B)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。五種試藥中只有正己烷不溶於水。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。乙醛有銀鏡反應，而且沸點低、容易揮發，體積會減少。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。丙是葡萄糖。丙酮沒有銀鏡反應，不會出現在產生銀鏡的那一組。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。乙醇沒有銀鏡反應，但會被酸性 $\\mathrm{KMnO_4}$ 氧化，使溶液褪色。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。戊是丙酮，沒有銀鏡反應，也不易被 $\\mathrm{KMnO_4}$ 氧化。葡萄糖有銀鏡反應，是丙。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把丙酮和葡萄糖弄反。丙酮是酮，沒有醛基，沒有銀鏡反應；葡萄糖的鏈狀結構有醛基，會有銀鏡反應。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABD",
+        "solver_a": "ABD",
+        "solver_b": "ABD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "大分子不用害怕，沿著結構一個一個圈出官能基：先找所有「雙鍵 O」，再看每個「單鍵 O」兩端接什麼，最後找 OH 和 NH。",
+      "steps": [
+        "數 $\\mathrm{C=O}$：左側醯胺 $1$ 個、側鏈的酯 $1$ 個、環上的酮 $1$ 個、兩個乙酸酯 $2$ 個、苯甲酸酯 $1$ 個，共 $6$ 個。",
+        "找醚：O 的兩邊都接碳，而且這兩個碳都不是 $\\mathrm{C=O}$ 的碳。四個酯的單鍵 O 都有一邊接 $\\mathrm{C=O}$，不算；只有右側四員環裡的 O 是醚，共 $1$ 個。",
+        "找氫鍵：分子有 OH 與 NH 可以提供 H，又有許多 O 可以接受，位置也夠近，例如側鏈上的 OH 與鄰近的 $\\mathrm{C=O}$，可以形成分子內氫鍵。",
+        "看形狀：環上有很多 $sp^3$ 的碳，是四面體形，整個分子不可能在同一平面。",
+        "看氧化：右上方六員環上的 OH 接在有 H 的碳上，側鏈的 OH 也是，都是二級醇，可以被 $\\mathrm{K_2Cr_2O_7}$ 氧化成酮。選 (A)(B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。分子內的 OH、NH 與鄰近的 O 原子可以形成氫鍵。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。只有四員環中的 O 兩端都接一般的碳，是醚；其餘的單鍵 O 屬於酯或羥基。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。共有 $6$ 個：醯胺 $1$、酮 $1$、酯 $4$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。分子含許多 $sp^3$ 混成的碳，是立體的構造。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。分子有二級醇的羥基，會被二鉻酸鉀氧化，$\\mathrm{Cr_2O_7^{2-}}$ 則被還原。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "數 $\\mathrm{C=O}$ 時漏掉一個（常漏環上的酮或左邊的醯胺），剛好數成 $5$ 個而誤選 (C)。也不要把酯的單鍵 O 當成醚。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "multi",
+      "key_idea": "抓住兩件事：白色的 CuCl、CuSCN 裡，銅都是 $+1$ 價；紅色來自 $\\mathrm{Fe^{3+}}$ 和 $\\mathrm{SCN^-}$ 的可逆反應。實驗三則是拿來排除 $\\mathrm{Cu^{2+}}$ 的對照。",
+      "steps": [
+        "實驗一開始：$\\mathrm{Fe^{3+}}$ 是氧化劑，把 Cu 氧化成藍色的 $\\mathrm{Cu^{2+}}$，自己變成 $\\mathrm{Fe^{2+}}$。原子與電荷都平衡：左邊 $+6$，右邊 $2+4=+6$。",
+        "兩天後：剩下的 Cu 與 $\\mathrm{Cu^{2+}}$ 反應，各變成 $+1$ 價，再和 $\\mathrm{Cl^-}$ 結合成 CuCl 沉澱。$\\mathrm{Cu^{2+}}$ 減少，所以藍色變淺。",
+        "實驗二的紅色：$\\mathrm{Fe^{3+}+SCN^-\\rightleftharpoons[Fe(SCN)]^{2+}}$，和 $\\mathrm{Fe^{2+}}$ 無關。",
+        "紅色為什麼褪去：搖盪時白色 CuSCN 增加，$\\mathrm{SCN^-}$ 被沉澱用掉，上面的平衡往左移，紅色的 $\\mathrm{[Fe(SCN)]^{2+}}$ 分解，放出 $\\mathrm{Fe^{3+}}$。所以減少的是 $\\mathrm{SCN^-}$，不是 $\\mathrm{Fe^{3+}}$ 被消耗完。",
+        "實驗三：只有 $\\mathrm{Cu^{2+}}$ 和 $\\mathrm{SCN^-}$ 時沒有白色沉澱，表示實驗二的 CuSCN 不是由這兩者直接結合，必須先有 $\\mathrm{Cu^+}$。合理的來源是溶液裡的 $\\mathrm{Fe^{2+}}$：$\\mathrm{Cu^{2+}+Fe^{2+}+SCN^-\\rightarrow CuSCN+Fe^{3+}}$（題目沒有直接問，是補充）。這個反應還會生成 $\\mathrm{Fe^{3+}}$，也和 (D) 的說法不合。選 (A)(B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$\\mathrm{Fe^{3+}}$ 氧化 Cu，產生藍色的 $\\mathrm{Cu^{2+}}$，反應式的原子與電荷都平衡。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。Cu 失去電子、$\\mathrm{Cu^{2+}}$ 得到電子，都變成 $+1$ 價，與 $\\mathrm{Cl^-}$ 形成 CuCl 沉澱，藍色因此變淺。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。紅色是 $\\mathrm{Fe^{3+}}$ 與 $\\mathrm{SCN^-}$ 形成的 $\\mathrm{[Fe(SCN)]^{2+}}$，不是 $\\mathrm{Fe^{2+}}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。是 $\\mathrm{SCN^-}$ 因 CuSCN 沉澱而減少，使平衡往左移，紅色的離子分解；$\\mathrm{Fe^{3+}}$ 並沒有被完全消耗。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。實驗三只有 $\\mathrm{Cu^{2+}}$ 和 $\\mathrm{SCN^-}$，沒有沉澱，所以白色沉澱不是由這兩者反應產生。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到紅色褪去就想成「$\\mathrm{Fe^{3+}}$ 用完了」。題目同時說白色沉澱增加，這個線索指向 $\\mathrm{SCN^-}$ 被 CuSCN 搶走，是平衡移動。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "multi",
+      "key_idea": "圖上是<u>總壓</u>，不是乙醇的分壓。先用化學計量把總壓換成乙醇的分壓，再看它隨時間怎麼變：直線下降就是零級反應。",
+      "steps": [
+        "一開始容器內只有乙醇，$480$ mmHg。設 $t$ 秒時反應掉 $x$ mmHg 的乙醇：乙醇 $480-x$，$\\mathrm{C_2H_4}$ 與 $\\mathrm{H_2O}$ 各 $x$，總壓 $=480+x$。所以總壓增加多少，乙醇就減少多少。",
+        "圖上每 $20$ 秒總壓固定增加 $30$ mmHg，反應速率是定值 $\\frac{30}{20}=1.5$ mmHg/秒，和乙醇剩多少無關，是零級反應，$k=1.5$ mmHg/秒。",
+        "乙醇的分壓 $=480-1.5t$。減為一半（$240$ mmHg）時，$t=\\frac{240}{1.5}=160$ 秒。（圖只測到 $100$ 秒，這裡是假設之後仍維持同樣的速率往外推。）",
+        "零級反應的速率固定，第 $40$ 秒時 $\\mathrm{C_2H_4}$ 的生成速率也是 $1.5$ mmHg/秒。",
+        "$t=50$ 秒時，乙醇的分壓 $=480-1.5\\times50=405$ mmHg。選 (B)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。乙醇的分壓每 $20$ 秒固定減少 $30$ mmHg，速率不隨分壓改變，是零級反應。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。要減少 $240$ mmHg，$\\frac{240}{1.5}=160$ 秒。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。斜率是 $\\frac{630-480}{100}=1.5$ mmHg/秒，不是 $15$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。零級反應的速率固定，$\\mathrm{C_2H_4}$ 與乙醇的係數相同，生成速率是 $1.5$ mmHg/秒。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$480-1.5\\times50=405$ mmHg。圖上 $50$ 秒的總壓約 $555$ mmHg，不要把兩者混淆。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把總壓當成乙醇的分壓，或看到「半衰期」就套一級反應的公式。要先看數據：等時間內減少的量相等是零級；減少的<u>比例</u>相等才是一級。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "multi",
+      "key_idea": "把兩個步驟相加，看誰被消去。「先用掉、後來又生成」的是催化劑；「先生成、後來又用掉」的是中間產物。最慢的步驟決定速率。",
+      "steps": [
+        "兩式相加，消去 Cl 與 ClO：$\\mathrm{O_3+O\\rightarrow2O_2}$。",
+        "Cl 在步驟一被用掉，在步驟二又生成，最後沒有消耗，是催化劑。",
+        "ClO 在步驟一生成，在步驟二被用掉，不出現在總反應，是中間產物。",
+        "$\\mathrm{O_2}$ 留在總反應的右邊，是最終產物。",
+        "步驟一是慢步驟，它的速率定律 $\\mathrm{r}=k[\\mathrm{O_3}][\\mathrm{Cl}]$ 就是題目給的式子，所以速率由步驟一決定。選 (A)(B)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。Cl 在步驟一消耗、步驟二再生，總量不變。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。ClO 在步驟一生成、步驟二消耗，不出現在總反應式。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$\\mathrm{O_2}$ 是兩個步驟的產物，之後沒有被用掉，是最終產物。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。步驟一是慢步驟，是速率決定步驟，速率定律也與它相符。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。步驟二是快步驟，不會限制整體的速率。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "分不清 Cl 和 ClO 的角色。看出現的順序就好：Cl 先在左邊（先用掉），ClO 先在右邊（先生成）。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABD",
+        "solver_a": "ABD",
+        "solver_b": "ABD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "multi",
+      "key_idea": "四個分子的分子量差不多，比較的重點就是分子間作用力，尤其是氫鍵。再各自看官能基：醇、羧酸、烷、胺。",
+      "steps": [
+        "甲（乙醇）有 OH；乙（甲酸）有 COOH；丙（丙烷）沒有極性的 O−H、N−H；丁（乙胺）有 $\\mathrm{NH_2}$。",
+        "與水的氫鍵：乙醇的 OH 有 $1$ 個 H 可提供、$2$ 對孤對可接受，約 $3$ 個；甲酸除了 OH，還有 $\\mathrm{C=O}$ 的 O 也能接受氫鍵，最多約 $5$ 個；乙胺有 $2$ 個 H、$1$ 對孤對，約 $3$ 個。最多的是乙（甲酸），不是甲（乙醇）。",
+        "沸點：甲酸分子之間可用兩個氫鍵結成二聚體，作用力最強，約 101℃；乙醇約 78℃，乙胺約 17℃，丙烷約 −42℃。",
+        "蒸氣壓和作用力相反：丙烷只有分散力，最容易汽化，蒸氣壓最高。",
+        "酸鹼性：甲酸呈酸性；乙胺會接受 $\\mathrm{H^+}$，呈鹼性；乙醇呈中性；丙烷幾乎不溶於水。",
+        "酯化：甲酸與乙醇在濃硫酸催化下生成甲酸乙酯 $\\mathrm{HCOOCH_2CH_3}$，有香味。選 (B)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。乙（甲酸）多了 $\\mathrm{C=O}$ 的氧可以接受氫鍵，能和水形成的氫鍵比甲多。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。甲酸分子間的氫鍵最強，可形成二聚體，沸點最高。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。丙烷沒有氫鍵，分子間作用力最弱，常溫常壓下是氣體，蒸氣壓最高。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。丁（乙胺）溶於水呈鹼性，不是中性。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。羧酸與醇在濃硫酸催化下酯化，生成有香味的甲酸乙酯。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(D) 漏掉胺是鹼。$\\mathrm{NH_2}$ 的 N 有孤對電子，可以接受 $\\mathrm{H^+}$，和氨一樣使溶液呈鹼性。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題本印甲酸的分子量為 46.07，依原子量計算約為 46.03。題目只用來表示四者分子量相近，不影響作答。"
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "type": "constructed",
+      "key_idea": "縱軸的分母 $146$ 就是 $\\mathrm{CaC_2O_4\\cdot H_2O}$ 的式量，所以分子的數字可以直接當成殘留固體的式量。看相鄰兩個平台差多少，就知道跑掉了什麼氣體。",
+      "steps": [
+        "算出式量：$\\mathrm{CaC_2O_4\\cdot H_2O}=146$，$\\mathrm{CaC_2O_4}=128$，$\\mathrm{CaCO_3}=100$，CaO $=56$，正好對應圖上的四個數字。",
+        "第一段 $146\\rightarrow128$，減少 $18$，失去 $\\mathrm{H_2O}$，所以在 360℃ 時固體是 $\\mathrm{CaC_2O_4}$。",
+        "題目問的 360−480℃ 是第二段 $128\\rightarrow100$，減少 $28$。固體剩下式量 $100$ 的 $\\mathrm{CaCO_3}$，跑掉的是式量 $28$ 的 CO。",
+        "檢查原子：左邊 Ca $1$、C $2$、O $4$；右邊 $\\mathrm{CaCO_3}$ 加 CO，也是 Ca $1$、C $2$、O $4$，平衡。",
+        "（第三段 $100\\rightarrow56$，減少 $44$，是 $\\mathrm{CaCO_3}$ 失去 $\\mathrm{CO_2}$。）"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{CaC_2O_4(s)\\rightarrow CaCO_3(s)+CO(g)}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "反應物寫 $\\mathrm{CaC_2O_4}$，固體產物寫 $\\mathrm{CaCO_3}$"
+            },
+            {
+              "points": 1,
+              "text": "氣體產物寫 CO，且反應式平衡、係數為最簡整數"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "反應物寫成 $\\mathrm{CaC_2O_4\\cdot H_2O}$。水在較低溫時已經失去，這一段的起點是 $\\mathrm{CaC_2O_4}$。也不要一步寫到 CaO，那要到 560℃ 以上才發生。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$\\mathrm{CaC_2O_4\\rightarrow CaCO_3+CO}$",
+        "solver_b": "$\\mathrm{CaC_2O_4\\rightarrow CaCO_3+CO}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "constructed",
+      "key_idea": "題目要比較「等莫耳數」的兩種固體各放出多少氣體。寫出各自煅燒到 CaO 的總反應式，再比較氣體的係數。",
+      "steps": [
+        "灰石只有一步：$\\mathrm{CaCO_3(s)\\rightarrow CaO(s)+CO_2(g)}$，每莫耳放出 $1$ 莫耳氣體。",
+        "草酸鈣石有三步，依序放出 $\\mathrm{H_2O}$、CO、$\\mathrm{CO_2}$（見第20題）。三式相加：$\\mathrm{CaC_2O_4\\cdot H_2O(s)\\rightarrow CaO(s)+H_2O(g)+CO(g)+CO_2(g)}$。",
+        "所以每莫耳草酸鈣石放出 $3$ 莫耳氣體，是灰石的 $3$ 倍，而兩者都得到 $1$ 莫耳 CaO。",
+        "氣體從固體內部往外逸出時會留下孔隙，氣體越多，得到的石灰就越疏鬆多孔。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "草酸鈣石：$\\mathrm{CaC_2O_4\\cdot H_2O(s)\\rightarrow CaO(s)+H_2O(g)+CO(g)+CO_2(g)}$；灰石：$\\mathrm{CaCO_3(s)\\rightarrow CaO(s)+CO_2(g)}$。$1$ 莫耳草酸鈣石煅燒產生 $3$ 莫耳氣體，$1$ 莫耳灰石只產生 $1$ 莫耳氣體。等莫耳數時草酸鈣石放出的氣體較多，氣體逸出時在固體中留下較多孔隙，所以得到的石灰較疏鬆多孔。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "正確寫出草酸鈣石與灰石煅燒的平衡反應式（草酸鈣石可分步寫）"
+            },
+            {
+              "points": 1,
+              "text": "指出等莫耳數時，草酸鈣石產生 $3$ 莫耳氣體，灰石產生 $1$ 莫耳氣體，所以孔隙較多"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫第二、三步，忘了結晶水在高溫下也以水蒸氣逸出，結果少算 $1$ 莫耳氣體。也不要只寫反應式就停，要把 $3$ 莫耳與 $1$ 莫耳的比較寫出來。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "每莫耳草酸鈣石放出 $\\mathrm{H_2O}$、CO、$\\mathrm{CO_2}$ 共 $3$ 莫耳氣體，灰石只放出 $1$ 莫耳 $\\mathrm{CO_2}$",
+        "solver_b": "每莫耳草酸鈣石共放出 $\\mathrm{H_2O}$、CO、$\\mathrm{CO_2}$ $3$ 莫耳氣體，灰石只放出 $1$ 莫耳 $\\mathrm{CO_2}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "先從式（2）認出生質柴油的官能基：它是長鏈脂肪酸的<u>甲酯</u>。知道是酯，再判斷它的分類、酸鹼性與含氧量。",
+      "steps": [
+        "式（2）右邊標示為生質柴油的三個分子，都有 $\\mathrm{-COOCH_3}$，屬於酯類，每個分子有 $2$ 個 O。",
+        "KOH 寫在箭號上方，是催化劑；甲醇寫在左邊，係數是 $3$，是反應物。",
+        "石化柴油是烴類，只含 C 和 H，沒有氧原子，所以每莫耳的含氧量是生質柴油較高。",
+        "三個生質柴油分子中，有兩個含 $\\mathrm{C=C}$，可以和 $\\mathrm{H_2}$ 加成（氫化）。選 (D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。生質柴油含有酯基，是酯類，不是只含 C、H 的烷類。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。甲醇是反應物，會變成酯的 $\\mathrm{OCH_3}$ 部分；催化劑是 KOH。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。酯沒有可解離的 $\\mathrm{H^+}$，不具酸性；有酸性的是脂肪酸。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。每個生質柴油分子有 $2$ 個 O，石化柴油的烴類不含 O。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$\\mathrm{C=C}$ 可以和氫氣進行加成反應，變成單鍵。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "名稱裡有「柴油」就當成烷類。生質柴油的長碳鏈像烷，但末端有酯基，所以是酯類。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "DE",
+        "solver_a": "DE",
+        "solver_b": "DE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "不互溶的液體，密度小的在上層。先用密度排出反應前後每一層是什麼，再用限量試劑算出剩下多少、生成多少。",
+      "steps": [
+        "反應前：甲醇（$0.79$）比廢食用油（$0.92$）輕，在上層。體積是甲醇 $3$ mL、油 $12$ mL，也和圖7「上層薄、下層厚」相符。",
+        "KOH 溶在甲醇裡，所以上層是鹼性的，會使紅色石蕊試紙變藍。",
+        "限量試劑：$0.012$ 莫耳的油需要 $3\\times0.012=0.036$ 莫耳甲醇，實際有 $0.074$ 莫耳，剩下 $0.074-0.036=0.038$ 莫耳，甲醇過量。",
+        "反應後由上到下：甲醇（$0.79$）、生質柴油（$0.88$）、甘油（$1.26$）。最下層是甘油，本身不是酸，不會使藍色石蕊試紙變紅。",
+        "甘油的質量：$0.012\\times92\\approx1.10$ g。選 (B)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。甲醇的密度較小，在上層；廢食用油在下層。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。上層是溶有 KOH 的甲醇，呈鹼性，使紅色石蕊試紙變藍。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。最下層是甘油，屬於醇類，不呈酸性；就算混有一些 KOH 也只會偏鹼性，藍色石蕊試紙不會變紅。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。甲醇只需 $0.036$ 莫耳，還剩約 $0.038$ 莫耳。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$0.012$ 莫耳的油生成 $0.012$ 莫耳甘油，$0.012\\times92\\approx1.10$ g。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(D) 看到「使反應完全」就以為反應物都用完。反應完全是指限量試劑用完，這裡用完的是油，過量的甲醇還在。圖7反應後的最上層就是剩下的甲醇。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BE",
+        "solver_a": "BE",
+        "solver_b": "BE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "constructed",
+      "key_idea": "器材看外形：沒有活栓的圓錐是一般漏斗，用來過濾或倒液體；有活栓的長形容器是分液漏斗，用來分開不互溶的液體。層的順序看密度。",
+      "steps": [
+        "（甲）寬口、圓錐形、接一根直管、沒有活栓，是漏斗。",
+        "（乙）上方有小開口，下方有可以旋轉的活栓，是分液漏斗。靜置分層後打開活栓，可以先把下層放出來。",
+        "反應後有三種液體：剩餘的甲醇、生質柴油、甘油（甲醇有剩，見第23題）。",
+        "密度 $0.79<0.88<1.26$，由上到下是甲醇、生質柴油、甘油。所以最上層是甲醇，最下層是甘油。（實際操作時，剩下的甲醇常有不少溶進甘油層，不一定看得到三層；這題依表2的密度與圖7的三層作答。）"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "1",
+          "points": 2,
+          "answer": "（甲）漏斗；（乙）分液漏斗。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "（甲）寫出漏斗"
+            },
+            {
+              "points": 1,
+              "text": "（乙）寫出分液漏斗"
+            }
+          ]
+        },
+        {
+          "label": "2",
+          "points": 2,
+          "answer": "最上層是（剩餘的）甲醇，最下層是甘油。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "最上層寫出甲醇"
+            },
+            {
+              "points": 1,
+              "text": "最下層寫出甘油（丙三醇）"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "最上層寫成生質柴油，忘了甲醇過量、還有剩。圖7反應後有三層，就是在提醒這件事。器材（乙）要寫「分液漏斗」，只寫「漏斗」無法和（甲）區分。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（1）甲為漏斗、乙為分液漏斗；（2）最上層甲醇、最下層甘油",
+        "solver_b": "（1）甲漏斗、乙分液漏斗；（2）最上層甲醇、最下層甘油",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "先從最容易認的產物下手：丙是空氣中最多的氣體，丁能使白色硫酸銅變藍。再用莫耳質量求出金屬 X，最後把產物加起來拼回甲。",
+      "steps": [
+        "丙：雙原子氣體、莫耳質量 $28$、空氣中含量最多，是 $\\mathrm{N_2}$。（它可以和鎂帶反應生成 $\\mathrm{Mg_3N_2}$。）",
+        "丁：莫耳質量 $18$，使白色硫酸銅變藍，是 $\\mathrm{H_2O}$。同溫同壓下體積是丙的 $4$ 倍，所以生成 $4$ 莫耳。",
+        "乙：$\\mathrm{X_2O_3}$ 的莫耳質量是 $152$，X 的原子量 $=\\frac{152-48}{2}=52$，是鉻，所以乙是綠色的 $\\mathrm{Cr_2O_3}$。",
+        "甲：$1$ 莫耳甲分解成 $\\mathrm{Cr_2O_3+N_2+4H_2O}$，原子加起來是 $\\mathrm{N_2H_8Cr_2O_7}$。質量檢查：$152+28+4\\times18=252$，符合。",
+        "甲溶於水生成 $2$ 莫耳陽離子和 $1$ 莫耳陰離子，加鹼有刺鼻的 $\\mathrm{NH_3}$，所以陽離子是 $\\mathrm{NH_4^+}$，陰離子是橙色的 $\\mathrm{Cr_2O_7^{2-}}$（加鹼變成黃色的 $\\mathrm{CrO_4^{2-}}$）。甲是 $\\mathrm{(NH_4)_2Cr_2O_7}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 4,
+          "answer": "甲：$\\mathrm{(NH_4)_2Cr_2O_7}$；乙：$\\mathrm{Cr_2O_3}$；丙：$\\mathrm{N_2}$；丁：$\\mathrm{H_2O}$。理由：丙、丁由性質與莫耳質量判斷；X 的原子量 $=\\frac{152-3\\times16}{2}=52$，為 Cr；分解反應為 $\\mathrm{(NH_4)_2Cr_2O_7(s)\\rightarrow Cr_2O_3(s)+N_2(g)+4H_2O(g)}$，$152+28+72=252$，與甲的莫耳質量相符。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "甲寫出 $\\mathrm{(NH_4)_2Cr_2O_7}$"
+            },
+            {
+              "points": 1,
+              "text": "乙寫出 $\\mathrm{Cr_2O_3}$"
+            },
+            {
+              "points": 1,
+              "text": "丙寫出 $\\mathrm{N_2}$"
+            },
+            {
+              "points": 1,
+              "text": "丁寫出 $\\mathrm{H_2O}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "看到橙色就寫 $\\mathrm{K_2Cr_2O_7}$。它的莫耳質量約 $294$，加鹼也不會有氨味；刺鼻氣味和分解產生 $\\mathrm{N_2}$，都說明陽離子是 $\\mathrm{NH_4^+}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "甲 $\\mathrm{(NH_4)_2Cr_2O_7}$、乙 $\\mathrm{Cr_2O_3}$、丙 $\\mathrm{N_2}$、丁 $\\mathrm{H_2O}$",
+        "solver_b": "甲 $\\mathrm{(NH_4)_2Cr_2O_7}$、乙 $\\mathrm{Cr_2O_3}$、丙 $\\mathrm{N_2}$、丁 $\\mathrm{H_2O}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "這個反應高中沒教過也能解：比較反應前後，找出乙和丙哪裡不同，再用「多侖試劑產生銀鏡」這個線索確認官能基。",
+      "steps": [
+        "金屬光澤的薄膜就是銀鏡，表示乙有醛基。圖上乙的其他部分只有酯基和環，所以醛基一定在 R 上。",
+        "比較乙和丙：兩個五員環與苯甲酸酯的部分都沒變，只有 R 變成 $\\mathrm{-CH=CH-CO-CH_2-O-C_6H_5}$。",
+        "甲提供的是接在磷上的 $\\mathrm{CH_2}$ 以及後面的 $\\mathrm{-CO-CH_2-O-C_6H_5}$。所以新的 $\\mathrm{C=C}$ 中，靠近羰基的那個碳來自甲，靠近五員環的那個 CH 來自乙的 R。",
+        "R 只有一個碳，這個碳上有一個 H，又是醛基，所以 R 是 $\\mathrm{-CHO}$。它的 O 在反應後轉到含磷的產物上。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "R 是醛基 $\\mathrm{-CHO}$。畫法：與五員環相連的碳，以雙鍵接一個 O、以單鍵接一個 H，即 $\\mathrm{-C(=O)-H}$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "由銀鏡反應判斷 R 含有醛基"
+            },
+            {
+              "points": 1,
+              "text": "結構正確：只有一個碳，以雙鍵接 O、以單鍵接 H，並以單鍵接在五員環上"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把 R 寫成 $\\mathrm{-CH_2CHO}$，多算一個碳。丙的雙鍵有兩個碳，其中一個來自甲的 $\\mathrm{CH_2}$，R 只提供一個。畫圖時也要標出 H 或寫成 CHO，不要畫成酮或羧基。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "R 是醛基 $\\mathrm{-CHO}$",
+        "solver_b": "$\\mathrm{-CHO}$",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "酸性條件下的水解，會把酯拆成「羧酸＋醇」。乙有兩個酯基：一個在環內，一個接苯環，只有接苯環的那個會讓分子斷成兩塊。",
+      "steps": [
+        "乙的環外酯基是 $\\mathrm{C_6H_5-CO-O-}$，水解後斷開，得到苯甲酸 $\\mathrm{C_6H_5COOH}$，環上留下 OH。",
+        "環內的酯（內酯）水解後只是把環打開，變成同一個分子上的 COOH 和 OH，不會多出一個分子，所以產物只有兩種：苯甲酸和另一個較大的分子。",
+        "對照線索：苯環有共振結構；苯甲酸的鈉鹽是苯甲酸鈉，是常見的食品防腐劑。所以丁是苯甲酸，戊是另一個分子。",
+        "畫圖：苯環的一個碳上接 COOH，其中的碳以雙鍵接 O、以單鍵接 OH。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "丁是苯甲酸 $\\mathrm{C_6H_5COOH}$。畫法：六員的苯環（單、雙鍵交替，或環內畫圓圈），其中一個碳接羧基 $\\mathrm{-COOH}$，羧基的碳以雙鍵接 O、以單鍵接 OH。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "畫出苯環，且只有一個取代基"
+            },
+            {
+              "points": 1,
+              "text": "取代基為羧基 $\\mathrm{-COOH}$，直接接在苯環上"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "畫成苯酚或苯甲醇。酯斷開的位置是 $\\mathrm{C=O}$ 的碳和單鍵 O 之間，$\\mathrm{C=O}$ 留在苯環這一邊，所以得到的是羧酸。也不要直接畫成鈉鹽，酸性水解得到的是酸。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "苯甲酸 $\\mathrm{C_6H_5COOH}$",
+        "solver_b": "苯甲酸 $\\mathrm{C_6H_5COOH}$",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

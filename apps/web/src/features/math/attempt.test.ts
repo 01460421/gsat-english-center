@@ -1,7 +1,7 @@
 /** 數學作答紀錄：鍵和英文歷屆試題分開、列表進度、非選擇題自評的讀寫與清除。 */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attemptStorageKey } from '../exams/attempt';
-import { clearMathAttempt, loadMathAttempt, loadSelfScores, mathAttemptKey, mathProgress, saveSelfScores, startMathAttempt } from './attempt';
+import { clearMathAttempt, loadMathAttempt, loadSelfScores, mathAttemptKey, mathProgress, saveSelfScore, saveSelfScores, startMathAttempt } from './attempt';
 
 describe('數學作答紀錄', () => {
   it('存在自己的鍵，不和英文歷屆試題混用', () => {
@@ -28,6 +28,20 @@ describe('數學作答紀錄', () => {
     clearMathAttempt('gsat-mathb-112');
     expect(mathProgress('gsat-mathb-112')).toBeNull();
     expect(loadSelfScores('gsat-mathb-112')).toEqual({});
+  });
+
+  it('別的分頁已經重新開始：清除不刪新的作答與自評；別的分頁清掉的自評不會寫回來', () => {
+    saveSelfScores('gsat-mathb-112', { '19': 1, '20': 1 });
+    clearMathAttempt('gsat-mathb-112');
+    expect(saveSelfScore('gsat-mathb-112', '19', 2, { '19': 1, '20': 1 })).toEqual({ '19': 2 });
+    startMathAttempt('gsat-mathb-112', 'practice', null).setAnswer('1', '3');
+    expect(clearMathAttempt('gsat-mathb-112', '2020-01-01T00:00:00.000Z')).toBe(false);
+    expect(loadMathAttempt('gsat-mathb-112')?.answers).toEqual({ '1': '3' });
+    expect(loadSelfScores('gsat-mathb-112')).toEqual({ '19': 2 });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new Error('存不進去');
+    });
+    expect(saveSelfScore('gsat-mathb-112', '20', 1, { '19': 2 })).toEqual({ '19': 2, '20': 1 });
   });
 
   it('自評紀錄格式不對時丟掉不合格的值', () => {

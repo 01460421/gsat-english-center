@@ -4,12 +4,15 @@
  *   - 作答中的歷屆試題（features/exams/attempt.ts；標題用 examIdLabel，不必下載考卷索引）；
  *   - 進行中的模擬考（features/mock/storage.ts 的 active 鍵；剩餘時間）；
  *   - 題庫練習目前的題組（practice/history.ts 的 current，而且已經作答過、還沒交卷：只打開過題型頁不算）；
+ *   - 單元練習做到一半的（features/review/store.ts 的 halfDone；一個單元一列，名稱存在練習裡）；
+ *   - 單元家教上到一半的課（家教打開時；單元名稱在資料檔裡，這裡只寫科目）；
  *   - 寫作草稿（歷屆、本站仿真、自訂題目；有文字、還沒對照，而且送 AI 批改之後又改過——送出之後沒再動的作答不算）。
  * 該複習的單字由 nextSteps.ts 另外加。
  *
  * 全部只讀 localStorage：不打 API、不下載 /data/（tests/overview.spec.ts 斷言首頁沒有 /data/ 請求）。
  * localStorage 不能用時（無痕模式、封鎖網站資料）回傳空陣列，這一區就不顯示。
  */
+import { parseTutorUnitKey, TUTOR_STEP_LABELS, TUTOR_SUBJECTS, type TutorLesson } from '@gsat/shared';
 import { PRACTICE_SECTION_TYPES, type PracticeSectionType } from '../../data/bank';
 import { EXAM_ID_PATTERN } from '../../data/exams';
 import { attemptProgress, isEmptyAnswer, loadAttempt } from '../exams/attempt';
@@ -20,10 +23,14 @@ import { isExpired, remainingSec } from '../mock/timer';
 import { getPracticeHistory } from '../practice/history';
 import { PRACTICE_SECTION_LABELS, TIER_LABELS, TIERS, practicePath } from '../practice/labels';
 import { practiceAttemptIdForKey } from '../practice/practiceExam';
+import { halfDone } from '../review/store';
+import { lessonOpen } from '../study/open';
+import { lessonPath } from '../tutor/paths';
+import { allRecords, readRecord } from '../tutor/store';
 import { KIND_LABELS, attemptPathOf, groupLabel } from '../writing/lib/format';
 import { examTotal } from './examTotals';
 
-export type ContinueKind = 'exam' | 'mock' | 'practice' | 'writing';
+export type ContinueKind = 'exam' | 'mock' | 'practice' | 'writing' | 'lesson' | 'unit';
 
 export interface ContinueItem {
   key: string;
@@ -179,7 +186,22 @@ function writingItems(): ContinueItem[] {
   return items;
 }
 
+function lessonItems(): ContinueItem[] {
+  if (!lessonOpen()) return [];
+  const track = readRecord('prefs', 'me')?.math_track;
+  const last = allRecords()
+    .filter((r) => r.kind === 'lesson' && r.data !== null && (r.data as TutorLesson).step !== 'done')
+    .sort((a, b) => b.at - a.at)[0];
+  const ref = last && parseTutorUnitKey(last.key);
+  if (!last || !ref) return [];
+  // 數A、數B 共用的單元存在 ma 底下：選數B 的不寫「數學A」。
+  const label = ref.subject === 'ma' && track === 'mb' ? '數學' : TUTOR_SUBJECTS[ref.subject].label;
+  return [{ key: `lesson:${last.key}`, kind: 'lesson', title: `${label}的單元課`, detail: `上次停在「${TUTOR_STEP_LABELS[(last.data as TutorLesson).step]}」`, to: lessonPath(ref.subject, ref.unit), at: last.at }];
+}
+
+const unitItems = (): ContinueItem[] => halfDone().map((h) => ({ key: `unit:${h.unitRef}`, kind: 'unit', title: h.name, detail: h.detail, to: h.to, at: h.at }));
+
 /** 依最後更新時間新到舊，最多 limit 張。 */
 export function collectContinueItems(now: number, limit = CONTINUE_LIMIT): ContinueItem[] {
-  return [...examItems(), ...mockItems(now), ...practiceItems(), ...writingItems()].sort((a, b) => b.at - a.at || a.key.localeCompare(b.key)).slice(0, limit);
+  return [...examItems(), ...mockItems(now), ...practiceItems(), ...writingItems(), ...lessonItems(), ...unitItems()].sort((a, b) => b.at - a.at || a.key.localeCompare(b.key)).slice(0, limit);
 }

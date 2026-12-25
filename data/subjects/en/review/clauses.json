@@ -1,0 +1,951 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "en",
+ "unit": "clauses",
+ "overview": "子句是句子裡面的小句子，有自己的主詞和動詞。英文的長句，多半是主要句子加上一、兩個子句。這個單元教你分辨三種子句，選對 which、where、what、that，也教你把長句拆開來讀。學會以後，綜合測驗、閱讀和中譯英都用得到。",
+ "exam_focus": "以下看過 111 到 115 學年度的學測英文試卷。①直接拿關係詞當四個選項的只有一題：113 年第 12 題，考介系詞＋which，答對率 43%。②更常見的是把空格放在關係子句裡面或後面，例如 111 年第 25、26 題、112 年第 21 題、113 年第 25 題、114 年第 11、24、25 題；看不出子句，就找不到空格的主詞或受詞。其中 112 年第 21 題和 113 年第 25 題都碰上省略關係代名詞的句子，答對率只有 36%、37%。③每年的選文都看得到「逗號＋which」和 where 引導的子句。④中譯英的「……的＋名詞」常可用關係子句或分詞片語寫，例如 111、112、114 年的第 2 題。⑤115 年第 11 題考兩個逗號中間的插入子句 it turns out，答對率只有 29%。⑥往前看 91 到 110 學年度的學測和指考，直接考關係詞的題目多很多，答案最常是 where、which、what，舊題很適合拿來練。",
+ "prerequisites": [
+  "能在句子裡找到主詞和主要動詞；不熟的話，先看「句子結構」單元",
+  "分得出及物動詞（後面要受詞，如 visit）和不及物動詞（後面不直接接受詞，如 live）；判斷 which 和 where 會用到",
+  "知道常見的動詞＋介系詞，如 depend on、apply for；不熟的話，先看「搭配詞與片語」單元",
+  "分得出 V-ing 表主動、p.p. 表被動；這是簡化子句的基礎"
+ ],
+ "skills": [
+  {
+   "id": "clause_core",
+   "name": "數動詞，找出子句"
+  },
+  {
+   "id": "rel_role",
+   "name": "選關係代名詞：who、which、that、whose"
+  },
+  {
+   "id": "rel_omit",
+   "name": "看出省略的關係代名詞"
+  },
+  {
+   "id": "rel_adverb",
+   "name": "分辨 where 和 which"
+  },
+  {
+   "id": "prep_rel",
+   "name": "介系詞＋which 與 of which"
+  },
+  {
+   "id": "comma_rel",
+   "name": "逗號與補充說明的 which"
+  },
+  {
+   "id": "that_what",
+   "name": "分辨 that 和 what"
+  },
+  {
+   "id": "indirect_q",
+   "name": "間接問句與 whether"
+  },
+  {
+   "id": "wh_ever",
+   "name": "whoever、whatever 與 no matter"
+  },
+  {
+   "id": "adv_clause",
+   "name": "副詞子句：時間、原因、讓步等"
+  },
+  {
+   "id": "reduce",
+   "name": "把子句縮成片語"
+  },
+  {
+   "id": "long_sentence",
+   "name": "拆長句與翻譯「……的」"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "先數動詞，再找子句",
+   "body": "一個子句有一個帶時態的動詞。句子裡有三個這樣的動詞，就有三個子句，通常需要兩個連接的字。He sat down and read. 是同一個主詞做兩件事，算一個子句。",
+   "points": [
+    "帶時態的動詞，是會跟著現在、過去變化的動詞，或前面有 can、will 的動詞：is、went、has seen、can swim。to V、V-ing 和單獨的 p.p. 不算。",
+    "子句按工作分三種：當名詞用、說明名詞、說明整件事。同一個 that 子句可能做不同工作，要看它站在哪裡。",
+    "判斷法：能換成 something 的是名詞子句；緊跟名詞、回答「哪一個」的是形容詞子句（關係子句）；整段拿掉後句子仍完整，說明時間、原因的是副詞子句。",
+    "進階：正常情況下，連接的字比動詞少一個。The cake she made was gone. 有 made、was 兩個動詞，卻沒有連接的字，表示中間省略了 that。"
+   ],
+   "skill": "clause_core",
+   "figure": {
+    "src": "figures/clauses/three.svg",
+    "alt": "三個英文句子，分別把子句放在受詞的位置、名詞的後面，以及整句的後面"
+   },
+   "table": null
+  },
+  {
+   "title": "關係子句：兩句話共用一個名詞",
+   "body": "兩句話提到同一個名詞，就可以用關係代名詞換掉第二個，再把它移到子句的最前面。前面被說明的那個名詞，叫做先行詞。",
+   "points": [
+    "The bike was stolen. ＋ I bought **the bike** last week. → The bike **which** I bought last week was stolen.",
+    "which 已經代表 the bike，後面不可以再寫 it。",
+    "關係子句緊跟它說明的名詞，所以常插在主詞和主要動詞中間，讀的時候先跳過去。",
+    "子句裡的動詞跟著前面的名詞走：a **singer** who **writes** her own songs、**singers** who **write** their own songs。",
+    "進階：one of the students who **are** …（說明 students）；the only one of the students who **is** …（說明 the only one）。"
+   ],
+   "skill": "rel_role",
+   "figure": {
+    "src": "figures/clauses/merge.svg",
+    "alt": "把兩個英文短句合成一句：第二句的 the bike 換成 which，移到子句最前面，原來的位置空出來"
+   },
+   "table": null
+  },
+  {
+   "title": "選 who、which、that 還是 whose",
+   "body": "看兩件事：前面的名詞是人還是物；這個字在子句裡當主詞、受詞，還是表示「誰的」。",
+   "points": [
+    "whose 後面一定接名詞（中間可以有形容詞），而且人和物都能用：a tree **whose** leaves turn red。",
+    "空格後面直接是動詞，用 who、which 或 that 當主詞，不能用 whom，也不能省略。",
+    "all、everything、the only、最高級後面，指事物時習慣用 that：everything **that** she said。",
+    "that 不能放在介系詞後面，也不能引導逗號後的補充說明。",
+    "those who … 是「……的那些人」：**Those who** arrive early can choose their seats. 動詞用複數。",
+    "進階：I think、they say 可能插在中間。the man **who** (I think) **is** honest，拿掉 I think 後少主詞，所以用 who，不用 whom。"
+   ],
+   "skill": "rel_role",
+   "figure": null,
+   "table": {
+    "head": [
+     "在子句裡當",
+     "說明人",
+     "說明事物",
+     "例子"
+    ],
+    "rows": [
+     [
+      "主詞",
+      "who／that",
+      "which／that",
+      "a nurse **who** works at night"
+     ],
+     [
+      "受詞",
+      "who／whom／that／省略",
+      "which／that／省略",
+      "the song (**that**) we sang"
+     ],
+     [
+      "介系詞後面",
+      "whom",
+      "which",
+      "the friend with **whom** I travel"
+     ],
+     [
+      "誰的",
+      "whose＋名詞",
+      "whose＋名詞",
+      "a boy **whose** father is a pilot"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "看不見的關係代名詞",
+   "body": "關係代名詞在子句裡當受詞時，常常不寫出來。看到「名詞＋主詞＋動詞」連在一起，就在名詞後面補一個 that。",
+   "points": [
+    "The soup **my neighbor made** smelled wonderful. → The soup (that) my neighbor made。骨架是 The soup smelled wonderful.",
+    "讀的時候幫省略的子句加括號，再找主要動詞：The soup [my neighbor made] smelled …",
+    "三種情況不能省略：當主詞、前面有逗號、前面有介系詞。",
+    "介系詞留在句尾時可以省略：the chair (that) I was sitting **on**。",
+    "文意選填很會用這一招。113 年第 25 題要先看出前面兩個字「主詞＋動詞」是省略的子句，才知道空格是整句的主要動詞。"
+   ],
+   "skill": "rel_omit",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "where 還是 which：看後面缺不缺",
+   "body": "不要看到地點就選 where。先看空格後面的子句：少主詞或受詞，用 which；什麼都不缺，才用 where。",
+   "points": [
+    "This is the town **which** she loves.（loves 少受詞）／This is the town **where** she lives.（lives 不需要受詞）",
+    "where、when、why 都等於「介系詞＋which」：the day **when** we met ＝ the day **on which** we met；the reason **why** ＝ the reason **for which**。",
+    "where 已經包含介系詞，後面不能再放一個。the house where I live in 是錯的，要寫 the house **where** I live 或 the house (**which**) I live **in**。",
+    "「地點」可以是抽象的：a situation、a stage、a case、a point 後面，子句完整就用 where。",
+    "「方法」說 the way (that) she talks、the way in which she talks，或 how she talks；the way 和 how 不能一起用。",
+    "107 年學測第 19 題的 where 接在抽象的狀態後面，答對率只有 28%，有 47% 的人選了 which。後面的句子其實不缺主詞和受詞。"
+   ],
+   "skill": "rel_adverb",
+   "figure": {
+    "src": "figures/clauses/choose.svg",
+    "alt": "判斷流程：先看空格後面的子句少不少主詞或受詞，再看空格前面有沒有要說明的名詞"
+   },
+   "table": null
+  },
+  {
+   "title": "介系詞＋which：把後面的句子還原",
+   "body": "把 which 換回前面的名詞，放到子句後面唸一次，就知道要哪個介系詞。介系詞有時由子句裡的動詞或形容詞決定（depend on），有時由前面的名詞決定（on the day、in the box）。",
+   "points": [
+    "the map **on which** she depends ← she depends **on** the map。",
+    "the box **in which** he keeps old letters ← he keeps old letters **in** the box。",
+    "介系詞可以留在句尾（which she depends on），也可以搬到前面，但不能兩邊都放。",
+    "「其中的……」說 some of which、most of whom、two of which。前面是逗號、沒有連接詞，後面又有動詞時，不可以用 them：He has two dogs, both of **which** are old.",
+    "如果有 and，就是兩個句子，改用 them：He has two dogs, **and** both of **them** are old.",
+    "進階：逗號後面如果沒有帶時態的動詞，就不是子句，反而要用 them：He has two dogs, both of **them** old. 所以先看後面有沒有 are 這類動詞，再選字。",
+    "進階：in that 是固定用法，意思是「因為、在於」，不是介系詞＋關係代名詞：The plan is risky **in that** it depends on the weather."
+   ],
+   "skill": "prep_rel",
+   "figure": {
+    "src": "figures/clauses/prep.svg",
+    "alt": "介系詞 on 從 she depends on the map 的句尾，搬到 which 的前面"
+   },
+   "table": null
+  },
+  {
+   "title": "一個逗號，意思就不同",
+   "body": "沒有逗號，子句用來挑出「哪一個」；有逗號，子句只是多說一點，拿掉也知道在講誰。",
+   "points": [
+    "My brother **who lives in Hualien** is a vet.（不只一個兄弟，說的是住花蓮的那個）",
+    "My brother, **who lives in Hualien**, is a vet.（只有一個兄弟，順便說他住花蓮）",
+    "專有名詞已經很明確，後面的子句通常要加逗號：Yilan, **where** I grew up, is famous for its hot springs.",
+    "逗號後面可以用 which、who、whom、whose、where、when，不用 that，也不能省略。",
+    "逗號＋which 還能說明前面整件事：The elevator broke down, **which** made everyone late.（「電梯壞掉」這件事）",
+    "閱讀時看到逗號＋which，先判斷它指前面的名詞還是整件事。指整件事時，後面的動詞用單數：…, which **makes** everyone late."
+   ],
+   "skill": "comma_rel",
+   "figure": {
+    "src": "figures/clauses/comma.svg",
+    "alt": "左圖四個球員中只有兩個被圈起來，右圖四個球員全部被圈起來，對應沒有逗號和有逗號的句子"
+   },
+   "table": null
+  },
+  {
+   "title": "that 還是 what：一個不缺，一個缺一塊",
+   "body": "兩個都能帶名詞子句。that 只負責連接，後面的句子要完整；what 自己就是「……的東西」，後面一定少一塊，多半是主詞或受詞。",
+   "points": [
+    "I believe **that** she is right.（she is right 完整）／I believe **what** she said.（said 少受詞）",
+    "what ＝ the thing(s) that，前面不能再放它要說明的名詞。the thing what 是錯的。",
+    "介系詞後面要接「……的東西」，用 what：She smiled at **what** he wrote.",
+    "That 子句當主詞時，that 不能省：**That** he survived is a miracle. 平常多改說 It is a miracle that he survived.",
+    "從圖看得出來，25 年來 where、which、what 是最常出現的答案。92 年學測第 27 題考介系詞後面的 what，答對率只有 23%。近五年很少這樣直接考，但讀長句時同樣要會分。"
+   ],
+   "skill": "that_what",
+   "figure": {
+    "src": "figures/clauses/exam.svg",
+    "alt": "長條圖：91 至 115 學年度 34 題中，答案 where 8 題，which 7 題，what 7 題，how 3 題，that 3 題，whatever 2 題，其他 4 題"
+   },
+   "table": null
+  },
+  {
+   "title": "同位語 that：說出 the fact 的內容",
+   "body": "the fact、the idea、the news、the belief 後面的 that 子句，如果本身完整，就是在說出內容，叫同位語子句。",
+   "points": [
+    "the news **that** the bridge had collapsed：消息的內容就是「橋塌了」，子句完整。",
+    "the news **that** he told me：說明是哪一則消息，told me 後面少受詞，這是關係子句，that 可以換成 which。",
+    "同位語的 that 不能換成 which，考試寫作也不要省略。",
+    "常見的名詞：fact、idea、belief、news、hope、possibility、evidence、claim。",
+    "這個結構可以把一整句話變成名詞，寫作時很好用：The fact **that** he apologized does not mean **that** he has changed."
+   ],
+   "skill": "that_what",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "間接問句：問句放進句子，要改回一般語序",
+   "body": "「我不知道他住哪裡」裡面藏著一個問句。放進句子後，順序是「疑問詞＋主詞＋動詞」，不用 do、does、did。",
+   "points": [
+    "Where does he live? → I don’t know where **he lives**.",
+    "疑問詞本身就是主詞時，順序不變：Who broke it? → I know who broke it.",
+    "沒有疑問詞的問句，用 whether 或 if 表示「是否」。",
+    "只能用 whether 的位置：介系詞後面、to V 前面、緊接 or not，以及放在句首當主詞。",
+    "進階：這裡的 when、if 帶名詞子句，說未來就要用 will：I wonder if she **will** come. 副詞子句才用現在式代替未來。",
+    "進階：問句裡插入 do you think 時，疑問詞要放在最前面，後面仍是一般語序：Where **do you think** he lives? 因為問的是地點，不是「你想不想」。"
+   ],
+   "skill": "indirect_q",
+   "figure": null,
+   "table": {
+    "head": [
+     "直接問",
+     "放進句子"
+    ],
+    "rows": [
+     [
+      "What time is it?",
+      "Can you tell me what time **it is**?"
+     ],
+     [
+      "Why did they leave?",
+      "Nobody knows why **they left**."
+     ],
+     [
+      "Is the story true?",
+      "I doubt whether **the story is** true."
+     ],
+     [
+      "Should we go?",
+      "We argued about **whether** to go."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "whoever、whatever 有兩種用法",
+   "body": "當名詞子句，意思是「任何……的人（東西）」；當副詞子句，意思是「無論……」。只有第二種可以換成 no matter。",
+   "points": [
+    "名詞子句：**Whoever** finds my cat will get a reward.（整段當主詞，不能換成 no matter who）",
+    "副詞子句：**Whatever** happens, call me. ＝ **No matter what** happens, call me.",
+    "whoever 還是 whomever，看它在自己的子句裡當主詞還是受詞，不看前面的介系詞：Give it to **whoever** needs it.",
+    "however ＋形容詞或副詞＋主詞＋動詞：**However hard** he tried, the door would not open.",
+    "whichever 用在範圍明確的幾個選擇；whatever 沒有限定範圍。"
+   ],
+   "skill": "wh_ever",
+   "figure": null,
+   "table": {
+    "head": [
+     "字",
+     "名詞子句（任何……）",
+     "副詞子句（無論……）"
+    ],
+    "rows": [
+     [
+      "whoever",
+      "任何……的人",
+      "無論誰"
+     ],
+     [
+      "whatever",
+      "任何……的東西",
+      "無論什麼"
+     ],
+     [
+      "whichever",
+      "……的任何一個",
+      "無論哪一個"
+     ],
+     [
+      "wherever／whenever",
+      "（不用）",
+      "無論在哪裡／無論何時"
+     ],
+     [
+      "however",
+      "（不用）",
+      "無論多麼……；無論如何"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "副詞子句：連接詞決定兩件事的關係",
+   "body": "選連接詞時，先用中文說出前後兩件事的關係，再看空格後面是子句還是名詞。",
+   "points": [
+    "一次只用一個連接詞：用了 although 就不加 but，用了 because 就不加 so。",
+    "because、although 接子句；because of、despite、in spite of 接名詞或 V-ing。",
+    "時間和條件子句說未來的事，用現在式：I’ll text you when I **get** home.",
+    "so 接形容詞或副詞，such 接名詞：**so** cold **that** …／**such** a cold day **that** …。但 many、much、few、little（少）前面用 so。",
+    "進階：while 可以是「當……時」，也可以是「然而」；since 可以是「自從」，也可以是「因為」。要看時態和前後意思。"
+   ],
+   "skill": "adv_clause",
+   "figure": null,
+   "table": {
+    "head": [
+     "關係",
+     "連接詞",
+     "例子"
+    ],
+    "rows": [
+     [
+      "時間",
+      "when、while、until、once、as soon as",
+      "**Once** the paint dries, we can hang the picture."
+     ],
+     [
+      "條件",
+      "if、unless、as long as",
+      "You will miss the bus **unless** you leave now."
+     ],
+     [
+      "預防",
+      "in case",
+      "Bring a jacket **in case** it gets cold."
+     ],
+     [
+      "原因",
+      "because、since、as、now that",
+      "**Now that** the exam is over, I can sleep."
+     ],
+     [
+      "讓步",
+      "although、even though、even if",
+      "He went out **even though** he had a fever."
+     ],
+     [
+      "目的",
+      "so that（常配 can、could）",
+      "I turned the screen **so that** we could all see it."
+     ],
+     [
+      "結果",
+      "so … that、such … that",
+      "The box was **so** heavy **that** I dropped it."
+     ],
+     [
+      "地點",
+      "where、wherever",
+      "Put the key back **where** you found it."
+     ]
+    ]
+   }
+  },
+  {
+   "title": "把子句縮短：留下 V-ing 或 p.p.",
+   "body": "關係代名詞當主詞時，可以拿掉它；後面有 be 動詞，就一起拿掉。原來是主動就留 V-ing，原來是被動就留 p.p.。",
+   "points": [
+    "主動：people **who live** near the airport → people **living** near the airport。",
+    "被動：a bridge **which was built** in 1960 → a bridge **built** in 1960。",
+    "be ＋形容詞片語也能縮：students **(who are) interested** in music。",
+    "關係代名詞當受詞時只能省略它，不能改動詞：the cake (that) she baked，不能寫成 the cake baking she。",
+    "副詞子句要兩邊主詞相同才能縮：While **I** was cooking, **I** burned my hand. → While cooking, I burned my hand.",
+    "進階：單次完成的主動動作不要縮成 V-ing。the man who **stole** my bike 不說 the man stealing my bike，後者是「正在偷」。"
+   ],
+   "skill": "reduce",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "長句和「……的」：先主幹，再子句",
+   "body": "讀長句時，把每個子句往裡面縮一層，先讀最外層。翻譯時方向相反：先寫主幹，再把「……的」放到名詞後面。",
+   "points": [
+    "讀：看到 who、which、that、where 就加左括號。子句自己的動詞和受詞都有了，接著又出現一個帶時態的動詞，前面沒有 and 或別的連接字，就在它前面加右括號。括號外就是主幹。",
+    "兩個逗號夾住的 it turns out（結果是）、I believe 是插入的話，先拿掉再讀：The key, **it turns out**, was in his pocket.",
+    "譯：先找「的」後面的核心名詞。「我奶奶種的橘子很甜」的核心是橘子 → The oranges **my grandmother grows** are sweet.",
+    "「的」不一定要用子句。短的用形容詞或名詞，主動用 V-ing，被動用 p.p.，要說時間或另一個主詞時再用關係子句。",
+    "寫完檢查兩件事：主要動詞還在嗎？子句裡有沒有多寫 it 或 them？"
+   ],
+   "skill": "long_sentence",
+   "figure": {
+    "src": "figures/clauses/unpack.svg",
+    "alt": "把一個有三個關係子句的長句分層排列，主要句子在最左邊，子句依層次往右縮"
+   },
+   "table": null
+  }
+ ],
+ "essentials": [
+  {
+   "term": "子句（clause）",
+   "formula": null,
+   "meaning": "有主詞和動詞的一組字。能獨立的是主要子句；要靠別人的是附屬子句。例：**We left** when the music stopped.",
+   "condition": "片語沒有帶時態的動詞：after the concert 是片語，after the concert ended 是子句"
+  },
+  {
+   "term": "先行詞（antecedent）",
+   "formula": null,
+   "meaning": "關係子句所說明的名詞。例：the **dog** that barks at night",
+   "condition": "逗號＋which 說的可能是前面整件事"
+  },
+  {
+   "term": "who／whom",
+   "formula": null,
+   "meaning": "說明人；who 當主詞或受詞，whom 只當受詞。例：the coach **who** trained us",
+   "condition": "介系詞後面只能用 whom：the coach to **whom** we wrote"
+  },
+  {
+   "term": "which",
+   "formula": null,
+   "meaning": "說明事物，當主詞或受詞。例：a bag **which** holds two laptops",
+   "condition": "也能說明前面整件事，這時前面一定有逗號"
+  },
+  {
+   "term": "that（關係代名詞）",
+   "formula": null,
+   "meaning": "說明人或事物，可代替 who、which。例：the train **that** leaves at six",
+   "condition": "不放在逗號或介系詞後面"
+  },
+  {
+   "term": "whose＋名詞",
+   "formula": null,
+   "meaning": "……的（誰的）。例：a village **whose** roads were flooded",
+   "condition": "人和物都能用；後面的名詞前不再加 the、his 或 its"
+  },
+  {
+   "term": "where／when／why",
+   "formula": null,
+   "meaning": "引導關係子句，說明地點、時間、原因。例：the year **when** we moved",
+   "condition": "後面的子句不缺主詞和受詞；why 只接在 the reason 後面；where 後面不再放 in、at"
+  },
+  {
+   "term": "介系詞＋which／whom",
+   "formula": null,
+   "meaning": "把句尾的介系詞搬到前面，較正式。例：the topic **about which** they argued",
+   "condition": "不用 that，which 也不能省略"
+  },
+  {
+   "term": "數量＋of which／whom",
+   "formula": null,
+   "meaning": "其中的……。例：ten players, **three of whom** are new",
+   "condition": "前面有 and 時改用 of them"
+  },
+  {
+   "term": "what",
+   "formula": null,
+   "meaning": "……的事物，等於 the thing(s) that。例：**What** he needs is sleep.",
+   "condition": "前面不放先行詞；後面的子句少一塊，多半是主詞或受詞"
+  },
+  {
+   "term": "that（名詞子句）",
+   "formula": null,
+   "meaning": "只負責連接，沒有意思。例：We hope **that** it works.",
+   "condition": "當動詞的受詞時可省略；當主詞或同位語時要保留"
+  },
+  {
+   "term": "whether／if",
+   "formula": null,
+   "meaning": "是否。例：I’m not sure **whether** he heard me.",
+   "condition": "介系詞後、to V 前、緊接 or not、句首當主詞，都用 whether"
+  },
+  {
+   "term": "whoever／whatever",
+   "formula": null,
+   "meaning": "任何……的人（物）；無論誰（什麼）。例：Take **whatever** you need.",
+   "condition": "只有表「無論」時可換成 no matter who／what"
+  },
+  {
+   "term": "although／despite",
+   "formula": null,
+   "meaning": "雖然。although 接子句，despite 接名詞或 V-ing。例：**despite** the noise",
+   "condition": "despite 後面不加 of；要接子句時用 despite the fact that"
+  },
+  {
+   "term": "so … that／such … that",
+   "formula": null,
+   "meaning": "如此……以致於。例：**so** quiet **that** I heard a clock ticking",
+   "condition": "so 接形容詞、副詞；such 接（a＋）形容詞＋名詞；many、much、few、little（少）前面用 so"
+  },
+  {
+   "term": "so that",
+   "formula": null,
+   "meaning": "以便、為了。例：Sit here **so that** you can see the stage.",
+   "condition": "後面常有 can、could、will、would；和 so … that 表結果不同"
+  },
+  {
+   "term": "unless",
+   "formula": null,
+   "meaning": "除非，大致等於 if … not。例：Don’t call **unless** it is urgent.",
+   "condition": "本身已有否定，後面不用再加 not"
+  },
+  {
+   "term": "as＋主詞＋動詞",
+   "formula": null,
+   "meaning": "正如。例：**As** the map shows, the river bends here.",
+   "condition": "as 後面可能沒有主詞：As is often the case, …（情況常是這樣）"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "Passengers ______ luggage has not arrived should fill out a form at the service counter.\n(A) who　(B) whose　(C) which　(D) whom",
+   "figure": null,
+   "steps": [
+    "先畫出子句：[______ luggage has not arrived]。主幹是 Passengers should fill out a form。",
+    "空格後面緊接名詞 luggage，問「誰的行李」：旅客的行李。表示「誰的」，用 whose。",
+    "還原：Passengers’ luggage has not arrived，意思通。",
+    "(A) 的錯：看到 Passengers 是人就選 who，但 who luggage 接不起來；has 的主詞已經是 luggage。",
+    "(C) 的錯：看到旁邊的 luggage 是物就選 which，弄錯了關係子句說明的對象。",
+    "(D) 的錯：以為正式的句子要用 whom，但 whom 只能當受詞，不能接名詞。"
+   ],
+   "answer": "(B) whose",
+   "takeaway": "空格後面緊接名詞，先問是不是「誰的」。是，就用 whose。",
+   "skill": "rel_role"
+  },
+  {
+   "stem": "The committee is still debating ______ to move the night market to the riverside park.\n(A) whether　(B) if　(C) that　(D) what",
+   "figure": null,
+   "steps": [
+    "debating 後面要一個名詞子句或名詞片語，說明在討論什麼。",
+    "還在討論，表示沒有決定「要不要搬」，意思是「是否」，剩 (A) 和 (B)。",
+    "空格後面是 to move，不是「主詞＋動詞」。to V 前面只能用 whether。",
+    "(B) 的錯：記得 if 也是「是否」，但沒看後面接的是 to V。",
+    "(C) 的錯：以為名詞子句都用 that；that 後面要接完整句子，也沒有「是否」的意思。",
+    "(D) 的錯：what to move 是「要搬什麼」，但 move 後面已經有受詞 the night market。"
+   ],
+   "answer": "(A) whether",
+   "takeaway": "if 能當「是否」的地方，whether 幾乎都行；to V 前面、介系詞後面只能用 whether。",
+   "skill": "indirect_q"
+  },
+  {
+   "stem": "Last summer we finally visited the mountain village ______ my grandfather had described in his letters.\n(A) where　(B) in which　(C) what　(D) which",
+   "figure": null,
+   "steps": [
+    "空格前面有名詞 the mountain village，空格引導關係子句來說明它。",
+    "檢查後面的句子：my grandfather had described ______ in his letters。describe 後面要有受詞，這裡少了，所以用 which。",
+    "還原：my grandfather had described **the village** in his letters，不需要介系詞。",
+    "(A) 的錯：看到 village 是地點就選 where，沒發現 described 少受詞。",
+    "(B) 的錯：和 where 是同一個錯。還原會變成 described in the village，described 還是沒有受詞。",
+    "(C) 的錯：中文說「他所描述的」就想到 what，但 what 不能說明前面的名詞。"
+   ],
+   "answer": "(D) which",
+   "takeaway": "地點名詞後面不一定用 where。先看子句裡的動詞少不少受詞。",
+   "skill": "rel_adverb"
+  },
+  {
+   "stem": "______ the rain had stopped by noon, the organizers decided not to restart the race because the track was still slippery.\n(A) Despite　(B) Because　(C) Although　(D) Unless",
+   "figure": null,
+   "steps": [
+    "先說出關係：雨停了，照理可以比賽，結果卻不比。前後相反，是「雖然」。",
+    "再看後面：the rain had stopped 有主詞、有動詞，是子句，要用連接詞。答案是 Although。",
+    "(A) 的錯：意思對了，但 despite 是介系詞，後面只能接名詞或 V-ing。",
+    "(B) 的錯：看到「雨」和「不比賽」就聯想到原因。題目說的是雨已經停了，真正的原因在後面的 because。",
+    "(D) 的錯：把 unless 當成一般的轉折。它的意思是「除非」，放進去說不通。"
+   ],
+   "answer": "(C) Although",
+   "takeaway": "先定關係，再看後面接子句還是名詞。兩關都過才選。",
+   "skill": "adv_clause"
+  },
+  {
+   "stem": "The app two students designed for their science fair ______ farmers whenever frost is on the way.\n(A) warning　(B) which warns　(C) now warns　(D) to warn",
+   "figure": null,
+   "steps": [
+    "The app two students designed：名詞後面又來一組主詞＋動詞，中間省略了 that。",
+    "加括號：The app [(that) two students designed for their science fair] ______ farmers whenever …",
+    "括號外還沒有主要動詞，空格要填帶時態的動詞。主詞是 The app，單數，用 warns。whenever frost is on the way 是副詞子句，它的 is 也不是主要動詞。",
+    "(A) 的錯：把 designed 當成主要動詞，以為後面補一個分詞就好。但 designed 的主詞是 two students，屬於子句。",
+    "(B) 的錯：又開了一個子句，整句從頭到尾沒有主要動詞。",
+    "(D) 的錯：看到「為了提醒農民」很合中文，但填了 to warn，整句仍然沒有主要動詞。"
+   ],
+   "answer": "(C) now warns",
+   "takeaway": "看到「名詞＋主詞＋動詞」，補上 that、加括號，再找括號外的主要動詞。",
+   "skill": "rel_omit"
+  },
+  {
+   "stem": "The ferry service was canceled for three days, ______ left dozens of tourists stranded on the island.\n(A) that　(B) it　(C) what　(D) which",
+   "figure": null,
+   "steps": [
+    "逗號前是完整的句子，後面有動詞 left，空格要當 left 的主詞，還要連接兩個部分。",
+    "什麼事讓旅客困在島上？是「船班停駛三天」這整件事。逗號＋which 可以指前面整件事。",
+    "(A) 的錯：知道 that 可以代替 which，但忘了逗號後面不能用 that。",
+    "(B) 的錯：意思對，可是 it 不能連接句子，兩個句子只用逗號相連是錯的。",
+    "(C) 的錯：中文會說「這使得……」，就直接找「什麼」。what 不能說明前面的句子。"
+   ],
+   "answer": "(D) which",
+   "takeaway": "逗號＋which 可以說明整件事。it 不能連接，that 不接在逗號後。",
+   "skill": "comma_rel"
+  },
+  {
+   "stem": "The scholarship ______ Lena applied is open only to students from small islands.\n(A) which　(B) to which　(C) for which　(D) for that",
+   "figure": null,
+   "steps": [
+    "主幹：The scholarship is open only to students。中間的 [______ Lena applied] 說明是哪個獎學金。",
+    "還原子句：Lena applied ______ the scholarship。「申請某個東西」是 apply **for**。",
+    "把 for 搬到前面，就是 for which。",
+    "(A) 的錯：只看出要關係代名詞，漏了 applied 後面需要 for。如果句子寫 which Lena applied for 就對了。",
+    "(B) 的錯：背過 apply to。apply to 後面接收件的對象，例如 apply to a university，不是獎學金。",
+    "(D) 的錯：介系詞選對了，但 that 不能放在介系詞後面。"
+   ],
+   "answer": "(C) for which",
+   "takeaway": "把先行詞放回子句後面唸一次，介系詞自己會出現。",
+   "skill": "prep_rel"
+  },
+  {
+   "stem": "閱讀短文，選出最適當的答案。\nIn some cities, people now borrow tools the way they borrow books. A “tool library” is a place (1)______ members can take home a drill or a ladder for a few days and return it when the job is done. The idea makes sense, because many households own equipment (2)______ they need for only a few hours a year. Members pay a small yearly fee, most of (3)______ goes toward repairs. For many of them, however, saving money is not (4)______ matters most. They enjoy meeting neighbors who can show them how to use an unfamiliar tool safely.\n(1) (A) which　(B) where　(C) what　(D) how\n(2) (A) that　(B) where　(C) what　(D) whose\n(3) (A) it　(B) that　(C) them　(D) which\n(4) (A) that　(B) which　(C) what　(D) why",
+   "figure": null,
+   "steps": [
+    "(1) 後面 members can take home a drill … 不缺主詞和受詞，前面又是 a place，用 where，答案是 (B)。選 which 的人只看到有先行詞，沒檢查後面；what 不能說明前面的名詞；how 不能說明 a place。",
+    "(2) they need ______ for only a few hours：need 少受詞，前面有名詞 equipment，用 that，答案是 (A)。選 where 是把「有設備的家庭」當成地點；what 不能說明前面的名詞；whose 後面要接名詞，這裡卻是 they。",
+    "(3) 逗號後面有動詞 goes，又沒有連接詞，用 which 連接，most of which 指費用的大部分，答案是 (D)。it 和 them 不能連接句子；that 不放在介系詞後面。",
+    "(4) is not 後面要一個名詞子句，matters 又少主詞，用 what「最重要的事」，答案是 (C)。that 後面的句子必須完整；which 要有先行詞或明確的選擇範圍；why 不能當 matters 的主詞。"
+   ],
+   "answer": "(1) B　(2) A　(3) D　(4) C",
+   "takeaway": "四格都用同一個順序檢查：後面缺不缺？前面有沒有名詞？有沒有介系詞或逗號？",
+   "skill": "rel_adverb"
+  },
+  {
+   "stem": "The last piece of cake goes to ______ finishes washing the dishes first.\n(A) whomever　(B) whoever　(C) no matter who　(D) anyone",
+   "figure": null,
+   "steps": [
+    "goes to 後面要接一個名詞，這裡用整個子句 [______ finishes washing the dishes first] 當名詞，意思是「任何最先洗完碗的人」。",
+    "在這個子句裡，finishes 少主詞，用 whoever。",
+    "(A) 的錯：看到前面有介系詞 to，就選受詞格。to 的受詞是整個子句，不是只有這一個字。",
+    "(C) 的錯：背了 whoever ＝ no matter who。這只在「無論誰……，」的副詞子句成立，no matter who 不能當名詞子句。",
+    "(D) 的錯：意思最接近，但 anyone finishes 少了連接的字，要寫成 anyone who finishes。"
+   ],
+   "answer": "(B) whoever",
+   "takeaway": "whoever 的格由自己的子句決定；當名詞子句時不能換成 no matter who。",
+   "skill": "wh_ever"
+  },
+  {
+   "stem": "把句中的關係子句縮短。能縮成片語就縮，不能的話說明能省略什麼。\n(1) The documentary, which was filmed on a remote island, follows three families who make a living by fishing.\n(2) The director only interviewed people that he trusted.",
+   "figure": null,
+   "steps": [
+    "(1) which was filmed：which 當主詞，後面是被動，拿掉 which was，留 p.p. filmed。",
+    "(1) who make a living：who 當主詞，後面是主動，拿掉 who，make 改成 making。",
+    "(2) that he trusted：that 是 trusted 的受詞，子句有自己的主詞 he，不能縮成片語，只能省略 that。",
+    "常見的錯：把 (2) 改成 people trusting him，意思變成「信任他的人」，信任的方向反了。",
+    "檢查：縮短後，句子仍要有主要動詞 follows 和 interviewed。"
+   ],
+   "answer": "(1) The documentary, filmed on a remote island, follows three families making a living by fishing.　(2) The director only interviewed people he trusted.",
+   "takeaway": "關係代名詞當主詞，才可以縮成 V-ing 或 p.p.；當受詞，只能省略它。",
+   "skill": "reduce"
+  },
+  {
+   "stem": "讀下面的句子，選出正確的敘述。\nWhat surprised the researchers who reviewed the survey was not that so few villagers used the clinic the government had built, but that most of those who did had walked past a closer one to get there.\n(A) Most users of the government clinic had passed a nearer clinic on the way.\n(B) Most of the villagers walked to the government clinic.\n(C) The researchers passed a closer clinic on their way to the village.\n(D) The researchers were surprised by the small number of users.",
+   "figure": null,
+   "steps": [
+    "先找主幹。What surprised the researchers [who reviewed the survey] 整段是主詞，主要動詞是 was。骨架是「讓研究人員驚訝的，不是甲，而是乙」（was not that 甲, but that 乙）。",
+    "甲：so few villagers used the clinic [(that) the government had built]，很少村民去政府蓋的診所。",
+    "乙：most of those [who did] had walked past a closer one。did 代替前面的 used the clinic，所以 those who did 是「有去的那些人」；one 代替 clinic。這些人多半先走過一家更近的診所，才到政府那一家，和選項 (A) 相同。",
+    "(B) 的錯：把 most of those who did 讀成「大多數村民」。句子前半說去的人很少，大多數指的是「有去的人」裡面的大多數。",
+    "(C) 的錯：弄錯 had walked 的主詞。走過去的是村民，研究人員只是看了調查。",
+    "(D) 的錯：漏看 not。使用的人很少是事實，但句子說讓他們驚訝的不是這一點。"
+   ],
+   "answer": "(A)",
+   "takeaway": "長句難在代替的字。加完括號，再把 did、one、those 換回原來的意思，最後看 not … but … 肯定的是哪一邊。",
+   "skill": "long_sentence"
+  },
+  {
+   "stem": "中譯英：我們昨天參觀的那座老磚廠，現在是許多年輕藝術家工作的地方。",
+   "figure": null,
+   "steps": [
+    "先找主幹：那座老磚廠……是……地方 → The old brick factory is the place。",
+    "「我們昨天參觀的」說明 factory：we visited yesterday。visit 少受詞，用 that／which，也可省略；不能用 where。",
+    "「許多年輕藝術家工作的」說明 the place：many young artists work，子句完整，用 where。",
+    "組合：主要動詞是 is，加上 now。",
+    "常見的錯：The old brick factory where we visited it yesterday now is … 有兩個錯：visited 要受詞，不能用 where；it 又重複了 factory。"
+   ],
+   "answer": "The old brick factory (that) we visited yesterday is now the place where many young artists work.（參考寫法，其他正確寫法也可以，例如最後寫 is now where many young artists work）",
+   "takeaway": "一句中文有兩個「的」，就逐一找出它們的核心名詞，再分別檢查後面缺不缺受詞。",
+   "skill": "long_sentence"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "看到地點就選 where，看到時間就選 when。",
+   "why": "把關係詞當成單字配對，沒有看後面的子句。",
+   "right": "先看後面缺不缺主詞或受詞。the city **which** I love 少受詞；the city **where** I live 不缺。"
+  },
+  {
+   "wrong": "The book that I borrowed it was boring.",
+   "why": "中文習慣說「我借了它」，忘了 that 就代表 the book。",
+   "right": "關係代名詞占了受詞的位置，刪掉 it：The book that I borrowed was boring."
+  },
+  {
+   "wrong": "the thing what I want／everything what he said",
+   "why": "中文的「所……的」都對到 what。",
+   "right": "前面有名詞就用 that 或省略：everything (that) he said。what 要單獨用：what he said。"
+  },
+  {
+   "wrong": "I don’t know where is the station.",
+   "why": "先學會了問句 Where is …?，就整句搬進來。",
+   "right": "放進句子後用一般語序：I don’t know where the station is."
+  },
+  {
+   "wrong": "Although it was late, but we kept walking.",
+   "why": "中文「雖然……但是……」成對出現。",
+   "right": "英文一個關係用一個連接詞，刪掉 although 或 but 其中一個。because 和 so 也一樣。"
+  },
+  {
+   "wrong": "He has three cats, all of them are black.",
+   "why": "覺得 them 指貓，意思很清楚。",
+   "right": "後面有動詞 are，是另一個句子，不能只用逗號相連。改成 all of **which** are black，或加上 and：and all of them are black。"
+  },
+  {
+   "wrong": "把 The students who were late 讀成「學生遲到了」，然後找不到後面動詞的主詞。",
+   "why": "把第一個看到的動詞當成主要動詞。",
+   "right": "who、which、that 後面的第一個動詞屬於子句。加上括號，再往後找主要動詞。"
+  },
+  {
+   "wrong": "My mother, that is a nurse, works at night.",
+   "why": "背了「that 可以代替 who、which」，沒注意逗號。",
+   "right": "有逗號的補充說明用 who 或 which：My mother, **who** is a nurse, works at night."
+  },
+  {
+   "wrong": "If it will rain tomorrow, we will stay home.",
+   "why": "中文說的是未來，就兩邊都加 will。",
+   "right": "條件和時間的副詞子句用現在式：If it **rains** tomorrow, we will stay home."
+  },
+  {
+   "wrong": "Despite he was tired, he kept working.",
+   "why": "只記得 despite 是「雖然」，沒記後面接什麼。",
+   "right": "despite 接名詞或 V-ing：Despite **being** tired。要接子句就用 although。"
+  },
+  {
+   "wrong": "There are many people like this song.",
+   "why": "中文「有很多人喜歡這首歌」可以連用兩個動詞。",
+   "right": "are 已經是主要動詞，like 要放進關係子句：many people **who** like this song；或直接說 Many people like this song."
+  },
+  {
+   "wrong": "The reason why he quit is because he was tired.",
+   "why": "中文「之所以……是因為……」聽起來很自然。",
+   "right": "reason 已經有「原因」的意思。考試寫作用 The reason (why) he quit is **that** he was tired."
+  }
+ ],
+ "self_check": [
+  {
+   "q": "The girl who sits next to me plays the cello. 主要動詞是哪一個？",
+   "a": "plays",
+   "why": "sits 在 who 引導的子句裡，屬於關係子句。",
+   "skill": "clause_core"
+  },
+  {
+   "q": "I heard that he won. 和 the prize that he won，哪一個是名詞子句？",
+   "a": "I heard that he won. 的 that he won",
+   "why": "它當 heard 的受詞；另一個說明 the prize，是關係子句。",
+   "skill": "clause_core"
+  },
+  {
+   "q": "填入一個字：a photographer ______ pictures have won many prizes",
+   "a": "whose",
+   "why": "後面緊接名詞 pictures，意思是「攝影師的照片」。",
+   "skill": "rel_role"
+  },
+  {
+   "q": "I met a man who I think is your uncle. 為什麼不用 whom？",
+   "a": "拿掉插入的 I think，is 少主詞，要用 who。",
+   "why": "whom 只能當受詞。",
+   "skill": "rel_role"
+  },
+  {
+   "q": "The movie we watched last night made me cry. 省略的字要補在哪裡？",
+   "a": "The movie 後面，補 that 或 which。",
+   "why": "「名詞＋主詞＋動詞」連在一起，代表省略了當受詞的關係代名詞。",
+   "skill": "rel_omit"
+  },
+  {
+   "q": "the dog that bit me 的 that 可以省略嗎？",
+   "a": "不可以。",
+   "why": "that 是 bit 的主詞，當主詞時不能省略。",
+   "skill": "rel_omit"
+  },
+  {
+   "q": "選 where 或 which：the park ______ we used to play",
+   "a": "where",
+   "why": "play 在這裡不需要受詞，子句完整。",
+   "skill": "rel_adverb"
+  },
+  {
+   "q": "選 where 或 which：the park ______ the city built in 2010",
+   "a": "which",
+   "why": "built 少受詞。也可以用 that 或省略。",
+   "skill": "rel_adverb"
+  },
+  {
+   "q": "the way how she solved it 哪裡錯了？",
+   "a": "the way 和 how 只能留一個。",
+   "why": "寫 the way (that) she solved it，或 how she solved it。",
+   "skill": "rel_adverb"
+  },
+  {
+   "q": "填介系詞：the friend ______ whom I share a room",
+   "a": "with",
+   "why": "還原：I share a room with the friend.",
+   "skill": "prep_rel"
+  },
+  {
+   "q": "填 them 或 which：(1) She wrote six novels, two of ______ became films.　(2) She wrote six novels, two of ______ still unpublished.",
+   "a": "(1) which　(2) them",
+   "why": "(1) 後面有動詞 became，是子句，又沒有連接詞，用 which。(2) 後面沒有帶時態的動詞，不是子句，用 them。",
+   "skill": "prep_rel"
+  },
+  {
+   "q": "The lights went out, which scared the children. 的 which 指什麼？",
+   "a": "指「燈熄了」這整件事。",
+   "why": "嚇到小孩的是整件事，不是 the lights 這個名詞。",
+   "skill": "comma_rel"
+  },
+  {
+   "q": "My aunt, who lives in Japan, … 和 My aunt who lives in Japan …，哪一句暗示阿姨不只一位？",
+   "a": "沒有逗號的那一句。",
+   "why": "沒有逗號的子句用來挑出是哪一位。",
+   "skill": "comma_rel"
+  },
+  {
+   "q": "選 that 或 what：______ surprised me was his calm voice.",
+   "a": "What",
+   "why": "surprised 少主詞，前面又沒有名詞。",
+   "skill": "that_what"
+  },
+  {
+   "q": "選 that 或 what：The problem is ______ we have no time.",
+   "a": "that",
+   "why": "we have no time 是完整的句子。",
+   "skill": "that_what"
+  },
+  {
+   "q": "the hope that we will meet again 的 that 可以換成 which 嗎？",
+   "a": "不可以。",
+   "why": "後面的句子完整，說的是希望的內容，是同位語子句。",
+   "skill": "that_what"
+  },
+  {
+   "q": "把 What does she want? 放進 Do you know … 後面。",
+   "a": "Do you know what she wants?",
+   "why": "改回「主詞＋動詞」，拿掉 does，want 加 s。",
+   "skill": "indirect_q"
+  },
+  {
+   "q": "改錯：Do you think where he went?",
+   "a": "Where do you think he went?",
+   "why": "問的是地點，不能用 yes 或 no 回答，所以 where 放最前面；he went 仍用一般語序。",
+   "skill": "indirect_q"
+  },
+  {
+   "q": "Whoever breaks the rule will be punished. 的 Whoever 能換成 No matter who 嗎？",
+   "a": "不能。",
+   "why": "這裡是名詞子句當主詞，不是「無論誰」的副詞子句。",
+   "skill": "wh_ever"
+  },
+  {
+   "q": "改錯：However he is busy, he cooks every day.",
+   "a": "However busy he is, he cooks every day.",
+   "why": "however 表「無論多麼」時，形容詞要緊跟在後面。",
+   "skill": "wh_ever"
+  },
+  {
+   "q": "填一個字：It was ______ a loud noise that everyone turned around.",
+   "a": "such",
+   "why": "後面是 a＋形容詞＋名詞，用 such；so 後面直接接形容詞或副詞，例如 so loud。",
+   "skill": "adv_clause"
+  },
+  {
+   "q": "Speak louder ______ the people in the back can hear you. 填 so that 還是 because？",
+   "a": "so that",
+   "why": "後面是說話大聲的目的，不是原因。",
+   "skill": "adv_clause"
+  },
+  {
+   "q": "把 the letters which were found in the attic 縮短。",
+   "a": "the letters found in the attic",
+   "why": "拿掉 which were，留下表被動的 found。",
+   "skill": "reduce"
+  },
+  {
+   "q": "While I was waiting for the bus, it began to rain. 可以縮成 While waiting …, it began to rain 嗎？",
+   "a": "不可以。",
+   "why": "兩邊主詞不同：等車的是我，不是 it。主詞相同才能縮。",
+   "skill": "reduce"
+  },
+  {
+   "q": "中譯英：我爸爸煮的麵",
+   "a": "the noodles (that) my father cooks／cooked",
+   "why": "核心是麵，先寫；說明放後面。時態看上下文。",
+   "skill": "long_sentence"
+  },
+  {
+   "q": "The teacher whose class I joined speaks four languages. 會四種語言的是誰？",
+   "a": "那位老師。",
+   "why": "主幹是 The teacher speaks four languages；whose class I joined 只是說明。",
+   "skill": "long_sentence"
+  }
+ ],
+ "last_minute": [
+  "先數帶時態的動詞，再幫 who、which、that 子句加括號；括號外的動詞才是主要動詞。",
+  "後面少主詞或受詞：前面有名詞用 which、who、that，沒有名詞用 what。",
+  "後面不缺：說明地點用 where，只負責連接用 that，表示「是否」用 whether。",
+  "名詞＋主詞＋動詞連在一起，中間省略了 that。",
+  "逗號後面和介系詞後面，都不用關係代名詞 that。",
+  "逗號＋some of 後面有動詞：沒有 and 就接 which 或 whom，有 and 才接 them。",
+  "間接問句用一般語序；although 不配 but，because 不配 so。",
+  "翻譯「……的」：先寫名詞，再放子句，最後檢查有沒有多寫 it。"
+ ],
+ "sources": [
+  "111 至 115 學年度學科能力測驗英文考科試題、選擇題答案與官方公布的答對率；91 至 110 學年度學測與指考英文綜合測驗（題數與分類由本站整理計算）",
+  "十二年國民基本教育課程綱要英語文領域（高級中等學校）",
+  "本站文法句型資料 data/curriculum/grammar-patterns.json（核對句型範圍）",
+  "Cambridge Dictionary, English Grammar Today：Relative pronouns https://dictionary.cambridge.org/grammar/british-grammar/relative-pronouns",
+  "Cambridge Dictionary, English Grammar Today：Relative clauses, defining and non-defining https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-defining-and-non-defining",
+  "Cambridge Dictionary, English Grammar Today：If or whether https://dictionary.cambridge.org/grammar/british-grammar/if-or-whether",
+  "Cambridge Dictionary, English Grammar Today：What https://dictionary.cambridge.org/grammar/british-grammar/what",
+  "Cambridge Dictionary, English Grammar Today：Whoever, whatever, whichever https://dictionary.cambridge.org/grammar/british-grammar/whoever-whatever-whichever-whenever-wherever",
+  "Cambridge Dictionary, English Grammar Today：Such or so https://dictionary.cambridge.org/grammar/british-grammar/such-or-so"
+ ]
+}

@@ -1,0 +1,1316 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-phy-113",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自解題，再和官方答案比對，全部相同。非選擇題的示範作答與給分點是本站自擬；非選擇題，第二位解題前看過第一位的結論摘要，所以另請第三位只看試題本獨立解題，結論也相同。第12題第二位解題前也看過第一位的結論，沒有第三位解題，但與官方答案相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "核反應會把一部分質量轉換成能量，所以「質量」和「力學能」都不能單獨守恆；要把質量與能量合起來算，再加上動量、電荷兩個普遍成立的守恆律。",
+      "steps": [
+        "先看質量：核反應前後，粒子的靜止質量總和通常不同，差值 $\\Delta m$ 對應能量 $\\Delta E=\\Delta m\\,c^2$，所以甲不成立。",
+        "再看力學能：反應放出的能量來自原子核內部，生成物的總動能可以比反應前大很多（吸能反應則相反），所以乙不成立。",
+        "把質量換算成能量一起計算，總量就不變，這是質能守恆，戊成立。",
+        "反應過程中只有系統內部的作用力，總動量不變，丙成立；反應式左右兩邊的總電荷數相等，丁成立。",
+        "遵守的是丙、丁、戊，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "甲不成立，因為反應前後的質量不相等；而且漏了丁、戊。"
+        },
+        "B": {
+          "select": false,
+          "reason": "丙、丁成立，但甲不成立，並漏了戊。質量虧損正是核能的來源。"
+        },
+        "C": {
+          "select": false,
+          "reason": "丙、丁成立，但乙不成立，並漏了戊。核能可以轉換成粒子的動能，動能與位能的和會改變。"
+        },
+        "D": {
+          "select": true,
+          "reason": "動量、電荷、質能三者在核反應中都守恆，而質量、力學能不守恆。"
+        },
+        "E": {
+          "select": false,
+          "reason": "丁、戊成立，但乙不成立，並漏了丙。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「質量數守恆」當成「質量守恆」。核反應式兩邊的質量數（質子加中子的數目）相等，但實際的質量不相等。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "光進入介質時頻率不變、波速變小，由 $v=f\\lambda$ 就能判斷波長。其餘選項要分清楚干涉、色散、繞射各解釋什麼現象，以及光子和牛頓微粒的差別。",
+      "steps": [
+        "光的頻率由光源決定，由空氣進入玻璃時不變。",
+        "玻璃的折射率 $n$ 約為 $1.5$，光速變成 $v=\\frac{c}{n}$，比在空氣中小。",
+        "由 $\\lambda=\\frac{v}{f}$，$f$ 不變而 $v$ 變小，所以波長變短，(B) 正確。",
+        "再檢查現象的成因：肥皂泡的彩色是薄膜兩個表面的反射光互相干涉；彩虹是陽光在水滴中折射、反射、再折射而色散。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。真空中各色光的波速都是 $c$，由 $f=\\frac{c}{\\lambda}$ 可知波長不同，頻率就不同。相同的是波速。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。頻率不變、波速變小，$\\lambda=\\frac{v}{f}$ 跟著變短。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。七彩主要來自薄膜干涉：肥皂膜外表面與內表面的反射光疊加，不同厚度和角度會加強不同的色光。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。彩虹主要是陽光進出水滴時折射產生的色散，加上在水滴內的反射，不是繞射。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。後半句的雙狹縫干涉證實波動性是對的，但波粒二象性中的「粒子性」是指愛因斯坦提出的光子，每個光子能量為 $hf$，和牛頓的微粒說不同。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為光進入介質後頻率會改變。改變的是波速和波長，頻率（也就是單色光的顏色）不變。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "兩種衛星都繞地球轉，差別只在軌道半徑 $r$。把加速度、週期、脫離速度都寫成 $r$ 的函數再比較，注意題目要選的是<u><b>錯誤</b></u>的敘述。",
+      "steps": [
+        "軌道半徑要從地心量：低軌約 $6400+550\\approx6950\\ \\mathrm{km}$，同步衛星約 $6400+36000=42400\\ \\mathrm{km}$。",
+        "重力加速度 $a=\\frac{GM}{r^2}$，$r$ 小則 $a$ 大。低軌約 $8.3\\ \\mathrm{m/s^2}$，同步軌道約 $0.22\\ \\mathrm{m/s^2}$。",
+        "週期 $T=2\\pi\\sqrt{\\frac{r^3}{GM}}$，$r$ 小則 $T$ 小。低軌約 $1.6$ 小時繞一圈，一天約 $15$ 圈。",
+        "脫離速度由 $\\frac{1}{2}mv^2-\\frac{GMm}{r}=0$ 得 $v=\\sqrt{\\frac{2GM}{r}}$，$r$ 小則 $v$ 大。低軌約 $10.7\\ \\mathrm{km/s}$，同步軌道約 $4.3\\ \\mathrm{km/s}$。",
+        "所以「低軌衛星的脫離速度較小」說反了，選 (E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述正確，不選。$a=\\frac{GM}{r^2}$，低軌的 $r$ 較小，加速度較大。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述正確，不選。電磁波以光速傳播，距離越短越快到達。垂直往下傳到地面，低軌約 $0.002$ 秒，同步衛星約 $0.12$ 秒。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述正確，不選。衛星離地面越近，能直接看到的地表範圍越小，所以星鏈需要很多顆衛星組成衛星群。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述正確，不選。低軌的週期約 $1.6$ 小時，一天可繞約 $15$ 圈；同步衛星一天剛好一圈。"
+        },
+        "E": {
+          "select": true,
+          "reason": "敘述錯誤，要選。$v=\\sqrt{\\frac{2GM}{r}}$，低軌的 $r$ 較小，脫離速度反而較大。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為離地球越近、越「低」的衛星越容易脫離。離地球越近，重力位能越低，需要的動能反而越多。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "導體達靜電平衡時，導體內部電場為零，空腔裡（沒有電荷時）電場也是零，而且表面外側的電力線必須垂直於表面。用這三個條件逐圖刪去。",
+      "steps": [
+        "內部檢查：靜電平衡時導體內不能有電場，否則自由電子會繼續移動。空腔內沒有電荷，電場也為零，這就是金屬籠能保護人的原因（靜電屏蔽）。所以 (B)、(C)、(E) 的球內電力線都不該出現。",
+        "表面檢查：如果電場有平行表面的分量，表面電荷就會移動。所以平衡時電力線必須垂直表面，也就是朝向球心或背離球心。",
+        "中間那條電力線正對球心，水平就已經垂直表面；上、下兩條則要彎曲，才能垂直射入、射出。",
+        "剩下的 (A) 三條都是水平直線，上、下兩條沒有垂直球面；(D) 全部符合，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。內部沒有電力線是對的，但上、下兩條水平直線斜著碰到球面，沒有和表面垂直。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。空腔內出現電力線，違反靜電屏蔽；球外的上、下兩條也沒有垂直表面。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。電力線直接貫穿球殼，表示導體內部有電場，和靜電平衡不符。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。球殼與空腔內都沒有電場，外側電力線都垂直射入或射出球面。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。球外的電力線畫對了，但空腔內沒有電荷，不應有電力線。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只檢查內部有沒有電場就選 (A)，忘了檢查電力線要垂直導體表面。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "截止電壓的作用是把動能最大的光電子剛好擋下來，所以它量到的就是最大動能：$eV_\\mathrm{s}=K_{\\max}$。",
+      "steps": [
+        "加上反向電壓後，光電子要克服電場作功。當光電流剛好降為零時，連動能最大的光電子也到不了另一極。",
+        "由能量關係 $eV_\\mathrm{s}=K_{\\max}$，其中 $e$ 是常數，所以 $V_\\mathrm{s}\\propto K_{\\max}$。",
+        "再和光電方程式合併：$eV_\\mathrm{s}=hf-W$。截止電壓隨頻率與功函數改變，但和這兩者都不是單純的正比。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。電子被激發出之前，在金屬內有各種不同的能量，沒有單一數值能和截止電壓成正比。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。強度只決定每秒打到金屬的光子數，會影響光電流大小；每個光子的能量不變，截止電壓也不變。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。光電流的大小反映每秒射出的電子數，不是電子的動能。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。由 $eV_\\mathrm{s}=hf-W$，頻率固定時功函數 $W$ 越大，截止電壓越小，不是正比。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$eV_\\mathrm{s}=K_{\\max}$，$e$ 為定值，兩者成正比。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "認為光越強、光電流越大，截止電壓就越大。強度改變的是電子的數目，不是每個電子的最大動能。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "先由終點軌域決定是哪一系（終點 $n=3$ 是帕申系），再用「能量差越小、波長越長」排出 I、II、III。",
+      "steps": [
+        "三個譜線系的終點不同：來曼系躍遷到 $n=1$，巴耳末系到 $n=2$，帕申系到 $n=3$。電子落到 $n=3$，屬於帕申系。",
+        "由 $\\Delta E=\\frac{hc}{\\lambda}$，能量差越小，波長越長。帕申系中能量差最小的是 $n=4\\rightarrow3$，波長最長，標示為 I。",
+        "第二小的是 $n=5\\rightarrow3$，標示為 II；第三是 $n=6\\rightarrow3$，標示為 III。",
+        "用 $\\frac{1}{\\lambda}=R\\left(\\frac{1}{3^2}-\\frac{1}{n^2}\\right)$ 核對：$n=4$、$5$、$6$ 的波長約為 $1876$、$1282$、$1094\\ \\mathrm{nm}$，順序吻合。選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。帕申系標示 I 處波長最長，對應 $n=4\\rightarrow3$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。帕申系中波長第二長的是 $n=5\\rightarrow3$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。巴耳末系的終點是 $n=2$，標示 II 處是 $n=4\\rightarrow2$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。巴耳末系標示 III 處是 $n=5\\rightarrow2$，起點對了但終點不對。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。來曼系的終點是 $n=1$，標示 III 處是 $n=4\\rightarrow1$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把羅馬數字當成起點的 $n$，或以為 I 是能量最大的譜線。題目說 I 是波長最長，所以能量最小，起點恰為終點的下一個軌域。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "螺線管內的磁場沿管軸方向，且 $B\\propto I_1$。逐段看 U 形電路：和管軸平行的 PQ、RS 不受力，只有和管軸垂直的 QR 受力 $F=I_2LB$。",
+      "steps": [
+        "螺線管內部磁場 $B=\\mu_0nI_1$（$n$ 為單位長度的匝數），方向沿管軸。",
+        "PQ 與 RS 段的電流和管軸平行，也就是和磁場平行，$F=I\\ell B\\sin\\theta$ 中 $\\sin\\theta=0$，不受磁力。",
+        "QR 段和磁場垂直，受力 $F=I_2LB=\\mu_0nLI_1I_2$，所以總磁力正比於 $I_1I_2$，(A) 正確。",
+        "判斷方向：靠近觀看者一側的 $I_1$ 向下，由右手螺旋定則，管內磁場向右；QR 段的 $I_2$ 由近處流向遠處，由右手開掌定則，磁力向下。這個力把右臂往下壓，用來平衡左臂的小重物。",
+        "若 $I_1$、$I_2$ 同時反向，$B$ 和電流都反向，力的方向不變，所以 (E) 不成立。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$F=I_2LB$ 而 $B\\propto I_1$，所以 $F\\propto I_1I_2$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。PQ、RS 與磁場平行，不受力。磁力只和 QR 段的長度有關，伸入管內的總長度變長並不會讓磁力變大。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。兩個電路可以各接各的電源，圖中也分別標成 $I_1$、$I_2$。只要兩者都有電流就有磁力，不必串聯。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。長度與電流不變時，匝數增加會使 $n$ 變大、磁場變強，向下的磁力變大，右臂下沉，平衡被破壞。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。左臂一直下垂，可能是磁力方向相反（向上）。兩個電流同時反向，磁力方向仍不變；應該只改變其中一個電流的方向。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為電流都反過來，力就會反過來。磁力由「磁場方向」和「電流方向」共同決定，兩個都反向等於沒有變，只反一個才有用。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "小球受重力、張力、靜電力三力平衡，用角度的正切值把靜電力和重力連起來。最重要的是兩球心的距離是 $2D$，不是 $D$。",
+      "steps": [
+        "設細繩和鉛直線的夾角為 $\\theta$，由圖可知 $\\tan\\theta=\\frac{D}{L}$。",
+        "鉛直方向：$T\\cos\\theta=mg$；水平方向：$T\\sin\\theta=F_\\mathrm{e}$。兩式相除得 $F_\\mathrm{e}=mg\\tan\\theta=\\frac{mgD}{L}$。",
+        "因為 $r\\ll D$，兩球可視為點電荷，距離為 $2D$，庫侖力 $F_\\mathrm{e}=\\frac{k_\\mathrm{e}q^2}{(2D)^2}=\\frac{k_\\mathrm{e}q^2}{4D^2}$。",
+        "令兩式相等：$\\frac{k_\\mathrm{e}q^2}{4D^2}=\\frac{mgD}{L}$，得 $q^2=\\frac{4mgD^3}{k_\\mathrm{e}L}$。",
+        "開根號得 $q=2\\sqrt{\\frac{mgD^3}{k_\\mathrm{e}L}}$，選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。由 $\\frac{k_\\mathrm{e}q^2}{(2D)^2}=\\frac{mgD}{L}$ 解出。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。這是把兩球的距離誤寫成 $D$ 的結果，少了係數 $2$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。係數應該是 $2$ 而不是 $\\frac{1}{2}$；把距離平方的 $4$ 移項到錯的一邊就會得到它。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。根號內上下顛倒，等於說 $m$ 越大電量越小。實際上球越重，要撐開到同樣的位置，需要的電量越大。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。根號內上下顛倒，係數也不對。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "庫侖定律的距離代成 $D$。圖上標的是兩球心相距 $2D$，平方後會多出 $4$ 倍。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "減振系統的頻率設計成和大樓的基頻接近，所以大樓的週期約等於單擺的週期，直接用 $T=2\\pi\\sqrt{\\frac{\\ell}{g}}$。",
+      "steps": [
+        "題目說「振動頻率接近大樓主結構的基頻」，頻率相同，週期也相同，所以只要算出單擺的週期。",
+        "代入有效擺長 $\\ell=12.1\\ \\mathrm{m}$、$g=10\\ \\mathrm{m/s^2}$：$T=2\\pi\\sqrt{\\frac{12.1}{10}}=2\\pi\\sqrt{1.21}=2\\pi\\times1.1$。",
+        "$T\\approx6.9\\ \\mathrm{s}$，選 (C)。球的質量 $660$ 公噸用不到，因為單擺週期和質量無關。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。這只是 $\\sqrt{\\frac{\\ell}{g}}=1.1\\ \\mathrm{s}$，忘了乘 $2\\pi$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。週期 $5.6\\ \\mathrm{s}$ 對應的擺長約 $7.9\\ \\mathrm{m}$，和 $12.1\\ \\mathrm{m}$ 不符。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$2\\pi\\times1.1\\approx6.9\\ \\mathrm{s}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。週期 $9.8\\ \\mathrm{s}$ 對應的擺長約 $24\\ \\mathrm{m}$，約為題目的兩倍。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。約是正確值的兩倍；擺長要約 $50\\ \\mathrm{m}$ 才有這個週期。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "漏乘 $2\\pi$ 而選 (A)，或被題目裡的 $660$ 公噸、樓層數干擾，想把它們代進公式。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "兩圈漣漪在同一時刻相會，而它們走的路程差剛好是一個波長。先由第一圈的路程和時間求波速，再由兩圈的路程差求波長。",
+      "steps": [
+        "第二滴水落下時，距離第一滴水落下剛好 $3.0\\ \\mathrm{s}$，所以第一圈漣漪已經走了 $3.0\\ \\mathrm{s}$。",
+        "第一圈由中央走到盆邊 $0.22\\ \\mathrm{m}$，再反射走回 $0.02\\ \\mathrm{m}$，總路程 $0.24\\ \\mathrm{m}$。波速 $v=\\frac{0.24}{3.0}=0.080\\ \\mathrm{m/s}$。",
+        "第二圈還沒到盆邊，它在同一位置，離中央 $0.22-0.02=0.20\\ \\mathrm{m}$，所以路程是 $0.20\\ \\mathrm{m}$。",
+        "建設性干涉是波峰和波峰相會（水波在盆邊反射時，波峰仍反射成波峰）。第一圈與第二圈是相鄰的兩圈，路程差就是一個波長：$\\lambda=0.24-0.20=0.04\\ \\mathrm{m}$。",
+        "頻率 $f=\\frac{v}{\\lambda}=\\frac{0.080}{0.04}=2.0\\ \\mathrm{Hz}$，選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。若 $f=1.5\\ \\mathrm{Hz}$，波長是 $\\frac{0.080}{1.5}\\approx0.053\\ \\mathrm{m}$，和路程差 $0.04\\ \\mathrm{m}$ 不符。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。波速 $0.080\\ \\mathrm{m/s}$，波長 $0.04\\ \\mathrm{m}$，相除得 $2.0\\ \\mathrm{Hz}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$2.5\\ \\mathrm{Hz}$ 對應波長 $0.032\\ \\mathrm{m}$，小於兩圈的路程差。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$3.1\\ \\mathrm{Hz}$ 對應波長約 $0.026\\ \\mathrm{m}$，小於兩圈的路程差。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$5.0\\ \\mathrm{Hz}$ 對應波長 $0.016\\ \\mathrm{m}$，小於兩圈的路程差。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $3.0\\ \\mathrm{s}$ 當成漣漪的週期，或把 $0.02\\ \\mathrm{m}$ 當成波長。$3.0\\ \\mathrm{s}$ 是滴水的間隔；相會時第一圈比第二圈多走「到盆邊、再回來」共 $0.04\\ \\mathrm{m}$。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "成像正立放大，表示螞蟻在焦點內、像是虛像，像距要代負值。分別求出前後兩個物距，再除以時間。",
+      "steps": [
+        "凸透鏡只有在物體位於焦點內時，才會看到正立放大的虛像，此時像距取負值：$q_1=-30\\ \\mathrm{cm}$，$q_2=-24\\ \\mathrm{cm}$。",
+        "由 $\\frac{1}{p}+\\frac{1}{q}=\\frac{1}{f}$，開始時 $\\frac{1}{p_1}=\\frac{1}{6}+\\frac{1}{30}=\\frac{1}{5}$，$p_1=5.0\\ \\mathrm{cm}$。",
+        "結束時 $\\frac{1}{p_2}=\\frac{1}{6}+\\frac{1}{24}=\\frac{5}{24}$，$p_2=4.8\\ \\mathrm{cm}$。兩個物距都小於焦距 $6.0\\ \\mathrm{cm}$，和虛像的條件相符。",
+        "物距由 $5.0$ 變成 $4.8\\ \\mathrm{cm}$，是靠近鏡心，移動 $0.2\\ \\mathrm{cm}$。平均速度量值 $=\\frac{0.2}{0.5}=0.4\\ \\mathrm{cm/s}$，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。方向對，但 $0.2$ 是移動的距離（cm），還沒有除以 $0.5\\ \\mathrm{s}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。大小對，但物距由 $5.0$ 減為 $4.8\\ \\mathrm{cm}$，是接近而不是遠離。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$\\frac{5.0-4.8}{0.5}=0.4\\ \\mathrm{cm/s}$，物距變小，所以接近鏡心。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這是把像距當成正值（實像）的結果：物距會由 $7.5$ 變成 $8.0\\ \\mathrm{cm}$。但實像是倒立的，和題意不符。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。大小不對；$1.0\\ \\mathrm{cm/s}$ 來自把虛像的像距誤代成正值。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「像距 $30\\ \\mathrm{cm}$」就直接代 $+30$。先看「正立放大」四個字，判斷是虛像，像距要代負值。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "溫度不變，用 $PV$ 為定值算出瓶內氧氣在 $1\\ \\mathrm{atm}$ 下的體積，再除以流量。鋼瓶裡最後會留下 $1\\ \\mathrm{atm}$ 的氧氣，流不出來。",
+      "steps": [
+        "溫度不變時 $P_1V_1=P_2V_2$：$15100\\times3.4=100\\times V_2$，得 $V_2=513.4\\ \\mathrm{L}$，這是全部氧氣在 $1\\ \\mathrm{atm}$ 下的體積。",
+        "瓶內壓力降到和外界相同的 $1\\ \\mathrm{atm}$ 時，氣體不再流出，所以有 $3.4\\ \\mathrm{L}$ 留在瓶內。可用的體積是 $513.4-3.4=510\\ \\mathrm{L}$。",
+        "可用時間 $=\\frac{510\\ \\mathrm{L}}{2.0\\ \\mathrm{L/min}}=255$ 分鐘，選 (D)。",
+        "如果沒有扣掉留在瓶內的部分，會得到約 $257$ 分鐘，最接近的選項仍是 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\frac{3.4}{2.0}=1.7$ 是直接用鋼瓶容積去除，沒有考慮氣體流出後會膨脹約 $150$ 倍。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$68$ 分鐘只用掉 $136\\ \\mathrm{L}$，遠少於可用的 $510\\ \\mathrm{L}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$127$ 分鐘只用掉約 $254\\ \\mathrm{L}$，約是可用體積的一半；多除了一次 $2$ 就會得到它。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。可流出 $510\\ \\mathrm{L}$，每分鐘 $2.0\\ \\mathrm{L}$，約 $255$ 分鐘。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$510$ 是可流出的公升數，還沒有除以流量 $2.0\\ \\mathrm{L/min}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "算到 $510$ 就停下來選 (E)。看清楚這個數字的單位是公升，題目問的是時間。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true,
+        "verified": false
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第二位解題者解題前，從工作交接摘要看到過第一位解題者這一題的結論，雖然重新推導並得到相同結果，但不算完全獨立。這一題另有官方答案 D 可核對，三者相同。"
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "逐項核對近代物理的「誰提出什麼」。普朗克是能量量子化，愛因斯坦才是光量子；湯木生發現的是電子，X射線是侖琴發現的。",
+      "steps": [
+        "普朗克為了解釋黑體輻射，假設振子的能量只能是 $hf$ 的整數倍；愛因斯坦再進一步主張光本身是一顆顆的光量子，用來解釋光電效應。",
+        "波耳假設角動量 $L=\\frac{nh}{2\\pi}$，算出氫原子的能階，成功解釋氫原子光譜，(B) 正確。",
+        "量子力學用波函數算出電子在各處出現的機率，不再有固定軌道，(C) 正確。",
+        "X射線在 1895 年由侖琴發現。它容易穿透軟組織，但會被骨頭吸收較多，所以X光片上骨頭和軟組織才分得出來。選 (B)(C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。普朗克提出的是能量量子化（量子論），「光量子論」是愛因斯坦提出的。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。角動量量子化是波耳模型的核心假設，推出的能階能解釋氫原子光譜。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。量子力學只給出電子出現的機率分布（電子雲），沒有波耳模型的固定軌道。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。湯木生的陰極射線管實驗測出陰極射線粒子的荷質比，證實了電子的存在，不是X射線。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。X射線能輕易穿透軟組織，但骨頭含有較重的鈣，會吸收較多X射線，不能說「輕易穿透骨頭」。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到「黑體輻射」和「量子」就認為 (A) 對。要分清楚「能量量子化」（普朗克）和「光量子」（愛因斯坦）。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BC",
+        "solver_a": "BC",
+        "solver_b": "BC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "雙狹縫的亮紋間距是 $\\Delta y=\\frac{\\lambda L}{d}$，每個選項只要看 $\\lambda$、$d$、$L$ 哪一個改變。最後一項則看光程差的條件。",
+      "steps": [
+        "亮紋間距 $\\Delta y=\\frac{\\lambda L}{d}$，其中 $d$ 是兩狹縫的間隔，$L$ 是狹縫到屏幕的距離。",
+        "在水中，光的波長變成 $\\frac{\\lambda}{n}$（水的 $n$ 約 $1.33$），波長變短，間距變小，(B) 正確。",
+        "白光中藍光的波長比紅光短。第一亮帶的位置 $y=\\frac{\\lambda L}{d}$，藍光較小，所以較靠近中央亮帶，(D) 正確。",
+        "暗紋的光程差依序是 $\\frac{1}{2}\\lambda$、$\\frac{3}{2}\\lambda$、$\\frac{5}{2}\\lambda$……，相鄰兩條相差 $\\lambda$，所以 (E) 錯。選 (B)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。$\\Delta y\\propto\\frac{1}{d}$，狹縫間隔增加，條紋間距會減小。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。水中波長變短為 $\\frac{\\lambda}{n}$，間距跟著變小。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。綠光的波長比紅光短，間距會減小。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$y=\\frac{\\lambda L}{d}$，藍光波長較短，第一亮紋離中央較近。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。相鄰暗紋的光程差相差一個波長 $\\lambda$；相差半個波長的是相鄰的亮紋與暗紋。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到暗紋條件有「半波長」，就以為相鄰暗紋相差半波長。把前兩條暗紋的光程差 $\\frac{1}{2}\\lambda$、$\\frac{3}{2}\\lambda$ 相減就知道是 $\\lambda$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BD",
+        "solver_a": "BD",
+        "solver_b": "BD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "先由加速度求出電力的大小和方向，再分別算重力、電力、合力作的功。位能的變化只看各自的力，動能的變化看合力。",
+      "steps": [
+        "向下的加速度只有 $\\frac{g}{4}$，取向下為正：$mg-F_\\mathrm{e}=m\\cdot\\frac{g}{4}$，得電力 $F_\\mathrm{e}=\\frac{3}{4}mg$，方向向上。水平方向等速，表示電力沒有水平分量。",
+        "電場方向：帶正電時電力和電場同向，電場向上；帶負電時電力和電場反向，電場向下。所以 (A) 對、(B) 錯。",
+        "下降 $h$，重力位能減少 $mgh$（和加速度多大無關），(C) 錯。",
+        "電力向上、位移向下，電力作功 $-\\frac{3}{4}mgh$，所以電位能增加 $\\frac{3}{4}mgh$，(D) 對。",
+        "合力作功 $m\\cdot\\frac{g}{4}\\cdot h=\\frac{1}{4}mgh$，等於動能的增加，(E) 對。核對：減少的 $mgh$ 等於增加的 $\\frac{3}{4}mgh+\\frac{1}{4}mgh$。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。電力向上，負電荷受力和電場反向，所以電場垂直向下。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。電力向上，正電荷受力和電場同向，所以電場應該垂直向上。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。重力位能的變化只看重力和高度，減少 $mgh$；$\\frac{mgh}{4}$ 是動能的增加量。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。電力 $\\frac{3}{4}mg$ 向上，小球逆著電力下降 $h$，電位能增加 $\\frac{3}{4}mgh$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。合力 $\\frac{1}{4}mg$ 向下，作功 $\\frac{1}{4}mgh$，等於動能增加量。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "因為加速度是 $\\frac{g}{4}$，就以為重力位能只減少 $\\frac{mgh}{4}$。重力仍然是 $mg$，變小的是合力。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ADE",
+        "solver_a": "ADE",
+        "solver_b": "ADE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "multi",
+      "key_idea": "速率圖的轉折點告訴我們碰撞在 $0.5$ 秒結束，此時汽車速率是 $10\\ \\mathrm{m/s}$。水平方向沒有外力（摩擦與空氣阻力忽略），用動量守恆求障礙物的速率，再算動能。",
+      "steps": [
+        "由圖6，$0$ 到 $0.5$ 秒汽車減速，表示受到障礙物的作用力；$0.5$ 秒後速率固定為 $10\\ \\mathrm{m/s}$，表示兩者不再互相施力。",
+        "水平方向動量守恆：$2000\\times20=2000\\times10+1000\\times v$，得 $v=20\\ \\mathrm{m/s}$。障礙物比汽車快，兩者分離。",
+        "平均加速度量值 $=\\frac{20-10}{0.5}=20\\ \\mathrm{m/s^2}$。",
+        "汽車動能由 $\\frac{1}{2}\\times2000\\times20^2=4\\times10^5\\ \\mathrm{J}$ 變成 $\\frac{1}{2}\\times2000\\times10^2=1\\times10^5\\ \\mathrm{J}$。",
+        "障礙物動能 $\\frac{1}{2}\\times1000\\times20^2=2\\times10^5\\ \\mathrm{J}$。總動能由 $4\\times10^5$ 變成 $3\\times10^5\\ \\mathrm{J}$，減少 $1\\times10^5\\ \\mathrm{J}$。選 (A)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。$0.5$ 秒後汽車等速，兩者不再施力；障礙物 $20\\ \\mathrm{m/s}$ 比汽車 $10\\ \\mathrm{m/s}$ 快，已經分離。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。速率變成一半，動能變成 $\\frac{1}{4}$，也就是減少了 $\\frac{3}{4}$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。由動量守恆 $40000=20000+1000v$，得 $v=20\\ \\mathrm{m/s}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。速度變化 $10\\ \\mathrm{m/s}$ 還要除以 $0.5\\ \\mathrm{s}$，平均加速度量值是 $20\\ \\mathrm{m/s^2}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$4\\times10^5-(1\\times10^5+2\\times10^5)=1\\times10^5\\ \\mathrm{J}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把速率減半當成動能減半。動能和速率的平方成正比，速率剩 $\\frac{1}{2}$，動能剩 $\\frac{1}{4}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACE",
+        "solver_a": "ACE",
+        "solver_b": "ACE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "multi",
+      "key_idea": "用戶端的電壓和功率固定，先求用戶需要的總電流。導線的損耗用 $I^2R$ 算，其中 $I$ 是<b>流過導線的電流</b>，用變壓器時要換算成主線圈的電流。",
+      "steps": [
+        "兩個電器並聯，電壓都是 $110\\ \\mathrm{V}$：吹風機 $I=\\frac{1320}{110}=12\\ \\mathrm{A}$，冷氣機 $I=\\frac{880}{110}=8\\ \\mathrm{A}$，總電流 $20\\ \\mathrm{A}$，總功率 $2200\\ \\mathrm{W}$。",
+        "不用變壓器：導線電流就是 $20\\ \\mathrm{A}$，損耗 $20^2\\times3=1200\\ \\mathrm{W}$。",
+        "使用變壓器：圈數比 $100:1$，主線圈電流是副線圈的 $\\frac{1}{100}$，即 $0.20\\ \\mathrm{A}$，損耗 $0.20^2\\times3=0.12\\ \\mathrm{W}$。",
+        "損耗比 $1200:0.12=10000:1$。理想變壓器沒有損耗，輸入功率等於輸出功率 $2200\\ \\mathrm{W}$。選 (A)(C)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。電壓相同時電流和功率成正比，$12:8=3:2$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。比例顛倒了；功率大的吹風機電流較大。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。理想變壓器輸入功率等於輸出功率，$1320+880=2200\\ \\mathrm{W}$。導線上的損耗在變壓器之前，不算在主線圈的輸入裡。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。電流比是 $100:1$，損耗和電流平方成正比，所以是 $10000:1$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$100:1$ 是導線電流的比，損耗要再平方。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用 $\\frac{V^2}{R}$ 算導線損耗時，把 $110\\ \\mathrm{V}$ 或輸電電壓代進去。那不是導線兩端的電壓；用 $I^2R$ 最不容易錯。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ACD",
+        "solver_a": "ACD",
+        "solver_b": "ACD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "multi",
+      "key_idea": "磁場固定，磁通量因為面積縮小而減少。依序算面積、磁通量、感應電動勢，再用冷次定律判斷方向。",
+      "steps": [
+        "初始磁通量 $\\Phi=BA=4.0\\times10^{-2}\\times\\pi(0.021)^2\\approx1.76\\pi\\times10^{-5}\\ \\mathrm{T\\,m^2}$。",
+        "面積的時變率（量值）$\\frac{\\Delta A}{\\Delta t}=\\frac{\\pi(0.021^2-0.019^2)}{1.0}=\\pi\\times0.040\\times0.002=8.0\\pi\\times10^{-5}\\ \\mathrm{m^2/s}$。",
+        "每圈磁通量的時變率 $B\\frac{\\Delta A}{\\Delta t}=4.0\\times10^{-2}\\times8.0\\pi\\times10^{-5}=3.2\\pi\\times10^{-6}\\ \\mathrm{T\\,m^2/s}$。",
+        "$1000$ 圈串聯，$1.0\\ \\mathrm{s}$ 內的平均感應電動勢量值 $\\varepsilon=1000\\times3.2\\pi\\times10^{-6}=3.2\\pi\\times10^{-3}\\ \\mathrm{V}$。",
+        "方向：向右的磁通量減少，感應電流要產生向右的磁場來補。用右手，拇指指向右，四指彎曲的方向就是電流方向。圖中右手掌心朝上、拇指在右側，正好就是這個手勢，所以電流和握筒四指的彎曲方向相同。選 (B)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。應該是 $1.76\\pi\\times10^{-5}\\ \\mathrm{T\\,m^2}$，約為選項的 $2.2$ 倍。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\pi(2.1^2-1.9^2)\\ \\mathrm{cm^2}=0.80\\pi\\ \\mathrm{cm^2}=8.0\\pi\\times10^{-5}\\ \\mathrm{m^2}$，在 $1.0\\ \\mathrm{s}$ 內完成。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。應該是 $3.2\\pi\\times10^{-6}\\ \\mathrm{T\\,m^2/s}$，選項只有一半。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。$N\\frac{\\Delta\\Phi}{\\Delta t}=1000\\times3.2\\pi\\times10^{-6}=3.2\\pi\\times10^{-3}\\ \\mathrm{V}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。磁通量向右且減少，感應磁場也向右；右手拇指向右時，四指彎曲方向就是感應電流方向。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把面積變化算成 $\\pi(2.1-1.9)^2$。要先各自平方再相減：$2.1^2-1.9^2=0.80$，而 $(0.2)^2=0.04$，差了 $20$ 倍。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "constructed",
+      "key_idea": "把 $\\Delta t$ 內通過葉片圓面的空氣想成一個圓柱：底面積 $A$，長度是空氣在這段時間走的距離 $v\\Delta t$。有了質量，就能寫出單位時間的動能。",
+      "steps": [
+        "在 $\\Delta t$ 內，離葉片 $v\\Delta t$ 以內的空氣都會到達圓形平面，形成體積 $Av\\Delta t$ 的圓柱。",
+        "質量等於密度乘體積：$m=\\rho Av\\Delta t$。",
+        "這些空氣的動能 $E_\\mathrm{k}=\\frac{1}{2}mv^2=\\frac{1}{2}\\rho Av^3\\Delta t$。",
+        "單位時間流向風機的動能是 $\\frac{E_\\mathrm{k}}{\\Delta t}=\\frac{1}{2}\\rho Av^3$。題目說風機功率和它成正比，$\\rho$、$A$ 固定，所以 $P\\propto v^3$。",
+        "三次方的來源：一個 $v$ 來自「風越快，每秒到達的空氣越多」，另外兩個 $v$ 來自動能的 $v^2$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 2,
+          "answer": "$m=\\rho Av\\Delta t$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "知道 $\\Delta t$ 內流過的空氣是底面積 $A$、長 $v\\Delta t$ 的圓柱"
+            },
+            {
+              "points": 1,
+              "text": "寫出 $m=\\rho Av\\Delta t$，只用題目定義的符號"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "answer": "在 $\\Delta t$ 內流向風機的空氣動能為 $\\frac{1}{2}mv^2=\\frac{1}{2}(\\rho Av\\Delta t)v^2=\\frac{1}{2}\\rho Av^3\\Delta t$，所以單位時間的氣流動能為 $\\frac{1}{2}\\rho Av^3$。風機功率 $P$ 和單位時間的氣流動能成正比，而 $\\rho$、$A$ 為定值，故 $P\\propto v^3$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出氣流動能 $\\frac{1}{2}mv^2$，並代入（a）的質量"
+            },
+            {
+              "points": 1,
+              "text": "除以 $\\Delta t$，得到單位時間動能 $\\frac{1}{2}\\rho Av^3$"
+            },
+            {
+              "points": 1,
+              "text": "說明功率和單位時間動能成正比，且 $\\rho$、$A$ 固定，所以 $P\\propto v^3$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「動能是 $\\frac{1}{2}mv^2$」就說功率和 $v^3$ 成正比。少掉的那個 $v$ 要從質量 $m=\\rho Av\\Delta t$ 來，這一步一定要寫出來。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（a）$m=\\rho Av\\Delta t$；（b）單位時間動能 $\\frac{1}{2}\\rho Av^3$，故 $P\\propto v^3$",
+        "solver_b": "（a）$m=\\rho Av\\Delta t$；（b）單位時間流入的動能 $\\frac{1}{2}\\rho Av^3$，故 $P\\propto v^3$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：（a）$m=\\rho Av\\Delta t$；（b）單位時間動能 $\\frac{1}{2}\\rho Av^3$，故 $P\\propto v^3$。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "type": "multi",
+      "key_idea": "用第19題的結論 $P\\propto v^3$，把兩種風速換成功率，再用「功率×時間」算全年的發電量。兩段時間都要算進去。",
+      "steps": [
+        "額定功率 $8\\ \\mathrm{kW}$ 對應 $12\\ \\mathrm{m/s}$。風速 $6\\ \\mathrm{m/s}$ 時 $P=8\\times\\left(\\frac{6}{12}\\right)^3=8\\times\\frac{1}{8}=1\\ \\mathrm{kW}$。",
+        "風速 $9\\ \\mathrm{m/s}$ 時 $P=8\\times\\left(\\frac{9}{12}\\right)^3=8\\times\\frac{27}{64}=3.375\\ \\mathrm{kW}$。",
+        "全年以額定功率發電：$8\\times8760=70080$ 度。",
+        "實際發電量：$1\\times8760\\times\\frac{1}{3}+3.375\\times8760\\times\\frac{2}{3}=2920+19710=22630$ 度。",
+        "每 $100$ 度排放 $50\\ \\mathrm{kg}$，即每度 $0.5\\ \\mathrm{kg}$，可減少 $22630\\times0.5=11315\\ \\mathrm{kg}$。選 (B)(C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。功率和風速三次方成正比，$\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}$；$\\frac{1}{4}$ 是只算了平方。"
+        },
+        "B": {
+          "select": true,
+          "reason": "對。$\\left(\\frac{9}{12}\\right)^3=\\left(\\frac{3}{4}\\right)^3=\\frac{27}{64}$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "對。$8\\ \\mathrm{kW}\\times8760\\ \\mathrm{h}=70080$ 度。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$19710$ 度只是風速 $9\\ \\mathrm{m/s}$ 那段時間的發電量，還要加上 $6\\ \\mathrm{m/s}$ 時的 $2920$ 度，共 $22630$ 度。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。$22630\\times\\frac{50}{100}=11315\\ \\mathrm{kg}$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "先把風速平均（得 $8\\ \\mathrm{m/s}$）再代入三次方。功率和風速不是一次關係，必須先分段算功率，再依時間加總。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BCE",
+        "solver_a": "BCE",
+        "solver_b": "BCE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "constructed",
+      "key_idea": "金屬條裡的自由電子能沿著長條方向移動，垂直方向則受限於很窄的條寬，幾乎無法移動。所以和金屬條平行的電場過不去，和金屬條垂直的電場才會通過。",
+      "steps": [
+        "微波沿 $+y$ 傳播，電場在 $xz$ 平面上，可以分解成 $x$ 分量和 $z$ 分量。",
+        "$z$ 分量和金屬條平行，會驅動自由電子沿金屬條來回振盪，形成電流。這個分量的能量因此被反射，並有一部分被吸收，幾乎無法穿透。",
+        "$x$ 分量和金屬條垂直，電子在這個方向受限於很窄的條寬，無法形成明顯的電流，所以這個分量能穿過去。",
+        "因此穿透波的電場沿 $x$ 軸方向。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "填入 $x$。理由：把電場分解為 $x$ 與 $z$ 兩個分量。金屬條沿 $z$ 軸，$z$ 方向的電場會驅動金屬條中的自由電子沿長條方向振盪，產生電流，使這個分量被反射與吸收而無法穿透。$x$ 方向的電場和金屬條垂直，電子受限於很窄的條寬，無法形成明顯的電流，這個分量幾乎不受影響而穿透。所以穿透波的電場沿 $x$ 軸方向。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "填入 $x$"
+            },
+            {
+              "points": 1,
+              "text": "說明和金屬條平行（$z$ 方向）的電場會驅動自由電子形成電流，因此被反射或吸收"
+            },
+            {
+              "points": 1,
+              "text": "說明和金屬條垂直（$x$ 方向）的電場不會形成明顯電流，所以能穿透"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把金屬條想成柵欄，以為和縫隙平行的 $z$ 方向電場才能「鑽過去」。電場不是一條會被卡住的繩子；決定能否通過的是金屬中電子能不能順著電場移動，結果剛好相反。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "$x$ 軸；沿金屬條（$z$）方向的電場驅動電子而被反射、吸收，只剩 $x$ 分量",
+        "solver_b": "$x$ 軸；$z$ 方向電場驅動金屬條中的自由電子而被反射或吸收，$x$ 方向電場可穿透",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：$x$ 軸；$z$ 方向的電場驅動金屬條中的電子而被反射或吸收。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "type": "constructed",
+      "key_idea": "橫波的振動方向和傳播方向垂直，所以繞著傳播方向旋轉偏振板會改變通過的強度；縱波的振動就在傳播方向上，怎麼轉都一樣。實驗就是要比較「旋轉前後」的強度。",
+      "steps": [
+        "先想好變因：操縱變因是兩片偏振板金屬條的夾角，應變變因是接收器的讀數；發射器、接收器與偏振板的位置都固定。",
+        "第一片的作用是讓穿透的微波只剩一個振動方向，第二片用來檢查這個方向。",
+        "兩片金屬條平行時，通過第一片的微波也能通過第二片，讀數最大。把第二片轉 $90^\\circ$ 後，通過第一片的電場正好和第二片的金屬條平行，被擋下來，讀數接近零。",
+        "反過來想：如果是縱波，振動方向沿 $y$ 軸，而偏振板是繞著 $y$ 軸轉，轉動前後對縱波來說沒有差別，讀數不應該改變。",
+        "實驗看到讀數隨夾角明顯改變，所以不是縱波；夾角 $90^\\circ$ 時讀數接近零，表示也沒有沿傳播方向振動的成分漏過去。因此電磁波是橫波。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 4,
+          "answer": "① 把微波發射器和接收器相對架在刻度尺上，開啟電源，固定兩者的位置。② 在兩者之間放入第一片偏振板，板面垂直微波的傳播方向；轉動板面，找到接收器讀數最大的方向後固定。③ 在第一片與接收器之間放入第二片偏振板，板面和第一片平行，並使兩片的金屬條互相平行（夾角 $0^\\circ$），記錄接收器的讀數。④ 保持其他裝置不動，只把第二片以傳播方向為軸，依序轉到夾角 $30^\\circ$、$45^\\circ$、$60^\\circ$、$90^\\circ$，分別記錄讀數，比較強度如何隨夾角改變。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明器材的排列：發射器、兩片偏振板、接收器依序排在同一直線上，板面垂直傳播方向"
+            },
+            {
+              "points": 1,
+              "text": "先使兩片金屬條平行（或固定第一片作為基準），記錄接收器的讀數"
+            },
+            {
+              "points": 1,
+              "text": "固定其他裝置，只旋轉其中一片，使兩片的夾角改變，並包含 $90^\\circ$"
+            },
+            {
+              "points": 1,
+              "text": "記錄並比較不同夾角的接收器讀數"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 2,
+          "answer": "實驗結果是：兩片金屬條平行時強度最大，夾角增加時強度減小，互相垂直時強度幾乎為零。縱波的振動方向和傳播方向平行，以傳播方向為軸旋轉偏振板，強度不應改變，和結果不符。強度會隨夾角改變，而且夾角 $90^\\circ$ 時幾乎為零，表示電磁波只有和傳播方向垂直的振動，沒有沿傳播方向的振動，所以是橫波。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說出實驗結果：強度隨夾角改變，夾角 $90^\\circ$ 時最小（接近零）"
+            },
+            {
+              "points": 1,
+              "text": "說明縱波的強度不會因旋轉偏振板而改變，所以電磁波的振動方向垂直於傳播方向，是橫波"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "只寫「放兩片偏振板，看有沒有通過」。沒有寫出旋轉哪一片、怎麼轉、記錄什麼，就看不出是在比較不同夾角的強度；（b）也要提到縱波預期的結果，才能排除縱波。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（a）固定第一片，將第二片繞傳播方向轉 0° 到 90°，記錄強度；（b）強度隨夾角改變且 90° 時近於零，縱波不會如此",
+        "solver_b": "（a）固定一片，另一片以傳播方向為軸由 0° 轉到 90°，比較強度；（b）強度隨夾角改變、90° 時近於零，縱波則不受旋轉影響，故為橫波",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：固定第一片，把第二片以傳播方向為軸由 0° 轉到 90°，記錄強度；強度隨夾角改變、90° 時近於零，縱波不會如此。三人相同。"
+        }
+      ]
+    },
+    {
+      "no": 23,
+      "type": "single",
+      "key_idea": "通過第一片後，電場的振幅設為 $E_0$。第二片只讓沿自己穿透方向的分量 $E_0\\cos\\theta$ 通過，而強度和振幅的平方成正比。",
+      "steps": [
+        "兩片金屬條夾角為 $\\theta$ 時，兩片的穿透方向也夾 $\\theta$ 角。",
+        "通過第二片的電場振幅為 $E_0\\cos\\theta$。這裡把接收器當成只量強度，對各個振動方向同樣靈敏。強度正比於振幅平方，所以相對強度 $\\frac{I}{I_0}=\\cos^2\\theta$。",
+        "代入檢查：$0^\\circ$ 時為 $1$，$30^\\circ$ 時 $0.75$，$45^\\circ$ 時 $0.5$，$60^\\circ$ 時 $0.25$，$90^\\circ$ 時 $0$。",
+        "這是一條由 $1$ 降到 $0$、兩端平緩的曲線，和 (E) 的每個數據點相符。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。兩端對，但它是直線，$30^\\circ$ 約 $0.67$、$60^\\circ$ 約 $0.33$，和 $\\cos^2\\theta$ 的 $0.75$、$0.25$ 不符。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。趨勢相反，夾角 $0^\\circ$ 時應該最強；而且也不是直線。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。最小值應該在 $90^\\circ$ 而不是 $45^\\circ$；而且數值已除以最大值，最大的點應該是 $1$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。這是 $\\sin^2\\theta$ 的圖形，趨勢相反。夾角 $0^\\circ$ 時兩片金屬條平行，微波應該能通過。"
+        },
+        "E": {
+          "select": true,
+          "reason": "對。符合 $\\cos^2\\theta$：$1$、$0.75$、$0.5$、$0.25$、$0$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "知道 $0^\\circ$ 最強、$90^\\circ$ 為零就選了直線 (A)。還要檢查中間的點：$30^\\circ$ 的值是 $\\cos^2 30^\\circ=0.75$，不是 $0.67$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "分清兩種連接：同一轉軸的齒盤角速度相同，同一條鏈條帶動的齒盤邊緣切線速度相同。齒數和半徑成正比，所以比值直接用齒數算。",
+      "steps": [
+        "後齒盤組的 $14$、$19$、$26$ 齒固定在同一轉軸上，一起轉動，角速度相同：$\\omega_{14}=\\omega_{19}=\\omega_{26}$。",
+        "同角速度時 $v=r\\omega\\propto r\\propto n$，所以 $\\frac{v_{26}}{v_{14}}=\\frac{26}{14}=\\frac{13}{7}$。",
+        "向心加速度 $a_\\mathrm{N}=r\\omega^2\\propto r$，所以 $\\frac{a_{\\mathrm{N}26}}{a_{\\mathrm{N}14}}=\\frac{13}{7}$。",
+        "鏈條套在 $38$ 齒和 $19$ 齒上，兩者邊緣和鏈條一起動，切線速度相同：$v_{38}=v_{19}$。",
+        "由 $v=r\\omega$，速度相同時角速度和半徑成反比：$\\frac{\\omega_{38}}{\\omega_{19}}=\\frac{19}{38}=\\frac{1}{2}$。選 (A)(D)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "對。同軸角速度相同，切線速度和半徑（齒數）成正比，$\\frac{26}{14}=\\frac{13}{7}$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。同軸一起轉動，角速度比是 $1$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。角速度相同時 $a_\\mathrm{N}=r\\omega^2\\propto r$，比值是 $\\frac{13}{7}$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "對。鏈條使兩者切線速度相同，角速度和齒數成反比，$\\frac{19}{38}=\\frac{1}{2}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。兩齒盤由同一條鏈條帶動，邊緣切線速度相同，比值是 $1$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把「同軸」和「同鏈條」的規則混用，例如用鏈條的關係比較後齒盤組裡的兩個齒盤。沒有套上鏈條的齒盤，只和同軸的齒盤有關。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AD",
+        "solver_a": "AD",
+        "solver_b": "AD",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "曲柄和前齒盤的力矩要平衡，由此求出上方拉緊的鏈條拉力；這段鏈條兩端的拉力相同，把力傳到後齒盤，再乘上後齒盤的半徑就是後輪的力矩。",
+      "steps": [
+        "圖11中曲柄水平、$F$ 鉛直向下，兩者垂直，力臂就是 $L$，所以力矩為 $FL$。",
+        "設前、後齒盤半徑為 $r_{38}$、$r_{19}$，上方拉緊的鏈條拉力為 $T$；下方的鏈條鬆弛，拉力略去不計。前齒盤靜止，對轉軸的合力矩為零：$FL=Tr_{38}$，得 $T=\\frac{FL}{r_{38}}$。",
+        "上方這段鏈條兩端的拉力相同（鏈條質量不計），所以後齒盤也受到 $T$，對後齒盤的力矩為 $\\tau=Tr_{19}=FL\\cdot\\frac{r_{19}}{r_{38}}$。",
+        "半徑和齒數成正比，$\\frac{r_{19}}{r_{38}}=\\frac{19}{38}=\\frac{1}{2}$，所以 $\\tau=\\frac{1}{2}FL$。後齒盤和後輪同軸，這個力矩就傳給後輪。",
+        "檢查合理性：第24題算出後齒盤的角速度是前齒盤的 $2$ 倍，力矩則減為一半，力矩與角速度的乘積（功率）不變，符合能量守恆。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": "a",
+          "points": 1,
+          "answer": "$F$ 和曲柄垂直，力矩量值為 $FL$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出 $FL$"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "points": 3,
+          "answer": "承第24題，鏈條套在 $38$ 齒的前齒盤與 $19$ 齒的後齒盤。設上方拉緊的鏈條拉力為 $T$（下方鏈條鬆弛，拉力不計），前齒盤力矩平衡：$FL=Tr_{38}$，得 $T=\\frac{FL}{r_{38}}$。同一段鏈條也以 $T$ 拉後齒盤，後齒盤所受力矩 $\\tau=Tr_{19}=FL\\times\\frac{r_{19}}{r_{38}}=FL\\times\\frac{19}{38}=\\frac{1}{2}FL$。後齒盤和後輪同軸，所以對後輪產生的力矩量值為 $\\frac{1}{2}FL$。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "由前齒盤的力矩平衡求出鏈條拉力 $T=\\frac{FL}{r_{38}}$"
+            },
+            {
+              "points": 1,
+              "text": "說明同一鏈條拉力作用在後齒盤，力矩為 $Tr_{19}$"
+            },
+            {
+              "points": 1,
+              "text": "用齒數比代替半徑比，得 $\\frac{1}{2}FL$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "以為力矩會原封不動傳到後輪而寫 $FL$。鏈條傳過去的是「拉力」，不是力矩；半徑不同，力矩就不同。也不要把比值倒過來寫成 $2FL$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "（a）$FL$；（b）$\\frac{FL}{2}$",
+        "solver_b": "（a）$FL$；（b）$\\frac{19}{38}FL=\\frac{1}{2}FL$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：（a）$FL$；（b）$\\frac{FL}{2}$。三人相同。"
+        },
+        {
+          "severity": "resolved",
+          "detail": "原詳解寫「鏈條各處的拉力相同」，這樣齒盤的合力矩會是零。已改為上方鏈條拉緊、下方鏈條鬆弛，結論不變。"
+        }
+      ]
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "後輪的力矩是 $FL$ 乘上「後齒數／前齒數」，要最大就選齒數最多的後齒盤。再用後輪的力矩平衡，把力矩換成地面的摩擦力。",
+      "steps": [
+        "由第25題的方法，後齒盤為 $n$ 齒時，後輪得到的驅動力矩 $\\tau=FL\\cdot\\frac{n}{38}$。",
+        "三種選擇：$14$ 齒得 $\\frac{7}{19}FL$，$19$ 齒得 $\\frac{1}{2}FL$，$26$ 齒得 $\\frac{13}{19}FL$。最大的是 $26$ 齒。",
+        "設路面對後輪的向前摩擦力為 $f$，對後輪轉軸的力臂是 $R$，它的力矩和鏈條的驅動力矩方向相反。",
+        "題目設定車輪相對於路面為靜止狀態，鏈條的力矩和摩擦力的力矩平衡：$fR=\\tau=\\frac{13}{19}FL$。",
+        "所以 $f=\\frac{13FL}{19R}\\approx0.68\\frac{FL}{R}$，方向向前。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 3,
+          "answer": "承第25題，上方鏈條拉力 $T=\\frac{FL}{r_{38}}$，對後輪的驅動力矩為 $\\tau=FL\\times\\frac{n}{38}$，$n$ 為後齒盤的齒數。$n$ 越大，$\\tau$ 越大，所以選 $26$ 齒的後齒盤，$\\tau_{\\max}=\\frac{26}{38}FL=\\frac{13}{19}FL$。設路面對後輪向前的作用力為 $f$，由後輪的力矩平衡 $fR=\\tau_{\\max}$，得 $f=\\frac{13FL}{19R}$，方向向前。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "說明驅動力矩和後齒盤齒數成正比，所以選 $26$ 齒"
+            },
+            {
+              "points": 1,
+              "text": "算出最大驅動力矩 $\\frac{13}{19}FL$"
+            },
+            {
+              "points": 1,
+              "text": "由 $fR=\\tau_{\\max}$ 得 $f=\\frac{13FL}{19R}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "憑「小齒盤跑得快」就選 $14$ 齒。後齒盤越小，後輪轉得越快，但力矩越小。爬坡時換到較大的後齒盤，就是為了得到較大的驅動力。",
+      "difficulty": {
+        "level": "超越頂標",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "選 26 齒後齒盤，$f_{\\max}=\\frac{13FL}{19R}$",
+        "solver_b": "選 26 齒後齒盤，$\\frac{26}{38}\\frac{FL}{R}=\\frac{13FL}{19R}$",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "第三位解題者只看試題本、沒看過前兩位的結論，獨立解題（solver_c）：選 26 齒後齒盤，$\\frac{13FL}{19R}$。三人相同。"
+        }
+      ]
+    }
+  ]
+}

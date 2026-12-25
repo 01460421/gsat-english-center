@@ -5,7 +5,9 @@
  */
 import {
   BookA,
+  BookOpenCheck,
   Blocks,
+  CalendarCheck,
   Feather,
   FileText,
   FlaskConical,
@@ -13,6 +15,7 @@ import {
   Info,
   Landmark,
   Languages,
+  Layers,
   MessageCircleQuestionMark,
   ListChecks,
   MessageSquare,
@@ -20,6 +23,7 @@ import {
   NotebookPen,
   PenLine,
   Rows3,
+  ScrollText,
   Settings,
   Shuffle,
   Sigma,
@@ -49,8 +53,12 @@ const ICONS: Record<IconKey, LucideIcon> = {
   assistant: MessageCircleQuestionMark,
   'zh-writing': Feather,
   math: Sigma,
+  chinese: ScrollText,
   social: Landmark,
   science: FlaskConical,
+  review: BookOpenCheck,
+  today: CalendarCheck,
+  foundation: Layers,
   settings: Settings,
   about: Info,
 };

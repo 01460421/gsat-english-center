@@ -22,6 +22,7 @@ const home = getPage('/');
 const loadSteps = () => import('../features/home/TodaySteps');
 const TodayHero = lazy(() => loadSteps().then((m) => ({ default: m.TodayHero })));
 const NextList = lazy(() => loadSteps().then((m) => ({ default: m.NextList })));
+const StudyEntry = lazy(() => import('../features/study/StudyEntry'));
 const WritingReview = lazy(() => import('../features/home/WritingReview'));
 
 /** 按需載入的一區：載入中佔好高度，失敗時只有這一區換成 fallback。 */
@@ -137,6 +138,12 @@ export default function HomePage() {
             <h2 id="next-heading" className={headingCls}>
               接著做
             </h2>
+            {/* 載入失敗就不顯示，單元複習在導覽裡仍然找得到。 */}
+            <SectionBoundary fallback={null}>
+              <Suspense fallback={<div aria-hidden="true" className="h-18.5 border-b border-line" />}>
+                <StudyEntry />
+              </Suspense>
+            </SectionBoundary>
             <SectionBoundary fallback={<p className="mt-2 text-muted">暫時讀不到學習紀錄，請重新整理頁面再試一次。</p>}>
               <Suspense fallback={<ListPlaceholder />}>
                 <NextList now={now} />

@@ -1,0 +1,902 @@
+{
+ "schema": "gsat-units/v1",
+ "subject": "en",
+ "name": "學測英文",
+ "units": [
+  {
+   "code": "word_forms",
+   "name": "詞性與字形變化",
+   "order": 1,
+   "skills": [
+    {
+     "id": "pos_slot",
+     "name": "由位置判斷空格詞性"
+    },
+    {
+     "id": "noun_form",
+     "name": "名詞字尾與單複數"
+    },
+    {
+     "id": "adj_form",
+     "name": "形容詞字尾與 -ed／-ing"
+    },
+    {
+     "id": "adv_form",
+     "name": "副詞的形成與用法"
+    },
+    {
+     "id": "verb_build",
+     "name": "動詞的字首與字尾"
+    },
+    {
+     "id": "verb_slot",
+     "name": "動詞空格：主要動詞、V-ing 或 p.p."
+    },
+    {
+     "id": "prefix",
+     "name": "否定與方向字首"
+    },
+    {
+     "id": "multi_pos",
+     "name": "一字多詞性"
+    },
+    {
+     "id": "lookalike",
+     "name": "長得像的字"
+    },
+    {
+     "id": "form_fill",
+     "name": "混合題：找字並改字形"
+    }
+   ]
+  },
+  {
+   "code": "collocation",
+   "name": "搭配詞與片語",
+   "order": 2,
+   "skills": [
+    {
+     "id": "spot_partner",
+     "name": "從空格左右找出搭檔"
+    },
+    {
+     "id": "verb_noun",
+     "name": "動詞＋名詞的搭配"
+    },
+    {
+     "id": "adj_noun",
+     "name": "形容詞＋名詞的搭配"
+    },
+    {
+     "id": "adverb",
+     "name": "副詞＋形容詞或動詞的搭配"
+    },
+    {
+     "id": "verb_prep",
+     "name": "動詞＋介系詞"
+    },
+    {
+     "id": "adj_noun_prep",
+     "name": "形容詞、名詞＋介系詞"
+    },
+    {
+     "id": "phrasal",
+     "name": "分辨動詞片語的意思"
+    },
+    {
+     "id": "phrasal_grammar",
+     "name": "片語的受詞位置與句型"
+    },
+    {
+     "id": "prep_phrase",
+     "name": "介系詞片語的意思"
+    },
+    {
+     "id": "fixed",
+     "name": "固定說法與比喻用法"
+    },
+    {
+     "id": "natural_writing",
+     "name": "翻譯與寫作避開中文直譯"
+    }
+   ]
+  },
+  {
+   "code": "context_meaning",
+   "name": "從上下文判斷字義",
+   "order": 3,
+   "skills": [
+    {
+     "id": "predict",
+     "name": "先預測再看選項"
+    },
+    {
+     "id": "definition",
+     "name": "用定義、改寫與舉例線索"
+    },
+    {
+     "id": "contrast",
+     "name": "用對比與轉折線索"
+    },
+    {
+     "id": "cause",
+     "name": "用因果與結果線索"
+    },
+    {
+     "id": "polarity",
+     "name": "判斷正負方向與程度"
+    },
+    {
+     "id": "fit",
+     "name": "檢查主詞、受詞與搭配"
+    },
+    {
+     "id": "near_syn",
+     "name": "分辨中文相近的選項"
+    },
+    {
+     "id": "polysemy",
+     "name": "認出熟字的新意思"
+    },
+    {
+     "id": "word_parts",
+     "name": "用字根字首當旁證"
+    },
+    {
+     "id": "figurative",
+     "name": "推出片語與比喻的意思"
+    },
+    {
+     "id": "substitute",
+     "name": "把選項代回文章驗證"
+    },
+    {
+     "id": "locate",
+     "name": "由英文解釋找回文章中的字"
+    }
+   ]
+  },
+  {
+   "code": "sentence",
+   "name": "句子結構",
+   "order": 4,
+   "skills": [
+    {
+     "id": "skeleton",
+     "name": "找出主詞和主要動詞"
+    },
+    {
+     "id": "patterns",
+     "name": "基本句型與動詞用法"
+    },
+    {
+     "id": "complement",
+     "name": "受詞後面的補語"
+    },
+    {
+     "id": "boundary",
+     "name": "連接兩個句子"
+    },
+    {
+     "id": "agreement",
+     "name": "主詞與動詞一致"
+    },
+    {
+     "id": "parallel",
+     "name": "對等結構"
+    },
+    {
+     "id": "dummy",
+     "name": "虛主詞 it 與 There be"
+    },
+    {
+     "id": "inversion",
+     "name": "倒裝句"
+    },
+    {
+     "id": "emphasis",
+     "name": "強調句"
+    },
+    {
+     "id": "substitution",
+     "name": "省略、替代與指涉"
+    },
+    {
+     "id": "order",
+     "name": "詞序與中英轉換"
+    }
+   ]
+  },
+  {
+   "code": "tense_voice",
+   "name": "時態與語態",
+   "order": 5,
+   "skills": [
+    {
+     "id": "time_clue",
+     "name": "從時間詞與上下文定時態"
+    },
+    {
+     "id": "simple_prog",
+     "name": "簡單式與進行式"
+    },
+    {
+     "id": "pres_perfect",
+     "name": "現在完成式與過去式的分界"
+    },
+    {
+     "id": "perfect_prog",
+     "name": "完成進行式"
+    },
+    {
+     "id": "past_perfect",
+     "name": "過去完成式"
+    },
+    {
+     "id": "future_past",
+     "name": "未來的說法與過去的未來"
+    },
+    {
+     "id": "modal_perfect",
+     "name": "情態助動詞＋have p.p."
+    },
+    {
+     "id": "passive_form",
+     "name": "被動語態的寫法"
+    },
+    {
+     "id": "active_passive",
+     "name": "判斷主動或被動"
+    },
+    {
+     "id": "special_passive",
+     "name": "特殊的被動句型"
+    },
+    {
+     "id": "tense_writing",
+     "name": "中譯英與作文的時態"
+    }
+   ]
+  },
+  {
+   "code": "clauses",
+   "name": "子句與關係詞",
+   "order": 6,
+   "skills": [
+    {
+     "id": "clause_core",
+     "name": "數動詞，找出子句"
+    },
+    {
+     "id": "rel_role",
+     "name": "選關係代名詞：who、which、that、whose"
+    },
+    {
+     "id": "rel_omit",
+     "name": "看出省略的關係代名詞"
+    },
+    {
+     "id": "rel_adverb",
+     "name": "分辨 where 和 which"
+    },
+    {
+     "id": "prep_rel",
+     "name": "介系詞＋which 與 of which"
+    },
+    {
+     "id": "comma_rel",
+     "name": "逗號與補充說明的 which"
+    },
+    {
+     "id": "that_what",
+     "name": "分辨 that 和 what"
+    },
+    {
+     "id": "indirect_q",
+     "name": "間接問句與 whether"
+    },
+    {
+     "id": "wh_ever",
+     "name": "whoever、whatever 與 no matter"
+    },
+    {
+     "id": "adv_clause",
+     "name": "副詞子句：時間、原因、讓步等"
+    },
+    {
+     "id": "reduce",
+     "name": "把子句縮成片語"
+    },
+    {
+     "id": "long_sentence",
+     "name": "拆長句與翻譯「……的」"
+    }
+   ]
+  },
+  {
+   "code": "nonfinite",
+   "name": "不定詞、動名詞與分詞",
+   "order": 7,
+   "skills": [
+    {
+     "id": "main_verb",
+     "name": "先找主要動詞"
+    },
+    {
+     "id": "to_inf",
+     "name": "不定詞：目的、結果與修飾"
+    },
+    {
+     "id": "gerund",
+     "name": "動名詞：主詞、受詞與介系詞後"
+    },
+    {
+     "id": "to_prep",
+     "name": "分清介系詞 to 與不定詞 to"
+    },
+    {
+     "id": "verb_pattern",
+     "name": "動詞後面接 to V 還是 V-ing"
+    },
+    {
+     "id": "meaning_shift",
+     "name": "兩種都能接，意思不同"
+    },
+    {
+     "id": "obj_comp",
+     "name": "動詞＋受詞後面的字形"
+    },
+    {
+     "id": "participle_mod",
+     "name": "分詞修飾名詞"
+    },
+    {
+     "id": "participle_clause",
+     "name": "分詞構句與主詞一致"
+    },
+    {
+     "id": "form_time_voice",
+     "name": "非限定動詞的完成式與被動式"
+    },
+    {
+     "id": "with_obj",
+     "name": "with＋受詞＋分詞"
+    },
+    {
+     "id": "nf_writing",
+     "name": "在混合題、翻譯與作文中運用"
+    }
+   ]
+  },
+  {
+   "code": "connectors",
+   "name": "轉折詞與連貫",
+   "order": 8,
+   "skills": [
+    {
+     "id": "relation",
+     "name": "判斷前後句的關係"
+    },
+    {
+     "id": "form",
+     "name": "連接詞、介系詞與連接副詞的用法"
+    },
+    {
+     "id": "contrast",
+     "name": "轉折與對比"
+    },
+    {
+     "id": "concession",
+     "name": "讓步"
+    },
+    {
+     "id": "cause",
+     "name": "原因、結果與目的"
+    },
+    {
+     "id": "addition",
+     "name": "補充與遞進"
+    },
+    {
+     "id": "restate",
+     "name": "舉例、換句話說與強調"
+    },
+    {
+     "id": "condition",
+     "name": "條件與替代"
+    },
+    {
+     "id": "sequence",
+     "name": "時間、順序與總結"
+    },
+    {
+     "id": "reference",
+     "name": "指代與重複的線索"
+    },
+    {
+     "id": "ordering",
+     "name": "還原句子順序"
+    }
+   ]
+  },
+  {
+   "code": "comparison_subjunctive",
+   "name": "比較與假設語氣",
+   "order": 9,
+   "skills": [
+    {
+     "id": "compare_form",
+     "name": "比較級與最高級的字形"
+    },
+    {
+     "id": "compare_object",
+     "name": "比較的對象要對等"
+    },
+    {
+     "id": "as_as_times",
+     "name": "原級比較與倍數"
+    },
+    {
+     "id": "degree",
+     "name": "加強、減弱與「越來越」"
+    },
+    {
+     "id": "superlative",
+     "name": "最高級與它的其他說法"
+    },
+    {
+     "id": "compare_traps",
+     "name": "容易讀反的比較句"
+    },
+    {
+     "id": "real_condition",
+     "name": "真的可能發生的條件"
+    },
+    {
+     "id": "unreal_now",
+     "name": "和現在事實相反的假設"
+    },
+    {
+     "id": "unreal_past",
+     "name": "和過去事實相反的假設與混合型"
+    },
+    {
+     "id": "hidden_if",
+     "name": "沒有 if 的假設"
+    },
+    {
+     "id": "wish_as_if",
+     "name": "wish、as if 與 it’s time"
+    },
+    {
+     "id": "that_base",
+     "name": "建議、要求的 that 子句"
+    }
+   ]
+  },
+  {
+   "code": "cloze",
+   "name": "綜合測驗解題",
+   "order": 10,
+   "skills": [
+    {
+     "id": "gist",
+     "name": "抓主題與文章走向"
+    },
+    {
+     "id": "blank_type",
+     "name": "先分空格類型"
+    },
+    {
+     "id": "scope",
+     "name": "往前後句找線索"
+    },
+    {
+     "id": "word_choice",
+     "name": "依上下文選字"
+    },
+    {
+     "id": "phrase",
+     "name": "判斷片語與搭配"
+    },
+    {
+     "id": "link",
+     "name": "判斷句子之間的關係"
+    },
+    {
+     "id": "verb_form",
+     "name": "決定動詞形式"
+    },
+    {
+     "id": "refer",
+     "name": "處理關係詞與省略"
+    },
+    {
+     "id": "long_option",
+     "name": "選出最合上下文的長選項"
+    },
+    {
+     "id": "eliminate",
+     "name": "說出錯誤選項錯在哪裡"
+    },
+    {
+     "id": "review",
+     "name": "重讀、跳題與訂正"
+    }
+   ]
+  },
+  {
+   "code": "word_bank",
+   "name": "文意選填解題",
+   "order": 11,
+   "skills": [
+    {
+     "id": "sort_pos",
+     "name": "先把十個選項分詞性"
+    },
+    {
+     "id": "dual_pos",
+     "name": "認出一字多詞性與熟字新義"
+    },
+    {
+     "id": "slot",
+     "name": "判斷空格要的詞性與字形"
+    },
+    {
+     "id": "verb_right",
+     "name": "看右邊選動詞"
+    },
+    {
+     "id": "phrase",
+     "name": "用片語與固定搭配鎖定答案"
+    },
+    {
+     "id": "clue",
+     "name": "用前後句的線索預測"
+    },
+    {
+     "id": "direction",
+     "name": "用轉折與否定定方向"
+    },
+    {
+     "id": "order",
+     "name": "從最有把握的空格開始"
+    },
+    {
+     "id": "cross_check",
+     "name": "比較互相競爭的空格"
+    },
+    {
+     "id": "review_fill",
+     "name": "代回檢查與補救"
+    }
+   ]
+  },
+  {
+   "code": "structure",
+   "name": "篇章結構解題",
+   "order": 12,
+   "skills": [
+    {
+     "id": "option_clues",
+     "name": "先讀選項，圈出線索字"
+    },
+    {
+     "id": "pronoun_ref",
+     "name": "用 this、they 等指涉詞往前找"
+    },
+    {
+     "id": "lexical_chain",
+     "name": "看出同一件事的不同說法"
+    },
+    {
+     "id": "connector_logic",
+     "name": "用轉折詞判斷前後關係"
+    },
+    {
+     "id": "time_contrast",
+     "name": "用時間與新舊對比定位"
+    },
+    {
+     "id": "enumeration",
+     "name": "辨認列舉的順序"
+    },
+    {
+     "id": "example_general",
+     "name": "分清楚總說與舉例"
+    },
+    {
+     "id": "topic_sentence",
+     "name": "選段落第一句"
+    },
+    {
+     "id": "closing_sentence",
+     "name": "選段落最後一句與總結"
+    },
+    {
+     "id": "two_sides",
+     "name": "用前一句和後一句檢查"
+    },
+    {
+     "id": "distractor",
+     "name": "排除多出來的選項"
+    },
+    {
+     "id": "order_time",
+     "name": "安排作答順序與檢查"
+    }
+   ]
+  },
+  {
+   "code": "reading_main",
+   "name": "閱讀：主旨與結構",
+   "order": 13,
+   "skills": [
+    {
+     "id": "topic_idea",
+     "name": "分清主題與主旨"
+    },
+    {
+     "id": "skim",
+     "name": "快速讀出文章骨架"
+    },
+    {
+     "id": "main_idea",
+     "name": "抓出全文主旨與標題"
+    },
+    {
+     "id": "para_main",
+     "name": "找出段落大意"
+    },
+    {
+     "id": "scope",
+     "name": "檢查選項範圍"
+    },
+    {
+     "id": "purpose",
+     "name": "判斷寫作目的"
+    },
+    {
+     "id": "para_role",
+     "name": "說出段落與例子的功能"
+    },
+    {
+     "id": "organization",
+     "name": "辨認組織與論述方式"
+    },
+    {
+     "id": "ending",
+     "name": "判斷結尾手法"
+    },
+    {
+     "id": "insertion",
+     "name": "把句子放回合適的段落"
+    },
+    {
+     "id": "coverage",
+     "name": "判斷文章回答了什麼、沒談什麼"
+    },
+    {
+     "id": "tone",
+     "name": "判斷作者態度"
+    }
+   ]
+  },
+  {
+   "code": "reading_detail",
+   "name": "閱讀：細節、推論與指涉",
+   "order": 14,
+   "skills": [
+    {
+     "id": "question_type",
+     "name": "讀題幹、分題型"
+    },
+    {
+     "id": "locate",
+     "name": "用關鍵字回文定位"
+    },
+    {
+     "id": "paraphrase",
+     "name": "認出同義改寫"
+    },
+    {
+     "id": "verify",
+     "name": "逐段核對敘述真假"
+    },
+    {
+     "id": "trap",
+     "name": "拆穿錯誤選項的手法"
+    },
+    {
+     "id": "number_order",
+     "name": "處理數字、時間與順序"
+    },
+    {
+     "id": "not_item",
+     "name": "解 NOT 題"
+    },
+    {
+     "id": "reference",
+     "name": "找出代名詞指的名詞"
+    },
+    {
+     "id": "reference_idea",
+     "name": "看出 this 指的整件事與換名說法"
+    },
+    {
+     "id": "inference",
+     "name": "只推一步的推論"
+    },
+    {
+     "id": "purpose",
+     "name": "判斷作者目的、事實與意見"
+    },
+    {
+     "id": "visual",
+     "name": "把文字對到圖片或地圖"
+    }
+   ]
+  },
+  {
+   "code": "mixed",
+   "name": "混合題與圖表閱讀",
+   "order": 15,
+   "skills": [
+    {
+     "id": "task",
+     "name": "看懂作答要求"
+    },
+    {
+     "id": "locate",
+     "name": "定位與換句話說"
+    },
+    {
+     "id": "blank_form",
+     "name": "從空格左右決定詞性"
+    },
+    {
+     "id": "word_change",
+     "name": "從文章找字再變化字形"
+    },
+    {
+     "id": "define",
+     "name": "依英文解釋找單詞或片語"
+    },
+    {
+     "id": "multi",
+     "name": "多選逐項查證"
+    },
+    {
+     "id": "attitude",
+     "name": "判斷立場與條件"
+    },
+    {
+     "id": "short",
+     "name": "寫簡答"
+    },
+    {
+     "id": "organize",
+     "name": "整理成表格與順序"
+    },
+    {
+     "id": "chart",
+     "name": "讀統計圖表"
+    },
+    {
+     "id": "numbers",
+     "name": "數字、倍數與百分比的說法"
+    },
+    {
+     "id": "picture",
+     "name": "圖片與地圖選項"
+    }
+   ]
+  },
+  {
+   "code": "translation",
+   "name": "中譯英",
+   "order": 16,
+   "skills": [
+    {
+     "id": "segment",
+     "name": "切分語意，不漏譯"
+    },
+    {
+     "id": "subject",
+     "name": "找主詞、補主詞"
+    },
+    {
+     "id": "tense",
+     "name": "從中文線索定時態與語態"
+    },
+    {
+     "id": "modifier",
+     "name": "把「……的」移到名詞後面"
+    },
+    {
+     "id": "linking",
+     "name": "連接兩件事"
+    },
+    {
+     "id": "verb_frame",
+     "name": "動詞後面的結構"
+    },
+    {
+     "id": "noun_form",
+     "name": "冠詞與單複數"
+    },
+    {
+     "id": "natural",
+     "name": "把中式英文改自然"
+    },
+    {
+     "id": "paraphrase",
+     "name": "不會的字換句話說"
+    },
+    {
+     "id": "fixed",
+     "name": "比較、數量與固定句型"
+    },
+    {
+     "id": "proofread",
+     "name": "交卷前檢查"
+    }
+   ]
+  },
+  {
+   "code": "composition",
+   "name": "英文作文",
+   "order": 17,
+   "skills": [
+    {
+     "id": "read_prompt",
+     "name": "審題：把提示拆成任務"
+    },
+    {
+     "id": "plan",
+     "name": "構思與兩段大綱"
+    },
+    {
+     "id": "describe",
+     "name": "描述與比較圖片"
+    },
+    {
+     "id": "chart",
+     "name": "描述圖表數據"
+    },
+    {
+     "id": "topic_sentence",
+     "name": "主題句與結尾句"
+    },
+    {
+     "id": "support",
+     "name": "具體細節與例子"
+    },
+    {
+     "id": "experience",
+     "name": "寫一次親身經驗"
+    },
+    {
+     "id": "opinion",
+     "name": "看法、原因、影響與做法"
+    },
+    {
+     "id": "imagine",
+     "name": "想像與理想設計"
+    },
+    {
+     "id": "coherence",
+     "name": "句子之間的連貫"
+    },
+    {
+     "id": "style",
+     "name": "句型變化與用字"
+    },
+    {
+     "id": "edit",
+     "name": "檢查與修改"
+    }
+   ]
+  }
+ ]
+}

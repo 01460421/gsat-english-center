@@ -1,0 +1,846 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "ch",
+ "unit": "elements_complex",
+ "overview": "這個單元分成兩半。前半是**常見元素與化合物**：鈉、鎂、鈣、鋁、鐵、銅，以及碳、矽、氮、硫、鹵素，看它們怎麼製備、有什麼反應、用在哪裡。後半是**配位化合物**：金屬離子接受配位基的孤對電子，形成錯合物。大部分題目靠三個動作就能推出來：算氧化數、判斷酸鹼性、數接點。真正要記熟的只有幾張表：離子的顏色、沉澱的顏色與能否再溶解、焰色。",
+ "exam_focus": "看過 111～115 年分科化學試卷，本單元很少單獨考「某元素有什麼性質」，多半給一個新材料或實驗，要你用基本觀念判斷。**配位**：113 第 11 題（由氫化酶活性中心的圖判斷鎳、鐵的配位數）、114 第 12 題（雙牙基 o-phen 與鐵的配位數、氧化還原）、115 第 15 題（鋅的金屬有機骨架）。**元素反應**：113 第 16 題（銅與 $\\mathrm{Fe^{3+}}$、$\\mathrm{SCN^{-}}$ 的一連串實驗）、113 第 25 題（由重鉻酸銨的分解推化學式）、115 第 8 題（$\\mathrm{P_{4}O_{10}}$ 與硝酸，酸酐）、115 第 12 題（銅與濃硝酸）、112 第 5 題（用 CO 還原鐵的氧化物，由生成的 $\\mathrm{CaCO_{3}}$ 反推氧的莫耳數）、115 第 17 題（$\\mathrm{Fe^{2+}}$ 在空氣中氧化）、114 第 11 題（四瓶溶液兩兩混合，由沉澱辨認離子）、114 第 19 題（由硼砂製硼：硼酸的酸性、脫水、用鎂還原）、111 第 26～27 題（$\\mathrm{SCN^{-}}$ 使溶液變紅的原因、生成 $\\mathrm{PbSO_{4}}$ 的反應式）。**由性質推元素**：111 第 16～17 題、114 第 10 題。以多選題最多。指考時期也考過氧化數與配位數（101 第 23 題、103 第 6 與 12 題、105 第 24 題、110 第 21 題）。",
+ "prerequisites": [
+  "會算化合物與離子中各元素的氧化數（見「氧化還原與電化學」）",
+  "會寫路易斯結構，找得到孤對電子（見「化學鍵與分子結構」）",
+  "會平衡反應式，並用莫耳數比做計算（見「化學計量與溶液」）",
+  "知道勒沙特列原理：某離子減少時，平衡往補充它的方向移動（見「化學平衡」）",
+  "知道週期表的位置與金屬性的關係（向左、向下金屬性變強）（見「原子結構與週期性」）"
+ ],
+ "skills": [
+  {
+   "id": "periodic_oxide",
+   "name": "判斷氧化物的酸鹼性與酸酐"
+  },
+  {
+   "id": "s_metal",
+   "name": "說明鈉、鎂、鈣及其化合物的反應"
+  },
+  {
+   "id": "aluminum",
+   "name": "說明鋁的製備、兩性與保護膜"
+  },
+  {
+   "id": "iron",
+   "name": "說明煉鐵過程並分辨兩種鐵離子"
+  },
+  {
+   "id": "transition",
+   "name": "說明過渡元素的共通性質與離子顏色"
+  },
+  {
+   "id": "nonmetal",
+   "name": "說明碳、矽、氮、硫化合物的製備與性質"
+  },
+  {
+   "id": "halogen",
+   "name": "比較鹵素與鹵化物的性質"
+  },
+  {
+   "id": "complex_charge",
+   "name": "由電荷求錯合物的氧化數與化學式"
+  },
+  {
+   "id": "coord_number",
+   "name": "由配位基的牙數求配位數"
+  },
+  {
+   "id": "complex_eq",
+   "name": "用錯離子的形成做計量與平衡判斷"
+  },
+  {
+   "id": "ion_test",
+   "name": "由沉澱、顏色、焰色辨認離子"
+  },
+  {
+   "id": "material",
+   "name": "用基本觀念讀懂合金與新材料"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "氧化物的酸鹼性與酸酐",
+   "body": "同一週期由左到右，金屬性變弱，氧化物由**鹼性**經過**兩性**變成**酸性**。酸性氧化物多半是某種酸的**酸酐**（酸脫去水得到的氧化物）。酸酐加水變回酸，中心元素的氧化數不變，所以**不是**氧化還原反應。",
+   "points": [
+    "鹼性氧化物能和酸反應，酸性氧化物能和鹼反應，兩性氧化物（$\\mathrm{Al_{2}O_{3}}$、ZnO）兩邊都能反應。",
+    "「能不能溶於水」和「酸鹼性」是兩件事。$\\mathrm{SiO_{2}}$ 不溶於水，仍是酸性氧化物。",
+    "中性氧化物很少：CO、NO、$\\mathrm{N_{2}O}$，既不和酸、也不和鹼反應。",
+    "找酸酐的方法：看酸的中心元素是幾價，找同價的氧化物。$\\mathrm{HNO_{3}}$ 的 N 是 +5，酸酐是 $\\mathrm{N_{2}O_{5}}$，不是 $\\mathrm{NO_{2}}$。",
+    "$\\mathrm{3NO_{2} + H_{2}O  \\rightarrow  2HNO_{3} + NO}$：N 由 +4 變 +5 與 +2，是自身氧化還原。",
+    "$\\mathrm{P_{4}O_{10}}$ 吸水性很強，可以把硝酸脫水成 $\\mathrm{N_{2}O_{5}}$。"
+   ],
+   "skill": "periodic_oxide",
+   "figure": {
+    "src": "figures/elements_complex/r1_oxide.svg",
+    "alt": "第三週期七種元素的最高價氧化物，依鹼性、兩性、酸性分區並標示晶體種類"
+   },
+   "table": {
+    "head": [
+     "酸",
+     "中心元素",
+     "酸酐"
+    ],
+    "rows": [
+     [
+      "$\\mathrm{H_{2}CO_{3}}$",
+      "C +4",
+      "$\\mathrm{CO_{2}}$"
+     ],
+     [
+      "$\\mathrm{H_{2}SO_{3}}$",
+      "S +4",
+      "$\\mathrm{SO_{2}}$"
+     ],
+     [
+      "$\\mathrm{H_{2}SO_{4}}$",
+      "S +6",
+      "$\\mathrm{SO_{3}}$"
+     ],
+     [
+      "$\\mathrm{HNO_{3}}$",
+      "N +5",
+      "$\\mathrm{N_{2}O_{5}}$"
+     ],
+     [
+      "$\\mathrm{H_{3}PO_{4}}$",
+      "P +5",
+      "$\\mathrm{P_{4}O_{10}}$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "鈉、鎂、鈣：活性大，都是還原劑",
+   "body": "鈉和水劇烈反應，存放在礦物油中；鎂可以在 $\\mathrm{CO_{2}}$ 中燃燒；鈣的化合物在石灰石、生石灰、熟石灰之間轉換。",
+   "points": [
+    "$\\mathrm{2Na + 2H_{2}O  \\rightarrow  2NaOH + H_{2}}$；$\\mathrm{2Mg + CO_{2}  \\rightarrow  2MgO + C}$，所以鎂著火不能用 $\\mathrm{CO_{2}}$ 滅火。鎂在 $\\mathrm{N_{2}}$ 中也能燃燒，生成 $\\mathrm{Mg_{3}N_{2}}$。",
+    "小蘇打受熱分解：$\\mathrm{2NaHCO_{3}  \\rightarrow  Na_{2}CO_{3} + H_{2}O + CO_{2}}$。",
+    "澄清石灰水通入 $\\mathrm{CO_{2}}$ 先變混濁，通入過量又變澄清（生成 $\\mathrm{Ca(HCO_{3})_{2}}$）。加熱後再混濁，這就是水垢。",
+    "由海水提鎂：$\\mathrm{Mg^{2+}}$ 加入石灰乳得到 $\\mathrm{Mg(OH)_{2}}$，加鹽酸變成 $\\mathrm{MgCl_{2}}$，乾燥後電解**熔融**的 $\\mathrm{MgCl_{2}}$。"
+   ],
+   "skill": "s_metal",
+   "figure": {
+    "src": "figures/elements_complex/r2_calcium.svg",
+    "alt": "碳酸鈣、氧化鈣、氫氧化鈣、碳酸氫鈣四種物質互相轉換的循環圖"
+   },
+   "table": null
+  },
+  {
+   "title": "鋁：電解製備、兩性、有保護膜",
+   "body": "鋁對氧的吸引力很強，在煉鐵高爐的條件下，碳與 CO 還原不了氧化鋁，所以要**電解熔融的氧化鋁**。加入冰晶石是為了降低操作溫度。",
+   "points": [
+    "總反應：$\\mathrm{2Al_{2}O_{3} + 3C  \\rightarrow  4Al + 3CO_{2}}$。陽極的碳會消耗，要定期更換。",
+    "兩性：$\\mathrm{Al_{2}O_{3} + 6H^{+}  \\rightarrow  2Al^{3+} + 3H_{2}O}$；$\\mathrm{Al_{2}O_{3} + 2OH^{-} + 3H_{2}O  \\rightarrow  2[Al(OH)_{4}]^{-}}$。",
+    "鋁和強鹼反應也會放出氫氣：$\\mathrm{2Al + 2OH^{-} + 6H_{2}O  \\rightarrow  2[Al(OH)_{4}]^{-} + 3H_{2}}$。",
+    "回收鋁罐只要熔化，所需能量約為電解製鋁的 5%。"
+   ],
+   "skill": "aluminum",
+   "figure": {
+    "src": "figures/elements_complex/r3_hall.svg",
+    "alt": "電解煉鋁槽示意圖：碳陽極插入熔融電解質，熔融的鋁沉在碳襯裡的底部"
+   },
+   "table": null
+  },
+  {
+   "title": "煉鐵：CO 是主要的還原劑",
+   "body": "高爐裡，煤焦燃燒供熱並產生 CO，**CO 把鐵礦還原成鐵**；石灰石負責把 $\\mathrm{SiO_{2}}$ 變成爐渣。",
+   "points": [
+    "主反應：$\\mathrm{Fe_{2}O_{3} + 3CO  \\rightarrow  2Fe + 3CO_{2}}$。",
+    "除雜質：$\\mathrm{CaCO_{3}  \\rightarrow  CaO + CO_{2}}$，$\\mathrm{CaO + SiO_{2}  \\rightarrow  CaSiO_{3}}$。",
+    "含碳量：生鐵 ＞ 鋼 ＞ 熟鐵。含碳越多越硬、越脆。",
+    "計量的快速法：每個 CO 只帶走 1 個 O，所以「氧化鐵中 O 的莫耳數＝生成 $\\mathrm{CO_{2}}$ 的莫耳數」。把 $\\mathrm{CO_{2}}$ 通入足量的石灰水，又等於 $\\mathrm{CaCO_{3}}$ 的莫耳數。氧化鐵是哪一種都能用。"
+   ],
+   "skill": "iron",
+   "figure": {
+    "src": "figures/elements_complex/r4_furnace.svg",
+    "alt": "高爐剖面圖，標示原料、熱空氣入口、各區反應式、爐渣與鐵水的位置"
+   },
+   "table": null
+  },
+  {
+   "title": "分辨兩種鐵離子",
+   "body": "$\\mathrm{Fe^{2+}}$ 淡綠色，$\\mathrm{Fe^{3+}}$ 黃棕色。$\\mathrm{Fe^{2+}}$ 在空氣中會慢慢氧化成 $\\mathrm{Fe^{3+}}$。",
+   "points": [
+    "檢驗 $\\mathrm{Fe^{3+}}$ 用 KSCN 最靈敏：$\\mathrm{Fe^{3+} + SCN^{-}  \\rightarrow  [Fe(SCN)]^{2+}}$。",
+    "保存 $\\mathrm{FeSO_{4}}$ 溶液要加稀硫酸與鐵粉：$\\mathrm{2Fe^{3+} + Fe  \\rightarrow  3Fe^{2+}}$。",
+    "$\\mathrm{Fe^{3+}}$ 可以氧化銅與碘離子：$\\mathrm{Cu + 2Fe^{3+}  \\rightarrow  Cu^{2+} + 2Fe^{2+}}$，$\\mathrm{2Fe^{3+} + 2I^{-}  \\rightarrow  2Fe^{2+} + I_{2}}$。",
+    "兩種藍色沉澱的記法：試劑裡的鐵和溶液裡的鐵「一個 +2、一個 +3」才會是深藍色。$\\mathrm{[Fe(CN)_{6}]^{3-}}$ 的鐵是 +3，所以用來檢驗 $\\mathrm{Fe^{2+}}$。"
+   ],
+   "skill": "ion_test",
+   "figure": null,
+   "table": {
+    "head": [
+     "加入的試劑",
+     "$\\mathrm{Fe^{2+}}$",
+     "$\\mathrm{Fe^{3+}}$"
+    ],
+    "rows": [
+     [
+      "KSCN",
+      "無明顯變化",
+      "血紅色溶液"
+     ],
+     [
+      "$\\mathrm{K_{3}[Fe(CN)_{6}]}$",
+      "深藍色沉澱",
+      "無深藍色沉澱"
+     ],
+     [
+      "$\\mathrm{K_{4}[Fe(CN)_{6}]}$",
+      "白色至淡藍色沉澱",
+      "深藍色沉澱"
+     ],
+     [
+      "NaOH(aq)",
+      "白色沉澱，很快轉灰綠再變紅棕",
+      "紅棕色沉澱"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "過渡元素：多種氧化數、有顏色、易形成錯合物",
+   "body": "3d 電子也能參加反應，所以同一元素有好幾種氧化數；離子的 3d 軌域部分填滿時，溶液常有顏色。",
+   "points": [
+    "$\\mathrm{Zn^{2+}}$、$\\mathrm{Ag^{+}}$ 的 d 軌域全滿，無色。",
+    "Cr 與 Mn 在高氧化數時是強氧化劑：$\\mathrm{Cr_{2}O_{7}^{2-}}$（+6）還原成 $\\mathrm{Cr^{3+}}$，$\\mathrm{MnO_{4}^{-}}$（+7）在酸中還原成 $\\mathrm{Mn^{2+}}$。",
+    "$\\mathrm{2CrO_{4}^{2-} + 2H^{+}  \\rightleftharpoons  Cr_{2}O_{7}^{2-} + H_{2}O}$：加酸由黃變橙，Cr 都是 +6，不是氧化還原。",
+    "許多過渡元素是催化劑：Fe（製氨）、$\\mathrm{V_{2}O_{5}}$（製硫酸）、Pt（氨氧化）。",
+    "$\\mathrm{MnO_{4}^{-}}$、$\\mathrm{CrO_{4}^{2-}}$ 的金屬已經沒有 3d 電子，卻有很深的顏色，來源和 $\\mathrm{Cu^{2+}}$、$\\mathrm{Ni^{2+}}$ 不同。「3d 全滿或全空就無色」只適用於 $\\mathrm{Zn^{2+}}$、$\\mathrm{Al^{3+}}$ 這類簡單離子；$\\mathrm{MnO_{4}^{-}}$ 的紫色與 $\\mathrm{CrO_{4}^{2-}}$ 的黃色要直接記。",
+    "橙色的二鉻酸銨（又稱重鉻酸銨）受熱會自己氧化還原：$\\mathrm{(NH_{4})_{2}Cr_{2}O_{7} \\rightarrow Cr_{2}O_{3} + N_{2} + 4H_{2}O}$。N 由 $-3$ 變 0，Cr 由 +6 變 +3，留下綠色的 $\\mathrm{Cr_{2}O_{3}}$"
+   ],
+   "skill": "transition",
+   "figure": null,
+   "table": {
+    "head": [
+     "離子",
+     "水溶液顏色",
+     "離子",
+     "水溶液顏色"
+    ],
+    "rows": [
+     [
+      "$\\mathrm{Cu^{2+}}$",
+      "藍",
+      "$\\mathrm{MnO_{4}^{-}}$",
+      "紫"
+     ],
+     [
+      "$\\mathrm{Ni^{2+}}$",
+      "綠",
+      "$\\mathrm{CrO_{4}^{2-}}$",
+      "黃"
+     ],
+     [
+      "$\\mathrm{Co^{2+}}$",
+      "粉紅",
+      "$\\mathrm{Cr_{2}O_{7}^{2-}}$",
+      "橙"
+     ],
+     [
+      "$\\mathrm{Fe^{3+}}$",
+      "黃棕",
+      "$\\mathrm{Cr^{3+}}$",
+      "綠至紫（隨配位基而變）"
+     ],
+     [
+      "$\\mathrm{Fe^{2+}}$",
+      "淡綠",
+      "$\\mathrm{Zn^{2+}}$、$\\mathrm{Ag^{+}}$",
+      "無"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "碳與矽：同族卻差很多",
+   "body": "$\\mathrm{CO_{2}}$ 是小分子，$\\mathrm{SiO_{2}}$ 是**共價網狀固體**，所以一個是氣體，一個是熔點很高的石英。",
+   "points": [
+    "粗矽：$\\mathrm{SiO_{2} + 2C  \\rightarrow  Si + 2CO}$。碳是還原劑，氣體產物是 CO。",
+    "半導體：純矽加入磷（5 個價電子）成為 n 型，加入硼（3 個）成為 p 型。整塊晶體仍是電中性。",
+    "氫氟酸會腐蝕玻璃：$\\mathrm{SiO_{2} + 4HF  \\rightarrow  SiF_{4} + 2H_{2}O}$，要用塑膠瓶裝。",
+    "$\\mathrm{SiO_{2}}$ 能與強鹼反應，所以 NaOH 溶液的瓶子不用玻璃塞。",
+    "硼酸 $\\mathrm{B(OH)_{3}}$ 是**很弱的單質子酸**，不是鹼：$\\mathrm{B(OH)_{3} + H_{2}O \\rightleftharpoons [B(OH)_{4}]^{-} + H^{+}}$。硼只有 6 個價電子，會接受 $\\mathrm{OH^{-}}$ 的一對電子。加熱脫水得 $\\mathrm{B_{2}O_{3}}$，再用鎂還原：$\\mathrm{B_{2}O_{3} + 3Mg \\rightarrow 2B + 3MgO}$"
+   ],
+   "skill": "nonmetal",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "氮與硫：兩種工業製酸",
+   "body": "硝酸由氨氧化而來，硫酸由 $\\mathrm{SO_{2}}$ 氧化而來。兩者都要催化劑。",
+   "points": [
+    "硝酸（奧士華法）：$\\mathrm{NH_{3}}$ →（Pt）→ NO → $\\mathrm{NO_{2}}$ →（加水）→ $\\mathrm{HNO_{3}}$。最後一步放出的 NO 可以回收再用。",
+    "硫酸（接觸法）：S → $\\mathrm{SO_{2}}$ →（$\\mathrm{V_{2}O_{5}}$）→ $\\mathrm{SO_{3}}$ → 用 98% 濃硫酸吸收 → 加水稀釋。直接用水吸收會產生酸霧。",
+    "銅遇濃硝酸放出紅棕色 $\\mathrm{NO_{2}}$，遇稀硝酸放出無色 NO。NO 一接觸空氣就變成紅棕色 $\\mathrm{NO_{2}}$，所以要看「剛產生」時的顏色。",
+    "濃硫酸的三種角色：強酸、氧化劑（熱時）、脫水劑（使蔗糖變黑）。不能用來乾燥 $\\mathrm{NH_{3}}$。"
+   ],
+   "skill": "nonmetal",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "鹵素：由上到下，氧化力變弱",
+   "body": "氧化力 $\\mathrm{F_{2}}$ ＞ $\\mathrm{Cl_{2}}$ ＞ $\\mathrm{Br_{2}}$ ＞ $\\mathrm{I_{2}}$；離子的還原力相反，$\\mathrm{I^{-}}$ 最強。上面的鹵素可以置換下面的鹵離子。",
+   "points": [
+    "沸點由上到下升高：常溫時 $\\mathrm{F_{2}}$、$\\mathrm{Cl_{2}}$ 是氣體，$\\mathrm{Br_{2}}$ 是液體，$\\mathrm{I_{2}}$ 是固體。",
+    "HF 是**弱酸**，HCl、HBr、HI 是強酸。HF 的沸點卻最高，因為有氫鍵。",
+    "$\\mathrm{Cl_{2} + H_{2}O  \\rightleftharpoons  HCl + HClO}$；通入冷的 NaOH 溶液得到漂白水的成分：$\\mathrm{Cl_{2} + 2NaOH  \\rightarrow  NaCl + NaClO + H_{2}O}$。漂白水遇酸會放出有毒的 $\\mathrm{Cl_{2}}$。"
+   ],
+   "skill": "halogen",
+   "figure": null,
+   "table": {
+    "head": [
+     "",
+     "$\\mathrm{F^{-}}$",
+     "$\\mathrm{Cl^{-}}$",
+     "$\\mathrm{Br^{-}}$",
+     "$\\mathrm{I^{-}}$"
+    ],
+    "rows": [
+     [
+      "加 $\\mathrm{Ag^{+}}$",
+      "無沉澱",
+      "白色 AgCl",
+      "淡黃色 AgBr",
+      "黃色 AgI"
+     ],
+     [
+      "沉澱在氨水中",
+      "—",
+      "可溶",
+      "只溶一點",
+      "幾乎不溶"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "配位化合物：先分內界與外界",
+   "body": "中心金屬提供**空軌域**，配位基提供**孤對電子**，形成配位共價鍵。中括號裡面是一個整體，溶於水不拆開；中括號外面的離子會解離。",
+   "points": [
+    "求氧化數：先由外界推出中括號的電荷，再扣掉裡面配位基的電荷。",
+    "配位基的電荷：$\\mathrm{NH_{3}}$、$\\mathrm{H_{2}O}$、CO、en（乙二胺）是 0；$\\mathrm{Cl^{-}}$、$\\mathrm{CN^{-}}$、$\\mathrm{OH^{-}}$、$\\mathrm{SCN^{-}}$ 是 −1；$\\mathrm{C_{2}O_{4}^{2-}}$ 是 −2；$\\mathrm{EDTA^{4-}}$ 是 −4。",
+    "加 $\\mathrm{AgNO_{3}}$ 立即沉澱的只有外界的 $\\mathrm{Cl^{-}}$。由 AgCl 的量可以反推哪些 Cl 在外面。"
+   ],
+   "skill": "complex_charge",
+   "figure": {
+    "src": "figures/elements_complex/r5_anatomy.svg",
+    "alt": "以 [Co(NH3)5Cl]Cl2 為例，標示中心金屬離子、配位基、內界與外界"
+   },
+   "table": null
+  },
+  {
+   "title": "配位數：數接點，不是數配位基",
+   "body": "**配位數＝直接與金屬相連的原子數**。一個配位基能用幾個原子抓住同一個金屬，就是幾牙基。",
+   "points": [
+    "單牙基：$\\mathrm{NH_{3}}$、$\\mathrm{H_{2}O}$、CO、$\\mathrm{Cl^{-}}$、$\\mathrm{CN^{-}}$。雙牙基：en（乙二胺）、$\\mathrm{C_{2}O_{4}^{2-}}$（草酸根）、o-phen（鄰二氮菲）。六牙基：EDTA。",
+    "配位數＝（個數 × 牙數）的總和。例：$\\mathrm{[Fe(C_{2}O_{4})_{3}]^{3-}}$ 是 $3\\times2=6$。",
+    "水有兩對孤對電子，但都在同一個 O 上，只算 1 個接點。",
+    "看結構圖時，用筆圈出每一個與金屬相連的原子，再數有幾個。沒有直接連到這個金屬的原子不算。",
+    "**橋接**：有的配位基同時接兩個金屬，例如一個 $\\mathrm{S}$ 以兩對孤對電子各接一個金屬。計算時分開數，它對每一個金屬都算 1 個接點。"
+   ],
+   "skill": "coord_number",
+   "figure": {
+    "src": "figures/elements_complex/r6_dent.svg",
+    "alt": "氨、乙二胺、草酸根、EDTA 與金屬離子 M 配位的示意圖，標示牙數"
+   },
+   "table": null
+  },
+  {
+   "title": "常見的形狀",
+   "body": "配位數 2 是直線形；4 有四面體與平面四邊形兩種；6 是八面體。",
+   "points": [
+    "形狀不必用混成軌域解釋。考題會給圖或文字，你要會從中數接點。",
+    "同組成但排列不同，可能是不同的化合物。例如 $\\mathrm{[Pt(NH_{3})_{2}Cl_{2}]}$ 有兩種：兩個 Cl 相鄰的是抗癌藥順鉑，相對的沒有療效。",
+    "血紅素的中心是 $\\mathrm{Fe^{2+}}$，葉綠素的中心是 $\\mathrm{Mg^{2+}}$，都由四個 N 的環狀配位基包圍。"
+   ],
+   "skill": "coord_number",
+   "figure": {
+    "src": "figures/elements_complex/r7_shapes.svg",
+    "alt": "直線形、四面體、平面四邊形、八面體四種配位形狀與例子"
+   },
+   "table": null
+  },
+  {
+   "title": "錯離子的形成會推動平衡",
+   "body": "金屬離子被配位基「抓走」後，自由的金屬離子變少，沉澱會繼續溶解。這就是許多分離與檢驗的原理。",
+   "points": [
+    "先問「抓走誰」：配位基抓走 $\\mathrm{Ag^{+}}$，AgCl 就再溶解一些來補；$\\mathrm{H^{+}}$ 抓走 $\\mathrm{NH_{3}}$，錯離子就解離。每次都只追蹤一個濃度變小的粒子。",
+    "$\\mathrm{AgCl + 2NH_{3}  \\rightleftharpoons  [Ag(NH_{3})_{2}]^{+} + Cl^{-}}$。加酸使 $\\mathrm{NH_{3}}$ 變成 $\\mathrm{NH_{4}^{+}}$，沉澱又回來。",
+    "$\\mathrm{Cu(OH)_{2} + 4NH_{3}  \\rightarrow  [Cu(NH_{3})_{4}]^{2+} + 2OH^{-}}$，深藍色。",
+    "能溶於過量 NaOH：$\\mathrm{Al(OH)_{3}}$、$\\mathrm{Zn(OH)_{2}}$（兩性）。能溶於過量氨水：$\\mathrm{Zn(OH)_{2}}$、$\\mathrm{Cu(OH)_{2}}$、AgCl。下表的五種離子中，只有鋅兩者都溶。",
+    "EDTA 與金屬離子都是 1：1，用來測水的硬度，也用來治療鉛中毒。"
+   ],
+   "skill": "complex_eq",
+   "figure": null,
+   "table": {
+    "head": [
+     "離子",
+     "少量 NaOH",
+     "過量 NaOH",
+     "過量氨水"
+    ],
+    "rows": [
+     [
+      "$\\mathrm{Mg^{2+}}$",
+      "白色沉澱",
+      "不溶",
+      "不溶"
+     ],
+     [
+      "$\\mathrm{Al^{3+}}$",
+      "白色沉澱",
+      "溶解",
+      "不溶"
+     ],
+     [
+      "$\\mathrm{Zn^{2+}}$",
+      "白色沉澱",
+      "溶解",
+      "溶解"
+     ],
+     [
+      "$\\mathrm{Cu^{2+}}$",
+      "藍色沉澱",
+      "不溶",
+      "溶解，深藍色"
+     ],
+     [
+      "$\\mathrm{Fe^{3+}}$",
+      "紅棕色沉澱",
+      "不溶",
+      "不溶"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "合金與新材料：用舊觀念讀新東西",
+   "skill": "material",
+   "figure": null,
+   "body": "合金大多是**混合物**，比例可以調整，用來改變硬度、熔點或耐腐蝕性。新材料的題目會把需要的資料寫在題幹裡，考的是你會不會用基本觀念去讀。",
+   "points": [
+    "不鏽鋼耐腐蝕，是因為鉻在表面形成緻密的氧化物薄膜，道理和鋁相同。",
+    "K 金的 K 數滿分是 24：18K 的含金量是 $18\\div24=75\\%$。",
+    "金屬有機骨架（MOF）由金屬節點和有機配位基重複連接而成，內部有許多孔洞。骨架是電中性時，金屬與配位基的個數比可以由電荷求出。",
+    "求骨架化學式的步驟：數每個節點接幾個配位基 → 一個配位基由幾個節點共用就除以幾 → 用總電荷為 0 檢查。",
+    "孔洞裡的分子（例如水）移走後，金屬若空出位置，配位數會變小，也就能再接受別的分子。"
+   ],
+   "table": {
+    "head": [
+     "合金",
+     "主要成分",
+     "特性或用途"
+    ],
+    "rows": [
+     [
+      "黃銅",
+      "Cu、Zn",
+      "較純銅硬，用於樂器、零件"
+     ],
+     [
+      "青銅",
+      "Cu、Sn",
+      "熔點比純銅低，易鑄造"
+     ],
+     [
+      "不鏽鋼",
+      "Fe、Cr（常含 Ni）",
+      "耐腐蝕"
+     ],
+     [
+      "鋼",
+      "Fe、少量 C",
+      "比生鐵有韌性"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "兩性氧化物與氫氧化物",
+   "formula": "$\\mathrm{Al_{2}O_{3} + 2OH^{-} + 3H_{2}O  \\rightarrow  2[Al(OH)_{4}]^{-}}$",
+   "meaning": "和酸、強鹼都能反應。常考的是 Al 與 Zn",
+   "condition": "氨水的 $\\mathrm{OH^{-}}$ 濃度太低，不能溶解 $\\mathrm{Al(OH)_{3}}$"
+  },
+  {
+   "term": "酸酐",
+   "formula": null,
+   "meaning": "酸脫水得到的氧化物，中心元素的氧化數與酸相同",
+   "condition": "$\\mathrm{NO_{2}}$ 不是硝酸的酸酐；CO 與 NO 是中性氧化物"
+  },
+  {
+   "term": "電解煉鋁",
+   "formula": "$\\mathrm{2Al_{2}O_{3} + 3C  \\rightarrow  4Al + 3CO_{2}}$",
+   "meaning": "電解溶於熔融冰晶石的氧化鋁",
+   "condition": "不能用鋁鹽水溶液，否則只得到 $\\mathrm{H_{2}}$"
+  },
+  {
+   "term": "鋁熱反應",
+   "formula": "$\\mathrm{2Al + Fe_{2}O_{3}  \\rightarrow  Al_{2}O_{3} + 2Fe}$",
+   "meaning": "鋁奪走氧化鐵的氧，放出大量的熱，可熔接鐵軌",
+   "condition": "鋁是還原劑"
+  },
+  {
+   "term": "高爐煉鐵",
+   "formula": "$\\mathrm{Fe_{2}O_{3} + 3CO  \\rightarrow  2Fe + 3CO_{2}}$",
+   "meaning": "CO 是主要的還原劑",
+   "condition": "每個 CO 帶走 1 個 O，用這點平衡係數"
+  },
+  {
+   "term": "奧士華法的總反應",
+   "formula": "$\\mathrm{NH_{3} + 2O_{2}  \\rightarrow  HNO_{3} + H_{2}O}$",
+   "meaning": "NO 完全回收時，1 mol $\\mathrm{NH_{3}}$ 得到 1 mol $\\mathrm{HNO_{3}}$",
+   "condition": "NO 不回收時，只得到 $\\frac{2}{3}$ mol"
+  },
+  {
+   "term": "接觸法",
+   "formula": "$\\mathrm{2SO_{2} + O_{2}  \\rightleftharpoons  2SO_{3}}$",
+   "meaning": "$\\mathrm{V_{2}O_{5}}$ 作催化劑，再用濃硫酸吸收 $\\mathrm{SO_{3}}$",
+   "condition": "催化劑不改變平衡產率"
+  },
+  {
+   "term": "銅與硝酸",
+   "formula": "$\\mathrm{Cu + 4HNO_{3}  \\rightarrow  Cu(NO_{3})_{2} + 2NO_{2} + 2H_{2}O}$（濃）",
+   "meaning": "濃硝酸得到紅棕色 $\\mathrm{NO_{2}}$",
+   "condition": "稀硝酸：$\\mathrm{3Cu + 8HNO_{3}  \\rightarrow  3Cu(NO_{3})_{2} + 2NO + 4H_{2}O}$，得到無色 NO"
+  },
+  {
+   "term": "暫時硬水",
+   "formula": "$\\mathrm{Ca^{2+} + 2HCO_{3}^{-}  \\rightarrow  CaCO_{3} + CO_{2} + H_{2}O}$",
+   "meaning": "煮沸可以除去",
+   "condition": "含 $\\mathrm{SO_{4}^{2-}}$、$\\mathrm{Cl^{-}}$ 的永久硬水煮沸無效，可用離子交換或加 $\\mathrm{Na_{2}CO_{3}}$"
+  },
+  {
+   "term": "錯離子的電荷",
+   "formula": "錯離子電荷 $=$ 金屬氧化數 $+$ 所有配位基電荷的總和",
+   "meaning": "用來求氧化數，也用來決定外界離子的個數",
+   "condition": "中性配位基（$\\mathrm{NH_{3}}$、$\\mathrm{H_{2}O}$、CO、en）算 0"
+  },
+  {
+   "term": "配位數",
+   "formula": "配位數 $=\\sum(\\text{配位基個數}\\times\\text{牙數})$",
+   "meaning": "與金屬直接相連的原子數",
+   "condition": "配位數不等於配位基的個數，也不等於氧化數"
+  },
+  {
+   "term": "螯合物（鉗合物）",
+   "formula": null,
+   "meaning": "多牙基以兩個以上的原子夾住同一個金屬，形成環狀結構",
+   "condition": "通常比單牙基的錯合物更穩定"
+  },
+  {
+   "term": "EDTA 滴定",
+   "formula": "$n(\\mathrm{EDTA})=n(\\mathrm{Ca^{2+}})+n(\\mathrm{Mg^{2+}})$",
+   "meaning": "不論離子帶幾價，都是 1：1",
+   "condition": "要用緩衝溶液維持鹼性，pH 太低時 EDTA 會接上 $\\mathrm{H^{+}}$"
+  },
+  {
+   "term": "辨認離子常用的沉澱",
+   "formula": null,
+   "meaning": "遇 $\\mathrm{Cl^{-}}$：AgCl、$\\mathrm{PbCl_{2}}$（白）。遇 $\\mathrm{SO_{4}^{2-}}$：$\\mathrm{BaSO_{4}}$、$\\mathrm{PbSO_{4}}$（白）。遇 $\\mathrm{I^{-}}$：$\\mathrm{PbI_{2}}$（黃）、AgI（黃）",
+   "condition": "$\\mathrm{PbCl_{2}}$ 能溶於熱水，AgCl 不能，可以用加熱分辨；AgCl 能溶於氨水。$\\mathrm{CaSO_{4}}$、$\\mathrm{Ag_{2}SO_{4}}$ 微溶，濃度夠高時也會沉澱"
+  },
+  {
+   "term": "常見焰色",
+   "formula": null,
+   "meaning": "Li 紅、Na 黃、K 紫、Ca 磚紅、Sr 紅、Ba 黃綠、Cu 藍綠",
+   "condition": "少量的鈉就會蓋住鉀的紫色，要隔著藍色鈷玻璃觀察"
+  },
+  {
+   "term": "K 金",
+   "formula": "含金質量百分率 $=\\dfrac{\\text{K 數}}{24}\\times100\\%$",
+   "meaning": "24K 是純金，18K 是 75%",
+   "condition": "K 數不是百分率"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "寫出 $\\mathrm{K_{3}[Cr(C_{2}O_{4})_{3}]}$ 中鉻的氧化數與配位數，並說明 1 mol 此化合物溶於水後，產生多少莫耳的離子。",
+   "figure": null,
+   "steps": [
+    "先分內外：外界有 3 個 $\\mathrm{K^{+}}$，所以 $\\mathrm{[Cr(C_{2}O_{4})_{3}]}$ 帶 −3。",
+    "氧化數：$x+3\\times(-2)=-3$，$x=+3$。",
+    "配位數：草酸根是雙牙基，$3\\times2=6$。",
+    "溶於水只拆開內界與外界：3 mol $\\mathrm{K^{+}}$ 與 1 mol $\\mathrm{[Cr(C_{2}O_{4})_{3}]^{3-}}$，共 4 mol 離子。"
+   ],
+   "answer": "氧化數 +3，配位數 6，產生 4 mol 離子。",
+   "takeaway": "氧化數、配位數、配位基個數是三個不同的數字（這裡是 +3、6、3），分開算才不會混淆。",
+   "skill": "complex_charge"
+  },
+  {
+   "stem": "下列四種氧化物各取少量，分別加入稀鹽酸與氫氧化鈉溶液：MgO、$\\mathrm{Al_{2}O_{3}}$、$\\mathrm{SO_{2}}$、CO。各會不會反應？寫出 $\\mathrm{Al_{2}O_{3}}$ 的兩條反應式。",
+   "figure": null,
+   "steps": [
+    "先看元素的位置：Mg 是金屬 → 鹼性氧化物，只和酸反應。",
+    "Al 在金屬與非金屬的分界附近 → 兩性，兩邊都反應。",
+    "$\\mathrm{SO_{2}}$ 是非金屬氧化物，而且是 $\\mathrm{H_{2}SO_{3}}$ 的酸酐 → 只和鹼反應。",
+    "CO 雖然是非金屬氧化物，卻是中性氧化物 → 在常溫下兩邊都不反應。",
+    "$\\mathrm{Al_{2}O_{3} + 6HCl  \\rightarrow  2AlCl_{3} + 3H_{2}O}$；$\\mathrm{Al_{2}O_{3} + 2NaOH + 3H_{2}O  \\rightarrow  2Na[Al(OH)_{4}]}$。"
+   ],
+   "answer": "MgO 只與鹽酸反應；$\\mathrm{Al_{2}O_{3}}$ 兩者皆反應；$\\mathrm{SO_{2}}$ 只與 NaOH 反應；CO 都不反應。",
+   "takeaway": "先看元素在週期表的位置，再檢查是不是例外（CO、NO、$\\mathrm{N_{2}O}$ 是中性）。",
+   "skill": "periodic_oxide"
+  },
+  {
+   "stem": "將 5.40 g 的鋁粉與 24.0 g 的 $\\mathrm{Fe_{2}O_{3}}$ 混合後點燃，發生鋁熱反應 $\\mathrm{2Al + Fe_{2}O_{3}  \\rightarrow  Al_{2}O_{3} + 2Fe}$。假設反應完全，可得到多少克的鐵？（原子量：O 16.0，Al 27.0，Fe 55.8）",
+   "figure": null,
+   "steps": [
+    "Al：$5.40\\div27.0=0.200$ mol；$\\mathrm{Fe_{2}O_{3}}$：$24.0\\div159.6=0.150$ mol。",
+    "0.200 mol 的 Al 只需要 0.100 mol 的 $\\mathrm{Fe_{2}O_{3}}$，所以 Al 是限量試劑。檢查：$0.200\\div2=0.100$ 小於 $0.150\\div1=0.150$。",
+    "Fe 與 Al 是 2：2，得到 0.200 mol。",
+    "$0.200\\times55.8=11.2$ g。"
+   ],
+   "answer": "11.2 g",
+   "takeaway": "兩種反應物的量都給了，就要先找限量試劑。誰的「莫耳數÷係數」小，誰先用完。",
+   "skill": "aluminum"
+  },
+  {
+   "stem": "某無色溶液只含一種金屬離子，做了三個試驗：(1) 加入 NaCl 溶液，沒有變化；(2) 逐滴加入 NaOH 溶液，先有白色沉澱，加到過量後沉澱溶解；(3) 取新的溶液逐滴加入氨水，先有白色沉澱，加到過量後沉澱也溶解。此金屬離子是 $\\mathrm{Ag^{+}}$、$\\mathrm{Mg^{2+}}$、$\\mathrm{Al^{3+}}$、$\\mathrm{Zn^{2+}}$、$\\mathrm{Cu^{2+}}$ 中的哪一種？",
+   "figure": null,
+   "steps": [
+    "溶液無色 → 不是 $\\mathrm{Cu^{2+}}$。",
+    "(1) 沒有 AgCl 沉澱 → 不是 $\\mathrm{Ag^{+}}$。",
+    "(2) 沉澱溶於過量 NaOH → 是兩性氫氧化物，剩下 $\\mathrm{Al^{3+}}$ 與 $\\mathrm{Zn^{2+}}$。",
+    "(3) 沉澱溶於過量氨水 → 能與 $\\mathrm{NH_{3}}$ 形成錯離子，只有 $\\mathrm{Zn^{2+}}$。",
+    "反應式：$\\mathrm{Zn(OH)_{2} + 4NH_{3}  \\rightarrow  [Zn(NH_{3})_{4}]^{2+} + 2OH^{-}}$。"
+   ],
+   "answer": "$\\mathrm{Zn^{2+}}$",
+   "takeaway": "一條線索刪一批，每一步都寫下「還剩誰」。NaOH 過量看兩性，氨水過量看能不能形成氨錯離子。",
+   "skill": "ion_test"
+  },
+  {
+   "stem": "組成為 $\\mathrm{CoCl_{3}\\cdot 4NH_{3}}$ 的化合物 2.335 g（式量 233.5）溶於水，加入過量 $\\mathrm{AgNO_{3}}$ 溶液，立即得到 AgCl 1.435 g（式量 143.5）。已知鈷的配位數為 6，寫出能表示內、外界的化學式，並求內界離子的電荷。",
+   "figure": null,
+   "steps": [
+    "化合物 $=2.335\\div233.5=0.0100$ mol；AgCl $=1.435\\div143.5=0.0100$ mol。",
+    "每 1 mol 化合物只有 1 mol $\\mathrm{Cl^{-}}$ 在外界，另外 2 個 Cl 在內界。",
+    "內界：4 個 $\\mathrm{NH_{3}}$＋2 個 Cl，共 6 個接點，符合配位數 6。",
+    "化學式 $\\mathrm{[Co(NH_{3})_{4}Cl_{2}]Cl}$，外界一個 $\\mathrm{Cl^{-}}$，所以內界離子帶 1+。",
+    "檢查：$+3+0+2\\times(-1)=+1$，正確。"
+   ],
+   "answer": "$\\mathrm{[Co(NH_{3})_{4}Cl_{2}]Cl}$，內界離子為 $\\mathrm{[Co(NH_{3})_{4}Cl_{2}]^{+}}$。",
+   "takeaway": "AgCl 的量告訴你「外界」有幾個 Cl；配位數告訴你「內界」要湊滿幾個接點。",
+   "skill": "complex_eq"
+  },
+  {
+   "stem": "（閱讀新材料）某多孔材料由金屬節點與二價有機酸根 $\\mathrm{L^{2-}}$（兩端各有一個 $\\mathrm{COO^{-}}$，式量 164）連成骨架。每個節點含有 6 個 $\\mathrm{Zr^{4+}}$、4 個 $\\mathrm{O^{2-}}$ 與 4 個 $\\mathrm{OH^{-}}$，並與 12 個 $\\mathrm{COO^{-}}$ 相連；每個 $\\mathrm{L^{2-}}$ 連接兩個節點。(1) 求骨架的最簡化學式。(2) 檢查是否為電中性。(3) 求鋯的質量百分率。（原子量：H 1.0，O 16.0，Zr 91.2）",
+   "figure": null,
+   "steps": [
+    "每個節點有 12 個 $\\mathrm{COO^{-}}$，也就是和 12 個 L 相連。",
+    "每個 L 由兩個節點共用，所以每個節點分到 $12\\times\\dfrac{1}{2}=6$ 個 L。化學式是 $\\mathrm{Zr_6O_4(OH)_4(L)_6}$。",
+    "電荷：$6\\times(+4)+4\\times(-2)+4\\times(-1)+6\\times(-2)=0$，電中性。",
+    "式量：$6\\times91.2+4\\times16.0+4\\times17.0+6\\times164=1663.2$。",
+    "鋯的質量百分率：$\\dfrac{547.2}{1663.2}\\times100\\%=32.9\\%$。"
+   ],
+   "answer": "(1) $\\mathrm{Zr_6O_4(OH)_4(L)_6}$；(2) 電中性；(3) 32.9%。",
+   "takeaway": "新材料題先做三件事：數連接、分攤共用、檢查電荷。化學式寫對了，後面就是一般的計量。",
+   "skill": "material"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "$\\mathrm{[Ni(en)_{3}]^{2+}}$ 的配位數是 3。",
+   "why": "把配位基的個數當成配位數。",
+   "right": "en 是雙牙基，每個有兩個 N 與 Ni 相連，$3\\times2=6$。"
+  },
+  {
+   "wrong": "$\\mathrm{[Co(NH_{3})_{5}Cl]Cl_{2}}$ 加入足量 $\\mathrm{AgNO_{3}}$，會得到 3 mol 的 AgCl。",
+   "why": "看到化學式中有 3 個 Cl 就全部算進去。",
+   "right": "中括號內的 Cl 以配位鍵和鈷相連，不會立即沉澱。只有外界的 2 mol。"
+  },
+  {
+   "wrong": "$\\mathrm{SiO_{2}}$ 不溶於水，所以是中性氧化物。",
+   "why": "把「溶於水呈酸性」當成酸性氧化物的定義。",
+   "right": "能和鹼反應的就是酸性氧化物。$\\mathrm{SiO_{2}}$ 能與熱的濃 NaOH 反應。"
+  },
+  {
+   "wrong": "電解氯化鋁水溶液就能得到鋁。",
+   "why": "把「電解可以得到金屬」用在所有金屬上。",
+   "right": "在水溶液中，水比 $\\mathrm{Al^{3+}}$ 先得到電子。鈉、鎂、鋁都要電解熔融物。"
+  },
+  {
+   "wrong": "HF 的 F 電負度最大，所以 HF 是最強的氫鹵酸。",
+   "why": "只考慮鍵的極性，沒有考慮鍵的強度。",
+   "right": "H–F 鍵很強，不易斷開，HF 是弱酸。酸性由弱到強：HF、HCl、HBr、HI。"
+  },
+  {
+   "wrong": "加入 $\\mathrm{V_{2}O_{5}}$ 可以提高 $\\mathrm{SO_{3}}$ 的平衡產率。",
+   "why": "把「加快」想成「增多」。",
+   "right": "催化劑同樣加快正、逆反應，只縮短達到平衡的時間。"
+  },
+  {
+   "wrong": "沒有看到現象，就可以確定某離子不存在。",
+   "why": "忘了無色的離子不會被看見，也可能被其他顏色蓋住。",
+   "right": "只有做過「它存在就一定會出現現象」的試驗，才能說沒有；否則要說無法判斷。"
+  },
+  {
+   "wrong": "$\\mathrm{CrO_{4}^{2-}}$ 變成 $\\mathrm{Cr_{2}O_{7}^{2-}}$ 時顏色改變，所以是氧化還原。",
+   "why": "用顏色判斷氧化還原。",
+   "right": "兩者的 Cr 都是 +6。這是加酸造成的平衡移動。判斷氧化還原只看氧化數。"
+  },
+  {
+   "wrong": "平衡 $\\mathrm{Fe^{3+}}$ 與 Fe 的反應，寫成 $\\mathrm{Fe^{3+} + Fe  \\rightarrow  2Fe^{2+}}$。",
+   "why": "只檢查原子數，沒有檢查電荷。",
+   "right": "左邊 +3、右邊 +4，不平衡。正確是 $\\mathrm{2Fe^{3+} + Fe  \\rightarrow  3Fe^{2+}}$，兩邊都是 +6。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$\\mathrm{HNO_{3}}$ 的酸酐是什麼？",
+   "a": "$\\mathrm{N_{2}O_{5}}$",
+   "why": "N 都是 +5。$\\mathrm{NO_{2}}$ 的 N 是 +4，不是酸酐。",
+   "skill": "periodic_oxide"
+  },
+  {
+   "q": "舉出一種第三週期的兩性氧化物。",
+   "a": "$\\mathrm{Al_{2}O_{3}}$",
+   "why": "能溶於鹽酸，也能溶於 NaOH 溶液。",
+   "skill": "periodic_oxide"
+  },
+  {
+   "q": "石灰水通入過量 $\\mathrm{CO_{2}}$，最後為什麼變澄清？",
+   "a": "生成可溶的 $\\mathrm{Ca(HCO_{3})_{2}}$",
+   "why": "$\\mathrm{CaCO_{3} + CO_{2} + H_{2}O  \\rightarrow  Ca(HCO_{3})_{2}}$。",
+   "skill": "s_metal"
+  },
+  {
+   "q": "電解煉鋁時，哪一極的碳會消耗？",
+   "a": "陽極",
+   "why": "$\\mathrm{O^{2-}}$ 在陽極失去電子，與碳結合成 $\\mathrm{CO_{2}}$。",
+   "skill": "aluminum"
+  },
+  {
+   "q": "冰晶石在電解煉鋁中的作用？",
+   "a": "當溶劑，降低操作溫度",
+   "why": "$\\mathrm{Al_{2}O_{3}}$ 熔點約 2050 ℃，溶在冰晶石中約 950 ℃ 就能電解。",
+   "skill": "aluminum"
+  },
+  {
+   "q": "高爐中加石灰石的目的？",
+   "a": "除去 $\\mathrm{SiO_{2}}$，形成爐渣",
+   "why": "$\\mathrm{CaO + SiO_{2}  \\rightarrow  CaSiO_{3}}$。",
+   "skill": "iron"
+  },
+  {
+   "q": "檢驗 $\\mathrm{Fe^{3+}}$ 常用什麼試劑？看到什麼？",
+   "a": "KSCN，溶液變血紅色",
+   "why": "生成 $\\mathrm{[Fe(SCN)]^{2+}}$。",
+   "skill": "iron"
+  },
+  {
+   "q": "$\\mathrm{Zn^{2+}}$ 的水溶液為什麼無色？",
+   "a": "3d 軌域全滿",
+   "why": "有顏色的多是 3d 部分填滿的離子。",
+   "skill": "transition"
+  },
+  {
+   "q": "$\\mathrm{MnO_{4}^{-}}$ 中 Mn 的氧化數？",
+   "a": "+7",
+   "why": "$x+4\\times(-2)=-1$。",
+   "skill": "transition"
+  },
+  {
+   "q": "純矽加入少量磷，成為哪一型半導體？",
+   "a": "n 型",
+   "why": "磷有 5 個價電子，比矽多 1 個。",
+   "skill": "nonmetal"
+  },
+  {
+   "q": "銅與濃硝酸、稀硝酸反應，主要的氣體各是什麼？",
+   "a": "濃：$\\mathrm{NO_{2}}$（紅棕）；稀：NO（無色）",
+   "why": "濃硝酸中 N 由 +5 變 +4，稀硝酸中變 +2。",
+   "skill": "nonmetal"
+  },
+  {
+   "q": "碘水能不能把 $\\mathrm{Br^{-}}$ 氧化成 $\\mathrm{Br_{2}}$？",
+   "a": "不能",
+   "why": "氧化力 $\\mathrm{Br_{2}}$ ＞ $\\mathrm{I_{2}}$，弱的不能置換強的。",
+   "skill": "halogen"
+  },
+  {
+   "q": "AgCl、AgBr、AgI 中，哪一種最容易溶於氨水？",
+   "a": "AgCl",
+   "why": "$K_{sp}$ 最大，最容易因形成 $\\mathrm{[Ag(NH_{3})_{2}]^{+}}$ 而溶解。",
+   "skill": "halogen"
+  },
+  {
+   "q": "$\\mathrm{[Fe(CN)_{6}]^{4-}}$ 中鐵的氧化數？",
+   "a": "+2",
+   "why": "$x+6\\times(-1)=-4$。",
+   "skill": "complex_charge"
+  },
+  {
+   "q": "$\\mathrm{[Co(en)_{2}Cl_{2}]^{+}}$ 中鈷的配位數？",
+   "a": "6",
+   "why": "en 是雙牙基：$2\\times2+2=6$。",
+   "skill": "coord_number"
+  },
+  {
+   "q": "一個 EDTA 可以和幾個 $\\mathrm{Ca^{2+}}$ 結合？",
+   "a": "1 個",
+   "why": "六個接點都抓住同一個金屬離子。",
+   "skill": "complex_eq"
+  },
+  {
+   "q": "哪一種常見的白色氫氧化物，既溶於過量 NaOH，也溶於過量氨水？",
+   "a": "$\\mathrm{Zn(OH)_{2}}$",
+   "why": "既是兩性，又能與 $\\mathrm{NH_{3}}$ 形成錯離子。",
+   "skill": "ion_test"
+  },
+  {
+   "q": "18K 金的含金質量百分率？",
+   "a": "75%",
+   "why": "$18\\div24=0.75$。",
+   "skill": "material"
+  },
+  {
+   "q": "用 CO 完全還原某鐵的氧化物，生成 0.030 mol 的 $\\mathrm{CO_{2}}$。樣品含有多少莫耳的 O？",
+   "a": "0.030 mol",
+   "why": "每個 CO 只帶走 1 個 O，變成 1 個 $\\mathrm{CO_{2}}$。不必先知道是哪一種氧化鐵。",
+   "skill": "iron"
+  },
+  {
+   "q": "$\\mathrm{PbCl_{2}}$ 與 AgCl 都是白色沉澱，最簡單怎麼分辨？",
+   "a": "加熱水：溶解的是 $\\mathrm{PbCl_{2}}$",
+   "why": "$\\mathrm{PbCl_{2}}$ 在熱水中的溶解度明顯變大，AgCl 幾乎不變。",
+   "skill": "ion_test"
+  },
+  {
+   "q": "某骨架只由 $\\mathrm{Al^{3+}}$、$\\mathrm{OH^{-}}$ 與二價配位基 $\\mathrm{L^{2-}}$ 組成，而且 $\\mathrm{Al^{3+}}$ 與 $\\mathrm{OH^{-}}$ 的個數相等。每個 $\\mathrm{Al^{3+}}$ 配幾個 $\\mathrm{L^{2-}}$？",
+   "a": "1 個",
+   "why": "電中性：$3-1-2n=0$，$n=1$，化學式是 $\\mathrm{Al(OH)L}$。",
+   "skill": "material"
+  },
+  {
+   "q": "硼酸 $\\mathrm{B(OH)_{3}}$ 有三個 OH，它是三質子酸嗎？",
+   "a": "不是，是很弱的單質子酸",
+   "why": "它接受水的 $\\mathrm{OH^{-}}$ 而放出 1 個 $\\mathrm{H^{+}}$。",
+   "skill": "nonmetal"
+  }
+ ],
+ "last_minute": [
+  "錯合物先分內外：外界離子定出中括號的電荷，再算金屬的氧化數。",
+  "配位數數接點：en、草酸根、o-phen 算 2，EDTA 算 6。",
+  "加 $\\mathrm{AgNO_{3}}$ 立即沉澱的只有外界的 $\\mathrm{Cl^{-}}$。",
+  "酸酐加水，氧化數不變；$\\mathrm{NO_{2}}$ 加水是例外，它不是酸酐。",
+  "兩性記 Al 與 Zn；過量氨水能溶的記 Zn、Cu、Ag。",
+  "鋁用電解熔融物，鐵用 CO 還原；催化劑不改變平衡產率。",
+  "$\\mathrm{Fe^{3+}}$ 遇 $\\mathrm{SCN^{-}}$ 變血紅；$\\mathrm{2Fe^{3+} + Fe  \\rightarrow  3Fe^{2+}}$ 要檢查電荷。",
+  "遇到新材料：數連接、分攤共用、檢查電荷。"
+ ],
+ "sources": [
+  "十二年國民基本教育課程綱要 自然科學領域（107 年 11 月版）CMc-Va-2～CMc-Va-7 及其學習內容說明：https://www.k12ea.gov.tw/（課綱 PDF，2026-12-24 查閱）",
+  "111～115 學年度分科測驗，以及 101、103、105、107～110 年指考的化學試題（題型與題號）",
+  "EDTA 與氨錯離子形成常數：Harvey, Analytical Chemistry 2.1 附錄 16.12（LibreTexts）；羅德島大學 Kf 表 https://www.chm.uri.edu/weuler/chm112/refmater/Kftable.html（2026-12-24 查閱）",
+  "鄰二氮菲亞鐵錯離子 510 nm 莫耳吸光係數 1.11×10^4：https://www.webqc.org/compound.php?compound=Ferroin（2026-12-24 查閱）",
+  "CO 與 O2 對血紅素結合力之比（約 200～250）：ATSDR Toxicological Profile for Carbon Monoxide https://www.atsdr.cdc.gov/toxprofiles/tp201-c3.pdf（2026-12-24 查閱）",
+  "鋯的金屬有機骨架 Zr6O4(OH)4 節點與 12 個羧酸根相連：http://yaghi.berkeley.edu/pdfPublications/15-defectsuio.pdf（以搜尋摘要核對，2026-12-24）"
+ ]
+}

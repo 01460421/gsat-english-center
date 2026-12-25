@@ -11,18 +11,18 @@ import type { ChatAccess } from '../lib/access';
 
 const linkCls = btn('link', 'md');
 
-function content(access: ChatAccess, here: string): ReactNode {
+function content(access: ChatAccess, here: string, what: string): ReactNode {
   switch (access.state) {
     case 'loading':
     case 'ready':
       return null;
     case 'off':
     case 'closed':
-      return <p>AI 講解目前沒有開放。現在可以查單字，或問「哪裡可以練閱讀測驗」。</p>;
+      return <p>AI 講解目前沒有開放。現在可以查單字，或問「哪裡可以練物理」。</p>;
     case 'signed_out':
       return (
         <>
-          <p>這個問題要請 AI 講解。請先登入，再申請使用 AI；你打的字會留在這台裝置。</p>
+          <p>{what}要請 AI 講解。請先登入，再申請使用 AI；{what === '這一題' ? '題目' : '你打的字'}會留在這台裝置。</p>
           <a href={loginHref(here)} className={linkCls}>
             用 Google 登入
           </a>
@@ -45,7 +45,7 @@ function content(access: ChatAccess, here: string): ReactNode {
       if (access.aiStatus === 'suspended') return <p>你的 AI 使用權限已停用；之前的對話仍然可以看與刪除。</p>;
       return (
         <>
-          <p>這個問題要請 AI 講解，使用前要先申請並通過核准。</p>
+          <p>{what}要請 AI 講解，使用前要先申請並通過核准。</p>
           <Link to="/ai/apply" className={linkCls}>
             申請使用 AI
           </Link>
@@ -76,8 +76,9 @@ function content(access: ChatAccess, here: string): ReactNode {
   }
 }
 
-export function ChatAccessNotice({ access }: { access: ChatAccess }) {
+/** about：帶著一題進來，句子說「這一題」。 */
+export function ChatAccessNotice({ access, about = false }: { access: ChatAccess; about?: boolean }) {
   const location = useLocation();
-  const body = content(access, location.pathname);
+  const body = content(access, location.pathname, about ? '這一題' : '這個問題');
   return body && <Notice tone={access.state === 'paused' || access.state === 'quota' ? 'warn' : 'info'}>{body}</Notice>;
 }

@@ -357,6 +357,21 @@ workflow 會依序：型別檢查與測試 → 檢查 token 與 workers.dev 子�
 
 **不要用退回舊版 Worker 的方式關閉聊天**：舊版不認得聊天的任務，進行中的那一輪會卡在排隊（[design/chat.md](design/chat.md) §9 第 1、2 點）。也不要在 Cloudflare 儀表板改這個值（同 §8.1 第 3 點）。
 
+### 8.7 AI 家教的兩個開關（問 AI、進度同步）
+
+設計見 [design/tutor.md](design/tutor.md) §8、§9。家教的上課、練習與複習都在瀏覽器裡，**兩個開關都關著也照常能用**。都在 `apps/api/wrangler.toml`，值只認 `"off"`／`"admin"`／`"on"`，不需要新的金鑰。
+
+| 開關 | 現在 | 作用 |
+|---|---|---|
+| `AI_TUTOR` | `"admin"` | 學習聊天讀得到各科的單元題。聊天本身（`AI_CHAT`）也要開。沒有自己的額度，用的是 §8.6 的聊天額度 |
+| `TUTOR_SYNC` | `"off"` | 學生可以把家教進度存到帳號。不用 AI，也不需要核准 |
+
+- **打開 `AI_TUTOR`**：先用管理員帳號問 20 則（tutor.md §11 的過關標準），再改成 `"on"`、推到 main。打開後，**所有聊天**的系統提示都會換一句，不只單元題。
+- **打開 `TUTOR_SYNC`**：先核可隱私權說明的新段落並升版（tutor.md §8）。順序不能反過來。
+- **緊急關閉**：把那一行改成 `"off"`、推到 main，等「部署後端（Cloudflare Worker）」跑完。關掉 `AI_TUTOR` 後聊天恢復成原本的樣子，排隊中的照常完成。關掉 `TUTOR_SYNC` 後不再存新的，學生仍然可以讀、匯出與刪除已經存的。
+- **退回上一版 Worker 之前**先關 `AI_TUTOR`，等排隊的聊天跑完：上一版看不懂單元題。
+- 部署摘要會列出兩個開關的值。後台健康頁的 `tutor_expired_rows` 應該是 0 或很小；`ops_events` 的 `tutor_purge_failed` 表示清理失敗，`chat_month_budget` 表示這個月的 AI 費用到了聊天月額度的 50% 或 80%。
+
 ## 9. 已知限制
 
 - 過渡期經 Vercel 代理開放登入與 AI（design/ai-auth-mvp.md §9 的決定），ARCHITECTURE §4.3 列的實測項目（多個 `Set-Cookie` 是否原樣轉送、POST 約 1.2 MB 照片能否通過、逾時上限）還沒在正式環境驗證（部署後用 §6 第 3 點的 `/auth/probe` 實測）。上線後第一次登入與第一次拍照上傳請特別留意；不通過時的對策是提早買網域、前端直連 `api.<網域>`。

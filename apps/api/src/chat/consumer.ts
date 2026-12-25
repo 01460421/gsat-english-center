@@ -7,6 +7,7 @@
  *     Queue 重送會重讀：上一次讀不到、這次讀得到時就有題目，不會被一次故障鎖成沒有資料。
  *   - 讀不到站內資料照常回答；但學生附的那一題（about）讀不到就不呼叫模型，交給 Queue 重送，用完以 internal 退還。
  *   - 結算時 meta_json 留 about 與給模型看過的代號，錯題次數（weak）丟掉；題目文字從來不存。
+ *   - 單元題（docs/design/tutor.md §9）只給那一題，不挑候選。
  * 結算的語句都以 settle_token 為條件；案例只更新時間與旗標，不動 status、analyses、followups、errors_json。
  */
 import { CHAT_LIMITS, CHAT_TURN_TASK, type ChatReplyView } from '@gsat/shared';
@@ -20,11 +21,12 @@ import { opsEventIfSettled, safetyIfSettled, type ZhCtx } from '../assist/subjec
 import { loadConfig } from '../config';
 import { parseJson } from '../submissions/repo';
 import { nowSeconds } from '../time';
-import { alertHeavyChatUser, chatPaidAttempts } from './attempts';
+import { alertChatMonth, alertHeavyChatUser, chatPaidAttempts } from './attempts';
 import { postprocessChat, type ChatPostprocessed } from './output';
-import { aboutOf, chatModeOf, chatSubjectOf, weakOf } from './repo';
-import { chatCallInput, type ChatRound } from './requests';
+import { aboutOf, chatModeOf, chatSubjectOf, promptOf, weakOf } from './repo';
+import { chatCallInput, chatInputTokens, type ChatRound } from './requests';
 import type { ChatOutput } from './schemas';
+import { CHAT_TEMPLATE_VERSION } from './prompt';
 import { prepareTeach } from './teach';
 
 export async function runChat(ctx: ZhCtx): Promise<Action> {
@@ -53,8 +55,16 @@ export async function runChat(ctx: ZhCtx): Promise<Action> {
     weak: weakOf(turn.meta_json),
   });
   // 送出時讀得到、現在讀不到：沒看到題目就不能講解，不花錢呼叫。
-  if (about && (!teach.about || teach.block === '')) return { kind: 'retry', reason: 'internal', detail: 'about_unavailable' };
-  const input = chatCallInput(tc, { subject, mode: chatModeOf(turn.mode), rounds, question: turn.input_text, teach, weak: weakOf(turn.meta_json) });
+  if (about && (!(teach.about || teach.unit) || teach.block === '')) return { kind: 'retry', reason: 'internal', detail: 'about_unavailable' };
+  // 開關在排隊時切換也沒關係：照送出時記下的那一版提示處理（docs/design/tutor.md §9）。
+  const prompt = promptOf(turn.meta_json);
+  const input = chatCallInput(tc, { subject, mode: chatModeOf(turn.mode), rounds, question: turn.input_text, teach, weak: weakOf(turn.meta_json), prompt });
+  // 預扣是照 inputTokensEstimate 算的；超過就是上限的計算有漏，寧可退還也不要花超過預扣的錢。
+  const tokens = chatInputTokens(input);
+  if (tokens > tc.inputTokensEstimate) {
+    await opsEvent(db, 'chat_input_too_long', 'error', { op_id: op.id, tokens, limit: tc.inputTokensEstimate });
+    return { kind: 'refund', reason: 'internal' };
+  }
   ctx.callInput = () => input;
   const state: { post: ChatPostprocessed | null; filter: OutputFilter | null; model: string; promptVersion: string } = { post: null, filter: null, model: input.spec.model, promptVersion: '' };
   const result = await callWithPolicy(ctx, input, async (data, _callId, model, promptVersion) => {
@@ -73,7 +83,7 @@ export async function runChat(ctx: ZhCtx): Promise<Action> {
   }
   const nowMs = ctx.now();
   const now = nowSeconds(nowMs);
-  const meta = { task: CHAT_TURN_TASK, filter_version: FILTER_VERSION, d8_fp: fp.version, zh_fp: zh.version, rounds: rounds.length, counts: post.meta, ...(about ? { about } : {}), ...(teach.candidates.length > 0 ? { shown: teach.candidates.map((c) => c.ref) } : {}) };
+  const meta = { task: CHAT_TURN_TASK, filter_version: FILTER_VERSION, d8_fp: fp.version, zh_fp: zh.version, rounds: rounds.length, counts: post.meta, ...(about ? { about } : {}), ...(prompt !== CHAT_TEMPLATE_VERSION ? { prompt } : {}), ...(teach.candidates.length > 0 ? { shown: teach.candidates.map((c) => c.ref) } : {}) };
   const settled = await settleOp(db, {
     opId: op.id,
     nowMs,
@@ -96,6 +106,10 @@ export async function runChat(ctx: ZhCtx): Promise<Action> {
   });
   if (state.filter) await recordFiltered(ctx, state.filter);
   log('ai_settled', { op_id: op.id, task: op.task, settled });
-  if (settled) await alertHeavyChatUser(db, { userId: op.user_id, userRef: ctx.userRef, dayShareMicros: siteLimitsFor(loadConfig(ctx.env), 'assist_chat').day, nowMs });
+  if (settled) {
+    const share = siteLimitsFor(loadConfig(ctx.env), 'assist_chat');
+    await alertHeavyChatUser(db, { userId: op.user_id, userRef: ctx.userRef, dayShareMicros: share.day, nowMs });
+    await alertChatMonth(db, { monthShareMicros: share.month, nowMs });
+  }
   return { kind: 'done' };
 }

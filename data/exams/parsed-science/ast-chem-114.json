@@ -1,0 +1,1709 @@
+{
+ "schema": "gsat-science-exam/v1",
+ "id": "ast-chem-114",
+ "exam": "ast",
+ "subject": "chemistry",
+ "year": 114,
+ "session": "regular",
+ "title": "114學年度分科測驗化學考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": {
+   "name": "chem/114-paper.pdf",
+   "sha256": "8f62f8cb97ffd5d2878012797d89c60c174c284beadf7762814ceb4a476e4624"
+  },
+  "answer": {
+   "name": "chem/114-answer.pdf",
+   "sha256": "3160e4f097cc7bc4d11132213b72ab8095ae1fea1fdce9660d906a572ec28d08"
+  }
+ },
+ "scoring_rules": {
+  "single": "每題有$n$個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。",
+  "multi": "每題有$n$個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯$k$個選項者，得該題$\\frac{n-2k}{n}$的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。",
+  "constructed": "非選擇題配分標於題末，本站不自動給分。"
+ },
+ "reference": {
+  "stem": "說明：下列資料，可供回答問題之參考\n一、元素週期表（1～36號元素）\n[[FIG:1]]\n二、理想氣體常數$R=0.0820\\ \\mathrm{L\\ atm\\ K^{-1}mol^{-1}}=8.31\\ \\mathrm{J\\ K^{-1}mol^{-1}}$",
+  "figures": [
+   {
+    "id": "ra",
+    "label": null,
+    "kind": "table_image",
+    "alt": "元素週期表，列出1到36號元素，每格由上而下是原子序、元素符號、原子量。第一週期：第1族1 H 1.0，第18族2 He 4.0。第二週期：第1、2族3 Li 6.9、4 Be 9.0，第13到18族5 B 10.8、6 C 12.0、7 N 14.0、8 O 16.0、9 F 19.0、10 Ne 20.2。第三週期：第1、2族11 Na 23.0、12 Mg 24.3，第13到18族13 Al 27.0、14 Si 28.1、15 P 31.0、16 S 32.1、17 Cl 35.5、18 Ar 40.0。第四週期：第1到18族依序為19 K 39.1、20 Ca 40.1、21 Sc 45.0、22 Ti 47.9、23 V 50.9、24 Cr 52.0、25 Mn 54.9、26 Fe 55.8、27 Co 58.9、28 Ni 58.7、29 Cu 63.5、30 Zn 65.4、31 Ga 69.7、32 Ge 72.6、33 As 74.9、34 Se 79.0、35 Br 79.9、36 Kr 83.8。",
+    "file": "data/exams/figures-science/ast-chem-114/ra.png",
+    "width": 1000,
+    "height": 317,
+    "source": {
+     "page": 1,
+     "bbox_pt": [
+      73.0,
+      614.0,
+      522.5,
+      756.5
+     ]
+    }
+   }
+  ],
+  "tables": []
+ },
+ "parts": [
+  {
+   "title": "第壹部分、選擇題（占76分）",
+   "points": 76,
+   "sections": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "title": "第貳部分、混合題或非選擇題（占24分）",
+   "points": 24,
+   "sections": [
+    "s3"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題",
+   "instructions": "第1題至第7題，每題4分。",
+   "points_total": 28,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "穩定分子的分子式$\\mathrm{CH_3SH}_x$、$\\mathrm{CH_3(CH}_y\\mathrm{)_3Cl}$、$\\mathrm{CH_3NH}_z$中，則$x$、$y$、$z$值應分別為下列哪一項？",
+       "options": {
+        "A": "1、2、2",
+        "B": "1、2、3",
+        "C": "2、3、1",
+        "D": "2、3、2",
+        "E": "3、2、1"
+       },
+       "answer": "A",
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_bonding",
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "定溫定容下，某氣體（$\\mathrm{X_2Y}$）可進行分解反應，其化學反應式如式1：\n$\\mathrm{X_2Y(g)\\rightarrow X_2(g)+Y(g)}$　（式1）\n已知$\\mathrm{X_2Y}$、$\\mathrm{X_2}$及Y彼此之間互不反應，且三者皆可視為理想氣體。若初始的容器內僅有$\\mathrm{X_2Y}$，其壓力為$P_0$；反應過程中，$\\mathrm{X_2Y}$分壓與時間的關係如圖1所示，則容器內總壓隨時間的變化可能為何？\n[[FIG:1]]",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "E",
+       "options_figures": {
+        "A": {
+         "id": "o2a",
+         "label": null,
+         "kind": "chart",
+         "alt": "容器內總壓對時間的關係圖，橫軸為時間，縱軸為總壓，兩軸都從0開始。曲線從0開始，一開始上升最快，之後逐漸趨緩，趨近於標示$1.5P_0$的水平虛線。",
+         "file": "data/exams/figures-science/ast-chem-114/o2a.png",
+         "width": 335,
+         "height": 307,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           111.0,
+           397.5,
+           209.0,
+           486.0
+          ]
+         }
+        },
+        "B": {
+         "id": "o2b",
+         "label": null,
+         "kind": "chart",
+         "alt": "容器內總壓對時間的關係圖，橫軸為時間，縱軸為總壓，兩軸都從0開始。曲線從$P_0$開始，先維持水平一段時間，再快速上升，呈S形，最後趨近於標示$2P_0$的水平虛線。",
+         "file": "data/exams/figures-science/ast-chem-114/o2b.png",
+         "width": 335,
+         "height": 307,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           257.5,
+           397.5,
+           356.0,
+           486.0
+          ]
+         }
+        },
+        "C": {
+         "id": "o2c",
+         "label": null,
+         "kind": "chart",
+         "alt": "容器內總壓對時間的關係圖，橫軸為時間，縱軸為總壓，兩軸都從0開始。曲線從$P_0$開始，先維持水平一段時間，再快速上升，呈S形，最後趨近於標示$1.5P_0$的水平虛線。",
+         "file": "data/exams/figures-science/ast-chem-114/o2c.png",
+         "width": 335,
+         "height": 307,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           406.0,
+           397.5,
+           505.0,
+           486.0
+          ]
+         }
+        },
+        "D": {
+         "id": "o2d",
+         "label": null,
+         "kind": "chart",
+         "alt": "容器內總壓對時間的關係圖，橫軸為時間，縱軸為總壓，兩軸都從0開始。曲線從$P_0$開始，一開始上升最快，之後逐漸趨緩，趨近於標示$1.5P_0$的水平虛線。",
+         "file": "data/exams/figures-science/ast-chem-114/o2d.png",
+         "width": 332,
+         "height": 308,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           111.0,
+           506.0,
+           209.0,
+           595.0
+          ]
+         }
+        },
+        "E": {
+         "id": "o2e",
+         "label": null,
+         "kind": "chart",
+         "alt": "容器內總壓對時間的關係圖，橫軸為時間，縱軸為總壓，兩軸都從0開始。曲線從$P_0$開始，一開始上升最快，之後逐漸趨緩，趨近於標示$2P_0$的水平虛線。",
+         "file": "data/exams/figures-science/ast-chem-114/o2e.png",
+         "width": 329,
+         "height": 309,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           257.5,
+           506.0,
+           356.0,
+           595.0
+          ]
+         }
+        }
+       },
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_states",
+         "chem_stoichiometry",
+         "chem_kinetics"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f2a",
+         "label": "圖1",
+         "kind": "chart",
+         "alt": "$\\mathrm{X_2Y}$分壓對時間的關係圖。橫軸為時間，縱軸為$\\mathrm{X_2Y}$分壓。時間為0時分壓為$P_0$，之後先快速下降，下降的幅度愈來愈小，最後趨近於0。",
+         "file": "data/exams/figures-science/ast-chem-114/f2a.png",
+         "width": 399,
+         "height": 304,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           407.5,
+           265.0,
+           527.5,
+           354.0
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "圖2為電解NaCl(l)的電流與時間的關係圖，試問經過3小時後，大約可以生成多少克鈉金屬？（鈉的原子量請參見封面週期表）\n[[FIG:1]]",
+       "options": {
+        "A": "25",
+        "B": "13",
+        "C": "1.1",
+        "D": "0.02",
+        "E": "0"
+       },
+       "answer": "A",
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_redox"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f3a",
+         "label": "圖2",
+         "kind": "chart",
+         "alt": "電流對時間的關係圖。橫軸為時間（小時），刻度0到4；縱軸為電流（安培），刻度0、10、20。時間0到3小時之間，電流在10安培上下小幅波動；到3小時時，電流垂直降為0。",
+         "file": "data/exams/figures-science/ast-chem-114/f3a.png",
+         "width": 739,
+         "height": 376,
+         "source": {
+          "page": 2,
+          "bbox_pt": [
+           306.0,
+           651.5,
+           525.0,
+           761.0
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "將pH＝2.0的HCl水溶液50 mL，與一未知濃度的KOH水溶液50 mL均勻混合後，若溫度沒有改變，體積為100 mL，此溶液的pH值為4.0。則原來KOH水溶液的濃度（M）為下列何者？",
+       "options": {
+        "A": "0.098",
+        "B": "0.0098",
+        "C": "0.0049",
+        "D": "0.0018",
+        "E": "0.00098"
+       },
+       "answer": "B",
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_solutions"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "氣體A與氣體B反應生成氣體C。在定溫下，某固定體積的密閉容器中，A、B與C的起始濃度分別為1.000 M、1.500 M與1.000 M；當反應達到平衡後，A的濃度為0.921 M，B的濃度為1.342 M，C的濃度為1.158 M。試問此反應的化學反應式為何？",
+       "options": {
+        "A": "$\\mathrm{A+B\\rightleftharpoons 2C}$",
+        "B": "$\\mathrm{A+2B\\rightleftharpoons 2C}$",
+        "C": "$\\mathrm{2A+B\\rightleftharpoons C}$",
+        "D": "$\\mathrm{A+3B\\rightleftharpoons 2C}$",
+        "E": "$\\mathrm{2A+3B\\rightleftharpoons 3C}$"
+       },
+       "answer": "B",
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_equilibrium",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s1g6",
+     "group_label": "6-7題為題組",
+     "stem": "聚二甲基矽氧烷（甲）與化合物（乙）試劑反應後，其線形結構轉變成三維網狀結構，物理性質也從液體的矽油轉變成具有彈性的固體矽膠，圖3為其分子結構及化學反應示意圖，此反應稱為交聯反應（$a$、$b$、$c$分別代表括弧中單元重複的數目）。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g6a",
+       "label": "圖3",
+       "kind": "structure",
+       "alt": "交聯反應示意圖。反應物有兩個，甲畫成黑色，乙畫成灰色。聚二甲基矽氧烷（甲）：主鏈是Si與O交替連接，中間重複單元為$-\\mathrm{Si(CH_3)_2-O}-$，重複$a$次；兩端的Si各接兩個$\\mathrm{CH_3}$和一個$-\\mathrm{CH=CH_2}$。試劑（乙）：主鏈也是Si與O交替連接，兩端的Si各接三個$\\mathrm{CH_3}$；中間有兩種重複單元，一種是$-\\mathrm{Si(CH_3)_2-O}-$，重複$b$次，另一種是$-\\mathrm{SiH(CH_3)-O}-$，重複$c$次。箭頭上寫催化劑，產物為矽膠結構：下方一條灰色的Si與O交替長鏈，畫出五個Si，每個Si都接一個向下的$\\mathrm{CH_3}$；第一和第四個Si向上各接一個$\\mathrm{CH_2}$，這個$\\mathrm{CH_2}$再接另一個$\\mathrm{CH_2}$，連到上方黑色矽氧鏈末端的$\\mathrm{Si(CH_3)_2}$；其餘三個Si向上各接一個$\\mathrm{CH_3}$。鏈的兩端以波浪線表示繼續延伸。",
+       "file": "data/exams/figures-science/ast-chem-114/g6a.png",
+       "width": 1000,
+       "height": 639,
+       "source": {
+        "page": 3,
+        "bbox_pt": [
+         120.0,
+         367.5,
+         472.5,
+         589.0
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "交聯反應中，（甲）末端的碳碳雙鍵與試劑（乙）中的哪個基團形成新的化學鍵結？",
+       "options": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": "",
+        "E": ""
+       },
+       "answer": "C",
+       "options_figures": {
+        "A": {
+         "id": "o6a",
+         "label": null,
+         "kind": "structure",
+         "alt": "中心為Si，左邊、上方、下方各接一個$\\mathrm{CH_3}$，右邊接O，O再向右延伸一個鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/o6a.png",
+         "width": 262,
+         "height": 167,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           112.5,
+           652.5,
+           192.5,
+           701.0
+          ]
+         }
+        },
+        "B": {
+         "id": "o6b",
+         "label": null,
+         "kind": "structure",
+         "alt": "中心為Si，上方和下方各接一個$\\mathrm{CH_3}$，左邊延伸一個鍵，右邊接O，O再向右延伸一個鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/o6b.png",
+         "width": 219,
+         "height": 167,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           270.0,
+           652.5,
+           335.0,
+           701.0
+          ]
+         }
+        },
+        "C": {
+         "id": "o6c",
+         "label": null,
+         "kind": "structure",
+         "alt": "中心為Si，上方接H，下方接$\\mathrm{CH_3}$，左邊延伸一個鍵，右邊接O，O再向右延伸一個鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/o6c.png",
+         "width": 212,
+         "height": 167,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           410.0,
+           652.5,
+           475.0,
+           701.0
+          ]
+         }
+        },
+        "D": {
+         "id": "o6d",
+         "label": null,
+         "kind": "structure",
+         "alt": "中心為Si，上方、右邊、下方各接一個$\\mathrm{CH_3}$，左邊延伸一個鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/o6d.png",
+         "width": 200,
+         "height": 168,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           127.5,
+           726.0,
+           189.0,
+           776.0
+          ]
+         }
+        },
+        "E": {
+         "id": "o6e",
+         "label": null,
+         "kind": "structure",
+         "alt": "中心為Si，左邊、上方、下方各接一個H，右邊接O，O再向右延伸一個鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/o6e.png",
+         "width": 226,
+         "height": 162,
+         "source": {
+          "page": 3,
+          "bbox_pt": [
+           270.0,
+           726.0,
+           337.5,
+           776.0
+          ]
+         }
+        }
+       },
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_biopolymer",
+         "chem_organic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 7,
+       "label": "7",
+       "type": "single",
+       "field": "chemistry",
+       "stem": "在相同反應條件下，將適當比例的不同重量（甲）和（乙）進行交聯反應，反應完全後所得到的矽膠會有不同彈性，主要原因為何？",
+       "options": {
+        "A": "反應的基團不同",
+        "B": "反應的活性不同",
+        "C": "反應速率不同",
+        "D": "交聯反應程度不同",
+        "E": "溶解度不同"
+       },
+       "answer": "D",
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_biopolymer",
+         "chem_applied"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題",
+   "instructions": "第8題至第19題，每題4分。",
+   "points_total": 48,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "8",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "下列有關石墨與金剛石的敘述，哪些正確？",
+       "options": {
+        "A": "石墨與金剛石為同素異形體",
+        "B": "石墨的導電性與結構中的$\\pi$鍵有關",
+        "C": "石墨的碳碳鍵長大於金剛石的碳碳鍵長",
+        "D": "金剛石為三維共價網狀固體，常溫常壓時可導電",
+        "E": "石墨內的碳以$\\mathrm{sp^2}$混成軌域鍵結，層與層間有凡得瓦作用力"
+       },
+       "answer": [
+        "A",
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "9",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "氦（He）是惰性氣體中最輕的元素，氦的一個價電子游離後，生成了氦離子（$\\mathrm{He^+}$）。下列關於$\\mathrm{He^+}$的敘述，哪些正確？",
+       "options": {
+        "A": "沒有3d軌域",
+        "B": "$\\mathrm{He^+}$的半徑比He的半徑大",
+        "C": "基態$\\mathrm{He^+}$的電子組態與氫原子相同",
+        "D": "可用波耳的原子模型理論解釋$\\mathrm{He^+}$光譜",
+        "E": "由$\\mathrm{He^+}$到$\\mathrm{He^{2+}}$的游離能比由He到$\\mathrm{He^+}$的游離能大"
+       },
+       "answer": [
+        "C",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_atomic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "10",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "甲、乙、丙、丁、戊五種元素的原子序均小於20。甲是週期表中質量最小的元素，乙是週期表中電負度最大的元素，丙原子最外殼層電子數是次外殼層電子數的三倍，丁原子序大於丙，而且丁與丙為同一族，另外，戊和乙的原子序總和等於丙和丁原子序總和。下列敘述哪些正確？",
+       "options": {
+        "A": "甲與乙形成的化合物不溶於水",
+        "B": "在自然界中的丙有兩種同位素",
+        "C": "甲與丙反應後所得的化合物，可形成分子間氫鍵",
+        "D": "丁在常溫下為黃色固體",
+        "E": "戊的氧化物溶於水呈酸性"
+       },
+       "answer": [
+        "C",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_atomic",
+         "chem_inorganic",
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "11",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "某生配製濃度均為1.0 M的$\\mathrm{Pb(NO_3)_2}$、$\\mathrm{H_2SO_4}$、$\\mathrm{BaCl_2}$與$\\mathrm{AgNO_3}$四種水溶液後，忘記標示，致使無法辨識各溶液。為能得知各溶液成分，他先將溶液標示為：甲、乙、丙、丁，再從中分別多次取出1.0 mL，兩兩混合，所得實驗結果記錄如下：\nI. 甲與乙混合後會產生白色沉澱。甲與丙或丁混合，則無變化。\nII. 乙與丙、丁混合時，皆會產生白色沉澱。若對乙與丁反應所得的產物加熱，則所得沉澱物會溶解。\nIII. 丙與丁混合時會產生白色沉澱，加熱後不會消失。\n根據上述實驗結果，下列敘述哪些正確？",
+       "options": {
+        "A": "甲為$\\mathrm{AgNO_3}$",
+        "B": "乙為$\\mathrm{H_2SO_4}$",
+        "C": "丙為$\\mathrm{BaCl_2}$",
+        "D": "丁為$\\mathrm{Pb(NO_3)_2}$",
+        "E": "若於丁溶液中加入KI水溶液，則會產生沉澱"
+       },
+       "answer": [
+        "A",
+        "D",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_solutions",
+         "chem_lab",
+         "chem_inorganic"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g5",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "12",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "某反應是一種振盪反應，反應溶液初始為紅色，經過一段時間後轉變為藍色，然後再轉變成紅色，溶液顏色就在紅與藍之間振盪，推測的反應步驟如下：\n步驟甲：$\\mathrm{BrO_3^-+2Br^-+3CH_2(COOH)_2+3H^+\\rightarrow3BrCH(COOH)_2+3H_2O}$\n步驟乙：$\\mathrm{BrO_3^-}+4\\underset{\\text{（紅色）}}{\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{2+}}}+\\mathrm{5H^+\\rightleftharpoons HOBr}+4\\underset{\\text{（藍色）}}{\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{3+}}}+\\mathrm{2H_2O}$\n步驟丙：$\\mathrm{HOBr+2CH_2(COOH)_2}+2\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{3+}}+\\mathrm{BrCH(COOH)_2+2H_2O}\\rightleftharpoons2\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{2+}}+\\mathrm{3HOCH(COOH)_2+2Br^-+4H^+}$\n步驟甲中的溴離子濃度降低後，反應則切換至步驟乙，溶液顏色從紅色轉變為藍色。然後步驟丙中錯合物$\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{3+}}$與次溴酸及溴化丙二酸反應後，再生成溴離子，溶液顏色從藍色轉變成紅色。化學式中<i>o</i>-phen的結構如圖4所示，為一雙牙基的配位子。下列關於此振盪反應的敘述，哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "步驟甲中，溴酸根是還原劑",
+        "B": "$\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{3+}}$氧化後呈現紅色",
+        "C": "步驟乙中，溴酸根產生次溴酸是還原反應",
+        "D": "$\\mathrm{Fe(\\mathit{o}\\text{-}phen)_3^{2+}}$中鐵離子的配位數是6",
+        "E": "步驟丙中溶液顏色變化是因為溴離子所造成"
+       },
+       "answer": [
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_redox",
+         "chem_inorganic"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f12a",
+         "label": "圖4",
+         "kind": "structure",
+         "alt": "o-phen的鍵線結構式。三個六元環稠合在一起：中間的環全部是碳，左右兩側的環各含一個N；兩個N都在圖的下方，開口處彼此相對，分別接在中間環下方相鄰的兩個碳上。三個環都畫成單鍵與雙鍵交替。",
+         "file": "data/exams/figures-science/ast-chem-114/f12a.png",
+         "width": 299,
+         "height": 175,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           430.0,
+           511.0,
+           521.0,
+           564.0
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g6",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 13,
+       "label": "13",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "膽固醇可由肝細胞合成或由食物中攝取，是人體中重要的成分。膽固醇的結構如圖5所示，下列相關敘述，哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "含有羥基及烯烴",
+        "B": "可使紅棕色的溴水褪色",
+        "C": "可形成分子間氫鍵，易溶於水",
+        "D": "可與斐林試劑作用會產生紅色沉澱",
+        "E": "可與$\\mathrm{K_2Cr_2O_7}$的硫酸溶液反應生成酮類化合物"
+       },
+       "answer": [
+        "A",
+        "B",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_organic",
+         "chem_biopolymer"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f13a",
+         "label": "圖5",
+         "kind": "structure",
+         "alt": "膽固醇的鍵線結構式。由左下到右上依序是四個稠合的碳環：三個六元環和一個五元環。最左邊六元環的左下方碳上接一個HO，這個碳另外連著環上的兩個碳。第二個六元環內有一個碳碳雙鍵，雙鍵的一端是與最左邊的環共用的碳，其餘的環都是單鍵。第一、二個六元環的交接處，以及第三個六元環與五元環的交接處，各接一個甲基；右上方的五元環接一條含8個碳的分枝碳鏈，鏈上都是單鍵。",
+         "file": "data/exams/figures-science/ast-chem-114/f13a.png",
+         "width": 538,
+         "height": 342,
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           372.5,
+           645.0,
+           531.0,
+           746.0
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g7",
+     "group_label": "14-15題為題組",
+     "stem": "某生在恆溫下進行$\\mathrm{Na_2S_2O_3}$水溶液的分解反應速率實驗，反應式如式2：\n$\\mathrm{S_2O_3^{2-}+2H^+\\rightarrow SO_2+S+H_2O}$　（式2）\n其實驗步驟如下：\n（1）在一個錐形瓶中置入50 mL的0.20 M $\\mathrm{Na_2S_2O_3}$溶液\n（2）在瓶子底部下方放置一張畫有黑色「X」標誌的白紙\n（3）將10 mL的0.10 M HCl溶液加入上述錐形瓶中，並立刻按下秒錶且以玻棒攪拌\n（4）由錐形瓶開口向下觀察，當無法看見白紙上「X」標誌時，停止計時並記錄時間（$t$）\n（5）改變步驟（1）的$\\mathrm{Na_2S_2O_3}$溶液體積，並另加入適量蒸餾水。再重複上述步驟進行實驗，結果如表1所示。\n[[TABLE:1]]",
+     "figures": [],
+     "tables": [
+      {
+       "id": "t1",
+       "caption": "表1",
+       "kind": "data",
+       "header_rows": 1,
+       "rows": [
+        [
+         "$\\mathrm{Na_2S_2O_3}$溶液體積（mL）",
+         "蒸餾水體積（mL）",
+         "標誌消失時間$t$（秒）",
+         "$1/t$數值（1/秒）"
+        ],
+        [
+         "50.0",
+         "0",
+         "33.8",
+         "0.0296"
+        ],
+        [
+         "30.0",
+         "20.0",
+         "49.2",
+         "0.0203"
+        ],
+        [
+         "10.0",
+         "40.0",
+         "150",
+         "0.0067"
+        ]
+       ]
+      }
+     ],
+     "items": [
+      {
+       "no": 14,
+       "label": "14",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於式2的反應與實驗設計，下列敘述哪些正確？",
+       "options": {
+        "A": "$\\mathrm{H^+}$是催化劑",
+        "B": "是一個氧化還原反應",
+        "C": "三個實驗中，加入$\\mathrm{H^+}$的濃度與體積為一定值",
+        "D": "可以用$\\mathrm{Na_2S_2O_3}$濃度對$t$作圖，得知其為線性關係",
+        "E": "若使用20.0 mL $\\mathrm{Na_2S_2O_3}$溶液再進行一次實驗，需使用30.0 mL蒸餾水"
+       },
+       "answer": [
+        "B",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_kinetics",
+         "chem_redox",
+         "chem_lab"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 15,
+       "label": "15",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於實驗結果與推論，下列敘述哪些正確？",
+       "options": {
+        "A": "此反應對$\\mathrm{S_2O_3^{2-}}$而言為一級反應",
+        "B": "看不清「X」標誌時，代表產生了0.5 mmol的硫",
+        "C": "看不清「X」標誌是由於產生的二氧化硫氣泡干擾",
+        "D": "若將HCl溶液濃度改為0.15 M時，不會改變標誌消失的時間（$t$）",
+        "E": "若固定反應總體積，並增加$\\mathrm{Na_2S_2O_3}$溶液體積與減少蒸餾水體積，則標誌消失時間（$t$）將變小"
+       },
+       "answer": [
+        "A",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_kinetics",
+         "chem_stoichiometry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g8",
+     "group_label": "16-17題為題組",
+     "stem": "甲烷（$\\mathrm{CH_4}$）是天然氣的主要成分，燃燒時可以產生1200-1800 K的高溫。圖6是$\\mathrm{CH_4}$與$\\mathrm{O_2}$的混合氣體燃燒時產生的火焰示意圖，其中$Z$軸標示了火焰的高度位置。以$X=0$、$Z=0$為起始點，完全燃燒時的火焰最高點為$Z=1.0$（cm），火焰高度按比例的相對值為$Z=0.2$、$0.4$……等，如圖6所示。\n[[FIG:1]]\n科學家透過儀器分析，分別得到在$X=0$、$Z=0$至$1.0$位置的化學成分莫耳分率，結果如圖7所示。圖7中$\\mathrm{O_2}$的莫耳分率數值範圍為0.72-0.92，而其他氣體的比例較少，莫耳分率數值範圍在0.0-0.20之間。\n穩定的火焰中，圖7表示甲烷燃燒過程中的各氣體莫耳分率變化，可以呈現其燃燒的結果。回答下列問題：\n[[FIG:2]]",
+     "figures": [
+      {
+       "id": "g16a",
+       "label": "圖6",
+       "kind": "diagram",
+       "alt": "燃燒器上方的火焰示意圖。燃燒器口的中心為$X=0$、$Z=0$，水平向右是$X$軸，垂直向上是$Z$軸，$Z$軸上每隔0.2有一個刻度。內焰是靠近燃燒器口、顏色較深的部分，頂端約在$Z=0.6$；外焰包在內焰外面，頂端約在$Z=1.0$。圖上另外標出$Z=0.2$的位置。",
+       "file": "data/exams/figures-science/ast-chem-114/g16a.png",
+       "width": 373,
+       "height": 445,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         412.0,
+         125.0,
+         525.0,
+         255.0
+        ]
+       }
+      },
+      {
+       "id": "g16b",
+       "label": "圖7",
+       "kind": "chart",
+       "alt": "火焰中五種氣體的莫耳分率對高度$Z$的曲線圖。橫軸為高度$Z$（cm），0到0.35為一段，斷開後接0.4到1.0，兩段的刻度間距不同。縱軸有兩組刻度：$\\mathrm{O_2}$用0.72到0.92，$\\mathrm{CH_4}$、CO、$\\mathrm{CO_2}$、$\\mathrm{H_2O}$用0.0到0.20。以下為約略讀值，依$Z=0$、0.1、0.2、0.3、1.0的順序。$\\mathrm{O_2}$：0.912、0.888、0.829、0.765、0.760。$\\mathrm{CH_4}$：0.074、0.061、0.028、0、0。$\\mathrm{H_2O}$：0.007、0.033、0.092、0.154、0.155。CO：0、0.005、0.023、0.028、0；在$Z$約0.26處有最大值約0.032，$Z=0.35$時約0.019。$\\mathrm{CO_2}$（虛線）：0.003、0.005、0.017、0.045、0.079；$Z=0.35$時約0.055。斷開後在$Z=0.4$處，CO約0.013，$\\mathrm{CO_2}$約0.062。",
+       "file": "data/exams/figures-science/ast-chem-114/g16b.png",
+       "width": 1000,
+       "height": 674,
+       "source": {
+        "page": 7,
+        "bbox_pt": [
+         131.0,
+         317.5,
+         465.0,
+         543.0
+        ]
+       },
+       "rights_check": true
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 16,
+       "label": "16",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於此混合氣體燃燒實驗，下列敘述哪些正確？",
+       "options": {
+        "A": "燃燒前混合氣體中$\\mathrm{CH_4}$與$\\mathrm{O_2}$的莫耳數比大於0.2",
+        "B": "燃燒前混合氣體中有$\\mathrm{H_2O}$及$\\mathrm{CO_2}$雜質",
+        "C": "燃燒過程共消耗掉約0.15莫耳的$\\mathrm{O_2}$",
+        "D": "完全燃燒後$\\mathrm{CH_4}$轉變生成$\\mathrm{CO_2}$與$\\mathrm{H_2O}$",
+        "E": "完全燃燒後產生之$\\mathrm{H_2O}$重量約為$\\mathrm{CO_2}$重量之2倍"
+       },
+       "answer": [
+        "B",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 17,
+       "label": "17",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "下列敘述，哪些符合圖7的觀測結果？",
+       "options": {
+        "A": "$\\mathrm{H_2O}$的生成，在$Z=0.1$ cm時的速率最快",
+        "B": "在$Z=0.1$ cm時，每生成1.0莫耳$\\mathrm{H_2O}$伴隨0.5莫耳$\\mathrm{CO_2}$的生成",
+        "C": "在$Z=0.2$ cm時，$\\mathrm{CH_4}$生成CO的速率比CO轉變為$\\mathrm{CO_2}$的速率快",
+        "D": "在$Z=0.2$ cm時，$\\mathrm{CH_4}$生成CO的速率比生成$\\mathrm{H_2O}$的速率快",
+        "E": "在$Z>0.3$ cm時，主要反應為CO的燃燒"
+       },
+       "answer": [
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_kinetics",
+         "chem_stoichiometry",
+         "sci_inquiry"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g9",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 18,
+       "label": "18",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "酵素可以催化反應，其第一步是和反應物產生作用，並結合形成複合體。圖8結構中甲代表反應物，乙代表某酵素中和甲結合部位的示意圖，丙是兩者結合後的複合體。若催化反應是甲的水解反應，下列敘述哪些正確？\n[[FIG:1]]",
+       "options": {
+        "A": "甲含有5對未鍵結電子對",
+        "B": "乙是由胺基酸結合而成",
+        "C": "丙中的分子間作用力包含氫鍵",
+        "D": "醋酸是反應產物之一",
+        "E": "反應後乙將脫去一分子水"
+       },
+       "answer": [
+        "B",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_biopolymer",
+         "chem_bonding",
+         "chem_organic"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f18a",
+         "label": "圖8",
+         "kind": "structure",
+         "alt": "三個並排的結構。甲（反應物）：鍵線結構式，最左邊的$\\mathrm{CH_3}$接一個碳，這個碳以雙鍵接一個O、以單鍵接另一個O；單鍵的O再依序接$\\mathrm{CH_2}$、$\\mathrm{CH_2}$和帶正電的N，N上另有三個$\\mathrm{CH_3}$。乙（酵素）：一條開口向上的U形曲線表示結合部位，內側左上方接帶正電的$\\mathrm{NH_3}$，右側接OH，底部接OH。丙（複合體）：甲位在乙的U形凹槽內，甲的雙鍵O靠近左上方$\\mathrm{NH_3}$的H，甲的單鍵O在底部OH的上方，帶正電的N靠近右側的OH。",
+         "file": "data/exams/figures-science/ast-chem-114/f18a.png",
+         "width": 1000,
+         "height": 405,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           140.0,
+           144.0,
+           460.0,
+           272.5
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s2g10",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 19,
+       "label": "19",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "圖9為由硼砂（$\\mathrm{Na_2B_4O_7\\cdot10H_2O}$）製備硼元素（熔點：2076℃）的方法：\n[[FIG:1]]\n下列關於圖9的敘述，哪些正確？",
+       "options": {
+        "A": "步驟①的產物$\\mathrm{B(OH)_3}$，亦可寫成$\\mathrm{H_3BO_3}$，此為鹼性物質，溶於水時會產生$\\mathrm{OH^-}$",
+        "B": "步驟②的反應式為：$\\mathrm{2B(OH)_3\\rightarrow B_2O_3+3H_2O}$",
+        "C": "步驟③的反應式為：$\\mathrm{B_2O_3+3Mg\\rightarrow2B+3MgO}$",
+        "D": "步驟④不屬於氧化還原反應",
+        "E": "步驟⑤較易得到高純度的硼，是因為在高溫下進行，產物中只有硼是固體"
+       },
+       "answer": [
+        "B",
+        "C",
+        "E"
+       ],
+       "select_count": null,
+       "points": 4,
+       "tags": {
+        "units": [
+         "chem_inorganic",
+         "chem_redox"
+        ]
+       },
+       "figures": [
+        {
+         "id": "f19a",
+         "label": "圖9",
+         "kind": "diagram",
+         "alt": "由硼砂製備硼的流程圖。$\\mathrm{Na_2B_4O_7\\cdot10H_2O}$經步驟①，加入$\\mathrm{H_2SO_4}$，得到$\\mathrm{B(OH)_3}$；$\\mathrm{B(OH)_3}$經步驟②，加熱（$\\Delta$），得到$\\mathrm{B_2O_3}$。$\\mathrm{B_2O_3}$有兩條路徑：一條經步驟③，加入Mg，得到B；另一條經步驟④，加入C、$\\mathrm{Cl_2}$，得到$\\mathrm{BCl_3}$，再經步驟⑤，加入$\\mathrm{H_2}$，在1000℃下得到B。",
+         "file": "data/exams/figures-science/ast-chem-114/f19a.png",
+         "width": 806,
+         "height": 875,
+         "source": {
+          "page": 8,
+          "bbox_pt": [
+           180.0,
+           415.0,
+           420.0,
+           668.0
+          ],
+          "mask_pt": [
+           [
+            285.0,
+            650.0,
+            313.5,
+            666.0
+           ]
+          ]
+         }
+        }
+       ],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "mixed",
+   "title": "第貳部分、混合題或非選擇題",
+   "instructions": "本部分共有4題組，選擇題每題2分，非選擇題配分標於題末。限在答題卷標示題號的作答區內作答。\n選擇題與「非選擇題作圖部分」使用2B鉛筆作答，更正時以橡皮擦擦拭，切勿使用修正帶（液）。非選擇題請由左而右橫式書寫，作答時必須寫出計算過程或理由，否則將酌予扣分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": "20-22題為題組",
+     "stem": "某生量測三個鹼土族金屬的氫氧化合物之溶解度，方法如下：\n（1）取適量氫氧化合物置於錐形瓶中，加入蒸餾水後攪拌一天，然後靜置一天\n（2）由（1）的錐形瓶中取適當量的溶液，置於另一個錐形瓶中，以0.0020 M HCl的標準溶液滴定。實驗結果如表2所示：\n[[TABLE:1]]",
+     "figures": [],
+     "tables": [
+      {
+       "id": "t1",
+       "caption": "表2",
+       "kind": "data",
+       "header_rows": 1,
+       "rows": [
+        [
+         "化合物",
+         "式量",
+         "取用體積（mL）",
+         "標準酸滴定用量（mL）"
+        ],
+        [
+         "$\\mathrm{Mg(OH)_2}$",
+         "58.3",
+         "50.0",
+         "8.12"
+        ],
+        [
+         "$\\mathrm{Ca(OH)_2}$",
+         "74.1",
+         "1.00",
+         "24.41"
+        ],
+        [
+         "$\\mathrm{Sr(OH)_2}$",
+         "121.6",
+         "0.500",
+         "34.87"
+        ]
+       ]
+      }
+     ],
+     "items": [
+      {
+       "no": 20,
+       "label": "20",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於此實驗的步驟，下列敘述哪些正確？（多選）",
+       "options": {
+        "A": "步驟（1）應將瓶口用軟木塞蓋緊",
+        "B": "步驟（1）靜置的目的是讓懸浮的固體顆粒沉積",
+        "C": "此實驗操作溶液溫度需要記錄",
+        "D": "步驟（2）應使用適當大小的量筒，取用準確體積的溶液",
+        "E": "步驟（2）若改用0.020 M HCl的標準溶液滴定，則可得到更精確的數據"
+       },
+       "answer": [
+        "A",
+        "B",
+        "C"
+       ],
+       "select_count": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_lab",
+         "chem_solutions",
+         "chem_acid_base"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 21,
+       "label": "21",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於表2的結果，下列敘述哪些正確？（多選）",
+       "options": {
+        "A": "氫氧化鎂的溶解度最小",
+        "B": "溶解度較大者，其溶解速率較快",
+        "C": "當飽和溶液生成後，固體粒子的溶解與沉澱達平衡狀態",
+        "D": "根據此實驗的步驟與方法，亦可用來量測鹼金族金屬氫氧化物的溶解度",
+        "E": "若欲測定$\\mathrm{Ba(OH)_2}$的溶解度，則應取用50.0 mL飽和溶液"
+       },
+       "answer": [
+        "A",
+        "C",
+        "D"
+       ],
+       "select_count": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_solutions",
+         "chem_equilibrium",
+         "chem_acid_base"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 22,
+       "label": "22",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "根據此實驗結果，計算氫氧化鈣的溶解度（M）。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_solutions"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "calculate"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": "23-25題為題組",
+     "stem": "在混合溶液中，不同種類分子的分子間作用力差距，會影響溶液偏離理想性質的幅度。圖10是在1大氣壓下，環己烷-乙醇混合溶液所測得的沸點對乙醇莫耳分率數值（$X$）的曲線。回答下列問題：\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g23a",
+       "label": "圖10",
+       "kind": "chart",
+       "alt": "環己烷-乙醇混合溶液的沸點對乙醇莫耳分率的曲線圖。橫軸為乙醇莫耳分率（$X$），0.0到1.0；縱軸為沸點（℃），60到90。曲線呈U形，兩端高、中間低。實驗點約為：$X=0$時79.6℃、0.03時72℃、0.28時64.0℃、0.43時63.6℃、0.58時63.7℃、0.72時64.9℃、0.92時69.8℃、0.98時73℃、$X=1.0$時78℃。",
+       "file": "data/exams/figures-science/ast-chem-114/g23a.png",
+       "width": 889,
+       "height": 752,
+       "source": {
+        "page": 10,
+        "bbox_pt": [
+         167.5,
+         172.5,
+         434.0,
+         391.0
+        ]
+       },
+       "rights_check": true
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 23,
+       "label": "23",
+       "type": "multi",
+       "field": "chemistry",
+       "stem": "關於環己烷-乙醇混合溶液的敘述，哪些正確？（多選）",
+       "options": {
+        "A": "$X=0.5$的環己烷-乙醇混合溶液沸點約為64℃",
+        "B": "將0.5 L環己烷與0.5 L乙醇混合後，溶液總體積大於1.0 L",
+        "C": "環己烷與乙醇混合為放熱反應",
+        "D": "環己烷分子間作用力大於乙醇分子間作用力",
+        "E": "環己烷分子與乙醇分子之間主要以偶極-偶極力互相吸引"
+       },
+       "answer": [
+        "A",
+        "B",
+        "D"
+       ],
+       "select_count": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_solutions",
+         "chem_bonding"
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 24,
+       "label": "24",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "下列三種液體甲、乙與丙在60℃時，蒸氣壓大小順序為何？用「＜」的符號寫出從小到大的順序。（2分）\n甲：純乙醇\n乙：純環己烷\n丙：0.5 mol環己烷＋0.5 mol乙醇",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_solutions",
+         "chem_states"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 25,
+       "label": "25",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "$X=0.9$的環己烷-乙醇混合溶液，其沸點比純乙醇的沸點明顯降低，寫出其主要原因。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_solutions",
+         "chem_bonding"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": "26-28題為題組",
+     "stem": "化合物甲為雌激素，化合物乙、丙、丁亦具有類似的作用，會干擾內分泌系統的正常運作，稱為環境荷爾蒙，結構如圖11所示。\n[[FIG:1]]",
+     "figures": [
+      {
+       "id": "g26a",
+       "label": "圖11",
+       "kind": "structure",
+       "alt": "四個化合物的鍵線結構式。甲：四個稠合的碳環，最左邊是環內單鍵與雙鍵交替的六碳環，環上接一個HO；中間兩個六元環和最右邊的五元環都是單鍵，五元環上接一個OH，五元環與六元環的交接處接一個甲基。乙：一個環內單鍵與雙鍵交替的六碳環，上方的碳接OH，正下方相對的碳接一條分枝的飽和碳鏈；與環相接的碳，一邊接$\\mathrm{CH(CH_3)_2}$，另一邊接$\\mathrm{CH(CH_3)CH_2CH_2CH_3}$。丙：中央的碳接兩個$\\mathrm{CH_3}$和兩個環內單鍵與雙鍵交替的六碳環，每個環在中央碳的相對位置各接一個OH。丁：中央是一個碳碳雙鍵，雙鍵的兩個碳各接一個$\\mathrm{CH_2CH_3}$和一個環內單鍵與雙鍵交替的六碳環，兩個環在雙鍵的異側，每個環在相對位置各接一個OH。",
+       "file": "data/exams/figures-science/ast-chem-114/g26a.png",
+       "width": 1000,
+       "height": 235,
+       "source": {
+        "page": 11,
+        "bbox_pt": [
+         85.0,
+         152.5,
+         530.0,
+         256.0
+        ]
+       }
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 26,
+       "label": "26",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "比較化合物甲～丁的分子結構，推測其關鍵的結構是何種官能基團，寫出此官能基的中文名稱及畫出其結構。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill",
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 27,
+       "label": "27",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "式3為工業上合成化合物丙的方法，$a$-$d$為反應式的平衡係數。寫出$a:b:c:d$的最小整數比。（2分）\n[[FIG:1]]",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_stoichiometry",
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [
+        {
+         "id": "f27a",
+         "label": "式（3）",
+         "kind": "structure",
+         "alt": "反應式。箭頭左邊為$a\\ \\mathrm{C_6H_5OH}+b\\ \\mathrm{C_3H_6O}$，箭頭右邊為$c$個化合物丙，加上$d\\ \\mathrm{H_2O}$。化合物丙以鍵線結構式畫出，與圖11的丙相同：中央的碳接兩個$\\mathrm{CH_3}$和兩個環內單鍵與雙鍵交替的六碳環，每個環在中央碳的相對位置接一個OH。",
+         "file": "data/exams/figures-science/ast-chem-114/f27a.png",
+         "width": 1000,
+         "height": 140,
+         "source": {
+          "page": 11,
+          "bbox_pt": [
+           89.0,
+           406.0,
+           417.5,
+           457.5
+          ]
+         }
+        }
+       ],
+       "tables": []
+      },
+      {
+       "no": 28,
+       "label": "28",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "畫出式3反應中$\\mathrm{C_3H_6O}$的結構式（包含所有原子）。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_organic"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": true,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "draw"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    },
+    {
+     "id": "s3g4",
+     "group_label": "29-31題為題組",
+     "stem": "果膠為一種水溶性的高分子聚合物，結構中含有大量的羥（-OH）、羧（-COOH）與酯（$\\text{-}\\mathrm{COOCH_3}$）官能基，如圖12所示。果膠亦為一種高分子電解質，其結構單元上含有能解離的官能基團。\n[[FIG:1]]\n小芬取0.2克果膠，置入15 mL的濃度0.1 M HCl水溶液，混合均勻後維持緩慢攪拌溶液，同時將0.1 M的NaOH水溶液慢慢滴入，量測和記錄該溶液的導電度及pH值。實驗結果如圖13所示。X軸代表所加入的NaOH體積，Y軸左側為導電度（方形□數據），Y軸右側為pH值（空心圓○數據）的變化。回答下列問題。\n[[FIG:2]]",
+     "figures": [
+      {
+       "id": "g29a",
+       "label": "圖12",
+       "kind": "structure",
+       "alt": "果膠的部分結構，畫出五個含一個O的六元環，相鄰的環之間以O相連，左右兩端以虛線表示繼續延伸。每個環上接兩個OH和一個COX。圖下方註明X為OH或$\\mathrm{OCH_3}$。",
+       "file": "data/exams/figures-science/ast-chem-114/g29a.png",
+       "width": 1000,
+       "height": 277,
+       "source": {
+        "page": 12,
+        "bbox_pt": [
+         140.0,
+         175.0,
+         490.0,
+         275.0
+        ]
+       }
+      },
+      {
+       "id": "g29b",
+       "label": "圖13",
+       "kind": "chart",
+       "alt": "導電度與pH值隨NaOH體積變化的圖。橫軸為NaOH的體積（mL），0到30；左側縱軸為導電度（$\\mathrm{\\mu S/cm}$），刻度500到2500；右側縱軸為pH，刻度2到12。兩條垂直虛線在約13.9 mL與約18.4 mL處，把圖分成區域Ⅰ、Ⅱ、Ⅲ。導電度（方形）：從約2450直線下降，5 mL時約1940，10 mL時約1330，到區域Ⅰ與Ⅱ的交界約為930；在區域Ⅱ大致維持水平，約910；在區域Ⅲ直線上升，20 mL時約1090，25 mL時約1570，27.6 mL時約1870。pH值（空心圓）：從約2.3緩慢上升，5 mL時約2.5，10 mL時約2.8，14 mL時約3.5，15 mL時約4.0，16 mL時約4.2，17 mL時約4.8，18 mL時約6.2，之後急遽上升，18.5 mL時約9.7，20 mL時約10.8，27.6 mL時約11.6。",
+       "file": "data/exams/figures-science/ast-chem-114/g29b.png",
+       "width": 1000,
+       "height": 602,
+       "source": {
+        "page": 12,
+        "bbox_pt": [
+         110.0,
+         406.0,
+         490.0,
+         630.0
+        ]
+       },
+       "rights_check": true
+      }
+     ],
+     "tables": [],
+     "items": [
+      {
+       "no": 29,
+       "label": "29",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "寫出圖13中，區域I所發生的主要化學反應式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_acid_base"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "formula"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 30,
+       "label": "30",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "根據圖13中pH值變化，判斷寫出果膠的$\\mathrm{p}K_\\mathrm{a}$應約為多少？（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_acid_base"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "fill"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      },
+      {
+       "no": 31,
+       "label": "31",
+       "type": "constructed",
+       "field": "chemistry",
+       "stem": "在區域II的範圍內，所消耗的NaOH體積約為3.9 mL。若更換另一種果膠樣品，實驗操作不變的情況下，區域II所消耗的NaOH體積變為4.1 mL，試用官能基與其數量說明新樣品與原樣品在結構上有何差異？（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "tags": {
+        "units": [
+         "chem_acid_base",
+         "chem_biopolymer"
+        ]
+       },
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false,
+        "sheet_only": false,
+        "parts": [
+         {
+          "label": null,
+          "points": 2,
+          "response": [
+           "explain"
+          ]
+         }
+        ]
+       },
+       "figures": [],
+       "tables": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "extraction": {
+  "method": "看題本影像逐題轉錄，再由 tools/import_science_exam.py 整理結構、填入官方選擇題答案並裁圖",
+  "corrections": [],
+  "pages_checked": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "reviewed": true
+ }
+}

@@ -7,6 +7,8 @@
  *   - 多選：n 個選項各自判定；全對得全分，答錯 k 個得 points × (n − 2k)/n，低於 0 或全部未作答以 0 計。
  *     n 是該題的選項數（多數是 5，學測有 6 個選項的題目）。
  *   - 非選擇題（constructed）：不自動給分，只列配分。
+ *   - 101–110（指定科目考試，curriculum 是 'pre108'）：多選印的是「答錯 1 個得幾分」，每題都是 5 個選項，數值和上面的公式相同。
+ *     官方公布無答案的題目一律給分，好幾種答案都給分的取最有利的一種（item.grading）。
  *
  * 作答值（ScienceAnswer）：單選 "C"；多選 ["B","E"]；非選擇題不存作答。
  * 前端拿到的檔案會去掉 sources、extraction、圖的 PDF 座標；函式的參數只要求用得到的欄位，兩種檔案都能直接傳進來。
@@ -181,8 +183,18 @@ export interface ScienceConstructedPart {
   response: ScienceResponse[];
 }
 
+export interface ScienceGrading {
+  /** 官方公布本題無答案，所有人都得分；這時 answer 是 null。 */
+  void?: true;
+  /** 好幾種答案都給全分；第一種和 answer 相同。 */
+  accepted?: (string | string[])[];
+  /** 官方說明的摘要，畫面要顯示。 */
+  note: string;
+}
+
 export interface ScienceItem {
   no: number;
+  /** 顯示用的題號，也是作答的鍵。多半等於 no；101–110 的非選擇題是大題與子題（「一、2」），no 接在選擇題後面。 */
   label: string;
   type: ScienceItemType;
   field: ScienceField;
@@ -195,6 +207,10 @@ export interface ScienceItem {
   select_count?: number | null;
   /** 單選 "C"；多選 ["B","E"]（依字母順序）；非選擇題 null。 */
   answer: string | string[] | null;
+  /** 官方特別公布的給分方式；一般題目沒有這個欄位。 */
+  grading?: ScienceGrading;
+  /** 只有 101–110 的考卷有：現行（108）課程沒有教的理由。依主題挑歷屆題時要略過，見 scienceInSyllabus()。 */
+  out_of_syllabus?: string;
   points: number;
   /** 單元代號；第一個屬於 field，其餘可以跨領域。 */
   tags: { units: string[] };
@@ -248,7 +264,10 @@ export interface SciencePaperBase {
   subject: ScienceSubject;
   /** 學年度（民國年）。 */
   year: number;
+  /** regular；makeup＝補考（109r，year 同樣是 109，要靠 id 分辨）。 */
   session: string;
+  /** 'pre108'＝110 學年度以前的舊課程考卷；111 起沒有這個欄位。 */
+  curriculum?: string;
   title: string;
   time_minutes: number;
   full_score: number;
@@ -317,9 +336,23 @@ export function isScienceItem(v: unknown): v is ScienceItem {
   }
   if (!isObject(v.options) || !Object.values(v.options).every((o) => typeof o === 'string')) return false;
   if (v.options_figures !== undefined && !(isObject(v.options_figures) && Object.values(v.options_figures).every(isScienceFigure))) return false;
+  if (v.out_of_syllabus !== undefined && typeof v.out_of_syllabus !== 'string') return false;
   const options = v.options;
-  if (v.type === 'single') return typeof v.answer === 'string' && Object.hasOwn(options, v.answer);
-  return v.type === 'multi' && Array.isArray(v.answer) && v.answer.length > 0 && v.answer.every((a) => typeof a === 'string' && Object.hasOwn(options, a));
+  const fits = (a: unknown): boolean =>
+    v.type === 'single'
+      ? typeof a === 'string' && Object.hasOwn(options, a)
+      : v.type === 'multi' && Array.isArray(a) && a.length > 0 && a.every((x) => typeof x === 'string' && Object.hasOwn(options, x));
+  if (v.grading !== undefined) {
+    if (!isObject(v.grading) || typeof v.grading.note !== 'string') return false;
+    if (v.grading.void === true) return v.answer === null && (v.type === 'single' || v.type === 'multi');
+    if (!Array.isArray(v.grading.accepted) || !v.grading.accepted.every(fits)) return false;
+  }
+  return fits(v.answer);
+}
+
+/** 現行課程學得到的題目。依主題挑歷屆題、單元統計與推薦題目都要先用這個篩過。 */
+export function scienceInSyllabus(item: Pick<ScienceItem, 'out_of_syllabus'>): boolean {
+  return item.out_of_syllabus === undefined;
 }
 
 export function isSciencePaper(v: unknown): v is SciencePaperBase {
@@ -368,10 +401,11 @@ export function scienceCorrectRate(item: { stats?: ScienceItemStats | null }): n
   return typeof item.stats?.P === 'number' ? item.stats.P : null;
 }
 
-/** 正確答案的顯示文字：單選 "(C)"、多選 "(B)(E)"；非選擇題 null。 */
-export function scienceAnswerText(item: Pick<ScienceItem, 'answer'>): string | null {
+/** 正確答案的顯示文字：單選 "(C)"、多選 "(B)(E)"；好幾種都給分是 "(A)或(B)"；無答案是「無答案，一律給分」；非選擇題 null。 */
+export function scienceAnswerText(item: Pick<ScienceItem, 'answer' | 'grading'>): string | null {
+  if (item.grading?.void) return '無答案，一律給分';
   if (item.answer === null) return null;
-  return (typeof item.answer === 'string' ? [item.answer] : item.answer).map((a) => `(${a})`).join('');
+  return (item.grading?.accepted ?? [item.answer]).map((answer) => (typeof answer === 'string' ? [answer] : answer).map((a) => `(${a})`).join('')).join('或');
 }
 
 // ---------------------------------------------------------------------------
@@ -484,10 +518,42 @@ export function gradeScienceMulti(item: Pick<ScienceItem, 'answer' | 'points' | 
   return { kind: 'auto', max: item.points, earned, status: wrong === 0 ? 'correct' : earned > 0 ? 'partial' : 'wrong', wrong };
 }
 
-/** 非選擇題一律回傳 manual，不自動給分。 */
-export function gradeScienceItem(item: Pick<ScienceItem, 'type' | 'answer' | 'points' | 'options'>, answer: ScienceAnswer | null | undefined): ScienceOutcome {
+/**
+ * 非選擇題一律回傳 manual，不自動給分。
+ * 官方公布無答案的題目，沒作答也得全分；好幾種答案都給分時，取得分最高的一種（同分取先列的）。
+ */
+export function gradeScienceItem(item: Pick<ScienceItem, 'type' | 'answer' | 'points' | 'options' | 'grading'>, answer: ScienceAnswer | null | undefined): ScienceOutcome {
   if (item.type === 'constructed') return { kind: 'manual', max: item.points };
-  return item.type === 'multi' ? gradeScienceMulti(item, answer) : gradeScienceSingle(item, answer);
+  if (item.grading?.void) return { kind: 'auto', max: item.points, earned: item.points, status: 'correct', wrong: null };
+  const grade = item.type === 'multi' ? gradeScienceMulti : gradeScienceSingle;
+  return (item.grading?.accepted ?? [item.answer])
+    .map((a) => grade({ answer: a, points: item.points, options: item.options }, answer))
+    .reduce((best, x) => (x.earned > best.earned ? x : best));
+}
+
+export type ScienceOptionMark = 'correct' | 'wrong' | 'missed' | 'neutral' | 'also';
+
+/**
+ * 看答案後每個選項怎麼標，和計分用同一個答案：好幾種答案都給分時，照得分最高的那一種。
+ *   also     單選有兩個答案都給分，學生選了另一個：這個也給分。
+ *   neutral  不是答案也沒選；官方公布無答案的題目，選了哪一個都不標對錯。
+ */
+export function scienceOptionMark(item: Pick<ScienceItem, 'type' | 'answer' | 'points' | 'options' | 'grading'>, answer: ScienceAnswer | null | undefined, letter: string): ScienceOptionMark {
+  if (item.answer === null || item.type === 'constructed') return 'neutral';
+  const chosen = (typeof answer === 'string' ? [answer] : (answer ?? [])).includes(letter);
+  const accepted = item.grading?.accepted ?? [item.answer];
+  if (item.type === 'single') {
+    if (!accepted.includes(letter)) return chosen ? 'wrong' : 'neutral';
+    if (chosen) return 'correct';
+    return typeof answer === 'string' && accepted.includes(answer) ? 'also' : 'missed';
+  }
+  const earned = (a: string | readonly string[]): number => {
+    const o = gradeScienceMulti({ answer: a as string[], points: item.points, options: item.options }, answer);
+    return o.kind === 'auto' ? o.earned : 0;
+  };
+  const best = accepted.reduce((x, y) => (earned(y) > earned(x) ? y : x));
+  if (best.includes(letter)) return chosen ? 'correct' : 'missed';
+  return chosen ? 'wrong' : 'neutral';
 }
 
 export interface ScienceTally {
@@ -512,7 +578,10 @@ export interface SciencePaperScore extends ScienceTally {
 
 const emptyTally = (): ScienceTally => ({ earned: 0, autoMax: 0, correctCount: 0, autoCount: 0, answeredCount: 0 });
 
-/** 整份卷子。answers 的鍵是題號（item.label）。 */
+/**
+ * 整份卷子。answers 的鍵是題號（item.label）。
+ * 官方公布無答案的題目計入總分與總題數，但不計入領域與單元統計（那不代表學生會這個單元）。
+ */
 export function scoreSciencePaper(paper: Pick<SciencePaperBase, 'sections'>, answers: Readonly<Record<string, ScienceAnswer>>): SciencePaperScore {
   const total = emptyTally();
   const fields: Partial<Record<ScienceField, ScienceTally>> = {};
@@ -526,7 +595,8 @@ export function scoreSciencePaper(paper: Pick<SciencePaperBase, 'sections'>, ans
       manualMax += outcome.max;
       continue;
     }
-    for (const t of [total, (fields[item.field] ??= emptyTally()), ...item.tags.units.map((u) => (units[u] ??= emptyTally()))]) {
+    const tallies = item.grading?.void ? [total] : [total, (fields[item.field] ??= emptyTally()), ...item.tags.units.map((u) => (units[u] ??= emptyTally()))];
+    for (const t of tallies) {
       t.autoCount += 1;
       t.autoMax += outcome.max;
       t.earned = round2(t.earned + outcome.earned);
@@ -572,8 +642,12 @@ export interface ScienceSolution {
   /** 常見錯誤；沒有值得提醒的是 null。 */
   common_mistake: string | null;
   difficulty: { level: ScienceDifficultyLevel; official_p: number | null; basis: '官方答對率' | '本站估計' };
-  check: { official: string | null; solver_a: string; solver_b: string; agree: boolean };
+  /** verified 只會是 false：這題不能寫「已獨立驗算」（解題者事先看過結論，或沒看過答案的人都沒解出官方答案）。 */
+  /** official：「C」「BE」；好幾種答案都給分是「A|B」，官方公布無答案是「*」；非選擇題 null。 */
+  check: { official: string | null; solver_a: string; solver_b: string; agree: boolean; verified?: false };
   flags: { severity: 'resolved' | 'owner_review'; detail: string }[];
+  /** 有爭議的選項代號（由小到大），頁面要在題目旁說明；沒有爭議時沒有這個欄位。計分照官方答案。 */
+  disputed?: string[];
 }
 
 export interface ScienceSolutionFile {
@@ -603,6 +677,7 @@ export function isScienceSolutionFile(v: unknown): v is ScienceSolutionFile {
         isObject(s.check) &&
         typeof s.check.agree === 'boolean' &&
         Array.isArray(s.flags) &&
+        (s.disputed === undefined || (isObject(s.options) && Array.isArray(s.disputed) && s.disputed.length > 0 && s.disputed.every((k) => typeof k === 'string' && Object.hasOwn(s.options as object, k)))) &&
         (s.type === 'constructed'
           ? s.options === null &&
             Array.isArray(s.parts) &&

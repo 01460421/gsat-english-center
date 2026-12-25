@@ -3,7 +3,7 @@
  *
  * 資料檔（scripts/build-data.mjs → scripts/lib/math-data.mjs 產生，來源是 data/exams/parsed-math/*.json）：
  *   /data/math/index.json            MathIndex      每份卷子的摘要（列表用）
- *   /data/math/units.json            MathUnitIndex  每一題的單元、答對率、難度（依單元練習用）
+ *   /data/math/units.json            MathUnitIndex  每一題的主題、答對率、難度（依主題挑歷屆題用）
  *   /data/math/{id}.json             MathPaper      一份卷子（gsat-math-exam/v1，去掉 sources、extraction；圖的 file 是相對 /data/ 的網址）
  *   /data/math/solutions/{id}.json   MathSolutions  本站詳解（沒有詳解的題目不在 items 裡，畫面顯示「詳解準備中」）
  *   /data/math/figures/{id}/*.png    圖檔
@@ -141,9 +141,9 @@ export function mathFigureUrl(file: string): string {
 
 const SHORT_NAMES: Record<MathSubject, string> = { math_a: '數A', math_b: '數B', math: '學測數學', ast_math_a: '數甲', ast_math_b: '數乙' };
 
-/** 卷子的短名稱：「115 數A」「105 學測數學」「115 數甲」。 */
+/** 卷子的短名稱：「115 數A」「105 學測數學」「115 數甲」；101–110 的數學甲、數學乙是指定科目考試：「105 指考數甲」。 */
 export function mathShortName(p: Pick<MathPaperSummary, 'year' | 'subject'>): string {
-  return `${p.year} ${SHORT_NAMES[p.subject]}`;
+  return `${p.year} ${mathExamKind(p.subject) === 'ast' && p.year <= 110 ? '指考' : ''}${SHORT_NAMES[p.subject]}`;
 }
 
 /** 卷子是哪一種考試的數學（頁面標題用）：學測數學、分科測驗數學。 */

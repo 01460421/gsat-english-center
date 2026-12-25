@@ -1,0 +1,772 @@
+{
+ "schema": "gsat-unit-review/v1",
+ "subject": "mb",
+ "unit": "vector_ratio",
+ "overview": "這個單元學兩套互相幫忙的工具。平面向量把「往哪裡走、走多遠」寫成數對，點的位置、夾角、垂直、最短距離都能用計算解決；比例則處理放大縮小、相似形、地圖，以及怎麼把立體景物畫在平面上。兩套工具在單點透視會合：同一排柱子畫出來，其實就是同一個向量乘上不同的倍數。",
+ "exam_focus": "看過 111–115 年數學B試卷後的整理：(1) 向量每年都出現。求終點與象限（111 年第 4 題）、內積正負與夾角（111 年第 11 題）、由長度求內積（111 年第 14 題）、由轉彎角度求內積（112 年第 15 題）、長度最大值（113 年第 4 題）、拆向量（113 年第 15 題）、係數範圍（114 年第 9 題）、向量旋轉 $90^\\circ$（115 年第 20 題）都考過。115 年第 18–20 題先求中垂線與旋轉中心，再把另一點繞同一個中心旋轉，可用例題 8 練習；112 年第 16 題的摺紙（答對率約 16%）用例題 9 練習。數字不大，難在看懂向量在圖上的意思。(2) 比例多半放在情境裡：113 年第 6 題是大樓燈飾的相似三角形。(3) 單點透視考過 111 年第 7 題、112 年第 18–20 題、114 年第 7 題、115 年第 17 題，答對率依序約 27%、56%（112 年第 18 題）、23%、3%，多半偏難。題目會把需要的規則寫在題幹裡，考的是能不能照規則畫線、算比例。 115 年第 17 題還把空間坐標和透視合在一起，關鍵是同一深度的點往消失點走的比例相同，可以用例題 7 練習。",
+ "prerequisites": [
+  "會算坐標平面上兩點的距離與中點",
+  "會解二元一次聯立方程式",
+  "會由兩點寫出直線方程式，並求兩直線的交點（見「直線與不等式」）",
+  "記得 $30^\\circ,45^\\circ,60^\\circ,90^\\circ,120^\\circ$ 的餘弦值（見「三角與週期模型」）",
+  "會用國中學過的相似三角形列比例式",
+  "會化簡根式，例如 $\\sqrt{40}=2\\sqrt{10}$（見「數與式」）"
+ ],
+ "skills": [
+  {
+   "id": "vec_basic",
+   "name": "向量的坐標、長度與方向"
+  },
+  {
+   "id": "vec_ops",
+   "name": "向量加減、係數積與拆向量"
+  },
+  {
+   "id": "section",
+   "name": "分點公式與重心"
+  },
+  {
+   "id": "lin_comb",
+   "name": "線性組合與三點共線"
+  },
+  {
+   "id": "coef_region",
+   "name": "係數範圍與區域"
+  },
+  {
+   "id": "dot",
+   "name": "內積與夾角"
+  },
+  {
+   "id": "perp_para",
+   "name": "向量的垂直與平行"
+  },
+  {
+   "id": "proj",
+   "name": "正射影與最短距離"
+  },
+  {
+   "id": "length_sq",
+   "name": "長度平方與最大最小值"
+  },
+  {
+   "id": "similar",
+   "name": "相似形與比例線段"
+  },
+  {
+   "id": "perspective",
+   "name": "單點透視與消失點"
+  },
+  {
+   "id": "scale",
+   "name": "設計與地圖中的比例"
+  }
+ ],
+ "key_points": [
+  {
+   "title": "向量只記「走多少」，不記「在哪裡」",
+   "body": "從 $A(x_1,y_1)$ 走到 $B(x_2,y_2)$ 的向量是 $\\overrightarrow{AB}=(x_2-x_1,\\ y_2-y_1)$：終點減起點。長度是 $|\\overrightarrow{AB}|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。",
+   "points": [
+    "坐標 $(3,2)$ 是一個位置；向量 $(3,2)$ 是「右 3、上 2」，從哪裡出發都可以。",
+    "已知起點與向量求終點：終點＝起點＋向量。已知終點求起點：起點＝終點－向量。",
+    "兩個向量相等，代表長度與方向都相同，位置可以不同。所以 $\\overrightarrow{AB}=\\overrightarrow{DC}$ 時，$ABCD$ 是平行四邊形（四點不共線）。",
+    "與 $\\vec{a}$ 同方向、長度為 1 的向量是 $\\dfrac{\\vec{a}}{|\\vec{a}|}$。",
+    "$(0,0)$ 叫零向量，記作 $\\vec{0}$，長度是 0，沒有固定的方向。單位向量、夾角、垂直的公式用到它時都要另外討論。"
+   ],
+   "skill": "vec_basic",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "拆向量：中間插一點，頭尾要接起來",
+   "body": "$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{BC}$。中間的點可以自己選，只要前一段的終點是後一段的起點。",
+   "points": [
+    "加減與係數積都是對應坐標各算各的：$(a_1,a_2)\\pm(b_1,b_2)=(a_1\\pm b_1,\\ a_2\\pm b_2)$，$k(a_1,a_2)=(ka_1,ka_2)$。$k>0$ 時方向不變，$k<0$ 時方向相反，長度變成 $|k|$ 倍。",
+    "相減的寫法：$\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}$，起點都是 $O$，後面的減前面的。",
+    "方向反過來就變號：$\\overrightarrow{BA}=-\\overrightarrow{AB}$。",
+    "遇到「用 $\\overrightarrow{AB},\\overrightarrow{AC}$ 表示某向量」，把每一段都拆成從 $A$ 出發，再整理係數。",
+    "要找平分夾角的方向：先把兩個向量都除以自己的長度，再相加。等長的兩邊圍成菱形，對角線才會平分角；直接相加通常會偏向較長的那個。"
+   ],
+   "skill": "vec_ops",
+   "figure": {
+    "src": "figures/vector_ratio/r_split.svg",
+    "alt": "從 A 到 B、再從 B 到 C 的兩個向量，與從 A 直接到 C 的向量"
+   },
+   "table": null
+  },
+  {
+   "title": "分點公式：離誰近，誰的係數大",
+   "body": "$P$ 在 $\\overline{AB}$ 上且 $\\overline{AP}:\\overline{PB}=m:n$ 時，$\\overrightarrow{OP}=\\dfrac{n\\,\\overrightarrow{OA}+m\\,\\overrightarrow{OB}}{m+n}$。比例要「交叉」乘。",
+   "points": [
+    "檢查方法：若 $m$ 比 $n$ 小，$P$ 靠近 $A$，$\\overrightarrow{OA}$ 的係數 $\\dfrac{n}{m+n}$ 就要比較大。",
+    "不想背公式時：$\\overrightarrow{OP}=\\overrightarrow{OA}+\\dfrac{m}{m+n}\\overrightarrow{AB}$，從 $A$ 出發走全長的 $\\dfrac{m}{m+n}$。",
+    "中點是 $m=n$ 的情形，兩個係數都是 $\\dfrac12$。",
+    "$\\triangle ABC$ 的重心 $G$ 是三頂點坐標的平均；$G$ 把每條中線分成 $2:1$，靠頂點的一段較長。"
+   ],
+   "skill": "section",
+   "figure": {
+    "src": "figures/vector_ratio/r_section.svg",
+    "alt": "三角形 OAB 中，P 在線段 AB 上，AP 標示 m、PB 標示 n，並畫出向量 OA、OB、OP"
+   },
+   "table": null
+  },
+  {
+   "title": "線性組合：把目標拆成兩個方向",
+   "body": "$\\vec{a},\\vec{b}$ 不平行且都不是零向量時，平面上每個向量都能寫成 $x\\vec{a}+y\\vec{b}$，而且 $x,y$ 只有一組。",
+   "points": [
+    "用坐標求係數：左右兩邊的 $x$ 坐標、$y$ 坐標分別相等，解二元一次聯立方程式。",
+    "用圖求係數：過終點作兩條分別平行 $\\vec{a},\\vec{b}$ 的線，看各走了幾倍；反方向就是負的。",
+    "同一個向量若有兩種寫法 $x\\vec{a}+y\\vec{b}=s\\vec{a}+t\\vec{b}$，可以比較係數得到 $x=s$、$y=t$。前提是兩向量不平行。"
+   ],
+   "skill": "lin_comb",
+   "figure": {
+    "src": "figures/vector_ratio/r_combo.svg",
+    "alt": "以向量 OA、OB 畫出的斜格子，P 點由 2 倍 OA 加 3 倍 OB 得到"
+   },
+   "table": null
+  },
+  {
+   "title": "三點共線：係數和等於 1",
+   "body": "設 $O,A,B$ 不共線，$\\overrightarrow{OP}=x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$。$P$ 在直線 $AB$ 上，等同於 $x+y=1$。",
+   "points": [
+    "$x,y$ 都不是負數時，$P$ 在線段 $\\overline{AB}$ 上；有一個是負的，$P$ 在線段的延長線上。",
+    "求兩線交點的標準做法：設 $\\overrightarrow{AP}=t\\,\\overrightarrow{AD}$，改寫成與另一條線有關的兩個向量，再令係數和等於 1。",
+    "檢查 $A,B,C$ 是否共線，也可以看 $\\overrightarrow{AB}$ 與 $\\overrightarrow{AC}$ 是否平行。"
+   ],
+   "skill": "lin_comb",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "係數範圍畫出來是一塊區域",
+   "body": "$\\overrightarrow{OP}=x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$，$x,y$ 的範圍決定 $P$ 可以在哪裡。先找角落的點，再連起來。",
+   "points": [
+    "$0\\le x\\le1$、$0\\le y\\le1$：以 $\\overrightarrow{OA},\\overrightarrow{OB}$ 為鄰邊的平行四邊形（含內部）。",
+    "$x\\ge0$、$y\\ge0$、$x+y\\le1$：$\\triangle OAB$（含內部）。",
+    "$x+y=1$：直線 $AB$；$x+y>1$ 是直線 $AB$ 不含 $O$ 的那一側。",
+    "$x$ 的範圍由 $0\\le x\\le1$ 改成 $0\\le x\\le k$（$k>0$）時，沿 $\\overrightarrow{OA}$ 的邊長變成 $k$ 倍，面積也變成 $k$ 倍。",
+    "求平行四邊形的面積時，可以畫一個外框長方形，再扣掉四周的三角形與長方形。"
+   ],
+   "skill": "coef_region",
+   "figure": {
+    "src": "figures/vector_ratio/r_region.svg",
+    "alt": "三個小圖：平行四邊形區域、三角形區域、通過 A 與 B 的直線，各自標出 x、y 的條件"
+   },
+   "table": null
+  },
+  {
+   "title": "內積：兩種算法，答案一樣",
+   "body": "$\\vec{a}\\cdot\\vec{b}=|\\vec{a}||\\vec{b}|\\cos\\theta$，用坐標算是 $a_1b_1+a_2b_2$。題目給長度與角度就用前者，給坐標就用後者；兩個連起來可以求夾角。",
+   "points": [
+    "內積是一個數，不是向量。",
+    "內積可以分配，係數可以提出來：$\\vec{v}\\cdot(x\\vec{a}+y\\vec{b})=x(\\vec{v}\\cdot\\vec{a})+y(\\vec{v}\\cdot\\vec{b})$。和自己內積就是長度平方：$\\vec{a}\\cdot\\vec{a}=|\\vec{a}|^2$。",
+    "內積不能「約分」：$\\vec{a}\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{c}$ 只表示 $\\vec{a}\\cdot(\\vec{b}-\\vec{c})=0$，不能推得 $\\vec{b}=\\vec{c}$。",
+    "夾角 $\\theta$（$0^\\circ\\le\\theta\\le180^\\circ$）要把兩向量的**起點放在一起**才看得準。在 $\\triangle ABC$ 中，$\\overrightarrow{AB}$ 與 $\\overrightarrow{BC}$ 的夾角是 $180^\\circ-\\angle B$。",
+    "正負號看夾角：銳角（含 $0^\\circ$）為正，直角為 0，鈍角（含 $180^\\circ$）為負。",
+    "知道三角形三邊：$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{\\overline{AB}^2+\\overline{AC}^2-\\overline{BC}^2}{2}$，這就是餘弦定理。"
+   ],
+   "skill": "dot",
+   "figure": {
+    "src": "figures/vector_ratio/r_dot.svg",
+    "alt": "三組起點相同的向量，夾角分別為銳角、直角、鈍角，下方標出內積的正負"
+   },
+   "table": null
+  },
+  {
+   "title": "垂直看內積，平行看比例",
+   "body": "兩個非零向量 $\\vec{a}=(a_1,a_2)$、$\\vec{b}=(b_1,b_2)$：垂直等同於 $a_1b_1+a_2b_2=0$；平行等同於 $\\vec{b}=k\\vec{a}$，也就是 $a_1b_2=a_2b_1$。",
+   "points": [
+    "把 $(a,b)$ 逆時針轉 $90^\\circ$ 得 $(-b,a)$，順時針轉 $90^\\circ$ 得 $(b,-a)$，長度不變。正方形、旋轉的題目都靠它。",
+    "平行包含同方向（$k>0$）與反方向（$k<0$）。",
+    "$\\vec{a}\\cdot\\vec{b}=0$ 時只能說「垂直，或其中一個是零向量」，不能說其中一個一定是零向量。",
+    "繞著點 $P$（不是原點）轉：先寫 $\\overrightarrow{PA}$，轉完再加回 $P$。$A$ 轉到 $A'$ 時 $\\overline{PA}=\\overline{PA'}$，所以 $P$ 在 $\\overline{AA'}$ 的中垂線上。",
+    "摺紙把 $O$ 摺到 $P$ 時，摺痕就是 $\\overline{OP}$ 的中垂線：通過中點，且與 $\\overrightarrow{OP}$ 垂直。"
+   ],
+   "skill": "perp_para",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "正射影：影子落在另一個向量上",
+   "body": "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影是 $\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\vec{b}$。先算倍數，再乘上 $\\vec{b}$。",
+   "points": [
+    "影子落在誰身上，分母就用誰的長度**平方**。這裡影子落在 $\\vec{b}$ 上，所以是 $|\\vec{b}|^2$，不是 $|\\vec{a}|^2$。",
+    "正射影的長度是 $\\dfrac{|\\vec{a}\\cdot\\vec{b}|}{|\\vec{b}|}$，這裡分母只有一次方，而且要加絕對值。",
+    "點到直線的最近點：從直線上一點 $A$ 出發，把 $\\overrightarrow{AC}$ 投影到直線方向上，加回 $A$ 就是垂足。",
+    "$\\vec{a}$ 減掉正射影，剩下的部分一定和 $\\vec{b}$ 垂直，可以拿來驗算。",
+    "到 $A,B$ 等距離的點 $T$ 在 $\\overline{AB}$ 的中垂線上，$\\overrightarrow{AT}$ 投影到 $\\overrightarrow{AB}$ 剛好是一半，所以 $\\overrightarrow{AT}\\cdot\\overrightarrow{AB}=\\dfrac12\\overline{AB}^2$。"
+   ],
+   "skill": "proj",
+   "figure": {
+    "src": "figures/vector_ratio/r_proj.svg",
+    "alt": "向量 a 由尖端向向量 b 作垂線，垂足與起點之間的向量標示為正射影"
+   },
+   "table": null
+  },
+  {
+   "title": "看到向量長度，先平方",
+   "body": "$|\\vec{a}+\\vec{b}|^2=|\\vec{a}|^2+2\\,\\vec{a}\\cdot\\vec{b}+|\\vec{b}|^2$。長度本身不好算，平方之後就能展開。",
+   "points": [
+    "係數也要平方：$|2\\vec{a}-3\\vec{b}|^2=4|\\vec{a}|^2-12\\,\\vec{a}\\cdot\\vec{b}+9|\\vec{b}|^2$。最後記得開根號。",
+    "$|\\vec{a}+\\vec{b}|$ 介於 $\\big||\\vec{a}|-|\\vec{b}|\\big|$ 與 $|\\vec{a}|+|\\vec{b}|$ 之間；同方向最長，反方向最短。",
+    "$|\\vec{a}+t\\vec{b}|$ 在 $\\vec{a}+t\\vec{b}$ 與 $\\vec{b}$ 垂直時最短，等同於做一次正射影。",
+    "兩個動點在小範圍裡動時，把向量整理成「固定向量＋範圍」，再看尖端可以落在哪個區域。"
+   ],
+   "skill": "length_sq",
+   "figure": null,
+   "table": null
+  },
+  {
+   "title": "相似形：平行線一出現就找比例",
+   "body": "$\\overline{DE}\\parallel\\overline{AB}$ 時，$\\triangle PDE$ 與 $\\triangle PAB$ 相似，$\\dfrac{\\overline{PD}}{\\overline{PA}}=\\dfrac{\\overline{PE}}{\\overline{PB}}=\\dfrac{\\overline{DE}}{\\overline{AB}}$。",
+   "points": [
+    "比例要從**共同頂點 $P$** 量起。用 $\\overline{PD}:\\overline{DA}$ 去算 $\\overline{DE}:\\overline{AB}$ 是最常見的錯。",
+    "梯形兩對角線交於 $E$，上下兩個三角形相似，$\\overline{AE}:\\overline{EC}=\\overline{AB}:\\overline{DC}$。",
+    "長度比 $k$，面積比 $k^2$。",
+    "影子、梯子、看板、投影都可以先畫側面圖，再找平行的兩條線。"
+   ],
+   "skill": "similar",
+   "figure": {
+    "src": "figures/vector_ratio/r_similar.svg",
+    "alt": "左圖三角形 PAB 內有平行底邊的線段 DE；右圖梯形 ABCD 的兩條對角線交於 E"
+   },
+   "table": null
+  },
+  {
+   "title": "單點透視的三條規則",
+   "body": "先認識三個詞：**畫面**像一片立在眼前的玻璃，景物就畫在上面；**深度**是景物離畫面多遠；**地平線**是畫面上和觀看者眼睛同高的水平線。規則有三條：(1) 與畫面平行的線段，方向不變，同一深度的長度比也不變；(2) 往畫面深處去、互相平行的水平線，畫出來會交在地平線上的同一點，叫**消失點**；(3) 直線畫出來仍是直線。",
+   "points": [
+    "等高的柱子沿著往深處的直線排列時，柱頂連線、柱底連線都通過消失點 $V$，畫出的長度和「到 $V$ 的距離」成正比。",
+    "用向量寫：$\\overrightarrow{VA_2}=k\\,\\overrightarrow{VA_1}$、$\\overrightarrow{VB_2}=k\\,\\overrightarrow{VB_1}$，兩個 $k$ 相同，所以 $\\overrightarrow{A_2B_2}=k\\,\\overrightarrow{A_1B_1}$。",
+    "要比較不同位置的實際高度：先用通過 $V$ 的直線把柱子「搬」到同一深度，再比長度。",
+    "快速法（柱底都在同一水平地面）：實際高度與 $\\dfrac{\\text{畫出的長度}}{\\text{柱底到地平線的鉛直距離}}$ 成正比。",
+    "空間題的通用做法：同一深度的點，從最前方往 $V$ 走的比例都相同。例如某一點走了 $\\dfrac14$，同深度的其他點也都走 $\\dfrac14$，用這個比例就能算出畫在哪裡。"
+   ],
+   "skill": "perspective",
+   "figure": {
+    "src": "figures/vector_ratio/r_persp.svg",
+    "alt": "兩排等高柱子往畫面深處排列，柱頂與柱底的連線都交於地平線上的消失點"
+   },
+   "table": null
+  },
+  {
+   "title": "往深處的中點，要用對角線找",
+   "body": "與畫面平行的線段，中點畫出來還是中點；往深處的線段就不是，近的一半會畫得比較長。",
+   "points": [
+    "矩形的對角線交在中心。畫出 $\\overline{A_1B_3}$ 與 $\\overline{A_3B_1}$，交點所在的鉛直線就是正中間那根柱子。",
+    "往深處等間距的柱子，**到消失點距離的倒數**成等差。原因是：畫出的大小和「離眼睛多遠」成反比，也和「到 $V$ 的距離」成正比；實際距離等量增加，倒數就等量增加。例如距離 $12,6,4,3$，倒數是 $\\dfrac1{12},\\dfrac2{12},\\dfrac3{12},\\dfrac4{12}$。",
+    "上面兩招可以互相檢查：用對角線求一次，再用倒數等差驗一次。"
+   ],
+   "skill": "perspective",
+   "figure": {
+    "src": "figures/vector_ratio/r_mid.svg",
+    "alt": "三根等高柱子的透視圖，第一根與第三根的兩條對角線交點落在第二根柱子上"
+   },
+   "table": {
+    "head": [
+     "柱子",
+     "第 1 根",
+     "第 2 根",
+     "第 3 根",
+     "第 4 根"
+    ],
+    "rows": [
+     [
+      "畫面上到消失點的水平距離",
+      "$12$",
+      "$6$",
+      "$4$",
+      "$3$"
+     ],
+     [
+      "距離的倒數",
+      "$\\dfrac1{12}$",
+      "$\\dfrac2{12}$",
+      "$\\dfrac3{12}$",
+      "$\\dfrac4{12}$"
+     ],
+     [
+      "畫出的高度（第 1 根為 6）",
+      "$6$",
+      "$3$",
+      "$2$",
+      "$\\dfrac32$"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "設計與地圖的比例",
+   "body": "長度放大 $k$ 倍，面積就放大 $k^2$ 倍。題目給面積要換回長度時，記得開根號。",
+   "points": [
+    "比例尺 $1:25000$ 表示圖上 1 公分等於實際 25000 公分，也就是 250 公尺；圖上 1 平方公分等於 $250^2$ 平方公尺。",
+    "「裁掉一塊後形狀和原來相同」：設長寬比為 $x:1$，寫出剩下那塊的長寬比，令兩者相等再解方程式。",
+    "兩種常見的比不要混用，各自的由來見下表。"
+   ],
+   "skill": "scale",
+   "figure": null,
+   "table": {
+    "head": [
+     "長寬比",
+     "由來",
+     "方程式",
+     "值"
+    ],
+    "rows": [
+     [
+      "黃金比例",
+      "切掉一個最大的正方形，剩下的長方形和原來相似",
+      "$x^2-x-1=0$",
+      "$\\dfrac{1+\\sqrt5}2\\approx1.618$"
+     ],
+     [
+      "A 系列影印紙",
+      "長邊對折，得到的長方形和原來相似",
+      "$x^2=2$",
+      "$\\sqrt2\\approx1.414$"
+     ]
+    ]
+   }
+  }
+ ],
+ "essentials": [
+  {
+   "term": "兩點決定的向量",
+   "formula": "$\\overrightarrow{AB}=(x_2-x_1,\\ y_2-y_1)$",
+   "meaning": "終點坐標減起點坐標",
+   "condition": "$A(x_1,y_1)$ 是起點、$B(x_2,y_2)$ 是終點"
+  },
+  {
+   "term": "向量的長度",
+   "formula": "$|\\vec{a}|=\\sqrt{a_1^2+a_2^2}$",
+   "meaning": "由畢氏定理得到",
+   "condition": "任何向量都可用；零向量長度為 0"
+  },
+  {
+   "term": "單位向量",
+   "formula": "$\\dfrac{\\vec{a}}{|\\vec{a}|}$",
+   "meaning": "與 $\\vec{a}$ 同方向、長度為 1",
+   "condition": "$\\vec{a}\\ne\\vec{0}$"
+  },
+  {
+   "term": "向量的加減與係數積",
+   "formula": "$x\\vec{a}+y\\vec{b}=(xa_1+yb_1,\\ xa_2+yb_2)$",
+   "meaning": "對應坐標各算各的",
+   "condition": "$x,y$ 是實數，$\\vec{a}=(a_1,a_2)$、$\\vec{b}=(b_1,b_2)$"
+  },
+  {
+   "term": "分點公式",
+   "formula": "$\\overrightarrow{OP}=\\dfrac{n\\,\\overrightarrow{OA}+m\\,\\overrightarrow{OB}}{m+n}$",
+   "meaning": "$P$ 把 $\\overline{AB}$ 分成 $\\overline{AP}:\\overline{PB}=m:n$",
+   "condition": "$P$ 在線段 $\\overline{AB}$ 上（內分）"
+  },
+  {
+   "term": "重心坐標",
+   "formula": "$G=\\dfrac{A+B+C}3$",
+   "meaning": "三個頂點的 $x$ 坐標、$y$ 坐標各自平均",
+   "condition": "這是坐標計算的簡寫；$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec{0}$"
+  },
+  {
+   "term": "三點共線",
+   "formula": "$\\overrightarrow{OP}=x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$，$x+y=1$",
+   "meaning": "$P$ 在直線 $AB$ 上",
+   "condition": "$O,A,B$ 不共線"
+  },
+  {
+   "term": "內積（長度與夾角）",
+   "formula": "$\\vec{a}\\cdot\\vec{b}=|\\vec{a}||\\vec{b}|\\cos\\theta$",
+   "meaning": "$\\theta$ 是兩向量起點放在一起時的夾角",
+   "condition": "兩向量都不是零向量；其中一個是零向量時內積為 0"
+  },
+  {
+   "term": "內積（坐標）",
+   "formula": "$\\vec{a}\\cdot\\vec{b}=a_1b_1+a_2b_2$",
+   "meaning": "對應坐標相乘再相加",
+   "condition": "$\\vec{a}=(a_1,a_2)$、$\\vec{b}=(b_1,b_2)$"
+  },
+  {
+   "term": "內積的分配",
+   "formula": "$\\vec{v}\\cdot(x\\vec{a}+y\\vec{b})=x(\\vec{v}\\cdot\\vec{a})+y(\\vec{v}\\cdot\\vec{b})$",
+   "meaning": "可以展開、可以提出係數",
+   "condition": "不能約分：$\\vec{a}\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{c}$ 不保證 $\\vec{b}=\\vec{c}$"
+  },
+  {
+   "term": "垂直",
+   "formula": "$\\vec{a}\\cdot\\vec{b}=0$",
+   "meaning": "兩向量互相垂直",
+   "condition": "兩個都是非零向量"
+  },
+  {
+   "term": "旋轉 $90^\\circ$",
+   "formula": "$(a,b)\\to(-b,a)$",
+   "meaning": "逆時針轉 $90^\\circ$；順時針轉則是 $(b,-a)$",
+   "condition": "轉的是向量；繞著點 $P$ 轉時，要先寫成從 $P$ 出發的向量"
+  },
+  {
+   "term": "正射影",
+   "formula": "$\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\,\\vec{b}$",
+   "meaning": "$\\vec{a}$ 在 $\\vec{b}$ 上的正射影，是一個向量",
+   "condition": "$\\vec{b}$ 不是零向量；長度是 $\\dfrac{|\\vec{a}\\cdot\\vec{b}|}{|\\vec{b}|}$"
+  },
+  {
+   "term": "長度平方展開",
+   "formula": "$|x\\vec{a}+y\\vec{b}|^2=x^2|\\vec{a}|^2+2xy\\,\\vec{a}\\cdot\\vec{b}+y^2|\\vec{b}|^2$",
+   "meaning": "把長度換成內積來算",
+   "condition": "算完要開根號才是長度"
+  },
+  {
+   "term": "相似形的面積比",
+   "formula": "面積比 $=$ (長度比)$^2$",
+   "meaning": "長度變 $k$ 倍，面積變 $k^2$ 倍",
+   "condition": "圖形必須相似（等比例放大或縮小）"
+  },
+  {
+   "term": "消失點",
+   "formula": null,
+   "meaning": "空間中互相平行、往畫面深處去的直線，畫在畫面上會交於同一點",
+   "condition": "與畫面平行的線沒有消失點，畫出來仍然平行；水平方向的平行線，消失點在地平線上"
+  },
+  {
+   "term": "透視中的高度比",
+   "formula": "$\\dfrac{\\overline{A_2B_2}}{\\overline{A_1B_1}}=\\dfrac{\\overline{VA_2}}{\\overline{VA_1}}$",
+   "meaning": "等高柱子畫出的長度，與它到消失點 $V$ 的距離成正比",
+   "condition": "兩根柱子實際等高，柱底連線、柱頂連線都通過 $V$"
+  },
+  {
+   "term": "黃金比例",
+   "formula": "$\\dfrac{1+\\sqrt5}2\\approx1.618$",
+   "meaning": "長方形切掉一個最大的正方形後，剩下的與原來相似",
+   "condition": "是 $x^2-x-1=0$ 的正根"
+  }
+ ],
+ "examples": [
+  {
+   "stem": "（假設情境）園遊會場地圖以公尺為單位。入口 $A(-4,3)$、舞台 $B(11,-2)$，服務台 $P$ 設在 $\\overline{AB}$ 上，且 $\\overline{AP}:\\overline{PB}=2:3$。求 $P$ 的坐標。",
+   "figure": null,
+   "steps": [
+    "$\\overline{AP}$ 佔全長的 $\\dfrac2{2+3}=\\dfrac25$，所以從 $A$ 出發，走 $\\dfrac25\\overrightarrow{AB}$。",
+    "$\\overrightarrow{AB}=(11-(-4),\\ -2-3)=(15,-5)$，$\\dfrac25\\overrightarrow{AB}=(6,-2)$。",
+    "$P=(-4,3)+(6,-2)=(2,1)$。",
+    "檢查：$\\overrightarrow{AP}=(6,-2)$、$\\overrightarrow{PB}=(9,-3)$，長度比是 $2:3$。"
+   ],
+   "answer": "$P(2,1)$",
+   "takeaway": "忘記公式時，用「起點＋走了幾分之幾」最不會把比例弄反。",
+   "skill": "section"
+  },
+  {
+   "stem": "已知 $|\\vec{a}|=3$、$|\\vec{b}|=2$，且 $\\vec{a}$ 與 $\\vec{b}$ 的夾角為 $60^\\circ$。求 $|2\\vec{a}-3\\vec{b}|$，並求使 $\\vec{a}+t\\vec{b}$ 與 $\\vec{b}$ 垂直的實數 $t$。",
+   "figure": null,
+   "steps": [
+    "$\\vec{a}\\cdot\\vec{b}=3\\cdot2\\cdot\\cos60^\\circ=3$。",
+    "$|2\\vec{a}-3\\vec{b}|^2=4\\cdot9-12\\cdot3+9\\cdot4=36-36+36=36$，所以長度是 $6$。",
+    "$(\\vec{a}+t\\vec{b})\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{b}+t|\\vec{b}|^2=3+4t=0$，得 $t=-\\dfrac34$。"
+   ],
+   "answer": "$|2\\vec{a}-3\\vec{b}|=6$，$t=-\\dfrac34$",
+   "takeaway": "求長度先平方；垂直就令內積為 0。兩件事都只需要 $|\\vec{a}|$、$|\\vec{b}|$、$\\vec{a}\\cdot\\vec{b}$ 三個數。",
+   "skill": "length_sq"
+  },
+  {
+   "stem": "公園步道是通過 $A(1,2)$、方向為 $(3,1)$ 的直線，涼亭在 $C(9,-2)$。求步道上離涼亭最近的點 $H$，以及最短距離（單位：百公尺）。",
+   "figure": null,
+   "steps": [
+    "最近的點是垂足，$\\overrightarrow{AH}$ 就是 $\\overrightarrow{AC}$ 在方向 $\\vec{u}=(3,1)$ 上的正射影。",
+    "$\\overrightarrow{AC}=(8,-4)$，$\\overrightarrow{AC}\\cdot\\vec{u}=24-4=20$，$|\\vec{u}|^2=10$，倍數是 $2$。",
+    "$\\overrightarrow{AH}=2(3,1)=(6,2)$，$H=(1,2)+(6,2)=(7,4)$。",
+    "$\\overrightarrow{HC}=(2,-6)$，長度 $\\sqrt{40}=2\\sqrt{10}$。檢查：$(2,-6)\\cdot(3,1)=0$，確實垂直。"
+   ],
+   "answer": "$H(7,4)$，最短距離 $2\\sqrt{10}$（百公尺）",
+   "takeaway": "正射影求出的是「從 $A$ 走多少」，要加回 $A$ 才是點的坐標。",
+   "skill": "proj"
+  },
+  {
+   "stem": "$\\triangle ABC$ 中，$D$ 在 $\\overline{AB}$ 上且 $\\overline{AD}:\\overline{DB}=1:1$，$E$ 在 $\\overline{AC}$ 上且 $\\overline{AE}:\\overline{EC}=3:1$，$\\overline{BE}$ 與 $\\overline{CD}$ 交於 $P$。將 $\\overrightarrow{AP}$ 寫成 $x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$，求 $x,y$。",
+   "figure": null,
+   "steps": [
+    "$P$ 在直線 $BE$ 上，把 $\\overrightarrow{AP}$ 用 $\\overrightarrow{AB},\\overrightarrow{AE}$ 表示時係數和為 1。因 $\\overrightarrow{AC}=\\dfrac43\\overrightarrow{AE}$，得 $x+\\dfrac43y=1$。",
+    "$P$ 也在直線 $CD$ 上，$\\overrightarrow{AB}=2\\overrightarrow{AD}$，得 $2x+y=1$。",
+    "解聯立：由第二式 $y=1-2x$ 代入第一式，$x+\\dfrac43-\\dfrac83x=1$，$x=\\dfrac15$，$y=\\dfrac35$。",
+    "檢查：$x,y$ 都為正且和小於 1，$P$ 在三角形內部。"
+   ],
+   "answer": "$x=\\dfrac15$，$y=\\dfrac35$",
+   "takeaway": "交點同時在兩條線上，就用兩次「係數和等於 1」。關鍵是先換成該直線兩端點的向量。",
+   "skill": "lin_comb"
+  },
+  {
+   "stem": "（假設情境）畫布上，地平線為 $y=9$，消失點為 $V(12,9)$。操場邊有甲、乙、丙三根等高、等間距的旗桿，往消失點的方向排成一列。甲的桿底是 $(0,0)$、桿頂是 $(0,6)$，乙的桿底是 $(4,3)$。求丙的桿底與桿頂在畫布上的坐標。",
+   "figure": {
+    "src": "figures/vector_ratio/r_ex5.svg",
+    "alt": "透視圖坐標平面：消失點 V(12,9)，甲旗桿在 y 軸上，乙旗桿在 x=4，丙旗桿較靠近 V，甲與丙的兩條對角線交點落在乙旗桿上"
+   },
+   "steps": [
+    "桿底都在 $(0,0)$ 與 $V$ 的連線 $y=\\dfrac34x$ 上；桿頂都在 $(0,6)$ 與 $V$ 的連線 $y=6+\\dfrac14x$ 上。",
+    "乙是 $x=4$ 上從 $(4,3)$ 到 $(4,7)$ 的線段。甲、丙圍出的長方形，中心在乙的中點 $(4,5)$。",
+    "甲的桿頂 $(0,6)$ 與 $(4,5)$ 連成對角線 $y=6-\\dfrac14x$，它通過丙的桿底。與 $y=\\dfrac34x$ 相交得 $x=6$，桿底是 $\\left(6,\\dfrac92\\right)$。",
+    "$x=6$ 代入桿頂的線：$y=6+\\dfrac64=\\dfrac{15}2$，桿頂是 $\\left(6,\\dfrac{15}2\\right)$。",
+    "檢查：到 $V$ 的水平距離是 $12,8,6$，倒數 $\\dfrac2{24},\\dfrac3{24},\\dfrac4{24}$ 成等差。"
+   ],
+   "answer": "桿底 $\\left(6,\\dfrac92\\right)$，桿頂 $\\left(6,\\dfrac{15}2\\right)$",
+   "takeaway": "往深處的等間距不能直接取等長，要用對角線交點。倒數等差是最快的驗算。",
+   "skill": "perspective"
+  },
+  {
+   "stem": "坐標平面上，點 $A$ 在以原點為圓心、半徑 2 的圓盤（含內部）內移動，$\\vec{v}=(-5,12)$。求 $|\\vec{v}+2\\,\\overrightarrow{OA}|$ 的最大值與最小值。",
+   "figure": null,
+   "steps": [
+    "$|\\overrightarrow{OA}|\\le2$，所以 $2\\,\\overrightarrow{OA}$ 可以是長度不超過 $4$ 的任何向量。",
+    "$\\vec{v}+2\\,\\overrightarrow{OA}$ 的尖端落在以 $(-5,12)$ 為圓心、半徑 $4$ 的圓盤內。",
+    "圓心到原點的距離是 $\\sqrt{25+144}=13$，所以長度介於 $13-4=9$ 與 $13+4=17$ 之間。",
+    "兩端都做得到：$\\overrightarrow{OA}$ 與 $\\vec{v}$ 同方向時最大，反方向時最小。"
+   ],
+   "answer": "最大值 $17$，最小值 $9$",
+   "takeaway": "把會動的部分看成一個區域，問題就變成「區域上的點離原點多遠」。",
+   "skill": "length_sq"
+  },
+  {
+   "stem": "（假設情境）設計師用單點透視法畫一個長方體展示櫃。在畫布坐標中，正面與畫面平行，四個角是 $(0,0)$、$(4,0)$、$(4,6)$、$(0,6)$；往深處的四條邊都朝向消失點 $V(12,12)$。背面左下角畫在 $(3,3)$。求背面其他三個角的坐標，並求背面畫出的長寬是正面的幾倍。",
+   "figure": {
+    "src": "figures/vector_ratio/r_ex7.svg",
+    "alt": "透視圖坐標平面：長方體正面的左下角在原點、右上角在 (4,6)，四條往深處的邊朝向 V(12,12)，背面左下角在 (3,3)"
+   },
+   "steps": [
+    "從 $(0,0)$ 往 $V(12,12)$ 走，$(3,3)$ 是走了 $\\dfrac3{12}=\\dfrac14$。背面四個角在同一深度，所以每個角都從正面對應的角往 $V$ 走 $\\dfrac14$。",
+    "右下角：$(4,0)+\\dfrac14(12-4,\\ 12-0)=(4,0)+(2,3)=(6,3)$。",
+    "右上角：$(4,6)+\\dfrac14(8,6)=\\left(6,\\dfrac{15}2\\right)$；左上角：$(0,6)+\\dfrac14(12,6)=\\left(3,\\dfrac{15}2\\right)$。",
+    "背面寬 $6-3=3$、高 $\\dfrac{15}2-3=\\dfrac92$，都是正面的 $\\dfrac34$ 倍，也就是剩下的路佔全程的比例 $1-\\dfrac14$。"
+   ],
+   "answer": "右下 $(6,3)$、右上 $\\left(6,\\dfrac{15}2\\right)$、左上 $\\left(3,\\dfrac{15}2\\right)$；長寬都是正面的 $\\dfrac34$ 倍",
+   "takeaway": "同一深度的點，往消失點走的比例相同。題目只要給一個點，就能推出同深度的所有點。",
+   "skill": "perspective"
+  },
+  {
+   "stem": "把坐標平面上的圖案繞點 $P$ 逆時針旋轉 $90^\\circ$，點 $A(-1,2)$ 轉到 $A'(3,-2)$。求 $P$，並求點 $C(1,5)$ 轉到哪裡。",
+   "figure": null,
+   "steps": [
+    "$\\overline{PA}=\\overline{PA'}$，所以 $P$ 在 $\\overline{AA'}$ 的中垂線上。中點 $(1,0)$，$\\overline{AA'}$ 斜率 $-1$，中垂線是 $y=x-1$。",
+    "設 $P(t,t-1)$，$\\overrightarrow{PA}=(-1-t,3-t)$，$\\overrightarrow{PA'}=(3-t,-1-t)$。轉 $90^\\circ$ 所以內積是 $0$：$2(-1-t)(3-t)=0$，$t=3$ 或 $t=-1$。",
+    "$t=3$：$P(3,2)$，$\\overrightarrow{PA}=(-4,0)$ 逆時針轉 $90^\\circ$ 是 $(0,-4)=\\overrightarrow{PA'}$，符合。$t=-1$ 是順時針，不合。",
+    "$\\overrightarrow{PC}=(-2,3)$，逆時針轉 $90^\\circ$ 得 $(-3,-2)$，加回 $P$：$(3,2)+(-3,-2)=(0,0)$。"
+   ],
+   "answer": "$P(3,2)$；$C$ 轉到 $(0,0)$",
+   "takeaway": "旋轉中心在中垂線上；會轉的是「從中心出發的向量」，最後要加回中心。",
+   "skill": "perp_para"
+  },
+  {
+   "stem": "邊長 $12$ 公分的正方形色紙，把左下角 $O$ 摺到紙內的點 $P$，$P$ 離左邊界 $2$ 公分、離下邊界 $6$ 公分。求摺起來的三角形面積。",
+   "figure": null,
+   "steps": [
+    "以 $O$ 為原點、下邊界為 $x$ 軸，$P(2,6)$。摺痕是 $\\overline{OP}$ 的中垂線。",
+    "中點 $(1,3)$，與 $(2,6)$ 垂直：$2(x-1)+6(y-3)=0$，即 $x+3y=10$。",
+    "摺痕交下邊界於 $(10,0)$，交左邊界於 $\\left(0,\\dfrac{10}3\\right)$，都在色紙的邊上。",
+    "摺起來的是以 $O$ 為直角的三角形，面積 $=\\dfrac12\\times10\\times\\dfrac{10}3=\\dfrac{50}3$ 平方公分。"
+   ],
+   "answer": "$\\dfrac{50}3$ 平方公分",
+   "takeaway": "看到摺紙，先想對稱：摺痕是「原來的點」和「摺到的點」連線的中垂線。",
+   "skill": "perp_para"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "$\\overrightarrow{AB}$ 用 $A$ 的坐標減 $B$ 的坐標。",
+   "why": "照字母順序「$A$ 減 $B$」來記。",
+   "right": "終點減起點，$\\overrightarrow{AB}=B-A$（坐標相減）。算完畫一下方向：$A$ 在左、$B$ 在右，$x$ 分量就應該是正的。"
+  },
+  {
+   "wrong": "$\\overline{AP}:\\overline{PB}=2:3$，就寫 $\\overrightarrow{OP}=\\dfrac{2\\overrightarrow{OA}+3\\overrightarrow{OB}}5$。",
+   "why": "把比例照順序直接乘上去，沒有交叉。",
+   "right": "$P$ 離 $A$ 較近，$\\overrightarrow{OA}$ 的係數要較大：$\\overrightarrow{OP}=\\dfrac{3\\overrightarrow{OA}+2\\overrightarrow{OB}}5$。"
+  },
+  {
+   "wrong": "正三角形 $ABC$ 中，$\\overrightarrow{AB}$ 與 $\\overrightarrow{BC}$ 的夾角是 $60^\\circ$。",
+   "why": "看到 $\\angle B=60^\\circ$ 就拿來用，沒有把起點放在一起。",
+   "right": "$\\overrightarrow{AB}$ 的終點接 $\\overrightarrow{BC}$ 的起點，夾角是外角 $120^\\circ$，內積是負的。"
+  },
+  {
+   "wrong": "$P$ 在 $\\overline{BE}$ 上，$\\overrightarrow{AP}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$，就寫 $x+y=1$。",
+   "why": "記得「共線時係數和等於 1」，卻沒看是哪一條線。",
+   "right": "$x+y=1$ 表示 $P$ 在直線 $BC$ 上。$P$ 在 $BE$ 上時，要先把 $\\overrightarrow{AC}$ 換成 $\\overrightarrow{AE}$，再令新的係數和等於 1。"
+  },
+  {
+   "wrong": "$|\\vec{a}+\\vec{b}|=|\\vec{a}|+|\\vec{b}|$。",
+   "why": "把長度當成可以直接相加的數。",
+   "right": "只有同方向（或其中一個是零向量）時才成立。一般要平方展開，中間有 $2\\,\\vec{a}\\cdot\\vec{b}$。"
+  },
+  {
+   "wrong": "正射影的分母寫成 $|\\vec{b}|$，或寫成 $|\\vec{a}|^2$。",
+   "why": "把正射影的長度公式和向量公式混在一起，或分不清投影到誰身上。",
+   "right": "向量公式分母是 $|\\vec{b}|^2$，因為後面還要乘一個 $\\vec{b}$。算完用「$\\vec{a}$ 減正射影」和 $\\vec{b}$ 內積是否為 0 檢查。"
+  },
+  {
+   "wrong": "三角形裡 $\\overline{PD}:\\overline{DA}=2:1$，所以 $\\overline{DE}:\\overline{AB}=2:1$。",
+   "why": "用了線段的兩截相比，沒有從共同頂點量全長。",
+   "right": "相似比是 $\\overline{PD}:\\overline{PA}=2:3$，所以 $\\overline{DE}:\\overline{AB}=2:3$。"
+  },
+  {
+   "wrong": "透視圖中等間距的柱子，畫出來間距也相等，或每次都減半。",
+   "why": "前兩根剛好減半，就以為是等比；或忘了越遠的間距畫起來越短。",
+   "right": "到消失點距離的倒數成等差：$12,6,4,3$，不是 $12,6,3$ 也不是 $12,6,0$。"
+  },
+  {
+   "wrong": "畫面上最長的柱子，實際就最高。",
+   "why": "沒有考慮遠近，近的東西畫起來本來就長。",
+   "right": "先沿著通過消失點的線搬到同一深度，或比較「畫出的長度 ÷ 柱底到地平線的距離」。"
+  },
+  {
+   "wrong": "比例尺 $1:25000$，圖上面積 1 平方公分就是實際 25000 平方公分。",
+   "why": "把長度的倍數直接用在面積。",
+   "right": "面積要乘 $25000^2$。先把 1 公分換成 250 公尺，再平方得 62500 平方公尺，比較不會錯。"
+  },
+  {
+   "wrong": "點 $B(6,5)$ 繞 $P(2,4)$ 逆時針轉 $90^\\circ$，直接寫成 $(-5,6)$。",
+   "why": "把 $(a,b)\\to(-b,a)$ 用在點的坐標上，那只適用於繞原點旋轉。",
+   "right": "先寫 $\\overrightarrow{PB}=(4,1)$，轉成 $(-1,4)$，再加回 $P$，得到 $(1,8)$。"
+  }
+ ],
+ "self_check": [
+  {
+   "q": "$A(2,-1)$、$B(-3,4)$，$\\overrightarrow{AB}$ 是多少？",
+   "a": "$(-5,5)$",
+   "why": "終點減起點：$(-3-2,\\ 4-(-1))$。",
+   "skill": "vec_basic"
+  },
+  {
+   "q": "與 $(5,-12)$ 同方向的單位向量是什麼？",
+   "a": "$\\left(\\dfrac5{13},-\\dfrac{12}{13}\\right)$",
+   "why": "長度是 13，每個分量除以 13。",
+   "skill": "vec_basic"
+  },
+  {
+   "q": "$\\overrightarrow{AB}-\\overrightarrow{AC}$ 可以化簡成哪一個向量？",
+   "a": "$\\overrightarrow{CB}$",
+   "why": "起點相同時相減，從後面那個的終點指向前面那個的終點。",
+   "skill": "vec_ops"
+  },
+  {
+   "q": "$P$ 在 $\\overline{AB}$ 上，$\\overline{AP}:\\overline{PB}=1:3$，$\\overrightarrow{OP}$ 怎麼用 $\\overrightarrow{OA},\\overrightarrow{OB}$ 表示？",
+   "a": "$\\dfrac34\\overrightarrow{OA}+\\dfrac14\\overrightarrow{OB}$",
+   "why": "$P$ 靠近 $A$，$\\overrightarrow{OA}$ 的係數較大。",
+   "skill": "section"
+  },
+  {
+   "q": "$\\triangle ABC$ 的頂點為 $(0,6)$、$(-3,0)$、$(9,3)$，重心坐標？",
+   "a": "$(2,3)$",
+   "why": "三個坐標各自平均：$\\dfrac63=2$、$\\dfrac93=3$。",
+   "skill": "section"
+  },
+  {
+   "q": "$O,A,B$ 不共線，$\\overrightarrow{OP}=\\dfrac25\\overrightarrow{OA}+k\\,\\overrightarrow{OB}$，$P$ 在直線 $AB$ 上，$k$ 是多少？",
+   "a": "$\\dfrac35$",
+   "why": "係數和等於 1。",
+   "skill": "lin_comb"
+  },
+  {
+   "q": "$\\overrightarrow{OP}=x\\,\\overrightarrow{OA}+y\\,\\overrightarrow{OB}$，$0\\le x\\le1$、$0\\le y\\le1$，所有 $P$ 組成什麼圖形？",
+   "a": "以 $\\overrightarrow{OA},\\overrightarrow{OB}$ 為鄰邊的平行四邊形（含內部）",
+   "why": "四個角是 $(x,y)=(0,0),(1,0),(1,1),(0,1)$ 對應的點。",
+   "skill": "coef_region"
+  },
+  {
+   "q": "$|\\vec{a}|=4$、$|\\vec{b}|=3$，夾角 $120^\\circ$，內積是多少？",
+   "a": "$-6$",
+   "why": "$4\\cdot3\\cdot\\left(-\\dfrac12\\right)=-6$。",
+   "skill": "dot"
+  },
+  {
+   "q": "已知 $\\vec{v}\\cdot\\vec{a}=3$、$\\vec{v}\\cdot\\vec{b}=-2$，$\\vec{v}\\cdot(2\\vec{a}-\\vec{b})$ 是多少？",
+   "a": "$8$",
+   "why": "內積可以分配：$2\\cdot3-(-2)=8$，不必知道三個向量各是什麼。",
+   "skill": "dot"
+  },
+  {
+   "q": "$(2,k)$ 與 $(6,-3)$ 垂直，$k$ 是多少？",
+   "a": "$4$",
+   "why": "$12-3k=0$。",
+   "skill": "perp_para"
+  },
+  {
+   "q": "$(5,2)$ 逆時針旋轉 $90^\\circ$ 後是什麼向量？",
+   "a": "$(-2,5)$",
+   "why": "$(a,b)\\to(-b,a)$；內積 $-10+10=0$，方向往左上，正確。",
+   "skill": "perp_para"
+  },
+  {
+   "q": "$(4,2)$ 在 $(1,1)$ 上的正射影是什麼？",
+   "a": "$(3,3)$",
+   "why": "內積 6，除以長度平方 2，倍數是 3。",
+   "skill": "proj"
+  },
+  {
+   "q": "$|\\vec{a}|=3$、$|\\vec{b}|=7$，$|\\vec{a}+\\vec{b}|$ 的最小值是多少？",
+   "a": "$4$",
+   "why": "兩向量反方向時最短，$7-3=4$。",
+   "skill": "length_sq"
+  },
+  {
+   "q": "兩個相似的旗子長度比 $2:3$，面積比是多少？",
+   "a": "$4:9$",
+   "why": "面積比是長度比的平方。",
+   "skill": "similar"
+  },
+  {
+   "q": "梯形 $ABCD$ 中 $\\overline{AB}\\parallel\\overline{DC}$，$\\overline{AB}=6$、$\\overline{DC}=4$，對角線交於 $E$，$\\overline{AE}:\\overline{EC}$ 是多少？",
+   "a": "$3:2$",
+   "why": "$\\triangle ABE$ 與 $\\triangle CDE$ 相似，對應邊 $\\overline{AB}:\\overline{CD}=6:4$。",
+   "skill": "similar"
+  },
+  {
+   "q": "畫面上兩根實際等高的柱子排成往深處的一列，到消失點的距離分別是 10 與 4，前一根畫了 5 公分，後一根畫多長？",
+   "a": "2 公分",
+   "why": "畫出的長度和到消失點的距離成正比：$5\\times\\dfrac4{10}$。",
+   "skill": "perspective"
+  },
+  {
+   "q": "往深處等間距排列的柱子，前兩根到消失點的距離是 $6,3$，第三根是多少？",
+   "a": "$2$",
+   "why": "倒數 $\\dfrac16,\\dfrac26,\\dfrac36$ 成等差。",
+   "skill": "perspective"
+  },
+  {
+   "q": "畫布上消失點為 $V(8,8)$。同一深度的兩點，一個從 $(0,0)$ 走到 $(2,2)$，另一個從 $(4,0)$ 出發往 $V$ 走，會畫在哪裡？",
+   "a": "$(5,2)$",
+   "why": "都走全程的 $\\dfrac14$：$(4,0)+\\dfrac14(4,8)=(5,2)$。",
+   "skill": "perspective"
+  },
+  {
+   "q": "比例尺 $1:50000$ 的地圖上量得 3 公分，實際是幾公里？",
+   "a": "1.5 公里",
+   "why": "1 公分代表 500 公尺，3 公分是 1500 公尺。",
+   "skill": "scale"
+  },
+  {
+   "q": "影印機把 A4 放大成 A3，長度倍率約多少？",
+   "a": "約 $141\\%$",
+   "why": "面積變 2 倍，長度變 $\\sqrt2\\approx1.414$ 倍。",
+   "skill": "scale"
+  },
+  {
+   "q": "點 $A(5,1)$ 繞 $P(2,3)$ 逆時針旋轉 $90^\\circ$ 後到哪一點？",
+   "a": "$(4,6)$",
+   "why": "$\\overrightarrow{PA}=(3,-2)$ 轉成 $(2,3)$，加回 $P$ 得 $(4,6)$。",
+   "skill": "perp_para"
+  },
+  {
+   "q": "把原點摺到 $P(10,4)$，摺痕所在直線的方程式是什麼？",
+   "a": "$5x+2y=29$",
+   "why": "摺痕通過中點 $(5,2)$ 且與 $(10,4)$ 垂直：$5(x-5)+2(y-2)=0$。",
+   "skill": "perp_para"
+  }
+ ],
+ "last_minute": [
+  "$\\overrightarrow{AB}$ 是終點減起點；求點的坐標時，算出向量後要加回起點。",
+  "分點公式交叉乘：離誰近，誰的係數大。直線 $AB$ 上的點，係數和等於 1。",
+  "內積夾角要先把起點放在一起；頭尾相接的兩向量，夾角是外角。",
+  "看到 $|x\\vec{a}+y\\vec{b}|$ 先平方，最後記得開根號。",
+  "正射影倍數是 $\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}$；垂直用內積為 0 檢查。",
+  "相似比從共同頂點量全長；面積比是長度比的平方。",
+  "透視：等高柱子的長度比等於到消失點的距離比；等間距時，距離的倒數成等差。",
+  "透視題規則會寫在題幹，先畫出通過消失點的線與對角線，再求交點。"
+ ],
+ "sources": [
+  "108 課綱高中數學 11 年級 B 類「平面向量」、「平面上的比例」相關學習內容",
+  "本站收錄的 111–115 學年度學測數學B試卷與官方答對率（data/exams/parsed-math）"
+ ]
+}

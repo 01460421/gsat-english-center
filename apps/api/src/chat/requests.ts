@@ -4,14 +4,14 @@
  * 學生打開「參考我的錯題」時多一個 <student_patterns>，只有各大題的作答與答錯次數。
  */
 import { ASSIST_SECTION_LABELS, CHAT_LIMITS, CHAT_SUBJECT_LABELS, type AssistSection, type ChatAbout, type ChatLinkCode, type ChatMode, type ChatSubject, type ChatWeakSpot, type TeachRef } from '@gsat/shared';
-import type { ClaudeCallInput } from '../ai/client';
+import { outgoingJsonSchema, type ClaudeCallInput } from '../ai/client';
 import { FILTERED_PLACEHOLDER, neutralizeTags } from '../ai/filter';
 import { studentTextBlock, taskBlock } from '../ai/prompts/common';
 import type { TaskConfig } from '../ai/tasks';
 import { D8_HIDDEN_TEXT } from '../assist/output';
-import { CHAT_TEMPLATE_VERSION, chatSystemText } from './prompt';
+import { CHAT_TEMPLATE_VERSION, chatSystemText, type ChatPromptVersion } from './prompt';
 import { chatOutputSchema } from './schemas';
-import type { PreparedTeach, TeachIntent } from './teach';
+import { estimateTokens, isUnitRef, type PreparedTeach, type TeachIntent } from './teach';
 
 export interface ChatRound {
   question: string;
@@ -23,7 +23,11 @@ export interface ChatRound {
 }
 
 /** 先前輪數附過的題目只寫代號：題目文字不存，模型也就看不到（系統提示有說明）。 */
-const askedAbout = (a: ChatAbout | null | undefined): string => (a ? ` (about website question ${a.ref}, ${a.choice ? `student chose ${a.choice}` : 'not answered yet'})` : '');
+function askedAbout(a: ChatAbout | null | undefined): string {
+  if (!a) return '';
+  const chosen = a.choice ?? a.answer?.join(', ');
+  return ` (about website question ${a.ref}, ${chosen ? `student chose ${chosen}` : isUnitRef(a.ref) ? 'answer not recorded' : 'not answered yet'})`;
+}
 
 /** 先前對話：從最新往回取完整的輪，總長 ≤ limit 字元（超過就停，不切半輪），輸出舊到新。 */
 export function chatConversationText(rounds: readonly ChatRound[], limit: number = CHAT_LIMITS.contextChars): string {
@@ -89,21 +93,24 @@ export interface ChatRequest {
   mode: ChatMode;
   rounds: readonly ChatRound[];
   question: string;
-  teach?: Pick<PreparedTeach, 'block' | 'candidates' | 'about' | 'intent'> | null;
+  teach?: Pick<PreparedTeach, 'block' | 'candidates' | 'about' | 'intent' | 'unit'> | null;
   weak?: readonly ChatWeakSpot[];
+  /** 送出時的提示版本（repo.ts 的 promptOf）；沒給是線上那一版。 */
+  prompt?: ChatPromptVersion;
 }
 
 export function chatCallInput(tc: TaskConfig, r: ChatRequest): ClaudeCallInput {
   const spec = tc.calls[0]!;
+  const version = r.prompt ?? CHAT_TEMPLATE_VERSION;
   const teach = r.teach ?? null;
-  const missed = teach && teach.candidates.length === 0 && !teach.about ? missedLine(teach.intent, r.question) : null;
+  const missed = teach && teach.candidates.length === 0 && !teach.about && !teach.unit ? missedLine(teach.intent, r.question) : null;
   const weak = weakBlock(r.weak ?? []);
   return {
     task: tc.task,
     spec,
     timeoutMs: tc.timeoutMs,
     maxRetries: tc.maxRetries,
-    system: chatSystemText(),
+    system: chatSystemText(version),
     schema: chatOutputSchema,
     content: [
       taskBlock([`Subject: ${r.subject} (${CHAT_SUBJECT_LABELS[r.subject]}).`, `Mode: ${r.mode}.`, dataLine(teach ?? { block: '', candidates: [] }, weak !== null), missed]),
@@ -112,6 +119,17 @@ export function chatCallInput(tc: TaskConfig, r: ChatRequest): ClaudeCallInput {
       `<conversation>\n${neutralizeTags(chatConversationText(r.rounds))}\n</conversation>`,
       studentTextBlock(r.question, { role: 'question' }),
     ].join('\n'),
-    templateVersion: CHAT_TEMPLATE_VERSION,
+    templateVersion: version,
   };
+}
+
+let schemaTokens: number | null = null;
+
+/**
+ * 這個請求的輸入大約幾個 tokens（系統提示＋輸出格式＋user 訊息；estimateTokens 是保守估計）。預扣的金額用 tasks.ts 的 inputTokensEstimate 算，
+ * 超過就表示預扣不夠，不能送。
+ */
+export function chatInputTokens(input: ClaudeCallInput): number {
+  schemaTokens ??= estimateTokens(JSON.stringify(outgoingJsonSchema(chatOutputSchema, { inlineRefs: true })));
+  return estimateTokens(input.system) + schemaTokens + estimateTokens(typeof input.content === 'string' ? input.content : JSON.stringify(input.content));
 }

@@ -3,13 +3,14 @@
  * 學測數學與分科測驗數學甲、數學乙歷屆試題（/math）的資料輸出：data/exams/parsed-math/*.json（gsat-math-exam/v1）→ public/data/math/。
  *
  *   math/index.json            每份卷子的摘要（考科、課綱、年度、題數、自動批改滿分、詳解題數、單元統計）
- *   math/units.json            每一題的單元、題型、答對率、難度（依單元練習用，不必先下載各卷）
+ *   math/units.json            每一題的單元、題型、答對率、難度（依主題挑歷屆題用，不必先下載各卷）
  *   math/{id}.json             一份卷子（去掉 sources、extraction；圖的 file 換成相對 /data/ 的網址；官方檔案連結）
  *   math/solutions/{id}.json   本站詳解（data/exams/math-solutions/{id}.json；沒有詳解檔時 items 是空的，畫面顯示「詳解準備中」）
  *   math/figures/{id}/{fig}.png  圖檔（從 data/exams/figures-math/ 原樣複製）
  *
  * 課綱（era）：卷子有 era 就用，否則依考科判斷（math＝舊課綱，其他＝108課綱）。100–110 的舊課綱卷子
- * （id gsat-math-{year}、subject math）在列表的「舊課綱」分頁。
+ * （id gsat-math-{year}、subject math）在列表的「舊課綱」分頁。101–110 的數學甲、數學乙（指定科目考試，舊課綱）跟分科測驗的
+ * 數學甲、數學乙放在一起；每題的 syllabus 說明是否超出現行範圍，輸出成詳解與單元索引的 scope。
  *
  * D8（docs/design/math.md 開頭）：官方的非選擇題參考答案、評分原則、解析不輸出——試題檔本來就不收（validator 擋），
  * 這裡輸出前再檢查一次禁止欄位；官方檔案連結也不列 republish:false 的檔案（評分原則、解析）。
@@ -25,6 +26,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsonProblem } from './json-error.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊。 */
 export const MATH_DATA_SCRIPT = fileURLToPath(import.meta.url);
@@ -43,7 +45,7 @@ const SUBJECT_IDS = {
 const SUBJECTS = new Set(Object.keys(SUBJECT_IDS));
 const ERAS = new Set(['108課綱', '舊課綱']);
 const ITEM_TYPES = new Set(['single', 'multi', 'fill', 'constructed']);
-const SECTION_TYPES = new Set(['single', 'multi', 'fill', 'mixed']);
+const SECTION_TYPES = new Set(['single', 'multi', 'fill', 'mixed', 'constructed']);
 /** 不能公開的欄位（官方的非選擇題參考答案、評分原則）。 */
 const BANNED_KEYS = ['scoring_notes', 'reference_answer', 'rubric', 'official_answer'];
 /**
@@ -85,7 +87,7 @@ function readJson(file, relative) {
   try {
     return JSON.parse(readFileSync(file, 'utf8'));
   } catch (err) {
-    throw new MathDataError(`${relative(file)} 不是合法的 JSON：${err instanceof Error ? err.message : String(err)}`);
+    throw new MathDataError(`${relative(file)} 不是合法的 JSON：${jsonProblem(err)}`);
   }
 }
 
@@ -223,6 +225,7 @@ export function mathPaperDetail(raw, file, ctx) {
     verified: typeof extraction.verified_by === 'string' && extraction.verified_by !== '',
     official_files: officialFiles(sources, ctx.manifestByPath),
     scoring_rules: raw.scoring_rules ?? null,
+    ...(isObject(raw.answer_key) ? { answer_key: { status: raw.answer_key.status, note: raw.answer_key.note ?? null } } : {}),
     parts: raw.parts,
     sections,
     reference_formulas: Array.isArray(raw.reference_formulas) ? raw.reference_formulas : [],
@@ -272,6 +275,14 @@ function scopeOf(raw) {
   if (!isObject(raw) || (raw.gsat_scope !== 'partial' && raw.gsat_scope !== 'out')) return null;
   const topic = optString(raw.outside_topic);
   return topic === null ? null : { level: raw.gsat_scope, topic: topic.replace(/。$/, '') };
+}
+
+/**
+ * 指定科目考試的題目：試題檔的 syllabus（scope、reason）→ 同樣形狀的範圍說明。
+ * @param {JsonObject} item
+ */
+function syllabusScope(item) {
+  return isObject(item.syllabus) ? scopeOf({ gsat_scope: item.syllabus.scope, outside_topic: item.syllabus.reason }) : null;
 }
 
 /** @param {unknown} v */
@@ -390,7 +401,7 @@ function levelOfRate(rate) {
 }
 
 /**
- * 依單元練習的題目索引：一題一列。
+ * 依主題挑歷屆題的題目索引：一題一列。
  * @param {JsonObject} d  mathPaperDetail 的結果
  * @param {JsonObject} solutions  題號 → 詳解
  */
@@ -409,7 +420,7 @@ export function mathUnitItems(d, solutions) {
           units: isObject(it.tags) && Array.isArray(it.tags.units) ? it.tags.units : [],
           rate,
           level: rate === null ? written : levelOfRate(rate),
-          scope: isObject(solution) && isObject(solution.scope) ? solution.scope.level : null,
+          scope: syllabusScope(it)?.level ?? (isObject(solution) && isObject(solution.scope) ? solution.scope.level : null),
         };
       }),
     ),
@@ -450,15 +461,20 @@ export function buildMathData(opts) {
     check(isObject(raw), `${relative(file)} 的最上層應該是物件`);
     const detail = mathPaperDetail(raw, file, ctx);
     papers.push(detail);
+    const detailItems = /** @type {JsonObject[]} */ (detail.sections).flatMap((s) =>
+      /** @type {JsonObject[]} */ (s.groups).flatMap((g) => /** @type {JsonObject[]} */ (g.items)),
+    );
     const itemNos = new Set(
-      /** @type {JsonObject[]} */ (detail.sections).flatMap((s) =>
-        /** @type {JsonObject[]} */ (s.groups).flatMap((g) => /** @type {JsonObject[]} */ (g.items).map((it) => Number(it.no))),
-      ),
+      detailItems.map((it) => Number(it.no)),
     );
     const solFile = path.join(solutionsDir, name);
     if (existsSync(solFile)) {
       inputs.push(solFile);
       const { items, skipped } = normalizeSolutions(readJson(solFile, relative), itemNos, relative(solFile));
+      for (const it of detailItems) {
+        const solution = items[String(it.no)];
+        if (solution && isObject(it.syllabus)) solution.scope = syllabusScope(it);
+      }
       for (const s of skipped) warnings.push(`${relative(solFile)}：${s}（不輸出，該題顯示「詳解準備中」）`);
       solutions.push({ id: String(detail.id), count: Object.keys(items).length, items });
     } else {

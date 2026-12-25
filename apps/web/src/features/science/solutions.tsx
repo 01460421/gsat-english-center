@@ -4,13 +4,15 @@
  */
 import type { ScienceItem, ScienceSolutionPart } from '@gsat/shared';
 import { Component, createContext, Suspense, use, useMemo, type ReactNode } from 'react';
+import { Alert } from '../../components/ui/Alert';
+import { badgeCls } from '../../components/ui/Badge';
 import { calloutCls } from '../../components/ui/Card';
 import { Check } from '../../components/ui/Check';
 import { btn } from '../../components/ui/buttons';
 import { useAttemptSelector } from '../exams/AttemptContext';
 import { ScienceInline } from './components/ScienceText';
 import type { ScienceSiteSolution, ScienceSolutionMap } from './data';
-import { useSelfScores } from './selfScores';
+import { useSelfScores } from '../exams/selfScores';
 import { itemName, type ScienceSet } from './sets';
 
 const SolutionsContext = createContext<Promise<ScienceSolutionMap> | null>(null);
@@ -45,7 +47,9 @@ function Prose({ text }: { text: string }) {
 const blockTitle = 'text-meta font-bold';
 
 /** 理由照原文：題目問「何者錯誤」時，要選的那個選項是錯的敘述，所以這裡只標哪個是答案，不另外寫對或錯。 */
-function OptionReasons({ options }: { options: NonNullable<ScienceSiteSolution['options']> }) {
+function OptionReasons({ item, options, disputed }: { item: ScienceItem; options: NonNullable<ScienceSiteSolution['options']>; disputed: readonly string[] }) {
+  // 官方好幾種答案都給分時，「答案」是本站解出來的那一種；另一種寫「也給分」，和上面的批改一致。
+  const accepted = new Set((item.grading?.accepted ?? []).flat());
   return (
     <div>
       <h5 className={blockTitle}>每個選項</h5>
@@ -56,7 +60,8 @@ function OptionReasons({ options }: { options: NonNullable<ScienceSiteSolution['
             <li key={letter} className="flex gap-2">
               <span className={`shrink-0 font-bold tabular-nums ${o.select ? 'text-ok' : ''}`}>({letter})</span>
               <span className="min-w-0 break-words lg:max-w-[46rem]">
-                {o.select && <strong className="mr-2 text-ok">答案</strong>}
+                {o.select ? <strong className="mr-2 text-ok">答案</strong> : accepted.has(letter) && <strong className="mr-2 text-ok">也給分</strong>}
+                {disputed.includes(letter) && <span className={badgeCls('warn', 'xs', 'mr-2')}>有爭議</span>}
                 <Prose text={o.reason} />
               </span>
             </li>
@@ -149,8 +154,20 @@ function SolutionBody({ promise, item }: { promise: Promise<ScienceSolutionMap>;
       </ol>
     </div>
   );
+  const disputed = sol.disputed ?? [];
   return (
     <div className="space-y-4">
+      {disputed.length > 0 && (
+        <Alert tone="warn">
+          <strong>選項 {disputed.map((l) => `(${l})`).join('')} 有爭議</strong>：{disputed.length > 1 ? '這幾個' : '這個'}選項的說法有疑義。計分照官方答案，疑義在哪裡寫在下面「每個選項」的 {disputed.map((l) => `(${l})`).join('')}。
+        </Alert>
+      )}
+      {sol.pending && (
+        <Alert tone="warn">
+          <strong>這題的詳解還沒確認完</strong>
+          {item.constructed?.sheet_only ? '：作答用的底圖只印在當年的答題卷，本站還沒拿到，示範作答的畫法只照題目文字推得。' : '：內容還有地方待確認。'}對答案時請留意。
+        </Alert>
+      )}
       <div>
         <p className="flex flex-wrap items-center gap-x-3 text-meta text-muted">
           <span className="font-semibold text-fg">本站詳解</span>
@@ -162,7 +179,7 @@ function SolutionBody({ promise, item }: { promise: Promise<ScienceSolutionMap>;
       </div>
       {sol.parts && <SelfAssess item={item} parts={sol.parts} />}
       {steps}
-      {sol.options && <OptionReasons options={sol.options} />}
+      {sol.options && <OptionReasons item={item} options={sol.options} disputed={disputed} />}
       {sol.common_mistake && (
         <div>
           <h5 className={blockTitle}>常見錯誤</h5>

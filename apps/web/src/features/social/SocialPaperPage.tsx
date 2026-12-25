@@ -4,11 +4,11 @@
  *   練習模式  逐題看答案與本站詳解，可以依分科、難度篩選。
  *   考試模式  整份倒數計時，交卷前不能看答案、也不能篩選（題目全部列出）；交卷後可以篩選來檢討。
  */
-import { SOCIAL_SUBJECTS, socialItems } from '@gsat/shared';
+import { SOCIAL_SUBJECTS, scoreSocialPaper, socialItems } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { Alert } from '../../components/ui/Alert';
 import { btn } from '../../components/ui/buttons';
 import { Rows, Section, calloutCls } from '../../components/ui/Card';
@@ -16,8 +16,11 @@ import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
-import { AttemptStore, type AttemptMode } from '../exams/attempt';
+import { AttemptStore, hasProgress, type AttemptMode } from '../exams/attempt';
+import { switchView } from '../exams/startView';
+import { useLatestParams } from '../../lib/useLatestParams';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import { PastPaper } from '../study/PastPaper';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { SetupPanel } from '../math/components/SetupPanel';
@@ -60,7 +63,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   // 作答中一題接一題（reading）；成績和列表同寬。
   useContentWidth(submitted ? 'standard' : 'reading');
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useLatestParams();
   const canFilter = submitted || mode === 'practice';
   const filter = parseFilter(params);
   const { subject, level } = filter;
@@ -70,13 +73,17 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   const shown = sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0);
 
   const setFilter = (next: SocialFilter) => {
-    const p = new URLSearchParams(params);
-    for (const key of ['subject', 'level'] as const) {
-      const value = next[key];
-      if (value === null) p.delete(key);
-      else p.set(key, value);
-    }
-    setParams(p, { replace: true, preventScrollReset: true });
+    setParams(
+      (p) => {
+        for (const key of ['subject', 'level'] as const) {
+          const value = next[key];
+          if (value === null) p.delete(key);
+          else p.set(key, value);
+        }
+        return p;
+      },
+      { preventScrollReset: true },
+    );
   };
 
   const onSubmit = useCallback(
@@ -121,6 +128,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
           actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />}
         />
       )}
+      <PastPaper paper={paper.id} score={(answers) => scoreSocialPaper(paper, answers).items} />
       <div className="space-y-8">
         {canFilter && <FilterBar filter={filter} onChange={setFilter} shown={shown} total={items.length} />}
         {shown === 0 ? (
@@ -145,16 +153,19 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
 }
 
 function PaperSession({ paper }: { paper: SocialPaper }) {
-  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean }>(() => {
+  const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadSocialAttempt(paper.id);
-    return { store: saved ? new AttemptStore(saved, true, socialAttemptPersistence) : null, resumed: saved !== null };
+    return { store: saved ? new AttemptStore(saved, true, socialAttemptPersistence) : null, resumed: saved !== null, round: 0 };
   });
   const scope = useMemo(() => ({ paperId: paper.id, year: paper.year, mixed: false }), [paper]);
-  const start = (mode: AttemptMode, limitSec: number | null) => setSession({ store: AttemptStore.start(paper.id, mode, limitSec, socialAttemptPersistence), resumed: false });
+  const start = (mode: AttemptMode, limitSec: number | null) => {
+    const store = AttemptStore.start(paper.id, mode, limitSec, socialAttemptPersistence);
+    switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
+  };
   const clear = () => {
-    clearSocialAttempt(paper.id);
-    setSession({ store: null, resumed: false });
-    window.scrollTo({ top: 0 });
+    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
+    const other = clearSocialAttempt(paper.id, session.store?.getState().startedAt) ? null : loadSocialAttempt(paper.id);
+    switchView(() => setSession((s) => ({ store: other && new AttemptStore(other, true, socialAttemptPersistence), resumed: other !== null, round: s.round + 1 })));
   };
   return (
     <>
@@ -163,7 +174,7 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
       {session.store ? (
         <AttemptContext value={session.store}>
           <SocialScopeContext value={scope}>
-            <ActiveSession paper={paper} resumed={session.resumed} onClear={clear} />
+            <ActiveSession key={session.round} paper={paper} resumed={session.resumed} onClear={clear} />
           </SocialScopeContext>
         </AttemptContext>
       ) : (

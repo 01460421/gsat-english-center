@@ -1,5 +1,5 @@
 {
- "description": "官方選擇題答案，從官方答案檔逐題抄出：依題號排列、用空格分開，多選題依字母順序連寫，「／」是非選擇題。匯入時填進題目，validator 再核對一次。",
+ "description": "官方選擇題答案，從官方答案檔逐題抄出：依題號排列、用空格分開，多選題依字母順序連寫，「／」是非選擇題，「A|B」是官方公布兩種答案都給分，「*」是官方公布無答案、一律給分（原因寫在 notes）。匯入時填進題目，validator 再核對一次。",
  "keys": {
   "gsat-nat-111": "B BE B DE A BE D BE B A C AE E C D B AE AD B BC ACE BC CD CD CDE CD BCE AE D CE A ADE D BCE C A CE ／ AD ／ D ABE C AB ／ ACD CD ／ BD D ／ B A ／ ADE ABE ／ A AD ／",
   "gsat-nat-112": "AB A C B BE AE D ADF C D BC ABC B D D BC AB A A D ABE E ADE BCE CE B BDE D ADE C CD B E E CE B D B A ／ E D A ／ C DE ／ ACE BCD ／ AE ／ D ／ A A ／ C ACE ／",
@@ -20,6 +20,53 @@
   "ast-bio-112": "B CDE CE C BD ACD D B B D CD CE BCE AE CE C D C C D C D BE C A B C C CD A D A C C D B ／ ／ ／ A ／ ／ ／ ／ ／ ／ ／ ／",
   "ast-bio-113": "B A D C A B C D D B A CDE CE ABE CE ACE BE ADE BD BCE CD B A C D C B DE D B C AD B D AD BD ／ D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
   "ast-bio-114": "B B A D A A B B C C C C BCD BDE BCD BDE ABD CDE CE BE D C C B C CE A C A D C B C BD BD C ／ BCE ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
-  "ast-bio-115": "D C B C D B D A A D A B DE ACE AD DE ACD ABE CE B ABC BCE BE C C B ABE C B D BDE CE A CD AD BE ／ D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／"
+  "ast-bio-115": "D C B C D B D A A D A B DE ACE AD DE ACD ABE CE B ABC BCE BE C C B ABE C B D BDE CE A CD AD BE ／ D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-phy-101": "C D C A B C B A E B A D E E D B A C D E CDE AC BDE BD ／ ／ ／ ／ ／ ／",
+  "ast-phy-102": "D A A B C E A D E D A E C D A D B B C E BCE ABD BD BE ／ ／ ／ ／ ／ ／ ／",
+  "ast-phy-103": "E C C A D D A E E B B B C E C D C A D A AB BC AD BE ／ ／ ／ ／ ／ ／",
+  "ast-phy-104": "D B B C D E A C A C D E B E D A C B A E AE BCE BE AD ／ ／ ／ ／ ／ ／",
+  "ast-phy-105": "D B A C B D E C A B B A C E D E D E C A BDE BCE AD ACE ／ ／ ／ ／ ／ ／",
+  "ast-phy-106": "D C C A B D A C C B E C E A A D E E D B CE BDE ABD ACD ／ ／ ／ ／ ／",
+  "ast-phy-107": "B D D E B B C C D C D E A A B B D E C A AE BDE DE AE ／ ／ ／ ／ ／ ／",
+  "ast-phy-108": "B E A E D A * C B E A C A B B D D E C D ABD BCE AB BD ／ ／ ／ ／ ／",
+  "ast-phy-109": "A D C A D E D A E C B C D B B C A E E B BDE ACE BD AC ／ ／ ／ ／ ／ ／",
+  "ast-phy-109r": "E B C C A C E D B D A E A C B D E D A B CD BCE ABE BDE ／ ／ ／ ／ ／ ／",
+  "ast-phy-110": "E C A E D B A D B D E A E C B D B A C C BD ADE BCE ACE ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-101": "B D D C D C B E C B B E BCE BCE AC AD CD CD CE ABD AC DE BC CDE|CE ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-102": "D A C C B E D E D B E C DE ABC CE CE BDE AB AC CE AE CDE BDE ABE ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-103": "B A D B D D E B B D D D B C D D B C C E AB ABE BCD BCD ABE BE ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-104": "D D D C B B C B C E C A C D E E BE AD CDE AB ABD BC ABE CDE CD ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-105": "A E B E D D B D A B E D E B B D C B D C AB BDE BE BCE ABE ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-106": "D E B D C A|B A B D B C C A A B A B D B E ADE DE ACE BCD ACE ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-107": "B E D E C D B A E C A D E B A C D C B D CDE BDE ABC CD AD ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-108": "A A B C A B C D D E A C E E B D CE CDE CD DE ADE BCE CE CE ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-109": "D B C B A E E C E B B A D D C A AB BCD ABE ACE BCE ACD ACE BD ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-109r": "A E E C A B D E B A B C C B D D CDE BCE CE AD AD ABE BCE ABD ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-chem-110": "B A A E E B D D A A C E E C A C ACD BDE ACE BCD ACE BE BCD ACE ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-101": "A C A B D D B A C C C D C D A B D B C D BD ADE AE AC CDE BDE CDE BCE BC CE ADE AC AD BE ACDE B BC B ABE BDE B ACE B C ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-102": "A C D A A D D B B C C B A C A D B C D B ABE DE BD ADE ABD ACE ADE DE AE ACE BE AE ABE BCE ACE ACE CDE C B B C D A BCD ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-103": "C A B A D D A C A C D B B D C D B C B A CD ABE ABD AC D ACD BCE BC ADE BCE CDE BCD BC ABC AB D C ADE B AE CE B B BCD ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-104": "D C B D B B C C B C D C A B C B C A B A BE ADE AC ABD BC CE BD DE BC AC AD ACE BC AC BCE D C D B A B A AE A AC D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-105": "B B A C D A B D C B D A D B A C B B A C BC CE DE BD BCD BCD AD BC ABE ACE BDE CDE BCD BCE BE BCD ACE D B A BD C AC A ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-106": "D C B D D A B D C A D A D B C B B D B A CD CD CE BDE BD BE AB ADE CE BD DE AE BDE ADE ACE D ACD C B D C B B B C C D CE ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-107": "B A B D C C B C A C B C D D B C A A C A BE ABD BDE ACE AC CE AE CE CE BC BE CDE ABD BE AE B C BC D BD C D B AE C B C D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-108": "C C B B D C B D C B B C A B B D C C C C ACE BCE BD CD BD BCD AE AC BE|ABE CD CE BD AD BC ABE AD CD C ACD B DE C D A D C D B ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-109": "B D A D C A C D B A C B B C D A B C A D AD BC BD ABC ABC ADE BD BCE BCD ACE BD DE DE BCD CD D A BD B D C D A C A B C D ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-109r": "C B B B C C B B D A D A D C A A D D C B ABD BD ABC AB BCE CD ADE BCE CE AB AC AC ACD BCE AE C AD A ACE C B ABD AC AD BC AE B BCD ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／",
+  "ast-bio-110": "C B B C A B D A C D A A B D D D B C D A AE BCE BE BE DE BD BD BCD AC BE BC CD AB BCD ABD B AB C C AB AB D A C C CD C CE ／ ／ ／ ／ ／ ／ ／ ／ ／ ／ ／"
+ },
+ "notes": {
+  "ast-chem-101": {
+   "24": "官方答案檔註明 CDE 或 CE 均給分：選項 (D) 味精水溶液的酸鹼性，選或不選都算對。"
+  },
+  "ast-phy-108": {
+   "7": "官方答案檔註明本題無答案，所有到考考生均給分：題目沒有說明兩質點的質量是否相同。"
+  },
+  "ast-chem-106": {
+   "6": "官方答案檔註明 A 或 B 均給分：濃度可以依蒸氣或溶液的莫耳分率兩種方式解讀。"
+  },
+  "ast-bio-108": {
+   "29": "官方答案檔註明 BE 或 ABE 均給分：選項 (A) 牽涉嗅球，課程沒有明確說明。"
+  }
  }
 }

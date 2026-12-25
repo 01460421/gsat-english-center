@@ -1,0 +1,24 @@
+{
+ "description": "自然科結構化資料的待決事項，由 tools/import_science_exam.py 從轉錄稿收集；要改請改 tools/science_import/drafts/。",
+ "fields": {
+  "location": "題號或欄位",
+  "status": "open｜resolved",
+  "kind": "unreadable（題本看不清楚）｜content（內容可疑）｜tags（領域或單元待確認）｜figure_rights（第三方照片或圖像，公開前要確認能不能用）"
+ },
+ "items": [
+  {
+   "id": "ast-chem-103",
+   "status": "resolved",
+   "location": "第 21 題",
+   "kind": "content",
+   "detail": "選項(D)題本印「[Ne] 2s²pₓ¹p_y¹變成[Ne] 2s²pₓ¹p_z¹」，但矽在[Ne]之外的價電子應在3s、3p軌域，疑為題本把3s誤印成2s；已放大影像確認，照題本抄。定案：維持題本原文，不改字。"
+  },
+  {
+   "id": "ast-chem-103",
+   "status": "resolved",
+   "location": "第二大題第2小題",
+   "kind": "tags",
+   "detail": "課程範圍：要比較弱酸與強鹼滴定到當量點時的pH值大小；課綱排除的是鹽類水解的計算，沒有明文排除定性比較。定案：不標。規則見轉錄指南「每題多一個欄位」：只標課綱明文排除、而且作答非用到不可的內容。"
+  }
+ ]
+}

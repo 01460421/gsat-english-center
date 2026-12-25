@@ -1,0 +1,1505 @@
+{
+  "schema": "gsat-science-solutions/v1",
+  "paper_id": "ast-chem-102",
+  "note": "本站自撰詳解。選擇題由兩位解題者各自只看試題本獨立解題，再和官方答案比對，24 題全部相同。非選擇題的示範作答與給分點是本站自擬，不是官方內容，兩位解題者的結論相同。",
+  "items": [
+    {
+      "no": 1,
+      "type": "single",
+      "key_idea": "電解水時，陰極得到氫氣、陽極得到氧氣，兩者的莫耳數比是 $2:1$。先把氫氣換成莫耳數，再換成氧氣的體積。",
+      "steps": [
+        "總反應是 $\\mathrm{2H_2O(l)\\rightarrow 2H_2(g)+O_2(g)}$，所以 $n(\\mathrm{H_2}):n(\\mathrm{O_2})=2:1$。",
+        "氫氣的莫耳數是 $\\frac{1}{2.0}=0.50$ 莫耳。",
+        "氧氣的莫耳數是 $0.50\\times\\frac{1}{2}=0.25$ 莫耳。",
+        "題本給標準狀況的莫耳體積 22.4 升，氧氣體積是 $0.25\\times22.4=5.6$ 升，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "1.1 升只有約 0.05 莫耳，和 $n(\\mathrm{H_2}):n(\\mathrm{O_2})=2:1$ 不符。"
+        },
+        "B": {
+          "select": false,
+          "reason": "2.2 升約 0.1 莫耳，比應有的 0.25 莫耳少。"
+        },
+        "C": {
+          "select": false,
+          "reason": "2.8 升是 0.125 莫耳，等於把氫氣的莫耳數多除了一次 2。"
+        },
+        "D": {
+          "select": true,
+          "reason": "0.25 莫耳的氧氣在標準狀況是 $0.25\\times22.4=5.6$ 升。"
+        },
+        "E": {
+          "select": false,
+          "reason": "11.2 升是 0.50 莫耳，那是陰極氫氣的體積，不是陽極氧氣的體積。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 1 克氫氣當成 1 莫耳。氫氣是雙原子分子 $\\mathrm{H_2}$，莫耳質量是 2.0 g/mol，1 克只有 0.50 莫耳。另一個常見錯誤是忘了 $2:1$，直接答 11.2 升。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 2,
+      "type": "single",
+      "key_idea": "實驗安全的原則是避免吸入、避免飛濺與爆裂、意外要立刻處理。用這三點逐項檢查。",
+      "steps": [
+        "(A)：高揮發性液體容易變成蒸氣，可能有毒或易燃。在通風櫥中取用，可以避免吸入並降低著火的危險，正確。",
+        "(B)：只加熱管底一點，液體會局部過熱而突沸噴出。應該讓試管傾斜，並來回移動，使它均勻受熱。",
+        "(C)：強酸和鹼中和會放熱，可能使傷勢更嚴重。應該立刻用大量清水沖洗。",
+        "(D)：溢出的藥品可能腐蝕、起火或讓別人受傷，要馬上處理。",
+        "(E)：熱玻璃遇到冷水，各部分收縮不均，容易破裂。",
+        "選 (A)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。通風櫥會把揮發的蒸氣抽走，避免吸入或引燃。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。固定加熱管底會局部過熱而突沸，應傾斜試管並移動加熱，管口也不能對著人。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。中和會放熱，應先用大量清水沖洗，再視情況就醫。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。藥品溢出要立刻依規定清理，不能等實驗結束。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。熱玻璃驟冷容易破裂，應放在一旁自然冷卻。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到酸就想到用鹼中和。中和適合用在處理廢液，不適合直接用在皮膚上，皮膚沾到強酸要先沖水。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "A",
+        "solver_a": "A",
+        "solver_b": "A",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 3,
+      "type": "single",
+      "key_idea": "苯環裡的圓圈代表共振，不是每個圈都有 3 個獨立的雙鍵。先數碳原子：每個碳提供 1 個 $\\pi$ 電子，兩個電子組成一個 $\\pi$ 鍵。",
+      "steps": [
+        "數圖1的頂點：四個六邊形共有 $4\\times6=24$ 個頂點，但有些頂點是共用的。",
+        "中間兩個碳各由 3 個環共用，另外有 4 個碳各由 2 個環共用，所以碳數是 $24-2\\times2-4\\times1=16$。",
+        "中間 2 個碳和 4 個兩環共用的碳都不接氫，其餘 10 個碳各接 1 個氫，分子式是 $\\mathrm{C_{16}H_{10}}$。這個化合物的中文名稱一般寫「芘」，題本印的「蒎」是另一類化合物的名稱。",
+        "16 個碳都是 $\\mathrm{sp^2}$ 混成，各剩 1 個 p 軌域電子，共 16 個 $\\pi$ 電子，形成 $\\frac{16}{2}=8$ 個 $\\pi$ 鍵。",
+        "用不飽和度檢查：$\\frac{2\\times16+2-10}{2}=12$，扣掉 4 個環，剩 8 個 $\\pi$ 鍵，兩種算法相同，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "6 個 $\\pi$ 鍵只用到 12 個碳，這個分子有 16 個碳。"
+        },
+        "B": {
+          "select": false,
+          "reason": "7 個 $\\pi$ 鍵只用到 14 個碳，還有 2 個碳沒有形成雙鍵。"
+        },
+        "C": {
+          "select": true,
+          "reason": "16 個 $\\mathrm{sp^2}$ 碳各出 1 個電子，正好是 8 個 $\\pi$ 鍵。"
+        },
+        "D": {
+          "select": false,
+          "reason": "9 個 $\\pi$ 鍵需要 18 個碳，超過這個分子的碳數。"
+        },
+        "E": {
+          "select": false,
+          "reason": "12 是把 4 個圓圈各算 3 個雙鍵，共用的碳被重複計算了。12 也是不飽和度，要再扣掉 4 個環。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用 $4\\times3=12$ 選 (E)。四個環共用了一些碳，雙鍵也會共用，不能每個環各算 3 個。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": [
+        {
+          "severity": "resolved",
+          "detail": "題本把圖1的化合物寫成「蒎」。圖1是四個苯環稠合的 $\\mathrm{C_{16}H_{10}}$，中文名稱一般寫作「芘」。名稱不影響計算，本站依圖作答。"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "type": "single",
+      "key_idea": "放射性來自原子核。冷凍、氧化還原、沉澱都只改變電子或物質狀態，動不到原子核。另外，速率常數的單位可以看出反應級數。",
+      "steps": [
+        "質量數：$131=131+0$，已經平衡。原子序：$53=54+x(-1)$，得 $x=1$，所以 (B) 錯。",
+        "速率常數的單位是 $\\text{天}^{-1}$，也就是時間的倒數，這是一級反應的單位。",
+        "用半生期檢查：一級反應的 $k=\\frac{0.693}{t_{1/2}}=\\frac{0.693}{8}\\approx8.7\\times10^{-2}\\ \\text{天}^{-1}$，和 (C) 的數值相同。",
+        "(A)(D) 只改變溫度、狀態或化學組成，(E) 只是讓碘離子沉澱，碘-131的原子核都沒有變，放射性依然存在。",
+        "選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。原子核衰變的速率不受溫度影響，液態氮只能讓樣品變冷。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。由電荷守恆，$53=54-x$，$x=1$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。單位是 $\\text{天}^{-1}$，而且 $\\frac{0.693}{8}\\approx0.087$，符合一級反應。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。昇華是物理變化，昇華後的碘蒸氣仍含碘-131，還可能被人吸入，更危險。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。放射性跟著碘-131移到碘化鉛沉澱裡，沒有消失。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為讓化合物分解或沉澱就能去除放射性。化學反應只牽涉核外電子，放射性只能隨時間衰變而減少。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 5,
+      "type": "single",
+      "key_idea": "碘化合物的廢液要先還原成碘離子，才不會放出碘蒸氣。過氧化氫在酸性溶液中會把碘離子氧化成碘，方向正好相反。",
+      "steps": [
+        "酸性溶液中，過氧化氫會氧化碘離子：$\\mathrm{H_2O_2+2I^-+2H^+\\rightarrow I_2+2H_2O}$。",
+        "這樣會產生更多 $\\mathrm{I_2}$，它有顏色、有刺激性，也容易昇華，所以 (B) 的處理方式錯誤。",
+        "常用的做法是加入還原劑，例如硫代硫酸鈉：$\\mathrm{I_2+2S_2O_3^{2-}\\rightarrow 2I^-+S_4O_6^{2-}}$。",
+        "其他選項：沾到藥品的手套、無機鹽類廢液、含銅的斐林試液都要分類回收；少量鹽酸可以中和、稀釋後排放。",
+        "題目問錯誤的敘述，選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述正確。用過的手套可能沾有藥品，要依實驗室規定丟到指定的收集桶。"
+        },
+        "B": {
+          "select": true,
+          "reason": "敘述錯誤，要選。過氧化氫會把碘離子氧化成碘，應該用硫代硫酸鈉等還原劑處理。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述正確。$\\mathrm{KSCN}$ 是無機鹽，依類別放進無機鹽類廢液桶。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述正確。斐林試液含有銅離子，屬於重金屬廢液，不能倒進水槽。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述正確。鹽酸和氫氧化鈉中和後只剩食鹽和水，沒有重金屬，稀釋後可以排放。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為過氧化氫的產物只有水，用在哪裡都安全。處理廢液要先想清楚需要氧化還是還原：碘要還原，不能再加氧化劑。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 6,
+      "type": "single",
+      "key_idea": "中括號裡是錯離子，用配位鍵結合；中括號外的離子只靠離子鍵和錯離子結合，溶於水就會分開。",
+      "steps": [
+        "$\\mathrm{[Ag(NH_3)_2]Cl}$ 由 $\\mathrm{[Ag(NH_3)_2]^+}$ 和 $\\mathrm{Cl^-}$ 組成。",
+        "$\\mathrm{NH_3}$ 的氮用孤電子對和 $\\mathrm{Ag^+}$ 形成配位鍵，共 2 個 $\\mathrm{NH_3}$，配位數是 2，(A)(B) 正確。",
+        "$\\mathrm{Cl}$ 的價電子組態是 $\\mathrm{3s^23p^5}$，得到一個電子變成 $\\mathrm{3s^23p^6}$，(C) 正確。",
+        "$\\mathrm{Cl^-}$ 在中括號外，以離子鍵結合，溶於水後會解離，(D) 正確，(E) 錯誤。",
+        "題目問錯誤的敘述，選 (E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述正確。一個 $\\mathrm{Ag^+}$ 接兩個單牙基的 $\\mathrm{NH_3}$，配位數是 2。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述正確。$\\mathrm{NH_3}$ 的氮提供孤電子對給 $\\mathrm{Ag^+}$，形成配位鍵。"
+        },
+        "C": {
+          "select": false,
+          "reason": "敘述正確。$\\mathrm{Cl^-}$ 有 8 個價電子，組態和氬相同。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述正確。這個鹽溶於水後，解離成錯離子和氯離子。"
+        },
+        "E": {
+          "select": true,
+          "reason": "敘述錯誤，要選。有孤電子對不代表一定會配位。這裡的 $\\mathrm{Cl^-}$ 在中括號外，和錯離子之間是離子鍵。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到孤電子對就認定是配位鍵。要先看它寫在中括號裡面還是外面，外面的離子不算在配位數裡。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 7,
+      "type": "single",
+      "key_idea": "用圖上容易讀的點，算出氮的質量百分率，再和常見氮氧化物比較，就能認出三種化合物。",
+      "steps": [
+        "X：40 克化合物約含氮 25.5 克，比值約 0.64。$\\mathrm{N_2O}$ 是 $\\frac{28}{44}\\approx0.636$，所以 X 是 $\\mathrm{N_2O}$。",
+        "Y：60 克化合物含氮 28 克，比值約 0.467。$\\mathrm{NO}$ 是 $\\frac{14}{30}\\approx0.467$，所以 Y 是 $\\mathrm{NO}$。",
+        "Z：70 克化合物約含氮 21.3 克，比值約 0.304。$\\mathrm{NO_2}$ 是 $\\frac{14}{46}\\approx0.304$，所以 Z 是 $\\mathrm{NO_2}$。",
+        "只看質量比，$\\mathrm{NO_2}$ 和 $\\mathrm{N_2O_4}$ 都是 0.304，分不出來；兩者中氮的氧化數都是 $+4$，而且會互相轉換，所以把 Z 當成 $\\mathrm{NO_2}$ 不影響各選項的判斷。",
+        "(D)：$\\mathrm{NO+O_3\\rightarrow NO_2+O_2}$，Y 可以變成 Z，正確。",
+        "(A) 的顏色變化不是 $\\mathrm{N_2O}$ 的性質；(B) 的 $\\mathrm{NO}$ 有奇數個價電子；(C) 的 $\\mathrm{Cu^{2+}}$ 不會再被硝酸氧化；(E) 的氮是 $+4$。選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。X 是 $\\mathrm{N_2O}$，一直是無色。低溫顏色淺、高溫紅棕色的是 $\\mathrm{N_2O_4}$ 和 $\\mathrm{NO_2}$ 的平衡系統。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$\\mathrm{NO}$ 共有 $5+6=11$ 個價電子，是奇數，氮原子周圍只有 7 個電子，不符合八隅體。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。會和硝酸反應的是銅金屬，$\\mathrm{Cu^{2+}}$ 不會再被硝酸氧化。而且銅和濃硝酸主要生成 $\\mathrm{NO_2}$，和稀硝酸才主要生成 $\\mathrm{NO}$。"
+        },
+        "D": {
+          "select": true,
+          "reason": "正確。臭氧會把一氧化氮氧化成二氧化氮：$\\mathrm{NO+O_3\\rightarrow NO_2+O_2}$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。$\\mathrm{NO_2}$ 的氧是 $-2$，氮是 $+4$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(C) 的「銅離子」很容易看成「銅」。就算看成銅，濃硝酸生成的也主要是 $\\mathrm{NO_2}$，不是 Y。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 8,
+      "type": "single",
+      "key_idea": "同溫同體積的混合氣體，分壓比等於莫耳數比。先算出三種氣體現在的莫耳數，再由「變化量」的比得到係數。",
+      "steps": [
+        "分壓比 $7:9:2$，總份數是 18，總共 1.8 莫耳，每一份是 0.1 莫耳。",
+        "所以 X 有 0.7 莫耳，Y 有 0.9 莫耳，Z 有 0.2 莫耳。",
+        "一開始只有 X 和 Y 各 1 莫耳，沒有 Z。變化量：X 用掉 $1-0.7=0.3$ 莫耳，Y 用掉 $1-0.9=0.1$ 莫耳，Z 生成 0.2 莫耳。",
+        "係數比等於變化量的比：$a:b:c=0.3:0.1:0.2=3:1:2$，選 (E)。",
+        "檢查總莫耳數：每反應一次，4 莫耳變成 2 莫耳；用掉 0.4 莫耳、生成 0.2 莫耳，總數由 2.0 變成 1.8，符合題意。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "不符。這組係數表示 Y 用得比 X 多，但實驗中 X 用掉 0.3 莫耳，Y 只用掉 0.1 莫耳。"
+        },
+        "B": {
+          "select": false,
+          "reason": "不符。X 和 Y 的消耗量比是 $3:1$，不是 $3:2$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "$7:9:2$ 是當時剩下的莫耳數比，不是反應的莫耳數比。"
+        },
+        "D": {
+          "select": false,
+          "reason": "不符。X 用掉 0.3 莫耳時會生成 0.8 莫耳的 Z，總莫耳數會增加，和 1.8 莫耳矛盾。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。消耗 0.3、消耗 0.1、生成 0.2，比是 $3:1:2$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "直接把分壓比當成係數，選 (C)。分壓比是某一時刻的存量，係數比要看反應前後的變化量。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 9,
+      "type": "single",
+      "key_idea": "氯化鈉易溶於水；氯化銀不溶於水，但會和氨形成錯離子而溶解；氯化亞汞遇氨水生成灰色沉澱。",
+      "steps": [
+        "甲溶於水，三種之中只有氯化鈉易溶於水，所以甲是氯化鈉。",
+        "乙不溶於水，但溶於濃氨水：$\\mathrm{AgCl(s)+2NH_3(aq)\\rightleftharpoons[Ag(NH_3)_2]^+(aq)+Cl^-(aq)}$。",
+        "用題本的數據檢查：這個反應的 $K=1.8\\times10^{-10}\\times1.7\\times10^{7}\\approx3.1\\times10^{-3}$，不算大，但濃氨水的濃度很高，足以使少量氯化銀溶解，所以乙是氯化銀。",
+        "丙遇氨水變成灰色沉澱：$\\mathrm{Hg_2Cl_2+2NH_3\\rightarrow Hg+HgNH_2Cl+NH_4^++Cl^-}$。黑色的汞細粒和白色的 $\\mathrm{HgNH_2Cl}$ 混合後呈灰色，所以丙是氯化亞汞。",
+        "依序是氯化鈉、氯化銀、氯化亞汞，選 (D)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "乙、丙顛倒。氯化亞汞遇氨水不會溶解，會生成灰色沉澱。"
+        },
+        "B": {
+          "select": false,
+          "reason": "甲、乙顛倒。氯化銀不溶於水，不會是甲。"
+        },
+        "C": {
+          "select": false,
+          "reason": "氯化亞汞不溶於水，不會是甲；氯化鈉溶於水，不會是乙。"
+        },
+        "D": {
+          "select": true,
+          "reason": "三支試管對蒸餾水和濃氨水的結果都符合。"
+        },
+        "E": {
+          "select": false,
+          "reason": "氯化銀不溶於水，不會是甲；氯化鈉溶於水，不會是丙。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只記得氯化銀和氯化亞汞都是不溶的白色固體，卻忘了怎麼分辨。加氨水是關鍵：氯化銀溶解，氯化亞汞變灰。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "D",
+        "solver_a": "D",
+        "solver_b": "D",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 10,
+      "type": "single",
+      "key_idea": "先找 pH 急遽上升的地方，那是當量點。半當量點時 $[\\mathrm{HA}]=[\\mathrm{A^-}]$，所以 $\\mathrm{pH}=\\mathrm{p}K_\\mathrm{a}$。",
+      "steps": [
+        "圖3的曲線在加入約 10 mL 時幾乎垂直上升，所以當量點是 10 mL，半當量點是 5 mL。",
+        "加入 5 mL 時，曲線讀到 $\\mathrm{pH}\\approx6$，所以 $\\mathrm{p}K_\\mathrm{a}\\approx6$，$K_\\mathrm{a}\\approx1.0\\times10^{-6}$，(B) 正確。",
+        "(C)：還沒加鹼時 $\\mathrm{pH}=4$，$[\\mathrm{H^+}]=10^{-4}\\ \\mathrm{M}$。弱酸的 $[\\mathrm{H^+}]\\approx\\sqrt{K_\\mathrm{a}C}$，所以 $C\\approx\\frac{(10^{-4})^2}{10^{-6}}=10^{-2}\\ \\mathrm{M}$。",
+        "(D)：當量點的 pH 約 9，指示劑的變色範圍要落在垂直段（約 pH 8 到 10）。題本給甲基紅的變色範圍是 4.2 到 6.3，加不到 7 mL 就變色完了。",
+        "(A)：緩衝能力最好的是半當量點 5 mL，不是 2 mL。(E)：酸鹼中和會放熱。選 (B)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。緩衝能力在 $[\\mathrm{HA}]=[\\mathrm{A^-}]$ 時最好，也就是加入 5 mL 時。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。半當量點 5 mL 的 pH 約 6，所以 $K_\\mathrm{a}\\approx1.0\\times10^{-6}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。$10^{-4}\\ \\mathrm{M}$ 是起始的 $[\\mathrm{H^+}]$。弱酸只解離一小部分，濃度約 $10^{-2}\\ \\mathrm{M}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。甲基紅在 pH 4.2 到 6.3 變色，遠在當量點之前。應選在弱鹼性變色的指示劑，例如酚酞。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。酸鹼中和是放熱反應，而且滴定曲線只畫 pH，也看不出吸熱。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把起始 $\\mathrm{pH}=4$ 直接當成弱酸的濃度。只有強酸才能這樣換算，弱酸要用 $K_\\mathrm{a}$ 計算。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "B",
+        "solver_a": "B",
+        "solver_b": "B",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 11,
+      "type": "single",
+      "key_idea": "從名稱拆字：「丙」是 3 個碳，「烯」是有 $\\mathrm{C=C}$，「醯胺」是 $\\mathrm{-CONH_2}$。醯胺的碳要算在 3 個碳裡面。",
+      "steps": [
+        "醯胺基 $\\mathrm{-CONH_2}$ 已經有 1 個碳，還剩 2 個碳要形成雙鍵，也就是 $\\mathrm{CH_2=CH-}$。",
+        "合起來是 $\\mathrm{CH_2=CH-CONH_2}$，寫成 $\\mathrm{CH_2CHCONH_2}$。",
+        "檢查每個碳是不是 4 個鍵：第一個碳接 2 個氫和一個雙鍵，第二個碳接 1 個氫、一個雙鍵和羰基碳，都符合。",
+        "選 (E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "這是 $\\mathrm{CH_2=CH-CH_2-NH_2}$，有雙鍵但沒有 $\\mathrm{C=O}$，是胺，不是醯胺。"
+        },
+        "B": {
+          "select": false,
+          "reason": "$\\mathrm{NH_2}$ 接在 $\\mathrm{CH_2}$ 上，沒有直接接羰基，是含酮基的胺，也沒有 $\\mathrm{C=C}$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "這是丙醯胺，碳鏈是飽和的，少了 $\\mathrm{C=C}$。"
+        },
+        "D": {
+          "select": false,
+          "reason": "這是丁醯胺，有 4 個碳，也沒有雙鍵。"
+        },
+        "E": {
+          "select": true,
+          "reason": "$\\mathrm{CH_2=CH-CONH_2}$ 有 3 個碳、一個 $\\mathrm{C=C}$ 和一個醯胺基，就是丙烯醯胺。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到同時有 $\\mathrm{C=O}$ 和 $\\mathrm{NH_2}$ 就當成醯胺。醯胺的氮一定要直接接在羰基的碳上，(B) 中間隔了一個 $\\mathrm{CH_2}$。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "E",
+        "solver_a": "E",
+        "solver_b": "E",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 12,
+      "type": "single",
+      "key_idea": "先把官能基找齊：兩個酚的羥基、一個二級醇、一個二級胺。再想每種官能基的性質，最後比較胺的鹼性和酚的酸性。",
+      "steps": [
+        "左邊鏈上的 $\\mathrm{-CH(OH)-}$：接 $\\mathrm{OH}$ 的碳連著兩個碳，是二級醇，(A) 正確。",
+        "分子有 $\\mathrm{O-H}$ 和 $\\mathrm{N-H}$，也有帶孤電子對的氧和氮，可以形成分子間氫鍵，(B) 正確。",
+        "中間的 $\\mathrm{-NH-}$ 是二級胺，氮接的是一般碳鏈，不是直接接苯環，鹼性和 $\\mathrm{NH_3}$ 差不多；酚的酸性很弱，比碳酸還弱。胺的鹼性占優勢，水溶液偏弱鹼性，(C) 錯誤。",
+        "(D)：多侖試劑用來檢驗醛基，這個分子沒有醛基，不會有銀鏡，敘述正確。",
+        "(E)：羥基直接接在苯環上是酚，遇氯化鐵會呈色，敘述正確。",
+        "題目問錯誤的敘述，選 (C)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "敘述正確。接羥基的碳連著苯環的碳和 $\\mathrm{CH_2}$ 的碳，共兩個碳，是二級醇。"
+        },
+        "B": {
+          "select": false,
+          "reason": "敘述正確。分子裡有 $\\mathrm{O-H}$、$\\mathrm{N-H}$，能在分子之間形成氫鍵。"
+        },
+        "C": {
+          "select": true,
+          "reason": "敘述錯誤，要選。二級胺的鹼性比酚的酸性明顯，水溶液呈弱鹼性。"
+        },
+        "D": {
+          "select": false,
+          "reason": "敘述正確。沒有醛基，不會和多侖試劑產生銀鏡。"
+        },
+        "E": {
+          "select": false,
+          "reason": "敘述正確。兩個苯環上都有酚的羥基，加入氯化鐵會有顏色變化。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到兩個酚就判斷是酸性，漏看中間的胺。同時有酸性和鹼性官能基時，要比較兩者的強弱。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "C",
+        "solver_a": "C",
+        "solver_b": "C",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 13,
+      "type": "multi",
+      "key_idea": "燃燒後都變成相同的二氧化碳，燃燒放熱較多的，原本的能量就較高。兩者相差 2 kJ。",
+      "steps": [
+        "寫成熱化學反應式：$\\mathrm{C}(\\text{石墨})+\\mathrm{O_2}\\rightarrow\\mathrm{CO_2}$，$\\Delta H=-394$ kJ；$\\mathrm{C}(\\text{金剛石})+\\mathrm{O_2}\\rightarrow\\mathrm{CO_2}$，$\\Delta H=-396$ kJ。",
+        "第一式減第二式，得 $\\mathrm{C}(\\text{石墨})\\rightarrow\\mathrm{C}(\\text{金剛石})$，$\\Delta H=-394-(-396)=+2$ kJ，(D) 正確，(C) 錯誤。",
+        "石墨的能量較低，所以石墨比金剛石穩定，(B) 錯誤。",
+        "石墨是碳在常溫常壓的標準狀態。$\\mathrm{C}(\\text{石墨})+\\mathrm{O_2(g)}\\rightarrow\\mathrm{CO_2(g)}$ 既是石墨的燃燒，也是由元素生成 1 莫耳 $\\mathrm{CO_2}$，兩個熱量相同，(E) 正確。",
+        "選 (D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。石墨層內有可以移動的 $\\pi$ 電子，能導電也能導熱。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。石墨的能量比金剛石低 2 kJ/mol，常溫常壓下石墨較穩定。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。反應熱是正值，是吸熱反應。"
+        },
+        "D": {
+          "select": true,
+          "reason": "正確。$\\Delta H=-394-(-396)=+2$ kJ/mol。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。由石墨和氧氣生成 1 莫耳 $\\mathrm{CO_2(g)}$，正好也是 $\\mathrm{CO_2(g)}$ 的莫耳生成熱。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "用「產物減反應物」去減燃燒熱，得到 $-2$ kJ。用燃燒熱算反應熱時，是「反應物的燃燒熱減產物的燃燒熱」。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "DE",
+        "solver_a": "DE",
+        "solver_b": "DE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 14,
+      "type": "multi",
+      "key_idea": "把每種物質對應到金屬鍵、共價網狀、離子鍵或分子間作用力。凡是分子之間都有凡得瓦力，氫鍵則要有接在氟、氧、氮上的氫。",
+      "steps": [
+        "(A)：銅是金屬，價電子可以在整塊金屬中移動，就是電子海的模型，正確。",
+        "(B)：石英 $\\mathrm{SiO_2}$ 的矽和氧以共價鍵連成立體網狀，正確。",
+        "(C)：食鹽由 $\\mathrm{Na^+}$ 和 $\\mathrm{Cl^-}$ 以靜電引力結合，正確。",
+        "(D)：水分子之間有氫鍵，也有凡得瓦力，「無凡得瓦力」是錯的。",
+        "(E)：醋酸酐 $\\mathrm{(CH_3CO)_2O}$ 的氫都接在碳上，分子之間沒有氫鍵。",
+        "選 (A)(B)(C)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。金屬鍵可以看成陽離子浸在自由移動的電子海中。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。石英是矽和氧以共價鍵連成的網狀固體，所以熔點高、硬度大。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。離子鍵就是陰、陽離子之間的靜電吸引力。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。所有分子之間都有凡得瓦力，水是氫鍵和凡得瓦力都有。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。醋酸酐沒有 $\\mathrm{O-H}$ 或 $\\mathrm{N-H}$，純物質的分子之間不會形成氫鍵。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把醋酸酐當成醋酸。醋酸有羧基，可以形成氫鍵；兩個醋酸脫去一個水變成酸酐後，就沒有接在氧上的氫了。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABC",
+        "solver_a": "ABC",
+        "solver_b": "ABC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 15,
+      "type": "multi",
+      "key_idea": "乙醇變成乙烯是「脫水」。濃硫酸除了提供氫離子，還會吸走生成的水，讓平衡往右移動。",
+      "steps": [
+        "這個反應是乙醇分子內脫水，生成物有水。",
+        "濃硫酸有很強的脫水性與吸水性，會抓住水分子，(C) 正確。",
+        "生成的水被吸走，水的濃度降低，依勒沙特列原理，平衡往右移動，(E) 正確。",
+        "(A)：四種酸之中，過氯酸的酸性最強，不是硫酸，而且酸性最強也不能解釋為什麼只選濃硫酸。",
+        "(B)：濃硫酸有氧化力，不是還原力。(D)：硫酸是無機酸。",
+        "選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。過氯酸的酸性比硫酸強，所以「酸性最強」不是理由。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。熱濃硫酸是氧化劑，它的硫是最高氧化數 $+6$，不能再當還原劑失去電子。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。濃硫酸的脫水性強，適合用在脫水反應。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。硫酸不含碳，是無機酸。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。生成的水被濃硫酸吸收，平衡往生成乙烯的方向移動。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只想到硫酸是強酸就選 (A)。題目已經說四種都是強酸，要找的是濃硫酸和其他酸不同的地方，也就是脫水性。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 16,
+      "type": "multi",
+      "key_idea": "先看電池的正負極：接正極的是陽極，發生氧化；接負極的是陰極，發生還原。再決定誰比較容易反應。",
+      "steps": [
+        "圖5的乙電極接電池正極，是陽極；甲電極接負極，是陰極。",
+        "陽極（乙）：$\\mathrm{I^-}$ 比水容易被氧化，$\\mathrm{2I^-\\rightarrow I_2+2e^-}$。生成的碘遇澱粉變藍色，(C) 正確。",
+        "陰極（甲）：水比 $\\mathrm{K^+}$ 容易被還原，$\\mathrm{2H_2O+2e^-\\rightarrow H_2+2OH^-}$。",
+        "甲電極附近 $\\mathrm{OH^-}$ 增加，pH 值上升，酚酞會變成粉紅色，(E) 正確。",
+        "水是在陰極被還原，不是被氧化，也沒有氧氣生成，所以 (A)(B)(D) 錯誤。選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。水在陰極得到電子，生成 $\\mathrm{H_2}$，是被還原。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。乙電極附近生成的是 $\\mathrm{I_2}$，因為 $\\mathrm{I^-}$ 比水先被氧化。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。碘離子被氧化成碘，碘和澱粉作用呈藍色。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。甲電極接電池負極，是陰極，發生還原反應。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。陰極反應生成 $\\mathrm{OH^-}$，附近溶液的 pH 值上升。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "以為電解水溶液一定得到氫氣和氧氣。溶液裡有碘離子時，陽極先生成碘，不會放出氧氣。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 17,
+      "type": "multi",
+      "key_idea": "電石是碳化鈣，和水反應生成乙炔與氫氧化鈣。乙炔有參鍵，會和溴加成，也會被過錳酸鉀氧化。",
+      "steps": [
+        "製備反應：$\\mathrm{CaC_2+2H_2O\\rightarrow C_2H_2+Ca(OH)_2}$，所以電石是 $\\mathrm{CaC_2}$，(A) 錯誤，(B) 正確。",
+        "(C)：乙炔和溴反應時，溴接到參鍵的碳上，$\\mathrm{C_2H_2+2Br_2\\rightarrow C_2H_2Br_4}$，是加成反應，不是取代反應。",
+        "(D)：在微鹼性或中性溶液中，$\\mathrm{MnO_4^-}$ 被還原成棕色的 $\\mathrm{MnO_2}$ 沉澱，正確。",
+        "(E)：電石遇水反應很快又放熱，一次加太多水會大量放出可燃的乙炔。把水慢慢滴下，才能控制反應，正確。",
+        "選 (B)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。電石是碳化鈣 $\\mathrm{CaC_2}$，由 $\\mathrm{Ca^{2+}}$ 和 $\\mathrm{C_2^{2-}}$ 組成。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。另一個產物是 $\\mathrm{Ca(OH)_2}$，所以反應後的液體會混濁。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。溴的顏色會褪去沒錯，但進行的是加成反應。"
+        },
+        "D": {
+          "select": true,
+          "reason": "正確。乙炔使過錳酸鉀褪色，錳由 $+7$ 變成 $+4$，生成 $\\mathrm{MnO_2}$。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。用滴加的水量控制反應速率，避免放熱與氣體生成過快。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(C) 前半句「會褪色」是對的，容易整句打勾。不飽和烴使溴褪色是加成反應，烷類照光和鹵素反應才是取代反應。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 18,
+      "type": "multi",
+      "key_idea": "先用氧化數算電子的得失，再平衡係數。硫被氧化、氯被還原，是兩種不同的反應物。",
+      "steps": [
+        "硫：$\\mathrm{Na_2S_2O_3}$ 中硫的平均氧化數是 $+2$，$\\mathrm{NaHSO_4}$ 中是 $+6$，每個硫失去 4 個電子，2 個硫共失去 8 個。",
+        "氯：每個 $\\mathrm{Cl_2}$ 變成 2 個 $\\mathrm{Cl^-}$，得到 2 個電子，所以需要 $x=4$。",
+        "氯原子守恆：$z=2x=8$。",
+        "氧原子守恆：$3+y=2\\times4$，$y=5$。氫原子檢查：左邊 $5\\times2=10$，右邊 $2+8=10$，相符。",
+        "完整反應式：$\\mathrm{Na_2S_2O_3+4Cl_2+5H_2O\\rightarrow2NaHSO_4+8HCl}$。",
+        "$x+y=9>8=z$，所以 (A)(B) 正確，選 (A)(B)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。$x=4$、$z=8$。只看氯原子守恆也能直接得到 $z=2x$。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。$x+y=4+5=9$，大於 $z=8$。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。氯的氧化數由 0 變成 $-1$，$\\mathrm{Cl_2}$ 被還原，是氧化劑。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。$\\mathrm{NaHSO_4}$ 中，$1+1+S+4\\times(-2)=0$，硫是 $+6$，所以是由 $+2$ 變成 $+6$。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。被氧化的是硫，被還原的是氯，兩種元素來自不同的反應物，不是自身氧化還原。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把 $\\mathrm{HSO_4^-}$ 當成 $\\mathrm{HSO_3^-}$，算出硫是 $+4$。$\\mathrm{HSO_4^-}$ 是硫酸氫根，硫是 $+6$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AB",
+        "solver_a": "AB",
+        "solver_b": "AB",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 19,
+      "type": "multi",
+      "key_idea": "寫出反應式就能逐項判斷：硫代硫酸根遇酸，生成硫、二氧化硫和水。硫的顆粒很小，懸浮在水中成為膠體。",
+      "steps": [
+        "反應式：$\\mathrm{Na_2S_2O_3+2HCl\\rightarrow2NaCl+S+SO_2+H_2O}$。",
+        "(A)：恰好完全反應時鹽酸用完了，但 $\\mathrm{SO_2}$ 會溶於水生成 $\\mathrm{H_2SO_3}$，溶液呈酸性，正確。",
+        "(B)(C)：界面活性劑會包住剛生成的硫粒子，讓它不繼續聚集變大，所以可以得到氧化數為零的奈米硫粒子。(B) 錯、(C) 對。",
+        "(D)：廷得耳效應是膠體粒子「散射」光線，讓光的路徑看得見，不是折射，錯誤。",
+        "(E)：反應物的 2 個硫，總氧化數是 $2\\times(+2)=+4$；產物的 $\\mathrm{S}$ 是 0、$\\mathrm{SO_2}$ 是 $+4$，總和也是 $+4$，沒有減少，錯誤。",
+        "選 (A)(C)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。產物 $\\mathrm{SO_2}$ 溶於水生成亞硫酸，溶液呈酸性。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。界面活性劑的作用是分散並穩定硫粒子，避免聚集沉澱。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。生成的元素硫氧化數是零，在界面活性劑保護下可以維持奈米大小。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。廷得耳效應是光的散射，不是折射。"
+        },
+        "E": {
+          "select": false,
+          "reason": "錯。反應前後的總和都是 $+4$。這是硫的自身氧化還原，一個升高、一個降低。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "(D) 前面寫了廷得耳效應，很容易沒看完就選。多選題要把整句讀完，這裡錯在最後的「折射」。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AC",
+        "solver_a": "AC",
+        "solver_b": "AC",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 20,
+      "type": "multi",
+      "key_idea": "由總電荷為零算出金屬的氧化數；配位數是配位的原子數，雙牙基算 2、六牙基算 6；中括號外的離子才會解離。",
+      "steps": [
+        "甲：4 個 $\\mathrm{H_2O}$ 加上中括號內的 2 個 $\\mathrm{Cl^-}$，配位數是 6。鈷的氧化數：$\\mathrm{Co}+3\\times(-1)=0$，得 $+3$，(A) 錯。",
+        "乙：$\\mathrm{EDTA}$ 帶 4 個負電荷。$2\\times(+1)+\\mathrm{Fe}+(-4)=0$，得 $+2$，(B) 錯。",
+        "丙：$\\mathrm{Co^{3+}}$ 常見的配位數是 6，$\\mathrm{en}$ 是雙牙基，$x=\\frac{6}{2}=3$，(C) 正確。",
+        "丙、丁溶於水都解離成 1 個錯離子和 3 個 $\\mathrm{Cl^-}$，粒子數相同。重量莫耳濃度也相同，所以沸點相同，(D) 錯。",
+        "加入過量硝酸銀時，1 莫耳丙可得 3 莫耳 $\\mathrm{AgCl}$，1 莫耳戊可得 2 莫耳，丙的沉澱較多，(E) 正確。",
+        "選 (C)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。配位數是 $4+2=6$，中括號外的 $\\mathrm{Cl^-}$ 不算；鈷的氧化數是 $+3$。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。$\\mathrm{EDTA}$ 是 $-4$ 價，$\\mathrm{K^+}$ 有兩個，鐵的氧化數是 $+2$。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。三個雙牙基的 $\\mathrm{en}$ 提供 6 個配位原子。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。兩者每莫耳都解離出 4 莫耳離子，沸點上升相同，沸點也相同。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。沉澱量由中括號外的 $\\mathrm{Cl^-}$ 決定，丙和戊的比是 $3:2$。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把甲的三個氯都算進配位數，得到 7。只有寫在中括號裡的 $\\mathrm{Cl^-}$ 才接在金屬上。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CE",
+        "solver_a": "CE",
+        "solver_b": "CE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 21,
+      "type": "multi",
+      "key_idea": "生物體內的酵素能切斷醣苷鍵和醯胺鍵（肽鍵）。只有碳碳單鍵當主鏈的塑膠，很難被生物分解。",
+      "steps": [
+        "(A) 是葡萄糖單元以氧相連的多醣，像澱粉，微生物和動物有酵素可以水解。",
+        "(B) 是聚苯乙烯，(C) 是聚乙烯，(D) 是聚丙烯。這三種的主鏈都只有碳碳單鍵，不容易水解。",
+        "(E) 的重複單元是 $\\mathrm{-NH-CH(CH_3)-CO-}$，由丙胺酸以肽鍵連成，是多肽，可以被蛋白酶水解。",
+        "選 (A)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。多醣的醣苷鍵可以被酵素水解，屬於天然聚合物。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。聚苯乙烯就是保麗龍的材料，主鏈是碳碳鍵，在自然環境很難分解。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。聚乙烯是塑膠袋常用的材料，不容易被生物分解。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。聚丙烯和聚乙烯相似，主鏈都是碳碳鍵，不容易被生物分解。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。由胺基酸以肽鍵結合的多肽，可以被酵素水解。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "只憑結構複不複雜來判斷。要看的是主鏈：主鏈中有醣苷鍵、肽鍵或酯鍵的，比較容易水解；全是碳碳鍵的不容易。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "AE",
+        "solver_a": "AE",
+        "solver_b": "AE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 22,
+      "type": "multi",
+      "key_idea": "乙烯和乙炔都能加成、聚合。乙炔加水的產物要特別記；末端參鍵上的氫可以被亞銅離子取代，用來和乙烯區分。",
+      "steps": [
+        "(A)：乙炔可以聚合成聚乙炔，摻雜後能導電，所以錯誤。",
+        "(B)：乙炔在硫酸和硫酸汞催化下加水，先得到乙烯醇，再重排成乙醛 $\\mathrm{CH_3CHO}$，不是乙醇。加水生成乙醇的是乙烯。",
+        "(C)：乙炔和氯化亞銅的氨水溶液反應，生成紅棕色的 $\\mathrm{Cu_2C_2}$ 沉澱；乙烯不反應，可以分辨，正確。",
+        "(D)：$\\mathrm{CH_2=CH_2+Br_2\\rightarrow CH_2BrCH_2Br}$，兩個溴分別接在兩個碳上，是1,2-二溴乙烷，正確。",
+        "(E)：低溫、鹼性的過錳酸鉀把乙烯氧化成1,2-乙二醇，正確。",
+        "選 (C)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。乙炔有參鍵，可以聚合成聚乙炔。"
+        },
+        "B": {
+          "select": false,
+          "reason": "錯。乙炔加水的最後產物是乙醛。"
+        },
+        "C": {
+          "select": true,
+          "reason": "正確。只有乙炔會產生紅棕色的乙炔亞銅沉澱。"
+        },
+        "D": {
+          "select": true,
+          "reason": "正確。溴加成到雙鍵的兩個碳上。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。雙鍵的兩個碳各接上一個羥基，生成1,2-乙二醇。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "把乙炔和乙烯的加水產物記反。乙烯加水得到乙醇；乙炔加水得到乙醛。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "CDE",
+        "solver_a": "CDE",
+        "solver_b": "CDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 23,
+      "type": "multi",
+      "key_idea": "胺基酸同時有胺基和羧基，是蛋白質的單體。先判斷每種材料屬於蛋白質還是醣類。",
+      "steps": [
+        "胺基酸在水中多以帶正、負電的兩性離子存在，和水的作用力強，一般可溶於水，(A) 錯。",
+        "名稱就說明了結構：有胺基，也有羧基，(B) 正確。",
+        "纖維素是多醣，結構單元是葡萄糖，(C) 錯。",
+        "大部分酵素是蛋白質，由胺基酸組成，(D) 正確。",
+        "毛髮的主要成分是角蛋白，也是蛋白質，(E) 正確。",
+        "選 (B)(D)(E)。"
+      ],
+      "options": {
+        "A": {
+          "select": false,
+          "reason": "錯。胺基酸有極性、能形成兩性離子，一般可溶於水，只是各種的溶解度不同。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。每一種都有胺基與羧基，其中脯胺酸的胺基是二級胺的形式。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。纖維素的結構單元是葡萄糖。"
+        },
+        "D": {
+          "select": true,
+          "reason": "正確。許多酵素是蛋白質，由胺基酸以肽鍵結合而成。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。毛髮的角蛋白由胺基酸組成。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "想到有些蛋白質不溶於水，就以為胺基酸也不溶。毛髮的角蛋白不溶於水，但單一的胺基酸分子小、極性大，一般可以溶解。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "BDE",
+        "solver_a": "BDE",
+        "solver_b": "BDE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 24,
+      "type": "multi",
+      "key_idea": "由重複單元還原單體：主鏈是四個碳、中間有雙鍵的來自共軛二烯；兩個碳一組的來自含一個雙鍵的單體。都是加成聚合。",
+      "steps": [
+        "第一段 $\\mathrm{-CH_2-CH=CH-CH_2-}$ 的單體是 $\\mathrm{CH_2=CH-CH=CH_2}$，雙鍵、單鍵、雙鍵交錯，(A) 正確。",
+        "第二段的單體是 $\\mathrm{CH_2=CHCN}$（丙烯腈），第三段的單體是 $\\mathrm{CH_2=CHC_6H_5}$（苯乙烯），(E) 正確。",
+        "幾何異構物要雙鍵的兩個碳各自接兩種不同的基團。三種單體的每個雙鍵都有一端是 $\\mathrm{CH_2}$，接兩個相同的氫，所以都沒有幾何異構物，(B) 正確。",
+        "單體的雙鍵打開後直接相連，沒有脫去小分子，是加成聚合，(C) 錯。",
+        "只用1,3-丁二烯，得到的是聚丁二烯，沒有氮，也沒有苯環，(D) 錯。",
+        "選 (A)(B)(E)。這種共聚物就是常見的 ABS 樹脂的組成。"
+      ],
+      "options": {
+        "A": {
+          "select": true,
+          "reason": "正確。1,3-丁二烯的雙鍵與單鍵交錯，是共軛二烯。"
+        },
+        "B": {
+          "select": true,
+          "reason": "正確。三種單體的雙鍵都有一端是 $\\mathrm{=CH_2}$，不會有順反異構物。"
+        },
+        "C": {
+          "select": false,
+          "reason": "錯。沒有小分子脫去，是加成聚合。後半句「共聚物」是對的。"
+        },
+        "D": {
+          "select": false,
+          "reason": "錯。只用丁二烯沒有 $\\mathrm{-CN}$ 和 $\\mathrm{-C_6H_5}$ 的來源，只能得到聚丁二烯。"
+        },
+        "E": {
+          "select": true,
+          "reason": "正確。三段依序來自1,3-丁二烯、丙烯腈、苯乙烯。"
+        }
+      },
+      "parts": null,
+      "common_mistake": "看到聚合物裡的 $\\mathrm{-CH=CH-}$ 有順反異構，就認為單體也有。題目問的是單體，1,3-丁二烯的雙鍵都在末端，沒有幾何異構物。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": "ABE",
+        "solver_a": "ABE",
+        "solver_b": "ABE",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 25,
+      "type": "constructed",
+      "key_idea": "鎂是活性大的金屬，和酸反應時失去 2 個電子，氫離子得到電子變成氫氣。",
+      "steps": [
+        "$\\mathrm{Mg\\rightarrow Mg^{2+}+2e^-}$，$\\mathrm{2H^++2e^-\\rightarrow H_2}$，兩式相加得 $\\mathrm{Mg+2H^+\\rightarrow Mg^{2+}+H_2}$。",
+        "加上 $\\mathrm{Cl^-}$，寫成 $\\mathrm{Mg(s)+2HCl(aq)\\rightarrow MgCl_2(aq)+H_2(g)}$。",
+        "檢查：左右各有 1 個鎂、2 個氫、2 個氯。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{Mg(s)+2HCl(aq)\\rightarrow MgCl_2(aq)+H_2(g)}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "反應物與生成物的化學式都正確，包括 $\\mathrm{MgCl_2}$ 與 $\\mathrm{H_2}$"
+            },
+            {
+              "points": 1,
+              "text": "係數平衡；寫成平衡的離子反應式也算對"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把氯化鎂寫成 $\\mathrm{MgCl}$。鎂離子是 $+2$ 價，要配兩個 $\\mathrm{Cl^-}$，鹽酸的係數也因此是 2。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "Mg(s)+2HCl(aq)→MgCl2(aq)+H2(g)",
+        "solver_b": "Mg(s) + 2HCl(aq) → MgCl2(aq) + H2(g)",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 26,
+      "type": "constructed",
+      "key_idea": "在管外水面的高度比較壓力：管外是大氣壓力，管內是氣體壓力加上水柱壓力，兩者相等。",
+      "steps": [
+        "管內水面比管外高，所以 $P_{\\text{管內氣體}}+P_{\\text{水柱}}=P_{\\text{大氣}}$。",
+        "把 6.80 cm 水柱換成水銀柱：$6.80\\times\\frac{1.00}{13.6}=0.500$ cm-Hg。",
+        "$P_{\\text{管內氣體}}=75.88-0.500=75.38$ cm-Hg。",
+        "檢查方向：外面的大氣把水壓進管內，表示管內氣體的壓力比大氣小，75.38 小於 75.88，合理。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "水柱壓力 $=6.80\\times\\frac{1.00}{13.6}=0.500$ cm-Hg。管內水面較高，所以管內氣體壓力 $=75.88-0.500=75.38$ cm-Hg。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "正確把水柱高度換算成 0.500 cm-Hg，並知道要用大氣壓力減去它"
+            },
+            {
+              "points": 1,
+              "text": "算出 75.38 cm-Hg，單位正確；寫成 75.4 cm-Hg 也可以"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "直接用 $75.88-6.80$，沒有把水柱換成水銀柱。水的密度只有水銀的 $\\frac{1}{13.6}$，兩種液柱的高度不能直接相減。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "75.38 cm-Hg",
+        "solver_b": "75.38 cm-Hg",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 27,
+      "type": "constructed",
+      "key_idea": "排水集氣法收集到的氣體含有水蒸氣，依分壓定律，氫氣的分壓要扣掉水的飽和蒸氣壓。",
+      "steps": [
+        "把飽和蒸氣壓換成 cm-Hg：$\\mathrm{32.37\\ gw/cm^2}$ 除以水銀的密度，$\\frac{32.37}{13.6}=2.38$ cm-Hg。",
+        "管內氣體壓力 $=P_{\\mathrm{H_2}}+P_{\\text{水蒸氣}}$，上一題算出是 75.38 cm-Hg。",
+        "$P_{\\mathrm{H_2}}=75.38-2.38=73.00$ cm-Hg。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "水的飽和蒸氣壓 $=\\frac{32.37}{13.6}=2.38$ cm-Hg。氫氣的分壓 $=75.38-2.38=73.00$ cm-Hg。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "正確把飽和蒸氣壓換算成 2.38 cm-Hg，並知道要從管內氣體壓力扣除"
+            },
+            {
+              "points": 1,
+              "text": "算出 73.00 cm-Hg，單位正確；寫成 73.0 cm-Hg 也可以；前一題算錯但這題方法正確時，可以只看方法給自己這題的分數"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "忘了扣水蒸氣，或直接用 $75.38-32.37$。題目給的蒸氣壓單位是 $\\mathrm{gw/cm^2}$，要先除以 13.6 換成 cm-Hg。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "73.00 cm-Hg",
+        "solver_b": "73.00 cm-Hg",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 28,
+      "type": "constructed",
+      "key_idea": "用氫氣的分壓、體積與溫度求莫耳數，再由反應式知道鎂和氫氣的莫耳數相同，最後乘以鎂的莫耳質量。",
+      "steps": [
+        "換單位：$P=\\frac{73.00}{76.0}=0.9605$ atm，$V=0.02980$ L，$T=273+25=298$ K。",
+        "$n(\\mathrm{H_2})=\\frac{PV}{RT}=\\frac{0.9605\\times0.02980}{0.08205\\times298}\\approx1.17\\times10^{-3}$ 莫耳。",
+        "由 $\\mathrm{Mg+2HCl\\rightarrow MgCl_2+H_2}$，$n(\\mathrm{Mg})=n(\\mathrm{H_2})\\approx1.17\\times10^{-3}$ 莫耳。",
+        "鎂的質量 $=1.17\\times10^{-3}\\times24.3\\approx0.0284$ 克。",
+        "估算檢查：常溫常壓下 1 莫耳氣體約 24.5 L，29.8 mL 約 $1.2\\times10^{-3}$ 莫耳，乘以 24.3 約 0.029 克，數量級合理。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$n(\\mathrm{H_2})=\\frac{\\frac{73.00}{76.0}\\times0.02980}{0.08205\\times298}\\approx1.17\\times10^{-3}$ 莫耳。鎂和氫氣的莫耳數比是 $1:1$，所以鎂的質量 $=1.17\\times10^{-3}\\times24.3\\approx0.0284$ 克。",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "用氫氣的分壓代入理想氣體方程式，單位正確，並寫出 $n(\\mathrm{Mg})=n(\\mathrm{H_2})$"
+            },
+            {
+              "points": 1,
+              "text": "算出約 0.0284 克，單位正確；取位方式不同，得到 0.0284 或 0.0285 克都可以；0.029 克以上通常是忘了扣水蒸氣，不算對；前一題的分壓算錯但這題方法正確時，可以只看方法給自己這題的分數"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "用總壓 75.38 cm-Hg 或大氣壓力代入，會把水蒸氣也算成氫氣。另外要注意壓力換成 atm、體積換成 L，才能配合 0.08205。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "約0.0284 g",
+        "solver_b": "0.0284 g",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 29,
+      "type": "constructed",
+      "key_idea": "兩個線索就夠：會被磁鐵吸引的金屬，而且基態原子有 $\\mathrm{d^6}$。",
+      "steps": [
+        "常見會被磁鐵吸引的金屬是鐵、鈷、鎳。",
+        "基態電子組態：鐵 $\\mathrm{[Ar]3d^64s^2}$，鈷 $\\mathrm{[Ar]3d^74s^2}$，鎳 $\\mathrm{[Ar]3d^84s^2}$。只有鐵有 $\\mathrm{d^6}$。",
+        "用實驗檢查：甲把藍色溶液變成淺綠色，正是 $\\mathrm{Fe^{2+}}$ 的顏色，符合。",
+        "所以甲是 $\\mathrm{Fe}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{Fe}$",
+          "scoring_points": [
+            {
+              "points": 2,
+              "text": "寫出 $\\mathrm{Fe}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "把 $\\mathrm{Fe^{2+}}$ 寫成甲。$\\mathrm{Fe^{2+}}$ 的組態也有 $\\mathrm{3d^6}$，但甲是金屬粉末，題目也說是「甲原子」，要寫 $\\mathrm{Fe}$。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "Fe",
+        "solver_b": "Fe",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 30,
+      "type": "constructed",
+      "key_idea": "乙的陽離子由顏色與被鐵還原後的紅棕色金屬判斷，陰離子由氯化鋇的白色沉澱判斷。",
+      "steps": [
+        "乙是白色無水化合物，溶於水呈藍色，含有 $\\mathrm{Cu^{2+}}$。",
+        "鐵比銅活潑，會把銅置換出來：$\\mathrm{Fe+Cu^{2+}\\rightarrow Fe^{2+}+Cu}$。藍色變淡、溶液變淺綠色，紅棕色沉澱丁就是銅。",
+        "沉澱先用稀鹽酸沖洗，是為了溶掉剩下的鐵粉。銅不和稀鹽酸反應，所以留下來的丁只有銅。",
+        "濾液丙加入氯化鋇產生白色沉澱：$\\mathrm{Ba^{2+}+SO_4^{2-}\\rightarrow BaSO_4}$，所以陰離子是 $\\mathrm{SO_4^{2-}}$。",
+        "步驟3、4也符合：銅和硫酸生成硫酸銅，藍色晶體加熱失水後得到白色的乙。",
+        "所以乙是 $\\mathrm{CuSO_4}$。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{CuSO_4}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "判斷出陽離子是 $\\mathrm{Cu^{2+}}$"
+            },
+            {
+              "points": 1,
+              "text": "判斷出陰離子是 $\\mathrm{SO_4^{2-}}$，並寫成無水的 $\\mathrm{CuSO_4}$"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "看到溶液是藍色，就把乙寫成藍色的五水合硫酸銅。題目說乙是「白色的無水化合物」，不能帶結晶水。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "CuSO4",
+        "solver_b": "CuSO4",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 31,
+      "type": "constructed",
+      "key_idea": "藍色晶體加熱後變成白色的無水硫酸銅，失去的是結晶水。",
+      "steps": [
+        "丁是銅，和硫酸共熱後得到硫酸銅溶液。",
+        "濃縮後靜置，析出的藍色晶體是五水合硫酸銅 $\\mathrm{CuSO_4\\cdot5H_2O}$。",
+        "步驟4：$\\mathrm{CuSO_4\\cdot5H_2O\\xrightarrow{\\Delta}CuSO_4+5H_2O}$，藍色變成白色，正好得到乙，互相符合。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{CuSO_4\\cdot5H_2O}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "寫出硫酸銅 $\\mathrm{CuSO_4}$ 的部分"
+            },
+            {
+              "points": 1,
+              "text": "寫出 5 個結晶水"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "漏寫結晶水，寫成 $\\mathrm{CuSO_4}$。那是白色的乙，戊是藍色晶體，兩者不同。",
+      "difficulty": {
+        "level": "穩定基礎",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "CuSO4·5H2O",
+        "solver_b": "CuSO4·5H2O",
+        "agree": true
+      },
+      "flags": []
+    },
+    {
+      "no": 32,
+      "type": "constructed",
+      "key_idea": "銅不會和酸中的 $\\mathrm{H^+}$ 反應放出氫氣。熱的濃硫酸有氧化力，把銅氧化，自己被還原成有刺激性臭味的二氧化硫。",
+      "steps": [
+        "難聞的氣體是 $\\mathrm{SO_2}$，硫由 $+6$ 變成 $+4$，得到 2 個電子。",
+        "銅由 0 變成 $+2$，失去 2 個電子，所以 $\\mathrm{Cu}$ 和 $\\mathrm{SO_2}$ 的莫耳數比是 $1:1$。",
+        "另外還要 1 個硫酸提供 $\\mathrm{SO_4^{2-}}$ 給硫酸銅，所以硫酸的係數是 2。",
+        "$\\mathrm{Cu+2H_2SO_4\\xrightarrow{\\Delta}CuSO_4+SO_2+2H_2O}$。",
+        "檢查：左右各有 1 個銅、2 個硫、4 個氫、8 個氧。"
+      ],
+      "options": null,
+      "parts": [
+        {
+          "label": null,
+          "points": 2,
+          "answer": "$\\mathrm{Cu(s)+2H_2SO_4(aq)\\xrightarrow{\\Delta}CuSO_4(aq)+SO_2(g)+2H_2O(l)}$",
+          "scoring_points": [
+            {
+              "points": 1,
+              "text": "反應物與生成物正確，氣體是 $\\mathrm{SO_2}$，不是 $\\mathrm{H_2}$"
+            },
+            {
+              "points": 1,
+              "text": "係數平衡；寫成平衡的離子反應式 $\\mathrm{Cu+4H^++SO_4^{2-}\\rightarrow Cu^{2+}+SO_2+2H_2O}$ 也算對，沒寫狀態或加熱符號不扣分"
+            }
+          ]
+        }
+      ],
+      "common_mistake": "寫成 $\\mathrm{Cu+H_2SO_4\\rightarrow CuSO_4+H_2}$。銅的活性比氫小，不能置換出氫氣，而且氫氣沒有臭味，和題目的「難聞氣體」不符。",
+      "difficulty": {
+        "level": "進階練習",
+        "official_p": null,
+        "basis": "本站估計"
+      },
+      "check": {
+        "official": null,
+        "solver_a": "Cu+2H2SO4→CuSO4+SO2+2H2O(加熱)",
+        "solver_b": "Cu(s) + 2H2SO4(aq) → CuSO4(aq) + SO2(g) + 2H2O(l)",
+        "agree": true
+      },
+      "flags": []
+    }
+  ]
+}

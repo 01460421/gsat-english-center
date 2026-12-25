@@ -1,0 +1,762 @@
+{
+ "schema": "gsat-math-exam/v1",
+ "id": "ast-mathb-101",
+ "exam": "ast",
+ "subject": "ast_math_b",
+ "era": "舊課綱",
+ "year": 101,
+ "session": "regular",
+ "title": "101學年度指定科目考試數學乙考科",
+ "time_minutes": 80,
+ "full_score": 100,
+ "sources": {
+  "paper": "data/raw/ceec/ast-mathb/101/paper-1.pdf",
+  "paper_word": [
+   "data/raw/ceec/ast-mathb/101/paper-2.doc"
+  ],
+  "answer": [
+   "data/raw/ceec/ast-mathb/101/answer.pdf"
+  ],
+  "stats": [
+   "data/raw/ceec/ast-matha/101/stats-1.xls",
+   "data/raw/ceec/ast-matha/101/stats-2.xls",
+   "data/raw/ceec/ast-matha/101/stats-3.xls",
+   "data/raw/ceec/ast-matha/101/stats-4.xls"
+  ],
+  "scoring_not_stored": [
+   "data/raw/ceec/ast-mathb/101/scoring-1.pdf",
+   "data/raw/ceec/ast-mathb/101/scoring-2.pdf"
+  ]
+ },
+ "answer_key": {
+  "status": "official",
+  "note": null
+ },
+ "paper_layout": {
+  "exam_name": "指定科目考試",
+  "part_points": [
+   74,
+   26
+  ],
+  "single_each": 6,
+  "multi_each": 8,
+  "multi_options": 4,
+  "multi_partial_scores": [
+   8.0,
+   4.0,
+   0,
+   0,
+   0
+  ],
+  "fill_each": 8,
+  "answer_card_rows": [
+   8,
+   14
+  ],
+  "constructed_points": [
+   [
+    13
+   ],
+   [
+    2,
+    11
+   ]
+  ],
+  "reference_formulas_printed": false
+ },
+ "scoring_rules": {
+  "single": "各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+  "multi": "各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4分；答錯多於1個選項或所有選項均未作答者，該題以零分計算。",
+  "fill": "每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+  "constructed": "答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。"
+ },
+ "parts": [
+  {
+   "title": "第壹部分：選擇題（單選題、多選題及選填題共占74分）",
+   "points": 74,
+   "instructions": null,
+   "sections": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "title": "第貳部分：非選擇題（占26分）",
+   "points": 26,
+   "instructions": null,
+   "sections": [
+    "s4"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "s1",
+   "type": "single",
+   "title": "一、單選題（占18分）",
+   "instructions": "說明：第1題至第3題，每題有5個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇（填）題答案區」。各題答對者，得6分；答錯、未作答或畫記多於一個選項者，該題以零分計算。",
+   "points_total": 18,
+   "groups": [
+    {
+     "id": "s1g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "label": "1",
+       "type": "single",
+       "stem": "已知實係數多項式方程式$x^{3}+ax^{2}+bx+8=0$的三根相同，請問$b$的值等於下列哪一個選項？",
+       "options": {
+        "1": "6",
+        "2": "8",
+        "3": "10",
+        "4": "12",
+        "5": "14"
+       },
+       "answer": "4",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "equation_roots",
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.78,
+        "Ph": 0.98,
+        "Pl": 0.48,
+        "D": 0.5,
+        "options": {
+         "1": 0.04,
+         "2": 0.1,
+         "3": 0.05,
+         "4": 0.78,
+         "5": 0.01
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 2,
+       "label": "2",
+       "type": "single",
+       "stem": "請問下列哪一個選項中的矩陣乘積等於$\\begin{bmatrix}2a & 3b \\\\ 2c & 3d\\end{bmatrix}$？",
+       "options": {
+        "1": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}2 \\\\ 3\\end{bmatrix}$",
+        "2": "$\\begin{bmatrix}2 & 3\\end{bmatrix}\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$",
+        "3": "$\\begin{bmatrix}2 & 3 \\\\ 2 & 3\\end{bmatrix}\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$",
+        "4": "$\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix}\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$",
+        "5": "$\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix}$"
+       },
+       "answer": "5",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "matrix"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.79,
+        "Ph": 0.98,
+        "Pl": 0.5,
+        "D": 0.48,
+        "options": {
+         "1": 0.05,
+         "2": 0.05,
+         "3": 0.05,
+         "4": 0.06,
+         "5": 0.79
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 3,
+       "label": "3",
+       "type": "single",
+       "stem": "一乒乓球隊有6位選手，其中甲、乙、丙為右手持拍的選手，丁、戊為左手持拍的選手，而己為左右手皆可持拍的選手。現在要派出兩名選手參加雙打，規定由一名可以右手持拍的選手與一名可以左手持拍的選手搭配。請問共有多少種可能的搭配？",
+       "options": {
+        "1": "$7$",
+        "2": "$9$",
+        "3": "$11$",
+        "4": "$13$",
+        "5": "$15$"
+       },
+       "answer": "3",
+       "points": 6,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.92,
+        "Ph": 0.99,
+        "Pl": 0.81,
+        "D": 0.18,
+        "options": {
+         "1": 0.01,
+         "2": 0.03,
+         "3": 0.92,
+         "4": 0.02,
+         "5": 0.02
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "multi",
+   "title": "二、多選題（占32分）",
+   "instructions": "說明：第4題至第7題，每題有4個選項，其中至少有一個是正確的選項，請將正確選項畫記在答案卡之「選擇（填）題答案區」。各題之選項獨立判定，所有選項均答對者，得8分；答錯1個選項者，得4分；答錯多於1個選項或所有選項均未作答者，該題以零分計算。",
+   "points_total": 32,
+   "groups": [
+    {
+     "id": "s2g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 4,
+       "label": "4",
+       "type": "multi",
+       "stem": "某個城市的普查（全面調查）發現60%的高中生有打工的經驗，也發現70%的高中生有意願就讀大學。如果使用簡單隨機抽樣，由該城市的高中生中抽出一位同學。請選出正確的選項。",
+       "options": {
+        "1": "被抽出同學有意願就讀大學的機率為0.7",
+        "2": "被抽出同學有打工的經驗、且有意願就讀大學的機率至多為0.6",
+        "3": "被抽出同學有打工的經驗、且有意願就讀大學的機率至少為0.35",
+        "4": "被抽出同學有打工的經驗、但是無意願就讀大學的機率為0.18"
+       },
+       "answer": [
+        "1",
+        "2"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "probability",
+         "logic_set"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.45,
+        "Ph": 0.67,
+        "Pl": 0.26,
+        "D": 0.41,
+        "T": 0.31,
+        "options": {
+         "1": 0.93,
+         "2": 0.6,
+         "3": 0.2,
+         "4": 0.57
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 5,
+       "label": "5",
+       "type": "multi",
+       "stem": "將$(x^{2}+y)^{12}$展開集項後，請選出正確的選項。",
+       "options": {
+        "1": "$x^{24}$的係數小於$x^{10}y^{7}$的係數",
+        "2": "$x^{12}y^{6}$的係數小於$x^{10}y^{7}$的係數",
+        "3": "$x^{14}y^{5}$的係數小於$x^{10}y^{7}$的係數",
+        "4": "$x^{8}y^{8}$的係數小於$x^{10}y^{7}$的係數"
+       },
+       "answer": [
+        "1",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "counting"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.69,
+        "Ph": 0.97,
+        "Pl": 0.33,
+        "D": 0.64,
+        "T": 0.63,
+        "options": {
+         "1": 0.88,
+         "2": 0.23,
+         "3": 0.23,
+         "4": 0.79
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 6,
+       "label": "6",
+       "type": "multi",
+       "stem": "設$0<x<1$。請選出正確的選項。",
+       "options": {
+        "1": "$x^{2}<\\sqrt{x}<x$",
+        "2": "$\\log_{10}(x^{2})<\\log_{10}x<\\log_{10}\\sqrt{x}$",
+        "3": "$\\log_{2}(x^{2})<\\log_{10}(x^{2})<\\log_{2}x$",
+        "4": "$\\log_{10}(x^{2})<\\log_{2}\\sqrt{x}<\\log_{10}x$"
+       },
+       "answer": [
+        "2",
+        "4"
+       ],
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "real_numbers"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.87,
+        "Pl": 0.29,
+        "D": 0.58,
+        "T": 0.46,
+        "options": {
+         "1": 0.15,
+         "2": 0.83,
+         "3": 0.31,
+         "4": 0.7
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2g4",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 7,
+       "label": "7",
+       "type": "multi",
+       "stem": "所謂個人稅前所得，是指納稅義務人在納稅前之個人所得，以下簡稱所得。依照某國1997年的官方資料，依每人所得高低將人數等分為5組，最高20%的人的總所得占全體總所得的44.6%，而最低20%的人的總所得占全體總所得的3.6%，所有資料如下圖所示。所得差距倍數是指最高20%的個人平均所得與最低20%的個人平均所得的比值。請選出正確的選項。",
+       "options": {
+        "1": "此項資料顯示所得差距倍數超過13倍",
+        "2": "最高30%的人的總所得超過全體總所得的55%",
+        "3": "最少有60%的人，其個人所得低於全體平均所得",
+        "4": "最低20%的人的平均所得為全體平均所得的3.6%"
+       },
+       "answer": [
+        "2"
+       ],
+       "points": 8,
+       "figures": [
+        {
+         "id": "q7",
+         "kind": "chart",
+         "alt": "長條圖「占全體總所得的百分比」：縱軸從0.0%到50.0%，每10.0%一條水平格線；橫軸由左到右是依所得由低到高排列的5組，每組占總人數20%。各組長條上方標示的數值為：最低20%是3.6%、第二20%是8.9%、第三20%是14.9%、第四20%是28.0%、最高20%是44.6%。",
+         "source": {
+          "page": 5,
+          "bbox_pt": [
+           127,
+           199,
+           488,
+           394
+          ]
+         },
+         "file": "data/exams/figures-math/ast-mathb-101/q7.png",
+         "width": 1001,
+         "height": 539
+        }
+       ],
+       "tables": [],
+       "tags": {
+        "units": [
+         "statistics"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "stats": {
+        "P": 0.32,
+        "Ph": 0.43,
+        "Pl": 0.22,
+        "D": 0.21,
+        "T": 0.06,
+        "options": {
+         "1": 0.19,
+         "2": 0.78,
+         "3": 0.72,
+         "4": 0.42
+        },
+        "omit": 0.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "fill",
+   "title": "三、選填題（占24分）",
+   "instructions": "說明：1.第A至C題，將答案畫記在答案卡之「選擇（填）題答案區」所標示的列號(8–14)。 2.每題完全答對給8分，答錯不倒扣，未完全答對不給分。",
+   "points_total": 24,
+   "groups": [
+    {
+     "id": "s3g1",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 8,
+       "label": "A",
+       "type": "fill",
+       "stem": "設$a,b$均為正整數，而方程式$x^{2}-ax+15=0$與$x^{2}-bx+3b-1=0$有一共同根，且此共同根為質數，則$b$＝[[FILL]]。",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "8-1",
+         "8-2"
+        ],
+        "official_cells": [
+         "8",
+         "9"
+        ],
+        "template": "[[8-1]][[8-2]]",
+        "answer_cells": {
+         "8-1": "1",
+         "8-2": "2"
+        },
+        "answer_latex": "12"
+       },
+       "stats": {
+        "P": 0.73,
+        "Ph": 0.98,
+        "Pl": 0.37,
+        "D": 0.61
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g2",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 9,
+       "label": "B",
+       "type": "fill",
+       "stem": "一顆特別的骰子，其六個面中有兩面為2點、兩面為4點、其餘兩面為5點。假設投擲這顆骰子每面出現的機率都相等。擲這顆骰子兩次，所得點數和的數學期望值為[[FILL]]。（化為最簡分數）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "random_variable",
+         "probability"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "9-1",
+         "9-2",
+         "9-3"
+        ],
+        "official_cells": [
+         "10",
+         "11",
+         "12"
+        ],
+        "template": "\\frac{[[9-1]][[9-2]]}{[[9-3]]}",
+        "answer_cells": {
+         "9-1": "2",
+         "9-2": "2",
+         "9-3": "3"
+        },
+        "answer_latex": "\\frac{22}{3}"
+       },
+       "stats": {
+        "P": 0.51,
+        "Ph": 0.83,
+        "Pl": 0.2,
+        "D": 0.63
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3g3",
+     "group_label": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 10,
+       "label": "C",
+       "type": "fill",
+       "stem": "觀察2的次方所形成的等比數列：$2,2^{2},2^{3},2^{4},\\cdots$，設其中出現的第一個13位數為$2^{n}$，則$n$＝[[FILL]]。（註：$\\log_{10}2\\approx 0.3010$）",
+       "options": null,
+       "answer": null,
+       "points": 8,
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "exp_log",
+         "sequence"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       },
+       "fill": {
+        "cells": [
+         "10-1",
+         "10-2"
+        ],
+        "official_cells": [
+         "13",
+         "14"
+        ],
+        "template": "[[10-1]][[10-2]]",
+        "answer_cells": {
+         "10-1": "4",
+         "10-2": "0"
+        },
+        "answer_latex": "40"
+       },
+       "stats": {
+        "P": 0.59,
+        "Ph": 0.9,
+        "Pl": 0.26,
+        "D": 0.64
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "constructed",
+   "title": "第貳部分：非選擇題（占26分）",
+   "instructions": "說明：本部分共有二大題，答案必須寫在「答案卷」上，並於題號欄標明大題號（一、二）與子題號（(1)、(2)），同時必須寫出演算過程或理由，否則將予扣分甚至零分。作答務必使用筆尖較粗之黑色墨水的筆書寫，且不得使用鉛筆。每一子題配分標於題末。",
+   "points_total": 26,
+   "groups": [
+    {
+     "id": "s4g1",
+     "group_label": "一",
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 11,
+       "label": "一",
+       "type": "constructed",
+       "stem": "設二次實係數多項式函數$f(x)=ax^{2}+2ax+b$在區間$-1\\le x\\le 1$上的最大值為7、最小值為3。試求數對$(a,b)$的所有可能值。（13分）",
+       "options": null,
+       "answer": null,
+       "points": 13,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "polynomial"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4g2",
+     "group_label": "二",
+     "stem": "某公司生產兩種商品，均以同型的箱子裝運，其中甲商品每箱重20公斤，乙商品每箱重10公斤。公司出貨時，每趟貨車最多能運送100箱，最大載重為1600公斤。設甲商品每箱的利潤為1200元，乙商品每箱的利潤為1000元。",
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 12,
+       "label": "二(1)",
+       "type": "constructed",
+       "stem": "設公司調配運送時，每趟貨車裏的甲商品為$x$箱，乙商品為$y$箱。試列出$x,y$必須滿足的聯立不等式。（2分）",
+       "options": null,
+       "answer": null,
+       "points": 2,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      },
+      {
+       "no": 13,
+       "label": "二(2)",
+       "type": "constructed",
+       "stem": "當$x,y$的值各為多少時，可使每趟貨車出貨所能獲得的利潤為最大？此時利潤為多少元？（11分）",
+       "options": null,
+       "answer": null,
+       "points": 11,
+       "constructed": {
+        "official_answer_stored": false,
+        "has_drawing": false
+       },
+       "figures": [],
+       "tables": [],
+       "tags": {
+        "units": [
+         "linear_programming"
+        ]
+       },
+       "syllabus": {
+        "scope": "in",
+        "reason": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_formulas": [],
+ "extraction": {
+  "method": "tools/docx_math_draft.py（官方 Word 版題本，舊版 .doc 先以 LibreOffice 轉 .docx，MathType→LaTeX）產生骨架，選擇（填）題答案取自 answer.pdf（pdftotext）；逐頁以 pdftoppm 頁面影像人工校對，選填題 template 依題本答案格式人工撰寫",
+  "corrections": [
+   "第2題 選項(2)：Word 版的列矩陣 [2 3] 在文字方塊裡、掉到題幹 → 依 PDF 放回選項(2)的矩陣乘積前面",
+   "第7題：長條圖的標題與橫軸標籤在 Word 版是文字方塊 → 刪除殘留標記，連同圖從 PDF 裁切",
+   "第A、B、C題：Word 版讀不出作答格 → 依 PDF 補上作答格位置與答案格式（⑧⑨；⑩⑪／⑫；⑬⑭）",
+   "第C題 stem：數列第一項後多餘的 LaTeX 間隔「\\,」刪除（PDF 沒有額外間隔）"
+  ],
+  "issues": [],
+  "verified_by": "visual-check"
+ }
+}
