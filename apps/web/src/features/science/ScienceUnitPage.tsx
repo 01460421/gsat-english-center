@@ -38,7 +38,7 @@ function UnitSession({ subject, unit, papers }: { subject: ScienceSubject; unit:
 
 function UnitNotFound({ subject }: { subject: ScienceSubject }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這個單元｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這個單元的題目</h1>
       <p className="mt-2 text-muted">網址可能打錯了，或歷屆試題裡還沒有這個單元。</p>
@@ -62,7 +62,7 @@ export default function ScienceUnitPage() {
   }, [parsed, unit]);
   return (
     <article>
-      <Link to={subjectListPath(subject)} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={subjectListPath(subject)} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {SUBJECT_CONFIG[subject].short}歷屆試題列表
       </Link>

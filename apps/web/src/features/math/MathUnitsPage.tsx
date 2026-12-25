@@ -17,6 +17,7 @@ import { ChoiceChip } from '../../components/ui/Tabs';
 import { labelCls } from '../../components/ui/fields';
 import { forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, loadMathUnits, mathShortName, type MathUnitIndex } from '../../data/math';
+import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -395,7 +396,7 @@ function UnitPractice({ promise, unit }: { promise: Promise<MathUnitIndex>; unit
         <p className={calloutCls}>本站收錄的卷子還沒有考過這個單元。</p>
       ) : (
         <AttemptContext value={store}>
-          <div key={round} className="space-y-8 lg:max-w-3xl">
+          <div key={round} className="space-y-8">
             <PracticeBody unit={unit} all={all} nextUnit={nextUnit} onReset={reset} />
           </div>
         </AttemptContext>
@@ -406,7 +407,7 @@ function UnitPractice({ promise, unit }: { promise: Promise<MathUnitIndex>; unit
 
 function UnitNotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這個單元｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這個單元</h1>
       <p className="mt-2 text-muted">網址裡的單元代碼可能打錯了。</p>
@@ -435,13 +436,15 @@ export default function MathUnitsPage() {
   const [retry, setRetry] = useState(0);
   const promise = useMemo(() => loadMathUnits(), [retry]);
   const practicing = requested !== null;
+  // 單元清單和列表同寬；進到一個單元就是一題接一題的作答。
+  useContentWidth(practicing && unit !== null ? 'reading' : 'standard');
   useEffect(() => {
     // 練習頁才需要 KaTeX：和題目同時開始下載（失敗時由 UnitPractice 的 use() 交給錯誤邊界）。
     if (practicing) loadKatex().catch(() => undefined);
   }, [practicing, retry]);
   return (
     <article>
-      <Link to={practicing ? unitsPath({ subject }) : `/math${subject !== null && subject !== 'a' ? `?subject=${subject}` : ''}`} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={practicing ? unitsPath({ subject }) : `/math${subject !== null && subject !== 'a' ? `?subject=${subject}` : ''}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {practicing ? '全部單元' : '數學歷屆試題列表'}
       </Link>

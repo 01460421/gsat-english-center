@@ -48,7 +48,7 @@ export default function TranslationAttemptPage() {
   // 從中譯英題型頁（/translation）的列表點進來的，返回那一頁。
   const back = listOriginBack(useLocation().state, { to: '/writing/translation', label: '中譯英題目' });
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
@@ -268,7 +268,7 @@ function TranslationAttempt({ set }: { set: TranslationSet }) {
         )}
         {access.state !== 'ready' && <AiAccessNotice access={access} compact />}
         {error && <ErrorMessage view={error} />}
-        <div className="flex justify-end">
+        <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
           <ConfirmButton
             triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"

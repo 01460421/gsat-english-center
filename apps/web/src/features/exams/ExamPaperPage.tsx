@@ -8,6 +8,7 @@ import { Suspense, use, useEffect, useMemo, useRef, useState, type ReactNode } f
 import { Link, useLocation, useParams } from 'react-router';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { examShortName, loadExam, type Exam } from '../../data/exams';
+import { useContentWidth } from '../../lib/contentWidth';
 import { useIsDesktop } from '../../lib/media';
 import { useTimedSession } from '../../lib/timedSession';
 import { APP_NAME } from '../../modules';
@@ -47,12 +48,13 @@ function ExamHeader({ exam, compact = false }: { exam: Exam; compact?: boolean }
   const count = exam.sections.reduce((acc, s) => acc + s.groups.reduce((n, g) => n + g.questions.length, 0), 0);
   const isNew = isNewSystem(exam);
   return (
-    <header className={compact ? 'mb-2' : 'mb-6'}>
+    <header className={compact ? 'mb-2 lg:flex lg:flex-wrap lg:items-baseline lg:gap-x-3' : 'mb-6'}>
       <title>{documentTitleFor(exam)}</title>
       <h1 className={compact ? compactTitleCls : 'text-title lg:text-title-lg'}>{exam.title}</h1>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 text-meta text-muted">
         <span>
-          {examShortName(exam)}・{exam.time_minutes !== null ? `${exam.time_minutes} 分鐘・` : ''}滿分 {exam.full_score} 分・{count} 題
+          <span className={compact ? 'lg:hidden' : ''}>{examShortName(exam)}・</span>
+          {exam.time_minutes !== null ? `${exam.time_minutes} 分鐘・` : ''}滿分 {exam.full_score} 分・{count} 題
         </span>
         {isNew && <Badge>新制</Badge>}
         {exam.session === 'makeup' && <Badge>補考</Badge>}
@@ -180,6 +182,8 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
   const submittedAt = useAttemptSelector((s) => s.submittedAt);
   const mode = useAttemptSelector((s) => s.mode);
   const answeredCount = useAttemptSelector((s) => Object.keys(s.answers).length);
+  // 作答與檢討左右對照（選文｜題目），用寬的版面；開始畫面和列表同寬。
+  useContentWidth('wide');
   useAssistOutcomes(exam, store);
   useExamLeaveGuard(store);
   // store.persisted 在每次寫入後更新；放進 selector，寫入失敗時這裡會跟著重繪顯示提示。
@@ -218,7 +222,7 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
       <AssistExtras exam={exam}>
         <ExamPaper />
       </AssistExtras>
-      <div className="flex justify-end">{submittedAt === null && <ClearControl onClear={onClear} />}</div>
+      <div className="flex justify-end lg:justify-start">{submittedAt === null && <ClearControl onClear={onClear} />}</div>
       <ExamSourceNote exam={exam} />
     </div>
   );
@@ -243,10 +247,13 @@ function ExamSession({ exam }: { exam: Exam }) {
     return (
       <div className="space-y-6">
         <ExamHeader exam={exam} />
-        <SetupPanel exam={exam} onStart={start} />
-        <Section title="大題結構">
-          <SectionStructure exam={exam} />
-        </Section>
+        {/* 桌機：左邊選作答方式，右邊大題結構（和模擬考的開考前相同）。 */}
+        <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 lg:space-y-0">
+          <SetupPanel exam={exam} onStart={start} />
+          <Section title="大題結構" className="lg:border-t-0 lg:pt-0">
+            <SectionStructure exam={exam} />
+          </Section>
+        </div>
         {/* 考試格式 PDF（docs/design/mock-exam-pdf.md）；PDF_DOWNLOAD_ENABLED 為 false 時不顯示。 */}
         <ExamPdfDownload exam={exam} />
         <ExamSourceNote exam={exam} />
@@ -273,7 +280,7 @@ function ExamLoader({ examPromise }: { examPromise: Promise<Exam> }) {
 
 function ExamNotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這份考卷｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這份考卷</h1>
       <p className="mt-2 text-muted">網址裡的考卷代號可能打錯了，或是這份考卷已經改名。</p>

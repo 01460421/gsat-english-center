@@ -320,6 +320,15 @@ export interface SidebarEntry {
   children: readonly NavLinkItem[];
 }
 
+/** 歷屆試題五頁共用的分頁，也是桌機側邊欄「歷屆試題」底下的順序（components/ui/ExamTabs.tsx）。 */
+export const EXAM_TABS: readonly NavLinkItem[] = [
+  { path: '/exams', label: '英文' },
+  { path: '/math', label: '數學' },
+  { path: '/social', label: '社會' },
+  { path: '/science', label: '自然' },
+  { path: '/mock', label: '模擬考' },
+];
+
 /** 桌機側邊欄的 6 項，順序就是畫面上的順序。 */
 export const SIDEBAR_NAV: readonly SidebarEntry[] = [
   { id: 'home', label: '首頁', icon: 'home', path: '/', kind: 'link', children: [] },
@@ -360,13 +369,8 @@ export const SIDEBAR_NAV: readonly SidebarEntry[] = [
     icon: 'exams',
     path: '/exams',
     kind: 'group',
-    children: [
-      { path: '/exams', label: '英文' },
-      { path: '/mock', label: '模擬考' },
-      { path: '/math', label: '數學' },
-      { path: '/social', label: '社會' },
-      { path: '/science', label: '自然' },
-    ],
+    // 和頁首的分頁同一份、同一個順序。
+    children: EXAM_TABS,
   },
 ];
 
@@ -405,15 +409,6 @@ export const PRACTICE_HUB: readonly { id: 'types' | 'writing'; label: string; it
       { path: '/zh-writing', label: '國寫範文' },
     ],
   },
-];
-
-/** 歷屆試題四頁共用的分頁（components/ui/ExamTabs.tsx）。 */
-export const EXAM_TABS: readonly NavLinkItem[] = [
-  { path: '/exams', label: '英文' },
-  { path: '/math', label: '數學' },
-  { path: '/social', label: '社會' },
-  { path: '/science', label: '自然' },
-  { path: '/mock', label: '模擬考' },
 ];
 
 /** 過濾掉功能開關關著的頁。 */

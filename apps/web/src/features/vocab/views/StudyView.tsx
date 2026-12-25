@@ -335,7 +335,7 @@ export function StudyView({ active }: { active: boolean }) {
     if (!entry) return null;
     const card = srs.value.cards[entry.id];
     return (
-      <div className="max-w-2xl space-y-4">
+      <div className="max-w-2xl space-y-4 lg:max-w-none">
         <StudyCard
           key={`${entry.id}:${session.done}`}
           entry={entry}

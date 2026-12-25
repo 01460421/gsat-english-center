@@ -48,7 +48,7 @@ export function BankScaffold({ scaffold }: { scaffold: CompositionScaffold }) {
         {open ? `收起${title}` : `打開${title}`}
       </button>
       {open && (
-        <div id={panelId} className="max-w-3xl space-y-6">
+        <div id={panelId} className="max-w-3xl lg:max-w-none space-y-6">
           {scaffold.kind === 'outline+sentence_starters' && (
             <>
               <div className="space-y-2">

@@ -7,7 +7,7 @@
  *   2. 歷屆試題：和 /writing/translation 同一份列表（features/writing/TranslationListPage.tsx 的 TranslationPromptList，
  *      網址 ?kind=）；那裡加了新的題組，這裡也會跟著出現。
  * 兩份列表都包在 ListOrigin 裡：點一組到作答頁，作答頁的返回連結回到這一頁。下面是作答與批改方式、學測怎麼考。
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.4）：頁首與兩份列表放寬（bleed），上面一條 sticky 篩選列（頁內跳轉＋歷屆試題的篩選），
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.4）：上面一條 sticky 篩選列（頁內跳轉＋歷屆試題的篩選），
  * 列表卡片在 main ≥ 80rem 時三欄；說明區塊（InfoSection）不放寬。手機是下面原本的 JSX。
  * 說明要對得上 features/writing 的實際功能：自我檢核清單（lib/checklists.ts）、本站標註的句型提示（TranslationAttemptPage）、
  * 本站仿真題的三層提示與對照自評（bank/BankTranslationAttemptPage.tsx、bank/components/TranslationReveal.tsx）、
@@ -15,8 +15,7 @@
  */
 import { AI_TASK_POINTS } from '@gsat/shared';
 import { Link } from 'react-router';
-import { SlotProvider, useSlotTarget } from '../components/desktop/Slot';
-import { JumpLink, ListJumpBar, ListSection, revealListSection } from '../components/ListSection';
+import { JumpLink, ListJumpBar, ListSection } from '../components/ListSection';
 import { InfoSection, ModulePage, PageHeader } from '../components/ModulePage';
 import { AiGroupBadge } from '../features/practice/components/AiGroupBadge';
 import { BankPromptList } from '../features/writing/bank/BankListPage';
@@ -28,9 +27,6 @@ import { getPage } from '../modules';
 
 const linkCls = 'font-medium text-primary underline';
 
-/** 桌機的歷屆試題篩選（在整頁共用的 sticky 篩選列裡，只篩「歷屆試題」區）。 */
-const EXAM_FILTER_DESKTOP = { filterLegend: '歷屆試題的考試', onKindChange: () => revealListSection('exam-questions') };
-
 /** 本站仿真題先列幾組（手機上一組約 180px；下面還有歷屆試題）。 */
 const BANK_PREVIEW = 6;
 
@@ -39,7 +35,6 @@ export default function TranslationPage() {
   const features = useFeatures();
   const aiOpen = features.auth && features.ai;
   const isDesktop = useIsDesktop();
-  const [slot, slotRef] = useSlotTarget();
   const page = getPage('/translation');
   // 桌機的 sticky 篩選列已經有頁內跳轉，標題列右邊的「跳到歷屆試題」不再 render。
   const lists = (
@@ -53,8 +48,8 @@ export default function TranslationPage() {
       </ListSection>
       <ListSection id="exam-questions" title="歷屆試題">
         <p className="text-muted">歷屆學測、指考與參考試卷的中譯英，依考試分開、新到舊排列。</p>
-        {/* 桌機：篩選在整頁共用的篩選列，legend 寫清楚只篩歷屆試題；改了篩選就把這一區捲進畫面。 */}
-        <TranslationPromptList headingLevel={3} {...(isDesktop ? EXAM_FILTER_DESKTOP : {})} />
+        {/* 篩選就在這一區的標題下面，只篩這份列表。 */}
+        <TranslationPromptList headingLevel={3} filterLegend="歷屆試題的考試" />
       </ListSection>
     </>
   );
@@ -62,23 +57,18 @@ export default function TranslationPage() {
   if (isDesktop) {
     return (
       <article>
-        <PageHeader page={page} className="lg:bleed lg:[&>p]:max-w-3xl" />
-        {/* 整塊放寬；沒放寬的說明區塊（InfoSection）維持 944px，但靠左對齊放寬的欄，和列表、頁尾同一條左緣（§16.7）。 */}
-        <div className="bleed grid grid-cols-1 gap-4 [&>section]:max-w-[59rem]">
+        <PageHeader page={page} />
+        <div className="grid grid-cols-1 gap-4">
           {/* sticky 篩選列和兩份列表在同一個區塊裡（grid 的項目裡的 sticky 只在自己那一格作用）。 */}
-          <div className="space-y-8 [&_footer]:max-w-3xl [&_p]:max-w-3xl">
+          <div className="space-y-8 max-lg:[&_footer]:max-w-3xl max-lg:[&_p]:max-w-3xl">
             <ListJumpBar
               links={[
                 { href: '#bank-questions', label: '本站仿真題' },
                 { href: '#exam-questions', label: '歷屆試題' },
               ]}
-              slotRef={slotRef}
-              filterLabel="歷屆試題"
             />
             <ListOrigin value="/translation">
-              <SlotProvider name="kind-filter" target={slot}>
-                {lists}
-              </SlotProvider>
+              {lists}
             </ListOrigin>
           </div>
           {info}

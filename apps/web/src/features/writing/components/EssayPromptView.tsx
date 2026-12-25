@@ -50,7 +50,7 @@ function FigureView({ figure, index }: { figure: EssayFigure; index: number }) {
 export function EssayPromptView({ prompt }: { prompt: EssayPrompt }) {
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-label="題目" className="max-w-3xl space-y-3">
+    <section aria-label="題目" className="max-w-3xl lg:max-w-none space-y-3">
       {prompt.instructions && <p className="whitespace-pre-line text-base">{prompt.instructions}</p>}
       {prompt.passage && (
         <div className="text-base">

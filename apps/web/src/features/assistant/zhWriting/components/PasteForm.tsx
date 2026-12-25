@@ -163,7 +163,7 @@ export function ZhPasteForm({ onStarted }: { onStarted: (accepted: AssistTaskAcc
   );
 
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="max-w-3xl lg:max-w-none space-y-6">
       <form
         noValidate
         className="space-y-6"

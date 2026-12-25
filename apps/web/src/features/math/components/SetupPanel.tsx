@@ -37,7 +37,7 @@ export function SetupPanel({
       >
         <fieldset>
           <legend className="sr-only">作答方式</legend>
-          <div className={`${choiceListCls} max-w-xl`}>
+          <div className={`${choiceListCls} max-w-xl lg:max-w-none`}>
             {options.map((opt) => (
               <Check
                 key={opt.value}

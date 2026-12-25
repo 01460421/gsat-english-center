@@ -133,7 +133,7 @@ function DesktopTable({ ranked, asked, clusters }: { ranked: RankedRow[]; asked:
       ),
     },
     { id: 'source', header: '來源', cell: ({ row }) => SOURCE_LABELS[row.source], sortValue: ({ row }) => SOURCE_LABELS[row.source], className: 'whitespace-nowrap' },
-    { id: 'summary', header: '狀態', cell: ({ row }) => rowSummary(row) || '—' },
+    { id: 'summary', header: '狀態', cell: ({ row }) => <span className="inline-block min-w-18">{rowSummary(row) || '—'}</span> },
     { id: 'date', header: '日期', cell: ({ row }) => (row.at > 0 ? DATE.format(new Date(row.at)) : '—'), sortValue: ({ row }) => row.at, align: 'end' },
     {
       id: 'actions',
@@ -275,7 +275,7 @@ function Body() {
 
   // min-h-dvh：批改紀錄比本機紀錄晚到，列表變長時頁尾已經在畫面外，不會看到它跳。
   return (
-    <div className="min-h-dvh space-y-5 lg:bleed">
+    <div className="min-h-dvh space-y-5">
       <BackLink to="/assistant">學習助手</BackLink>
       <AssistHeader title="錯題與疑點" docTitle="錯題與疑點｜學習助手"
         intro={
@@ -301,7 +301,7 @@ function Body() {
           讀取作答紀錄中…
         </p>
       ) : rows.length === 0 ? (
-        <div className="max-w-3xl border-t border-line pt-6">
+        <div className="max-w-3xl lg:max-w-none border-t border-line pt-6 lg:border-t-0 lg:pt-0">
           <p className="text-section font-bold">還沒有錯題或疑點</p>
           <p className="mt-1 text-muted">做一組題庫練習、一份歷屆試題或模擬考，交卷後答錯的題就會出現在這裡。也可以直接貼上一題問。</p>
           <Link to="/assistant/new" className={btn('link', 'md', 'mt-2')}>

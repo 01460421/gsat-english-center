@@ -101,6 +101,8 @@ export function tableCells(table: Pick<SocialTable, 'rows' | 'merges'>): Cell[][
   );
 }
 
+const WIDE_TABLE_COLUMNS = 10;
+
 const renderInline = (text: string): ReactNode => <InlineText text={text} />;
 
 /** renderText：格子裡的文字怎麼畫（自然科的格子有公式）。 */
@@ -121,7 +123,9 @@ export function SocialTableView({ table, renderText = renderInline }: { table: S
   const cells = tableCells(table);
   const form = table.kind === 'answer_form';
   const name = table.caption ?? (form ? '作答表格' : '表格');
-  const cellCls = `border border-line px-2 py-1.5 whitespace-pre-line ${form ? 'min-w-28 text-left align-top' : 'min-w-14 text-center'}`;
+  // 欄數多的表（例如 14 個時刻的潮位）：桌機把格子收緊，整張放得進題目的寬度。
+  const columns = Math.max(0, ...table.rows.map((r) => r.length));
+  const cellCls = `border border-line px-2 py-1.5 whitespace-pre-line ${form ? 'min-w-28 text-left align-top' : `min-w-14 text-center ${columns > WIDE_TABLE_COLUMNS ? 'lg:min-w-0 lg:px-1' : ''}`}`;
   return (
     <div className="space-y-1">
       {(table.caption || form) && (

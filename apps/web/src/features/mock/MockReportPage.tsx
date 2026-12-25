@@ -11,6 +11,7 @@ import { Link, useLocation, useParams } from 'react-router';
 import { forgetFailedLoads } from '../../data/client';
 import { loadExam, type Exam } from '../../data/exams';
 import { loadScoreScales, scaleForYear, type ScoreScales } from '../../data/scoreScales';
+import { useIsDesktop } from '../../lib/media';
 import { APP_NAME } from '../../modules';
 import { AttemptContext } from '../exams/AttemptContext';
 import { AttemptStore } from '../exams/attempt';
@@ -136,6 +137,7 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
   const info = scale ? levelInfo(report.raw, scale) : null;
   const pdfMeta = useMemo(() => mockPdfMeta(paper, record.strict), [paper, record.strict]);
   const titleId = useId();
+  const isDesktop = useIsDesktop();
 
   // 總分或級分改變（自評、切換對照年度）就寫回歷史。
   useEffect(() => {
@@ -186,12 +188,22 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
   const predicted = record.predictedScore;
   const strictText = record.strict ? '實考模式' : '考試模式';
 
+  // 級分的說明：桌機放在總分下面、級分旁邊；手機在自評後面。
+  const disclaimer = (
+    <section aria-label="聲明" className={`${calloutCls} text-meta`}>
+      <p className="font-semibold">模擬分數與級分僅供參考，不是官方級分；AI 批改分數不等於正式閱卷結果。</p>
+      <p className="mt-1 text-muted">
+        目前非選擇題為自評分數。級分依 {record.scaleYear} 學年度大考中心公布的原得總分與級分對照表換算，每年的級距不同，不代表今年的級分。
+      </p>
+    </section>
+  );
+
   return (
     <div className="space-y-6">
       <header>
         <title>{`${paper.label}模擬考成績單｜${APP_NAME}`}</title>
-        <p className="text-meta text-muted">模擬考成績單・{exam.title}</p>
-        <h1 id={titleId} className="mt-1 text-title lg:text-title-lg">
+        <p className="text-meta text-muted lg:hidden">模擬考成績單・{exam.title}</p>
+        <h1 id={titleId} className="mt-1 text-title lg:mt-0 lg:text-title-lg">
           {paper.label}模擬考成績單
         </h1>
         <p className="mt-1 text-meta text-muted">
@@ -244,6 +256,7 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
           <UpdateReportLink />
           {/* 加強卷的入口（docs/design/weak-paper.md §3.1）：這份有 3 題以上錯時；焦點由這份作答的錯題算（作答紀錄的 p 是 attemptId）。 */}
           <FocusPaperEntry from={`attempt:${record.id}`} wrong={report.sections.reduce((n, s) => n + Math.max(0, s.autoCount - s.correctCount), 0)} />
+          {isDesktop && disclaimer}
         </div>
 
         {info && scale ? (
@@ -291,12 +304,7 @@ function ReportBody({ exam, paper, initial }: { exam: Exam; paper: MockPaper; in
         writingHandoff={writingHandoff}
       />
 
-      <section aria-label="聲明" className={`${calloutCls} text-meta`}>
-        <p className="font-semibold">模擬分數與級分僅供參考，不是官方級分；AI 批改分數不等於正式閱卷結果。</p>
-        <p className="mt-1 text-muted">
-          目前非選擇題為自評分數。級分依 {record.scaleYear} 學年度大考中心公布的原得總分與級分對照表換算，每年的級距不同，不代表今年的級分。
-        </p>
-      </section>
+      {!isDesktop && disclaimer}
 
       <ReviewPaper record={record} />
 
@@ -344,7 +352,7 @@ function ReportLoader({ paper, record, examPromise }: { paper: MockPaper; record
 
 function ReportMessage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`${title}｜${APP_NAME}`}</title>
       <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>

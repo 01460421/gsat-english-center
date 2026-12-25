@@ -28,6 +28,8 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
   const exam = useExam();
   const highlights = useGroupHighlights(group);
   const items = useMemo(() => clusterQuestions(group.questions), [group.questions]);
+  // 沒有選文的題目：桌機左題幹、右選項，和有選文的題組同一條中線。
+  const columns = !groupHasStimulus(group);
 
   const questions = (
     <div className="min-w-0">
@@ -38,18 +40,18 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
         const q = item.question;
         if (isAutoScored(q)) {
           // bank_choice 出現在這裡代表題組沒有選項庫以外的作答介面可用，就把選項庫當成本題選項。
-          return <ChoiceQuestionBlock key={q.label} q={q} options={q.options ?? group.options_bank} strongStem={groupHasStimulus(group)} />;
+          return <ChoiceQuestionBlock key={q.label} q={q} options={q.options ?? group.options_bank} strongStem={!columns} columns={columns} />;
         }
         switch (q.mode) {
           case 'composition':
-            return <CompositionBlock key={q.label} q={q} />;
+            return <CompositionBlock key={q.label} q={q} columns={columns} />;
           case 'translation':
-            return <TextAnswerBlock key={q.label} q={q} multiline />;
+            return <TextAnswerBlock key={q.label} q={q} multiline columns={columns} />;
           case 'table_completion':
             return <TableAnswerBlock key={q.label} q={q} group={group} />;
           case 'fill_in_blank':
           case 'short_answer':
-            return <TextAnswerBlock key={q.label} q={q} multiline={false} />;
+            return <TextAnswerBlock key={q.label} q={q} multiline={false} columns={columns} />;
           default: {
             const unreachable: never = q;
             return unreachable;
@@ -70,7 +72,7 @@ function StandardGroup({ group, section }: { group: QuestionGroup; section: Exam
   if (!SIDE_BY_SIDE_TYPES.has(section.type)) {
     return (
       <div className="space-y-4">
-        {passage}
+        <div className="lg:max-w-3xl">{passage}</div>
         {questions}
       </div>
     );

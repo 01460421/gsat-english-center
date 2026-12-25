@@ -15,6 +15,7 @@ import { ChevronRight, Lock, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { dataErrorMessage } from '../../../data/client';
+import { useIsDesktop } from '../../../lib/media';
 import { APP_NAME } from '../../../modules';
 import { AiGroupBadge } from '../../practice/components/AiGroupBadge';
 import { displayTopic } from '../../practice/labels';
@@ -67,7 +68,7 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
@@ -93,7 +94,7 @@ function BankEssayLoader({ code }: { code: string | undefined }) {
 function EssayPromptSection({ prompt }: { prompt: BankEssayPromptFile }) {
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-labelledby="bank-prompt-h" className="max-w-3xl space-y-3">
+    <section aria-labelledby="bank-prompt-h" className="max-w-3xl lg:max-w-none space-y-3">
       <h2 id="bank-prompt-h" className="text-section font-bold">
         題目
       </h2>
@@ -132,6 +133,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
   );
   const { ok: saved, discard } = useAutosave(key, draft);
   const access = useAiAccess();
+  const isDesktop = useIsDesktop();
   const errorView = useErrorView();
   const { quota, refresh: refreshQuota } = useQuota(access.state === 'ready');
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
@@ -251,6 +253,9 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
       <HandoffOffer offer={handoff.offer} onAccept={handoff.accept} onDismiss={handoff.dismiss} />
       <HandoffApplied applied={handoff.applied} />
 
+      {/* 桌機左右對照：左邊題目（自己捲動），右邊作答；手機由上往下。 */}
+      <div className="space-y-6 lg:@ws/main:grid lg:@ws/main:grid-cols-2 lg:@ws/main:gap-12 lg:@ws/main:space-y-0">
+      <div tabIndex={isDesktop ? 0 : undefined} role={isDesktop ? 'region' : undefined} aria-label={isDesktop ? '題目與提示' : undefined} className="scroll-hint min-w-0 space-y-6 lg:@ws/main:sticky lg:@ws/main:top-4 lg:@ws/main:max-h-[calc(100dvh-2rem)] lg:@ws/main:self-start lg:@ws/main:overflow-y-auto lg:@ws/main:pr-2">
       <EssayPromptSection prompt={prompt} />
 
       {prompt.scaffold && <BankScaffold scaffold={prompt.scaffold} />}
@@ -263,6 +268,8 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
         </section>
       )}
 
+      </div>
+      <div className="min-w-0 space-y-6">
       <div role="group" aria-label="作答方式" className={segmentedTrackCls}>
         {(['typed', 'photo'] as const).map((m) => (
           <button
@@ -377,7 +384,7 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
             </p>
           )}
           {error && <ErrorMessage view={error} />}
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
             <ConfirmButton
               triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"
@@ -429,6 +436,9 @@ function BankEssayAttempt({ entry, index, prompt }: { entry: WritingBankEntry; i
           )}
         </section>
       )}
+
+      </div>
+      </div>
 
       {revealed && (
         <section id="bank-reveal" ref={panel} aria-labelledby="bank-reveal-h" tabIndex={-1} className="scroll-mt-20 space-y-3 focus:outline-none">

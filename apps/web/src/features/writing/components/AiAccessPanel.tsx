@@ -35,7 +35,7 @@ export function AiAccessNotice({ access, compact = false }: { access: AiAccess; 
           <p>
             AI 批改需要先登入並申請。
             {/* 桌機的右欄窄：連結文字整段一起換行，不拆成「用 Google 登／入」。 */}
-            <a href={loginHref(here)} className={`ml-1 lg:whitespace-nowrap ${linkClass}`}>
+            <a href={loginHref(here)} className={`ml-1 lg:ml-0 lg:whitespace-nowrap ${linkClass}`}>
               用 Google 登入
             </a>
             ，登入後到

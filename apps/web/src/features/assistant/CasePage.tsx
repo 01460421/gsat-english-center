@@ -437,7 +437,7 @@ function CaseView({ detail, poller }: { detail: AssistCaseDetail; poller: Return
   const footer = (
     <div className="space-y-2">
       {actionError && <ErrorMessage view={actionError} />}
-      <div className="flex justify-end">
+      <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
         <ConfirmButton
           label="刪除這一題" triggerClassName={btn('danger-ghost', 'sm')}
           question="確定要刪除這一題、它的解析與追問嗎？刪除後無法復原。"

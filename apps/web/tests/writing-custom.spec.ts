@@ -125,7 +125,7 @@ test('功能全關：從題型頁進入、填題目、寫作文與自評；只�
   await expect(custom).toBeVisible();
   await custom.getByRole('link', { name: '輸入題目開始寫' }).click();
   await expect(page).toHaveURL(new RegExp(`${PATH}$`));
-  await expect(page.getByRole('heading', { level: 1, name: '自訂題目作文' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /^(自訂題目作文|英文作文：自訂題目)$/ })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: '英文作文', exact: true })).toHaveAttribute('href', '/composition');
 
   await promptBox(page).fill(PROMPT_TEXT);

@@ -37,7 +37,7 @@ function Structure({ paper }: { paper: SciencePaper }) {
   const manual = items.filter((i) => i.type === 'constructed');
   return (
     <Section title="卷子結構">
-      <Rows className="max-w-xl">
+      <Rows className="max-w-xl lg:max-w-none">
         {paper.sections.map((s) => (
           <li key={s.id} className="flex justify-between gap-3 py-2">
             <span>{s.title}</span>
@@ -90,7 +90,7 @@ function PaperSession({ paper }: { paper: SciencePaper }) {
 
 function PaperNotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這份卷子｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這份卷子</h1>
       <p className="mt-2 text-muted">網址裡的卷子代號可能打錯了，或這份卷子還沒整理好。</p>
@@ -107,7 +107,7 @@ export default function SciencePaperPage() {
   const subject = paperId.startsWith('ast-phy') ? 'physics' : paperId.startsWith('ast-chem') ? 'chemistry' : paperId.startsWith('ast-bio') ? 'biology' : 'science';
   return (
     <article>
-      <Link to={subjectListPath(subject)} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={subjectListPath(subject)} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {SUBJECT_CONFIG[subject].short}歷屆試題列表
       </Link>

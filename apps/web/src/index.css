@@ -255,20 +255,18 @@
 }
 
 /*
- * 放寬改版過的區塊（§2.3）：內容預設維持 max-w-5xl（944px），只有加了 lg:bleed 的區塊放寬到 main 的內容寬
- * （扣掉左右的 --page-px），上限 --bleed-max（預設 82rem），和內容同一條左緣。
- * 100cqw 是 main（container）的內容寬，所以不會碰到側邊欄。條件：bleed 元素到內容容器之間的祖先不能有左右 padding
- * 或 margin（左緣會偏），也不能隔著另一個 container。
+ * 黏在頂端的工具列與篩選列：底色撐滿 main，內容對齊頁面的左右緣（--page-px，lib/desktopLayout.ts）。
+ * 條件：到內容容器之間的祖先沒有左右 padding 或 margin，寬度就是整個內容區，也不能隔著另一個 container。
  */
-@utility bleed {
-  width: min(100cqw - 2 * var(--page-px, 0px), var(--bleed-max, 82rem));
-}
-
-/* 黏在頂端的工具列與篩選列：撐滿 main 的寬度，內容對齊頁面的左右緣。條件同 bleed。 */
 @utility page-bar {
   width: 100cqw;
   margin-inline: calc(-1 * var(--page-px, 0px));
   padding-inline: var(--page-px, 0px);
+  /* 底下的線只畫在內容的範圍，和標題、題目、頁尾的線同一組左右緣。 */
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: calc(100% - 2 * var(--page-px, 0px)) 1px;
 }
 
 @layer base {
@@ -554,5 +552,56 @@
 
   :root:has([data-exemplar-print]) .exemplar-avoid-break {
     break-inside: avoid;
+  }
+}
+
+/*
+ * 桌機的行長（docs/design/desktop-polish.md §9.3）：清單、框線、表格撐滿內容寬，段落的字一行最多 46 個中文字（大字不超過 48rem）。
+ * 有底色的提示框、排成一列的、靠右或置中的段落不限（框要和內容同寬，限了會跑位）。頁面自己寫的 max-w-* 仍然優先，max-w-3xl 也套同一個上限。
+ */
+@media (min-width: 64rem) {
+  :where([data-page-content]) :is(p, ul, ol).max-w-3xl:not([class*='lg:max-w-']) {
+    max-width: min(46em, 48rem);
+  }
+  :where([data-page-content]) p.text-meta.max-w-3xl:not([class*='lg:max-w-']) {
+    max-width: 56em;
+  }
+}
+/*
+ * 桌機裡自己捲動的欄（選文、選項庫）：上下還有內容時，那一端有一道淡淡的陰影；捲到底就消失。
+ */
+@utility scroll-hint {
+  @media (min-width: 64rem) {
+    background:
+      linear-gradient(var(--bg) 40%, transparent) center top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent, var(--bg) 60%) center bottom / 100% 2.5rem no-repeat local,
+      linear-gradient(color-mix(in srgb, var(--fg) 16%, transparent), transparent) center top / 100% 0.75rem no-repeat scroll,
+      linear-gradient(transparent, color-mix(in srgb, var(--fg) 16%, transparent)) center bottom / 100% 0.75rem no-repeat scroll;
+  }
+}
+
+/* 有作答工具列的頁：題號一直在畫面上，不需要「回到頂端」（它會蓋到右邊的題目）。 */
+@media (min-width: 64rem) {
+  body:has([data-attempt-bar]) [data-back-to-top] {
+    display: none;
+  }
+}
+@layer base {
+  @media (min-width: 64rem) {
+    :where([data-page-content] p:not([class*='bg-'], [class*='flex'], [class*='text-right'], [class*='text-center'], [class*='justify-'], [class*='mx-auto'])) {
+      max-width: min(46em, 48rem);
+      text-wrap: pretty;
+    }
+    /* 小字說明：兩三行平均分配，最後一行不會只剩一兩個字。 */
+    :where([data-page-content] p.text-meta:not([class*='bg-'], [class*='flex'], [class*='text-right'], [class*='text-center'], [class*='justify-'], [class*='mx-auto'])) {
+      max-width: 56em;
+      text-wrap: balance;
+    }
+    :where([data-page-content] li) {
+      text-wrap: pretty;
+    }
+    :where([data-page-content] :is(ul.list-disc, ol.list-decimal) > li, [data-page-content] li.break-words:not([class*='flex'], [class*='grid'])) {
+      max-width: 48rem;
+    }
   }
 }

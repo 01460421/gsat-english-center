@@ -6,13 +6,13 @@ import type { ReactNode } from 'react';
 
 export function SplitView({ passage, children }: { passage: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-1 lg:bleed lg:grid-cols-2">
+    <div className="grid grid-cols-1 lg:grid-cols-2">
       {/* 可捲動的區域要能用鍵盤聚焦，才能用方向鍵捲（WCAG 2.1.1）。 */}
       <div
         tabIndex={0}
         role="region"
         aria-label="選文"
-        className="min-w-0 pb-6 break-words lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:pr-8 lg:pb-2 [scrollbar-width:thin]"
+        className="scroll-hint min-w-0 pb-6 break-words lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:pr-8 lg:pb-2 [scrollbar-width:thin]"
       >
         {passage}
       </div>

@@ -36,6 +36,7 @@ import { practiceAttemptId, practiceExam } from './practiceExam';
 import { freezeGrades, needsWordIndex, scorePractice, useWordLookup, type PracticeScore } from './scoring';
 import { ChatAskLink, aboutOf } from '../chat/teach/chatAsk';
 import { teachRefOfBank } from '../chat/teach/teachRefs';
+import { useIsDesktop } from '../../lib/media';
 import { AskAssistantButton } from '../assistant/components/AskAssistantButton';
 import { AskEntry } from '../assistant/components/AskEntry';
 import { recordOutcomesOnce } from '../assistant/entries';
@@ -63,7 +64,7 @@ function AskFor({ file, q, answer, score, allowed }: { file: PracticeGroupFile; 
 }
 
 /** 交卷結果下方一行：這組有錯題或疑點（用了提示）時，整組帶去確認頁。 */
-function AskGroupLink({ file, score, answers, hinted }: { file: PracticeGroupFile; score: PracticeScore; answers: Readonly<Record<string, AnswerValue>>; hinted: readonly string[] }) {
+function AskGroupLink({ file, score, answers, hinted, variant }: { file: PracticeGroupFile; score: PracticeScore; answers: Readonly<Record<string, AnswerValue>>; hinted: readonly string[]; variant: 'primary' | 'secondary' }) {
   const labels = file.group.questions
     .filter((q) => {
       const o = score.outcomes[q.label];
@@ -73,7 +74,7 @@ function AskGroupLink({ file, score, answers, hinted }: { file: PracticeGroupFil
     })
     .map((q) => q.label);
   if (labels.length === 0) return null;
-  return <AskAssistantButton ask={{ src: 'bank', ref: groupKey(file), labels }} variant="primary" target="這一組的錯題與疑點" />;
+  return <AskAssistantButton ask={{ src: 'bank', ref: groupKey(file), labels }} variant={variant} label="問學習助手" className={variant === 'secondary' ? 'bg-surface!' : ''} target="這一組的錯題與疑點" />;
 }
 
 const NO_EVIDENCE: readonly string[] = [];
@@ -437,12 +438,16 @@ export function GroupSession({
     [score, submittedAnswers],
   );
 
+  const isDesktop = useIsDesktop();
   const section = exam.sections[0];
   if (!section) return null;
   // 主題只顯示中文的（舊題組的英文主題是給出題工具用的短語）；SDG 編號用文字標示（SPEC §6.6）。
   const topic = displayTopic(file.group.tags?.topic);
   const sdgs = file.group.tags?.sdgs ?? [];
   const elimination = file.annotations.elimination;
+  // 桌機：「問學習助手」放進交卷結果，和「再一組」同一列；手機接在交卷結果下面。
+  const inPanel = isDesktop && !review;
+  const askLink = submitted && score && submittedAnswers && askAllowed ? <AskGroupLink file={file} score={score} answers={submittedAnswers} hinted={hinted} variant={inPanel ? 'secondary' : 'primary'} /> : null;
   const isBank = file.group.options_bank !== null && file.group.questions.every((q) => q.mode === 'bank_choice');
 
   return (
@@ -464,6 +469,7 @@ export function GroupSession({
                   </h1>
                 </>
               )}
+              <div className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-4">
               <div className="flex flex-wrap items-center gap-x-3">
                 <GroupSourceBadge file={file} />
                 <button
@@ -486,6 +492,7 @@ export function GroupSession({
                 </p>
                 <p className="mt-1 max-w-3xl lg:hidden">{section.instructions}</p>
               </div>
+              </div>
               {notice && <p className="mt-2 rounded-control bg-surface-2 px-3 py-2 text-meta">{notice}</p>}
             </header>
             {!persisted && (
@@ -507,6 +514,7 @@ export function GroupSession({
                 repeatNotice={repeatNotice}
                 onNext={onNext}
                 embedded={embedded}
+                ask={inPanel ? askLink : null}
               />
             )}
             {submitted && noExplanations && (
@@ -515,7 +523,7 @@ export function GroupSession({
                 {askAllowed ? '；有疑問可以問學習助手。' : '。'}
               </p>
             )}
-            {submitted && score && submittedAnswers && askAllowed && <AskGroupLink file={file} score={score} answers={submittedAnswers} hinted={hinted} />}
+            {!inPanel && askLink}
             {submitted && elimination && file.group.options_bank && (
               <EliminationTable
                 elimination={elimination}

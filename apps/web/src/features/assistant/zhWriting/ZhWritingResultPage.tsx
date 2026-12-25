@@ -56,7 +56,7 @@ function useErrorViewOf(error: unknown): ErrorView | null {
 
 function NotFound() {
   return (
-    <section className="space-y-3 py-2">
+    <section className="space-y-3 py-2 lg:pt-4">
       <title>{`${ZH_WRITING_COPY.notFoundTitle}｜${ZH_WRITING_TITLE}｜${APP_NAME}`}</title>
       <h1 className="text-title">{ZH_WRITING_COPY.notFoundTitle}</h1>
       <p className="text-muted">{ZH_WRITING_COPY.notFound}</p>
@@ -68,7 +68,7 @@ function NotFound() {
 function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const view = useErrorViewOf(error);
   return (
-    <section className="space-y-3 py-2">
+    <section className="space-y-3 py-2 lg:pt-4">
       <title>{`${ZH_WRITING_TITLE}｜${APP_NAME}`}</title>
       <h1 className="text-title">讀不到這一篇</h1>
       {view && <ErrorMessage view={view} />}

@@ -10,7 +10,7 @@ import { BANK_SECTION_TITLES } from '../labels';
 
 export function BankNotFound({ section, back }: { section: BankWritingSection; back?: { to: string; label: string } }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這個題目｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這個題目</h1>
       <p className="mt-2 text-muted">可能打錯網址，或這題已更新、下架。</p>

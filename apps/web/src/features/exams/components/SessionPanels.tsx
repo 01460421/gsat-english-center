@@ -18,7 +18,7 @@ import { calloutCls } from '../../../components/ui/Card';
 /** 考卷的大題結構（開始畫面與列表卡片用）。 */
 export function SectionStructure({ exam }: { exam: Pick<Exam, 'sections'> }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-1">
       {exam.sections.map((s) => {
         const count = s.groups.reduce((acc, g) => acc + g.questions.length, 0);
         return (
@@ -67,7 +67,7 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
       >
         <fieldset>
           <legend className="sr-only">作答方式</legend>
-          <div className={`${choiceListCls} max-w-xl`}>
+          <div className={`${choiceListCls} max-w-xl lg:max-w-none`}>
             {options.map((opt) => (
               <label
                 key={opt.value}
@@ -142,12 +142,13 @@ export function ResultSummary({
 
   return (
     <section aria-labelledby={titleId} className="pb-2">
-      <div className="rounded-card bg-surface-2 px-4 py-5 lg:px-6">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-16">
+      <div className="rounded-card bg-surface-2 px-4 py-5 lg:self-start lg:px-6">
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
           交卷結果
         </h2>
         {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
-        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 lg:flex lg:gap-x-14">
+        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
           <div className="col-span-2">
             <dt className="text-meta text-muted">選擇題得分</dt>
             <dd>
@@ -172,7 +173,7 @@ export function ResultSummary({
             </dd>
           </div>
           {score.manualMax > 0 && (
-            <div className="col-span-2 lg:max-w-xs">
+            <div className="col-span-2">
               <dt className="text-meta text-muted">非選擇題（不自動計分）</dt>
               <dd className="text-section font-bold tabular-nums">
                 {formatPoints(score.manualMax)} 分
@@ -185,7 +186,7 @@ export function ResultSummary({
         </dl>
       </div>
 
-      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="各大題得分">
+      <div className="mt-4 overflow-x-auto lg:mt-0" tabIndex={0} role="region" aria-label="各大題得分">
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">各大題得分</caption>
           <thead>
@@ -222,6 +223,7 @@ export function ResultSummary({
           </tbody>
         </table>
       </div>
+      </div>
 
       <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
         <li>單選、文意選填、篇章結構答對得全部分數；多選題答錯 k 個選項得 (n − 2k)/n 題分；送分題一律給分。</li>
@@ -236,7 +238,7 @@ export function ResultSummary({
 /**
  * 交卷後的「清除作答，重新開始」：會清掉交卷結果、逐題檢討和列表上的「已交卷」紀錄，所以先就地確認一次，
  * 焦點在「取消」（連按 Enter 不會清掉）；Esc 或「取消」收起、焦點回到按鈕（docs/design/desktop-polish.md §3.6、§4.7）。
- * 手機與桌機都要確認（站主決定，§7 第 1 點 (a)）；按鈕在手機維持原本的樣子，桌機是卡片底部右側的紅字按鈕（danger-ghost）。
+ * 手機與桌機都要確認（站主決定，§7 第 1 點 (a)）；按鈕在手機維持原本的樣子，桌機是結果底部、對齊左緣的紅字按鈕（danger-ghost）。
  */
 function RestartControl({ onRestart }: { onRestart: () => void }) {
   const [confirming, setConfirming] = useState(false);
@@ -255,7 +257,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
   };
   if (!confirming) {
     return (
-      <div className="mt-4 flex flex-wrap gap-2 lg:justify-end">
+      <div className="mt-4 flex flex-wrap gap-2 lg:-ml-[0.9375rem]">
         <button
           ref={triggerRef}
           type="button"
@@ -274,7 +276,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
       onKeyDown={(e) => {
         if (e.key === 'Escape') cancel();
       }}
-      className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta lg:justify-end"
+      className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta"
     >
       <p id={questionId} className="w-full font-medium lg:mr-auto lg:w-auto">
         確定要清除這份考卷的作答與成績嗎？清除後無法復原。

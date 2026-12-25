@@ -55,7 +55,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 /** main 裡看得到的按鈕、連結、選項標籤：手機至少 44px 高、桌機 36px（highlighter-redesign.md §5；同 social.spec.ts）。 */
 async function smallTargets(page: Page) {
-  const min = (page.viewportSize()?.width ?? 0) < 1024 ? 43.5 : 35.5;
+  const min = (page.viewportSize()?.width ?? 0) < 1024 ? 43.5 : 31.5; // 桌機的膠囊與題號是 32px（desktop-polish.md §2.8、§9.2）
   return page.locator('main').evaluate(
     (main, min) =>
       [...main.querySelectorAll<HTMLElement>('button, a[href], summary, label:has(input)')]

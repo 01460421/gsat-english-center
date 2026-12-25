@@ -41,14 +41,14 @@ export function SectionTargetsTable({ facts }: { facts: AssistReportFacts }) {
           <tbody className="divide-y divide-line">
             {facts.sections.map((f) => (
               <tr key={f.section}>
-                <th scope="row" className="px-3 py-2 font-medium">
+                <th scope="row" className="px-3 py-2 font-medium lg:pl-0 lg:whitespace-nowrap">
                   {ASSIST_SECTION_LABELS[f.section]}
                 </th>
                 <td className="px-3 py-2">{f.points}</td>
                 <td className="px-3 py-2">{currentText(f)}</td>
                 <td className="px-3 py-2">{targetText(f)}</td>
-                <td className="px-3 py-2">{gainText(f.gain)}</td>
-                <td className="px-3 py-2">{nationalText(f)}</td>
+                <td className="px-3 py-2 lg:whitespace-nowrap">{gainText(f.gain)}</td>
+                <td className="px-3 py-2 lg:pr-0">{nationalText(f)}</td>
               </tr>
             ))}
           </tbody>

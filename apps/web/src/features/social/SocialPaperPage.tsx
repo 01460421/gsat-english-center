@@ -13,6 +13,7 @@ import { Alert } from '../../components/ui/Alert';
 import { btn } from '../../components/ui/buttons';
 import { Rows, Section, calloutCls } from '../../components/ui/Card';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
+import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { AttemptStore, type AttemptMode } from '../exams/attempt';
@@ -30,7 +31,7 @@ function Structure({ paper }: { paper: SocialPaper }) {
   const items = socialItems(paper);
   return (
     <Section title="卷子結構">
-      <Rows className="max-w-xl">
+      <Rows className="max-w-xl lg:max-w-none">
         {paper.sections.map((s) => (
           <li key={s.id} className="flex justify-between gap-3 py-2">
             <span>{s.title}</span>
@@ -56,6 +57,8 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   const mode = useAttemptSelector((s) => s.mode);
   const answered = useAttemptSelector((s) => Object.keys(s.answers).length);
   const persisted = useAttemptSelector(() => store.persisted);
+  // 作答中一題接一題（reading）；成績和列表同寬。
+  useContentWidth(submitted ? 'standard' : 'reading');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [params, setParams] = useSearchParams();
   const canFilter = submitted || mode === 'practice';
@@ -118,7 +121,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
           actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />}
         />
       )}
-      <div className="space-y-8 lg:max-w-3xl">
+      <div className="space-y-8">
         {canFilter && <FilterBar filter={filter} onChange={setFilter} shown={shown} total={items.length} />}
         {shown === 0 ? (
           <div className={calloutCls}>
@@ -131,7 +134,7 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
           <PaperSections paper={paper} sections={sections} />
         )}
         {!submitted && (
-          <div className="flex justify-end">
+          <div className="flex justify-end lg:justify-start">
             <ClearControl onClear={onClear} />
           </div>
         )}
@@ -188,7 +191,7 @@ function PaperLoader({ promise }: { promise: Promise<SocialPaper> }) {
 
 function PaperNotFound() {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`找不到這份卷子｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這份卷子</h1>
       <p className="mt-2 text-muted">網址裡的卷子代號可能打錯了。目前有 111–115 學年度的卷子。</p>
@@ -205,7 +208,7 @@ export default function SocialPaperPage() {
   const promise = useMemo(() => loadSocialPaper(paperId), [paperId, retry]);
   return (
     <article>
-      <Link to="/social" className={btn('link', 'sm', 'mb-2')}>
+      <Link to="/social" className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         社會歷屆試題列表
       </Link>

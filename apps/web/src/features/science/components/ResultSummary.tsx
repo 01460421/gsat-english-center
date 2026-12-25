@@ -11,6 +11,7 @@ import {
 } from '@gsat/shared';
 import { useId, useMemo, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
+import { resultCardCls } from '../../../components/ui/Card';
 import { Disclosure } from '../../../components/ui/Disclosure';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../../components/ui/Table';
 import { useAttemptSelector } from '../../exams/AttemptContext';
@@ -65,7 +66,8 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
     .slice(0, WEAK_UNITS_MAX);
 
   return (
-    <section aria-labelledby={titleId} className="border-t border-line pt-6">
+    <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
+      <div className={resultCardCls}>
       <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
@@ -89,6 +91,7 @@ export function ResultSummary({ set, headingRef, actions }: { set: ScienceSet; h
           <Stat label="非選擇題（自評）" value={selfDone.length > 0 ? fmt(selfTotal) : '—'} max={fmt(score.manualMax)} note={`已評 ${selfDone.length}／${constructed.length} 題`} />
         )}
         <Stat label="用時" value={formatDuration(elapsed)} note={limit === null ? '練習模式' : `限時 ${Math.round(limit / 60)} 分鐘`} />
+      </div>
       </div>
       {score.manualMax > 0 && selfDone.length < constructed.length && (
         <p className="mt-4 text-meta">

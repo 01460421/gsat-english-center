@@ -9,6 +9,7 @@ import {
 } from '@gsat/shared';
 import { SlidersHorizontal } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { resultCardCls } from '../../../components/ui/Card';
 import { scrollIntoPane } from '../../../components/desktop/scroll';
 import type { QuestionStripState } from '../../../components/ui/QuestionStrip';
 import { btn } from '../../../components/ui/buttons';
@@ -47,7 +48,7 @@ export function Pills<T extends string>({ legend, value, options, onChange }: { 
       <legend className="mb-1.5 text-meta font-semibold">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {[{ value: null, label: '全部' }, ...options].map((o) => (
-          <ChoiceChip key={o.value ?? 'all'} name={name} checked={value === o.value} onChange={() => onChange(o.value)} className="min-h-11!">
+          <ChoiceChip key={o.value ?? 'all'} name={name} checked={value === o.value} onChange={() => onChange(o.value)}>
             {o.label}
           </ChoiceChip>
         ))}
@@ -165,7 +166,8 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
   const score: SocialPaperScore = useMemo(() => scoreSocialPaper(paper, answers), [paper, answers]);
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} className="border-t border-line pt-6">
+    <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
+      <div className={resultCardCls}>
       <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
         交卷結果
       </h2>
@@ -187,7 +189,8 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
           <p className="text-meta text-muted">{limit === null ? '練習模式' : `限時 ${Math.round(limit / 60)} 分鐘`}</p>
         </div>
       </div>
-      <table className={`mt-6 max-w-md ${tableCls}`}>
+      </div>
+      <table className={`mt-6 max-w-md lg:max-w-none ${tableCls}`}>
         <caption className="sr-only">各分科單選題成績</caption>
         <thead>
           <tr>

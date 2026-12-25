@@ -98,7 +98,7 @@ function unitOf(resolved: ResolvedAsk): string {
 
 function NoRecord() {
   return (
-    <div className="max-w-3xl space-y-3 border-t border-line pt-6">
+    <div className="max-w-3xl lg:max-w-none space-y-3 border-t border-line pt-6">
       <p className="text-section font-bold">這台裝置沒有這一題的作答紀錄</p>
       <p className="text-muted">作答紀錄只存在作答的那台裝置與瀏覽器。可以改用「貼上題目」，把題目與你的答案貼上來問。</p>
       <Link to="/assistant/new" className={primaryBtn}>
@@ -114,7 +114,7 @@ function LoadError({ error, ask, onRetry }: { error: unknown; ask: AskRef; onRet
   if (error instanceof PublisherSourceError || publisherGone) {
     const ended = !(error instanceof PublisherSourceError) || error.reason === 'ended';
     return (
-      <div role="alert" className={`max-w-3xl space-y-2 ${cardCls}`} data-testid="publisher-blocked">
+      <div role="alert" className={`max-w-3xl lg:max-w-none space-y-2 ${cardCls}`} data-testid="publisher-blocked">
         <p className="text-section font-bold">{ended ? PUBLISHER_ASSIST_ENDED_TEXT : PUBLISHER_ASSIST_NO_SCOPE_TEXT}</p>
         <p className="text-muted">{ended ? '你的作答紀錄還在，錯題清單照樣列出這一組。' : '可以在檢討試卷或題庫練習看這一組的答案與解析。'}（沒有扣點）</p>
       </div>
@@ -122,7 +122,7 @@ function LoadError({ error, ask, onRetry }: { error: unknown; ask: AskRef; onRet
   }
   if (error instanceof BankPaperChangedError) {
     return (
-      <div role="alert" className={`max-w-3xl space-y-2 ${cardCls}`}>
+      <div role="alert" className={`max-w-3xl lg:max-w-none space-y-2 ${cardCls}`}>
         <p className="text-section font-bold">這份卷子的題目已經更新</p>
         <p className="text-muted">這個瀏覽器沒有保存原本的題目，為了不拿新題目對舊答案，這份卷子的題目不能送出解析。</p>
       </div>
@@ -133,7 +133,7 @@ function LoadError({ error, ask, onRetry }: { error: unknown; ask: AskRef; onRet
     const m = ask.src === 'bank' ? PRACTICE_ITEM_UID_PATTERN.exec(ask.ref.split('@')[0] ?? '') : null;
     const section = m ? ({ vo: 'vocabulary', cz: 'cloze', wb: 'word_bank', st: 'structure', rd: 'reading', mx: 'mixed' } as const)[m[2] as 'vo'] : null;
     return (
-      <div role="alert" className={`max-w-3xl space-y-2 ${cardCls}`}>
+      <div role="alert" className={`max-w-3xl lg:max-w-none space-y-2 ${cardCls}`}>
         <p className="text-section font-bold">這一題已經改版，舊版無法解析</p>
         <p className="text-muted">可以做一次新版本（同一組的新版本）再來問。</p>
         {section && isPracticeSectionType(section) && ask.src === 'bank' && (
@@ -148,7 +148,7 @@ function LoadError({ error, ask, onRetry }: { error: unknown; ask: AskRef; onRet
     );
   }
   return (
-    <div role="alert" className={`max-w-3xl space-y-2 ${cardCls}`}>
+    <div role="alert" className={`max-w-3xl lg:max-w-none space-y-2 ${cardCls}`}>
       <p className="text-section font-bold">暫時讀不到題目，請稍後再試</p>
       <p className="text-muted">{error instanceof DataLoadError ? error.message : '題目資料載入失敗。'}（沒有扣點）</p>
       <button type="button" onClick={onRetry} className={primaryBtn}>
@@ -276,7 +276,7 @@ function AskForm({ ask, resolved }: { ask: AskRef; resolved: ResolvedAsk }) {
         <QuestionPreview model={resolved.preview} />
       </section>
       <form
-        className="max-w-3xl space-y-6 border-t border-line pt-6"
+        className="max-w-3xl lg:max-w-none space-y-6 border-t border-line pt-6"
         onSubmit={(e) => {
           e.preventDefault();
           if (canSubmit) void submit();

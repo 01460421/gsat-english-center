@@ -437,7 +437,9 @@ function Conversation({ threadId }: { threadId: string | null }) {
   };
   const threads = signedIn ? <ThreadList list={list} currentId={threadId} onDeleted={onDeleted} /> : null;
   // 開著對話時先留好左欄，登入狀態回來才不會把對話往右推。
-  const hasColumn = isDesktop && (threads !== null || (loading && threadId !== null));
+  // 還沒有任何對話時不留空的左欄（標題會被推到右邊）。
+  const noThreads = threadId === null && !list.loading && !list.error && list.threads.length === 0;
+  const hasColumn = isDesktop && ((threads !== null && !noThreads) || (loading && threadId !== null));
 
   const settingsLine = settingsText(subject, aiOpen ? prefs.mode : null, ready && weakFits(subject) ? weakOn : null);
   const attachedToggle =
@@ -521,7 +523,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
     <div className={hasColumn ? 'grid grid-cols-[14rem_minmax(0,1fr)] gap-10 @ws/main:grid-cols-[16rem_minmax(0,1fr)] @ws/main:gap-14' : ''}>
       <title>{threadId !== null && detail ? `${detail.title}｜學習聊天｜${APP_NAME}` : `學習聊天｜${APP_NAME}`}</title>
       {hasColumn && (
-        <nav aria-label="對話列表" className="sticky top-8 max-h-[calc(100dvh-4rem)] space-y-3 self-start overflow-y-auto overscroll-contain">
+        <nav aria-label="對話列表" className="sticky top-8 -ml-3 max-h-[calc(100dvh-4rem)] space-y-3 self-start overflow-y-auto overscroll-contain">
           {threadId !== null && (
             <Link to="/chat" className={btn('secondary', 'sm', 'w-full')}>
               <Plus aria-hidden="true" className="size-4" />
@@ -532,7 +534,7 @@ function Conversation({ threadId }: { threadId: string | null }) {
           {threads}
         </nav>
       )}
-      <div className={`flex max-w-3xl min-w-0 flex-col min-h-[calc(100dvh-4.3125rem-var(--bottom-nav-h))] ${inline ? 'lg:min-h-[calc(100dvh-9rem)]' : 'lg:min-h-[calc(100dvh-2rem)]'}`}>
+      <div className={`flex max-w-3xl lg:max-w-none min-w-0 flex-col min-h-[calc(100dvh-4.3125rem-var(--bottom-nav-h))] ${inline ? 'lg:min-h-[calc(100dvh-9rem)]' : 'lg:min-h-[calc(100dvh-2rem)]'}`}>
         {threadId === null ? (
           <header className="pb-5 lg:pb-6">
             <h1 ref={headingRef} tabIndex={-1} className="text-title lg:text-title-lg">

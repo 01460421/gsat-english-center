@@ -14,7 +14,7 @@ export function SitePromptPreview({ site }: { site: SitePrompt }) {
   const prompt = site.prompt;
   const requirement = essayRequirement(prompt);
   return (
-    <section aria-label="題目" className="max-w-3xl space-y-3">
+    <section aria-label="題目" className="max-w-3xl lg:max-w-none space-y-3">
       <p className="whitespace-pre-line text-lg">{prompt.stem}</p>
       {prompt.figures.map((f, i) => (
         <BankFigure key={i} figure={f} index={i} />

@@ -3,10 +3,11 @@
  * 分科測驗物理、化學、生物用同一頁（?subject=physics）；沒有卷子的考科不列，只有一個考科時不顯示切換。
  */
 import { SCIENCE_FIELDS, SCIENCE_FIELD_LABELS, SCIENCE_SUBJECTS } from '@gsat/shared';
+import { ArrowDown } from 'lucide-react';
 import { Suspense, use, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { PageHeader } from '../../components/ModulePage';
-import { Rows, Section, rowsGroupCls } from '../../components/ui/Card';
+import { Rows, Section, rowLinkCls, rowsGroupCls } from '../../components/ui/Card';
 import { SubNav } from '../../components/ui/Tabs';
 import { forgetFailedLoads } from '../../data/client';
 import { getPage } from '../../modules';
@@ -18,6 +19,9 @@ import { loadScienceIndex, type ScienceIndex, type SciencePaperSummary } from '.
 import { groupUnits } from './filter';
 import { unitSetId } from './sets';
 import { SUBJECT_CONFIG, parseSubject, subjectListPath, unitPath } from './subjects';
+
+/** 單元清單的錨點（桌機上面那一列跳過來）。 */
+const UNITS_ID = 'units';
 
 const choiceCount = (p: SciencePaperSummary) => p.single_count + p.multi_count;
 
@@ -57,7 +61,7 @@ function Units({ subject, papers }: { subject: SciencePaperSummary['subject']; p
   for (const p of papers) for (const [unit, n] of Object.entries(p.units)) counts[unit] = (counts[unit] ?? 0) + n;
   const groups = groupUnits(counts);
   return (
-    <Section title="依單元練習" note="把歷年同一個單元的題目排在一起，每題都有詳解。一題可能屬於兩個單元，會在兩邊都出現。" className="mt-8">
+    <Section id={UNITS_ID} title="依單元練習" note="把歷年同一個單元的題目排在一起，每題都有詳解。一題可能屬於兩個單元，會在兩邊都出現。" className="mt-8">
       <div className="space-y-6">
         {groups.map((g) => (
           <section key={g.field} aria-label={fieldGroupLabel(g.field)}>
@@ -104,6 +108,18 @@ function PaperList({ indexPromise }: { indexPromise: Promise<ScienceIndex> }) {
           <SubNav label="自然科的考科" items={subjects.map((s) => ({ to: subjectListPath(s), label: SUBJECT_CONFIG[s].name, current: s === subject, replace: true }))} />
         )}
         {resume && <ResumePaper name={`${resume.paper.year} ${short}`} to={`/science/${resume.paper.id}`} answered={resume.answered} total={choiceCount(resume.paper)} />}
+        {/* 桌機：和數學、社會一樣，「依單元練習」在卷子上面；單元清單就在這一頁下面。 */}
+        <Rows className="max-lg:hidden lg:-mt-2 lg:border-b lg:border-line">
+          <li>
+            <a href={`#${UNITS_ID}`} className={rowLinkCls}>
+              <span className="min-w-0 flex-1">
+                <span className="block text-card font-bold">依單元練習</span>
+                <span className="block text-meta text-muted">把歷年同一個單元的題目放在一起寫；單元清單在卷子下面。</span>
+              </span>
+              <ArrowDown aria-hidden="true" className="size-5 shrink-0 text-muted transition-colors group-hover:text-fg" />
+            </a>
+          </li>
+        </Rows>
         <div>
           <p className={rowsGroupCls}>
             共 {papers.length} 份卷子・{[...new Set(papers.map((p) => p.time_minutes))].join('／')} 分鐘

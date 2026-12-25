@@ -103,7 +103,7 @@ export function PaneTabs({ tabs, value, onChange, label, scrollPanels = false, p
 
   return (
     <div className={scrollPanels ? 'flex min-h-0 flex-1 flex-col' : ''}>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex shrink-0 flex-wrap gap-1 border-b border-line">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex shrink-0 flex-wrap gap-1 border-b lg:gap-7 border-line">
         {tabs.map((tab) => {
           const selected = tab.id === value;
           return (
@@ -138,9 +138,10 @@ export function PaneTabs({ tabs, value, onChange, label, scrollPanels = false, p
           role="tabpanel"
           id={panelDomId(tab.id)}
           aria-labelledby={tabDomId(tab.id)}
-          tabIndex={0}
+          tabIndex={tab.id === value ? 0 : -1}
           {...(scrollPanels ? { 'data-pane-scroll': '' } : {})}
-          className={scrollPanels ? 'min-h-0 flex-1 overflow-y-auto p-1.5 pt-3' : 'pt-3'}
+          // until-found 的面板仍在版面裡（只是不畫內容）：不給它高度與內距，選中的面板才會撐滿整欄。
+          className={`${scrollPanels ? 'min-h-0 flex-1 overflow-y-auto p-1.5 pt-3' : 'pt-3'} [&[hidden]]:flex-none [&[hidden]]:p-0`}
         >
           {tab.panel}
         </div>

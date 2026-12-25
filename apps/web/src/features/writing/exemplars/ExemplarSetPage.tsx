@@ -113,7 +113,7 @@ function useErrorViewOf(error: unknown): ErrorView | null {
 
 function NotFound() {
   return (
-    <section className="space-y-3 py-2">
+    <section className="space-y-3 py-2 lg:pt-4">
       <title>{`找不到這一組範文｜寫作練習｜${APP_NAME}`}</title>
       <h1 className="text-title">找不到這一組範文</h1>
       <p className="text-muted">這一組範文可能已經刪除，或超過保存期限（最後一次更新後 180 天）。</p>
@@ -125,7 +125,7 @@ function NotFound() {
 function LoadError({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const view = useErrorViewOf(error);
   return (
-    <section className="space-y-3 py-2">
+    <section className="space-y-3 py-2 lg:pt-4">
       <title>{`${EXEMPLARS_TITLE}｜寫作練習｜${APP_NAME}`}</title>
       <h1 className="text-title">讀不到這一組範文</h1>
       {view && <ErrorMessage view={view} />}

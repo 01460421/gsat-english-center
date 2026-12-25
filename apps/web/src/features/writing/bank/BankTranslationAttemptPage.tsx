@@ -57,7 +57,7 @@ function BankTranslationLoader({ code }: { code: string | undefined }) {
     tier ? `?tier=${tier}` : '',
   );
   return (
-    <article className="max-w-4xl">
+    <article className="max-w-4xl lg:max-w-none">
       <BackLink to={back.to}>{back.label}</BackLink>
       {data.status === 'loading' && (
         <>
@@ -273,7 +273,7 @@ function BankTranslationAttempt({ entry, index, prompt }: { entry: WritingBankEn
           </p>
         )}
         {error && <ErrorMessage view={error} />}
-        <div className="flex justify-end">
+        <div className="flex justify-end lg:-ml-[0.9375rem] lg:justify-start">
           <ConfirmButton
             triggerClassName={btn('danger-ghost', 'sm')}
               label="清除重寫"

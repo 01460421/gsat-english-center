@@ -23,7 +23,7 @@ function TranslationAnswersView({ answers }: { answers: BankTranslationAnswersFi
             <p className="text-meta font-semibold">本站參考譯文（AI 撰寫，不是唯一答案）</p>
             <ul className="mt-1 space-y-1">
               {item.references.map((r) => (
-                <li key={r} lang="en" className="max-w-3xl rounded-control bg-surface-2 px-4 py-3 font-exam text-lg break-words">
+                <li key={r} lang="en" className="max-w-3xl lg:max-w-none rounded-control bg-surface-2 px-4 py-3 font-exam text-lg break-words">
                   {r}
                 </li>
               ))}

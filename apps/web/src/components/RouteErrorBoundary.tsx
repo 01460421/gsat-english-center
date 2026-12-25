@@ -31,7 +31,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
   override render() {
     if (!this.state.error) return this.props.children;
     return (
-      <section className="py-6">
+      <section className="py-6 lg:pt-0">
         <h1 className="text-title">這個頁面載入失敗</h1>
         <p className="mt-2 text-muted">可能是網站剛更新或網路不穩。請重新整理頁面再試一次。</p>
         <button

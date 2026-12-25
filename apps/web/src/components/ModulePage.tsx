@@ -49,7 +49,7 @@ export function PageHeader({
   const [open, setOpen] = useState(false);
   const summaryId = useId();
   const long = summary !== null && Array.from(summary).length > SUMMARY_LINE_MAX;
-  /** 題型頁打開就是題目：手機連短的說明也收起來。 */
+  /** 題型頁打開就是題目：短的說明也收起來，六個題型頁長得一樣。 */
   const folded = !long && tight;
   const examPath = EXAM_TABS.find((t) => t.path === page.path)?.path;
   return (
@@ -70,7 +70,7 @@ export function PageHeader({
           </h1>
           {isDevPage(page) && <DevBadge />}
           {(long || folded) && (
-            <button type="button" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen((v) => !v)} className={`inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg ${folded ? 'lg:hidden' : ''}`}>
+            <button type="button" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen((v) => !v)} className={`inline-flex min-h-11 items-center gap-0.5 text-meta text-muted underline hover:text-fg lg:-my-2`}>
               說明
               <ChevronDown aria-hidden="true" className={`size-3.5 motion-safe:transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>
@@ -79,7 +79,7 @@ export function PageHeader({
         {actions && <div className="min-w-0 lg:shrink-0">{actions}</div>}
       </div>
       {summary !== null && (
-        <p id={summaryId} hidden={long && !open} className={`mt-1 max-w-3xl text-muted ${folded && !open ? 'max-lg:hidden' : ''}`}>
+        <p id={summaryId} hidden={(long || folded) && !open} className="mt-1 max-w-3xl text-muted">
           {summary}
         </p>
       )}

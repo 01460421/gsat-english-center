@@ -20,7 +20,6 @@ export const cardCompactCls = `${cardFrameCls} py-4 lg:py-5`;
 export const cardLinkCls =
   'rounded-control bg-surface-2 p-4 transition-colors duration-150 hover:bg-primary-soft motion-reduce:transition-none forced-colors:border';
 export const calloutCls = 'rounded-control bg-surface-2 p-4';
-export const resultCardCls = cardCls;
 export const resultCardHeadCls = 'mb-5 rounded-control bg-surface-2 px-4 py-3';
 /** 內容裡的小框（引文、題目預覽）。 */
 export const insetBoxCls = 'rounded-control bg-surface-2 p-3';
@@ -92,8 +91,8 @@ export function Rows({ as: Tag = 'ul', className, children, ...rest }: HTMLAttri
   );
 }
 
-/** 分組標題列（依年度、題型分段）：淡底的一條，放在兩段 Rows 之間。 */
-export const rowsGroupCls = 'rounded-nav bg-surface-2 px-3 py-1.5 text-meta font-semibold text-muted';
+/** 分組標題列（依年度、題型分段）：放在兩段 Rows 之間。手機是淡底的一條；桌機沒有底色、下面一條線，字和標題、每一列對齊。 */
+export const rowsGroupCls = 'rounded-nav bg-surface-2 px-3 py-1.5 text-meta font-semibold text-muted lg:rounded-none lg:border-b lg:border-line lg:bg-transparent lg:px-0';
 
 export interface RowProps {
   /** 整列是一個連結；不給就是靜態的列。 */
@@ -138,3 +137,6 @@ export function Row({ to, state, title, note, end, start, className }: RowProps)
     </li>
   );
 }
+
+/** 交卷結果的成績區（所有科目）：桌機整塊淡底；手機照各頁原本的樣子，沒有底色。 */
+export const resultCardCls = 'lg:rounded-card lg:bg-surface-2 lg:px-6 lg:py-5';

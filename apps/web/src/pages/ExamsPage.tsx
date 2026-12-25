@@ -3,7 +3,7 @@
  * 資料還在下載或下載失敗時，標題與說明照樣顯示。
  * 作答頁在 features/exams/ExamPaperPage.tsx（/exams/:examId）。
  *
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.7）預設是資料表（設定頁可以改回卡片）：整頁放寬（bleed），
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.7）預設是資料表（設定頁可以改回卡片），
  * 說明文字限寬（不超過 48rem）；手機與選了卡片的桌機是下面原本的 JSX。
  */
 import { Suspense, useMemo, useState } from 'react';
@@ -46,11 +46,11 @@ export default function ExamsPage() {
   );
   if (table) {
     return (
-      <article className="bleed">
+      <article>
         <PageHeader page={page} className="[&>p]:max-w-3xl" />
         <div className="grid grid-cols-1 gap-8">
           {list}
-          <footer className="max-w-3xl border-t border-line pt-4 text-meta text-muted">
+          <footer className="max-w-3xl lg:max-w-none border-t border-line pt-4 text-meta text-muted">
             試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。
             題目、選項與答案依官方公告的試題與答案整理；每份考卷頁都附有官方 PDF 連結，內容如有出入以官方檔案為準。
           </footer>
@@ -58,13 +58,12 @@ export default function ExamsPage() {
       </article>
     );
   }
-  // 桌機選了卡片：/exams 是放寬的列表頁（頁尾放寬，§16.7），卡片維持 944px 但靠左對齊放寬的欄，和頁尾同一條左緣。
   return (
-    <article className="lg:bleed lg:[&>*]:max-w-[59rem]">
+    <article>
       <PageHeader page={page} />
       <div className="grid grid-cols-1 gap-8">
         {list}
-        <footer className="max-w-3xl border-t border-line pt-4 text-meta text-muted">
+        <footer className="max-w-3xl lg:max-w-none border-t border-line pt-4 text-meta text-muted">
           試題來源：大學入學考試中心 83–115 學年度學科能力測驗、91–110 學年度指定科目考試英文考科，以及各學年度參考試卷。
           題目、選項與答案依官方公告的試題與答案整理；每份考卷頁都附有官方 PDF 連結，內容如有出入以官方檔案為準。
         </footer>

@@ -1,6 +1,6 @@
 /**
  * /mock 在桌機的列式卡片（docs/design/desktop-ui.md §5.8）：仍是 region「卷別」裡的 6 個 article；狀態欄多了最佳成績與最近一次、
- * ref-115 的沿用題標章（全文放 title）；考前節奏建議與配分在右欄（wide 寬度，CSS 決定），右欄裡的配分是清單。
+ * ref-115 的沿用題標章（全文放 title）；考前節奏建議與配分在卷別下面並排，配分是清單。
  */
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -51,22 +51,10 @@ describe('MockExamPage（桌機）', () => {
     expect(notice).toHaveAttribute('title', ref?.reuseNotice);
     const aside = screen.getByRole('complementary', { name: '考前準備' });
     expect(within(aside).getByRole('heading', { name: '考前節奏建議' })).toBeInTheDocument();
-    // wide 寬度的右欄只有 20rem：配分是一部分一段的清單（名稱＋配分一行、內容下一行），不是會擠斷的三欄表格。
+    // 說明區塊並排成兩欄：配分是一部分一段的清單（名稱＋配分一行、內容下一行），不是會擠斷的三欄表格。
     expect(within(aside).queryByRole('table')).not.toBeInTheDocument();
     const parts = within(aside).getAllByRole('term');
     expect(parts.map((dt) => dt.textContent)).toEqual(['第壹部分 選擇題', '第貳部分 混合題', '第參部分 非選擇題']);
     expect(within(aside).getAllByRole('definition').map((dd) => dd.textContent)).toContain('62 分');
-  });
-
-  it('不到 wide（1366）：配分仍是表格（說明排在卷別下面，寬度夠）', () => {
-    setDesktopViewport(1366, 640);
-    render(
-      <MemoryRouter>
-        <MockExamPage />
-      </MemoryRouter>,
-    );
-    const aside = screen.getByRole('complementary', { name: '考前準備' });
-    expect(within(aside).getByRole('table')).toBeInTheDocument();
-    expect(within(aside).getByRole('rowheader', { name: '第壹部分 選擇題' })).toBeInTheDocument();
   });
 });

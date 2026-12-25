@@ -12,6 +12,7 @@ import { btn } from '../../components/ui/buttons';
 import { Row, Rows, calloutCls, rowsGroupCls } from '../../components/ui/Card';
 import { ChoiceChip } from '../../components/ui/Tabs';
 import { forgetFailedLoads } from '../../data/client';
+import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -48,7 +49,7 @@ function UnitList({ promise }: { promise: Promise<SocialUnitList> }) {
         <legend className="mb-1.5 text-meta font-semibold">分科</legend>
         <div className="flex flex-wrap gap-2">
           {SOCIAL_SUBJECTS.map((s) => (
-            <ChoiceChip key={s} name="subject" checked={s === subject} onChange={() => setParams({ subject: s }, { replace: true, preventScrollReset: true })} className="min-h-11!">
+            <ChoiceChip key={s} name="subject" checked={s === subject} onChange={() => setParams({ subject: s }, { replace: true, preventScrollReset: true })}>
               {SUBJECT_SHORT_LABELS[s]}
             </ChoiceChip>
           ))}
@@ -57,7 +58,8 @@ function UnitList({ promise }: { promise: Promise<SocialUnitList> }) {
       <div className="mt-5 space-y-4">
         {byTheme(units.filter((u) => u.subject === subject)).map(({ theme, units: list }) => (
           <section key={`${theme}-${list[0]?.id}`} aria-label={theme}>
-            <h2 className={rowsGroupCls}>{theme}</h2>
+            {/* 桌機：主題底下只有一個同名的單元時，那一列就是標題，不再重複一次。 */}
+            <h2 className={`${rowsGroupCls}${list.length === 1 && list[0]?.name === theme ? ' lg:sr-only' : ''}`}>{theme}</h2>
             <Rows>
               {list.map((u) => {
                 const mine = items.filter((i) => i.units.includes(u.id));
@@ -191,7 +193,7 @@ function UnitPractice({ promise }: { promise: Promise<SocialUnitPractice | null>
   const [round, setRound] = useState(0);
   if (!practice) {
     return (
-      <section className="py-6">
+      <section className="py-6 lg:pt-0">
         <title>{`找不到這個單元｜${APP_NAME}`}</title>
         <h1 className="text-title">找不到這個單元</h1>
         <p className="mt-2 text-muted">網址裡的單元代碼可能打錯了。</p>
@@ -220,7 +222,7 @@ function UnitPractice({ promise }: { promise: Promise<SocialUnitPractice | null>
         <p className={calloutCls}>111–115 學年度的學測沒有考這個單元。</p>
       ) : (
         <AttemptContext value={store}>
-          <div key={round} className="space-y-8 lg:max-w-3xl">
+          <div key={round} className="space-y-8">
             <PracticeBody practice={practice} onReset={reset} />
           </div>
         </AttemptContext>
@@ -246,10 +248,11 @@ export default function SocialUnitsPage() {
   const listPromise = useMemo(() => (unit === null ? loadSocialUnitList() : null), [unit, retry]);
   const practicePromise = useMemo(() => (unit === null ? null : loadSocialUnitPractice(unit)), [unit, retry]);
   // 回到清單時停在這個單元的分科：代碼的前綴就是分科。
+  useContentWidth(unit === null ? 'standard' : 'reading');
   const back = SOCIAL_SUBJECTS.find((s) => unit?.startsWith(`${s.slice(0, 3)}.`));
   return (
     <article>
-      <Link to={unit === null ? '/social' : `/social/units${back ? `?subject=${back}` : ''}`} className={btn('link', 'sm', 'mb-2')}>
+      <Link to={unit === null ? '/social' : `/social/units${back ? `?subject=${back}` : ''}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {unit === null ? '社會歷屆試題列表' : '全部單元'}
       </Link>

@@ -83,7 +83,7 @@ function Loading({ weak = false }: { weak?: boolean }) {
 
 function Message({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="py-6">
+    <section className="py-6 lg:pt-0">
       <title>{`${title}｜${APP_NAME}`}</title>
       <h1 className="text-title lg:text-title-lg">{title}</h1>
       <div className="mt-2 space-y-3 text-muted">{children}</div>

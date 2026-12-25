@@ -37,7 +37,7 @@ export function QuizView({ active }: { active: boolean }) {
   }
 
   return (
-    <section className="max-w-3xl space-y-5 lg:space-y-6" aria-labelledby={`${name}-title`}>
+    <section className="max-w-3xl lg:max-w-none space-y-5 lg:space-y-6" aria-labelledby={`${name}-title`}>
       <div>
         <h2 id={`${name}-title`} className={`${sectionTitleCls} max-lg:sr-only`}>
           單字測驗
@@ -46,7 +46,7 @@ export function QuizView({ active }: { active: boolean }) {
       </div>
       <fieldset>
         <legend className={labelCls}>題型</legend>
-        <div className={`${choiceListCls} max-w-xl`}>
+        <div className={`${choiceListCls} max-w-xl lg:max-w-none`}>
           {QUIZ_MODES.map((m) => (
             <Check
               key={m.id}

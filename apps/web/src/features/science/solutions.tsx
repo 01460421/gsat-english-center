@@ -55,7 +55,7 @@ function OptionReasons({ options }: { options: NonNullable<ScienceSiteSolution['
           .map(([letter, o]) => (
             <li key={letter} className="flex gap-2">
               <span className={`shrink-0 font-bold tabular-nums ${o.select ? 'text-ok' : ''}`}>({letter})</span>
-              <span className="min-w-0 break-words">
+              <span className="min-w-0 break-words lg:max-w-[46rem]">
                 {o.select && <strong className="mr-2 text-ok">答案</strong>}
                 <Prose text={o.reason} />
               </span>

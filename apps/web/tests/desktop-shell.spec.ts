@@ -10,7 +10,7 @@
  *   5. 鍵盤快捷鍵說明：? 開、Esc 關、焦點回原處、開著時背景不捲動也不接快捷鍵；輸入框裡的 ? 不開；
  *      在 /words 每日學習開著說明按 1，背後的卡片沒有被評分。
  *   6. 寬度：非工作區路由（含寫作題目列表）上的 p、li 都不超過 60rem；每條路由在 1024、1366、1920 沒有水平捲動；
- *      /privacy 內文不超過 65 字元；/exams 的表格放寬、沒放寬的說明區塊維持 944px。
+ *      /privacy 內文不超過 65 字元；/exams 的表格與說明區塊都是 944px（置中與三種寬度的量測在 desktop-layout.spec.ts）。
  *   7. 目前位置：/writing/translation/… 亮「中譯英」。回到頂端按鈕。
  *   8. 頁面（PR A2，§5）：首頁儀表板、/practice 矩陣、題型頁的難度切換在頁首右邊、/exams 資料表（每列一個連結、篩選帶進作答頁再回來、
  *      Shift+Tab 時焦點不會停在 sticky 篩選列與表頭底下）、題目列表的 sticky 篩選列、/mock 列式卡片對齊、/writing 右欄、設定頁。
@@ -318,7 +318,7 @@ test.describe('頁尾與版面寬度', () => {
       else expect(docHeight).toBeGreaterThanOrEqual(size.height);
       expect(Math.round(bottom)).toBe(docHeight);
     }
-    // 頁尾的框線（在 nav 上）和內容卡片同寬：/settings 是窄版（max-w-4xl，左右 --page-px 2.5rem）。
+    // 頁尾的框線（在 nav 上）和內容卡片同寬：/settings 是 944px、置中。
     const [navBox, card] = await Promise.all([
       page.getByRole('navigation', { name: '網站資訊' }).boundingBox(),
       page.locator('main section').first().boundingBox(),
@@ -337,8 +337,8 @@ test.describe('頁尾與版面寬度', () => {
       ...PAGES.map((meta) => ({ path: meta.path, title: meta.path === '/' ? '先學 幾個新單字' : meta.title })),
       { path: '/writing/translation', title: '中譯英題目' },
       { path: '/writing/essay', title: '英文作文題目' },
-      { path: '/writing/translation/ai', title: '本站仿真中譯英' },
-      { path: '/writing/essay/ai', title: '本站仿真作文' },
+      { path: '/writing/translation/ai', title: '中譯英：本站仿真題' },
+      { path: '/writing/essay/ai', title: '英文作文：本站仿真題' },
       { path: '/privacy', title: '隱私權說明' },
       { path: '/terms', title: '服務條款' },
     ];
@@ -379,7 +379,7 @@ test.describe('頁尾與版面寬度', () => {
     expect(errors).toEqual([]);
   });
 
-  test('/privacy 內文不超過 65 字元；/exams 的表格在 1440 放寬（> 944px），沒放寬的說明區塊維持 944px', async ({ page }) => {
+  test('/privacy 內文不超過 65 字元；/exams 的表格與 /translation 的說明區塊在 1440 都是 944px', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.setViewportSize({ width: 1440, height: 800 });
@@ -394,15 +394,15 @@ test.describe('頁尾與版面寬度', () => {
         .map((el) => el.textContent?.slice(0, 20)),
     );
     expect(overLimit).toEqual([]);
-    // 65ch：中文一行約 36–40 字（設計文件 §2.4）。
+    // 65ch（656px）：中文一行約 40 字（設計文件 §2.4）。
     const fullText = page.getByRole('region', { name: '全文' }).locator('p').first();
-    expect((await fullText.boundingBox())?.width).toBeLessThanOrEqual(640);
+    expect((await fullText.boundingBox())?.width).toBeLessThanOrEqual(657);
     await expect(page.locator('#s-1')).toHaveCount(1);
 
     await page.goto('/exams');
     const table = page.getByRole('table', { name: '歷屆試題' });
     await expect(table).toBeVisible();
-    expect((await table.boundingBox())?.width).toBeGreaterThan(944);
+    expect(Math.round((await table.boundingBox())?.width ?? 0)).toBe(944);
     await page.goto('/translation');
     const info = page.getByRole('region', { name: '學測怎麼考' });
     await expect(info).toBeVisible();
@@ -532,7 +532,7 @@ test.describe('首頁與列表頁（桌機）', () => {
     expect(errors).toEqual([]);
   });
 
-  test('/practice（1366）：題型 × 難度矩陣在左、三種難度給誰在右欄；名稱格式和手機相同', async ({ page }) => {
+  test('/practice（1366）：題型 × 難度矩陣和頁面同寬，三種難度給誰在下面；名稱格式和手機相同', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.goto('/practice');
@@ -542,7 +542,8 @@ test.describe('首頁與列表頁（桌機）', () => {
     const aside = page.getByRole('complementary', { name: '難度與題目說明' });
     await expect(aside.getByText('頂標到 15 級分的學生')).toBeVisible();
     const [tableBox, asideBox] = await Promise.all([table.boundingBox(), aside.boundingBox()]);
-    expect((asideBox?.x ?? 0) > (tableBox?.x ?? 0) + (tableBox?.width ?? 0)).toBe(true);
+    expect((asideBox?.y ?? 0) > (tableBox?.y ?? 0) + (tableBox?.height ?? 0)).toBe(true);
+    expect(Math.abs((asideBox?.width ?? 0) - (tableBox?.width ?? 0))).toBeLessThanOrEqual(2);
   });
 
   test('題型頁（1366×640）：頁首兩列，難度切換在頁首右邊（仍在題庫練習區塊裡），題組標題緊接在下面', async ({ page }) => {
@@ -636,38 +637,39 @@ test.describe('首頁與列表頁（桌機）', () => {
     }
   });
 
-  test('題目列表（/writing/essay）：返回連結、標題、來源分頁與篩選在 sticky 篩選列，捲到下面篩選仍看得到；篩選只有一份', async ({ page }) => {
+  test('題目列表（/writing/essay）：標題與來源分頁在上面、隨頁面捲走；篩選在 sticky 篩選列，捲到下面仍看得到，只有一份', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/writing/essay');
     const bar = page.locator('[data-sticky-bar]');
-    await expect(bar.getByRole('heading', { level: 1, name: '英文作文題目' })).toBeVisible();
-    await expect(bar.getByRole('navigation', { name: '題目來源' })).toBeVisible();
+    const title = page.getByRole('heading', { level: 1, name: '英文作文題目' });
+    await expect(title).toBeVisible();
+    await expect(title).toHaveText('英文作文');
+    await expect(page.getByRole('navigation', { name: '題目來源' })).toBeVisible();
     await expect(bar.getByRole('radio', { name: /^指考/ })).toHaveCount(1);
     await expect(page.getByRole('radio', { name: /^指考/ })).toHaveCount(1);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
     await expect(bar.locator('label').filter({ hasText: /^指考/ })).toBeInViewport();
-    // 一行放得下（1366）時標題也黏著；1024 寬換成兩行時，第一行（返回連結、標題、來源分頁）跟著捲走（§16.7）。
-    if (test.info().project.name === 'desktop-ui') await expect(bar.getByRole('heading', { level: 1, name: '英文作文題目' })).toBeInViewport();
-    else await expect(bar.getByRole('heading', { level: 1, name: '英文作文題目' })).not.toBeInViewport();
+    await expect(title).not.toBeInViewport();
     await bar.locator('label').filter({ hasText: /^指考/ }).click();
     await expect(page).toHaveURL(/kind=ast/);
     await expect(page.getByRole('heading', { name: /^學測/ })).toHaveCount(0);
   });
 
-  test('/translation：sticky 篩選列有頁內跳轉與歷屆試題的篩選；原本的「跳到歷屆試題」不再出現', async ({ page }) => {
+  test('/translation：sticky 列有頁內跳轉，歷屆試題的篩選在那一區的標題下面；原本的「跳到歷屆試題」不再出現', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/translation');
     const bar = page.locator('[data-sticky-bar]');
     await expect(bar.getByRole('navigation', { name: '頁內跳轉' }).getByRole('link', { name: '歷屆試題' })).toHaveAttribute('href', '#exam-questions');
     await expect(page.getByRole('link', { name: '跳到歷屆試題' })).toHaveCount(0);
-    await expect(bar.getByRole('radio', { name: /^學測/ })).toHaveCount(1);
+    await expect(bar.getByRole('radio')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: '歷屆試題' }).getByRole('radio', { name: /^學測/ })).toHaveCount(1);
     await bar.getByRole('link', { name: '歷屆試題' }).click();
     await expect(page.getByRole('heading', { level: 2, name: '歷屆試題' })).toBeInViewport();
     const [barBox, headingBox] = await Promise.all([bar.boundingBox(), page.getByRole('heading', { level: 2, name: '歷屆試題' }).boundingBox()]);
     expect((headingBox?.y ?? 0) >= (barBox?.y ?? 0) + (barBox?.height ?? 0)).toBe(true);
   });
 
-  test('/mock（1920）：6 張列式卡片，每列的動作欄左右對齊；考前節奏建議在右欄', async ({ page }) => {
+  test('/mock（1920）：6 張列式卡片，每列的動作欄左右對齊；考前節奏建議排在下面', async ({ page }) => {
     onlyDesktopUi();
     await page.setViewportSize({ width: 1920, height: 960 });
     await fakeBackend(page);
@@ -849,7 +851,7 @@ test.describe('審查修正：版面', () => {
     await expect(focused).toBeInViewport();
   });
 
-  test('1920 寬：放寬的列表頁，頁尾和頁首、沒放寬的說明區塊同一條左緣', async ({ page }) => {
+  test('1920 寬：頁尾和頁首、說明區塊同一條左緣', async ({ page }) => {
     onlyDesktopUi();
     await fakeBackend(page, { me: signedInMe({ ai_status: 'approved' }) });
     await page.setViewportSize({ width: 1920, height: 960 });
@@ -861,7 +863,7 @@ test.describe('審查修正：版面', () => {
       const [headerBox, footerBox] = await Promise.all([header.boundingBox(), page.getByRole('navigation', { name: '網站資訊' }).boundingBox()]);
       expect(Math.round(footerBox?.x ?? 0), path).toBe(Math.round(headerBox?.x ?? -1));
     }
-    // /translation：InfoSection 維持 944px，但靠左對齊放寬的欄。
+    // /translation：InfoSection 和頁面同寬。
     await page.goto('/translation');
     const info = page.getByRole('region', { name: '學測怎麼考' });
     const [infoBox, headerBox] = await Promise.all([info.boundingBox(), page.locator('main header').first().boundingBox()]);
@@ -869,12 +871,11 @@ test.describe('審查修正：版面', () => {
     expect(Math.round(infoBox?.x ?? 0)).toBe(Math.round(headerBox?.x ?? -1));
   });
 
-  test('/translation：sticky 列的篩選有看得到的「歷屆試題」標籤（legend 寫清楚範圍）；改了篩選，歷屆試題區捲進畫面、焦點留在篩選上', async ({ page }) => {
+  test('/translation：歷屆試題的篩選在那一區裡（legend 寫清楚範圍）；改了篩選，那一區仍在畫面上、焦點留在篩選上', async ({ page }) => {
     await fakeBackend(page);
     await page.goto('/translation');
     const bar = page.locator('[data-sticky-bar]');
-    await expect(bar.getByText('歷屆試題', { exact: true }).last()).toBeVisible();
-    const group = bar.getByRole('group', { name: '歷屆試題的考試' });
+    const group = page.getByRole('region', { name: '歷屆試題' }).getByRole('group', { name: '歷屆試題的考試' });
     await expect(group).toBeVisible();
     await group.locator('label').filter({ hasText: /^學測/ }).click();
     await expect(page).toHaveURL(/kind=gsat/);
@@ -1067,10 +1068,9 @@ test.describe('審查修正：鍵盤、焦點與高對比', () => {
     onlyDesktopUi();
     await fakeBackend(page);
     await page.emulateMedia({ forcedColors: 'active' });
-    // /exams 是 ExamList 的 pillCls；/translation、/writing/essay 是 KindFilter；/writing/essay/ai 是 BankListPage 的精簡難度切換。
+    // /exams 是 ExamList 的 pillCls；/writing/essay 是 KindFilter；/writing/essay/ai 是 BankListPage 的精簡難度切換。
     for (const [path, checked, other] of [
       ['/exams', /^全部/, /^學測/],
-      ['/translation', /^全部/, /^學測/],
       ['/writing/essay', /^全部/, /^指考/],
       ['/writing/essay/ai', /^穩定基礎/, /^進階練習/],
     ] as const) {

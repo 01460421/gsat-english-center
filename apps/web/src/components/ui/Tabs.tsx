@@ -17,11 +17,11 @@ import { Link, type To } from 'react-router';
 
 // ───────────── 底線分頁 ─────────────
 
-/** 分頁列：下方 1px line；手機放不下時橫向捲動，不折行。 */
-export const tabListCls = 'flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]';
+/** 分頁列：下方 1px line；手機放不下時橫向捲動，不折行。桌機第一個分頁的字和標題對齊左緣。 */
+export const tabListCls = 'flex gap-1 lg:gap-7 overflow-x-auto border-b border-line [scrollbar-width:none]';
 
 const TAB_BASE =
-  '-mb-px inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-3 px-3 text-meta font-semibold whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none';
+  '-mb-px inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-3 px-3 lg:px-0 text-meta font-semibold whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none';
 const TAB_ON = 'border-primary font-bold text-primary forced-colors:border-[color:Highlight]';
 /** 高對比模式會把透明框線換成系統色，沒選的指定成 Canvas（看不見）。 */
 const TAB_OFF = 'border-transparent text-muted hover:text-fg forced-colors:border-[color:Canvas]';

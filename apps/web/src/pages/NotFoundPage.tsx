@@ -8,7 +8,7 @@ import { btn } from '../components/ui/buttons';
 
 export default function NotFoundPage() {
   return (
-    <article className="py-6">
+    <article className="py-6 lg:pt-0">
       <title>{`找不到這個頁面｜${APP_NAME}`}</title>
       <h1 className="text-title lg:text-title-lg">找不到這個頁面</h1>
       <p className="mt-2 text-muted">網址可能打錯了，或是這個頁面已經搬家。</p>

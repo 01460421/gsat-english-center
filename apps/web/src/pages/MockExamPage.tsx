@@ -3,11 +3,9 @@
  * 這台裝置的作答紀錄、考前節奏建議、現行配分與聲明。
  * 作答頁在 features/mock/MockSessionPage.tsx（/mock/:paperId），成績單在 features/mock/MockReportPage.tsx。
  *
- * 桌機（≥ lg，docs/design/desktop-ui.md §5.8）：整頁放寬（bleed），卷別是一份一列（MockPaperList.tsx）；
- * main ≥ 80rem（wide）時考前節奏建議與配分表移到右欄（不 sticky），不到時排在下面、限寬 48rem。
+ * 桌機（≥ lg，docs/design/desktop-ui.md §5.8）：卷別是一份一列（MockPaperList.tsx）；
+ * 考前節奏建議與配分排在下面並排成兩欄，配分用一部分一段的清單（半欄放不下三欄的表格）。
  * 桌機只有一棵樹、靠 container query 換排法（卷別的列裡有「下載 PDF」的展開狀態，寬度改變時不能重新掛載，R4）。
- * 例外是右欄裡的配分：20rem 放不下三欄的表格（「第壹部分 選擇題」會斷成三行），wide 時依 useMainTier 換成一部分一段的
- * 清單（名稱＋配分一行、內容下一行）。這一小塊沒有輸入元件，換樹沒有焦點問題（R4）。
  *
  * 本站自組模擬考（docs/design/bank-mock.md §2.1）：bankMockVisible() 為真時，在 <MockPaperList /> 之後 lazy 載入
  * 「本站自組模擬考」區塊（手機、桌機兩棵樹都在「考前節奏建議」之前），卷別標題下（BankIntro）加一句「級分與五標只適用於歷屆卷。」與跳到 #bank-mock 的連結，
@@ -20,7 +18,7 @@ import { ScrollRegion, tableCls, tdCls, thCls } from '../components/ui/Table';
 import { MockPaperList } from '../features/mock/MockPaperList';
 import { bankMockVisible } from '../features/mock/bank/flags';
 import { pdfDownloadVisible } from '../features/pdf/index';
-import { useIsDesktop, useMainTier } from '../lib/media';
+import { useIsDesktop } from '../lib/media';
 import { getPage } from '../modules';
 
 const PARTS = [
@@ -60,22 +58,21 @@ export default function MockExamPage() {
   const [bankVisible] = useState(bankMockVisible);
   const isDesktop = useIsDesktop();
   const page = { ...getPage('/mock'), summary: SUMMARY };
-  const { wide } = useMainTier();
   if (isDesktop) {
-    const rhythm = <Rhythm pdfVisible={pdfVisible} partsAsList={wide} />;
+    const rhythm = <Rhythm pdfVisible={pdfVisible} partsAsList />;
     return (
-      // text-pretty：清單與右欄的欄寬窄，段落最後一行不要只剩一兩個字。
-      <article className="bleed text-pretty">
+      // text-pretty：清單排成兩欄時欄寬窄，段落最後一行不要只剩一兩個字。
+      <article className="text-pretty">
         <PageHeader page={page} />
-        <div className="grid grid-cols-1 gap-6 @wide/main:grid-cols-[minmax(0,1fr)_20rem] @wide/main:items-start @wide/main:gap-16">
+        <div className="grid grid-cols-1 gap-6">
           <div className="grid min-w-0 grid-cols-1 gap-6">
             <MockPaperList note={bankVisible && <BankIntro />} />
             {bankVisible && <BankSection />}
-            <Disclaimer className="max-w-3xl" bank={bankVisible} />
           </div>
-          <aside aria-label="考前準備" className="grid max-w-3xl grid-cols-1 gap-6 @wide/main:max-w-none @wide/main:[&>section]:text-meta @wide/main:[&>section]:pb-0 @wide/main:[&>section:first-child]:border-t-0 @wide/main:[&>section:first-child]:pt-0">
+          <aside aria-label="考前準備" className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
             {rhythm}
           </aside>
+          <Disclaimer bank={bankVisible} />
         </div>
       </article>
     );
@@ -101,7 +98,7 @@ function Disclaimer({ className, bank = false }: { className?: string; bank?: bo
   );
 }
 
-/** 考前節奏建議與現行配分（手機排在卷別下面；桌機 wide 寬度放右欄，配分改成清單：partsAsList）。 */
+/** 考前節奏建議與現行配分（排在卷別下面；桌機並排成兩欄，配分改成清單：partsAsList）。 */
 function Rhythm({ pdfVisible, partsAsList = false }: { pdfVisible: boolean; partsAsList?: boolean }): ReactNode {
   return (
     <>

@@ -135,7 +135,7 @@ export function ZhExemplarView({
   const coverage = exemplar.coverage.filter((c) => c.paragraph === 0 || exemplar.paragraphs[c.paragraph - 1]?.hidden === null);
   const totals = zhExemplarTotals(exemplar);
   return (
-    <article aria-labelledby={zhExemplarHeadingId(turnId)} className="max-w-3xl space-y-6" data-zh-exemplar={turnId}>
+    <article aria-labelledby={zhExemplarHeadingId(turnId)} className="max-w-3xl lg:max-w-none space-y-6" data-zh-exemplar={turnId}>
       <h3
         id={zhExemplarHeadingId(turnId)}
         tabIndex={-1}
