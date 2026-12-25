@@ -1,0 +1,26 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "civ",
+  "name": "公民",
+  "groups": [
+    { "name": "社會與政治", "skills": [
+      {"id": "f.civ.norms", "name": "社會規範與角色", "stage": 1, "source": "fixed", "needs": [], "after": []},
+      {"id": "f.civ.rights", "name": "基本權利與它的限制", "stage": 2, "source": "fixed", "needs": [], "after": ["f.civ.norms"]},
+      {"id": "f.civ.powers", "name": "中央政府怎麼分工與制衡", "stage": 2, "source": "table", "needs": [], "after": []},
+      {"id": "f.civ.law-rank", "name": "法律的位階與制定", "stage": 2, "source": "table", "needs": [], "after": ["f.civ.powers"]},
+      {"id": "f.civ.law-types", "name": "分清民事、刑事與行政", "stage": 2, "source": "fixed", "needs": [], "after": ["f.civ.law-rank"]},
+      {"id": "f.civ.voting", "name": "得票、席次與公民投票門檻", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": ["f.civ.powers"]}
+    ] },
+    { "name": "經濟", "skills": [
+      {"id": "f.civ.opp-cost", "name": "機會成本與比較利益", "stage": 2, "source": "calc", "needs": ["f.math.fractions"], "after": []},
+      {"id": "f.civ.supply-demand", "name": "供給、需求與均衡價格", "stage": 3, "source": "calc", "needs": ["f.math.function-graph"], "after": ["f.civ.opp-cost"]},
+      {"id": "f.civ.gdp", "name": "GDP 算什麼、不算什麼", "stage": 2, "source": "calc", "needs": [], "after": ["f.civ.opp-cost"]},
+      {"id": "f.civ.growth-price", "name": "成長率、物價與匯率換算", "stage": 3, "source": "calc", "needs": ["f.math.ratio"], "after": []}
+    ] }
+  ],
+  "routes": [
+    {"name": "讀資料", "kind": "sample", "optional": false, "stations": ["f.common.read-table", "f.common.read-chart", "f.common.claim-evidence"], "next_units": ["so/civ07"]},
+    {"name": "政府與法律", "kind": "sample", "optional": false, "stations": ["f.civ.rights", "f.civ.powers", "f.civ.law-types"], "next_units": ["so/civ01", "so/civ03", "so/civ09", "so/civ10"]},
+    {"name": "經濟", "kind": "sample", "optional": false, "stations": ["f.civ.opp-cost", "f.civ.supply-demand", "f.civ.growth-price"], "next_units": ["so/civ02", "so/civ06", "so/civ08"]}
+  ]
+}

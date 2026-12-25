@@ -1,0 +1,761 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.trig-ratio",
+ "version": 1,
+ "goal": "在直角三角形裡，用一個角和一邊求出另一邊",
+ "used_in": "測量高度、斜面上的力、三角函數、向量的分解，都從這一步開始。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "兩個直角三角形，只要有一個銳角相同，形狀就相同，只是大小不一樣。放大或縮小時，**邊和邊的比值**不會變。所以知道角度，就等於知道這些比值。三角比就是替這些比值取的名字。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/trig-triangle.svg",
+    "alt": "直角三角形 ABC，直角在 C，AC 長 4、BC 長 3、AB 長 5，角 A 標了記號"
+   },
+   "caption": "站在角 $A$ 看：$BC$ 在對面，叫對邊；$AC$ 靠在旁邊，叫鄰邊；直角對面最長的 $AB$ 叫斜邊。"
+  },
+  {
+   "t": "table",
+   "caption": "從角 $A$ 看的三個比",
+   "head": [
+    "名字",
+    "哪兩邊相除",
+    "圖裡的值"
+   ],
+   "rows": [
+    [
+     "$\\sin A$",
+     "對邊 ÷ 斜邊",
+     "$\\dfrac{3}{5}$"
+    ],
+    [
+     "$\\cos A$",
+     "鄰邊 ÷ 斜邊",
+     "$\\dfrac{4}{5}$"
+    ],
+    [
+     "$\\tan A$",
+     "對邊 ÷ 鄰邊",
+     "$\\dfrac{3}{4}$"
+    ]
+   ]
+  },
+  {
+   "t": "think",
+   "q": "同一張圖，改成站在角 $B$ 看，哪一邊是對邊？",
+   "a": "$AC$ 變成對邊，$BC$ 變成鄰邊。對邊和鄰邊要看站在哪個角，只有斜邊不變。所以每次都先問：我站在哪個角？"
+  },
+  {
+   "t": "text",
+   "md": "求邊長時分三步。先標出已知的邊和要求的邊，各是對邊、鄰邊還是斜邊。再挑剛好用到這兩邊的比。最後寫成等式解出來：要求的邊在分子就用乘的，在分母就用除的。例如斜邊是 $10$、$\\sin A=\\dfrac{3}{5}$，要求對邊，就是 $10\\times\\dfrac{3}{5}=6$。"
+  },
+  {
+   "t": "text",
+   "md": "特殊角的比值可以從圖形想回來。把正三角形切一半，三邊的比是 $1:\\sqrt{3}:2$，依序對著 $30^\\circ$、$60^\\circ$、$90^\\circ$；把正方形沿對角線切開，三邊的比是 $1:1:\\sqrt{2}$，兩個銳角都是 $45^\\circ$。忘了就畫這兩個三角形。算完再檢查一次：斜邊一定是三邊裡最長的，比較大的角，對面的邊也比較長。"
+  }
+ ],
+ "example": {
+  "problem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\sin A=\\dfrac{5}{13}$，$\\overline{AB}=26$。求 $\\overline{BC}$。",
+  "steps": [
+   {
+    "do": "站在角 $A$：$BC$ 是對邊，$AB$ 是斜邊，所以用 $\\sin A$",
+    "show": {
+     "l": "x/26",
+     "op": "=",
+     "r": "5/13",
+     "at": {
+      "x": "10"
+     }
+    },
+    "why": "已知的邊和要求的邊，剛好是斜邊和對邊。"
+   },
+   {
+    "do": "兩邊都乘以 $26$",
+    "show": {
+     "l": "x",
+     "op": "=",
+     "r": "10",
+     "at": {
+      "x": "10"
+     },
+     "iff": {
+      "l": "x/26",
+      "op": "=",
+      "r": "5/13"
+     }
+    },
+    "why": "要求的邊在分子，乘過去就只剩它。",
+    "skill": "f.math.linear-eq"
+   }
+  ],
+  "answer": "$\\overline{BC}=10$",
+  "check": "斜邊是 $26$，比 $10$ 長，合理。再算 $\\dfrac{10}{26}=\\dfrac{5}{13}$，和題目相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\cos A=\\dfrac{3}{4}$，$\\overline{AC}=18$，要求斜邊 $\\overline{AB}$"
+   },
+   {
+    "do": "$AC$ 是鄰邊、$AB$ 是斜邊，用 $\\cos A$",
+    "show": {
+     "l": "18/x",
+     "op": "=",
+     "r": "3/4",
+     "at": {
+      "x": "24"
+     }
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "find-side",
+   "stem": "接著做：由 $\\dfrac{18}{x}=\\dfrac{3}{4}$，斜邊 $x$ 等於多少？",
+   "hints": [
+    "未知數 $x$ 在分母。",
+    "交叉相乘，讓 $x$ 離開分母。",
+    "得到 $3x=72$，還差一步除法。"
+   ],
+   "steps": [
+    {
+     "do": "交叉相乘",
+     "show": {
+      "l": "3*x",
+      "op": "=",
+      "r": "72",
+      "at": {
+       "x": "24"
+      }
+     },
+     "why": "分母不是 0，兩邊可以同乘。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "兩邊除以 $3$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "24",
+      "at": {
+       "x": "24"
+      },
+      "iff": {
+       "l": "3*x",
+       "op": "=",
+       "r": "72"
+      }
+     },
+     "why": "係數變成 1。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 25,
+   "answer": "24",
+   "traps": [
+    {
+     "value": "27/2",
+     "note": "未知數在分母，不能直接用 $18$ 乘以 $\\dfrac{3}{4}$。算出來的斜邊比鄰邊還短，就知道不對。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "在圖上，$\\sin B=\\dfrac{3}{5}$",
+   "where": "還是站在角 $A$ 看。換成角 $B$ 時，對邊已經變成 $AC$。",
+   "right": "$\\sin B=\\dfrac{4}{5}$。先圈出題目問的角，再找它對面的邊。",
+   "mistake": "misread"
+  },
+  {
+   "wrong": "$\\sin 30^\\circ=\\dfrac{6}{x}$ → $x=6\\times\\dfrac{1}{2}=3$",
+   "where": "看到比值就直接乘，沒有注意未知數在分母。",
+   "right": "$x=6\\div\\dfrac{1}{2}=12$。斜邊一定比另外兩邊長，得到 $3$ 就該停下來檢查。",
+   "mistake": "concept",
+   "skill": "f.math.linear-eq"
+  },
+  {
+   "wrong": "$\\sin 60^\\circ=2\\sin 30^\\circ=1$",
+   "where": "以為角度變兩倍，比值也變兩倍。",
+   "right": "$\\sin 60^\\circ=\\dfrac{\\sqrt{3}}{2}$。比值和角度不成正比，要從三角形的邊長來看。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "先站到題目問的角，標出對邊、鄰邊、斜邊；挑剛好用到「已知邊」和「要求邊」的那個比。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "read-ratio",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\overline{AB}=13$、$\\overline{BC}=5$、$\\overline{AC}=12$。$\\sin A$ 等於多少？",
+   "hints": [
+    "先站到角 $A$，找它對面的邊。",
+    "$\\sin$ 是對邊除以斜邊。",
+    "對邊是 $BC$，斜邊是直角對面的 $AB$。"
+   ],
+   "steps": [
+    {
+     "do": "角 $A$ 的對邊是 $BC=5$，斜邊是 $AB=13$",
+     "why": "直角在 $C$，它對面的 $AB$ 就是斜邊。"
+    },
+    {
+     "do": "對邊除以斜邊，$\\sin A=\\dfrac{5}{13}$",
+     "show": {
+      "l": "5/sqrt(5^2+12^2)",
+      "op": "=",
+      "r": "5/13"
+     },
+     "why": "用畢氏定理也能確認斜邊是 $13$。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 25,
+   "answer": "5/13",
+   "traps": [
+    {
+     "value": "12/13",
+     "note": "這是鄰邊除以斜邊，是 $\\cos A$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "5/12",
+     "note": "這是對邊除以鄰邊，是 $\\tan A$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "13/5",
+     "note": "分子和分母放反了。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "read-ratio",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\overline{AB}=17$、$\\overline{BC}=8$、$\\overline{AC}=15$。$\\tan B$ 等於多少？",
+   "hints": [
+    "題目問的是角 $B$，不是角 $A$。",
+    "$\\tan$ 是對邊除以鄰邊，不會用到斜邊。",
+    "角 $B$ 對面的邊是 $AC$，旁邊的是 $BC$。"
+   ],
+   "steps": [
+    {
+     "do": "站在角 $B$：對邊是 $AC=15$，鄰邊是 $BC=8$",
+     "why": "換了角，對邊和鄰邊就交換。"
+    },
+    {
+     "do": "對邊除以鄰邊，$\\tan B=\\dfrac{15}{8}$",
+     "show": {
+      "l": "sqrt(17^2-8^2)/8",
+      "op": "=",
+      "r": "15/8"
+     },
+     "why": "直角邊也可以用畢氏定理確認。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 25,
+   "answer": "15/8",
+   "traps": [
+    {
+     "value": "8/15",
+     "note": "這是 $\\tan A$。題目問的是角 $B$，它的對邊是 $AC$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "15/17",
+     "note": "這是 $\\sin B$，用到了斜邊。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "single",
+   "level": 1,
+   "family": "choose-ratio",
+   "stem": "直角三角形中，已知**斜邊**的長度和一個銳角 $A$，想求角 $A$ 的**鄰邊**。直接用哪一個比最快？",
+   "hints": [
+    "先寫出已知的邊和要求的邊。",
+    "三個比各用到哪兩邊？",
+    "找剛好用到「斜邊」和「鄰邊」的那一個。"
+   ],
+   "steps": [
+    {
+     "do": "已知斜邊，要求鄰邊",
+     "why": "先認出兩邊的名字，才知道要用哪個比。"
+    },
+    {
+     "do": "鄰邊除以斜邊的是 $\\cos A$",
+     "why": "寫成等式之後，只剩一個未知數。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\sin A$",
+     "note": "$\\sin A$ 用的是對邊和斜邊，沒有用到要求的鄰邊。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\tan A$",
+     "note": "$\\tan A$ 用的是對邊和鄰邊，沒有用到已知的斜邊。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\cos A$",
+     "note": "$\\cos A$ 是鄰邊除以斜邊，剛好用到已知和要求的兩邊。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\sin A\\times\\cos A$",
+     "note": "兩個比相乘，不會變成邊長的比。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "find-side",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\sin A=\\dfrac{3}{5}$，$\\overline{AB}=20$。$\\overline{BC}$ 等於多少？",
+   "hints": [
+    "$BC$ 是角 $A$ 的哪一邊？",
+    "$\\sin A$ 是對邊除以斜邊，剛好用到 $BC$ 和 $AB$。",
+    "寫成 $\\dfrac{x}{20}=\\dfrac{3}{5}$，再把 $20$ 乘過去。"
+   ],
+   "steps": [
+    {
+     "do": "用 $\\sin A$ 寫成等式",
+     "show": {
+      "l": "x/20",
+      "op": "=",
+      "r": "3/5",
+      "at": {
+       "x": "12"
+      }
+     },
+     "why": "$BC$ 是對邊，$AB$ 是斜邊。"
+    },
+    {
+     "do": "兩邊乘以 $20$，$\\overline{BC}=12$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "12",
+      "at": {
+       "x": "12"
+      },
+      "iff": {
+       "l": "x/20",
+       "op": "=",
+       "r": "3/5"
+      }
+     },
+     "why": "要求的邊在分子。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 45,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "16",
+     "note": "這是 $AC$。$\\sin A$ 用的是角 $A$ 的對邊 $BC$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "100/3",
+     "note": "用除的了。要求的對邊在分子，應該用乘的。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-step",
+   "stem": "題目：直角三角形 $ABC$，$\\angle C=90^\\circ$，$\\angle A=30^\\circ$，$\\overline{BC}=6$，求 $\\overline{AB}$。小光寫：①$BC$ 是對邊、$AB$ 是斜邊；②$\\sin 30^\\circ=\\dfrac{6}{x}$；③$\\dfrac{1}{2}=\\dfrac{6}{x}$；④$x=6\\times\\dfrac{1}{2}=3$。從哪一步開始錯？",
+   "hints": [
+    "先看最後的結果合不合理：斜邊應該是最長的邊。",
+    "前面三步都照定義檢查一次。",
+    "把算出來的數代回第③步，看兩邊有沒有相等。"
+   ],
+   "steps": [
+    {
+     "do": "把 $x=3$ 代回第③步，右邊是 $2$，不是 $\\dfrac{1}{2}$",
+     "show": {
+      "l": "6/3",
+      "op": "!=",
+      "r": "1/2"
+     },
+     "why": "代回去不成立，表示解方程式時出錯。"
+    },
+    {
+     "do": "由 $\\dfrac{1}{2}=\\dfrac{6}{x}$ 應該得到 $x=12$，所以錯在 ④",
+     "show": {
+      "l": "6/12",
+      "op": "=",
+      "r": "1/2"
+     },
+     "why": "未知數在分母，要先交叉相乘。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "①",
+     "note": "站在角 $A$ 看，$BC$ 在對面，$AB$ 是直角的對邊，也就是斜邊。這一步沒錯。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "②",
+     "note": "對邊除以斜邊就是 $\\sin$，寫法正確。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "③",
+     "note": "$\\sin 30^\\circ$ 的確是 $\\dfrac{1}{2}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "④",
+     "note": "未知數在分母，要交叉相乘得到 $x=12$。斜邊也不可能比 $6$ 短。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "find-side",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\tan A=\\dfrac{3}{4}$，$\\overline{AC}=12$。$\\overline{BC}$ 等於多少？",
+   "hints": [
+    "$BC$ 和 $AC$ 各是角 $A$ 的哪一邊？",
+    "$\\tan A$ 是對邊除以鄰邊。",
+    "寫成 $\\dfrac{x}{12}=\\dfrac{3}{4}$，再解出 $x$。"
+   ],
+   "steps": [
+    {
+     "do": "用 $\\tan A$ 寫成等式",
+     "show": {
+      "l": "x/12",
+      "op": "=",
+      "r": "3/4",
+      "at": {
+       "x": "9"
+      }
+     },
+     "why": "對邊在分子、鄰邊在分母。"
+    },
+    {
+     "do": "兩邊乘以 $12$，$\\overline{BC}=9$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "9",
+      "at": {
+       "x": "9"
+      },
+      "iff": {
+       "l": "x/12",
+       "op": "=",
+       "r": "3/4"
+      }
+     },
+     "why": "要求的邊在分子。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 45,
+   "answer": "9",
+   "traps": [
+    {
+     "value": "16",
+     "note": "分子和分母放反了。$\\tan A$ 是對邊 $BC$ 除以鄰邊 $AC$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "15",
+     "note": "這是斜邊的長。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "special-side",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\angle A=60^\\circ$，斜邊 $\\overline{AB}=14$。$\\overline{AC}$ 等於多少？",
+   "hints": [
+    "$AC$ 是 $60^\\circ$ 角的哪一邊？",
+    "畫出半個正三角形：斜邊是 $60^\\circ$ 角旁邊那條短邊的幾倍？",
+    "$\\cos 60^\\circ=\\dfrac{1}{2}$，用斜邊去乘。"
+   ],
+   "steps": [
+    {
+     "do": "$AC$ 是鄰邊，用 $\\cos 60^\\circ$，得到 $\\overline{AC}=7$",
+     "show": {
+      "l": "14*cos(60)",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "半個正三角形裡，$60^\\circ$ 旁邊的短邊是斜邊的一半。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "7",
+   "traps": [
+    {
+     "value": "28",
+     "note": "用除的了。$AC$ 是鄰邊，要用斜邊乘以 $\\cos 60^\\circ$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "read-ratio",
+   "stem": "直角三角形 $ABC$ 中，$\\angle C=90^\\circ$，$\\overline{AC}=8$、$\\overline{BC}=6$。$\\cos A$ 等於多少？",
+   "hints": [
+    "$\\cos A$ 需要哪兩邊？有一邊題目沒有給。",
+    "先用畢氏定理求出斜邊。",
+    "斜邊是 $\\sqrt{8^{2}+6^{2}}$，鄰邊是 $AC$。"
+   ],
+   "steps": [
+    {
+     "do": "先求斜邊",
+     "show": {
+      "l": "sqrt(8^2+6^2)",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "兩條直角邊都知道。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "鄰邊除以斜邊，$\\cos A=\\dfrac{4}{5}$",
+     "show": {
+      "l": "8/10",
+      "op": "=",
+      "r": "4/5"
+     },
+     "why": "約成最簡分數。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 45,
+   "answer": "4/5",
+   "traps": [
+    {
+     "value": "3/5",
+     "note": "這是 $\\sin A$，用成對邊了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3/4",
+     "note": "這是 $\\tan A$，沒有用到斜邊。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4/3",
+     "note": "這是 $AC$ 除以 $BC$，兩條都是直角邊。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "word",
+   "stem": "一座梯子長 $5.2$ 公尺，斜靠在垂直地面的牆上，和水平地面的夾角 $\\theta$ 滿足 $\\sin\\theta=\\dfrac{12}{13}$。梯腳離牆多少公尺？",
+   "hints": [
+    "先畫圖：梯子是哪一邊？梯腳離牆是哪一邊？",
+    "題目給 $\\sin$，但你要的是鄰邊和斜邊的比，先想對邊 $12$、斜邊 $13$ 的三角形。",
+    "第三邊是 $5$，所以 $\\cos\\theta=\\dfrac{5}{13}$，再乘以梯子的長。"
+   ],
+   "steps": [
+    {
+     "do": "由 $\\sin\\theta=\\dfrac{12}{13}$ 求第三邊",
+     "show": {
+      "l": "sqrt(13^2-12^2)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "同一個角的直角三角形形狀都相同，可以先用整數的那一個。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "梯腳離牆是鄰邊，用梯子的長乘以 $\\cos\\theta$，得到 $2$ 公尺",
+     "show": {
+      "l": "5.2*5/13",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "梯子是斜邊。"
+    }
+   ],
+   "seconds": 85,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "4.8",
+     "note": "這是梯頂的高度。題目問的是梯腳離牆的距離。",
+     "mistake": "misread"
+    },
+    {
+     "value": "12.48",
+     "note": "乘成 $\\tan\\theta$ 了。梯腳離牆的距離不可能比梯子還長。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "word",
+   "stem": "在平地上看一座塔（眼睛的高度不計），離塔底 $40$ 公尺時，仰角的 $\\tan$ 值是 $\\dfrac{5}{8}$。往塔的方向走 $20$ 公尺後，仰角的 $\\tan$ 值變成多少？",
+   "hints": [
+    "塔的高度沒有變，變的是什麼？",
+    "先用第一個位置求出塔高。",
+    "塔高是 $40\\times\\dfrac{5}{8}$，新的距離是 $20$ 公尺。"
+   ],
+   "steps": [
+    {
+     "do": "用第一個位置求塔高",
+     "show": {
+      "l": "40*5/8",
+      "op": "=",
+      "r": "25"
+     },
+     "why": "塔高是對邊，距離是鄰邊。"
+    },
+    {
+     "do": "走近後距離剩 $20$ 公尺，新的 $\\tan$ 值是 $\\dfrac{5}{4}$",
+     "show": {
+      "l": "25/(40-20)",
+      "op": "=",
+      "r": "5/4"
+     },
+     "why": "對邊不變，鄰邊變短，比值變大。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "5/4",
+   "traps": [
+    {
+     "value": "5/16",
+     "note": "以為距離減半，$\\tan$ 值也減半。走近之後要抬更高的頭，$\\tan$ 值會變大。",
+     "mistake": "logic"
+    },
+    {
+     "value": "5/12",
+     "note": "分母用成 $60$ 了，那是往後退 $20$ 公尺。",
+     "mistake": "misread"
+    },
+    {
+     "value": "25",
+     "note": "這是塔的高度，還要除以新的距離。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "word",
+   "stem": "三角形 $ABC$ 中，$\\overline{AB}=10$、$\\overline{AC}=12$，$\\angle A=30^\\circ$。這個三角形的面積是多少？",
+   "hints": [
+    "以 $AC$ 當底，高在哪裡？",
+    "從 $B$ 向 $AC$ 作垂線，會出現一個有 $30^\\circ$ 角、斜邊是 $AB$ 的直角三角形。",
+    "高是 $10\\times\\sin 30^\\circ$，再用底乘高除以 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "從 $B$ 作垂線，高是 $30^\\circ$ 角的對邊",
+     "show": {
+      "l": "10*sin(30)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "這個直角三角形的斜邊是 $AB$。"
+    },
+    {
+     "do": "底乘高除以 $2$，面積是 $30$",
+     "show": {
+      "l": "12*5/2",
+      "op": "=",
+      "r": "30"
+     },
+     "why": "底是 $AC$，和高互相垂直。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "30",
+   "traps": [
+    {
+     "value": "60",
+     "note": "這是底乘以高，還要除以 $2$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "120",
+     "note": "把兩邊直接相乘了。$AB$ 不垂直 $AC$，不能當成高。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "read-ratio",
+  "find-side",
+  "special-side"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "fef9f82e29f76d9b"
+ }
+}

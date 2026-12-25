@@ -1,6 +1,6 @@
 /** 預覽時用過的舊網址都轉到新的（docs/design/one-study.md §1.3）：查詢字串、hash 與 location.state 留著。 */
 import { act, configure, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { FEATURES_ON, mockApi } from '../account/testing';
 import { MemoryRouter, useLocation } from 'react-router';
 import { App } from '../../App';
@@ -17,6 +17,7 @@ beforeEach(() => {
   localStorage.clear();
   mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': { user: null }, 'GET /data/units/index.json': { version: 'x', count: {}, subjects: [] } });
 });
+afterEach(() => vi.unstubAllEnvs());
 it.each([
   ['/tutor', '/review'],
   ['/tutor?s=so', '/review?s=so'],
@@ -40,7 +41,8 @@ it.each([
   });
   await waitFor(() => expect(at).toEqual({ url: to, state: { keep: 1 } }));
 });
-it.each(['/foundation', '/foundation/check/math', '/foundation/math/fractions'])('%s：基礎短課還沒開放，留在同一個網址，說明可以先做什麼', async (path) => {
+it.each(['/foundation', '/foundation/check/math', '/foundation/math/fractions'])('%s：建置時沒有發布的短課，留在同一個網址，說明可以先做什麼', async (path) => {
+  vi.stubEnv('VITE_FOUNDATION_READY', '0');
   render(
     <MemoryRouter initialEntries={[path]}>
       <Spy />
@@ -52,4 +54,17 @@ it.each(['/foundation', '/foundation/check/math', '/foundation/math/fractions'])
   const main = screen.getByRole('main');
   expect([...main.querySelectorAll('section a')].map((a) => a.getAttribute('href'))).toEqual(['/review/today', '/review']);
   expect(at.url).toBe(path);
+});
+it('/foundation：開放後是基礎短課，不是還在準備的說明', async () => {
+  render(
+    <MemoryRouter initialEntries={['/foundation']}>
+      <Spy />
+      <App />
+    </MemoryRouter>,
+  );
+  const main = await screen.findByRole('main');
+  // 這裡沒有能力表的資料檔，所以看到的是那一頁自己的「讀不到」；說明頁不讀資料。
+  await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes('/data/foundation/'))).toBe(true));
+  expect(main).not.toHaveTextContent('還在準備');
+  expect(at.url).toBe('/foundation');
 });

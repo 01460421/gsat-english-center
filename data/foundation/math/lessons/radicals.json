@@ -1,0 +1,692 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.radicals",
+ "version": 3,
+ "goal": "把根式化成最簡，並做根式的加減乘除",
+ "used_in": "畢氏定理、兩點距離、二次方程式和三角比的答案，常帶著根號。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "$\\sqrt{a}$ 是「平方之後等於 $a$ 的那個**不是負的**數」。所以 $\\sqrt{9}$ 是 $3$。方程式 $x^2=9$ 才有 $3$ 和 $-3$ 兩個解，那是另一件事。\n\n開不盡的時候，就把根號留著，不要急著換成小數。$\\sqrt{2}$ 是準確的值，$1.41$ 只是大約。留著根號，後面才有機會互相抵消。"
+  },
+  {
+   "t": "text",
+   "md": "只要裡面都不是負的，根號可以跟著乘法拆開。因為 $\\sqrt{4}\\times\\sqrt{3}$ 平方之後是 $4\\times3=12$，所以它就是 $\\sqrt{12}$。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "sqrt(12)",
+    "op": "=",
+    "r": "2*sqrt(3)"
+   },
+   "md": "化簡就是找裡面的**平方數**，把它開出來。先試 $4$、$9$、$16$、$25$、$36$，能除就拆。拆到裡面沒有平方數為止。\n\n如果一時看不出來，就把裡面的數做質因數分解。每兩個一樣的質數，可以搬一個到外面；落單的，就留在裡面。這個方法比較慢，但一定找得到，不用靠運氣去猜平方數。"
+  },
+  {
+   "t": "text",
+   "md": "加減時，把 $\\sqrt{3}$ 當成一種東西來數：$2\\sqrt{3}+5\\sqrt{3}=7\\sqrt{3}$。根號裡面不同，就不能合併，所以要先各自化簡再看。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼 $\\sqrt{9+16}$ 不是 $3+4$？",
+   "a": "根號只能跟著乘除拆開（裡面都不是負的），不能跟著加減。$\\sqrt{25}=5$，而 $3+4=7$，算一次就知道不一樣。"
+  },
+  {
+   "t": "text",
+   "md": "分母有根號時，上下同乘一個數，讓分母變成整數，叫做**有理化**。$\\dfrac{1}{\\sqrt{3}}$ 上下乘 $\\sqrt{3}$ 就好。\n\n分母是 $\\sqrt{5}-2$ 這樣兩項時，上下同乘**中間變號**的 $\\sqrt{5}+2$。分母乘開是 $5+2\\sqrt{5}-2\\sqrt{5}-4$，中間兩項互相抵消，只剩 $5-4=1$。這就是乘法公式 $(a-b)(a+b)=a^2-b^2$：兩個平方相減，根號就不見了。\n\n有理化之後，比較容易估計大小，也比較容易和別的項合併。"
+  }
+ ],
+ "example": {
+  "problem": "化簡 $\\sqrt{48}-\\dfrac{6}{\\sqrt{3}}$。",
+  "steps": [
+   {
+    "do": "$48$ 裡面最大的平方數是 $16$",
+    "show": {
+     "l": "sqrt(48)",
+     "op": "=",
+     "r": "4*sqrt(3)"
+    },
+    "why": "$48=16\\times3$，$16$ 開出來是 $4$。"
+   },
+   {
+    "do": "第二項上下同乘 $\\sqrt{3}$",
+    "show": {
+     "l": "6/sqrt(3)",
+     "op": "=",
+     "r": "2*sqrt(3)"
+    },
+    "why": "$\\dfrac{6\\sqrt{3}}{3}$，再約分。",
+    "skill": "f.math.fractions"
+   },
+   {
+    "do": "同類的合併",
+    "show": {
+     "l": "4*sqrt(3)-2*sqrt(3)",
+     "op": "=",
+     "r": "2*sqrt(3)"
+    },
+    "why": "都是 $\\sqrt{3}$，只要算前面的數。",
+    "skill": "f.math.algebra-expr"
+   }
+  ],
+  "answer": "$2\\sqrt{3}$",
+  "check": "用約略值檢查：$\\sqrt{48}$ 約 $6.93$，第二項約 $3.46$，相減約 $3.46$，正好是 $2\\sqrt{3}$。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目是 $\\sqrt{75}+\\sqrt{12}$，寫成 $k\\sqrt{3}$。先化簡第一個",
+    "show": {
+     "l": "sqrt(75)",
+     "op": "=",
+     "r": "5*sqrt(3)"
+    }
+   },
+   {
+    "do": "再化簡第二個",
+    "show": {
+     "l": "sqrt(12)",
+     "op": "=",
+     "r": "2*sqrt(3)"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "simplify",
+   "stem": "接著做最後一步：$5\\sqrt{3}+2\\sqrt{3}=k\\sqrt{3}$，$k$ 是多少？",
+   "hints": [
+    "把 $\\sqrt{3}$ 當成一種東西。",
+    "$5$ 個加 $2$ 個，一共幾個？",
+    "根號裡面不用動，只算前面的數。"
+   ],
+   "steps": [
+    {
+     "do": "前面的數相加",
+     "show": {
+      "l": "5+2",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "根號裡的 $3$ 不會變。"
+    },
+    {
+     "do": "合併後 $k$ 是 $7$",
+     "show": {
+      "l": "5*sqrt(3)+2*sqrt(3)",
+      "op": "=",
+      "r": "7*sqrt(3)"
+     },
+     "why": "同類的才能加。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 20,
+   "answer": "7",
+   "traps": [
+    {
+     "value": "10",
+     "note": "前面的數要相加，不是相乘。",
+     "mistake": "misread"
+    },
+    {
+     "value": "3",
+     "note": "這是根號裡面的數。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$\\sqrt{2}+\\sqrt{3}=\\sqrt{5}$",
+   "where": "把根號裡面的數直接相加了。兩個根號加起來約 $3.15$，$\\sqrt{5}$ 只有約 $2.24$。",
+   "right": "根號裡面不一樣，不能合併，就寫 $\\sqrt{2}+\\sqrt{3}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\sqrt{72}=2\\sqrt{18}$，寫完就停",
+   "where": "還沒拆完，$18$ 裡面還有平方數 $9$。",
+   "right": "$\\sqrt{72}=6\\sqrt{2}$。找最大的平方數 $36$，一次就好。",
+   "mistake": "careless"
+  },
+  {
+   "wrong": "$\\dfrac{1}{\\sqrt{5}-2}=\\dfrac{\\sqrt{5}-2}{1}$",
+   "where": "有理化時乘了一樣的式子，根號不會消失。",
+   "right": "要乘中間變號的 $\\sqrt{5}+2$，分母變成 $5-4=1$，答案是 $\\sqrt{5}+2$。",
+   "mistake": "concept",
+   "skill": "f.math.factoring"
+  }
+ ],
+ "recall": "找平方數往外開；根號裡一樣才能加減；分母有根號，乘上能讓它變整數的式子。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "simplify",
+   "stem": "$\\sqrt{50}=a\\sqrt{2}$，$a$ 是多少？",
+   "hints": [
+    "$50$ 裡面有哪個平方數？",
+    "把 $50$ 寫成平方數乘 $2$。",
+    "是 $25\\times2$，把 $25$ 開出來。"
+   ],
+   "steps": [
+    {
+     "do": "$50$ 拆成 $25\\times2$，開出來是 $5$",
+     "show": {
+      "l": "sqrt(50)",
+      "op": "=",
+      "r": "5*sqrt(2)"
+     },
+     "why": "根號可以跟著乘法拆開。"
+    },
+    {
+     "do": "所以 $a$ 是 $5$",
+     "show": {
+      "l": "sqrt(25)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "取不是負的那一個。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "25",
+     "note": "平方數要開根號才能拿到外面。",
+     "mistake": "careless"
+    },
+    {
+     "value": "10",
+     "note": "$10^2\\times2$ 是 $200$，不是 $50$。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "multiply",
+   "stem": "$\\sqrt{6}\\times\\sqrt{10}$ 化成最簡根式，是哪一個？",
+   "hints": [
+    "兩個根號相乘，裡面怎麼處理？",
+    "裡面相乘得到 $60$，再找平方數。",
+    "$60=4\\times15$。"
+   ],
+   "steps": [
+    {
+     "do": "裡面相乘",
+     "show": {
+      "l": "sqrt(6)*sqrt(10)",
+      "op": "=",
+      "r": "sqrt(60)"
+     },
+     "why": "根號可以跟著乘法合併。"
+    },
+    {
+     "do": "開出平方數，得到 $2\\sqrt{15}$",
+     "show": {
+      "l": "sqrt(60)",
+      "op": "=",
+      "r": "2*sqrt(15)"
+     },
+     "why": "$15$ 裡面沒有平方數了。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\sqrt{60}$",
+     "note": "大小對，但 $60$ 裡面還有平方數 $4$，還沒化到最簡。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\sqrt{16}$",
+     "note": "裡面要相乘，不是相加。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$2\\sqrt{15}$",
+     "note": "裡面相乘是 $60=4\\times15$，$4$ 開出來。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$4\\sqrt{15}$",
+     "note": "$4$ 開出來是 $2$，不是 $4$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "rationalize",
+   "stem": "$\\dfrac{10}{\\sqrt{5}}=a\\sqrt{5}$，$a$ 是多少？",
+   "hints": [
+    "分母有根號，上下要同乘什麼？",
+    "上下同乘 $\\sqrt{5}$，分母會變成整數。",
+    "變成 $\\dfrac{10\\sqrt{5}}{5}$，再約分。"
+   ],
+   "steps": [
+    {
+     "do": "上下同乘 $\\sqrt{5}$",
+     "show": {
+      "l": "10/sqrt(5)",
+      "op": "=",
+      "r": "10*sqrt(5)/5"
+     },
+     "why": "$\\sqrt{5}\\times\\sqrt{5}=5$。"
+    },
+    {
+     "do": "約分，$a$ 是 $2$",
+     "show": {
+      "l": "10/5",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "只約前面的數字。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 35,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "10",
+     "note": "分母的 $5$ 忘了約。",
+     "mistake": "careless"
+    },
+    {
+     "value": "5",
+     "note": "分子是 $10\\sqrt{5}$，除以 $5$ 不是 $5$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "1/2",
+     "note": "除反了。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "simplify",
+   "stem": "$\\sqrt{18}+\\sqrt{8}-\\sqrt{50}$ 等於哪一個？",
+   "hints": [
+    "先不要急著合併，各自化簡。",
+    "$18=9\\times2$，$8=4\\times2$，$50=25\\times2$。",
+    "三項都變成幾個 $\\sqrt{2}$，再合併。"
+   ],
+   "steps": [
+    {
+     "do": "前兩項化簡",
+     "show": {
+      "l": "sqrt(18)+sqrt(8)",
+      "op": "=",
+      "r": "3*sqrt(2)+2*sqrt(2)"
+     },
+     "why": "找裡面的平方數。"
+    },
+    {
+     "do": "第三項化簡",
+     "show": {
+      "l": "sqrt(50)",
+      "op": "=",
+      "r": "5*sqrt(2)"
+     },
+     "why": "$25$ 開出來是 $5$。"
+    },
+    {
+     "do": "合併起來是 $0$",
+     "show": {
+      "l": "3+2-5",
+      "op": "=",
+      "r": "0"
+     },
+     "why": "都是 $\\sqrt{2}$，只算前面的數。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\sqrt{2}$",
+     "note": "前面的數是 $3+2-5$，再算一次。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "B",
+     "text": "$0$",
+     "note": "化簡後是 $3\\sqrt{2}+2\\sqrt{2}-5\\sqrt{2}$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "化簡不了，根號裡都不同",
+     "note": "先各自化簡，裡面都會變成 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$10\\sqrt{2}$",
+     "note": "最後一項是減的。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "multiply",
+   "stem": "$(\\sqrt{7}+\\sqrt{3})(\\sqrt{7}-\\sqrt{3})$ 的值是多少？",
+   "hints": [
+    "兩個括號只差中間的符號。",
+    "前項平方減後項平方。",
+    "$\\sqrt{7}$ 的平方是 $7$，$\\sqrt{3}$ 的平方是 $3$。"
+   ],
+   "steps": [
+    {
+     "do": "用平方差：兩個根號各自平方，再相減",
+     "show": {
+      "l": "7-3",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "根號平方後就不見了，中間的兩項一正一負抵消。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "所以乘起來是 $4$",
+     "show": {
+      "l": "(sqrt(7)+sqrt(3))*(sqrt(7)-sqrt(3))",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "展開檢查，兩邊一樣。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "10",
+     "note": "這是相加。平方差要用減的。",
+     "mistake": "concept",
+     "skill": "f.math.factoring"
+    },
+    {
+     "value": "40",
+     "note": "平方根的平方是 $7$ 和 $3$，不是 $49$ 和 $9$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "rationalize",
+   "stem": "$\\dfrac{4}{3-\\sqrt{5}}=a+\\sqrt{5}$，$a$ 是多少？",
+   "hints": [
+    "分母是兩項相減，要乘什麼才能讓根號消失？",
+    "上下同乘 $3+\\sqrt{5}$，用平方差。",
+    "分母變成 $9-5=4$，剛好和分子約掉。"
+   ],
+   "steps": [
+    {
+     "do": "分母用平方差",
+     "show": {
+      "l": "(3-sqrt(5))*(3+sqrt(5))",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "前項平方減後項平方。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "上下約掉 $4$，得到 $3+\\sqrt{5}$，所以 $a$ 是 $3$",
+     "show": {
+      "l": "4/(3-sqrt(5))",
+      "op": "=",
+      "r": "3+sqrt(5)"
+     },
+     "why": "上下同乘一個不是 $0$ 的數，大小不變。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 60,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "-3",
+     "note": "要乘的是 $3+\\sqrt{5}$，前面的 $3$ 是正的。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "12",
+     "note": "分母的 $4$ 忘了約。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4",
+     "note": "這是約掉的數，不是 $a$。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "simplify",
+   "stem": "有多少個正整數 $n$，使得 $5<\\sqrt{n}<6$？",
+   "hints": [
+    "把不等式裡的數都平方。",
+    "$\\sqrt{n}$ 在 $5$ 和 $6$ 之間，$n$ 就在 $25$ 和 $36$ 之間。",
+    "兩個端點都不能取，從 $26$ 數到 $35$。"
+   ],
+   "steps": [
+    {
+     "do": "三邊平方，$n$ 比 $25$ 大",
+     "show": {
+      "l": "sqrt(26)",
+      "op": ">",
+      "r": "5"
+     },
+     "why": "都是正數，平方之後大小順序不變。",
+     "skill": "f.math.inequality"
+    },
+    {
+     "do": "也比 $36$ 小",
+     "show": {
+      "l": "sqrt(35)",
+      "op": "<",
+      "r": "6"
+     },
+     "why": "$36$ 開根號剛好是 $6$，不能取。"
+    },
+    {
+     "do": "從 $26$ 到 $35$ 一共 $10$ 個",
+     "show": {
+      "l": "35-26+1",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "頭尾都算，相減之後加 $1$。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 70,
+   "answer": "10",
+   "traps": [
+    {
+     "value": "11",
+     "note": "端點 $25$ 或 $36$ 不能取，因為題目沒有等號。",
+     "mistake": "misread"
+    },
+    {
+     "value": "9",
+     "note": "從 $26$ 到 $35$，相減之後要加 $1$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "12",
+     "note": "兩個端點都不能取。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "multiply",
+   "stem": "$x=\\sqrt{6}-2$ 時，$x^2+4x$ 的值是哪一個？",
+   "hints": [
+    "直接代入也可以，但有比較快的方法。",
+    "把 $-2$ 移到左邊，$x+2$ 等於什麼？",
+    "兩邊平方：$(x+2)^2=6$，再展開。"
+   ],
+   "steps": [
+    {
+     "do": "移項是 $x+2=\\sqrt{6}$，兩邊平方",
+     "show": {
+      "l": "(sqrt(6)-2+2)^2",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "讓根號單獨在一邊，平方就消失了。",
+     "skill": "f.math.complete-square"
+    },
+    {
+     "do": "展開後減去 $4$，得到 $2$",
+     "show": {
+      "l": "(sqrt(6)-2)^2+4*(sqrt(6)-2)",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "直接代入驗算，結果一樣。",
+     "skill": "f.math.factoring"
+    }
+   ],
+   "seconds": 90,
+   "options": [
+    {
+     "key": "A",
+     "text": "$2$",
+     "note": "$x+2=\\sqrt{6}$，兩邊平方就得到 $x^2+4x+4=6$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$6$",
+     "note": "還要減去 $4$：$x^2+4x+4$ 才等於 $6$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$2-4\\sqrt{6}$",
+     "note": "$x^2$ 是 $10-4\\sqrt{6}$，$4x$ 是 $4\\sqrt{6}-8$，根號會消掉。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$-2$",
+     "note": "$x^2$ 的常數項是 $6+4$，不是 $6$。",
+     "mistake": "calculation",
+     "skill": "f.math.factoring"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 9,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "simplify",
+   "stem": "$\\sqrt{(-7)^2}+(\\sqrt{3})^2$ 的值是多少？",
+   "hints": [
+    "兩塊分開看。",
+    "先算 $(-7)^2$，再開根號，結果不會是負的。",
+    "第一塊是 $\\sqrt{49}$，第二塊是 $3$。"
+   ],
+   "steps": [
+    {
+     "do": "第一塊",
+     "show": {
+      "l": "sqrt((-7)^2)",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "根號代表不是負的那個數。"
+    },
+    {
+     "do": "第二塊是 $3$，相加得到 $10$",
+     "show": {
+      "l": "7+3",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "平方和根號互相抵消。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "10",
+   "traps": [
+    {
+     "value": "-4",
+     "note": "$\\sqrt{49}$ 是 $7$，不是 $-7$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "16",
+     "note": "$\\sqrt{3}$ 的平方是 $3$，不是 $9$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "52",
+     "note": "第一塊還要開根號。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "simplify",
+  "multiply",
+  "rationalize"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "1df5f9936faee6ba"
+ }
+}

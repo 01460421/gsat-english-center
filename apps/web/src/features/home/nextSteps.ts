@@ -1,6 +1,6 @@
 /**
  * 首頁的「今天先做這件事」與「接著做」：第一個是主要的下一步，後面最多三個。順序：
- *   1. 最近一份做到一半的（continueItems.ts）；2. 現在到期的單字，再來是今天的複習（單元，以後加上基礎能力）；3. 其他做到一半的；4. 單字錯題本；
+ *   1. 最近一份做到一半的（continueItems.ts）；2. 現在到期的單字，再來是今天的複習（單元與基礎能力）；3. 其他做到一半的；4. 單字錯題本；
  *   5. 都沒有或不滿時補起步的選擇：還沒用過每日學習的先給每日學習，再來是做過最少組的題型、歷屆試題、模擬考、中譯英。
  */
 import { PRACTICE_SECTION_TYPES } from '../../data/bank';
@@ -122,7 +122,7 @@ export function computeNextSteps(unfinished: readonly ContinueItem[], stats: Loc
       title: '今天的複習',
       hero: { verb: '做', mark: '今天的複習' },
       // 不寫數量：這裡只知道幾筆，那一頁寫的是這一輪幾題，兩個數字對不起來。
-      detail: '上次沒做對的題，和學過的單元',
+      detail: study.skills === 0 ? '上次沒做對的題，和學過的單元' : study.units === 0 ? '學過的基礎能力，再確認一次' : '上次沒做對的題，和學過的單元與基礎能力',
       action: '開始複習',
       to: TODAY_PATH,
     });

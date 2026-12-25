@@ -1,0 +1,387 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "landforms",
+ "rev": 3,
+ "note": "地形的樣子 → 形成它的力量與作用。text 只描述樣子，不寫名稱；作答後才顯示名稱（name）。",
+ "rows": [
+  {
+   "id": "v-valley",
+   "text": "谷底很窄、橫切面像英文字母 V 的河谷",
+   "name": "V 形谷",
+   "cat": "river-erosion",
+   "why": "上游坡度陡，河水主要往下切。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "waterfall",
+   "text": "河床突然落下，水直直往下掉",
+   "name": "瀑布",
+   "cat": "river-erosion",
+   "why": "硬岩和軟岩被切蝕的速度不同，或河床被抬高。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "cut-bank",
+   "text": "河流轉彎處外側，被沖成陡直的岸坡",
+   "name": "基蝕坡（攻擊坡）",
+   "cat": "river-erosion",
+   "why": "轉彎時外側的水流比較快，侵蝕比較強。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "river-terrace",
+   "text": "河谷兩側像階梯一樣、比現在河床高的平臺",
+   "name": "河階",
+   "cat": "river-erosion",
+   "why": "地盤上升或河水往下切，舊的河床留在高處。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "alluvial-fan",
+   "text": "河流剛出山口，砂石堆成扇子的形狀",
+   "name": "沖積扇",
+   "cat": "river-deposit",
+   "why": "坡度突然變緩，水流變慢，先放下粗的石頭。",
+   "src": [
+    4
+   ]
+  },
+  {
+   "id": "delta",
+   "text": "河口外，泥沙堆成伸向海中的平地",
+   "name": "三角洲",
+   "cat": "river-deposit",
+   "why": "河水入海流速變慢，泥沙沉下來。",
+   "src": [
+    5
+   ]
+  },
+  {
+   "id": "point-bar",
+   "text": "河流轉彎處內側，砂石堆成的緩坡",
+   "name": "滑走坡",
+   "cat": "river-deposit",
+   "why": "內側水流比較慢，砂石容易停下來。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "floodplain",
+   "text": "河流中下游兩旁，由洪水帶來細泥鋪成的平地",
+   "name": "氾濫平原",
+   "cat": "river-deposit",
+   "why": "洪水溢出河道後變慢，細泥落在兩旁。",
+   "src": [
+    6
+   ]
+  },
+  {
+   "id": "u-valley",
+   "text": "兩側陡直、底部寬平，橫切面像英文字母 U 的谷地",
+   "name": "U 形谷",
+   "cat": "ice-erosion",
+   "why": "冰河又厚又寬，同時磨削谷底和兩側。",
+   "src": [
+    7
+   ]
+  },
+  {
+   "id": "cirque",
+   "text": "高山上像圍椅一樣、三面陡壁的凹地",
+   "name": "冰斗",
+   "cat": "ice-erosion",
+   "why": "冰雪在山坡上聚集，慢慢把山壁挖深。",
+   "src": [
+    8
+   ]
+  },
+  {
+   "id": "horn",
+   "text": "四周都被挖成陡壁、頂端尖尖的山峰",
+   "name": "角峰",
+   "cat": "ice-erosion",
+   "why": "好幾個冰斗從不同方向往中間挖。",
+   "src": [
+    9
+   ]
+  },
+  {
+   "id": "fjord",
+   "text": "又深又窄、兩岸陡峭，海水伸進內陸很遠的海灣",
+   "name": "峽灣",
+   "cat": "ice-erosion",
+   "why": "冰河挖深的谷地，在海面上升後被海水淹進來。",
+   "src": [
+    10
+   ]
+  },
+  {
+   "id": "dune",
+   "text": "迎風面緩、背風面陡的沙堆",
+   "name": "沙丘",
+   "cat": "wind-deposit",
+   "why": "風速變慢或遇到阻擋時，沙粒落下堆高。",
+   "src": [
+    11
+   ]
+  },
+  {
+   "id": "barchan",
+   "text": "兩個尖角指向下風處、像彎月的沙堆",
+   "name": "新月形沙丘",
+   "cat": "wind-deposit",
+   "why": "沙量不多、風向固定，兩端前進得比中間快。",
+   "src": [
+    12
+   ]
+  },
+  {
+   "id": "loess",
+   "text": "乾燥地區下風處，由很細的黃色粉土厚厚鋪成的高原",
+   "name": "黃土堆積",
+   "cat": "wind-deposit",
+   "why": "細粉土被風帶得很遠，風力減弱後落下。",
+   "src": [
+    13
+   ]
+  },
+  {
+   "id": "sea-cliff",
+   "text": "面向大海、被拍打後退而形成的陡壁",
+   "name": "海蝕崖",
+   "cat": "wave-erosion",
+   "why": "海浪掏空底部，上方岩石崩落。",
+   "src": [
+    14
+   ]
+  },
+  {
+   "id": "sea-cave",
+   "text": "岩石海岸底部，被浪挖出的洞",
+   "name": "海蝕洞",
+   "cat": "wave-erosion",
+   "why": "浪集中打在岩石較弱的地方。",
+   "src": [
+    15
+   ]
+  },
+  {
+   "id": "platform",
+   "text": "岩石海岸外側、退潮時露出的平坦岩面",
+   "name": "海蝕平臺",
+   "cat": "wave-erosion",
+   "why": "陡壁一直後退，留下接近海面的岩面。",
+   "src": [
+    16
+   ]
+  },
+  {
+   "id": "stack",
+   "text": "陡岸外側，孤立在海中的岩柱",
+   "name": "海蝕柱",
+   "cat": "wave-erosion",
+   "why": "拱門的頂部塌下以後，外側的岩石單獨留下。",
+   "src": [
+    17
+   ]
+  },
+  {
+   "id": "beach",
+   "text": "海灣裡，細沙堆成的平緩海岸",
+   "name": "沙灘",
+   "cat": "wave-deposit",
+   "why": "海灣裡浪比較弱，沙容易停下來。",
+   "src": [
+    18
+   ]
+  },
+  {
+   "id": "sandbar",
+   "text": "和海岸平行、露出海面的長條沙堆，內側常圍成潟湖",
+   "name": "沙洲",
+   "cat": "wave-deposit",
+   "why": "沿岸流和浪把沙搬過來，堆在淺海。",
+   "src": [
+    19
+   ]
+  },
+  {
+   "id": "tombolo",
+   "text": "把離岸小島和陸地連起來的沙堤",
+   "name": "連島沙洲",
+   "cat": "wave-deposit",
+   "why": "島後面的浪比較弱，沙在那裡堆起來。",
+   "src": [
+    20
+   ]
+  },
+  {
+   "id": "limestone-cave",
+   "text": "石灰岩裡，地下水流過形成的大洞穴",
+   "name": "石灰岩洞",
+   "cat": "karst",
+   "why": "水裡的二氧化碳讓水帶弱酸，慢慢溶掉岩石。",
+   "src": [
+    21
+   ]
+  },
+  {
+   "id": "stalactite",
+   "text": "洞頂往下長、由碳酸鈣沉積成的錐形石頭",
+   "name": "鐘乳石",
+   "cat": "karst",
+   "why": "水滴下時放出二氧化碳，碳酸鈣沉澱下來。",
+   "src": [
+    22
+   ]
+  },
+  {
+   "id": "sinkhole",
+   "text": "石灰岩地面上，像漏斗一樣往下凹的坑",
+   "name": "滲穴",
+   "cat": "karst",
+   "why": "地表的水沿裂縫往下溶，或下方洞穴塌陷。",
+   "src": [
+    23
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "維基百科〈河谷〉",
+   "url": "https://zh.wikipedia.org/wiki/河谷",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈瀑布〉",
+   "url": "https://zh.wikipedia.org/wiki/瀑布",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈曲流〉",
+   "url": "https://zh.wikipedia.org/wiki/曲流",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈河階〉",
+   "url": "https://zh.wikipedia.org/wiki/河階",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈沖積扇〉",
+   "url": "https://zh.wikipedia.org/wiki/沖積扇",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈三角洲〉",
+   "url": "https://zh.wikipedia.org/wiki/三角洲",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈氾濫平原〉",
+   "url": "https://zh.wikipedia.org/wiki/氾濫平原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈U型谷〉",
+   "url": "https://zh.wikipedia.org/wiki/U型谷",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈冰斗〉",
+   "url": "https://zh.wikipedia.org/wiki/冰斗",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈角峰〉",
+   "url": "https://zh.wikipedia.org/wiki/角峰",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈峡湾〉",
+   "url": "https://zh.wikipedia.org/wiki/峡湾",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈沙丘〉",
+   "url": "https://zh.wikipedia.org/wiki/沙丘",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈新月形沙丘〉",
+   "url": "https://zh.wikipedia.org/wiki/新月形沙丘",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈黄土高原〉",
+   "url": "https://zh.wikipedia.org/wiki/黄土高原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈懸崖〉",
+   "url": "https://zh.wikipedia.org/wiki/懸崖",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈海蝕洞〉",
+   "url": "https://zh.wikipedia.org/wiki/海蝕洞",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈海蝕平台〉",
+   "url": "https://zh.wikipedia.org/wiki/海蝕平台",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈海蝕柱〉",
+   "url": "https://zh.wikipedia.org/wiki/海蝕柱",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈海灘〉",
+   "url": "https://zh.wikipedia.org/wiki/海灘",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈沙洲〉",
+   "url": "https://zh.wikipedia.org/wiki/沙洲",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈連島沙洲〉",
+   "url": "https://zh.wikipedia.org/wiki/連島沙洲",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈鐘乳洞〉",
+   "url": "https://zh.wikipedia.org/wiki/鐘乳洞",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈钟乳石〉",
+   "url": "https://zh.wikipedia.org/wiki/钟乳石",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈滲穴〉",
+   "url": "https://zh.wikipedia.org/wiki/滲穴",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "d1eba30f90c7f785"
+ }
+}

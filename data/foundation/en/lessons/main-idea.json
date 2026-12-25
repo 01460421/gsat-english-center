@@ -1,0 +1,1784 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.main-idea",
+ "version": 1,
+ "goal": "分出一段的重點和細節，用一句話說出整段在講什麼",
+ "used_in": "主旨題、標題題，還有寫作時寫主題句，都用這個能力。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "一段文章像一把傘：**重點是傘面，細節是傘骨**。細節是例子、數字、小故事，它們全部撐著同一件事。找主旨，就是問：這些細節合起來，想讓我相信什麼？"
+  },
+  {
+   "t": "table",
+   "caption": "主旨題的錯選項，常是這三種",
+   "head": [
+    "錯在哪裡",
+    "長什麼樣子",
+    "怎麼發現"
+   ],
+   "rows": [
+    [
+     "太小",
+     "只說了其中一個例子",
+     "其他句子用不到它"
+    ],
+    [
+     "太大",
+     "範圍比文章還廣",
+     "文章只談了一部分"
+    ],
+    [
+     "沒說",
+     "聽起來合理，文章裡沒有",
+     "指不出是哪一句"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "主題句常在**第一句**，也可能在最後一句，或在 but、however 後面。找到以後要檢查：其他的句子是不是都在說明它？如果有一半的句子和它無關，那就不是。"
+  },
+  {
+   "t": "think",
+   "q": "文章說了三個人的故事：一個學游泳、一個學日文、一個學畫畫，三個人都超過七十歲。主旨是「學游泳對身體好」嗎？",
+   "a": "不是，那只用到一個故事，**太小**了。三個故事的共同點是「年紀大也可以學新東西」，這才能把三個都蓋住。"
+  },
+  {
+   "t": "text",
+   "md": "有些段落沒有主題句，要自己說出來。方法是：先說出**主題**（在講什麼，幾個字），再說出作者對它**說了什麼**（一句話）。只有主題還不夠：「蜜蜂」不是主旨，「蜜蜂幫助植物結果」才是。"
+  },
+  {
+   "t": "text",
+   "md": "做題時，先不要看選項，用自己的中文說一句，再去找最接近的。這樣就不會被選項裡熟悉的字帶走。選好後，拿它去對每一句：每一句都在支持它嗎？都支持，才是整段的重點。讀長文章也一樣，一段說一句，最後把幾句連起來。"
+  }
+ ],
+ "example": {
+  "problem": "讀短文，用一句中文說出重點。",
+  "passage": "walk",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看第一句：許多城市想讓更多人走路",
+    "why": "先當作候選的重點。"
+   },
+   {
+    "do": "看後面：一個城市加寬人行道、一個種樹、一個關掉幾條街",
+    "why": "三個例子各說一種做法。"
+   },
+   {
+    "do": "共同點：都是城市**為了讓人願意走路**做的事",
+    "why": "每一個例子都支持第一句。"
+   }
+  ],
+  "answer": "城市用不同的方法，讓更多人願意走路。",
+  "check": "拿它對每一句：三個例子都用得到，沒有太小；也只談走路，沒有太大。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "短文的三個細節：修腳踏車、修收音機、修椅子，都不收錢"
+   },
+   {
+    "do": "三個細節的共同點，是免費幫人修東西"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "repair",
+   "hints": [
+    "每個例子的人都在做什麼？",
+    "要錢嗎？",
+    "找一句能蓋住腳踏車、收音機和椅子。"
+   ],
+   "steps": [
+    {
+     "do": "三樣東西都有人幫忙修",
+     "why": "細節的共同點。"
+    },
+    {
+     "do": "而且不收錢，所以重點是**一群人免費幫別人修東西**",
+     "why": "每一句都支持它。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "收音機很難修",
+     "note": "只碰到一個例子，而且沒有說難不難。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "一群人免費幫別人修東西",
+     "note": "每一句都在說這件事。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "人們買太多東西",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "腳踏車對健康很好",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "選了文章裡出現過的一句話",
+   "where": "那句話是真的，但只是一個細節",
+   "right": "問：其他句子用得到它嗎？",
+   "mistake": "evidence"
+  },
+  {
+   "wrong": "選了最偉大、範圍最廣的那一個",
+   "where": "文章只談一個小鎮，選項卻說整個世界",
+   "right": "範圍要剛好蓋住文章",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "先說主題，再說作者對它說了什麼；太小、太大、沒說的都刪掉。",
+ "passages": {
+  "walk": {
+   "md": "Many cities are trying to get more people to walk. One city made its sidewalks wider and put benches on them. Another planted thousands of trees so that people could walk in the shade. A third closed several streets to cars on weekends.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "repair": {
+   "md": "On the first Sunday of each month, a group of neighbors meets in the community center. One of them fixes bicycles. Another can make an old radio work again, and an eighty-year-old woman mends broken chairs. People bring in things they might have thrown away and take them home an hour later. No one pays anything.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "owl": {
+   "md": "① Owls are excellent night hunters.\n② Their large eyes can see in very little light.\n③ Their ears are so sharp that they can hear a mouse under the snow.\n④ Even their feathers help: they make almost no sound when an owl flies.\n⑤ A mouse usually does not know that an owl is near until it is too late.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "failure": {
+   "md": "① Mr. Ito has made over two hundred kinds of paper planes.\n② Most of them fell to the ground at once.\n③ He keeps all of them in boxes and writes a note on each one about what went wrong.\n④ Last year, one of his planes stayed in the air for twenty-nine seconds.\n⑤ “I did not make one good plane,” he told his students. “I made two hundred, and the bad ones taught me how to make it.”",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "rice": {
+   "md": "① Growing rice takes a lot of water, but one village has found a way to use less.\n② Farmers there no longer keep their fields full of water all the time.\n③ Instead, they let the soil dry for a few days and then add water again.\n④ Rice is often eaten with fish in this area.\n⑤ With this method, the village uses about one third less water and gets almost the same amount of rice.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "phone": {
+   "md": "You put your phone face down on the desk and begin to study. It makes no sound. You do not touch it for an hour. Surely it cannot hurt your work? One study suggests that it can. Students took a test in one of three places: with the phone on the desk, with it in a bag, or with it in another room. Those whose phones were in another room did best, and those with the phone on the desk did worst. The students said they had not thought about their phones at all. Perhaps part of the mind is busy telling itself not to look. Not every later study has found the same result, but moving the phone costs nothing.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "museum": {
+   "md": "When the town’s only museum was about to close, no one wrote to the newspaper. No one held a meeting. But the next Saturday, a line of people stood outside the door. They had brought old photos, tools, wedding clothes, and letters. “If the museum has our own things in it,” one farmer said, “we will come to see them.” Today every room is full of objects lent by local families, and a small card tells the story behind each one. The number of visitors is four times what it was. The museum did not need more money, the director says. It needed to belong to the people around it.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "plastic": {
+   "md": "Paper straws are often said to be better for the earth than plastic ones. They do break down faster. However, making a paper straw can use more energy than making a plastic one, and a wet paper straw cannot be recycled in most places. Metal straws last for years, but they are only a good choice if you really use them again and again. For most people, there is a simpler answer that shops seldom mention: lift the cup and drink from it.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "chocolate": {
+   "md": "① Today we eat chocolate, but for most of its history people drank it.\n② Hundreds of years ago, people in Central America mixed ground cocoa beans with water and spices.\n③ Chocolate can be dark brown, light brown, or white.\n④ It was not until the 1800s that people learned how to turn the drink into a solid bar.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "market": {
+   "md": "① Many people say that no one needs markets any more.\n② Online shops are open all day and often cost less.\n③ You can order shoes at midnight and have them by noon.\n④ But a market is more than a place to buy things.\n⑤ When my grandmother was ill, the fruit seller noticed that she had not come for three days and went to knock on her door.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  }
+ },
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "walk",
+   "hints": [
+    "先看第一句。",
+    "後面三個城市各做了一件事，目的都一樣嗎？",
+    "重點要蓋住三個例子。"
+   ],
+   "steps": [
+    {
+     "do": "第一句：想讓更多人走路",
+     "why": "總說。"
+    },
+    {
+     "do": "三個例子各是一種做法，所以是**城市用不同方法讓人願意走路**",
+     "why": "每一句都用得到。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "種樹可以讓空氣變乾淨",
+     "note": "文章說種樹是為了有樹蔭。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "城市用不同方法讓人願意走路",
+     "note": "第一句說目標，後面三個例子都支持。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "有一個城市把人行道加寬",
+     "note": "太小，只是三個例子之一。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "開車的人越來越多",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "topic-sentence",
+   "stem": "哪一句是主題句（最能代表整段的一句）？",
+   "passage": "owl",
+   "hints": [
+    "哪一句說得最大？",
+    "眼睛、耳朵、羽毛，是為了說明什麼？",
+    "其他幾句都在回答「為什麼」。"
+   ],
+   "steps": [
+    {
+     "do": "②③④各說一個身體部位",
+     "why": "都是理由。"
+    },
+    {
+     "do": "被說明的是**第①句**",
+     "why": "其他句子都在支持它。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "說貓頭鷹是很好的夜間獵人，後面都在說明為什麼。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "只說眼睛。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第③句",
+     "note": "只說耳朵。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第④句",
+     "note": "只說羽毛。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "owl",
+   "hints": [
+    "整段的主角是誰？",
+    "作者說牠很會做什麼？",
+    "選項的範圍不要比文章大，也不要只剩一個細節。"
+   ],
+   "steps": [
+    {
+     "do": "主題是貓頭鷹；作者說牠們是 excellent night hunters",
+     "why": "主題加上說了什麼。"
+    },
+    {
+     "do": "所以是**貓頭鷹很會在夜裡打獵**",
+     "why": "三個理由都支持。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "貓頭鷹很會在夜裡打獵",
+     "note": "眼睛、耳朵、羽毛都是理由。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "貓頭鷹的耳朵很靈",
+     "note": "太小，只是其中一個理由。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "老鼠住在雪下面",
+     "note": "只是例子裡的小細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "所有的鳥都在夜裡出來",
+     "note": "太大，文章只說貓頭鷹。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "topic-only",
+   "stem": "哪一個是**主旨**，而不只是主題？",
+   "hints": [
+    "主旨是一句完整的話。",
+    "它要有主題，還要說出主題「怎麼樣」。",
+    "哪一個讀完，你會知道作者的意思？"
+   ],
+   "steps": [
+    {
+     "do": "「睡眠」「早睡」只是在講什麼",
+     "why": "主題。"
+    },
+    {
+     "do": "說出了看法的是**早睡讓學生上課更專心。**",
+     "why": "有主題，也有說法。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "學生的睡眠",
+     "note": "只有主題，沒有說什麼。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "關於早睡這件事",
+     "note": "只有主題。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "為什麼要睡覺？",
+     "note": "這是問題，還沒有說出看法。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "早睡讓學生上課更專心。",
+     "note": "說了主題，也說了作者對它說什麼。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "rice",
+   "hints": [
+    "第一句有一個 but，重點在它後面。",
+    "這個村子找到什麼方法？",
+    "最後一句說水量和稻米各怎麼樣？"
+   ],
+   "steps": [
+    {
+     "do": "but 後面：找到少用水的方法",
+     "why": "轉折之後常是重點。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "②③說做法，⑤說結果，所以是**一個村子用比較少的水種稻**",
+     "why": "大部分的句子都支持。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "稻米和魚一起吃很好吃",
+     "note": "只有第④句提到，而且和重點無關。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "種稻完全不需要水",
+     "note": "說是「少用」，不是不用。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "一個村子用比較少的水種稻",
+     "note": "第①句後半說出重點，⑤說結果。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "村子裡的人不再種稻",
+     "note": "他們還在種。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "which-detail",
+   "stem": "主題句是：Dogs can help sick people feel better.\n\n哪一個細節可以支持它？",
+   "lang": "en",
+   "hints": [
+    "主題句說狗對誰有什麼幫助？",
+    "支持的細節要同時碰到狗和病人。",
+    "找出有好結果的例子。"
+   ],
+   "steps": [
+    {
+     "do": "主題句有兩個重點：狗、病人變好",
+     "why": "細節要兩個都碰到。"
+    },
+    {
+     "do": "所以是 **Patients who played with a dog slept better that night.**",
+     "why": "是一個例子。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Dogs can be black, brown, or white.",
+     "note": "說的是顏色，和病人無關。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "Patients who played with a dog slept better that night.",
+     "note": "說狗讓病人變好。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Some hospitals have very large gardens.",
+     "note": "沒有提到狗。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "Many people keep cats at home.",
+     "note": "說的是貓。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "odd-sentence",
+   "stem": "哪一句和整段的重點無關，應該拿掉？",
+   "passage": "rice",
+   "hints": [
+    "整段的重點是省水種稻。",
+    "每一句問：它和水有關嗎？",
+    "哪一句說的是餐桌上的事？"
+   ],
+   "steps": [
+    {
+     "do": "②③是做法，⑤是結果",
+     "why": "都支持重點。"
+    },
+    {
+     "do": "不支持的是**第④句**",
+     "why": "雖然也提到稻米，但說的不是同一件事。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "說明做法的第一步。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "說明做法的第二步。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "在說怎麼吃飯，和省水無關。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑤句",
+     "note": "說明結果。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "topic-sentence",
+   "stem": "哪一句是主題句（最能代表整段的一句）？",
+   "passage": "failure",
+   "hints": [
+    "主題句不一定在第一句。",
+    "前面的事實合起來，想說什麼？",
+    "看他對學生說的話。"
+   ],
+   "steps": [
+    {
+     "do": "①②③④是事實：做很多、多數失敗、記錄錯誤、最後成功",
+     "why": "都是細節。"
+    },
+    {
+     "do": "把它們連起來的是**第⑤句**",
+     "why": "失敗教會他成功。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "只說他做了幾種。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "只說大部分飛不起來。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "只說一次成功的紀錄。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑤句",
+     "note": "他的話說出整段的意思：失敗的飛機教會他做好的。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "failure",
+   "hints": [
+    "他為什麼把失敗的飛機留下來？",
+    "最後他把功勞給了哪些飛機？",
+    "重點不是紀錄有多長。"
+   ],
+   "steps": [
+    {
+     "do": "他寫下每一架哪裡出錯",
+     "why": "從錯誤裡學。"
+    },
+    {
+     "do": "the bad ones taught me：所以是**從失敗中學習，才能做出好的成果**",
+     "why": "最後一句說出來了。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "紙飛機可以飛二十九秒",
+     "note": "太小，只是結果的一個數字。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "伊藤先生收集各種飛機",
+     "note": "他留著是為了記下錯在哪裡。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "從失敗中學習，才能做出好的成果",
+     "note": "記下每一次哪裡錯，最後成功。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "做任何事都不會失敗",
+     "note": "正好相反。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "walk",
+   "hints": [
+    "標題要剛好蓋住內容。",
+    "三個例子的主角都是城市。",
+    "城市做這些事的目的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "三個城市、三種做法、同一個目的",
+     "why": "共同點。"
+    },
+    {
+     "do": "所以是 **How Cities Get People to Walk**",
+     "why": "說出了誰和做什麼。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "How Cities Get People to Walk",
+     "note": "蓋住三個城市的做法。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Why Trees Are Good for You",
+     "note": "太小，而且種樹只是為了樹蔭。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "The History of Streets",
+     "note": "文章沒有說歷史。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Walking Around the World",
+     "note": "太大，也沒有說旅行。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "choose-topic-sentence",
+   "stem": "______ They water themselves with rain that is kept in a tank on the roof. The heat from the computers downstairs warms them in winter. At night, small lights turn on when the days are too short.\n\n哪一句最適合當開頭的主題句？",
+   "lang": "en",
+   "hints": [
+    "They 指什麼？會需要水、溫暖和光的東西。",
+    "三個細節都是自動發生的。",
+    "這表示人需要做很多事嗎？"
+   ],
+   "steps": [
+    {
+     "do": "水、溫度、光都自動處理",
+     "why": "三個細節的共同點。"
+    },
+    {
+     "do": "所以開頭是 **The plants in this building need very little care.**",
+     "why": "They 也找得到對象。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The computers in this building are very old.",
+     "note": "電腦只是保暖的來源。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "It rains a lot in this city.",
+     "note": "只碰到第一個細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "Plants cannot live inside buildings.",
+     "note": "和後面說的相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "The plants in this building need very little care.",
+     "note": "自動澆水、保暖、開燈，都說明不用人照顧。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "museum",
+   "hints": [
+    "一開始博物館怎麼了？後來呢？",
+    "中間發生了什麼改變？",
+    "最後兩句是館長的結論。"
+   ],
+   "steps": [
+    {
+     "do": "快關門 → 居民帶來自己的東西 → 參觀的人變四倍",
+     "why": "前因後果。"
+    },
+    {
+     "do": "所以是**博物館因為放了居民自己的東西，重新受到歡迎**",
+     "why": "最後一句也這樣說。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "博物館需要更多的錢",
+     "note": "館長說不需要。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "農夫把工具借給博物館",
+     "note": "太小，只是一種東西。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "所有的博物館都快要關門了",
+     "note": "太大，文章只說一間。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "博物館因為放了居民自己的東西，重新受到歡迎",
+     "note": "說了做法，也說了結果。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "owl",
+   "hints": [
+    "整段一直在說貓頭鷹的哪一方面？",
+    "身體的每個部分都幫牠做什麼？",
+    "標題可以不出現 owl，但要說中重點。"
+   ],
+   "steps": [
+    {
+     "do": "三個身體部位都幫助夜間打獵",
+     "why": "共同點。"
+    },
+    {
+     "do": "所以是 **Built to Hunt at Night**",
+     "why": "built to 是「天生適合」。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "A Mouse in the Snow",
+     "note": "只是一個小細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "Built to Hunt at Night",
+     "note": "眼睛、耳朵、羽毛都適合夜間打獵。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Birds of the World",
+     "note": "範圍太大，文章沒有談這麼廣。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "How to Keep an Owl at Home",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "which-detail",
+   "stem": "主題句是：Our school lunch creates too much trash.\n\n哪一個細節**不能**支持它？",
+   "lang": "en",
+   "hints": [
+    "主題句的重點字是 trash。",
+    "每一項問：它和垃圾有關嗎？",
+    "題目問的是不能支持的。"
+   ],
+   "steps": [
+    {
+     "do": "塑膠盒、剩菜、垃圾袋都和垃圾有關",
+     "why": "支持。"
+    },
+    {
+     "do": "無關的是 **The lunch is cooked by five people every morning.**",
+     "why": "說的是煮飯的人。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Each student throws away two plastic boxes a day.",
+     "note": "說出每天的垃圾數量，支持。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "One third of the vegetables end up in the bin.",
+     "note": "說出剩下的菜，支持。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "The lunch is cooked by five people every morning.",
+     "note": "說誰煮的，和垃圾無關。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "By noon, three large bags are already full.",
+     "note": "說出垃圾袋滿了，支持。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "choose-topic-sentence",
+   "stem": "My grandfather gets up at five and waters his garden. Then he swims for half an hour. In the afternoon, he teaches children to play chess, and twice a week he takes a computer class. ______\n\n哪一句最適合當結尾？",
+   "lang": "en",
+   "hints": [
+    "前面列了他一天的哪些事？",
+    "這些事合起來，說明他是怎樣的人？",
+    "結尾要蓋住全部的活動。"
+   ],
+   "steps": [
+    {
+     "do": "澆花、游泳、教棋、上課：事情很多",
+     "why": "細節的共同點。"
+    },
+    {
+     "do": "所以結尾是 **At eighty-one, he is busier than I am.**",
+     "why": "也說出作者的感想。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "At eighty-one, he is busier than I am.",
+     "note": "把前面所有的活動合起來說。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Swimming is his only hobby.",
+     "note": "他還做很多別的事。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "He has never liked children.",
+     "note": "他教小孩下棋。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Computers are very expensive.",
+     "note": "只碰到一個細節的邊。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "too-big-small",
+   "stem": "一段文章說：某個小鎮的三家麵包店，把當天沒賣完的麵包送給需要的人。\n\n「全世界的食物都被浪費了。」當作這一段的主旨，問題在哪裡？",
+   "hints": [
+    "文章說的是哪裡？幾家店？",
+    "這個選項說的是哪裡？",
+    "比一比兩邊的範圍。"
+   ],
+   "steps": [
+    {
+     "do": "文章：一個小鎮；選項：全世界",
+     "why": "範圍不同。"
+    },
+    {
+     "do": "所以是**範圍太大**",
+     "why": "主旨要剛好蓋住文章。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "範圍太小",
+     "note": "它說的是全世界，不是一個細節。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "範圍太大",
+     "note": "文章只說一個小鎮的三家店。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "剛好，沒有問題",
+     "note": "文章沒有說全世界。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "和文章的意思相反",
+     "note": "不是相反，是說得太廣，也漏掉「送給人」。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "phone",
+   "hints": [
+    "開頭描述的情況：手機有沒有聲音？有沒有碰它？",
+    "作者怎麼回答那個問句？",
+    "實驗裡，手機放在哪裡的人表現最好？"
+   ],
+   "steps": [
+    {
+     "do": "作者問：這樣也會有影響嗎？接著說 One study suggests that it can",
+     "why": "重點用問答的方式出現。"
+    },
+    {
+     "do": "結果放得越遠越好，所以是**手機就算沒在用，放在旁邊也可能影響表現**",
+     "why": "範圍剛好。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "考試時應該把手機放進書包",
+     "note": "實驗裡最好的是放在另一個房間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "學生花太多時間玩手機",
+     "note": "文章說的是沒有碰手機的時候。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "手機的聲音讓人無法讀書",
+     "note": "一開始就說它沒有發出聲音。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "手機就算沒在用，放在旁邊也可能影響表現",
+     "note": "開頭的問題和實驗結果說的都是這件事。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "phone",
+   "hints": [
+    "整段最讓人意外的是什麼？",
+    "手機安靜、也沒人碰它。",
+    "distract 是「讓人分心」。"
+   ],
+   "steps": [
+    {
+     "do": "重點有兩個：安靜、仍有影響",
+     "why": "兩個都要說到。"
+    },
+    {
+     "do": "所以是 **The Quiet Phone That Still Distracts You**",
+     "why": "沒有太大，也沒有太小。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "How to Choose a New Phone",
+     "note": "文章沒有說買手機。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "Three Places to Take a Test",
+     "note": "太小，只是實驗的安排。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "The Quiet Phone That Still Distracts You",
+     "note": "說中「沒聲音，也有影響」。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Why Phones Should Be Banned Everywhere",
+     "note": "太大，作者沒有這樣主張。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "plastic",
+   "hints": [
+    "作者對紙吸管、金屬吸管各說了什麼缺點？",
+    "重點可能在最後。",
+    "lift the cup and drink from it 表示要不要吸管？"
+   ],
+   "steps": [
+    {
+     "do": "每一種都有問題",
+     "why": "逐一比較。"
+    },
+    {
+     "do": "最後說更簡單的答案：直接喝，所以是**大多數人最好的選擇，是不用吸管**",
+     "why": "結論在最後一句。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "大多數人最好的選擇，是不用吸管",
+     "note": "前面比較三種吸管，最後一句才說出答案。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "紙吸管比塑膠吸管好",
+     "note": "這是一般的說法，作者用 However 提出問題。",
+     "mistake": "misread",
+     "skill": "f.en.connectives"
+    },
+    {
+     "key": "C",
+     "text": "金屬吸管可以用很多年",
+     "note": "太小，只是其中一種。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "吸管應該全部回收",
+     "note": "文章說濕的紙吸管多半不能回收。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "museum",
+   "hints": [
+    "最後一句說博物館需要什麼？",
+    "belong to 是什麼意思？",
+    "標題要說中它重新成功的原因。"
+   ],
+   "steps": [
+    {
+     "do": "成功的原因：裡面是居民自己的東西",
+     "why": "前因。"
+    },
+    {
+     "do": "It needed to belong to the people around it，所以是 **A Museum That Belongs to Its Town**",
+     "why": "標題換了說法。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "How to Raise Money for a Museum",
+     "note": "館長說不需要更多錢。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Old Wedding Clothes",
+     "note": "範圍太小，只碰到一個細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "The Last Day of a Museum",
+     "note": "它沒有關門。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "A Museum That Belongs to Its Town",
+     "note": "最後一句的意思。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "choose-topic-sentence",
+   "stem": "My phone can answer almost any question in a second, yet I still go to Mrs. Hu, the librarian. ______ When I asked about storms, she gave me a book on them, and then a novel about a family who lived through one. The novel was the part I needed most.\n\n哪一句放進空格，最能說出整段的重點？",
+   "lang": "en",
+   "hints": [
+    "yet 表示手機很快，但他還是去找誰？",
+    "例子裡，她給了哪兩樣東西？他原本問了哪一樣？",
+    "最後一句說最需要的是沒問到的那一本。"
+   ],
+   "steps": [
+    {
+     "do": "例子：問了暴風雨，多得到一本小說，而且最需要它",
+     "why": "重點在多給的那一樣。"
+    },
+    {
+     "do": "所以是 **She gives me things I did not know I wanted.**",
+     "why": "前面的轉折和後面的例子都支持。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "She gives me things I did not know I wanted.",
+     "note": "手機回答你問的，她還給了沒問到、卻最需要的。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "She can find a book faster than my phone can.",
+     "note": "第一句說手機只要一秒，沒有說她更快。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Storms are more dangerous than people think.",
+     "note": "太小，暴風雨只是例子。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "Everyone should stop using phones at school.",
+     "note": "文章沒有這樣主張。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 22,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "purpose-of-part",
+   "stem": "短文前四句（You put your phone … hurt your work?）的作用是什麼？",
+   "passage": "phone",
+   "hints": [
+    "這幾句的主角是 You。",
+    "最後用一個問句結束。",
+    "問句後面接了什麼？"
+   ],
+   "steps": [
+    {
+     "do": "用 You 描述常見的情況",
+     "why": "讓讀者想到自己。"
+    },
+    {
+     "do": "再問一個問題，所以是**用讀者熟悉的情況，引出要討論的問題**",
+     "why": "答案在下一句。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "說明研究是怎麼做的",
+     "note": "研究從 Students took a test 才開始。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "用讀者熟悉的情況，引出要討論的問題",
+     "note": "先讓你覺得沒關係，再說研究發現有影響。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "證明手機很有用",
+     "note": "沒有說手機的用處。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "說出整段的結論",
+     "note": "結論在後面，這裡只是提問。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "topic-sentence",
+   "stem": "哪一句是主題句（最能代表整段的一句）？",
+   "passage": "rice",
+   "hints": [
+    "主題句要能蓋住做法和結果。",
+    "⑤是結果，①是總說，哪一個範圍比較完整？",
+    "看 but 後面。"
+   ],
+   "steps": [
+    {
+     "do": "②③說怎麼做，⑤說省了多少",
+     "why": "都在證明「找到少用水的方法」。"
+    },
+    {
+     "do": "這句話在**第①句**",
+     "why": "④則是無關的句子。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "後半句說出方法和重點，其他句子在說明。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "只說做法的一步。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "和重點無關。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑤句",
+     "note": "說結果的數字，用來證明第①句。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "choose-topic-sentence",
+   "stem": "In one school, students choose their own books for the first twenty minutes of every day. No one gives them a test on what they read. Two years later, they borrow three times as many books as before, and their reading scores have gone up, too. ______\n\n哪一句最能說出這段的重點？",
+   "lang": "en",
+   "hints": [
+    "這所學校做了哪兩件特別的事？",
+    "兩年後有哪兩個結果？",
+    "重點要同時說到做法和結果。"
+   ],
+   "steps": [
+    {
+     "do": "做法：自己選、不考試；結果：借更多、分數更高",
+     "why": "前因後果。"
+    },
+    {
+     "do": "所以是 **Students who are free to choose may read more and read better.**",
+     "why": "may 也沒有說得太滿。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Tests are the best way to make students read.",
+     "note": "這所學校沒有考試。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Libraries should buy three times as many books.",
+     "note": "三倍說的是借書量，不是要買的數量。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Students who are free to choose may read more and read better.",
+     "note": "自己選、讀更多、分數也上升，三點都用到。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Twenty minutes is too short to finish a book.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "too-big-small",
+   "stem": "讀 museum 這篇短文後，四個人各說了一句主旨。誰說的範圍**太小**？",
+   "passage": "museum",
+   "hints": [
+    "太小：說的是真的，但只是一個細節。",
+    "先刪掉文章沒說的。",
+    "哪一句只用到文章裡的一樣東西？"
+   ],
+   "steps": [
+    {
+     "do": "照片、工具、禮服、信，都是例子",
+     "why": "禮服只是其中之一。"
+    },
+    {
+     "do": "所以太小的是**「居民把結婚禮服借給博物館。」**",
+     "why": "其他句子用不到它。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "「博物館要屬於附近的人，人們才會來。」",
+     "note": "這是整段的重點，剛好。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "「居民把結婚禮服借給博物館。」",
+     "note": "只是帶來的其中一種東西。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "「全國的人都應該去博物館。」",
+     "note": "這是太大，不是太小。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "「博物館不應該收門票。」",
+     "note": "這是文章沒說。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 26,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "plastic",
+   "hints": [
+    "標題也可以是一個問句。",
+    "作者最後建議怎麼喝飲料？",
+    "這個建議和吸管有什麼關係？"
+   ],
+   "steps": [
+    {
+     "do": "三種吸管都有問題",
+     "why": "比較之後。"
+    },
+    {
+     "do": "建議直接拿起杯子喝，所以是 **Do You Really Need a Straw?**",
+     "why": "問句的答案就是作者的看法。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "Paper Is Always Better",
+     "note": "作者正在質疑這種說法。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "How Metal Is Made",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "Saving All the Water on Earth",
+     "note": "範圍太大，文章沒有談這麼廣。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "Do You Really Need a Straw?",
+     "note": "帶出作者最後的答案：直接喝。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "main-idea",
+   "stem": "這一段主要在說什麼？",
+   "passage": "repair",
+   "hints": [
+    "誰？在哪裡？做什麼？",
+    "最後一句說要不要付錢？",
+    "重點要蓋住每一個修東西的人。"
+   ],
+   "steps": [
+    {
+     "do": "腳踏車、收音機、椅子都有人修",
+     "why": "細節的共同點。"
+    },
+    {
+     "do": "No one pays，所以是**鄰居們每個月聚在一起，免費幫人修東西**",
+     "why": "範圍剛好。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "一位老太太會修椅子",
+     "note": "範圍太小，只碰到一個細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "壞掉的東西都應該丟掉",
+     "note": "正好相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "鄰居們每個月聚在一起，免費幫人修東西",
+     "note": "每一句都支持。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "社區中心要關閉了",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "odd-sentence",
+   "stem": "哪一句和整段的重點無關，應該拿掉？",
+   "passage": "chocolate",
+   "hints": [
+    "整段在說巧克力的哪一方面？",
+    "每一句有沒有提到「怎麼吃或喝、什麼時候」？",
+    "哪一句只在說外表？"
+   ],
+   "steps": [
+    {
+     "do": "①②④說從喝的變成吃的",
+     "why": "時間順序。"
+    },
+    {
+     "do": "無關的是**第③句**",
+     "why": "拿掉後前後更順。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "總說巧克力以前是喝的。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "說更早的人怎麼喝。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第③句",
+     "note": "說的是巧克力的顏色，和歷史無關。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第④句",
+     "note": "說什麼時候變成固體。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "topic-sentence",
+   "stem": "哪一句是主題句（最能代表整段的一句）？",
+   "passage": "market",
+   "hints": [
+    "先找轉折的字。",
+    "轉折前面是誰的想法？後面呢？",
+    "最後一句是例子還是重點？"
+   ],
+   "steps": [
+    {
+     "do": "①②③說網路買東西的好處",
+     "why": "一般人的想法。"
+    },
+    {
+     "do": "But 後面才是重點，在**第④句**",
+     "why": "⑤的例子在支持它。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這是一般人的想法，後面被轉折。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "支持一般人的想法。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "But 後面說出作者要說的重點，⑤是例子。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑤句",
+     "note": "這是支持④的例子。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "best-title",
+   "stem": "哪一個最適合當這一段的標題？",
+   "lang": "en",
+   "passage": "market",
+   "hints": [
+    "作者的重點在 But 前面還是後面？",
+    "市場上的人給了奶奶什麼？",
+    "標題要說中網路買不到的東西。"
+   ],
+   "steps": [
+    {
+     "do": "But 後面：市場不只是買東西的地方",
+     "why": "重點。"
+    },
+    {
+     "do": "網路給不了的是人情，所以是 **What Online Shopping Cannot Give You**",
+     "why": "⑤的例子也支持。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "What Online Shopping Cannot Give You",
+     "note": "說中④⑤：人和人的往來。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The Cheapest Shoes in Town",
+     "note": "範圍太小，只碰到一個細節。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "How to Open a Shop",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Why Everyone Loves Online Shopping",
+     "note": "這只有前半段，作者後來轉折了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "776a67e25a7ee4c3"
+ }
+}

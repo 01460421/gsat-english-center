@@ -1,0 +1,1764 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.inference",
+ "version": 1,
+ "goal": "分出哪些是文章支持的推論，哪些推得太遠或根本沒提到",
+ "used_in": "題目有 infer、imply、most likely 時，就是在考這個能力。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "推論不是猜，是**從文章的線索往前走一步**。文章說「他進門時，雨傘還在滴水」，你可以推論外面在下雨。但如果說「他很討厭下雨」，就走得太遠了，因為沒有任何線索說到他的感覺。"
+  },
+  {
+   "t": "table",
+   "caption": "同一段文章，四種說法",
+   "head": [
+    "說法",
+    "判斷的方法"
+   ],
+   "rows": [
+    [
+     "直接說了",
+     "找得到意思相同的句子"
+    ],
+    [
+     "合理的推論",
+     "沒有直說，但線索指向它，而且沒有別的解釋更合理"
+    ],
+    [
+     "推得太遠",
+     "有一點線索，但說得太滿：all, never, only"
+    ],
+    [
+     "沒有提到",
+     "找不到任何線索，只是聽起來合理"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "做推論題時，每一個選項都問：**是哪一句讓我這樣想？** 指得出句子，才可以留下。如果你的理由是「通常都是這樣」或「我自己也這樣」，那是你的經驗，不是文章的線索。"
+  },
+  {
+   "t": "think",
+   "q": "文章說：Only three of the thirty students raised their hands. 可以推論「大部分學生不喜歡這位老師」嗎？",
+   "a": "不行。可以確定的只有「大多數人沒有舉手」。原因可能是害羞、沒聽懂，或不知道答案。線索能支持**發生了什麼**，不一定能支持**為什麼**。"
+  },
+  {
+   "t": "text",
+   "md": "選項裡的字也會透露訊息。may、probably、some 說得比較保留，常常比較安全；always、never、everyone、the only 說得很滿，要有很強的證據才對。但這只是提醒，不是規則：文章真的說了 never，選項有 never 也可能是對的。"
+  },
+  {
+   "t": "text",
+   "md": "最後，不要把「先後」當成「因果」。店換了招牌，下個月客人變多，不一定是招牌的關係。文章沒有說原因時，選項替它補上原因，就是推得太遠。遇到兩個選項都像對的，選**需要補的東西比較少**的那一個，也就是離文章最近的那一個。"
+  }
+ ],
+ "example": {
+  "problem": "讀短文，判斷：「Leo 不常自己煮飯。」可以這樣推論嗎？",
+  "passage": "kitchen",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找線索：不知道鍋子放哪裡、打電話問媽媽水要放多少、鍋子上還貼著標價",
+    "why": "三個細節都和煮飯有關。"
+   },
+   {
+    "do": "往前走一步：常煮飯的人不會這樣",
+    "why": "線索指向同一個方向。"
+   },
+   {
+    "do": "說的是「不常」，沒有說「從來沒有」或「討厭」",
+    "why": "沒有說得太滿。"
+   }
+  ],
+  "answer": "可以，這是合理的推論。",
+  "check": "改成「Leo 討厭煮飯」就不行，因為他還邀請朋友來吃，看不出他的感覺。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "推論：「外面可能很冷。」短文有三個線索，和人身上的東西有關"
+   },
+   {
+    "do": "手套、紅紅的鼻子、進門先靠近爐火"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "can-infer",
+   "stem": "Mia came in, took off her gloves, and stood close to the fire. Her nose was red.\n\n從這兩句可以推論出哪一件事？",
+   "lang": "en",
+   "hints": [
+    "列出三個細節。",
+    "哪一個說法能同時解釋三個？",
+    "人為什麼會戴手套、靠近火？"
+   ],
+   "steps": [
+    {
+     "do": "手套、火、紅鼻子",
+     "why": "三個線索。"
+    },
+    {
+     "do": "都能解釋的是 **It was cold outside.**",
+     "why": "往前走一步就到。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "It was cold outside.",
+     "note": "手套、靠近火、鼻子紅，都指向天氣冷。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Mia had been crying.",
+     "note": "鼻子紅單獨看有可能，但解釋不了手套和火。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Mia does not like winter.",
+     "note": "沒有說她的感覺。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Mia lives alone.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "選了現實中正確、但文章沒說的選項",
+   "where": "用自己的知識代替文章",
+   "right": "問「是哪一句讓我這樣想？」",
+   "mistake": "not_stated"
+  },
+  {
+   "wrong": "文章說 some students，選了「學生都……」",
+   "where": "把「有些」變成「全部」",
+   "right": "看清楚範圍的字：some、many、all",
+   "mistake": "overreach"
+  },
+  {
+   "wrong": "B 發生在 A 之後，就說是 A 造成的",
+   "where": "把先後當成因果",
+   "right": "找 because、so 或其他說明原因的線索",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "每個選項都問「是哪一句讓我這樣想？」說不出句子，或說得太滿，就刪掉。",
+ "passages": {
+  "kitchen": {
+   "md": "Leo had invited six friends to dinner. At four o’clock he was opening one door after another, looking for a big pot. When he finally found one, the price was still on it. He called his mother. “How much water do I need for rice?” he asked. There was a long silence. “I will be there in ten minutes,” she said.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "shop": {
+   "md": "① Mr. Ko’s bookstore is on a quiet street, far from the station.\n② There is no sign outside, and the door is often half closed.\n③ Still, on Saturdays there is hardly room to stand.\n④ Some visitors come from cities two hours away.\n⑤ Mr. Ko remembers what each person bought last time and puts new books aside for them.\n⑥ When a large chain offered to buy the store, he smiled and went back to his reading.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "glacier": {
+   "md": "① Every summer since 1985, Dr. Berg has gone to the same place on a glacier in Norway and taken a photo.\n② In the first picture, the ice reaches a red cabin.\n③ In this year’s picture, the cabin stands alone on bare rock, and the ice is a white line far behind it.\n④ She used to walk from the cabin to the ice in five minutes.\n⑤ Now it takes her more than an hour.\n⑥ “I bring my students,” she says, “because numbers are easy to forget.”",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "job": {
+   "md": "① In a small study, forty people were asked to write down three good things that happened each day.\n② Another forty wrote about anything they liked.\n③ After four weeks, the first group said they felt happier than before.\n④ The second group felt about the same.\n⑤ The people who ran the study wrote that the results were interesting but that the groups were small and that no one was asked again later.\n⑥ Several newspapers reported the study under the title “Three Sentences a Day Will Change Your Life.”",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  }
+ },
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "kitchen",
+   "hints": [
+    "媽媽聽到問題以後的反應是什麼？",
+    "她沒有回答問題，而是決定做什麼？",
+    "為什麼她覺得需要親自來？"
+   ],
+   "steps": [
+    {
+     "do": "long silence，接著 I will be there",
+     "why": "兩個線索。"
+    },
+    {
+     "do": "表示 **Leo’s mother thinks he needs help.**",
+     "why": "往前一步就到。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "Leo’s mother is angry with his friends.",
+     "note": "沒有任何線索說她生氣。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "Leo’s mother thinks he needs help.",
+     "note": "她沉默很久，然後說馬上過來。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Leo’s friends are good cooks.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Leo’s mother lives in another country.",
+     "note": "她說十分鐘就到。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Leo 邀請了六個朋友。」\n\n這個說法是哪一種？",
+   "passage": "kitchen",
+   "hints": [
+    "先回文章找意思相同的句子。",
+    "看第一句。",
+    "人數和動作都對得上嗎？"
+   ],
+   "steps": [
+    {
+     "do": "第一句：Leo had invited six friends to dinner",
+     "why": "意思完全相同。"
+    },
+    {
+     "do": "所以是**文章直接說了**",
+     "why": "不需要推論。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "第一句：had invited six friends。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "不用推，第一句就寫了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "推得太遠了",
+     "note": "沒有多說任何東西。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "第一句就有。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Leo 的媽媽是餐廳的廚師。」\n\n這個說法是哪一種？",
+   "passage": "kitchen",
+   "hints": [
+    "找和「工作」有關的字。",
+    "她懂得煮飯，等於她的工作是廚師嗎？",
+    "文章有沒有任何一句說到她的職業？"
+   ],
+   "steps": [
+    {
+     "do": "文章只說她接電話、要過來",
+     "why": "沒有職業的線索。"
+    },
+    {
+     "do": "所以是**文章沒有提到**",
+     "why": "不能用想像補上。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "找不到這一句。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "會煮飯的媽媽很多，不表示是廚師。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "文章沒有提到",
+     "note": "沒有說她做什麼工作。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "推得太遠了",
+     "note": "沒有任何和工作有關的線索，連一點邊都沒有。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "can-infer",
+   "stem": "The plates were still on the table, and the soup was warm, but no one was in the house.\n\n可以推論出哪一件事？",
+   "lang": "en",
+   "hints": [
+    "哪一個細節和時間有關？",
+    "湯會一直是熱的嗎？",
+    "湯還沒涼，表示人什麼時候離開？"
+   ],
+   "steps": [
+    {
+     "do": "the soup was warm：剛煮好不久",
+     "why": "時間的線索。"
+    },
+    {
+     "do": "沒有人在，所以 **The people had left not long ago.**",
+     "why": "兩個線索合起來。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The people will never come back.",
+     "note": "沒有線索說他們不會回來。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "The people did not like the soup.",
+     "note": "沒有說他們的感覺。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "No one has lived there for years.",
+     "note": "有熱湯，不可能多年沒人住。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "The people had left not long ago.",
+     "note": "湯還是熱的，表示剛離開不久。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "judge-word",
+   "stem": "文章說：Some of the students in Class A walk to school.\n\n哪一個說法**推得太遠**？",
+   "lang": "en",
+   "hints": [
+    "圈出說範圍的字。",
+    "some 是「有些」。",
+    "哪一個把範圍變大了？"
+   ],
+   "steps": [
+    {
+     "do": "原句只說有些人",
+     "why": "範圍有限。"
+    },
+    {
+     "do": "說成全部的是 **All the students in Class A walk to school.**",
+     "why": "沒有證據。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "At least one student in Class A walks to school.",
+     "note": "some 表示至少有人，合理。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Walking is one way students in Class A get to school.",
+     "note": "和原句的意思相同。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "All the students in Class A walk to school.",
+     "note": "把 some 說成 all。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "There are students in Class A who go to school on foot.",
+     "note": "on foot 就是走路。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-support",
+   "stem": "哪一句最能支持這個推論？\n\n「這家書店很受歡迎。」",
+   "passage": "shop",
+   "hints": [
+    "受歡迎會看到什麼現象？",
+    "找說人很多的句子。",
+    "hardly room to stand 是什麼樣子？"
+   ],
+   "steps": [
+    {
+     "do": "①②反而像是沒有人會來",
+     "why": "不支持。"
+    },
+    {
+     "do": "說人很多的是**第③句**",
+     "why": "hardly room to stand：幾乎沒有地方站。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句說位置偏遠。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "這句說沒有招牌。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第③句",
+     "note": "星期六幾乎沒有地方站，表示人很多。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說他不想賣店。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "shop",
+   "hints": [
+    "找大公司出價的那一句。",
+    "他有沒有回答？做了什麼？",
+    "一個想賣店的人會這樣反應嗎？"
+   ],
+   "steps": [
+    {
+     "do": "smiled and went back to his reading：沒有興趣談",
+     "why": "動作是線索。"
+    },
+    {
+     "do": "所以 **Mr. Ko does not want to sell his store.**",
+     "why": "往前一步就到。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Mr. Ko needs money badly.",
+     "note": "需要錢就會考慮出價。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "The chain will open a store next door.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "Mr. Ko has never met the owner of the chain.",
+     "note": "沒有提到他們見過沒有。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Mr. Ko does not want to sell his store.",
+     "note": "有人出價，他笑一笑又回去看書。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Ko 先生很用心對待客人。」\n\n這個說法是哪一種？",
+   "passage": "shop",
+   "hints": [
+    "找他和客人之間的那一句。",
+    "他記得什麼？替客人做了什麼？",
+    "「用心」這個意思是寫出來的，還是要從動作往前走一步？"
+   ],
+   "steps": [
+    {
+     "do": "⑤：remembers what each person bought，puts new books aside for them",
+     "why": "兩個動作。"
+    },
+    {
+     "do": "沒有寫「用心」，但動作指向它，所以**可以推論出來**",
+     "why": "從動作推到態度。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "文章只寫他做了什麼，沒有直接寫「用心」。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "記得每個人買過什麼、替他們留新書，這些動作都指向用心。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "推得太遠了",
+     "note": "有兩個動作支持，而且沒有說得太滿。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "第⑤句就是線索。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Ko 先生的書店是全國最受歡迎的書店。」\n\n這個說法是哪一種？",
+   "passage": "shop",
+   "hints": [
+    "文章說生意好的線索是什麼？",
+    "說法裡有沒有很滿的字？",
+    "「客人多」能走到「全國最受歡迎」嗎？中間少了多少東西？"
+   ],
+   "steps": [
+    {
+     "do": "有一點線索：星期六擠滿人",
+     "why": "第③句。"
+    },
+    {
+     "do": "「全國最」沒有證據，所以是**推得太遠了**",
+     "why": "說得太滿。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "推得太遠了",
+     "note": "有「客人多」的線索，但「全國最」沒有證據。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "文章直接說了",
+     "note": "文章沒有拿它和別的書店比。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "可以推論出來",
+     "note": "一家店客人多，不等於贏過全國的書店。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "文章有提到客人多，所以不是完全沒有線索，而是說得太滿。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-support",
+   "stem": "哪一句最能支持這個推論？\n\n「這條冰河比以前短了很多。」",
+   "passage": "glacier",
+   "hints": [
+    "要說「變短」，需要和以前比。",
+    "找說現在樣子的句子。",
+    "小屋現在站在什麼地方？冰在哪裡？"
+   ],
+   "steps": [
+    {
+     "do": "第②句是以前：冰碰到小屋",
+     "why": "比較的起點。"
+    },
+    {
+     "do": "**第③句**是現在：冰退到遠處",
+     "why": "兩張一比，就知道變短了。",
+     "skill": "f.en.comparison"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句只說她每年拍照。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "這句只說第一張照片的樣子，還沒有比較。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第③句",
+     "note": "以前碰到小屋的冰，現在只是遠遠一條白線。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說她為什麼帶學生去。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "glacier",
+   "hints": [
+    "看最後一句她說的話。",
+    "她為什麼不只給學生看數字？",
+    "帶學生到現場，學生會得到什麼？"
+   ],
+   "steps": [
+    {
+     "do": "because numbers are easy to forget：數字不夠有力",
+     "why": "原因。"
+    },
+    {
+     "do": "所以帶他們親眼看，表示 **Dr. Berg thinks seeing the place is more powerful than reading about it.**",
+     "why": "往前一步。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Dr. Berg’s students are bad at math.",
+     "note": "numbers are easy to forget 說的是一般人，不是學生的能力。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Dr. Berg will stop taking photos next year.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "The cabin was built on ice.",
+     "note": "以前冰「碰到」小屋，現在露出岩石，沒有說建在冰上。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Dr. Berg thinks seeing the place is more powerful than reading about it.",
+     "note": "她帶學生去，因為數字容易忘記。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Berg 博士走到冰河要花的時間變長了。」\n\n這個說法是哪一種？",
+   "passage": "glacier",
+   "hints": [
+    "找有時間的句子。",
+    "以前多久？現在多久？",
+    "兩個數字都寫在文章裡嗎？"
+   ],
+   "steps": [
+    {
+     "do": "④：five minutes；⑤：more than an hour",
+     "why": "兩個時間都寫出來。"
+    },
+    {
+     "do": "所以是**文章直接說了**",
+     "why": "只是把兩句合起來說。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "可以推論出來",
+     "note": "兩個時間都寫出來了，不需要推。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "文章直接說了",
+     "note": "④說以前五分鐘，⑤說現在超過一小時。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "推得太遠了",
+     "note": "沒有多說任何東西。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "④⑤就在說這件事。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「再過十年，這條冰河就會完全消失。」\n\n這個說法是哪一種？",
+   "passage": "glacier",
+   "hints": [
+    "文章說的是過去到現在，還是未來？",
+    "「十年」這個數字從哪裡來？",
+    "有線索說冰變少，但能不能走到這麼遠？"
+   ],
+   "steps": [
+    {
+     "do": "線索：冰從小屋退到遠處",
+     "why": "說的是到現在為止。"
+    },
+    {
+     "do": "「十年」「完全」沒有根據，所以是**推得太遠了**",
+     "why": "不能替文章加上數字。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "推得太遠了",
+     "note": "有「冰在退」的線索，但「十年」和「完全」都沒有證據。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "文章直接說了",
+     "note": "沒有說未來會怎樣。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "可以推論出來",
+     "note": "知道冰在變少，不能算出哪一年消失。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "有冰在減少的線索，所以是說得太滿，不是毫無線索。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "shop",
+   "hints": [
+    "店在哪裡？有沒有招牌？",
+    "這樣的店，路過的人會發現嗎？",
+    "by chance 是「碰巧」。"
+   ],
+   "steps": [
+    {
+     "do": "①②：偏遠、沒招牌、門半掩",
+     "why": "不容易碰巧看到。"
+    },
+    {
+     "do": "④：有人從兩小時外來，所以 **Many visitors probably do not find the store by chance.**",
+     "why": "他們是特地來的。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Visitors come because the books are cheap.",
+     "note": "沒有提到價錢。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "The store is closed on Sundays.",
+     "note": "只說星期六人多。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "Many visitors probably do not find the store by chance.",
+     "note": "街上安靜、沒有招牌，客人卻從很遠來。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Every visitor buys at least two books.",
+     "note": "沒有提到買幾本。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "can-infer",
+   "stem": "Emma read the letter twice, folded it carefully, and put it in the box where she kept her grandmother’s ring.\n\n可以推論出哪一件事？",
+   "lang": "en",
+   "hints": [
+    "列出她做的三個動作。",
+    "人會怎樣對待不重要的信？",
+    "戒指屬於誰，不等於信是誰寫的。"
+   ],
+   "steps": [
+    {
+     "do": "讀兩次、小心摺、放進收藏戒指的盒子",
+     "why": "三個線索方向相同。"
+    },
+    {
+     "do": "所以 **The letter is important to Emma.**",
+     "why": "沒有說是誰寫的。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The letter was written by her grandmother.",
+     "note": "戒指是奶奶的，信不一定是。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "The letter brought bad news.",
+     "note": "沒有說信的內容。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "The letter is important to Emma.",
+     "note": "讀兩次、小心摺好、和戒指放在一起。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Emma plans to sell the ring.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-word",
+   "stem": "文章說：After the town built a new park, fewer people were sick that winter.\n\n哪一個說法是文章**直接支持**的？",
+   "lang": "en",
+   "hints": [
+    "文章有沒有說「因為」？",
+    "After 只說什麼？",
+    "選沒有多加東西的那一個。"
+   ],
+   "steps": [
+    {
+     "do": "After 說的是先後",
+     "why": "不是原因。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "只重說原意的是 **Fewer people were sick in the winter after the park was built.**",
+     "why": "其他三個多加了原因，或把範圍說得太大。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Fewer people were sick in the winter after the park was built.",
+     "note": "只說先後，沒有加上原因。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The park made people healthy.",
+     "note": "把先後當成因果。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "People got sick because there was no park before.",
+     "note": "也是替文章加上原因。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "If a town has a park, no one will be sick.",
+     "note": "從一個小鎮推到所有的，而且說 no one。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "job",
+   "hints": [
+    "研究者怎麼說自己的結果？看第⑤句。",
+    "報紙的標題用了什麼很滿的字？",
+    "兩種口氣放在一起，研究者會怎麼看那個標題？"
+   ],
+   "steps": [
+    {
+     "do": "⑤：有趣，但人數少、後來沒有再問",
+     "why": "研究者很小心。"
+    },
+    {
+     "do": "⑥：Will Change Your Life，說得太滿，所以 **The writers of the study would probably say the newspaper title goes too far.**",
+     "why": "probably 也保留了空間。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "The writers of the study wrote the newspaper title.",
+     "note": "標題是報紙寫的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "The writers of the study would probably say the newspaper title goes too far.",
+     "note": "⑤說他們自己很保留，⑥的標題卻說得很滿。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Writing three sentences a day will change anyone’s life.",
+     "note": "這正是標題說得太滿的地方。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "The second group did not write anything.",
+     "note": "②說他們寫喜歡的東西。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「每天寫三件好事的那一組，四個星期後覺得比以前快樂。」\n\n這個說法是哪一種？",
+   "passage": "job",
+   "hints": [
+    "找第一組的結果。",
+    "時間、對象、感覺都對得上嗎？",
+    "說法裡有沒有多加「因為」或「永遠」？"
+   ],
+   "steps": [
+    {
+     "do": "第③句：After four weeks, the first group said they felt happier",
+     "why": "三個部分都相同。"
+    },
+    {
+     "do": "所以是**文章直接說了**",
+     "why": "沒有加東西。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "可以推論出來",
+     "note": "不用推，第③句寫了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "推得太遠了",
+     "note": "沒有說原因，也沒有說所有人。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "文章沒有提到",
+     "note": "第③句就有。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "文章直接說了",
+     "note": "第③句。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「第一組的人年紀比第二組大。」\n\n這個說法是哪一種？",
+   "passage": "job",
+   "hints": [
+    "文章說了兩組的哪些事？列出來。",
+    "清單裡有沒有年紀？",
+    "「推得太遠」至少要有一點線索，這裡有嗎？"
+   ],
+   "steps": [
+    {
+     "do": "文章說的是人數、寫的內容、四週後的感覺",
+     "why": "①到④。"
+    },
+    {
+     "do": "沒有任何和年紀有關的字，所以是**文章沒有提到**",
+     "why": "不能自己補上。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "找不到說年紀的句子。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "寫好事、覺得快樂，都看不出年紀。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "推得太遠了",
+     "note": "推得太遠是有一點線索；這裡連一點和年紀有關的線索都沒有。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "全文只說人數、寫什麼和感覺，沒有說年紀。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-support",
+   "stem": "哪一句最能支持這個推論？\n\n「研究者自己也認為，還不能下很肯定的結論。」",
+   "passage": "job",
+   "hints": [
+    "要找研究者說的話，不是報紙說的。",
+    "「還不能肯定」常會用 but 帶出限制。",
+    "哪一句說出兩個限制？"
+   ],
+   "steps": [
+    {
+     "do": "The people who ran the study 就是研究者",
+     "why": "確認是誰說的。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "在**第⑤句**，but 後面說了兩個限制",
+     "why": "小心的口氣。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第③句",
+     "note": "這句說第一組的結果。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第④句",
+     "note": "這句說第二組的結果。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第⑤句",
+     "note": "說結果有趣，但是人數少，後來也沒有再問。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說報紙怎麼報導，不是研究者。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "glacier",
+   "hints": [
+    "第①句說她每年去哪裡拍？",
+    "如果每年換地方，兩張照片能比嗎？",
+    "小屋在照片裡有什麼用？"
+   ],
+   "steps": [
+    {
+     "do": "the same place 是重要的線索",
+     "why": "第①句。"
+    },
+    {
+     "do": "小屋不動，冰的位置就能比，所以 **The photos are useful because they were taken from the same place each year.**",
+     "why": "合理的一步。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "The photos are useful because they were taken from the same place each year.",
+     "note": "同一個地方，才能比較出變化。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The photos are useful because Dr. Berg is a famous artist.",
+     "note": "沒有說她是藝術家。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "No one else has ever studied the glacier.",
+     "note": "只說她每年去，沒有說別人沒去。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "Dr. Berg paints the cabin red every year.",
+     "note": "只說小屋是紅色的。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 22,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "missing-link",
+   "stem": "有人說：「Ko 先生拒絕賣店，表示他不在乎客人。」\n\n這個推論的問題是什麼？",
+   "passage": "shop",
+   "hints": [
+    "找說他怎麼對待客人的句子。",
+    "他替客人做了什麼？",
+    "一個不在乎客人的人會這樣做嗎？"
+   ],
+   "steps": [
+    {
+     "do": "⑤：remembers what each person bought，puts new books aside",
+     "why": "他很在乎。",
+     "skill": "f.en.locate-detail"
+    },
+    {
+     "do": "所以這個推論**和第⑤句的線索相反**",
+     "why": "推論不能和文章衝突。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "沒有問題，文章直接說了",
+     "note": "文章沒有說他不在乎。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "文章沒有提到客人",
+     "note": "③④⑤都提到客人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "和第⑤句的線索相反",
+     "note": "他記得每個人買了什麼，還替他們留書。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到有人想買店",
+     "note": "⑥就說了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "job",
+   "hints": [
+    "標題說了什麼？少說了什麼？",
+    "研究的限制寫在哪一句？",
+    "只看標題的人，看得到那些限制嗎？"
+   ],
+   "steps": [
+    {
+     "do": "標題：Will Change Your Life，沒有提人數",
+     "why": "⑥。"
+    },
+    {
+     "do": "限制在⑤，所以 **Readers who saw only the title might not know how small the study was.**",
+     "why": "might 說得保留。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "All newspapers report studies in the wrong way.",
+     "note": "只說有幾家報紙，不是全部。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "Readers who saw only the title might not know how small the study was.",
+     "note": "標題沒有說人數，限制只在研究者的文章裡。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "The first group had been unhappier than the second before the study.",
+     "note": "沒有說兩組一開始的差別。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Forty people wrote to the newspapers.",
+     "note": "四十是每組的人數。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「Berg 博士希望學生記得冰河的改變。」\n\n這個說法是哪一種？",
+   "passage": "glacier",
+   "hints": [
+    "看第⑥句引號裡的話。",
+    "她怕學生怎樣，所以帶他們去？",
+    "這個意思是寫出來的，還是要自己往前走一步？"
+   ],
+   "steps": [
+    {
+     "do": "numbers are easy to forget：擔心忘記",
+     "why": "線索。"
+    },
+    {
+     "do": "反過來就是希望記得，所以**可以推論出來**",
+     "why": "只走了一步。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "她只說數字容易忘，沒有直接說希望學生記得。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "推得太遠了",
+     "note": "她親口說了理由，離這個說法只有一步。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "可以推論出來",
+     "note": "她帶學生去，理由是「數字容易忘記」，表示她想讓他們記得。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "第⑥句就是線索。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "can-infer",
+   "stem": "When the results were read out, Kevin clapped with everyone else. He shook the winner’s hand and said all the right things. On the way home, he did not turn on the radio, and he drove past his own street without noticing.\n\n可以推論出哪一件事？",
+   "lang": "en",
+   "hints": [
+    "比較他在會場和在車上的樣子。",
+    "開車經過自己家那條街都沒發現，心裡在想什麼？",
+    "表面和心裡一樣嗎？"
+   ],
+   "steps": [
+    {
+     "do": "會場：鼓掌、握手；車上：安靜、開過頭",
+     "why": "前後不同。"
+    },
+    {
+     "do": "表面沒事，心裡難過，所以 **Kevin was more upset than he showed.**",
+     "why": "同時解釋了兩邊。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Kevin was happy that he had won.",
+     "note": "他和得獎的人握手，表示得獎的是別人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Kevin was more upset than he showed.",
+     "note": "表面祝賀，回家路上卻心不在焉。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Kevin did not know the way home.",
+     "note": "開過頭是因為沒注意，不是不認識路。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Kevin will never enter a contest again.",
+     "note": "沒有線索說以後的事。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 26,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "judge-word",
+   "stem": "文章說：Most of the birds we counted were found near water, though a few lived in dry fields.\n\n哪一個說法**可以推論**？",
+   "lang": "en",
+   "hints": [
+    "Most 和 a few 各說了什麼？",
+    "看選項裡說範圍的字：cannot、other countries、many。",
+    "哪一個沒有超出文章數到的鳥？"
+   ],
+   "steps": [
+    {
+     "do": "多數在水邊，少數在乾地",
+     "why": "不能說「一定要有水」。"
+    },
+    {
+     "do": "說得剛好的是 **Water seems to be important to many of these birds.**",
+     "why": "seems 和 many 都保留了空間。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "These birds cannot live without a lake.",
+     "note": "有些住在乾的田裡。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Birds in other countries also live near water.",
+     "note": "只說數到的這些鳥。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "The dry fields used to be lakes.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Water seems to be important to many of these birds.",
+     "note": "most 在水邊，用 seems 和 many，說得剛好。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "can-infer",
+   "stem": "The boy looked at the clock again. He put his bag on his desk and began to count the minutes until the bell.\n\n可以推論出哪一件事？",
+   "lang": "en",
+   "hints": [
+    "他做了哪三件事？",
+    "數著分鐘在等什麼？",
+    "鐘響了會怎樣？"
+   ],
+   "steps": [
+    {
+     "do": "看鐘、收書包、等鐘聲",
+     "why": "三個線索。"
+    },
+    {
+     "do": "所以 **The boy wanted the class to end.**",
+     "why": "三個都能解釋。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The boy wanted the class to end.",
+     "note": "一直看時鐘、收好書包、等鐘聲。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The boy was late for school.",
+     "note": "他已經在教室裡了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "The boy’s clock was broken.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "The boy failed a test.",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「有些客人住在別的城市。」\n\n這個說法是哪一種？",
+   "passage": "shop",
+   "hints": [
+    "找有 cities 的句子。",
+    "範圍的字是 some，說法也是「有些」。",
+    "需要自己往前走一步嗎？"
+   ],
+   "steps": [
+    {
+     "do": "第④句：Some visitors come from cities two hours away",
+     "why": "意思相同。"
+    },
+    {
+     "do": "所以是**文章直接說了**",
+     "why": "範圍也一樣。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "第④句：from cities two hours away。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "第④句直接寫了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "推得太遠了",
+     "note": "只說「有些」，和文章相同。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "文章沒有提到",
+     "note": "第④句就有。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "judge-claim",
+   "stem": "有人讀完說：「只要每天寫三件好事，任何人都會變快樂。」\n\n這個說法是哪一種？",
+   "passage": "job",
+   "hints": [
+    "研究裡有幾個人？多久？",
+    "說法裡有哪些很滿的字？",
+    "四十個人的結果，可以說到所有人嗎？"
+   ],
+   "steps": [
+    {
+     "do": "線索：第一組覺得比較快樂",
+     "why": "③。"
+    },
+    {
+     "do": "「任何人都會」超過了證據，所以是**推得太遠了**",
+     "why": "研究者自己也很保留。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "文章直接說了",
+     "note": "這是報紙標題的口氣，研究沒有這樣說。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "可以推論出來",
+     "note": "只有四十個人、四個星期，不能說任何人。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "文章沒有提到",
+     "note": "第③句有相關的線索，問題是說得太滿。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "推得太遠了",
+     "note": "有第一組變快樂的線索，但「任何人」「都會」沒有證據。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "can-infer",
+   "stem": "從短文可以推論出哪一件事？",
+   "lang": "en",
+   "passage": "kitchen",
+   "hints": [
+    "鍋子上還有什麼東西？",
+    "用過、洗過的鍋子，還會有它嗎？",
+    "小心：知道沒用過，不等於知道什麼時候買的。"
+   ],
+   "steps": [
+    {
+     "do": "the price was still on it",
+     "why": "線索。"
+    },
+    {
+     "do": "用過就會拿掉，所以 **Leo has probably never used the big pot before.**",
+     "why": "probably 說得剛好。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "Leo bought the pot that morning.",
+     "note": "只知道標價還在，不知道什麼時候買的。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "Leo has probably never used the big pot before.",
+     "note": "標價還在上面。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Leo’s mother gave him the pot.",
+     "note": "沒有說是誰買的。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "The pot is too small for six people.",
+     "note": "他找的是大鍋，也沒有說不夠大。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "bf75bf769dc38e36"
+ }
+}

@@ -1,0 +1,1773 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.clause-split",
+ "version": 1,
+ "goal": "把長句拆成骨架和補充，讀懂它主要在說什麼",
+ "used_in": "閱讀測驗後半的文章，一句常有二十多個字；會拆句子才讀得下去。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "長句不是難句，它只是**一個短句掛了很多補充**。先把短句找出來，知道「誰怎麼了」，再一塊一塊把補充加回去。一開始就從頭翻到尾，常常翻到後面就忘了前面。"
+  },
+  {
+   "t": "table",
+   "caption": "看到這些字，就是一塊補充的開頭",
+   "head": [
+    "開頭的字",
+    "這一塊在說"
+   ],
+   "rows": [
+    [
+     "who, which, that（名詞後面）",
+     "是哪一個、什麼樣的"
+    ],
+    [
+     "-ing、過去分詞（名詞後面）",
+     "是哪一個、什麼樣的"
+    ],
+    [
+     "in, of, with, from …",
+     "哪裡、什麼時候、誰的"
+    ],
+    [
+     "when, because, although, if",
+     "時間、原因、相反、條件"
+    ],
+    [
+     "兩個逗號中間",
+     "補充說明，可以先跳過"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "拆的順序是：先圈出補充的開頭，再看它到哪裡結束，用括號包起來；剩下的就是骨架，裡面有**一個主詞、一個主要動詞**。如果剩下兩個動詞，表示還有一塊沒有包好。"
+  },
+  {
+   "t": "think",
+   "q": "The boy [who sat behind me] [in math class] is now a doctor. 骨架是什麼？",
+   "a": "把兩塊括號拿掉，剩下 **The boy is now a doctor**。說的是「那個男孩現在是醫生」，「數學課坐我後面」只是告訴你是哪一個男孩。"
+  },
+  {
+   "t": "text",
+   "md": "有些子句不是補充，而是骨架的一部分，不能拿掉。Scientists found **that the ice was melting**. 如果拿掉 that 那一塊，就不知道發現了什麼。判斷的方法：前面的動詞後面還少一個東西時，那一塊就是必要的。"
+  },
+  {
+   "t": "text",
+   "md": "讀懂骨架以後，再問每一塊補充**說明的是誰**。它多半說明緊接在前面的字，但不一定。最後用自己的話說一次整句的意思；說得出來，才算讀懂。一次讀一塊，速度反而比較快，也不需要把每個字都翻成中文。"
+  }
+ ],
+ "example": {
+  "problem": "拆開這一句：The old woman who sells flowers near the station has given free roses to nurses since her husband died.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "圈開頭：**who** … near the station；**since** …",
+    "why": "一塊說明是哪個老婦人，一塊說從何時開始。",
+    "skill": "f.en.relative"
+   },
+   {
+    "do": "包起來，剩下 **The old woman has given free roses to nurses**",
+    "why": "一個主詞，一個主要動詞。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "補回去：在車站旁賣花的；從她丈夫過世以後",
+    "why": "每一塊只回答一個問題。"
+   }
+  ],
+  "answer": "那位老婦人（在車站旁賣花）從丈夫過世後，就送免費的玫瑰給護理師。",
+  "check": "只讀骨架：老婦人送玫瑰給護理師，意思完整。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The bag that my father bought in Japan is too small for my books."
+   },
+   {
+    "do": "補充從 that 開始，包到 Japan 為止"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "find-core",
+   "stem": "The bag [that my father bought in Japan] is too small for my books.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "先不要讀括號裡的字。",
+    "括號前面是主詞，括號後面是動詞。",
+    "什麼東西太小？"
+   ],
+   "steps": [
+    {
+     "do": "拿掉括號：The bag is too small for my books",
+     "why": "括號只說明是哪一個包包。"
+    },
+    {
+     "do": "骨架是 **The bag is too small.**",
+     "why": "for my books 也是補充。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The bag is too small.",
+     "note": "拿掉括號後的主詞和動詞。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "My father bought Japan.",
+     "note": "這是把補充裡的字亂接。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The bag bought in Japan.",
+     "note": "包包不會自己買東西，而且少了主要動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "My father is too small.",
+     "note": "主詞接錯了；太小的是包包。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "從第一個字一路翻到最後一個字",
+   "where": "翻到後面就忘了主詞是誰",
+   "right": "先找主詞和主要動詞，再補其他的",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "看到離動詞最近的名詞，就當成主詞",
+   "where": "那個名詞常在補充裡",
+   "right": "先把補充包起來，再找主詞",
+   "mistake": "grammar",
+   "skill": "f.en.agreement"
+  }
+ ],
+ "recall": "圈出補充的開頭，包起來，剩下一個主詞和一個主要動詞，再把補充一塊一塊加回去。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-core",
+   "stem": "The man in the black coat with two large bags is waiting for a taxi.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "圈出介系詞 in 和 with。",
+    "包起兩塊以後，主詞剩下誰？",
+    "等車的是人，不是衣服或袋子。"
+   ],
+   "steps": [
+    {
+     "do": "包起 in the black coat 和 with two large bags",
+     "why": "兩塊都說明是哪個男人。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "剩下 **The man is waiting for a taxi.**",
+     "why": "一個主詞、一個動詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The man is waiting for a taxi.",
+     "note": "in 和 with 帶的兩塊都是補充。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The coat is waiting for a taxi.",
+     "note": "coat 在 in 後面，是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The man has a black taxi.",
+     "note": "black 說的是外套，不是計程車。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Two large bags are waiting.",
+     "note": "bags 在 with 後面，是補充。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-core",
+   "stem": "When the bell rang, the students closed their books and ran outside.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "When 帶的一塊到哪裡結束？",
+    "看逗號。",
+    "逗號後面的主詞是誰？他們做了兩件什麼事？"
+   ],
+   "steps": [
+    {
+     "do": "包起 When the bell rang",
+     "why": "只說什麼時候。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "剩下 **The students closed their books and ran outside.**",
+     "why": "and 接起同一群人的兩個動作。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The bell closed the books.",
+     "note": "鐘在 When 那一塊裡，不是整句的主詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The bell ran outside.",
+     "note": "跑出去的是學生。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The students rang the bell.",
+     "note": "沒有說是誰打鐘。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The students closed their books and ran outside.",
+     "note": "When 帶的一塊只說時間。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-end",
+   "stem": "The cookies that my grandmother makes every winter taste of ginger.\n\n補充從 that 開始，到哪一個字結束？",
+   "lang": "en",
+   "hints": [
+    "補充裡已經有一個動詞 makes。",
+    "再往後找第二個動詞。",
+    "第二個動詞的前一個字，就是結束的地方。"
+   ],
+   "steps": [
+    {
+     "do": "補充：my grandmother makes … ；第二個動詞是 taste",
+     "why": "第二個動詞屬於整句。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "所以補充到 **winter** 為止",
+     "why": "剩下 The cookies taste of ginger."
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "grandmother",
+     "note": "還沒說完她做什麼。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "makes",
+     "note": "every winter 也說明她什麼時候做，還在同一塊。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "winter",
+     "note": "下一個字 taste 是整句的主要動詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "ginger",
+     "note": "taste of ginger 是整句要說的事，不在補充裡。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "what-describes",
+   "stem": "My cousin met a singer from Brazil at the airport.\n\nfrom Brazil 說明的是哪一個字？",
+   "lang": "en",
+   "hints": [
+    "看這一塊緊接在哪個字後面。",
+    "來自巴西的是誰？",
+    "把它移走，哪一個名詞的資訊會變少？"
+   ],
+   "steps": [
+    {
+     "do": "from Brazil 緊接在 a singer 後面",
+     "why": "補充多半說明前面的字。"
+    },
+    {
+     "do": "來自巴西的是 **singer**",
+     "why": "「一位來自巴西的歌手」。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "cousin",
+     "note": "中間隔了動詞，說明的不是她或他。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "singer",
+     "note": "緊接在前面，說明是哪裡來的歌手。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "airport",
+     "note": "說機場的是 at 那一塊。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "met",
+     "note": "不是說明怎麼見面。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "what-describes",
+   "stem": "The letter written by my grandfather is in this box.\n\nwritten by my grandfather 說明的是什麼？",
+   "lang": "en",
+   "hints": [
+    "這一塊緊接在什麼後面？",
+    "「被爺爺寫的」是什麼東西？",
+    "人會寫信，箱子不會。"
+   ],
+   "steps": [
+    {
+     "do": "written 是「被寫的」",
+     "why": "說明前面的名詞。",
+     "skill": "f.en.participle"
+    },
+    {
+     "do": "被寫的是 **The letter**",
+     "why": "骨架是 The letter is in this box."
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The letter",
+     "note": "說明是哪一封信：爺爺寫的那封。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "my grandfather",
+     "note": "他是寫信的人，本身就在這一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "this box",
+     "note": "箱子說的是信在哪裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "is",
+     "note": "這是主要動詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "meaning",
+   "stem": "The girl whose brother plays in the band is my best friend.\n\n我最好的朋友是誰？",
+   "hints": [
+    "包起 whose 帶的那一塊。",
+    "剩下的主詞是誰？",
+    "is 的前面，誰才是真正的主詞？"
+   ],
+   "steps": [
+    {
+     "do": "包起 whose brother plays in the band",
+     "why": "說明是哪一個女孩。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "剩下 The girl is my best friend，所以是**那個女孩**",
+     "why": "主詞是她，不是她的兄弟。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "在樂團的兄弟",
+     "note": "brother 只在 whose 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "那個女孩",
+     "note": "骨架是 The girl is my best friend.",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "整個樂團",
+     "note": "the band 只是他參加的樂團。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "句子沒有說",
+     "note": "骨架直接說了。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "The students who had read the story before the class started asked the most interesting questions.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "句中有三個動詞：read、started、asked。",
+    "who 和 before 各帶了一塊，裡面各有一個動詞。",
+    "包起兩塊以後，剩下哪一個動詞？"
+   ],
+   "steps": [
+    {
+     "do": "who had read the story 說明是哪些學生；before the class started 說什麼時候讀",
+     "why": "兩塊相連，一起包起來。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "剩下 **The students asked the most interesting questions.**",
+     "why": "第三個動詞才是主要動詞。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The class started the questions.",
+     "note": "class started 在 before 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The students started the class.",
+     "note": "開始的是課，不是學生開始它。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The students asked the most interesting questions.",
+     "note": "主要動詞是 asked。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The story asked questions.",
+     "note": "故事在 who 那一塊裡。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "Although the island is only two hours away by boat, few people living in the city have ever been there.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "先跳到逗號後面。",
+    "living in the city 說明哪些人。",
+    "few 是多還是少？"
+   ],
+   "steps": [
+    {
+     "do": "逗號前是相反的情況，先包起來",
+     "why": "Although 帶的一塊。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "再包起 living in the city，剩下 **Few people have ever been there.**",
+     "why": "很少人去過。",
+     "skill": "f.en.participle"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The island is few people.",
+     "note": "把兩塊亂接了。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The city has been there.",
+     "note": "city 在 living in 後面，是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "Many people have been there.",
+     "note": "few 是「很少」，不是很多。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "Few people have ever been there.",
+     "note": "Although 一塊和 living 一塊都是補充。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "The company that my uncle started in a small garage thirty years ago now sells its machines in twelve countries.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "that 帶的一塊說明是哪一家公司。",
+    "這一塊在 thirty years ago 結束。",
+    "now 後面的動詞是主要動詞。"
+   ],
+   "steps": [
+    {
+     "do": "包起 that … thirty years ago",
+     "why": "時間 ago 說的是創業的時候。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "剩下 **The company sells its machines in twelve countries.**",
+     "why": "now 和 ago 對比。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "My uncle sells a small garage.",
+     "note": "叔叔和車庫都在 that 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The company sells its machines in twelve countries.",
+     "note": "主要動詞是 sells。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "The garage started a company.",
+     "note": "開公司的是叔叔。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The machines sell twelve countries.",
+     "note": "賣東西的是公司，國家是賣到的地方。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "needed-part",
+   "stem": "The teacher told us that the test had been moved to Friday.\n\n哪一個說法正確？",
+   "hints": [
+    "把 that 那一塊拿掉，讀剩下的部分。",
+    "The teacher told us … 說完了嗎？",
+    "動詞後面少了內容，那一塊就是必要的。"
+   ],
+   "steps": [
+    {
+     "do": "拿掉後剩下 The teacher told us",
+     "why": "不知道說了什麼。"
+    },
+    {
+     "do": "所以 **that 帶的一塊不能拿掉，它是老師說的內容。**",
+     "why": "名詞子句是骨架的一部分。",
+     "skill": "f.en.noun-clause"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "that 帶的一塊可以拿掉，它只說明是哪一位老師。",
+     "note": "它沒有緊接在 teacher 後面，說的也不是老師。",
+     "mistake": "grammar",
+     "skill": "f.en.noun-clause"
+    },
+    {
+     "key": "B",
+     "text": "that 帶的一塊可以拿掉，它說明 us。",
+     "note": "它沒有說明我們是誰。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "C",
+     "text": "整句的主要動詞是 had been moved。",
+     "note": "那是 that 裡面的動詞；主要動詞是 told。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "that 帶的一塊不能拿掉，它是老師說的內容。",
+     "note": "told us 後面還少「說了什麼」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "meaning",
+   "stem": "The book that changed the way my mother thought about food was written by a farmer.\n\n下面哪一個意思正確？",
+   "hints": [
+    "先找骨架：主要動詞是哪一個？",
+    "that 帶的一塊到 food 為止。",
+    "誰寫的？書改變了什麼？"
+   ],
+   "steps": [
+    {
+     "do": "骨架：The book was written by a farmer",
+     "why": "by 後面是寫的人。",
+     "skill": "f.en.passive"
+    },
+    {
+     "do": "加回補充，整句是**一位農夫寫了一本書，這本書改變了我媽媽對食物的看法。**",
+     "why": "that 指書。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "我媽媽寫了一本關於農夫的書。",
+     "note": "寫書的是農夫。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "一位農夫改變了書的內容。",
+     "note": "改變的是媽媽的看法。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "一位農夫寫了一本書，這本書改變了我媽媽對食物的看法。",
+     "note": "骨架是「書是農夫寫的」。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "我媽媽的食物改變了一位農夫。",
+     "note": "主詞和受詞都接錯了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 12,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "what-describes",
+   "stem": "We visited a museum in Tokyo that shows how trains have changed.\n\nthat 帶的一塊說明的是什麼？",
+   "lang": "en",
+   "hints": [
+    "that 前面有兩個名詞。",
+    "「展示火車怎麼改變」的，會是哪一個？",
+    "離得最近的不一定對。"
+   ],
+   "steps": [
+    {
+     "do": "候選：a museum、Tokyo",
+     "why": "兩個都在前面。"
+    },
+    {
+     "do": "會展示東西的是 **a museum**",
+     "why": "in Tokyo 只是插在中間。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "a museum",
+     "note": "展示火車變化的是博物館。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Tokyo",
+     "note": "離得最近，但展示東西的不是一座城市。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "trains",
+     "note": "火車在這一塊裡面。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "We",
+     "note": "動詞 shows 有 s，主詞是單數的東西。",
+     "mistake": "grammar",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "The fish caught by the men who live in this village are sent to restaurants in the city every morning.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "caught by … 說明是哪些魚。",
+    "who live in this village 又說明是哪些人。",
+    "兩層都包起來，剩下的動詞是哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "包起 caught by the men who live in this village",
+     "why": "一塊裡面還有一塊。",
+     "skill": "f.en.participle"
+    },
+    {
+     "do": "剩下 **The fish are sent to restaurants.**",
+     "why": "後面的地點和時間也是補充。",
+     "skill": "f.en.passive"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The men are sent to restaurants.",
+     "note": "men 在 by 後面，是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The men live in restaurants.",
+     "note": "他們住在村子裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The fish are sent to restaurants.",
+     "note": "主要動詞是 are sent。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The village catches the fish.",
+     "note": "抓魚的是那些人，不是村子。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "If the weather is good, the children from the two schools will plant trees along the river next Saturday.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "先包起 If 那一塊。",
+    "再包起 from、along 和時間。",
+    "種樹的是誰？"
+   ],
+   "steps": [
+    {
+     "do": "包起 If the weather is good",
+     "why": "條件。",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "do": "包起 from the two schools、along the river、next Saturday，剩下 **The children will plant trees.**",
+     "why": "誰、做什麼。",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The weather will plant trees.",
+     "note": "天氣在 If 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The children will plant trees.",
+     "note": "其他都是條件、地點和時間。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "The two schools are trees.",
+     "note": "學校在 from 後面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The river will plant trees.",
+     "note": "河在 along 後面，是地點。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-end",
+   "stem": "The road built by the farmers in the 1950s is still used by trucks today.\n\n說明 The road 的那一塊，到哪裡結束？",
+   "lang": "en",
+   "hints": [
+    "built 是「被蓋的」，從它開始是補充。",
+    "補充裡有誰蓋的、什麼時候蓋的。",
+    "看到 is 就要停下來。"
+   ],
+   "steps": [
+    {
+     "do": "built by the farmers in the 1950s：誰蓋的、何時蓋的",
+     "why": "兩個都說明蓋路這件事。",
+     "skill": "f.en.participle"
+    },
+    {
+     "do": "is 之前結束，所以到 **1950s**",
+     "why": "骨架是 The road is still used."
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "farmers",
+     "note": "in the 1950s 說的是什麼時候蓋的，還在同一塊。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "trucks",
+     "note": "by trucks 說的是現在誰在用。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "today",
+     "note": "today 說的是現在，和 still used 一起。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "1950s",
+     "note": "下一個字 is 是主要動詞的開頭。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "meaning",
+   "stem": "My sister, together with the neighbor’s dog, waited for the bus that never came.\n\n下面哪一個意思正確？",
+   "hints": [
+    "兩個逗號中間先跳過。",
+    "骨架是誰做了什麼？",
+    "that never came 緊接在哪個字後面？"
+   ],
+   "steps": [
+    {
+     "do": "骨架：My sister waited for the bus",
+     "why": "逗號中間是補充。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "加回去：**我姊姊帶著鄰居的狗等車，但車一直沒來。**",
+     "why": "that 說明 the bus。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "我姊姊帶著鄰居的狗等車，但車一直沒來。",
+     "note": "主詞是姊姊；that never came 說明公車。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "鄰居帶著狗，等我姊姊的車。",
+     "note": "等的人是姊姊。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "我姊姊等到了公車，和狗一起上車。",
+     "note": "never came 表示車沒來。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "狗沒有來，所以我姊姊一個人等車。",
+     "note": "沒來的是公車。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-core",
+   "stem": "Researchers studying the letters that soldiers sent home during the war have found that many of them never described the fighting.\n\n哪一個最能說出整句的重點？",
+   "lang": "en",
+   "hints": [
+    "studying 帶的一塊很長，到 war 為止。",
+    "句中有兩個 that，第二個不能拿掉。",
+    "found 後面還少「發現了什麼」。"
+   ],
+   "steps": [
+    {
+     "do": "包起 studying … during the war",
+     "why": "說明是哪些研究人員，裡面還有一層。",
+     "skill": "f.en.participle"
+    },
+    {
+     "do": "第二個 that 是內容，留下：**Researchers have found that many letters never described the fighting.**",
+     "why": "them 指那些信。",
+     "skill": "f.en.noun-clause"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Soldiers have found many letters.",
+     "note": "士兵在說明信的那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "Researchers sent letters home.",
+     "note": "寄信的是士兵。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The letters described the fighting.",
+     "note": "never 表示沒有描述。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Researchers have found that many letters never described the fighting.",
+     "note": "主要動詞是 have found，that 後面是發現的內容。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-core",
+   "stem": "What surprised the visitors most was not the size of the temple but the silence that filled every room.\n\n哪一個最能說出整句的重點？",
+   "lang": "en",
+   "hints": [
+    "主詞是 What … most 這一整塊。",
+    "was 後面有 not … but …。",
+    "不是 A，而是 B，重點在哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "主詞：What surprised the visitors most",
+     "why": "「最讓遊客驚訝的事」。",
+     "skill": "f.en.noun-clause"
+    },
+    {
+     "do": "not … but …：重點在後，所以是 **What surprised them was the silence.**",
+     "why": "that filled every room 說明 silence。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "What surprised them was the silence.",
+     "note": "not A but B：重點是 B。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The size of the temple surprised them most.",
+     "note": "not 後面是被否定的。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "The visitors filled every room.",
+     "note": "填滿房間的是安靜。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The temple was surprised by the visitors.",
+     "note": "驚訝的是遊客。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-verb",
+   "stem": "The number of people who believe that working from home saves time has grown since the new train line opened.\n\n整句的主要動詞是哪一個？",
+   "lang": "en",
+   "hints": [
+    "這一句有四個動詞，三個在補充裡。",
+    "圈出 who、that、since，各帶一塊。",
+    "主詞 The number 是單數，找和它相配的動詞。"
+   ],
+   "steps": [
+    {
+     "do": "who believe that … saves time：說明是哪些人",
+     "why": "一塊裡面還有一塊。"
+    },
+    {
+     "do": "since … opened 說從何時開始，剩下 The number **has grown**",
+     "why": "單數配 has。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "believe",
+     "note": "在 who 那一塊裡。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "B",
+     "text": "saves",
+     "note": "在 that 那一塊裡，說的是相信的內容。",
+     "mistake": "grammar",
+     "skill": "f.en.noun-clause"
+    },
+    {
+     "key": "C",
+     "text": "has grown",
+     "note": "主詞是 The number。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "opened",
+     "note": "在 since 那一塊裡。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "meaning",
+   "stem": "Not until the last guest had left did the young cook notice that he had put sugar in the soup instead of salt.\n\n下面哪一個意思正確？",
+   "hints": [
+    "先處理 Not until：到什麼時候為止都沒有？",
+    "主要的一句是誰注意到什麼？",
+    "instead of 後面接的是「沒有放」的東西。"
+   ],
+   "steps": [
+    {
+     "do": "骨架：the young cook noticed that …，時間是最後一位客人離開以後",
+     "why": "did 放在主詞前，是因為 Not until 在句首。"
+    },
+    {
+     "do": "內容：放了糖，沒放鹽，所以是**客人都走了以後，年輕的廚師才發現把糖當成鹽放進湯裡。**",
+     "why": "instead of 後面是沒做的。",
+     "skill": "f.en.noun-clause"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "客人發現湯是甜的，所以都離開了。",
+     "note": "發現的是廚師，而且沒有說客人為什麼離開。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "客人都走了以後，年輕的廚師才發現把糖當成鹽放進湯裡。",
+     "note": "Not until … did … 是「直到……才……」。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "廚師在客人離開前就發現了錯誤。",
+     "note": "not until 表示之後才發現。",
+     "mistake": "misread",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "key": "D",
+     "text": "廚師把鹽當成糖放進湯裡。",
+     "note": "sugar instead of salt 是放了糖。",
+     "mistake": "misread",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "what-describes",
+   "stem": "The children of the workers who built the bridge still meet there every year.\n\nwho built the bridge 最可能說明的是誰？",
+   "lang": "en",
+   "hints": [
+    "who 前面有兩種人。",
+    "蓋橋的會是誰？",
+    "這一次剛好是離得最近的，但要用意思確認。"
+   ],
+   "steps": [
+    {
+     "do": "候選：the children、the workers",
+     "why": "of 接起兩種人。"
+    },
+    {
+     "do": "蓋橋的是 **the workers**，孩子現在每年在那裡見面",
+     "why": "意思合理。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the children",
+     "note": "是整句的主詞，但蓋橋的是他們的父母。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "the workers",
+     "note": "蓋橋的是工人，不是孩子。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "the bridge",
+     "note": "橋是被蓋的東西，在這一塊裡面。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "every year",
+     "note": "這是時間。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 22,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-end",
+   "stem": "The idea that students learn best when they teach others is not new.\n\n說明 The idea 的那一塊，到哪一個字結束？",
+   "lang": "en",
+   "hints": [
+    "that 帶出想法的內容。",
+    "裡面有兩個動詞：learn 和 teach。",
+    "第三個動詞屬於整句，它前面就是結束的地方。"
+   ],
+   "steps": [
+    {
+     "do": "that students learn best when they teach others：完整的想法",
+     "why": "一塊裡面有 when。",
+     "skill": "f.en.noun-clause"
+    },
+    {
+     "do": "is 之前結束，所以到 **others**",
+     "why": "骨架是 The idea is not new."
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "best",
+     "note": "when they teach others 說明什麼時候學得最好，還在同一塊。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "learn",
+     "note": "還沒說完想法的內容。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "new",
+     "note": "is not new 是整句要說的事。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "others",
+     "note": "下一個字 is 才是主要動詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "find-core",
+   "stem": "Because the villages along the coast had lost most of their young people to the city, the old school, where more than three hundred children once studied, was turned into a hotel.\n\n哪一個最能說出整句的重點？",
+   "lang": "en",
+   "hints": [
+    "先跳過 Because 那一塊。",
+    "再跳過兩個逗號中間的 where。",
+    "剩下的主詞和動詞是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "包起 Because … to the city，說原因",
+     "why": "原因可以最後再讀。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "包起 where … studied，剩下 **The old school was turned into a hotel.**",
+     "why": "一個主詞、一個動詞。",
+     "skill": "f.en.passive"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The old school was turned into a hotel.",
+     "note": "主詞是 the old school。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The villages were turned into a hotel.",
+     "note": "村子在 Because 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "Three hundred children were turned into a hotel.",
+     "note": "孩子在兩個逗號中間的補充裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The hotel became an old school.",
+     "note": "順序相反了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "meaning",
+   "stem": "The medicine that doctors had hoped would help patients sleep turned out to keep some of them awake.\n\n下面哪一個意思正確？",
+   "hints": [
+    "that 帶的一塊到 sleep 為止。",
+    "主要動詞是 turned out，「結果是」。",
+    "希望的和結果一樣嗎？"
+   ],
+   "steps": [
+    {
+     "do": "包起 that doctors had hoped would help patients sleep",
+     "why": "這是原本的希望。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "結果：keep some of them awake，所以是**醫生希望這種藥幫助睡眠，結果卻讓一些病人睡不著。**",
+     "why": "them 指病人。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "這種藥讓所有病人都睡得很好。",
+     "note": "結果正好相反，而且只說「一些」。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "醫生吃了這種藥，睡不著。",
+     "note": "some of them 指病人。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "C",
+     "text": "醫生希望這種藥幫助睡眠，結果卻讓一些病人睡不著。",
+     "note": "骨架是 The medicine turned out to keep some awake.",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "病人希望醫生幫他們保持清醒。",
+     "note": "抱著希望的是醫生，希望的是幫助睡眠。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "needed-part",
+   "stem": "Emma could not decide whether she should tell her parents about the letter hidden under her bed.\n\n哪一塊拿掉以後，句子的重點就不完整了？",
+   "lang": "en",
+   "hints": [
+    "找主要動詞：decide。",
+    "拿掉一塊，再讀剩下的句子。",
+    "「Emma 無法決定」什麼？"
+   ],
+   "steps": [
+    {
+     "do": "hidden、about、under 帶的都只是補充",
+     "why": "拿掉後重點還在。"
+    },
+    {
+     "do": "decide 少了內容，所以不能拿掉 **whether she should tell her parents**",
+     "why": "這一塊是骨架的一部分。",
+     "skill": "f.en.noun-clause"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "whether she should tell her parents",
+     "note": "decide 後面要有「決定什麼」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "about the letter",
+     "note": "拿掉以後，仍然知道她在決定要不要告訴父母。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "hidden under her bed",
+     "note": "只說明是哪一封信。",
+     "mistake": "grammar",
+     "skill": "f.en.participle"
+    },
+    {
+     "key": "D",
+     "text": "under her bed",
+     "note": "只說信在哪裡。",
+     "mistake": "grammar",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 26,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "what-describes",
+   "stem": "A teacher from my school who can speak five languages helped the tourists whose passports had been stolen.\n\n哪一個說法正確？",
+   "hints": [
+    "圈出 who 和 whose 兩塊。",
+    "每一塊往前找它說明的人。",
+    "who 前面的 school 不是人，要再往前找。"
+   ],
+   "steps": [
+    {
+     "do": "who 前面最近的是 my school，但它不是人，所以是 A teacher",
+     "why": "看意思。"
+    },
+    {
+     "do": "whose 緊接在 the tourists 後面，所以**會五種語言的是老師，護照被偷的是遊客。**",
+     "why": "骨架是 A teacher helped the tourists."
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "會五種語言的是遊客，護照被偷的是老師。",
+     "note": "兩塊說明的人對調了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "會五種語言、護照被偷的都是老師。",
+     "note": "whose 緊接在 the tourists 後面。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "會五種語言的是我的學校。",
+     "note": "who 說的是人，不是學校。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "D",
+     "text": "會五種語言的是老師，護照被偷的是遊客。",
+     "note": "兩塊分別說明各自前面的人。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "find-core",
+   "stem": "The cat sleeping on the sofa in our living room belongs to my neighbor.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "sleeping 帶的一塊到 room 為止。",
+    "主要動詞後面有 s。",
+    "屬於鄰居的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "包起 sleeping on the sofa in our living room",
+     "why": "說明是哪一隻貓。",
+     "skill": "f.en.participle"
+    },
+    {
+     "do": "剩下 **The cat belongs to my neighbor.**",
+     "why": "一個主詞、一個動詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The sofa belongs to my neighbor.",
+     "note": "沙發在 on 後面，是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The cat is a living room.",
+     "note": "客廳只說明沙發在哪裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The cat belongs to my neighbor.",
+     "note": "主要動詞是 belongs。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "My neighbor sleeps on the sofa.",
+     "note": "在睡覺的是貓。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "find-core",
+   "stem": "The tall building that stands next to the bank where my father works was once a hospital.\n\n骨架是哪一個？",
+   "lang": "en",
+   "hints": [
+    "that 帶一塊，裡面還有 where 帶的一塊。",
+    "兩塊一起包到 works 為止。",
+    "接著的動詞是哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "包起 that stands next to the bank where my father works",
+     "why": "一塊裡面還有一塊。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "剩下 **The building was once a hospital.**",
+     "why": "tall 也只是說明。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The bank was once a hospital.",
+     "note": "銀行在 next to 後面，是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The building was once a hospital.",
+     "note": "主要動詞是 was。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "My father was once a hospital.",
+     "note": "爸爸在 where 那一塊裡。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The building stands in a hospital.",
+     "note": "stands 在 that 那一塊裡，而且說的是在銀行旁邊。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "find-verb",
+   "stem": "The songs my grandmother used to sing while she was cooking dinner for the seven of us come back to me whenever it rains.\n\n整句的主要動詞是哪一個？",
+   "lang": "en",
+   "hints": [
+    "The songs 後面緊接另一個名詞，表示省略了一個字。",
+    "說明歌的那一塊很長，到 us 為止。",
+    "接在後面的動詞，主詞是 The songs。"
+   ],
+   "steps": [
+    {
+     "do": "包起 my grandmother … the seven of us",
+     "why": "說明是哪些歌。"
+    },
+    {
+     "do": "whenever it rains 說什麼時候，剩下 The songs **come** back to me",
+     "why": "複數，動詞不加 s。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "used",
+     "note": "在說明是哪些歌的那一塊裡，前面省略了 that。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "B",
+     "text": "come",
+     "note": "主詞是 The songs，說它們會再想起來。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "was cooking",
+     "note": "在 while 那一塊裡。",
+     "mistake": "grammar",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "key": "D",
+     "text": "rains",
+     "note": "在 whenever 那一塊裡。",
+     "mistake": "grammar",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "meaning",
+   "stem": "The plan to build a park where the old market stands, which most shop owners oppose, will be discussed again next week.\n\n下面哪一個意思正確？",
+   "hints": [
+    "先跳過兩個逗號中間的那一塊。",
+    "will be discussed 的主詞是什麼？",
+    "which 指的是整個計畫。"
+   ],
+   "steps": [
+    {
+     "do": "骨架：The plan will be discussed again next week",
+     "why": "要討論的是計畫。",
+     "skill": "f.en.passive"
+    },
+    {
+     "do": "加回去：**在舊市場蓋公園的計畫，多數店家反對，下週會再討論。**",
+     "why": "每一塊各說一件事。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "在舊市場蓋公園的計畫，多數店家反對，下週會再討論。",
+     "note": "骨架是 The plan will be discussed again.",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "多數店家反對下週再討論。",
+     "note": "反對的是計畫，不是討論。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "舊市場下週就會變成公園。",
+     "note": "只說要討論，沒有說已經決定。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "店家想在公園裡蓋一座市場。",
+     "note": "順序相反了，而且店家是反對的一方。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "c78c03e13ef21b3c"
+ }
+}

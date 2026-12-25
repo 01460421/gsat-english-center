@@ -1,0 +1,27 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "wind-belts",
+  "rev": 1,
+  "note": "理想的行星風系：三個氣壓帶與三個風帶，南北對稱。lo、hi 是出題用的緯度，取帶的中間，避開會隨季節移動的交界。north、south 是地面風的來向。",
+  "rows": [
+    {"id": "eq-low", "name": "赤道低壓帶", "kind": "pressure", "lo": 0, "hi": 5, "range": "赤道附近", "why": "太陽幾乎直射，空氣受熱上升，地面氣壓低。", "src": [0, 1]},
+    {"id": "trade", "name": "信風帶", "kind": "wind", "lo": 10, "hi": 22, "range": "赤道和 $30$ 度之間", "north": "東北", "south": "東南", "why": "空氣由 $30$ 度附近的高壓流向赤道，北半球吹東北風，南半球吹東南風。", "src": [0, 1]},
+    {"id": "sub-high", "name": "副熱帶高壓帶", "kind": "pressure", "lo": 29, "hi": 31, "range": "南北緯 $30$ 度附近", "why": "赤道上升的空氣在高空往兩極流，到這裡下沉，地面氣壓高。", "src": [0, 1]},
+    {"id": "westerly", "name": "西風帶", "kind": "wind", "lo": 38, "hi": 52, "range": "緯度 $30$ 度和 $60$ 度之間", "north": "西南", "south": "西北", "why": "空氣由 $30$ 度附近的高壓流向 $60$ 度附近的低壓，北半球吹西南風，南半球吹西北風。", "src": [0, 1]},
+    {"id": "subpolar-low", "name": "副極地低壓帶", "kind": "pressure", "lo": 59, "hi": 61, "range": "南北緯 $60$ 度附近", "why": "低緯來的暖空氣和極地來的冷空氣在這裡相遇，暖空氣上升，地面氣壓低。", "src": [0, 1]},
+    {"id": "polar", "name": "極地東風帶", "kind": "wind", "lo": 68, "hi": 80, "range": "緯度 $60$ 度和極地之間", "north": "東北", "south": "東南", "why": "冷空氣由極地的高壓流向 $60$ 度附近的低壓，北半球吹東北風，南半球吹東南風。", "src": [0, 1]}
+  ],
+  "sources": [
+    {
+      "title": "NOAA JetStream〈Global Atmospheric Circulations〉",
+      "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Prevailing winds〉",
+      "url": "https://en.wikipedia.org/wiki/Prevailing_winds",
+      "checked_at": "2026-12-25"
+    }
+  ],
+  "verification": {"author": "內容作者 基礎補寫", "solver": "內容審查 基礎重解甲", "solved_at": "2026-12-25", "open": [], "sha": "7be60a1d6524da8c"}
+}

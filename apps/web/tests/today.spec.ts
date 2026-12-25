@@ -79,7 +79,7 @@ test('路徑 2：排進複習，隔天兩題新題都對才變「熟了」', asy
   await press(page, '看結果');
   await expect(page.getByText('做了 2 題，自己做對 2 題。')).toBeVisible();
   expect(await unitRecord(page, 'ma/exp_log')).toMatchObject({ stage: 1, due: '2026-12-28' });
-  await expect(page.getByText('今天的都做完了。下一次是 12 月 28 日（一），指數與對數。')).toBeVisible();
+  await expect(page.getByText('到期的都做完了。下一次是 12 月 28 日（一），指數與對數。')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

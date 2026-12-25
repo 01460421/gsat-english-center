@@ -1,0 +1,683 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.redox",
+ "version": 1,
+ "goal": "算出元素的氧化數，並判斷哪個物質被氧化",
+ "used_in": "判斷是不是氧化還原反應、找氧化劑、看電池的電子流向，都靠氧化數的變化。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "氧化還原就是**電子的轉移**。失去電子叫**氧化**，得到電子叫**還原**。兩件事一定同時發生，因為一方丟出來的電子，要有另一方接住。生鏽、燃燒、電池放電，都是這一類反應。"
+  },
+  {
+   "t": "text",
+   "md": "**氧化數**是用來追蹤電子的記帳數字。規則：**純元素**是 $0$；**單原子離子**等於它的電荷；化合物裡，氟一定是 $-1$，氧通常是 $-2$，氫通常是 $+1$，但和金屬結合時（例如 $\\mathrm{NaH}$）是 $-1$；全部加起來，等於整體的電荷。鈉、鉀在化合物裡是 $+1$，鎂、鈣是 $+2$，沒有列到的元素，就用總和去推，不必一個一個背起來，也不用猜。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "0-4*(-2)-1",
+    "op": "=",
+    "r": "7"
+   },
+   "md": "$\\mathrm{KMnO_4}$ 裡，鉀是 $+1$、四個氧各是 $-2$，全部加起來要等於 $0$，所以錳是 $+7$。"
+  },
+  {
+   "t": "text",
+   "md": "反應前後比一比：氧化數**變大**的被氧化，**變小**的被還原。被氧化的物質叫**還原劑**，因為它讓別人還原；被還原的物質叫**氧化劑**。名稱和自己發生的事剛好相反。"
+  },
+  {
+   "t": "think",
+   "q": "$\\mathrm{H_2O_2}$ 裡的氧，氧化數還是 $-2$ 嗎？",
+   "a": "不是。氫是 $+1$，兩個氫共 $+2$，兩個氧要平分 $-2$，所以每個氧是 $-1$。過氧化物是例外，用「加起來等於整體電荷」就能算出來。"
+  },
+  {
+   "t": "text",
+   "md": "電子的總數也要相等：被氧化的一方失去幾個電子，被還原的一方就得到幾個。這件事可以用來檢查答案，也可以用來平衡比較複雜的反應式。"
+  }
+ ],
+ "example": {
+  "problem": "$\\mathrm{Fe_2O_3+3CO\\rightarrow 2Fe+3CO_2}$。哪一個物質是還原劑？一個 $\\mathrm{Fe_2O_3}$ 得到幾個電子？",
+  "steps": [
+   {
+    "do": "鐵在 $\\mathrm{Fe_2O_3}$ 裡的氧化數",
+    "show": {
+     "l": "3*2/2",
+     "op": "=",
+     "r": "3"
+    },
+    "why": "三個氧共 $-6$，兩個鐵平分 $+6$。"
+   },
+   {
+    "do": "鐵從 $+3$ 變成 $0$，變小，被還原",
+    "show": {
+     "l": "0-3",
+     "op": "=",
+     "r": "-3"
+    },
+    "why": "純元素的氧化數是 $0$。"
+   },
+   {
+    "do": "碳從 $\\mathrm{CO}$ 的 $+2$ 變成 $\\mathrm{CO_2}$ 的 $+4$，變大，被氧化",
+    "show": {
+     "l": "4-2",
+     "op": "=",
+     "r": "2"
+    },
+    "why": "所以 $\\mathrm{CO}$ 是還原劑。"
+   },
+   {
+    "do": "一個 $\\mathrm{Fe_2O_3}$ 有兩個鐵，每個得到 $3$ 個電子",
+    "show": {
+     "l": "2*3",
+     "op": "=",
+     "r": "6",
+     "unit": "\\mathrm{\\text{個}}"
+    },
+    "why": "氧化數小 $1$，就是得到一個電子。"
+   }
+  ],
+  "answer": "還原劑是 $\\mathrm{CO}$；一個 $\\mathrm{Fe_2O_3}$ 得到 $6$ 個電子。",
+  "check": "三個 $\\mathrm{CO}$ 各失去 $2$ 個電子，共 $6$ 個，和得到的一樣多。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{SO_4^{2-}}$ 裡，每個氧是 $-2$，四個共 $-8$",
+    "why": "先寫知道的。"
+   },
+   {
+    "do": "全部加起來要等於 $-2$",
+    "why": "離子的總和是它的電荷，不是 $0$。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "ox-number",
+   "stem": "硫的氧化數是多少？",
+   "hints": [
+    "硫加上 $-8$ 要等於多少？",
+    "等號右邊是 $-2$，不是 $0$。",
+    "把 $-8$ 移到另一邊。"
+   ],
+   "steps": [
+    {
+     "do": "總電荷減掉氧的部分",
+     "show": {
+      "l": "-2-4*(-2)",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "硫加 $-8$ 等於 $-2$。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "8",
+     "note": "總和當成 $0$ 了，它帶 $2-$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-2",
+     "note": "這是整個離子的電荷。",
+     "mistake": "misread"
+    },
+    {
+     "value": "10",
+     "note": "電荷的正負號弄反了。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "還原劑就是被還原的那個。",
+   "where": "照字面把名稱接上去。",
+   "right": "「劑」是讓別人發生這件事的。還原劑自己被氧化。",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "$\\mathrm{O_2}$ 裡氧的氧化數是 $-2$。",
+   "where": "看到氧就寫 $-2$。",
+   "right": "$\\mathrm{O_2}$ 是純元素，氧化數是 $0$。在化合物裡才通常是 $-2$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "有氧參加的才是氧化還原反應。",
+   "where": "從「氧化」兩個字猜意思。",
+   "right": "$\\mathrm{2Na+Cl_2\\rightarrow 2NaCl}$ 沒有氧，但鈉失去電子，也是氧化還原。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "氧化數變大是被氧化，變小是被還原；失去的電子和得到的一樣多。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "ox-number",
+   "stem": "$\\mathrm{SO_2}$ 裡硫的氧化數是多少？（正的直接寫數字）",
+   "hints": [
+    "每個氧是 $-2$。",
+    "兩個氧一共是多少？",
+    "分子不帶電，全部加起來要等於 $0$。"
+   ],
+   "steps": [
+    {
+     "do": "總和 $0$ 減掉兩個氧",
+     "show": {
+      "l": "0-2*(-2)",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "硫加 $-4$ 等於 $0$。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "2",
+     "note": "有兩個氧，要乘以 $2$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-4",
+     "note": "正負號反了。總和要等於 $0$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0",
+     "note": "純元素的硫才是 $0$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "zero",
+   "stem": "下列哪一個物質裡，元素的氧化數是 $0$？",
+   "hints": [
+    "氧化數 $0$ 的是純元素。",
+    "純元素只由一種原子組成，而且不帶電。",
+    "離子不帶電嗎？"
+   ],
+   "steps": [
+    {
+     "do": "只有一種元素、又不帶電的是 $\\mathrm{Cl_2}$",
+     "why": "純元素的氧化數是 $0$。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{HCl}$",
+     "note": "氫是 $+1$，氯是 $-1$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Cl^{-}}$",
+     "note": "單原子離子的氧化數等於電荷，是 $-1$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Cl_2}$",
+     "note": "是純元素。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{NaCl}$",
+     "note": "鈉是 $+1$，氯是 $-1$。加起來是 $0$，但各自不是。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "ox-number",
+   "stem": "$\\mathrm{Cr_2O_7^{2-}}$ 裡鉻的氧化數是多少？",
+   "hints": [
+    "七個氧一共是多少？",
+    "兩個鉻加上氧，等於 $-2$。",
+    "最後由兩個鉻平分。"
+   ],
+   "steps": [
+    {
+     "do": "兩個鉻的總和",
+     "show": {
+      "l": "-2-7*(-2)",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "總電荷減掉七個氧。"
+    },
+    {
+     "do": "平分給兩個鉻",
+     "show": {
+      "l": "12/2",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "氧化數是每一個原子的。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "7",
+     "note": "總和當成 $0$ 了，它帶 $2-$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "12",
+     "note": "這是兩個鉻的總和，還要除以 $2$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "3",
+     "note": "不是用 $\\mathrm{Cr^{3+}}$ 去猜，要照規則算。",
+     "mistake": "guess"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "agent",
+   "stem": "$\\mathrm{Zn+CuSO_4\\rightarrow ZnSO_4+Cu}$，哪一個是**氧化劑**？",
+   "hints": [
+    "先看鋅和銅的氧化數怎麼變。",
+    "哪一個變小，也就是得到電子？",
+    "氧化劑自己被還原，而且一定是反應物。"
+   ],
+   "steps": [
+    {
+     "do": "鋅從 $0$ 變成 $+2$，被氧化；銅從 $+2$ 變成 $0$，被還原",
+     "why": "看氧化數的變化。"
+    },
+    {
+     "do": "被還原的反應物是 $\\mathrm{CuSO_4}$，它是氧化劑",
+     "why": "它讓鋅氧化。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{CuSO_4}$",
+     "note": "$\\mathrm{Cu^{2+}}$ 得到電子變成 $\\mathrm{Cu}$，自己被還原。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Zn}$",
+     "note": "鋅失去電子，被氧化，是還原劑。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{ZnSO_4}$",
+     "note": "這是產物。氧化劑是反應物。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Cu}$",
+     "note": "這是產物。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "is-redox",
+   "stem": "下列哪一個**不是**氧化還原反應？",
+   "hints": [
+    "找一找有沒有純元素參加或生成。",
+    "有純元素的反應，通常有氧化數的改變。",
+    "哪一個左右都沒有純元素？"
+   ],
+   "steps": [
+    {
+     "do": "三個反應都有純元素：$\\mathrm{Mg}$、$\\mathrm{Na}$、$\\mathrm{Zn}$",
+     "why": "從 $0$ 變成別的數字，就是氧化還原。"
+    },
+    {
+     "do": "不是的是 $\\mathrm{HCl+NaOH\\rightarrow NaCl+H_2O}$",
+     "why": "離子只是換了搭檔。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{2Mg+O_2\\rightarrow 2MgO}$",
+     "note": "鎂從 $0$ 變成 $+2$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{HCl+NaOH\\rightarrow NaCl+H_2O}$",
+     "note": "每個元素的氧化數都沒有變，是中和反應。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{2Na+Cl_2\\rightarrow 2NaCl}$",
+     "note": "沒有氧，但鈉失去電子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Zn+2HCl\\rightarrow ZnCl_2+H_2}$",
+     "note": "鋅從 $0$ 變成 $+2$，氫從 $+1$ 變成 $0$。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "electrons",
+   "stem": "$\\mathrm{MnO_4^{-}}$ 在酸性溶液變成 $\\mathrm{Mn^{2+}}$。$0.02$ 莫耳的 $\\mathrm{MnO_4^{-}}$ 得到幾莫耳的電子？",
+   "hints": [
+    "先算 $\\mathrm{MnO_4^{-}}$ 裡錳的氧化數。",
+    "從這個數變到 $+2$，少了多少？",
+    "每一個離子得到的電子數，乘上莫耳數。"
+   ],
+   "steps": [
+    {
+     "do": "錳的氧化數",
+     "show": {
+      "l": "-1-4*(-2)",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "總電荷是 $-1$。"
+    },
+    {
+     "do": "從 $+7$ 變成 $+2$，得到的電子",
+     "show": {
+      "l": "7-2",
+      "op": "=",
+      "r": "5",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "氧化數變小多少，就得到幾個。"
+    },
+    {
+     "do": "乘上莫耳數",
+     "show": {
+      "l": "0.02*5",
+      "op": "=",
+      "r": "0.1",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "每一個離子得到 $5$ 個。"
+    }
+   ],
+   "seconds": 75,
+   "answer": "0.1",
+   "traps": [
+    {
+     "value": "0.04",
+     "note": "錳的變化不是 $2$，要從 $+7$ 算到 $+2$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.14",
+     "note": "用了 $7$，但最後是 $+2$，不是 $0$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "5",
+     "note": "這是每一個離子得到的電子數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "electron-balance",
+   "stem": "鋁失去電子變成 $\\mathrm{Al^{3+}}$，$\\mathrm{Cu^{2+}}$ 得到電子變成 $\\mathrm{Cu}$。$2$ 莫耳的鋁完全反應，會生成幾莫耳的銅？",
+   "hints": [
+    "一個鋁失去幾個電子？",
+    "一個 $\\mathrm{Cu^{2+}}$ 得到幾個電子？",
+    "總電子數要相等。"
+   ],
+   "steps": [
+    {
+     "do": "$2$ 莫耳的鋁失去的電子",
+     "show": {
+      "l": "2*3",
+      "op": "=",
+      "r": "6",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "每個鋁失去 $3$ 個。"
+    },
+    {
+     "do": "每生成一個銅要 $2$ 個電子",
+     "show": {
+      "l": "6/2",
+      "op": "=",
+      "r": "3",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "失去的等於得到的。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "2",
+     "note": "兩種得失的電子數不同，不是 $1:1$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "1.33",
+     "note": "比例放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "6",
+     "note": "這是電子的莫耳數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "disproportion",
+   "stem": "$\\mathrm{Cl_2+2NaOH\\rightarrow NaCl+NaClO+H_2O}$。關於氯的敘述，哪一個正確？",
+   "hints": [
+    "左邊 $\\mathrm{Cl_2}$ 的氧化數是多少？",
+    "右邊有兩個含氯的產物，分別算出來。",
+    "在 $\\mathrm{NaClO}$ 裡，鈉是 $+1$、氧是 $-2$。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{NaClO}$ 裡氯的氧化數",
+     "show": {
+      "l": "0-1-(-2)",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "總和是 $0$。"
+    },
+    {
+     "do": "$\\mathrm{NaCl}$ 裡的氯是 $-1$",
+     "why": "從 $0$ 變小，是還原。"
+    },
+    {
+     "do": "有變大也有變小：一部分被氧化，另一部分被還原",
+     "why": "同一種元素同時發生兩件事。"
+    }
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "全部被還原",
+     "note": "$\\mathrm{NaClO}$ 裡的氯是 $+1$，是被氧化的部分。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "全部被氧化",
+     "note": "$\\mathrm{NaCl}$ 裡的氯是 $-1$，是被還原的部分。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "氧化數都沒有變",
+     "note": "$\\mathrm{Cl_2}$ 是 $0$，產物裡都不是 $0$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "一部分被氧化，另一部分被還原",
+     "note": "從 $0$ 變成 $\\mathrm{NaClO}$ 的 $+1$ 和 $\\mathrm{NaCl}$ 的 $-1$。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "ox-number",
+   "stem": "$\\mathrm{HNO_3}$ 裡氮的氧化數是多少？",
+   "hints": [
+    "氫是 $+1$，三個氧各是 $-2$。",
+    "全部加起來要等於 $0$。",
+    "氮加 $1$ 再加 $-6$ 等於 $0$。"
+   ],
+   "steps": [
+    {
+     "do": "總和 $0$ 減掉氫和氧",
+     "show": {
+      "l": "0-1-3*(-2)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "氫一個，氧三個。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "6",
+     "note": "忘了氫是 $+1$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "7",
+     "note": "氫的正負號弄反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "3",
+     "note": "氧有三個，不是兩個。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "electrons",
+   "stem": "$\\mathrm{Cu+4HNO_3\\rightarrow Cu(NO_3)_2+2NO_2+2H_2O}$。$1$ 莫耳的銅完全反應，一共轉移幾莫耳的電子？",
+   "hints": [
+    "看銅的氧化數變化就夠了。",
+    "$\\mathrm{Cu(NO_3)_2}$ 裡，銅是正幾？",
+    "失去的等於得到的，只算一邊。"
+   ],
+   "steps": [
+    {
+     "do": "銅從 $0$ 變成 $+2$",
+     "show": {
+      "l": "2-0",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "兩個硝酸根共帶 $2$ 個負電。"
+    },
+    {
+     "do": "$1$ 莫耳的銅失去的電子",
+     "show": {
+      "l": "1*2",
+      "op": "=",
+      "r": "2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "每個銅失去 $2$ 個。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "1",
+     "note": "銅變成 $\\mathrm{Cu^{2+}}$，每個失去兩個。",
+     "mistake": "misread"
+    },
+    {
+     "value": "4",
+     "note": "這是 $\\mathrm{HNO_3}$ 的係數，不是全部都被還原。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "ox-number",
+  "electron-change"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "308ae3caef0345b0"
+ }
+}

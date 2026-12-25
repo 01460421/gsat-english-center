@@ -1,0 +1,587 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.verb-forms",
+ "version": 1,
+ "goal": "寫出動詞的第三人稱單數、過去式和過去分詞",
+ "used_in": "每一種時態、被動和完成式都要用到這些形式；寫錯一個字母就可能被扣分。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "同一個動詞有好幾個樣子，每個樣子負責不同的事。先記住**什麼時候需要變**，再記怎麼變。用得最多的有三個：加 s 的樣子、過去式、過去分詞。"
+  },
+  {
+   "t": "table",
+   "caption": "一個動詞的幾種樣子",
+   "head": [
+    "樣子",
+    "什麼時候用",
+    "work",
+    "write"
+   ],
+   "rows": [
+    [
+     "原形",
+     "I、you、we、they 的現在；will、can、to 後面",
+     "work",
+     "write"
+    ],
+    [
+     "加 s",
+     "現在，主詞是「一個」別人或一件東西",
+     "works",
+     "writes"
+    ],
+    [
+     "過去式",
+     "過去的事，自己就能當動詞",
+     "worked",
+     "wrote"
+    ],
+    [
+     "過去分詞",
+     "have 後面；被動的 be 後面",
+     "worked",
+     "written"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "加 s 的規則和名詞很像：大部分直接加 s；字尾是 s、sh、ch、x、o，加 es，例如 watches、goes；字尾是子音加 y，把 y 改成 ies，例如 studies。have 是特例，變成 **has**。"
+  },
+  {
+   "t": "think",
+   "q": "She has wrote a letter. 錯在哪裡？",
+   "a": "前面有 has，後面要接過去分詞 **written**。wrote 是過去式，只能自己當動詞：She wrote a letter. 兩個樣子的工作不同，不能互換。"
+  },
+  {
+   "t": "text",
+   "md": "過去式和過去分詞，大部分加 ed；常用的動詞卻常常不規則，要三個一起唸熟。可以照變法分組來記：三個都一樣（cut, cut, cut）、後兩個一樣（buy, bought, bought）、三個都不同（break, broke, broken）。遇到不確定的，先想自己需要的是第幾個，再唸出三態，把那一個寫下來。每天唸五組，比一次背五十個有用。"
+  },
+  {
+   "t": "text",
+   "md": "最容易錯的地方，是一句裡同時出現兩種變化。寫完可以做一個檢查：動詞前面有 will、can、did、to，它就是原形；前面有 have、has、had，它就是過去分詞；前面什麼幫手都沒有，它才需要自己加 s 或變成過去式。"
+  }
+ ],
+ "example": {
+  "problem": "用 take 的正確形式填空：Someone has ______ my umbrella.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看空格前面：有 **has**",
+    "why": "has 後面不能放過去式或原形。"
+   },
+   {
+    "do": "唸出三態：take, took, **taken**",
+    "why": "第一個原形，第二個過去式，第三個過去分詞。"
+   },
+   {
+    "do": "has 後面要第三個：**taken**",
+    "why": "前面有幫手 has，它自己不能當動詞。"
+   }
+  ],
+  "answer": "taken",
+  "check": "讀一次：Someone has taken my umbrella. 有人拿走了我的傘。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：My father ______ (go) to work at seven every day."
+   },
+   {
+    "do": "every day 是現在的習慣，主詞 My father 是一個人，要用加 s 的樣子"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "write-form",
+   "stem": "用 go 的正確形式填空：\n\nMy father ______ to work at seven every day.",
+   "lang": "en",
+   "hints": [
+    "主詞是一個人，現在的習慣。",
+    "這個字用 o 結尾。",
+    "o 結尾的動詞和 watch 一樣，不是只加一個字母。"
+   ],
+   "steps": [
+    {
+     "do": "需要加 s 的樣子",
+     "why": "主詞是一個人，又是現在。"
+    },
+    {
+     "do": "o 結尾加 es：**goes**",
+     "why": "和 do 變成 does 一樣。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "goes"
+   ],
+   "traps": [
+    {
+     "value": "gos",
+     "note": "o 結尾要加 es。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "go",
+     "note": "主詞是一個人，現在式要變化。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "went",
+     "note": "every day 說的是現在的習慣，不是過去。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "He studys hard.",
+   "where": "看到 y 就直接加 s；子音加 y 要改",
+   "right": "He studies hard.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "The window was broke.",
+   "where": "把過去式和過去分詞當成同一個",
+   "right": "The window was broken.",
+   "mistake": "grammar",
+   "skill": "f.en.passive"
+  },
+  {
+   "wrong": "She teached us math last year.",
+   "where": "以為所有過去式都加 ed",
+   "right": "She taught us math last year.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "先想需要第幾個樣子，再唸三態；have 和 be 後面用第三個。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "text",
+   "level": 1,
+   "family": "write-form",
+   "stem": "用 study 的正確形式填空：\n\nMia is in senior high school now. She ______ in the library after school every day.",
+   "lang": "en",
+   "hints": [
+    "主詞是一個人，every day 是現在的習慣。",
+    "這個字的結尾是子音加 y。",
+    "和名詞 city 變成 cities 的方法一樣。"
+   ],
+   "steps": [
+    {
+     "do": "一個人的現在式，要加 s",
+     "why": "線索是 every day。"
+    },
+    {
+     "do": "子音加 y，改 y 加 ies：**studies**",
+     "why": "play 是母音加 y，才直接加 s。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "studies"
+   ],
+   "traps": [
+    {
+     "value": "studys",
+     "note": "子音加 y，要先把 y 改掉。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "study",
+     "note": "主詞是一個人，現在式要變化。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "studied",
+     "note": "前一句有 now，every day 說的是現在的習慣。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "My cousin ______ a new camera with his own money last week.",
+   "lang": "en",
+   "hints": [
+    "last week 是什麼時候？",
+    "需要過去式，而這個動詞不加 ed。",
+    "小心和「帶來」的過去式長得很像。"
+   ],
+   "steps": [
+    {
+     "do": "last week 用過去式",
+     "why": "不用現在的樣子。"
+    },
+    {
+     "do": "用自己的錢，是「買」；buy 的過去式是 **bought**",
+     "why": "brought 多一個 r，是 bring 的。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "bought",
+     "note": "buy 的過去式。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "buyed",
+     "note": "buy 是不規則動詞，不加 ed。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "brought",
+     "note": "這是 bring（帶來）的過去式。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "buy",
+     "note": "last week 是過去，要用過去式。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-set",
+   "stem": "哪一組的三態**完全正確**？",
+   "lang": "en",
+   "hints": [
+    "三態的順序是：原形、過去式、過去分詞。",
+    "不規則動詞不加 ed，先刪掉加 ed 的。",
+    "剩下兩組字一樣、順序不同：過去式是哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "drinked、choosed 都不存在",
+     "why": "這兩個動詞不規則。"
+    },
+    {
+     "do": "過去式是 began，過去分詞是 begun：**begin, began, begun**",
+     "why": "例如 She has begun."
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "begin, begun, began",
+     "note": "第二個和第三個放反了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "drink, drinked, drunk",
+     "note": "過去式是 drank。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "choose, choosed, chosen",
+     "note": "過去式是 chose。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "begin, began, begun",
+     "note": "三個都不同，順序也對。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請保留 have，寫出正確的整句：\n\nI have ate dinner already.",
+   "lang": "en",
+   "hints": [
+    "看動詞前面有什麼字。",
+    "have 後面要用第幾個樣子？",
+    "唸出 eat 的三態，寫下第三個。"
+   ],
+   "steps": [
+    {
+     "do": "have 後面要過去分詞",
+     "why": "ate 是過去式，只能自己當動詞。"
+    },
+    {
+     "do": "eat, ate, eaten：**I have eaten dinner already.**",
+     "why": "第三個才放在 have 後面。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "I have eaten dinner already.",
+    "I've eaten dinner already.",
+    "I have already eaten dinner.",
+    "I've already eaten dinner."
+   ],
+   "traps": [
+    {
+     "value": "I have eat dinner already.",
+     "note": "have 後面不用原形。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "I have eated dinner already.",
+     "note": "eat 是不規則動詞，沒有這個寫法。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "I has eaten dinner already.",
+     "note": "主詞是 I，用 have。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句動詞的字尾。",
+    "字尾是 y 時，看它前面那個字母。",
+    "cry 和 play 的 y 前面，一個是子音，一個是母音。"
+   ],
+   "steps": [
+    {
+     "do": "cry 的 y 前面是子音 r",
+     "why": "要先改字尾。"
+    },
+    {
+     "do": "**The baby cryed all night.** 沒有改",
+     "why": "正確是 cried。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The baby cried all night.",
+     "note": "子音加 y 改 i 加 ed，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The baby cries every night.",
+     "note": "一個人的現在式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The baby cryed all night.",
+     "note": "子音加 y，要改成 cried。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The children played all night.",
+     "note": "play 是母音加 y，直接加 ed，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "The report was ______ by three students and has already been ______ online.",
+   "lang": "en",
+   "hints": [
+    "兩個空格前面各是什麼字？",
+    "was 和 been 都是 be，後面要用第三個樣子。",
+    "分別唸出 write 和 put 的三態。"
+   ],
+   "steps": [
+    {
+     "do": "第一格在 was 後面，用 written",
+     "why": "報告是被寫的。",
+     "skill": "f.en.passive"
+    },
+    {
+     "do": "第二格在 been 後面，put 三態相同，所以是 **written; put**",
+     "why": "三個都一樣的動詞還有 cut、hit。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "wrote; put",
+     "note": "was 後面不能用過去式 wrote。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "written; put",
+     "note": "be 後面都要過去分詞；put 三態相同。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "written; putted",
+     "note": "put 的三態都一樣，不加 ed。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "write; put",
+     "note": "was 後面不能用原形。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "先找主詞，再看動詞有沒有 s。",
+    "不能數的東西，動詞跟著單數。",
+    "water 和 air 都是不能數的。"
+   ],
+   "steps": [
+    {
+     "do": "Water 是不能數的名詞",
+     "why": "動詞用一個東西的樣子。",
+     "skill": "f.en.noun-article"
+    },
+    {
+     "do": "**Water flow from the mountains to the sea.** 少了 s",
+     "why": "改成 flows。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Water flow from the mountains to the sea.",
+     "note": "Water 不能數，當單數，要用 flows。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Rivers flow from the mountains to the sea.",
+     "note": "主詞是複數 Rivers，用原形，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The river flows through three cities.",
+     "note": "主詞是單數 river，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Hot air rises and cold air sinks.",
+     "note": "air 不能數，當單數，兩個都加 s，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "My uncle ______ English at a high school for ten years before he became a farmer.",
+   "lang": "en",
+   "hints": [
+    "他現在還在教書嗎？",
+    "後半句用過去式，說他後來改做別的。",
+    "唸出 teach 的過去式，小心和「想」的過去式混淆。"
+   ],
+   "steps": [
+    {
+     "do": "before he became a farmer 表示教書是過去的事",
+     "why": "用過去式。"
+    },
+    {
+     "do": "teach 的過去式是 **taught**",
+     "why": "thought 是 think 的過去式。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "teached",
+     "note": "teach 是不規則動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "thought",
+     "note": "這是 think（想）的過去式。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "taught",
+     "note": "過去的事，teach 的過去式。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "teaches",
+     "note": "他後來已經改當農夫，教書是過去的事。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "answer": "C"
+  }
+ ],
+ "families": [
+  "write-form",
+  "pick-triple",
+  "in-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "2326a563d15ab65a"
+ }
+}

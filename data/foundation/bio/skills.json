@@ -1,0 +1,28 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "bio",
+  "name": "生物",
+  "groups": [
+    { "name": "細胞與能量", "skills": [
+      {"id": "f.bio.cell", "name": "細胞的構造與分工", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.bio.transport", "name": "物質怎麼進出細胞", "stage": 2, "source": "fixed", "needs": ["f.bio.cell"], "after": []},
+      {"id": "f.bio.enzyme", "name": "酵素怎麼加快反應", "stage": 2, "source": "fixed", "needs": [], "after": ["f.bio.cell"]},
+      {"id": "f.bio.photo-resp", "name": "光合作用與呼吸作用", "stage": 2, "source": "fixed", "needs": ["f.bio.cell"], "after": ["f.bio.enzyme"]}
+    ] },
+    { "name": "遺傳", "skills": [
+      {"id": "f.bio.division", "name": "有絲分裂與減數分裂", "stage": 2, "source": "calc", "needs": ["f.bio.cell"], "after": []},
+      {"id": "f.bio.mendel", "name": "遺傳法則與棋盤方格", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": ["f.bio.division"]},
+      {"id": "f.bio.gene", "name": "從 DNA 到蛋白質", "stage": 3, "source": "calc", "needs": ["f.bio.cell"], "after": ["f.bio.division"]}
+    ] },
+    { "name": "個體與環境", "skills": [
+      {"id": "f.bio.tree-reading", "name": "看懂分類與親緣關係樹", "stage": 2, "source": "table", "needs": [], "after": []},
+      {"id": "f.bio.body", "name": "人體系統怎麼維持恆定", "stage": 2, "source": "fixed", "needs": [], "after": ["f.bio.cell"]},
+      {"id": "f.bio.food-web", "name": "食物網與能量傳遞", "stage": 1, "source": "calc", "needs": [], "after": []}
+    ] }
+  ],
+  "routes": [
+    {"name": "細胞與能量", "kind": "sample", "optional": false, "stations": ["f.bio.cell", "f.bio.transport", "f.bio.photo-resp"], "next_units": ["ns/bio_cell_energy", "bi/cell_transport", "bi/enzyme_metabolism"]},
+    {"name": "遺傳", "kind": "sample", "optional": false, "stations": ["f.bio.division", "f.bio.mendel", "f.bio.gene"], "next_units": ["ns/bio_genetics", "bi/genetics", "bi/gene_expression"]},
+    {"name": "生物與環境", "kind": "sample", "optional": false, "stations": ["f.bio.food-web", "f.bio.tree-reading", "f.bio.body"], "next_units": ["ns/bio_evolution_diversity", "bi/ecology"]}
+  ]
+}

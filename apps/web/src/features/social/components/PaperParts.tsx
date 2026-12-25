@@ -20,6 +20,7 @@ import { useIsDesktop } from '../../../lib/media';
 import { useCurrentItem } from '../../../lib/useCurrentItem';
 import { useAttemptSelector } from '../../exams/AttemptContext';
 import { compactHeaderCls, compactTitleCls, type AttemptBarSection } from '../../exams/components/AttemptBar';
+import { PaperHints } from '../../foundation/hints';
 import { formatDuration } from '../../math/components/PaperToolbar';
 import type { SocialPaper } from '../data';
 import { LEVELS, LEVEL_LABELS, SUBJECT_SHORT_LABELS, type SocialFilter } from '../filter';
@@ -213,6 +214,10 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
           ))}
         </tbody>
       </table>
+      <PaperHints
+        paper={paper.id}
+        wrong={socialItems(paper).filter((i) => i.type === 'single' && gradeSocialSingle(i, answers[i.label]).status === 'wrong').map((i) => i.label)}
+      />
       <p className="mt-4 text-meta text-muted">
         非選擇題 {score.manualMax} 分在紙上作答，沒有算進上面的分數。每題的正確答案、全國答對率與本站詳解在下方：答對的詳解先收起來，非選擇題附示範答案與自我檢查。
       </p>

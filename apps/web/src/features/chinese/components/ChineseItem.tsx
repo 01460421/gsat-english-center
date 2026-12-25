@@ -22,10 +22,11 @@ import { Sheet } from '../../../components/ui/Sheet';
 import { useIsDesktop } from '../../../lib/media';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
 import { QuestionColumns, SplitView } from '../../exams/components/SplitView';
+import { ItemHint } from '../../foundation/hints';
 import { FigureFrame, ZoomButton } from '../../social/components/Media';
 import { writtenKey } from '../attempt';
 import { PassageNavContext, type PassageNav } from '../passageNav';
-import { itemName, itemOrigin, passageName, removedPassages } from '../sets';
+import { itemName, itemOrigin, passageName, pastPlace, removedPassages } from '../sets';
 import { SolutionView } from '../solutions';
 import { ChineseInline, ChineseText, spokenText } from './ChineseText';
 import { Notes, PassageList, PassageView, findPassageAnchor, type PassageFocus } from './PassageView';
@@ -106,6 +107,8 @@ function Option({ item, letter, name, locked, showFeedback }: { item: ChineseIte
 
 function Feedback({ item }: { item: ChineseItem }) {
   const answer = useAttemptSelector((s) => s.answers[item.label]);
+  const examId = useAttemptSelector((s) => s.examId);
+  const [paper, label] = pastPlace(item.label) ?? [examId, item.label];
   const outcome = gradeChineseItem(item, answer);
   const rate = chineseCorrectRate(item);
   const units = item.tags.units.map((u) => CHINESE_UNITS[u as keyof typeof CHINESE_UNITS] ?? u).join('、');
@@ -128,6 +131,7 @@ function Feedback({ item }: { item: ChineseItem }) {
         {rate !== null && <span className="tabular-nums">{item.type === 'multi' ? '全國得分率' : '全國答對率'} {Math.round(rate * 100)}%（官方統計）・</span>}
         {item.level && `${item.level}・`}主題：{units}
       </p>
+      {outcome.kind === 'auto' && (outcome.status === 'wrong' || outcome.status === 'partial') && <ItemHint paper={paper} label={label} anchor={chineseItemAnchorId(item.label)} />}
     </div>
   );
 }

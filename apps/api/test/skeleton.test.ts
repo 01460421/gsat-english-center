@@ -189,9 +189,9 @@ describe('設定（src/config.ts）', () => {
     expect(bad.find((c) => c.id === 'workspaces_vs_tier')?.ok).toBe(false);
   });
 
-  it('wrangler.toml 的 [vars] 與 CONFIG_DEFAULTS 一致（避免兩邊預設值走鐘；AI_CUSTOM_ESSAY、AI_ASSISTANT、AI_ASSISTANT_PHOTO、AI_ESSAY_EXEMPLARS、AI_ASSISTANT_SUBJECTS、AI_ASSISTANT_SUBJECTS_PHOTO、AI_ZH_EXEMPLAR、AI_CHAT、AI_TUTOR、TUTOR_SYNC 例外，見下面的測試）', () => {
+  it('wrangler.toml 的 [vars] 與 CONFIG_DEFAULTS 一致（避免兩邊預設值走鐘；AI_CUSTOM_ESSAY、AI_ASSISTANT、AI_ASSISTANT_PHOTO、AI_ESSAY_EXEMPLARS、AI_ASSISTANT_SUBJECTS、AI_ASSISTANT_SUBJECTS_PHOTO、AI_ZH_EXEMPLAR、AI_CHAT、AI_TUTOR、TUTOR_SYNC、FOUNDATION_SYNC 例外，見下面的測試）', () => {
     const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-    const exceptions = ['AI_CUSTOM_ESSAY', 'AI_ASSISTANT', 'AI_ASSISTANT_PHOTO', 'AI_ESSAY_EXEMPLARS', 'AI_ASSISTANT_SUBJECTS', 'AI_ASSISTANT_SUBJECTS_PHOTO', 'AI_ZH_EXEMPLAR', 'AI_CHAT', 'AI_TUTOR', 'TUTOR_SYNC'];
+    const exceptions = ['AI_CUSTOM_ESSAY', 'AI_ASSISTANT', 'AI_ASSISTANT_PHOTO', 'AI_ESSAY_EXEMPLARS', 'AI_ASSISTANT_SUBJECTS', 'AI_ASSISTANT_SUBJECTS_PHOTO', 'AI_ZH_EXEMPLAR', 'AI_CHAT', 'AI_TUTOR', 'TUTOR_SYNC', 'FOUNDATION_SYNC'];
     for (const [name, value] of Object.entries(CONFIG_DEFAULTS)) {
       if (exceptions.includes(name)) continue;
       const m = toml.match(new RegExp(`^${name}\\s*=\\s*"([^"]*)"`, 'm'));
@@ -285,6 +285,26 @@ describe('設定（src/config.ts）', () => {
     }
     const mixed = loadConfig({ ...baseEnv, AI_ZH_EXEMPLAR: 'on' });
     expect([mixed.ai.assistantSubjects, mixed.ai.essayExemplars]).toEqual(['off', 'off']);
+  });
+
+  it('TUTOR_SYNC 與 FOUNDATION_SYNC 一定同時打開、同時關閉（docs/design/one-study.md §2.9：學生看到的是同一個「存到帳號」）', () => {
+    const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+    const value = (name: string) => toml.match(new RegExp(`^${name}\\s*=\\s*"([^"]*)"`, 'm'))?.[1];
+    expect(value('TUTOR_SYNC')).toBeDefined();
+    expect(value('FOUNDATION_SYNC')).toBe(value('TUTOR_SYNC'));
+  });
+
+  it('FOUNDATION_SYNC：程式預設固定是 off；wrangler.toml 目前是 "off"（打開前要先改隱私權說明；docs/design/foundation.md §13.3）；fail closed', () => {
+    expect(CONFIG_DEFAULTS.FOUNDATION_SYNC).toBe('off');
+    const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+    expect(toml.match(/^FOUNDATION_SYNC\s*=\s*"([^"]*)"/m)?.[1]).toBe('off');
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      expect([undefined, '', 'off', ' ON ', 'Admin', 'true', 'onn'].map((v) => loadConfig({ ...baseEnv, FOUNDATION_SYNC: v }).foundationSync)).toEqual(['off', 'off', 'off', 'on', 'admin', 'off', 'off']);
+    } finally {
+      console.warn = warn;
+    }
   });
 
   it('AI_CHAT：程式預設固定是 off；wrangler.toml 明確寫 "off"、"admin" 或 "on"（docs/design/chat.md §6）；fail closed，和 AI_ASSISTANT 互不影響', () => {

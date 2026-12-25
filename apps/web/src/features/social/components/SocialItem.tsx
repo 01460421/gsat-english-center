@@ -7,6 +7,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { btn } from '../../../components/ui/buttons';
 import { calloutCls } from '../../../components/ui/Card';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
+import { ItemHint } from '../../foundation/hints';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
 import { LEVEL_LABELS, SUBJECT_SHORT_LABELS, itemLevel, ratePercent } from '../filter';
 import { socialItemKey, useSocialScope } from '../scope';
@@ -51,6 +52,7 @@ const STATUS_TEXT = { correct: '答對', wrong: '答錯', unanswered: '未作答
 const STATUS_TONE = { correct: 'text-ok', wrong: 'text-bad', unanswered: 'text-muted' } as const;
 
 function Feedback({ item, itemKey }: { item: SocialItem; itemKey: string }) {
+  const { paperId } = useSocialScope();
   const answer = useAttemptSelector((s) => s.answers[itemKey]);
   const outcome = gradeSocialSingle(item, answer);
   const pct = ratePercent(item);
@@ -69,6 +71,7 @@ function Feedback({ item, itemKey }: { item: SocialItem; itemKey: string }) {
       <p className="text-meta text-muted">
         {pct === null || level === null ? '這一題沒有全國答對率。' : `全國答對率 ${pct}%（官方統計），難度：${LEVEL_LABELS[level]}。`}
       </p>
+      {outcome.status === 'wrong' && <ItemHint paper={paperId} label={item.label} anchor={socialItemAnchorId(itemKey)} />}
     </div>
   );
 }

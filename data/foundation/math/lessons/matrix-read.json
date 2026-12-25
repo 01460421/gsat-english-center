@@ -1,0 +1,737 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.matrix-read",
+ "version": 1,
+ "goal": "讀懂矩陣的列與行，並算出列乘行的結果",
+ "used_in": "矩陣運算、聯立方程式的增廣矩陣、轉移矩陣，都靠這一個算法。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "矩陣就是把一張表格的標題拿掉，只留下數字。橫的一排叫**列**，直的一排叫**行**。$2\\times 3$ 的矩陣有 $2$ 列、$3$ 行。$a_{12}$ 是第 $1$ 列、第 $2$ 行的那個數，**先說列，再說行**。順序要記牢，因為後面的乘法，就是用「列」去配「行」。"
+  },
+  {
+   "t": "table",
+   "caption": "兩家店買東西的數量",
+   "head": [
+    "",
+    "飯糰",
+    "豆漿"
+   ],
+   "rows": [
+    [
+     "小安",
+     "$2$",
+     "$1$"
+    ],
+    [
+     "小華",
+     "$3$",
+     "$2$"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "這張表寫成矩陣，就是 $\\begin{bmatrix}2&1\\\\3&2\\end{bmatrix}$。如果飯糰 $30$ 元、豆漿 $20$ 元，小安要付多少？你會算 $2\\times 30+1\\times 20=80$。**一列乘一行，就是這個算法**：第一個乘第一個、第二個乘第二個，再全部相加。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "3*30+2*20",
+    "op": "=",
+    "r": "130"
+   },
+   "md": "小華那一列乘上價錢那一行，得到 $130$。所以 $\\begin{bmatrix}2&1\\\\3&2\\end{bmatrix}\\begin{bmatrix}30\\\\20\\end{bmatrix}=\\begin{bmatrix}80\\\\130\\end{bmatrix}$。乘出來的第幾列，就用左邊的第幾列；第幾行，就用右邊的第幾行。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼左邊矩陣的行數，一定要等於右邊矩陣的列數？",
+   "a": "因為要一個一個配對。小安買了兩種東西，就要剛好有兩個價錢；價錢有三個，就有一個配不到，沒辦法算。算不出來的時候，通常是大小沒有對上，或是順序寫反了。"
+  },
+  {
+   "t": "text",
+   "md": "加減法簡單得多：大小相同的矩陣，**同一個位置**的數相加減。乘法則不同，$AB$ 和 $BA$ 通常不相等，因為拿來配對的列和行都換了。算之前先寫下大小：$2\\times 3$ 乘 $3\\times 1$，中間的兩個數相同才能乘，結果是外面的兩個數 $2\\times 1$。"
+  }
+ ],
+ "example": {
+  "problem": "$A=\\begin{bmatrix}1&3\\\\2&-1\\end{bmatrix}$，$B=\\begin{bmatrix}4&0\\\\2&5\\end{bmatrix}$。求 $AB$。",
+  "steps": [
+   {
+    "do": "第 1 列第 1 行：$A$ 的第 1 列配 $B$ 的第 1 行",
+    "show": {
+     "l": "1*4+3*2",
+     "op": "=",
+     "r": "10"
+    },
+    "why": "第一個乘第一個、第二個乘第二個，再相加。",
+    "skill": "f.math.order-ops"
+   },
+   {
+    "do": "第 1 列第 2 行：$A$ 的第 1 列配 $B$ 的第 2 行",
+    "show": {
+     "l": "1*0+3*5",
+     "op": "=",
+     "r": "15"
+    },
+    "why": "列不變，換 $B$ 的下一行。"
+   },
+   {
+    "do": "第 2 列第 1 行：$A$ 的第 2 列配 $B$ 的第 1 行",
+    "show": {
+     "l": "2*4+(-1)*2",
+     "op": "=",
+     "r": "6"
+    },
+    "why": "第 2 列要用 $A$ 的第 2 列。",
+    "skill": "f.math.integers"
+   },
+   {
+    "do": "第 2 列第 2 行：$A$ 的第 2 列配 $B$ 的第 2 行",
+    "show": {
+     "l": "2*0+(-1)*5",
+     "op": "=",
+     "r": "-5"
+    },
+    "why": "負號要跟著一起乘。",
+    "skill": "f.math.integers"
+   }
+  ],
+  "answer": "$AB=\\begin{bmatrix}10&15\\\\6&-5\\end{bmatrix}$",
+  "check": "用 $\\begin{bmatrix}1\\\\1\\end{bmatrix}$ 檢查：$B$ 乘它得到 $4$ 和 $7$，$A$ 再乘是 $25$ 和 $1$；$AB$ 各列的和是 $25$ 和 $1$，相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\begin{bmatrix}2&5\\\\1&4\\end{bmatrix}\\begin{bmatrix}3\\\\-1\\end{bmatrix}$ 的結果是 $2\\times 1$ 矩陣"
+   },
+   {
+    "do": "第 1 列",
+    "show": {
+     "l": "2*3+5*(-1)",
+     "op": "=",
+     "r": "1"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "entry",
+   "stem": "接著做：用左邊的第 2 列 $1$、$4$，去配 $3$、$-1$。結果的第 2 列是多少？",
+   "hints": [
+    "第一個配第一個，第二個配第二個。",
+    "兩個乘積再相加。",
+    "$1\\times 3$ 和 $4\\times(-1)$ 各是多少？"
+   ],
+   "steps": [
+    {
+     "do": "配對相乘再相加，得到 $-1$",
+     "show": {
+      "l": "1*3+4*(-1)",
+      "op": "=",
+      "r": "-1"
+     },
+     "why": "用左邊的第 2 列，得到結果的第 2 列。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 25,
+   "answer": "-1",
+   "traps": [
+    {
+     "value": "7",
+     "note": "$4\\times(-1)$ 是 $-4$，負號漏掉了。",
+     "mistake": "careless",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "11",
+     "note": "配對的順序反了。第一個要配第一個。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$a_{23}$ 是第 $2$ 行、第 $3$ 列",
+   "where": "列和行的順序記反了。",
+   "right": "先說列：第 $2$ 列、第 $3$ 行。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\begin{bmatrix}5&6\\\\7&8\\end{bmatrix}$ 的左上角是 $1\\times 5=5$",
+   "where": "把乘法當成加法那樣，同一個位置直接相乘。",
+   "right": "要用整列配整行：$1\\times 5+2\\times 7=19$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$AB=BA$",
+   "where": "一般的數相乘可以交換，就以為矩陣也可以。",
+   "right": "兩邊配對的列和行不同，要照題目的順序乘。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "先說列、再說行；左邊的一列配右邊的一行，一個一個相乘再相加。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "entry",
+   "stem": "$A=\\begin{bmatrix}4&-1&7\\\\0&5&3\\end{bmatrix}$。$a_{13}+a_{22}$ 等於多少？",
+   "hints": [
+    "兩個小數字，先說的是列還是行？",
+    "$a_{13}$ 在第 1 列、第 3 行。",
+    "第 1 列第 3 行的數，加上第 2 列第 2 行的數。"
+   ],
+   "steps": [
+    {
+     "do": "$a_{13}=7$，$a_{22}=5$，相加是 $12$",
+     "show": {
+      "l": "7+5",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "先找列，再找行。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "10",
+     "note": "$a_{22}$ 是第 2 列第 2 行的 $5$，看成第 3 行的 $3$ 了。",
+     "mistake": "careless"
+    },
+    {
+     "value": "6",
+     "note": "$a_{22}$ 要看第 2 列。$-1$ 是第 1 列第 2 行。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "size",
+   "stem": "$A$ 是 $2\\times 3$ 矩陣，$B$ 是 $3\\times 4$ 矩陣。$AB$ 的大小是哪一個？",
+   "hints": [
+    "先看能不能配對：$A$ 的行數和 $B$ 的列數。",
+    "結果的每一列，來自 $A$ 的一列；每一行，來自 $B$ 的一行。",
+    "$A$ 有幾列？$B$ 有幾行？"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 有 $3$ 行，$B$ 有 $3$ 列，可以配對",
+     "why": "中間的兩個數相同才能相乘。"
+    },
+    {
+     "do": "結果的列數看 $A$、行數看 $B$，是 $2\\times 4$",
+     "why": "每一列配每一行，各得到一個數。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$3\\times 3$",
+     "note": "這是中間要相同的兩個數，不是結果的大小。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$2\\times 4$",
+     "note": "$A$ 有 $2$ 列、$B$ 有 $4$ 行，結果就是 $2$ 列 $4$ 行。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$4\\times 2$",
+     "note": "列和行的順序反了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "不能相乘",
+     "note": "$A$ 有 $3$ 行、$B$ 有 $3$ 列，剛好可以配對。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "number",
+   "level": 1,
+   "family": "table-cost",
+   "stem": "某人買 $3$ 枝筆、$4$ 本筆記本，寫成 $\\begin{bmatrix}3&4\\end{bmatrix}$；單價寫成 $\\begin{bmatrix}15\\\\25\\end{bmatrix}$。兩個矩陣相乘的結果是多少？",
+   "hints": [
+    "這個乘法在算什麼？想成去結帳。",
+    "筆的數量配筆的單價，筆記本的數量配筆記本的單價。",
+    "$3\\times 15$ 加上 $4\\times 25$。"
+   ],
+   "steps": [
+    {
+     "do": "配對相乘再相加，得到 $145$",
+     "show": {
+      "l": "3*15+4*25",
+      "op": "=",
+      "r": "145"
+     },
+     "why": "就是一共要付的錢。",
+     "skill": "f.math.order-ops"
+    }
+   ],
+   "seconds": 30,
+   "answer": "145",
+   "traps": [
+    {
+     "value": "135",
+     "note": "數量和單價配錯了，筆的數量要配筆的單價。",
+     "mistake": "misread"
+    },
+    {
+     "value": "280",
+     "note": "先把數量加起來、把單價也加起來再相乘了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "47",
+     "note": "全部加起來了。要先相乘再相加。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "entry",
+   "stem": "$A=\\begin{bmatrix}2&-3\\\\1&4\\end{bmatrix}$，$B=\\begin{bmatrix}5&1\\\\2&-2\\end{bmatrix}$。$AB$ 的第 1 列第 2 行是多少？",
+   "hints": [
+    "第 1 列第 2 行，要用 $A$ 的哪一列、$B$ 的哪一行？",
+    "$A$ 的第 1 列是 $2$、$-3$；$B$ 的第 2 行是 $1$、$-2$。",
+    "$2\\times 1$ 加上 $(-3)\\times(-2)$。"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 的第 1 列配 $B$ 的第 2 行，得到 $8$",
+     "show": {
+      "l": "2*1+(-3)*(-2)",
+      "op": "=",
+      "r": "8"
+     },
+     "why": "第一個乘第一個、第二個乘第二個，再相加。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 40,
+   "answer": "8",
+   "traps": [
+    {
+     "value": "4",
+     "note": "這是第 1 列第 1 行。題目問第 2 行。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-4",
+     "note": "$(-3)\\times(-2)$ 是正的。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "-7",
+     "note": "這是第 2 列第 2 行。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "system",
+   "stem": "哪一個矩陣乘法，表示聯立方程式「$2x+3y=7$，$x-y=1$」？",
+   "hints": [
+    "把選項乘開，看看會不會變回原來的兩個式子。",
+    "第一列配 $x$、$y$，要得到第一個式子的左邊。",
+    "$x-y$ 裡，$y$ 的係數是多少？"
+   ],
+   "steps": [
+    {
+     "do": "第一個式子的係數 $2$、$3$ 放第一列，第二個式子的係數 $1$、$-1$ 放第二列",
+     "why": "一列對應一個式子。",
+     "skill": "f.math.linear-system"
+    },
+    {
+     "do": "所以是 $\\begin{bmatrix}2&3\\\\1&-1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}7\\\\1\\end{bmatrix}$",
+     "why": "乘開之後，兩列剛好是原來的兩個式子。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\begin{bmatrix}2&3\\\\1&-1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}7\\\\1\\end{bmatrix}$",
+     "note": "第一列乘出來是 $2x+3y$，第二列是 $x-y$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\begin{bmatrix}2&1\\\\3&-1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}7\\\\1\\end{bmatrix}$",
+     "note": "係數直的放了。第一列乘出來是 $2x+y$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\begin{bmatrix}2&3\\\\1&1\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}=\\begin{bmatrix}7\\\\1\\end{bmatrix}$",
+     "note": "第二個式子是 $x-y$，$y$ 的係數是 $-1$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\begin{bmatrix}2&3\\\\1&-1\\end{bmatrix}\\begin{bmatrix}7\\\\1\\end{bmatrix}=\\begin{bmatrix}x\\\\y\\end{bmatrix}$",
+     "note": "未知數和右邊的數放反了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "entry",
+   "stem": "$A=\\begin{bmatrix}1&2\\\\-2&3\\end{bmatrix}$，$B=\\begin{bmatrix}4&-1\\\\3&5\\end{bmatrix}$。$AB$ 的第 2 列第 1 行是多少？",
+   "hints": [
+    "第 2 列第 1 行，要用 $A$ 的哪一列、$B$ 的哪一行？",
+    "$A$ 的第 2 列是 $-2$、$3$；$B$ 的第 1 行是 $4$、$3$。",
+    "$(-2)\\times 4$ 加上 $3\\times 3$。"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 的第 2 列配 $B$ 的第 1 行，得到 $1$",
+     "show": {
+      "l": "(-2)*4+3*3",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "配對相乘再相加。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 40,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "10",
+     "note": "這是第 1 列第 1 行。",
+     "mistake": "misread"
+    },
+    {
+     "value": "17",
+     "note": "$(-2)\\times 4$ 是 $-8$，負號漏掉了。",
+     "mistake": "careless",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "-6",
+     "note": "同一個位置直接相乘了。要用整列配整行。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "solve-entry",
+   "stem": "$\\begin{bmatrix}3&k\\end{bmatrix}\\begin{bmatrix}4\\\\2\\end{bmatrix}=\\begin{bmatrix}22\\end{bmatrix}$。$k$ 等於多少？",
+   "hints": [
+    "先把左邊乘開。",
+    "配對相乘再相加，會得到一個方程式。",
+    "$12+2k=22$，解出 $k$。"
+   ],
+   "steps": [
+    {
+     "do": "乘開之後得到方程式",
+     "show": {
+      "l": "3*4+2*k",
+      "op": "=",
+      "r": "22",
+      "at": {
+       "k": "5"
+      }
+     },
+     "why": "一列配一行。"
+    },
+    {
+     "do": "解出 $k=5$",
+     "show": {
+      "l": "k",
+      "op": "=",
+      "r": "5",
+      "at": {
+       "k": "5"
+      },
+      "iff": {
+       "l": "12+2*k",
+       "op": "=",
+       "r": "22"
+      }
+     },
+     "why": "兩邊減 $12$ 再除以 $2$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 45,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "10",
+     "note": "這是 $2k$ 的值，還要除以 $2$。",
+     "mistake": "careless",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "value": "8",
+     "note": "$2k=10$ 時用減的了。$2k$ 是 $2$ 乘以 $k$，要用除的。",
+     "mistake": "concept",
+     "skill": "f.math.linear-eq"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "add",
+   "stem": "$A=\\begin{bmatrix}3&-2\\\\1&6\\end{bmatrix}$，$B=\\begin{bmatrix}-1&4\\\\5&2\\end{bmatrix}$。$2A-B$ 的第 1 列第 2 行是多少？",
+   "hints": [
+    "加減和乘以一個數，都只看同一個位置。",
+    "$A$ 的第 1 列第 2 行先乘以 $2$，再減 $B$ 同位置的數。",
+    "$2\\times(-2)-4$。"
+   ],
+   "steps": [
+    {
+     "do": "同一個位置：先乘再減，得到 $-8$",
+     "show": {
+      "l": "2*(-2)-4",
+      "op": "=",
+      "r": "-8"
+     },
+     "why": "加減法不用配對，只看同一個位置。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 40,
+   "answer": "-8",
+   "traps": [
+    {
+     "value": "0",
+     "note": "$-4-4$ 是 $-8$，減的符號看成加了。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "-6",
+     "note": "忘了把 $A$ 乘以 $2$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "7",
+     "note": "這是第 1 列第 1 行。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "transition",
+   "stem": "某社區每年：住東區的人有 $80\\%$ 留在東區、$20\\%$ 搬到西區；住西區的人有 $30\\%$ 搬到東區、$70\\%$ 留在西區。今年東區 $500$ 人、西區 $500$ 人。**兩年後**東區有幾人？",
+   "hints": [
+    "先算一年後東區和西區各有幾人。",
+    "一年後的東區，來自東區的八成，加上西區的三成。",
+    "一年後東區是 $550$ 人、西區是 $450$ 人，再用同樣的方法算一次。"
+   ],
+   "steps": [
+    {
+     "do": "一年後的東區",
+     "show": {
+      "l": "0.8*500+0.3*500",
+      "op": "=",
+      "r": "550"
+     },
+     "why": "一列比例配上今年的兩區人數。"
+    },
+    {
+     "do": "一年後的西區",
+     "show": {
+      "l": "1000-550",
+      "op": "=",
+      "r": "450"
+     },
+     "why": "總人數不變。"
+    },
+    {
+     "do": "兩年後的東區有 $575$ 人",
+     "show": {
+      "l": "0.8*550+0.3*450",
+      "op": "=",
+      "r": "575"
+     },
+     "why": "用新的人數再配一次。",
+     "skill": "f.math.order-ops"
+    }
+   ],
+   "seconds": 90,
+   "answer": "575",
+   "traps": [
+    {
+     "value": "550",
+     "note": "這是一年後的人數，還要再算一年。",
+     "mistake": "careless"
+    },
+    {
+     "value": "600",
+     "note": "以為每年都增加 $50$ 人。第二年的人數已經變了。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "commute",
+   "stem": "$A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$，$B=\\begin{bmatrix}1&0\\\\2&1\\end{bmatrix}$。下面哪一句正確？",
+   "hints": [
+    "先算 $AB$ 的左上角：$A$ 的第 1 列配 $B$ 的第 1 行。",
+    "再算 $BA$ 的左上角：這次是 $B$ 的列在左邊。",
+    "$1\\times 1+1\\times 2$ 和 $1\\times 1+0\\times 0$ 一樣嗎？"
+   ],
+   "steps": [
+    {
+     "do": "$AB$ 的左上角",
+     "show": {
+      "l": "1*1+1*2",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "$A$ 的第 1 列配 $B$ 的第 1 行。"
+    },
+    {
+     "do": "$BA$ 的左上角",
+     "show": {
+      "l": "1*1+0*0",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "$B$ 的第 1 列配 $A$ 的第 1 行。"
+    },
+    {
+     "do": "所以 $AB$ 和 $BA$ 的左上角不同，分別是 $3$ 和 $1$",
+     "why": "順序交換，配對的數就換了。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "$AB=BA$，因為乘法可以交換",
+     "note": "算算看：$AB$ 的左上角是 $3$，$BA$ 的左上角是 $1$。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "$AB$ 的左上角是 $1$",
+     "note": "$1\\times 1+1\\times 2$ 是 $3$，漏掉第二組配對。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$AB$ 和 $BA$ 的左上角不同，分別是 $3$ 和 $1$",
+     "note": "兩邊配對的列和行不同，結果就不同。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$BA$ 的左上角是 $3$",
+     "note": "$BA$ 要用 $B$ 的第 1 列 $1$、$0$，配 $A$ 的第 1 行 $1$、$0$。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "table-cost",
+   "stem": "三種早餐的份數是 $\\begin{bmatrix}10&6&4\\end{bmatrix}$。每份需要的蛋和麵包寫成 $\\begin{bmatrix}1&2\\\\2&1\\\\0&3\\end{bmatrix}$（第 1 行是蛋，第 2 行是麵包，每一列是一種早餐）。一共需要幾份麵包？",
+   "hints": [
+    "麵包在哪一行？",
+    "三種份數，各配上每份需要的麵包。",
+    "麵包那一行是 $2$、$1$、$3$，和 $10$、$6$、$4$ 配對。"
+   ],
+   "steps": [
+    {
+     "do": "份數那一列，配麵包那一行，得到 $38$ 份",
+     "show": {
+      "l": "10*2+6*1+4*3",
+      "op": "=",
+      "r": "38"
+     },
+     "why": "每種早餐的份數乘以每份的麵包，再相加。",
+     "skill": "f.math.order-ops"
+    }
+   ],
+   "seconds": 75,
+   "answer": "38",
+   "traps": [
+    {
+     "value": "22",
+     "note": "這是蛋的數量，用成第 1 行了。",
+     "mistake": "misread"
+    },
+    {
+     "value": "120",
+     "note": "把份數全部相加，再乘以麵包的總和了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "26",
+     "note": "漏掉第三種早餐。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "entry",
+  "table-cost"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "6251f12ea9f3d259"
+ }
+}

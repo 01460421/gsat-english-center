@@ -1,0 +1,835 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.graph-solve",
+ "version": 1,
+ "goal": "從圖形讀出方程式與不等式的解，再代回式子確認",
+ "used_in": "多項式不等式、直線與區域、函數極值和微積分的題目，都要在圖和式子之間換來換去。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "圖上的一個點 $(2,\\ 3)$，說的是「$x$ 是 $2$ 的時候，高度是 $3$」。所以看到 $f(x)$，就把它想成**圖形在那個位置的高度**。式子裡的每一句話，都可以翻譯成高度的關係。這樣做的好處是：計算之前，就先知道答案大概在哪裡、有幾個。"
+  },
+  {
+   "t": "table",
+   "caption": "式子和圖形的對照",
+   "head": [
+    "式子怎麼寫",
+    "圖上看哪裡"
+   ],
+   "rows": [
+    [
+     "$f(x)=0$",
+     "圖形碰到 $x$ 軸的地方"
+    ],
+    [
+     "$f(x)>0$",
+     "圖形在 $x$ 軸上方的那幾段"
+    ],
+    [
+     "$f(x)=g(x)$",
+     "兩個圖形的交點"
+    ],
+    [
+     "$f(x)>g(x)$",
+     "$f$ 的圖形比較高的那幾段"
+    ]
+   ]
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/parabola-roots.svg",
+    "alt": "開口向上的拋物線，與 x 軸交於兩個格子點，兩點之間的部分在 x 軸下方並塗上顏色"
+   },
+   "caption": "$y=(x+1)(x-3)$ 的圖形。塗色的地方在 $x$ 軸下方。"
+  },
+  {
+   "t": "think",
+   "q": "從圖讀出 $(x+1)(x-3)<0$ 的解，答案要寫 $x$ 的範圍還是 $y$ 的範圍？",
+   "a": "寫 $x$ 的範圍：$-1<x<3$。不等式問的是「哪些 $x$ 會讓高度是負的」。先在圖上找到低於 $x$ 軸的那一段，再垂直看它對應到 $x$ 軸的哪裡。"
+  },
+  {
+   "t": "text",
+   "md": "反過來，也可以從式子畫出圖形。寫成因式 $(x+1)(x-3)$ 之後，每個因式等於 0 的地方，就是和 $x$ 軸的交點。再看最高次項的係數是正是負，決定最右邊往上還是往下。中間的高低，代一個數進去就知道。"
+  },
+  {
+   "t": "text",
+   "md": "讀圖容易看錯格子，所以讀完一定要代回式子確認。讀出交點是 $(2,\\ 3)$，就把 $x=2$ 分別代進兩個式子，看高度是不是都是 $3$。至於端點要不要包含，看不等號有沒有等於：有等於，就把碰到 $x$ 軸的點也算進去。"
+  }
+ ],
+ "example": {
+  "problem": "用圖形解 $x^{2}-x-6\\le 0$。",
+  "steps": [
+   {
+    "do": "先分解因式，找出和 $x$ 軸的交點",
+    "show": {
+     "l": "x^2-x-6",
+     "op": "=",
+     "r": "(x-3)*(x+2)",
+     "identity": true
+    },
+    "why": "乘積是 0 時，其中一個因式是 0，所以交點在 $-2$ 和 $3$。",
+    "skill": "f.math.factoring"
+   },
+   {
+    "do": "最高次項係數是正的，開口向上，兩個交點中間在 $x$ 軸下方",
+    "show": {
+     "l": "0^2-0-6",
+     "op": "<",
+     "r": "0"
+    },
+    "why": "代 $x=0$ 檢查，高度是負的。",
+    "skill": "f.math.quadratic-fn"
+   },
+   {
+    "do": "不等號有等於，兩個端點也要包含，解是 $-2\\le x\\le 3$",
+    "why": "在交點上高度剛好是 0，也符合。"
+   }
+  ],
+  "answer": "$-2\\le x\\le 3$",
+  "check": "再從外面挑 $x=4$ 代進去：$16-4-6=6$，不符合，所以外面的確不要。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目：求兩個圖形 $y=x^{2}$ 和 $y=x+2$ 的交點"
+   },
+   {
+    "do": "交點的高度相同，寫成方程式並移項",
+    "show": {
+     "l": "x^2-x-2",
+     "op": "=",
+     "r": "(x-2)*(x+1)",
+     "identity": true
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 2,
+   "family": "two-lines",
+   "stem": "接著做：$(x-2)(x+1)=0$。兩個交點中，**右邊**那個的 $y$ 坐標是多少？",
+   "hints": [
+    "先求兩個 $x$，哪一個在右邊？",
+    "把 $x$ 代回任何一個式子，都能求出高度。",
+    "右邊的是 $x=2$，代進 $y=x^{2}$。"
+   ],
+   "steps": [
+    {
+     "do": "右邊的交點是 $x=2$，代入兩個式子，高度都是 $4$",
+     "show": {
+      "l": "2^2",
+      "op": "=",
+      "r": "2+2"
+     },
+     "why": "兩個式子都要得到同樣的高度。",
+     "skill": "f.math.function-graph"
+    },
+    {
+     "do": "所以 $y$ 坐標是 $4$",
+     "show": {
+      "l": "2^2",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "交點同時在兩個圖形上。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "2",
+     "note": "這是 $x$ 坐標，還要代回去求高度。",
+     "mistake": "misread"
+    },
+    {
+     "value": "1",
+     "note": "這是左邊那個交點的 $y$ 坐標。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$(x+1)(x-3)<0$ → $x<-1$ 或 $x<3$",
+   "where": "把等號的解法照搬，每個因式各寫一個不等號。",
+   "right": "看圖：低於 $x$ 軸的只有中間那一段，$-1<x<3$。",
+   "mistake": "concept",
+   "skill": "f.math.inequality"
+  },
+  {
+   "wrong": "$f(x)>g(x)$，寫成交點的 $y$ 坐標範圍",
+   "where": "混淆了高度和位置。",
+   "right": "問的是哪些 $x$ 會成立，要寫 $x$ 的範圍。",
+   "mistake": "misread"
+  },
+  {
+   "wrong": "$x^{2}>9$ → $x>3$",
+   "where": "只看到右邊那一段，左邊也有比較高的部分。",
+   "right": "$y=x^{2}$ 高過 $9$ 的有兩段：$x>3$ 或 $x<-3$。",
+   "mistake": "careless"
+  }
+ ],
+ "recall": "$f(x)$ 就是高度：等於看交點，大於看哪一段比較高；答案寫 $x$ 的範圍，讀完代回去。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "two-lines",
+   "stem": "看圖，直線 $L$ 是 $y=x+1$，直線 $M$ 是 $y=5-x$。方程式 $x+1=5-x$ 的解是多少？",
+   "figure": {
+    "src": "figures/two-lines.svg",
+    "alt": "坐標平面上的兩條直線 L 和 M，L 由左下往右上，M 由左上往右下，兩線相交於一個格子點"
+   },
+   "hints": [
+    "兩邊相等，在圖上是什麼意思？",
+    "兩條線一樣高的地方，就是交點。",
+    "從交點垂直往下看，對到 $x$ 軸的哪裡？"
+   ],
+   "steps": [
+    {
+     "do": "兩邊相等就是兩條線一樣高，看交點",
+     "why": "左邊是 $L$ 的高度，右邊是 $M$ 的高度。"
+    },
+    {
+     "do": "交點的 $x$ 坐標是 $2$，代回去檢查",
+     "show": {
+      "l": "2+1",
+      "op": "=",
+      "r": "5-2"
+     },
+     "why": "兩邊都是 $3$。",
+     "skill": "f.math.function-graph"
+    },
+    {
+     "do": "解是 $x=2$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "2",
+      "at": {
+       "x": "2"
+      },
+      "iff": {
+       "l": "x+1",
+       "op": "=",
+       "r": "5-x"
+      }
+     },
+     "why": "用移項算也會得到同樣的結果。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 35,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "3",
+     "note": "這是交點的 $y$ 坐標，方程式問的是 $x$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "5",
+     "note": "這是直線 $M$ 和 $x$ 軸的交點。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-1",
+     "note": "這是直線 $L$ 和 $x$ 軸的交點。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "read-sign",
+   "stem": "看圖，直線 $L$ 是 $y=x+1$，直線 $M$ 是 $y=5-x$。$x+1>5-x$ 的解是哪一個？",
+   "figure": {
+    "src": "figures/two-lines.svg",
+    "alt": "坐標平面上的兩條直線 L 和 M，L 由左下往右上，M 由左上往右下，兩線相交於一個格子點"
+   },
+   "hints": [
+    "大於在圖上是「比較高」。",
+    "哪一邊是 $L$ 在上面？交點的左邊還是右邊？",
+    "答案要寫 $x$ 的範圍，從交點的 $x$ 坐標分開。"
+   ],
+   "steps": [
+    {
+     "do": "在交點右邊挑 $x=3$ 檢查",
+     "show": {
+      "l": "3+1",
+      "op": ">",
+      "r": "5-3"
+     },
+     "why": "$L$ 的高度是 $4$，$M$ 的高度是 $2$。"
+    },
+    {
+     "do": "$L$ 在交點右邊比較高，所以解是 $x>2$",
+     "why": "交點左邊剛好相反。",
+     "skill": "f.math.inequality"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x>3$",
+     "note": "用成交點的 $y$ 坐標了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "$x<2$",
+     "note": "在交點左邊，是 $M$ 比較高。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$x>2$",
+     "note": "在交點右邊，$L$ 比 $M$ 高。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$y>3$",
+     "note": "題目問的是 $x$ 的範圍，不是高度。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "number",
+   "level": 1,
+   "family": "intercept",
+   "stem": "函數 $y=2x-6$ 的圖形，和 $x$ 軸相交的點，$x$ 坐標是多少？",
+   "hints": [
+    "在 $x$ 軸上，高度是多少？",
+    "讓 $y=0$，再解出 $x$。",
+    "解 $2x-6=0$。"
+   ],
+   "steps": [
+    {
+     "do": "$x$ 軸上的高度是 $0$",
+     "show": {
+      "l": "2*x-6",
+      "op": "=",
+      "r": "0",
+      "at": {
+       "x": "3"
+      }
+     },
+     "why": "碰到 $x$ 軸，就是 $y=0$。",
+     "skill": "f.math.function-graph"
+    },
+    {
+     "do": "解出 $x=3$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "3",
+      "at": {
+       "x": "3"
+      },
+      "iff": {
+       "l": "2*x-6",
+       "op": "=",
+       "r": "0"
+      }
+     },
+     "why": "移項後除以 $2$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 30,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "-6",
+     "note": "這是和 $y$ 軸相交的高度。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-3",
+     "note": "移項時正負號弄錯了。",
+     "mistake": "calculation",
+     "skill": "f.math.linear-eq"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "parabola-read",
+   "stem": "看圖，這是 $y=(x+1)(x-3)$ 的圖形。$(x+1)(x-3)<0$ 的解是哪一個？",
+   "figure": {
+    "src": "figures/parabola-roots.svg",
+    "alt": "開口向上的拋物線，與 x 軸交於兩個格子點，兩點之間的部分在 x 軸下方並塗上顏色"
+   },
+   "hints": [
+    "小於 0，在圖上是哪一部分？",
+    "找圖形在 $x$ 軸下方的那一段。",
+    "這一段從哪個交點開始，到哪個交點結束？"
+   ],
+   "steps": [
+    {
+     "do": "在塗色的那一段挑 $x=0$ 檢查",
+     "show": {
+      "l": "(0+1)*(0-3)",
+      "op": "<",
+      "r": "0"
+     },
+     "why": "高度是負的，符合。"
+    },
+    {
+     "do": "在 $x$ 軸下方的，是兩個交點中間，所以是 $-1<x<3$",
+     "why": "在交點上高度剛好是 0，不包含。",
+     "skill": "f.math.inequality"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x<-1$ 或 $x>3$",
+     "note": "這兩段在 $x$ 軸上方，是大於 0 的解。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "$-1<x<3$",
+     "note": "這一段在 $x$ 軸下方，高度是負的。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$-3<x<1$",
+     "note": "交點的正負號看反了。因式 $x+1$ 等於 0 時，$x=-1$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$x<3$",
+     "note": "$x=-2$ 也小於 $3$，但高度是 $5$，不是負的。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "parabola-read",
+   "stem": "看圖，這是 $y=(x+1)(x-3)$ 的圖形。圖形最低點的 $y$ 坐標是多少？",
+   "figure": {
+    "src": "figures/parabola-roots.svg",
+    "alt": "開口向上的拋物線，與 x 軸交於兩個格子點，兩點之間的部分在 x 軸下方並塗上顏色"
+   },
+   "hints": [
+    "圖形左右對稱，最低點在兩個交點的正中間。",
+    "先求中間的 $x$ 坐標，再代進式子。",
+    "中間是 $x=1$，算 $(1+1)(1-3)$。"
+   ],
+   "steps": [
+    {
+     "do": "兩個交點的正中間",
+     "show": {
+      "l": "(-1+3)/2",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "拋物線左右對稱。",
+     "skill": "f.math.quadratic-fn"
+    },
+    {
+     "do": "代入求高度，得到 $-4$",
+     "show": {
+      "l": "(1+1)*(1-3)",
+      "op": "=",
+      "r": "-4"
+     },
+     "why": "圖上最低的地方也對到 $-4$。",
+     "skill": "f.math.function-graph"
+    }
+   ],
+   "seconds": 50,
+   "answer": "-4",
+   "traps": [
+    {
+     "value": "1",
+     "note": "這是最低點的 $x$ 坐標。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-3",
+     "note": "這是和 $y$ 軸相交的高度，還不是最低點。",
+     "mistake": "misread"
+    },
+    {
+     "value": "4",
+     "note": "最低點在 $x$ 軸下方，$y$ 坐標是負的。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "match-graph",
+   "stem": "一條開口**向下**的拋物線，和 $x$ 軸交在 $-2$ 和 $4$。下面哪一個式子可能是它？",
+   "hints": [
+    "交點在 $-2$，表示代入 $x=-2$ 時高度是 0。",
+    "哪一個因式在 $x=-2$ 時等於 0？",
+    "再看 $x^{2}$ 的係數：開口向下時是正還是負？"
+   ],
+   "steps": [
+    {
+     "do": "$x=-2$ 和 $x=4$ 要讓式子等於 0，所以因式是 $x+2$ 和 $x-4$",
+     "show": {
+      "l": "(-2+2)*(-2-4)",
+      "op": "=",
+      "r": "0"
+     },
+     "why": "每個交點對應一個因式。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "開口向下，係數是負的，所以是 $y=-(x+2)(x-4)$",
+     "why": "例如 $x=0$ 時高度是 $8$，在上方，合理。",
+     "skill": "f.math.quadratic-fn"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$y=(x+2)(x-4)$",
+     "note": "交點對了，但 $x^{2}$ 的係數是正的，開口向上。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$y=-(x-2)(x+4)$",
+     "note": "交點會在 $2$ 和 $-4$，正負號反了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$y=(x-2)(x+4)$",
+     "note": "交點和開口都不對。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$y=-(x+2)(x-4)$",
+     "note": "代 $-2$ 或 $4$ 都得到 0，而且 $x^{2}$ 的係數是負的。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "count-solutions",
+   "stem": "兩個圖形 $y=x^{2}-4x$ 和 $y=-4$ 有幾個交點？",
+   "hints": [
+    "交點的個數，等於方程式解的個數。",
+    "寫成 $x^{2}-4x=-4$，再移項。",
+    "左邊變成 $x^{2}-4x+4$，它是哪個式子的平方？"
+   ],
+   "steps": [
+    {
+     "do": "寫成方程式並移項",
+     "show": {
+      "l": "x^2-4*x+4",
+      "op": "=",
+      "r": "(x-2)^2",
+      "identity": true
+     },
+     "why": "兩個圖形高度相同，就是交點。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "只有 $x=2$ 會讓平方等於 0，所以有 $1$ 個交點",
+     "show": {
+      "l": "2^2-4*2",
+      "op": "=",
+      "r": "-4"
+     },
+     "why": "水平線剛好碰到拋物線的最低點。",
+     "skill": "f.math.quadratic-eq"
+    }
+   ],
+   "seconds": 55,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "2",
+     "note": "這是 $y=x^{2}-4x$ 和 $x$ 軸的交點個數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0",
+     "note": "最低點剛好碰到 $y=-4$ 這條線。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "read-sign",
+   "stem": "$y=f(x)$ 的圖形在 $x<-1$ 時低於 $x$ 軸，在 $x=-1$ 碰到 $x$ 軸，在 $x>-1$ 時高於 $x$ 軸。$f(x)\\ge 0$ 的解是哪一個？",
+   "hints": [
+    "大於 0 是在 $x$ 軸的哪一邊？",
+    "等於 0 又是在哪裡？",
+    "把「上方那一段」和「剛好碰到的點」合起來。"
+   ],
+   "steps": [
+    {
+     "do": "在上方的是 $x>-1$，剛好碰到的是 $x=-1$",
+     "why": "大於和等於都要。"
+    },
+    {
+     "do": "合起來就是 $x\\ge -1$",
+     "why": "不等號有等於，端點要包含。",
+     "skill": "f.math.inequality"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x\\ge -1$",
+     "note": "高於 $x$ 軸的部分，加上剛好碰到的那一點。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$x>-1$",
+     "note": "不等號有等於，碰到 $x$ 軸的點也要算。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$x\\le -1$",
+     "note": "這一段在 $x$ 軸下方。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "$y\\ge 0$",
+     "note": "問的是哪些 $x$，不是高度的範圍。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "cubic",
+   "stem": "看圖，$y=f(x)$ 的圖形和 $x$ 軸交在 $-2$、$1$、$4$。$f(x)>0$ 的解是哪一個？",
+   "figure": {
+    "src": "figures/cubic-roots.svg",
+    "alt": "一條曲線由左下往上，和 x 軸相交三次，最後往右上方離開，三個交點都在格子點上"
+   },
+   "hints": [
+    "從左到右，三個交點把 $x$ 軸分成幾段？",
+    "每一段看圖形在上面還是下面。",
+    "從最左邊開始，每經過一個交點，上下就換一次。"
+   ],
+   "steps": [
+    {
+     "do": "三個交點把 $x$ 軸分成四段，由左到右是下、上、下、上",
+     "why": "圖形每次穿過 $x$ 軸，正負就換一次。"
+    },
+    {
+     "do": "在上方的兩段是 $-2<x<1$ 或 $x>4$",
+     "why": "沒有等號，交點不包含。",
+     "skill": "f.math.inequality"
+    }
+   ],
+   "seconds": 75,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x>4$",
+     "note": "只看到最右邊那一段，$-2$ 和 $1$ 之間也在上方。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$x<-2$ 或 $1<x<4$",
+     "note": "這兩段在 $x$ 軸下方。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$x>-2$",
+     "note": "$1$ 和 $4$ 之間的圖形在下方，不能包含進來。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "$-2<x<1$ 或 $x>4$",
+     "note": "圖形在這兩段都高於 $x$ 軸。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "factor-graph",
+   "stem": "看圖，三次函數 $f(x)=a(x+2)(x-1)(x-4)$ 的圖形和 $y$ 軸交在 $(0,\\ 2)$。$a$ 等於多少？",
+   "figure": {
+    "src": "figures/cubic-roots.svg",
+    "alt": "一條曲線由左下往上，和 x 軸相交三次，最後往右上方離開，三個交點都在格子點上"
+   },
+   "hints": [
+    "和 $y$ 軸相交的點，$x$ 是多少？",
+    "把 $x=0$ 代進式子，高度要等於 $2$。",
+    "$(0+2)(0-1)(0-4)=8$，所以 $8a=2$。"
+   ],
+   "steps": [
+    {
+     "do": "代入 $x=0$，三個因式的乘積",
+     "show": {
+      "l": "(0+2)*(0-1)*(0-4)",
+      "op": "=",
+      "r": "8"
+     },
+     "why": "在 $y$ 軸上，$x$ 是 0。",
+     "skill": "f.math.function-graph"
+    },
+    {
+     "do": "解 $8a=2$，$a=\\dfrac{1}{4}$",
+     "show": {
+      "l": "a",
+      "op": "=",
+      "r": "1/4",
+      "at": {
+       "a": "1/4"
+      },
+      "iff": {
+       "l": "8*a",
+       "op": "=",
+       "r": "2"
+      }
+     },
+     "why": "兩邊除以 $8$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 80,
+   "answer": "1/4",
+   "traps": [
+    {
+     "value": "2",
+     "note": "$2$ 是 $f(0)$，還要代進式子解出 $a$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4",
+     "note": "倒過來了。由 $8a=2$，兩邊要除以 $8$。",
+     "mistake": "calculation",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "value": "-1/4",
+     "note": "$(-1)\\times(-4)$ 是正的，三個因式相乘是 $8$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "integer-solutions",
+   "stem": "圖形 $y=x^{2}$ 低於圖形 $y=2x+8$ 的部分，$x$ 是整數的有幾個？",
+   "hints": [
+    "低於，寫成不等式是什麼？",
+    "$x^{2}<2x+8$，移項後分解因式。",
+    "$(x-4)(x+2)<0$，解是兩個交點中間，再數整數。"
+   ],
+   "steps": [
+    {
+     "do": "移項並分解因式",
+     "show": {
+      "l": "x^2-2*x-8",
+      "op": "=",
+      "r": "(x-4)*(x+2)",
+      "identity": true
+     },
+     "why": "交點在 $-2$ 和 $4$。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "解是 $-2<x<4$，整數有 $-1$、$0$、$1$、$2$、$3$，共 $5$ 個",
+     "show": {
+      "l": "3-(-1)+1",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "沒有等號，端點不包含。",
+     "skill": "f.math.inequality"
+    }
+   ],
+   "seconds": 85,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "7",
+     "note": "兩個交點上一樣高，不是「低於」，端點不能算。",
+     "mistake": "careless"
+    },
+    {
+     "value": "6",
+     "note": "兩端都不包含，多算了一個。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "two-lines",
+  "parabola-read"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "6a7b4c791315abed"
+ }
+}

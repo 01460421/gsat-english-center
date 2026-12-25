@@ -25,8 +25,8 @@ import {
   type TutorRecordKind,
 } from '@gsat/shared';
 import { useSyncExternalStore } from 'react';
-import { claimStudy, KEPT_KEY, OLD_NOTES_KEY, studyLock, subscribeOwner } from '../study/owner';
-import { clearKept, keepText, readKept, type Kept } from './kept';
+import { claimStudy, OLD_NOTES_KEY, studyLock, subscribeOwner } from '../study/owner';
+import { clearKept, clearKeptOf, KEPT_KEY, keepText, readKept, type Kept } from './kept';
 import { hasNotes, readOldNotes } from './migrateNotes';
 
 const DAY_MS = 86_400_000;
@@ -236,7 +236,7 @@ export function replaceRecords(list: readonly TutorRecord[], keepRest: boolean):
 function forget(): void {
   records = unsaved = null;
   parsed = null;
-  clearKept();
+  clearKeptOf('units');
   try {
     localStorage.removeItem(OLD_NOTES_KEY);
     localStorage.removeItem(TUTOR_STORE_KEY);

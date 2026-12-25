@@ -45,6 +45,8 @@ export interface FeaturesResponse {
   tutor?: boolean;
   /** 家教進度可以存到帳號（docs/design/tutor.md §8；沒有這個欄位＝沒開放，進度只在這台裝置）。 */
   tutorSync?: boolean;
+  /** 基礎能力的進度可以存到帳號（docs/design/foundation.md §13.3；沒有這個欄位＝沒開放，進度只在這台裝置）。 */
+  foundationSync?: boolean;
   /** 學習助手開放的英文以外科目與各科的拍照（沒有這個欄位＝只有英文）。前端用 assistSubjectAvailability 取認得的科目。 */
   assistantSubjects?: AssistSubjectAvailabilityRaw[];
 }
@@ -101,7 +103,7 @@ export function assistSubjectAvailability(list: readonly AssistSubjectAvailabili
 export const FEATURES_OFF: FeaturesResponse = Object.freeze({ auth: false, ai: false, ocr: false, aiPaused: false });
 
 /**
- * 型別守衛：四個欄位都必須是布林（代理回的 HTML 不算）；customEssay、assistant、assistantPhoto、essayExemplars、chat、tutor、tutorSync 可以不存在
+ * 型別守衛：四個欄位都必須是布林（代理回的 HTML 不算）；customEssay、assistant、assistantPhoto、essayExemplars、chat、tutor、tutorSync、foundationSync 可以不存在
  * （舊版 Worker、開關沒開），存在時必須是布林；assistantSubjects 可以不存在，存在時是科目清單的形狀。
  */
 export function isFeaturesResponse(value: unknown): value is FeaturesResponse {
@@ -119,6 +121,7 @@ export function isFeaturesResponse(value: unknown): value is FeaturesResponse {
     (v['chat'] === undefined || typeof v['chat'] === 'boolean') &&
     (v['tutor'] === undefined || typeof v['tutor'] === 'boolean') &&
     (v['tutorSync'] === undefined || typeof v['tutorSync'] === 'boolean') &&
+    (v['foundationSync'] === undefined || typeof v['foundationSync'] === 'boolean') &&
     (v['assistantSubjects'] === undefined || isAssistSubjectAvailabilityList(v['assistantSubjects']))
   );
 }

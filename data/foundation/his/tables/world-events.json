@@ -1,0 +1,809 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "world-events",
+ "rev": 2,
+ "note": "年份以事件發生那一年為準；西元前用負數。分期以歐洲為主要線索，分界年用 476、1453、1789、1914（各書略有不同）。boundary＝分界年本身的事件，只考先後。",
+ "rows": [
+  {
+   "id": "olympic",
+   "year": -776,
+   "period": "ancient",
+   "event": "古希臘開始有奧林匹克運動會的紀錄",
+   "why": "城邦各自獨立，但有共同的祭典與運動會。",
+   "src": [
+    0,
+    57
+   ]
+  },
+  {
+   "id": "cleisthenes",
+   "year": -508,
+   "period": "ancient",
+   "event": "雅典的克里斯提尼推動政治改革",
+   "why": "為公民參與政治的制度打下基礎。",
+   "src": [
+    1,
+    58
+   ]
+  },
+  {
+   "id": "alexander",
+   "year": -323,
+   "period": "ancient",
+   "event": "亞歷山大大帝去世，帝國分裂",
+   "why": "之後的「希臘化時代」，希臘文化和西亞、埃及文化互相融合。",
+   "src": [
+    2,
+    59
+   ]
+  },
+  {
+   "id": "augustus",
+   "year": -27,
+   "period": "ancient",
+   "event": "屋大維取得「奧古斯都」稱號，羅馬進入帝國時期",
+   "why": "共和政體的名義還在，實權集中到一個人手上。",
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "rome-split",
+   "year": 395,
+   "period": "ancient",
+   "event": "羅馬帝國分成東、西兩部分",
+   "why": "西半部不到一百年後滅亡，東半部延續到十五世紀。",
+   "src": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "west-rome",
+   "year": 476,
+   "period": "medieval",
+   "event": "西羅馬帝國滅亡",
+   "why": "一般用這一年當作中世紀的開始。",
+   "boundary": true,
+   "src": [
+    6,
+    60
+   ]
+  },
+  {
+   "id": "hijra",
+   "year": 622,
+   "period": "medieval",
+   "event": "穆罕默德帶領信徒遷往麥地那",
+   "why": "伊斯蘭曆法用這一年當作元年。",
+   "src": [
+    7,
+    61
+   ]
+  },
+  {
+   "id": "tours",
+   "year": 732,
+   "period": "medieval",
+   "event": "法蘭克人在圖爾附近擊退來自西班牙的穆斯林軍隊",
+   "why": "伊斯蘭勢力向西歐的擴張在此停下。",
+   "src": [
+    8,
+    62
+   ]
+  },
+  {
+   "id": "charlemagne",
+   "year": 800,
+   "period": "medieval",
+   "event": "查理曼由教宗加冕為皇帝",
+   "why": "政治力量和基督教會結合。",
+   "src": [
+    9,
+    63
+   ]
+  },
+  {
+   "id": "schism",
+   "year": 1054,
+   "period": "medieval",
+   "event": "基督教的東方、西方教會正式分裂",
+   "why": "後來形成東正教和天主教。",
+   "src": [
+    10,
+    64
+   ]
+  },
+  {
+   "id": "crusade",
+   "year": 1096,
+   "period": "medieval",
+   "event": "第一次十字軍東征出發",
+   "why": "教宗號召西歐人攻取耶路撒冷；東西方也因此增加接觸。",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "magna",
+   "year": 1215,
+   "period": "medieval",
+   "event": "英王約翰在貴族壓力下接受《大憲章》",
+   "why": "國王的權力要受法律限制。",
+   "src": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "black-death",
+   "year": 1347,
+   "period": "medieval",
+   "event": "黑死病傳入歐洲",
+   "why": "人口大減，勞動力不足，莊園制度逐漸動搖。",
+   "src": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "constantinople",
+   "year": 1453,
+   "period": "early",
+   "event": "鄂圖曼帝國攻下君士坦丁堡",
+   "why": "東羅馬帝國滅亡，一般用這一年當作中世紀的結束。",
+   "boundary": true,
+   "src": [
+    5,
+    17
+   ]
+  },
+  {
+   "id": "columbus",
+   "year": 1492,
+   "period": "early",
+   "event": "哥倫布橫渡大西洋，到達美洲的島嶼",
+   "why": "美洲原住民和歐洲人開始長期接觸，也帶來疾病與征服。",
+   "src": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "da-gama",
+   "year": 1498,
+   "period": "early",
+   "event": "達伽馬繞過非洲，由海路到達印度",
+   "why": "歐洲人不必經過中間商，就能取得亞洲香料。",
+   "src": [
+    20,
+    65
+   ]
+  },
+  {
+   "id": "luther",
+   "year": 1517,
+   "period": "early",
+   "event": "馬丁路德發表《九十五條論綱》",
+   "why": "質疑教會販售贖罪券，宗教改革由此展開。",
+   "src": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "copernicus",
+   "year": 1543,
+   "period": "early",
+   "event": "哥白尼的《天體運行論》出版",
+   "why": "主張地球繞著太陽轉，挑戰傳統的宇宙觀。",
+   "src": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "armada",
+   "year": 1588,
+   "period": "early",
+   "event": "英國擊退西班牙的無敵艦隊",
+   "why": "西班牙的海上優勢開始動搖。",
+   "src": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "westphalia",
+   "year": 1648,
+   "period": "early",
+   "event": "《西發里亞和約》簽訂，三十年戰爭結束",
+   "why": "常被當作近代主權國家體系的起點。",
+   "src": [
+    27,
+    66
+   ]
+  },
+  {
+   "id": "glorious",
+   "year": 1688,
+   "period": "early",
+   "event": "英國發生光榮革命",
+   "why": "隔年通過《權利法案》，國會的地位高於國王。",
+   "src": [
+    28,
+    67
+   ]
+  },
+  {
+   "id": "us-indep",
+   "year": 1776,
+   "period": "early",
+   "event": "北美十三個殖民地發表《獨立宣言》",
+   "why": "用天賦人權、人民同意的說法，主張脫離英國。",
+   "src": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "french-rev",
+   "year": 1789,
+   "period": "nineteenth",
+   "event": "法國大革命爆發",
+   "why": "推翻舊制度，發表《人權宣言》。",
+   "boundary": true,
+   "src": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": "haiti",
+   "year": 1804,
+   "period": "nineteenth",
+   "event": "海地宣布脫離法國獨立",
+   "why": "由受奴役的黑人起義建立的國家。",
+   "src": [
+    33,
+    68
+   ]
+  },
+  {
+   "id": "vienna",
+   "year": 1815,
+   "period": "nineteenth",
+   "event": "維也納會議閉幕",
+   "why": "拿破崙失敗後，各國想恢復革命以前的秩序。",
+   "src": [
+    34,
+    35
+   ]
+  },
+  {
+   "id": "1848",
+   "year": 1848,
+   "period": "nineteenth",
+   "event": "歐洲多國在同一年接連發生革命",
+   "why": "自由主義和民族主義的訴求擴散開來。",
+   "src": [
+    36,
+    69
+   ]
+  },
+  {
+   "id": "emancipation",
+   "year": 1863,
+   "period": "nineteenth",
+   "event": "美國總統林肯發布《解放奴隸宣言》",
+   "why": "發布時南北戰爭還在進行。",
+   "src": [
+    37,
+    38
+   ]
+  },
+  {
+   "id": "germany",
+   "year": 1871,
+   "period": "nineteenth",
+   "event": "德意志帝國成立",
+   "why": "普魯士領導的統一戰爭改變了歐洲的權力平衡。",
+   "src": [
+    39,
+    70
+   ]
+  },
+  {
+   "id": "berlin-conf",
+   "year": 1884,
+   "period": "nineteenth",
+   "event": "列強召開柏林會議，商討瓜分非洲的規則",
+   "why": "會議到隔年結束，會中沒有非洲人的代表。",
+   "src": [
+    40,
+    71
+   ]
+  },
+  {
+   "id": "ww1",
+   "year": 1914,
+   "period": "twentieth",
+   "event": "第一次世界大戰爆發",
+   "why": "同盟體系把地區衝突擴大成世界大戰。",
+   "boundary": true,
+   "src": [
+    41,
+    42
+   ]
+  },
+  {
+   "id": "russia",
+   "year": 1917,
+   "period": "twentieth",
+   "event": "俄國發生革命，布爾什維克黨人取得政權",
+   "why": "後來建立蘇聯，成為第一個由共產黨執政的國家。",
+   "src": [
+    43,
+    72
+   ]
+  },
+  {
+   "id": "versailles",
+   "year": 1919,
+   "period": "twentieth",
+   "event": "《凡爾賽條約》簽訂",
+   "why": "德國被要求賠款並限制軍備，埋下不滿。",
+   "src": [
+    44,
+    73
+   ]
+  },
+  {
+   "id": "depression",
+   "year": 1929,
+   "period": "twentieth",
+   "event": "美國股市崩盤，經濟大恐慌開始",
+   "why": "各國失業增加，極端的政治主張得到支持。",
+   "src": [
+    45,
+    46
+   ]
+  },
+  {
+   "id": "ww2",
+   "year": 1939,
+   "period": "twentieth",
+   "event": "德國入侵波蘭，第二次世界大戰在歐洲爆發",
+   "why": "英、法隨後對德國宣戰。",
+   "src": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "udhr",
+   "year": 1948,
+   "period": "twentieth",
+   "event": "聯合國大會通過《世界人權宣言》",
+   "why": "記取大戰的教訓，列出人人應有的權利。",
+   "src": [
+    49,
+    50
+   ]
+  },
+  {
+   "id": "cuba",
+   "year": 1962,
+   "period": "twentieth",
+   "event": "古巴飛彈危機",
+   "why": "美、蘇兩國一度接近核子戰爭。",
+   "src": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "berlin-wall",
+   "year": 1989,
+   "period": "twentieth",
+   "event": "柏林圍牆開放",
+   "why": "東歐各國的共產黨政權在同一時期接連垮臺。",
+   "src": [
+    53,
+    54
+   ]
+  },
+  {
+   "id": "ussr",
+   "year": 1991,
+   "period": "twentieth",
+   "event": "蘇聯解體",
+   "why": "冷戰的兩極對立結束。",
+   "src": [
+    55,
+    56
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "維基百科〈古代奧林匹克運動會〉",
+   "url": "https://zh.wikipedia.org/wiki/古代奧林匹克運動會",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈克里斯提尼〉",
+   "url": "https://zh.wikipedia.org/wiki/克里斯提尼",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈亞歷山大大帝〉",
+   "url": "https://zh.wikipedia.org/wiki/亞歷山大大帝",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈羅馬帝國〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=66402&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈奧古斯都〉",
+   "url": "https://zh.wikipedia.org/wiki/奧古斯都",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈東羅馬帝國〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=48787&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈西羅馬帝國〉",
+   "url": "https://zh.wikipedia.org/wiki/西羅馬帝國",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈伊斯蘭教〉",
+   "url": "https://zh.wikipedia.org/wiki/伊斯蘭教",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈圖爾戰役〉",
+   "url": "https://zh.wikipedia.org/wiki/圖爾戰役",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈查理大帝〉",
+   "url": "https://zh.wikipedia.org/wiki/查理大帝",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈東西教會大分裂〉",
+   "url": "https://zh.wikipedia.org/wiki/東西教會大分裂",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈第一次十字軍東征〉",
+   "url": "https://zh.wikipedia.org/wiki/第一次十字軍東征",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈十字軍〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=127484&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈大憲章〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=41406&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大憲章〉",
+   "url": "https://zh.wikipedia.org/wiki/大憲章",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈黑死病〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=80647&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈黑死病〉",
+   "url": "https://zh.wikipedia.org/wiki/黑死病",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈君士坦丁堡的陷落〉",
+   "url": "https://zh.wikipedia.org/wiki/君士坦丁堡的陷落",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈哥倫布〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=67963&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈克里斯多福·哥倫布〉",
+   "url": "https://zh.wikipedia.org/wiki/克里斯多福·哥倫布",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈瓦斯科·達伽馬〉",
+   "url": "https://zh.wikipedia.org/wiki/瓦斯科·達伽馬",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈九十五條論綱〉",
+   "url": "https://zh.wikipedia.org/wiki/九十五條論綱",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈宗教改革〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=140185&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈天體運行論〉",
+   "url": "https://zh.wikipedia.org/wiki/天體運行論",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈哥白尼〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=67956&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈無敵艦隊〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=158942&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈西班牙無敵艦隊〉",
+   "url": "https://zh.wikipedia.org/wiki/西班牙無敵艦隊",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈西發里亞和約〉",
+   "url": "https://zh.wikipedia.org/wiki/西發里亞和約",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈光榮革命〉",
+   "url": "https://zh.wikipedia.org/wiki/光榮革命",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈獨立宣言〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=47343&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈美國獨立宣言〉",
+   "url": "https://zh.wikipedia.org/wiki/美國獨立宣言",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈法國大革命〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=33707&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈法國大革命〉",
+   "url": "https://zh.wikipedia.org/wiki/法國大革命",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈海地革命〉",
+   "url": "https://zh.wikipedia.org/wiki/海地革命",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈維也納會議〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=160977&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈維也納會議〉",
+   "url": "https://zh.wikipedia.org/wiki/維也納會議",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈1848年革命〉",
+   "url": "https://zh.wikipedia.org/wiki/1848年革命",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈解放奴隸宣言〉",
+   "url": "https://zh.wikipedia.org/wiki/解放奴隸宣言",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈南北戰爭〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=56874&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈德意志帝國〉",
+   "url": "https://zh.wikipedia.org/wiki/德意志帝國",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈柏林會議_(1884年)〉",
+   "url": "https://zh.wikipedia.org/wiki/柏林會議_(1884年)",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈第一次世界大戰〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=45497&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈第一次世界大戰〉",
+   "url": "https://zh.wikipedia.org/wiki/第一次世界大戰",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈俄國革命_(1917年)〉",
+   "url": "https://zh.wikipedia.org/wiki/俄國革命_(1917年)",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈凡爾賽條約〉",
+   "url": "https://zh.wikipedia.org/wiki/凡爾賽條約",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈經濟大蕭條〉",
+   "url": "https://zh.wikipedia.org/wiki/經濟大蕭條",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈經濟大恐慌〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=95771&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈第二次世界大戰〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=45469&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈第二次世界大戰〉",
+   "url": "https://zh.wikipedia.org/wiki/第二次世界大戰",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "聯合國〈Universal Declaration of Human Rights〉",
+   "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈世界人權宣言〉",
+   "url": "https://zh.wikipedia.org/wiki/世界人權宣言",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The Cuban Missile Crisis〉",
+   "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈古巴飛彈危機〉",
+   "url": "https://zh.wikipedia.org/wiki/古巴飛彈危機",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈柏林圍牆〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=13093&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈Fall of Communism in Eastern Europe〉",
+   "url": "https://history.state.gov/milestones/1989-1992/fall-of-communism",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The Collapse of the Soviet Union〉",
+   "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈蘇聯解體〉",
+   "url": "https://zh.wikipedia.org/wiki/蘇聯解體",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Ancient Olympic Games”",
+   "url": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Cleisthenes”",
+   "url": "https://en.wikipedia.org/wiki/Cleisthenes",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Alexander the Great”",
+   "url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Fall of the Western Roman Empire”",
+   "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Hijrah”",
+   "url": "https://en.wikipedia.org/wiki/Hijrah",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Battle of Tours”",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Tours",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Charlemagne”",
+   "url": "https://en.wikipedia.org/wiki/Charlemagne",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “East–West Schism”",
+   "url": "https://en.wikipedia.org/wiki/East–West_Schism",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Vasco da Gama”",
+   "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Peace of Westphalia”",
+   "url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Glorious Revolution”",
+   "url": "https://en.wikipedia.org/wiki/Glorious_Revolution",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Haitian Revolution”",
+   "url": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Revolutions of 1848”",
+   "url": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “German Empire”",
+   "url": "https://en.wikipedia.org/wiki/German_Empire",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Berlin Conference”",
+   "url": "https://en.wikipedia.org/wiki/Berlin_Conference",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Russian Revolution”",
+   "url": "https://en.wikipedia.org/wiki/Russian_Revolution",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “Treaty of Versailles”",
+   "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "4ffeb5845b5f9f80"
+ }
+}

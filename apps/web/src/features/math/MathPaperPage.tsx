@@ -9,6 +9,7 @@
 import { scoreMathPaper } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useCallback, useEffect, useMemo, useState } from 'react';
+import { BackToUnit } from '../study/BackToUnit';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { Alert } from '../../components/ui/Alert';
@@ -16,6 +17,7 @@ import { Rows, Section, calloutCls } from '../../components/ui/Card';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
 import { useContentWidth } from '../../lib/contentWidth';
+import { JumpNote } from '../foundation/hints';
 import { APP_NAME } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
@@ -107,7 +109,9 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
   const persisted = useAttemptSelector(() => store.persisted);
   // 作答中一題接一題（reading）；開始畫面與成績和列表同寬。
   useContentWidth(submitted ? 'standard' : 'reading');
-  const goResults = useCallback(() => navigate(`/math/${paper.id}/results`), [navigate, paper.id]);
+  // ?u= 是從哪個單元來的，到成績頁還要用。
+  const { search } = useLocation();
+  const goResults = useCallback(() => navigate(`/math/${paper.id}/results${search}`), [navigate, paper.id, search]);
   return (
     <div className="space-y-6">
       {resumed && !submitted && (
@@ -128,7 +132,7 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
       {submitted && (
         <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${calloutCls}`}>
           <span className="font-semibold">這份卷子已經交卷。</span>
-          <Link to={`/math/${paper.id}/results`} className={btn('primary', 'sm')}>
+          <Link to={`/math/${paper.id}/results${search}`} className={btn('primary', 'sm')}>
             看成績與詳解
           </Link>
           <ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？" />
@@ -170,6 +174,7 @@ function PaperSession({ paper }: { paper: MathPaper }) {
       <div className="space-y-8">
         {title}
         <PaperHeader paper={paper} />
+        <JumpNote />
         <SetupPanel
           timeMinutes={paper.time_minutes}
           hints={{
@@ -215,6 +220,7 @@ export default function MathPaperPage() {
   };
   return (
     <article>
+      <BackToUnit />
       <Link to={`/math${listSearchFrom(location.state) || list.search}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {list.name}列表

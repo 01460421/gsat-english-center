@@ -33,9 +33,13 @@ export const testPassed = (map: ReadonlyMap<string, TutorRecord>, ref: TutorUnit
 };
 export const statusIn = (map: ReadonlyMap<string, TutorRecord>, ref: TutorUnitRef): TutorUnitStatus => tutorUnitStatus(getOf(map, 'lesson', tutorUnitKey(ref)), getOf(map, 'unit', tutorUnitKey(ref)), getOf(map, 'note', tutorUnitKey(ref)));
 
-/** 畫面上的狀態。只在考卷上寫錯過的單元不寫「還沒學」：旁邊就列著錯幾題。 */
+/**
+ * 畫面上的狀態。只在考卷上寫錯過的單元不寫「還沒學」：旁邊就列著錯幾題。
+ * 「熟了」是單元確認做對兩題沒做過的題，之前寫錯的題要另外重做才會拿掉，兩件事可以同時成立：寫出來，不讓「熟了」和「錯 2 題」看起來互相打架。
+ */
 export function statusLabel(map: ReadonlyMap<string, TutorRecord>, ref: TutorUnitRef, misses: number): string {
   const status = statusIn(map, ref);
+  if (misses > 0 && (status === 'solid' || status === 'kept')) return `${TUTOR_UNIT_STATUS_LABELS[status]}，還有錯題`;
   return status === 'new' && misses > 0 ? '有錯題' : TUTOR_UNIT_STATUS_LABELS[status];
 }
 /** 真的學過：上過課、做過練習，或確認過。只因為考卷寫錯或自己排了日期的不算。 */

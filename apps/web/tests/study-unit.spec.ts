@@ -232,6 +232,8 @@ for (const scheme of ['light', 'dark'] as const) {
     await seed(page, [
       { kind: 'item', key: 'unit:ma.exp_log.b01#1', data: { unit: { subject: 'ma', unit: 'exp_log' }, skill: null, stage: 0, due: '2020-01-02', seen: [], mistake: null } },
       { kind: 'note', key: 'ma/exp_log', data: { quick: null, tests: {}, seen: {}, exam: { 'gsat-matha-115#3': [0, 5], 'gsat-math-109r#7': [0, 4] } } },
+      // 單元確認過了、錯題還沒重做：狀態那一欄最長的寫法。
+      { kind: 'unit', key: 'ma/exp_log', data: { stage: 1, due: '2030-01-02', seen: [] } },
     ], Date.now());
     for (const [width, height] of [[320, 640], [390, 844], [1366, 768], [1920, 1080]] as const) {
       await page.setViewportSize({ width, height });

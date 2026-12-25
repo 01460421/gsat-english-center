@@ -1,0 +1,680 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.molarity",
+ "version": 1,
+ "goal": "由莫耳數和溶液體積算出體積莫耳濃度，並處理稀釋",
+ "used_in": "酸鹼滴定、反應速率、平衡常數都用體積莫耳濃度計算。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "**體積莫耳濃度**說的是：$1$ **公升溶液**裡有幾**莫耳**溶質，記號是 $C_M$，單位寫成 $\\mathrm{M}$，也就是莫耳每公升。它和重量百分濃度不同：這裡用莫耳數，不用公克；分母用體積，不用質量。兩種濃度要互相換算時，需要知道溶液的密度。"
+  },
+  {
+   "t": "text",
+   "md": "算法是溶質的莫耳數除以溶液的體積，體積一定要用**公升**。題目常給毫升，先除以 $1000$。反過來，濃度乘體積（公升）就得到莫耳數，這一步在滴定題最常用。題目給的是公克時，要先除以莫耳質量，換成莫耳再算，不能直接用公克數除以公升數。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "0.5/0.25",
+    "op": "=",
+    "r": "2",
+    "unit": "\\mathrm{M}"
+   },
+   "md": "$0.5$ 莫耳的溶質配成 $250$ 毫升的溶液，濃度是 $2$ 莫耳每公升。"
+  },
+  {
+   "t": "text",
+   "md": "配製溶液時，是把溶質溶解後**加水到總體積**，不是加入那麼多的水。溶質本身也占體積，所以要用容量瓶，讓液面剛好對齊標線。"
+  },
+  {
+   "t": "think",
+   "q": "把 $100$ 毫升、$2\\ \\mathrm{M}$ 的溶液倒掉一半，濃度會變嗎？如果不倒掉，改成加水到 $200$ 毫升呢？",
+   "a": "倒掉一半，莫耳數和體積都減半，濃度不變。加水到 $200$ 毫升，莫耳數不變、體積變成兩倍，濃度變成 $1\\ \\mathrm{M}$。"
+  },
+  {
+   "t": "text",
+   "md": "**稀釋**時溶質的莫耳數不變，所以「濃度乘體積」在稀釋前後相等。只有兩邊用同一種單位時，才可以直接用毫升。"
+  }
+ ],
+ "example": {
+  "problem": "要配製 $500$ 毫升、$0.20\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 溶液，需要幾公克的 $\\mathrm{NaOH}$？（莫耳質量 $40$ 公克每莫耳）",
+  "steps": [
+   {
+    "do": "體積換成公升",
+    "show": {
+     "l": "500/1000",
+     "op": "=",
+     "r": "0.5",
+     "unit": "\\mathrm{L}"
+    },
+    "why": "濃度的單位是莫耳每公升。"
+   },
+   {
+    "do": "濃度乘體積，得到莫耳數",
+    "show": {
+     "l": "0.2*0.5",
+     "op": "=",
+     "r": "0.1",
+     "unit": "\\mathrm{mol}"
+    },
+    "why": "公升消掉，剩下莫耳。"
+   },
+   {
+    "do": "莫耳數乘莫耳質量",
+    "show": {
+     "l": "0.1*40",
+     "op": "=",
+     "r": "4",
+     "unit": "\\mathrm{g}"
+    },
+    "why": "天平量的是公克。",
+    "skill": "f.chem.mole"
+   }
+  ],
+  "answer": "$4.0$ 公克。",
+  "check": "反過來算：$4.0\\div40=0.1$ 莫耳，除以 $0.5$ 公升，剛好是 $0.20\\ \\mathrm{M}$。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "把 $10$ 毫升、$6\\ \\mathrm{M}$ 的鹽酸加水到 $60$ 毫升",
+    "why": "這是稀釋，$\\mathrm{HCl}$ 的莫耳數不變。"
+   },
+   {
+    "do": "稀釋前後的「濃度乘體積」相等",
+    "why": "兩邊都用毫升，可以直接算。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "dilute",
+   "stem": "稀釋後的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "體積變成原來的幾倍？",
+    "溶質沒有增加，濃度會變成幾分之一？",
+    "$6\\times10$ 再除以新的體積。"
+   ],
+   "steps": [
+    {
+     "do": "原來的濃度乘體積，除以新的體積",
+     "show": {
+      "l": "6*10/60",
+      "op": "=",
+      "r": "1",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "溶質的莫耳數不變。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "36",
+     "note": "體積變大，濃度要變小，用乘的了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.86",
+     "note": "用 $70$ 毫升去除了。加水「到」$60$ 毫升，總體積就是 $60$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "這是稀釋前的濃度。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$0.1$ 莫耳配成 $200$ 毫升，濃度是 $0.1\\div200$。",
+   "where": "直接用題目給的毫升。",
+   "right": "體積要換成公升：$0.1\\div0.2=0.5$，也就是 $0.5\\ \\mathrm{M}$。",
+   "mistake": "calculation"
+  },
+  {
+   "wrong": "配 $1$ 公升的溶液，就是把溶質加進 $1$ 公升的水。",
+   "where": "把「溶液的體積」當成「水的體積」。",
+   "right": "是溶解後加水，讓**總體積**到 $1$ 公升。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\mathrm{CaCl_2}$ 的濃度是 $0.1\\ \\mathrm{M}$，所以 $\\mathrm{Cl^{-}}$ 也是 $0.1\\ \\mathrm{M}$。",
+   "where": "沒有看右下角的數字。",
+   "right": "一個 $\\mathrm{CaCl_2}$ 放出兩個 $\\mathrm{Cl^{-}}$，所以是 $0.2\\ \\mathrm{M}$。",
+   "mistake": "concept",
+   "skill": "f.chem.formula"
+  }
+ ],
+ "recall": "莫耳除以公升；毫升先除以一千；稀釋時莫耳數不變。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "concentration",
+   "stem": "$0.6$ 莫耳的葡萄糖配成 $2$ 公升的溶液，濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "濃度說的是 $1$ 公升裡有幾莫耳。",
+    "$2$ 公升裡有 $0.6$ 莫耳。",
+    "莫耳數除以公升數。"
+   ],
+   "steps": [
+    {
+     "do": "莫耳數除以公升數",
+     "show": {
+      "l": "0.6/2",
+      "op": "=",
+      "r": "0.3",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "一公升有多少。"
+    }
+   ],
+   "seconds": 20,
+   "answer": "0.3",
+   "traps": [
+    {
+     "value": "1.2",
+     "note": "用乘的了。濃度是每一公升有幾莫耳。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.6",
+     "note": "這是莫耳數，要平分到 $2$ 公升。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "moles",
+   "stem": "$3$ 公升、$0.4\\ \\mathrm{M}$ 的食鹽水裡，有幾莫耳的 $\\mathrm{NaCl}$？",
+   "hints": [
+    "一公升裡有幾莫耳？",
+    "一共有幾公升？",
+    "濃度乘體積。"
+   ],
+   "steps": [
+    {
+     "do": "濃度乘體積",
+     "show": {
+      "l": "0.4*3",
+      "op": "=",
+      "r": "1.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "公升消掉，剩下莫耳。"
+    }
+   ],
+   "seconds": 20,
+   "answer": "1.2",
+   "traps": [
+    {
+     "value": "7.5",
+     "note": "用除的了。每公升有 $0.4$ 莫耳，共 $3$ 公升。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.4",
+     "note": "這是一公升裡的量。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "prepare",
+   "stem": "$11.7$ 公克的 $\\mathrm{NaCl}$ 配成 $400$ 毫升的溶液，濃度是多少 $\\mathrm{M}$？（莫耳質量 $58.5$ 公克每莫耳）",
+   "hints": [
+    "先把公克換成莫耳。",
+    "毫升要換成公升。",
+    "莫耳數除以公升數。"
+   ],
+   "steps": [
+    {
+     "do": "莫耳數",
+     "show": {
+      "l": "11.7/58.5",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以莫耳質量。",
+     "skill": "f.chem.mole"
+    },
+    {
+     "do": "除以公升數",
+     "show": {
+      "l": "0.2/(400/1000)",
+      "op": "=",
+      "r": "0.5",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "$400$ 毫升是 $0.4$ 公升。"
+    }
+   ],
+   "seconds": 50,
+   "answer": "0.5",
+   "traps": [
+    {
+     "value": "29.25",
+     "note": "沒有換成莫耳，直接用公克除以公升。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.0005",
+     "note": "體積沒有換成公升。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.08",
+     "note": "用乘的了，應該除以體積。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "dilute",
+   "stem": "要配製 $250$ 毫升、$0.1\\ \\mathrm{M}$ 的硫酸，需要取幾毫升、$2.5\\ \\mathrm{M}$ 的硫酸來稀釋？",
+   "hints": [
+    "稀釋前後，什麼沒有改變？",
+    "濃度變成幾分之一？",
+    "取的體積應該比 $250$ 小很多。"
+   ],
+   "steps": [
+    {
+     "do": "濃度乘體積相等，求取用的體積",
+     "show": {
+      "l": "0.1*250/2.5",
+      "op": "=",
+      "r": "10",
+      "unit": "\\mathrm{mL}"
+     },
+     "why": "硫酸的莫耳數不變。"
+    }
+   ],
+   "seconds": 50,
+   "answer": "10",
+   "traps": [
+    {
+     "value": "6250",
+     "note": "濃度比放反了。濃的只需要一點點。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.01",
+     "note": "這是公升，題目問毫升。",
+     "mistake": "misread"
+    },
+    {
+     "value": "240",
+     "note": "這是大約要加的水，題目問取多少濃的。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "ion",
+   "stem": "$0.3\\ \\mathrm{M}$ 的 $\\mathrm{Na_2SO_4}$ 溶液，完全解離後 $\\mathrm{Na^{+}}$ 的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "一個 $\\mathrm{Na_2SO_4}$ 放出幾個 $\\mathrm{Na^{+}}$？",
+    "離子的濃度會比較大還是比較小？",
+    "乘上右下角的數字。"
+   ],
+   "steps": [
+    {
+     "do": "一個式子放出 $2$ 個 $\\mathrm{Na^{+}}$",
+     "show": {
+      "l": "0.3*2",
+      "op": "=",
+      "r": "0.6",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "濃度乘以個數。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "0.6",
+   "traps": [
+    {
+     "value": "0.3",
+     "note": "這是 $\\mathrm{SO_4^{2-}}$ 的濃度。一個式子有兩個 $\\mathrm{Na^{+}}$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.15",
+     "note": "用除的了，離子應該變多。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.9",
+     "note": "把兩種離子都加起來了。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "mix",
+   "stem": "把 $200$ 毫升、$0.3\\ \\mathrm{M}$ 和 $300$ 毫升、$0.8\\ \\mathrm{M}$ 的葡萄糖溶液混合，體積可以相加。混合後的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "兩杯各有幾莫耳？",
+    "莫耳數相加，體積也相加。",
+    "總體積是 $0.5$ 公升。"
+   ],
+   "steps": [
+    {
+     "do": "總莫耳數",
+     "show": {
+      "l": "0.3*0.2+0.8*0.3",
+      "op": "=",
+      "r": "0.3",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "兩杯分開算再相加。"
+    },
+    {
+     "do": "除以總體積",
+     "show": {
+      "l": "0.3/(0.2+0.3)",
+      "op": "=",
+      "r": "0.6",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "體積要用公升。"
+    }
+   ],
+   "seconds": 65,
+   "answer": "0.6",
+   "traps": [
+    {
+     "value": "0.55",
+     "note": "直接平均了，兩杯的體積不同。",
+     "mistake": "concept"
+    },
+    {
+     "value": "1.1",
+     "note": "把濃度相加了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.3",
+     "note": "這是總莫耳數，還要除以總體積。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "convert",
+   "stem": "市售濃鹽酸的重量百分濃度是百分之 $36.5$，密度是 $1.2$ 公克每毫升。它的體積莫耳濃度是多少 $\\mathrm{M}$？（$\\mathrm{HCl}$ 的分子量是 $36.5$）",
+   "hints": [
+    "假設有 $1$ 公升的溶液，它重幾公克？",
+    "其中百分之 $36.5$ 是 $\\mathrm{HCl}$。",
+    "把 $\\mathrm{HCl}$ 的公克數換成莫耳。"
+   ],
+   "steps": [
+    {
+     "do": "$1$ 公升溶液的質量",
+     "show": {
+      "l": "1000*1.2",
+      "op": "=",
+      "r": "1200",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "密度乘體積，$1$ 公升是 $1000$ 毫升。"
+    },
+    {
+     "do": "其中 $\\mathrm{HCl}$ 的質量",
+     "show": {
+      "l": "1200*36.5/100",
+      "op": "=",
+      "r": "438",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "乘上重量百分濃度。",
+     "skill": "f.chem.mass-percent"
+    },
+    {
+     "do": "換成莫耳，體積是 $1$ 公升",
+     "show": {
+      "l": "438/36.5/1",
+      "op": "=",
+      "r": "12",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "質量除以分子量。"
+    }
+   ],
+   "seconds": 100,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "10",
+     "note": "忘了密度。$1$ 公升的溶液是 $1200$ 公克，不是 $1000$ 公克。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.012",
+     "note": "沒有把體積換成公升。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "438",
+     "note": "這是 $1$ 公升裡 $\\mathrm{HCl}$ 的公克數，還要換成莫耳。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "react",
+   "stem": "$\\mathrm{Mg+2HCl\\rightarrow MgCl_2+H_2}$。$1.2$ 公克的鎂要完全反應，至少需要幾毫升、$0.5\\ \\mathrm{M}$ 的鹽酸？（$\\mathrm{Mg}$ 的原子量是 $24$）",
+   "hints": [
+    "先把鎂換成莫耳。",
+    "用係數比求 $\\mathrm{HCl}$ 的莫耳數。",
+    "體積等於莫耳數除以濃度，最後換成毫升。"
+   ],
+   "steps": [
+    {
+     "do": "鎂的莫耳數",
+     "show": {
+      "l": "1.2/24",
+      "op": "=",
+      "r": "0.05",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以原子量。"
+    },
+    {
+     "do": "$\\mathrm{HCl}$ 的莫耳數",
+     "show": {
+      "l": "0.05*2",
+      "op": "=",
+      "r": "0.1",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "係數比是 $1:2$。"
+    },
+    {
+     "do": "體積換成毫升",
+     "show": {
+      "l": "0.1/0.5*1000",
+      "op": "=",
+      "r": "200",
+      "unit": "\\mathrm{mL}"
+     },
+     "why": "莫耳數除以濃度得到公升。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "200",
+   "traps": [
+    {
+     "value": "100",
+     "note": "忘了一個 $\\mathrm{Mg}$ 要兩個 $\\mathrm{HCl}$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.2",
+     "note": "這是公升，題目問毫升。",
+     "mistake": "misread"
+    },
+    {
+     "value": "50",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "prepare",
+   "stem": "要配製 $200$ 毫升、$0.5\\ \\mathrm{M}$ 的葡萄糖溶液，需要幾公克的葡萄糖？（分子量 $180$）",
+   "hints": [
+    "毫升換成公升。",
+    "濃度乘體積得到莫耳數。",
+    "莫耳數乘分子量得到公克。"
+   ],
+   "steps": [
+    {
+     "do": "莫耳數",
+     "show": {
+      "l": "0.5*200/1000",
+      "op": "=",
+      "r": "0.1",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "濃度乘公升數。"
+    },
+    {
+     "do": "換成公克",
+     "show": {
+      "l": "0.1*180",
+      "op": "=",
+      "r": "18",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "莫耳數乘分子量。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "18",
+   "traps": [
+    {
+     "value": "18000",
+     "note": "體積沒有換成公升。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "90",
+     "note": "沒有乘上體積，這是配 $1$ 公升的量。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.1",
+     "note": "這是莫耳數，題目問公克。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "dilute-ion",
+   "stem": "取 $20$ 毫升、$1.5\\ \\mathrm{M}$ 的 $\\mathrm{MgCl_2}$ 溶液，加水到 $300$ 毫升。稀釋後 $\\mathrm{Cl^{-}}$ 的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "分成兩步：先稀釋，再看離子。",
+    "體積變成 $15$ 倍，濃度變成多少？",
+    "一個 $\\mathrm{MgCl_2}$ 有兩個 $\\mathrm{Cl^{-}}$。"
+   ],
+   "steps": [
+    {
+     "do": "稀釋後 $\\mathrm{MgCl_2}$ 的濃度",
+     "show": {
+      "l": "1.5*20/300",
+      "op": "=",
+      "r": "0.1",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "濃度乘體積不變。"
+    },
+    {
+     "do": "$\\mathrm{Cl^{-}}$ 是它的兩倍",
+     "show": {
+      "l": "0.1*2",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "一個式子放出兩個。"
+    }
+   ],
+   "seconds": 65,
+   "answer": "0.2",
+   "traps": [
+    {
+     "value": "0.1",
+     "note": "這是 $\\mathrm{MgCl_2}$ 的濃度，一個式子有兩個 $\\mathrm{Cl^{-}}$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.05",
+     "note": "應該乘以 $2$，不是除以 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "這是稀釋前 $\\mathrm{Cl^{-}}$ 的濃度。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "prepare",
+  "dilute"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "93e227864451ab8f"
+ }
+}

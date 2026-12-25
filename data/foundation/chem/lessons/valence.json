@@ -1,0 +1,670 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.valence",
+ "version": 1,
+ "goal": "寫出常見離子的符號與所帶的電荷",
+ "used_in": "寫化學式、寫離子方程式、算離子濃度，第一步都是知道每個離子帶多少電。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "這裡說的**價數**是離子帶的電荷數。為什麼鈉總是 $\\mathrm{Na^{+}}$，不會是 $\\mathrm{Na^{2+}}$？因為最外層電子**變成和鈍氣一樣**的排列會比較穩定。鈉只要丟掉 $1$ 個電子就到了。金屬通常丟掉電子，剩下的正電比較多，所以帶正電；非金屬通常拿到電子，所以帶負電。"
+  },
+  {
+   "t": "table",
+   "caption": "用週期表的位置推主族離子",
+   "head": [
+    "位置",
+    "變成離子時",
+    "例子"
+   ],
+   "rows": [
+    [
+     "第 $1$ 族",
+     "失去 $1$ 個電子",
+     "$\\mathrm{Na^{+}}$、$\\mathrm{K^{+}}$"
+    ],
+    [
+     "第 $2$ 族",
+     "失去 $2$ 個電子",
+     "$\\mathrm{Mg^{2+}}$、$\\mathrm{Ca^{2+}}$"
+    ],
+    [
+     "鋁（第 $13$ 族）",
+     "失去 $3$ 個電子",
+     "$\\mathrm{Al^{3+}}$"
+    ],
+    [
+     "第 $15$ 族的氮",
+     "得到 $3$ 個電子",
+     "$\\mathrm{N^{3-}}$"
+    ],
+    [
+     "第 $16$ 族",
+     "得到 $2$ 個電子",
+     "$\\mathrm{O^{2-}}$、$\\mathrm{S^{2-}}$"
+    ],
+    [
+     "第 $17$ 族",
+     "得到 $1$ 個電子",
+     "$\\mathrm{F^{-}}$、$\\mathrm{Cl^{-}}$"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "最外層有幾個電子？第 $1$、$2$ 族和族數一樣，第 $13$ 到 $18$ 族是族數減 $10$。有些金屬不只一種電荷，名稱會說清楚：$\\mathrm{Fe^{2+}}$ 是亞鐵離子，$\\mathrm{Fe^{3+}}$ 是鐵離子，「亞」指電荷比較低的那一種。也可以把電荷寫成羅馬數字：鐵(II) 就是 $\\mathrm{Fe^{2+}}$，鐵(III) 就是 $\\mathrm{Fe^{3+}}$。過渡金屬不能用族數推，下面這幾個只能記：$\\mathrm{Ag^{+}}$、$\\mathrm{Zn^{2+}}$、$\\mathrm{Cu^{2+}}$。"
+  },
+  {
+   "t": "text",
+   "md": "**原子團離子**是好幾個原子合在一起帶電，溶在水裡也不會散開，要整組記，電荷屬於整組：$\\mathrm{NH_4^{+}}$ 銨根（也叫銨離子）、$\\mathrm{OH^{-}}$ 氫氧根、$\\mathrm{NO_3^{-}}$ 硝酸根、$\\mathrm{SO_4^{2-}}$ 硫酸根、$\\mathrm{CO_3^{2-}}$ 碳酸根、$\\mathrm{PO_4^{3-}}$ 磷酸根。"
+  },
+  {
+   "t": "think",
+   "q": "非金屬在第 $16$ 族，為什麼不是失去 $6$ 個電子？",
+   "a": "最外層有 $6$ 個電子，再得到 $2$ 個就滿 $8$ 個；要失去 $6$ 個，得付出大得多的能量。走比較近的那一條路，所以是 $2-$。"
+  },
+  {
+   "t": "text",
+   "md": "讀題時常要雙向轉換：看到中文寫出符號，看到符號說出中文。電荷寫在右上角，數字在前、正負號在後；只有一個電荷時，數字省略不寫。"
+  }
+ ],
+ "example": {
+  "problem": "鎂在第 $2$ 族、氮在第 $15$ 族。各會形成什麼離子？",
+  "steps": [
+   {
+    "do": "鎂的最外層有 $2$ 個電子",
+    "why": "第 $1$、$2$ 族的族數就是最外層電子數。"
+   },
+   {
+    "do": "失去 $2$ 個比得到 $6$ 個容易，所以是 $\\mathrm{Mg^{2+}}$",
+    "why": "走比較近的路，就到了和氖一樣的排列。"
+   },
+   {
+    "do": "氮在第 $15$ 族，最外層有 $15-10=5$ 個電子，得到 $3$ 個就滿 $8$ 個，所以是 $\\mathrm{N^{3-}}$",
+    "why": "非金屬傾向得到電子。"
+   }
+  ],
+  "answer": "$\\mathrm{Mg^{2+}}$ 和 $\\mathrm{N^{3-}}$。",
+  "check": "鎂剩 $12-2=10$ 個電子，氮有 $7+3=10$ 個電子，都和氖一樣。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "硒在第 $16$ 族，最外層有 $6$ 個電子",
+    "why": "和氧、硫同一族。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "main-group",
+   "stem": "硒變成離子時，符號是哪一個？",
+   "hints": [
+    "離 $8$ 個還差幾個？",
+    "得到電子，帶正電還是負電？",
+    "和同一族的氧離子帶一樣的電荷。"
+   ],
+   "steps": [
+    {
+     "do": "得到 $2$ 個電子，變成 $\\mathrm{Se^{2-}}$",
+     "why": "和 $\\mathrm{O^{2-}}$、$\\mathrm{S^{2-}}$ 一樣。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Se^{6+}}$",
+     "note": "失去 $6$ 個電子太難了，會走比較近的路。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Se^{2+}}$",
+     "note": "得到電子會帶負電，不是正電。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Se^{2-}}$",
+     "note": "再得到 $2$ 個電子就滿 $8$ 個。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Se^{-}}$",
+     "note": "得到 $1$ 個只有 $7$ 個電子，還沒滿。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "氯離子有兩個氯，寫成 $\\mathrm{Cl_2^{-}}$。",
+   "where": "因為氯氣是 $\\mathrm{Cl_2}$，就把 $2$ 一起搬過來。",
+   "right": "離子是一個氯原子得到一個電子，寫成 $\\mathrm{Cl^{-}}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\mathrm{SO_4^{2-}}$ 的 $2-$ 是氧帶的。",
+   "where": "覺得電荷寫在最後，就屬於最後那個原子。",
+   "right": "$2-$ 是整組五個原子一起帶的電荷，不能拆開。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "亞鐵離子是 $\\mathrm{Fe^{3+}}$。",
+   "where": "把「亞」當成比較多。",
+   "right": "「亞」表示電荷比較低的那一種：亞鐵是 $\\mathrm{Fe^{2+}}$，鐵離子是 $\\mathrm{Fe^{3+}}$。",
+   "mistake": "word_meaning"
+  }
+ ],
+ "recall": "金屬丟電子帶正電，非金屬拿電子帶負電；原子團整組記，電荷是整組的。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "charge",
+   "stem": "鋇在第 $2$ 族。鋇離子帶幾個單位的電荷？（正電寫正數，負電寫負數）",
+   "hints": [
+    "最外層有幾個電子？",
+    "金屬會失去還是得到電子？",
+    "和鎂、鈣同一族，電荷也一樣。"
+   ],
+   "steps": [
+    {
+     "do": "第 $2$ 族最外層有 $2$ 個電子，全部失去",
+     "show": {
+      "l": "56-54",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "金屬失去電子帶正電，電荷等於質子數減電子數。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "-2",
+     "note": "金屬會失去電子，帶正電。",
+     "mistake": "concept"
+    },
+    {
+     "value": "1",
+     "note": "第 $2$ 族最外層有 $2$ 個電子，都會失去。",
+     "mistake": "concept"
+    },
+    {
+     "value": "6",
+     "note": "失去 $2$ 個就穩定了，不會得到 $6$ 個。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "polyatomic",
+   "stem": "**硝酸根**的符號是哪一個？",
+   "hints": [
+    "「根」是好幾個原子合在一起。",
+    "硝酸是 $\\mathrm{HNO_3}$，去掉一個 $\\mathrm{H^{+}}$ 之後剩下什麼？",
+    "去掉一個正電，剩下的帶幾個負電？"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{HNO_3}$ 去掉一個 $\\mathrm{H^{+}}$",
+     "why": "酸放出氫離子，剩下的就是酸根。"
+    },
+    {
+     "do": "剩下 $\\mathrm{NO_3^{-}}$",
+     "why": "少了一個正電，所以帶一個負電。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NO_2^{-}}$",
+     "note": "這是亞硝酸根，少一個氧。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{NH_4^{+}}$",
+     "note": "這是銨離子，帶正電。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{NO_3^{-}}$",
+     "note": "一個氮、三個氧，整組帶一個負電。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{N^{3-}}$",
+     "note": "這是氮離子，只有一個氮原子。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "name-to-symbol",
+   "stem": "「亞」表示電荷比較低。鐵有 $2+$ 和 $3+$ 兩種離子，寫出**亞鐵離子**的符號。（鍵盤打法：電荷直接接在後面，例如鈣離子打成 Ca2+）",
+   "hints": [
+    "先寫鐵的元素符號。",
+    "兩種電荷，哪一個比較低？",
+    "先打數字，再打正號。"
+   ],
+   "steps": [
+    {
+     "do": "比較低的是 $2+$，寫成 Fe2+",
+     "why": "「亞」代表電荷比較低的那一種。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "Fe2+",
+    "Fe^2+"
+   ],
+   "case_sensitive": true,
+   "traps": [
+    {
+     "value": "Fe3+",
+     "note": "$3+$ 是鐵離子，電荷比較高。",
+     "mistake": "word_meaning"
+    },
+    {
+     "value": "Fe",
+     "note": "這是鐵原子，沒有寫電荷。",
+     "mistake": "careless"
+    },
+    {
+     "value": "Fe2-",
+     "note": "金屬失去電子，帶正電。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "reason",
+   "stem": "鉀形成 $\\mathrm{K^{+}}$ 而不是 $\\mathrm{K^{2+}}$，最主要的原因是什麼？",
+   "hints": [
+    "想一想鉀的最外層有幾個電子。",
+    "丟掉一個之後，電子數和哪一種元素一樣？",
+    "第二個電子要從內層拿，為什麼難？"
+   ],
+   "steps": [
+    {
+     "do": "鉀有 $19$ 個電子，失去 $1$ 個剩 $18$ 個",
+     "why": "最外層只有 $1$ 個電子。"
+    },
+    {
+     "do": "失去 $1$ 個電子後，電子排列就和鈍氣氬一樣",
+     "why": "這種排列穩定，第二個電子很難再拿走。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "鉀原子只有 $1$ 個電子",
+     "note": "鉀有 $19$ 個電子，只是最外層有 $1$ 個。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "失去 $1$ 個電子後，電子排列就和鈍氣氬一樣",
+     "note": "再失去就要破壞已經穩定的內層。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "鉀只有 $1$ 個質子",
+     "note": "鉀有 $19$ 個質子，而且形成離子時質子數不變。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$1$ 比 $2$ 小，所以比較穩定",
+     "note": "鎂就是 $2+$ 比較穩定，數字小不是理由。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "symbol-to-name",
+   "stem": "$\\mathrm{HCO_3^{-}}$ 的名稱是什麼？",
+   "hints": [
+    "先認出 $\\mathrm{CO_3^{2-}}$，它叫什麼？",
+    "多了一個氫，電荷也從 $2-$ 變成 $1-$。",
+    "名稱要把「氫」說出來。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{CO_3^{2-}}$ 接上一個 $\\mathrm{H^{+}}$",
+     "why": "$-2+1=-1$，所以帶一個負電。"
+    },
+    {
+     "do": "名稱是碳酸氫根",
+     "why": "小蘇打 $\\mathrm{NaHCO_3}$ 裡就有它。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "碳酸根",
+     "note": "碳酸根是 $\\mathrm{CO_3^{2-}}$，沒有氫。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "碳酸",
+     "note": "碳酸是 $\\mathrm{H_2CO_3}$，不帶電。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "醋酸根",
+     "note": "醋酸根是 $\\mathrm{CH_3COO^{-}}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "碳酸氫根",
+     "note": "碳酸根 $\\mathrm{CO_3^{2-}}$ 接上一個 $\\mathrm{H^{+}}$，剩一個負電。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "deduce",
+   "stem": "某金屬 X 的氧化物化學式是 $\\mathrm{X_2O_3}$。X 離子帶幾個單位的正電？",
+   "hints": [
+    "氧離子帶 $2-$，三個一共帶幾個負電？",
+    "整個化學式不帶電，正電要和負電一樣多。",
+    "這些正電由兩個 X 平分。"
+   ],
+   "steps": [
+    {
+     "do": "三個 $\\mathrm{O^{2-}}$ 的負電總數",
+     "show": {
+      "l": "3*2",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "每個帶 $2$ 個負電。"
+    },
+    {
+     "do": "正電也要有 $6$，由 $2$ 個 X 平分",
+     "show": {
+      "l": "6/2",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "化合物不帶電。"
+    }
+   ],
+   "seconds": 55,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "2",
+     "note": "直接抄了右下角的 $2$。那是 X 的個數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "這是兩個 X 合起來的正電，還要除以 $2$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "1.5",
+     "note": "用氧的個數去除了。每個氧離子帶 $2$ 個負電，要先算總負電。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "electron-config",
+   "stem": "某元素在第 $3$ 週期，變成離子後的電子排列和**氖**一樣，而且帶 $2+$。它是哪一種元素？",
+   "hints": [
+    "氖有 $10$ 個電子。",
+    "帶 $2+$ 表示失去了 $2$ 個，原本有幾個電子？",
+    "中性原子的電子數就是原子序。"
+   ],
+   "steps": [
+    {
+     "do": "原本的電子數",
+     "show": {
+      "l": "10+2",
+      "op": "=",
+      "r": "12",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "失去 $2$ 個後剩 $10$ 個。"
+    },
+    {
+     "do": "原子序 $12$ 的元素是鎂",
+     "why": "在第 $3$ 週期第 $2$ 族，條件都符合。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "鎂",
+     "note": "有 $12$ 個電子，失去 $2$ 個剩 $10$ 個，和氖一樣。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "鈣",
+     "note": "$\\mathrm{Ca^{2+}}$ 有 $18$ 個電子，和氬一樣；而且鈣在第 $4$ 週期。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "硫",
+     "note": "硫在第 $3$ 週期，但形成 $\\mathrm{S^{2-}}$，和氬一樣。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "氧",
+     "note": "$\\mathrm{O^{2-}}$ 和氖一樣，但帶的是負電，也不在第 $3$ 週期。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "charge-compare",
+   "stem": "下列哪一組離子的**名稱與符號都正確**？",
+   "hints": [
+    "酸根的電荷，可以從對應的酸有幾個 $\\mathrm{H}$ 推出來。",
+    "硫酸 $\\mathrm{H_2SO_4}$ 有兩個 $\\mathrm{H}$，去掉後帶幾個負電？",
+    "逐組檢查，看到一個錯就刪掉。"
+   ],
+   "steps": [
+    {
+     "do": "刪掉錯的：銨帶正電、碳酸根帶 $2-$、$\\mathrm{Fe^{2+}}$ 是亞鐵",
+     "why": "每組只要一個錯就不選。"
+    },
+    {
+     "do": "都正確的是：磷酸根 $\\mathrm{PO_4^{3-}}$、硫酸根 $\\mathrm{SO_4^{2-}}$",
+     "why": "用磷酸和硫酸的氫數驗算，剛好相符。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "銨離子 $\\mathrm{NH_4^{-}}$、氫氧根 $\\mathrm{OH^{-}}$",
+     "note": "銨離子是 $\\mathrm{NH_3}$ 接上 $\\mathrm{H^{+}}$，帶正電。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "碳酸根 $\\mathrm{CO_3^{-}}$、硝酸根 $\\mathrm{NO_3^{-}}$",
+     "note": "碳酸 $\\mathrm{H_2CO_3}$ 去掉兩個 $\\mathrm{H^{+}}$，應該是 $\\mathrm{CO_3^{2-}}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "鐵離子 $\\mathrm{Fe^{2+}}$、鋅離子 $\\mathrm{Zn^{2+}}$",
+     "note": "$\\mathrm{Fe^{2+}}$ 是亞鐵離子，鐵離子是 $\\mathrm{Fe^{3+}}$。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "磷酸根 $\\mathrm{PO_4^{3-}}$、硫酸根 $\\mathrm{SO_4^{2-}}$",
+     "note": "磷酸 $\\mathrm{H_3PO_4}$ 去掉三個 $\\mathrm{H^{+}}$，硫酸 $\\mathrm{H_2SO_4}$ 去掉兩個。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "charge",
+   "stem": "碘在第 $17$ 族。碘離子帶幾個單位的電荷？（正電寫正數，負電寫負數）",
+   "hints": [
+    "最外層有 $7$ 個電子，離 $8$ 個還差幾個？",
+    "得到電子會帶什麼電？",
+    "和同一族的氯離子一樣。"
+   ],
+   "steps": [
+    {
+     "do": "得到 $1$ 個電子，用質子數減電子數",
+     "show": {
+      "l": "53-54",
+      "op": "=",
+      "r": "-1"
+     },
+     "why": "碘的原子序是 $53$，得到一個後有 $54$ 個電子。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "-1",
+   "traps": [
+    {
+     "value": "1",
+     "note": "非金屬得到電子，帶負電。",
+     "mistake": "concept"
+    },
+    {
+     "value": "7",
+     "note": "最外層有 $7$ 個電子，是再得到 $1$ 個，不是失去 $7$ 個。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-7",
+     "note": "只差 $1$ 個就滿 $8$ 個。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "name-to-symbol",
+   "stem": "某肥料的成分是**硫酸銨**。它溶在水裡會產生哪兩種離子？",
+   "hints": [
+    "名稱裡有兩個部分：「硫酸」根和「銨」。",
+    "一個帶正電，一個帶負電。",
+    "原子團在水裡不會再散開。"
+   ],
+   "steps": [
+    {
+     "do": "「銨」是 $\\mathrm{NH_4^{+}}$，「硫酸」指硫酸根 $\\mathrm{SO_4^{2-}}$",
+     "why": "名稱先說負離子，再說正離子。"
+    },
+    {
+     "do": "溶解後產生 $\\mathrm{NH_4^{+}}$ 和 $\\mathrm{SO_4^{2-}}$",
+     "why": "原子團保持完整。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NH_3}$ 和 $\\mathrm{H_2SO_4}$",
+     "note": "這是氨和硫酸，都是分子，不是離子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{NH_4^{+}}$ 和 $\\mathrm{S^{2-}}$",
+     "note": "$\\mathrm{S^{2-}}$ 是硫離子，少了四個氧。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{NH_4^{+}}$ 和 $\\mathrm{SO_4^{2-}}$",
+     "note": "銨離子帶正電，硫酸根帶 $2-$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{N^{3-}}$ 和 $\\mathrm{SO_4^{2-}}$",
+     "note": "$\\mathrm{N^{3-}}$ 是氮離子；兩個都帶負電，也不能組成化合物。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  }
+ ],
+ "families": [
+  "ion-charge",
+  "ion-symbol"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "7c43bec8a693268e"
+ }
+}

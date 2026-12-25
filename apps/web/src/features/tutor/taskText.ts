@@ -14,7 +14,8 @@ export function taskText(c: TutorCatalog, t: TutorPlanTask, map?: ReadonlyMap<st
     case 'review':
       return { title: '複習', note: '到期的錯題與單元確認', to: TODAY_PATH };
     case 'foundation':
-      return { title: `基礎能力：${name}`, note: '先補這個單元要用的', to };
+      // 每天只有一份清單：基礎能力的到期與新課都在今天的複習裡。
+      return { title: `基礎能力：${name}`, note: '先補這個單元要用的', to: TODAY_PATH };
     case 'learn':
       return { title: `新單元：${name}`, note: entry && map ? unitReason({ exam_count: entry.unit.exam_count, status: statusIn(map, entry.ref) }) : null, to };
     case 'practice':

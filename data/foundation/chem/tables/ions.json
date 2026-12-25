@@ -1,0 +1,58 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "ions",
+  "rev": 1,
+  "note": "常見離子。main 主族元素的簡單離子（z 是原子序）；trans 過渡元素；poly 原子團。near 是電荷或原子數寫錯、或名稱很像的另一種離子。",
+  "rows": [
+    {"id":"li","f":"Li","name":"鋰離子","q":1,"kind":"main","tier":1,"z":3,"src":[1,2]},
+    {"id":"na","f":"Na","name":"鈉離子","q":1,"kind":"main","tier":1,"z":11,"src":[1,2]},
+    {"id":"k","f":"K","name":"鉀離子","q":1,"kind":"main","tier":1,"z":19,"src":[1,2]},
+    {"id":"mg","f":"Mg","name":"鎂離子","q":2,"kind":"main","tier":1,"z":12,"src":[1,2]},
+    {"id":"ca","f":"Ca","name":"鈣離子","q":2,"kind":"main","tier":1,"z":20,"src":[1,2]},
+    {"id":"ba","f":"Ba","name":"鋇離子","q":2,"kind":"main","tier":1,"z":56,"src":[1,2]},
+    {"id":"al","f":"Al","name":"鋁離子","q":3,"kind":"main","tier":1,"z":13,"src":[1,2]},
+    {"id":"f","f":"F","name":"氟離子","q":-1,"kind":"main","tier":1,"z":9,"src":[1,2]},
+    {"id":"cl","f":"Cl","name":"氯離子","q":-1,"kind":"main","tier":1,"z":17,"src":[1,2]},
+    {"id":"br","f":"Br","name":"溴離子","q":-1,"kind":"main","tier":1,"z":35,"src":[1,2]},
+    {"id":"i","f":"I","name":"碘離子","q":-1,"kind":"main","tier":1,"z":53,"src":[1,2]},
+    {"id":"o","f":"O","name":"氧離子","q":-2,"kind":"main","tier":1,"z":8,"src":[1,2]},
+    {"id":"s","f":"S","name":"硫離子","q":-2,"kind":"main","tier":1,"z":16,"src":[1,2]},
+    {"id":"n","f":"N","name":"氮離子","q":-3,"kind":"main","tier":1,"z":7,"src":[1,2]},
+    {"id":"ag","f":"Ag","name":"銀離子","q":1,"kind":"trans","tier":2,"src":[1,2]},
+    {"id":"zn","f":"Zn","name":"鋅離子","q":2,"kind":"trans","tier":2,"src":[1,2]},
+    {"id":"cu2","f":"Cu","name":"銅(II)離子","q":2,"kind":"trans","tier":2,"src":[1,2]},
+    {"id":"fe2","f":"Fe","name":"鐵(II)離子（亞鐵離子）","q":2,"kind":"trans","tier":2,"src":[1,2]},
+    {"id":"fe3","f":"Fe","name":"鐵(III)離子","q":3,"kind":"trans","tier":2,"src":[1,2]},
+    {"id":"nh4","f":"NH4","name":"銨根離子","q":1,"kind":"poly","tier":2,"near":["NH3^+","NH4^-"],"src":[0,1]},
+    {"id":"oh","f":"OH","name":"氫氧根離子","q":-1,"kind":"poly","tier":2,"near":["OH^+","OH^2-"],"src":[0,1]},
+    {"id":"no3","f":"NO3","name":"硝酸根離子","q":-1,"kind":"poly","tier":2,"near":["NO3^2-","NO2^-"],"src":[0,1]},
+    {"id":"so4","f":"SO4","name":"硫酸根離子","q":-2,"kind":"poly","tier":2,"near":["SO4^-","SO3^2-"],"src":[0,1]},
+    {"id":"co3","f":"CO3","name":"碳酸根離子","q":-2,"kind":"poly","tier":2,"near":["CO3^-","HCO3^-"],"src":[0,1]},
+    {"id":"po4","f":"PO4","name":"磷酸根離子","q":-3,"kind":"poly","tier":2,"near":["PO4^2-","PO3^3-"],"src":[0,1]},
+    {"id":"hco3","f":"HCO3","name":"碳酸氫根離子","q":-1,"kind":"poly","tier":2,"near":["HCO3^2-","CO3^2-"],"src":[0,1]},
+    {"id":"ch3coo","f":"CH3COO","name":"醋酸根離子","q":-1,"kind":"poly","tier":2,"near":["CH3COO^+","CH3COO^2-"],"src":[0,1]},
+    {"id":"mno4","f":"MnO4","name":"過錳酸根離子","q":-1,"kind":"poly","tier":2,"near":["MnO4^2-","MnO2^-"],"src":[0,1]},
+    {"id":"cro4","f":"CrO4","name":"鉻酸根離子","q":-2,"kind":"poly","tier":2,"near":["CrO4^-","Cr2O7^2-"],"src":[0,1]},
+    {"id":"cr2o7","f":"Cr2O7","name":"二鉻酸根離子","q":-2,"kind":"poly","tier":2,"near":["Cr2O7^-","CrO4^2-"],"src":[0,1]},
+    {"id":"so3","f":"SO3","name":"亞硫酸根離子","q":-2,"kind":"poly","tier":2,"near":["SO3^-","SO4^2-"],"src":[0,1]},
+    {"id":"no2","f":"NO2","name":"亞硝酸根離子","q":-1,"kind":"poly","tier":2,"near":["NO2^2-","NO3^-"],"src":[0,1]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Polyatomic ion〉",
+      "url": "https://en.wikipedia.org/wiki/Polyatomic_ion",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Solubility chart〉",
+      "url": "https://en.wikipedia.org/wiki/Solubility_chart",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "維基百科〈元素列表〉",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%83%E7%B4%A0%E5%88%97%E8%A1%A8",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "194beabb0b1fbc82"}
+}

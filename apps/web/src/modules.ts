@@ -6,7 +6,7 @@
  * 這個檔案刻意不 import React 或圖示元件，讓在 Node 執行的 tests/smoke.spec.ts 也能直接匯入。
  */
 
-import { FOUNDATION_OPEN } from './features/study/open';
+import { foundationOpen } from './features/study/open';
 
 /** App 名稱。不能含「大考中心」或「CEEC」（註冊商標，見 docs/research/04-data-sources-licensing.md §0 第 2 點）。 */
 export const APP_NAME = '學測英文中心';
@@ -415,7 +415,8 @@ export const SIDEBAR_NAV: readonly SidebarEntry[] = [
     children: [
       { path: '/review/today', label: '今天的複習' },
       { path: '/review', label: '單元複習' },
-      ...(FOUNDATION_OPEN ? ([{ path: '/foundation', label: '基礎短課' }] as const) : []),
+      // 還沒開放或沒有發布的短課時由 enabledItems 拿掉。
+      { path: '/foundation', label: '基礎短課' },
     ],
   },
   {
@@ -467,9 +468,9 @@ export const PRACTICE_HUB: readonly { id: 'review' | 'types' | 'writing'; label:
   },
 ];
 
-/** 過濾掉功能開關關著的頁。 */
+/** 過濾掉功能開關關著的頁，與還沒開放的基礎短課（那一頁還在，只是不放入口）。 */
 export function enabledItems<T extends { path: PagePath }>(items: readonly T[], flags: PageFeatureFlags): T[] {
-  return items.filter((item) => isPageEnabled(getPage(item.path), flags));
+  return items.filter((item) => isPageEnabled(getPage(item.path), flags) && (item.path !== '/foundation' || foundationOpen()));
 }
 
 /** 入口頁要 render 的分組（已過濾功能開關）。 */

@@ -1,0 +1,152 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "moon-phases",
+ "rev": 1,
+ "note": "angle：從地球看，月球在太陽東邊幾度。rise、top、set：月出、中天、月落的大約時刻（以日出 6 時、日落 18 時計，實際會隨季節與地點差一兩個小時）。亮面方向是在臺灣面向南方看到的。",
+ "rows": [
+  {
+   "id": "new",
+   "name": "新月（朔）",
+   "day": "初一",
+   "angle": 0,
+   "lit": "看不到亮面",
+   "rise": 6,
+   "top": 12,
+   "set": 18,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wax-c",
+   "name": "眉月",
+   "day": "初三、初四",
+   "angle": 45,
+   "lit": "右邊細細一道亮",
+   "rise": 9,
+   "top": 15,
+   "set": 21,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "first",
+   "name": "上弦月",
+   "day": "初七、初八",
+   "angle": 90,
+   "lit": "右半邊亮",
+   "rise": 12,
+   "top": 18,
+   "set": 0,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wax-g",
+   "name": "盈凸月",
+   "day": "十一、十二",
+   "angle": 135,
+   "lit": "右邊大半個亮",
+   "rise": 15,
+   "top": 21,
+   "set": 3,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "full",
+   "name": "滿月（望）",
+   "day": "十五、十六",
+   "angle": 180,
+   "lit": "整面都亮",
+   "rise": 18,
+   "top": 0,
+   "set": 6,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wan-g",
+   "name": "虧凸月",
+   "day": "十八、十九",
+   "angle": 225,
+   "lit": "左邊大半個亮",
+   "rise": 21,
+   "top": 3,
+   "set": 9,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "last",
+   "name": "下弦月",
+   "day": "廿二、廿三",
+   "angle": 270,
+   "lit": "左半邊亮",
+   "rise": 0,
+   "top": 6,
+   "set": 12,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wan-c",
+   "name": "殘月",
+   "day": "廿六、廿七",
+   "angle": 315,
+   "lit": "左邊細細一道亮",
+   "rise": 3,
+   "top": 9,
+   "set": 15,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "維基百科〈Lunar phase〉",
+   "url": "https://en.wikipedia.org/wiki/Lunar_phase",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "NASA〈Moon Phases〉",
+   "url": "https://science.nasa.gov/moon/moon-phases/",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "NOAA〈Tides and Water Levels: What Affects Tides〉",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "b61efac99e8df8c1"
+ }
+}

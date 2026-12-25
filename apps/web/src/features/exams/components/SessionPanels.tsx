@@ -3,12 +3,13 @@
  */
 import { ExternalLink } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
-import { SECTION_TYPE_LABELS, type Exam } from '../../../data/exams';
+import { SECTION_TYPE_LABELS, iterateQuestions, type Exam } from '../../../data/exams';
+import { PaperHints } from '../../foundation/hints';
 import { useAttemptSelector } from '../AttemptContext';
 import type { AttemptMode } from '../attempt';
 import { formatDuration } from '../labels';
 import { useAiGradingOpen } from './AiGrading';
-import { formatPercent, formatPoints, scoreExam } from '../scoring';
+import { formatPercent, formatPoints, isMissed, scoreExam } from '../scoring';
 import { sectionAnchorId } from './Paper';
 import { btn } from '../../../components/ui/buttons';
 import { numberFieldCls } from '../../../components/ui/fields';
@@ -136,6 +137,10 @@ export function ResultSummary({
   const limit = useAttemptSelector((s) => s.timeLimitSec);
   const reason = useAttemptSelector((s) => s.submitReason);
   const score = useMemo(() => scoreExam(exam, answers), [exam, answers]);
+  const wrong = useMemo(
+    () => [...iterateQuestions(exam)].filter(({ question }) => isMissed(question, answers[question.label])).map(({ question }) => question.label),
+    [exam, answers],
+  );
   const titleId = useId();
   const oldAstPenalty = exam.exam === 'ast' && exam.year <= 99;
   const aiOpen = useAiGradingOpen();
@@ -224,6 +229,8 @@ export function ResultSummary({
         </table>
       </div>
       </div>
+
+      <PaperHints paper={exam.id} wrong={wrong} />
 
       <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
         <li>單選、文意選填、篇章結構答對得全部分數；多選題答錯 k 個選項得 (n − 2k)/n 題分；送分題一律給分。</li>

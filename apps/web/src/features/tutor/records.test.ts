@@ -544,6 +544,47 @@ describe('這台的紀錄是誰的', () => {
       await t.leave.leave('/auth/logout', true);
       expect(localStorage.length).toBe(0);
     });
+    describe('基礎能力那一份各自同步', () => {
+      const FND = 'gsat-foundation:v1:math';
+      const FND_SYNC = 'gsat-foundation:v1:sync';
+      /** flush：帳號裡是不是有完整的一份。 */
+      const withFoundation = async (user: string, flush: boolean) => {
+        vi.doMock('../foundation/sync', () => ({ flushAll: () => Promise.resolve(flush) }));
+        localStorage.setItem(FND, '{}');
+        localStorage.setItem(FND_SYNC, JSON.stringify({ user }));
+        return visit('A');
+      };
+      afterEach(() => vi.doUnmock('../foundation/sync'));
+      it('兩邊都存好了：都清', async () => {
+        seed('A');
+        const t = await withFoundation('A', true);
+        syncOn('A');
+        cloud();
+        await t.leave.leave('/auth/logout', false);
+        expect(localStorage.length).toBe(0);
+      });
+      it.each([
+        ['單元存好了、基礎能力沒送出去：只清單元，擁有者留著', 'A', false, true, 0, true],
+        ['基礎能力存好了、單元沒開同步：只清基礎能力，擁有者留著', 'A', true, false, 3, false],
+        ['基礎能力是替別人同步的：不清', 'B', true, true, 0, true],
+      ])('%s', async (_, user, flush, unitSync, left, kept) => {
+        seed('A');
+        const t = await withFoundation(user, flush);
+        if (unitSync) syncOn('A');
+        cloud();
+        await t.leave.leave('/auth/logout', false);
+        expect(localStorage.getItem(KEY) === null ? 0 : list().length).toBe(left);
+        expect(localStorage.getItem(FND) !== null).toBe(kept);
+        expect(localStorage.getItem(OWNER)).toBe('A');
+      });
+      it('這台只有基礎能力、存好了：連擁有者的記號一起拿掉', async () => {
+        localStorage.setItem(OWNER, 'A');
+        const t = await withFoundation('A', true);
+        cloud();
+        await t.leave.leave('/auth/logout', false);
+        expect(localStorage.length).toBe(0);
+      });
+    });
     it('登出沒有成功：什麼都不動', async () => {
       seed('A');
       const t = await visit('A');

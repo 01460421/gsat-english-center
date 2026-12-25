@@ -1,0 +1,566 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.be-do",
+ "version": 1,
+ "goal": "分清楚句子該用 be 還是 do，寫出否定句和問句",
+ "used_in": "翻譯、對話題和讀題目的問句都用得到。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "寫否定句或問句前，先問：**這一句的動詞是 be，還是一般動詞？** 兩種動詞的做法不同，分錯了後面就全錯。是 be，自己就能加 not、自己往前跑；是一般動詞，就要請 do、does、did 幫忙。判斷的方法是把動詞圈出來：am、is、are、was、were 是 be，其他說動作或感覺的字都是一般動詞，例如 like、want、need。"
+  },
+  {
+   "t": "table",
+   "caption": "be 自己來，一般動詞請幫手",
+   "head": [
+    "",
+    "be 動詞",
+    "一般動詞"
+   ],
+   "rows": [
+    [
+     "直述",
+     "She **is** tired.",
+     "She **likes** tea."
+    ],
+    [
+     "否定",
+     "She **is not** tired.",
+     "She **does not like** tea."
+    ],
+    [
+     "問句",
+     "**Is** she tired?",
+     "**Does** she **like** tea?"
+    ],
+    [
+     "過去",
+     "**Was** she tired?",
+     "**Did** she **like** tea?"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "幫手出現以後，**時間和 s 都交給它**，後面的動詞回到原形。所以是 does like，不是 does likes；是 did go，不是 did went。寫完檢查一件事：同一句裡，表示過去或單數的記號只能出現一次。如果幫手和動詞都變了，就拿掉動詞上的那一個。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼 Did you went home? 是錯的？",
+   "a": "「過去」只要說一次。Did 已經說了這是過去的事，後面的動詞就不用再變，寫原形 go：Did you **go** home?"
+  },
+  {
+   "t": "text",
+   "md": "can、will、should 這些字也是幫手，用法和 do 一樣：後面接原形，否定加 not，問句往前放。它們自己就夠了，不需要再加 do。要特別小心的是：中文「你很累嗎」沒有「是」，英文卻要用 be，因為 tired 是形容詞，不是動詞。英文說一個人怎麼樣，例如累、餓、忙、有空，都是 be 加形容詞；說一個人做什麼，才用一般動詞。有一種問句不用請幫手：問的就是主詞的時候，例如 Who broke it? 回答問句時，用問句裡的那個幫手來答：Does she like tea? 就答 Yes, she does."
+  }
+ ],
+ "example": {
+  "problem": "改成否定句：My brother plays the guitar.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看動詞：**plays**，是一般動詞",
+    "why": "所以要請幫手，不能直接加 not。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "主詞是一個人，現在的習慣，用 **does**",
+    "why": "s 就是它帶來的。",
+    "skill": "f.en.verb-forms"
+   },
+   {
+    "do": "does 後面加 not，動詞回到原形 **play**",
+    "why": "s 已經交給 does 了。"
+   }
+  ],
+  "answer": "My brother does not play the guitar.",
+  "check": "全句只剩一個 s，在 does 上。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目：把 You are ready. 改成問句"
+   },
+   {
+    "do": "動詞是 are，是 be，自己就能往前放"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "make-question",
+   "stem": "把這一句改成問句：\n\nYou are ready.",
+   "lang": "en",
+   "hints": [
+    "先看動詞是哪一種。",
+    "動詞是 be，不用請幫手。",
+    "把 be 移到主詞前面，句尾換成問號。"
+   ],
+   "steps": [
+    {
+     "do": "動詞是 are",
+     "why": "它是 be 動詞。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "移到最前面：**Are you ready?**",
+     "why": "不用加別的字。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "Are you ready?"
+   ],
+   "traps": [
+    {
+     "value": "Do you ready?",
+     "note": "ready 是形容詞，這一句的動詞是 be，不用 do。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "Do you are ready?",
+     "note": "be 自己就能往前放，不需要 do。",
+     "mistake": "grammar"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "He doesn’t likes fish.",
+   "where": "s 已經給了 does，後面又加一次",
+   "right": "He doesn’t like fish.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Are you like music?",
+   "where": "把每一句問句都用 be 開頭；like 是一般動詞",
+   "right": "Do you like music?",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "She not come yesterday.",
+   "where": "照中文直接加「不」，少了幫手",
+   "right": "She did not come yesterday.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "動詞是 be 就自己來；是一般動詞就請 do，時間和 s 都交給它，動詞回原形。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-question",
+   "stem": "你想問朋友「你喜歡辣的食物嗎？」哪一句正確？",
+   "lang": "en",
+   "hints": [
+    "先看動詞是哪一個。",
+    "like 是一般動詞，要請幫手。",
+    "主詞是 you，幫手不加 es，而且要放在主詞前面。"
+   ],
+   "steps": [
+    {
+     "do": "動詞是 like，請 do 幫忙",
+     "why": "不是 be 動詞。"
+    },
+    {
+     "do": "放在主詞前面：**Do you like spicy food?**",
+     "why": "you 不加 s。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Do you like spicy food?",
+     "note": "like 是一般動詞，用 Do。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Are you like spicy food?",
+     "note": "like 是動詞，不能和 are 並排。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "You do like spicy food?",
+     "note": "幫手要放在主詞前面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Does you like spicy food?",
+     "note": "you 用 Do，不用 Does。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "text",
+   "level": 1,
+   "family": "make-negative",
+   "stem": "改成否定句：\n\nThe store is open today.",
+   "lang": "en",
+   "hints": [
+    "先找動詞。",
+    "這一句的動詞是 be，不用請幫手。",
+    "not 要放在 be 的後面。"
+   ],
+   "steps": [
+    {
+     "do": "動詞是 is",
+     "why": "open 是形容詞。",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "do": "在 is 後面加 not：**The store is not open today.**",
+     "why": "be 自己就能變否定。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "The store is not open today.",
+    "The store isn't open today.",
+    "The store's not open today."
+   ],
+   "traps": [
+    {
+     "value": "The store does not open today.",
+     "note": "open 在這裡是形容詞「開著的」，動詞是 is。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "value": "The store not is open today.",
+     "note": "not 要放在 is 後面。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "make-question",
+   "stem": "改成問句：\n\nThe train arrived on time.",
+   "lang": "en",
+   "hints": [
+    "動詞是 arrived：是 be 還是一般動詞？",
+    "原句是過去的事，幫手也要用過去的樣子。",
+    "幫手把「過去」拿走以後，動詞要回到原形。"
+   ],
+   "steps": [
+    {
+     "do": "arrived 是一般動詞，過去式",
+     "why": "幫手用 Did。",
+     "skill": "f.en.verb-forms"
+    },
+    {
+     "do": "動詞回到 arrive：**Did the train arrive on time?**",
+     "why": "過去只說一次。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "Did the train arrive on time?"
+   ],
+   "traps": [
+    {
+     "value": "Did the train arrived on time?",
+     "note": "過去已經由 Did 表示，後面用原形。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "Does the train arrive on time?",
+     "note": "原句是過去的事，要用 Did。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "value": "Was the train arrive on time?",
+     "note": "arrive 是一般動詞，幫手用 Did。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "把每一句的幫手和動詞圈出來。",
+    "有幫手的句子，後面的動詞該是什麼樣子？",
+    "找出同一句裡 s 出現兩次的。"
+   ],
+   "steps": [
+    {
+     "do": "有幫手時，s 只留在幫手上",
+     "why": "後面用原形。"
+    },
+    {
+     "do": "**Does your sister works on weekends?** 用了兩次",
+     "why": "改成 work。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Is your sister at work now?",
+     "note": "動詞是 be，自己往前放，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "Does your sister works on weekends?",
+     "note": "s 已經在 Does 上，後面要用 work。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Does your sister work on weekends?",
+     "note": "幫手加原形，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Your sister works on weekends.",
+     "note": "直述句，主詞是一個人，加 s，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-reply",
+   "stem": "A: Why didn’t you answer my call?\nB: Sorry, I ______ it.",
+   "lang": "en",
+   "hints": [
+    "A 問的是已經過去的事。",
+    "動詞是「聽見」，一般動詞的否定要請幫手。",
+    "幫手說了過去，後面的動詞還要變嗎？"
+   ],
+   "steps": [
+    {
+     "do": "過去的否定，幫手用 did not",
+     "why": "A 的問句也是用 did。"
+    },
+    {
+     "do": "後面接原形 hear：**didn’t hear**",
+     "why": "過去只說一次。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "didn’t heard",
+     "note": "did 已經表示過去，後面用原形 hear。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "wasn’t hear",
+     "note": "hear 是一般動詞，不和 was 並排。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "don’t hear",
+     "note": "問的是剛才的事，要用過去。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "D",
+     "text": "didn’t hear",
+     "note": "過去沒有聽到，用 did not 加原形。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "先圈出每一句真正的主詞。",
+    "幫手的樣子要跟著主詞。",
+    "哪一句的主詞是複數，幫手卻是單數的樣子？"
+   ],
+   "steps": [
+    {
+     "do": "逐句比對主詞和幫手",
+     "why": "介系詞後面的名詞不是主詞。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "**The two buildings does not have elevators.** 主詞是複數",
+     "why": "要寫 do not have。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The elevator in the two buildings does not work.",
+     "note": "主詞是 elevator，單數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The buildings on this street are not old.",
+     "note": "動詞是 be，主詞複數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The two buildings does not have elevators.",
+     "note": "主詞是複數 buildings，要用 do。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Did the two buildings have elevators before?",
+     "note": "Did 加原形 have，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "text",
+   "level": 3,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請保留 can，寫出正確的整句：\n\nShe can plays three instruments.",
+   "lang": "en",
+   "hints": [
+    "先找幫手。",
+    "can 和 does 一樣，都是幫手。",
+    "幫手後面的動詞要用什麼樣子？"
+   ],
+   "steps": [
+    {
+     "do": "can 是幫手",
+     "why": "主詞是 She，can 也不加 s。"
+    },
+    {
+     "do": "後面的 plays 改成原形：**She can play three instruments.**",
+     "why": "幫手後面一律用原形。"
+    }
+   ],
+   "seconds": 55,
+   "accepted": [
+    "She can play three instruments."
+   ],
+   "traps": [
+    {
+     "value": "She cans play three instruments.",
+     "note": "can 不隨主詞變化，不加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "She can to play three instruments.",
+     "note": "can 後面直接接原形，不加 to。",
+     "mistake": "grammar",
+     "skill": "f.en.to-ing"
+    },
+    {
+     "value": "She does can play three instruments.",
+     "note": "can 自己就是幫手，不需要 does。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-question",
+   "stem": "回答是 “Because the road was closed.”。原來的問句最可能是哪一句？",
+   "lang": "en",
+   "hints": [
+    "回答用 Because 開頭，問的是什麼？",
+    "留下問對事情的句子，再檢查動詞。",
+    "問句裡 did 後面的動詞該是什麼樣子？"
+   ],
+   "steps": [
+    {
+     "do": "Because 回答的是「為什麼」",
+     "why": "問時間的先刪掉。"
+    },
+    {
+     "do": "did 放主詞前、動詞用原形：**Why did the bus arrive late?**",
+     "why": "過去只說一次。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Why did the bus arrive late?",
+     "note": "問原因，用 Why，後面是 did 加原形。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Why the bus arrived late?",
+     "note": "單獨的問句要請幫手 did 放在主詞前面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "When did the bus arrive?",
+     "note": "問的是時間，回答卻是原因。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Why did the bus arrived late?",
+     "note": "did 後面要用原形。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "pick-aux",
+  "make-negative",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "611781b82af27650"
+ }
+}

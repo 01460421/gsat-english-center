@@ -10,8 +10,9 @@ import { useStudyLock } from '../../study/owner';
 import { useCanSave } from '../store';
 import { useTutorSync } from '../sync';
 
-export function Shell({ title, back, note, aside, children }: { title: string; back?: { to: string; label: string }; note?: ReactNode; aside?: ReactNode; children: ReactNode }) {
-  const canSave = useCanSave();
+/** unsaved：這一頁還有另一份進度沒存進去（今天的複習裡的基礎能力），也要說。 */
+export function Shell({ title, back, note, aside, unsaved = false, children }: { title: string; back?: { to: string; label: string }; note?: ReactNode; aside?: ReactNode; unsaved?: boolean; children: ReactNode }) {
+  const canSave = useCanSave() && !unsaved;
   const lock = useStudyLock();
   useTutorSync();
   return (

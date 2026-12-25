@@ -1,0 +1,771 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.vector",
+ "version": 1,
+ "goal": "用坐標算出向量的加減、倍數與分點",
+ "used_in": "力與速度的合成、三角形裡的分點、空間向量與內積，都建立在這裡。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "向量說的是「往哪個方向、走多遠」。寫成 $(3,\\ -2)$，意思是往右 $3$、往下 $2$。它**沒有固定的起點**，從哪裡出發都可以，只要走法一樣，就是同一個向量。點和向量看起來都是兩個數，但點說的是「在哪裡」，向量說的是「怎麼走」。"
+  },
+  {
+   "t": "text",
+   "md": "兩個向量相加，就是走完一段再走一段：右左的合起來、上下的合起來。乘以 $2$ 是同方向走兩倍，乘以 $-1$ 是往回走。所以計算時，兩個坐標各算各的，不會互相影響。兩個都不是 $(0,\\ 0)$ 時，如果一個是另一個的倍數，它們就平行；倍數是負的，表示方向相反。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "4-1",
+    "op": "=",
+    "r": "3"
+   },
+   "md": "從 $A(1,\\ 5)$ 走到 $B(4,\\ 7)$，要往右 $4-1=3$、往上 $7-5=2$，所以 $\\overrightarrow{AB}=(3,\\ 2)$。規則是**終點減起點**；減反了，方向就相反。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/section-vector.svg",
+    "alt": "坐標平面上原點 O、點 A(1,5)、點 B(7,2)，線段 AB 上靠近 A 的地方有一點 P，並畫出由 O 指向 A、B、P 的箭頭"
+   },
+   "caption": "$P$ 在線段 $AB$ 上，$\\overline{AP}:\\overline{PB}=1:2$。"
+  },
+  {
+   "t": "think",
+   "q": "圖上的 $P$ 靠近 $A$。把 $\\overrightarrow{OP}$ 寫成 $\\overrightarrow{OA}$ 和 $\\overrightarrow{OB}$ 的組合，哪一個的係數比較大？",
+   "a": "$\\overrightarrow{OA}$ 的比較大。先走到 $A$，再走 $\\overrightarrow{AB}$ 的三分之一，整理後是 $\\dfrac{2}{3}\\overrightarrow{OA}+\\dfrac{1}{3}\\overrightarrow{OB}$。靠近誰，誰的係數就大。"
+  },
+  {
+   "t": "text",
+   "md": "分點不用背公式。一共分成幾份，$P$ 走了其中幾份，就用「起點，加上這個比例乘以整段的向量」。分母是全部的份數，不是比裡面的另一個數。最後可以檢查：寫成 $\\overrightarrow{OA}$ 和 $\\overrightarrow{OB}$ 時，兩個係數相加一定是 $1$。要算向量的長度，就把水平和鉛直當成直角三角形的兩邊，用畢氏定理求斜邊。"
+  }
+ ],
+ "example": {
+  "problem": "$A(-1,\\ 4)$、$B(9,\\ -1)$，點 $P$ 在線段 $AB$ 上，$\\overline{AP}:\\overline{PB}=2:3$。求 $P$ 的坐標。",
+  "steps": [
+   {
+    "do": "先求 $\\overrightarrow{AB}$ 的水平與鉛直部分：$10$ 和 $-5$",
+    "show": {
+     "l": "9-(-1)",
+     "op": "=",
+     "r": "10"
+    },
+    "why": "終點減起點。鉛直部分是 $-1-4=-5$。",
+    "skill": "f.math.integers"
+   },
+   {
+    "do": "$P$ 走了全部 $5$ 份中的 $2$ 份，水平坐標是",
+    "show": {
+     "l": "-1+2/5*10",
+     "op": "=",
+     "r": "3"
+    },
+    "why": "從 $A$ 出發，走 $\\overrightarrow{AB}$ 的五分之二。",
+    "skill": "f.math.ratio"
+   },
+   {
+    "do": "鉛直坐標照做",
+    "show": {
+     "l": "4+2/5*(-5)",
+     "op": "=",
+     "r": "2"
+    },
+    "why": "兩個坐標用同一個比例。",
+    "skill": "f.math.ratio"
+   }
+  ],
+  "answer": "$P(3,\\ 2)$",
+  "check": "從 $A$ 到 $P$ 往右 $4$，從 $P$ 到 $B$ 往右 $6$，$4:6=2:3$，正確。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$A(2,\\ -3)$、$B(10,\\ 1)$，$P$ 在線段 $AB$ 上，$\\overline{AP}:\\overline{PB}=1:3$"
+   },
+   {
+    "do": "$\\overrightarrow{AB}$ 的水平部分是",
+    "show": {
+     "l": "10-2",
+     "op": "=",
+     "r": "8"
+    }
+   },
+   {
+    "do": "$P$ 走了 $4$ 份中的 $1$ 份"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "section-point",
+   "stem": "接著做：從 $A$ 的 $x$ 坐標 $2$ 出發，加上 $8$ 的 $\\dfrac{1}{4}$，$P$ 的 $x$ 坐標是多少？",
+   "hints": [
+    "一共分成幾份？",
+    "從起點的坐標開始，加上走過的部分。",
+    "走過的部分是 $8\\times\\dfrac{1}{4}$。"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 的坐標加上走過的部分，得到 $4$",
+     "show": {
+      "l": "2+1/4*8",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "從 $A$ 往 $B$ 走四分之一。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 25,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "8",
+     "note": "從 $B$ 那一端數起了。$P$ 靠近 $A$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "14/3",
+     "note": "分母用成 $3$ 了。一共有 $1+3=4$ 份。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$A(1,\\ 5)$、$B(4,\\ 7)$ → $\\overrightarrow{AB}=(-3,\\ -2)$",
+   "where": "用起點減終點了，得到的是 $\\overrightarrow{BA}$。",
+   "right": "$\\overrightarrow{AB}=(3,\\ 2)$。從 $A$ 走到 $B$ 是往右、往上，兩個都應該是正的。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\overline{AP}:\\overline{PB}=1:2$ → $\\overrightarrow{OP}=\\dfrac{1}{3}\\overrightarrow{OA}+\\dfrac{2}{3}\\overrightarrow{OB}$",
+   "where": "照著比例的順序直接填，沒有想 $P$ 靠近誰。",
+   "right": "$P$ 靠近 $A$，所以 $\\overrightarrow{OA}$ 的係數比較大：$\\dfrac{2}{3}\\overrightarrow{OA}+\\dfrac{1}{3}\\overrightarrow{OB}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$(6,\\ 8)$ 的長度是 $6+8=14$",
+   "where": "把兩段路加起來了，那是沿著格子走的長度。",
+   "right": "長度是直線距離，用畢氏定理：$\\sqrt{6^{2}+8^{2}}=10$。",
+   "mistake": "concept",
+   "skill": "f.math.pythagoras"
+  }
+ ],
+ "recall": "終點減起點；兩個坐標各算各的；分點靠近誰，誰的係數就大，兩個係數相加是 1。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "from-points",
+   "stem": "$A(1,\\ 4)$、$B(5,\\ -2)$。$\\overrightarrow{AB}$ 是哪一個？",
+   "hints": [
+    "從 $A$ 走到 $B$，要往右還是往左？往上還是往下？",
+    "終點的坐標減掉起點的坐標。",
+    "水平方向是 $5-1$，鉛直方向是 $-2-4$。"
+   ],
+   "steps": [
+    {
+     "do": "水平方向",
+     "show": {
+      "l": "5-1",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "往右走 $4$。"
+    },
+    {
+     "do": "鉛直方向是 $-6$，所以 $\\overrightarrow{AB}=(4,\\ -6)$",
+     "show": {
+      "l": "-2-4",
+      "op": "=",
+      "r": "-6"
+     },
+     "why": "往下走 $6$，所以是負的。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(-4,\\ 6)$",
+     "note": "用起點減終點了，這是 $\\overrightarrow{BA}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$(4,\\ -6)$",
+     "note": "終點減起點：$5-1=4$，$-2-4=-6$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$(6,\\ 2)$",
+     "note": "兩個點的坐標相加了。向量是從一點走到另一點，要相減。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$(4,\\ 2)$",
+     "note": "鉛直方向是 $-2-4$，不是 $-2+4$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "combine",
+   "stem": "$\\vec{a}=(2,\\ -1)$、$\\vec{b}=(3,\\ 4)$。$2\\vec{a}-\\vec{b}$ 的第二個坐標（鉛直方向）是多少？",
+   "hints": [
+    "只看第二個坐標就好。",
+    "$\\vec{a}$ 的第二個坐標先乘以 $2$，再減掉 $\\vec{b}$ 的第二個坐標。",
+    "算 $2\\times(-1)-4$。"
+   ],
+   "steps": [
+    {
+     "do": "第二個坐標：先乘再減，得到 $-6$",
+     "show": {
+      "l": "2*(-1)-4",
+      "op": "=",
+      "r": "-6"
+     },
+     "why": "兩個坐標各算各的，不會互相影響。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 25,
+   "answer": "-6",
+   "traps": [
+    {
+     "value": "2",
+     "note": "$-\\vec{b}$ 的負號沒有用到第二個坐標。應該是 $-2-4$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "1",
+     "note": "這是第一個坐標。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-5",
+     "note": "忘了把 $\\vec{a}$ 乘以 $2$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "number",
+   "level": 1,
+   "family": "length",
+   "stem": "向量 $(-6,\\ 8)$ 的長度是多少？",
+   "hints": [
+    "先畫出往左 $6$、往上 $8$ 的路線。",
+    "起點到終點的直線，是直角三角形的斜邊。",
+    "算 $\\sqrt{(-6)^{2}+8^{2}}$。"
+   ],
+   "steps": [
+    {
+     "do": "用畢氏定理，長度是 $10$",
+     "show": {
+      "l": "sqrt((-6)^2+8^2)",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "兩個方向互相垂直。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 25,
+   "answer": "10",
+   "traps": [
+    {
+     "value": "14",
+     "note": "把 $6$ 和 $8$ 直接相加了。那是沿著格子走的長度。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "value": "2",
+     "note": "直接把兩個坐標相加了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "100",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "section-point",
+   "stem": "$A(-2,\\ 1)$、$B(7,\\ 4)$，點 $P$ 在線段 $AB$ 上，$\\overline{AP}:\\overline{PB}=1:2$。$P$ 的 $x$ 坐標是多少？",
+   "hints": [
+    "一共分成幾份？$P$ 走了幾份？",
+    "從 $A$ 的 $x$ 坐標出發，加上水平距離的三分之一。",
+    "水平距離是 $7-(-2)=9$。"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 到 $B$ 的水平距離",
+     "show": {
+      "l": "7-(-2)",
+      "op": "=",
+      "r": "9"
+     },
+     "why": "終點減起點。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "從 $A$ 走三分之一，$x$ 坐標是 $1$",
+     "show": {
+      "l": "-2+1/3*9",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "全部 $3$ 份，走了 $1$ 份。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 50,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "4",
+     "note": "從 $B$ 那一端數起了，這時 $P$ 會靠近 $B$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "5/2",
+     "note": "這是中點的 $x$ 坐標。",
+     "mistake": "misread"
+    },
+    {
+     "value": "3",
+     "note": "這是走過的水平距離，還要加上 $A$ 的 $x$ 坐標。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "section-weights",
+   "stem": "$O$ 是直線 $AB$ 外一點，$P$ 在線段 $AB$ 上，$\\overrightarrow{OP}=\\dfrac{2}{3}\\overrightarrow{OA}+\\dfrac{1}{3}\\overrightarrow{OB}$。$\\overline{AP}:\\overline{PB}$ 是多少？",
+   "figure": {
+    "src": "figures/section-vector.svg",
+    "alt": "坐標平面上原點 O、點 A(1,5)、點 B(7,2)，線段 AB 上靠近 A 的地方有一點 P，並畫出由 O 指向 A、B、P 的箭頭"
+   },
+   "hints": [
+    "$P$ 靠近 $A$ 還是靠近 $B$？",
+    "把 $\\overrightarrow{OP}$ 改寫成「$\\overrightarrow{OA}$ 加上幾倍的 $\\overrightarrow{AB}$」。",
+    "$\\overrightarrow{OB}$ 的係數，就是從 $A$ 往 $B$ 走的比例。"
+   ],
+   "steps": [
+    {
+     "do": "$\\overrightarrow{OB}$ 的係數 $\\dfrac{1}{3}$ 表示從 $A$ 走了整段的三分之一",
+     "show": {
+      "l": "1-2/3",
+      "op": "=",
+      "r": "1/3"
+     },
+     "why": "$\\overrightarrow{OP}=\\overrightarrow{OA}+\\dfrac{1}{3}(\\overrightarrow{OB}-\\overrightarrow{OA})$。"
+    },
+    {
+     "do": "剩下三分之二，所以 $\\overline{AP}:\\overline{PB}$ 是 $1:2$",
+     "why": "靠近誰，誰的係數就大。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$2:1$",
+     "note": "係數大表示靠近 $A$，所以 $AP$ 比較短。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$1:3$",
+     "note": "一共是 $3$ 份，$AP$ 佔 $1$ 份，$PB$ 佔 $2$ 份。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    },
+    {
+     "key": "C",
+     "text": "$1:2$",
+     "note": "從 $A$ 往 $B$ 走三分之一，所以 $AP$ 是 $1$ 份、$PB$ 是 $2$ 份。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$2:3$",
+     "note": "把 $\\dfrac{2}{3}$ 的分子和分母直接寫成比了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "parallel",
+   "stem": "向量 $(4,\\ 6)$ 和 $(k,\\ -9)$ 平行。$k$ 等於多少？",
+   "hints": [
+    "平行的向量，一個是另一個的幾倍。",
+    "先看第二個坐標乘了幾倍。",
+    "$-9\\div 6=-\\dfrac{3}{2}$，第一個坐標也乘同樣的倍數。"
+   ],
+   "steps": [
+    {
+     "do": "第二個坐標的倍數",
+     "show": {
+      "l": "(-9)/6",
+      "op": "=",
+      "r": "-3/2"
+     },
+     "why": "兩個坐標要用同一個倍數。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "第一個坐標乘同樣的倍數，$k=-6$",
+     "show": {
+      "l": "4*(-3/2)",
+      "op": "=",
+      "r": "-6"
+     },
+     "why": "倍數是負的，表示方向相反。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 45,
+   "answer": "-6",
+   "traps": [
+    {
+     "value": "6",
+     "note": "第二個坐標從 $6$ 變成 $-9$，倍數是負的，$k$ 也要是負的。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-11",
+     "note": "用加減的了。平行表示一個是另一個的倍數，要用乘的。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-27/2",
+     "note": "比例放反了。",
+     "mistake": "careless",
+     "skill": "f.math.ratio"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "from-points",
+   "stem": "$A(3,\\ -1)$，$\\overrightarrow{AB}=(-5,\\ 4)$。$B$ 的 $y$ 坐標是多少？",
+   "hints": [
+    "$\\overrightarrow{AB}$ 告訴你從 $A$ 怎麼走到 $B$。",
+    "起點加上向量，就是終點。",
+    "算 $-1+4$。"
+   ],
+   "steps": [
+    {
+     "do": "$A$ 的 $y$ 坐標加上鉛直方向走的量，得到 $3$",
+     "show": {
+      "l": "-1+4",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "起點加上走法，就是終點。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 25,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "5",
+     "note": "用減的了。從 $A$ 出發往上走 $4$，要用加的。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-5",
+     "note": "方向反了。這是從 $A$ 往下走 $4$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4",
+     "note": "這是走了多少，還要加上 $A$ 的 $y$ 坐標。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "parallelogram",
+   "stem": "平行四邊形 $ABCD$（頂點依序相連）中，$A(1,\\ 1)$、$B(4,\\ 2)$、$D(2,\\ 5)$。$C$ 的坐標是哪一個？",
+   "hints": [
+    "先畫草圖，照 $A$、$B$、$C$、$D$ 的順序連起來。",
+    "平行四邊形對邊平行且等長，所以 $\\overrightarrow{BC}=\\overrightarrow{AD}$。",
+    "先求 $\\overrightarrow{AD}$，再從 $B$ 出發走同樣的路。"
+   ],
+   "steps": [
+    {
+     "do": "$\\overrightarrow{AD}=(1,\\ 4)$",
+     "show": {
+      "l": "5-1",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "終點減起點。"
+    },
+    {
+     "do": "從 $B$ 走 $(1,\\ 4)$，$C$ 是 $(5,\\ 6)$",
+     "show": {
+      "l": "2+4",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "對邊平行且等長，兩個向量相同。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(5,\\ 6)$",
+     "note": "從 $B$ 出發走 $\\overrightarrow{AD}=(1,\\ 4)$，就到 $C$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$(3,\\ -2)$",
+     "note": "這樣走的方向和 $\\overrightarrow{AD}$ 相反，四邊形的頂點順序會變。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$(6,\\ 7)$",
+     "note": "把 $B$ 和 $D$ 的坐標直接相加了，還要減掉 $A$ 的坐標。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$(-1,\\ 4)$",
+     "note": "這是從 $D$ 往反方向走 $\\overrightarrow{AB}$。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "word",
+   "stem": "船相對於水的速度是 $(6,\\ 5)$，水流的速度是 $(-1,\\ 7)$，單位都是公里／小時。船相對於岸的速度是兩者相加，它的大小是多少？",
+   "hints": [
+    "先把兩個速度加起來。",
+    "兩個坐標各自相加，再求長度。",
+    "合起來是 $(5,\\ 12)$。"
+   ],
+   "steps": [
+    {
+     "do": "水平方向相加",
+     "show": {
+      "l": "6+(-1)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "兩個坐標各算各的。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "鉛直方向相加",
+     "show": {
+      "l": "5+7",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "同樣直接相加。"
+    },
+    {
+     "do": "用畢氏定理求大小，得到 $13$",
+     "show": {
+      "l": "sqrt(5^2+12^2)",
+      "op": "=",
+      "r": "13"
+     },
+     "why": "兩個方向互相垂直。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 75,
+   "answer": "13",
+   "traps": [
+    {
+     "value": "17",
+     "note": "把合起來的兩個坐標 $5$ 和 $12$ 直接相加了。大小要用畢氏定理。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "value": "169",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "section-weights",
+   "stem": "三角形 $ABC$ 中，$D$ 在 $\\overline{BC}$ 上，$\\overline{BD}:\\overline{DC}=2:3$。寫成 $\\overrightarrow{AD}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$ 時，$x$ 等於多少？",
+   "hints": [
+    "先走到 $B$，再往 $C$ 走一段。",
+    "$\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BD}$，$\\overrightarrow{BD}$ 是 $\\overrightarrow{BC}$ 的幾分之幾？",
+    "$\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$，代進去整理。"
+   ],
+   "steps": [
+    {
+     "do": "$\\overrightarrow{BD}$ 是 $\\overrightarrow{BC}$ 的五分之二",
+     "show": {
+      "l": "2/(2+3)",
+      "op": "=",
+      "r": "2/5"
+     },
+     "why": "$BC$ 一共 $5$ 份，$BD$ 佔 $2$ 份。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "代入 $\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$ 整理，$x=\\dfrac{3}{5}$",
+     "show": {
+      "l": "1-2/5",
+      "op": "=",
+      "r": "3/5"
+     },
+     "why": "$\\overrightarrow{AB}$ 原本有 $1$ 個，扣掉五分之二。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 85,
+   "answer": "3/5",
+   "traps": [
+    {
+     "value": "2/5",
+     "note": "這是 $y$。$D$ 靠近 $B$，$\\overrightarrow{AB}$ 的係數應該比較大。",
+     "mistake": "concept"
+    },
+    {
+     "value": "2/3",
+     "note": "把 $2:3$ 直接寫成分數了。一共是 $5$ 份。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    },
+    {
+     "value": "1/2",
+     "note": "這是中點的情形。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "section-point",
+   "stem": "三角形的頂點是 $A(0,\\ 0)$、$B(9,\\ 0)$、$C(3,\\ 6)$。$D$ 是 $\\overline{BC}$ 的中點，$G$ 在 $\\overline{AD}$ 上，$\\overline{AG}:\\overline{GD}=2:1$。$G$ 的 $x$ 坐標是多少？",
+   "hints": [
+    "先求中點 $D$ 的 $x$ 坐標。",
+    "中點的坐標是兩個端點的平均。",
+    "$D$ 的 $x$ 坐標是 $6$；再從 $A$ 走整段的三分之二。"
+   ],
+   "steps": [
+    {
+     "do": "$D$ 的 $x$ 坐標",
+     "show": {
+      "l": "(9+3)/2",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "中點的坐標是兩個端點的平均。",
+     "skill": "f.math.coord-distance"
+    },
+    {
+     "do": "從 $A$ 走 $\\overline{AD}$ 的三分之二，$G$ 的 $x$ 坐標是 $4$",
+     "show": {
+      "l": "0+2/3*6",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "一共 $3$ 份，$AG$ 佔 $2$ 份。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 85,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "2",
+     "note": "比例看反了。$AG$ 佔 $2$ 份，$G$ 靠近 $D$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "這是中點 $D$ 的 $x$ 坐標，還要再走一步。",
+     "mistake": "careless"
+    },
+    {
+     "value": "12",
+     "note": "$AG$ 是整段 $AD$ 的三分之二，不是 $2$ 倍。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "combine",
+  "section-point",
+  "section-weights"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "02cfb52cbe5c69d4"
+ }
+}

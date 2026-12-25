@@ -13,7 +13,7 @@ import { fieldCls, labelCls } from '../../components/ui/fields';
 import { chipCls } from '../../components/ui/Tabs';
 import { getPage } from '../../modules';
 import { fieldLabel, loadTutorCatalog, loadTutorTerms, loadUnitIndex, refOf, type TutorTerms, type UnitEntry, type UnitIndex, type UnitSubject } from '../../data/units';
-import { dueStudy } from '../study/dueCounts';
+import { useDueStudy } from '../study/dueCounts';
 import { ExamChoice } from '../study/ExamChoice';
 import { examOrder, missCounts, nearExam } from '../study/lastMinute';
 import { lessonOpen, planOpen } from '../study/open';
@@ -55,7 +55,7 @@ function useUnitFacts() {
     const facts = [
       EXAM_TAGS[subject.exam],
       u.state === 'none' ? '重點還沒寫好' : u.missing?.length ? `還缺${u.missing.join('、')}` : null,
-      wrong > 0 ? `錯 ${wrong} 題` : null,
+      wrong > 0 ? (status === 'solid' || status === 'kept' ? `還有 ${wrong} 題要重做` : `錯 ${wrong} 題`) : null,
       u.exam_count > 0 ? `近五年約考 ${u.exam_count} 題` : null,
       when,
     ];
@@ -168,7 +168,7 @@ function Now() {
   const catalog = use(loadTutorCatalog());
   const map = useRecords();
   const day = today();
-  const due = dueStudy(map, day).units > 0;
+  const due = useDueStudy(day);
   // 紀錄是別人的：上面已經寫看不到，不可以又說「今天沒有」。
   const locked = useStudyLock() !== null;
   const plan = getOf(map, 'plan', 'me');
@@ -178,7 +178,7 @@ function Now() {
     <div className="mb-8">
       {lessonOpen() && <KeepGoing catalog={catalog} map={map} />}
       <Rows>
-        <Row to={TODAY_PATH} title="今天的複習" note={locked ? undefined : due ? '有以前錯的題，或該確認的單元' : '今天沒有要複習的'} />
+        <Row to={TODAY_PATH} title="今天的複習" note={locked ? undefined : due.units > 0 ? `有以前錯的題，或該確認的單元${due.skills > 0 ? '、基礎能力' : ''}` : due.skills > 0 ? '有該複習的基礎能力' : '今天沒有要複習的'} />
         {nearExam(prefsOf(map), day) && <Row to={LAST_PATH} title="考前重點" note="每個單元五點，先看有錯題的" />}
         {planOpen() && <Row to={PLAN_PATH} title="讀書計畫" note={planNote} />}
       </Rows>

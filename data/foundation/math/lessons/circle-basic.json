@@ -1,0 +1,618 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.circle-basic",
+ "version": 1,
+ "goal": "用圓的性質求出角度與長度",
+ "used_in": "圓與直線的關係、扇形、廣義角與弧長。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "圓上每一點離圓心都一樣遠，所以圓裡的題目，第一步常常是**把圓心和圓上的點連起來**。連出來的都是半徑，一樣長，於是會出現等腰三角形，兩個底角就相等。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/circle-angles.svg",
+    "alt": "圓心 O，圓上有 A、B、C 三點，圓心角 AOB 和圓周角 ACB 對著同一段弧"
+   },
+   "caption": "$\\angle AOB$ 是**圓心角**，$\\angle ACB$ 是**圓周角**，它們對著同一段弧。圓心角是圓周角的 $2$ 倍：連 $\\overline{OC}$ 會分出兩個等腰三角形，每一個的外角都是底角的 $2$ 倍，合起來就是 $2$ 倍。"
+  },
+  {
+   "t": "text",
+   "md": "所以對著同一段弧的圓周角，不管頂點在哪裡都一樣大。有一個特別的情況：如果弧是半個圓，圓心角是 $180$ 度，圓周角就是 $90$ 度。看到**直徑**，就要想到它對的圓周角是直角。"
+  },
+  {
+   "t": "text",
+   "md": "兩個和長度有關的性質。第一，圓心到弦的垂直線，會把弦**平分**；半徑、弦的一半、圓心到弦的距離，剛好是一個直角三角形。第二，切線和通過切點的半徑**垂直**，也會出現直角三角形，所以都能用畢氏定理。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "60/360",
+    "op": "=",
+    "r": "1/6"
+   },
+   "md": "扇形是圓的一部分。圓心角 $60$ 度，就是整個圓的六分之一，所以弧長是圓周長的六分之一，面積也是圓面積的六分之一。"
+  },
+  {
+   "t": "think",
+   "q": "從圓外一點畫兩條切線，為什麼兩段切線一樣長？",
+   "a": "把圓心和兩個切點連起來，會得到兩個直角三角形。它們共用同一條斜邊，另一股都是半徑，所以剩下的那一股也一樣長。"
+  }
+ ],
+ "example": {
+  "problem": "圓的半徑是 $13$，圓心到弦 $\\overline{AB}$ 的距離是 $5$。求 $\\overline{AB}$ 的長。",
+  "steps": [
+   {
+    "do": "連圓心和 $A$，形成直角三角形，求弦的一半的平方",
+    "show": {
+     "l": "13^2-5^2",
+     "op": "=",
+     "r": "144"
+    },
+    "why": "半徑是斜邊，距離是一股。",
+    "skill": "f.math.pythagoras"
+   },
+   {
+    "do": "開根號，得到弦的一半",
+    "show": {
+     "l": "sqrt(144)",
+     "op": "=",
+     "r": "12"
+    },
+    "why": "圓心到弦的垂直線把弦平分。",
+    "skill": "f.math.radicals"
+   },
+   {
+    "do": "乘 $2$ 得到整條弦",
+    "show": {
+     "l": "12*2",
+     "op": "=",
+     "r": "24"
+    },
+    "why": "剛才求的只是一半。"
+   }
+  ],
+  "answer": "$24$",
+  "check": "弦不能比直徑 $26$ 長，$24$ 合理。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "扇形的半徑是 $9$，圓心角是 $80$ 度，弧長是 $k\\pi$。先求它占整個圓的幾分之幾",
+    "show": {
+     "l": "80/360",
+     "op": "=",
+     "r": "2/9"
+    }
+   },
+   {
+    "do": "整個圓周長是",
+    "show": {
+     "l": "2*pi*9",
+     "op": "=",
+     "r": "18*pi"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "length",
+   "stem": "接著做最後一步：$18\\pi$ 的 $\\dfrac{2}{9}$ 是 $k\\pi$，$k$ 是多少？",
+   "hints": [
+    "$\\pi$ 不用動，只算前面的數。",
+    "算 $18$ 乘 $\\dfrac{2}{9}$。",
+    "先約分：$18$ 除以 $9$ 是 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "相乘，$k$ 是 $4$",
+     "show": {
+      "l": "18*(2/9)",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "弧長是圓周長的一部分。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 25,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "81",
+     "note": "除反了，是乘上九分之二。",
+     "mistake": "calculation",
+     "skill": "f.math.fractions"
+    },
+    {
+     "value": "36",
+     "note": "還要除以 $9$。",
+     "mistake": "careless",
+     "skill": "f.math.fractions"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "圓心角 $80$ 度，同弧的圓周角是 $160$ 度",
+   "where": "倍數用反了。圓周角的頂點比較遠，看過去的角比較小。",
+   "right": "圓周角是一半，$40$ 度。",
+   "mistake": "logic"
+  },
+  {
+   "wrong": "半徑 $10$、弦心距 $6$，弦長是 $\\sqrt{100-36}=8$",
+   "where": "算到一半就停。直角三角形的那一股只是弦的一半。",
+   "right": "弦長是 $8\\times2=16$。",
+   "mistake": "careless",
+   "skill": "f.math.pythagoras"
+  },
+  {
+   "wrong": "扇形面積用 $2\\pi r$ 去乘",
+   "where": "圓周長和圓面積搞混了。$2\\pi r$ 是一圈的長度。",
+   "right": "面積用 $\\pi r^2$，長度用 $2\\pi r$。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "先連半徑。圓心角是同弧圓周角的 $2$ 倍，直徑對直角；弦心距平分弦，切線垂直半徑，用畢氏定理。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "angle",
+   "stem": "如圖，$O$ 是圓心，$\\angle AOB=100$ 度，$\\angle ACB$ 是幾度？",
+   "figure": {
+    "src": "figures/circle-angles.svg",
+    "alt": "圓心 O，圓上的 A、B、C，角 AOB 和角 ACB 對著同一段弧"
+   },
+   "hints": [
+    "$\\angle AOB$ 是圓心角，$\\angle ACB$ 是什麼角？",
+    "它們對著同一段弧。",
+    "圓心角是圓周角的 $2$ 倍。"
+   ],
+   "steps": [
+    {
+     "do": "圓周角是圓心角的一半，是 $50$ 度",
+     "show": {
+      "l": "100/2",
+      "op": "=",
+      "r": "50"
+     },
+     "why": "對著同一段弧。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "50",
+   "traps": [
+    {
+     "value": "200",
+     "note": "倍數用反了，圓周角比較小。",
+     "mistake": "logic"
+    },
+    {
+     "value": "100",
+     "note": "圓心角和圓周角不一樣大。",
+     "mistake": "concept"
+    },
+    {
+     "value": "80",
+     "note": "這不是加起來 $180$ 度的關係。",
+     "mistake": "concept",
+     "skill": "f.math.plane-angles"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "length",
+   "stem": "半徑 $6$ 的圓，圓心角 $120$ 度的扇形，面積是 $k\\pi$，$k$ 是多少？",
+   "hints": [
+    "$120$ 度是整個圓的幾分之幾？",
+    "整個圓的面積是 $36\\pi$。",
+    "取它的三分之一。"
+   ],
+   "steps": [
+    {
+     "do": "占整個圓的",
+     "show": {
+      "l": "120/360",
+      "op": "=",
+      "r": "1/3"
+     },
+     "why": "一圈是 $360$ 度。",
+     "skill": "f.math.fractions"
+    },
+    {
+     "do": "面積是整個圓的三分之一，$k$ 是 $12$",
+     "show": {
+      "l": "6^2/3",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "整個圓是 $\\pi$ 乘半徑平方。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "4",
+     "note": "這是弧長的算法，面積要用半徑平方。",
+     "mistake": "concept"
+    },
+    {
+     "value": "36",
+     "note": "這是整個圓，還要取三分之一。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "angle",
+   "stem": "$\\overline{AB}$ 是圓的直徑，$C$ 在圓上，$\\angle CAB=33$ 度，$\\angle CBA$ 是幾度？",
+   "hints": [
+    "直徑對的圓周角是幾度？",
+    "$\\angle ACB$ 是直角。",
+    "三角形內角和是 $180$ 度，剩下的兩個角加起來是 $90$ 度。"
+   ],
+   "steps": [
+    {
+     "do": "直徑對的圓周角",
+     "show": {
+      "l": "180/2",
+      "op": "=",
+      "r": "90"
+     },
+     "why": "半圓的圓心角是 $180$ 度，一半是 $90$ 度。"
+    },
+    {
+     "do": "另一個角是 $57$ 度",
+     "show": {
+      "l": "180-90-33",
+      "op": "=",
+      "r": "57"
+     },
+     "why": "三角形內角和。",
+     "skill": "f.math.plane-angles"
+    }
+   ],
+   "seconds": 40,
+   "answer": "57",
+   "traps": [
+    {
+     "value": "147",
+     "note": "忘了 $\\angle ACB$ 是直角。",
+     "mistake": "concept"
+    },
+    {
+     "value": "33",
+     "note": "兩個銳角不一定一樣大。",
+     "mistake": "guess"
+    },
+    {
+     "value": "66",
+     "note": "這是 $33$ 度那段弧的圓心角。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "length",
+   "stem": "如圖（示意圖），$P$ 在圓外，$\\overline{PA}$ 切圓於 $A$。圓的半徑是 $8$，$\\overline{OP}=17$，$\\overline{PA}$ 是多少？",
+   "figure": {
+    "src": "figures/circle-tangent.svg",
+    "alt": "圓心 O，圓外一點 P 畫兩條切線，切點是 A 和 B"
+   },
+   "hints": [
+    "切線和半徑有什麼關係？",
+    "$\\angle OAP$ 是直角，$\\overline{OP}$ 是斜邊。",
+    "用 $17$ 的平方減去 $8$ 的平方。"
+   ],
+   "steps": [
+    {
+     "do": "切線垂直半徑，用畢氏定理",
+     "show": {
+      "l": "17^2-8^2",
+      "op": "=",
+      "r": "225"
+     },
+     "why": "$\\overline{OP}$ 是斜邊。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "開根號，是 $15$",
+     "show": {
+      "l": "sqrt(225)",
+      "op": "=",
+      "r": "15"
+     },
+     "why": "長度是正的。",
+     "skill": "f.math.radicals"
+    }
+   ],
+   "seconds": 50,
+   "answer": "15",
+   "traps": [
+    {
+     "value": "9",
+     "note": "這是 $P$ 到圓上最近的距離，不是切線長。",
+     "mistake": "concept"
+    },
+    {
+     "value": "225",
+     "note": "還要開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "reason",
+   "stem": "$A$、$B$、$C$、$D$ 依序在圓上，$\\angle ABC=75$ 度。$\\angle ADC$ 是幾度？",
+   "hints": [
+    "畫一個圓，把四個點照順序標上去。",
+    "$\\angle ABC$ 對的弧不含 $B$，$\\angle ADC$ 對的弧不含 $D$。",
+    "兩段弧合起來是一整圈，圓周角是弧的一半。"
+   ],
+   "steps": [
+    {
+     "do": "兩段弧合起來是 $360$ 度，兩個圓周角合起來",
+     "show": {
+      "l": "360/2",
+      "op": "=",
+      "r": "180"
+     },
+     "why": "圓周角是弧的一半。"
+    },
+    {
+     "do": "所以 $\\angle ADC$ 是 $105$ 度",
+     "show": {
+      "l": "180-75",
+      "op": "=",
+      "r": "105"
+     },
+     "why": "圓內接四邊形的對角合起來是 $180$ 度。",
+     "skill": "f.math.plane-angles"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$75$ 度",
+     "note": "$B$ 和 $D$ 在 $\\overline{AC}$ 的兩側，對的不是同一段弧。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$150$ 度",
+     "note": "這是圓心角，不是圓周角。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$90$ 度",
+     "note": "$\\overline{AC}$ 不是直徑，沒有直角。",
+     "mistake": "guess"
+    },
+    {
+     "key": "D",
+     "text": "$105$ 度",
+     "note": "兩個圓周角對著的弧，合起來是整個圓。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "length",
+   "stem": "半徑 $10$ 的圓中，兩條平行的弦長分別是 $12$ 和 $16$，而且在圓心的兩側。兩弦的距離是多少？",
+   "hints": [
+    "分別求圓心到兩條弦的距離。",
+    "弦的一半是 $6$ 和 $8$，半徑是斜邊。",
+    "兩弦在圓心的兩側，兩個距離要相加。"
+   ],
+   "steps": [
+    {
+     "do": "到第一條弦的距離",
+     "show": {
+      "l": "sqrt(10^2-6^2)",
+      "op": "=",
+      "r": "8"
+     },
+     "why": "弦的一半是 $6$。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "到第二條弦的距離",
+     "show": {
+      "l": "sqrt(10^2-8^2)",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "弦的一半是 $8$。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "在兩側，所以相加，是 $14$",
+     "show": {
+      "l": "8+6",
+      "op": "=",
+      "r": "14"
+     },
+     "why": "如果在同一側，才是相減。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "14",
+   "traps": [
+    {
+     "value": "2",
+     "note": "兩弦在圓心的兩側，要相加。",
+     "mistake": "misread"
+    },
+    {
+     "value": "28",
+     "note": "相加了弦的長度，要先求圓心到弦的距離。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "angle",
+   "stem": "圓心是 $O$，$\\overline{PA}$、$\\overline{PB}$ 切圓於 $A$、$B$，$\\angle APB=50$ 度，$C$ 在比較長的弧 $AB$ 上。$\\angle ACB$ 是幾度？",
+   "hints": [
+    "先求圓心角 $\\angle AOB$。",
+    "四邊形 $OAPB$ 有兩個直角，四個角合起來是 $360$ 度。",
+    "圓心角是 $130$ 度，再求圓周角。"
+   ],
+   "steps": [
+    {
+     "do": "四邊形 $OAPB$ 的內角和",
+     "show": {
+      "l": "360-90-90-50",
+      "op": "=",
+      "r": "130"
+     },
+     "why": "切線垂直半徑，所以有兩個直角。",
+     "skill": "f.math.plane-angles"
+    },
+    {
+     "do": "圓周角是一半，是 $65$ 度",
+     "show": {
+      "l": "130/2",
+      "op": "=",
+      "r": "65"
+     },
+     "why": "對著同一段弧。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "65",
+   "traps": [
+    {
+     "value": "130",
+     "note": "這是圓心角，圓周角是一半。",
+     "mistake": "careless"
+    },
+    {
+     "value": "25",
+     "note": "圓心角是 $130$ 度，不是 $50$ 度。",
+     "mistake": "concept"
+    },
+    {
+     "value": "115",
+     "note": "這是 $C$ 在短弧上時的角。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "length",
+   "stem": "從圓外一點 $P$ 到圓的兩條切線長是 $3x-4$ 和 $x+10$，切線長是多少？",
+   "hints": [
+    "從同一點畫的兩條切線，長度有什麼關係？",
+    "一樣長，列出 $3x-4=x+10$。",
+    "先求 $x$，再代回去求長度。"
+   ],
+   "steps": [
+    {
+     "do": "兩段切線一樣長",
+     "show": {
+      "l": "3*x-4",
+      "op": "=",
+      "r": "x+10",
+      "at": {
+       "x": "7"
+      }
+     },
+     "why": "兩個直角三角形完全一樣。"
+    },
+    {
+     "do": "解出 $x$",
+     "show": {
+      "l": "x",
+      "op": "=",
+      "r": "7",
+      "at": {
+       "x": "7"
+      },
+      "iff": {
+       "l": "3*x-4",
+       "op": "=",
+       "r": "x+10"
+      }
+     },
+     "why": "$2x=14$。",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "do": "代回去，切線長是 $17$",
+     "show": {
+      "l": "3*7-4",
+      "op": "=",
+      "r": "17"
+     },
+     "why": "題目問長度，不是 $x$。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "17",
+   "traps": [
+    {
+     "value": "7",
+     "note": "這是 $x$，題目問切線長。",
+     "mistake": "misread"
+    },
+    {
+     "value": "13",
+     "note": "移項時要變號，$2x=14$。",
+     "mistake": "calculation",
+     "skill": "f.math.linear-eq"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "angle",
+  "length"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "71a1202d195f0d57"
+ }
+}

@@ -105,6 +105,8 @@ export interface Env {
   AI_TUTOR?: string;
   /** 家教進度存到帳號（docs/design/tutor.md §8）：同樣只認 on、admin，其他一律關；沒設定時是 off。只要登入，和 AI 的設定與核准無關。 */
   TUTOR_SYNC?: string;
+  /** 基礎能力的進度存到帳號（docs/design/foundation.md §13.3）：只認 on、admin，其他一律關；沒設定時是 off。只要登入，和 AI 無關。 */
+  FOUNDATION_SYNC?: string;
   /** 學習助手追問與學習聊天的 effort（預設 low；ARCHITECTURE §11 預留的名字）。 */
   AI_EFFORT_CHAT?: string;
   /**

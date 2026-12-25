@@ -1,0 +1,44 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "chem",
+  "name": "化學",
+  "groups": [
+    { "name": "物質與粒子", "skills": [
+      {"id": "f.chem.matter", "name": "純物質、混合物與分離方法", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.chem.symbols", "name": "元素符號與中文名稱", "stage": 1, "source": "table", "needs": [], "after": ["f.chem.matter"]},
+      {"id": "f.chem.lab-tools", "name": "常用實驗器材與操作", "stage": 1, "source": "table", "needs": [], "after": ["f.chem.matter"]},
+      {"id": "f.chem.atom", "name": "原子、離子與同位素", "stage": 2, "source": "calc", "needs": [], "after": ["f.chem.matter", "f.chem.symbols"]},
+      {"id": "f.chem.periodic", "name": "週期表與元素性質", "stage": 2, "source": "table", "needs": ["f.chem.atom"], "after": []},
+      {"id": "f.chem.ionization", "name": "游離能的大小與大跳升", "stage": 3, "source": "table", "needs": ["f.chem.periodic"], "after": []},
+      {"id": "f.chem.valence", "name": "離子的價數", "stage": 2, "source": "table", "needs": ["f.chem.atom", "f.chem.symbols"], "after": []},
+      {"id": "f.chem.formula", "name": "化學式的寫法與讀法", "stage": 2, "source": "calc", "needs": ["f.chem.valence"], "after": []},
+      {"id": "f.chem.bond", "name": "化學鍵與物質的性質", "stage": 3, "source": "table", "needs": ["f.chem.periodic", "f.chem.formula"], "after": []},
+      {"id": "f.chem.lewis", "name": "價電子與路易斯結構", "stage": 3, "source": "table", "needs": ["f.chem.periodic", "f.chem.formula"], "after": ["f.chem.bond"]},
+      {"id": "f.chem.organic-naming", "name": "有機化合物的命名", "stage": 3, "source": "table", "needs": ["f.chem.formula"], "after": ["f.chem.lewis"]}
+    ] },
+    { "name": "計量與溶液", "skills": [
+      {"id": "f.chem.balance", "name": "平衡化學反應式", "stage": 2, "source": "calc", "needs": ["f.chem.formula"], "after": []},
+      {"id": "f.chem.mole", "name": "莫耳、質量與粒子數", "stage": 2, "source": "calc", "needs": ["f.chem.formula", "f.math.ratio", "f.math.exponents"], "after": []},
+      {"id": "f.chem.stoich", "name": "用反應式計算用量與限量試劑", "stage": 3, "source": "calc", "needs": ["f.chem.balance", "f.chem.mole"], "after": []},
+      {"id": "f.chem.mass-percent", "name": "質量百分濃度與稀釋", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": []},
+      {"id": "f.chem.molarity", "name": "體積莫耳濃度", "stage": 3, "source": "calc", "needs": ["f.chem.mole"], "after": ["f.chem.mass-percent"]},
+      {"id": "f.chem.solubility", "name": "溶解度與結晶", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": ["f.chem.mass-percent"]}
+    ] },
+    { "name": "反應", "skills": [
+      {"id": "f.chem.reactions", "name": "常見反應類型與沉澱", "stage": 2, "source": "table", "needs": ["f.chem.formula"], "after": []},
+      {"id": "f.chem.acid-base", "name": "酸鹼性質、pH 與中和", "stage": 3, "source": "calc", "needs": ["f.chem.formula", "f.math.exponents"], "after": ["f.chem.molarity"]},
+      {"id": "f.chem.redox", "name": "氧化數與氧化還原", "stage": 3, "source": "calc", "needs": ["f.chem.formula"], "after": ["f.chem.balance"]},
+      {"id": "f.chem.electrolysis", "name": "電解：兩極產物與電量", "stage": 3, "source": "calc", "needs": ["f.chem.redox", "f.chem.mole"], "after": []},
+      {"id": "f.chem.rate", "name": "反應速率", "stage": 3, "source": "calc", "needs": ["f.chem.balance"], "after": ["f.chem.molarity"]},
+      {"id": "f.chem.equilibrium", "name": "動態平衡與平衡移動", "stage": 3, "source": "table", "needs": ["f.chem.balance"], "after": ["f.chem.rate"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "化學計量", "kind": "ladder", "optional": false, "stations": ["f.chem.atom", "f.chem.formula", "f.chem.mole"], "next_units": ["ns/chem_formula_stoich", "ch/stoich_solution"]},
+    {"name": "反應", "kind": "sample", "optional": false, "stations": ["f.chem.balance", "f.chem.reactions", "f.chem.redox"], "next_units": ["ns/chem_reaction", "ch/redox_electro"]},
+    {"name": "溶液", "kind": "sample", "optional": false, "stations": ["f.chem.mass-percent", "f.chem.solubility", "f.chem.acid-base"], "next_units": ["ch/acid_base", "ch/solubility"]},
+    {"name": "週期表與鍵結", "kind": "sample", "optional": true, "stations": ["f.chem.periodic", "f.chem.bond", "f.chem.lewis"], "next_units": ["ns/chem_bond_periodic", "ch/bond_structure"]},
+    {"name": "速率與平衡", "kind": "sample", "optional": true, "stations": ["f.chem.rate", "f.chem.equilibrium"], "next_units": ["ch/kinetics", "ch/equilibrium"]},
+    {"name": "實驗與有機", "kind": "sample", "optional": true, "stations": ["f.chem.matter", "f.chem.lab-tools", "f.chem.organic-naming"], "next_units": ["ch/lab", "ch/organic"]}
+  ]
+}

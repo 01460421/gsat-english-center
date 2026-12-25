@@ -20,6 +20,7 @@ import { btn } from '../../../components/ui/buttons';
 import { calloutCls } from '../../../components/ui/Card';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
+import { ItemHint } from '../../foundation/hints';
 import { mathItemKey, useMathItemScope } from '../itemScope';
 import { SolutionView } from '../solutions';
 import { FillInput, fillAnswerLatex } from './FillInput';
@@ -196,7 +197,9 @@ const STATUS_TEXT: Record<MathAutoOutcome['status'], string> = { correct: '答�
 const STATUS_TONE: Record<MathAutoOutcome['status'], string> = { correct: 'text-ok', partial: 'text-fg', wrong: 'text-bad', unanswered: 'text-muted' };
 
 function Feedback({ item }: { item: MathItem }) {
-  const key = mathItemKey(useMathItemScope(), item.label);
+  const scope = useMathItemScope();
+  const key = mathItemKey(scope, item.label);
+  const examId = useAttemptSelector((s) => s.examId);
   const answer = useAttemptSelector((s) => s.answers[key]);
   const outcome = gradeMathItem(item, answer);
   const rate = mathCorrectRate(item);
@@ -232,6 +235,9 @@ function Feedback({ item }: { item: MathItem }) {
           {typeof full === 'number' && `、全對率 ${Math.round(full * 100)}%`}（官方統計）
         </p>
       )}
+      {outcome.kind === 'auto' && (outcome.status === 'wrong' || outcome.status === 'partial') && (
+        <ItemHint paper={scope?.paperId ?? examId} label={item.label} anchor={mathItemAnchorId(key)} />
+      )}
     </div>
   );
 }
@@ -244,7 +250,11 @@ function RevealButton({ itemKey }: { itemKey: string }) {
   return (
     <button
       type="button"
-      onClick={() => store.reveal([itemKey])}
+      onClick={() => {
+        store.reveal([itemKey]);
+        // 按鈕會消失：焦點留在這一題，鍵盤才能接著往下。
+        document.getElementById(mathItemAnchorId(itemKey))?.focus({ preventScroll: true });
+      }}
       className={btn('secondary', 'sm', 'mt-4')}
     >
       看答案與詳解

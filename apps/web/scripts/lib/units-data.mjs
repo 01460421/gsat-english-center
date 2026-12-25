@@ -172,6 +172,12 @@ const PAPERS = {
 };
 /** 和 packages/shared/src/notes.ts 的 isExamKey 同一個寫法（units-data.data.test.ts 會對）。 */
 const EXAM_KEY = /^[a-z0-9-]{3,40}#[^\s#]{1,12}$/;
+/** 歷屆題在站上的網址：卷子頁加那一題的錨點（components/HashJump.tsx）。全站的資料檔只有這一種寫法。 @param {string} paper @param {string} label */
+export function paperHref(paper, label) {
+  const spec = PAPERS[paper.replace(/-\d.*$/, '')];
+  check(spec, `${paper}：認不出是哪一科的卷子`);
+  return `/${spec.page}/${paper}#${spec.anchor}${label}`;
+}
 const PAPER_DIRS = ['parsed', 'parsed-chinese', 'parsed-math', 'parsed-social', 'parsed-science'];
 
 /** @typedef {{ paper: string, key: string, units: Map<string, string[]>, tags: string[], year: number, regular: boolean, list: boolean, no: number, label: string, title: string, to: string, rate: number | null }} ExamItem units：科目 → 單元代碼 */
@@ -260,7 +266,7 @@ export function examItems(examsDir, map) {
           continue;
         }
         stat.mapped += 1;
-        const to = s.type === 'translation' ? `/writing/translation/${id}` : s.type === 'composition' ? `/writing/essay/${id}` : `/${spec.page}/${id}#${spec.anchor}${label}`;
+        const to = s.type === 'translation' ? `/writing/translation/${id}` : s.type === 'composition' ? `/writing/essay/${id}` : paperHref(id, label);
         const rate = q.stats?.correct_rate ?? q.stats?.P;
         const paperName = `${year} ${year <= 110 && spec.old ? spec.old : spec.name}${regular || m[1] === 'ref' ? '' : '補考'}`;
         items.push({
@@ -276,8 +282,8 @@ export function examItems(examsDir, map) {
   return { items, stats, files, papers: new Set(items.filter((i) => i.list).flatMap((i) => [...i.units.keys()])) };
 }
 
-/** 單元 → 相關的基礎能力（基礎分支的 data/foundation/ 存在才有）。 @param {string} dir */
-function foundationLinks(dir) {
+/** 單元 → 相關的基礎能力。only：只連到有發布的那些（foundation-data.mjs 的 skills），沒給就全部。 @param {string} dir @param {ReadonlySet<string> | undefined} only */
+function foundationLinks(dir, only) {
   const linkFile = path.join(dir, 'unit-links.json');
   if (!existsSync(linkFile)) return { of: () => [], ids: () => [], files: [] };
   const files = [linkFile];
@@ -287,12 +293,12 @@ function foundationLinks(dir) {
     const file = path.join(dir, d, 'skills.json');
     if (!existsSync(file)) continue;
     files.push(file);
-    for (const g of arr(readJson(file).groups)) for (const s of arr(g.skills)) names.set(s.id, s.name);
+    for (const g of arr(readJson(file).groups)) for (const s of arr(g.skills)) if (!only || only.has(s.id)) names.set(s.id, s.name);
   }
   const links = readJson(linkFile).links ?? {};
   return {
     files,
-    ids: (/** @type {string} */ ref) => arr(links[ref]).map(String),
+    ids: (/** @type {string} */ ref) => arr(links[ref]).map(String).filter((id) => names.has(id)),
     of: (/** @type {string} */ ref) => arr(links[ref]).filter((id) => names.has(id)).map((id) => ({ name: names.get(id), to: `/foundation/${String(id).split('.').slice(1).join('/')}` })),
   };
 }
@@ -321,7 +327,7 @@ function completeUnits(file, lists) {
 const gz = (v) => gzipSync(Buffer.from(JSON.stringify(v), 'utf8'), { level: 9 }).length;
 
 /**
- * @param {{ subjectsDir: string, examsDir: string, foundationDir: string, practice: readonly Json[], relative?: (f: string) => string }} o
+ * @param {{ subjectsDir: string, examsDir: string, foundationDir: string, foundationSkills?: ReadonlySet<string>, practice: readonly Json[], relative?: (f: string) => string }} o
  *   practice：已經去掉內部欄位的本站題組（bank-data.mjs 的輸出），英文單元的題目由它轉。
  */
 export function buildUnitsData(o) {
@@ -365,7 +371,7 @@ export function buildUnitsData(o) {
   if (existsSync(socialUnitsFile)) inputs.push(socialUnitsFile);
   /** @type {Map<string, string>} */
   const socialNames = new Map(existsSync(socialUnitsFile) ? arr(readJson(socialUnitsFile).units).map((u) => [u.id, u.name]) : []);
-  const foundation = foundationLinks(o.foundationDir);
+  const foundation = foundationLinks(o.foundationDir, o.foundationSkills);
   inputs.push(...foundation.files);
   const hintFile = path.join(o.subjectsDir, 'hint-review.json');
   const hintReview = new HintReview(hintFile, relative);

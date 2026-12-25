@@ -372,6 +372,15 @@ workflow 會依序：型別檢查與測試 → 檢查 token 與 workers.dev 子�
 - **退回上一版 Worker 之前**先關 `AI_TUTOR`，等排隊的聊天跑完：上一版看不懂單元題。
 - 部署摘要會列出兩個開關的值。後台健康頁的 `tutor_expired_rows` 應該是 0 或很小；`ops_events` 的 `tutor_purge_failed` 表示清理失敗，`chat_month_budget` 表示這個月的 AI 費用到了聊天月額度的 50% 或 80%。
 
+### 8.8 基礎能力的進度同步
+
+設計見 [design/foundation.md](design/foundation.md) §13.3。基礎能力與單元複習全部在瀏覽器裡，**開關關著也照常能用**，只是進度留在那一台裝置。`apps/api/wrangler.toml` 的 `FOUNDATION_SYNC` 只認 `"off"`／`"admin"`／`"on"`，現在是 `"off"`。不用 AI、不需要核准，也不需要新的金鑰。
+
+- **先套用遷移 0007**（部署流程會做），再部署後端。
+- **打開**：先核可隱私權說明的新段落並升版（foundation.md §13.3 的草稿），再改這一行。說明還沒寫就打開時，`features/account/policy.test.ts` 會失敗。
+- **緊急關閉**：改成 `"off"`、推到 main。關掉後不再存新的，學生仍然可以讀、匯出與刪除已經存的。
+- `ops_events` 的 `foundation_purge_failed` 表示到期清理失敗。
+
 ## 9. 已知限制
 
 - 過渡期經 Vercel 代理開放登入與 AI（design/ai-auth-mvp.md §9 的決定），ARCHITECTURE §4.3 列的實測項目（多個 `Set-Cookie` 是否原樣轉送、POST 約 1.2 MB 照片能否通過、逾時上限）還沒在正式環境驗證（部署後用 §6 第 3 點的 `/auth/probe` 實測）。上線後第一次登入與第一次拍照上傳請特別留意；不通過時的對策是提早買網域、前端直連 `api.<網域>`。

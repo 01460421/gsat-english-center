@@ -1,0 +1,19 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "his",
+  "name": "歷史",
+  "groups": [
+    { "name": "時間架構", "skills": [
+      {"id": "f.his.timeline", "name": "年代換算與先後順序", "stage": 1, "source": "calc", "needs": [], "after": []},
+      {"id": "f.his.tw-periods", "name": "臺灣史的分期與轉折", "stage": 1, "source": "table", "needs": [], "after": ["f.his.timeline"]},
+      {"id": "f.his.china-periods", "name": "中國朝代順序與制度大變化", "stage": 2, "source": "table", "needs": [], "after": ["f.his.timeline"]},
+      {"id": "f.his.world-periods", "name": "世界史的分期與轉折", "stage": 2, "source": "table", "needs": [], "after": ["f.his.timeline"]},
+      {"id": "f.his.modern-asia", "name": "近代東亞大事的先後與因果", "stage": 3, "source": "table", "needs": [], "after": ["f.his.china-periods"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "讀資料", "kind": "sample", "optional": false, "stations": ["f.common.source-who", "f.common.claim-evidence", "f.common.cause-change"], "next_units": ["so/his01"]},
+    {"name": "臺灣與東亞", "kind": "sample", "optional": false, "stations": ["f.his.timeline", "f.his.tw-periods", "f.his.modern-asia"], "next_units": ["so/his02", "so/his03", "so/his08", "so/his09"]},
+    {"name": "中國與世界", "kind": "sample", "optional": false, "stations": ["f.his.china-periods", "f.his.world-periods"], "next_units": ["so/his04", "so/his07", "so/his10"]}
+  ]
+}

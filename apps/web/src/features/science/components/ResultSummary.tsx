@@ -16,6 +16,7 @@ import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../../component
 import { useAttemptSelector } from '../../exams/AttemptContext';
 import { formatDuration } from '../../math/components/PaperToolbar';
 import { useSelfScores } from '../../exams/selfScores';
+import { PaperHints } from '../../foundation/hints';
 import { itemName, itemNumber, setItems, type ScienceSet } from '../sets';
 import { STATUS_TEXT, STATUS_TONE, answerList, scienceItemAnchorId } from './ScienceItem';
 
@@ -184,6 +185,18 @@ export function ResultSummary({
           </div>
         )}
       </div>
+
+      {set.kind === 'paper' && (
+        <PaperHints
+          paper={set.id}
+          wrong={choice
+            .filter((i) => {
+              const o = score.items[i.label];
+              return o?.kind === 'auto' && (o.status === 'wrong' || o.status === 'partial');
+            })
+            .map((i) => i.label)}
+        />
+      )}
 
       <Disclosure summary={`逐題結果（${items.length} 題）`} className="mt-6 border-t border-line pt-2">
         <ScrollRegion label="逐題結果" className="mt-1">

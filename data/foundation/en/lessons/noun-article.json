@@ -1,0 +1,585 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.noun-article",
+ "version": 1,
+ "goal": "決定名詞前面要放 a、an、the，還是什麼都不放",
+ "used_in": "寫翻譯和作文時很容易漏掉的小地方；讀文章時，the 也會告訴你「前面說過了」。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "中文說「我養狗」就夠了，英文卻要交代：**一隻還是很多隻？對方知道是哪一隻嗎？** 這兩件事，就寫在名詞的字尾和前面的小字上。每寫一個名詞，照順序問三個問題。"
+  },
+  {
+   "t": "table",
+   "caption": "照順序問三個問題",
+   "head": [
+    "問題",
+    "是",
+    "例子"
+   ],
+   "rows": [
+    [
+     "對方知道是哪一個嗎？",
+     "用 the",
+     "Close **the** door."
+    ],
+    [
+     "不知道是哪一個，但數得出「一個」嗎？",
+     "用 a 或 an",
+     "I need **a** pen."
+    ],
+    [
+     "說的是很多個，或數不出一個？",
+     "前面不放字",
+     "I like **dogs**. / I drink **milk**."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "water、milk、money、homework、information 這些字，英文當成一整團的東西，不能數「一個、兩個」，所以不加 s，前面也不放 a。要數的話，借一個單位：a glass of water、two pieces of information。"
+  },
+  {
+   "t": "think",
+   "q": "I saw a dog. ______ dog was very big. 第二句為什麼用 The？",
+   "a": "第一句已經介紹過這隻狗，第二句說的就是牠，對方知道是哪一隻了，所以用 **The**。第一次出現用 a，再說到它用 the，這是最常見的用法。"
+  },
+  {
+   "t": "text",
+   "md": "a 和 an 看的是**聲音**，不是字母：後面第一個音是母音，就用 an。hour 的 h 不發音，所以是 an hour；university 開頭唸起來像 you，所以是 a university。最後提醒：可以數的東西只有一個時，前面不能空著，I have dog. 是錯的，一定要有 a、the、my 這類的字站在前面。"
+  },
+  {
+   "t": "text",
+   "md": "複數大部分直接加 s，但有幾個常用字要整個換掉：child 變 children，man 變 men，foot 變 feet。看到 many、few、these 和大於一的數字，後面一定是複數；看到 every、each、another，後面一定是單數。寫完一句，把每個名詞圈起來，檢查字尾和前面的小字有沒有配好。"
+  }
+ ],
+ "example": {
+  "problem": "填入 a、an、the，或什麼都不放：I bought ______ umbrella yesterday, but ______ umbrella is already broken.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "第一格：第一次提到，數得出一把",
+    "why": "對方還不知道是哪一把，用 a 或 an。"
+   },
+   {
+    "do": "umbrella 開頭是母音，用 **an**",
+    "why": "看的是聲音。"
+   },
+   {
+    "do": "第二格：就是昨天買的那一把，用 **the**",
+    "why": "前面已經介紹過，對方知道是哪一把。"
+   }
+  ],
+  "answer": "an, the",
+  "check": "翻回中文：我昨天買了一把傘，但**那把**傘已經壞了。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：She works for ______ hour every morning."
+   },
+   {
+    "do": "說的是「一個」小時，對方不需要知道是哪一個，所以用 a 或 an"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-article",
+   "stem": "She works for ______ hour every morning.",
+   "lang": "en",
+   "hints": [
+    "唸出 hour 的第一個音。",
+    "這兩個字怎麼選，看的是聲音，不是字母。",
+    "第一個音是母音時要用哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "hour 的 h 不發音，第一個音是母音",
+     "why": "只看字母會選錯。"
+    },
+    {
+     "do": "母音前面用 **an**",
+     "why": "an hour 才唸得順。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "a",
+     "note": "hour 雖然用 h 開頭，但 h 不發音。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "the",
+     "note": "說的是任何一個小時，不是特定的那一個。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "an",
+     "note": "hour 的 h 不發音，開頭是母音。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "many",
+     "note": "hour 是單數，many 後面要接複數。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I have dog.",
+   "where": "照中文寫，數得出一隻卻沒有放字",
+   "right": "I have a dog.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "She gave me many informations.",
+   "where": "覺得「很多」就要加 s；information 不能數",
+   "right": "She gave me a lot of information.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "I like the dogs. （想說喜歡狗這種動物）",
+   "where": "放了 the，變成「那幾隻狗」",
+   "right": "I like dogs.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "對方知道是哪一個用 the；數得出一個用 a 或 an；很多個或數不出來，就不放。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-article",
+   "stem": "My sister is ______ honest girl.",
+   "lang": "en",
+   "hints": [
+    "說的是一個女孩，第一次介紹。",
+    "看緊接在空格後面的那個字怎麼唸。",
+    "honest 的 h 發音嗎？"
+   ],
+   "steps": [
+    {
+     "do": "看空格後面第一個字 honest，不是看 girl",
+     "why": "a 和 an 跟著後面第一個音。"
+    },
+    {
+     "do": "h 不發音，用 **an**",
+     "why": "母音前面的規則。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "a",
+     "note": "第一個音是母音，不能用 a。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "an",
+     "note": "honest 的 h 不發音，開頭是母音。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "two",
+     "note": "說的是一個人，而且 girl 沒有加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "some",
+     "note": "some 後面接複數或不能數的東西。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-noun",
+   "stem": "There are three ______ in the kitchen.",
+   "lang": "en",
+   "hints": [
+    "空格前面有數字。",
+    "超過一個，名詞要變成複數。",
+    "這個字用 fe 結尾，複數的寫法要改字尾。"
+   ],
+   "steps": [
+    {
+     "do": "three 後面要複數",
+     "why": "數量超過一。"
+    },
+    {
+     "do": "knife 變成 **knives**",
+     "why": "和 wife、life 的變法相同。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "knives",
+     "note": "three 後面要複數；knife 的 fe 改成 ves。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "knife",
+     "note": "three 後面要用複數。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "knifes",
+     "note": "這個字的複數要改字尾，不是只加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "a knife",
+     "note": "three 和 a 不能一起用。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "找每一句前面有 a 或數字的名詞。",
+    "有些字不能數「一個」。",
+    "chair 可以數，furniture 可以嗎？"
+   ],
+   "steps": [
+    {
+     "do": "furniture 說的是一整類家具，不能數",
+     "why": "要數得借 piece。"
+    },
+    {
+     "do": "**We need more chairs and a furniture.** 多了 a",
+     "why": "把 a 拿掉就對了。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "We need some new furniture.",
+     "note": "furniture 不能數，用 some 說「一些」，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The furniture in this room is old.",
+     "note": "the 指這個房間裡的，單數動詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "We bought two pieces of furniture.",
+     "note": "用 pieces 來數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "We need more chairs and a furniture.",
+     "note": "furniture 不能數，前面不放 a。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-article",
+   "stem": "I met a writer and a singer at the party. ______ singer was only twelve.",
+   "lang": "en",
+   "hints": [
+    "這位歌手是第一次出現嗎？",
+    "看前一句有沒有介紹過。",
+    "對方已經知道是哪一位了，用哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "前一句已經有 a singer",
+     "why": "第二次說到同一個人。"
+    },
+    {
+     "do": "對方知道是哪一位，用 **The**",
+     "why": "這也是讀文章時找「說的是誰」的線索。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "A",
+     "note": "用 A 變成另一位歌手，和前一句接不起來。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "An",
+     "note": "singer 開頭不是母音，而且說的是同一個人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The",
+     "note": "前面介紹過這位歌手，現在說的就是他。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Some",
+     "note": "Some 不接在已經說過的那個人前面。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nHe gave me a good advice.",
+   "lang": "en",
+   "hints": [
+    "先找名詞。",
+    "advice 和 information 是同一類的字。",
+    "不能數的字，前面還要放「一個」嗎？"
+   ],
+   "steps": [
+    {
+     "do": "advice 不能數",
+     "why": "英文把它當成一整團的東西。"
+    },
+    {
+     "do": "拿掉 a：**He gave me good advice.**",
+     "why": "要數可以寫 a piece of advice。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "He gave me good advice.",
+    "He gave me some good advice.",
+    "He gave me a piece of good advice.",
+    "He gave me a good piece of advice."
+   ],
+   "traps": [
+    {
+     "value": "He gave me good advices.",
+     "note": "advice 不能數，不加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "He gave me an good advice.",
+     "note": "問題不是 a 或 an；advice 前面不能放「一個」。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "He gave me the good advice.",
+     "note": "改用 the 會變成「那個好建議」，和原句說的不同。",
+     "mistake": "word_meaning"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-meaning",
+   "stem": "「我妹妹怕狗。」（只要是狗都怕）哪一句最符合？",
+   "lang": "en",
+   "hints": [
+    "怕的是某一隻，還是這種動物？",
+    "說一整類的東西，常用複數，前面不放字。",
+    "哪一句沒有指定是哪一隻？"
+   ],
+   "steps": [
+    {
+     "do": "「只要是狗都怕」是說一整類",
+     "why": "所以不用 the 或 this。"
+    },
+    {
+     "do": "dog 可以數，用複數：**My sister is afraid of dogs.**",
+     "why": "單數前面不能空著。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "My sister is afraid of the dogs.",
+     "note": "變成怕「那幾隻」狗。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "My sister is afraid of dog.",
+     "note": "可以數的名詞，單數前面不能空著。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "My sister is afraid of this dog.",
+     "note": "只怕這一隻。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "My sister is afraid of dogs.",
+     "note": "說的是狗這種動物，用複數，不放 the。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-article",
+   "stem": "The old man lives in ______ small house by ______ sea. ______ house has no electricity.\n\n依序填入：",
+   "lang": "en",
+   "hints": [
+    "一格一格看：是第一次提到，還是對方已經知道？",
+    "第一格和第三格說的是同一間房子。",
+    "同一間房子，第一次和第二次出現要用不同的字。"
+   ],
+   "steps": [
+    {
+     "do": "第一格第一次提到房子，用 a；sea 只有那一片，用 the",
+     "why": "對方知道是哪一片海。"
+    },
+    {
+     "do": "第三格就是前面那一間，用 The，所以是 **a, the, The**",
+     "why": "第二次提到。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the, a, The",
+     "note": "房子第一次提到，還不知道是哪一間；sea 習慣用 the。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "a, the, The",
+     "note": "第一次提到一間房子；大海只有那一片；第二次提到同一間。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "a, the, A",
+     "note": "第三格說的是同一間房子，不是另一間。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "a, a, The",
+     "note": "by the sea 是固定的說法，說的是那片海。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句的名詞有沒有配合前面的數量。",
+    "one of 和 two of 後面，都是從「一群」裡面挑。",
+    "一群人，名詞該用單數還是複數？"
+   ],
+   "steps": [
+    {
+     "do": "of my 後面說的是一群同學",
+     "why": "一群要用複數。"
+    },
+    {
+     "do": "**Two of my classmate live near the river.** 少了 s",
+     "why": "改成 classmates。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Two of my classmate live near the river.",
+     "note": "Two of my 後面要複數 classmates。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "One of my classmates lives near the river.",
+     "note": "主詞是 One，從 classmates 當中選一個，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "My classmates live near a river.",
+     "note": "第一次提到河，用 a，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Every classmate has a different story.",
+     "note": "every 後面接單數，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "write-plural",
+  "pick-article",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "3673de3d1b2fa517"
+ }
+}

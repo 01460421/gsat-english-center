@@ -1,9 +1,9 @@
 /**
  * 今天這一輪做哪些（docs/design/one-study.md §3.1、§3.3、§3.6）：挑題是純函式，進度存在 gsat-study-today:v1。
  *
- * 每一種來源（錯題、單元確認、之後的基礎能力與字詞卡）都換成同一個形狀再一起比，不另外開第二份清單。
+ * 每一種來源（錯題、單元確認、基礎能力、之後的字詞卡）都換成同一個形狀再一起比，不另外開第二份清單。
  */
-import { TUTOR_DAILY_MINUTES, type TutorDailyMinutes, type TutorPlan } from '@gsat/shared';
+import { cleanTutorAttempt, TUTOR_DAILY_MINUTES, type TutorAttempt, type TutorDailyMinutes, type TutorPlan } from '@gsat/shared';
 import { claimStudy, studyLock, TODAY_KEY } from './owner';
 
 // ───────────────────────── 挑這一輪 ─────────────────────────
@@ -49,7 +49,7 @@ export const roundSeconds = (minutes: number): number => minutes * 60 * SLACK;
 const isSkill = (c: RoundCandidate): boolean => c.source === 'skill';
 const total = (list: readonly { secs: number }[]): number => list.reduce((n, c) => n + c.secs, 0);
 
-export function todayRound<T extends RoundCandidate, F extends FreshCandidate = FreshCandidate>({ minutes, due, fresh = [] }: { minutes: number; due: readonly T[]; fresh?: readonly F[] }): TodayRound<T, F> {
+export function todayRound<T extends RoundCandidate, F extends FreshCandidate = FreshCandidate>({ minutes, due, fresh = [], instead = null }: { minutes: number; due: readonly T[]; fresh?: readonly F[] | ((taken: readonly T[]) => readonly F[]); instead?: F | null }): TodayRound<T, F> {
   const limit = roundSeconds(minutes);
   const sorted = [...due].sort((a, b) => b.urgency - a.urgency || Number(isSkill(a)) - Number(isSkill(b)) || Number(a.later ?? false) - Number(b.later ?? false) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   // 放不下的跳過、看後面短的；第一筆不管多長都放，不然長文永遠輪不到。
@@ -71,11 +71,20 @@ export function todayRound<T extends RoundCandidate, F extends FreshCandidate = 
     }
   }
 
-  const left = sorted.length - take.length;
   const lesson: F[] = [];
+  // 連兩天只有複習、又放不下：拿掉最不急的一筆，換一段短的新課，不然永遠學不到新的。那一邊只剩這一筆的不拿。
+  if (instead && minutes >= LESSON_MINUTES && take.length < sorted.length && take.length > 1) {
+    const drop = take.findLastIndex((c) => take.filter((x) => isSkill(x) === isSkill(c)).length > 1);
+    const rest = take.filter((_, i) => i !== drop);
+    if (drop >= 0 && total(rest) + instead.secs <= limit) {
+      take = rest;
+      lesson.push(instead);
+    }
+  }
+  const left = sorted.length - take.length;
   if (left === 0) {
     let lessons = 0;
-    for (const f of fresh) {
+    for (const f of typeof fresh === 'function' ? fresh(take) : fresh) {
       if (f.kind === 'lesson' && (minutes < LESSON_MINUTES || lessons >= LESSONS_MAX)) continue;
       if (total(take) + total(lesson) + f.secs > limit) continue;
       lesson.push(f);
@@ -124,12 +133,23 @@ export interface TodayState {
   minutes: TutorDailyMinutes | null;
   /** 這一輪的每一筆；沒有在做是空的。 */
   entries: TodayEntry[];
-  /** 基礎能力的段落（基礎能力開放之後才有）。 */
+  /** 基礎能力的段落，在單元的題做完之後做；讀回來時由 foundation/day.ts 的 knownBlocks 檢查。 */
   skillBlocks: unknown[];
   /** 做到 entries 的第幾筆。 */
   at: number;
   /** 這一輪到現在做了幾題、自己做對幾題、回想幾題記得幾題。 */
   tally: Tally;
+  /** 做到一半的單元確認：停下來或重新整理之後，今天再做時接著下一題。 */
+  part: UnitPart | null;
+}
+export interface UnitPart {
+  /** ma/exp_log。 */
+  key: string;
+  /** 這一次出的題。 */
+  refs: string[];
+  /** 出題當時有幾題是沒做過的：作答一寫進紀錄就算不出來了。 */
+  fresh: number;
+  attempts: TutorAttempt[];
 }
 export interface Tally {
   done: number;
@@ -138,7 +158,14 @@ export interface Tally {
   remembered: number;
 }
 export const NO_TALLY: Tally = { done: 0, alone: 0, recalled: 0, remembered: 0 };
-export const emptyToday = (day: string): TodayState => ({ v: 1, day, minutes: null, entries: [], skillBlocks: [], at: 0, tally: NO_TALLY });
+export const emptyToday = (day: string): TodayState => ({ v: 1, day, minutes: null, entries: [], skillBlocks: [], at: 0, tally: NO_TALLY, part: null });
+/** 看不懂就從頭做；題目換了、不見了由出題的那一段檢查。 */
+function cleanPart(v: unknown): UnitPart | null {
+  if (!isObject(v) || typeof v['key'] !== 'string' || !Array.isArray(v['refs']) || !v['refs'].every((r) => typeof r === 'string') || !Array.isArray(v['attempts'])) return null;
+  const attempts = v['attempts'].map(cleanTutorAttempt).filter((a) => a !== null);
+  const refs = v['refs'] as string[];
+  return attempts.length === v['attempts'].length && attempts.length > 0 && attempts.length < refs.length ? { key: v['key'], refs, fresh: count(v['fresh']), attempts } : null;
+}
 
 /** 一輪再長也不會超過這麼多筆。 */
 const ENTRIES_MAX = 60;
@@ -160,6 +187,7 @@ export function parseToday(raw: string | null, day: string): TodayState {
       skillBlocks: Array.isArray(o['skillBlocks']) ? o['skillBlocks'] : [],
       at: Math.min(count(o['at']), entries.length),
       tally: { done: count(t['done']), alone: count(t['alone']), recalled: count(t['recalled']), remembered: count(t['remembered']) },
+      part: cleanPart(o['part']),
     };
   } catch {
     return none;

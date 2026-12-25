@@ -1,0 +1,209 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "places",
+ "rev": 1,
+ "note": "lat 是緯度，北緯為正、南緯為負，四捨五入到整數；嘉義寫 23.5，表示在北回歸線上。geoname 是 GeoNames 的編號。",
+ "rows": [
+  {
+   "id": "taipei",
+   "name": "臺北",
+   "lat": 25,
+   "geoname": 1668341,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "chiayi",
+   "name": "嘉義",
+   "lat": 23.5,
+   "geoname": 1678836,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "hengchun",
+   "name": "恆春",
+   "lat": 22,
+   "geoname": 1676242,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "manila",
+   "name": "馬尼拉",
+   "lat": 15,
+   "geoname": 1701668,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "hanoi",
+   "name": "河內",
+   "lat": 21,
+   "geoname": 1581130,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "cairo",
+   "name": "開羅",
+   "lat": 30,
+   "geoname": 360630,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "seoul",
+   "name": "首爾",
+   "lat": 38,
+   "geoname": 1835848,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "beijing",
+   "name": "北京",
+   "lat": 40,
+   "geoname": 1816670,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "rome",
+   "name": "羅馬",
+   "lat": 42,
+   "geoname": 3169070,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "paris",
+   "name": "巴黎",
+   "lat": 49,
+   "geoname": 2988507,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "london",
+   "name": "倫敦",
+   "lat": 52,
+   "geoname": 2643743,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "helsinki",
+   "name": "赫爾辛基",
+   "lat": 60,
+   "geoname": 658225,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "tromso",
+   "name": "挪威特羅姆瑟",
+   "lat": 70,
+   "geoname": 3133895,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "murmansk",
+   "name": "俄國莫曼斯克",
+   "lat": 69,
+   "geoname": 524305,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "quito",
+   "name": "厄瓜多基多",
+   "lat": 0,
+   "geoname": 3652462,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "jakarta",
+   "name": "雅加達",
+   "lat": -6,
+   "geoname": 1642911,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "darwin",
+   "name": "澳洲達爾文",
+   "lat": -12,
+   "geoname": 2073124,
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "sydney",
+   "name": "雪梨",
+   "lat": -34,
+   "geoname": 2147714,
+   "src": [
+    0
+   ],
+   "avoid": [
+    "capetown"
+   ]
+  },
+  {
+   "id": "capetown",
+   "name": "南非開普敦",
+   "lat": -34,
+   "geoname": 3369157,
+   "src": [
+    0
+   ],
+   "avoid": [
+    "sydney"
+   ]
+  },
+  {
+   "id": "wellington",
+   "name": "紐西蘭威靈頓",
+   "lat": -41,
+   "geoname": 2179537,
+   "src": [
+    0
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "GeoNames（經 Open-Meteo 地名查詢）",
+   "url": "https://www.geonames.org/",
+   "checked_at": "2026-12-24"
+  },
+  {"title": "維基數據（座標）", "url": "https://www.wikidata.org/", "checked_at": "2026-12-24"}
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "7fdf5cf39e147cc9"
+ }
+}

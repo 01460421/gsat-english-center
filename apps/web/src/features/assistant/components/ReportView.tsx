@@ -28,6 +28,7 @@ import { isPracticeSectionType } from '../../../data/bank';
 import { practicePath } from '../../practice/labels';
 import { bankAttemptPath } from '../../writing/bank/data';
 import { REPORT_AI_DISCLAIMER, areaLabel, gainText, pct, reportDate, targetLabel } from '../reportFormat';
+import { CodeHints } from '../../foundation/hints';
 import { MethodCard } from './MethodCard';
 import { AnalysisSection, AssistSafetyCare, ProcessingNotices } from './parts';
 import { ReportWeakPaperEntry } from '../papers/EntryLinks';
@@ -186,6 +187,7 @@ export function ReportView({
             </ol>
             {/* 加強卷的入口（docs/design/weak-paper.md §3.1）：依報告的弱點組卷；報告推薦的題組可以直接放進卷子。 */}
             <ReportWeakPaperEntry reportId={detail.id} />
+            <CodeHints codes={report.weaknesses.map((w) => w.area)} />
           </Block>
         )}
 

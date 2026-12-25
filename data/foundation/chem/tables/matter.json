@@ -1,0 +1,112 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "matter",
+  "rev": 2,
+  "note": "item：物質分類（element 元素、compound 化合物、homo 均勻混合物、hetero 非均勻混合物）。sep：混合物、最適合的分離方法、利用的性質；alt 是也說得通的方法，不放進同一題的選項。",
+  "rows": [
+    {"id":"o2","kind":"item","name":"氧氣","cls":"element","tier":1,"why":"只有氧這一種元素，兩個氧原子組成一個分子。","f":"O2","src":[0,1]},
+    {"id":"o3","kind":"item","name":"臭氧","cls":"element","tier":2,"why":"每個分子有三個原子，但全部是氧，仍然只有一種元素。","f":"O3","src":[0,1]},
+    {"id":"fe","kind":"item","name":"純鐵","cls":"element","tier":1,"why":"只有鐵原子。","f":"Fe","src":[0,1]},
+    {"id":"he","kind":"item","name":"氦氣","cls":"element","tier":1,"why":"只有氦原子，單獨存在。","f":"He","src":[0,1]},
+    {"id":"diamond","kind":"item","name":"鑽石","cls":"element","tier":2,"why":"鑽石全部由碳原子組成。","f":"C","src":[0,1]},
+    {"id":"graphite","kind":"item","name":"純石墨","cls":"element","tier":2,"why":"石墨也只有碳原子，和鑽石的排列方式不同。","f":"C","src":[0,1]},
+    {"id":"hg","kind":"item","name":"水銀（汞）","cls":"element","tier":2,"why":"名字有「水」，其實是液態的金屬元素汞。","f":"Hg","src":[0,1]},
+    {"id":"p4","kind":"item","name":"白磷","cls":"element","tier":3,"why":"四個磷原子組成一個分子，只有磷一種元素。","f":"P4","src":[0,1]},
+    {"id":"s8","kind":"item","name":"純硫粉","cls":"element","tier":1,"why":"只有硫這一種元素。","f":"S8","src":[0,1]},
+    {"id":"water","kind":"item","name":"純水","cls":"compound","tier":1,"why":"氫和氧以固定的 2：1 結合。","f":"H2O","src":[0,1]},
+    {"id":"co2","kind":"item","name":"二氧化碳","cls":"compound","tier":1,"why":"碳和氧以固定的 1：2 結合。","f":"CO2","src":[0,1]},
+    {"id":"dryice","kind":"item","name":"乾冰","cls":"compound","tier":2,"why":"乾冰是固態的二氧化碳，換了狀態，還是同一種化合物。","f":"CO2","src":[0,1]},
+    {"id":"nacl","kind":"item","name":"純氯化鈉晶體","cls":"compound","tier":1,"why":"鈉和氯以固定的 1：1 結合。","f":"NaCl","src":[0,1]},
+    {"id":"nh3","kind":"item","name":"氨氣","cls":"compound","tier":2,"why":"氮和氫以固定的 1：3 結合。","f":"NH3","src":[0,1]},
+    {"id":"sugar","kind":"item","name":"純蔗糖","cls":"compound","tier":2,"why":"碳、氫、氧以固定的比例結合。","f":"C12H22O11","src":[0,1]},
+    {"id":"caco3","kind":"item","name":"純碳酸鈣","cls":"compound","tier":2,"why":"鈣、碳、氧以固定的比例結合。","f":"CaCO3","src":[0,1]},
+    {"id":"ice","kind":"item","name":"純水結成的冰","cls":"compound","tier":1,"why":"冰和水只差在狀態，都是同一種化合物。","f":"H2O","src":[0,1]},
+    {"id":"hclgas","kind":"item","name":"氯化氫氣體","cls":"compound","tier":3,"why":"氫和氯以固定的 1：1 結合；溶在水裡才叫鹽酸。","f":"HCl","src":[0,1]},
+    {"id":"ch4","kind":"item","name":"純甲烷","cls":"compound","tier":2,"why":"碳和氫以固定的 1：4 結合。","f":"CH4","src":[0,1]},
+    {"id":"brine","kind":"item","name":"完全溶解的食鹽水","cls":"homo","tier":1,"why":"有水和食鹽兩種物質，而且每一處都一樣。","src":[0,1]},
+    {"id":"air","kind":"item","name":"乾淨、沒有灰塵的空氣","cls":"homo","tier":1,"why":"氮氣、氧氣等混在一起，各處相同。","src":[0,1]},
+    {"id":"brass","kind":"item","name":"黃銅","cls":"homo","tier":2,"why":"銅和鋅熔在一起做成的合金，沒有固定的比例。","src":[0,1]},
+    {"id":"alcohol","kind":"item","name":"消毒用的 75% 酒精","cls":"homo","tier":2,"why":"乙醇和水混在一起，比例可以改變。","src":[0,1]},
+    {"id":"hydrochloric","kind":"item","name":"鹽酸","cls":"homo","tier":3,"why":"鹽酸是氯化氫溶在水裡，有兩種物質。","src":[0,1]},
+    {"id":"vinegar","kind":"item","name":"透明無沉澱的白醋","cls":"homo","tier":2,"why":"主要是醋酸溶在水裡。","src":[0,1]},
+    {"id":"steel","kind":"item","name":"不鏽鋼","cls":"homo","tier":3,"why":"鐵、鉻和其他元素的合金。","src":[0,1]},
+    {"id":"syrup","kind":"item","name":"完全溶解的糖水","cls":"homo","tier":1,"why":"蔗糖和水各自還在，只是均勻分散。","src":[0,1]},
+    {"id":"mud","kind":"item","name":"剛攪拌過的泥水","cls":"hetero","tier":1,"why":"泥沙一顆一顆，靜置後會沉下來。","src":[0,1]},
+    {"id":"granite","kind":"item","name":"花崗岩","cls":"hetero","tier":1,"why":"看得到不同顏色的礦物顆粒。","src":[0,1]},
+    {"id":"milk","kind":"item","name":"鮮奶","cls":"hetero","tier":3,"why":"用顯微鏡看得到一顆一顆的油滴，不是真正的均勻。","src":[0,1]},
+    {"id":"oilwater","kind":"item","name":"沙拉油倒進水裡","cls":"hetero","tier":1,"why":"油和水分成兩層。","src":[0,1]},
+    {"id":"blood","kind":"item","name":"血液","cls":"hetero","tier":3,"why":"有血球和血漿，靜置或離心後會分層。","src":[0,1]},
+    {"id":"concrete","kind":"item","name":"混凝土","cls":"hetero","tier":2,"why":"有水泥、砂和碎石，各處不同。","src":[0,1]},
+    {"id":"fog","kind":"item","name":"霧","cls":"hetero","tier":3,"why":"小水滴懸浮在空氣裡，所以光會被散開。","src":[0,1]},
+    {"id":"sand-water","kind":"sep","mix":"砂和水","method":"過濾","prop":"顆粒大小","why":"砂不溶於水，顆粒比濾紙的孔大，會留在濾紙上。","tier":1,"alt":["傾析"],"src":[8]},
+    {"id":"chalk-water","kind":"sep","mix":"水裡懸浮的碳酸鈣粉末","method":"過濾","prop":"顆粒大小","why":"碳酸鈣幾乎不溶於水，會留在濾紙上。","tier":1,"alt":["傾析"],"src":[8]},
+    {"id":"ppt","kind":"sep","mix":"溶液裡剛生成的硫酸鋇沉澱","method":"過濾","prop":"顆粒大小","why":"固體留在濾紙上，溶液流過去。","tier":2,"alt":["傾析"],"src":[8]},
+    {"id":"salt-water-salt","kind":"sep","mix":"從食鹽水得到食鹽","method":"蒸發結晶","prop":"沸點","why":"水變成蒸氣離開，食鹽不容易揮發，會留下來。","tier":1,"alt":["蒸餾"],"src":[8]},
+    {"id":"salt-water-water","kind":"sep","mix":"從食鹽水得到純水","method":"蒸餾","prop":"沸點","why":"水先變成蒸氣，再冷凝收集；食鹽留在燒瓶裡。","tier":2,"alt":["蒸發結晶"],"src":[2,8]},
+    {"id":"ethanol-water","kind":"sep","mix":"乙醇和水","method":"蒸餾","prop":"沸點","why":"乙醇的沸點約 78°C，比水低，會先蒸發出來。","tier":1,"src":[2,8]},
+    {"id":"petroleum","kind":"sep","mix":"原油裡的不同成分","method":"蒸餾","prop":"沸點","why":"各成分的沸點不同，分段收集，叫做分餾。","tier":2,"src":[2,8]},
+    {"id":"acetone-water","kind":"sep","mix":"丙酮和水","method":"蒸餾","prop":"沸點","why":"丙酮的沸點約 56°C，會先蒸發出來。","tier":2,"src":[2,8]},
+    {"id":"oil-water","kind":"sep","mix":"沙拉油和水","method":"用分液漏斗分開","prop":"密度","why":"兩種液體不互溶，油比較輕、浮在上面，打開活栓先放出下層的水。","tier":1,"alt":["傾析"],"src":[9]},
+    {"id":"hexane-water","kind":"sep","mix":"己烷和水","method":"用分液漏斗分開","prop":"密度","why":"兩種液體不互溶，己烷的密度比較小、在上層。","tier":2,"alt":["傾析"],"src":[9]},
+    {"id":"iodine-water","kind":"sep","mix":"碘水裡的碘","method":"用己烷萃取","prop":"溶解度","why":"碘在己烷裡的溶解度比在水裡大很多，會跑到己烷層。","tier":2,"src":[4]},
+    {"id":"caffeine","kind":"sep","mix":"茶湯裡的咖啡因","method":"用有機溶劑萃取","prop":"溶解度","why":"咖啡因在某些有機溶劑裡的溶解度比在水裡大。","tier":3,"src":[5]},
+    {"id":"ink","kind":"sep","mix":"黑色水性墨水裡的各種色素","method":"濾紙層析","prop":"吸附力","why":"各色素被濾紙吸住和被溶劑帶走的程度不同，跑的距離就不同。","tier":1,"src":[3]},
+    {"id":"leaf","kind":"sep","mix":"葉子裡的葉綠素和類胡蘿蔔素","method":"濾紙層析","prop":"吸附力","why":"兩種色素在濾紙上移動的速度不同，會分成不同的色帶。","tier":2,"alt":["用有機溶劑萃取", "用己烷萃取"],"src":[3]},
+    {"id":"iron-sulfur","kind":"sep","mix":"鐵粉和硫粉","method":"用磁鐵吸","prop":"磁性","why":"鐵會被磁鐵吸引，硫不會。","tier":1,"src":[8]},
+    {"id":"iron-sand","kind":"sep","mix":"鐵屑和砂","method":"用磁鐵吸","prop":"磁性","why":"鐵屑會被磁鐵吸引，砂不會。","tier":1,"src":[8]},
+    {"id":"kno3-nacl","kind":"sep","mix":"含少量食鹽的硝酸鉀固體","method":"用熱水溶解後冷卻結晶","prop":"溶解度","why":"硝酸鉀的溶解度隨溫度變化很大，冷卻時大量析出；食鹽的變化很小，留在水裡。","tier":3,"src":[6,7]}
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Chemistry 2e，1.2 Phases and Classification of Matter",
+      "url": "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Chemical compound〉",
+      "url": "https://en.wikipedia.org/wiki/Chemical_compound",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "LibreTexts，Simple Distillation（步驟）",
+      "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_Lab_Techniques_(Nichols)/05%3A_Distillation/5.02%3A_Simple_Distillation/5.2C%3A_Step-by-Step_Procedures",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Chromatography〉",
+      "url": "https://en.wikipedia.org/wiki/Chromatography",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Iodine〉（碘在己烷中的溶解度較大）",
+      "url": "https://en.wikipedia.org/wiki/Iodine",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Decaffeination〉（用有機溶劑從水溶液萃取咖啡因）",
+      "url": "https://en.wikipedia.org/wiki/Decaffeination",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Potassium nitrate〉（溶解度隨溫度升高而增加）",
+      "url": "https://en.wikipedia.org/wiki/Potassium_nitrate",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "LibreTexts，Recrystallization",
+      "url": "https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/General_Lab_Techniques/Recrystallization_(Advantages)/Recrystallization",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Separation process〉",
+      "url": "https://en.wikipedia.org/wiki/Separation_process",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Separatory funnel〉",
+      "url": "https://en.wikipedia.org/wiki/Separatory_funnel",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "bf908857a4d573d0"}
+}

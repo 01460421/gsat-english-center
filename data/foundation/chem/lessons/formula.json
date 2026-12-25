@@ -1,0 +1,725 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.formula",
+ "version": 1,
+ "goal": "用正負離子的電荷寫出化學式，並數出每種原子的個數",
+ "used_in": "算式量、平衡反應式、算溶液中的離子濃度，都從「化學式裡有幾個什麼」開始。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "化學式說明一個物質**由哪些元素組成、各有幾個**。右下角的數字只管它左邊緊鄰的那一個元素或那一個括號；數字是 $1$ 就不寫。例如 $\\mathrm{H_2O}$ 有兩個氫、一個氧。前面的大數字則是「有幾個這樣的式子」，不屬於化學式本身。"
+  },
+  {
+   "t": "text",
+   "md": "離子化合物整體**不帶電**，所以正電的總數要等於負電的總數。做法：先寫正離子，再寫負離子，然後湊到電荷剛好抵銷，最後把比例化到最簡單。寫完一定要驗算一次：正電加起來多少、負電加起來多少，兩邊一樣才算完成。"
+  },
+  {
+   "t": "table",
+   "caption": "湊到正負電相等",
+   "head": [
+    "正離子",
+    "負離子",
+    "怎麼湊",
+    "化學式"
+   ],
+   "rows": [
+    [
+     "$\\mathrm{Na^{+}}$",
+     "$\\mathrm{Cl^{-}}$",
+     "一個配一個",
+     "$\\mathrm{NaCl}$"
+    ],
+    [
+     "$\\mathrm{Ca^{2+}}$",
+     "$\\mathrm{Cl^{-}}$",
+     "一個配兩個",
+     "$\\mathrm{CaCl_2}$"
+    ],
+    [
+     "$\\mathrm{Al^{3+}}$",
+     "$\\mathrm{O^{2-}}$",
+     "兩個配三個",
+     "$\\mathrm{Al_2O_3}$"
+    ],
+    [
+     "$\\mathrm{Mg^{2+}}$",
+     "$\\mathrm{O^{2-}}$",
+     "一個配一個",
+     "$\\mathrm{MgO}$"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "原子團需要兩個以上時，要加**括號**：鈣離子配兩個氫氧根，寫成 $\\mathrm{Ca(OH)_2}$。括號外的 $2$ 要乘到括號裡的每一種原子，所以有兩個氧、兩個氫。只有一組原子團時，不必加括號，例如氫氧化鈉就不用。有些晶體裡帶著水，寫成 $\\mathrm{CuSO_4\\cdot 5H_2O}$：中間的點表示合在一起，$5$ 管後面整個水分子，所以這裡有十個氫，氧有四個加五個，共九個。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "4*3",
+    "op": "=",
+    "r": "12"
+   },
+   "md": "$\\mathrm{Al_2(SO_4)_3}$ 裡，每個硫酸根有 $4$ 個氧，一共 $3$ 個硫酸根，所以有 $12$ 個氧。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼不能把氫氧化鈣寫成 $\\mathrm{CaOH_2}$？",
+   "a": "沒有括號時，右下角的 $2$ 只管氫。$\\mathrm{CaOH_2}$ 變成一個氧、兩個氫，意思不一樣了。括號告訴別人：整個 $\\mathrm{OH}$ 有兩組。"
+  }
+ ],
+ "example": {
+  "problem": "寫出磷酸鈣的化學式，並算出一個式子裡有幾個氧原子。",
+  "steps": [
+   {
+    "do": "寫出離子：鈣離子 $\\mathrm{Ca^{2+}}$，磷酸根 $\\mathrm{PO_4^{3-}}$",
+    "why": "名稱先說負離子，化學式先寫正離子。",
+    "skill": "f.chem.valence"
+   },
+   {
+    "do": "$2$ 和 $3$ 的最小公倍數是 $6$：要 $3$ 個 $\\mathrm{Ca^{2+}}$ 和 $2$ 個 $\\mathrm{PO_4^{3-}}$",
+    "show": {
+     "l": "3*2",
+     "op": "=",
+     "r": "2*3"
+    },
+    "why": "正電和負電都湊到 $6$，才會抵銷。"
+   },
+   {
+    "do": "寫成 $\\mathrm{Ca_3(PO_4)_2}$",
+    "why": "磷酸根有兩組，要加括號。"
+   },
+   {
+    "do": "每組有 $4$ 個氧，共 $2$ 組",
+    "show": {
+     "l": "4*2",
+     "op": "=",
+     "r": "8",
+     "unit": "\\mathrm{\\text{個}}"
+    },
+    "why": "括號外的數字乘進去。"
+   }
+  ],
+  "answer": "$\\mathrm{Ca_3(PO_4)_2}$，有 $8$ 個氧原子。",
+  "check": "正電 $3\\times2=6$，負電 $2\\times3=6$，整體不帶電。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "硫酸鐵由 $\\mathrm{Fe^{3+}}$ 和 $\\mathrm{SO_4^{2-}}$ 組成",
+    "why": "名稱是硫酸「鐵」，不是「亞鐵」，所以鐵帶 $3+$。",
+    "skill": "f.chem.valence"
+   },
+   {
+    "do": "$3$ 和 $2$ 的最小公倍數是 $6$",
+    "why": "正負電都要湊到 $6$。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "write",
+   "stem": "化學式是哪一個？",
+   "hints": [
+    "要幾個 $\\mathrm{Fe^{3+}}$ 才有 $6$ 個正電？",
+    "要幾個 $\\mathrm{SO_4^{2-}}$ 才有 $6$ 個負電？",
+    "硫酸根不只一組，記得括號。"
+   ],
+   "steps": [
+    {
+     "do": "$2$ 個 $\\mathrm{Fe^{3+}}$ 配 $3$ 個 $\\mathrm{SO_4^{2-}}$，寫成 $\\mathrm{Fe_2(SO_4)_3}$",
+     "why": "原子團有三組，用括號包起來。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Fe_3(SO_4)_2}$",
+     "note": "個數放反了。這樣正電有 $9$，負電只有 $4$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{FeSO_4}$",
+     "note": "這是硫酸亞鐵，鐵帶 $2+$。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Fe_2SO_{43}}$",
+     "note": "沒有括號，會被讀成 $43$ 個氧。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Fe_2(SO_4)_3}$",
+     "note": "兩個 $\\mathrm{Fe^{3+}}$ 帶 $6$ 個正電，三個硫酸根帶 $6$ 個負電。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "氧化鎂寫成 $\\mathrm{Mg_2O_2}$。",
+   "where": "把電荷數交叉寫到右下角，就直接交卷。",
+   "right": "交叉之後要化到最簡單的整數比，$2:2$ 化成 $1:1$，寫 $\\mathrm{MgO}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\mathrm{Ca(OH)_2}$ 有兩個氫、一個氧。",
+   "where": "以為括號外的 $2$ 只管最靠近的氫。",
+   "right": "$2$ 要乘到括號裡的每一種原子：兩個氧、兩個氫。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "化學式右下角的數字是離子帶的電荷。",
+   "where": "電荷和個數都用小數字寫，看混了。",
+   "right": "右上角是電荷，右下角是個數。$\\mathrm{Mg^{2+}}$ 是一個鎂帶兩個正電。",
+   "mistake": "misread",
+   "skill": "f.chem.valence"
+  }
+ ],
+ "recall": "正負電要相等；化到最簡單的比；括號外的數字，乘到裡面每一種原子。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "write",
+   "stem": "$\\mathrm{K^{+}}$ 和 $\\mathrm{S^{2-}}$ 形成的化合物，化學式是哪一個？",
+   "hints": [
+    "一個 $\\mathrm{S^{2-}}$ 有 $2$ 個負電。",
+    "要幾個 $\\mathrm{K^{+}}$ 才抵銷得掉？",
+    "正離子寫在前面。"
+   ],
+   "steps": [
+    {
+     "do": "要 $2$ 個 $\\mathrm{K^{+}}$ 配 $1$ 個 $\\mathrm{S^{2-}}$",
+     "show": {
+      "l": "2*1",
+      "op": "=",
+      "r": "1*2"
+     },
+     "why": "讓正電等於負電。"
+    },
+    {
+     "do": "寫成 $\\mathrm{K_2S}$",
+     "why": "正離子在前，數字 $1$ 省略。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{KS_2}$",
+     "note": "個數放反了，負電會變成 $4$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{KS}$",
+     "note": "正電 $1$、負電 $2$，沒有抵銷。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{SK_2}$",
+     "note": "個數對，但要先寫正離子。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{K_2S}$",
+     "note": "兩個 $\\mathrm{K^{+}}$ 帶 $2$ 個正電，和一個 $\\mathrm{S^{2-}}$ 抵銷。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "count",
+   "stem": "一個 $\\mathrm{Mg(OH)_2}$ 裡，**一共**有幾個原子？",
+   "hints": [
+    "括號外的 $2$ 管哪些原子？",
+    "有兩組 $\\mathrm{OH}$，一組有幾個原子？",
+    "最後記得加上鎂。"
+   ],
+   "steps": [
+    {
+     "do": "兩組 $\\mathrm{OH}$，每組 $2$ 個原子",
+     "show": {
+      "l": "2*2",
+      "op": "=",
+      "r": "4",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "括號外的數字乘進去。"
+    },
+    {
+     "do": "加上 $1$ 個鎂",
+     "show": {
+      "l": "1+4",
+      "op": "=",
+      "r": "5",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "鎂沒有寫數字，就是一個。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "4",
+     "note": "氧只算了一個。括號外的 $2$ 也管氧。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "這是元素的種類數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "2",
+     "note": "這是離子團的個數，還要拆成原子。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "count",
+   "stem": "一個 $\\mathrm{(NH_4)_2SO_4}$ 裡有幾個氫原子？",
+   "hints": [
+    "氫在哪個括號裡？",
+    "每一組有幾個氫，一共幾組？",
+    "括號外的數字要用乘的。"
+   ],
+   "steps": [
+    {
+     "do": "每組 $4$ 個氫，共 $2$ 組",
+     "show": {
+      "l": "4*2",
+      "op": "=",
+      "r": "8",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "硫酸根裡沒有氫。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "8",
+   "traps": [
+    {
+     "value": "4",
+     "note": "只算了一組 $\\mathrm{NH_4}$，題目有兩組。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "用加的了。兩組要用乘的。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "2",
+     "note": "只看到括號外的 $2$。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "write",
+   "stem": "硝酸鋁由 $\\mathrm{Al^{3+}}$ 和 $\\mathrm{NO_3^{-}}$ 組成。化學式是哪一個？",
+   "hints": [
+    "鋁離子帶 $3$ 個正電，硝酸根帶 $1$ 個負電。",
+    "需要幾組硝酸根？",
+    "不只一組原子團時，要用括號。"
+   ],
+   "steps": [
+    {
+     "do": "要 $3$ 個 $\\mathrm{NO_3^{-}}$",
+     "show": {
+      "l": "3*1",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "負電湊到 $3$。"
+    },
+    {
+     "do": "寫成 $\\mathrm{Al(NO_3)_3}$",
+     "why": "括號表示整組重複三次。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{AlNO_3}$",
+     "note": "這樣正電是 $3$，負電只有 $1$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Al(NO_3)_3}$",
+     "note": "一個 $\\mathrm{Al^{3+}}$ 要三個 $\\mathrm{NO_3^{-}}$ 抵銷。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Al_3NO_3}$",
+     "note": "個數給錯了離子，應該是硝酸根有三個。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{AlNO_9}$",
+     "note": "把三組硝酸根的氧加在一起了，氮也要是三個。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "name",
+   "stem": "$\\mathrm{Cu(NO_3)_2}$ 的名稱是什麼？",
+   "hints": [
+    "先認出 $\\mathrm{NO_3^{-}}$ 是什麼根。",
+    "兩個 $\\mathrm{NO_3^{-}}$ 帶 $2$ 個負電，所以銅帶幾個正電？",
+    "電荷比較高的銅離子，名稱不加「亞」。"
+   ],
+   "steps": [
+    {
+     "do": "兩個硝酸根，銅帶 $2+$，是銅離子",
+     "why": "整體不帶電。"
+    },
+    {
+     "do": "名稱先說負離子，叫做硝酸銅",
+     "why": "不需要說出個數。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "硝酸亞銅",
+     "note": "亞銅是 $\\mathrm{Cu^{+}}$，會寫成 $\\mathrm{CuNO_3}$。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "氮化銅",
+     "note": "氮化物只有氮離子 $\\mathrm{N^{3-}}$，沒有氧。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "硝酸銅",
+     "note": "硝酸根配銅離子 $\\mathrm{Cu^{2+}}$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "二硝酸化銅",
+     "note": "離子化合物的名稱不說個數。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "count",
+   "stem": "結晶硫酸銅的化學式是 $\\mathrm{CuSO_4\\cdot 5H_2O}$。一個式子裡有幾個氧原子？",
+   "hints": [
+    "中間的點表示旁邊還帶著水分子。",
+    "$5$ 個水分子有幾個氧？",
+    "硫酸根裡的氧也要算進去。"
+   ],
+   "steps": [
+    {
+     "do": "$5$ 個水分子的氧",
+     "show": {
+      "l": "5*1",
+      "op": "=",
+      "r": "5",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "每個水有一個氧。"
+    },
+    {
+     "do": "加上硫酸根的 $4$ 個",
+     "show": {
+      "l": "4+5",
+      "op": "=",
+      "r": "9",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "兩部分的氧都屬於這個式子。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "9",
+   "traps": [
+    {
+     "value": "5",
+     "note": "忘了硫酸根裡還有氧。",
+     "mistake": "misread"
+    },
+    {
+     "value": "4",
+     "note": "忘了結晶水裡的氧。",
+     "mistake": "misread"
+    },
+    {
+     "value": "20",
+     "note": "用乘的了。兩部分的氧要相加。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "deduce",
+   "stem": "某金屬 M 的磷酸鹽是 $\\mathrm{M_3(PO_4)_2}$。它的氯化物化學式是哪一個？",
+   "hints": [
+    "先求 M 帶幾個正電。",
+    "兩個 $\\mathrm{PO_4^{3-}}$ 一共有幾個負電？",
+    "這些電荷由三個 M 平分，再去配 $\\mathrm{Cl^{-}}$。"
+   ],
+   "steps": [
+    {
+     "do": "負電總數是 $6$，三個 M 平分",
+     "show": {
+      "l": "2*3/3",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "整體不帶電。"
+    },
+    {
+     "do": "M 是 $2+$，配兩個 $\\mathrm{Cl^{-}}$，寫成 $\\mathrm{MCl_2}$",
+     "why": "氯離子帶一個負電。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{MCl_2}$",
+     "note": "兩個磷酸根帶 $6$ 個負電，三個 M 平分，M 是 $2+$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{MCl_3}$",
+     "note": "把 M 的個數 $3$ 當成電荷了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{M_3Cl_2}$",
+     "note": "直接照抄磷酸鹽的數字，但氯離子帶的電荷不同。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{MCl}$",
+     "note": "這樣 M 是 $1+$，磷酸鹽會是 $\\mathrm{M_3PO_4}$。",
+     "mistake": "calculation"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "ion-count",
+   "stem": "$\\mathrm{Fe_2(SO_4)_3}$ 溶在水裡，會完全分開成離子。一個式子產生幾個離子？",
+   "hints": [
+    "分開後有哪兩種離子？",
+    "右下角的數字告訴你各有幾個。",
+    "硫酸根是一整組，算一個。"
+   ],
+   "steps": [
+    {
+     "do": "$2$ 個 $\\mathrm{Fe^{3+}}$ 加 $3$ 個 $\\mathrm{SO_4^{2-}}$",
+     "show": {
+      "l": "2+3",
+      "op": "=",
+      "r": "5",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "原子團不會散開。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "2",
+     "note": "這是離子的種類數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "17",
+     "note": "這是原子總數。硫酸根在水裡是完整的一個離子，不會再散開。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "只算了硫酸根。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "write",
+   "stem": "碳酸鈉的化學式是哪一個？（鈉離子 $\\mathrm{Na^{+}}$，碳酸根 $\\mathrm{CO_3^{2-}}$）",
+   "hints": [
+    "碳酸根帶 $2$ 個負電。",
+    "需要幾個 $\\mathrm{Na^{+}}$？",
+    "碳酸根只有一組，不必括號。"
+   ],
+   "steps": [
+    {
+     "do": "要 $2$ 個 $\\mathrm{Na^{+}}$ 才能抵銷 $2$ 個負電",
+     "show": {
+      "l": "2*1",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "整體不帶電。"
+    },
+    {
+     "do": "寫成 $\\mathrm{Na_2CO_3}$",
+     "why": "它是洗滌鹼的主要成分。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NaCO_3}$",
+     "note": "正電只有 $1$，負電有 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na_2CO_3}$",
+     "note": "兩個 $\\mathrm{Na^{+}}$ 配一個 $\\mathrm{CO_3^{2-}}$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Na(CO_3)_2}$",
+     "note": "個數放反了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{NaHCO_3}$",
+     "note": "這是碳酸氫鈉，多了一個氫。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "count",
+   "stem": "一個 $\\mathrm{Al_2(SO_4)_3}$ 裡，**一共**有幾個原子？",
+   "hints": [
+    "一組 $\\mathrm{SO_4}$ 有幾個原子？",
+    "一共有三組。",
+    "最後加上鋁。"
+   ],
+   "steps": [
+    {
+     "do": "一組硫酸根有 $1+4=5$ 個原子，共三組",
+     "show": {
+      "l": "5*3",
+      "op": "=",
+      "r": "15",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "括號外的 $3$ 管到硫和氧。"
+    },
+    {
+     "do": "加上 $2$ 個鋁",
+     "show": {
+      "l": "2+15",
+      "op": "=",
+      "r": "17",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "全部加起來。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "17",
+   "traps": [
+    {
+     "value": "7",
+     "note": "括號外的 $3$ 沒有乘到硫和氧。",
+     "mistake": "concept"
+    },
+    {
+     "value": "15",
+     "note": "忘了加上兩個鋁，或是硫沒有乘 $3$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "10",
+     "note": "用加的了，括號外的數字要用乘的。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "write-ionic",
+  "count-atoms"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "83bc5722150b2266"
+ }
+}

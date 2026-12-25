@@ -1,0 +1,616 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.translate-order",
+ "version": 1,
+ "goal": "把中文句子拆成幾塊，照英文的順序排成一句",
+ "used_in": "翻譯題每一句都要先排順序，再補上時態、冠詞這些細節。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "中翻英常見的錯，不是單字不會，是**順序照著中文走**。中文把時間、地點和說明放在前面，英文先說「誰做了什麼」，其他的放後面。所以動筆前先拆成幾塊，再重新排。"
+  },
+  {
+   "t": "table",
+   "caption": "同一句話，兩種順序",
+   "head": [
+    "",
+    "順序"
+   ],
+   "rows": [
+    [
+     "中文",
+     "我姊姊／昨天／在書店／買了／三本／關於海洋的／書"
+    ],
+    [
+     "英文",
+     "My sister / **bought** / three books / **about the ocean** / at the bookstore / yesterday."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "照四步做：\n\n- **找骨架**：誰、做什麼、什麼東西，先排成一排。\n- **掛說明**：「……的」如果比較長，放到名詞後面。\n- **放地點和時間**：通常在最後，先地點、後時間。\n- **檢查細節**：動詞的時間、單複數、冠詞，還有主動或被動。"
+  },
+  {
+   "t": "think",
+   "q": "「桌上有一封信」可以寫 The table has a letter 嗎？",
+   "a": "不行。英文說「某個地方有某樣東西」，用 **There is**：There is a letter on the table. 中文的「有」有兩種意思：擁有用 have，存在用 there is。"
+  },
+  {
+   "t": "text",
+   "md": "中文常常省略主詞，英文不行。「下雨了」要寫 **It** is raining；「很難相信」要寫 **It** is hard to believe。中文也不說「一個」「我的」，英文卻要補：他洗了手 → He washed **his** hands."
+  },
+  {
+   "t": "text",
+   "md": "還有一點：不要一個字一個字換。「開燈」不是 open the light，是 turn on the light；「看書」是 read a book。先想這件事英文怎麼說，再寫下來。寫完從頭讀一次，問自己：主詞是誰？動詞只有一個嗎？每一個說明都站在它說明的字旁邊嗎？句子太長時，先寫出骨架那一小句，確定對了，再把說明一塊一塊加上去。想不起某個字時，換一個會的、簡單一點的說法，比空著不寫好得多。"
+  }
+ ],
+ "example": {
+  "problem": "翻譯：「坐在窗邊的那個老人每天早上讀兩份報紙。」",
+  "lang": null,
+  "steps": [
+   {
+    "do": "骨架：老人／讀／報紙 → The old man **reads** newspapers",
+    "why": "每天早上是習慣，用現在式，主詞是一個人。",
+    "skill": "f.en.tense-basic"
+   },
+   {
+    "do": "「坐在窗邊的」放到 man 後面：The old man **sitting by the window**",
+    "why": "長的說明放名詞後面。",
+    "skill": "f.en.participle"
+   },
+   {
+    "do": "時間放最後：**every morning**",
+    "why": "every 前面不放介系詞。",
+    "skill": "f.en.prepositions"
+   },
+   {
+    "do": "補數量和複數：**two newspapers**",
+    "why": "兩份，名詞加 s。",
+    "skill": "f.en.noun-article"
+   }
+  ],
+  "answer": "The old man sitting by the window reads two newspapers every morning.",
+  "check": "蓋起 sitting by the window，剩下 The old man reads two newspapers every morning，骨架完整。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目：「我們昨天在公園吃午餐。」骨架：We had lunch"
+   },
+   {
+    "do": "還剩兩塊：in the park、yesterday"
+   }
+  ],
+  "item": {
+   "kind": "order",
+   "level": 1,
+   "family": "order-chunks",
+   "stem": "把這幾塊排成一句：「我們昨天在公園吃午餐。」",
+   "lang": "en",
+   "hints": [
+    "先放主詞和動詞。",
+    "地點和時間都放在後面。",
+    "兩塊都在後面時，先地點、後時間。"
+   ],
+   "steps": [
+    {
+     "do": "骨架：We had lunch",
+     "why": "誰做了什麼。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "先地點、後時間：We had lunch in the park yesterday.",
+     "why": "和中文的順序相反。"
+    }
+   ],
+   "seconds": 40,
+   "entries": [
+    {
+     "key": "A",
+     "text": "in the park"
+    },
+    {
+     "key": "B",
+     "text": "We"
+    },
+    {
+     "key": "C",
+     "text": "yesterday."
+    },
+    {
+     "key": "D",
+     "text": "had lunch"
+    }
+   ],
+   "answer": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I yesterday in the park saw him.",
+   "where": "照中文把時間、地點放在動詞前面",
+   "right": "I saw him in the park yesterday.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "There have many people in the park.",
+   "where": "把「有」直接換成 have",
+   "right": "There are many people in the park.",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "Please open the light.",
+   "where": "一個字一個字換，「開」就寫 open",
+   "right": "Please turn on the light.",
+   "mistake": "word_meaning",
+   "skill": "f.en.collocation"
+  }
+ ],
+ "recall": "先排「誰、做什麼、什麼東西」，長的說明放名詞後面，地點和時間放最後。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-translation",
+   "stem": "哪一句正確？「公園裡有很多樹。」",
+   "lang": "en",
+   "hints": [
+    "這裡的「有」是擁有，還是存在？",
+    "說某個地方有東西，用固定的開頭。",
+    "樹很多，be 用複數。"
+   ],
+   "steps": [
+    {
+     "do": "「公園裡有樹」是存在",
+     "why": "不是公園擁有。"
+    },
+    {
+     "do": "用 There are 開頭：**There are many trees in the park.**",
+     "why": "地點放最後。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The park there are many trees.",
+     "note": "地點直接放在句首，沒有介系詞。",
+     "mistake": "grammar",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "key": "B",
+     "text": "There are many trees in the park.",
+     "note": "「某處有某物」用 There are。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "There have many trees in the park.",
+     "note": "「存在」不用 have。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "In the park have many trees.",
+     "note": "少了主詞，照中文的順序寫。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "order",
+   "level": 1,
+   "family": "order-chunks",
+   "stem": "把這幾塊排成一句：「我弟弟每天晚上在房間裡練習吉他。」",
+   "lang": "en",
+   "hints": [
+    "誰？做什麼？先放在一起。",
+    "在哪裡、什麼時候，放在後面。",
+    "先地點，後時間。"
+   ],
+   "steps": [
+    {
+     "do": "骨架：My brother practices the guitar",
+     "why": "主詞和動詞相連。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "接地點，再接時間：My brother practices the guitar in his room every night.",
+     "why": "英文的時間常放最後。"
+    }
+   ],
+   "seconds": 40,
+   "entries": [
+    {
+     "key": "A",
+     "text": "every night."
+    },
+    {
+     "key": "B",
+     "text": "practices the guitar"
+    },
+    {
+     "key": "C",
+     "text": "My brother"
+    },
+    {
+     "key": "D",
+     "text": "in his room"
+    }
+   ],
+   "answer": [
+    "C",
+    "B",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-translation",
+   "stem": "哪一句正確？「她說的那個故事是真的。」",
+   "lang": "en",
+   "hints": [
+    "骨架是「故事是真的」。",
+    "「她說的」要放在 story 的前面還是後面？",
+    "後面的說明裡，故事不能再出現一次。"
+   ],
+   "steps": [
+    {
+     "do": "骨架：The story is true",
+     "why": "先排好。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "掛上說明：**The story that she told is true.**",
+     "why": "長的說明放名詞後面。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The story that she told is true.",
+     "note": "說明放在 story 後面，told 的受詞由 that 代替。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "She told that story is true.",
+     "note": "一句裡有兩個動詞，而且意思變了。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "The story that she told it is true.",
+     "note": "that 已經代替 the story，不能再放 it。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "D",
+     "text": "The she told story is true.",
+     "note": "照中文把說明放在名詞前面。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "order",
+   "level": 2,
+   "family": "order-chunks",
+   "stem": "把這幾塊排成一句：「這家店賣的麵包很便宜。」",
+   "lang": "en",
+   "hints": [
+    "先問：什麼東西很便宜？",
+    "「這家店賣的」是說明，放在麵包後面。",
+    "說明裡面也要先有「誰」再有「做什麼」。"
+   ],
+   "steps": [
+    {
+     "do": "主角是 The bread，不是這家店",
+     "why": "骨架是 The bread is very cheap.",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "說明接在後面：The bread that this shop sells is very cheap.",
+     "why": "長的說明放名詞後面。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 55,
+   "entries": [
+    {
+     "key": "A",
+     "text": "very cheap."
+    },
+    {
+     "key": "B",
+     "text": "sells"
+    },
+    {
+     "key": "C",
+     "text": "The bread"
+    },
+    {
+     "key": "D",
+     "text": "is"
+    },
+    {
+     "key": "E",
+     "text": "that this shop"
+    }
+   ],
+   "answer": [
+    "C",
+    "E",
+    "B",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "translate",
+   "stem": "翻成英文（用 turn 開頭的片語，「請」也要寫出來）：「請關燈。」",
+   "hints": [
+    "關電器和關門，英文說法不同。",
+    "turn 後面要接一個小字，意思是「關掉」。",
+    "「燈」前面還要有一個小字，因為對方知道是哪一盞。"
+   ],
+   "steps": [
+    {
+     "do": "關電器用 turn off",
+     "why": "turn on 是打開。",
+     "skill": "f.en.collocation"
+    },
+    {
+     "do": "對方知道是哪一盞，用 the：**Please turn off the light.**",
+     "why": "客氣的請求用 Please。",
+     "skill": "f.en.noun-article"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "Please turn off the light.",
+    "Please turn off the lights.",
+    "Please turn the light off.",
+    "Please turn the lights off.",
+    "Turn off the light, please.",
+    "Turn off the lights, please.",
+    "Turn the light off, please.",
+    "Turn the lights off, please."
+   ],
+   "traps": [
+    {
+     "value": "Please close the light.",
+     "note": "「關門」才用 close；關電器用另一個說法。",
+     "mistake": "word_meaning",
+     "skill": "f.en.collocation"
+    },
+    {
+     "value": "Please turn on the light.",
+     "note": "這是「開燈」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "value": "Please turn off light.",
+     "note": "light 可以數，前面不能空著。",
+     "mistake": "grammar",
+     "skill": "f.en.noun-article"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-translation",
+   "stem": "哪一句正確？「這本書已經被翻譯成二十種語言。」",
+   "lang": "en",
+   "hints": [
+    "書是做動作的，還是被做的？",
+    "「已經」說的是到現在為止。",
+    "兩個條件都要有，再檢查名詞的單複數。"
+   ],
+   "steps": [
+    {
+     "do": "被動加上到現在為止：has been 加過去分詞",
+     "why": "兩件事都放在動詞上。",
+     "skill": "f.en.passive"
+    },
+    {
+     "do": "二十種要複數：**The book has been translated into twenty languages.**",
+     "why": "最後檢查名詞。",
+     "skill": "f.en.noun-article"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The book has translated into twenty languages.",
+     "note": "少了 been，變成書自己在翻譯。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    },
+    {
+     "key": "B",
+     "text": "The book has been translated into twenty language.",
+     "note": "二十種，language 要加 s。",
+     "mistake": "grammar",
+     "skill": "f.en.noun-article"
+    },
+    {
+     "key": "C",
+     "text": "The book has been translated into twenty languages.",
+     "note": "書是被翻譯的，「已經」用完成式。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The book already translated into twenty languages.",
+     "note": "少了幫手，看不出被動，也看不出「到現在」。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "order",
+   "level": 3,
+   "family": "order-chunks",
+   "stem": "把這幾塊排成一句：「為了省錢，這家人決定搬到一個較小的公寓。」",
+   "lang": "en",
+   "hints": [
+    "有逗號的那一塊放在最前面。",
+    "接著是骨架：誰、決定。",
+    "decided 後面接要做的事，再說搬到哪裡。"
+   ],
+   "steps": [
+    {
+     "do": "目的放前面：To save money, 接主詞 the family",
+     "why": "逗號後面是主詞。",
+     "skill": "f.en.to-ing"
+    },
+    {
+     "do": "decided to move，再接搬到哪裡：To save money, the family decided to move to a smaller apartment.",
+     "why": "最後是地點。",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "to move"
+    },
+    {
+     "key": "B",
+     "text": "the family"
+    },
+    {
+     "key": "C",
+     "text": "apartment."
+    },
+    {
+     "key": "D",
+     "text": "To save money,"
+    },
+    {
+     "key": "E",
+     "text": "decided"
+    },
+    {
+     "key": "F",
+     "text": "to a smaller"
+    }
+   ],
+   "answer": [
+    "D",
+    "B",
+    "E",
+    "A",
+    "F",
+    "C"
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-translation",
+   "stem": "哪一句正確？「我昨晚看的那部電影讓我想起我的童年。」",
+   "lang": "en",
+   "hints": [
+    "骨架是「電影讓我想起童年」。",
+    "「我昨晚看的」放在 movie 後面，裡面不要再說一次電影。",
+    "「讓某人想起」是哪一個動詞？後面怎麼接？"
+   ],
+   "steps": [
+    {
+     "do": "骨架：The movie reminded me of my childhood",
+     "why": "remind 人 of 事。",
+     "skill": "f.en.collocation"
+    },
+    {
+     "do": "掛上說明：**The movie I saw last night reminded me of my childhood.**",
+     "why": "省略了 that。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Last night I saw the movie reminded me of my childhood.",
+     "note": "saw 和 reminded 兩個動詞並排，沒有接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "B",
+     "text": "The movie I saw last night remembered me my childhood.",
+     "note": "remember 是自己記得，不是「讓人想起」。",
+     "mistake": "word_meaning",
+     "skill": "f.en.collocation"
+    },
+    {
+     "key": "C",
+     "text": "The movie I saw it last night reminded me of my childhood.",
+     "note": "movie 已經說過，saw 後面不能再放 it。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "D",
+     "text": "The movie I saw last night reminded me of my childhood.",
+     "note": "說明放在 movie 後面，remind 人 of 事。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "order-chunks",
+  "key-words"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "bc031b9fe62971f2"
+ }
+}

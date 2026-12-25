@@ -1,0 +1,597 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.noun-clause",
+ "version": 1,
+ "goal": "把一整句話放進另一句，並用對順序和開頭的字",
+ "used_in": "翻譯「我不知道他為什麼……」、閱讀裡的「研究發現……」都是這種句子。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "I know **the answer**. 裡，know 後面放一個名詞。如果知道的是一整件事，就把整句放進去：I know **that he is honest**. 這一塊的工作和名詞一樣，叫做名詞子句。"
+  },
+  {
+   "t": "table",
+   "caption": "開頭用哪一個字",
+   "head": [
+    "裡面說的是",
+    "用",
+    "例子"
+   ],
+   "rows": [
+    [
+     "一件確定的事",
+     "**that**（常省略）",
+     "I think **that** it is true."
+    ],
+    [
+     "「是不是、會不會」",
+     "**if** / **whether**",
+     "I wonder **if** he is home."
+    ],
+    [
+     "誰、什麼、哪裡、為什麼",
+     "**疑問詞**",
+     "I know **where** he lives."
+    ],
+    [
+     "「……的東西」",
+     "**what**",
+     "**What** he said is true."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "最重要的是順序。單獨的問句，幫手跑到主詞前面：Where **does he** live? 放進別的句子以後，它就不是問句了，順序要回到**主詞在前、動詞在後**：I know where **he lives**，does 不見了，s 回到 live 上。"
+  },
+  {
+   "t": "think",
+   "q": "I don’t know what is his name. 為什麼要改？",
+   "a": "整句在說「我不知道」，後面只是內容，不是在問人。主詞要放在 be 前面：I don’t know what **his name is**. 只有最外面那一層才用問句的順序，例如 Do you know what his name is?"
+  },
+  {
+   "t": "text",
+   "md": "that 和 what 最容易混。看後面的句子缺不缺東西：I know **that** she bought a car. 後面完整，用 that；I know **what** she bought. 後面少了受詞，用 what。what 自己就包含「……的東西」，不用來說明它前面的名詞；要說明前面的名詞，用 which 或 that。"
+  },
+  {
+   "t": "text",
+   "md": "whether 和 if 都能說「是不是」，放在動詞後面時可以互換；但放在句首當主詞、放在介系詞後面，或後面緊接 or not，都要用 **whether**。整塊子句當主詞時，算一件事，動詞用單數。\n\n做題的順序：先看空格後面的句子完不完整。缺主詞或受詞，用 what、who 這類能補位置的字；什麼都不缺，再看意思是確定的事、是不是，還是時間、地點、原因，最後再檢查順序。"
+  }
+ ],
+ "example": {
+  "problem": "把問句放進句子：Do you know …?　＋　When did the show start?",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "開頭保留疑問詞 **when**",
+    "why": "它負責把後面接上來。"
+   },
+   {
+    "do": "主詞放前面：when **the show** …",
+    "why": "已經不是單獨的問句。"
+   },
+   {
+    "do": "拿掉 did，過去回到動詞上：**started**",
+    "why": "幫手離開，時間就還給動詞。",
+    "skill": "f.en.be-do"
+   }
+  ],
+  "answer": "Do you know when the show started?",
+  "check": "裡面那一塊唸起來是「表演什麼時候開始」，順序和一般句子相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目：I don’t know … ＋ Where is the key?"
+   },
+   {
+    "do": "開頭保留 where，主詞是 the key"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-clause",
+   "stem": "把 “Where is the key?” 放進句子：\n\nI don’t know ______.",
+   "lang": "en",
+   "hints": [
+    "放進去以後，還是問句嗎？",
+    "主詞和動詞的順序要怎麼排？",
+    "主詞是 the key，它要放在 be 前面。"
+   ],
+   "steps": [
+    {
+     "do": "疑問詞留在最前面",
+     "why": "負責接起來。"
+    },
+    {
+     "do": "主詞在前、動詞在後：**where the key is**",
+     "why": "回到一般句子的順序。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "where the key is"
+   ],
+   "traps": [
+    {
+     "value": "where is the key",
+     "note": "這還是單獨問句的順序。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "value": "where the key",
+     "note": "少了動詞 is。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "that where the key is",
+     "note": "where 已經把子句接上來了，前面不再加 that。",
+     "mistake": "grammar"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "Can you tell me where is the bank?",
+   "where": "把裡面那一塊也用了問句的順序",
+   "right": "Can you tell me where the bank is?",
+   "mistake": "grammar",
+   "skill": "f.en.be-do"
+  },
+  {
+   "wrong": "I don’t know that he will come or not.",
+   "where": "還不確定的事用了 that",
+   "right": "I don’t know whether he will come or not.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "That he needs is a rest.",
+   "where": "needs 後面少受詞，that 補不了",
+   "right": "What he needs is a rest.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "放進別的句子就不是問句：主詞在前、動詞在後；再看裡面缺不缺東西。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "She said ______ she was too busy to come.",
+   "lang": "en",
+   "hints": [
+    "空格後面的句子完整嗎？",
+    "有主詞、有動詞，什麼都不缺。",
+    "說一件確定的事，用哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "she was too busy to come 完整",
+     "why": "不缺主詞和受詞。"
+    },
+    {
+     "do": "用 **that** 接上內容",
+     "why": "這個字也可以省略。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "what",
+     "note": "she was too busy to come 完整，沒有位置放 what。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "that",
+     "note": "後面完整，說的是她說的內容。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "who",
+     "note": "後面不缺人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "whose",
+     "note": "whose 後面要接名詞。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-clause",
+   "stem": "哪一句正確？",
+   "lang": "en",
+   "hints": [
+    "know 後面那一塊是在問人嗎？",
+    "不是問句，順序和一般句子一樣。",
+    "主詞是 he，應該在動詞的前面還是後面？"
+   ],
+   "steps": [
+    {
+     "do": "know 後面是內容，不是問句",
+     "why": "最外面是 I know。"
+    },
+    {
+     "do": "主詞在前：**I know who he is.**",
+     "why": "動詞在最後。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "I know who is he.",
+     "note": "用了單獨問句的順序。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "key": "B",
+     "text": "I know that who he is.",
+     "note": "who 已經接上來了，不再加 that。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "I know who he is.",
+     "note": "主詞 he 在前，動詞 is 在後。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "I know who he.",
+     "note": "少了動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fill-clause",
+   "stem": "把 “Why did they leave early?” 放進句子：\n\nNobody told me ______.",
+   "lang": "en",
+   "hints": [
+    "疑問詞留在最前面，接著放誰？",
+    "問句的幫手還需要嗎？",
+    "幫手說的是過去，它離開後，過去要還給動詞。"
+   ],
+   "steps": [
+    {
+     "do": "why 後面先放主詞 they",
+     "why": "回到一般順序。"
+    },
+    {
+     "do": "did 拿掉，leave 變成 left：**why they left early**",
+     "why": "時間回到動詞上。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "why they left early"
+   ],
+   "traps": [
+    {
+     "value": "why did they leave early",
+     "note": "這還是單獨問句的順序。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "value": "why they leave early",
+     "note": "did 拿掉以後，過去要回到動詞上。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    },
+    {
+     "value": "why they did leave early",
+     "note": "不用強調時不需要 did。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "The report explains ______ the river turned green overnight.",
+   "lang": "en",
+   "hints": [
+    "explain 後面接要解釋的內容。",
+    "後面的句子完整，不缺主詞和受詞。",
+    "一條河變綠了，報告要解釋的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "the river turned green 完整",
+     "why": "先刪掉要補位置的字。"
+    },
+    {
+     "do": "解釋的是原因，用 **why**",
+     "why": "意思是「為什麼一夜變綠」。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "what",
+     "note": "the river turned green 完整，沒有位置放 what。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "who",
+     "note": "後面不缺人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "which",
+     "note": "沒有要從幾個裡面選。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "why",
+     "note": "解釋原因。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "______ surprised me most was the price.",
+   "lang": "en",
+   "hints": [
+    "整句的主要動詞是 was。",
+    "was 前面整塊是主詞，裡面的 surprised 少了什麼？",
+    "前面沒有名詞；要用一個字說「……的事」。"
+   ],
+   "steps": [
+    {
+     "do": "surprised 前面少主詞，前面也沒有名詞",
+     "why": "所以不是關係詞。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "「……的事」用 **What**",
+     "why": "What surprised me most：最讓我驚訝的事。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "What",
+     "note": "surprised 前面少了主詞，意思是「最讓我驚訝的事」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "That",
+     "note": "that 後面要完整，這裡少主詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "Which",
+     "note": "沒有要從幾個裡面選；前面也沒有名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "It",
+     "note": "這樣會有 surprised 和 was 兩個動詞，沒有接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The government has not decided ______ or not the old bridge should be repaired.",
+   "lang": "en",
+   "hints": [
+    "decided 前面有 not，表示事情確定了嗎？",
+    "要說「是不是該修」。",
+    "兩個字都能說「是不是」，但後面緊接 or not 時只能用其中一個。"
+   ],
+   "steps": [
+    {
+     "do": "還沒決定，說的是「是否」",
+     "why": "刪掉 that 和 what。"
+    },
+    {
+     "do": "後面緊接 or not，用 **whether**",
+     "why": "另一個字不能這樣用。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "if",
+     "note": "if 不直接接 or not。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "that",
+     "note": "還沒決定的事，不用 that。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "whether",
+     "note": "後面緊接 or not，用 whether。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "what",
+     "note": "the old bridge should be repaired 完整。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "分清楚哪一層是問句。",
+    "Could you tell me 已經是問句了，裡面還要再問一次嗎？",
+    "看 how much 後面先出現的是主詞，還是幫手。"
+   ],
+   "steps": [
+    {
+     "do": "最外面用問句順序，裡面用一般順序",
+     "why": "幫手 does 要拿掉。"
+    },
+    {
+     "do": "**Could you tell me how much does this cost?** 兩層都用了問句順序",
+     "why": "改成 how much this costs。",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Could you tell me how much this costs?",
+     "note": "主詞在前、動詞加 s，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "Could you tell me how much does this cost?",
+     "note": "裡面那一塊不用問句順序，要寫 how much this costs。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "How much does this cost?",
+     "note": "單獨的問句，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "I asked him how much it cost.",
+     "note": "過去的事，cost 的過去式不變，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-verb",
+   "stem": "What the two reports say about the river ______ very different from what we saw there.",
+   "lang": "en",
+   "hints": [
+    "整句的主詞從哪裡到哪裡？",
+    "從 What 到 the river 是一整塊。",
+    "一整塊子句當主詞，算一個還是很多個？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 What the two reports say about the river",
+     "why": "一塊內容。"
+    },
+    {
+     "do": "算一件事，動詞用 **is**",
+     "why": "不跟 reports，也不跟 river。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "are",
+     "note": "跟到 reports 了；主詞是整塊「報告說的內容」。",
+     "mistake": "grammar",
+     "skill": "f.en.agreement"
+    },
+    {
+     "key": "B",
+     "text": "were being",
+     "note": "說的是報告的內容，不是那時正在發生的動作。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "C",
+     "text": "being",
+     "note": "這樣整句沒有主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "is",
+     "note": "整塊子句當主詞，算一件事。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "pick-clause",
+  "fill-clause",
+  "right-sentence",
+  "pick-word"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "7d2d94d9d300853d"
+ }
+}

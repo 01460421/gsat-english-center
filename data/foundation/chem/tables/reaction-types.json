@@ -1,0 +1,50 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "reaction-types",
+  "rev": 1,
+  "note": "comb 化合、decomp 分解、single 取代（單質換出另一種單質）、double 複分解（兩種化合物交換）。redox：有沒有元素的氧化數改變。",
+  "rows": [
+    {"id":"h2o2syn","l":"2H2 + O2","r":"2H2O","type":"comb","redox":true,"why":"兩種元素結合成一種化合物。","src":[0,1]},
+    {"id":"mgo","l":"2Mg + O2","r":"2MgO","type":"comb","redox":true,"why":"鎂和氧結合。","src":[0,1]},
+    {"id":"nh3","l":"N2 + 3H2","r":"2NH3","type":"comb","redox":true,"why":"氮和氫結合。","src":[0,1]},
+    {"id":"fecl3","l":"2Fe + 3Cl2","r":"2FeCl3","type":"comb","redox":true,"why":"鐵和氯結合。","src":[0,1]},
+    {"id":"caoh2","l":"CaO + H2O","r":"Ca(OH)2","type":"comb","redox":false,"why":"兩種化合物結合成一種，各元素的氧化數都沒變。","src":[0,1]},
+    {"id":"nh4cl","l":"NH3 + HCl","r":"NH4Cl","type":"comb","redox":false,"why":"兩種化合物結合成一種，氧化數都沒變。","src":[0,1]},
+    {"id":"h2so4","l":"SO3 + H2O","r":"H2SO4","type":"comb","redox":false,"why":"兩種化合物結合成一種，硫一直是 +6。","src":[0,1]},
+    {"id":"caco3syn","l":"CaO + CO2","r":"CaCO3","type":"comb","redox":false,"why":"兩種化合物結合成一種，碳一直是 +4。","src":[0,1]},
+    {"id":"h2o2","l":"2H2O2","r":"2H2O + O2","type":"decomp","redox":true,"why":"一種化合物分成兩種，氧的氧化數改變。","src":[0,1]},
+    {"id":"kclo3","l":"2KClO3","r":"2KCl + 3O2","type":"decomp","redox":true,"why":"一種化合物分成兩種，氯和氧的氧化數改變。","src":[0,1]},
+    {"id":"h2oel","l":"2H2O","r":"2H2 + O2","type":"decomp","redox":true,"why":"水通電分解成氫氣和氧氣。","src":[0,1]},
+    {"id":"ag2o","l":"2Ag2O","r":"4Ag + O2","type":"decomp","redox":true,"why":"氧化銀加熱分解出銀。","src":[0,1]},
+    {"id":"caco3","l":"CaCO3","r":"CaO + CO2","type":"decomp","redox":false,"why":"一種分成兩種，但鈣、碳、氧的氧化數都沒變。","src":[0,1]},
+    {"id":"nahco3","l":"2NaHCO3","r":"Na2CO3 + CO2 + H2O","type":"decomp","redox":false,"why":"一種分成三種，氧化數都沒變。","src":[0,1]},
+    {"id":"cuoh2","l":"Cu(OH)2","r":"CuO + H2O","type":"decomp","redox":false,"why":"氫氧化銅加熱脫水，銅一直是 +2。","src":[0,1]},
+    {"id":"znhcl","l":"Zn + 2HCl","r":"ZnCl2 + H2","type":"single","redox":true,"why":"鋅取代了氫的位置。","src":[0,1]},
+    {"id":"fecuso4","l":"Fe + CuSO4","r":"FeSO4 + Cu","type":"single","redox":true,"why":"鐵取代了銅的位置。","src":[0,1]},
+    {"id":"cuagno3","l":"Cu + 2AgNO3","r":"Cu(NO3)2 + 2Ag","type":"single","redox":true,"why":"銅取代了銀的位置。","src":[0,1]},
+    {"id":"cl2kbr","l":"Cl2 + 2KBr","r":"2KCl + Br2","type":"single","redox":true,"why":"氯取代了溴的位置。","src":[0,1]},
+    {"id":"mghcl","l":"Mg + 2HCl","r":"MgCl2 + H2","type":"single","redox":true,"why":"鎂取代了氫的位置。","src":[0,1]},
+    {"id":"alfe2o3","l":"2Al + Fe2O3","r":"Al2O3 + 2Fe","type":"single","redox":true,"why":"鋁把鐵從氧化物裡換出來。","src":[0,1]},
+    {"id":"znagno3","l":"Zn + 2AgNO3","r":"Zn(NO3)2 + 2Ag","type":"single","redox":true,"why":"鋅取代了銀的位置。","src":[0,1]},
+    {"id":"naohhcl","l":"NaOH + HCl","r":"NaCl + H2O","type":"double","redox":false,"why":"酸鹼中和，兩種化合物交換成分。","src":[0,1]},
+    {"id":"agcl","l":"AgNO3 + NaCl","r":"AgCl + NaNO3","type":"double","redox":false,"why":"兩種化合物交換離子，生成沉澱。","src":[0,1]},
+    {"id":"baso4","l":"BaCl2 + Na2SO4","r":"BaSO4 + 2NaCl","type":"double","redox":false,"why":"兩種化合物交換離子，生成沉澱。","src":[0,1]},
+    {"id":"caoh2hcl","l":"Ca(OH)2 + 2HCl","r":"CaCl2 + 2H2O","type":"double","redox":false,"why":"酸鹼中和，交換成分。","src":[0,1]},
+    {"id":"cuso4naoh","l":"CuSO4 + 2NaOH","r":"Cu(OH)2 + Na2SO4","type":"double","redox":false,"why":"交換離子，生成藍色沉澱。","src":[0,1]},
+    {"id":"naohh2so4","l":"2NaOH + H2SO4","r":"Na2SO4 + 2H2O","type":"double","redox":false,"why":"酸鹼中和，交換成分。","src":[0,1]},
+    {"id":"pbi2","l":"Pb(NO3)2 + 2KI","r":"PbI2 + 2KNO3","type":"double","redox":false,"why":"交換離子，生成黃色沉澱。","src":[0,1]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Chemical reaction〉",
+      "url": "https://en.wikipedia.org/wiki/Chemical_reaction",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "OpenStax Chemistry 2e，4.2 Classifying Chemical Reactions",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "37c490a180b0fa06"}
+}

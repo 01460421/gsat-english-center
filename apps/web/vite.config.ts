@@ -1,3 +1,4 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { configDefaults, defineConfig } from 'vitest/config';
@@ -12,7 +13,25 @@ import { configDefaults, defineConfig } from 'vitest/config';
  */
 const API_TARGET = 'http://127.0.0.1:8787';
 
+/** 基礎能力有沒有發布的短課、哪些能力這次沒發布：看 build-data 剛輸出的能力索引。沒有檔案（還沒跑 build-data、單元測試）就當作沒有。 */
+function foundation(): { ready: string; held: string } {
+  type Groups = { groups: Array<{ skills: Array<{ id: string }> }> };
+  const json = (at: string | URL) => JSON.parse(readFileSync(at, 'utf8')) as unknown;
+  const ids = (maps: readonly Groups[]) => maps.flatMap((m) => m.groups.flatMap((g) => g.skills.map((s) => s.id)));
+  try {
+    const { subjects } = json(new URL('./public/data/foundation/index.json', import.meta.url)) as { subjects: Groups[] };
+    const root = new URL('../../data/foundation/', import.meta.url);
+    const maps = readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/skills.json`, root))).map((d) => json(new URL(`${d.name}/skills.json`, root)) as Groups);
+    const out = new Set(ids(subjects));
+    return { ready: subjects.length > 0 ? '1' : '0', held: ids(maps).filter((id) => !out.has(id)).join(',') };
+  } catch {
+    return { ready: '0', held: '' };
+  }
+}
+const FOUNDATION = foundation();
+
 export default defineConfig({
+  define: process.env['VITEST'] ? {} : { 'import.meta.env.VITE_FOUNDATION_READY': JSON.stringify(FOUNDATION.ready), 'import.meta.env.VITE_FOUNDATION_HELD': JSON.stringify(FOUNDATION.held) },
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
@@ -46,6 +65,8 @@ export default defineConfig({
     // 預設改成手機 375×667（docs/design/desktop-ui.md §2.1 R8）；要測桌機時用 src/test/viewport.ts 的 setDesktopViewport()。
     environmentOptions: { happyDOM: { width: 375, height: 667 } },
     setupFiles: ['./src/test/setup.ts'],
+    // 單元測試不讀轉好的資料，照上線的樣子當作有發布的短課；要測沒有的時候用 vi.stubEnv('VITE_FOUNDATION_READY', '0')。
+    env: { VITE_FOUNDATION_READY: '1' },
     // 元件匯入的 CSS 一律不處理（和 css: false 相同）；只有 ?raw 匯入回傳原始碼：lib/media.test.tsx 比對 index.css 的
     // container 尺寸和 JS 的門檻（docs/design/desktop-ui.md §16.7）。
     css: { include: [/\.css\?raw$/] },

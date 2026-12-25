@@ -87,6 +87,11 @@ describe('isMeResponse', () => {
     expect(isMeResponse({ ...signedIn, assistant_preview: { photo: true, subjects: 'chinese' } })).toBe(false);
   });
 
+  it('foundation_sync_preview 選填；有的話必須是 true', () => {
+    expect(isMeResponse({ ...signedIn, foundation_sync_preview: true })).toBe(true);
+    for (const v of [false, null, 'admin']) expect(isMeResponse({ ...signedIn, foundation_sync_preview: v }), String(v)).toBe(false);
+  });
+
   it('chat_preview 選填（只有學習聊天的管理員預覽時才有）；有的話必須是 true（docs/design/chat.md §1）', () => {
     expect(isMeResponse({ ...signedIn, chat_preview: true })).toBe(true);
     for (const v of [false, null, 'admin']) expect(isMeResponse({ ...signedIn, chat_preview: v }), String(v)).toBe(false);

@@ -5,9 +5,10 @@
  * 複習內容進頁面就載，題庫按下開始（或有錯題）才載。列印時收合的內容全部展開、按鈕不印。
  */
 import { CalendarCheck, Printer } from 'lucide-react';
-import { use, useRef, useState, type ReactNode } from 'react';
+import { use, useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { Link, useParams } from 'react-router';
+import { fromUnit } from '../study/BackToUnit';
+import { Link, useLocation, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { Row, Rows, calloutCls, rowsGroupCls } from '../../components/ui/Card';
 import { DisclosureChevron, disclosureSummaryCls } from '../../components/ui/Disclosure';
@@ -16,6 +17,7 @@ import { APP_NAME } from '../../modules';
 import { parseTutorUnitKey, SCIENCE_UNIT_LABELS, TIER_LABELS, type TutorUnitRef } from '@gsat/shared';
 import { BANK_NOTE, CONTENT_NOTE, DataTable, Figure, InlineText, Reveal, Steps, UnitText } from './components';
 import { autoCount, checkLabel, TEST_SIZE, TIERS, testSize, findUnit, loadUnitBank, loadUnitIndex, loadUnitMore, loadUnitReview, refOf, unitOfRef, type UnitEntry, type UnitIndex, type UnitMore, type UnitReview, type UnitSubject } from '../../data/units';
+import { withBack } from '../foundation/back';
 import { foundationOpen, lessonOpen } from '../study/open';
 import { missCounts } from '../study/lastMinute';
 import { StudyNotice } from '../study/StudyNotice';
@@ -162,8 +164,15 @@ interface BeforeLink {
   subject: string;
   ref: string;
 }
-/** 錯了一半以上：先補前面的單元，再看完整重點。 */
-function Weak({ before, onPoints }: { before: readonly BeforeLink[]; onPoints: () => void }) {
+/** 基礎短課；網址裡帶著回到這一段的 ?back=。 */
+interface BasicLink {
+  to: string;
+  name: string;
+}
+const basicLinks = (more: UnitMore, back: string): BasicLink[] => (foundationOpen() ? more.foundation.map((f) => ({ name: f.name, to: withBack(f.to, back) })) : []);
+
+/** 錯了一半以上：先補前面的單元或基礎短課，再看完整重點。 */
+function Weak({ before, basics, onPoints }: { before: readonly BeforeLink[]; basics: readonly BasicLink[]; onPoints: () => void }) {
   return (
     <>
       <p>錯了一半以上。{before.length > 0 ? '先看看是不是這些單元還不熟，再回來看重點。' : '先看下面的重點，再回來做。'}</p>
@@ -177,11 +186,21 @@ function Weak({ before, onPoints }: { before: readonly BeforeLink[]; onPoints: (
           看完整重點
         </button>
       </div>
+      {basics.length > 0 && (
+        <div className="max-w-xl lg:max-w-none">
+          <p className={rowsGroupCls}>或先補這幾個基礎，一課大約 5 分鐘</p>
+          <Rows>
+            {basics.map((b) => (
+              <Row key={b.to} to={b.to} title={b.name} />
+            ))}
+          </Rows>
+        </div>
+      )}
     </>
   );
 }
 
-function QuickQuiz({ unitRef, name, base, before, advanced, focusFirst, fallback, onPoints }: { unitRef: string; name: string; base: string; before: readonly BeforeLink[]; advanced: boolean; focusFirst: boolean; fallback: ReactNode; onPoints: () => void }) {
+function QuickQuiz({ unitRef, name, base, before, basics, advanced, focusFirst, fallback, onPoints }: { unitRef: string; name: string; base: string; before: readonly BeforeLink[]; basics: readonly BasicLink[]; advanced: boolean; focusFirst: boolean; fallback: ReactNode; onPoints: () => void }) {
   const bank = use(loadUnitBank(unitRef));
   const limited = bank.subject === 'en';
   const [again, setAgain] = useState(false);
@@ -208,7 +227,7 @@ function QuickQuiz({ unitRef, name, base, before, advanced, focusFirst, fallback
       after={(score) => (
         <>
           {score.right * 2 <= score.total ? (
-            <Weak before={before} onPoints={onPoints} />
+            <Weak before={before} basics={basics} onPoints={onPoints} />
           ) : (
             <p>{score.right === score.total ? `基礎題都對，可以往下看完整版${advanced ? `，或直接做${TIER_LABELS.advanced}小測` : ''}。` : '把錯的那題解析看懂，再往下看。'}</p>
           )}
@@ -240,7 +259,7 @@ function QuickSelfCheck({ review }: { review: UnitReview }) {
   return <SelfCheck items={review.self_check.slice(0, QUICK_ITEMS)} />;
 }
 
-function QuickVersion({ review, unit, unitRef, base, before, onPoints }: { review: UnitReview; unit: UnitEntry; unitRef: string; base: string; before: readonly BeforeLink[]; onPoints: () => void }) {
+function QuickVersion({ review, unit, unitRef, base, before, basics, onPoints }: { review: UnitReview; unit: UnitEntry; unitRef: string; base: string; before: readonly BeforeLink[]; basics: readonly BasicLink[]; onPoints: () => void }) {
   const notes = useUnitNotes(unitRef);
   // 做到一半的 4 題：回來時直接打開。
   const [started, setStarted] = useState(() => loadSession(quickKey(unitRef)) !== null);
@@ -289,14 +308,14 @@ function QuickVersion({ review, unit, unitRef, base, before, onPoints }: { revie
           <Example example={example} name="第 1 題例題" />
         </div>
       )}
-      <div ref={quiz} className="report-screen-only scroll-mt-16">
+      <div ref={quiz} id="quick" className="report-screen-only scroll-mt-16">
         <h3 className="text-card font-bold">{hasQuiz ? '基礎題' : '4 題自測'}</h3>
         {!hasQuiz ? (
           <QuickSelfCheck review={review} />
         ) : started ? (
           <div className="mt-4">
             <Loader label="題目載入中…">
-              <QuickQuiz unitRef={unitRef} name={unit.name} base={base} before={before} onPoints={onPoints} advanced={testSize(unit, 'advanced') > 0} focusFirst={pressed} fallback={<QuickSelfCheck review={review} />} />
+              <QuickQuiz unitRef={unitRef} name={unit.name} base={base} before={before} basics={basics} onPoints={onPoints} advanced={testSize(unit, 'advanced') > 0} focusFirst={pressed} fallback={<QuickSelfCheck review={review} />} />
             </Loader>
           </div>
         ) : (
@@ -559,7 +578,7 @@ function Tests({ unitRef, unit, base, writing }: { unitRef: string; unit: UnitEn
 /** 英文的解題單元：做整篇的練習在題型練習。 */
 const WHOLE_SETS: Partial<Record<string, string>> = { 'en/cloze': '/cloze', 'en/word_bank': '/word-bank', 'en/structure': '/structure', 'en/reading_main': '/reading', 'en/reading_detail': '/reading', 'en/mixed': '/mixed' };
 const EXAMS_SHOWN = 8;
-function PastExams({ unitRef, more }: { unitRef: string; more: UnitMore }) {
+function PastExams({ unitRef, page, more }: { unitRef: string; /** 現在這一頁：mb/trig。內容和數A共用時 unitRef 是 ma/trig。 */ page: string; more: UnitMore }) {
   const sets = WHOLE_SETS[unitRef];
   const whole = sets && (
     <Rows>
@@ -567,7 +586,7 @@ function PastExams({ unitRef, more }: { unitRef: string; more: UnitMore }) {
     </Rows>
   );
   if (more.exams.length === 0) return whole || <p className="text-muted">{more.papers ? '目前找不到直接對應的歷屆題。' : '本站還沒收錄這一科的歷屆試題，所以這裡還沒有題目。'}</p>;
-  const row = (e: UnitMore['exams'][number]) => <Row key={e.to + e.label} to={e.to} title={e.label} end={e.rate === null ? undefined : `全國答對率 ${e.rate}%`} />;
+  const row = (e: UnitMore['exams'][number]) => <Row key={e.to + e.label} to={fromUnit(e.to, page)} title={e.label} end={e.rate === null ? undefined : `全國答對率 ${e.rate}%`} />;
   return (
     <div className="max-w-3xl lg:max-w-none space-y-4">
       {whole}
@@ -626,8 +645,7 @@ function WithUnitLinks({ text, links }: { text: string; links: ReadonlyMap<strin
   });
 }
 
-function Basics({ review, more, links }: { review: UnitReview | null; more: UnitMore; links: ReadonlyMap<string, string> }) {
-  const skills = foundationOpen() ? more.foundation : [];
+function Basics({ review, skills, links }: { review: UnitReview | null; skills: readonly BasicLink[]; links: ReadonlyMap<string, string> }) {
   return (
     <div className="max-w-3xl lg:max-w-none space-y-4">
       {review && review.prerequisites.length > 0 && (
@@ -715,6 +733,7 @@ function UnitContent({ index, subject, unit, at }: { index: UnitIndex; subject: 
     void printPage(root.current);
   };
   const missed = useMissCount(unitRef);
+  const basics = basicLinks(more, `${base}#basics`);
   const before = unit.before.slice(0, 3).flatMap((ref): BeforeLink[] => {
     const hit = unitOfRef(index, ref, subject.code);
     return hit ? [{ to: unitPath(hit.subject.code, hit.unit.code), name: hit.unit.name, subject: hit.subject.name, ref }] : [];
@@ -726,6 +745,16 @@ function UnitContent({ index, subject, unit, at }: { index: UnitIndex; subject: 
     el?.scrollIntoView({ block: 'start' });
     el?.querySelector('summary')?.focus({ preventScroll: true });
   };
+  // 補完基礎短課回來：回到按連結的那一段。
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== '#quick' && hash !== '#basics') return;
+    const el = document.getElementById(hash.slice(1));
+    if (el instanceof HTMLDetailsElement) el.open = true;
+    // 換頁時全站會先捲回頂端（Layout.tsx），等它捲完再捲到這一段。
+    const frame = requestAnimationFrame(() => el?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
   const blocks: { id: string; title: string; count: string; open?: boolean; screen?: boolean; body: ReactNode }[] = [
     ...(review
       ? [
@@ -752,9 +781,9 @@ function UnitContent({ index, subject, unit, at }: { index: UnitIndex; subject: 
       : []),
     { id: 'tests', title: '分級小測', count: unit.items > 0 && !TIERS.some((t) => testSize(unit, t) < TEST_SIZE) ? '每級 4 題' : '', open: true, body: <Tests unitRef={unitRef} unit={unit} base={base} writing={more.writing} /> },
     ...(missed > 0 ? [{ id: 'missed', title: '你在這個單元錯的題', count: `${missed} 題`, open: true, screen: true, body: <UnitMisses unitRef={unitRef} subject={subject.code} code={unit.code} more={more} /> }] : []),
-    { id: 'exams', title: '這個單元的歷屆題', count: more.exams.length > 0 ? `${more.exams.length} 題` : '還沒有對應的題', body: <PastExams unitRef={unitRef} more={more} /> },
+    { id: 'exams', title: '這個單元的歷屆題', count: more.exams.length > 0 ? `${more.exams.length} 題` : '還沒有對應的題', body: <PastExams unitRef={unitRef} page={`${subject.code}/${unit.code}`} more={more} /> },
     ...(before.length > 0 ? [{ id: 'before', title: '先會這些單元', count: `${before.length} 個`, open: true, body: <Before list={before} /> }] : []),
-    ...((review?.prerequisites.length ?? 0) > 0 ? [{ id: 'basics', title: '先備觀念', count: '', body: <Basics review={review} more={more} links={linkableUnits(index, subject.code, before)} /> }] : []),
+    ...((review?.prerequisites.length ?? 0) + basics.length > 0 ? [{ id: 'basics', title: '先備觀念', count: '', body: <Basics review={review} skills={basics} links={linkableUnits(index, subject.code, before)} /> }] : []),
   ];
   return (
     <article ref={root} data-report-print="">
@@ -779,7 +808,7 @@ function UnitContent({ index, subject, unit, at }: { index: UnitIndex; subject: 
       </header>
       {review ? (
         <>
-          <QuickVersion review={review} unit={unit} unitRef={unitRef} base={base} before={before} onPoints={() => jump('points')} />
+          <QuickVersion review={review} unit={unit} unitRef={unitRef} base={base} before={before} basics={basicLinks(more, `${base}#quick`).slice(0, 2)} onPoints={() => jump('points')} />
           <div className="mt-8">
             <ReviewPlan unitRef={unitRef} unit={unit} writing={more.writing} />
           </div>

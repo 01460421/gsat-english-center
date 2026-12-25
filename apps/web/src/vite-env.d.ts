@@ -12,4 +12,8 @@ interface ViteTypeOptions {
 interface ImportMetaEnv {
   /** 後端網址前綴；未設定時用相對路徑（同源，經 Vite proxy 或 Vercel rewrites 轉送）。 */
   readonly VITE_API_BASE?: string;
+  /** 建置時依能力索引決定（vite.config.ts 的 define）：'1' 是有發布的短課。 */
+  readonly VITE_FOUNDATION_READY?: string;
+  /** 沒有發布的能力代號，逗號分開。 */
+  readonly VITE_FOUNDATION_HELD?: string;
 }

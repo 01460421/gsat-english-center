@@ -1,0 +1,52 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "en",
+  "name": "英文",
+  "groups": [
+    { "name": "字詞", "skills": [
+      {"id": "f.en.parts-of-speech", "name": "詞性與短片語", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.en.word-forms", "name": "詞性變化：字尾與句中功能", "stage": 2, "source": "table", "needs": ["f.en.sentence-core"], "after": []},
+      {"id": "f.en.collocation", "name": "常見搭配與片語動詞", "stage": 3, "source": "table", "needs": ["f.en.prepositions"], "after": []},
+      {"id": "f.en.context-meaning", "name": "從上下文推字義", "stage": 3, "source": "fixed", "needs": ["f.en.sentence-core"], "after": ["f.en.connectives"]}
+    ] },
+    { "name": "句子", "skills": [
+      {"id": "f.en.sentence-core", "name": "找出主詞與動詞", "stage": 1, "source": "table", "needs": ["f.en.parts-of-speech"], "after": []},
+      {"id": "f.en.be-do", "name": "be 動詞、助動詞、否定與疑問", "stage": 1, "source": "table", "needs": ["f.en.sentence-core"], "after": []},
+      {"id": "f.en.noun-article", "name": "單複數、可數與冠詞", "stage": 1, "source": "table", "needs": ["f.en.parts-of-speech"], "after": []},
+      {"id": "f.en.pronouns", "name": "代名詞與所有格", "stage": 1, "source": "table", "needs": ["f.en.noun-article"], "after": []},
+      {"id": "f.en.verb-forms", "name": "動詞三態與第三人稱單數", "stage": 1, "source": "table", "needs": ["f.en.sentence-core"], "after": []},
+      {"id": "f.en.tense-basic", "name": "現在、過去、未來與進行式", "stage": 1, "source": "table", "needs": ["f.en.verb-forms", "f.en.be-do"], "after": []},
+      {"id": "f.en.tense-perfect", "name": "完成式與時間線索", "stage": 2, "source": "table", "needs": ["f.en.tense-basic"], "after": []},
+      {"id": "f.en.prepositions", "name": "時間、地點與常用介系詞", "stage": 1, "source": "table", "needs": ["f.en.parts-of-speech"], "after": []},
+      {"id": "f.en.agreement", "name": "長主詞與動詞一致", "stage": 2, "source": "table", "needs": ["f.en.verb-forms", "f.en.noun-article", "f.en.prepositions"], "after": []},
+      {"id": "f.en.passive", "name": "被動語態", "stage": 2, "source": "table", "needs": ["f.en.tense-basic"], "after": []},
+      {"id": "f.en.comparison", "name": "比較級、最高級與倍數", "stage": 2, "source": "table", "needs": ["f.en.sentence-core"], "after": []},
+      {"id": "f.en.to-ing", "name": "不定詞與動名詞", "stage": 2, "source": "table", "needs": ["f.en.verb-forms"], "after": []},
+      {"id": "f.en.conjunctions", "name": "連接詞與副詞子句", "stage": 2, "source": "table", "needs": ["f.en.tense-basic"], "after": []},
+      {"id": "f.en.relative", "name": "關係子句", "stage": 2, "source": "table", "needs": ["f.en.conjunctions", "f.en.pronouns"], "after": []},
+      {"id": "f.en.noun-clause", "name": "名詞子句與間接問句", "stage": 2, "source": "table", "needs": ["f.en.conjunctions"], "after": []},
+      {"id": "f.en.conditional-real", "name": "真的可能發生的條件句", "stage": 2, "source": "table", "needs": ["f.en.conjunctions"], "after": []},
+      {"id": "f.en.subjunctive", "name": "假設語氣：和事實相反", "stage": 3, "source": "table", "needs": ["f.en.conditional-real", "f.en.tense-perfect"], "after": []},
+      {"id": "f.en.participle", "name": "分詞修飾與分詞構句", "stage": 3, "source": "table", "needs": ["f.en.passive", "f.en.conjunctions"], "after": []}
+    ] },
+    { "name": "閱讀", "skills": [
+      {"id": "f.en.connectives", "name": "轉折、因果、舉例的訊號字", "stage": 2, "source": "table", "needs": ["f.en.conjunctions"], "after": []},
+      {"id": "f.en.reference", "name": "代名詞指誰、句子怎麼接", "stage": 2, "source": "fixed", "needs": ["f.en.pronouns"], "after": []},
+      {"id": "f.en.locate-detail", "name": "在文章裡找到題目問的那一句", "stage": 2, "source": "fixed", "needs": ["f.en.reference"], "after": []},
+      {"id": "f.en.clause-split", "name": "把長句拆開讀", "stage": 3, "source": "fixed", "needs": ["f.en.relative", "f.en.noun-clause", "f.en.participle", "f.en.prepositions"], "after": []},
+      {"id": "f.en.main-idea", "name": "段落主旨與主題句", "stage": 3, "source": "fixed", "needs": ["f.en.connectives", "f.en.reference"], "after": []},
+      {"id": "f.en.inference", "name": "分辨推論、過度推論與沒提到", "stage": 3, "source": "fixed", "needs": ["f.en.locate-detail"], "after": ["f.en.main-idea", "f.en.clause-split"]}
+    ] },
+    { "name": "寫作", "skills": [
+      {"id": "f.en.translate-order", "name": "中翻英：排好詞序、補上關鍵字", "stage": 3, "source": "table", "needs": ["f.en.tense-perfect", "f.en.passive", "f.en.noun-article", "f.en.prepositions"], "after": ["f.en.relative"]},
+      {"id": "f.en.paragraph-order", "name": "排好一段英文的順序", "stage": 3, "source": "fixed", "needs": ["f.en.main-idea"], "after": []}
+    ] }
+  ],
+  "routes": [
+    {"name": "句子", "kind": "ladder", "optional": false, "stations": ["f.en.sentence-core", "f.en.conjunctions", "f.en.relative"], "next_units": ["en/sentence", "en/clauses"]},
+    {"name": "動詞", "kind": "ladder", "optional": false, "stations": ["f.en.verb-forms", "f.en.tense-basic", "f.en.passive"], "next_units": ["en/tense_voice"]},
+    {"name": "閱讀", "kind": "ladder", "optional": false, "stations": ["f.en.pronouns", "f.en.reference", "f.en.locate-detail"], "next_units": ["en/reading_detail"]},
+    {"name": "進階句型", "kind": "sample", "optional": true, "stations": ["f.en.noun-clause", "f.en.participle", "f.en.subjunctive"], "next_units": ["en/nonfinite", "en/comparison_subjunctive"]},
+    {"name": "讀懂整段", "kind": "sample", "optional": true, "stations": ["f.en.connectives", "f.en.main-idea", "f.en.inference"], "next_units": ["en/reading_main", "en/connectors"]}
+  ]
+}

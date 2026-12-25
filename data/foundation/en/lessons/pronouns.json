@@ -1,0 +1,620 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.pronouns",
+ "version": 1,
+ "goal": "選出 he、him、his 這類字的正確樣子",
+ "used_in": "寫翻譯不會重複名字；讀文章時，靠這些字追蹤「現在在說誰」。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "說過一次的人或東西，再說就換成代名詞，例如 Leo 換成 he。中文只有一個「他」，英文卻會**跟著位置換樣子**：放在動詞前面、動詞後面、名詞前面，樣子常常不同。"
+  },
+  {
+   "t": "table",
+   "caption": "同一個人，五種樣子",
+   "head": [
+    "做動作的人",
+    "動詞或介系詞後面",
+    "誰的（後面有名詞）",
+    "誰的東西（後面沒有名詞）",
+    "自己"
+   ],
+   "rows": [
+    [
+     "I",
+     "me",
+     "my",
+     "mine",
+     "myself"
+    ],
+    [
+     "you",
+     "you",
+     "your",
+     "yours",
+     "yourself"
+    ],
+    [
+     "he",
+     "him",
+     "his",
+     "his",
+     "himself"
+    ],
+    [
+     "she",
+     "her",
+     "her",
+     "hers",
+     "herself"
+    ],
+    [
+     "it",
+     "it",
+     "its",
+     "（很少用）",
+     "itself"
+    ],
+    [
+     "we",
+     "us",
+     "our",
+     "ours",
+     "ourselves"
+    ],
+    [
+     "they",
+     "them",
+     "their",
+     "theirs",
+     "themselves"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "選的時候問兩件事：**它代替誰？它站在哪裡？** 先決定是哪一列，再看位置決定是哪一欄。動詞前面用第一欄；動詞或介系詞後面用第二欄；後面緊跟著名詞，用第三欄；後面沒有名詞，用第四欄。"
+  },
+  {
+   "t": "think",
+   "q": "Mom gave Dad and ______ some cookies. 為什麼要用 me，不用 I？",
+   "a": "把 Dad and 蓋起來再讀：Mom gave **me** some cookies. 空格在動詞後面，是收到餅乾的人，所以用 me。兩個人並排時，一次只看一個就不會錯。"
+  },
+  {
+   "t": "text",
+   "md": "做動作的人和受到動作的人是同一個，才用「自己」那一欄：She looked at **herself** in the mirror. 另外，its 是「它的」，it’s 是 it is 的縮寫，兩個唸起來一樣，寫的時候不要混在一起。拿不定主意時，把 it’s 還原成 it is 讀一次，讀得通才用它。"
+  },
+  {
+   "t": "text",
+   "md": "還有一個小地方：someone、everyone、nobody 這些字，不管意思是一個人還是大家，文法上都當成一個，後面的動詞用單數。而 it 除了代替東西，也可以說天氣、時間和距離，例如 It is raining. 這時它沒有代替任何東西，只是幫句子補上主詞的位置。"
+  }
+ ],
+ "example": {
+  "problem": "選字：This is not my bag. ______ (My / Mine / Me) is blue.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "它代替「我的包包」",
+    "why": "說的是「我的東西」。"
+   },
+   {
+    "do": "看空格後面：是動詞 **is**，沒有名詞",
+    "why": "不能用後面一定要接名詞的 My。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "後面沒有名詞，用 **Mine**",
+    "why": "Mine 一個字就等於 my bag。"
+   }
+  ],
+  "answer": "Mine",
+  "check": "換回去讀：My bag is blue. 意思一樣。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：Emma and ______ (I / me) are in the same class."
+   },
+   {
+    "do": "把 Emma and 蓋起來，只看空格那個人"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "Emma and ______ are in the same class.",
+   "lang": "en",
+   "hints": [
+    "空格在動詞前面還是後面？",
+    "蓋掉 Emma and，只看一個人。",
+    "自己當主詞時，用哪一個樣子？"
+   ],
+   "steps": [
+    {
+     "do": "空格和 Emma 一起當主詞",
+     "why": "後面就是動詞 are。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "主詞的位置用 **I**",
+     "why": "兩個人並排也不改變。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "I",
+     "note": "在動詞 are 前面，是主詞。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "me",
+     "note": "me 放在動詞或介系詞後面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "my",
+     "note": "my 後面要接名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "mine",
+     "note": "mine 是「我的東西」，不是人。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "A"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "Me and my brother went fishing.",
+   "where": "說話時常把「我」放最前面，忘了它是主詞",
+   "right": "My brother and I went fishing.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "The dog hurt it’s leg.",
+   "where": "it’s 是 it is，讀成「那隻狗傷了它是腿」就不通",
+   "right": "The dog hurt its leg.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "That red bike is her.",
+   "where": "後面沒有名詞，要用「她的東西」",
+   "right": "That red bike is hers.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "先問代替誰，再看站在哪裡：動詞前、動詞後、名詞前、後面沒名詞。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "Mr. Chen teaches math. We like ______ very much.",
+   "lang": "en",
+   "hints": [
+    "它代替誰？",
+    "空格在動詞 like 的後面。",
+    "一個男生，站在動詞後面，用哪一個樣子？"
+   ],
+   "steps": [
+    {
+     "do": "代替 Mr. Chen，一個男生",
+     "why": "先決定是哪一列。"
+    },
+    {
+     "do": "在動詞後面，用 **him**",
+     "why": "主詞才用 he。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "he",
+     "note": "he 要放在動詞前面當主詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "his",
+     "note": "his 是「他的」或「他的東西」；這裡喜歡的是老師這個人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "them",
+     "note": "Mr. Chen 是一個人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "him",
+     "note": "在動詞 like 後面，代替 Mr. Chen。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "The students put ______ bags on the floor.",
+   "lang": "en",
+   "hints": [
+    "空格後面是什麼字？",
+    "後面有名詞 bags，要說「誰的」。",
+    "the students 是一群人。"
+   ],
+   "steps": [
+    {
+     "do": "代替 the students，是一群人",
+     "why": "用「他們」那一列。"
+    },
+    {
+     "do": "後面緊接名詞，用 **their**",
+     "why": "「誰的」放在名詞前面。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "their",
+     "note": "後面有名詞 bags，說「他們的」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "they",
+     "note": "they 不能直接放在名詞前面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "them",
+     "note": "them 後面不接名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "theirs",
+     "note": "theirs 後面不再放名詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "Your phone is on the table, but I can’t find ______.",
+   "lang": "en",
+   "hints": [
+    "我找不到的是什麼？",
+    "空格後面沒有名詞了。",
+    "一個字就要等於 my phone。"
+   ],
+   "steps": [
+    {
+     "do": "找不到的是「我的手機」",
+     "why": "和前面的 Your phone 對比。"
+    },
+    {
+     "do": "後面沒有名詞，用 **mine**",
+     "why": "一個字代替 my phone。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "my",
+     "note": "my 後面一定要有名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "me",
+     "note": "意思變成找不到我自己。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "mine",
+     "note": "等於 my phone，後面沒有名詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "myself",
+     "note": "找的是手機，不是自己。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nThe cat is washing it’s face.",
+   "lang": "en",
+   "hints": [
+    "把 it’s 還原成兩個字再讀一次。",
+    "it’s 等於 it is，放在 face 前面讀得通嗎？",
+    "說「它的」時，不需要那個撇號。"
+   ],
+   "steps": [
+    {
+     "do": "it’s 是 it is",
+     "why": "「正在洗它是臉」不通。"
+    },
+    {
+     "do": "說「它的」寫 its：**The cat is washing its face.**",
+     "why": "這個字沒有撇號。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "The cat is washing its face."
+   ],
+   "traps": [
+    {
+     "value": "The cat is washing it face.",
+     "note": "名詞 face 前面要用「它的」，it 沒有「的」。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "The cat is washing its’ face.",
+     "note": "沒有 its’ 這種寫法。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "The cat is washing his’ face.",
+     "note": "his 後面不加撇號。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "找出每一句的「我」或「我們」站在哪裡。",
+    "在動詞前面和在介系詞後面，樣子不同。",
+    "把 my parents and 蓋起來，再讀一次。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 My parents and，剩下 me live",
+     "why": "主詞不能用 me。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "**My parents and me live in Tainan.** 有錯",
+     "why": "改成 I。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "My parents and I live in Tainan.",
+     "note": "I 在動詞前面當主詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "My parents and me live in Tainan.",
+     "note": "在 live 前面當主詞，要用 I。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Grandma lives with my parents and me.",
+     "note": "me 在介系詞 with 後面，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Grandma often tells us stories.",
+     "note": "us 在動詞 tells 後面，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-self",
+   "stem": "No one helped the boy. He built the boat by ______.",
+   "lang": "en",
+   "hints": [
+    "第一句說沒有人幫忙。",
+    "船是誰一個人做出來的？",
+    "做動作的人和 by 後面的人是同一個。"
+   ],
+   "steps": [
+    {
+     "do": "No one helped：他靠自己",
+     "why": "線索在前一句。"
+    },
+    {
+     "do": "同一個人，用 **himself**",
+     "why": "by 加「自己」表示獨自完成。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "him",
+     "note": "by him 變成「在他旁邊」或「由另一個人」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "his",
+     "note": "by his 變成「在他的東西旁邊」，前面沒有提到這樣東西。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "itself",
+     "note": "蓋船的是男孩，不是船。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "himself",
+     "note": "by himself 是「靠自己」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "Kevin’s bike is old, but his sister’s is new. ______ has a basket, and his does not.",
+   "lang": "en",
+   "hints": [
+    "有籃子的是什麼東西？誰的？",
+    "後半句的 his 等於 his bike，前半句要說另一臺。",
+    "空格後面是動詞 has，沒有名詞。"
+   ],
+   "steps": [
+    {
+     "do": "前後對比兩臺腳踏車：一臺是他的，另一臺是他妹妹的",
+     "why": "and his does not 說的是他的那一臺。"
+    },
+    {
+     "do": "後面沒有名詞，用 **Hers**",
+     "why": "等於 his sister’s bike。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Hers",
+     "note": "等於 his sister’s bike，後面沒有名詞。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Her",
+     "note": "Her 後面要接名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "She",
+     "note": "有籃子的是腳踏車，不是人。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "Its",
+     "note": "Its 後面要接名詞，而且說不出是誰的車。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "先找動詞，再看代名詞在它前面還是後面。",
+    "兩個人並排時，蓋掉另一個人的名字。",
+    "asked I to clean 讀得通嗎？"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 Amy and，剩下 asked I",
+     "why": "動詞後面不能用 I。"
+    },
+    {
+     "do": "**The teacher asked Amy and I to clean the board.** 有錯",
+     "why": "改成 Amy and me。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Amy and I cleaned the board.",
+     "note": "在動詞前面當主詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The teacher asked her to clean the board.",
+     "note": "her 在 asked 後面，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The teacher asked Amy and I to clean the board.",
+     "note": "asked 後面是被要求的人，要用 me。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The teacher cleaned the board herself.",
+     "note": "herself 說老師親自擦，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "fill-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "cc5a7d124e8f63e4"
+ }
+}

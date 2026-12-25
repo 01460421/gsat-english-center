@@ -1,0 +1,580 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.subjunctive",
+ "version": 1,
+ "goal": "用往前退一步的動詞，說出和事實相反的事",
+ "used_in": "閱讀裡的「要是當時……」、作文的感想，以及翻譯的「如果……就好了」。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "「如果我是你」：我不可能是你。說這種**和事實相反**的事，英文會把動詞的時間往前退一步，讓人一聽就知道「這不是真的」。所以 If I **were** you 的 were 不是在說過去，是在說「假的」。"
+  },
+  {
+   "t": "table",
+   "caption": "先看事實在什麼時候，再退一步",
+   "head": [
+    "事實的時間",
+    "if 這一邊",
+    "結果這一邊"
+   ],
+   "rows": [
+    [
+     "現在不是這樣",
+     "過去式；be 用 **were**（口語也聽得到 was）",
+     "**would** 加原形"
+    ],
+    [
+     "過去不是這樣",
+     "**had** 加過去分詞",
+     "**would have** 加過去分詞"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "例如現在沒有錢：If I **had** money, I **would buy** it. 事情在過去，昨天沒有錢，就再退一步：If I **had had** money yesterday, I **would have bought** it. 兩個 had 沒有寫錯，第一個是幫手，第二個是「有」的過去分詞。"
+  },
+  {
+   "t": "think",
+   "q": "If it rains tomorrow, … 和 If it rained tomorrow, … 差在哪裡？",
+   "a": "第一句覺得真的可能下雨，只是還不知道。第二句覺得幾乎不會下，只是想像一下。動詞退一步，表示說話的人認為**不太可能是真的**。"
+  },
+  {
+   "t": "text",
+   "md": "I wish 後面也一樣要退：現在的遺憾用過去式，I wish I **knew** the answer.（其實不知道）；過去的遺憾用 had，I wish I **had studied** harder.（其實沒有用功）。中文都翻成「真希望」「要是……就好了」，時間要自己從上下文看出來。"
+  },
+  {
+   "t": "text",
+   "md": "做題分三步：先寫下**事實**是什麼；再看事實在現在還是過去；最後把動詞退一步。would 只放在結果那一邊，不放在 if 後面。結果只是「可能」或「就能」時，would 可以換成 might 或 could。如果事情真的可能發生，就回到一般的條件句，不必退。讀文章時反過來用：看到 If he had known，就知道事實是「他當時不知道」。"
+  }
+ ],
+ "example": {
+  "problem": "事實：Emma 昨天沒有帶傘，所以淋濕了。完成句子：If Emma ______ (bring) an umbrella yesterday, she ______ (not get) wet.",
+  "lang": null,
+  "steps": [
+   {
+    "do": "事實在**過去**：yesterday",
+    "why": "要和過去相反，退到 had。",
+    "skill": "f.en.tense-perfect"
+   },
+   {
+    "do": "if 這一邊：**had brought**",
+    "why": "bring 的過去分詞是 brought。",
+    "skill": "f.en.verb-forms"
+   },
+   {
+    "do": "結果這一邊：**would not have gotten**",
+    "why": "would have 加過去分詞；not 放在 would 後面。寫 got 也可以。"
+   }
+  ],
+  "answer": "had brought, would not have gotten",
+  "check": "翻回中文：要是她昨天有帶傘，就不會淋濕了。事實正好相反。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "事實：我現在不會開車。句子：If I ______ (can) drive, I would take you to the airport."
+   },
+   {
+    "do": "事實在現在，動詞往前退一步，用過去式"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "事實：我現在不會開車。\n\n用 can 的正確形式填空：\n\nIf I ______ drive, I would take you to the airport.",
+   "hints": [
+    "事實說的是現在，還是過去？",
+    "往前退一步，用過去的樣子。",
+    "can 的過去式是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "事實在現在：不會開車",
+     "why": "和現在相反。"
+    },
+    {
+     "do": "can 退一步變成 **could**",
+     "why": "結果那邊已經有 would。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "could"
+   ],
+   "traps": [
+    {
+     "value": "can",
+     "note": "沒有退一步；事實是不會開車。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "value": "would",
+     "note": "would 放在結果那一邊，if 這一邊要說「會」。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "had can",
+     "note": "說的是現在，退一步就好；而且沒有這種寫法。",
+     "mistake": "grammar"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "If I would have time, I would help you.",
+   "where": "兩邊都放 would；would 只在結果那一邊",
+   "right": "If I had time, I would help you.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "I wish I can fly.",
+   "where": "真希望的事不是真的，動詞要退一步",
+   "right": "I wish I could fly.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "If he knew it yesterday, he would have told me.",
+   "where": "事情在過去，只退了一步",
+   "right": "If he had known it yesterday, he would have told me.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "先寫下事實和它的時間，動詞再往前退一步；would 只放在結果那一邊。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "說話的人不是醫生。\n\nIf I ______ a doctor, I would know what to do.",
+   "hints": [
+    "事實是什麼？說的是現在還是過去？",
+    "要和現在的事實相反，動詞往前退一步。",
+    "在這種句子裡，be 不管主詞是誰，都用同一個樣子。"
+   ],
+   "steps": [
+    {
+     "do": "事實：我現在不是醫生",
+     "why": "和現在相反。"
+    },
+    {
+     "do": "be 退一步，用 **were**",
+     "why": "主詞是 I 也一樣。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "am",
+     "note": "沒有退一步，變成說自己真的可能是醫生。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "key": "B",
+     "text": "will be",
+     "note": "if 後面不放 will，也看不出是假的。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "key": "C",
+     "text": "were",
+     "note": "和現在的事實相反，be 用 were。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "would be",
+     "note": "would 放在結果那一邊。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "read-fact",
+   "stem": "I wish my room were bigger.\n\n從這一句可以知道什麼事實？",
+   "hints": [
+    "wish 說的是真的，還是希望？",
+    "希望變大，表示現在怎麼樣？",
+    "were 是退一步的寫法，時間要看成現在。"
+   ],
+   "steps": [
+    {
+     "do": "wish 後面說的是和事實相反的事",
+     "why": "were 退了一步，說的是現在。"
+    },
+    {
+     "do": "所以事實是**我的房間現在不夠大。**",
+     "why": "反過來讀就是事實。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "我的房間現在不夠大。",
+     "note": "wish 說的和事實相反。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "我的房間以前很大。",
+     "note": "were 在這裡不是在說過去。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "我的房間很快就會變大。",
+     "note": "只是希望，沒有說會發生。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "我的房間已經夠大了。",
+     "note": "夠大就不會這樣希望。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "He missed the train because he got up late.\n\nIf he ______ up earlier, he would have caught the train.",
+   "lang": "en",
+   "hints": [
+    "沒趕上車是什麼時候的事？",
+    "看結果那一邊：would have caught。",
+    "和過去的事實相反，要退到最前面的那一步。"
+   ],
+   "steps": [
+    {
+     "do": "事實在過去：他晚起、沒趕上",
+     "why": "結果用了 would have。"
+    },
+    {
+     "do": "if 這一邊用 had 加過去分詞：**had gotten**",
+     "why": "兩邊要配成一對。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "got",
+     "note": "只退了一步，那是和現在相反。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "would have gotten",
+     "note": "would have 放在結果那一邊。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "has gotten",
+     "note": "說的是假設，不是到現在為止的事實。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-perfect"
+    },
+    {
+     "key": "D",
+     "text": "had gotten",
+     "note": "事情在過去，用 had 加過去分詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "事實：我沒有她的電話。這一句有一個錯，請寫出正確的整句：\n\nIf I would have her number, I would call her.",
+   "hints": [
+    "看 would 出現在哪幾個地方。",
+    "would 只能放在其中一邊。",
+    "現在沒有，動詞要退一步：have 變成什麼？"
+   ],
+   "steps": [
+    {
+     "do": "would 只放結果那一邊",
+     "why": "if 後面不放。"
+    },
+    {
+     "do": "have 退一步是 had：**If I had her number, I would call her.**",
+     "why": "事實在現在。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "If I had her number, I would call her.",
+    "If I had her number I would call her.",
+    "I would call her if I had her number."
+   ],
+   "traps": [
+    {
+     "value": "If I have her number, I will call her.",
+     "note": "變成真的可能有電話；事實是沒有。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "value": "If I had her number, I will call her.",
+     "note": "結果那一邊也要用 would。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "If I had had her number, I would call her.",
+     "note": "說的是現在沒有，退一步就好。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "read-fact",
+   "stem": "If the driver had been more careful, the accident would not have happened.\n\n哪一個是事實？",
+   "hints": [
+    "had been 和 would not have happened 說的是真的嗎？",
+    "兩邊都要反過來，才是事實。",
+    "「沒有發生」反過來是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "had been more careful → 其實不夠小心",
+     "why": "反過來讀。"
+    },
+    {
+     "do": "would not have happened → 其實發生了，所以是**駕駛不夠小心，車禍發生了。**",
+     "why": "兩邊都反過來。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "駕駛很小心，沒有發生車禍。",
+     "note": "把假設當成事實讀了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "駕駛不夠小心，車禍發生了。",
+     "note": "兩邊都和過去的事實相反。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "駕駛很小心，還是發生了車禍。",
+     "note": "只反過來一半。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "車禍還沒發生，要提醒駕駛小心。",
+     "note": "had been 和 would have 說的是過去。",
+     "mistake": "misread",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "My keys fell out of my coat last night, and I never found them. I wish I ______ them at home.",
+   "lang": "en",
+   "hints": [
+    "希望的是哪個時候的事？",
+    "看 last night。",
+    "I wish 說過去的遺憾，要用哪一個幫手？"
+   ],
+   "steps": [
+    {
+     "do": "last night：過去的遺憾",
+     "why": "事實是昨晚把鑰匙帶出門了。"
+    },
+    {
+     "do": "wish 後面用 had 加過去分詞：**had left**",
+     "why": "比過去再退一步。",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "left",
+     "note": "說的是昨晚，只退一步不夠。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "would leave",
+     "note": "說的不是以後的希望。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "had left",
+     "note": "昨晚的事，用 had 加過去分詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "leave",
+     "note": "I wish 後面說和事實相反的事，不用現在式。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-real",
+   "stem": "天氣預報說明天有八成的機會下雪。哪一句最合適？",
+   "lang": "en",
+   "hints": [
+    "八成的機會，是真的可能，還是幾乎不可能？",
+    "真的可能發生的事，動詞要不要退一步？",
+    "條件用現在式，結果用 will。"
+   ],
+   "steps": [
+    {
+     "do": "八成：真的可能發生",
+     "why": "不是和事實相反。"
+    },
+    {
+     "do": "不退一步：**If it snows tomorrow, the school will be closed.**",
+     "why": "回到一般條件句。",
+     "skill": "f.en.conditional-real"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "If it had snowed tomorrow, the school would have been closed.",
+     "note": "had 加過去分詞說的是過去，不配 tomorrow。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "If it snowed yesterday, the school will be closed.",
+     "note": "說的是明天，不是昨天。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "If it snows tomorrow, the school would have closed.",
+     "note": "前後兩邊沒有配成一對。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    },
+    {
+     "key": "D",
+     "text": "If it snows tomorrow, the school will be closed.",
+     "note": "真的可能發生，用一般的條件句。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "Without your help, we ______ the work last week. Thank you again!",
+   "lang": "en",
+   "hints": [
+    "最後一句在道謝，工作有沒有完成？",
+    "Without your help 藏著一個 if。",
+    "last week 是過去，結果那一邊要用哪一種？"
+   ],
+   "steps": [
+    {
+     "do": "事實：你幫了忙，上星期完成了",
+     "why": "假設要反過來說。"
+    },
+    {
+     "do": "過去的結果用 would have 加過去分詞：**would not have finished**",
+     "why": "Without 代替了 if 那一邊。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "did not finish",
+     "note": "事實是完成了，還在道謝。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "would not have finished",
+     "note": "Without your help 等於「要是沒有你幫忙」，和過去相反。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "would not finish",
+     "note": "last week 是過去，要用 would have。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "will not have finished",
+     "note": "will 不說和事實相反的事。",
+     "mistake": "grammar",
+     "skill": "f.en.conditional-real"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "fill-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "c06c8ccb8624f2c8"
+ }
+}

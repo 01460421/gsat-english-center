@@ -1,0 +1,596 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.tense-perfect",
+ "version": 1,
+ "goal": "分清楚該用完成式還是過去式",
+ "used_in": "讀新聞、寫「已經、曾經、從……到現在」的翻譯時常用。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "過去式只說「那時候發生了」；完成式要說的是**過去的事和現在（或另一個時間點）有關係**。I lost my key. 只說弄丟過；I have lost my key. 是在說：到現在還沒找到，所以我進不了門。"
+  },
+  {
+   "t": "table",
+   "caption": "看線索選寫法",
+   "head": [
+    "想說的事",
+    "線索",
+    "寫法"
+   ],
+   "rows": [
+    [
+     "過去某個時間點",
+     "yesterday, in 2010, ago",
+     "過去式 **lost**"
+    ],
+    [
+     "從過去一直到現在",
+     "for, since, so far",
+     "have / has 加過去分詞"
+    ],
+    [
+     "到現在為止有沒有做過",
+     "already, yet, ever, never",
+     "have / has 加過去分詞"
+    ],
+    [
+     "比另一件過去的事更早",
+     "by the time, before 加過去式",
+     "**had** 加過去分詞"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "for 後面說**多久**，例如 for three years；since 後面說**從什麼時候開始**，例如 since 2020。這兩個最容易混在一起。想成中文就清楚了：for 是「已經三年」，since 是「從二〇二〇年起」。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼不能說 I have seen him yesterday？",
+   "a": "yesterday 指定了一個已經結束的時間點，要用過去式 I saw him yesterday. 完成式說的是「到現在為止」，不能再指定過去的某一刻。"
+  },
+  {
+   "t": "text",
+   "md": "兩件事都在過去時，要分先後。When we arrived, the movie **had started**. 電影先開始，我們後到；更早的那一件用 had 加過去分詞。如果句子已經用 before、after 說清楚先後，兩件都用過去式也常見，但看到 by the time，更早的那一件通常要用 had。"
+  },
+  {
+   "t": "text",
+   "md": "has 和 have 跟著主詞走，had 則都一樣。後面永遠是過去分詞，不是過去式。寫之前可以問自己：這句話想讓人知道「那時候」的事，還是「到現在」的情況？答案是前者，用過去式就好，不必因為中文有「了」就用完成式。\n\n還有一組要分清楚：She **has been to** Japan. 是去過、已經回來；She **has gone to** Japan. 是去了、人還在那裡。"
+  }
+ ],
+ "example": {
+  "problem": "用 live 的正確形式填空：They ______ in this village since 1998, and they still love it.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找線索：**since 1998**，後面又說 still love it",
+    "why": "從 1998 年開始，到現在還沒停。"
+   },
+   {
+    "do": "從過去到現在，用 have 加過去分詞",
+    "why": "只用過去式 lived，意思會變成現在已經不住了。"
+   },
+   {
+    "do": "主詞 They，用 **have lived**",
+    "why": "have 跟著主詞。",
+    "skill": "f.en.verb-forms"
+   }
+  ],
+  "answer": "have lived",
+  "check": "翻回中文：他們**從一九九八年就住在**這個村子，現在仍然喜歡它。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：My sister ______ (finish) her report two hours ago."
+   },
+   {
+    "do": "線索是 two hours ago，是過去的一個時間點"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "My sister ______ her report two hours ago.",
+   "lang": "en",
+   "hints": [
+    "ago 說的是過去的一個時間點。",
+    "指定了時間點，就只說「那時候發生了」。",
+    "動詞自己變，不用幫手。"
+   ],
+   "steps": [
+    {
+     "do": "two hours ago 是已經過去的時間點",
+     "why": "不是「到現在為止」。"
+    },
+    {
+     "do": "用過去式 **finished**",
+     "why": "完成式不和 ago 一起用。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "has finished",
+     "note": "指定了過去的時間點，就不用完成式。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "had finished",
+     "note": "沒有另一件更晚的過去事件可以比較。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "finished",
+     "note": "two hours ago 指定了過去的時間點，用過去式。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "finishes",
+     "note": "兩小時前不是現在的習慣。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I have met her last year.",
+   "where": "覺得「已經見過」就用完成式，忘了有 last year",
+   "right": "I met her last year.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "She has been sick since three days.",
+   "where": "since 後面放了「多久」；since 要接開始的時間",
+   "right": "She has been sick for three days.",
+   "mistake": "word_meaning",
+   "skill": "f.en.prepositions"
+  },
+  {
+   "wrong": "We have went there twice.",
+   "where": "have 後面放了過去式",
+   "right": "We have gone there twice.",
+   "mistake": "grammar",
+   "skill": "f.en.verb-forms"
+  }
+ ],
+ "recall": "有指定過去的時間點用過去式；到現在為止用 have；比另一件過去的事更早用 had。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "We have known each other ______ ten years.",
+   "lang": "en",
+   "hints": [
+    "空格後面說的是「多久」還是「從何時開始」？",
+    "ten years 是一段長度。",
+    "中文是「已經十年了」。"
+   ],
+   "steps": [
+    {
+     "do": "ten years 是一段時間的長度",
+     "why": "不是開始的那一刻。"
+    },
+    {
+     "do": "說多久，用 **for**",
+     "why": "since 要接開始的時間。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "since",
+     "note": "since 後面要接開始的時間，例如 2015。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "for",
+     "note": "ten years 說的是多久。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "ago",
+     "note": "ago 放在時間後面，而且配過去式。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "in",
+     "note": "「認識十年」說的是持續多久，不是在十年之內。",
+     "mistake": "word_meaning",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "It has rained every day ______ last Friday.",
+   "lang": "en",
+   "hints": [
+    "last Friday 是一段長度，還是開始的時間？",
+    "從上週五開始，一直下到現在。",
+    "說「從……起」用哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "last Friday 是開始的那一天",
+     "why": "has rained 表示一直到現在。"
+    },
+    {
+     "do": "說從何時開始，用 **since**",
+     "why": "for 接的是長度。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "for",
+     "note": "for 後面要接多久，例如 five days。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "ago",
+     "note": "ago 放在時間後面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "during",
+     "note": "during 後面接一段期間，last Friday 是開始的那一天。",
+     "mistake": "word_meaning",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "key": "D",
+     "text": "since",
+     "note": "last Friday 是開始的時間。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "The train ______ by the time we got to the station, so we had to wait for the next one.",
+   "lang": "en",
+   "hints": [
+    "兩件事：車開走、我們到車站。哪一件先？",
+    "後半句說要等下一班。",
+    "過去的事裡更早的那一件，要用什麼幫手？"
+   ],
+   "steps": [
+    {
+     "do": "要等下一班，表示車先開走",
+     "why": "先後從意思判斷。"
+    },
+    {
+     "do": "比 got 更早，用 **had left**",
+     "why": "had 加過去分詞。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "has left",
+     "note": "整句都在過去，不是到現在為止。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "leaves",
+     "note": "我們到車站是過去的事。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "C",
+     "text": "had left",
+     "note": "車先開走，我們後到。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "will leave",
+     "note": "車已經開走了，才要等下一班。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-meaning",
+   "stem": "「She has gone to Japan.」和「She went to Japan last year.」哪一個說法正確？",
+   "hints": [
+    "完成式說的事和哪個時間有關？",
+    "看哪一句指定了過去的時間。",
+    "「去了」和「去年去過」，哪一個會讓你覺得她現在不在這裡？"
+   ],
+   "steps": [
+    {
+     "do": "has gone：去了，還沒回來",
+     "why": "和現在有關。"
+    },
+    {
+     "do": "last year 指定去年，不管現在，所以**第一句說她現在還在日本或在路上；第二句只說去年去過。**",
+     "why": "過去式只說那時候。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "第一句說她現在還在日本或在路上；第二句只說去年去過。",
+     "note": "has gone 和現在有關；last year 指定過去的時間。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "兩句都說她現在人在日本。",
+     "note": "第二句沒有說現在在哪裡。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "第一句說她去年去的。",
+     "note": "第一句沒有說是什麼時候。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "兩句意思一樣，只是寫法不同。",
+     "note": "完成式會牽到現在，過去式不會。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nI have finished the book last night.",
+   "lang": "en",
+   "hints": [
+    "先找時間線索。",
+    "last night 是已經結束的時間點。",
+    "指定了時間點，還能用「到現在為止」的寫法嗎？"
+   ],
+   "steps": [
+    {
+     "do": "last night 是過去的時間點",
+     "why": "不能和 have 一起用。"
+    },
+    {
+     "do": "改成過去式：**I finished the book last night.**",
+     "why": "拿掉 have 就好。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "I finished the book last night."
+   ],
+   "traps": [
+    {
+     "value": "I had finished the book last night.",
+     "note": "沒有另一件更晚的過去事件，不需要 had。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "I have finish the book last night.",
+     "note": "問題不在過去分詞；last night 指定了過去的時間。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "I finish the book last night.",
+     "note": "last night 已經過去，動詞要變。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "So far this year, the zoo ______ more than half a million visitors.",
+   "lang": "en",
+   "hints": [
+    "So far 是什麼意思？",
+    "今年還沒過完，從年初算到現在。",
+    "主詞 the zoo 是一個，幫手要用哪一個樣子？"
+   ],
+   "steps": [
+    {
+     "do": "So far this year：到現在為止",
+     "why": "不是過去的某一刻。"
+    },
+    {
+     "do": "主詞單數，用 **has welcomed**",
+     "why": "幫手跟著主詞。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "has welcomed",
+     "note": "So far this year 是到現在為止。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "welcomed",
+     "note": "今年還沒結束，說的是到現在為止。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "had welcomed",
+     "note": "沒有另一件過去的事可以比較。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "have welcomed",
+     "note": "主詞 the zoo 是單數。",
+     "mistake": "grammar",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-order",
+   "stem": "When Emma opened her bag, she realized that she had left her keys at school.\n\n三件事的先後是？",
+   "hints": [
+    "不要照句子的順序排。",
+    "哪一個動詞前面有 had？",
+    "有 had 的那一件比其他過去的事更早。"
+   ],
+   "steps": [
+    {
+     "do": "had left 最早",
+     "why": "比 opened 和 realized 都早。"
+    },
+    {
+     "do": "打開之後才發現，所以是**把鑰匙留在學校 → 打開包包 → 發現**",
+     "why": "When 接的兩件事緊接著發生。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "打開包包 → 把鑰匙留在學校 → 發現",
+     "note": "看句子順序排；had left 表示更早。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "打開包包 → 發現 → 把鑰匙留在學校",
+     "note": "發現時鑰匙已經留在學校了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "把鑰匙留在學校 → 打開包包 → 發現",
+     "note": "had left 比打開包包更早。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "把鑰匙留在學校 → 發現 → 打開包包",
+     "note": "打開包包時才發現。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句的時間線索和動詞配不配。",
+    "in 1995 和 since 1995 差在哪裡？",
+    "哪一句指定了時間點，卻用了「到現在為止」的寫法？"
+   ],
+   "steps": [
+    {
+     "do": "in 1995 是一個時間點；since 1995 是從那時到現在",
+     "why": "一字之差，寫法不同。"
+    },
+    {
+     "do": "**My grandfather has died in 1995.** 配錯了",
+     "why": "改成 died。",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "My grandfather died in 1995.",
+     "note": "指定時間點，用過去式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "My grandfather had died before I was born.",
+     "note": "比我出生更早，用 had，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "My grandfather has lived here since 1995.",
+     "note": "從 1995 年到現在，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "My grandfather has died in 1995.",
+     "note": "in 1995 是過去的時間點，要用 died。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "fill-form",
+  "pick-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "31dce749725b18c6"
+ }
+}

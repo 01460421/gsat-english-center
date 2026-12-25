@@ -20,8 +20,9 @@ import { calloutCls } from '../../../components/ui/Card';
 import { Disclosure } from '../../../components/ui/Disclosure';
 import { OptionList, OptionRow, type OptionResult } from '../../../components/ui/OptionRow';
 import { useAttemptSelector, useAttemptStore, useQuestionState } from '../../exams/AttemptContext';
+import { ItemHint } from '../../foundation/hints';
 import { FigureFrame, ZoomButton } from '../../social/components/Media';
-import { itemName, itemOrigin } from '../sets';
+import { itemName, itemOrigin, placeOf } from '../sets';
 import { neededSiblings } from '../siblings';
 import { SolutionView } from '../solutions';
 import { ScienceFigureView, withPlainAlt } from './Media';
@@ -86,6 +87,7 @@ function Option({ item, letter, name, locked, showFeedback }: { item: ScienceIte
 
 function Feedback({ item }: { item: ScienceItem }) {
   const answer = useAttemptSelector((s) => s.answers[item.label]);
+  const [paper, label] = placeOf(useAttemptSelector((s) => s.examId), item.label);
   const outcome = gradeScienceItem(item, answer);
   const rate = scienceCorrectRate(item);
   const units = item.tags.units.map((u) => SCIENCE_UNIT_LABELS[u] ?? u).join('、');
@@ -109,6 +111,7 @@ function Feedback({ item }: { item: ScienceItem }) {
         {rate !== null && <span className="tabular-nums">{item.type === 'multi' ? '全國得分率' : '全國答對率'} {Math.round(rate * 100)}%（官方統計）・</span>}
         {item.level && (rate === null ? `難度 ${item.level}（本站估計）・` : `${item.level}・`)}主題：{units}
       </p>
+      {outcome.kind === 'auto' && (outcome.status === 'wrong' || outcome.status === 'partial') && <ItemHint paper={paper} label={label} anchor={scienceItemAnchorId(item.label)} />}
     </div>
   );
 }

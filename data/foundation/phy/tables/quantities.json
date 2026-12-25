@@ -1,0 +1,32 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "quantities",
+  "rev": 1,
+  "note": "dim 是 kg、m、s、A 的次方；def 用別的量寫出定義，檢查程式只用 def 重算，兩邊不同就會被抓到。同樣單位的量（衝量與動量、力矩與功）只收一個，避免兩個答案都對。",
+  "rows": [
+    {"id": "mass", "name": "質量", "v": "m", "unit": "kg", "dim": [1, 0, 0, 0], "def": null, "how": "質量的單位就是公斤。", "src": [0]},
+    {"id": "length", "name": "長度", "v": "d", "unit": "m", "dim": [0, 1, 0, 0], "def": null, "how": "長度的單位就是公尺。", "src": [0]},
+    {"id": "time", "name": "時間", "v": "t", "unit": "s", "dim": [0, 0, 1, 0], "def": null, "how": "時間的單位就是秒。", "src": [0]},
+    {"id": "current", "name": "電流", "v": "I", "unit": "A", "dim": [0, 0, 0, 1], "def": null, "how": "電流的單位就是安培。", "src": [0]},
+    {"id": "area", "name": "面積", "v": "S", "unit": null, "dim": [0, 2, 0, 0], "def": "length*length", "how": "面積是長度乘以長度，所以是公尺的平方。", "src": [0]},
+    {"id": "volume", "name": "體積", "v": "V", "unit": null, "dim": [0, 3, 0, 0], "def": "length*length*length", "how": "體積是三個長度相乘，所以是公尺的三次方。", "src": [0]},
+    {"id": "speed", "name": "速度", "v": "v", "unit": null, "dim": [0, 1, -1, 0], "def": "length/time", "how": "速度是長度除以時間，所以是公尺除以秒。", "src": [0]},
+    {"id": "accel", "name": "加速度", "v": "a", "unit": null, "dim": [0, 1, -2, 0], "def": "speed/time", "how": "加速度是速度的改變除以時間，所以要再除以一次秒。", "src": [0]},
+    {"id": "frequency", "name": "頻率", "v": "f", "unit": "Hz", "dim": [0, 0, -1, 0], "def": "1/time", "how": "頻率是每秒幾次，所以是 1 除以秒。", "src": [0]},
+    {"id": "density", "name": "密度", "v": "\\rho", "unit": null, "dim": [1, -3, 0, 0], "def": "mass/volume", "how": "密度是質量除以體積，所以是公斤除以公尺的三次方。", "src": [0]},
+    {"id": "force", "name": "力", "v": "F", "unit": "N", "dim": [1, 1, -2, 0], "def": "mass*accel", "how": "力等於質量乘以加速度，所以是公斤乘以公尺，再除以秒的平方。", "src": [0]},
+    {"id": "pressure", "name": "壓力（每單位面積受的力）", "v": "P", "unit": "Pa", "dim": [1, -1, -2, 0], "def": "force/area", "how": "壓力是力除以面積，所以力的單位要再除以公尺的平方。", "src": [0]},
+    {"id": "work", "name": "功或能量", "v": "W", "unit": "J", "dim": [1, 2, -2, 0], "def": "force*length", "how": "功是力乘以距離，所以力的單位要再乘以公尺。", "src": [0]},
+    {"id": "power", "name": "功率", "v": "P", "unit": "W", "dim": [1, 2, -3, 0], "def": "work/time", "how": "功率是每秒作多少功，所以功的單位要再除以秒。", "src": [0]},
+    {"id": "momentum", "name": "動量", "v": "p", "unit": null, "dim": [1, 1, -1, 0], "def": "mass*speed", "how": "動量是質量乘以速度，所以是公斤乘以公尺，再除以秒。", "src": [1]},
+    {"id": "spring", "name": "彈簧的力常數", "v": "k_s", "unit": "N/m", "dim": [1, 0, -2, 0], "def": "force/length", "how": "力常數是每伸長 1 公尺需要多少力，所以力的單位要除以公尺，公尺剛好約掉。", "src": [1]},
+    {"id": "charge", "name": "電量", "v": "Q", "unit": "C", "dim": [0, 0, 1, 1], "def": "current*time", "how": "電量是電流乘以時間，所以是安培乘以秒。", "src": [0]},
+    {"id": "voltage", "name": "電壓", "v": "U", "unit": "V", "dim": [1, 2, -3, -1], "def": "work/charge", "how": "電壓是每 1 庫侖的電量得到多少能量，所以功的單位要除以安培乘以秒。", "src": [0]},
+    {"id": "resistance", "name": "電阻", "v": "R", "unit": "\\Omega", "dim": [1, 2, -3, -2], "def": "voltage/current", "how": "電阻是電壓除以電流，所以電壓的單位要再除以一次安培。", "src": [0]}
+  ],
+  "sources": [
+    {"title": "NIST Guide to the SI, Chapter 4（SI 基本單位與導出單位對照）", "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes", "checked_at": "2026-12-24"},
+    {"title": "OpenStax University Physics Volume 1, 1.4 Dimensional Analysis（因次規則；動量與力常數由定義推得）", "url": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis", "checked_at": "2026-12-24"}
+  ],
+  "verification": {"author": "內容作者 P", "solver": "內容審查 Q", "solved_at": "2026-12-24", "open": [], "sha": "e39e1fc556d6a36d"}
+}

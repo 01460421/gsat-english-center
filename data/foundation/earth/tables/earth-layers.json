@@ -1,0 +1,175 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "earth-layers",
+ "rev": 1,
+ "note": "每一列是一層的線索。深度與厚度是概數。",
+ "rows": [
+  {
+   "id": "crust-1",
+   "cat": "crust",
+   "text": "最外面、也是最薄的一層",
+   "why": "海洋底下約 5 公里，大陸底下約 30 公里。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "crust-2",
+   "cat": "crust",
+   "text": "海洋底下只有大約 5 公里厚的那一層",
+   "why": "大陸底下比較厚，平均約 30 公里。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "crust-3",
+   "cat": "crust",
+   "text": "我們可以直接敲到、採到岩石的那一層",
+   "why": "人類鑽井還沒有鑽穿它。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "mantle-1",
+   "cat": "mantle",
+   "text": "厚約 2,900 公里，是最厚的一層",
+   "why": "從地殼底下一直到約 2,900 公里深。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "mantle-2",
+   "cat": "mantle",
+   "text": "上部有一段比較軟、會很緩慢流動，讓板塊可以移動",
+   "why": "這一段叫軟流圈；它不是液體，是會慢慢變形的固體。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "mantle-3",
+   "cat": "mantle",
+   "text": "在地殼底下，主要由含鐵、鎂的岩石構成",
+   "why": "成分是岩石，不像更深處主要是鐵。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "mantle-4",
+   "cat": "mantle",
+   "text": "S 波可以通過，而且夾在地殼和液態的那一層中間",
+   "why": "S 波能通過，表示它是固體。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "outer-1",
+   "cat": "outer",
+   "text": "整層是液態的",
+   "why": "S 波不能在液體裡傳，所以傳不過這一層。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "outer-2",
+   "cat": "outer",
+   "text": "S 波傳到這裡就停住，不能再往下傳",
+   "why": "S 波只能在固體裡傳。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "outer-3",
+   "cat": "outer",
+   "text": "主要是液態的鐵，它的流動產生地球磁場",
+   "why": "會流動又能導電，才產生磁場。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "inner-1",
+   "cat": "inner",
+   "text": "在地球的正中心，是固態的",
+   "why": "溫度很高，但壓力太大，所以保持固態。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "inner-2",
+   "cat": "inner",
+   "text": "溫度最高，卻因為壓力太大而是固體",
+   "why": "越深溫度與壓力都越高。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "inner-3",
+   "cat": "inner",
+   "text": "主要是固態的鐵，外面被液態的那一層包住",
+   "why": "半徑大約 1,250 公里。",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "U.S. Geological Survey〈Inside the Earth〉",
+   "url": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈Internal structure of Earth〉",
+   "url": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈S wave〉",
+   "url": "https://en.wikipedia.org/wiki/S_wave",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "e42c239128a423e1"
+ }
+}

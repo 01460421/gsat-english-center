@@ -1,0 +1,263 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "norms",
+ "rev": 1,
+ "note": "法規範的位階（rank 1 最高）：憲法 1、法律 2、中央依法律授權的命令 3、自治條例 4、自治規則 5。中央法規名稱都在全國法規資料庫查過；寫「某市」「某縣」的是假設的例子。",
+ "rows": [
+  {
+   "id": "const",
+   "name": "中華民國憲法",
+   "rank": 1,
+   "maker": "要經過修憲程序，由選舉人複決",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "const-add",
+   "name": "中華民國憲法增修條文",
+   "rank": 1,
+   "maker": "要經過修憲程序，由選舉人複決",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "traffic-act",
+   "name": "道路交通管理處罰條例",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "nhi-act",
+   "name": "全民健康保險法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    5
+   ]
+  },
+  {
+   "id": "labor-act",
+   "name": "勞動基準法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    7
+   ]
+  },
+  {
+   "id": "gender-act",
+   "name": "性別平等教育法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    9
+   ]
+  },
+  {
+   "id": "air-act",
+   "name": "空氣污染防制法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    11
+   ]
+  },
+  {
+   "id": "civil-code",
+   "name": "民法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    13
+   ]
+  },
+  {
+   "id": "consumer-act",
+   "name": "消費者保護法",
+   "rank": 2,
+   "maker": "立法院三讀通過、總統公布",
+   "src": [
+    14
+   ]
+  },
+  {
+   "id": "traffic-rule",
+   "name": "道路交通安全規則",
+   "rank": 3,
+   "maker": "中央行政機關依法律授權發布",
+   "src": [
+    4
+   ]
+  },
+  {
+   "id": "nhi-detail",
+   "name": "全民健康保險法施行細則",
+   "rank": 3,
+   "maker": "中央行政機關依法律授權發布",
+   "src": [
+    6
+   ]
+  },
+  {
+   "id": "labor-detail",
+   "name": "勞動基準法施行細則",
+   "rank": 3,
+   "maker": "中央行政機關依法律授權發布",
+   "src": [
+    8
+   ]
+  },
+  {
+   "id": "gender-detail",
+   "name": "性別平等教育法施行細則",
+   "rank": 3,
+   "maker": "中央行政機關依法律授權發布",
+   "src": [
+    10
+   ]
+  },
+  {
+   "id": "air-standard",
+   "name": "空氣品質標準",
+   "rank": 3,
+   "maker": "中央行政機關依法律授權發布",
+   "src": [
+    12
+   ]
+  },
+  {
+   "id": "park",
+   "name": "某市議會通過的公園管理自治條例",
+   "rank": 4,
+   "maker": "地方議會通過、地方政府公布",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "market",
+   "name": "某縣議會通過的夜市管理自治條例",
+   "rank": 4,
+   "maker": "地方議會通過、地方政府公布",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "bike",
+   "name": "某市議會通過的停車管理自治條例",
+   "rank": 4,
+   "maker": "地方議會通過、地方政府公布",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "某市政府訂定的活動中心使用規則",
+   "rank": 5,
+   "maker": "地方行政機關自己訂定",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "pool",
+   "name": "某縣政府訂定的游泳池收費辦法",
+   "rank": 5,
+   "maker": "地方行政機關自己訂定",
+   "src": [
+    2
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "全國法規資料庫〈中華民國憲法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈中華民國憲法增修條文〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈地方制度法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈道路交通管理處罰條例〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈道路交通安全規則〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040013",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈全民健康保險法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈全民健康保險法施行細則〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060002",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈勞動基準法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈勞動基準法施行細則〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030002",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈性別平等教育法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080067",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈性別平等教育法施行細則〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080068",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈空氣污染防制法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0020001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈空氣品質標準〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0020007",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈民法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈消費者保護法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0170001",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "705a3007b0b4450c"
+ }
+}

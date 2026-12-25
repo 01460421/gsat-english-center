@@ -1,0 +1,1733 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.paragraph-order",
+ "version": 1,
+ "goal": "用線索把幾個句子排成一段通順的短文",
+ "used_in": "篇章結構題要把句子放回正確的位置；寫作文時，也要讓句子接得起來。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "一段好文章，每一句都**抓著前一句的手**。排順序時不要憑感覺，要找那隻手：哪一個字，指的是前面說過的東西？找到兩句牽著手，就先把它們黏成一對。"
+  },
+  {
+   "t": "table",
+   "caption": "四種牽手的線索",
+   "head": [
+    "線索",
+    "例子",
+    "表示"
+   ],
+   "rows": [
+    [
+     "代名詞、this、the",
+     "He, it, **the** dog",
+     "前面已經介紹過"
+    ],
+    [
+     "a → the",
+     "**a** dog → **the** dog",
+     "第一次出現用 a，要在前面"
+    ],
+    [
+     "訊號字",
+     "However, For example, As a result",
+     "前一句說的是相反、總說或原因"
+    ],
+    [
+     "時間",
+     "first, then, two days later",
+     "先後順序"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "先找**開頭**。開頭的句子通常介紹人物或主題，不會有 he、this、however 這種要往前找的字。看到句子一開始就有 But 或 They，它多半不是第一句。"
+  },
+  {
+   "t": "think",
+   "q": "It was so heavy that he could not lift it. 這一句可以當開頭嗎？",
+   "a": "不行。It 是什麼？he 是誰？都還沒有介紹過。前面一定要先有一句說出**某個人**和**某樣東西**，這一句才接得上。"
+  },
+  {
+   "t": "text",
+   "md": "再找**結尾**。結尾常說結果、感想，或回到開頭的主題，例如用 That is why、Since then、Now 開頭。頭和尾先決定，中間剩下的用時間和因果排。有一般的說法，也有例子時，先說一般的，再舉例子。"
+  },
+  {
+   "t": "text",
+   "md": "排好以後一定要**從頭唸一次**，每讀到一個代名詞，就問它指的是誰；每讀到一個訊號字，就問前一句真的是那種關係嗎？只要有一個答不出來，就把那一句移開，再試一次。做篇章結構題也一樣，把句子放進空格以後，前後兩邊都要接得上。"
+  }
+ ],
+ "example": {
+  "problem": "排順序：(甲) The dog followed him home that night. (乙) Leo found a thin dog behind the school. (丙) Now it sleeps at the end of his bed. (丁) He gave it half of his sandwich.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找開頭：乙介紹了 Leo 和 **a** thin dog",
+    "why": "其他句子都有 him、it、The dog，要往前找。",
+    "skill": "f.en.reference"
+   },
+   {
+    "do": "找一對：丁的 He 和 it 接在乙後面；甲的 The dog followed him 是餵了以後的事",
+    "why": "先給東西吃，狗才跟著他。"
+   },
+   {
+    "do": "找結尾：丙有 **Now**，說到現在",
+    "why": "時間最後。"
+   }
+  ],
+  "answer": "乙 → 丁 → 甲 → 丙",
+  "check": "從頭唸：找到狗、分牠三明治、狗跟他回家、現在睡在他床尾，每個代名詞都有對象。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "三句：Then she put the seeds in and watered them. / A week later, small green leaves came out. / Mia made a hole in the soil."
+   },
+   {
+    "do": "開頭要介紹人物：Mia made a hole in the soil."
+   }
+  ],
+  "item": {
+   "kind": "order",
+   "level": 1,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句介紹了人物的名字？",
+    "Then 接在什麼動作後面？",
+    "A week later 是最晚的事。"
+   ],
+   "steps": [
+    {
+     "do": "開頭：Mia made a hole in the soil.",
+     "why": "she 要在她後面。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "挖洞、放種子、長出葉子，照時間排",
+     "why": "Then 和 A week later 是時間線索。"
+    }
+   ],
+   "seconds": 60,
+   "entries": [
+    {
+     "key": "A",
+     "text": "Then she put some seeds in and watered them."
+    },
+    {
+     "key": "B",
+     "text": "A week later, small green leaves came out."
+    },
+    {
+     "key": "C",
+     "text": "Mia made a hole in the soil."
+    }
+   ],
+   "answer": [
+    "C",
+    "A",
+    "B"
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "用 However 開頭的句子放在第一句",
+   "where": "沒有前一句可以相反",
+   "right": "訊號字開頭的，前面一定要有東西",
+   "mistake": "logic",
+   "skill": "f.en.connectives"
+  },
+  {
+   "wrong": "先說 The robot，後面才說 a robot",
+   "where": "the 表示已經介紹過，順序反了",
+   "right": "先 a，後 the",
+   "mistake": "grammar",
+   "skill": "f.en.noun-article"
+  }
+ ],
+ "recall": "先找開頭和結尾，再用代名詞、the、訊號字和時間，把句子一對一對黏起來。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "order",
+   "level": 1,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句介紹了人和東西？",
+    "an old camera 是第一次出現。",
+    "it 和 She 都要往前找對象。"
+   ],
+   "steps": [
+    {
+     "do": "開頭：Emma saw an old camera …",
+     "why": "名字和 an 都是第一次出現。",
+     "skill": "f.en.noun-article"
+    },
+    {
+     "do": "先問價錢，知道太貴才離開",
+     "why": "時間和因果。"
+    }
+   ],
+   "seconds": 60,
+   "entries": [
+    {
+     "key": "A",
+     "text": "It cost more than she had, so she left without it."
+    },
+    {
+     "key": "B",
+     "text": "Emma saw an old camera in a shop window."
+    },
+    {
+     "key": "C",
+     "text": "She went in and asked how much it was."
+    }
+   ],
+   "answer": [
+    "B",
+    "C",
+    "A"
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "order",
+   "level": 1,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "三句都有順序的字。",
+    "First、Then、Finally 是一組。",
+    "看每一句的第一個字。"
+   ],
+   "steps": [
+    {
+     "do": "First 在最前面，Finally 在最後",
+     "why": "順序的訊號字。"
+    },
+    {
+     "do": "洗米、加水開火、等十分鐘",
+     "why": "也符合煮飯的步驟。"
+    }
+   ],
+   "seconds": 60,
+   "entries": [
+    {
+     "key": "A",
+     "text": "Then add one and a half cups of water and turn on the heat."
+    },
+    {
+     "key": "B",
+     "text": "Finally, wait ten minutes before you open the pot."
+    },
+    {
+     "key": "C",
+     "text": "First, wash the rice twice in cold water."
+    }
+   ],
+   "answer": [
+    "C",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-opening",
+   "stem": "哪一句最適合當一段的**開頭**？",
+   "lang": "en",
+   "hints": [
+    "開頭的句子不能有要往前找的字。",
+    "看每一句的第一個字。",
+    "哪一句介紹了一個新的主題？"
+   ],
+   "steps": [
+    {
+     "do": "However、They、For example 都要靠前一句",
+     "why": "先刪掉。"
+    },
+    {
+     "do": "介紹主題的是 **Our town has a small theater that is run by students.**",
+     "why": "a small theater 第一次出現。",
+     "skill": "f.en.noun-article"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Our town has a small theater that is run by students.",
+     "note": "介紹了主題，沒有要往前找的字。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "However, few people came.",
+     "note": "However 前面要有相反的事。",
+     "mistake": "logic",
+     "skill": "f.en.connectives"
+    },
+    {
+     "key": "C",
+     "text": "They sold two hundred tickets.",
+     "note": "They 指誰，還不知道。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "D",
+     "text": "For example, one of them paints the walls.",
+     "note": "例子前面要先有總說。",
+     "mistake": "logic",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-link",
+   "stem": "甲：I bought a kite from an old man.\n\n乙：He told me that he had made it himself.\n\n乙要接在甲後面，最重要的線索是什麼？",
+   "hints": [
+    "看乙的主詞。",
+    "乙有兩個要往前找的字。",
+    "賣風箏的人是誰？他做了什麼？"
+   ],
+   "steps": [
+    {
+     "do": "乙的 He 和 it 要有對象",
+     "why": "代名詞是線索。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "**He 指 an old man，it 指 a kite**，所以乙在甲後面",
+     "why": "先介紹，後代替。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "兩句一樣長",
+     "note": "長度和順序無關。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "兩句都有過去式",
+     "note": "很多句子都有，不能決定先後。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "乙有 that",
+     "note": "that 只是接起乙自己的內容。",
+     "mistake": "grammar",
+     "skill": "f.en.noun-clause"
+    },
+    {
+     "key": "D",
+     "text": "He 指 an old man，it 指 a kite",
+     "note": "兩個代名詞都能在甲找到對象。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "fill-gap",
+   "stem": "My brother is afraid of water. ______ Last week, he put his face in the pool for the first time.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "空格後面說他做了什麼新的事？",
+    "前面怕水，後面敢把臉放進水裡，中間發生了什麼？",
+    "找一句說他想要改變的。"
+   ],
+   "steps": [
+    {
+     "do": "前：怕水；後：第一次把臉放進水裡",
+     "why": "有了改變。"
+    },
+    {
+     "do": "中間接 **He is trying to change that.**",
+     "why": "that 指怕水這件事。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "She has two cats.",
+     "note": "前面沒有女生。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "B",
+     "text": "The water was very cheap.",
+     "note": "和怕水無關。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "He is trying to change that.",
+     "note": "He 指哥哥或弟弟，that 指怕水；後一句是他的努力。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Swimming pools are blue.",
+     "note": "接不到前後。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-ending",
+   "stem": "Kevin forgot his key. No one was home, and it began to rain. He sat by the door for two hours.\n\n哪一句最適合當**結尾**？",
+   "lang": "en",
+   "hints": [
+    "結尾常說結果或改變。",
+    "經過這件事，他會怎麼做？",
+    "Since then 是「從那以後」。"
+   ],
+   "steps": [
+    {
+     "do": "故事的問題：沒有鑰匙",
+     "why": "結尾要回應它。"
+    },
+    {
+     "do": "所以是 **Since then, he has kept a key in his shoe.**",
+     "why": "從那以後的改變。",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "He had a key in his hand.",
+     "note": "和「忘了帶」相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Since then, he has kept a key in his shoe.",
+     "note": "說出這件事帶來的改變。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "One day, Kevin got up at seven.",
+     "note": "這是開頭的寫法。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Keys are made of metal.",
+     "note": "和故事無關。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句說的是一般人的做法？",
+    "however 要和前面相反。",
+    "cups 第一次出現在哪一句？後面才能說 The cups。"
+   ],
+   "steps": [
+    {
+     "do": "開頭是一般情況，however 接上不同的做法",
+     "why": "一般人丟掉，公司卻拿來用。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "It 指 One company；先做出 cups，再說 The cups",
+     "why": "先出現，才用 the。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "The cups can be used about twenty times before they break."
+    },
+    {
+     "key": "B",
+     "text": "One company, however, has found a use for it."
+    },
+    {
+     "key": "C",
+     "text": "It dries the skin, mixes it with other materials, and makes cups."
+    },
+    {
+     "key": "D",
+     "text": "Most people throw away the skin of an orange."
+    }
+   ],
+   "answer": [
+    "D",
+    "B",
+    "C",
+    "A"
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句介紹了人物和地方？",
+    "照時間排：開始、三十年、過世、今天。",
+    "the building 指前面說的醫院。"
+   ],
+   "steps": [
+    {
+     "do": "開頭：a doctor 和 a small hospital 都是第一次出現",
+     "why": "用 a。",
+     "skill": "f.en.noun-article"
+    },
+    {
+     "do": "行醫三十年 → 過世 → 現在，照時間排",
+     "why": "Today 在最後。"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "When he died, the villagers wanted to keep the building."
+    },
+    {
+     "key": "B",
+     "text": "In 1930, a doctor opened a small hospital in the mountains."
+    },
+    {
+     "key": "C",
+     "text": "Today it is a school, and his picture hangs by the door."
+    },
+    {
+     "key": "D",
+     "text": "He was the only doctor there for almost thirty years."
+    }
+   ],
+   "answer": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句是總說？",
+    "For one thing 帶出第一個理由；either 表示再加一個。",
+    "That is why 接在理由之後。"
+   ],
+   "steps": [
+    {
+     "do": "總說困難，再列兩個理由",
+     "why": "For one thing 在前，either 在後。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "That is why 帶出因此怎麼做，放最後",
+     "why": "That 指前面的理由。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "For one thing, the seats are narrow."
+    },
+    {
+     "key": "B",
+     "text": "That is why some travelers bring a neck pillow and earplugs."
+    },
+    {
+     "key": "C",
+     "text": "Sleeping on a plane can be difficult."
+    },
+    {
+     "key": "D",
+     "text": "The noise and the lights do not help, either."
+    }
+   ],
+   "answer": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-link",
+   "stem": "甲：Many children in the city have never seen a cow.\n\n乙：To change this, a farm outside the city invites one class every week.\n\n乙要接在甲後面，最重要的線索是什麼？",
+   "hints": [
+    "To change this：this 是什麼？",
+    "乙的哪一個字要往前找？",
+    "農場邀請學生來，是為了改變什麼？"
+   ],
+   "steps": [
+    {
+     "do": "乙的 this 需要對象",
+     "why": "指一件事。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "**this 指「城市的孩子沒看過牛」**，所以乙接在甲後面",
+     "why": "先有問題，才說做法。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "兩句都有 city",
+     "note": "只是重複的字，不能說明先後。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "a farm 是第一次出現",
+     "note": "這說明乙介紹了農場，但不是接回甲的線索。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "this 指「城市的孩子沒看過牛」",
+     "note": "農場要改變的就是甲說的情況。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "every week 表示時間順序",
+     "note": "說的是多久一次，不是先後。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "fill-gap",
+   "stem": "Bamboo grows very fast. ______ Because of this, it can be cut every few years without hurting the forest.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "第一句說的重點字是什麼？",
+    "Because of this 的 this 要指「長得快」。",
+    "找一句補充說明有多快。"
+   ],
+   "steps": [
+    {
+     "do": "前後都在說長得快",
+     "why": "中間不能換方向。"
+    },
+    {
+     "do": "補上例子：**Some kinds grow almost a meter in one day.**",
+     "why": "this 仍然指得到。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Some kinds grow almost a meter in one day.",
+     "note": "用數字說明「很快」，也接得上後面的 this。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "However, it grows more slowly than most trees.",
+     "note": "和第一句矛盾。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Pandas are black and white.",
+     "note": "和生長速度無關。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Bamboo is hard to grow in most countries.",
+     "note": "和後面「可以常常砍」接不起來。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "a letter 第一次出現在哪一句？",
+    "照時間：藏信、賣房子、發現、寄回。",
+    "最後一句的 He 是找到信的人。"
+   ],
+   "steps": [
+    {
+     "do": "開頭：A boy 和 a letter 都是新的",
+     "why": "介紹人和東西。",
+     "skill": "f.en.noun-article"
+    },
+    {
+     "do": "two years later → Last month → 寄回",
+     "why": "時間線索；the writer 指男孩。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "Last month, the new owner found the letter while he was fixing the wall."
+    },
+    {
+     "key": "B",
+     "text": "He searched the Internet for the writer’s name and mailed it back to him."
+    },
+    {
+     "key": "C",
+     "text": "A boy wrote a letter to himself in 2010 and hid it in the wall of his room."
+    },
+    {
+     "key": "D",
+     "text": "His family sold the house two years later."
+    }
+   ],
+   "answer": [
+    "C",
+    "D",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "先總說，再舉例。",
+    "for example 接在總說後面。",
+    "問句後面要接回答。"
+   ],
+   "steps": [
+    {
+     "do": "總說有些鳥飛很遠，再舉一種鳥",
+     "why": "例子在總說之後。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "問 How，接著回答",
+     "why": "they 指 these birds。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "Scientists think that they use the sun, the stars, and the shape of the land."
+    },
+    {
+     "key": "B",
+     "text": "Some birds fly thousands of kilometers every year."
+    },
+    {
+     "key": "C",
+     "text": "How do these birds find their way?"
+    },
+    {
+     "key": "D",
+     "text": "The Arctic tern, for example, travels between the two ends of the earth."
+    }
+   ],
+   "answer": [
+    "B",
+    "D",
+    "C",
+    "A"
+   ]
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "fill-gap",
+   "stem": "The new road made the trip to the city much shorter. ______ As a result, the bus company stopped its service last year.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "As a result 前面要放原因。",
+    "公車公司為什麼會停駛？",
+    "新的路讓什麼事變方便了？"
+   ],
+   "steps": [
+    {
+     "do": "結果：公車停駛",
+     "why": "要找原因。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "原因是搭車的人變少：**More and more people began to drive.**",
+     "why": "和新路也接得上。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "More people took the bus than before.",
+     "note": "搭的人變多，就不會停駛。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "The road was built in 1990.",
+     "note": "日期和公車停駛沒有因果。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "The bus was painted red.",
+     "note": "和停駛無關。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "More and more people began to drive.",
+     "note": "路好開，開車的人多，公車才停駛。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-opening",
+   "stem": "一段文章的後面三句是：\n\nIt has no kitchen and only four tables. The owner brings hot dishes from her house next door. Still, people wait an hour to get in.\n\n哪一句最適合當開頭？",
+   "lang": "en",
+   "hints": [
+    "It 指的是什麼地方？",
+    "有桌子、有老闆、有人排隊。",
+    "開頭要介紹這個地方，不能用要往前找的字。"
+   ],
+   "steps": [
+    {
+     "do": "It 有桌子和老闆，是一家餐廳",
+     "why": "從後面推回來。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "開頭是 **The best restaurant in town is easy to miss.**",
+     "why": "小而不起眼，也接得上。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "She has lived there for ten years.",
+     "note": "She 還沒有介紹過。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "B",
+     "text": "The best restaurant in town is easy to miss.",
+     "note": "介紹了餐廳，It 才有對象。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Most kitchens are too small.",
+     "note": "It 不能指複數的 kitchens。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "D",
+     "text": "Therefore, the food is cold.",
+     "note": "Therefore 前面沒有東西，而且和 hot dishes 相反。",
+     "mistake": "logic",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-link",
+   "stem": "甲：The museum let visitors touch the stones.\n\n乙：A few months later, the stones had lost their shine.\n\n乙要接在甲後面，最重要的線索是什麼？",
+   "hints": [
+    "乙的開頭是什麼字？",
+    "later 是比什麼時候更晚？",
+    "乙的 the stones 是前面說過的嗎？"
+   ],
+   "steps": [
+    {
+     "do": "A few months later：在甲之後",
+     "why": "時間線索。"
+    },
+    {
+     "do": "the stones 是甲說過的，所以線索是 **A few months later 和 the stones，說出先後和同一樣東西**",
+     "why": "兩個線索一致。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "乙的句子比較短",
+     "note": "長短和順序無關。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "甲有 visitors",
+     "note": "乙沒有用到它來接回甲。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "A few months later 和 the stones，說出先後和同一樣東西",
+     "note": "先讓人摸，後來才失去光澤。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "乙說的事比甲更早",
+     "note": "later 表示更晚。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句是一般人的看法？",
+    "this was true 的 this 指什麼？They 指誰？",
+    "先分組，再給任務，最後說結果。"
+   ],
+   "steps": [
+    {
+     "do": "一般看法 → 研究者想知道 this 是不是真的",
+     "why": "this 指第一句。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "分組 → 兩組的任務 → Surprisingly 說出和看法相反的結果",
+     "why": "實驗的順序。"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "They put half of their volunteers in a clean room and the other half in a messy one."
+    },
+    {
+     "key": "B",
+     "text": "Surprisingly, the people in the messy room had more creative ideas."
+    },
+    {
+     "key": "C",
+     "text": "A group of researchers wanted to know if this was true."
+    },
+    {
+     "key": "D",
+     "text": "Both groups were asked to think of new uses for a cup."
+    },
+    {
+     "key": "E",
+     "text": "Many people believe that a messy desk is a sign of a lazy mind."
+    }
+   ],
+   "answer": [
+    "E",
+    "C",
+    "A",
+    "D",
+    "B"
+   ]
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "first、third 是順序的線索。",
+    "That bridge 指石頭的那一座。",
+    "It rises 說的是會浮的橋。"
+   ],
+   "steps": [
+    {
+     "do": "第一座倒 → 石橋 → 石橋被沖走",
+     "why": "That bridge 指前一句。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "第三次：會浮的橋 → 怎麼動 → So far 說到現在的結果",
+     "why": "時間和說明。",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "It rises when the water rises."
+    },
+    {
+     "key": "B",
+     "text": "That bridge stood for eighty years, until a flood carried it away."
+    },
+    {
+     "key": "C",
+     "text": "So far, no flood has been able to break it."
+    },
+    {
+     "key": "D",
+     "text": "When the first bridge fell into the river, the town built a stronger one of stone."
+    },
+    {
+     "key": "E",
+     "text": "The third time, an engineer suggested something strange: a bridge that floats."
+    }
+   ],
+   "answer": [
+    "D",
+    "B",
+    "E",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "先總說，再說一個故事。",
+    "The plan 指前面做的什麼事？",
+    "沒煮過的豆子被帶走，後來才會到處都種。"
+   ],
+   "steps": [
+    {
+     "do": "不想讓別人種 → 把豆子煮過",
+     "why": "The plan 指這個做法。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "沒有永遠有效 → 沒煮的豆子被帶走 → 到處都種",
+     "why": "原因到結果。"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "The plan did not work forever."
+    },
+    {
+     "key": "B",
+     "text": "Coffee was once so valued in some places that people tried to stop others from growing it."
+    },
+    {
+     "key": "C",
+     "text": "In time, coffee was growing on farms around the world."
+    },
+    {
+     "key": "D",
+     "text": "A few beans that had not been boiled were carried across the sea."
+    },
+    {
+     "key": "E",
+     "text": "In one story, traders boiled the beans before they sold them so that no one could plant them."
+    }
+   ],
+   "answer": [
+    "B",
+    "E",
+    "A",
+    "D",
+    "C"
+   ]
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "fill-gap",
+   "stem": "Cities at night are getting brighter. Street lights, signs, and tall buildings turn the sky orange. ______ Young sea turtles, for instance, move toward the light instead of the sea and die on the road.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "空格後面的例子說的是誰受到影響？",
+    "for instance 前面要有一個總說。",
+    "前面說天空變亮，後面說海龜；中間要把兩邊接起來。"
+   ],
+   "steps": [
+    {
+     "do": "後面舉例：海龜受害",
+     "why": "例子前面要有總說。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "總說不只看星星的人受影響：**This is not just a problem for people who love stars.**",
+     "why": "This 指前面說的光。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Therefore, turtles are very good at swimming.",
+     "note": "城市變亮不會讓海龜很會游泳。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Lights are cheaper than they used to be.",
+     "note": "和後面的海龜接不起來。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "However, cities are completely dark at night.",
+     "note": "和前面相反，不合理。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "This is not just a problem for people who love stars.",
+     "note": "把話題從天空轉到動物，後面接例子。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "fill-gap",
+   "stem": "Mrs. Lin’s bakery gives free bread to anyone who asks. “Aren’t you afraid that people will lie to you?” a reporter asked. ______ “If one hungry person eats, I don’t mind if nine others are not hungry,” she said.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "空格前面是一個問題，後面是她說的話。",
+    "她的話表示怕還是不怕？",
+    "找一句她聽到問題後的反應。"
+   ],
+   "steps": [
+    {
+     "do": "問：怕不怕被騙？她的話：不在意",
+     "why": "她不怕。",
+     "skill": "f.en.inference"
+    },
+    {
+     "do": "反應是搖頭：**She thought for a moment and shook her head.**",
+     "why": "She 也指得到人。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "She thought for a moment and shook her head.",
+     "note": "接在問題後面，也接得上她的回答。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The reporter closed her bakery.",
+     "note": "麵包店是林太太的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "She had never made bread before.",
+     "note": "她開麵包店，前後不合。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Nine people were waiting outside.",
+     "note": "九只是她說的比方。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 22,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "wrong-place",
+   "stem": "① Dolphins sleep with only half of their brain. ② The other half stays awake so that they remember to come up for air. ③ After about two hours, the two sides change places. ④ Dolphins are smaller than most whales. ⑤ In this way, both halves get enough rest.\n\n哪一句打斷了前後，應該拿掉？",
+   "hints": [
+    "整段在說海豚怎麼做什麼？",
+    "In this way 要接在哪一句後面才通？",
+    "哪一句說的是大小，不是睡眠？"
+   ],
+   "steps": [
+    {
+     "do": "①②③⑤都在說怎麼睡",
+     "why": "重點一致。",
+     "skill": "f.en.main-idea"
+    },
+    {
+     "do": "⑤的 In this way 要直接接③，所以拿掉**第④句**",
+     "why": "前後就接起來了。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "說明另一半在做什麼，接①。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "說明兩邊會輪流，接②。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "說體型大小，切斷了③和⑤。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑤句",
+     "note": "In this way 指③的輪流，是結論。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "先說長久以來的情況。",
+    "At first 後面常有 But。",
+    "insects 變多和烏鴉不見有關。"
+   ],
+   "steps": [
+    {
+     "do": "長期趕鳥 → 鳥不見了 → 一開始高興",
+     "why": "At first 接在改變之後。"
+    },
+    {
+     "do": "But 夏天蟲變多 → 隔年為鳥多種一排",
+     "why": "前因後果和時間。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "But that summer, insects covered the fields and destroyed half of the corn."
+    },
+    {
+     "key": "B",
+     "text": "One spring, almost all the crows were gone."
+    },
+    {
+     "key": "C",
+     "text": "The next year, the farmers planted an extra row just for the birds."
+    },
+    {
+     "key": "D",
+     "text": "At first, everyone was glad."
+    },
+    {
+     "key": "E",
+     "text": "For years, the villagers drove away the crows that ate their corn."
+    }
+   ],
+   "answer": [
+    "E",
+    "B",
+    "D",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "總說在前面。",
+    "壞消息在前，The good news 在後。",
+    "例子說了三次複習，結尾說第四次。"
+   ],
+   "steps": [
+    {
+     "do": "一次不夠 → 很快忘記 → 好消息是複習有用",
+     "why": "The good news 前面要有壞消息。"
+    },
+    {
+     "do": "舉例怎麼複習 → By the fourth time 說結果",
+     "why": "數字是線索。"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "By the fourth time, the word usually stays."
+    },
+    {
+     "key": "B",
+     "text": "The good news is that each time we review, we forget more slowly."
+    },
+    {
+     "key": "C",
+     "text": "Learning a new word once is not enough."
+    },
+    {
+     "key": "D",
+     "text": "A student might look at a word after one day, then three days, then a week."
+    },
+    {
+     "key": "E",
+     "text": "Within a day, we forget most of what we have just learned."
+    }
+   ],
+   "answer": [
+    "C",
+    "E",
+    "B",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "fill-gap",
+   "stem": "Some companies let their workers choose when to start work. Parents can take their children to school, and people who live far away can avoid traffic. ______ Meetings are hard to plan, for one thing, because some people leave at three and others arrive at noon.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "空格前面說好處還是壞處？後面呢？",
+    "方向改變的地方，要有轉折的字。",
+    "for one thing 帶出第一個什麼？"
+   ],
+   "steps": [
+    {
+     "do": "前面：接送孩子、避開塞車；後面：會議難安排",
+     "why": "方向改變。"
+    },
+    {
+     "do": "轉折的總說是 **The system is not perfect, though.**",
+     "why": "though 放在句尾也表示轉折。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "This is why every company does it.",
+     "note": "前面只說有些公司。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "The system is not perfect, though.",
+     "note": "前面說好處，後面說壞處，用 though 轉折。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "For example, some workers have no children.",
+     "note": "不是後面問題的總說。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Workers like it even more on Fridays.",
+     "note": "後面說的是壞處，接不上。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 26,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "wrong-place",
+   "stem": "① A small island in Japan has more cats than people. ② The cats were first brought there to catch mice on fishing boats. ③ When the fishermen moved away, the cats stayed. ④ However, the island has no shops or hotels. ⑤ Today, boats full of visitors come every day just to take photos of them.\n\n要讓文章更順，④最好怎麼處理？",
+   "hints": [
+    "However 前後要相反。",
+    "「沒有商店和旅館」和哪一件事放在一起會讓人意外？",
+    "每天都有很多遊客來，你會以為島上有什麼？"
+   ],
+   "steps": [
+    {
+     "do": "①②③說貓怎麼來、怎麼留下；⑤說今天遊客很多",
+     "why": "故事的順序。"
+    },
+    {
+     "do": "遊客多，卻沒有商店，所以④要**移到⑤後面**",
+     "why": "However 才說得通。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "移到①前面",
+     "note": "However 不能放在開頭。",
+     "mistake": "logic",
+     "skill": "f.en.connectives"
+    },
+    {
+     "key": "B",
+     "text": "移到②前面",
+     "note": "①說貓比人多，和沒有商店沒有相反，也切斷了貓的故事。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "留在原來的地方",
+     "note": "③說貓留下來，和沒有商店沒有相反；也讓⑤的 them 離貓太遠。",
+     "mistake": "logic",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "D",
+     "text": "移到⑤後面",
+     "note": "遊客很多，島上卻沒有商店和旅館，However 才有對象。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "order",
+   "level": 1,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "名字和東西第一次出現在哪一句？",
+    "The next day 接在哪一天後面？",
+    "先問，才有回答。"
+   ],
+   "steps": [
+    {
+     "do": "開頭：Leo lost his cap",
+     "why": "後面的 it 指帽子。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "星期一掉 → 隔天問 → 司機拿出來",
+     "why": "時間順序。"
+    }
+   ],
+   "seconds": 60,
+   "entries": [
+    {
+     "key": "A",
+     "text": "The driver smiled and took it out of a box."
+    },
+    {
+     "key": "B",
+     "text": "The next day, he asked the driver about it."
+    },
+    {
+     "key": "C",
+     "text": "Leo lost his cap on the bus on Monday."
+    }
+   ],
+   "answer": [
+    "C",
+    "B",
+    "A"
+   ]
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "order",
+   "level": 2,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "哪一句介紹了人物？",
+    "第二句說的是原因。",
+    "七十歲和昨晚，哪一個比較晚？"
+   ],
+   "steps": [
+    {
+     "do": "開頭介紹奶奶不識字，接著說原因",
+     "why": "She 指奶奶。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "七十歲上課 → 昨晚第一次讀故事",
+     "why": "時間順序。"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "She was the oldest child, so she had to stay home and work."
+    },
+    {
+     "key": "B",
+     "text": "Last night, she read a story to me for the first time."
+    },
+    {
+     "key": "C",
+     "text": "When she was seventy, she joined an evening class."
+    },
+    {
+     "key": "D",
+     "text": "My grandmother never learned to read."
+    }
+   ],
+   "answer": [
+    "D",
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "fill-gap",
+   "stem": "Our school wanted to save electricity. ______ The class that used the least each month won a pizza lunch.\n\n哪一句最適合放進空格？",
+   "lang": "en",
+   "hints": [
+    "空格後面有 won，表示有什麼活動？",
+    "學校想省電，所以做了什麼？",
+    "找一句同時接得上「省電」和「贏」。"
+   ],
+   "steps": [
+    {
+     "do": "後面：用最少的班級贏得午餐",
+     "why": "這是比賽的規則。"
+    },
+    {
+     "do": "所以是 **It decided to hold a contest among the classes.**",
+     "why": "It 指 our school。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "It decided to hold a contest among the classes.",
+     "note": "後面說用最少的班級贏，正是比賽。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "It bought ten new air conditioners.",
+     "note": "會用更多電。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Pizza was invented in Italy.",
+     "note": "和省電無關。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "The students were tired of school lunch.",
+     "note": "和省電的目的接不起來。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "order",
+   "level": 3,
+   "family": "order-sentences",
+   "stem": "把下面幾句排成一段通順的短文。",
+   "lang": "en",
+   "hints": [
+    "先說以前的情況和問題。",
+    "this problem 指前面的什麼？knocker-up 第一次出現在哪裡？",
+    "最後說這個工作怎麼消失。"
+   ],
+   "steps": [
+    {
+     "do": "要早起卻沒有鐘 → this problem → 付錢請人",
+     "why": "called 介紹了新的名稱。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "怎麼敲窗 → 等人揮手 → 鬧鐘出現後消失",
+     "why": "工作的步驟，再說結果。"
+    }
+   ],
+   "seconds": 100,
+   "entries": [
+    {
+     "key": "A",
+     "text": "When cheap alarm clocks appeared, the job slowly disappeared."
+    },
+    {
+     "key": "B",
+     "text": "The knocker-up walked through the streets and tapped on windows with a long stick."
+    },
+    {
+     "key": "C",
+     "text": "Before clocks were common, workers in some English towns had to be up before the sun."
+    },
+    {
+     "key": "D",
+     "text": "He did not leave until the person inside waved to him."
+    },
+    {
+     "key": "E",
+     "text": "To solve this problem, they paid a person called a knocker-up."
+    }
+   ],
+   "answer": [
+    "C",
+    "E",
+    "B",
+    "D",
+    "A"
+   ]
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "f6779de1beb2a527"
+ }
+}

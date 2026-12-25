@@ -98,9 +98,13 @@ describe('複習要去哪一頁（docs/design/one-study.md §4.6）', () => {
   it.each<[string, LocalLinkCode]>([
     ['單元複習在哪', 'review'], ['單元複習', 'review'], ['我想做單元複習', 'review'], ['單元重點', 'review'], ['各科重點在哪裡', 'review'], ['單元重點整理', 'review'],
     ['今天要複習什麼', 'review_today'], ['今天該複習什麼？', 'review_today'], ['我今天要讀什麼', 'review_today'], ['今天的複習在哪裡', 'review_today'],
-    // 基礎短課還沒開放：先給單元複習。
-    ['補基礎', 'review'], ['我想補基礎', 'review'], ['怎麼打基礎', 'review'], ['基礎能力', 'review'],
+    ['補基礎', 'foundation'], ['我想補基礎', 'foundation'], ['怎麼打基礎', 'foundation'], ['基礎能力', 'foundation'],
   ])('%s', (text, code) => expect(findStudyPage(text)).toBe(code));
+  it('建置時沒有發布的短課：先給單元複習', () => {
+    vi.stubEnv('VITE_FOUNDATION_READY', '0');
+    for (const text of ['補基礎', '基礎能力']) expect(findStudyPage(text), text).toBe('review');
+    vi.unstubAllEnvs();
+  });
   it.each(['重點整理', '這個單元怎麼複習', '單元重點怎麼整理', '今天要複習什麼科目比較好，數學還是英文？', '基礎化學怎麼讀', '學測前一個月怎麼安排複習', '今天學了三角函數', '複習計畫有用嗎'])('讀書問題不攔：%s', (text) => expect(findStudyPage(text)).toBeNull());
   it('不必等單元資料，也不必開家教；考前重點給那一頁', () => {
     expect(planLocal('今天要複習什麼', 'study')).toEqual({ kind: 'links', links: ['review_today'] });

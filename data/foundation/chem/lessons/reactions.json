@@ -1,0 +1,699 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.reactions",
+ "version": 1,
+ "goal": "判斷反應的類型，並預測兩種溶液混合會不會沉澱",
+ "used_in": "離子分離、檢驗與反應分類的題目，都要先知道哪些離子碰在一起會變成固體。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "把兩種溶液倒在一起，會看到沉澱，是因為某一種正離子和某一種負離子結合成**難溶於水的固體**。沒有參加反應、一直留在水裡的離子，叫做**旁觀離子**。判斷會不會沉澱，就是在找哪一對離子不能一起留在水裡。做法是把兩種鹽都拆成離子，正負交換配對，再一個一個檢查。"
+  },
+  {
+   "t": "text",
+   "md": "先記「一定溶」的：含有 $\\mathrm{Na^{+}}$、$\\mathrm{K^{+}}$、$\\mathrm{NH_4^{+}}$ 或 $\\mathrm{NO_3^{-}}$ 的化合物，都溶於水。所以題目裡看到這些離子，可以先把它們當旁觀離子。"
+  },
+  {
+   "t": "table",
+   "caption": "常考的沉澱",
+   "head": [
+    "負離子",
+    "會沉澱的正離子"
+   ],
+   "rows": [
+    [
+     "$\\mathrm{Cl^{-}}$、$\\mathrm{Br^{-}}$、$\\mathrm{I^{-}}$",
+     "$\\mathrm{Ag^{+}}$、$\\mathrm{Pb^{2+}}$"
+    ],
+    [
+     "$\\mathrm{SO_4^{2-}}$",
+     "$\\mathrm{Ba^{2+}}$、$\\mathrm{Pb^{2+}}$"
+    ],
+    [
+     "$\\mathrm{CO_3^{2-}}$、$\\mathrm{PO_4^{3-}}$",
+     "$\\mathrm{Ca^{2+}}$、$\\mathrm{Ba^{2+}}$ 等多數"
+    ],
+    [
+     "$\\mathrm{OH^{-}}$",
+     "$\\mathrm{Mg^{2+}}$、$\\mathrm{Cu^{2+}}$、$\\mathrm{Fe^{3+}}$ 等多數"
+    ],
+    [
+     "$\\mathrm{S^{2-}}$",
+     "$\\mathrm{Cu^{2+}}$、$\\mathrm{Pb^{2+}}$、$\\mathrm{Zn^{2+}}$ 等多數"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "反應的類型看**物質怎麼改變**：好幾種變成一種是**化合**，一種變成好幾種是**分解**，單質把化合物裡的一種元素換出來是**取代**，例如 $\\mathrm{Zn+CuSO_4\\rightarrow ZnSO_4+Cu}$；兩種化合物互換成分是**複分解**，沉澱和酸鹼**中和**都屬於這一種。有電子轉移的，是**氧化還原**。一個反應可以同時屬於兩類，例如 $\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$ 是化合，也是氧化還原。"
+  },
+  {
+   "t": "think",
+   "q": "把 $\\mathrm{NaCl}$ 溶液和 $\\mathrm{KNO_3}$ 溶液混合，會發生什麼？",
+   "a": "把正負離子交換配對：$\\mathrm{Na{N}O_3}$ 和 $\\mathrm{KCl}$ 都溶於水，沒有沉澱、沒有氣體，也沒有生成水。四種離子都還在水裡，所以沒有發生反應。"
+  },
+  {
+   "t": "text",
+   "md": "**離子方程式**只寫真正參加反應的離子，旁觀離子不寫。例如 $\\mathrm{Ag^{+}+Cl^{-}\\rightarrow AgCl}$，左右的原子和電荷都要相等。固體要寫成完整的化學式，不能拆成離子。"
+  }
+ ],
+ "example": {
+  "problem": "$\\mathrm{BaCl_2}$ 溶液和 $\\mathrm{Na_2SO_4}$ 溶液混合，會不會沉澱？寫出離子方程式。",
+  "steps": [
+   {
+    "do": "列出離子：$\\mathrm{Ba^{2+}}$、$\\mathrm{Cl^{-}}$、$\\mathrm{Na^{+}}$、$\\mathrm{SO_4^{2-}}$",
+    "why": "兩種鹽在水裡都分開成離子。",
+    "skill": "f.chem.valence"
+   },
+   {
+    "do": "交換配對：$\\mathrm{BaSO_4}$ 和 $\\mathrm{NaCl}$",
+    "why": "原本就在一起的不必再看，它們本來就溶。"
+   },
+   {
+    "do": "$\\mathrm{NaCl}$ 可溶；$\\mathrm{BaSO_4}$ 難溶，會變成白色沉澱",
+    "why": "硫酸根碰到鋇離子會沉澱。"
+   },
+   {
+    "do": "去掉旁觀離子，寫出離子方程式",
+    "why": "$\\mathrm{Na^{+}}$ 和 $\\mathrm{Cl^{-}}$ 前後都一樣，不寫。"
+   }
+  ],
+  "answer": "會有白色沉澱：$\\mathrm{Ba^{2+}+SO_4^{2-}\\rightarrow BaSO_4}$。",
+  "check": "左邊的電荷是 $2-2=0$，右邊是固體，也是 $0$，相等。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{AgNO_3}$ 溶液和 $\\mathrm{KCl}$ 溶液混合",
+    "why": "離子有 $\\mathrm{Ag^{+}}$、$\\mathrm{NO_3^{-}}$、$\\mathrm{K^{+}}$、$\\mathrm{Cl^{-}}$。"
+   },
+   {
+    "do": "交換配對得到 $\\mathrm{AgCl}$ 和 $\\mathrm{KNO_3}$",
+    "why": "含 $\\mathrm{K^{+}}$ 或 $\\mathrm{NO_3^{-}}$ 的都溶。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "precipitate",
+   "stem": "沉澱是哪一個？",
+   "hints": [
+    "先刪掉含 $\\mathrm{K^{+}}$ 或 $\\mathrm{NO_3^{-}}$ 的。",
+    "剩下的配對是哪兩個離子？",
+    "氯離子只怕幾種金屬離子，銀是其中一種。"
+   ],
+   "steps": [
+    {
+     "do": "難溶的是 $\\mathrm{AgCl}$",
+     "why": "這是檢驗氯離子的方法。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{KNO_3}$",
+     "note": "同時含有 $\\mathrm{K^{+}}$ 和 $\\mathrm{NO_3^{-}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{AgNO_3}$",
+     "note": "含有 $\\mathrm{NO_3^{-}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "沒有沉澱",
+     "note": "氯離子碰到銀離子會沉澱。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{AgCl}$",
+     "note": "銀離子和氯離子結合成白色固體。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "兩種溶液混合，一定會發生反應。",
+   "where": "看到「混合」就想寫出產物。",
+   "right": "要有沉澱、氣體或水這類產物，離子才算有反應；都溶就沒有。",
+   "mistake": "overreach"
+  },
+  {
+   "wrong": "$\\mathrm{Na_2CO_3}$ 會沉澱，因為碳酸根會沉澱。",
+   "where": "只看負離子，忘了先看正離子。",
+   "right": "含 $\\mathrm{Na^{+}}$ 的都溶。要遇到 $\\mathrm{Ca^{2+}}$、$\\mathrm{Ba^{2+}}$ 這類離子才會沉澱。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "一個反應只能屬於一種類型。",
+   "where": "把分類當成互相排斥。",
+   "right": "分類的角度不同。$\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$ 既是化合，也是氧化還原。",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "鈉、鉀、銨、硝酸根都溶；交換配對，找難溶的；旁觀離子不寫。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "soluble",
+   "stem": "下列哪一個化合物**難溶**於水？",
+   "hints": [
+    "先刪掉一定溶的。",
+    "哪四種離子的化合物一定溶？",
+    "剩下的那一個，想一想大理石會不會溶在雨水裡一下就不見。"
+   ],
+   "steps": [
+    {
+     "do": "含 $\\mathrm{K^{+}}$、$\\mathrm{NO_3^{-}}$、$\\mathrm{NH_4^{+}}$ 的都溶",
+     "why": "先刪掉三個。"
+    },
+    {
+     "do": "難溶的是 $\\mathrm{CaCO_3}$",
+     "why": "碳酸鹽大多難溶，含鈉、鉀、銨的例外。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{K_2CO_3}$",
+     "note": "含有 $\\mathrm{K^{+}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Ca(NO_3)_2}$",
+     "note": "含有 $\\mathrm{NO_3^{-}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{NH_4Cl}$",
+     "note": "含有 $\\mathrm{NH_4^{+}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{CaCO_3}$",
+     "note": "碳酸根碰到鈣離子會沉澱，它是貝殼和石灰石的成分。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "type",
+   "stem": "$\\mathrm{2H_2O_2\\rightarrow 2H_2O+O_2}$ 屬於哪一種反應？",
+   "hints": [
+    "數一數箭頭左邊有幾種物質。",
+    "右邊有幾種？",
+    "從一種變成好幾種，叫做什麼？"
+   ],
+   "steps": [
+    {
+     "do": "左邊一種，右邊兩種",
+     "why": "係數不影響種類。"
+    },
+    {
+     "do": "一種變成好幾種，是分解反應",
+     "why": "雙氧水放久了會慢慢變成水和氧氣。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "化合反應",
+     "note": "化合是好幾種變成一種。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "分解反應",
+     "note": "一種反應物，變成兩種產物。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "中和反應",
+     "note": "中和要有酸和鹼。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "沉澱反應",
+     "note": "產物是水和氣體，沒有固體。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "mix",
+   "stem": "下列哪一組溶液混合後會產生**沉澱**？",
+   "hints": [
+    "每一組把離子交換配對。",
+    "含鈉、鉀、銨、硝酸根的都溶，先刪掉。",
+    "有反應不代表有沉澱。"
+   ],
+   "steps": [
+    {
+     "do": "三組的配對產物都溶，或生成水",
+     "why": "沒有難溶的固體。"
+    },
+    {
+     "do": "有難溶固體的是 $\\mathrm{Pb(NO_3)_2}$ 和 $\\mathrm{Na_2SO_4}$",
+     "why": "生成白色的 $\\mathrm{PbSO_4}$。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NaOH}$ 和 $\\mathrm{KNO_3}$",
+     "note": "配對後是 $\\mathrm{Na{N}O_3}$ 和 $\\mathrm{KOH}$，都溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{NH_4Cl}$ 和 $\\mathrm{K_2SO_4}$",
+     "note": "配對後都含有 $\\mathrm{NH_4^{+}}$ 或 $\\mathrm{K^{+}}$，都溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Pb(NO_3)_2}$ 和 $\\mathrm{Na_2SO_4}$",
+     "note": "$\\mathrm{Pb^{2+}}$ 和 $\\mathrm{SO_4^{2-}}$ 生成難溶的 $\\mathrm{PbSO_4}$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{HCl}$ 和 $\\mathrm{NaOH}$",
+     "note": "會反應，但產物是水和 $\\mathrm{NaCl}$，沒有固體。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "net-ionic",
+   "stem": "$\\mathrm{Na_2CO_3}$ 溶液和 $\\mathrm{CaCl_2}$ 溶液混合的離子方程式，哪一個正確？",
+   "hints": [
+    "先找出沉澱是哪一個。",
+    "交換配對：$\\mathrm{CaCO_3}$ 和 $\\mathrm{NaCl}$。",
+    "離子方程式的右邊應該是固體。"
+   ],
+   "steps": [
+    {
+     "do": "難溶的是 $\\mathrm{CaCO_3}$",
+     "why": "$\\mathrm{Na^{+}}$ 和 $\\mathrm{Cl^{-}}$ 是旁觀離子。"
+    },
+    {
+     "do": "只寫參加的離子：$\\mathrm{Ca^{2+}+CO_3^{2-}\\rightarrow CaCO_3}$",
+     "why": "電荷左右都是 $0$。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Ca^{2+}+CO_3^{2-}\\rightarrow CaCO_3}$",
+     "note": "只寫結合成固體的離子。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na^{+}+Cl^{-}\\rightarrow NaCl}$",
+     "note": "$\\mathrm{NaCl}$ 溶於水，兩個都是旁觀離子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{2Na^{+}+CO_3^{2-}\\rightarrow Na_2CO_3}$",
+     "note": "$\\mathrm{Na_2CO_3}$ 溶於水，不會這樣結合。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Ca^{2+}+2Cl^{-}\\rightarrow CaCl_2}$",
+     "note": "$\\mathrm{CaCl_2}$ 溶於水，這是反應前就有的組合。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "spectator",
+   "stem": "$\\mathrm{MgCl_2}$ 溶液加入 $\\mathrm{NaOH}$ 溶液，生成白色的 $\\mathrm{Mg(OH)_2}$。旁觀離子是哪兩個？",
+   "hints": [
+    "旁觀離子是前後都沒有變的。",
+    "固體是由哪兩種離子組成的？",
+    "四種離子扣掉那兩種。"
+   ],
+   "steps": [
+    {
+     "do": "組成固體的是 $\\mathrm{Mg^{2+}}$ 和 $\\mathrm{OH^{-}}$",
+     "why": "從 $\\mathrm{Mg(OH)_2}$ 看出來。"
+    },
+    {
+     "do": "剩下的是旁觀離子：$\\mathrm{Na^{+}}$ 和 $\\mathrm{Cl^{-}}$",
+     "why": "它們一直溶在水裡。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Mg^{2+}}$ 和 $\\mathrm{OH^{-}}$",
+     "note": "這兩個結合成固體，是參加反應的離子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na^{+}}$ 和 $\\mathrm{Cl^{-}}$",
+     "note": "反應前後都還在水裡，沒有變。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Na^{+}}$ 和 $\\mathrm{OH^{-}}$",
+     "note": "$\\mathrm{OH^{-}}$ 變成固體的一部分了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Mg^{2+}}$ 和 $\\mathrm{Cl^{-}}$",
+     "note": "$\\mathrm{Mg^{2+}}$ 變成固體的一部分了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "separate-ion",
+   "stem": "一杯溶液含有 $\\mathrm{Ag^{+}}$、$\\mathrm{Ba^{2+}}$、$\\mathrm{Na^{+}}$ 三種離子。第一步先加入一種試劑，**只**讓 $\\mathrm{Ag^{+}}$ 沉澱。應該加哪一種？",
+   "hints": [
+    "要找一種負離子，碰到 $\\mathrm{Ag^{+}}$ 會沉澱，碰到 $\\mathrm{Ba^{2+}}$ 不會。",
+    "硝酸根、氯離子、硫酸根、碳酸根，一個一個試。",
+    "$\\mathrm{BaCl_2}$ 溶不溶於水？"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{CO_3^{2-}}$ 會讓兩種一起沉澱，$\\mathrm{SO_4^{2-}}$ 會讓 $\\mathrm{Ba^{2+}}$ 沉澱，$\\mathrm{NO_3^{-}}$ 都不沉澱",
+     "why": "這三種都不合。"
+    },
+    {
+     "do": "只讓 $\\mathrm{Ag^{+}}$ 沉澱的是 $\\mathrm{Cl^{-}}$，所以加 $\\mathrm{NaCl}$ 溶液",
+     "why": "過濾後，$\\mathrm{Ba^{2+}}$ 還在濾液裡。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NaCl}$ 溶液",
+     "note": "$\\mathrm{Cl^{-}}$ 和 $\\mathrm{Ag^{+}}$ 沉澱，和 $\\mathrm{Ba^{2+}}$、$\\mathrm{Na^{+}}$ 都不沉澱。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na_2CO_3}$ 溶液",
+     "note": "$\\mathrm{Ag^{+}}$ 和 $\\mathrm{Ba^{2+}}$ 都會沉澱，分不開。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Na_2SO_4}$ 溶液",
+     "note": "$\\mathrm{BaSO_4}$ 會沉澱，濃度夠大時 $\\mathrm{Ag_2SO_4}$ 也可能析出。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Na{N}O_3}$ 溶液",
+     "note": "硝酸鹽都溶，什麼都不會沉澱。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "both-types",
+   "stem": "下列哪一個反應是**化合反應**，但**不是**氧化還原反應？",
+   "hints": [
+    "先找出「好幾種變成一種」的。",
+    "有純元素參加的反應，通常有電子轉移。",
+    "剩下兩個化合反應，哪一個沒有純元素？"
+   ],
+   "steps": [
+    {
+     "do": "化合反應有兩個：$\\mathrm{MgO}$ 和 $\\mathrm{Ca(OH)_2}$ 的生成",
+     "why": "右邊只有一種產物。"
+    },
+    {
+     "do": "$\\mathrm{2Mg+O_2\\rightarrow 2MgO}$ 有元素變成化合物，是氧化還原",
+     "why": "氧化數從 $0$ 改變了。"
+    },
+    {
+     "do": "所以是 $\\mathrm{CaO+H_2O\\rightarrow Ca(OH)_2}$",
+     "why": "鈣一直是 $+2$，氧是 $-2$，氫是 $+1$。"
+    }
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{2Mg+O_2\\rightarrow 2MgO}$",
+     "note": "鎂從 $0$ 變成 $+2$，是氧化還原。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{CaCO_3\\rightarrow CaO+CO_2}$",
+     "note": "這是分解反應。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{CaO+H_2O\\rightarrow Ca(OH)_2}$",
+     "note": "兩種變一種，而且每個元素的氧化數都沒有變。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Zn+CuSO_4\\rightarrow ZnSO_4+Cu}$",
+     "note": "產物有兩種，鋅也失去電子，是氧化還原。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "order",
+   "level": 3,
+   "family": "write-net",
+   "stem": "要寫出「兩種鹽溶液混合」的離子方程式，把步驟依先後順序排好。",
+   "hints": [
+    "還不知道有哪些離子時，不能配對。",
+    "要先有可能的產物，才能判斷溶不溶。",
+    "最後才刪掉沒有參加的離子。"
+   ],
+   "steps": [
+    {
+     "do": "把兩種鹽都寫成離子",
+     "why": "溶在水裡就分開了。"
+    },
+    {
+     "do": "交換正負離子，寫出兩種可能的產物",
+     "why": "每個正離子換一個新的搭檔。"
+    },
+    {
+     "do": "用溶解規則判斷哪一個產物難溶",
+     "why": "都溶就沒有反應。"
+    },
+    {
+     "do": "去掉旁觀離子，只留下生成固體的離子",
+     "why": "寫完檢查原子和電荷。"
+    }
+   ],
+   "seconds": 60,
+   "entries": [
+    {
+     "key": "A",
+     "text": "用溶解規則判斷哪一個產物難溶"
+    },
+    {
+     "key": "B",
+     "text": "把兩種鹽都寫成離子"
+    },
+    {
+     "key": "C",
+     "text": "去掉旁觀離子，只留下生成固體的離子"
+    },
+    {
+     "key": "D",
+     "text": "交換正負離子，寫出兩種可能的產物"
+    }
+   ],
+   "answer": [
+    "B",
+    "D",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "mix",
+   "stem": "$\\mathrm{CuSO_4}$ 溶液加入 $\\mathrm{NaOH}$ 溶液，產生藍色沉澱。沉澱是哪一個？",
+   "hints": [
+    "交換配對，寫出兩個新的產物。",
+    "含 $\\mathrm{Na^{+}}$ 的那一個溶不溶？",
+    "兩個 $\\mathrm{OH^{-}}$ 配一個 $\\mathrm{Cu^{2+}}$。"
+   ],
+   "steps": [
+    {
+     "do": "可能的產物是 $\\mathrm{Cu(OH)_2}$ 和 $\\mathrm{Na_2SO_4}$",
+     "why": "交換正負離子。"
+    },
+    {
+     "do": "$\\mathrm{Na_2SO_4}$ 溶於水，沉澱是 $\\mathrm{Cu(OH)_2}$",
+     "why": "藍色來自銅離子。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Na_2SO_4}$",
+     "note": "含有 $\\mathrm{Na^{+}}$，一定溶。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{CuSO_4}$",
+     "note": "它本來就溶在水裡。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{NaOH}$",
+     "note": "它本來就溶在水裡，含有 $\\mathrm{Na^{+}}$。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Cu(OH)_2}$",
+     "note": "氫氧根碰到銅離子會沉澱。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "identify-ion",
+   "stem": "一瓶無色溶液，加入 $\\mathrm{BaCl_2}$ 沒有變化；另取一份加入 $\\mathrm{AgNO_3}$，產生白色沉澱，加稀硝酸也不溶。它最可能是哪一種溶液？",
+   "hints": [
+    "第一個實驗：沒有和 $\\mathrm{Ba^{2+}}$ 沉澱的離子。",
+    "第二個實驗：有會和 $\\mathrm{Ag^{+}}$ 沉澱的離子。",
+    "兩個結果要同時符合。"
+   ],
+   "steps": [
+    {
+     "do": "和 $\\mathrm{Ba^{2+}}$ 不沉澱，刪掉 $\\mathrm{SO_4^{2-}}$ 和 $\\mathrm{CO_3^{2-}}$",
+     "why": "第一個線索。"
+    },
+    {
+     "do": "和 $\\mathrm{Ag^{+}}$ 有白色沉澱、又不溶於稀硝酸，是 $\\mathrm{Cl^{-}}$",
+     "why": "刪掉 $\\mathrm{NO_3^{-}}$。"
+    },
+    {
+     "do": "所以是 $\\mathrm{KCl}$",
+     "why": "兩個線索都符合。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Na_2SO_4}$",
+     "note": "加入 $\\mathrm{BaCl_2}$ 會有白色的 $\\mathrm{BaSO_4}$。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na_2CO_3}$",
+     "note": "加入 $\\mathrm{BaCl_2}$ 會有白色的 $\\mathrm{BaCO_3}$。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Na{N}O_3}$",
+     "note": "硝酸鹽都溶，加 $\\mathrm{AgNO_3}$ 不會沉澱。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{KCl}$",
+     "note": "沒有會和 $\\mathrm{Ba^{2+}}$ 沉澱的離子，$\\mathrm{Cl^{-}}$ 和 $\\mathrm{Ag^{+}}$ 生成白色的 $\\mathrm{AgCl}$。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "precipitate",
+  "type"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "f283825876aede7a"
+ }
+}

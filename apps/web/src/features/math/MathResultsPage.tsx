@@ -8,13 +8,15 @@
 import { MATH_ITEM_TYPE_LABELS, choiceAnswerText, iterateMathItems, mathCorrectRate, scoreMathPaper, type MathItem } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { BackToUnit } from '../study/BackToUnit';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { calloutCls, resultCardCls } from '../../components/ui/Card';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../components/ui/Table';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { loadMathPaper, mathExamName, mathShortName, type MathPaper } from '../../data/math';
 import { useIsDesktop } from '../../lib/media';
+import { PaperHints } from '../foundation/hints';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import type { AttemptStore } from '../exams/attempt';
@@ -165,6 +167,16 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
         </table>
       </ScrollRegion>
 
+      <PaperHints
+        paper={paper.id}
+        wrong={items
+          .filter((i) => {
+            const o = score.items[i.label];
+            return o?.kind === 'auto' && (o.status === 'wrong' || o.status === 'partial');
+          })
+          .map((i) => i.label)}
+      />
+
       <h3 className="mt-8 text-card font-bold">逐題結果</h3>
       <ScrollRegion label="逐題結果" className="mt-2">
         <table className={`${tableCls} [&_tbody_td]:py-1 [&_tbody_td]:align-middle [&_tbody_th]:align-middle`}>
@@ -240,10 +252,11 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
   const setSelf = (label: string, v: number | undefined) => {
     setSelfScores(saveSelfScore(paper.id, label, v, selfScores));
   };
+  const { search } = useLocation();
   const restart = () => {
     // 別的分頁已經重新開始時不會刪那一次，卷子頁會接到它。
     clearMathAttempt(paper.id, store.getState().startedAt);
-    navigate(`/math/${paper.id}`);
+    navigate(`/math/${paper.id}${search}`);
   };
   return (
     <AttemptContext value={store}>
@@ -307,11 +320,13 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
 
 export default function MathResultsPage() {
   const { paperId = '' } = useParams();
+  const { search } = useLocation();
   const [retry, setRetry] = useState(0);
   const promise = useMemo(() => loadMathPaper(paperId), [paperId, retry]);
   return (
     <article>
-      <Link to={`/math/${paperId}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
+      <BackToUnit />
+      <Link to={`/math/${paperId}${search}`} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         回到卷子
       </Link>

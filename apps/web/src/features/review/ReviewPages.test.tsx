@@ -1,5 +1,5 @@
 /** 單元複習的頁面：入口（全部單元、還沒寫的照實寫）、單元頁（10 分鐘版在前、必背先遮、排進複習）、練習與結果。 */
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -92,6 +92,32 @@ describe('入口', () => {
 });
 
 describe('單元頁', () => {
+  it('10 分鐘版錯了一半以上：基礎能力開放時，結果底下直接列兩個短課，帶著回來的地方；沒開放時沒有', async () => {
+    const foundation = ['a', 'b', 'c'].map((x) => ({ name: `基礎${x}`, to: `/foundation/math/${x}` }));
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const file = String(url).replace(/^.*\/data\//, '');
+      const body = file === 'units/ma/u1/more.json' ? { ...MORE, foundation } : FILES[file];
+      return body ? new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } }) : new Response('', { status: 404 });
+    }));
+    for (const opened of [true, false]) {
+      cleanup();
+      localStorage.clear();
+      resetStoreForTests();
+      reloadTutorStore();
+      clearDataCache();
+      vi.stubEnv('VITE_FOUNDATION_READY', opened ? '1' : '0');
+      const user = await open('/review/ma/u1');
+      await act(() => user.click(screen.getByRole('button', { name: '開始做 4 題' })));
+      await screen.findAllByRole('heading', { name: /^第 \d 題/ });
+      const giveUp = screen.queryAllByRole('button', { name: /^不會做，直接看答案/ });
+      expect(giveUp.length).toBeGreaterThan(0);
+      for (const b of giveUp) await user.click(b);
+      await screen.findByText(/^錯了一半以上/);
+      const quick = document.getElementById('quick')!;
+      expect(within(quick).queryAllByRole('link', { name: /^基礎/ }).map((a) => a.getAttribute('href'))).toEqual(opened ? ['a', 'b'].map((x) => `/foundation/math/${x}?back=${encodeURIComponent('/review/ma/u1#quick')}`) : []);
+    }
+    vi.unstubAllEnvs();
+  });
   it('10 分鐘版在完整版前面；題庫按開始才載；必背與答案先遮住', async () => {
     const user = await open('/review/ma/u1');
     const quick = await screen.findByRole('heading', { level: 2, name: '10 分鐘版' });
@@ -115,7 +141,7 @@ describe('單元頁', () => {
     expect(screen.getByText(/下次複習：.*（明天）/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '取消提醒' }));
     expect(screen.getByRole('button', { name: '排進複習' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /115 數學A 第 3 題/, hidden: true })).toHaveAttribute('href', '/math/gsat-matha-115#mq-3');
+    expect(screen.getByRole('link', { name: /115 數學A 第 3 題/, hidden: true })).toHaveAttribute('href', '/math/gsat-matha-115?u=ma/u1#mq-3');
     expect(screen.getByText(/沒有經過老師審查，請和課本對照/)).toHaveTextContent('不是歷屆試題');
   });
 
@@ -310,7 +336,7 @@ describe('你在這個單元錯的題', () => {
     put([noteOf({ exam: { 'gsat-matha-115#3': [0, 5], 'gsat-math-109r#7': [0, 4], 'gsat-matha-114#1': [1, 3] } })]);
     const user = await open('/review/ma/u1');
     const box = await screen.findByRole('group', { name: '歷屆題 2 題' });
-    expect(within(box).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['115 數學A 第 3 題', '/math/gsat-matha-115#mq-3'], ['109 數學補考 第 7 題', '/math/gsat-math-109r#mq-7']]);
+    expect(within(box).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['115 數學A 第 3 題', '/math/gsat-matha-115?u=ma/u1#mq-3'], ['109 數學補考 第 7 題', '/math/gsat-math-109r?u=ma/u1#mq-7']]);
     expect(within(box).getByText('這個版本以前做的考卷，錯題在各份考卷的成績頁。')).toBeInTheDocument();
     await user.click(within(box).getByRole('button', { name: '已經會了：115 數學A 第 3 題' }));
     expect(screen.getByRole('group', { name: '歷屆題 1 題' })).toBeInTheDocument();
@@ -397,6 +423,15 @@ describe('準備哪一個考試', () => {
       expect(screen.queryByText('你準備哪一個考試、哪一年？')).toBeNull();
     });
   });
+  it('單元確認過了、之前的錯題還沒重做：一次說清楚，不讓「熟了」和「錯 1 題」互相打架', async () => {
+    put([missOf(1), { kind: 'unit', key: 'ma/u1', at: Date.now(), data: { stage: 1, due: '2030-01-02', seen: [] } }]);
+    const user = await open('/review');
+    await user.click(await screen.findByRole('button', { name: '有錯題' }));
+    const row = screen.getAllByRole('link', { name: /^指數/ })[0]!;
+    expect(row).toHaveTextContent(/還有 1 題要重做/);
+    expect(row).toHaveTextContent(/熟了，還有錯題/);
+    expect(row).not.toHaveTextContent(/錯 1 題/);
+  });
   it('篩選：有錯題、學習中、還沒學；每一列有狀態與錯題數', async () => {
     put([missOf(1), noteOf({ quick: '2026-12-01' })]);
     const user = await open('/review');
@@ -438,7 +473,13 @@ describe('考前重點', () => {
       await open('/review/last');
       expect(await screen.findByText('記住甲')).toBeInTheDocument();
       expect(screen.queryByText('記住乙')).toBeNull();
-      act(() => void window.dispatchEvent(new Event('beforeprint')));
+      // 還沒捲到的在背景先載好，印的時候才來得及：等它載完再印。
+      await waitFor(() => expect(asked).toContain('units/ph/u9/review.json'), { timeout: 10_000 });
+      // use() 等資料時，測試環境要在 act 裡等到載完才會重畫。
+      await act(async () => {
+        window.dispatchEvent(new Event('beforeprint'));
+        await new Promise((r) => setTimeout(r, 30));
+      });
       expect(await screen.findByText('記住乙')).toBeInTheDocument();
     });
   });

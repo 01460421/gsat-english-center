@@ -3,8 +3,8 @@
  * 目前每一頁都上線了（「READY 涵蓋目前所有頁面」確認沒有 dev）；之後新增還沒完成的模組（status: 'dev'）時，
  * 不要把它加進 READY，並把那個測試改成只排除那一頁。
  */
-import { FOUNDATION_OPEN } from './features/study/open';
-import { describe, expect, it } from 'vitest';
+import { STUDY_PREVIEW_KEY } from './features/study/open';
+import { describe, expect, it, vi } from 'vitest';
 import {
   EXAM_TABS,
   MENU_PAGES,
@@ -125,15 +125,27 @@ describe('由功能開關控制的頁面（學習助手，docs/design/learning-a
 });
 
 describe('基礎能力與單元複習的導覽（docs/design/one-study.md §4.1–4.3）', () => {
-  it('側邊欄：今天的複習、單元複習；還沒開放的基礎短課不列', () => {
+  it('側邊欄：今天的複習、單元複習、基礎短課', () => {
     expect(SIDEBAR_NAV.find((e) => e.id === 'foundation')).toMatchObject({ label: '基礎能力', path: '/foundation', kind: 'link' });
-    expect(SIDEBAR_NAV.find((e) => e.id === 'foundation')?.children.map((c) => c.label)).toEqual(FOUNDATION_OPEN ? ['今天的複習', '單元複習', '基礎短課'] : ['今天的複習', '單元複習']);
+    expect(enabledItems(SIDEBAR_NAV.find((e) => e.id === 'foundation')!.children, { assistant: false }).map((c) => c.label)).toEqual(['今天的複習', '單元複習', '基礎短課']);
     expect(SIDEBAR_NAV.find((e) => e.id === 'practice')?.children.map((c) => c.path)).not.toContain('/review');
   });
   it('題型練習入口頁最上面一組是「單元與基礎」', () => {
     const [first] = practiceHubGroups({ assistant: false });
     expect(first?.label).toBe('單元與基礎');
-    expect(first?.items.map((i) => i.path)).toEqual(FOUNDATION_OPEN ? ['/review/today', '/review', '/foundation'] : ['/review/today', '/review']);
+    expect(first?.items.map((i) => i.path)).toEqual(['/review/today', '/review', '/foundation']);
+  });
+  it('建置時沒有發布的短課：兩邊都不列；用預覽打開才有', () => {
+    vi.stubEnv('VITE_FOUNDATION_READY', '0');
+    const both = () => [enabledItems(SIDEBAR_NAV.find((e) => e.id === 'foundation')!.children, { assistant: false }), practiceHubGroups({ assistant: false })[0]!.items].map((l) => l.map((c) => c.path));
+    try {
+      expect(both()).toEqual([['/review/today', '/review'], ['/review/today', '/review']]);
+      localStorage.setItem(STUDY_PREVIEW_KEY, '1');
+      expect(both()).toEqual([['/review/today', '/review', '/foundation'], ['/review/today', '/review', '/foundation']]);
+    } finally {
+      localStorage.removeItem(STUDY_PREVIEW_KEY);
+      vi.unstubAllEnvs();
+    }
   });
 });
 
@@ -176,8 +188,7 @@ describe('導覽的結構（docs/design/highlighter-redesign.md §3）：每一�
     ]);
 
     it.each(wanted)('%s：手機與桌機都到得了', (path) => {
-      // 基礎短課還沒開放時，手機不放只有一句說明的那一頁。
-      if (path !== '/foundation' || FOUNDATION_OPEN) expect(phone.has(path), '手機').toBe(true);
+      expect(phone.has(path), '手機').toBe(true);
       expect(desktop.has(path), '桌機').toBe(true);
     });
 

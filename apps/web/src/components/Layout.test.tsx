@@ -2,7 +2,6 @@
  * 桌機殼層（components/Layout.tsx，設計文件 §3）：側邊欄的收合（只在有滑鼠的裝置）、[ 與 ? 快捷鍵、工作區路由的自動收合、
  * 目前位置、帳號選單，以及手機（< lg）上這些都不作用。路由與頁面的完整測試在 App.test.tsx。
  */
-import { FOUNDATION_OPEN } from '../features/study/open';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
@@ -115,7 +114,7 @@ describe('桌機側邊欄', () => {
 
   it.each([
     ['/review/today', '今天的複習'], ['/review', '單元複習'], ['/review/last', '單元複習'], ['/review/ma/exp_log/practice', '單元複習'],
-    ['/foundation', FOUNDATION_OPEN ? '基礎短課' : '基礎能力'], ['/foundation/check/math', FOUNDATION_OPEN ? '基礎短課' : '基礎能力'],
+    ['/foundation', '基礎短課'], ['/foundation/check/math', '基礎短課'],
   ])('%s：目前頁只有「%s」', (path, label) => {
     setDesktopViewport();
     renderAt(path);

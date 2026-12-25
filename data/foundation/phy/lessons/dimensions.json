@@ -1,0 +1,740 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.phy.dimensions",
+ "version": 1,
+ "goal": "用單位判斷一個式子可不可能正確",
+ "used_in": "忘記公式、或列完式子不確定時，用單位就能先刪掉錯的。單位對了，也比較容易看懂新的物理量。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "等號兩邊一定要是**同一種量**。$3$ 公尺不可能等於 $3$ 秒，所以一個式子左右兩邊的單位如果不同，式子一定是錯的。用單位檢查式子，叫做**因次分析**；「因次」就是一個量由哪些基本量組成。相加或相減的每一項，單位也必須相同。"
+  },
+  {
+   "t": "table",
+   "caption": "把有名字的單位拆成基本單位",
+   "head": [
+    "量",
+    "怎麼來",
+    "基本單位"
+   ],
+   "rows": [
+    [
+     "速度",
+     "長度÷時間",
+     "$\\mathrm{m/s}$"
+    ],
+    [
+     "加速度",
+     "速度÷時間",
+     "$\\mathrm{m/s^2}$"
+    ],
+    [
+     "力 $\\mathrm{N}$",
+     "質量×加速度",
+     "$\\mathrm{kg\\cdot m/s^2}$"
+    ],
+    [
+     "能量 $\\mathrm{J}$",
+     "力×長度",
+     "$\\mathrm{kg\\cdot m^2/s^2}$"
+    ],
+    [
+     "功率 $\\mathrm{W}$",
+     "能量÷時間",
+     "$\\mathrm{kg\\cdot m^2/s^3}$"
+    ],
+    [
+     "電量 $\\mathrm{C}$",
+     "電流×時間",
+     "$\\mathrm{A\\cdot s}$"
+    ],
+    [
+     "電壓 $\\mathrm{V}$",
+     "能量÷電量",
+     "$\\mathrm{kg\\cdot m^2/(s^3\\cdot A)}$"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "不用死背。記得這個量是**怎麼算出來的**，把單位照樣相乘、相除就好。例如力是質量乘以加速度，所以牛頓就是「公斤，乘以公尺，再除以秒的平方」。能量是力乘以長度，所以焦耳再多一個公尺。這樣一層一層拆，每個單位都可以換成公斤、公尺、秒，碰到電的時候再加上安培 $\\mathrm{A}$，兩邊就能比較了。頻率是每秒幾次，單位是 $\\mathrm{1/s}$。"
+  },
+  {
+   "t": "text",
+   "md": "單位可以像數字一樣約分。速度乘以時間，$\\mathrm{m/s}$ 乘以 $\\mathrm{s}$，秒約掉，剩下公尺，所以算出來的是長度。$\\dfrac{1}{2}$、$2\\pi$ 這種純數字沒有單位，檢查時可以先不管。寫完一個式子，花幾秒把單位約一次，就能抓到乘除弄反、忘了平方這一類的錯。"
+  },
+  {
+   "t": "think",
+   "q": "單位相同，式子就一定對嗎？",
+   "a": "不一定。單位看不出前面少了 $\\dfrac{1}{2}$，也分不出單位相同的不同量。單位不對，式子一定錯；單位對了，只能說「有可能對」。"
+  }
+ ],
+ "example": {
+  "problem": "有人記得自由落下的速率和高度 $h$、重力加速度 $g$ 有關，但忘了是 $\\sqrt{2gh}$ 還是 $2gh$。用單位判斷哪一個可能對。",
+  "steps": [
+   {
+    "do": "先寫出 $gh$ 的單位：$\\mathrm{m/s^2}$ 乘以 $\\mathrm{m}$，得到 $\\mathrm{m^2/s^2}$",
+    "why": "$g$ 是加速度，$h$ 是長度；$2$ 沒有單位。"
+   },
+   {
+    "do": "$2gh$ 的單位是 $\\mathrm{m^2/s^2}$，不是速率",
+    "why": "速率的單位是公尺每秒，兩邊不同就不可能相等。"
+   },
+   {
+    "do": "開根號後變成 $\\mathrm{m/s}$，所以可能對的是 $\\sqrt{2gh}$",
+    "why": "平方的單位開根號，次方變成一半。"
+   }
+  ],
+  "answer": "$\\sqrt{2gh}$",
+  "check": "把 $v=\\sqrt{2gh}$ 兩邊平方，$v^2=2gh$，左右都是 $\\mathrm{m^2/s^2}$，單位相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "壓力是力除以面積。先寫出力的單位：$\\mathrm{kg\\cdot m/s^2}$",
+    "why": "力是質量乘以加速度。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "base-unit",
+   "stem": "接著除以面積的單位。壓力的單位用基本單位寫出來是哪一個？",
+   "hints": [
+    "面積的單位是公尺的平方。",
+    "除以 $\\mathrm{m^2}$，就是把它放到分母。",
+    "分子有一個公尺、分母有兩個，約分看看。"
+   ],
+   "steps": [
+    {
+     "do": "分子的 $\\mathrm{m}$ 和分母的 $\\mathrm{m^2}$ 約分：**$\\mathrm{kg/(m\\cdot s^2)}$**",
+     "why": "約掉一個，分母還剩一個公尺。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{kg\\cdot m^3/s^2}$",
+     "note": "用乘的了。壓力是力「除以」面積。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{kg/s^2}$",
+     "note": "面積是公尺的平方，只約掉一個，還剩一個在分母。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{kg\\cdot m/s^2}$",
+     "note": "這是力的單位，還沒除以面積。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{kg/(m\\cdot s^2)}$",
+     "note": "分子有 $1$ 個公尺，分母有 $2$ 個，約掉後分母剩 $1$ 個。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "單位相同，所以這個式子是對的。",
+   "where": "把「有可能對」當成「一定對」。單位檢查不出純數字的係數。",
+   "right": "單位不對可以直接刪；單位對了，還要用道理或特別的情況檢查。",
+   "mistake": "logic"
+  },
+  {
+   "wrong": "$v+at^2$ 的單位可以算，因為裡面都有公尺和秒。",
+   "where": "沒有發現相加的兩項單位不同：$v$ 是 $\\mathrm{m/s}$，$at^2$ 是 $\\mathrm{m}$。",
+   "right": "能相加的只有同一種量，像 $v+at$ 兩項都是 $\\mathrm{m/s}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "焦耳是牛頓除以公尺。",
+   "where": "只記得兩個單位有關係，沒有回想功是怎麼算的。",
+   "right": "功是力乘以距離，所以 $1\\ \\mathrm{J}=1\\ \\mathrm{N\\cdot m}$。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "把每個量換成公斤、公尺、秒、安培，照式子約分。兩邊單位不同，式子一定錯。",
+ "items": [
+  {
+   "no": 1,
+   "kind": "single",
+   "use": "check",
+   "level": 2,
+   "family": "check-formula",
+   "stem": "一個物體的質量是 $m$、速度是 $v$，做圓周運動的半徑是 $r$。下面哪一個式子的單位是牛頓？",
+   "hints": [
+    "先把牛頓拆成基本單位。",
+    "牛頓是 $\\mathrm{kg\\cdot m/s^2}$，分母要有秒的平方。",
+    "速度要出現兩次，才有秒的平方；再看多出來的公尺怎麼約掉。"
+   ],
+   "steps": [
+    {
+     "do": "$v^2$ 的單位是 $\\mathrm{m^2/s^2}$，乘以質量是 $\\mathrm{kg\\cdot m^2/s^2}$",
+     "why": "先讓秒的次方對起來。"
+    },
+    {
+     "do": "比牛頓多一個公尺，所以要除以半徑：**$\\dfrac{mv^2}{r}$**",
+     "why": "約掉一個公尺，單位就是牛頓。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\dfrac{mv^2}{r}$",
+     "note": "$\\mathrm{kg}\\cdot\\mathrm{m^2/s^2}$ 再除以 $\\mathrm{m}$，剩下 $\\mathrm{kg\\cdot m/s^2}$，就是牛頓。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$mvr$",
+     "note": "單位是 $\\mathrm{kg\\cdot m^2/s}$，秒的次方不對。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\dfrac{mv}{r}$",
+     "note": "單位是 $\\mathrm{kg/s}$，少了公尺，也少一個秒。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$mv^2r$",
+     "note": "單位是 $\\mathrm{kg\\cdot m^3/s^2}$，半徑應該放在分母。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "kind": "single",
+   "use": "check",
+   "level": 3,
+   "family": "find-power",
+   "stem": "單擺的週期 $T$ 和擺長 $L$、重力加速度 $g$ 有關，寫成 $T=k\\,L^a\\,g^b$，$k$ 沒有單位。$a$、$b$ 是多少？",
+   "hints": [
+    "左邊只有秒，沒有公尺。",
+    "$L$ 是 $\\mathrm{m}$，$g$ 是 $\\mathrm{m/s^2}$。公尺要約掉，兩個次方就要一正一負、大小相同。",
+    "先看 $\\dfrac{L}{g}$ 的單位，再想怎麼變成秒。"
+   ],
+   "steps": [
+    {
+     "do": "公尺要完全約掉，所以 $a+b=0$",
+     "why": "$L$ 給 $a$ 個公尺，$g$ 給 $b$ 個公尺。"
+    },
+    {
+     "do": "秒的次方是 $-2b$，要等於 $1$，所以 $b=-\\dfrac{1}{2}$",
+     "why": "$g$ 的分母有 $\\mathrm{s^2}$。"
+    },
+    {
+     "do": "代回 $a+b=0$：**$a=\\dfrac{1}{2},\\ b=-\\dfrac{1}{2}$**",
+     "why": "兩個條件都滿足，單位才會剛好是秒。"
+    }
+   ],
+   "seconds": 110,
+   "options": [
+    {
+     "key": "A",
+     "text": "$a=1,\\ b=-1$",
+     "note": "這樣是 $\\mathrm{s^2}$，還要開根號。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$a=\\dfrac{1}{2},\\ b=\\dfrac{1}{2}$",
+     "note": "$Lg$ 的單位是 $\\mathrm{m^2/s^2}$，開根號是速度的單位。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$a=\\dfrac{1}{2},\\ b=-\\dfrac{1}{2}$",
+     "note": "$\\dfrac{L}{g}$ 的單位是 $\\mathrm{s^2}$，開根號剛好是秒。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$a=-\\dfrac{1}{2},\\ b=\\dfrac{1}{2}$",
+     "note": "上下顛倒了，這樣的單位是 $\\mathrm{1/s}$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "kind": "single",
+   "use": "practice",
+   "level": 1,
+   "family": "base-unit",
+   "stem": "**動量**是質量乘以速度。它的單位是哪一個？",
+   "hints": [
+    "先寫出速度的單位。",
+    "質量的單位是公斤，兩個相乘。",
+    "把公斤放到分子，秒留在分母。"
+   ],
+   "steps": [
+    {
+     "do": "公斤乘以 $\\mathrm{m/s}$：**$\\mathrm{kg\\cdot m/s}$**",
+     "why": "定義怎麼乘，單位就怎麼乘。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{kg\\cdot m/s}$",
+     "note": "公斤乘以公尺每秒。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{kg\\cdot m/s^2}$",
+     "note": "這是力的單位，多除了一次秒。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{kg/(m\\cdot s)}$",
+     "note": "公尺跑到分母了。速度的公尺在分子。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{kg\\cdot m\\cdot s}$",
+     "note": "速度是除以時間，秒要在分母。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "kind": "single",
+   "use": "practice",
+   "level": 1,
+   "family": "same-kind",
+   "stem": "下面哪一個式子，相加的兩項單位**不同**，所以一定是錯的？（$x$ 是位置，$v$ 是速度，$a$ 是加速度，$t$ 是時間）",
+   "hints": [
+    "一個選項一個選項看，先寫出兩項的單位。",
+    "$at$ 的單位是加速度乘以時間，秒會約掉一個。",
+    "位置的單位是公尺；只有同樣是公尺的才能和它相加。"
+   ],
+   "steps": [
+    {
+     "do": "$at$ 的單位是 $\\mathrm{m/s}$，是速度；位置是 $\\mathrm{m}$",
+     "why": "不同種類的量不能相加。"
+    },
+    {
+     "do": "兩項單位不同的是 $x+at$",
+     "why": "其他三個，兩項的單位都相同。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "$v+at$",
+     "note": "$at$ 是 $\\mathrm{m/s^2}$ 乘以 $\\mathrm{s}$，等於 $\\mathrm{m/s}$，和 $v$ 相同。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "B",
+     "text": "$x+vt$",
+     "note": "$vt$ 是 $\\mathrm{m/s}$ 乘以 $\\mathrm{s}$，等於 $\\mathrm{m}$，和 $x$ 相同。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "C",
+     "text": "$vt+\\dfrac{1}{2}at^2$",
+     "note": "兩項都是 $\\mathrm{m}$。$\\dfrac{1}{2}$ 沒有單位，不影響。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "D",
+     "text": "$x+at$",
+     "note": "$x$ 是 $\\mathrm{m}$，$at$ 是 $\\mathrm{m/s}$，不能相加。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "kind": "single",
+   "use": "practice",
+   "level": 1,
+   "family": "base-unit",
+   "stem": "$1$ 焦耳可以寫成下面哪一個？",
+   "hints": [
+    "焦耳是能量和功的單位。",
+    "想一下功怎麼算。",
+    "力的單位是牛頓，距離的單位是公尺。"
+   ],
+   "steps": [
+    {
+     "do": "功等於力乘以距離：**$1\\ \\mathrm{N\\cdot m}$**",
+     "why": "單位照著一起相乘。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "$1\\ \\mathrm{N/m}$",
+     "note": "這是彈簧力常數的單位。功要用乘的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$1\\ \\mathrm{N\\cdot s}$",
+     "note": "這是力乘以時間，是衝量。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$1\\ \\mathrm{N\\cdot m}$",
+     "note": "功是力乘以距離，所以是牛頓乘以公尺。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$1\\ \\mathrm{N/s}$",
+     "note": "功和時間無關，是力乘以距離。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "kind": "single",
+   "use": "practice",
+   "level": 2,
+   "family": "check-formula",
+   "stem": "忘了怎麼求水面下深度 $h$ 的壓力，只知道和液體密度 $\\rho$、重力加速度 $g$ 有關。哪一個式子的單位是壓力（$\\mathrm{N/m^2}$）？",
+   "hints": [
+    "先把 $\\mathrm{N/m^2}$ 拆成公斤、公尺、秒。",
+    "壓力是 $\\mathrm{kg/(m\\cdot s^2)}$。秒的平方在分母，所以 $g$ 要在分子。",
+    "$\\rho g$ 是 $\\mathrm{kg/(m^2\\cdot s^2)}$，和壓力比，還差一個什麼？"
+   ],
+   "steps": [
+    {
+     "do": "$\\rho g$ 的單位是 $\\mathrm{kg/(m^2\\cdot s^2)}$",
+     "why": "密度乘以加速度，公尺約掉一個。"
+    },
+    {
+     "do": "比壓力多除了一個公尺，所以要再乘以深度：**$\\rho gh$**",
+     "why": "乘上一個公尺，單位就對了。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\dfrac{\\rho g}{h}$",
+     "note": "少乘了公尺，還多除一次，單位是 $\\mathrm{kg/(m^3\\cdot s^2)}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\rho gh$",
+     "note": "$\\mathrm{kg/m^3}\\cdot\\mathrm{m/s^2}\\cdot\\mathrm{m}=\\mathrm{kg/(m\\cdot s^2)}$，就是 $\\mathrm{N/m^2}$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\dfrac{\\rho h}{g}$",
+     "note": "重力加速度放到分母，秒會跑到分子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\rho gh^2$",
+     "note": "多了一個公尺，單位是 $\\mathrm{kg/s^2}$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "kind": "number",
+   "use": "practice",
+   "level": 2,
+   "family": "find-power",
+   "stem": "空氣阻力的大小可以寫成 $F=k\\,v^2$，$F$ 是力，$v$ 是速度。$k$ 的單位寫成 $\\mathrm{kg/m}^{n}$ 時，$n$ 是多少？",
+   "hints": [
+    "先把 $k$ 單獨留在一邊。",
+    "$k$ 等於力除以速度的平方。",
+    "力是 $\\mathrm{kg\\cdot m/s^2}$，速度平方是 $\\mathrm{m^2/s^2}$，相除看公尺剩幾個。"
+   ],
+   "steps": [
+    {
+     "do": "$k$ 的單位是 $\\mathrm{kg\\cdot m/s^2}$ 除以 $\\mathrm{m^2/s^2}$",
+     "why": "兩邊都除以 $v^2$。"
+    },
+    {
+     "do": "秒的平方約掉；公尺是分子 $1$ 個、分母 $2$ 個，分母剩 $1$ 個",
+     "show": {
+      "l": "2-1",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "所以單位是 $\\mathrm{kg/m}$，$n=1$。"
+    }
+   ],
+   "seconds": 70,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "2",
+     "note": "$v^2$ 有兩個公尺在分子，但力本身也有一個，約掉後只剩一個。",
+     "mistake": "careless"
+    },
+    {
+     "value": "3",
+     "note": "用乘的了。要的是力「除以」速度的平方。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "kind": "single",
+   "use": "review",
+   "level": 2,
+   "family": "same-kind",
+   "stem": "一個物體的位置公式是 $x=A+Bt+Ct^2$，$x$ 用公尺、$t$ 用秒。$C$ 的單位是哪一個？",
+   "hints": [
+    "相加的每一項，單位都要和 $x$ 相同。",
+    "$Ct^2$ 整個是公尺。",
+    "$C$ 乘以 $\\mathrm{s^2}$ 之後剩公尺，那 $C$ 原本要有什麼？"
+   ],
+   "steps": [
+    {
+     "do": "$Ct^2$ 這一項的單位是 $\\mathrm{m}$",
+     "why": "能和 $x$ 相加、相等的，只有同一種量。"
+    },
+    {
+     "do": "除以 $t^2$ 的單位 $\\mathrm{s^2}$，就是 $C$ 的單位：**$\\mathrm{m/s^2}$**",
+     "why": "這也是加速度的單位。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{m\\cdot s^2}$",
+     "note": "方向反了。乘以秒的平方之後要剩公尺，所以 $C$ 的秒要在分母。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{m/s}$",
+     "note": "這是 $B$ 的單位。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{m/s^2}$",
+     "note": "$Ct^2$ 要是公尺，所以 $C$ 要除以秒的平方。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{m}$",
+     "note": "這是 $A$ 的單位。每一項要相同的是「整項」，不是係數。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 9,
+   "kind": "multi",
+   "use": "practice",
+   "level": 3,
+   "family": "check-formula",
+   "stem": "一條繩子上的波速 $v$ 和繩子的張力 $F$（力）、每單位長度的質量 $\\mu$（$\\mathrm{kg/m}$）有關。下面關於單位的說法，哪些正確？（多選）",
+   "hints": [
+    "先算 $\\dfrac{F}{\\mu}$ 的單位。",
+    "除以 $\\mathrm{kg/m}$，就是乘以 $\\mathrm{m/kg}$。",
+    "單位是速度的平方時，要做什麼才會變成速度？單位能不能看出係數？"
+   ],
+   "steps": [
+    {
+     "do": "$\\dfrac{F}{\\mu}$ 的單位：公斤約掉，得到 $\\mathrm{m^2/s^2}$",
+     "why": "除以一個分數，等於乘以它的倒數。"
+    },
+    {
+     "do": "開根號才是 $\\mathrm{m/s}$",
+     "why": "所以沒開根號的不可能等於速度。"
+    },
+    {
+     "do": "正確的是：$\\dfrac{F}{\\mu}$ 的單位是 $\\mathrm{m^2/s^2}$；$\\sqrt{\\dfrac{F}{\\mu}}$ 的單位和速度相同",
+     "why": "單位檢查不出純數字的係數，所以不能確定前面沒有別的數字。"
+    }
+   ],
+   "seconds": 110,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\dfrac{F}{\\mu}$ 的單位是 $\\mathrm{m^2/s^2}$",
+     "note": "$\\mathrm{kg\\cdot m/s^2}$ 除以 $\\mathrm{kg/m}$，得到 $\\mathrm{m^2/s^2}$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\dfrac{F}{\\mu}$ 可能就是波速",
+     "note": "它的單位是速度的平方，還差一個根號。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\sqrt{\\dfrac{F}{\\mu}}$ 的單位和速度相同",
+     "note": "$\\mathrm{m^2/s^2}$ 開根號是 $\\mathrm{m/s}$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "單位相同，就能確定 $v=\\sqrt{\\dfrac{F}{\\mu}}$，前面沒有別的數字",
+     "note": "單位看不出前面有沒有純數字的係數。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "no": 10,
+   "kind": "single",
+   "use": "practice",
+   "level": 3,
+   "family": "find-power",
+   "stem": "有人猜：物體在空中受到的阻力 $F$ 只和空氣密度 $\\rho$、截面積 $S$、速度 $v$ 有關，而且 $F=k\\,\\rho\\,S\\,v^n$，$k$ 沒有單位。$n$ 是多少？",
+   "hints": [
+    "看哪一種單位只出現在速度裡。",
+    "密度和面積都沒有秒，所以秒全部由速度提供。",
+    "力的分母有秒的平方。速度的分母只有一個秒，要乘幾次？"
+   ],
+   "steps": [
+    {
+     "do": "$\\rho S$ 的單位是 $\\mathrm{kg/m^3}$ 乘以 $\\mathrm{m^2}$，得到 $\\mathrm{kg/m}$",
+     "why": "沒有秒。"
+    },
+    {
+     "do": "力的分母是 $\\mathrm{s^2}$，速度要出現 $2$ 次，所以 $n$ 是 $2$",
+     "why": "檢查公尺：$\\mathrm{kg/m}$ 乘以 $\\mathrm{m^2/s^2}$，剛好是 $\\mathrm{kg\\cdot m/s^2}$。"
+    }
+   ],
+   "seconds": 90,
+   "options": [
+    {
+     "key": "A",
+     "text": "$2$",
+     "note": "$\\rho S$ 是 $\\mathrm{kg/m}$，乘以 $\\mathrm{m^2/s^2}$ 才是 $\\mathrm{kg\\cdot m/s^2}$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$1$",
+     "note": "這樣秒只有一次方，但力的分母是秒的平方。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$3$",
+     "note": "這樣是 $\\mathrm{kg\\cdot m^2/s^3}$，是功率的單位。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$-2$",
+     "note": "這樣秒會跑到分子。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 11,
+   "kind": "single",
+   "use": "review",
+   "level": 3,
+   "family": "check-formula",
+   "stem": "一個物體從靜止開始，受固定的力 $F$ 作用，移動距離 $d$，質量是 $m$。關於它的速率，哪一個式子**單位可能對**？",
+   "hints": [
+    "速率的單位裡沒有公斤，所以公斤要約掉。",
+    "力是 $\\mathrm{kg\\cdot m/s^2}$，除以質量就沒有公斤了。",
+    "$\\dfrac{Fd}{m}$ 的單位是什麼？和 $\\mathrm{m/s}$ 差在哪裡？"
+   ],
+   "steps": [
+    {
+     "do": "$\\dfrac{Fd}{m}$ 的單位是 $\\mathrm{m^2/s^2}$",
+     "why": "力除以質量是加速度，再乘以距離。"
+    },
+    {
+     "do": "開根號就是速率的單位：**$\\sqrt{\\dfrac{2Fd}{m}}$**",
+     "why": "$2$ 沒有單位，不影響判斷。"
+    }
+   ],
+   "seconds": 90,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\dfrac{2Fd}{m}$",
+     "note": "單位是 $\\mathrm{m^2/s^2}$，還沒開根號。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\sqrt{\\dfrac{2Fd}{m}}$",
+     "note": "$\\dfrac{Fd}{m}$ 是 $\\mathrm{m^2/s^2}$，開根號是 $\\mathrm{m/s}$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\sqrt{\\dfrac{2Fm}{d}}$",
+     "note": "根號裡是 $\\mathrm{kg^2/s^2}$，開出來是 $\\mathrm{kg/s}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\dfrac{Fd}{2m^2}$",
+     "note": "公斤沒有約掉，速率裡不會有公斤。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "base-unit",
+  "check-formula"
+ ],
+ "sources": [
+  {
+   "title": "OpenStax University Physics Volume 1, 1.4 Dimensional Analysis（因次一致的規則）",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 P",
+  "solver": "內容審查 Q",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "b4b9d8273a23adae"
+ }
+}

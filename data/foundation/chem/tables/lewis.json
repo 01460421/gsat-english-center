@@ -1,0 +1,59 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "lewis",
+  "rev": 1,
+  "note": "只收每個原子都符合八隅體（氫兩個電子）的分子與離子。v 價電子總數、bond 共用電子對（雙鍵算 2）、lone 全部孤對電子、center 中心原子的孤對（star 是中心原子；沒有單一中心的寫 null）。",
+  "rows": [
+    {"id":"hcl","f":"HCl","name":"氯化氫","tier":1,"star":"","v":8,"bond":1,"lone":3,"center":null,"src":[0]},
+    {"id":"cl2","f":"Cl2","name":"氯氣","tier":1,"star":"","v":14,"bond":1,"lone":6,"center":null,"src":[0]},
+    {"id":"f2","f":"F2","name":"氟氣","tier":1,"star":"","v":14,"bond":1,"lone":6,"center":null,"src":[0]},
+    {"id":"h2o","f":"H2O","name":"水","tier":1,"star":"O","v":8,"bond":2,"lone":2,"center":2,"src":[0]},
+    {"id":"nh3","f":"NH3","name":"氨","tier":1,"star":"N","v":8,"bond":3,"lone":1,"center":1,"src":[0]},
+    {"id":"ch4","f":"CH4","name":"甲烷","tier":1,"star":"C","v":8,"bond":4,"lone":0,"center":0,"src":[0]},
+    {"id":"h2s","f":"H2S","name":"硫化氫","tier":1,"star":"S","v":8,"bond":2,"lone":2,"center":2,"src":[0]},
+    {"id":"ph3","f":"PH3","name":"磷化氫","tier":1,"star":"P","v":8,"bond":3,"lone":1,"center":1,"src":[0]},
+    {"id":"ccl4","f":"CCl4","name":"四氯化碳","tier":1,"star":"C","v":32,"bond":4,"lone":12,"center":0,"src":[0]},
+    {"id":"nf3","f":"NF3","name":"三氟化氮","tier":1,"star":"N","v":26,"bond":3,"lone":10,"center":1,"src":[0]},
+    {"id":"pcl3","f":"PCl3","name":"三氯化磷","tier":1,"star":"P","v":26,"bond":3,"lone":10,"center":1,"src":[0]},
+    {"id":"of2","f":"OF2","name":"二氟化氧","tier":1,"star":"O","v":20,"bond":2,"lone":8,"center":2,"src":[0]},
+    {"id":"chcl3","f":"CHCl3","name":"氯仿","tier":1,"star":"C","v":26,"bond":4,"lone":9,"center":0,"src":[0]},
+    {"id":"hf","f":"HF","name":"氟化氫","tier":1,"star":"","v":8,"bond":1,"lone":3,"center":null,"src":[0]},
+    {"id":"co2","f":"CO2","name":"二氧化碳","tier":2,"star":"C","v":16,"bond":4,"lone":4,"center":0,"src":[0]},
+    {"id":"n2","f":"N2","name":"氮氣","tier":2,"star":"","v":10,"bond":3,"lone":2,"center":null,"src":[0]},
+    {"id":"o2","f":"O2","name":"氧氣","tier":2,"star":"","v":12,"bond":2,"lone":4,"center":null,"src":[0]},
+    {"id":"cs2","f":"CS2","name":"二硫化碳","tier":2,"star":"C","v":16,"bond":4,"lone":4,"center":0,"src":[0]},
+    {"id":"hcn","f":"HCN","name":"氰化氫","tier":2,"star":"C","v":10,"bond":4,"lone":1,"center":0,"src":[0]},
+    {"id":"co","f":"CO","name":"一氧化碳","tier":2,"star":"","v":10,"bond":3,"lone":2,"center":null,"src":[0]},
+    {"id":"c2h4","f":"C2H4","name":"乙烯","tier":2,"star":"","v":12,"bond":6,"lone":0,"center":null,"src":[0]},
+    {"id":"c2h2","f":"C2H2","name":"乙炔","tier":2,"star":"","v":10,"bond":5,"lone":0,"center":null,"src":[0]},
+    {"id":"hcho","f":"HCHO","name":"甲醛","tier":2,"star":"C","v":12,"bond":4,"lone":2,"center":0,"src":[0]},
+    {"id":"cocl2","f":"COCl2","name":"光氣","tier":2,"star":"C","v":24,"bond":4,"lone":8,"center":0,"src":[0]},
+    {"id":"o3","f":"O3","name":"臭氧","tier":2,"star":"O","v":18,"bond":3,"lone":6,"center":1,"src":[0]},
+    {"id":"h2o2","f":"H2O2","name":"過氧化氫","tier":2,"star":"","v":14,"bond":3,"lone":4,"center":null,"src":[0]},
+    {"id":"n2h4","f":"N2H4","name":"聯氨","tier":2,"star":"","v":14,"bond":5,"lone":2,"center":null,"src":[0]},
+    {"id":"nh4","f":"NH4^+","name":"銨根離子","tier":3,"star":"N","v":8,"bond":4,"lone":0,"center":0,"src":[0]},
+    {"id":"h3o","f":"H3O^+","name":"水合氫離子","tier":3,"star":"O","v":8,"bond":3,"lone":1,"center":1,"src":[0]},
+    {"id":"oh","f":"OH^-","name":"氫氧根離子","tier":3,"star":"","v":8,"bond":1,"lone":3,"center":null,"src":[0]},
+    {"id":"cn","f":"CN^-","name":"氰離子","tier":3,"star":"","v":10,"bond":3,"lone":2,"center":null,"src":[0]},
+    {"id":"nh2","f":"NH2^-","name":"胺基陰離子","tier":3,"star":"N","v":8,"bond":2,"lone":2,"center":2,"src":[0]},
+    {"id":"no3","f":"NO3^-","name":"硝酸根離子","tier":3,"star":"N","v":24,"bond":4,"lone":8,"center":0,"src":[0]},
+    {"id":"no2","f":"NO2^-","name":"亞硝酸根離子","tier":3,"star":"N","v":18,"bond":3,"lone":6,"center":1,"src":[0]},
+    {"id":"co3","f":"CO3^2-","name":"碳酸根離子","tier":3,"star":"C","v":24,"bond":4,"lone":8,"center":0,"src":[0]},
+    {"id":"bf4","f":"BF4^-","name":"四氟硼酸根離子","tier":3,"star":"B","v":32,"bond":4,"lone":12,"center":0,"src":[0]},
+    {"id":"clo","f":"ClO^-","name":"次氯酸根離子","tier":3,"star":"","v":14,"bond":1,"lone":6,"center":null,"src":[0]},
+    {"id":"bh4","f":"BH4^-","name":"硼氫根離子","tier":3,"star":"B","v":8,"bond":4,"lone":0,"center":0,"src":[0]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Lewis structure〉",
+      "url": "https://en.wikipedia.org/wiki/Lewis_structure",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Octet rule〉",
+      "url": "https://en.wikipedia.org/wiki/Octet_rule",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "b99a86d8b77f5c24"}
+}

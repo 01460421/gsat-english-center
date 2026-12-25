@@ -41,7 +41,11 @@ for (const words of [true, false]) {
     await page.goto('/review');
     await expect(main.getByRole('link', { name: /今天的複習/ })).toContainText('有以前錯的題，或該確認的單元');
     await page.goto('/foundation');
-    await expect(main.getByRole('link', { name: '今天的複習' })).toHaveAttribute('href', '/review/today');
+    await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+    // 沒用過基礎能力的人：這一頁沒有自己的今天，先找起點；單元複習的入口還在。
+    await expect(main.getByRole('region', { name: '找一個適合開始的地方' })).toBeVisible();
+    await expect(main.locator('a[href="/review/today"]')).toHaveCount(0);
+    await expect(main.locator('a[href="/review"]').first()).toBeVisible();
 
     await page.goto('/review/today');
     await expect(page.getByTestId('today-line')).toHaveText(words ? /^單元 \d+ 題、單字 2 個$/ : /^單元 \d+ 題$/);
@@ -56,7 +60,7 @@ for (const words of [true, false]) {
 }
 
 for (const api of [true, false]) {
-  test(`聊天指路（${api ? '有' : '沒有'} API）：單元複習、今天要複習什麼、補基礎；還沒開放的頁不出現`, async ({ page, isMobile }) => {
+  test(`聊天指路（${api ? '有' : '沒有'} API）：單元複習、今天要複習什麼、補基礎；還沒開放的讀書計畫不出現`, async ({ page, isMobile }) => {
     await fakeBackend(page, { features: FEATURES_CHAT_ON, me: { user: null } });
     if (!api) await page.route('**/api/**', (r) => r.abort());
     const sent: string[] = [];
@@ -71,9 +75,9 @@ for (const api of [true, false]) {
     };
     await expect((await ask('單元複習在哪', 0)).getByRole('link', { name: '單元複習' })).toHaveAttribute('href', '/review');
     await expect((await ask('今天要複習什麼', 1)).getByRole('link', { name: '做今天的複習' })).toHaveAttribute('href', '/review/today');
-    await expect((await ask('補基礎', 2)).getByRole('link', { name: '單元複習' })).toHaveAttribute('href', '/review');
+    await expect((await ask('補基礎', 2)).locator('a[href="/foundation"]')).toBeVisible();
     await expect((await ask('考前重點', 3)).getByRole('link', { name: '看考前重點' })).toHaveAttribute('href', '/review/last');
-    expect(await page.getByTestId('chat-local').locator('a[href^="/review/plan"], a[href^="/foundation"], a[href$="/lesson"]').count()).toBe(0);
+    expect(await page.getByTestId('chat-local').locator('a[href^="/review/plan"], a[href$="/lesson"]').count()).toBe(0);
     expect(sent.filter((u) => /messages/.test(u))).toEqual([]);
     await expectNoHorizontalOverflow(page, isMobile);
     await page.screenshot({ path: test.info().outputPath('chat.png') });
@@ -88,17 +92,3 @@ for (const api of [true, false]) {
     await expect(page.getByTestId('tutor-card')).toBeVisible({ timeout: 15_000 });
   });
 }
-
-test('基礎能力還沒開放的說明：窄螢幕、深色不超出，兩個按鈕去得了', async ({ page, isMobile }) => {
-  const errors = collectErrors(page);
-  await fakeBackend(page, { me: { user: null } });
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/foundation/check/math');
-  await expect(page.getByText('基礎短課還在準備。先從單元的重點開始：每個單元都有 10 分鐘版。')).toBeVisible();
-  await expectNoHorizontalOverflow(page, isMobile);
-  await page.screenshot({ path: test.info().outputPath('foundation.png') });
-  await page.getByRole('main').getByRole('link', { name: '單元複習' }).click();
-  await expect(page).toHaveURL(/\/review$/);
-  await expect(page.locator('[aria-current="page"]:visible')).toHaveCount(isMobile ? 0 : 1);
-  expect(errors).toEqual([]);
-});

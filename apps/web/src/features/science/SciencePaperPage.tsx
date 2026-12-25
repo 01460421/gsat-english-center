@@ -2,12 +2,14 @@
 import { SCIENCE_FIELDS, SCIENCE_FIELD_LABELS, scienceInSyllabus, scienceItems } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
+import { BackToUnit } from '../study/BackToUnit';
 import { Link, useParams } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { Rows, Section } from '../../components/ui/Card';
 import { DataLoadError } from '../../data/client';
 import { APP_NAME } from '../../modules';
 import { compactHeaderCls, compactTitleCls } from '../exams/components/AttemptBar';
+import { JumpNote } from '../foundation/hints';
 import { SetupPanel } from '../math/components/SetupPanel';
 import { loadSciencePaper, type SciencePaper } from './data';
 import { ScienceLoader, ScienceSession } from './ScienceSession';
@@ -81,6 +83,7 @@ function PaperSession({ paper }: { paper: SciencePaper }) {
         header={(compact) => <PaperHeader paper={paper} compact={compact} />}
         setup={(start) => (
           <>
+            <JumpNote />
             <SetupPanel
               timeMinutes={paper.time_minutes}
               hints={{
@@ -116,6 +119,7 @@ export default function SciencePaperPage() {
   const subject = paperId.startsWith('ast-phy') ? 'physics' : paperId.startsWith('ast-chem') ? 'chemistry' : paperId.startsWith('ast-bio') ? 'biology' : 'science';
   return (
     <article>
+      <BackToUnit />
       <Link to={subjectListPath(subject, Number(/-(\d+)r?$/.exec(paperId)?.[1]) <= 110)} className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         {SUBJECT_CONFIG[subject].title}列表

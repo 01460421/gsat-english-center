@@ -1,0 +1,643 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.similarity",
+ "version": 1,
+ "goal": "用相似形的比例，求出邊長與面積",
+ "used_in": "三角比的定義、地圖、影子測高、透鏡成像。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "兩個圖形**形狀一樣、大小不一定一樣**，叫做相似。就像照片放大：每個角都不變，每一條邊都乘上**同一個倍數**。這個倍數就是邊長比，知道一組對應邊，就知道全部。"
+  },
+  {
+   "t": "text",
+   "md": "三角形只要有**兩個角一樣大**，第三個角也會一樣，形狀就固定了，所以一定相似。另外兩種判斷方法是：三組邊的比都相等；或是兩組邊的比相等，而且夾在中間的角一樣大。題目裡最常見的兩個線索是：兩個三角形共用同一個角，或是有平行線（平行會帶來一樣大的角）。\n\n找到相似的三角形之後，把兩個圖分開重畫一次，方向擺成一樣，對應的邊就清楚了。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/nested-similar.svg",
+    "alt": "三角形 ABC 裡面，DE 和 BC 平行，切出上面的小三角形 ADE"
+   },
+   "caption": "$\\overline{DE}$ 和 $\\overline{BC}$ 平行，所以三角形 $ADE$ 和 $ABC$ 相似。"
+  },
+  {
+   "t": "text",
+   "md": "寫比例時，最容易錯在對錯邊。先寫出頂點的順序，$A$ 對 $A$、$D$ 對 $B$、$E$ 對 $C$，再照順序寫邊：$\\overline{AD}$ 對的是**整條** $\\overline{AB}$，不是 $\\overline{DB}$。左邊都放小三角形，右邊都放大三角形，就不會亂。\n\n算出倍數後，先想一下結果應該變大還是變小，再決定用乘的還是用除的。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "2^2",
+    "op": "=",
+    "r": "4"
+   },
+   "md": "邊長變成 $2$ 倍，面積會變成 $4$ 倍，因為長和寬**都**變成 $2$ 倍。所以面積比是邊長比的**平方**。\n\n算兩個圖形之間夾著的面積時，先求大的和小的，再相減。"
+  },
+  {
+   "t": "think",
+   "q": "兩個相似三角形的面積比是 $9:16$，邊長比是多少？",
+   "a": "是 $3:4$。面積比是邊長比的平方，倒回去就要開根號。周長則和邊長一樣，也是 $3:4$，因為周長只是把邊加起來。"
+  }
+ ],
+ "example": {
+  "problem": "三角形 $ABC$ 中，$D$ 在 $\\overline{AB}$ 上、$E$ 在 $\\overline{AC}$ 上，$\\overline{DE}$ 平行 $\\overline{BC}$。$\\overline{AD}=6$、$\\overline{DB}=3$、$\\overline{DE}=8$，求 $\\overline{BC}$。",
+  "steps": [
+   {
+    "do": "大三角形對應的邊是整條 $\\overline{AB}$",
+    "show": {
+     "l": "6+3",
+     "op": "=",
+     "r": "9"
+    },
+    "why": "平行，所以小三角形和大三角形相似，$\\overline{AD}$ 對 $\\overline{AB}$。"
+   },
+   {
+    "do": "大的是小的幾倍",
+    "show": {
+     "l": "9/6",
+     "op": "=",
+     "r": "3/2"
+    },
+    "why": "對應邊相除就是放大的倍數。",
+    "skill": "f.math.ratio"
+   },
+   {
+    "do": "$\\overline{DE}$ 也放大同樣的倍數",
+    "show": {
+     "l": "8*(3/2)",
+     "op": "=",
+     "r": "12"
+    },
+    "why": "每一條對應邊的倍數都一樣。",
+    "skill": "f.math.fractions"
+   }
+  ],
+  "answer": "$\\overline{BC}=12$",
+  "check": "$6:9=8:12$，約分都是 $2:3$。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "兩個相似三角形的邊長比是 $2:5$，小的面積是 $12$，求大的面積。先求面積比",
+    "show": {
+     "l": "(5/2)^2",
+     "op": "=",
+     "r": "25/4"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "area",
+   "stem": "接著做最後一步：大的面積是小的 $\\dfrac{25}{4}$ 倍，小的是 $12$，大的是多少？",
+   "hints": [
+    "大的面積應該比 $12$ 大。",
+    "用 $12$ 乘上 $\\dfrac{25}{4}$。",
+    "先約分：$12$ 除以 $4$ 是 $3$。"
+   ],
+   "steps": [
+    {
+     "do": "相乘，大的面積是 $75$",
+     "show": {
+      "l": "12*(25/4)",
+      "op": "=",
+      "r": "75"
+     },
+     "why": "面積比是邊長比的平方。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 25,
+   "answer": "75",
+   "traps": [
+    {
+     "value": "30",
+     "note": "這是用邊長的倍數乘的，面積要用平方。",
+     "mistake": "concept"
+    },
+    {
+     "value": "300",
+     "note": "還要除以 $4$。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$\\overline{DE}$ 平行 $\\overline{BC}$，所以 $\\overline{AD}:\\overline{DB}=\\overline{DE}:\\overline{BC}$",
+   "where": "$\\overline{DB}$ 不是大三角形的邊，它只是剩下的那一段。",
+   "right": "$\\overline{AD}:\\overline{AB}=\\overline{DE}:\\overline{BC}$，要用整條 $\\overline{AB}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "邊長放大 $3$ 倍，面積也放大 $3$ 倍",
+   "where": "只想到一個方向。長和寬都變成 $3$ 倍。",
+   "right": "面積是 $3^2=9$ 倍。",
+   "mistake": "concept",
+   "skill": "f.math.exponents"
+  },
+  {
+   "wrong": "兩個直角三角形都有直角，所以相似",
+   "where": "只有一個角一樣還不夠，另外兩個角可能不同。",
+   "right": "還要再有一個銳角相等，或兩股的比相等。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "兩個角相等就相似；對應邊的倍數都一樣，先對好頂點順序；面積比是邊長比的平方。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "length",
+   "stem": "三角形 $ABC$ 和 $PQR$ 相似（頂點照順序對應），$\\overline{AB}=6$、$\\overline{BC}=10$、$\\overline{PQ}=9$，$\\overline{QR}$ 是多少？",
+   "hints": [
+    "$\\overline{AB}$ 對應哪一邊？$\\overline{BC}$ 對應哪一邊？",
+    "照字母的順序對：$AB$ 對 $PQ$，$BC$ 對 $QR$。",
+    "從 $6$ 變成 $9$ 是幾倍？$10$ 也乘一樣的倍數。"
+   ],
+   "steps": [
+    {
+     "do": "放大的倍數",
+     "show": {
+      "l": "9/6",
+      "op": "=",
+      "r": "3/2"
+     },
+     "why": "對應邊相除。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "$\\overline{QR}$ 是 $15$",
+     "show": {
+      "l": "10*(3/2)",
+      "op": "=",
+      "r": "15"
+     },
+     "why": "每一條邊的倍數都一樣。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 35,
+   "answer": "15",
+   "traps": [
+    {
+     "value": "13",
+     "note": "相似是乘一樣的倍數，不是加一樣多。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    },
+    {
+     "value": "20/3",
+     "note": "倍數用反了，$PQR$ 比較大。",
+     "mistake": "logic"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "area",
+   "stem": "兩個相似多邊形的邊長比是 $3:7$，面積比是 $9:k$，$k$ 是多少？",
+   "hints": [
+    "邊長比和面積比有什麼關係？",
+    "$3$ 變成 $9$，是做了什麼？",
+    "平方。$7$ 也要做一樣的事。"
+   ],
+   "steps": [
+    {
+     "do": "面積比是邊長比的平方，$k$ 是 $49$",
+     "show": {
+      "l": "7^2",
+      "op": "=",
+      "r": "49"
+     },
+     "why": "長和寬都放大。",
+     "skill": "f.math.exponents"
+    }
+   ],
+   "seconds": 25,
+   "answer": "49",
+   "traps": [
+    {
+     "value": "21",
+     "note": "$3$ 變成 $9$ 是平方，不是乘 $3$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "14",
+     "note": "是平方，不是乘 $2$。",
+     "mistake": "careless",
+     "skill": "f.math.exponents"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "length",
+   "stem": "如圖，$\\overline{DE}$ 平行 $\\overline{BC}$，下面哪一個比例式是對的？",
+   "figure": {
+    "src": "figures/nested-similar.svg",
+    "alt": "三角形 ABC，D 在 AB 上、E 在 AC 上，DE 和 BC 平行"
+   },
+   "hints": [
+    "哪兩個三角形相似？",
+    "三角形 $ADE$ 和三角形 $ABC$，頂點 $D$ 對 $B$、$E$ 對 $C$。",
+    "左右兩邊都要是「小的比大的」。"
+   ],
+   "steps": [
+    {
+     "do": "拿數字試試看：放大 $2$ 倍時，$\\overline{AD}=3$、$\\overline{AB}=6$，$\\overline{DE}=4$、$\\overline{BC}=8$",
+     "show": {
+      "l": "3/6",
+      "op": "=",
+      "r": "4/8"
+     },
+     "why": "兩邊都是小比大，會相等。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "所以是 $\\overline{AD}:\\overline{AB}=\\overline{DE}:\\overline{BC}$",
+     "show": {
+      "l": "3/3",
+      "op": ">",
+      "r": "4/8"
+     },
+     "why": "用剩下的那一段 $\\overline{DB}=3$ 去比，就不會相等。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\overline{AD}:\\overline{DB}=\\overline{DE}:\\overline{BC}$",
+     "note": "$\\overline{DB}$ 不是大三角形的邊，要用整條 $\\overline{AB}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\overline{AD}:\\overline{AB}=\\overline{BC}:\\overline{DE}$",
+     "note": "右邊大小放反了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$\\overline{AD}:\\overline{AB}=\\overline{DE}:\\overline{BC}$",
+     "note": "小三角形的兩邊，對大三角形的兩邊。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\overline{AD}:\\overline{AE}=\\overline{AC}:\\overline{AB}$",
+     "note": "$\\overline{AD}$ 對 $\\overline{AB}$，$\\overline{AE}$ 對 $\\overline{AC}$，順序反了。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "model",
+   "stem": "同一時刻，$1.6$ 公尺高的人影子長 $2$ 公尺，一棵樹的影子長 $9$ 公尺。樹高幾公尺？",
+   "hints": [
+    "人和影子、樹和影子，形成兩個相似的三角形。",
+    "高度除以影長，兩個都一樣。",
+    "人是 $1.6\\div2$，再乘上樹的影長。"
+   ],
+   "steps": [
+    {
+     "do": "高度是影長的幾倍",
+     "show": {
+      "l": "1.6/2",
+      "op": "=",
+      "r": "0.8"
+     },
+     "why": "同一時刻陽光的角度一樣，所以相似。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "樹高是 $7.2$ 公尺",
+     "show": {
+      "l": "9*0.8",
+      "op": "=",
+      "r": "7.2"
+     },
+     "why": "乘上一樣的倍數。"
+    }
+   ],
+   "seconds": 55,
+   "answer": "7.2",
+   "traps": [
+    {
+     "value": "11.25",
+     "note": "倍數用反了。",
+     "mistake": "logic"
+    },
+    {
+     "value": "8.6",
+     "note": "是同一個倍數，不是相差一樣多。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    },
+    {
+     "value": "14.4",
+     "note": "還要除以人的影長 $2$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "area",
+   "stem": "三角形 $ABC$ 中，$D$、$E$ 分別是 $\\overline{AB}$、$\\overline{AC}$ 的中點。三角形 $ABC$ 的面積是 $40$，四邊形 $DBCE$ 的面積是多少？",
+   "hints": [
+    "三角形 $ADE$ 和 $ABC$ 的邊長比是多少？",
+    "邊長比是 $1:2$，面積比呢？",
+    "先求三角形 $ADE$ 的面積，再從全部減掉。"
+   ],
+   "steps": [
+    {
+     "do": "小三角形的面積",
+     "show": {
+      "l": "40*(1/2)^2",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "面積比是邊長比的平方。",
+     "skill": "f.math.exponents"
+    },
+    {
+     "do": "減掉，四邊形是 $30$",
+     "show": {
+      "l": "40-10",
+      "op": "=",
+      "r": "30"
+     },
+     "why": "全部減去上面的小三角形。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "30",
+   "traps": [
+    {
+     "value": "20",
+     "note": "面積不是一半，是四分之一。",
+     "mistake": "concept"
+    },
+    {
+     "value": "10",
+     "note": "這是上面小三角形的面積。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "reason",
+   "stem": "下面哪一組三角形**一定**相似？",
+   "hints": [
+    "相似要看角，三個角都要一樣。",
+    "每個選項都問：三個角確定了嗎？",
+    "找一個反例，就能刪掉那個選項。"
+   ],
+   "steps": [
+    {
+     "do": "頂角是 $50$ 度時，底角",
+     "show": {
+      "l": "(180-50)/2",
+      "op": "=",
+      "r": "65"
+     },
+     "why": "兩個底角一樣大。",
+     "skill": "f.math.plane-angles"
+    },
+    {
+     "do": "三個角都確定的是：兩個等腰三角形，頂角都是 $50$ 度",
+     "show": {
+      "l": "180-50-50",
+      "op": "=",
+      "r": "80"
+     },
+     "why": "如果 $50$ 度是底角，頂角是 $80$ 度，形狀就不同了。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "兩個等腰三角形，都有一個角是 $50$ 度",
+     "note": "$50$ 度可能是頂角，也可能是底角。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "兩個等腰三角形，頂角都是 $50$ 度",
+     "note": "底角都是 $65$ 度，三個角都一樣。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "兩個直角三角形",
+     "note": "另外兩個角可能不一樣。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "兩個面積相同的三角形",
+     "note": "面積一樣，形狀可以完全不同。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "length",
+   "stem": "直角三角形 $ABC$ 的直角在 $C$，$\\overline{CD}$ 垂直斜邊 $\\overline{AB}$ 於 $D$。$\\overline{AD}=4$、$\\overline{DB}=9$，$\\overline{CD}$ 是多少？",
+   "hints": [
+    "高把大三角形切成兩個小的，它們相似嗎？",
+    "三角形 $ACD$ 和 $CBD$ 的角都一樣。",
+    "寫出對應邊：$\\overline{AD}:\\overline{CD}=\\overline{CD}:\\overline{DB}$。"
+   ],
+   "steps": [
+    {
+     "do": "對應邊成比例，交叉相乘",
+     "show": {
+      "l": "4*9",
+      "op": "=",
+      "r": "36"
+     },
+     "why": "$\\overline{CD}$ 出現兩次，所以是它的平方。",
+     "skill": "f.math.ratio"
+    },
+    {
+     "do": "開根號，是 $6$",
+     "show": {
+      "l": "sqrt(36)",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "長度是正的。",
+     "skill": "f.math.radicals"
+    }
+   ],
+   "seconds": 90,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "36",
+     "note": "還要開根號。",
+     "mistake": "careless"
+    },
+    {
+     "value": "13/2",
+     "note": "不是取平均。",
+     "mistake": "guess"
+    },
+    {
+     "value": "5",
+     "note": "不是兩段相減。",
+     "mistake": "guess"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "model",
+   "stem": "一張照片寬 $12$ 公分、高 $8$ 公分。等比例放大後，面積變成原來的 $\\dfrac{25}{4}$ 倍。放大後的寬是幾公分？",
+   "hints": [
+    "面積的倍數和邊長的倍數有什麼關係？",
+    "面積的倍數是邊長倍數的平方，要開根號。",
+    "邊長變成 $\\dfrac{5}{2}$ 倍。"
+   ],
+   "steps": [
+    {
+     "do": "邊長的倍數",
+     "show": {
+      "l": "sqrt(25/4)",
+      "op": "=",
+      "r": "5/2"
+     },
+     "why": "面積比倒回邊長比，要開根號。",
+     "skill": "f.math.radicals"
+    },
+    {
+     "do": "新的寬是 $30$ 公分",
+     "show": {
+      "l": "12*(5/2)",
+      "op": "=",
+      "r": "30"
+     },
+     "why": "每一邊都乘同樣的倍數。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 75,
+   "answer": "30",
+   "traps": [
+    {
+     "value": "75",
+     "note": "面積的倍數要先開根號，才能乘在邊長上。",
+     "mistake": "concept"
+    },
+    {
+     "value": "20",
+     "note": "這是放大後的高，題目問寬。",
+     "mistake": "misread"
+    },
+    {
+     "value": "75/2",
+     "note": "是開根號，不是除以 $2$。",
+     "mistake": "concept",
+     "skill": "f.math.radicals"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "length",
+   "stem": "$\\overline{AB}$ 平行 $\\overline{CD}$，$\\overline{AD}$ 和 $\\overline{BC}$ 交於 $O$。$\\overline{OA}=6$、$\\overline{OD}=9$、$\\overline{AB}=8$，$\\overline{CD}$ 是多少？",
+   "hints": [
+    "平行線帶來哪些一樣大的角？",
+    "三角形 $OAB$ 和 $ODC$ 相似，$A$ 對 $D$、$B$ 對 $C$。",
+    "$\\overline{OA}$ 對 $\\overline{OD}$，先求倍數。"
+   ],
+   "steps": [
+    {
+     "do": "倍數",
+     "show": {
+      "l": "9/6",
+      "op": "=",
+      "r": "3/2"
+     },
+     "why": "內錯角相等、對頂角相等，所以相似。",
+     "skill": "f.math.plane-angles"
+    },
+    {
+     "do": "$\\overline{CD}$ 是 $12$",
+     "show": {
+      "l": "8*(3/2)",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "$\\overline{AB}$ 對的是 $\\overline{CD}$。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 55,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "11",
+     "note": "相似是乘一樣的倍數，不是加 $3$。",
+     "mistake": "concept",
+     "skill": "f.math.ratio"
+    },
+    {
+     "value": "16/3",
+     "note": "倍數用反了，三角形 $ODC$ 比較大。",
+     "mistake": "logic"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "length",
+  "area"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "3fb3560c0735c694"
+ }
+}

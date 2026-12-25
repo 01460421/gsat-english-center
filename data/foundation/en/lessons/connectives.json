@@ -1,0 +1,606 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.connectives",
+ "version": 1,
+ "goal": "用 however、therefore 這類字，看出兩句話之間的關係",
+ "used_in": "綜合測驗、篇章結構和閱讀的主旨題，都要靠這些訊號字。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "文章像一條路，訊號字就是路標：看到 however，就知道前面的路要**轉彎**；看到 for example，就知道後面只是**例子**，重點在前一句。先認得路標，讀起來就快很多。"
+  },
+  {
+   "t": "table",
+   "caption": "常見的路標",
+   "head": [
+    "關係",
+    "訊號字",
+    "接下來會讀到"
+   ],
+   "rows": [
+    [
+     "轉折",
+     "however, on the other hand",
+     "和前面相反的事，常是重點"
+    ],
+    [
+     "結果",
+     "therefore, as a result",
+     "前面造成的事"
+    ],
+    [
+     "舉例",
+     "for example, for instance",
+     "小例子，用來支持前一句"
+    ],
+    [
+     "補充",
+     "also, besides, in addition",
+     "方向相同，再加一點"
+    ],
+    [
+     "否則",
+     "otherwise",
+     "沒做到前面的事，會怎樣"
+    ],
+    [
+     "改做別的",
+     "instead",
+     "沒有做前面的，換成後面的"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "選訊號字時，先**蓋住空格**，把前後兩句各用幾個字說出來，再問：後一句和前一句方向相同，還是相反？是前一句造成的嗎？是它的一個例子嗎？關係確定了，再看選項。"
+  },
+  {
+   "t": "think",
+   "q": "The hotel was cheap. However, it was clean. 換成 Therefore 可以嗎？",
+   "a": "不行。Therefore 會說成「因為便宜，**所以**乾淨」，便宜不會造成乾淨。便宜的旅館常讓人以為不乾淨，結果很乾淨，前後相反，才用 **However**。"
+  },
+  {
+   "t": "text",
+   "md": "這些字和 but、because 不同：它們是副詞，**不能只用逗號把兩個句子接起來**。It was late, however we stayed. 是錯的，要寫成 It was late. However, we stayed，或用分號隔開。"
+  },
+  {
+   "t": "text",
+   "md": "還要注意兩個容易混的字。besides 是「而且」，beside 是「在旁邊」；instead 後面接換成的事，instead of 後面接沒有做的事。讀文章時，看到轉折的路標要放慢，因為作者真正想說的，常常在轉彎之後。看到舉例的路標，可以讀快一點，但要記得它在支持哪一句。"
+  }
+ ],
+ "example": {
+  "problem": "選字：The road was covered with ice. ______ (For example / Therefore), the school bus arrived an hour late.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "前一句：路結冰。後一句：校車晚到",
+    "why": "各用幾個字說出來。"
+   },
+   {
+    "do": "問關係：結冰**造成**晚到",
+    "why": "不是例子，也沒有相反。",
+    "skill": "f.en.conjunctions"
+   },
+   {
+    "do": "說結果，用 **Therefore**",
+    "why": "For example 後面要接一個小例子。"
+   }
+  ],
+  "answer": "Therefore",
+  "check": "翻回中文：路面結冰，**因此**校車晚了一小時，說得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：My uncle knows a lot about birds. ______, he can name one just by its song."
+   },
+   {
+    "do": "前一句：他很懂鳥。後一句：聽聲音就能說出名字"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "My uncle knows a lot about birds. ______, he can name one just by its song.",
+   "lang": "en",
+   "hints": [
+    "後一句和前一句方向相同，還是相反？",
+    "哪一句說得比較大？哪一句是其中一件小事？",
+    "小事用來說明大的那一句。"
+   ],
+   "steps": [
+    {
+     "do": "「很懂鳥」比較大，「聽聲音認鳥」是其中一件事",
+     "why": "後面支持前面。"
+    },
+    {
+     "do": "舉一件小事，用 **For example**",
+     "why": "重點在前一句。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "However",
+     "note": "前後沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "For example",
+     "note": "後一句是「很懂鳥」的一個例子。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Otherwise",
+     "note": "「不然的話」說不通。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Instead",
+     "note": "沒有「不做這個，換成那個」。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I was sick, therefore I stayed home.",
+   "where": "把 therefore 當成連接詞，只用逗號接兩句",
+   "right": "I was sick. Therefore, I stayed home.",
+   "mistake": "grammar",
+   "skill": "f.en.conjunctions"
+  },
+  {
+   "wrong": "The food was bad. Besides, we left early.",
+   "where": "「而且」說不出因果；離開是結果",
+   "right": "The food was bad. As a result, we left early.",
+   "mistake": "logic"
+  },
+  {
+   "wrong": "He didn’t take the bus. Instead of, he walked.",
+   "where": "instead of 後面要接沒做的事",
+   "right": "He didn’t take the bus. Instead, he walked.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "蓋住空格，先說出前後兩句的關係：相反、造成、例子，還是再加一點？",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "Wear your helmet. ______, you could get badly hurt.",
+   "lang": "en",
+   "hints": [
+    "受重傷是在什麼情形下？",
+    "是戴了會受傷，還是沒戴？",
+    "中文是「不然」。"
+   ],
+   "steps": [
+    {
+     "do": "沒戴才會受傷",
+     "why": "後一句說沒做到的後果。"
+    },
+    {
+     "do": "「不然」用 **Otherwise**",
+     "why": "像是在提醒對方。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Therefore",
+     "note": "變成「戴了，所以會受傷」。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "For example",
+     "note": "受傷不是戴安全帽的例子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Otherwise",
+     "note": "不戴的話，會受重傷。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Also",
+     "note": "變成又戴帽子又受傷，不是在提醒。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-relation",
+   "stem": "The town has a new library. **In addition**, it plans to build a swimming pool.\n\nIn addition 表示什麼關係？",
+   "hints": [
+    "前後各說了什麼建設？",
+    "兩件事方向相同嗎？",
+    "一件之後，又多了一件。"
+   ],
+   "steps": [
+    {
+     "do": "新圖書館、游泳池：都是小鎮的好消息",
+     "why": "方向相同。"
+    },
+    {
+     "do": "所以是**再加上一件方向相同的事**",
+     "why": "和 also、besides 同類。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "再加上一件方向相同的事",
+     "note": "圖書館之後，又多一座游泳池。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "後面和前面相反",
+     "note": "兩件都是新建設，沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "後面是前面造成的",
+     "note": "有圖書館不會造成蓋游泳池。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "後面是前面的例子",
+     "note": "游泳池不是圖書館的例子。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "Most people think camels keep water in their humps. ______, the humps are full of fat.",
+   "lang": "en",
+   "hints": [
+    "前一句說的是「大家以為」。",
+    "後一句說的是真正的情況。",
+    "水和脂肪，方向相同還是相反？"
+   ],
+   "steps": [
+    {
+     "do": "Most people think … 常常引出一個錯的想法",
+     "why": "接著會說事實。"
+    },
+    {
+     "do": "和事實相反，用 **However**",
+     "why": "後一句才是重點。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Therefore",
+     "note": "大家怎麼想，不會造成駝峰裝脂肪。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "However",
+     "note": "一般人的想法和事實相反。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "For instance",
+     "note": "後一句不是前面想法的例子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "In addition",
+     "note": "前後互相矛盾，不是再加一點。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句的標點**有錯**？",
+   "lang": "en",
+   "hints": [
+    "哪些字是連接詞，哪些只是副詞？",
+    "but 可以接起兩句，however 可以嗎？",
+    "找出兩個完整的句子中間，只有逗號和副詞的。"
+   ],
+   "steps": [
+    {
+     "do": "but、although 是連接詞；however 是副詞",
+     "why": "副詞接不起兩個句子。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "**It was raining, however we went out.** 要改成句點",
+     "why": "It was raining. However, we went out."
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "It was raining. However, we went out.",
+     "note": "分成兩句，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "It was raining, but we went out.",
+     "note": "but 是連接詞，可以用逗號接，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "Although it was raining, we went out.",
+     "note": "只用一個連接詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "It was raining, however we went out.",
+     "note": "however 不能只用逗號接兩個句子。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "The shop had no blue shirts in his size. ______, he bought a green one.",
+   "lang": "en",
+   "hints": [
+    "他原本想買什麼？後來買了什麼？",
+    "一件沒做成，換了另一件。",
+    "中文是「於是改成」。"
+   ],
+   "steps": [
+    {
+     "do": "藍的沒有，改買綠的",
+     "why": "前面沒做，換成後面。"
+    },
+    {
+     "do": "用 **Instead**",
+     "why": "單獨用，後面加逗號。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Otherwise",
+     "note": "「不然」後面要接沒做到的後果。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "For example",
+     "note": "綠襯衫不是「沒有藍的」的例子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Instead",
+     "note": "沒買藍的，換成綠的。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Besides",
+     "note": "不是又買了一件，是換了一件。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "Plastic bags are light and cheap to make. They are strong, too. ______, they take hundreds of years to break down, and many end up in the sea. That is why more shops now charge for them.",
+   "lang": "en",
+   "hints": [
+    "空格前面兩句說塑膠袋的什麼？",
+    "空格後面說的是好處還是壞處？",
+    "最後一句說商店開始收費，支持的是哪一邊？"
+   ],
+   "steps": [
+    {
+     "do": "前面：輕、便宜、堅固，是好處；後面：難分解、流到海裡，是壞處",
+     "why": "方向改變。"
+    },
+    {
+     "do": "說另一面，用 **On the other hand**",
+     "why": "轉折之後才帶出收費的原因。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "On the other hand",
+     "note": "前面說好處，後面說壞處。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "As a result",
+     "note": "輕和便宜不會造成幾百年才分解。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "For instance",
+     "note": "難分解不是好處的例子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "Similarly",
+     "note": "前面是好處，後面是壞處，並不相似。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-next",
+   "stem": "Learning to cook has many benefits. ______ In addition, cooking with family members gives everyone time to talk.\n\n空格放哪一句最好？",
+   "lang": "en",
+   "hints": [
+    "第一句說有很多好處，接下來應該出現什麼？",
+    "In addition 表示「再加一個」，前面要先有一個。",
+    "找出說了一個好處的句子。"
+   ],
+   "steps": [
+    {
+     "do": "In addition 加的是第二個好處",
+     "why": "所以空格要有第一個。"
+    },
+    {
+     "do": "省錢是好處：**It saves money because eating out is often expensive.**",
+     "why": "前後方向相同。",
+     "skill": "f.en.paragraph-order"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "However, some people do not like vegetables.",
+     "note": "和學做菜的好處無關，方向也變了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "It saves money because eating out is often expensive.",
+     "note": "先說第一個好處，後面的 In addition 再加一個。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Therefore, I will go to a restaurant tonight.",
+     "note": "有很多好處，結論不會是去餐廳。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "For example, restaurants open late on weekends.",
+     "note": "不是學做菜的好處。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-main",
+   "stem": "Some students believe that studying all night before a test helps. However, tests of memory show that people who sleep well remember more. For example, one group slept eight hours and scored higher than a group that stayed awake.\n\n作者真正想說的是哪一件事？",
+   "hints": [
+    "找出兩個路標：一個轉折、一個舉例。",
+    "轉折之後常是重點，舉例只是支持。",
+    "看 However 那一句說了什麼。"
+   ],
+   "steps": [
+    {
+     "do": "However 前面是別人的想法，後面是作者要說的",
+     "why": "轉折之後放慢讀。"
+    },
+    {
+     "do": "For example 只是支持，所以重點是**睡得好，記得比較多。**",
+     "why": "小例子不是重點。",
+     "skill": "f.en.main-idea"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "考前應該整晚念書。",
+     "note": "這是有些學生的想法，作者用 However 反駁。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "一組學生睡了八小時。",
+     "note": "這是 For example 帶出的小例子。",
+     "mistake": "evidence",
+     "skill": "f.en.main-idea"
+    },
+    {
+     "key": "C",
+     "text": "學生都不喜歡考試。",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "睡得好，記得比較多。",
+     "note": "在 However 之後，才是作者的重點。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "pick-word",
+  "name-relation"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "b26e8296b9c0cf87"
+ }
+}

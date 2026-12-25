@@ -1,0 +1,40 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "zh",
+  "name": "國文",
+  "groups": [
+    { "name": "字詞與句子", "skills": [
+      {"id": "f.zh.char-sound", "name": "字音與形近字", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.zh.words-idioms", "name": "詞語與成語用得對", "stage": 2, "source": "table", "needs": [], "after": ["f.zh.char-sound"]},
+      {"id": "f.zh.logic-links", "name": "關聯詞與句子的邏輯", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.zh.sentence-fit", "name": "語序、病句與文意銜接", "stage": 2, "source": "fixed", "needs": ["f.zh.logic-links"], "after": []},
+      {"id": "f.zh.rhetoric", "name": "修辭：是什麼、有什麼效果", "stage": 2, "source": "fixed", "needs": [], "after": ["f.zh.words-idioms"]}
+    ] },
+    { "name": "白話閱讀", "skills": [
+      {"id": "f.zh.locate", "name": "找出回答問題的那一句", "stage": 2, "source": "fixed", "needs": [], "after": ["f.zh.logic-links"]},
+      {"id": "f.zh.paragraph-gist", "name": "抓出一段的重點", "stage": 2, "source": "fixed", "needs": ["f.zh.locate"], "after": []},
+      {"id": "f.zh.para-links", "name": "段落之間的關係", "stage": 2, "source": "fixed", "needs": ["f.zh.paragraph-gist"], "after": []},
+      {"id": "f.zh.info-text", "name": "圖文與知識性文本", "stage": 3, "source": "fixed", "needs": ["f.zh.locate", "f.common.read-chart"], "after": []},
+      {"id": "f.zh.modern-prose", "name": "白話散文與小說的寫作手法", "stage": 3, "source": "fixed", "needs": ["f.zh.paragraph-gist", "f.zh.rhetoric"], "after": []},
+      {"id": "f.zh.modern-poetry", "name": "讀現代詩的意象", "stage": 3, "source": "fixed", "needs": ["f.zh.rhetoric"], "after": ["f.zh.modern-prose"]}
+    ] },
+    { "name": "文言與詩歌", "skills": [
+      {"id": "f.zh.wy-content", "name": "文言實詞：古今義與一詞多義", "stage": 2, "source": "table", "needs": [], "after": []},
+      {"id": "f.zh.wy-function", "name": "文言虛詞：之、其、而、以、於、為", "stage": 2, "source": "table", "needs": ["f.zh.wy-content"], "after": []},
+      {"id": "f.zh.wy-segment", "name": "斷句與補出省略的主詞", "stage": 3, "source": "fixed", "needs": ["f.zh.wy-function"], "after": []},
+      {"id": "f.zh.wy-syntax", "name": "文言句式與倒裝", "stage": 3, "source": "fixed", "needs": ["f.zh.wy-function"], "after": ["f.zh.wy-segment"]},
+      {"id": "f.zh.wy-read", "name": "讀懂一段沒看過的文言文", "stage": 3, "source": "fixed", "needs": ["f.zh.wy-segment", "f.zh.wy-syntax"], "after": []},
+      {"id": "f.zh.poetry", "name": "古典詩詞：意象、情感與格律常識", "stage": 3, "source": "fixed", "needs": ["f.zh.wy-content", "f.zh.rhetoric"], "after": []},
+      {"id": "f.zh.culture", "name": "文化常識與應用文", "stage": 2, "source": "table", "needs": [], "after": []}
+    ] },
+    { "name": "表達", "skills": [
+      {"id": "f.zh.short-answer", "name": "挑出可以當依據的句子", "stage": 3, "source": "fixed", "needs": ["f.zh.locate", "f.common.claim-evidence"], "after": []},
+      {"id": "f.zh.essay-plan", "name": "國寫：看懂題目、排好段落", "stage": 3, "source": "fixed", "needs": ["f.zh.paragraph-gist"], "after": []}
+    ] }
+  ],
+  "routes": [
+    {"name": "白話閱讀", "kind": "ladder", "optional": false, "stations": ["f.zh.locate", "f.zh.paragraph-gist", "f.zh.modern-prose"], "next_units": ["zh/prose_fiction", "zh/info_text"]},
+    {"name": "文言", "kind": "ladder", "optional": false, "stations": ["f.zh.wy-content", "f.zh.wy-function", "f.zh.wy-syntax"], "next_units": ["zh/classical_unseen", "zh/classical_core"]},
+    {"name": "字詞與句子", "kind": "sample", "optional": false, "stations": ["f.zh.logic-links", "f.zh.sentence-fit", "f.zh.words-idioms"], "next_units": ["zh/words_idioms", "zh/grammar_rhetoric"]}
+  ]
+}

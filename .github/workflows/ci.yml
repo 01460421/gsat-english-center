@@ -49,6 +49,7 @@ jobs:
         run: npm test
 
       # 建置前端（Vite）並用 wrangler 打包 Worker（--dry-run，不會部署）。
+      # 基礎能力開著（features/study/open.ts 的 FOUNDATION_OPEN）：這裡建置的就是上線的樣子，沒有另外的預覽開關。
       - name: 建置
         run: npm run build
 
@@ -58,6 +59,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       # 測的是上一步建置好的 apps/web/dist；後端用 page.route 假造，不需要啟動 wrangler。
+      # tests/foundation.spec.ts 不用預覽開關，也讀真的建置結果：入口沒開、或沒有發布任何短課，就會失敗。
       - name: 煙霧測試
         run: npm run test:e2e -w @gsat/web -- --shard=1/3
 
@@ -109,7 +111,7 @@ jobs:
   exams:
     name: 題庫 JSON 檢查
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -207,6 +209,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run validate:content
 
+      # 基礎能力（docs/foundation-writing-guide.md）：格式、公式、產生器每級 1,000 個種子。沒檢查完的能力只是不發布（輸出會列「還不能發布」），不算錯；
+      # 全部都要能發布時在本機跑 npm run validate:foundation -- --release。
+      - name: 檢查 data/foundation 的能力、短課與產生器（validate_foundation.mjs）
+        if: ${{ !cancelled() }}
+        run: npm run validate:foundation
+
       # 自然科歷屆試題與詳解（docs/science-exam-json-schema.md）：放在 npm ci 後面，因為每段公式要用 KaTeX 排版。
       # 還沒轉錄的考卷只列數量，不算錯。
       - name: 檢查 data/exams/parsed-science、science-solutions
@@ -221,6 +229,8 @@ jobs:
         run: npm run validate:math && npm run validate:math-solutions -- --require-katex
 
       # 上一步失敗也照跑（!cancelled()）：兩種檢查抓的問題不同，一次看到全部比修一個跑一次快。
-      - name: 檢查資料符合 @gsat/shared 的型別、用真實題庫組卷（npm run test:data）
+      - name: 檢查資料符合 @gsat/shared 的型別、用真實題庫組卷（有幾項要讀轉好的資料檔，所以先 build:data）
         if: ${{ !cancelled() }}
-        run: npm run test:data
+        run: |
+          npm run build:data -w @gsat/web
+          npm run test:data

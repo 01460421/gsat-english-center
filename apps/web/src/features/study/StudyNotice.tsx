@@ -7,6 +7,7 @@ import { useLocation } from 'react-router';
 import { Alert } from '../../components/ui/Alert';
 import { btn, buttonRowCls } from '../../components/ui/buttons';
 import { fetchSession, loginHref, useMe } from '../../lib/api';
+import { foundationOpen } from './open';
 import { eraseStudyKeys, studyLock, studyOwner, useStudyLock } from './owner';
 
 export function StudyNotice({ className = 'mb-5' }: { className?: string }) {
@@ -39,7 +40,7 @@ export function StudyNotice({ className = 'mb-5' }: { className?: string }) {
       <p>你還是可以練習，但這次做的不會存起來。</p>
       {asking && session !== 'unknown' ? (
         <div role="group" aria-label="確認清掉" className="mt-2">
-          <p>會刪掉這台裝置上那位使用者的單元進度、錯題與做到一半的練習，不能復原。</p>
+          <p>會刪掉這台裝置上那位使用者的單元進度、錯題{foundationOpen() ? '、基礎能力的進度' : ''}與做到一半的練習，不能復原。</p>
           <div className={`mt-2 ${buttonRowCls}`}>
             <button ref={cancel} type="button" onClick={() => setAsking(false)} className={btn('secondary', 'md')}>
               不要清

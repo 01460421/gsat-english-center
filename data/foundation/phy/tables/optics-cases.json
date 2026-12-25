@@ -1,0 +1,32 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "optics-cases",
+  "rev": 1,
+  "note": "成像：p、f 是一組符合該位置的例子（任意單位），只給檢查程式用成像公式重算；平面鏡的 f 是 null。介質：折射率取自出處的表，四捨五入到小數第二位，題目裡會直接寫出來。",
+  "rows": [
+    {"id": "plane", "group": "image", "device": "平面鏡", "pos": "鏡子前面任何位置", "p": 10, "f": null, "kind": "virtual", "up": true, "size": "same", "side": "鏡子後面", "src": [1]},
+    {"id": "convex-far", "group": "image", "device": "凸透鏡", "pos": "兩倍焦距以外", "p": 30, "f": 10, "kind": "real", "up": false, "size": "smaller", "side": "透鏡另一側", "src": [0]},
+    {"id": "convex-2f", "group": "image", "device": "凸透鏡", "pos": "剛好兩倍焦距處", "p": 20, "f": 10, "kind": "real", "up": false, "size": "same", "side": "透鏡另一側", "src": [0]},
+    {"id": "convex-mid", "group": "image", "device": "凸透鏡", "pos": "焦距和兩倍焦距之間", "p": 15, "f": 10, "kind": "real", "up": false, "size": "larger", "side": "透鏡另一側", "src": [0]},
+    {"id": "convex-near", "group": "image", "device": "凸透鏡", "pos": "焦距以內", "p": 5, "f": 10, "kind": "virtual", "up": true, "size": "larger", "side": "透鏡同一側", "src": [0]},
+    {"id": "concave-lens", "group": "image", "device": "凹透鏡", "pos": "透鏡前面任何位置", "p": 20, "f": -10, "kind": "virtual", "up": true, "size": "smaller", "side": "透鏡同一側", "src": [0]},
+    {"id": "concave-far", "group": "image", "device": "凹面鏡", "pos": "兩倍焦距以外", "p": 30, "f": 10, "kind": "real", "up": false, "size": "smaller", "side": "鏡子前面", "src": [1]},
+    {"id": "concave-2f", "group": "image", "device": "凹面鏡", "pos": "剛好兩倍焦距處", "p": 20, "f": 10, "kind": "real", "up": false, "size": "same", "side": "鏡子前面", "src": [1]},
+    {"id": "concave-mid", "group": "image", "device": "凹面鏡", "pos": "焦距和兩倍焦距之間", "p": 15, "f": 10, "kind": "real", "up": false, "size": "larger", "side": "鏡子前面", "src": [1]},
+    {"id": "concave-near", "group": "image", "device": "凹面鏡", "pos": "焦距以內", "p": 5, "f": 10, "kind": "virtual", "up": true, "size": "larger", "side": "鏡子後面", "src": [1]},
+    {"id": "convex-mirror", "group": "image", "device": "凸面鏡", "pos": "鏡子前面任何位置", "p": 20, "f": -10, "kind": "virtual", "up": true, "size": "smaller", "side": "鏡子後面", "src": [1]},
+    {"id": "medium-air", "group": "medium", "name": "空氣", "n": "1.00", "src": [2]},
+    {"id": "medium-ice", "group": "medium", "name": "冰", "n": "1.31", "src": [2]},
+    {"id": "medium-water", "group": "medium", "name": "水", "n": "1.33", "src": [2]},
+    {"id": "medium-ethanol", "group": "medium", "name": "酒精", "n": "1.36", "src": [2]},
+    {"id": "medium-plexi", "group": "medium", "name": "壓克力", "n": "1.51", "src": [2]},
+    {"id": "medium-zircon", "group": "medium", "name": "鋯石", "n": "1.92", "src": [2]},
+    {"id": "medium-diamond", "group": "medium", "name": "鑽石", "n": "2.42", "src": [2]}
+  ],
+  "sources": [
+    {"title": "OpenStax College Physics 2e, 25.6 透鏡成像", "url": "https://openstax.org/books/college-physics-2e/pages/25-6-image-formation-by-lenses", "checked_at": "2026-12-24"},
+    {"title": "OpenStax College Physics 2e, 25.7 面鏡成像", "url": "https://openstax.org/books/college-physics-2e/pages/25-7-image-formation-by-mirrors", "checked_at": "2026-12-24"},
+    {"title": "OpenStax College Physics 2e, 25.3 折射定律（折射率表）", "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction", "checked_at": "2026-12-24"}
+  ],
+  "verification": {"author": "內容作者 P", "solver": "內容審查 Q", "solved_at": "2026-12-24", "open": [], "sha": "d2bedd25aef3d2f6"}
+}

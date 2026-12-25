@@ -1,0 +1,744 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.factoring",
+ "version": 1,
+ "goal": "把二次式拆成兩個括號相乘",
+ "used_in": "解二次方程式、約分、求極限、找函數的根，都要先拆成相乘。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "展開是把括號打開，**因式分解**是倒過來：把一個加減的式子，改寫成幾個東西相乘。為什麼要這樣做？因為相乘才能約分，相乘等於 $0$ 才能判斷哪一個是 $0$。\n\n第一步永遠先看有沒有共同的因數可以提出來。$6x^2-9x$ 每一項都有 $3x$，提出來是 $3x(2x-3)$，剩下的式子會簡單很多。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/square-sum.svg",
+    "alt": "邊長是 a 加 b 的大正方形，切成 a 平方、b 平方和兩塊 ab"
+   },
+   "caption": "大正方形的邊長是 $a+b$。切成四塊，中間的 $ab$ 有**兩塊**，所以 $(a+b)^2=a^2+2ab+b^2$。"
+  },
+  {
+   "t": "text",
+   "md": "後面的公式都可以這樣檢查：把括號乘開，看會不會回到原來的式子。寫完花幾秒乘開一次，就不用擔心拆錯。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "(a+b)*(a-b)",
+    "op": "=",
+    "r": "a^2-b^2",
+    "identity": true
+   },
+   "md": "兩個括號只差中間的符號時，中間兩項一正一負抵消，只剩下平方相減。看到「平方減平方」就想到它。"
+  },
+  {
+   "t": "text",
+   "md": "沒有公式可以套時，用**找兩個數**的方法。$(x+p)(x+q)$ 展開是 $x^2+(p+q)x+pq$，所以 $x^2+7x+12$ 要找兩個數：相乘是 $12$，相加是 $7$。先列出相乘是 $12$ 的組合，再看哪一組的和對。\n\n正負號也有線索：常數項是正的，兩個數同號；常數項是負的，兩個數一正一負。\n\n如果 $x^2$ 前面有係數，就把頭尾都拆成兩個數，試著交叉相乘，看兩個乘積加起來是不是中間項。試不對就換一組，這是正常的步驟，試過的組合先寫在旁邊，就不會重複去試同一組。"
+  },
+  {
+   "t": "think",
+   "q": "$x^2+9$ 可以拆成 $(x+3)(x+3)$ 嗎？",
+   "a": "不行。展開會多出 $6x$。拆成 $(x+3)(x-3)$ 也不行，那是 $x^2-9$。用實數一定拆不開：如果拆得開，就會有一個 $x$ 讓它等於 $0$，可是 $x^2+9$ 永遠大於 $0$。"
+  }
+ ],
+ "example": {
+  "problem": "因式分解 $2x^2-14x+24$。",
+  "steps": [
+   {
+    "do": "先提出公因數 $2$",
+    "show": {
+     "l": "2*x^2-14*x+24",
+     "op": "=",
+     "r": "2*(x^2-7*x+12)",
+     "identity": true
+    },
+    "why": "每一項都能被 $2$ 整除，先提出來，數字變小。"
+   },
+   {
+    "do": "找相乘是 $12$、相加是 $-7$ 的兩個數",
+    "show": {
+     "l": "-3*(-4)",
+     "op": "=",
+     "r": "12"
+    },
+    "why": "常數項是正的、一次項是負的，所以兩個都是負的。",
+    "skill": "f.math.integers"
+   },
+   {
+    "do": "確認相加，寫成括號",
+    "show": {
+     "l": "x^2-7*x+12",
+     "op": "=",
+     "r": "(x-3)*(x-4)",
+     "identity": true
+    },
+    "why": "$-3$ 和 $-4$ 相加正好是 $-7$。"
+   }
+  ],
+  "answer": "$2(x-3)(x-4)$",
+  "check": "代 $x=1$：原式是 $2-14+24=12$，答案是 $2\\times(-2)\\times(-3)=12$，一樣。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目是 $x^2-2x-15$。先看常數項是負的，所以兩個數一正一負",
+    "show": {
+     "l": "3*(-5)",
+     "op": "=",
+     "r": "-15"
+    }
+   },
+   {
+    "do": "確認相加是 $-2$",
+    "show": {
+     "l": "3+(-5)",
+     "op": "=",
+     "r": "-2"
+    }
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "cross",
+   "stem": "接著寫成括號：兩個數是 $3$ 和 $-5$，$x^2-2x-15$ 等於哪一個？",
+   "hints": [
+    "括號裡是 $x$ 加上那個數。",
+    "加上 $-5$ 就寫成減 $5$。",
+    "寫完展開，看中間項是不是 $-2x$。"
+   ],
+   "steps": [
+    {
+     "do": "放進括號，得到 $(x+3)(x-5)$",
+     "show": {
+      "l": "(x+3)*(x-5)",
+      "op": "=",
+      "r": "x^2-2*x-15",
+      "identity": true
+     },
+     "why": "展開回來和題目一樣。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(x-3)(x+5)$",
+     "note": "正負號相反了，展開的中間項會是 $+2x$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$(x+3)(x+5)$",
+     "note": "第二個數是 $-5$，不是 $5$。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "$(x+3)(x-5)$",
+     "note": "兩個數直接照正負號放進括號。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$(x-3)(x-5)$",
+     "note": "第一個數是 $3$，不是 $-3$。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$(x+5)^2=x^2+25$",
+   "where": "把平方分配給兩項，漏了中間兩塊長方形。",
+   "right": "$x^2+10x+25$。中間是 $2\\times5\\times x$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$x^2-5x+6=(x+2)(x+3)$",
+   "where": "只確認了相乘是 $6$，沒有確認相加是 $-5$。",
+   "right": "$(x-2)(x-3)$。相乘和相加兩個條件都要看。",
+   "mistake": "careless",
+   "skill": "f.math.integers"
+  },
+  {
+   "wrong": "$\\dfrac{x^2-9}{x-3}=x-3$",
+   "where": "把 $x^2$ 和 $x$ 約、$9$ 和 $3$ 約。加減的式子不能一項一項約。",
+   "right": "先分解：$\\dfrac{(x+3)(x-3)}{x-3}=x+3$（$x\\ne3$）。",
+   "mistake": "concept",
+   "skill": "f.math.fractions"
+  }
+ ],
+ "recall": "先提公因數；平方減平方用平方差；不然找兩個數：相乘是常數項、相加是一次項的係數。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "formula",
+   "stem": "$x^2-49$ 因式分解是哪一個？",
+   "hints": [
+    "兩項、中間是減號，像哪個公式？",
+    "$49$ 是哪個數的平方？",
+    "平方減平方，兩個括號一加一減。"
+   ],
+   "steps": [
+    {
+     "do": "用平方差，得到 $(x+7)(x-7)$",
+     "show": {
+      "l": "x^2-49",
+      "op": "=",
+      "r": "(x+7)*(x-7)",
+      "identity": true
+     },
+     "why": "中間兩項一正一負，抵消了。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(x+7)(x-7)$",
+     "note": "是平方減平方，$49$ 是 $7$ 的平方。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$(x-7)^2$",
+     "note": "展開是 $x^2-14x+49$，不一樣。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$(x+7)^2$",
+     "note": "展開後中間多了 $14x$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$x(x-49)$",
+     "note": "第二項沒有 $x$，不能提出 $x$。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "cross",
+   "stem": "$x^2+9x+20$ 因式分解是哪一個？",
+   "hints": [
+    "找兩個數，相乘是多少？相加是多少？",
+    "列出相乘是 $20$ 的組合：$1$ 和 $20$、$2$ 和 $10$、$4$ 和 $5$。",
+    "兩個都是正的，再看哪一組相加是 $9$。"
+   ],
+   "steps": [
+    {
+     "do": "相乘是 $20$、相加是 $9$ 的是 $4$ 和 $5$",
+     "show": {
+      "l": "4+5",
+      "op": "=",
+      "r": "9"
+     },
+     "why": "兩個條件都要符合。"
+    },
+    {
+     "do": "寫成 $(x+4)(x+5)$",
+     "show": {
+      "l": "(x+4)*(x+5)",
+      "op": "=",
+      "r": "x^2+9*x+20",
+      "identity": true
+     },
+     "why": "展開回來檢查。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(x+2)(x+10)$",
+     "note": "相乘是 $20$，但相加是 $12$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$(x-4)(x-5)$",
+     "note": "相加會變成 $-9$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "C",
+     "text": "$(x+4)(x-5)$",
+     "note": "相乘會變成 $-20$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "D",
+     "text": "$(x+4)(x+5)$",
+     "note": "$4\\times5=20$，$4+5=9$。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "smart-number",
+   "stem": "用公式計算 $103^2-97^2$。",
+   "hints": [
+    "不用真的算兩個平方。",
+    "平方減平方，可以拆成相加和相減。",
+    "兩數相加是 $200$，相減是 $6$。"
+   ],
+   "steps": [
+    {
+     "do": "用平方差拆開",
+     "show": {
+      "l": "103^2-97^2",
+      "op": "=",
+      "r": "(103+97)*(103-97)"
+     },
+     "why": "平方減平方等於和乘差。"
+    },
+    {
+     "do": "相乘，得到 $1200$",
+     "show": {
+      "l": "200*6",
+      "op": "=",
+      "r": "1200"
+     },
+     "why": "兩個都變成好算的數。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "1200",
+   "traps": [
+    {
+     "value": "36",
+     "note": "差的平方不等於平方的差。",
+     "mistake": "concept"
+    },
+    {
+     "value": "206",
+     "note": "只加了兩個數又加了 $6$，應該是相乘。",
+     "mistake": "concept"
+    },
+    {
+     "value": "600",
+     "note": "和是 $200$，不是 $100$。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "cross",
+   "stem": "$3x^2+5x-2$ 因式分解是哪一個？",
+   "hints": [
+    "$3x^2$ 只能是 $3x$ 乘 $x$。",
+    "常數項是 $-2$，兩個數一正一負。",
+    "每一種組合都把外側和內側相加，看是不是 $5x$。"
+   ],
+   "steps": [
+    {
+     "do": "檢查外側和內側相加",
+     "show": {
+      "l": "3*x*2+(-1)*x",
+      "op": "=",
+      "r": "5*x",
+      "identity": true
+     },
+     "why": "這兩個乘積合起來就是中間項。",
+     "skill": "f.math.algebra-expr"
+    },
+    {
+     "do": "所以是 $(3x-1)(x+2)$",
+     "show": {
+      "l": "(3*x-1)*(x+2)",
+      "op": "=",
+      "r": "3*x^2+5*x-2",
+      "identity": true
+     },
+     "why": "展開回來和題目一樣。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(3x+1)(x-2)$",
+     "note": "中間項是 $-6x+x=-5x$，正負號相反。",
+     "mistake": "careless",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "B",
+     "text": "$(3x-2)(x+1)$",
+     "note": "中間項是 $3x-2x=x$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$(3x-1)(x+2)$",
+     "note": "中間項是 $6x-x=5x$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$(3x+2)(x-1)$",
+     "note": "中間項是 $-3x+2x=-x$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "cancel",
+   "stem": "$\\dfrac{x^2-x-6}{x^2-9}$ 約分後是哪一個？（分母不是 $0$）",
+   "hints": [
+    "先把上面和下面都拆成相乘。",
+    "分子找相乘是 $-6$、相加是 $-1$ 的兩個數；分母是平方差。",
+    "兩邊都有的那個括號才能約掉。"
+   ],
+   "steps": [
+    {
+     "do": "分解分子",
+     "show": {
+      "l": "x^2-x-6",
+      "op": "=",
+      "r": "(x-3)*(x+2)",
+      "identity": true
+     },
+     "why": "$-3$ 和 $2$：相乘 $-6$，相加 $-1$。"
+    },
+    {
+     "do": "分解分母",
+     "show": {
+      "l": "x^2-9",
+      "op": "=",
+      "r": "(x+3)*(x-3)",
+      "identity": true
+     },
+     "why": "平方減平方。"
+    },
+    {
+     "do": "約掉 $x-3$，得到 $\\dfrac{x+2}{x+3}$",
+     "show": {
+      "l": "(x^2-x-6)/(x^2-9)",
+      "op": "=",
+      "r": "(x+2)/(x+3)",
+      "identity": true
+     },
+     "why": "上下同除一個不是 $0$ 的式子。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\dfrac{x-2}{x+3}$",
+     "note": "分子應該拆成 $(x-3)(x+2)$，相加才會是 $-1$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "B",
+     "text": "$\\dfrac{x+2}{x+3}$",
+     "note": "分子是 $(x-3)(x+2)$，分母是 $(x+3)(x-3)$，約掉 $x-3$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\dfrac{x+6}{9}$",
+     "note": "加減的式子不能一項一項約，要先分解。",
+     "mistake": "concept",
+     "skill": "f.math.fractions"
+    },
+    {
+     "key": "D",
+     "text": "$\\dfrac{x+2}{x-3}$",
+     "note": "約掉的是 $x-3$，分母留下的是 $x+3$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "formula",
+   "stem": "$x+y=6$，$xy=4$，$x^2+y^2$ 的值是多少？",
+   "hints": [
+    "$x$ 和 $y$ 不用分別求出來。",
+    "$(x+y)^2$ 展開之後有哪三項？",
+    "$(x+y)^2$ 比 $x^2+y^2$ 多了 $2xy$。"
+   ],
+   "steps": [
+    {
+     "do": "寫出關係",
+     "show": {
+      "l": "(x+y)^2-2*x*y",
+      "op": "=",
+      "r": "x^2+y^2",
+      "identity": true
+     },
+     "why": "把中間多出來的 $2xy$ 減掉。",
+     "skill": "f.math.algebra-expr"
+    },
+    {
+     "do": "代入，得到 $28$",
+     "show": {
+      "l": "6^2-2*4",
+      "op": "=",
+      "r": "28"
+     },
+     "why": "用題目給的兩個值。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "28",
+   "traps": [
+    {
+     "value": "36",
+     "note": "$(x+y)^2$ 還多了 $2xy$，要減掉。",
+     "mistake": "concept"
+    },
+    {
+     "value": "32",
+     "note": "要減的是 $2xy$，不是 $xy$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "44",
+     "note": "是減 $2xy$，不是加。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "complete",
+   "stem": "把 $x^3-4x$ 分解到不能再分解，是哪一個？",
+   "hints": [
+    "每一項都有什麼？先提出來。",
+    "提出 $x$ 之後，括號裡剩下什麼？",
+    "括號裡是平方減平方，還能再拆一次。"
+   ],
+   "steps": [
+    {
+     "do": "提出 $x$",
+     "show": {
+      "l": "x^3-4*x",
+      "op": "=",
+      "r": "x*(x^2-4)",
+      "identity": true
+     },
+     "why": "兩項都有 $x$。"
+    },
+    {
+     "do": "再用平方差，得到 $x(x+2)(x-2)$",
+     "show": {
+      "l": "x^3-4*x",
+      "op": "=",
+      "r": "x*(x+2)*(x-2)",
+      "identity": true
+     },
+     "why": "每一個括號都不能再拆才算完成。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x(x^2-4)$",
+     "note": "$x^2-4$ 還可以再拆。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$x(x-2)^2$",
+     "note": "展開會有 $-4x^2$，不一樣。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$(x+2)(x-2)$",
+     "note": "提出來的 $x$ 不見了。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$x(x+2)(x-2)$",
+     "note": "先提出 $x$，剩下的 $x^2-4$ 還能用平方差。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "cross",
+   "stem": "$x^2+kx-12$ 可以分解成兩個整數係數的一次式相乘。整數 $k$ 有幾種可能？",
+   "hints": [
+    "找兩個整數 $p$、$q$，相乘是 $-12$。",
+    "$k$ 就是 $p+q$，把每一組都列出來。",
+    "$1$ 和 $-12$、$2$ 和 $-6$、$3$ 和 $-4$，還有正負號對調的。"
+   ],
+   "steps": [
+    {
+     "do": "第一類：負的絕對值比較大",
+     "show": {
+      "l": "1+(-12)",
+      "op": "=",
+      "r": "-11"
+     },
+     "why": "另外兩組的和是 $-4$、$-1$。"
+    },
+    {
+     "do": "第二類：正負號對調",
+     "show": {
+      "l": "-1+12",
+      "op": "=",
+      "r": "11"
+     },
+     "why": "另外兩組的和是 $4$、$1$。"
+    },
+    {
+     "do": "一共 $3$ 加 $3$，是 $6$ 種",
+     "show": {
+      "l": "3+3",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "六個和都不一樣，所以 $k$ 有六種。"
+    }
+   ],
+   "seconds": 100,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "3",
+     "note": "正負號對調也要算。",
+     "mistake": "careless"
+    },
+    {
+     "value": "12",
+     "note": "同一組數前後對調，$k$ 不會變，不要重複算。",
+     "mistake": "logic"
+    },
+    {
+     "value": "4",
+     "note": "相乘是 $12$ 的組合有三組，不要漏掉。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "formula",
+   "stem": "$9x^2-12x+4$ 因式分解是哪一個？",
+   "hints": [
+    "頭和尾是不是都是平方？",
+    "頭是 $3x$ 的平方，尾是 $2$ 的平方。",
+    "確認中間項是不是兩倍的「頭乘尾」。"
+   ],
+   "steps": [
+    {
+     "do": "檢查中間項",
+     "show": {
+      "l": "2*3*x*2",
+      "op": "=",
+      "r": "12*x",
+      "identity": true
+     },
+     "why": "頭尾是平方，中間剛好是兩倍乘積。"
+    },
+    {
+     "do": "中間是減號，所以是 $(3x-2)^2$",
+     "show": {
+      "l": "(3*x-2)^2",
+      "op": "=",
+      "r": "9*x^2-12*x+4",
+      "identity": true
+     },
+     "why": "展開回來和題目一樣。",
+     "skill": "f.math.algebra-expr"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$(3x-2)^2$",
+     "note": "頭是 $3x$ 的平方，尾是 $2$ 的平方，中間是 $2\\times3x\\times2$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$(3x+2)^2$",
+     "note": "中間項會變成 $+12x$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$(9x-4)(x-1)$",
+     "note": "中間項會是 $-13x$。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "D",
+     "text": "$(3x+2)(3x-2)$",
+     "note": "這是 $9x^2-4$，沒有中間項。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "formula",
+  "cross",
+  "cancel"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "cddbf8e17eda5f56"
+ }
+}

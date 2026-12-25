@@ -1,0 +1,61 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "organic",
+  "rev": 1,
+  "note": "f 是示性式（≡ 代表參鍵）。cls 是類別。wrong 是命名時常見的錯誤與原因。",
+  "rows": [
+    {"id":"c1","f":"CH4","name":"甲烷","cls":"alkane","tier":1,"wrong":[{"t":"乙烷","note":"碳有 1 個，要用「甲」。"},{"t":"甲醇","note":"這裡沒有 OH。"},{"t":"甲烯","note":"一個碳不可能有碳碳雙鍵。"}],"src":[0,1]},
+    {"id":"c2","f":"CH3CH3","name":"乙烷","cls":"alkane","tier":1,"wrong":[{"t":"甲烷","note":"碳有 2 個，要用「乙」。"},{"t":"乙烯","note":"碳碳之間是單鍵；乙烯是雙鍵。"},{"t":"丙烷","note":"碳有 2 個，要用「乙」。"}],"src":[0,1]},
+    {"id":"c3","f":"CH3CH2CH3","name":"丙烷","cls":"alkane","tier":1,"wrong":[{"t":"乙烷","note":"碳有 3 個，要用「丙」。"},{"t":"丁烷","note":"碳有 3 個，要用「丙」。"},{"t":"丙烯","note":"碳碳之間都是單鍵；丙烯有雙鍵。"}],"src":[0,1]},
+    {"id":"c4","f":"CH3CH2CH2CH3","name":"丁烷","cls":"alkane","tier":1,"wrong":[{"t":"丙烷","note":"碳有 4 個，要用「丁」。"},{"t":"戊烷","note":"碳有 4 個，要用「丁」。"},{"t":"1-丁烯","note":"碳碳之間都是單鍵，沒有雙鍵。"}],"src":[0,1]},
+    {"id":"c5","f":"CH3CH2CH2CH2CH3","name":"戊烷","cls":"alkane","tier":1,"wrong":[{"t":"丁烷","note":"碳有 5 個，要用「戊」。"},{"t":"己烷","note":"碳有 5 個，要用「戊」。"},{"t":"1-戊烯","note":"碳碳之間都是單鍵，沒有雙鍵。"}],"src":[0,1]},
+    {"id":"c2e","f":"CH2=CH2","name":"乙烯","cls":"alkene","tier":1,"wrong":[{"t":"乙烷","note":"碳碳之間是雙鍵，字尾用「烯」。"},{"t":"乙炔","note":"炔是參鍵，這裡是雙鍵。"},{"t":"丙烯","note":"碳有 2 個，要用「乙」。"}],"src":[0,1]},
+    {"id":"c3e","f":"CH2=CHCH3","name":"丙烯","cls":"alkene","tier":1,"wrong":[{"t":"丙烷","note":"有一個碳碳雙鍵，字尾用「烯」。"},{"t":"丙炔","note":"炔是參鍵，這裡是雙鍵。"},{"t":"乙烯","note":"碳有 3 個，要用「丙」。"}],"src":[0,1]},
+    {"id":"c2y","f":"CH≡CH","name":"乙炔","cls":"alkyne","tier":1,"wrong":[{"t":"乙烯","note":"碳碳之間是參鍵，字尾用「炔」。"},{"t":"乙烷","note":"碳碳之間是參鍵，不是單鍵。"},{"t":"丙炔","note":"碳有 2 個，要用「乙」。"}],"src":[0,1]},
+    {"id":"meoh","f":"CH3OH","name":"甲醇","cls":"alcohol","tier":1,"wrong":[{"t":"乙醇","note":"碳有 1 個，要用「甲」。"},{"t":"甲酸","note":"酸的官能基是 COOH，這裡只有 OH。"},{"t":"甲醛","note":"醛的官能基是 CHO。"}],"src":[0,1]},
+    {"id":"etoh","f":"CH3CH2OH","name":"乙醇","cls":"alcohol","tier":1,"wrong":[{"t":"甲醇","note":"碳有 2 個，要用「乙」。"},{"t":"乙酸","note":"酸的官能基是 COOH，這裡只有 OH。"},{"t":"乙醚","note":"醚的氧接在兩個碳中間；這裡的氧接著氫。"}],"src":[0,1]},
+    {"id":"hcooh","f":"HCOOH","name":"甲酸","cls":"acid","tier":1,"wrong":[{"t":"甲醇","note":"官能基是 COOH，不是只有 OH。"},{"t":"乙酸","note":"數碳時，COOH 的碳也要算；全部只有 1 個碳。"},{"t":"甲醛","note":"醛是 CHO，這裡是 COOH。"}],"src":[0,1]},
+    {"id":"acoh","f":"CH3COOH","name":"乙酸","cls":"acid","tier":1,"wrong":[{"t":"甲酸","note":"數碳時，COOH 的碳也要算，一共 2 個。"},{"t":"乙醇","note":"官能基是 COOH，不是只有 OH。"},{"t":"乙醛","note":"醛是 CHO，這裡是 COOH。"}],"src":[0,1]},
+    {"id":"b1e","f":"CH2=CHCH2CH3","name":"1-丁烯","cls":"alkene","tier":2,"wrong":[{"t":"2-丁烯","note":"雙鍵從第 1 個碳開始，編號要讓雙鍵的數字最小。"},{"t":"3-丁烯","note":"編號從離雙鍵近的那一端開始，數字才最小。"},{"t":"丁烷","note":"有一個碳碳雙鍵。"}],"src":[0,1]},
+    {"id":"b2e","f":"CH3CH=CHCH3","name":"2-丁烯","cls":"alkene","tier":2,"wrong":[{"t":"1-丁烯","note":"雙鍵在第 2 和第 3 個碳之間，寫比較小的 2。"},{"t":"3-丁烯","note":"寫雙鍵兩端比較小的那個號碼。"},{"t":"2-丁炔","note":"炔是參鍵，這裡是雙鍵。"}],"src":[0,1]},
+    {"id":"p1ol","f":"CH3CH2CH2OH","name":"1-丙醇","cls":"alcohol","tier":2,"wrong":[{"t":"2-丙醇","note":"OH 接在最旁邊的碳，是第 1 個。"},{"t":"3-丙醇","note":"從離 OH 近的那一端編號，數字才最小。"},{"t":"丙酸","note":"酸的官能基是 COOH。"}],"src":[0,1]},
+    {"id":"p2ol","f":"CH3CH(OH)CH3","name":"2-丙醇","cls":"alcohol","tier":2,"wrong":[{"t":"1-丙醇","note":"OH 接在中間的碳，是第 2 個。"},{"t":"丙酮","note":"酮是 C=O；這裡是 OH。"},{"t":"2-丁醇","note":"碳有 3 個，要用「丙」。"}],"src":[0,1]},
+    {"id":"b2ol","f":"CH3CH(OH)CH2CH3","name":"2-丁醇","cls":"alcohol","tier":2,"wrong":[{"t":"3-丁醇","note":"從離 OH 近的那一端編號，數字才最小。"},{"t":"1-丁醇","note":"OH 不在最旁邊的碳上。"},{"t":"2-丙醇","note":"碳有 4 個，要用「丁」。"}],"src":[0,1]},
+    {"id":"dme","f":"CH3OCH3","name":"甲醚","cls":"ether","tier":2,"wrong":[{"t":"乙醇","note":"氧接在兩個碳中間，沒有 OH。"},{"t":"乙醚","note":"氧的兩邊各只有 1 個碳。"},{"t":"丙酮","note":"酮的氧以雙鍵接在碳上，這裡的氧在兩個碳中間。"}],"src":[0,1]},
+    {"id":"dee","f":"CH3CH2OCH2CH3","name":"乙醚","cls":"ether","tier":2,"wrong":[{"t":"甲醚","note":"氧的兩邊各有 2 個碳。"},{"t":"1-丁醇","note":"沒有 OH，氧在兩個碳中間。"},{"t":"乙酸乙酯","note":"酯的官能基是 COO，這裡只有一個氧。"}],"src":[0,1]},
+    {"id":"hcho","f":"HCHO","name":"甲醛","cls":"aldehyde","tier":2,"wrong":[{"t":"甲酸","note":"酸是 COOH，這裡是 CHO。"},{"t":"甲醇","note":"醇是 OH；CHO 的 H 接在碳上。"},{"t":"乙醛","note":"碳有 1 個，要用「甲」。"}],"src":[0,1]},
+    {"id":"mecho","f":"CH3CHO","name":"乙醛","cls":"aldehyde","tier":2,"wrong":[{"t":"乙醇","note":"醇是 OH；CHO 的 H 接在碳上。"},{"t":"乙酸","note":"酸是 COOH，這裡是 CHO。"},{"t":"甲醛","note":"CHO 的碳也要算，一共 2 個碳。"}],"src":[0,1]},
+    {"id":"acetone","f":"CH3COCH3","name":"丙酮","cls":"ketone","tier":2,"wrong":[{"t":"丙醛","note":"醛的 CO 在最旁邊；這裡在兩個碳中間。"},{"t":"甲醚","note":"這裡的氧以雙鍵接在碳上，不是夾在兩個碳中間。"},{"t":"乙酸甲酯","note":"酯是 COO，要有兩個氧。"}],"src":[0,1]},
+    {"id":"mek","f":"CH3COCH2CH3","name":"丁酮","cls":"ketone","tier":2,"wrong":[{"t":"丙酮","note":"碳有 4 個，要用「丁」。"},{"t":"丁醛","note":"醛的 CO 在最旁邊；這裡在兩個碳中間。"},{"t":"丁酸","note":"酸是 COOH，這裡只有一個氧。"}],"src":[0,1]},
+    {"id":"proacid","f":"CH3CH2COOH","name":"丙酸","cls":"acid","tier":2,"wrong":[{"t":"乙酸","note":"COOH 的碳也要算，一共 3 個。"},{"t":"丙醇","note":"官能基是 COOH，不是只有 OH。"},{"t":"乙酸甲酯","note":"酯的 COO 兩邊都接碳；這裡的 O 接著氫。"}],"src":[0,1]},
+    {"id":"etac","f":"CH3COOCH2CH3","name":"乙酸乙酯","cls":"ester","tier":2,"wrong":[{"t":"丁酸","note":"兩邊都接碳，沒有 COOH。"},{"t":"乙酸甲酯","note":"接在 O 旁邊的是 2 個碳，是乙醇那一邊來的。"},{"t":"乙醚","note":"醚只有一個氧，這裡是 COO。"}],"src":[0,1]},
+    {"id":"meac","f":"CH3COOCH3","name":"乙酸甲酯","cls":"ester","tier":2,"wrong":[{"t":"甲酸乙酯","note":"和 C=O 同一邊的碳有 2 個，是乙酸來的；O 旁邊 1 個碳是甲醇來的。"},{"t":"丙酸","note":"兩邊都接碳，沒有 COOH。"},{"t":"乙酸乙酯","note":"接在 O 旁邊的只有 1 個碳。"}],"src":[0,1]},
+    {"id":"etfor","f":"HCOOCH2CH3","name":"甲酸乙酯","cls":"ester","tier":3,"wrong":[{"t":"乙酸甲酯","note":"和 C=O 同一邊的碳只有 1 個，是甲酸來的。"},{"t":"丙酸","note":"兩邊都不是 COOH。"},{"t":"乙酸乙酯","note":"和 C=O 同一邊只有 1 個碳。"}],"src":[0,1]},
+    {"id":"men","f":"CH3NH2","name":"甲胺","cls":"amine","tier":2,"wrong":[{"t":"乙胺","note":"碳有 1 個，要用「甲」。"},{"t":"甲醇","note":"官能基是 NH₂，不是 OH。"},{"t":"乙醯胺","note":"醯胺的氮接在 C=O 上，這裡沒有氧。"}],"src":[0,1]},
+    {"id":"etn","f":"CH3CH2NH2","name":"乙胺","cls":"amine","tier":2,"wrong":[{"t":"甲胺","note":"碳有 2 個，要用「乙」。"},{"t":"乙醇","note":"官能基是 NH₂，不是 OH。"},{"t":"乙醯胺","note":"醯胺的氮接在 C=O 上，這裡沒有氧。"}],"src":[0,1]},
+    {"id":"acam","f":"CH3CONH2","name":"乙醯胺","cls":"amide","tier":3,"wrong":[{"t":"乙胺","note":"氮接在 C=O 上，是醯胺，不是胺。"},{"t":"乙酸","note":"接在 C=O 上的是 NH₂，不是 OH。"},{"t":"丙酮","note":"C=O 的一邊接的是氮，不是碳。"}],"src":[0,1]},
+    {"id":"ibu","f":"CH3CH(CH3)CH3","name":"2-甲基丙烷","cls":"alkane","tier":3,"wrong":[{"t":"丁烷","note":"最長的一條只有 3 個碳，另外 1 個是支鏈。"},{"t":"1-甲基丙烷","note":"甲基接在中間的碳。接在最旁邊的話，主鏈就變長了。"},{"t":"2-甲基丁烷","note":"主鏈只有 3 個碳。"}],"src":[0,1]},
+    {"id":"ipe","f":"CH3CH(CH3)CH2CH3","name":"2-甲基丁烷","cls":"alkane","tier":3,"wrong":[{"t":"3-甲基丁烷","note":"從離支鏈近的那一端編號，數字才最小。"},{"t":"2-乙基丙烷","note":"主鏈要找最長的，最長的有 4 個碳。"},{"t":"戊烷","note":"總共 5 個碳，但最長的一條只有 4 個。"}],"src":[0,1]},
+    {"id":"neo","f":"CH3C(CH3)2CH3","name":"2,2-二甲基丙烷","cls":"alkane","tier":3,"wrong":[{"t":"2-二甲基丙烷","note":"兩個甲基都要寫出位置，要寫 2,2。"},{"t":"2-甲基丁烷","note":"主鏈只有 3 個碳，有兩個甲基。"},{"t":"戊烷","note":"總共 5 個碳，但最長的一條只有 3 個。"}],"src":[0,1]},
+    {"id":"mp2","f":"CH3CH(CH3)CH2CH2CH3","name":"2-甲基戊烷","cls":"alkane","tier":3,"wrong":[{"t":"4-甲基戊烷","note":"從離支鏈近的那一端編號，數字才最小。"},{"t":"3-甲基戊烷","note":"甲基接在第 2 個碳，不是中間那一個。"},{"t":"己烷","note":"總共 6 個碳，但最長的一條只有 5 個。"}],"src":[0,1]},
+    {"id":"mp3","f":"CH3CH2CH(CH3)CH2CH3","name":"3-甲基戊烷","cls":"alkane","tier":3,"wrong":[{"t":"2-甲基戊烷","note":"甲基接在正中間，是第 3 個碳。"},{"t":"2-乙基丁烷","note":"主鏈要找最長的，最長的有 5 個碳。"},{"t":"己烷","note":"總共 6 個碳，但最長的一條只有 5 個。"}],"src":[0,1]},
+    {"id":"dmb22","f":"CH3C(CH3)2CH2CH3","name":"2,2-二甲基丁烷","cls":"alkane","tier":3,"wrong":[{"t":"3,3-二甲基丁烷","note":"從離支鏈近的那一端編號，數字才最小。"},{"t":"2,3-二甲基丁烷","note":"兩個甲基接在同一個碳上。"},{"t":"2-甲基戊烷","note":"主鏈只有 4 個碳，有兩個甲基。"}],"src":[0,1]},
+    {"id":"dmb23","f":"CH3CH(CH3)CH(CH3)CH3","name":"2,3-二甲基丁烷","cls":"alkane","tier":3,"wrong":[{"t":"2,2-二甲基丁烷","note":"兩個甲基接在不同的碳上。"},{"t":"2-甲基戊烷","note":"主鏈只有 4 個碳，有兩個甲基。"},{"t":"2,3-甲基丁烷","note":"有兩個一樣的支鏈，要寫「二」甲基。"}],"src":[0,1]},
+    {"id":"mhex2","f":"CH3CH(CH3)CH2CH2CH2CH3","name":"2-甲基己烷","cls":"alkane","tier":3,"wrong":[{"t":"5-甲基己烷","note":"從離支鏈近的那一端編號，數字才最小。"},{"t":"庚烷","note":"總共 7 個碳，但最長的一條只有 6 個。"},{"t":"2-甲基庚烷","note":"主鏈只有 6 個碳。"}],"src":[0,1]},
+    {"id":"mhex3","f":"CH3CH2CH(CH3)CH2CH2CH3","name":"3-甲基己烷","cls":"alkane","tier":3,"wrong":[{"t":"4-甲基己烷","note":"從離支鏈近的那一端編號，數字才最小。"},{"t":"2-乙基戊烷","note":"主鏈要找最長的，最長的有 6 個碳。"},{"t":"2-甲基己烷","note":"甲基接在第 3 個碳。"}],"src":[0,1]},
+    {"id":"dmp24","f":"CH3CH(CH3)CH2CH(CH3)CH3","name":"2,4-二甲基戊烷","cls":"alkane","tier":3,"wrong":[{"t":"2,4-甲基戊烷","note":"有兩個一樣的支鏈，要寫「二」甲基。"},{"t":"2-甲基己烷","note":"主鏈只有 5 個碳，有兩個甲基。"},{"t":"2,3-二甲基戊烷","note":"第二個甲基接在第 4 個碳。"}],"src":[0,1]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈IUPAC nomenclature of organic chemistry〉",
+      "url": "https://en.wikipedia.org/wiki/IUPAC_nomenclature_of_organic_chemistry",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Functional group〉",
+      "url": "https://en.wikipedia.org/wiki/Functional_group",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "148622e731bc7698"}
+}

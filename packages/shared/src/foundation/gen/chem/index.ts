@@ -1,0 +1,26 @@
+import type { GeneratorSpec } from '../../generator';
+import { ACID_BASE } from './acid-base';
+import { ATOM } from './atom';
+import { BALANCE } from './balance';
+import { BOND } from './bond';
+import { ELECTROLYSIS } from './electrolysis';
+import { EQUILIBRIUM } from './equilibrium';
+import { FORMULA } from './formula';
+import { IONIZATION } from './ionization';
+import { LAB_TOOLS } from './lab-tools';
+import { LEWIS } from './lewis';
+import { MASS_PERCENT } from './mass-percent';
+import { MATTER } from './matter';
+import { MOLARITY } from './molarity';
+import { MOLE } from './mole';
+import { ORGANIC_NAMING } from './organic-naming';
+import { PERIODIC } from './periodic';
+import { RATE } from './rate';
+import { REACTIONS } from './reactions';
+import { REDOX } from './redox';
+import { SOLUBILITY } from './solubility';
+import { STOICH } from './stoich';
+import { SYMBOLS } from './symbols';
+import { VALENCE } from './valence';
+
+export const GENERATORS: readonly GeneratorSpec[] = [...MATTER, ...SYMBOLS, ...ATOM, ...VALENCE, ...PERIODIC, ...IONIZATION, ...BOND, ...FORMULA, ...BALANCE, ...MOLE, ...STOICH, ...MASS_PERCENT, ...MOLARITY, ...SOLUBILITY, ...ACID_BASE, ...REDOX, ...ELECTROLYSIS, ...REACTIONS, ...LEWIS, ...RATE, ...EQUILIBRIUM, ...ORGANIC_NAMING, ...LAB_TOOLS];

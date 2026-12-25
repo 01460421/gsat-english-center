@@ -4,6 +4,7 @@
  */
 import type { ExamKey } from '@gsat/shared';
 import { useEffect, useRef, useState } from 'react';
+import { fromUnit } from '../study/BackToUnit';
 import { Link } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { rowsGroupCls } from '../../components/ui/Card';
@@ -96,7 +97,7 @@ function ItemMisses({ unitRef, subject, code, misses }: { unitRef: string; subje
   );
 }
 
-function ExamMisses({ keys, more: unitMore }: { keys: readonly ExamKey[]; more: UnitMore }) {
+function ExamMisses({ keys, page, more: unitMore }: { keys: readonly ExamKey[]; page: string; more: UnitMore }) {
   const { box, shown, more, focus } = useList(keys);
   return (
     <div ref={box} tabIndex={-1} role="group" aria-label={`歷屆題 ${keys.length} 題`} className="outline-none">
@@ -107,7 +108,7 @@ function ExamMisses({ keys, more: unitMore }: { keys: readonly ExamKey[]; more: 
           return (
             <li key={key} className="flex flex-wrap items-center justify-between gap-x-4 py-1">
               {exam ? (
-                <Link to={exam.to} className="inline-flex min-h-11 min-w-0 items-center font-medium underline decoration-1 hover:decoration-2">
+                <Link to={fromUnit(exam.to, page)} className="inline-flex min-h-11 min-w-0 items-center font-medium underline decoration-1 hover:decoration-2">
                   {exam.label}
                 </Link>
               ) : (
@@ -147,7 +148,7 @@ export function UnitMisses({ unitRef, subject, code, more }: { unitRef: string; 
   return (
     <div className="max-w-3xl lg:max-w-none space-y-5">
       {misses.length > 0 && <ItemMisses unitRef={unitRef} subject={subject} code={code} misses={misses} />}
-      {exams.length > 0 && <ExamMisses keys={exams} more={more} />}
+      {exams.length > 0 && <ExamMisses keys={exams} page={`${subject}/${code}`} more={more} />}
     </div>
   );
 }

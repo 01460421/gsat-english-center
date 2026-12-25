@@ -1,0 +1,179 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "plate-places",
+ "rev": 1,
+ "note": "每一列是一個地點或特徵，cat 是邊界類型：div 張裂、sub 隱沒、col 大陸碰撞、tra 錯動。",
+ "rows": [
+  {
+   "id": "div-1",
+   "cat": "div",
+   "text": "大西洋中洋脊",
+   "why": "兩側的板塊向東西分開，岩漿湧上來變成新的海洋地殼。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "div-2",
+   "cat": "div",
+   "text": "冰島中央的裂谷",
+   "why": "冰島剛好在大西洋中洋脊上，兩邊的板塊正在分開。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "div-3",
+   "cat": "div",
+   "text": "東非大裂谷",
+   "why": "非洲大陸正在這裡被拉開。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "div-4",
+   "cat": "div",
+   "text": "紅海",
+   "why": "阿拉伯半島和非洲分開，中間形成狹長的海。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "div-5",
+   "cat": "div",
+   "text": "岩漿湧上來，不斷形成新的海洋地殼的地方",
+   "why": "板塊分開留下的空隙，由岩漿填補。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "sub-1",
+   "cat": "sub",
+   "text": "日本海溝",
+   "why": "太平洋板塊在這裡沉到另一塊板塊底下。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "sub-2",
+   "cat": "sub",
+   "text": "馬里亞納海溝",
+   "why": "太平洋板塊向西沉到另一塊海洋板塊底下，形成很深的海溝。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "sub-3",
+   "cat": "sub",
+   "text": "南美洲西岸的秘魯－智利海溝",
+   "why": "納斯卡板塊沉到南美洲板塊底下，也造成安地斯山脈的火山。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "sub-4",
+   "cat": "sub",
+   "text": "琉球海溝",
+   "why": "菲律賓海板塊沉到歐亞板塊底下。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "sub-5",
+   "cat": "sub",
+   "text": "有海溝，而且地震可以深達幾百公里的地方",
+   "why": "板塊斜斜往下沉，地震沿著它一路往深處分布。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "col-1",
+   "cat": "col",
+   "text": "喜馬拉雅山脈",
+   "why": "印度和歐亞的大陸地殼相撞，誰也沉不下去，就擠成高山。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "col-2",
+   "cat": "col",
+   "text": "兩塊大陸互相擠壓，抬升成很高的山脈，卻很少火山的地方",
+   "why": "大陸地殼比較輕，沉不下去，所以少有岩漿。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "tra-1",
+   "cat": "tra",
+   "text": "美國加州的聖安德列斯斷層",
+   "why": "太平洋板塊和北美洲板塊在這裡水平擦過。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "tra-2",
+   "cat": "tra",
+   "text": "紐西蘭的阿爾卑斯斷層",
+   "why": "兩塊板塊在這裡水平錯開。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "tra-3",
+   "cat": "tra",
+   "text": "土耳其的北安那托利亞斷層",
+   "why": "兩側的地塊水平錯開，常有大地震。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "tra-4",
+   "cat": "tra",
+   "text": "兩塊板塊水平擦過，地殼不增加也不減少的地方",
+   "why": "沒有板塊下沉，也沒有裂開，所以幾乎沒有火山。",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "U.S. Geological Survey〈Understanding plate motions〉",
+   "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈List of tectonic plate interactions〉",
+   "url": "https://en.wikipedia.org/wiki/List_of_tectonic_plate_interactions",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "b75aec0bb4191cd0"
+ }
+}
