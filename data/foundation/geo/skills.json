@@ -1,0 +1,29 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "geo",
+  "name": "地理",
+  "groups": [
+    { "name": "地圖", "skills": [
+      {"id": "f.geo.world-map", "name": "各大洲、大洋與主要地形的位置", "stage": 1, "source": "table", "needs": [], "after": []},
+      {"id": "f.geo.map-scale", "name": "比例尺與方位", "stage": 1, "source": "calc", "needs": ["f.math.ratio"], "after": []},
+      {"id": "f.geo.latlon", "name": "經緯度與時區", "stage": 1, "source": "calc", "needs": ["f.math.integers"], "after": []},
+      {"id": "f.geo.contour", "name": "等高線與地形剖面", "stage": 2, "source": "calc", "needs": ["f.geo.map-scale"], "after": []}
+    ] },
+    { "name": "自然", "skills": [
+      {"id": "f.geo.climate-factor", "name": "影響氣候的因素", "stage": 2, "source": "fixed", "needs": ["f.geo.latlon"], "after": []},
+      {"id": "f.geo.wind-belts", "name": "氣壓帶與行星風帶", "stage": 2, "source": "table", "needs": ["f.geo.latlon"], "after": ["f.geo.climate-factor"]},
+      {"id": "f.geo.climate-chart", "name": "讀氣候圖、判斷氣候類型", "stage": 2, "source": "table", "needs": ["f.common.read-chart"], "after": ["f.geo.climate-factor"]},
+      {"id": "f.geo.landform", "name": "地形怎麼形成", "stage": 2, "source": "table", "needs": [], "after": ["f.geo.contour"]}
+    ] },
+    { "name": "人文", "skills": [
+      {"id": "f.geo.population", "name": "人口指標與人口金字塔", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": []},
+      {"id": "f.geo.industry-location", "name": "工廠、農田與商店為什麼在那裡", "stage": 3, "source": "fixed", "needs": [], "after": ["f.geo.map-scale"]},
+      {"id": "f.geo.settlement", "name": "都市、聚落與服務範圍", "stage": 3, "source": "fixed", "needs": [], "after": ["f.geo.population"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "讀資料與地圖", "kind": "sample", "optional": false, "stations": ["f.common.read-chart", "f.geo.map-scale", "f.geo.contour"], "next_units": ["so/geo01", "so/geo06"]},
+    {"name": "自然", "kind": "ladder", "optional": false, "stations": ["f.geo.latlon", "f.geo.climate-factor"], "next_units": ["so/geo04", "so/geo09", "so/geo10"]},
+    {"name": "人文", "kind": "sample", "optional": false, "stations": ["f.geo.population", "f.geo.industry-location", "f.geo.settlement"], "next_units": ["so/geo02", "so/geo05", "so/geo08"]}
+  ]
+}

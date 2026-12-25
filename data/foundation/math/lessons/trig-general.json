@@ -1,0 +1,757 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.trig-general",
+ "version": 1,
+ "goal": "由角的終邊上一點的坐標，求出三角比和它的正負",
+ "used_in": "三角函數圖形、向量的夾角、極坐標與複數，都要先會這一步。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "直角三角形裡的角只能小於 $90^\\circ$。但轉一圈是 $360^\\circ$，更大的角也需要三角比。辦法是把角放到坐標平面上：頂點放在原點，從 $x$ 軸的正向開始，**逆時針**轉。轉完停下來的那條邊叫**終邊**。這樣擺好的角叫**標準位置角**。兩條坐標軸把平面分成四塊，從右上那塊開始，逆時針依序是第一、第二、第三、第四象限。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/angle-quadrant.svg",
+    "alt": "坐標平面上，從原點到點 P 的線段長 r，P 在第二象限，從 x 軸正向逆時針轉到這條線段的角是 θ"
+   },
+   "caption": "在終邊上取一點 $P(x,\\ y)$，它到原點的距離叫 $r$。直角三角形的邊長，現在換成有正負的坐標。"
+  },
+  {
+   "t": "table",
+   "caption": "用坐標定義三角比",
+   "head": [
+    "名字",
+    "算法",
+    "圖裡的 $P(-3,\\ 4)$"
+   ],
+   "rows": [
+    [
+     "$\\sin\\theta$",
+     "$\\dfrac{y}{r}$",
+     "$\\dfrac{4}{5}$"
+    ],
+    [
+     "$\\cos\\theta$",
+     "$\\dfrac{x}{r}$",
+     "$-\\dfrac{3}{5}$"
+    ],
+    [
+     "$\\tan\\theta$",
+     "$\\dfrac{y}{x}$",
+     "$-\\dfrac{4}{3}$"
+    ]
+   ]
+  },
+  {
+   "t": "think",
+   "q": "在終邊上改取另一點 $(-6,\\ 8)$，$\\sin\\theta$ 會變嗎？",
+   "a": "不會。坐標和距離都變成 2 倍，相除之後一樣。所以終邊上取哪一點都可以，挑坐標是整數的最好算。"
+  },
+  {
+   "t": "text",
+   "md": "距離 $r$ 永遠是正的，所以正負只看坐標：$\\sin\\theta$ 看 $y$，在 $x$ 軸上方就是正的；$\\cos\\theta$ 看 $x$，在 $y$ 軸右邊就是正的；$\\tan\\theta$ 看兩個坐標是不是同號。在那個象限隨便點一個點，看它在左邊還是右邊、上面還是下面，就知道了。終邊剛好在坐標軸上時，點的其中一個坐標是 $0$，照樣代進去；只有 $x=0$ 時不能除，所以 $\\tan 90^\\circ$ 沒有意義。"
+  },
+  {
+   "t": "text",
+   "md": "像 $150^\\circ$ 這種角，先看終邊和 $x$ 軸夾幾度：$180^\\circ-150^\\circ=30^\\circ$。數值就用 $30^\\circ$ 的，正負再由它所在的象限決定。例如 $\\sin 150^\\circ$ 的終邊在 $x$ 軸上方，所以是正的 $\\dfrac{1}{2}$。角度是負的，表示改成順時針轉；超過 $360^\\circ$，就先減掉整圈，因為轉完一整圈又回到同一條終邊。"
+  }
+ ],
+ "example": {
+  "problem": "角 $\\theta$ 的終邊通過點 $P(8,\\ -6)$。求 $\\sin\\theta$ 和 $\\cos\\theta$。",
+  "steps": [
+   {
+    "do": "先求 $P$ 到原點的距離",
+    "show": {
+     "l": "sqrt(8^2+(-6)^2)",
+     "op": "=",
+     "r": "10"
+    },
+    "why": "用畢氏定理。負的坐標平方後是正的，距離一定是正的。",
+    "skill": "f.math.pythagoras"
+   },
+   {
+    "do": "$\\sin\\theta$ 用 $y$ 除以 $r$",
+    "show": {
+     "l": "(-6)/10",
+     "op": "=",
+     "r": "-3/5"
+    },
+    "why": "$y$ 是負的，正負號要留著。",
+    "skill": "f.math.fractions"
+   },
+   {
+    "do": "$\\cos\\theta$ 用 $x$ 除以 $r$",
+    "show": {
+     "l": "8/10",
+     "op": "=",
+     "r": "4/5"
+    },
+    "why": "$x$ 是正的，所以是正的。",
+    "skill": "f.math.fractions"
+   }
+  ],
+  "answer": "$\\sin\\theta=-\\dfrac{3}{5}$，$\\cos\\theta=\\dfrac{4}{5}$",
+  "check": "點在第四象限：右邊、下面，所以 $\\cos$ 正、$\\sin$ 負，合理。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "角 $\\theta$ 的終邊通過 $P(-5,\\ -12)$"
+   },
+   {
+    "do": "求 $P$ 到原點的距離",
+    "show": {
+     "l": "sqrt((-5)^2+(-12)^2)",
+     "op": "=",
+     "r": "13"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "point-ratio",
+   "stem": "接著做：$x=-5$、$y=-12$、$r=13$，$\\cos\\theta$ 等於多少？",
+   "hints": [
+    "$\\cos\\theta$ 看的是哪一個坐標？",
+    "用 $x$ 除以 $r$。",
+    "$x$ 是負的，$r$ 是正的，相除是正還是負？"
+   ],
+   "steps": [
+    {
+     "do": "用 $x$ 除以 $r$，$\\cos\\theta=-\\dfrac{5}{13}$",
+     "show": {
+      "l": "(-5)/13",
+      "op": "=",
+      "r": "-5/sqrt(25+144)"
+     },
+     "why": "負數除以正數是負的。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 20,
+   "answer": "-5/13",
+   "traps": [
+    {
+     "value": "5/13",
+     "note": "點在 $y$ 軸左邊，$x$ 是負的，正負號要留著。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-12/13",
+     "note": "這是 $\\sin\\theta$，用成 $y$ 了。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "終邊通過 $(-3,\\ 4)$ → $\\cos\\theta=\\dfrac{3}{5}$",
+   "where": "把坐標當成三角形的邊長，順手去掉了負號。",
+   "right": "$\\cos\\theta=-\\dfrac{3}{5}$。用坐標去除，不是用長度去除。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\cos 120^\\circ=\\dfrac{1}{2}$",
+   "where": "只記得和 $x$ 軸夾 $60^\\circ$，忘了看象限。",
+   "right": "$120^\\circ$ 的終邊在 $y$ 軸左邊，$x$ 是負的，所以是 $-\\dfrac{1}{2}$。",
+   "mistake": "careless"
+  },
+  {
+   "wrong": "第三象限的 $\\tan\\theta$ 是負的，因為兩個坐標都是負的",
+   "where": "沒有真的相除。負數除以負數是正的。",
+   "right": "第三象限的 $\\tan\\theta$ 是正的。",
+   "mistake": "calculation",
+   "skill": "f.math.integers"
+  }
+ ],
+ "recall": "在終邊上取一點：$\\sin$ 看 $y$、$\\cos$ 看 $x$，都除以距離；正負直接看坐標。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "point-ratio",
+   "stem": "角 $\\theta$ 的終邊通過點 $P(-3,\\ 4)$。$\\sin\\theta$ 等於多少？",
+   "figure": {
+    "src": "figures/angle-quadrant.svg",
+    "alt": "坐標平面上，從原點到點 P 的線段長 r，P 在第二象限，從 x 軸正向逆時針轉到這條線段的角是 θ"
+   },
+   "hints": [
+    "$\\sin\\theta$ 看的是哪一個坐標？",
+    "用 $y$ 除以 $P$ 到原點的距離。",
+    "距離是 $\\sqrt{(-3)^{2}+4^{2}}$。"
+   ],
+   "steps": [
+    {
+     "do": "求 $P$ 到原點的距離",
+     "show": {
+      "l": "sqrt((-3)^2+4^2)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "用畢氏定理。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "$y$ 除以 $r$，$\\sin\\theta=\\dfrac{4}{5}$",
+     "show": {
+      "l": "4/5",
+      "op": "=",
+      "r": "0.8"
+     },
+     "why": "點在 $x$ 軸上方，所以是正的。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "4/5",
+   "traps": [
+    {
+     "value": "-3/5",
+     "note": "這是 $\\cos\\theta$，用成 $x$ 了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-4/3",
+     "note": "這是 $\\tan\\theta$，沒有用到距離。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4/7",
+     "note": "$r$ 不是兩個坐標的大小相加，要用畢氏定理。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "point-ratio",
+   "stem": "角 $\\theta$ 的終邊通過點 $P(5,\\ -12)$。$\\cos\\theta$ 等於多少？",
+   "hints": [
+    "$\\cos\\theta$ 看的是哪一個坐標？",
+    "用 $x$ 除以距離，距離一定是正的。",
+    "距離是 $\\sqrt{5^{2}+(-12)^{2}}$。"
+   ],
+   "steps": [
+    {
+     "do": "求 $P$ 到原點的距離",
+     "show": {
+      "l": "sqrt(5^2+(-12)^2)",
+      "op": "=",
+      "r": "13"
+     },
+     "why": "用畢氏定理。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "$x$ 除以 $r$，$\\cos\\theta=\\dfrac{5}{13}$",
+     "show": {
+      "l": "5/sqrt(169)",
+      "op": "=",
+      "r": "5/13"
+     },
+     "why": "點在 $y$ 軸右邊，所以是正的。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "5/13",
+   "traps": [
+    {
+     "value": "-12/13",
+     "note": "這是 $\\sin\\theta$，用成 $y$ 了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-5/13",
+     "note": "$x$ 是正的，不用加負號。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-5/12",
+     "note": "這是 $x$ 除以 $y$。$\\cos$ 要除以距離。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "single",
+   "level": 1,
+   "family": "sign",
+   "stem": "角 $\\theta$ 的終邊在第三象限。下面哪一組正負是對的？",
+   "hints": [
+    "在第三象限隨便點一個點，寫出它的坐標。",
+    "$\\sin$ 看 $y$、$\\cos$ 看 $x$、$\\tan$ 看兩個相除。",
+    "例如 $(-1,\\ -1)$，三個比各是正還是負？"
+   ],
+   "steps": [
+    {
+     "do": "第三象限的點，$x$、$y$ 都是負的",
+     "why": "在左邊、也在下面。"
+    },
+    {
+     "do": "所以 $\\cos\\theta<0$、$\\tan\\theta>0$",
+     "why": "$r$ 是正的，正負只由坐標決定；兩個負數相除是正的。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\sin\\theta>0$、$\\cos\\theta<0$",
+     "note": "第三象限在 $x$ 軸下方，$y$ 是負的，所以 $\\sin\\theta$ 是負的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\sin\\theta<0$、$\\tan\\theta<0$",
+     "note": "$x$、$y$ 都是負的，相除是正的。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "C",
+     "text": "$\\cos\\theta>0$、$\\tan\\theta>0$",
+     "note": "第三象限在 $y$ 軸左邊，$x$ 是負的，所以 $\\cos\\theta$ 是負的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\cos\\theta<0$、$\\tan\\theta>0$",
+     "note": "$x$ 是負的，所以 $\\cos\\theta$ 負；兩個坐標同號，所以 $\\tan\\theta$ 正。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "point-ratio",
+   "stem": "角 $\\theta$ 的終邊通過點 $P(-8,\\ -15)$。$\\tan\\theta$ 等於多少？",
+   "hints": [
+    "$\\tan\\theta$ 要不要用到距離？",
+    "用 $y$ 除以 $x$。",
+    "分子是 $-15$，分母是 $-8$，注意正負。"
+   ],
+   "steps": [
+    {
+     "do": "$y$ 除以 $x$，$\\tan\\theta=\\dfrac{15}{8}$",
+     "show": {
+      "l": "(-15)/(-8)",
+      "op": "=",
+      "r": "15/8"
+     },
+     "why": "負數除以負數是正的。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 30,
+   "answer": "15/8",
+   "traps": [
+    {
+     "value": "-15/8",
+     "note": "兩個負數相除是正的。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "8/15",
+     "note": "分子和分母放反了，$\\tan\\theta$ 是 $y$ 除以 $x$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-15/17",
+     "note": "這是 $\\sin\\theta$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "sign",
+   "stem": "已知 $\\sin\\theta>0$ 而且 $\\tan\\theta<0$。角 $\\theta$ 的終邊在哪裡？",
+   "hints": [
+    "先用 $\\sin\\theta>0$ 判斷 $y$ 的正負。",
+    "$\\tan\\theta<0$ 表示 $x$ 和 $y$ 一正一負。",
+    "$y$ 是正的，所以 $x$ 是哪一種？再找這樣的點在哪裡。"
+   ],
+   "steps": [
+    {
+     "do": "$\\sin\\theta>0$ 表示 $y$ 是正的",
+     "why": "$r$ 是正的，正負由 $y$ 決定。"
+    },
+    {
+     "do": "$\\tan\\theta<0$ 表示 $x$ 和 $y$ 不同號，所以 $x$ 是負的：在第二象限",
+     "why": "左邊、上面，就是第二象限。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "第一象限",
+     "note": "第一象限的 $x$、$y$ 都是正的，$\\tan\\theta$ 會是正的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "第二象限",
+     "note": "$y$ 是正的、$x$ 是負的，符合兩個條件。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "第三象限",
+     "note": "第三象限的 $y$ 是負的，$\\sin\\theta$ 會是負的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "第四象限",
+     "note": "第四象限的 $y$ 是負的，$\\sin\\theta$ 會是負的。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "point-ratio",
+   "stem": "角 $\\theta$ 的終邊通過點 $P(-6,\\ 8)$。$\\cos\\theta$ 等於多少？",
+   "hints": [
+    "先求 $P$ 到原點的距離。",
+    "$\\cos\\theta$ 是 $x$ 除以距離。",
+    "距離是 $\\sqrt{(-6)^{2}+8^{2}}$；$x$ 是負的。"
+   ],
+   "steps": [
+    {
+     "do": "求距離",
+     "show": {
+      "l": "sqrt((-6)^2+8^2)",
+      "op": "=",
+      "r": "10"
+     },
+     "why": "用畢氏定理。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "$x$ 除以 $r$，$\\cos\\theta=-\\dfrac{3}{5}$",
+     "show": {
+      "l": "(-6)/10",
+      "op": "=",
+      "r": "-3/5"
+     },
+     "why": "約分後負號還在。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 40,
+   "answer": "-3/5",
+   "traps": [
+    {
+     "value": "3/5",
+     "note": "點在 $y$ 軸左邊，負號要留著。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4/5",
+     "note": "這是 $\\sin\\theta$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-3/4",
+     "note": "這是 $x$ 除以 $y$。$\\cos$ 要除以距離。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "special-value",
+   "stem": "$\\sin 210^\\circ$ 等於多少？",
+   "hints": [
+    "先看 $210^\\circ$ 的終邊在哪一個象限。",
+    "它比 $180^\\circ$ 多轉了幾度？那就是和 $x$ 軸的夾角。",
+    "夾角是 $30^\\circ$，數值用 $30^\\circ$ 的；再看 $y$ 是正還是負。"
+   ],
+   "steps": [
+    {
+     "do": "終邊和 $x$ 軸夾的角",
+     "show": {
+      "l": "210-180",
+      "op": "=",
+      "r": "30"
+     },
+     "why": "超過半圈，減掉 $180^\\circ$。"
+    },
+    {
+     "do": "第三象限的 $y$ 是負的，所以 $\\sin 210^\\circ=-\\dfrac{1}{2}$",
+     "show": {
+      "l": "sin(210)",
+      "op": "=",
+      "r": "-1/2"
+     },
+     "why": "數值和 $\\sin 30^\\circ$ 相同，正負相反。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "-1/2",
+   "traps": [
+    {
+     "value": "1/2",
+     "note": "數值對了，但 $210^\\circ$ 的終邊在 $x$ 軸下方，$y$ 是負的。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "special-value",
+   "stem": "$\\cos 120^\\circ$ 等於多少？",
+   "hints": [
+    "先畫出 $120^\\circ$ 的終邊。",
+    "看它和 $x$ 軸的負向夾幾度。",
+    "夾角是 $60^\\circ$，數值用 $\\cos 60^\\circ$ 的，再判斷正負。"
+   ],
+   "steps": [
+    {
+     "do": "終邊和 $x$ 軸夾的角",
+     "show": {
+      "l": "180-120",
+      "op": "=",
+      "r": "60"
+     },
+     "why": "離半圈還差這麼多。"
+    },
+    {
+     "do": "第二象限的 $x$ 是負的，所以 $\\cos 120^\\circ=-\\dfrac{1}{2}$",
+     "show": {
+      "l": "cos(120)",
+      "op": "=",
+      "r": "-1/2"
+     },
+     "why": "數值和 $\\cos 60^\\circ$ 相同，正負相反。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "-1/2",
+   "traps": [
+    {
+     "value": "1/2",
+     "note": "$120^\\circ$ 的終邊在 $y$ 軸左邊，$x$ 是負的。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-2",
+     "note": "分子和分母放反了。$\\cos$ 的值一定在 $-1$ 和 $1$ 之間。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "from-one",
+   "stem": "角 $\\theta$ 的終邊在第二象限，$\\sin\\theta=\\dfrac{5}{13}$。$\\tan\\theta$ 等於多少？",
+   "hints": [
+    "在終邊上取一點，讓 $y=5$、$r=13$。",
+    "用畢氏定理求出 $x$ 的大小，再由象限決定正負。",
+    "$x$ 的大小是 $\\sqrt{13^{2}-5^{2}}$，在左邊所以是負的。"
+   ],
+   "steps": [
+    {
+     "do": "取 $y=5$、$r=13$，求 $x$ 的大小",
+     "show": {
+      "l": "sqrt(13^2-5^2)",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "終邊上取哪一點都可以，挑好算的。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "第二象限的 $x$ 是負的，所以 $\\tan\\theta=-\\dfrac{5}{12}$",
+     "show": {
+      "l": "5/(-12)",
+      "op": "=",
+      "r": "-5/12"
+     },
+     "why": "$\\tan\\theta$ 是 $y$ 除以 $x$。"
+    }
+   ],
+   "seconds": 75,
+   "answer": "-5/12",
+   "traps": [
+    {
+     "value": "5/12",
+     "note": "第二象限的 $x$ 是負的，$\\tan\\theta$ 要是負的。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-12/5",
+     "note": "分子和分母放反了。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-12/13",
+     "note": "這是 $\\cos\\theta$。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "from-one",
+   "stem": "角 $\\theta$ 的終邊上有一點 $(k,\\ 6)$，而且 $\\cos\\theta=-\\dfrac{4}{5}$。$k$ 等於多少？",
+   "hints": [
+    "由 $\\cos\\theta=-\\dfrac{4}{5}$，先想最小的那個三角形三邊是多少。",
+    "$x:r=-4:5$，所以 $y$ 的大小對應 $3$。",
+    "$y$ 從 $3$ 變成 $6$，放大了 2 倍，$x$ 也要一起放大。"
+   ],
+   "steps": [
+    {
+     "do": "最小的情形：$x=-4$、$r=5$，$y$ 的大小",
+     "show": {
+      "l": "sqrt(5^2-4^2)",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "用畢氏定理。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "$y=6$ 是 $3$ 的 $2$ 倍，所以 $k=-8$",
+     "show": {
+      "l": "(-4)*(6/3)",
+      "op": "=",
+      "r": "-8"
+     },
+     "why": "同一條終邊上的點，坐標一起放大。",
+     "skill": "f.math.ratio"
+    }
+   ],
+   "seconds": 90,
+   "answer": "-8",
+   "traps": [
+    {
+     "value": "8",
+     "note": "$\\cos\\theta$ 是負的，所以 $x$ 坐標要是負的。",
+     "mistake": "careless"
+    },
+    {
+     "value": "-24/5",
+     "note": "把 $6$ 當成 $r$ 了。$6$ 是 $y$ 坐標，不是距離。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-4",
+     "note": "題目的比是 $-4:5$，但 $y$ 坐標是 $6$ 不是 $3$，要一起放大。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "special-value",
+   "stem": "$\\sin 150^\\circ+\\cos 240^\\circ+\\tan 225^\\circ$ 等於多少？",
+   "hints": [
+    "三個角各在哪一個象限？",
+    "每個角都先找出和 $x$ 軸的夾角，再判斷正負。",
+    "夾角依序是 $30^\\circ$、$60^\\circ$、$45^\\circ$；第一個正、第二個負、第三個正。"
+   ],
+   "steps": [
+    {
+     "do": "$150^\\circ$ 在第二象限，$y$ 是正的",
+     "show": {
+      "l": "sin(150)",
+      "op": "=",
+      "r": "1/2"
+     },
+     "why": "和 $x$ 軸夾 $30^\\circ$。"
+    },
+    {
+     "do": "$240^\\circ$ 在第三象限，$x$ 是負的",
+     "show": {
+      "l": "cos(240)",
+      "op": "=",
+      "r": "-1/2"
+     },
+     "why": "和 $x$ 軸夾 $60^\\circ$。"
+    },
+    {
+     "do": "$225^\\circ$ 在第三象限，兩個坐標同號，所以總和是 $1$",
+     "show": {
+      "l": "1/2-1/2+tan(225)",
+      "op": "=",
+      "r": "1"
+     },
+     "why": "和 $x$ 軸夾 $45^\\circ$，$\\tan$ 是正的。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "1",
+   "traps": [
+    {
+     "value": "2",
+     "note": "$\\cos 240^\\circ$ 是負的，你當成正的了。",
+     "mistake": "careless"
+    },
+    {
+     "value": "0",
+     "note": "$\\tan 225^\\circ$ 是正的：第三象限兩個坐標同號。",
+     "mistake": "concept"
+    },
+    {
+     "value": "-1",
+     "note": "第三象限的 $\\tan$ 是正的，而且第二象限的 $\\sin$ 也是正的。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "point-ratio",
+  "special-value",
+  "which-quadrant"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "5d056b2df9e2d6ec"
+ }
+}

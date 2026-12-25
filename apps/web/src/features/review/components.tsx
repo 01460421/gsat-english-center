@@ -3,15 +3,12 @@ import { createContext, Fragment, use, useEffect, useId, useRef, useState, type 
 import { btn } from '../../components/ui/buttons';
 import { DATA_BASE_URL } from '../../data/client';
 import { Tex } from '../math/components/MathText';
-import { LONG_INLINE_TEX } from '../math/mathText';
+import { joinMath, LONG_INLINE_TEX, MATH_CLOSERS as CLOSERS, MATH_OPENERS as OPENERS } from '../math/mathText';
 import { ZoomButton } from '../social/components/Media';
 import type { UnitFigure, UnitTable } from '../../data/units';
 import { isEnglish, mediaKey, parseBlocks, parseInline, type Inline } from './text';
 import '../math/math.css';
 
-/** 公式後面的標點自己掉到下一行開頭、前面的左括號自己留在行尾，都很難讀：把它們排進公式裡，就不會和公式分開。 */
-const CLOSERS = /^[、。，；：！？）」』》〉,.;:!?)]+/;
-const OPENERS = /[（「『《〈(]+$/;
 const isShortMath = (n: Inline | undefined): n is Inline & { kind: 'math' } => n?.kind === 'math' && !n.display;
 /** 填空的底線（＿＿＿）連同後面的標點不拆成兩行。 */
 const BLANK = /(＿{2,}[、。，；：！？）」』]*)/;
@@ -36,7 +33,7 @@ function Nodes({ nodes, refName }: { nodes: readonly Inline[]; refName: RefName 
       case 'math': {
         const before = !n.display && prev?.kind === 'text' ? (OPENERS.exec(isShortMath(nodes[i - 2]) ? prev.text.replace(CLOSERS, '') : prev.text)?.[0] ?? '') : '';
         const after = !n.display && next?.kind === 'text' ? (CLOSERS.exec(next.text)?.[0] ?? '') : '';
-        return <Tex key={i} tex={`${before && `\\text{${before}}`}${n.tex}${after && `\\text{${after}}`}`} display={n.display} long={n.tex.length >= LONG_INLINE_TEX} />;
+        return <Tex key={i} tex={joinMath(before, n.tex, after)} display={n.display} long={n.tex.length >= LONG_INLINE_TEX} />;
       }
       case 'ref':
         return <Fragment key={i}>{refName(n.media, n.index)}</Fragment>;

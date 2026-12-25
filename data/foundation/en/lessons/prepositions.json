@@ -1,0 +1,586 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.prepositions",
+ "version": 1,
+ "goal": "選出時間、地點和常用搭配的介系詞",
+ "used_in": "綜合測驗和翻譯都用得到；讀句子時也靠它分塊。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "介系詞是帶頭的小字，後面一定接一個名詞，合起來說時間、地點或關係。中文常常不說，例如「星期一見」，英文卻要寫 **on** Monday。所以不能照中文一個字一個字換，要記它的用法。"
+  },
+  {
+   "t": "table",
+   "caption": "at、on、in：從小到大",
+   "head": [
+    "",
+    "時間",
+    "地點"
+   ],
+   "rows": [
+    [
+     "at：一個點",
+     "at seven, at noon",
+     "at the bus stop"
+    ],
+    [
+     "on：一天；在表面、在某一樓",
+     "on Monday, on May 5",
+     "on the wall, on the second floor"
+    ],
+    [
+     "in：一段時間；在裡面",
+     "in May, in 2020, in winter",
+     "in the box, in Taipei"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "想成越來越大的圈：一個時刻用 at，一整天用 on，比一天長的月、季、年用 in。有例外要另外記：in the morning，但是 at night；星期一早上因為有「那一天」，所以是 on Monday morning。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼是 next Monday，不是 on next Monday？",
+   "a": "時間前面已經有 next、last、this、every，就不再放介系詞：See you **next Monday**. I went there **last year**."
+  },
+  {
+   "t": "text",
+   "md": "說怎麼做到，也有兩個常見的：by 說**方法**，例如 by bus；with 說**用什麼工具**，例如 with a knife。by 也說**最晚到什麼時候**：by Friday 是最晚星期五要完成；until Friday 是一直持續到星期五。"
+  },
+  {
+   "t": "text",
+   "md": "另外有些是固定的一組，例如 good at、afraid of、interested in、wait for。這些沒有道理可推，遇到就整組記，不要只記前面那個字。介系詞後面如果要放動作，動詞改成 -ing。\n\n讀長句時，介系詞也很有用。看到介系詞，就把它和後面的名詞圈成一塊，問這一塊在說什麼時候、哪裡，還是哪一個。圈起來以後，剩下的主詞和動詞就清楚了。選答案時，先看空格後面的名詞屬於哪一類，再看前面的動詞或形容詞是不是固定配某一個字，兩邊都看過才決定。"
+  }
+ ],
+ "example": {
+  "problem": "填入介系詞：The concert starts ______ eight ______ Saturday evening.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "eight 是一個時刻，用 **at**",
+    "why": "時刻是一個點。"
+   },
+   {
+    "do": "Saturday evening 有「那一天」，用 **on**",
+    "why": "in the evening 沒有指定哪一天；加上 Saturday 就變成某一天。"
+   },
+   {
+    "do": "合起來：**at** eight **on** Saturday evening",
+    "why": "小的時間放前面，大的放後面。"
+   }
+  ],
+  "answer": "at, on",
+  "check": "讀一次：at eight on Saturday evening，星期六晚上八點。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：My cousin was born ______ July."
+   },
+   {
+    "do": "July 是一個月，比一天長"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "My cousin was born ______ July.",
+   "lang": "en",
+   "hints": [
+    "July 是一個時刻、一天，還是更長？",
+    "月、季、年是同一類。",
+    "和 winter、2020 用同一個字。"
+   ],
+   "steps": [
+    {
+     "do": "July 是一個月",
+     "why": "比一天長。"
+    },
+    {
+     "do": "月份用 **in**",
+     "why": "寫出日期 July 5 才改用 on。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "on",
+     "note": "on 用在某一天，例如 on July 5。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "at",
+     "note": "at 用在一個時刻。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "by",
+     "note": "by 說最晚到什麼時候，不說出生的月份。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "in",
+     "note": "月份比一天長，用 in。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I will see you in Monday.",
+   "where": "把每個時間都用 in",
+   "right": "I will see you on Monday.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "He went to home.",
+   "where": "home 在這裡已經有「往家」的意思，不再加 to",
+   "right": "He went home.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "She cut the cake by a knife.",
+   "where": "「用」有兩種：方法用 by，工具用 with",
+   "right": "She cut the cake with a knife.",
+   "mistake": "word_meaning"
+  }
+ ],
+ "recall": "時刻 at、某一天 on、更長的 in；有 next、last、this、every 就不放。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "Our school trip is ______ October 12.",
+   "lang": "en",
+   "hints": [
+    "October 12 是一整個月，還是一天？",
+    "有寫幾號，就是某一天。",
+    "和 Monday 用同一個字。"
+   ],
+   "steps": [
+    {
+     "do": "October 12 是一天",
+     "why": "不是整個十月。"
+    },
+    {
+     "do": "某一天用 **on**",
+     "why": "和 on Monday 一樣。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "in",
+     "note": "只有月份才用 in；這裡有幾號。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "at",
+     "note": "at 用在時刻，例如 at nine。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "to",
+     "note": "to 說方向或到哪裡為止，不說哪一天。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "on",
+     "note": "寫出日期，是某一天。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "There is a clock ______ the wall.",
+   "lang": "en",
+   "hints": [
+    "時鐘在牆的裡面還是表面？",
+    "想一想它和牆有沒有貼在一起。",
+    "和「在桌上」用同一個字。"
+   ],
+   "steps": [
+    {
+     "do": "時鐘貼在牆的表面",
+     "why": "不是在牆裡。"
+    },
+    {
+     "do": "貼在表面用 **on**",
+     "why": "on the table 也是。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "in",
+     "note": "in the wall 變成在牆裡面。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "on",
+     "note": "貼在表面。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "at",
+     "note": "at 說一個地點，不說貼在表面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "of",
+     "note": "of 說屬於什麼，不說位置。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "You must hand in the form ______ Friday. After that, we will not take it.",
+   "lang": "en",
+   "hints": [
+    "第二句說星期五以後不收。",
+    "意思是「最晚到星期五」。",
+    "交表格是一下做完，不是一直做到星期五。"
+   ],
+   "steps": [
+    {
+     "do": "After that 不收：星期五是最後期限",
+     "why": "線索在下一句。"
+    },
+    {
+     "do": "最晚到何時，用 **by**",
+     "why": "until 用在一直持續的事。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "by",
+     "note": "最晚星期五，之後不收。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "until",
+     "note": "until 說動作一直持續到星期五；交表格是一下就做完的事。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "in",
+     "note": "Friday 是一天，不用 in。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "for",
+     "note": "for 後面接多久。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看時間前面有沒有 every、last、next、this。",
+    "有這些字，前面還要不要放介系詞？",
+    "四句都在說星期天，差別在 Sunday 前面的字。"
+   ],
+   "steps": [
+    {
+     "do": "every、last、next、this 前面不放介系詞",
+     "why": "它們已經把時間接好了。"
+    },
+    {
+     "do": "**She goes to the gym on every Sunday.** 多了 on",
+     "why": "把 on 拿掉。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "She goes to the gym on Sundays.",
+     "note": "每個星期天，用 on 加複數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "She goes to the gym every Sunday.",
+     "note": "every 前面不放介系詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "She goes to the gym on every Sunday.",
+     "note": "有 every，前面不放介系詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "She went to the gym last Sunday.",
+     "note": "last 前面不放介系詞，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "My little brother is afraid ______ thunder.",
+   "lang": "en",
+   "hints": [
+    "空格前面是 afraid。",
+    "這是固定的一組，不能照中文推。",
+    "和 proud（以……為榮）後面用的是同一個字。"
+   ],
+   "steps": [
+    {
+     "do": "看前面的字：afraid",
+     "why": "固定搭配要整組記。",
+     "skill": "f.en.collocation"
+    },
+    {
+     "do": "怕什麼東西，用 **of**",
+     "why": "proud of、full of 也是同一個字。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "at",
+     "note": "說「擅長」才是 good at。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "of",
+     "note": "afraid of 是固定的一組。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "to",
+     "note": "afraid to 後面接動詞，不接名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "with",
+     "note": "afraid 不和 with 搭配。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The town is famous ______ its hot springs, which attract tourists ______ all over the island.",
+   "lang": "en",
+   "hints": [
+    "分開看兩個空格。",
+    "第一格：小鎮因為溫泉而出名。第二格：遊客從哪裡來？",
+    "第一格後面是出名的原因，不是身分。"
+   ],
+   "steps": [
+    {
+     "do": "溫泉是出名的原因，用 famous for",
+     "why": "身分才用 as。",
+     "skill": "f.en.collocation"
+    },
+    {
+     "do": "遊客來自各地，用 from，所以是 **for; from**",
+     "why": "說來源。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "as; from",
+     "note": "famous as 後面接身分，例如 as a singer。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "for; of",
+     "note": "遊客「來自」各地，要說從哪裡來。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "of; by",
+     "note": "famous 不和 of 搭配；by 說方法。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "for; from",
+     "note": "famous for 說因為什麼出名；from 說從哪裡來。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The bridge will be closed ______ the end of the month, so drivers have to take another road for three more weeks.",
+   "lang": "en",
+   "hints": [
+    "後半句說駕駛人還要繞路三個星期。",
+    "封閉是一直持續的狀態。",
+    "「一直到月底」和「最晚月底前」，是哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "還要繞路三星期，表示封閉一直持續",
+     "why": "線索在後半句。"
+    },
+    {
+     "do": "持續到何時為止，用 **until**",
+     "why": "一下做完的事才用 by。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "by",
+     "note": "by 說最晚什麼時候完成；這裡說封閉一直持續。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "since",
+     "note": "since 接開始的時間，而且配完成式。",
+     "mistake": "word_meaning",
+     "skill": "f.en.tense-perfect"
+    },
+    {
+     "key": "C",
+     "text": "until",
+     "note": "一直封閉到月底。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "during",
+     "note": "during 接一段期間，the end of the month 是結束的時間。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "text",
+   "level": 3,
+   "family": "fix-sentence",
+   "stem": "這一句少了一個字，請寫出正確的整句：\n\nWe have been waiting the bus for an hour.",
+   "lang": "en",
+   "hints": [
+    "找動詞，再看它後面能不能直接接名詞。",
+    "「等」的東西前面少了一個小字。",
+    "這是固定的一組，和後面說「多久」的那個字長得一樣。"
+   ],
+   "steps": [
+    {
+     "do": "wait 後面要有介系詞，才能接等的東西",
+     "why": "固定搭配。",
+     "skill": "f.en.collocation"
+    },
+    {
+     "do": "補上 for：**We have been waiting for the bus for an hour.**",
+     "why": "第一個 for 接等的東西，第二個接多久。"
+    }
+   ],
+   "seconds": 55,
+   "accepted": [
+    "We have been waiting for the bus for an hour.",
+    "We've been waiting for the bus for an hour."
+   ],
+   "traps": [
+    {
+     "value": "We have been waiting to the bus for an hour.",
+     "note": "wait 後面配的不是 to。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "We have been waiting the bus an hour.",
+     "note": "要補的是 the bus 前面的字，不是拿掉 an hour 前面的 for。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "We have waited the bus for an hour.",
+     "note": "時態沒有問題；wait 後面不能直接接等的東西。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-perfect"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "pick-word",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "ee58b4fe6a84767c"
+ }
+}

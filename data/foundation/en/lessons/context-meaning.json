@@ -1,0 +1,1717 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.context-meaning",
+ "version": 1,
+ "goal": "用前後文的線索，猜出不認識的字大概是什麼意思",
+ "used_in": "閱讀題常直接問某個字的意思；平常讀文章，也不可能每個字都查。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "遇到不認識的字，先不要停下來。作者常常會在旁邊留線索，讓讀者就算不認識，也能知道**大概的方向**。你要找的不是準確的中文，而是「好的還是壞的」「大的還是小的」「一種東西還是一個動作」。"
+  },
+  {
+   "t": "table",
+   "caption": "四種常見的線索",
+   "head": [
+    "線索",
+    "看到什麼",
+    "怎麼用"
+   ],
+   "rows": [
+    [
+     "直接解釋",
+     "which means, or, 逗號、破折號",
+     "後面就是意思"
+    ],
+    [
+     "相反",
+     "but, however, unlike",
+     "意思和另一邊相反"
+    ],
+    [
+     "舉例",
+     "such as, like, for example",
+     "例子的共同點就是它"
+    ],
+    [
+     "因果",
+     "so, because",
+     "什麼原因會有這種結果"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "步驟是：先看它是**哪一種字**（東西、動作，還是形容），再看前後一句的線索，猜一個意思，最後把猜的意思**放回句子讀一次**。讀不通，就回去再找線索。"
+  },
+  {
+   "t": "think",
+   "q": "Unlike his talkative sister, Leo is **reticent**. 不認識 reticent，怎麼猜？",
+   "a": "Unlike 說兩個人相反。talkative 是「愛說話的」，所以 reticent 大概是「**話很少的**」。你不用知道準確的中文，也能繼續讀下去。"
+  },
+  {
+   "t": "text",
+   "md": "有兩個地方容易猜錯。第一，只看字的長相：某個字長得像另一個認識的字，不代表意思一樣。第二，用自己的經驗去填：線索要在文章裡**指得出來**，不能只是「我覺得合理」。"
+  },
+  {
+   "t": "text",
+   "md": "認識的字也會有不認識的意思。book 可以是「預訂」，run 可以是「經營」。如果用平常的意思讀不通，就把它當成生字，重新找線索。這種題目考的正是你會不會回去看句子。猜完以後不必背下來，但如果同一個字第二次出現，就值得查一下，記進自己的單字本。"
+  }
+ ],
+ "example": {
+  "problem": "猜 frugal 的意思：My grandfather is a **frugal** man. He repairs old things instead of buying new ones, and he never leaves a light on.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看位置：a ______ man，是形容詞，說他是怎樣的人",
+    "why": "夾在 a 和名詞中間。",
+    "skill": "f.en.parts-of-speech"
+   },
+   {
+    "do": "找線索：第二句說他修舊東西、不買新的、隨手關燈",
+    "why": "後面的句子在說明前一句。"
+   },
+   {
+    "do": "這些事的共同點是**不浪費、省錢**",
+    "why": "幾個例子指向同一件事。"
+   }
+  ],
+  "answer": "節省的",
+  "check": "放回去讀：他是一個**節省的**人，會修舊東西、隨手關燈，讀得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The soup was **bland**, so she added some salt and pepper."
+   },
+   {
+    "do": "bland 說明湯是怎樣的，so 後面是她做的事：加鹽和胡椒"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "The soup was **bland**, so she added some salt and pepper.\n\n**bland** 最可能是什麼意思？",
+   "hints": [
+    "so 表示前面是原因。",
+    "她為什麼要加鹽和胡椒？",
+    "湯少了什麼，才要加這兩樣？"
+   ],
+   "steps": [
+    {
+     "do": "加鹽和胡椒是為了讓湯有味道",
+     "why": "從結果推回原因。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "所以湯原本是**沒什麼味道的**",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "沒什麼味道的",
+     "note": "沒味道，才要加鹽和胡椒。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "太鹹的",
+     "note": "太鹹就不會再加鹽。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "太燙的",
+     "note": "加鹽和胡椒不能讓湯變涼。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "很好喝的",
+     "note": "好喝就不需要再加東西。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "看到 invaluable 有 in-，就猜「沒有價值的」",
+   "where": "只看字的長相；句子裡說「沒有它我們做不到」，其實是「非常寶貴的」",
+   "right": "用前後文檢查一次，讀不通就換",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "The boat reached the bank. 猜成「銀行」",
+   "where": "用平常認識的意思硬讀；船靠的是「河岸」",
+   "right": "認識的字讀不通時，當成生字重猜",
+   "mistake": "word_meaning"
+  }
+ ],
+ "recall": "先看是哪一種字，再找解釋、相反、例子、因果四種線索，最後放回句子讀一次。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "Emma was **exhausted** after the long race. She lay down on the grass and could not move.\n\n**exhausted** 最可能是什麼意思？",
+   "hints": [
+    "看第二句她做了什麼。",
+    "長跑以後，躺下來、不能動。",
+    "什麼狀態的人會這樣？"
+   ],
+   "steps": [
+    {
+     "do": "躺在草地上、動不了",
+     "why": "第二句是線索。"
+    },
+    {
+     "do": "長跑後會這樣，表示她**非常累的**樣子",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "非常開心的",
+     "note": "開心不會讓人動不了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "非常生氣的",
+     "note": "沒有生氣的線索。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "非常累的",
+     "note": "跑完長跑、躺下、動不了。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "非常餓的",
+     "note": "文中沒有提到吃東西。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "We saw many **amphibians**, such as frogs, near the pond.\n\n**amphibians** 最可能是什麼意思？",
+   "hints": [
+    "such as 後面接什麼？",
+    "青蛙是它的一個例子。",
+    "青蛙屬於哪一大類？"
+   ],
+   "steps": [
+    {
+     "do": "such as 帶出例子 frogs",
+     "why": "舉例的線索。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "青蛙是動物，所以它是**一類動物**",
+     "why": "準確地說是兩棲類，但猜到這裡就夠了。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "一類植物",
+     "note": "青蛙不是植物。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "池塘的名字",
+     "note": "such as 後面是例子，不是地點。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "一種工具",
+     "note": "青蛙不是工具。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "一類動物",
+     "note": "such as frogs：青蛙是其中一種。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "The first question was hard, but the second one was a **cinch**. Everyone got it right.\n\n**cinch** 最可能是什麼意思？",
+   "hints": [
+    "but 前面說第一題怎樣？",
+    "but 告訴你兩邊相反。",
+    "第二題大家都答對了。"
+   ],
+   "steps": [
+    {
+     "do": "第一題 hard，but 後面相反",
+     "why": "相反的線索。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "大家都答對，所以是**很容易的事**",
+     "why": "兩個線索指向同一個方向。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "很難的事",
+     "note": "but 表示和前面相反。",
+     "mistake": "logic",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "key": "B",
+     "text": "很容易的事",
+     "note": "but 和 hard 相反，而且大家都答對。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "很長的文章",
+     "note": "沒有提到長度。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "很奇怪的人",
+     "note": "說的是題目，不是人。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-clue",
+   "stem": "The old bridge is **unsafe**. Two people fell through it last year, so the town closed it.\n\n哪一個線索最能告訴你 **unsafe** 的意思？",
+   "lang": "en",
+   "hints": [
+    "線索要能說明這座橋「怎麼了」。",
+    "時間和地點通常不能說明意思。",
+    "發生了什麼事，才把橋關起來？"
+   ],
+   "steps": [
+    {
+     "do": "關橋的原因是有人出事",
+     "why": "so 前面是原因。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "最直接的線索是 **Two people fell through it**",
+     "why": "看得出橋會讓人受傷。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Two people fell through it",
+     "note": "有人掉下去，說明它不安全。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "last year",
+     "note": "只說時間。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "The old",
+     "note": "舊的橋不一定不安全。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "the town",
+     "note": "只說是誰關的。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "My brother is very **punctual**. He always arrives at school at exactly 7:30.\n\n**punctual** 最可能是什麼意思？",
+   "hints": [
+    "第二句說明第一句。",
+    "每次都在同一個時間到。",
+    "exactly 是「剛好」。"
+   ],
+   "steps": [
+    {
+     "do": "always 和 exactly 7:30：每次都剛好",
+     "why": "第二句是例子。"
+    },
+    {
+     "do": "所以他是**準時的**人",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "準時的",
+     "note": "總是剛好七點半到。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "常遲到的",
+     "note": "always at exactly 7:30 正好相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "用功的",
+     "note": "只說他幾點到，沒有說讀書。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "友善的",
+     "note": "沒有提到他怎麼對人。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-clue",
+   "stem": "Unlike the **shallow** river near my house, this one is so deep that boats can use it.\n\n哪一個線索最能告訴你 **shallow** 的意思？",
+   "lang": "en",
+   "hints": [
+    "Unlike 告訴你什麼關係？",
+    "兩條河有一點相反，是哪一點？",
+    "找一個形容河的字。"
+   ],
+   "steps": [
+    {
+     "do": "Unlike：兩條河相反",
+     "why": "相反的線索。"
+    },
+    {
+     "do": "說明這條河的是 **so deep**，所以 shallow 是「淺的」",
+     "why": "用相反推出來。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "near my house",
+     "note": "只說在哪裡。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "so deep",
+     "note": "Unlike 表示相反：這一條深，那一條就不深。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "boats",
+     "note": "船說明的是這一條河，要靠 deep 才連得起來。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "this one",
+     "note": "只說是哪一條。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "The company promised to **refund** customers who were not happy with the shoes. Mia sent hers back and got all her money two days later.\n\n**refund** 最可能是什麼意思？",
+   "hints": [
+    "Mia 的事是第一句的例子。",
+    "她把鞋寄回去，兩天後拿到什麼？",
+    "公司答應做的，就是她遇到的事。"
+   ],
+   "steps": [
+    {
+     "do": "Mia 寄回鞋子，got all her money",
+     "why": "例子說明了意思。"
+    },
+    {
+     "do": "所以它是**把錢還給人**",
+     "why": "也就是退款。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "送新的鞋子",
+     "note": "她拿到的是錢，不是鞋。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "打電話道歉",
+     "note": "沒有提到電話。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "把錢還給人",
+     "note": "Mia 退貨後拿回了錢。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "提高價錢",
+     "note": "不滿意的客人不會因此拿到錢。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "The hikers could not **discern** the path in the thick fog, so they waited until the sky was clear.\n\n**discern** 最可能是什麼意思？",
+   "hints": [
+    "霧很濃，最先不能做的是什麼？",
+    "等到天空變清楚，就能做到了。",
+    "這個動作和眼睛有關。"
+   ],
+   "steps": [
+    {
+     "do": "thick fog 和 clear 是一對線索",
+     "why": "濃霧時不行，天晴就行。"
+    },
+    {
+     "do": "所以是**看清楚**小路",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "建造",
+     "note": "登山客不會在霧裡蓋路。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "忘記",
+     "note": "「不能忘記路」和等天晴接不起來。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "離開",
+     "note": "霧和離開小路沒有直接關係；他們是在等看得見。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "看清楚",
+     "note": "霧很濃，看不清路，才要等天晴。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "Some birds are **solitary** and live alone most of the year. Others are social and stay in large groups.\n\n**solitary** 最可能是什麼意思？",
+   "hints": [
+    "Some 和 Others 是兩種相反的鳥。",
+    "and 後面接著說牠們怎麼生活。",
+    "alone 是什麼意思？"
+   ],
+   "steps": [
+    {
+     "do": "and live alone 直接解釋",
+     "why": "第一個線索。"
+    },
+    {
+     "do": "Others … in large groups 是相反，所以是**獨自生活的**",
+     "why": "第二個線索也支持。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "成群結隊的",
+     "note": "這是另一種鳥 social。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "體型很大的",
+     "note": "沒有提到大小。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "獨自生活的",
+     "note": "live alone 直接說明，others 又相反。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "會唱歌的",
+     "note": "沒有提到聲音。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "The river **swelled** after three days of heavy rain, and water began to enter the houses along it.\n\n**swelled** 最可能是什麼意思？",
+   "hints": [
+    "下了三天大雨，河會怎樣？",
+    "水開始跑進旁邊的房子。",
+    "河裡的水變多還是變少？"
+   ],
+   "steps": [
+    {
+     "do": "原因是大雨，結果是水進房子",
+     "why": "因果線索。"
+    },
+    {
+     "do": "中間發生的事是河的**水位升高**",
+     "why": "接得起兩邊。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "變乾",
+     "note": "連下三天大雨，不會變乾。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "水位升高",
+     "note": "大雨後水進到房子裡。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "變乾淨",
+     "note": "沒有提到乾淨。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "結冰",
+     "note": "說的是下雨，沒有說冷。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-clue",
+   "stem": "The museum’s new hall is **spacious**. More than five hundred people can stand in it at the same time.\n\n哪一個線索最能告訴你 **spacious** 的意思？",
+   "lang": "en",
+   "hints": [
+    "第二句說明第一句。",
+    "什麼樣的大廳，才能做到第二句說的事？",
+    "找一個和大小有關的事實。"
+   ],
+   "steps": [
+    {
+     "do": "spacious 說明大廳是怎樣的",
+     "why": "它是形容詞。",
+     "skill": "f.en.word-forms"
+    },
+    {
+     "do": "線索是 **More than five hundred people can stand in it**，所以意思是「寬敞的」",
+     "why": "人數說明了大小。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "new",
+     "note": "新的不一定很大。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "The museum’s",
+     "note": "只說是誰的。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "at the same time",
+     "note": "單獨看只說「同時」，沒有說大小。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "More than five hundred people can stand in it",
+     "note": "能站五百多人，說明它很大。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 12,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "Dr. Lee gave a **lucid** talk. Even the young children in the front row understood every word.\n\n**lucid** 最可能是什麼意思？",
+   "hints": [
+    "Even 表示「連……都」。",
+    "連小朋友都做到了什麼？",
+    "什麼樣的演講，才會讓每個人都懂？"
+   ],
+   "steps": [
+    {
+     "do": "Even the young children understood：最不容易懂的人都懂了",
+     "why": "線索在第二句。"
+    },
+    {
+     "do": "所以演講是**清楚易懂的**",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "清楚易懂的",
+     "note": "連小朋友都聽得懂每一個字。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "很長的",
+     "note": "沒有提到時間。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "很小聲的",
+     "note": "小聲就不會聽懂每一個字。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "很好笑的",
+     "note": "聽懂不等於好笑。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "The two brothers often **quarrel**, but they always become friends again before dinner.\n\n**quarrel** 最可能是什麼意思？",
+   "hints": [
+    "but 後面說他們再次怎樣？",
+    "再次變成朋友，表示之前發生了什麼？",
+    "兄弟之間常有、又很快過去的事。"
+   ],
+   "steps": [
+    {
+     "do": "become friends again：之前不好",
+     "why": "again 是線索。"
+    },
+    {
+     "do": "所以他們常常**吵架**",
+     "why": "和 but 後面相反。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "一起玩",
+     "note": "一起玩就不需要「再變成朋友」。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "煮晚餐",
+     "note": "before dinner 只說時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "幫忙",
+     "note": "幫忙和「再和好」沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "吵架",
+     "note": "but 後面說又和好了。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "The soldiers had to **ration** their food. Each man got only one piece of bread a day, because no one knew when help would come.\n\n**ration** 最可能是什麼意思？",
+   "hints": [
+    "每個人一天拿到多少？",
+    "為什麼只給這麼少？",
+    "東西不夠、又不知道要撐多久，會怎麼做？"
+   ],
+   "steps": [
+    {
+     "do": "only one piece a day：數量受到限制",
+     "why": "第二句解釋了做法。"
+    },
+    {
+     "do": "because 說不知道何時有人來，所以要**限量分配**",
+     "why": "原因也接得起來。",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "限量分配",
+     "note": "每人一天只有一片，因為不知道要撐多久。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "大量購買",
+     "note": "沒有買東西，而且每天只有一片。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "丟掉",
+     "note": "食物不夠，不會丟。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "慢慢煮熟",
+     "note": "說的是數量，不是煮法。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-clue",
+   "stem": "My aunt’s garden is **tranquil**. There are no cars nearby, and the only sound is the wind in the trees.\n\n哪一個線索最能告訴你 **tranquil** 的意思？",
+   "lang": "en",
+   "hints": [
+    "第二句一直在說花園的哪一方面？",
+    "沒有車、只有一種聲音。",
+    "選最能說出「安靜」的那一塊。"
+   ],
+   "steps": [
+    {
+     "do": "no cars、only sound 都和聲音有關",
+     "why": "兩個細節方向相同。"
+    },
+    {
+     "do": "最直接的是 **the only sound is the wind**，所以意思是「寧靜的」",
+     "why": "說明安靜。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "My aunt’s garden",
+     "note": "只說是哪裡。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "in the trees",
+     "note": "只說風在哪裡。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "the only sound is the wind",
+     "note": "只有風聲，說明很安靜。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "nearby",
+     "note": "單獨看只說附近。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "He tried to **conceal** the broken cup under a towel, but his mother found it at once.\n\n**conceal** 最可能是什麼意思？",
+   "hints": [
+    "他把杯子放在哪裡？",
+    "but 後面說媽媽找到了。",
+    "他原本不想讓誰看到？"
+   ],
+   "steps": [
+    {
+     "do": "under a towel：蓋住",
+     "why": "動作的線索。"
+    },
+    {
+     "do": "but … found it 相反，所以他想把杯子**藏起來**",
+     "why": "不想被看到。",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "修好",
+     "note": "放在毛巾下不能修好杯子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "藏起來",
+     "note": "放在毛巾下，but 後面卻被找到。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "洗乾淨",
+     "note": "沒有提到洗。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "買新的",
+     "note": "杯子就在毛巾下，不是買的。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "For years, people blamed the fishermen for the **dwindling** number of sea birds. A recent count, however, showed that the birds disappeared even on islands where no one fishes. Warmer water had driven away the small fish they eat.\n\n**dwindling** 最可能是什麼意思？",
+   "hints": [
+    "人們為什麼要「怪」漁夫？",
+    "後一句用 disappeared 說海鳥怎麼了。",
+    "鳥一直不見，數量會往哪個方向走？"
+   ],
+   "steps": [
+    {
+     "do": "blamed 表示發生了不好的事",
+     "why": "先決定好壞。"
+    },
+    {
+     "do": "disappeared 說鳥不見了，所以數量是**越來越少的**",
+     "why": "換一個說法講同一件事。",
+     "skill": "f.en.reference"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "越來越多的",
+     "note": "鳥不見了，數量不會變多。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "計算錯誤的",
+     "note": "沒有說數字算錯。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "一直不變的",
+     "note": "不變就不需要怪誰。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "越來越少的",
+     "note": "the birds disappeared 說明數量在減少。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "The town did not have the money to **demolish** the old hospital. Pulling it down would cost more than building a new one, so it still stands empty by the river.\n\n**demolish** 最可能是什麼意思？",
+   "hints": [
+    "後一句把同一件事換了說法。",
+    "Pulling it down would cost more：什麼事要花錢？",
+    "因為沒做，所以它「still stands」。"
+   ],
+   "steps": [
+    {
+     "do": "沒有錢做的事，後一句說成 Pulling it down",
+     "why": "換說法是常見的線索。"
+    },
+    {
+     "do": "拉倒一棟房子，就是**拆掉**",
+     "why": "still stands 也支持：沒做，所以還在。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "拆掉",
+     "note": "Pulling it down 是同一件事的另一種說法。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "重新開放",
+     "note": "它現在還是空的，而且後一句說的是拉倒。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "賣掉",
+     "note": "賣掉不需要花這麼多錢。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "清掃",
+     "note": "Pulling it down 不是打掃。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "At first the new teacher seemed **aloof**. She rarely smiled and ate lunch by herself. After a few weeks, though, the students learned that she was only shy, and she soon became one of the warmest people in the school.\n\n**aloof** 最可能是什麼意思？",
+   "hints": [
+    "第二句舉了兩個例子。",
+    "though 之後說她其實怎樣？",
+    "和 warmest 相反的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "很少笑、自己吃飯：讓人覺得不好接近",
+     "why": "例子的線索。"
+    },
+    {
+     "do": "後面用 though 轉成 warmest，相反就是**冷淡、不親近的**",
+     "why": "兩個線索一致。",
+     "skill": "f.en.connectives"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "親切的",
+     "note": "這是後來的樣子。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "冷淡、不親近的",
+     "note": "很少笑、一個人吃飯；後來相反，很溫暖。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "生病的",
+     "note": "沒有提到身體。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "有名的",
+     "note": "沒有提到大家認不認識她。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "Kevin did not want to join the show, but his friends kept asking him day after day. In the end he **relented** and agreed to sing one song.\n\n**relented** 最可能是什麼意思？",
+   "hints": [
+    "一開始他想不想參加？",
+    "In the end 之後，他同意做什麼？",
+    "從「不要」到「好吧」，這個動作叫什麼？"
+   ],
+   "steps": [
+    {
+     "do": "原本不要，朋友一直問",
+     "why": "前面的情況。"
+    },
+    {
+     "do": "and agreed to sing 接在後面，所以是**讓步、答應了**",
+     "why": "and 前後方向相同。",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "更生氣地拒絕",
+     "note": "後面說 agreed。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "離開學校",
+     "note": "沒有提到離開。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "讓步、答應了",
+     "note": "一直被拜託，最後同意唱一首。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "開始練習跳舞",
+     "note": "他答應的是唱歌。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-clue",
+   "stem": "Honey can last for years without going bad. The reason is that it contains very little water, and the tiny living things that make food **rot** cannot grow in it.\n\n哪一個線索最能告訴你 **rot** 的意思？",
+   "lang": "en",
+   "hints": [
+    "第二句在解釋第一句的哪一件事？",
+    "小生物讓食物怎樣？在蜂蜜裡卻做不到。",
+    "第一句有兩個字，說的是同一件事。"
+   ],
+   "steps": [
+    {
+     "do": "第一句：蜂蜜不會 going bad；第二句解釋為什麼",
+     "why": "前後在說同一件事。"
+    },
+    {
+     "do": "rot 對應的就是 **going bad**，意思是「腐壞」",
+     "why": "換說法的線索。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "very little water",
+     "note": "這是不會壞的原因，不是 rot 的意思。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "tiny living things",
+     "note": "這是讓食物 rot 的東西。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "going bad",
+     "note": "第一句說蜂蜜不會壞，第二句解釋原因，兩個說的是同一件事。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "for years",
+     "note": "只說多久。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 22,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "We had planned every minute of the trip, but the storm closed the airport and we lost two days. Looking back, I think the plan was too **rigid**. A good plan should leave some room for change.\n\n**rigid** 最可能是什麼意思？",
+   "hints": [
+    "too 說的是優點還是缺點？",
+    "最後一句說好的計畫應該怎樣？",
+    "這個計畫每一分鐘都排好了，缺少什麼？"
+   ],
+   "steps": [
+    {
+     "do": "every minute 都排好",
+     "why": "第一個線索。"
+    },
+    {
+     "do": "好的計畫要能改變，這個計畫相反，所以是**死板、沒有彈性的**",
+     "why": "從相反推出來。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "死板、沒有彈性的",
+     "note": "後一句說好的計畫要留一點改變的空間。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "便宜的",
+     "note": "沒有提到花多少錢。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "有趣的",
+     "note": "說的是計畫的缺點。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "太短的",
+     "note": "問題不是天數，是排得太滿、不能改。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "The path **meanders** through the forest. It turns left at a big rock, curves around the lake, and then swings back again, so a walk of one kilometer feels like three.\n\n**meanders** 最可能是什麼意思？",
+   "hints": [
+    "第二句說了小路的三個動作。",
+    "turns、curves、swings back 有什麼共同點？",
+    "走一公里感覺像三公里，因為路怎樣？"
+   ],
+   "steps": [
+    {
+     "do": "turns、curves、swings back 都在轉彎",
+     "why": "三個例子指向同一件事。"
+    },
+    {
+     "do": "所以小路**彎彎曲曲地前進**",
+     "why": "也解釋了為什麼覺得遠。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "筆直地通過",
+     "note": "後面說的全是轉彎。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "彎彎曲曲地前進",
+     "note": "左轉、繞湖、又轉回來。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "突然消失",
+     "note": "小路還一直往前走。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "越來越寬",
+     "note": "沒有提到寬度。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "The medicine is not a cure. It only **alleviates** the pain for a few hours, and patients must still see a doctor.\n\n**alleviates** 最可能是什麼意思？",
+   "hints": [
+    "第一句說這種藥不能做到什麼？",
+    "only 和 for a few hours 說它的效果有限。",
+    "幾個小時內，痛會怎樣？"
+   ],
+   "steps": [
+    {
+     "do": "not a cure：不是完全好",
+     "why": "先刪掉治好。"
+    },
+    {
+     "do": "只在幾小時內有用，所以是**減輕**疼痛",
+     "why": "only 是重要線索。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "治好",
+     "note": "第一句說它不是 cure。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "增加",
+     "note": "吃藥不是為了更痛。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "找出原因",
+     "note": "說的是痛，不是檢查。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "減輕",
+     "note": "不能治好，只讓痛好幾個小時。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "Many people think of the desert as **barren**, but walk slowly and you will see tiny flowers, sleeping lizards, and insects under almost every stone.\n\n**barren** 最可能是什麼意思？",
+   "hints": [
+    "but 前面是一般人的想法。",
+    "後面看到花、蜥蜴、昆蟲，說明沙漠其實有什麼？",
+    "一般人的想法正好相反。"
+   ],
+   "steps": [
+    {
+     "do": "but 後面：到處都有生物",
+     "why": "事實。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "一般人的想法相反，所以是**沒有生命的**",
+     "why": "相反的線索。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "非常美麗的",
+     "note": "有花和昆蟲不是和美麗相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "非常熱的",
+     "note": "有沒有生物和熱沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "很多石頭的",
+     "note": "後面也提到石頭，不是相反的事。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "沒有生命的",
+     "note": "but 後面說到處都有花、蜥蜴和昆蟲。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 26,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "The singer’s new song was praised by music writers but **panned** by her fans. “I waited two years for this?” one of them wrote.\n\n**panned** 最可能是什麼意思？",
+   "hints": [
+    "but 前面的 praised 是好話還是壞話？",
+    "讀那句引號裡的話，是開心還是失望？",
+    "兩個線索都指向不好的方向。"
+   ],
+   "steps": [
+    {
+     "do": "praised 是稱讚，but 表示相反",
+     "why": "第一個線索。"
+    },
+    {
+     "do": "歌迷的話很失望，所以是**嚴厲批評**",
+     "why": "第二個線索支持。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "嚴厲批評",
+     "note": "but 和 praised 相反，歌迷的話也很失望。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "大力稱讚",
+     "note": "這和 praised 一樣，不會用 but。",
+     "mistake": "logic",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "key": "C",
+     "text": "免費下載",
+     "note": "沒有提到下載。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "重新演唱",
+     "note": "歌迷說的話是失望，不是在唱歌。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "guess-meaning",
+   "stem": "The baby kept crying, so her father sang softly to **soothe** her. Soon she fell asleep.\n\n**soothe** 最可能是什麼意思？",
+   "hints": [
+    "寶寶原本在做什麼？",
+    "爸爸輕輕唱歌以後，她怎樣了？",
+    "讓哭的人平靜下來。"
+   ],
+   "steps": [
+    {
+     "do": "哭 → 輕聲唱歌 → 睡著",
+     "why": "前後的變化是線索。"
+    },
+    {
+     "do": "所以是**安撫**她",
+     "why": "放回句子讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "叫醒",
+     "note": "寶寶後來睡著了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "餵",
+     "note": "他做的是唱歌。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "安撫",
+     "note": "輕輕唱歌，寶寶就睡著了。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "責罵",
+     "note": "輕聲唱歌不是責罵。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "guess-meaning",
+   "stem": "Gold is **scarce**, but sand can be found almost everywhere. That is one reason why gold costs so much.\n\n**scarce** 最可能是什麼意思？",
+   "hints": [
+    "but 後面說沙子怎樣？",
+    "兩樣東西相反。",
+    "什麼東西會因此很貴？"
+   ],
+   "steps": [
+    {
+     "do": "沙子到處都有，but 表示金子相反",
+     "why": "相反的線索。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "所以金子是**稀少的**，也因此很貴",
+     "why": "因果也接得起來。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "很重的",
+     "note": "後面說的是找不找得到。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "稀少的",
+     "note": "but 和「到處都有」相反。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "到處都有的",
+     "note": "這是沙子。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "黃色的",
+     "note": "顏色和價錢、到處都有沒有關係。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "find-clue",
+   "stem": "The manager was **furious**. She threw the report on the desk, shouted at everyone, and left the room.\n\n哪一個線索最能告訴你 **furious** 的意思？",
+   "lang": "en",
+   "hints": [
+    "第二句列了幾個動作。",
+    "哪一個動作最能看出她的心情？",
+    "離開房間可能只是要去開會。"
+   ],
+   "steps": [
+    {
+     "do": "她丟報告、大吼、離開",
+     "why": "三個動作。"
+    },
+    {
+     "do": "最能說明心情的是 **shouted at everyone**，意思是「暴怒的」",
+     "why": "其他的單獨看不夠清楚。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The manager",
+     "note": "只說是誰。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "the report",
+     "note": "只是她丟的東西。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "left the room",
+     "note": "離開房間有很多可能的原因。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "shouted at everyone",
+     "note": "對每個人大吼，說明她非常生氣。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-meaning",
+   "stem": "The first version of the machine was **cumbersome**. It took four people to lift it, and it did not fit through most doors. The new one weighs less than a schoolbag.\n\n**cumbersome** 最可能是什麼意思？",
+   "hints": [
+    "第二句說明舊機器的兩個問題。",
+    "要四個人抬、過不了門，說的是它的哪一方面？",
+    "新的那一臺和它相反。"
+   ],
+   "steps": [
+    {
+     "do": "四個人才抬得動：重；過不了門：大",
+     "why": "兩個例子。"
+    },
+    {
+     "do": "新的比書包還輕，正好相反，所以是**又大又重、不好搬的**",
+     "why": "兩邊都支持。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "輕巧的",
+     "note": "這是新的那一臺。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "又大又重、不好搬的",
+     "note": "四個人才抬得動，門也過不去。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "容易壞的",
+     "note": "沒有提到壞掉。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "價錢很高的",
+     "note": "沒有提到錢。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "3214bbcf8cba32ee"
+ }
+}

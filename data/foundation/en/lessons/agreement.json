@@ -1,0 +1,613 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.agreement",
+ "version": 1,
+ "goal": "主詞很長時，讓動詞跟對真正的主詞",
+ "used_in": "翻譯和文法選項常用長主詞；讀長句時也要先找到真正的主詞。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "動詞的樣子要跟著主詞：主詞是一個，現在式加 s，be 用 is、was；主詞是很多個，用原形，be 用 are、were。這件事你會，難的是主詞變長的時候：**離動詞最近的名詞，常常不是主詞。**"
+  },
+  {
+   "t": "table",
+   "caption": "哪些一塊要先蓋起來",
+   "head": [
+    "主詞後面的補充",
+    "例子",
+    "動詞跟誰"
+   ],
+   "rows": [
+    [
+     "介系詞帶的一塊",
+     "The **box** of old photos",
+     "box → is"
+    ],
+    [
+     "who、which、that 帶的一塊",
+     "The **boys** who live upstairs",
+     "boys → are"
+    ],
+    [
+     "-ing 或過去分詞帶的一塊",
+     "The **man** selling flowers",
+     "man → is"
+    ],
+    [
+     "兩個逗號中間",
+     "My **sister**, like her friends,",
+     "sister → is"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "做法只有一個：把補充蓋起來，剩下的名詞才是主詞。找到以後，再想它是一個還是很多個，最後才看動詞。順序不要反過來，先看動詞容易被旁邊的字帶走。The price **of these shoes** is high. 貴的是價格，不是鞋子，所以用 is。"
+  },
+  {
+   "t": "think",
+   "q": "The number of students is growing. 和 A number of students are absent. 為什麼一個用 is、一個用 are？",
+   "a": "第一句說的是「數量」在增加，核心是 the number，一個。第二句 a number of 是「一些」，等於 some，核心是 students，很多個。看意思就知道誰是主角。"
+  },
+  {
+   "t": "text",
+   "md": "有些主詞看起來很多，文法上卻當成一個：every、each 開頭的，everyone、nobody，以及用 -ing 開頭的一件事。Every student **has** a locker. Reading comics **is** fun."
+  },
+  {
+   "t": "text",
+   "md": "反過來，用 and 接起來的兩個人是兩個，動詞用複數。either A or B、neither A nor B 則跟著**靠近動詞的那一個**：Neither my parents nor my brother **is** home. 而 one of 後面雖然是複數名詞，主角還是「其中一個」，所以動詞用單數。寫完長句時，回頭把主詞和動詞連起來單獨唸一次，不合的地方通常聽得出來，再回去改動詞。"
+  }
+ ],
+ "example": {
+  "problem": "選字：The color of these apples ______ (look / looks) strange.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "蓋起 **of these apples**",
+    "why": "它只說明是誰的顏色。",
+    "skill": "f.en.prepositions"
+   },
+   {
+    "do": "剩下的主詞是 **The color**，一個",
+    "why": "奇怪的是顏色，不是蘋果的數量。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "單數、現在式，用 **looks**",
+    "why": "動詞跟著 color，不跟著 apples。",
+    "skill": "f.en.verb-forms"
+   }
+  ],
+  "answer": "looks",
+  "check": "只讀骨架：The color looks strange. 讀得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The shelves in the library ______ (is / are) full."
+   },
+   {
+    "do": "蓋起 in the library"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-verb",
+   "stem": "The shelves in the library ______ full.",
+   "lang": "en",
+   "hints": [
+    "先把 in 帶頭的那一塊蓋起來。",
+    "滿的是架子還是圖書館？",
+    "shelves 是 shelf 的複數。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 in the library，剩下 The shelves",
+     "why": "真正的主詞。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "複數，用 **are**",
+     "why": "shelves 不只一個。",
+     "skill": "f.en.noun-article"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "is",
+     "note": "跟到離動詞最近的 library 了。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "has",
+     "note": "後面是形容詞 full，要用 be。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "key": "C",
+     "text": "be",
+     "note": "be 要跟著主詞變化。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "key": "D",
+     "text": "are",
+     "note": "主詞是 shelves，複數。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "The sound of the drums were loud.",
+   "where": "跟到了離動詞最近的 drums",
+   "right": "The sound of the drums was loud.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Everyone in my class like him.",
+   "where": "中文「大家」很多人，就當成複數；英文把 everyone 當一個",
+   "right": "Everyone in my class likes him.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "One of my uncles are a pilot.",
+   "where": "看到 uncles 就用複數；主角是「其中一個」",
+   "right": "One of my uncles is a pilot.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "把補充蓋起來，剩下的名詞才是主詞；every、each、one of 都當成一個。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-verb",
+   "stem": "Every room in this hotel ______ a balcony.",
+   "lang": "en",
+   "hints": [
+    "看主詞的第一個字。",
+    "every 後面的名詞是單數還是複數？",
+    "蓋起 in this hotel，剩下 Every room。"
+   ],
+   "steps": [
+    {
+     "do": "every 說的是一個一個算",
+     "why": "所以後面接單數 room。"
+    },
+    {
+     "do": "單數用 **has**",
+     "why": "have 的第三人稱單數。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "have",
+     "note": "意思上有很多房間，但 every 說的是「每一個」。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "are",
+     "note": "後面是名詞 a balcony，說「有」要用 have 的變化。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "key": "C",
+     "text": "has",
+     "note": "every 後面當成一個。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "having",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-subject",
+   "stem": "The windows of the old house need new glass.\n\n動詞 need 跟著哪一個字？",
+   "lang": "en",
+   "hints": [
+    "need 沒有加 s，主詞是單數還是複數？",
+    "蓋起 of 帶的那一塊。",
+    "需要新玻璃的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 of the old house",
+     "why": "介系詞後面的名詞不是主詞。"
+    },
+    {
+     "do": "剩下 The **windows** need",
+     "why": "複數，所以沒有 s。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "windows",
+     "note": "of the old house 只說明是哪裡的窗戶。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "house",
+     "note": "在 of 後面，不是主詞；如果是它，動詞要加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "glass",
+     "note": "這是需要的東西。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "old",
+     "note": "這是形容詞。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-verb",
+   "stem": "The man who sells these flowers ______ up at four every morning.",
+   "lang": "en",
+   "hints": [
+    "who 帶的一塊到哪裡為止？",
+    "蓋起 who sells these flowers。",
+    "早起的是人，還是花？"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 who sells these flowers",
+     "why": "它說明是哪一個人。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "The man 單數，習慣用現在式：**gets**",
+     "why": "every morning 是習慣。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "get",
+     "note": "跟到離空格最近的 flowers 了。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "getting",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "are getting",
+     "note": "主詞是一個人，而且說的是習慣。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "D",
+     "text": "gets",
+     "note": "主詞是 The man，單數。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nThe answers to this question is very long.",
+   "lang": "en",
+   "hints": [
+    "先找真正的主詞。",
+    "蓋起 to this question。",
+    "主詞和動詞，一個是複數、一個是單數。"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 The answers",
+     "why": "不是 question。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "複數用 are：**The answers to this question are very long.**",
+     "why": "改成單數的 The answer … is 也對。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "The answers to this question are very long.",
+    "The answer to this question is very long."
+   ],
+   "traps": [
+    {
+     "value": "The answers to these questions is very long.",
+     "note": "改錯地方了；動詞還是沒有跟到 answers。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "The answers to this question be very long.",
+     "note": "be 要變成 is 或 are。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "value": "The answers to this question has very long.",
+     "note": "後面是形容詞，要用 be。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-verb",
+   "stem": "Playing online games with friends ______ a lot of time.",
+   "lang": "en",
+   "hints": [
+    "花時間的是什麼？",
+    "是遊戲、朋友，還是「玩」這件事？",
+    "用 -ing 開頭的一件事，算一個還是很多個？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是整塊 Playing online games with friends",
+     "why": "一件事。",
+     "skill": "f.en.to-ing"
+    },
+    {
+     "do": "當成一個，用 **takes**",
+     "why": "蓋起後面的 games 和 friends。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "take",
+     "note": "跟到 games 或 friends 了；主詞是「玩」這件事。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "takes",
+     "note": "整件事當主詞，當成一個。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "taking",
+     "note": "這樣整句沒有主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "are taking",
+     "note": "主詞是一件事，不用 are。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-verb",
+   "stem": "Neither the players nor the coach ______ what caused the accident.",
+   "lang": "en",
+   "hints": [
+    "看 Neither … nor … 接了哪兩個人。",
+    "動詞跟著靠近它的那一個。",
+    "離空格最近的是 the coach，是一個還是很多個？"
+   ],
+   "steps": [
+    {
+     "do": "neither A nor B：動詞跟著 B",
+     "why": "B 是 the coach。"
+    },
+    {
+     "do": "單數用 **knows**",
+     "why": "如果兩個對調，就要用 know。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "know",
+     "note": "跟到 the players 了；neither … nor … 跟著靠近的那一個。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "are knowing",
+     "note": "know 說的是狀態，不用進行式，而且主詞靠近的是單數。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "C",
+     "text": "knowing",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "knows",
+     "note": "跟著靠近動詞的 the coach，單數。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "比較 the number of 和 a number of。",
+    "一個說「數量」，一個說「一些」。",
+    "增加一倍的是人，還是數量？"
+   ],
+   "steps": [
+    {
+     "do": "the number of 說的是數量，一個",
+     "why": "a number of 才是「一些」。"
+    },
+    {
+     "do": "**The number of tourists have doubled since 2015.** 要改",
+     "why": "改成 has doubled。",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "A number of tourists have complained about the noise.",
+     "note": "a number of 是「一些」，複數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The number of tourists has doubled since 2015.",
+     "note": "主詞是 the number，單數，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The number of tourists have doubled since 2015.",
+     "note": "主詞是 the number，要用 has。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Tourists from many countries visit the island.",
+     "note": "主詞是 Tourists，複數，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-verb",
+   "stem": "The young engineer, along with two of her classmates, ______ planning to build a robot for the hospital.",
+   "lang": "en",
+   "hints": [
+    "兩個逗號中間的那一塊，能不能先拿掉？",
+    "拿掉以後，主詞剩下誰？",
+    "along with 和 and 不一樣，它帶的只是補充。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 along with two of her classmates",
+     "why": "它在兩個逗號中間。"
+    },
+    {
+     "do": "剩下 The young engineer，單數，用 **is**",
+     "why": "後面接 planning，成為進行式。",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "are",
+     "note": "把 classmates 也算進主詞了；along with 帶的是補充。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "is",
+     "note": "兩個逗號中間是補充，主詞是 engineer。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "were",
+     "note": "主詞是單數，不用 were。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "has",
+     "note": "後面是 planning，要用 be。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "pick-verb",
+  "fill-verb",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "3e44758e0fb86bab"
+ }
+}

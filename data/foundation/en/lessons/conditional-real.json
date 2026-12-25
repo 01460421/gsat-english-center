@@ -1,0 +1,595 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.conditional-real",
+ "version": 1,
+ "goal": "用 if 說「如果……就會……」這種可能發生的事",
+ "used_in": "說明規則、給建議、寫作文提出後果時都用得到。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "說「如果明天下雨，我們就待在家」，英文分成兩邊：**條件**（if 帶的那一邊）和**結果**。兩邊的動詞寫法不同，這是最容易錯的地方，所以動筆前先分出哪一邊是條件。"
+  },
+  {
+   "t": "table",
+   "caption": "條件用現在式，結果用未來",
+   "head": [
+    "想說的事",
+    "條件（if）",
+    "結果"
+   ],
+   "rows": [
+    [
+     "以後可能發生",
+     "If it **rains**,",
+     "we **will stay** home."
+    ],
+    [
+     "一直都這樣",
+     "If you **heat** ice,",
+     "it **melts**."
+    ],
+    [
+     "給建議或命令",
+     "If you **feel** sick,",
+     "**go** home. / you **should rest**."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "條件說的明明是以後的事，為什麼用現在式？因為 if 已經說了「還沒發生」，結果那邊的 will 也說了是未來，條件就不必再說一次。所以 **if 後面不放 will**。when、until、as soon as 後面也是這樣。"
+  },
+  {
+   "t": "think",
+   "q": "If you will study hard, you pass the test. 錯在哪裡？",
+   "a": "兩邊放反了。will 應該放在結果那一邊：If you **study** hard, you **will pass** the test. 記得：will 不跟著 if。"
+  },
+  {
+   "t": "text",
+   "md": "unless 是「除非」，等於 if … not：**Unless you hurry**, you will be late. 和 If you do **not** hurry, you will be late. 意思一樣。unless 裡面已經有「不」，後面不要再加 not，不然意思會反過來。"
+  },
+  {
+   "t": "text",
+   "md": "順序可以對調。if 放前面，中間加逗號；放後面，不加逗號。讀題目時，如果先看到結果，先找 if 在哪裡，再決定空格是哪一邊。主詞是一個人或一個東西時，條件的動詞也要記得加 s：If she **comes**，不是 If she come。寫完把兩邊的動詞圈起來檢查一次：有 if 的那一邊沒有 will，另一邊要看得出是結果、建議，還是一直成立的事。如果兩邊都說得通，再看後面有沒有 next month 這種時間線索，它會告訴你結果要用未來。"
+  }
+ ],
+ "example": {
+  "problem": "用正確形式填空：If Leo ______ (miss) the bus, he ______ (be) late.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "分兩邊：if 這一邊是**條件**，逗號後面是**結果**",
+    "why": "兩邊寫法不同。",
+    "skill": "f.en.conjunctions"
+   },
+   {
+    "do": "條件用現在式，Leo 是一個人：**misses**",
+    "why": "s 結尾加 es。",
+    "skill": "f.en.verb-forms"
+   },
+   {
+    "do": "結果用 will 加原形：**will be**",
+    "why": "這是以後才會發生的。"
+   }
+  ],
+  "answer": "misses, will be",
+  "check": "兩邊只有一個 will，而且不在 if 後面。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：If you ______ (press) this button, the door will open."
+   },
+   {
+    "do": "空格在 if 這一邊，是條件"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "用 press 的正確形式填空：\n\nIf you ______ this button, the door will open.",
+   "lang": "en",
+   "hints": [
+    "空格在條件那一邊，還是結果那一邊？",
+    "條件那一邊用現在式。",
+    "主詞是 you，字尾要變化嗎？"
+   ],
+   "steps": [
+    {
+     "do": "if 帶的是條件，用現在式",
+     "why": "will 已經在結果那一邊了。"
+    },
+    {
+     "do": "主詞 you，用原形 **press**",
+     "why": "不加 es。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "press"
+   ],
+   "traps": [
+    {
+     "value": "will press",
+     "note": "if 後面不放 will。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "pressed",
+     "note": "說的是真的會發生的事，不用過去式。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "presses",
+     "note": "主詞是 you，不加 es。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "If it will rain, we will stay home.",
+   "where": "想到「明天會」就放 will；條件不用說兩次未來",
+   "right": "If it rains, we will stay home.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Unless you don’t hurry, you will be late.",
+   "where": "unless 已經有「不」，又多加一個",
+   "right": "Unless you hurry, you will be late.",
+   "mistake": "logic"
+  },
+  {
+   "wrong": "If she come, I will tell her.",
+   "where": "忘了主詞是一個人",
+   "right": "If she comes, I will tell her.",
+   "mistake": "grammar",
+   "skill": "f.en.verb-forms"
+  }
+ ],
+ "recall": "will 不跟著 if：條件用現在式，結果才用 will；unless 裡面已經有「不」。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "If the store ______ open, I will buy some bread.",
+   "lang": "en",
+   "hints": [
+    "空格在 if 這一邊。",
+    "條件用現在式。",
+    "主詞是一家店，be 要用哪一個樣子？"
+   ],
+   "steps": [
+    {
+     "do": "條件用現在式",
+     "why": "結果那邊已經有 will。"
+    },
+    {
+     "do": "主詞單數，用 **is**",
+     "why": "open 是形容詞。",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "will be",
+     "note": "if 後面不放 will。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "are",
+     "note": "主詞 the store 是單數。",
+     "mistake": "grammar",
+     "skill": "f.en.agreement"
+    },
+    {
+     "key": "C",
+     "text": "be",
+     "note": "be 要跟著主詞變化。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "key": "D",
+     "text": "is",
+     "note": "條件用現在式，主詞單數。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-part",
+   "stem": "You will feel better if you drink some warm water.\n\n哪一塊是**條件**？",
+   "lang": "en",
+   "hints": [
+    "條件不一定放在前面。",
+    "找 if 在哪裡。",
+    "從 if 開始一直到句尾。"
+   ],
+   "steps": [
+    {
+     "do": "結果是 You will feel better",
+     "why": "先喝水，才會舒服。"
+    },
+    {
+     "do": "條件是 **if you drink some warm water**",
+     "why": "放後面時不加逗號。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "You will feel better",
+     "note": "這是結果，有 will。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "You will",
+     "note": "只是結果的一部分。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "if you drink some warm water",
+     "note": "if 帶的就是條件，雖然它放在後面。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "some warm water",
+     "note": "只是喝的東西。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "You can’t enter the building ______ you have a card.",
+   "lang": "en",
+   "hints": [
+    "前半句說「不能進去」。",
+    "什麼情形下才可以進去？",
+    "中文是「除非」。"
+   ],
+   "steps": [
+    {
+     "do": "有卡才能進，沒卡不能進",
+     "why": "先想清楚道理。"
+    },
+    {
+     "do": "「除非」用 **unless**",
+     "why": "等於 if you don’t have a card。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "unless",
+     "note": "除非有卡，不然不能進去。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "if",
+     "note": "變成「有卡就不能進去」，意思相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "because",
+     "note": "「因為有卡所以不能進去」說不通。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "so that",
+     "note": "有卡不是「不能進去」的目的。",
+     "mistake": "logic",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nIf he will call you, please tell me.",
+   "lang": "en",
+   "hints": [
+    "先找 if 後面的動詞。",
+    "條件那一邊可以放 will 嗎？",
+    "拿掉 will 以後，主詞是一個人，動詞要怎麼變？"
+   ],
+   "steps": [
+    {
+     "do": "if 後面不放 will",
+     "why": "用現在式說條件。"
+    },
+    {
+     "do": "he 後面加 s：**If he calls you, please tell me.**",
+     "why": "結果是一個請求，用原形開頭。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "If he calls you, please tell me.",
+    "Please tell me if he calls you."
+   ],
+   "traps": [
+    {
+     "value": "If he call you, please tell me.",
+     "note": "主詞是一個人，要加 s。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    },
+    {
+     "value": "If he will calls you, please tell me.",
+     "note": "if 後面仍然有 will，而且 will 後面不加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "If he called you, please tell me.",
+     "note": "called 會變成在問「他是不是已經打過了」；這裡說的是以後可能打來。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "If you don’t water the plants, they ______.",
+   "lang": "en",
+   "hints": [
+    "空格是條件還是結果？",
+    "不澆水，以後會怎樣？",
+    "結果用未來的說法，後面接動詞原形。"
+   ],
+   "steps": [
+    {
+     "do": "空格是結果",
+     "why": "條件在 if 那一邊。"
+    },
+    {
+     "do": "用 will 加原形：**will die**",
+     "why": "die 是動詞，dead 是形容詞。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "died",
+     "note": "這是以後的結果，不是過去的事。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    },
+    {
+     "key": "B",
+     "text": "will die",
+     "note": "結果用 will 加原形。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "will dead",
+     "note": "dead 是形容詞，will 後面要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.word-forms"
+    },
+    {
+     "key": "D",
+     "text": "dying",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "As soon as the rain ______, the workers will start fixing the roof.",
+   "lang": "en",
+   "hints": [
+    "As soon as 是「一……就……」。",
+    "它和 if、when 用同樣的規則。",
+    "the rain 是單數。"
+   ],
+   "steps": [
+    {
+     "do": "as soon as 後面不放 will",
+     "why": "未來由後半句的 will 表示。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "單數主詞，用 **stops**",
+     "why": "加 s 時，前面的拼法不變。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "stops",
+     "note": "as soon as 後面說以後的事，也用現在式。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "will stop",
+     "note": "as soon as 和 if 一樣，後面不放 will。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "stop",
+     "note": "the rain 是單數，要加 s。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    },
+    {
+     "key": "D",
+     "text": "stopped",
+     "note": "後半句說的是以後，時間接不起來。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "same-meaning",
+   "stem": "哪一句和這一句意思**相同**？\n\nUnless the team wins today, it will be out of the competition.",
+   "lang": "en",
+   "hints": [
+    "把 unless 換成「除非」讀一次。",
+    "什麼情形下會出局？",
+    "用 if 改寫時，要補上哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "今天沒贏就出局",
+     "why": "先說清楚條件和結果。"
+    },
+    {
+     "do": "unless 換成 if … not：**If the team does not win today, it will be out of the competition.**",
+     "why": "條件還是在同一邊。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "If the team wins today, it will be out of the competition.",
+     "note": "意思相反：贏了反而出局。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "The team will win today unless it is out of the competition.",
+     "note": "條件和結果對調了。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "If the team does not win today, it will be out of the competition.",
+     "note": "unless 等於 if … not。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The team was out of the competition because it did not win.",
+     "note": "原句說的是還沒發生的事。",
+     "mistake": "misread",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句的結果說的是哪一種：以後、一直都對，還是命令？",
+    "next month 表示什麼時候？",
+    "兩邊都用現在式，只能說一直都對的事。"
+   ],
+   "steps": [
+    {
+     "do": "next month 是以後的結果",
+     "why": "要看得出未來。"
+    },
+    {
+     "do": "**If the price goes up again, fewer people buy it next month.** 少了 will",
+     "why": "改成 will buy。",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "If the price goes up again, fewer people will buy it next month.",
+     "note": "條件現在式、結果 will，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "If the price goes up again, fewer people buy it next month.",
+     "note": "next month 是以後的結果，要用 will buy。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "If you mix blue and yellow, you get green.",
+     "note": "一直都對的事，兩邊用現在式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "If the price goes up, tell me at once.",
+     "note": "結果是一個要求，用原形開頭，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "fill-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "c3a2ae420151c7e6"
+ }
+}

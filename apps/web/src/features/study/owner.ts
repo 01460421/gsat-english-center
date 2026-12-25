@@ -11,11 +11,12 @@
  */
 import { useSyncExternalStore } from 'react';
 import { getSessionNow, subscribeSession } from '../../lib/api';
+import { eraseFoundation } from '../foundation/leave';
+import { clearKeptOf, KEPT_KEY } from '../tutor/kept';
 
 export const OWNER_KEY = 'gsat-tutor-owner:v1';
 export const SYNC_KEY = 'gsat-tutor-sync:v1';
-/** 讀不懂的原文（features/tutor/kept.ts）。 */
-export const KEPT_KEY = 'gsat-tutor-kept:v1';
+export { KEPT_KEY };
 /** 舊版單元複習的紀錄，搬進 gsat-tutor:v1 之後就不在了（features/tutor/migrateNotes.ts）。 */
 export const OLD_NOTES_KEY = 'gsat-unit-review:v1';
 export const PRACTICE_KEY = 'gsat-unit-practice:v1';
@@ -153,12 +154,16 @@ export function eraseStudyKeys(foundation: boolean): void {
   try {
     // 先拿掉同步設定：還在路上的同步看到設定不見了就會停。
     localStorage.removeItem(SYNC_KEY);
-    for (const k of keysHere()) if (foundation || !k.startsWith(FOUNDATION_PREFIX)) localStorage.removeItem(k);
+    for (const k of keysHere()) if (foundation || (!k.startsWith(FOUNDATION_PREFIX) && k !== KEPT_KEY)) localStorage.removeItem(k);
+    // 基礎能力沒有一起清：它讀不懂的那幾份原文也留著。
+    clearKeptOf('units');
     // 還有留下來的，擁有者就不能拿掉。
     if (keysHere().length === 0) localStorage.removeItem(OWNER_KEY);
   } catch {
     // 不能存資料的瀏覽器：本來就沒有東西。
   }
+  // 基礎能力自己的同步設定與記憶體裡的進度一起清。
+  if (foundation) eraseFoundation();
   held = null;
   early = false;
   changed(true);

@@ -8,6 +8,7 @@ import { SOCIAL_SUBJECTS, scoreSocialPaper, socialItems } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useCallback, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { BackToUnit } from '../study/BackToUnit';
 import { Link, useParams } from 'react-router';
 import { Alert } from '../../components/ui/Alert';
 import { btn } from '../../components/ui/buttons';
@@ -25,6 +26,7 @@ import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { SetupPanel } from '../math/components/SetupPanel';
 import { clearSocialAttempt, loadSocialAttempt, socialAttemptPersistence, submitSocialAttempt } from './attempt';
+import { JumpNote } from '../foundation/hints';
 import { FilterBar, PaperHeader, PaperSections, ResultSummary, SocialSourceNote, goToSocialItem, useSocialSections } from './components/PaperParts';
 import { loadSocialPaper, type SocialPaper } from './data';
 import { SocialScopeContext } from './scope';
@@ -179,6 +181,7 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
         </AttemptContext>
       ) : (
         <div className="space-y-8">
+          <JumpNote />
           <SetupPanel
             timeMinutes={paper.time_minutes}
             hints={{
@@ -219,6 +222,7 @@ export default function SocialPaperPage() {
   const promise = useMemo(() => loadSocialPaper(paperId), [paperId, retry]);
   return (
     <article>
+      <BackToUnit />
       <Link to="/social" className={btn('link', 'sm', 'mb-2 lg:mb-1')}>
         <ChevronLeft aria-hidden="true" className="size-4" />
         社會歷屆試題列表

@@ -1,0 +1,677 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.rate",
+ "version": 1,
+ "goal": "從濃度與時間的數據，算出反應速率並比較各物質",
+ "used_in": "反應速率題常給一張濃度表或曲線，要求算平均速率，或由一種物質推出另一種。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "**反應速率**說的是：濃度改變得有多快。算法是「濃度變了多少」除以「花了多少時間」，單位常是 $\\mathrm{M/s}$。這是一段時間的**平均速率**，不是某一個瞬間的速率。就像開車：走了多遠除以花了多久，得到平均的快慢。"
+  },
+  {
+   "t": "text",
+   "md": "反應物會越來越少，產物會越來越多。速率習慣寫成**正數**，所以反應物用「前面減後面」，產物用「後面減前面」。時間也要相減，從第十秒到第三十秒，經過的時間是二十秒，不是三十秒。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "(0.8-0.5)/20",
+    "op": "=",
+    "r": "0.015",
+    "unit": "\\mathrm{M/s}"
+   },
+   "md": "反應物的濃度在 $20$ 秒內從 $0.8$ 降到 $0.5$，單位都是 $\\mathrm{M}$。"
+  },
+  {
+   "t": "text",
+   "md": "同一個反應裡，不同物質改變的速率不一定相同，**比例等於係數比**。$\\mathrm{N_2+3H_2\\rightarrow 2NH_3}$ 中，$\\mathrm{H_2}$ 減少的速率是 $\\mathrm{N_2}$ 的 $3$ 倍，因為每用掉一個 $\\mathrm{N_2}$，就用掉三個 $\\mathrm{H_2}$。知道一個，就能推出其他的。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼反應通常一開始最快，後來越來越慢？",
+   "a": "反應要靠粒子互相碰撞。一開始反應物最多，碰撞最頻繁；後來反應物變少，同樣的時間內碰撞次數變少，速率就變小。"
+  },
+  {
+   "t": "text",
+   "md": "讓反應變快的方法，都是增加**有效碰撞**：提高濃度、磨成粉增加接觸面積、升高溫度，或加入**催化劑**。粒子碰撞時，能量要夠高才會反應，這個門檻叫**活化能**。升高溫度讓更多粒子跨得過去；催化劑則提供一條門檻比較低的路，反應後自己的量不變。"
+  }
+ ],
+ "example": {
+  "problem": "$\\mathrm{2N_2O_5\\rightarrow 4NO_2+O_2}$。$100$ 秒內 $\\mathrm{N_2O_5}$ 的濃度從 $0.50\\ \\mathrm{M}$ 降到 $0.30\\ \\mathrm{M}$。$\\mathrm{N_2O_5}$ 的平均消耗速率和 $\\mathrm{NO_2}$ 的平均生成速率各是多少？",
+  "steps": [
+   {
+    "do": "濃度變了多少",
+    "show": {
+     "l": "0.5-0.3",
+     "op": "=",
+     "r": "0.2",
+     "unit": "\\mathrm{M}"
+    },
+    "why": "反應物用前面減後面。"
+   },
+   {
+    "do": "除以時間，得到 $\\mathrm{N_2O_5}$ 的速率",
+    "show": {
+     "l": "0.2/100",
+     "op": "=",
+     "r": "0.002",
+     "unit": "\\mathrm{M/s}"
+    },
+    "why": "每秒平均減少多少。"
+   },
+   {
+    "do": "用係數比：$\\mathrm{NO_2}$ 是 $\\mathrm{N_2O_5}$ 的 $4\\div2=2$ 倍",
+    "show": {
+     "l": "0.002*4/2",
+     "op": "=",
+     "r": "0.004",
+     "unit": "\\mathrm{M/s}"
+    },
+    "why": "每用掉兩個 $\\mathrm{N_2O_5}$，就生成四個 $\\mathrm{NO_2}$。",
+    "skill": "f.chem.stoich"
+   }
+  ],
+  "answer": "$\\mathrm{N_2O_5}$ 是 $0.002\\ \\mathrm{M/s}$，$\\mathrm{NO_2}$ 是 $0.004\\ \\mathrm{M/s}$。",
+  "check": "$100$ 秒內 $\\mathrm{NO_2}$ 增加 $0.4\\ \\mathrm{M}$，剛好是 $\\mathrm{N_2O_5}$ 減少的 $0.2\\ \\mathrm{M}$ 的兩倍。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "產物的濃度在第 $10$ 秒是 $0.12\\ \\mathrm{M}$，第 $30$ 秒是 $0.20\\ \\mathrm{M}$",
+    "why": "產物用後面減前面。"
+   },
+   {
+    "do": "濃度變了多少",
+    "show": {
+     "l": "0.2-0.12",
+     "op": "=",
+     "r": "0.08",
+     "unit": "\\mathrm{M}"
+    },
+    "why": "增加的量。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "avg-rate",
+   "stem": "這段時間的平均生成速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "從第 $10$ 秒到第 $30$ 秒，經過幾秒？",
+    "濃度的變化除以時間的變化。",
+    "時間也要用減的。"
+   ],
+   "steps": [
+    {
+     "do": "除以經過的時間",
+     "show": {
+      "l": "0.08/(30-10)",
+      "op": "=",
+      "r": "0.004",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "從 $10$ 秒到 $30$ 秒。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "0.004",
+   "traps": [
+    {
+     "value": "0.00267",
+     "note": "時間要用 $30-10=20$ 秒，不是 $30$ 秒。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.008",
+     "note": "除以 $10$ 秒了。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.08",
+     "note": "這是濃度的變化，還要除以時間。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "第 $40$ 秒的濃度是 $0.2\\ \\mathrm{M}$，所以速率是 $0.2\\div40$。",
+   "where": "用「當時的濃度」除以「當時的時間」。",
+   "right": "速率看的是**變化**：兩個濃度相減，除以兩個時間相減。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$ 中，$\\mathrm{O_2}$ 的消耗速率是 $\\mathrm{H_2}$ 的兩倍。",
+   "where": "看到 $2$ 就乘，沒有看是誰的係數。",
+   "right": "係數比是 $2:1$，$\\mathrm{H_2}$ 比較快，$\\mathrm{O_2}$ 只有它的一半。",
+   "mistake": "calculation"
+  },
+  {
+   "wrong": "加了催化劑，產物會變多。",
+   "where": "把「變快」當成「變多」。",
+   "right": "催化劑只讓反應比較快到達終點，不改變最後能生成多少。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "速率是濃度變化除以時間變化；不同物質的速率，照係數比換算。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "avg-rate",
+   "stem": "某反應物的濃度在 $50$ 秒內從 $0.90\\ \\mathrm{M}$ 降到 $0.40\\ \\mathrm{M}$。平均消耗速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "濃度一共變了多少？",
+    "花了幾秒？",
+    "變化除以時間。"
+   ],
+   "steps": [
+    {
+     "do": "濃度的變化除以時間",
+     "show": {
+      "l": "(0.9-0.4)/50",
+      "op": "=",
+      "r": "0.01",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "反應物用前面減後面。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "0.01",
+   "traps": [
+    {
+     "value": "0.008",
+     "note": "用 $0.4$ 去除了，要用濃度的變化。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.018",
+     "note": "用 $0.9$ 去除了，要用濃度的變化。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.5",
+     "note": "這是濃度的變化，還要除以時間。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "factor",
+   "stem": "同樣質量的碳酸鈣和同樣的稀鹽酸反應，磨成粉末比大塊的快。原因是什麼？",
+   "hints": [
+    "反應發生在固體的哪裡？",
+    "一塊方糖切成八小塊，表面積會怎麼樣？",
+    "反應要靠粒子碰在一起。"
+   ],
+   "steps": [
+    {
+     "do": "反應發生在固體的表面",
+     "why": "裡面的碳酸鈣碰不到鹽酸。"
+    },
+    {
+     "do": "磨碎後，接觸面積變大，碰撞次數變多",
+     "why": "所以反應變快。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "粉末的質量比較大",
+     "note": "題目說質量相同。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "磨碎後變成另一種更活潑的物質",
+     "note": "磨碎是物理變化，還是碳酸鈣。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "磨碎後鹽酸的濃度變大",
+     "note": "鹽酸沒有改變。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "接觸面積變大，碰撞次數變多",
+     "note": "鹽酸只能和表面的碳酸鈣反應，磨碎後表面變多。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "ratio",
+   "stem": "$\\mathrm{N_2+3H_2\\rightarrow 2NH_3}$。$\\mathrm{H_2}$ 的消耗速率是 $0.06\\ \\mathrm{M/s}$ 時，$\\mathrm{NH_3}$ 的生成速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "看 $\\mathrm{H_2}$ 和 $\\mathrm{NH_3}$ 的係數。",
+    "用掉 $3$ 個 $\\mathrm{H_2}$，生成 $2$ 個 $\\mathrm{NH_3}$。",
+    "$\\mathrm{NH_3}$ 應該比較慢。"
+   ],
+   "steps": [
+    {
+     "do": "乘上 $\\mathrm{NH_3}$ 的係數，除以 $\\mathrm{H_2}$ 的係數",
+     "show": {
+      "l": "0.06*2/3",
+      "op": "=",
+      "r": "0.04",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "速率的比等於係數比。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "0.04",
+   "traps": [
+    {
+     "value": "0.09",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.06",
+     "note": "係數不同，速率就不同。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.02",
+     "note": "這是 $\\mathrm{N_2}$ 的消耗速率。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "table",
+   "stem": "產物濃度的紀錄：$0$ 秒是 $0\\ \\mathrm{M}$，$20$ 秒是 $0.30\\ \\mathrm{M}$，$40$ 秒是 $0.46\\ \\mathrm{M}$，$60$ 秒是 $0.54\\ \\mathrm{M}$。第 $20$ 到第 $40$ 秒的平均生成速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "找出第 $20$ 秒和第 $40$ 秒的兩個濃度。",
+    "兩個濃度相減。",
+    "時間也要相減。"
+   ],
+   "steps": [
+    {
+     "do": "濃度的變化",
+     "show": {
+      "l": "0.46-0.3",
+      "op": "=",
+      "r": "0.16",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "產物用後面減前面。"
+    },
+    {
+     "do": "除以經過的時間",
+     "show": {
+      "l": "0.16/(40-20)",
+      "op": "=",
+      "r": "0.008",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "從 $20$ 秒到 $40$ 秒。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "0.008",
+   "traps": [
+    {
+     "value": "0.0115",
+     "note": "用 $0.46\\div40$ 了，那是從頭開始算的平均。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.015",
+     "note": "這是前 $20$ 秒的平均。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.004",
+     "note": "時間只有 $20$ 秒，不是 $40$ 秒。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "catalyst",
+   "stem": "關於催化劑，哪一個敘述正確？",
+   "hints": [
+    "催化劑改變的是「快慢」還是「多少」？",
+    "反應結束後，催化劑還在不在？",
+    "讓粒子跑更快的是溫度。"
+   ],
+   "steps": [
+    {
+     "do": "催化劑提供比較容易走的路，沒有改變反應物的量",
+     "why": "所以產物的量不變。"
+    },
+    {
+     "do": "結論：讓反應變快，反應後自己的量不變",
+     "why": "少量就能一直使用。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "讓反應變快，也讓產物變多",
+     "note": "最後能生成的量由反應物決定。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "讓反應變快，反應後自己的量不變",
+     "note": "它提供活化能比較低的路徑。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "會被慢慢用完，所以要一直加",
+     "note": "催化劑參與過程，最後又回復原樣。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "讓粒子的動能變大，所以碰撞更有力",
+     "note": "這是升溫的效果，不是催化劑的。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "amount-to-rate",
+   "stem": "$\\mathrm{2H_2O_2\\rightarrow 2H_2O+O_2}$。$500$ 毫升的雙氧水在 $100$ 秒內放出 $0.02$ 莫耳的 $\\mathrm{O_2}$。$\\mathrm{H_2O_2}$ 濃度的平均消耗速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "先用係數比，求出用掉幾莫耳的 $\\mathrm{H_2O_2}$。",
+    "莫耳數除以公升數，變成濃度的變化。",
+    "最後除以時間。"
+   ],
+   "steps": [
+    {
+     "do": "用掉的 $\\mathrm{H_2O_2}$",
+     "show": {
+      "l": "0.02*2",
+      "op": "=",
+      "r": "0.04",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "係數比是 $2:1$。"
+    },
+    {
+     "do": "濃度的變化",
+     "show": {
+      "l": "0.04/0.5",
+      "op": "=",
+      "r": "0.08",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "$500$ 毫升是 $0.5$ 公升。"
+    },
+    {
+     "do": "除以時間",
+     "show": {
+      "l": "0.08/100",
+      "op": "=",
+      "r": "0.0008",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "每秒平均減少多少。"
+    }
+   ],
+   "seconds": 85,
+   "answer": "0.0008",
+   "traps": [
+    {
+     "value": "0.0004",
+     "note": "這是用 $\\mathrm{O_2}$ 的莫耳數直接算的，還要用係數比乘以 $2$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.0002",
+     "note": "沒有除以體積，也沒有用係數比。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.08",
+     "note": "這是濃度的變化，還要除以時間。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "temperature",
+   "stem": "某反應的溫度每升高 $10^\\circ\\mathrm{C}$，速率就變成 $2$ 倍。從 $25^\\circ\\mathrm{C}$ 升到 $65^\\circ\\mathrm{C}$，速率變成原來的幾倍？",
+   "hints": [
+    "溫度一共升高幾度？",
+    "這是幾個 $10^\\circ\\mathrm{C}$？",
+    "每一次都乘以 $2$，乘幾次？"
+   ],
+   "steps": [
+    {
+     "do": "升高了幾個 $10^\\circ\\mathrm{C}$",
+     "show": {
+      "l": "(65-25)/10",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "溫度差除以 $10$。"
+    },
+    {
+     "do": "每次乘以 $2$，連乘四次",
+     "show": {
+      "l": "2^4",
+      "op": "=",
+      "r": "16"
+     },
+     "why": "倍數要用乘的。"
+    }
+   ],
+   "seconds": 55,
+   "answer": "16",
+   "traps": [
+    {
+     "value": "8",
+     "note": "每次都要乘以 $2$，不是加上 $2$。一共乘四次。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4",
+     "note": "這是升高的次數，還要算成倍數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "40",
+     "note": "這是溫度差。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "compare-rate",
+   "stem": "$\\mathrm{4NH_3+5O_2\\rightarrow 4NO+6H_2O}$，反應進行時，哪一個物質的濃度改變得**最快**？（全部是氣體）",
+   "hints": [
+    "每反應一次，各物質改變幾個？",
+    "係數越大，改變得越快還是越慢？",
+    "反應物和產物都要比。"
+   ],
+   "steps": [
+    {
+     "do": "改變速率的比等於係數比：$4:5:4:6$",
+     "why": "同一段時間、同一個容器。"
+    },
+    {
+     "do": "最大的係數是 $6$，所以是 $\\mathrm{H_2O}$",
+     "why": "產物也要一起比。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{O_2}$",
+     "note": "係數是 $5$，不是最大。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{NH_3}$",
+     "note": "係數是 $4$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{H_2O}$",
+     "note": "係數是 $6$，最大。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "四個都一樣快",
+     "note": "速率的比等於係數比，係數不同就不同。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "ratio",
+   "stem": "$\\mathrm{2SO_2+O_2\\rightarrow 2SO_3}$。$\\mathrm{SO_2}$ 的消耗速率是 $0.08\\ \\mathrm{M/s}$ 時，$\\mathrm{O_2}$ 的消耗速率是多少 $\\mathrm{M/s}$？",
+   "hints": [
+    "兩個物質的係數各是多少？",
+    "用掉兩個 $\\mathrm{SO_2}$，用掉幾個 $\\mathrm{O_2}$？",
+    "$\\mathrm{O_2}$ 應該比較慢。"
+   ],
+   "steps": [
+    {
+     "do": "乘上 $\\mathrm{O_2}$ 的係數，除以 $\\mathrm{SO_2}$ 的係數",
+     "show": {
+      "l": "0.08*1/2",
+      "op": "=",
+      "r": "0.04",
+      "unit": "\\mathrm{M/s}"
+     },
+     "why": "速率的比等於係數比。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "0.04",
+   "traps": [
+    {
+     "value": "0.16",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.08",
+     "note": "這是 $\\mathrm{SO_3}$ 的生成速率。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "rate-to-amount",
+   "stem": "$\\mathrm{A\\rightarrow 2B}$。A 的濃度從 $1.0\\ \\mathrm{M}$ 開始，以平均 $0.01\\ \\mathrm{M/s}$ 消耗。$30$ 秒後，B 的濃度是多少 $\\mathrm{M}$？（一開始沒有 B）",
+   "hints": [
+    "$30$ 秒用掉多少 A？",
+    "每用掉一個 A，生成幾個 B？",
+    "題目問 B，不是剩下的 A。"
+   ],
+   "steps": [
+    {
+     "do": "用掉的 A",
+     "show": {
+      "l": "0.01*30",
+      "op": "=",
+      "r": "0.3",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "速率乘時間。"
+    },
+    {
+     "do": "生成的 B",
+     "show": {
+      "l": "0.3*2",
+      "op": "=",
+      "r": "0.6",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "係數比是 $1:2$。"
+    }
+   ],
+   "seconds": 55,
+   "answer": "0.6",
+   "traps": [
+    {
+     "value": "0.3",
+     "note": "這是 A 用掉的量，B 是它的兩倍。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.7",
+     "note": "這是剩下的 A。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.15",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "avg-rate",
+  "rate-ratio"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "bbe39c0e00c485a2"
+ }
+}

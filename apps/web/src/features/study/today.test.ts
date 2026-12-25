@@ -66,6 +66,19 @@ describe('todayRound', () => {
     const long = todayRound({ minutes: 30, due: [1, 2, 3].map((n) => item(n, { passages: 1 })), fresh: LESSONS });
     expect(long).toMatchObject({ lesson: [], left: 1 });
   });
+  it('連兩天只有複習、又放不下：換掉最不急的一筆，排一段短的新課；5 分鐘不換，那一邊只剩一筆的不拿', () => {
+    const instead: FreshCandidate = { kind: 'lesson', key: 'short', secs: 80 };
+    const due = [skill(1), ...Array.from({ length: 20 }, (_, n) => item(n, { urgency: 5 }))];
+    const r = todayRound({ minutes: 10, due, fresh: LESSONS, instead });
+    expect(keys(r.lesson)).toEqual(['short']);
+    expect(keys(r.skills)).toEqual(['s1']);
+    expect(secs(r)).toBeLessThanOrEqual(roundSeconds(10));
+    expect(todayRound({ minutes: 5, due, instead }).lesson).toEqual([]);
+    expect(todayRound({ minutes: 10, due: [item(1)], instead }).lesson).toEqual([]);
+  });
+  it('新的看選好哪些到期的再決定', () => {
+    expect(keys(todayRound({ minutes: 15, due: [skill(1)], fresh: (taken: readonly RoundCandidate[]) => (taken.length === 1 ? [LESSONS[2]!] : LESSONS) }).lesson)).toEqual(['l3']);
+  });
   it('一樣急時，學生選的那一場考試的科目先；比較急的不受影響', () => {
     expect(keys(todayRound({ minutes: 10, due: [item(1, { later: true }), item(2), item(3, { later: true, urgency: 2 })] }).reviews)).toEqual(['i03', 'i02', 'i01']);
   });

@@ -1,0 +1,593 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.word-forms",
+ "version": 1,
+ "goal": "看空格的位置，選出名詞、動詞、形容詞或副詞的正確形式",
+ "used_in": "文意選填、綜合測驗和翻譯都會用到。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "英文常常從同一個字根長出一整家字，意思相近，工作不同：decide 是「決定」的動作，decision 是「決定」這件事，decisive 是「果斷的」。中文翻起來很像，所以**不能只看中文意思選，要看位置缺哪一種字**。"
+  },
+  {
+   "t": "table",
+   "caption": "看位置，決定要哪一種",
+   "head": [
+    "空格的位置",
+    "要的詞性",
+    "例子"
+   ],
+   "rows": [
+    [
+     "a、the、my、形容詞後面",
+     "名詞",
+     "a wise **decision**"
+    ],
+    [
+     "主詞後面；will、can、to 後面",
+     "動詞",
+     "They will **decide**."
+    ],
+    [
+     "名詞前面；be 後面說主詞怎樣",
+     "形容詞",
+     "a **careful** driver"
+    ],
+    [
+     "說明動作、形容詞或整句",
+     "副詞",
+     "drive **carefully**"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "字尾常常會透露詞性。-tion、-ment、-ness、-ity 多半是名詞；-ful、-less、-ous、-able、-al 多半是形容詞；-ize、-en、-ify 多半是動詞；形容詞加 -ly 多半是副詞。"
+  },
+  {
+   "t": "think",
+   "q": "friendly 有 -ly，它是副詞嗎？",
+   "a": "不是。friendly 是形容詞：a friendly dog。字尾只是線索，不是保證。friend、love 這些名詞加上 -ly，會變成形容詞；形容詞加上 -ly，才多半變成副詞。"
+  },
+  {
+   "t": "text",
+   "md": "做題分兩步：先蓋住選項，看空格前後，說出它缺哪一種字；再到選項裡找那一種。這樣就算有兩個字不認識，也能用字尾選出來。如果同一種詞性有兩個，再比意思，例如 careful 和 careless 都是形容詞，要看句子說的是小心還是粗心。"
+  },
+  {
+   "t": "text",
+   "md": "說「感覺」的形容詞要多看一眼：-ed 說的是人的感受，-ing 說的是事情帶給人的感受。I am **bored**. 是我覺得無聊；The film is **boring**. 是電影讓人無聊。說自己 I am boring. 就變成「我是一個無趣的人」。"
+  }
+ ],
+ "example": {
+  "problem": "選字：The city needs a ______ (safe / safety / safely) place for children to play.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看前後：前面是 **a**，後面是名詞 **place**",
+    "why": "a 等到的名詞是 place，空格夾在中間。",
+    "skill": "f.en.parts-of-speech"
+   },
+   {
+    "do": "夾在 a 和名詞中間，要**形容詞**",
+    "why": "說明是怎樣的地方。"
+   },
+   {
+    "do": "三個字裡 safe 是形容詞，選 **safe**",
+    "why": "safety 是名詞，safely 是副詞。"
+   }
+  ],
+  "answer": "safe",
+  "check": "a safe place，一個安全的地方，讀得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The team made a quick ______.（decide / decision / decisive）"
+   },
+   {
+    "do": "前面是 a 和形容詞 quick，後面沒有字了"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "The team made a quick ______.",
+   "lang": "en",
+   "hints": [
+    "a 出現以後，一定要等到哪一種字？",
+    "quick 只是說明，它後面還缺核心。",
+    "找字尾是 -sion 的那一個。"
+   ],
+   "steps": [
+    {
+     "do": "a quick 後面還沒有名詞",
+     "why": "quick 是形容詞。",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "do": "需要名詞，選 **decision**",
+     "why": "-sion 是名詞字尾。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "decide",
+     "note": "動詞不能接在 a quick 後面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "decisive",
+     "note": "形容詞後面還要有名詞，a 才接得起來。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "decisively",
+     "note": "副詞不能當 made 的受詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "decision",
+     "note": "a quick 後面要名詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "She is a success singer.",
+   "where": "中文「成功歌手」看起來對，但名詞前面要用形容詞",
+   "right": "She is a successful singer.",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "He drives very careful.",
+   "where": "說明的是「開車」這個動作，要用副詞",
+   "right": "He drives very carefully.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "I am very exciting about the trip.",
+   "where": "人的感受要用 -ed，不用 -ing",
+   "right": "I am very excited about the trip.",
+   "mistake": "word_meaning"
+  }
+ ],
+ "recall": "先看位置缺哪一種字，再用字尾找出來；感受用 -ed，帶來感受的用 -ing。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "Thank you for your ______. The box was too heavy for me.",
+   "lang": "en",
+   "hints": [
+    "your 後面一定會等到哪一種字？",
+    "空格後面是句點，沒有別的字了。",
+    "沒有字尾的那一個，本身就可以當名詞。"
+   ],
+   "steps": [
+    {
+     "do": "your 後面要名詞",
+     "why": "後面已經沒有別的字。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "選 **help**",
+     "why": "這個字可以當動詞，也可以當名詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "help",
+     "note": "your 後面要名詞。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "helpful",
+     "note": "helpful 是形容詞，後面還要有名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "helpless",
+     "note": "是形容詞，意思也變成「無助的」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "helpfully",
+     "note": "副詞不能接在 your 後面當名詞用。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "read-suffix",
+   "stem": "只看字尾，哪一個最可能是**名詞**？",
+   "lang": "en",
+   "hints": [
+    "看每個字的最後幾個字母。",
+    "先刪掉形容詞和副詞的字尾。",
+    "-ness、-tion、-ment 是同一類。"
+   ],
+   "steps": [
+    {
+     "do": "-ous 形容詞、-en 動詞、-ly 副詞",
+     "why": "字尾是線索。"
+    },
+    {
+     "do": "-ness 是名詞字尾，所以是 **kindness**",
+     "why": "happiness、darkness 也是。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "dangerous",
+     "note": "-ous 多半是形容詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "widen",
+     "note": "-en 在這裡是動詞字尾，「使變寬」。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "kindness",
+     "note": "-ness 是名詞字尾。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "clearly",
+     "note": "形容詞加 -ly，多半是副詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "The doctor spoke ______ so that the child would not be afraid.",
+   "lang": "en",
+   "hints": [
+    "空格說明的是醫生，還是「說話」的方式？",
+    "前面是動詞 spoke。",
+    "說明動作要用哪一種字？找它的字尾。"
+   ],
+   "steps": [
+    {
+     "do": "spoke 怎麼說？說明的是動作",
+     "why": "不是說明 doctor。",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "do": "說明動作用副詞 **gently**",
+     "why": "gentle 去 e 加 y。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "gentle",
+     "note": "形容詞說明人或東西，這裡說明的是動作。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "gentleness",
+     "note": "名詞不能說明動作。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "gentler",
+     "note": "這是形容詞的比較級，句中也沒有比較。",
+     "mistake": "grammar",
+     "skill": "f.en.comparison"
+    },
+    {
+     "key": "D",
+     "text": "gently",
+     "note": "說明 spoke 說得怎樣，用副詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-feeling",
+   "stem": "觀眾都睡著了。哪一句最合理？",
+   "lang": "en",
+   "hints": [
+    "誰有感覺？誰帶來感覺？",
+    "睡著的是觀眾，讓他們睡著的是演講。",
+    "說演講「讓人」怎樣，用哪一個字尾？"
+   ],
+   "steps": [
+    {
+     "do": "演講是帶來感覺的一方",
+     "why": "人才會有感受。"
+    },
+    {
+     "do": "帶來感覺用 -ing：**The speech was boring.**",
+     "why": "說觀眾則用 bored。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The speech was bored.",
+     "note": "演講不會有感覺。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The speech was boring.",
+     "note": "演講讓人覺得無聊，用 -ing。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "The people were boring.",
+     "note": "變成「那些人很無趣」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "The speech was boredom.",
+     "note": "演講怎麼樣，要用形容詞，不用名詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-word",
+   "stem": "把括號裡的字改成正確的形式，只寫那一個字：\n\nThe ______ (discover) of the old city surprised everyone.",
+   "lang": "en",
+   "hints": [
+    "The 和 of 中間要放哪一種字？",
+    "讓大家驚訝的是「發現」這件事，不是發現的人。",
+    "這個字的名詞只要在字尾加一個字母。"
+   ],
+   "steps": [
+    {
+     "do": "The … of 中間要名詞，而且是整句的主詞",
+     "why": "後面的動詞是 surprised。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "discover 加 y：**discovery**",
+     "why": "像 deliver 變成 delivery。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "discovery"
+   ],
+   "traps": [
+    {
+     "value": "discovering",
+     "note": "The 和 of 中間要用名詞，這個字有專用的名詞形式。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "discovered",
+     "note": "過去式不能接在 The 後面當名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "discoverer",
+     "note": "意思變成「發現的人」。",
+     "mistake": "word_meaning"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "Scientists hope that the new material will ______ the cost of clean energy, not raise it.",
+   "lang": "en",
+   "hints": [
+    "will 後面要哪一種字？",
+    "後面的 not raise it 告訴你意思的方向。",
+    "有一個字看起來像比較級，其實也能當動詞。"
+   ],
+   "steps": [
+    {
+     "do": "will 後面要動詞原形",
+     "why": "後面還有受詞 the cost。",
+     "skill": "f.en.be-do"
+    },
+    {
+     "do": "和 raise（提高）相反，選 **lower**",
+     "why": "lower 當動詞是「降低」。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "low",
+     "note": "low 是形容詞，will 後面要動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "lowly",
+     "note": "這是形容詞「地位低的」，不是動詞。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "lower",
+     "note": "will 後面要動詞，意思和 raise 相反。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "lowest",
+     "note": "這是形容詞最高級，不是動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.comparison"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-pair",
+   "stem": "The ______ of the plan depends on how ______ we work together.",
+   "lang": "en",
+   "hints": [
+    "一格一格看位置，不要一起猜。",
+    "第一格在 The 和 of 中間；第二格說明「合作」合作得怎樣。",
+    "先用第一格刪掉兩個選項。"
+   ],
+   "steps": [
+    {
+     "do": "第一格要名詞：success",
+     "why": "successful 是形容詞，succeed 是動詞。"
+    },
+    {
+     "do": "第二格說明 work together，用副詞，所以是 **success; closely**",
+     "why": "close 當副詞說的是距離近。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "successful; closely",
+     "note": "The … of 中間要名詞，不是形容詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "success; close",
+     "note": "「合作得緊密」說的是程度和方式，用 closely。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "succeed; closeness",
+     "note": "兩格的詞性都不對。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "success; closely",
+     "note": "The 後面要名詞；說明 work 要用副詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "同一個字 change，在每一句做什麼工作？",
+    "看它前面的字：the、may、very……",
+    "very 後面能放動詞或名詞嗎？"
+   ],
+   "steps": [
+    {
+     "do": "very 後面要形容詞或副詞",
+     "why": "說明天氣怎樣。"
+    },
+    {
+     "do": "**The weather here is very change in spring.** 用錯形式",
+     "why": "改成 changeable，或寫 changes a lot。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The weather here changes quickly in spring.",
+     "note": "changes 是動詞，quickly 說明它，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The weather here is very change in spring.",
+     "note": "be 後面說天氣怎樣，要用形容詞 changeable。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "We must be ready for a sudden change in the weather.",
+     "note": "a sudden 後面是名詞 change，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The weather may change at any time.",
+     "note": "may 後面是動詞原形，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "name-slot"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "4708c1928ce23076"
+ }
+}

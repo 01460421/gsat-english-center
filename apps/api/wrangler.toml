@@ -158,6 +158,12 @@ AI_TUTOR = "admin"
 #   緊急關閉＝改回 "off"：不再收新的進度；學生仍然可以讀、刪除、匯出已經存的。
 TUTOR_SYNC = "off"
 
+# FOUNDATION_SYNC：基礎能力的進度可以存到帳號（docs/design/foundation.md §13.3）。只要登入，不用 AI，也不需要核准。只認 "on"、"admin"，
+#   其他任何值都當成關（fail closed）。src/config.ts 的程式預設固定是 off，不用跟著改（test/skeleton.test.ts）。
+#   目前是 "off"：打開前站主要先看過隱私權說明的新段落並升版。順序不能反過來。
+#   緊急關閉＝改回 "off"：不再收新的進度；學生仍然可以讀、刪除、匯出已經存的。
+FOUNDATION_SYNC = "off"
+
 # 作文範文（docs/design/model-essays.md §7.5；輸入或選一個作文題目，AI 寫出基礎版、穩健版、頂標版三篇範文）。
 # 只認 "on"、"admin"，其他任何值都當成關（fail closed）：
 #   off（關）／admin（只有管理員帳號能用，緊急時查問題用；公開的 /api/features 不透露）／on（開放給已核准的學生）

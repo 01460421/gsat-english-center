@@ -1,0 +1,1788 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.locate-detail",
+ "version": 1,
+ "goal": "回到文章，找出能回答題目的那一句",
+ "used_in": "閱讀測驗的細節題都用得到；會找句子，就不必整篇翻譯。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "細節題的答案都寫在文章裡。很多人讀完題目就憑印象選，結果選到「文章提過，但不是在回答這一題」的選項。做法是：**先圈題目，再回去找，最後比對**，每一題都用手指得出依據。"
+  },
+  {
+   "t": "table",
+   "caption": "題目問什麼，回去找什麼",
+   "head": [
+    "題目",
+    "回去找"
+   ],
+   "rows": [
+    [
+     "When / How long",
+     "年份、日期、for、until"
+    ],
+    [
+     "Where",
+     "in、at 加地名"
+    ],
+    [
+     "Why",
+     "because, so, to, 前後的因果"
+    ],
+    [
+     "Who",
+     "人名、職業"
+    ],
+    [
+     "How much / many",
+     "數字，並看清楚數的是什麼"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "題目的字常常**換了說法**。題目問 cost，文章可能寫 pay five dollars；題目問 children，文章寫 anyone under twelve。所以不要只找一樣的字，要找一樣的**意思**。"
+  },
+  {
+   "t": "think",
+   "q": "文章說 The shop opens at ten, but it opens at nine in summer. 題目問 In July, what time does the shop open? 答案是十點嗎？",
+   "a": "不是。July 是夏天，要用 but 後面的那一半：**九點**。題目裡的條件一定要一起帶回去找；漏掉條件，就會找到對的句子、選錯的數字。"
+  },
+  {
+   "t": "text",
+   "md": "找到句子後，**整句讀完**，再看前後各一句。看到 but、only、except、before 這些字要停一下，答案常在這裡轉彎。數字出現兩個以上時，把每個數字各自說的是什麼寫在旁邊。"
+  },
+  {
+   "t": "text",
+   "md": "選項也要檢查。錯的選項常有三種：文章說了，但說的是別的事；只對一半；文章根本沒說。問「哪一項沒有提到」時，一個一個回去找，找到的就劃掉，剩下的才是答案。時間不夠時，也要先回答指得出句子的題目。"
+  }
+ ],
+ "example": {
+  "problem": "讀短文，回答：If Leo, who is ten, visits the park on a Saturday with his mother, how much do they pay in all?",
+  "passage": "park",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "圈條件：十歲、**星期六**、和媽媽（兩個人）",
+    "why": "每一個條件都會影響答案。"
+   },
+   {
+    "do": "找票價：大人一百元；**under twelve** 五十元",
+    "why": "under twelve 是未滿十二歲，十歲符合；題目換了說法。"
+   },
+   {
+    "do": "看星期六：每人多付二十元",
+    "why": "在 On weekends 那一句。"
+   },
+   {
+    "do": "100 ＋ 20 ＋ 50 ＋ 20 ＝ **190**",
+    "why": "兩個人都要加。"
+   }
+  ],
+  "answer": "190 dollars",
+  "check": "如果忘了週末的條件，會算成 150，所以要回頭確認每個條件都用到。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "問題：What time does the park close in winter?"
+   },
+   {
+    "do": "圈條件：關門、冬天。文章裡有兩個關門時間"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "What time does the park close in winter?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "找和開門、關門有關的那一句。",
+    "看到 but 要停一下。",
+    "but 後面說的才是冬天。"
+   ],
+   "steps": [
+    {
+     "do": "平常六點關，but 後面說冬天早一個小時",
+     "why": "條件是冬天。"
+    },
+    {
+     "do": "六點早一小時，就是五點：**Five**",
+     "why": "用到了題目的條件。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "Six",
+     "note": "這是平常的關門時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Five",
+     "note": "冬天提早一小時，五點關。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Nine",
+     "note": "這是開門時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Eleven",
+     "note": "這是餵食表演的時間。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "看到題目有 seven，就選文章裡有 seven 的那一句",
+   "where": "字一樣，說的事不一定一樣",
+   "right": "看那個數字說的是什麼",
+   "mistake": "evidence"
+  },
+  {
+   "wrong": "題目問夏天，選了平常的時間",
+   "where": "找對了句子，漏掉條件",
+   "right": "把題目的條件圈起來，一起帶回去找",
+   "mistake": "misread"
+  }
+ ],
+ "recall": "圈題目的條件，回去找意思相同的句子，整句讀完再選；but 和 only 要停一下。",
+ "passages": {
+  "park": {
+   "md": "Green Hill Animal Park is open every day from nine to six, but it closes one hour earlier in winter. Tickets are one hundred dollars for adults and fifty dollars for anyone under twelve. On weekends, everyone pays twenty dollars more. Visitors can watch the elephants eat at eleven and at three. You may take photos, but please do not use a flash, because it scares the owls.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "letter": {
+   "md": "① Hana moved to a small island two years ago to teach science.\n② At first she planned to stay for only one year.\n③ The school has just nineteen students, and she knows all of their families.\n④ When a storm hits, the boats stop, and there may be no fresh vegetables for a week.\n⑤ That was why she started a garden behind the school with her students.\n⑥ Now they grow more than they need and give the rest to old people on the island.\n⑦ Hana says she will not leave until her youngest student finishes sixth grade.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "bike": {
+   "md": "① The town of Milton has only one main road, and it used to be full of cars.\n② In 2018, the town closed the road to cars on Sundays so that children could ride their bikes safely.\n③ Shop owners were angry at first because they thought they would lose customers.\n④ Instead, people stayed longer and bought more.\n⑤ By 2020, sales on Sundays had gone up by thirty percent.\n⑥ The town then decided to close the road on Saturdays, too.\n⑦ Not everyone is happy, however.\n⑧ Some people who live on the side streets say that drivers now park in front of their houses all weekend.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "glass": {
+   "md": "① For hundreds of years, people drank from cups made of clay or metal.\n② Good glass was so expensive that only the rich could buy it.\n③ One reason was the way it was made: a worker had to blow each piece by mouth, and one mistake would ruin it.\n④ In the 1820s, workers in the United States began to use machines that pressed hot glass into a mold.\n⑤ With such a machine, two workers could make about four times as many pieces as a larger team could make by hand.\n⑥ Prices fell quickly, and glass cups appeared in ordinary kitchens.\n⑦ Some buyers complained that the new cups were heavier and less clear than those blown by hand.\n⑧ For most families, though, that did not matter.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  }
+ },
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "What time can visitors first watch the elephants eat?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "找有 elephants 的那一句。",
+    "那一句有兩個時間。",
+    "題目問的是 first。"
+   ],
+   "steps": [
+    {
+     "do": "at eleven and at three：兩次",
+     "why": "整句讀完。"
+    },
+    {
+     "do": "第一次是 **Eleven**",
+     "why": "first 是條件。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "Eleven",
+     "note": "一天有兩次，第一次是十一點。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Three",
+     "note": "這是第二次。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Nine",
+     "note": "這是開門時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Six",
+     "note": "這是關門時間。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "Why can’t visitors use a flash?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "找和拍照有關的那一句。",
+    "Why 要找 because。",
+    "it 指的是閃光燈，它會對哪一種動物怎樣？"
+   ],
+   "steps": [
+    {
+     "do": "最後一句：please do not use a flash, because …",
+     "why": "原因就在後面。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "所以是 **It scares the owls.**",
+     "why": "和文章的字幾乎相同。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "It hurts the elephants.",
+     "note": "大象說的是餵食時間，和閃光燈無關。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "It costs twenty dollars.",
+     "note": "二十元是週末加的錢。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "It scares the owls.",
+     "note": "because 後面說明原因。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The park is too dark.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-sentence",
+   "stem": "哪一句告訴你學校有多少學生？",
+   "passage": "letter",
+   "hints": [
+    "找有數字、又和學生有關的句子。",
+    "「只有」可以寫成 just。",
+    "一個數字說的是年、一個說的是人數。"
+   ],
+   "steps": [
+    {
+     "do": "掃描數字：two years、one year、nineteen",
+     "why": "看每個數字說的是什麼。"
+    },
+    {
+     "do": "說學生人數的是**第③句**",
+     "why": "nineteen students。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句說她來島上做什麼。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "just nineteen students。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "第⑥句",
+     "note": "這句說蔬菜給了誰。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑦句",
+     "note": "這句說她什麼時候才會離開。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "What does Hana teach?",
+   "lang": "en",
+   "passage": "letter",
+   "hints": [
+    "找有 teach 的句子。",
+    "通常在介紹人物的地方。",
+    "看第一句她為什麼搬到島上。"
+   ],
+   "steps": [
+    {
+     "do": "第①句說她搬來的目的",
+     "why": "to 後面是目的。",
+     "skill": "f.en.to-ing"
+    },
+    {
+     "do": "to teach **science**，所以是 Science",
+     "why": "直接寫在文章裡。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "Music",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "Cooking",
+     "note": "他們種菜，沒有說教做菜。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "English",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Science",
+     "note": "第①句：to teach science。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-sentence",
+   "stem": "哪一句告訴你星期天為什麼不讓汽車進來？",
+   "passage": "bike",
+   "hints": [
+    "Why 可能藏在 because 或 so that 後面。",
+    "有一個 because 在說別人的事，要小心。",
+    "找出為了誰、為了什麼而封路。"
+   ],
+   "steps": [
+    {
+     "do": "第③句的 because 說的是老闆為什麼生氣",
+     "why": "不是封路的原因。"
+    },
+    {
+     "do": "說目的的是**第②句**",
+     "why": "so that：為了讓孩子安全騎車。",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句說以前車很多，不是封路的目的。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "so that children could ride their bikes safely。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "第③句",
+     "note": "這句說商店老闆生氣的原因。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說星期六也封路。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "When did the town first close the road to cars on Sundays?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "找有 closed the road 的句子。",
+    "文章有兩個年份。",
+    "一個說封路，一個說銷售。"
+   ],
+   "steps": [
+    {
+     "do": "第②句：In 2018, the town closed the road …",
+     "why": "主詞和動作都對得上。"
+    },
+    {
+     "do": "所以是 **In 2018**",
+     "why": "另一個年份說的是銷售。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "In 2020",
+     "note": "這是星期天銷售成長的時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "In 2018",
+     "note": "第②句。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "On Saturdays",
+     "note": "這是後來加上的那一天，不是哪一年。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Two years ago",
+     "note": "文章沒有這樣說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "Two adults go to the park on a Tuesday. How much do they pay in all?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "圈條件：兩個大人、星期二。",
+    "星期二要不要多付錢？",
+    "一個大人的票價乘以人數。"
+   ],
+   "steps": [
+    {
+     "do": "大人 100 元；星期二不是週末，不加錢",
+     "why": "每個條件都檢查。"
+    },
+    {
+     "do": "100 × 2，所以是 **200 dollars**",
+     "why": "兩個人。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "240 dollars",
+     "note": "多加了週末的錢；星期二不是週末。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "200 dollars",
+     "note": "平日，大人一人一百元。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "100 dollars",
+     "note": "只算了一個人。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "150 dollars",
+     "note": "算成一個大人、一個小孩。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-sentence",
+   "stem": "她開始種菜的**原因本身**寫在哪一句？",
+   "passage": "letter",
+   "hints": [
+    "先找到「開始種菜」的那一句。",
+    "那一句開頭的 That was why 要指回哪裡？",
+    "原因在它的前一句。"
+   ],
+   "steps": [
+    {
+     "do": "第⑤句：That was why she started a garden",
+     "why": "That 指前面的事。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "原因寫在**第④句**",
+     "why": "沒有船，就沒有新鮮蔬菜。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "這句說她原本打算待多久。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第④句",
+     "note": "暴風雨時船停駛，會沒有新鮮蔬菜；第⑤句的 That 指這件事。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "第⑤句",
+     "note": "這句說她做了什麼，原因用 That 指回前一句。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說種菜之後的結果。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "Who gets the extra vegetables?",
+   "lang": "en",
+   "passage": "letter",
+   "hints": [
+    "extra 是「多出來的」，文章用另一個說法。",
+    "找說他們種得比需要的多的那一句。",
+    "the rest 後面接 to 誰？"
+   ],
+   "steps": [
+    {
+     "do": "more than they need … the rest：就是多出來的",
+     "why": "換了說法。",
+     "skill": "f.en.context-meaning"
+    },
+    {
+     "do": "給了 **old people on the island**，所以是 Old people on the island",
+     "why": "第⑥句後半。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Hana’s family",
+     "note": "文章沒有提到她的家人。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "People on the boats",
+     "note": "船是送東西來的，沒有說菜給船上的人。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "Old people on the island",
+     "note": "第⑥句：give the rest to old people。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The youngest student",
+     "note": "這個學生和她什麼時候離開有關。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "What happened to the shops after the road was closed on Sundays?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "先分清楚：老闆「以為」的，和實際發生的。",
+    "第④句開頭是 Instead。",
+    "sales had gone up 是什麼意思？"
+   ],
+   "steps": [
+    {
+     "do": "第③句是擔心；第④句用 Instead 轉到事實",
+     "why": "訊號字。",
+     "skill": "f.en.connectives"
+    },
+    {
+     "do": "bought more、sales gone up，所以是 **They sold more.**",
+     "why": "兩句都支持。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "They lost customers.",
+     "note": "這是老闆原本擔心的，沒有發生。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "They closed on Sundays.",
+     "note": "封的是路，不是店。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "They moved to the side streets.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "They sold more.",
+     "note": "第④、⑤句：買得更多，銷售增加三成。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "Who is unhappy now?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "題目有 now，不是一開始。",
+    "第⑦句的 however 把話轉到不滿的人。",
+    "接著看第⑧句的主詞。"
+   ],
+   "steps": [
+    {
+     "do": "at first 生氣的是老闆，不是現在",
+     "why": "時間是條件。"
+    },
+    {
+     "do": "現在抱怨的是第⑧句的 **people who live on the side streets**，所以選 People who live on the side streets",
+     "why": "who 帶的一塊說明是哪些人。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "People who live on the side streets",
+     "note": "第⑧句：車都停到他們家門口。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Children who ride bikes",
+     "note": "封路是為了他們。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "Shop owners on the main road",
+     "note": "他們只在一開始生氣，後來賣得更好。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Drivers who live in other towns",
+     "note": "文章沒有提到他們的感覺。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-sentence",
+   "stem": "哪一句可以證明「老闆的擔心沒有發生」？",
+   "passage": "bike",
+   "hints": [
+    "老闆擔心的是什麼？",
+    "要證明沒有發生，就要找客人或生意變好的句子。",
+    "找有數字的句子。"
+   ],
+   "steps": [
+    {
+     "do": "擔心的是失去客人",
+     "why": "在第③句。"
+    },
+    {
+     "do": "銷售反而上升，寫在**第⑤句**",
+     "why": "數字是有力的證據。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句說以前車很多。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "這句說的是他們擔心什麼。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第⑤句",
+     "note": "星期天的銷售增加三成。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑦句",
+     "note": "這句說有人不滿，不是指老闆的生意。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "Emma goes to the park on a winter Sunday. By what time must she leave?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "兩個條件：冬天、星期天。",
+    "哪一個條件會影響關門時間？",
+    "另一個條件只影響票價。"
+   ],
+   "steps": [
+    {
+     "do": "On weekends 那一句只說票價",
+     "why": "和時間無關。"
+    },
+    {
+     "do": "冬天比六點早一小時，所以是 **Five**",
+     "why": "one hour earlier。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Six",
+     "note": "忘了冬天的條件。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Four",
+     "note": "多減了一小時；星期天不會更早關。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "Three",
+     "note": "這是餵大象的時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Five",
+     "note": "冬天早一小時關門；星期天只影響票價。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "How long did Hana first plan to stay?",
+   "lang": "en",
+   "passage": "letter",
+   "hints": [
+    "文章有好幾個和時間有關的數字。",
+    "題目的 first plan 是什麼意思？",
+    "找有 planned 的句子。"
+   ],
+   "steps": [
+    {
+     "do": "第①句的 two years 是已經過的時間",
+     "why": "不是計畫。"
+    },
+    {
+     "do": "計畫在第②句，所以是 **One year**",
+     "why": "only 強調很短。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Two years",
+     "note": "這是她搬來到現在的時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "One week",
+     "note": "這是沒有新鮮蔬菜的時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "One year",
+     "note": "第②句：At first she planned to stay for only one year。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Six years",
+     "note": "文章只有「六年級」，沒有六年。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "find-sentence",
+   "stem": "哪一句可以看出她**改變了**原本的計畫？",
+   "passage": "letter",
+   "hints": [
+    "原本的計畫是什麼？在哪一句？",
+    "再找她現在打算待多久。",
+    "現在的打算和第②句不同，就是改變。"
+   ],
+   "steps": [
+    {
+     "do": "第②句：只待一年",
+     "why": "原本的計畫。"
+    },
+    {
+     "do": "**第⑦句**：not leave until … 說她要待更久",
+     "why": "兩句比較，看出改變。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "這句只說原本的計畫。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第③句",
+     "note": "這句介紹學校。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第④句",
+     "note": "這句說暴風雨。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑦句",
+     "note": "她說等最小的學生畢業才會離開。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "not-mentioned",
+   "stem": "哪一件事文章__沒有提到__？",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "一項一項回去找，找到就劃掉。",
+    "票價、時間、拍照，各在哪一句？",
+    "剩下的那一項，再把文章掃一次確認。"
+   ],
+   "steps": [
+    {
+     "do": "票價在第二句、大象在第四句、拍照在最後一句",
+     "why": "都找得到。"
+    },
+    {
+     "do": "找不到的是 **How old the park is**",
+     "why": "確認全文沒有年份。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "How much a ticket costs",
+     "note": "第二句說了票價。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "How old the park is",
+     "note": "沒有任何一句說它幾年了。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "When the elephants eat",
+     "note": "第四句說了時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Whether photos are allowed",
+     "note": "最後一句說可以拍照。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "Why was glass expensive before the 1820s?",
+   "lang": "en",
+   "passage": "glass",
+   "hints": [
+    "第②句說很貴，原因可能在下一句。",
+    "第③句開頭是 One reason was …。",
+    "用嘴一個一個吹，題目用另一種說法。"
+   ],
+   "steps": [
+    {
+     "do": "第③句：a worker had to blow each piece by mouth",
+     "why": "花時間，又容易做壞。"
+    },
+    {
+     "do": "意思相同的是 **Each piece had to be blown by hand.**",
+     "why": "第⑦句也說 blown by hand。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "Each piece had to be blown by hand.",
+     "note": "第③句：每一件都要用嘴吹，做壞就沒了。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "It was heavier than metal.",
+     "note": "說重的是機器做的杯子，和人工吹的比。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Only the rich knew how to make it.",
+     "note": "有錢人是買的人，不是做的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "There were no clay cups.",
+     "note": "第①句說大家用的就是陶杯。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-sentence",
+   "stem": "哪一句說明了機器有多快？",
+   "passage": "glass",
+   "hints": [
+    "快慢可以用「能做出多少」來說。",
+    "找有比較、又有倍數的句子。",
+    "兩個人和一整組人相比，誰做得多？"
+   ],
+   "steps": [
+    {
+     "do": "第④句只說改用機器",
+     "why": "沒有數字。"
+    },
+    {
+     "do": "**第⑤句**：four times as many pieces",
+     "why": "用倍數說出機器有多快。",
+     "skill": "f.en.comparison"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第③句",
+     "note": "這句說人工吹的做法。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第④句",
+     "note": "這句說開始用機器，沒有說多快。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第⑤句",
+     "note": "兩個人做的，大約是一整組人用手做的四倍。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑥句",
+     "note": "這句說價格下降的結果。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "According to the passage, how were the pressed cups different from the blown ones?",
+   "lang": "en",
+   "passage": "glass",
+   "hints": [
+    "pressed 是機器壓的，blown 是人工吹的。",
+    "找比較兩種杯子的句子。",
+    "有些買的人抱怨什麼？"
+   ],
+   "steps": [
+    {
+     "do": "第⑦句的 than those blown by hand 在比較",
+     "why": "those 代替 the cups。",
+     "skill": "f.en.comparison"
+    },
+    {
+     "do": "所以是 **They were heavier and less clear.**",
+     "why": "和原文的字相同。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "They were more expensive.",
+     "note": "第⑥句說價格下降。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "They were heavier and less clear.",
+     "note": "第⑦句。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "They broke more easily.",
+     "note": "文章沒有說容易破。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "They were used only by the rich.",
+     "note": "第⑥句說一般家庭也有了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "By how much did Sunday sales go up, and by when?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "題目問兩件事，兩件都要對。",
+    "先找百分比，再看同一句的年份。",
+    "年份有兩個，要選和銷售同一句的。"
+   ],
+   "steps": [
+    {
+     "do": "第⑤句：By 2020, sales … by thirty percent",
+     "why": "同一句就有兩個答案。"
+    },
+    {
+     "do": "所以是 **Thirty percent, by 2020**",
+     "why": "選項只對一半也不行。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "Thirty percent, by 2018",
+     "note": "2018 是開始封路的時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Twenty percent, by 2020",
+     "note": "數字看錯了，文章是 thirty。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "Thirty percent, by Saturday",
+     "note": "星期六是後來增加的封路日。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "Thirty percent, by 2020",
+     "note": "第⑤句兩個都有。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "Why are there sometimes no fresh vegetables for a week?",
+   "lang": "en",
+   "passage": "letter",
+   "hints": [
+    "找有 a week 的句子。",
+    "同一句的前半說了什麼情況？",
+    "島上的菜要靠什麼運來？"
+   ],
+   "steps": [
+    {
+     "do": "第④句：When a storm hits, the boats stop",
+     "why": "先有原因，才有結果。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "換個說法就是 **Boats cannot come when there is a storm.**",
+     "why": "意思相同。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "Boats cannot come when there is a storm.",
+     "note": "第④句：暴風雨時船停駛。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The students eat all of them.",
+     "note": "他們種得比需要的多。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Old people buy them first.",
+     "note": "菜是送給老人的，不是他們先買。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "The island has only one shop.",
+     "note": "文章沒有提到商店。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 22,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "What did most families think about the problem that some buyers complained about?",
+   "lang": "en",
+   "passage": "glass",
+   "hints": [
+    "抱怨在第⑦句，大多數家庭在下一句。",
+    "though 表示和前一句相反。",
+    "did not matter 是什麼意思？"
+   ],
+   "steps": [
+    {
+     "do": "第⑧句：that 指杯子較重、較不透明",
+     "why": "指前一句的抱怨。",
+     "skill": "f.en.reference"
+    },
+    {
+     "do": "did not matter 換句話說是 **It was not important to them.**",
+     "why": "意思相同。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "It made them go back to clay cups.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "They agreed and stopped buying the cups.",
+     "note": "第⑧句用 though 轉折，正好相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "It was not important to them.",
+     "note": "第⑧句：that did not matter。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "They wanted machines to be stopped.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "find-sentence",
+   "stem": "題目問 “How did cheaper glass change daily life?”，哪一句最能回答？",
+   "passage": "glass",
+   "hints": [
+    "cheaper 對應價格下降。",
+    "daily life 可以是廚房、餐桌。",
+    "找同時說了價格和一般家庭的句子。"
+   ],
+   "steps": [
+    {
+     "do": "cheaper → Prices fell；daily life → ordinary kitchens",
+     "why": "題目換了說法。"
+    },
+    {
+     "do": "兩個都在**第⑥句**",
+     "why": "前半是原因，後半是改變。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "這句說以前很貴。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第⑤句",
+     "note": "這句說機器做得快，還沒說到生活。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第⑥句",
+     "note": "價格下降，一般人的廚房也有了玻璃杯。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "第⑦句",
+     "note": "這句是少數人的抱怨。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "What did the town do because Sunday sales went up?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "先找銷售成長的句子，再往後看一句。",
+    "第⑥句有 then 和 too。",
+    "小鎮多封了哪一天？"
+   ],
+   "steps": [
+    {
+     "do": "第⑤句是結果好，第⑥句說接著的決定",
+     "why": "then 表示先後。"
+    },
+    {
+     "do": "所以是 **It closed the road on Saturdays as well.**",
+     "why": "as well 和 too 相同。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "It opened the road to cars again.",
+     "note": "正好相反。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "It asked drivers to park on the side streets.",
+     "note": "停在那裡是居民的抱怨，不是小鎮要求的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "It closed the road on Saturdays as well.",
+     "note": "第⑥句的 then 接在銷售成長之後。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "It built a second main road.",
+     "note": "第①句說只有一條，沒有說再蓋。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "not-mentioned",
+   "stem": "哪一個問題文章__不能回答__？",
+   "lang": "en",
+   "passage": "glass",
+   "hints": [
+    "一題一題回去找依據。",
+    "地點、材料、出錯，各在哪一句？",
+    "小心時間：文章說的是以前，不是現在。"
+   ],
+   "steps": [
+    {
+     "do": "第④、①、③句分別能回答三題",
+     "why": "找到就劃掉。"
+    },
+    {
+     "do": "找不到的是 **How much does a glass cup cost today?**",
+     "why": "文章沒有任何價錢的數字。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "How much does a glass cup cost today?",
+     "note": "文章只說價格下降，沒有說現在多少錢。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Where were the machines first used?",
+     "note": "第④句：in the United States。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "What did people use before glass cups became common?",
+     "note": "第①句：陶或金屬的杯子。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "What could happen if a worker made a mistake?",
+     "note": "第③句：會毀掉那一件。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 26,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "match-evidence",
+   "stem": "有人說：「封路對每個人都是好事。」哪一句可以反駁他？",
+   "passage": "bike",
+   "hints": [
+    "反駁「每個人」，只要找到一群不好的人。",
+    "找一個轉折的字。",
+    "however 之後說的是誰的問題？"
+   ],
+   "steps": [
+    {
+     "do": "第②、④、⑤句都是好處",
+     "why": "支持他的說法。"
+    },
+    {
+     "do": "說壞處的是**第⑧句**",
+     "why": "有人受到影響，就不是每個人。",
+     "skill": "f.en.inference"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "第②句",
+     "note": "這句說封路對孩子好，是支持。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第④句",
+     "note": "這句說客人買更多，也是支持。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "第⑤句",
+     "note": "這句說銷售成長，也是支持。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑧句",
+     "note": "住在旁邊巷子的人，門口整個週末都停滿車。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "answer",
+   "stem": "Where is the garden?",
+   "lang": "en",
+   "passage": "letter",
+   "hints": [
+    "找有 garden 的句子。",
+    "Where 要看介系詞帶的一塊。",
+    "在學校的哪一邊？"
+   ],
+   "steps": [
+    {
+     "do": "第⑤句：started a garden behind the school",
+     "why": "地點直接寫出來。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "所以是 **Behind the school**",
+     "why": "和原文相同。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "On a boat",
+     "note": "船是運東西的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Next to her house",
+     "note": "文章沒有提到她的家。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "In another town",
+     "note": "她就在島上種。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Behind the school",
+     "note": "第⑤句：a garden behind the school。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "answer",
+   "stem": "A mother and her five-year-old son go on a Sunday. How much do they pay in all?",
+   "lang": "en",
+   "passage": "park",
+   "hints": [
+    "圈條件：一個大人、一個五歲小孩、星期天。",
+    "星期天是週末，誰要多付？",
+    "everyone 表示兩個人都要加。"
+   ],
+   "steps": [
+    {
+     "do": "大人 100 ＋ 20；小孩 50 ＋ 20",
+     "why": "兩人都是週末價。"
+    },
+    {
+     "do": "120 ＋ 70，所以是 **190 dollars**",
+     "why": "每個條件都用到了。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "150 dollars",
+     "note": "忘了週末每人多二十元。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "190 dollars",
+     "note": "120 加 70。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "170 dollars",
+     "note": "只替一個人加了二十元。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "240 dollars",
+     "note": "把小孩也算成大人。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "find-sentence",
+   "stem": "哪一句說明一開始只有誰買得起玻璃？",
+   "passage": "glass",
+   "hints": [
+    "找說價錢很高的句子。",
+    "「只有」可以寫成 only。",
+    "買得起的是什麼樣的人？"
+   ],
+   "steps": [
+    {
+     "do": "掃描 expensive 和 only",
+     "why": "和題目的意思對應。"
+    },
+    {
+     "do": "在**第②句**",
+     "why": "有錢人才買得起。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "第①句",
+     "note": "這句說大家用陶或金屬的杯子。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "第②句",
+     "note": "only the rich could buy it。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "第⑥句",
+     "note": "這句說後來一般家庭也有。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "第⑧句",
+     "note": "這句說大多數家庭不在意缺點。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "answer",
+   "stem": "Why were the shop owners angry at first?",
+   "lang": "en",
+   "passage": "bike",
+   "hints": [
+    "找有 angry 的句子。",
+    "because 後面就是原因。",
+    "lose customers 換一個說法是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "第③句：they thought they would lose customers",
+     "why": "原因在 because 後面。"
+    },
+    {
+     "do": "客人變少，就是 **They thought fewer people would come.**",
+     "why": "題目換了說法。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "They thought fewer people would come.",
+     "note": "第③句：以為會失去客人。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "They could not park near their shops.",
+     "note": "停車是巷子居民的問題。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "They had to close on Sundays.",
+     "note": "封的是路，不是店。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "They did not like children.",
+     "note": "文章沒有說。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "0710757d8c25e645"
+ }
+}

@@ -15,6 +15,7 @@
  * 詳情同一支）。快取鍵與代、去重鍵、op_id、租約、內容失敗次數、meta、
  * 提示版本、注入旗標不匯出。沒有任何範文時不帶 exemplars。
  * 家教進度（docs/design/tutor.md §8）：tutor.records 是同步過的每一筆（代號、作答代號、對錯、日期；沒有題目文字）；過期的不匯出。沒有時不帶。
+ * 基礎能力（docs/design/foundation.md §13.3）：foundation 是同步過的偏好與每個能力的進度（題目代號、對錯、日期；沒有題目文字）；過期的不匯出，沒有時不帶。
  * MVP 還沒有作答、複習、偏好等資料，Phase 2 加上對應的表時在這裡補。
  */
 import { assistSubjectFromRef, CHAT_SOURCE, type ConsentKind, type ConsentRecord, type ExemplarSource, type MeExport } from '@gsat/shared';
@@ -22,6 +23,7 @@ import { USER_COLUMNS, type UserRow } from '../auth/session';
 import { chatModeOf, chatSubjectOf } from '../chat/repo';
 import { visibleTitle } from '../exemplars/repo';
 import { visibleExemplarPrompt, visibleExemplarView } from '../exemplars/visible';
+import { exportFoundationStatements, toFoundationExport } from '../foundation/repo';
 import { visibleCustomPrompt, type CustomPromptRow } from '../submissions/custom';
 import { nowSeconds } from '../time';
 import { exportTutorStatement, toRecords } from '../tutor/repo';
@@ -42,7 +44,7 @@ interface SubmissionExportRow {
 }
 
 export async function buildExport(db: D1Database, userId: number): Promise<MeExport> {
-  const [users, consents, submissions, gradings, customPrompts, assistCases, assistTurns, assistReports, exemplarSets, tutorRows] = await db.batch([
+  const [users, consents, submissions, gradings, customPrompts, assistCases, assistTurns, assistReports, exemplarSets, tutorRows, foundationSync, foundationSkills] = await db.batch([
     db.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`).bind(userId),
     db.prepare('SELECT kind, version, granted, created_at FROM consents WHERE user_id = ? ORDER BY id').bind(userId),
     db
@@ -95,6 +97,7 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
       )
       .bind(userId),
     exportTutorStatement(db, userId, nowSeconds()),
+    ...exportFoundationStatements(db, userId),
   ]);
   const row = users?.results[0] as UserRow | undefined;
   if (!row) throw new Error('匯出時找不到使用者');
@@ -216,6 +219,7 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
   });
 
   const tutorRecords = toRecords(tutorRows?.results ?? []);
+  const foundation = toFoundationExport(foundationSync?.results ?? [], foundationSkills?.results ?? [], nowSeconds());
 
   return {
     format: 'gsat-export/v1',
@@ -239,5 +243,6 @@ export async function buildExport(db: D1Database, userId: number): Promise<MeExp
     ...(chats.length > 0 ? { chats } : {}),
     ...(exemplars.length > 0 ? { exemplars } : {}),
     ...(tutorRecords.length > 0 ? { tutor: { records: tutorRecords } } : {}),
+    ...(foundation ? { foundation } : {}),
   };
 }

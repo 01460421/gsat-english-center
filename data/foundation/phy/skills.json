@@ -1,0 +1,41 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "phy",
+  "name": "物理",
+  "groups": [
+    { "name": "測量", "skills": [
+      {"id": "f.phy.units", "name": "單位換算、數量級與科學記號", "stage": 1, "source": "calc", "needs": ["f.math.exponents", "f.math.fractions"], "after": []},
+      {"id": "f.phy.dimensions", "name": "用單位檢查式子（因次）", "stage": 2, "source": "table", "needs": ["f.phy.units"], "after": []},
+      {"id": "f.phy.sig-figs", "name": "有效數字的位數與計算", "stage": 2, "source": "calc", "needs": ["f.phy.units"], "after": []},
+      {"id": "f.phy.measure-error", "name": "測量的平均、誤差與修正", "stage": 2, "source": "calc", "needs": ["f.phy.sig-figs"], "after": ["f.math.data-summary"]},
+      {"id": "f.phy.density-pressure", "name": "密度、壓力與浮力", "stage": 2, "source": "calc", "needs": ["f.phy.units", "f.math.ratio"], "after": []}
+    ] },
+    { "name": "運動與向量", "skills": [
+      {"id": "f.phy.motion", "name": "位移、速度與加速度", "stage": 2, "source": "calc", "needs": ["f.phy.units", "f.math.linear-eq"], "after": []},
+      {"id": "f.phy.motion-graph", "name": "讀懂位置圖與速度圖", "stage": 2, "source": "calc", "needs": ["f.phy.motion", "f.math.function-graph"], "after": []},
+      {"id": "f.phy.components", "name": "把斜的向量分解與合成", "stage": 3, "source": "calc", "needs": ["f.math.trig-ratio"], "after": ["f.phy.units"]}
+    ] },
+    { "name": "力與能量", "skills": [
+      {"id": "f.phy.forces", "name": "找出物體受的力與合力", "stage": 2, "source": "calc", "needs": ["f.phy.units"], "after": []},
+      {"id": "f.phy.newton", "name": "用 F = ma 算一條直線上的運動", "stage": 2, "source": "calc", "needs": ["f.phy.forces", "f.phy.motion"], "after": []},
+      {"id": "f.phy.momentum", "name": "動量、衝量與碰撞", "stage": 3, "source": "calc", "needs": ["f.phy.motion"], "after": ["f.phy.newton"]},
+      {"id": "f.phy.work-energy", "name": "功、動能與位能", "stage": 2, "source": "calc", "needs": ["f.phy.forces", "f.phy.motion"], "after": ["f.phy.newton"]},
+      {"id": "f.phy.heat", "name": "溫度、熱量與比熱", "stage": 2, "source": "calc", "needs": ["f.phy.units", "f.math.linear-eq"], "after": []}
+    ] },
+    { "name": "電、波與光", "skills": [
+      {"id": "f.phy.circuit", "name": "電流、電壓、電阻與電功率", "stage": 2, "source": "calc", "needs": ["f.phy.units", "f.math.ratio"], "after": []},
+      {"id": "f.phy.magnetism", "name": "電流的磁效應與電磁感應的方向", "stage": 2, "source": "table", "needs": [], "after": ["f.phy.circuit"]},
+      {"id": "f.phy.waves", "name": "波長、頻率與波速", "stage": 2, "source": "calc", "needs": ["f.phy.units"], "after": []},
+      {"id": "f.phy.doppler", "name": "都卜勒效應", "stage": 2, "source": "calc", "needs": ["f.phy.waves"], "after": []},
+      {"id": "f.phy.light-rays", "name": "光的反射、折射與成像", "stage": 2, "source": "table", "needs": [], "after": ["f.phy.waves"]},
+      {"id": "f.phy.photon", "name": "光子的能量與能階", "stage": 3, "source": "calc", "needs": ["f.phy.waves"], "after": ["f.phy.work-energy"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "運動與力", "kind": "ladder", "optional": false, "stations": ["f.phy.units", "f.phy.motion", "f.phy.newton"], "next_units": ["ns/phy_motion_force", "ph/kinematics", "ph/newton"]},
+    {"name": "能量、電與熱", "kind": "sample", "optional": false, "stations": ["f.phy.heat", "f.phy.circuit", "f.phy.work-energy"], "next_units": ["ns/phy_energy", "ns/phy_em", "ph/circuits"]},
+    {"name": "波、光與流體", "kind": "sample", "optional": false, "stations": ["f.phy.density-pressure", "f.phy.waves", "f.phy.light-rays"], "next_units": ["ns/phy_wave_light", "ph/waves", "ph/optics"]},
+    {"name": "測量與圖", "kind": "sample", "optional": true, "stations": ["f.phy.dimensions", "f.phy.motion-graph", "f.phy.measure-error"], "next_units": ["ph/lab", "ph/kinematics"]},
+    {"name": "向量、動量與光子", "kind": "sample", "optional": true, "stations": ["f.phy.components", "f.phy.momentum", "f.phy.photon"], "next_units": ["ph/newton", "ph/momentum", "ph/modern"]}
+  ]
+}

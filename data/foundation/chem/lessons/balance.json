@@ -1,0 +1,754 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.balance",
+ "version": 1,
+ "goal": "調整係數，讓反應式兩邊每種原子的個數相同",
+ "used_in": "計量題的第一步就是平衡反應式，係數錯了，後面的莫耳數與質量全部跟著錯。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "化學反應只是把原子**重新排列**，原子不會變多，也不會消失。所以箭頭左右兩邊，每一種原子的個數都要相同。這就是平衡反應式的唯一規則。箭頭左邊叫反應物，右邊叫產物。"
+  },
+  {
+   "t": "text",
+   "md": "能改的只有化學式**前面的係數**，不能改右下角的數字。$\\mathrm{2H_2O}$ 是兩個水分子；如果把 $\\mathrm{H_2O}$ 改成 $\\mathrm{H_2O_2}$，就變成雙氧水，是另一種物質了。數原子時，係數要乘上右下角的數字；有括號的，再乘上括號外的數字。"
+  },
+  {
+   "t": "text",
+   "md": "做法：**一**、先平衡只出現在一個反應物和一個產物裡的元素。**二**、單獨由一種元素組成的物質，例如 $\\mathrm{O_2}$，留到最後。**三**、出現分數時，全部乘上同一個數字變成整數。**四**、把每一種原子再數一次。"
+  },
+  {
+   "t": "table",
+   "caption": "數原子：2H₂ + O₂ → 2H₂O",
+   "head": [
+    "原子",
+    "左邊",
+    "右邊"
+   ],
+   "rows": [
+    [
+     "氫",
+     "$2\\times2=4$",
+     "$2\\times2=4$"
+    ],
+    [
+     "氧",
+     "$2$",
+     "$2\\times1=2$"
+    ]
+   ]
+  },
+  {
+   "t": "think",
+   "q": "為什麼 $\\mathrm{O_2}$ 要留到最後才平衡？",
+   "a": "因為改 $\\mathrm{O_2}$ 的係數時，只會改變氧，不會動到其他已經平衡好的原子。如果一開始就調它，後面改別的係數，氧又會亂掉，得重來一次。"
+  },
+  {
+   "t": "text",
+   "md": "反應前後**原子個數**一定相同，但**分子個數**不一定相同。上面的例子，左邊有三個分子，右邊只有兩個分子。所以檢查的時候要數原子，不要數分子，一種一種數完再打勾。"
+  }
+ ],
+ "example": {
+  "problem": "平衡丙烷燃燒的反應式：$\\mathrm{C_3H_8+O_2\\rightarrow CO_2+H_2O}$。",
+  "steps": [
+   {
+    "do": "碳：左邊 $3$ 個，所以 $\\mathrm{CO_2}$ 的係數是 $3$",
+    "why": "碳只出現在一個反應物和一個產物裡，先做。"
+   },
+   {
+    "do": "氫：左邊 $8$ 個，每個水有 $2$ 個",
+    "show": {
+     "l": "8/2",
+     "op": "=",
+     "r": "4"
+    },
+    "why": "係數乘右下角，才是原子的個數。"
+   },
+   {
+    "do": "氧：右邊一共有幾個？",
+    "show": {
+     "l": "3*2+4*1",
+     "op": "=",
+     "r": "10",
+     "unit": "\\mathrm{\\text{個}}"
+    },
+    "why": "兩種產物都有氧，要相加。"
+   },
+   {
+    "do": "$\\mathrm{O_2}$ 每個分子有 $2$ 個氧",
+    "show": {
+     "l": "10/2",
+     "op": "=",
+     "r": "5"
+    },
+    "why": "最後才調 $\\mathrm{O_2}$，不會影響碳和氫。"
+   }
+  ],
+  "answer": "$\\mathrm{C_3H_8+5O_2\\rightarrow 3CO_2+4H_2O}$",
+  "check": "碳 $3$ 和 $3$，氫 $8$ 和 $8$，氧 $10$ 和 $6+4=10$，兩邊都相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{N_2+H_2\\rightarrow NH_3}$：左邊有 $2$ 個氮",
+    "why": "先平衡氮。"
+   },
+   {
+    "do": "所以 $\\mathrm{NH_3}$ 的係數是 $2$，右邊有 $6$ 個氫",
+    "show": {
+     "l": "2*3",
+     "op": "=",
+     "r": "6",
+     "unit": "\\mathrm{\\text{個}}"
+    },
+    "why": "每個 $\\mathrm{NH_3}$ 有 $3$ 個氫。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "coefficient",
+   "stem": "$\\mathrm{H_2}$ 的係數是多少？",
+   "hints": [
+    "右邊一共有幾個氫原子？",
+    "一個 $\\mathrm{H_2}$ 提供幾個氫？",
+    "用除法算需要幾個分子。"
+   ],
+   "steps": [
+    {
+     "do": "$6$ 個氫，每個分子提供 $2$ 個",
+     "show": {
+      "l": "6/2",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "係數代表分子的個數。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "6",
+     "note": "這是氫原子的個數，每個 $\\mathrm{H_2}$ 有 $2$ 個。",
+     "mistake": "concept"
+    },
+    {
+     "value": "2",
+     "note": "這是右下角的數字，或 $\\mathrm{NH_3}$ 的係數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "1",
+     "note": "右邊有 $6$ 個氫，一個 $\\mathrm{H_2}$ 不夠。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "把 $\\mathrm{H_2+O_2\\rightarrow H_2O}$ 改成 $\\mathrm{H_2+O_2\\rightarrow H_2O_2}$，兩邊就平衡了。",
+   "where": "只想讓數字相等，忘了化學式代表特定的物質。",
+   "right": "右下角的數字不能改。只能調係數，寫成 $\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$。",
+   "mistake": "concept",
+   "skill": "f.chem.formula"
+  },
+  {
+   "wrong": "$\\mathrm{3Ca(OH)_2}$ 有 $2$ 個氧。",
+   "where": "係數和括號外的數字只看了一個。",
+   "right": "兩個都要乘：$3\\times2=6$ 個氧。",
+   "mistake": "calculation",
+   "skill": "f.chem.formula"
+  },
+  {
+   "wrong": "右邊的氧只數了 $\\mathrm{CO_2}$ 裡的。",
+   "where": "數到一個含氧的產物就停下來。",
+   "right": "同一種原子可能出現在好幾個產物裡，要全部加起來。",
+   "mistake": "careless"
+  }
+ ],
+ "recall": "只動係數，不動右下角；單獨的元素最後調；調完每種原子再數一次。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "coefficient",
+   "stem": "$\\mathrm{Mg+O_2\\rightarrow MgO}$ 平衡成最簡整數後，$\\mathrm{Mg}$ 的係數是多少？",
+   "hints": [
+    "左邊的 $\\mathrm{O_2}$ 有幾個氧？",
+    "所以右邊需要幾個 $\\mathrm{MgO}$？",
+    "右邊有幾個鎂，左邊就要幾個。"
+   ],
+   "steps": [
+    {
+     "do": "$2$ 個氧，需要 $2$ 個 $\\mathrm{MgO}$",
+     "show": {
+      "l": "2/1",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "每個 $\\mathrm{MgO}$ 只有一個氧。"
+    },
+    {
+     "do": "右邊有 $2$ 個鎂，所以左邊的係數",
+     "show": {
+      "l": "2*1",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "每個 $\\mathrm{Mg}$ 提供一個鎂。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "1",
+     "note": "左邊有 $2$ 個氧，右邊要兩個 $\\mathrm{MgO}$，鎂也要跟著變。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4",
+     "note": "兩邊還可以同除以 $2$，不是最簡整數。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "count-side",
+   "stem": "$\\mathrm{2Al_2O_3}$ 一共有幾個氧原子？",
+   "hints": [
+    "一個 $\\mathrm{Al_2O_3}$ 有幾個氧？",
+    "前面的 $2$ 表示有兩個這樣的式子。",
+    "兩個數字要相乘。"
+   ],
+   "steps": [
+    {
+     "do": "係數乘右下角的數字",
+     "show": {
+      "l": "2*3",
+      "op": "=",
+      "r": "6",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "每個式子有 $3$ 個氧，一共兩個式子。"
+    }
+   ],
+   "seconds": 20,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "5",
+     "note": "用加的了。係數和右下角的數字要相乘。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "3",
+     "note": "忘了乘上前面的係數。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4",
+     "note": "這是鋁的個數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "coefficient",
+   "stem": "$\\mathrm{Fe_2O_3+CO\\rightarrow Fe+CO_2}$ 平衡成最簡整數後，$\\mathrm{CO}$ 的係數是多少？",
+   "hints": [
+    "一個 $\\mathrm{CO}$ 變成 $\\mathrm{CO_2}$，多了幾個氧？",
+    "這些氧從哪裡來？",
+    "$\\mathrm{Fe_2O_3}$ 有 $3$ 個氧要被帶走。"
+   ],
+   "steps": [
+    {
+     "do": "每個 $\\mathrm{CO}$ 變成 $\\mathrm{CO_2}$ 時，帶走一個氧",
+     "show": {
+      "l": "2-1",
+      "op": "=",
+      "r": "1",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "碳的個數兩邊相同，所以 $\\mathrm{CO}$ 和 $\\mathrm{CO_2}$ 的係數一樣。"
+    },
+    {
+     "do": "$\\mathrm{Fe_2O_3}$ 的 $3$ 個氧全部被帶走",
+     "show": {
+      "l": "3/1",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "一個氧要一個 $\\mathrm{CO}$。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "1",
+     "note": "每個 $\\mathrm{CO}$ 只能帶走一個氧，$\\mathrm{Fe_2O_3}$ 有 $3$ 個氧。",
+     "mistake": "concept"
+    },
+    {
+     "value": "2",
+     "note": "這是 $\\mathrm{Fe}$ 的係數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "可以再約成最簡整數。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "combustion",
+   "stem": "甲醇燃燒：$\\mathrm{CH_3OH+O_2\\rightarrow CO_2+H_2O}$。平衡成最簡整數後，$\\mathrm{O_2}$ 的係數是多少？",
+   "hints": [
+    "先用一個甲醇做：碳有 $1$ 個，氫有 $4$ 個。",
+    "右邊的氧有 $2+2=4$ 個，其中一個由甲醇提供。",
+    "$\\mathrm{O_2}$ 的係數出現分數時，全部乘以 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "一個甲醇：右邊有一個 $\\mathrm{CO_2}$、兩個 $\\mathrm{H_2O}$，共 $4$ 個氧",
+     "show": {
+      "l": "1*2+2*1",
+      "op": "=",
+      "r": "4",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "先平衡碳和氫。"
+    },
+    {
+     "do": "甲醇已有一個氧，剩下的由 $\\mathrm{O_2}$ 提供",
+     "show": {
+      "l": "(4-1)/2",
+      "op": "=",
+      "r": "1.5"
+     },
+     "why": "每個 $\\mathrm{O_2}$ 有 $2$ 個氧。"
+    },
+    {
+     "do": "全部乘以 $2$，化成整數",
+     "show": {
+      "l": "1.5*2",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "最簡整數是 $\\mathrm{2CH_3OH+3O_2\\rightarrow 2CO_2+4H_2O}$。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "1.5",
+     "note": "還沒化成整數，全部要乘 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4",
+     "note": "忘了甲醇本身也有氧。",
+     "mistake": "misread"
+    },
+    {
+     "value": "2",
+     "note": "這是甲醇或 $\\mathrm{CO_2}$ 的係數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "judge",
+   "stem": "下列哪一個反應式已經**平衡**？",
+   "hints": [
+    "每個選項都數鉀、氯、氧三種。",
+    "先數最容易不平衡的氧。",
+    "左邊 $\\mathrm{2KClO_3}$ 有 $6$ 個氧，右邊要幾個 $\\mathrm{O_2}$？"
+   ],
+   "steps": [
+    {
+     "do": "左邊的氧",
+     "show": {
+      "l": "2*3",
+      "op": "=",
+      "r": "6",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "係數乘右下角。"
+    },
+    {
+     "do": "右邊要有 $6$ 個氧，也就是 $\\mathrm{3O_2}$；鉀、氯都要是 $2$ 個",
+     "why": "每種原子都相同才算平衡。"
+    },
+    {
+     "do": "符合的是 $\\mathrm{2KClO_3\\rightarrow 2KCl+3O_2}$",
+     "why": "這是實驗室製氧的反應之一。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{KClO_3\\rightarrow KCl+O_2}$",
+     "note": "左邊 $3$ 個氧，右邊只有 $2$ 個。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{2KClO_3\\rightarrow 2KCl+3O_2}$",
+     "note": "鉀 $2$、氯 $2$、氧 $6$，兩邊相同。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{2KClO_3\\rightarrow KCl+3O_2}$",
+     "note": "鉀和氯左邊各 $2$ 個，右邊各 $1$ 個。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{2KClO_3\\rightarrow 2KCl+2O_2}$",
+     "note": "左邊 $6$ 個氧，右邊 $4$ 個。",
+     "mistake": "calculation"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "sum",
+   "stem": "$\\mathrm{Al+HCl\\rightarrow AlCl_3+H_2}$ 平衡成最簡整數後，所有係數的**總和**是多少？",
+   "hints": [
+    "先用一個 $\\mathrm{Al}$ 做，$\\mathrm{HCl}$ 要幾個？",
+    "氫有 $3$ 個，$\\mathrm{H_2}$ 會出現分數。",
+    "全部乘 $2$ 之後，四個係數都要加，係數 $1$ 也不能漏。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{AlCl_3}$ 有 $3$ 個氯，要 $\\mathrm{3HCl}$，可生成 $1.5$ 個 $\\mathrm{H_2}$",
+     "show": {
+      "l": "3/2",
+      "op": "=",
+      "r": "1.5"
+     },
+     "why": "先讓氯平衡，再看氫。"
+    },
+    {
+     "do": "全部乘以 $2$：$\\mathrm{2Al+6HCl\\rightarrow 2AlCl_3+3H_2}$",
+     "show": {
+      "l": "1.5*2",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "係數要是整數。"
+    },
+    {
+     "do": "四個係數相加",
+     "show": {
+      "l": "2+6+2+3",
+      "op": "=",
+      "r": "13"
+     },
+     "why": "反應物和產物都算。"
+    }
+   ],
+   "seconds": 75,
+   "answer": "13",
+   "traps": [
+    {
+     "value": "6.5",
+     "note": "還沒有化成整數，全部要乘 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "8",
+     "note": "只加了左邊的係數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "5",
+     "note": "只加了右邊的係數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "unknown",
+   "stem": "$\\mathrm{X+5O_2\\rightarrow 3CO_2+4H_2O}$ 已經平衡。X 的一個分子裡，一共有幾個原子？",
+   "hints": [
+    "右邊有幾個碳、幾個氫、幾個氧？",
+    "左邊的 $\\mathrm{5O_2}$ 提供了幾個氧？",
+    "右邊減掉 $\\mathrm{O_2}$ 提供的，就是 X 裡的。"
+   ],
+   "steps": [
+    {
+     "do": "右邊：碳 $3$ 個、氫 $8$ 個、氧 $10$ 個",
+     "show": {
+      "l": "3*2+4*1",
+      "op": "=",
+      "r": "10",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "係數乘右下角。"
+    },
+    {
+     "do": "$\\mathrm{5O_2}$ 提供的氧剛好是 $10$ 個，X 沒有氧",
+     "show": {
+      "l": "10-5*2",
+      "op": "=",
+      "r": "0",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "兩邊的氧要相同。"
+    },
+    {
+     "do": "X 有 $3$ 個碳和 $8$ 個氫，是 $\\mathrm{C_3H_8}$",
+     "show": {
+      "l": "3+8",
+      "op": "=",
+      "r": "11",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "碳和氫都來自 X。"
+    }
+   ],
+   "seconds": 80,
+   "answer": "11",
+   "traps": [
+    {
+     "value": "8",
+     "note": "只算了氫，還有碳。",
+     "mistake": "misread"
+    },
+    {
+     "value": "21",
+     "note": "把右邊所有的原子都算給 X 了，要扣掉氧。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "只算了碳。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "coefficient",
+   "stem": "$\\mathrm{NH_3+O_2\\rightarrow NO+H_2O}$ 平衡成最簡整數後，$\\mathrm{O_2}$ 的係數是多少？",
+   "hints": [
+    "氫：左邊每個 $\\mathrm{NH_3}$ 有 $3$ 個，右邊每個水有 $2$ 個，先湊相同。",
+    "$\\mathrm{2NH_3}$ 配 $\\mathrm{3H_2O}$，氮再配 $\\mathrm{2NO}$。",
+    "數右邊的氧，除以 $2$；有分數就全部乘 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{2NH_3}$ 有 $6$ 個氫，生成 $\\mathrm{3H_2O}$ 和 $\\mathrm{2NO}$",
+     "show": {
+      "l": "2*3",
+      "op": "=",
+      "r": "3*2"
+     },
+     "why": "氫湊到 $6$，氮湊到 $2$。"
+    },
+    {
+     "do": "右邊的氧除以 $2$",
+     "show": {
+      "l": "(2+3)/2",
+      "op": "=",
+      "r": "2.5"
+     },
+     "why": "一個 $\\mathrm{O_2}$ 有兩個氧。"
+    },
+    {
+     "do": "全部乘以 $2$：$\\mathrm{4NH_3+5O_2\\rightarrow 4NO+6H_2O}$",
+     "show": {
+      "l": "2.5*2",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "化成整數。"
+    }
+   ],
+   "seconds": 80,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "2.5",
+     "note": "還沒有化成整數。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4",
+     "note": "這是 $\\mathrm{NH_3}$ 的係數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "10",
+     "note": "這是氧原子的個數，每個 $\\mathrm{O_2}$ 有兩個。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "coefficient",
+   "stem": "$\\mathrm{Na+H_2O\\rightarrow NaOH+H_2}$ 平衡成最簡整數後，$\\mathrm{H_2O}$ 的係數是多少？",
+   "hints": [
+    "先試係數都是 $1$，數兩邊的氫。",
+    "右邊 $\\mathrm{NaOH}$ 有一個氫、$\\mathrm{H_2}$ 有兩個，是奇數。",
+    "讓 $\\mathrm{NaOH}$ 的係數變成 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{2NaOH}$ 有 $2$ 個氫，加上 $\\mathrm{H_2}$ 的 $2$ 個",
+     "show": {
+      "l": "2*1+2",
+      "op": "=",
+      "r": "4",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "這樣右邊的氫是偶數。"
+    },
+    {
+     "do": "每個 $\\mathrm{H_2O}$ 有 $2$ 個氫",
+     "show": {
+      "l": "4/2",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "反應式是 $\\mathrm{2Na+2H_2O\\rightarrow 2NaOH+H_2}$。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "2",
+   "traps": [
+    {
+     "value": "1",
+     "note": "左邊 $2$ 個氫，右邊有 $3$ 個，還沒有平衡。",
+     "mistake": "careless"
+    },
+    {
+     "value": "4",
+     "note": "可以再約成最簡整數。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "右邊的氫是 $2+2=4$ 個，不是 $6$ 個。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "combustion",
+   "stem": "丁烷燃燒：$\\mathrm{C_4H_{10}+O_2\\rightarrow CO_2+H_2O}$。平衡成最簡整數後，$\\mathrm{O_2}$ 的係數是多少？",
+   "hints": [
+    "先用一個丁烷：碳 $4$ 個、氫 $10$ 個，各生成多少？",
+    "把右邊的氧全部加起來。",
+    "除以 $2$ 得到分數時，全部乘以 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "一個丁烷生成 $\\mathrm{4CO_2}$ 和 $\\mathrm{5H_2O}$，右邊的氧",
+     "show": {
+      "l": "4*2+5*1",
+      "op": "=",
+      "r": "13",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "先平衡碳和氫。"
+    },
+    {
+     "do": "每個 $\\mathrm{O_2}$ 有 $2$ 個氧",
+     "show": {
+      "l": "13/2",
+      "op": "=",
+      "r": "6.5"
+     },
+     "why": "出現分數。"
+    },
+    {
+     "do": "全部乘以 $2$",
+     "show": {
+      "l": "6.5*2",
+      "op": "=",
+      "r": "13"
+     },
+     "why": "反應式是 $\\mathrm{2C_4H_{10}+13O_2\\rightarrow 8CO_2+10H_2O}$。"
+    }
+   ],
+   "seconds": 70,
+   "answer": "13",
+   "traps": [
+    {
+     "value": "6.5",
+     "note": "還沒有化成整數，全部要乘 $2$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "26",
+     "note": "這是氧原子的個數，每個 $\\mathrm{O_2}$ 有 $2$ 個。",
+     "mistake": "concept"
+    },
+    {
+     "value": "9",
+     "note": "$\\mathrm{CO_2}$ 裡每個有 $2$ 個氧，只算了一個。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "coefficient",
+  "combustion"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "3b45e88c27d6b81e"
+ }
+}

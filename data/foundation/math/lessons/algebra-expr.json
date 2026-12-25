@@ -1,0 +1,757 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.algebra-expr",
+ "version": 1,
+ "goal": "合併同類項，並正確打開括號",
+ "used_in": "解方程式、配方、因式分解、向量內積，第一步都是把式子整理好。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "字母代表一個還不知道的數。$3x$ 是「$3$ 個 $x$」，所以 $3x+5x$ 就是 $8$ 個 $x$。但 $3x$ 和 $5x^2$ 不能合併，因為 $x$ 和 $x^2$ 是不同的東西，就像 $3$ 公尺加 $5$ 平方公尺沒有意義。**字母和次方都一樣**，才叫做同類項。\n\n合併時，只算前面的數，字母和次方照抄。移動一項時，要連它前面的正負號一起帶走。"
+  },
+  {
+   "t": "text",
+   "md": "括號外面乘一個數，裡面**每一項**都要乘到。想成一個長方形：高是 $4$，寬分成 $x$ 和 $3$ 兩段，全部的面積就是 $4x$ 加 $12$，少算哪一段都不對。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "4*(x+3)",
+    "op": "=",
+    "r": "4*x+12",
+    "identity": true
+   },
+   "md": "這個等式不管 $x$ 是多少都成立，叫做展開。\n\n反過來看，$4x+12$ 也可以寫回 $4(x+3)$，兩種寫法說的是同一個數。"
+  },
+  {
+   "t": "text",
+   "md": "括號前面是減號時，想成乘上 $-1$，所以裡面每一項都要變號。$5-(2x-3)$ 是減去一整包東西，這一包裡面有「$-3$」，減掉它等於加 $3$，結果是 $5-2x+3$。\n\n兩個括號相乘時，第一個括號的每一項，都要和第二個括號的每一項乘一次。兩項乘兩項，會有四個乘積，寫完再合併。數一數有沒有四個，就知道漏了沒有。"
+  },
+  {
+   "t": "think",
+   "q": "要怎麼很快知道自己展開得對不對？",
+   "a": "隨便選一個好算的數代進去，例如 $x=1$，看原來的式子和展開後的式子值一不一樣。不一樣就一定錯了。不要選 $0$，因為很多項會一起消失，看不出錯誤。"
+  }
+ ],
+ "example": {
+  "problem": "化簡 $3(2x-5)-2(x-4)$。",
+  "steps": [
+   {
+    "do": "打開第一個括號",
+    "show": {
+     "l": "3*(2*x-5)",
+     "op": "=",
+     "r": "6*x-15",
+     "identity": true
+    },
+    "why": "$3$ 乘到 $2x$，也乘到 $-5$。"
+   },
+   {
+    "do": "打開第二個括號，乘的是 $-2$",
+    "show": {
+     "l": "-2*(x-4)",
+     "op": "=",
+     "r": "-2*x+8",
+     "identity": true
+    },
+    "why": "減號要一起乘進去，$-2$ 乘 $-4$ 是 $+8$。",
+    "skill": "f.math.integers"
+   },
+   {
+    "do": "合併同類項",
+    "show": {
+     "l": "6*x-15-2*x+8",
+     "op": "=",
+     "r": "4*x-7",
+     "identity": true
+    },
+    "why": "$x$ 和 $x$ 合，數字和數字合。"
+   }
+  ],
+  "answer": "$4x-7$",
+  "check": "代 $x=1$：原式是 $3\\times(-3)-2\\times(-3)=-3$，答案是 $4-7=-3$，一樣。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目是 $(x+2)(x-5)$。用 $x$ 去乘第二個括號",
+    "show": {
+     "l": "x*(x-5)",
+     "op": "=",
+     "r": "x^2-5*x",
+     "identity": true
+    }
+   },
+   {
+    "do": "再用 $2$ 去乘第二個括號",
+    "show": {
+     "l": "2*(x-5)",
+     "op": "=",
+     "r": "2*x-10",
+     "identity": true
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "expand",
+   "stem": "接著合併：$x^2-5x+2x-10=x^2+kx-10$，$k$ 是多少？",
+   "hints": [
+    "哪兩項是同類項？",
+    "把 $-5x$ 和 $2x$ 合併。",
+    "算 $-5$ 加 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "合併同類項",
+     "show": {
+      "l": "-5*x+2*x",
+      "op": "=",
+      "r": "-3*x",
+      "identity": true
+     },
+     "why": "只算前面的數。"
+    },
+    {
+     "do": "所以 $k$ 是 $-3$",
+     "show": {
+      "l": "-5+2",
+      "op": "=",
+      "r": "-3"
+     },
+     "why": "往左 $5$ 步、往右 $2$ 步。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 20,
+   "answer": "-3",
+   "traps": [
+    {
+     "value": "-7",
+     "note": "第二項是加 $2x$，不是減。",
+     "mistake": "misread"
+    },
+    {
+     "value": "3",
+     "note": "往左的比較多，所以是負的。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "-10",
+     "note": "這是常數項，不是 $x$ 前面的數。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$5-(2x-3)=5-2x-3$",
+   "where": "只幫第一項變號，後面的 $-3$ 照抄。減號管的是整個括號。",
+   "right": "$5-2x+3=8-2x$。",
+   "mistake": "concept",
+   "skill": "f.math.integers"
+  },
+  {
+   "wrong": "$3x+2x^2=5x^3$",
+   "where": "看到字母一樣就加起來，連次方也加了。加法只有同類項才能合併，次方不會變。",
+   "right": "$x$ 和 $x^2$ 不是同類項，就寫 $2x^2+3x$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$(x+3)(x+4)=x^2+12$",
+   "where": "只乘了「頭和頭、尾和尾」，漏掉中間兩個乘積。",
+   "right": "$x^2+4x+3x+12=x^2+7x+12$。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "字母和次方都一樣才能合併。括號外的數和減號，要乘到裡面每一項；代 $x=1$ 檢查。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "combine",
+   "stem": "$7a-2b-3a+5b$ 化簡後是哪一個？",
+   "hints": [
+    "先圈出 $a$ 的項，再圈出 $b$ 的項。",
+    "每一項連前面的正負號一起看。",
+    "$a$ 前面算 $7-3$，$b$ 前面算 $-2+5$。"
+   ],
+   "steps": [
+    {
+     "do": "先合併 $a$",
+     "show": {
+      "l": "7*a-3*a",
+      "op": "=",
+      "r": "4*a",
+      "identity": true
+     },
+     "why": "同類項只算前面的數。"
+    },
+    {
+     "do": "再合併 $b$",
+     "show": {
+      "l": "-2*b+5*b",
+      "op": "=",
+      "r": "3*b",
+      "identity": true
+     },
+     "why": "正負號要一起帶走。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "合起來是 $4a+3b$",
+     "show": {
+      "l": "7*a-2*b-3*a+5*b",
+      "op": "=",
+      "r": "4*a+3*b",
+      "identity": true
+     },
+     "why": "$a$ 和 $b$ 不同類，到這裡就停。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$4a+3b$",
+     "note": "$a$ 是 $7-3$，$b$ 是 $-2+5$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$4a-7b$",
+     "note": "$5b$ 前面是加號，$-2+5$ 是 $3$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "C",
+     "text": "$10a+3b$",
+     "note": "$3a$ 前面是減號，要一起帶走。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$7ab$",
+     "note": "$a$ 和 $b$ 是不同的字母，不能合併。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "expand",
+   "stem": "$-3(x-4)$ 展開後是哪一個？",
+   "hints": [
+    "外面的數要乘到每一項。",
+    "外面的數是 $-3$，負號也要一起乘。",
+    "第二項是 $-3$ 乘 $-4$，想想正負號。"
+   ],
+   "steps": [
+    {
+     "do": "每一項都乘 $-3$，得到 $-3x+12$",
+     "show": {
+      "l": "-3*(x-4)",
+      "op": "=",
+      "r": "-3*x+12",
+      "identity": true
+     },
+     "why": "兩個負數相乘是正的。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$-3x-12$",
+     "note": "$-3$ 乘 $-4$ 是正的 $12$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "B",
+     "text": "$-3x-4$",
+     "note": "後面那一項忘了乘。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$-3x+12$",
+     "note": "$-3$ 乘 $x$，也乘 $-4$，負負得正。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$3x+12$",
+     "note": "$-3$ 乘 $x$ 是負的。",
+     "mistake": "careless",
+     "skill": "f.math.integers"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "combine",
+   "stem": "$4(x+2)+3(x-1)$ 化簡成 $7x+k$，$k$ 是多少？",
+   "hints": [
+    "先打開兩個括號。",
+    "常數項有兩個，從兩個括號各來一個。",
+    "常數項是 $4\\times2$ 和 $3\\times(-1)$。"
+   ],
+   "steps": [
+    {
+     "do": "打開括號",
+     "show": {
+      "l": "4*(x+2)+3*(x-1)",
+      "op": "=",
+      "r": "4*x+8+3*x-3",
+      "identity": true
+     },
+     "why": "外面的數乘到每一項。"
+    },
+    {
+     "do": "常數項合併，$k$ 是 $5$",
+     "show": {
+      "l": "8-3",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "只有數字和數字能合併。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "1",
+     "note": "$2$ 和 $-1$ 沒有乘到外面的數。",
+     "mistake": "concept"
+    },
+    {
+     "value": "11",
+     "note": "第二個括號裡是減 $1$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "7",
+     "note": "第二個括號外的 $3$ 沒有乘到 $-1$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-step",
+   "stem": "小安化簡 $2(3x-1)-4(x-2)$，寫了下面四行。**第一個**出錯的是哪一行？\n\n- 第一行：$6x-2-4(x-2)$\n- 第二行：$6x-2-4x-8$\n- 第三行：$2x-10$\n- 第四行：$2(x-5)$",
+   "hints": [
+    "一行一行比，每一行只改了一個地方。",
+    "注意第二個括號前面是 $-4$。",
+    "$-4$ 乘上 $-2$，正負號是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "檢查第二個括號",
+     "show": {
+      "l": "-4*(x-2)",
+      "op": "=",
+      "r": "-4*x+8",
+      "identity": true
+     },
+     "why": "減號要一起乘進去。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "第二行寫成 $-8$，所以第一個出錯的是第二行",
+     "show": {
+      "l": "2*(3*x-1)-4*(x-2)",
+      "op": "=",
+      "r": "2*x+6",
+      "identity": true
+     },
+     "why": "正確的結果是 $2x+6$。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "第一行",
+     "note": "第一個括號打開得沒錯。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "第二行",
+     "note": "$-4$ 乘 $-2$ 應該是 $+8$。",
+     "mistake": null,
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "C",
+     "text": "第三行",
+     "note": "這一行合併得沒錯，錯是上一行帶來的。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "第四行",
+     "note": "提出 $2$ 是對的，錯在更前面。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "expand",
+   "stem": "$(2x-3)(x+4)=2x^2+kx-12$，$k$ 是多少？",
+   "hints": [
+    "一共有四個乘積，哪兩個會有 $x$？",
+    "$2x$ 乘 $4$，還有 $-3$ 乘 $x$。",
+    "把 $8x$ 和 $-3x$ 合併。"
+   ],
+   "steps": [
+    {
+     "do": "有 $x$ 的兩個乘積",
+     "show": {
+      "l": "2*x*4+(-3)*x",
+      "op": "=",
+      "r": "8*x-3*x",
+      "identity": true
+     },
+     "why": "外側兩項相乘，內側兩項相乘。"
+    },
+    {
+     "do": "合併，$k$ 是 $5$",
+     "show": {
+      "l": "8-3",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "只算前面的數。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "11",
+     "note": "內側是 $-3$ 乘 $x$，要減。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "1",
+     "note": "外側是 $2x$ 乘 $4$，$2$ 不能漏掉。",
+     "mistake": "careless"
+    },
+    {
+     "value": "8",
+     "note": "還有內側的 $-3x$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "evaluate-smart",
+   "stem": "$a+b=7$ 時，$5a-2(a-3)+3b$ 的值是多少？",
+   "hints": [
+    "$a$、$b$ 各是多少不知道，也不用知道。",
+    "先打開括號、合併同類項。",
+    "整理後是 $3a+3b+6$，看看能不能用上 $a+b$。"
+   ],
+   "steps": [
+    {
+     "do": "打開括號並合併",
+     "show": {
+      "l": "5*a-2*(a-3)+3*b",
+      "op": "=",
+      "r": "3*a+3*b+6",
+      "identity": true
+     },
+     "why": "$-2$ 乘 $-3$ 是 $+6$。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "前兩項提出 $3$",
+     "show": {
+      "l": "3*a+3*b+6",
+      "op": "=",
+      "r": "3*(a+b)+6",
+      "identity": true
+     },
+     "why": "這樣就能用到題目給的 $a+b$。"
+    },
+    {
+     "do": "代入，得到 $27$",
+     "show": {
+      "l": "3*7+6",
+      "op": "=",
+      "r": "27"
+     },
+     "why": "把 $a+b$ 整塊換成 $7$。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "27",
+   "traps": [
+    {
+     "value": "15",
+     "note": "$-2$ 乘 $-3$ 是加 $6$，不是減。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "21",
+     "note": "後面的 $6$ 忘了加。",
+     "mistake": "careless"
+    },
+    {
+     "value": "13",
+     "note": "$a+b$ 前面還有 $3$ 倍。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "expand",
+   "stem": "$(x+2)(x^2-3x+k)$ 展開後，沒有 $x$ 的一次項。$k$ 是多少？",
+   "hints": [
+    "哪些乘積會得到 $x$ 的一次項？",
+    "$x$ 乘 $k$，還有 $2$ 乘 $-3x$。",
+    "一次項前面的數是 $k-6$，它要等於 $0$。"
+   ],
+   "steps": [
+    {
+     "do": "找出一次項",
+     "show": {
+      "l": "x*k+2*(-3*x)",
+      "op": "=",
+      "r": "(k-6)*x",
+      "identity": true
+     },
+     "why": "其他的乘積次方不同，不用管。"
+    },
+    {
+     "do": "前面的數要是 $0$",
+     "show": {
+      "l": "k-6",
+      "op": "=",
+      "r": "0",
+      "at": {
+       "k": "6"
+      }
+     },
+     "why": "「沒有這一項」就是係數等於 $0$。"
+    },
+    {
+     "do": "$k$ 是 $6$",
+     "show": {
+      "l": "k",
+      "op": "=",
+      "r": "6",
+      "at": {
+       "k": "6"
+      },
+      "iff": {
+       "l": "k-6",
+       "op": "=",
+       "r": "0"
+      }
+     },
+     "why": "兩邊都加 $6$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 80,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "-6",
+     "note": "一次項是 $k-6$，移項時要變號。",
+     "mistake": "calculation",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "value": "3",
+     "note": "$-3x$ 還要乘上 $2$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "0",
+     "note": "$k$ 是 $0$ 的話，還剩下 $-6x$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "model-expand",
+   "stem": "長方形花圃的長是 $x+6$，寬是 $x$（單位都是公尺）。長和寬各增加 $2$ 公尺後，面積**增加**了多少平方公尺？",
+   "hints": [
+    "先寫出新的長和新的寬。",
+    "新的長是 $x+8$，新的寬是 $x+2$。",
+    "增加的是「新面積減舊面積」，兩個都展開再相減。"
+   ],
+   "steps": [
+    {
+     "do": "新的面積",
+     "show": {
+      "l": "(x+8)*(x+2)",
+      "op": "=",
+      "r": "x^2+10*x+16",
+      "identity": true
+     },
+     "why": "長和寬都多了 $2$。"
+    },
+    {
+     "do": "減去舊的面積，得到 $4x+16$",
+     "show": {
+      "l": "(x+8)*(x+2)-x*(x+6)",
+      "op": "=",
+      "r": "4*x+16",
+      "identity": true
+     },
+     "why": "$x^2$ 抵消，剩下多出來的部分。"
+    }
+   ],
+   "seconds": 80,
+   "options": [
+    {
+     "key": "A",
+     "text": "$4$",
+     "note": "只算了角落的小正方形，兩邊的長條沒有算到。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$4x+16$",
+     "note": "新面積 $(x+8)(x+2)$ 減去舊面積 $x(x+6)$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$4x+12$",
+     "note": "展開 $(x+8)(x+2)$ 時，常數項是 $16$。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "D",
+     "text": "$x^2+10x+16$",
+     "note": "這是新的面積，題目問增加了多少。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 9,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "expand",
+   "stem": "$(x-5)^2-(x-3)(x+3)$ 化簡後是 $ax+b$，$b$ 是多少？",
+   "hints": [
+    "$b$ 是常數項，把兩塊的常數項找出來。",
+    "$(x-5)^2$ 的常數項是 $25$。",
+    "後面那一塊的常數項是 $-9$，前面又有減號。"
+   ],
+   "steps": [
+    {
+     "do": "第一塊展開",
+     "show": {
+      "l": "(x-5)^2",
+      "op": "=",
+      "r": "x^2-10*x+25",
+      "identity": true
+     },
+     "why": "自己乘自己，四個乘積。"
+    },
+    {
+     "do": "第二塊展開",
+     "show": {
+      "l": "(x-3)*(x+3)",
+      "op": "=",
+      "r": "x^2-9",
+      "identity": true
+     },
+     "why": "中間兩項抵消。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "常數項相減，$b$ 是 $34$",
+     "show": {
+      "l": "25-(-9)",
+      "op": "=",
+      "r": "34"
+     },
+     "why": "減去負數等於加。",
+     "skill": "f.math.integers"
+    }
+   ],
+   "seconds": 60,
+   "answer": "34",
+   "traps": [
+    {
+     "value": "16",
+     "note": "減去 $-9$ 要變成加 $9$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "-34",
+     "note": "第一塊的常數項是正的 $25$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "-10",
+     "note": "這是 $x$ 前面的數 $a$。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "combine",
+  "expand"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "71328fbc7c7f685d"
+ }
+}

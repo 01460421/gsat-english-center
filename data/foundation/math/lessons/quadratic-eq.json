@@ -1,0 +1,761 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.quadratic-eq",
+ "version": 1,
+ "goal": "用分解或公式解，解出一元二次方程式",
+ "used_in": "面積、拋物線和 x 軸的交點、三角方程式，都會變成它。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "二次方程式有 $x^2$，不能像一次方程式那樣一直移項，因為 $x^2$ 和 $x$ 沒辦法合併。最好用的想法是這一句：**兩個數相乘等於 $0$，至少有一個是 $0$**。\n\n所以先把全部移到同一邊，讓右邊變成 $0$，再把左邊拆成兩個括號相乘。只要其中一個括號是 $0$，整個就是 $0$，因此通常有兩個解。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "x^2-5*x+6",
+    "op": "=",
+    "r": "(x-2)*(x-3)",
+    "identity": true
+   },
+   "md": "$x^2-5x+6=0$ 變成 $(x-2)(x-3)=0$，所以 $x=2$ 或 $x=3$。要讓 $x-2$ 是 $0$，$x$ 是 $2$，正負號和括號裡相反。\n\n這也提醒我們檢查的方法：把解代回最早的方程式，左右兩邊要一樣。"
+  },
+  {
+   "t": "text",
+   "md": "拆不開的時候，用公式解：$ax^2+bx+c=0$（$a$ 不是 $0$）的解是 $x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$。它是把方程式配方之後得到的，所以什麼時候都能用。先抄出 $a$、$b$、$c$，連正負號一起抄，再代進去。\n\n分母的 $2a$ 要除整個分子，根號前後兩塊都要除。根號能化簡就先化簡，再約分。"
+  },
+  {
+   "t": "text",
+   "md": "公式裡的 $b^2-4ac$ 叫做**判別式**，它在根號裡面，決定有幾個實數解。比 $0$ 大，根號前面一加一減，有兩個不同的解；等於 $0$，加減都一樣，只有一個（兩個相等）；比 $0$ 小，負數不能開根號，沒有實數解。\n\n題目只問「有沒有解」或「有幾個解」時，算到這裡就夠了，不必真的把解求出來。"
+  },
+  {
+   "t": "think",
+   "q": "$x^2=5x$ 可以兩邊除以 $x$，得到 $x=5$ 嗎？",
+   "a": "不行，會弄丟一個解。$x$ 可能是 $0$，而 $0$ 不能拿來除。應該移項成 $x^2-5x=0$，提出 $x$，得到 $x=0$ 或 $x=5$。"
+  }
+ ],
+ "example": {
+  "problem": "解 $2x^2+3x=5$。",
+  "steps": [
+   {
+    "do": "全部移到左邊，讓右邊是 $0$",
+    "show": {
+     "l": "2*x^2+3*x-5",
+     "op": "=",
+     "r": "0",
+     "at": {
+      "x": "1"
+     }
+    },
+    "why": "右邊是 $0$，才能用「相乘等於 $0$」。",
+    "skill": "f.math.linear-eq"
+   },
+   {
+    "do": "因式分解",
+    "show": {
+     "l": "2*x^2+3*x-5",
+     "op": "=",
+     "r": "(2*x+5)*(x-1)",
+     "identity": true
+    },
+    "why": "外側 $-2x$、內側 $5x$，合起來是 $3x$。",
+    "skill": "f.math.factoring"
+   },
+   {
+    "do": "第一個括號等於 $0$",
+    "show": {
+     "l": "2*x+5",
+     "op": "=",
+     "r": "0",
+     "at": {
+      "x": "-5/2"
+     }
+    },
+    "why": "$2x=-5$，除以 $2$。",
+    "skill": "f.math.linear-eq"
+   },
+   {
+    "do": "第二個括號等於 $0$",
+    "show": {
+     "l": "x-1",
+     "op": "=",
+     "r": "0",
+     "at": {
+      "x": "1"
+     }
+    },
+    "why": "兩個括號各給一個解。"
+   }
+  ],
+  "answer": "$x=1$ 或 $x=-\\dfrac{5}{2}$",
+  "check": "代 $x=1$：$2+3=5$。代 $x=-\\dfrac{5}{2}$：$12.5-7.5=5$，都成立。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目是 $x^2-2x-4=0$。$a=1$、$b=-2$、$c=-4$，先算判別式",
+    "show": {
+     "l": "(-2)^2-4*1*(-4)",
+     "op": "=",
+     "r": "20"
+    }
+   },
+   {
+    "do": "開根號並化簡",
+    "show": {
+     "l": "sqrt(20)",
+     "op": "=",
+     "r": "2*sqrt(5)"
+    }
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "formula",
+   "stem": "接著做最後一步：$x=\\dfrac{2\\pm2\\sqrt{5}}{2}$ 化簡是哪一個？",
+   "hints": [
+    "分母的 $2$ 要除整個分子。",
+    "分子有兩項，每一項都要除以 $2$。",
+    "$2$ 除以 $2$，$2\\sqrt{5}$ 也除以 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "兩項都除以 $2$，得到 $1\\pm\\sqrt{5}$",
+     "show": {
+      "l": "(2+2*sqrt(5))/2",
+      "op": "=",
+      "r": "1+sqrt(5)"
+     },
+     "why": "減的那一個也一樣。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$2\\pm\\sqrt{5}$",
+     "note": "分子的第一項也要除以 $2$。",
+     "mistake": "concept",
+     "skill": "f.math.fractions"
+    },
+    {
+     "key": "B",
+     "text": "$1\\pm2\\sqrt{5}$",
+     "note": "第二項也要除以 $2$。",
+     "mistake": "concept",
+     "skill": "f.math.fractions"
+    },
+    {
+     "key": "C",
+     "text": "$1\\pm\\sqrt{5}$",
+     "note": "分子的兩項都除以 $2$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\pm2\\sqrt{5}$",
+     "note": "不能拿第一項的 $2$ 去約掉分母。",
+     "mistake": "concept",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$(x-3)(x+1)=5$，所以 $x-3=5$ 或 $x+1=5$",
+   "where": "把「相乘等於 $0$」的方法用在 $5$ 上。相乘是 $5$ 的組合有無限多種。",
+   "right": "先展開、移項，讓右邊變成 $0$，再分解。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$x^2=16$，所以 $x=4$",
+   "where": "忘了 $-4$ 平方也是 $16$。",
+   "right": "$x=4$ 或 $x=-4$。",
+   "mistake": "careless",
+   "skill": "f.math.radicals"
+  },
+  {
+   "wrong": "$x^2-3x-4=0$ 代公式時，$-b=-3$",
+   "where": "$b$ 是 $-3$，所以 $-b$ 是 $3$。抄係數時漏了負號。",
+   "right": "$x=\\dfrac{3\\pm\\sqrt{9+16}}{2}$，得到 $4$ 和 $-1$。",
+   "mistake": "calculation",
+   "skill": "f.math.integers"
+  }
+ ],
+ "recall": "右邊先變成 $0$；拆得開就拆，讓每個括號等於 $0$；拆不開就用公式解，先看 $b^2-4ac$。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "by-factoring",
+   "stem": "$x^2-3x-10=0$ 的兩個解中，**比較大**的是多少？",
+   "hints": [
+    "找相乘是 $-10$、相加是 $-3$ 的兩個數。",
+    "拆成 $(x-5)(x+2)=0$。",
+    "讓每個括號等於 $0$，再挑比較大的。"
+   ],
+   "steps": [
+    {
+     "do": "因式分解",
+     "show": {
+      "l": "x^2-3*x-10",
+      "op": "=",
+      "r": "(x-5)*(x+2)",
+      "identity": true
+     },
+     "why": "$-5$ 和 $2$：相乘 $-10$，相加 $-3$。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "兩個解是 $5$ 和 $-2$，比較大的是 $5$",
+     "show": {
+      "l": "5^2-3*5-10",
+      "op": "=",
+      "r": "0"
+     },
+     "why": "代回去是 $0$，成立。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "-2",
+     "note": "這是比較小的那一個。",
+     "mistake": "misread"
+    },
+    {
+     "value": "2",
+     "note": "正負號反了。讓 $x+2=0$ 的是 $-2$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "-5",
+     "note": "正負號反了。讓 $x-5=0$ 的是 $5$。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "discriminant",
+   "stem": "$3x^2-4x+1=0$ 的判別式 $b^2-4ac$ 是多少？",
+   "hints": [
+    "先抄出 $a$、$b$、$c$，連正負號一起。",
+    "$a=3$，$b=-4$，$c=1$。",
+    "算 $(-4)^2-4\\times3\\times1$。"
+   ],
+   "steps": [
+    {
+     "do": "代入，得到 $4$",
+     "show": {
+      "l": "(-4)^2-4*3*1",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "負數平方是正的。",
+     "skill": "f.math.order-ops"
+    }
+   ],
+   "seconds": 35,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "28",
+     "note": "後面是減 $4ac$，不是加。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "-28",
+     "note": "$(-4)^2$ 是正的 $16$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "value": "13",
+     "note": "不要漏掉 $4ac$ 的 $4$。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "by-factoring",
+   "stem": "$x^2=7x$ 的解是哪一個？",
+   "hints": [
+    "右邊先變成 $0$。",
+    "$x^2-7x$ 兩項都有 $x$，可以提出來。",
+    "相乘等於 $0$，每個因式都可能是 $0$。"
+   ],
+   "steps": [
+    {
+     "do": "移項並提出 $x$",
+     "show": {
+      "l": "x^2-7*x",
+      "op": "=",
+      "r": "x*(x-7)",
+      "identity": true
+     },
+     "why": "不要直接除以 $x$，它可能是 $0$。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "所以 $x=0$ 或 $x=7$",
+     "show": {
+      "l": "7^2-7*7",
+      "op": "=",
+      "r": "0"
+     },
+     "why": "兩個都代得回去。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "$x=7$",
+     "note": "兩邊除以 $x$，弄丟了 $x=0$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$x=0$ 或 $x=-7$",
+     "note": "讓 $x-7=0$ 的是 $7$。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "C",
+     "text": "$x=7$ 或 $x=-7$",
+     "note": "這是 $x^2=49$ 的解。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "$x=0$ 或 $x=7$",
+     "note": "移項後提出 $x$：$x(x-7)=0$。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "formula",
+   "stem": "$x^2+4x-3=0$ 的解是哪一個？",
+   "hints": [
+    "這個式子拆不開，用公式解或配方。",
+    "判別式是 $4^2-4\\times1\\times(-3)$。",
+    "判別式是 $28$，根號化簡後，兩項都除以 $2$。"
+   ],
+   "steps": [
+    {
+     "do": "判別式",
+     "show": {
+      "l": "4^2-4*1*(-3)",
+      "op": "=",
+      "r": "28"
+     },
+     "why": "減負數等於加。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "根號化簡",
+     "show": {
+      "l": "sqrt(28)",
+      "op": "=",
+      "r": "2*sqrt(7)"
+     },
+     "why": "$28=4\\times7$。",
+     "skill": "f.math.radicals"
+    },
+    {
+     "do": "兩項都除以 $2$，得到 $-2\\pm\\sqrt{7}$",
+     "show": {
+      "l": "(-4+sqrt(28))/2",
+      "op": "=",
+      "r": "-2+sqrt(7)"
+     },
+     "why": "分母要除整個分子。",
+     "skill": "f.math.fractions"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "$-2\\pm\\sqrt{7}$",
+     "note": "$\\dfrac{-4\\pm\\sqrt{28}}{2}$，$\\sqrt{28}=2\\sqrt{7}$。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$2\\pm\\sqrt{7}$",
+     "note": "公式前面是 $-b$，$b$ 是 $4$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    },
+    {
+     "key": "C",
+     "text": "$-2\\pm\\sqrt{28}$",
+     "note": "根號那一項也要除以 $2$。",
+     "mistake": "concept",
+     "skill": "f.math.fractions"
+    },
+    {
+     "key": "D",
+     "text": "$-2\\pm1$",
+     "note": "$c$ 是 $-3$，所以判別式是 $16+12$。",
+     "mistake": "calculation",
+     "skill": "f.math.integers"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "discriminant",
+   "stem": "$x^2-6x+k=0$ 有兩個相等的實數解，$k$ 是多少？",
+   "hints": [
+    "「兩個相等的解」時，判別式是多少？",
+    "判別式等於 $0$：$36-4k=0$。",
+    "也可以想：左邊要是完全平方。"
+   ],
+   "steps": [
+    {
+     "do": "判別式等於 $0$",
+     "show": {
+      "l": "(-6)^2-4*1*k",
+      "op": "=",
+      "r": "0",
+      "at": {
+       "k": "9"
+      }
+     },
+     "why": "根號裡是 $0$，加減都一樣。"
+    },
+    {
+     "do": "解出 $k$，是 $9$",
+     "show": {
+      "l": "k",
+      "op": "=",
+      "r": "9",
+      "at": {
+       "k": "9"
+      },
+      "iff": {
+       "l": "(-6)^2-4*1*k",
+       "op": "=",
+       "r": "0"
+      }
+     },
+     "why": "$4k=36$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 50,
+   "answer": "9",
+   "traps": [
+    {
+     "value": "-9",
+     "note": "移項時正負號反了。$36=4k$。",
+     "mistake": "calculation",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "value": "36",
+     "note": "還要除以 $4$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "3",
+     "note": "這是方程式的解 $x$，不是 $k$。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-step",
+   "stem": "小文解 $(x+2)(x-4)=7$，寫了下面四行。**第一個**出錯的是哪一行？\n\n- 第一行：$x^2-2x-8=7$\n- 第二行：$x^2-2x-1=0$\n- 第三行：判別式是 $4+4=8$\n- 第四行：$x=1\\pm\\sqrt{2}$",
+   "hints": [
+    "先檢查展開，再檢查移項。",
+    "第二行要讓右邊變成 $0$，兩邊都減 $7$。",
+    "$-8$ 減 $7$ 是多少？"
+   ],
+   "steps": [
+    {
+     "do": "檢查移項",
+     "show": {
+      "l": "-8-7",
+      "op": "=",
+      "r": "-15"
+     },
+     "why": "從 $-8$ 再往左走 $7$ 步。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "所以錯在第二行，應該是 $x^2-2x-15=0$",
+     "show": {
+      "l": "x^2-2*x-15",
+      "op": "=",
+      "r": "(x-5)*(x+3)",
+      "identity": true
+     },
+     "why": "正確的解是 $5$ 和 $-3$。",
+     "skill": "f.math.factoring"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "第一行",
+     "note": "展開是對的，$-4x+2x=-2x$。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "第二行",
+     "note": "兩邊要減 $7$，$-8-7$ 是 $-15$。",
+     "mistake": null,
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "key": "C",
+     "text": "第三行",
+     "note": "用上一行的係數來算，沒有錯。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "第四行",
+     "note": "公式代得沒錯，錯在更前面。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "model",
+   "stem": "一個長方形的長比寬多 $5$ 公分，面積是 $84$ 平方公分。寬是幾公分？",
+   "hints": [
+    "設寬是 $x$，長是多少？",
+    "$x(x+5)=84$，移項讓右邊變成 $0$。",
+    "找相乘是 $-84$、相加是 $5$ 的兩個數。"
+   ],
+   "steps": [
+    {
+     "do": "列式並移項",
+     "show": {
+      "l": "x^2+5*x-84",
+      "op": "=",
+      "r": "0",
+      "at": {
+       "x": "7"
+      }
+     },
+     "why": "長乘寬是面積。",
+     "skill": "f.math.modeling"
+    },
+    {
+     "do": "因式分解",
+     "show": {
+      "l": "x^2+5*x-84",
+      "op": "=",
+      "r": "(x-7)*(x+12)",
+      "identity": true
+     },
+     "why": "$-7$ 和 $12$。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "寬是正的，所以是 $7$",
+     "show": {
+      "l": "7*(7+5)",
+      "op": "=",
+      "r": "84"
+     },
+     "why": "$-12$ 不能當長度，要刪掉。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "7",
+   "traps": [
+    {
+     "value": "12",
+     "note": "這是長，題目問寬。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-12",
+     "note": "長度不能是負的。",
+     "mistake": "misread"
+    },
+    {
+     "value": "79/2",
+     "note": "面積是相乘，不是相加。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "roots",
+   "stem": "$x^2-5x+3=0$ 的兩個解是 $p$ 和 $q$，$p^2+q^2$ 的值是多少？",
+   "hints": [
+    "不用真的求出 $p$、$q$。",
+    "$(x-p)(x-q)$ 展開後，和原式比一比，$p+q$ 和 $pq$ 是多少？",
+    "$p+q=5$，$pq=3$，再用 $(p+q)^2-2pq$。"
+   ],
+   "steps": [
+    {
+     "do": "展開比較，$p+q=5$、$pq=3$",
+     "show": {
+      "l": "(x-p)*(x-q)",
+      "op": "=",
+      "r": "x^2-(p+q)*x+p*q",
+      "identity": true
+     },
+     "why": "同一個方程式，係數要一樣。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "改寫要求的式子",
+     "show": {
+      "l": "(p+q)^2-2*p*q",
+      "op": "=",
+      "r": "p^2+q^2",
+      "identity": true
+     },
+     "why": "把多出來的 $2pq$ 減掉。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "代入，得到 $19$",
+     "show": {
+      "l": "5^2-2*3",
+      "op": "=",
+      "r": "19"
+     },
+     "why": "用和與積就夠了。"
+    }
+   ],
+   "seconds": 100,
+   "answer": "19",
+   "traps": [
+    {
+     "value": "25",
+     "note": "$(p+q)^2$ 還多了 $2pq$。",
+     "mistake": "concept",
+     "skill": "f.math.factoring"
+    },
+    {
+     "value": "22",
+     "note": "要減的是 $2pq$，不是 $pq$。",
+     "mistake": "careless"
+    },
+    {
+     "value": "31",
+     "note": "是減 $2pq$，不是加。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "by-factoring",
+   "stem": "$2x^2-7x+3=0$ 的兩個解相乘是多少？寫成最簡分數。",
+   "hints": [
+    "先把左邊拆成兩個括號。",
+    "拆成 $(2x-1)(x-3)$。",
+    "兩個解是 $\\dfrac{1}{2}$ 和 $3$，再相乘。"
+   ],
+   "steps": [
+    {
+     "do": "因式分解",
+     "show": {
+      "l": "2*x^2-7*x+3",
+      "op": "=",
+      "r": "(2*x-1)*(x-3)",
+      "identity": true
+     },
+     "why": "外側 $-6x$、內側 $-x$，合起來 $-7x$。",
+     "skill": "f.math.factoring"
+    },
+    {
+     "do": "兩個解相乘，得到 $\\dfrac{3}{2}$",
+     "show": {
+      "l": "(1/2)*3",
+      "op": "=",
+      "r": "3/2"
+     },
+     "why": "第一個括號是 $2x=1$，要除以 $2$。",
+     "skill": "f.math.linear-eq"
+    }
+   ],
+   "seconds": 60,
+   "answer": "3/2",
+   "traps": [
+    {
+     "value": "3",
+     "note": "第一個解是二分之一，不是 $1$。",
+     "mistake": "careless",
+     "skill": "f.math.linear-eq"
+    },
+    {
+     "value": "7/2",
+     "note": "這是兩個解的和。",
+     "mistake": "misread"
+    },
+    {
+     "value": "-3/2",
+     "note": "兩個解都是正的。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "by-factoring",
+  "formula",
+  "discriminant"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "500f419ddf61a731"
+ }
+}

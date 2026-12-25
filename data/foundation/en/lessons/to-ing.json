@@ -1,0 +1,593 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.to-ing",
+ "version": 1,
+ "goal": "決定第二個動詞要寫 to 加原形、-ing，還是原形",
+ "used_in": "翻譯、文法選項和作文裡，只要一句有兩個動作就會用到。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "沒有連接詞時，一個句子只能有一個主要動詞。想再放一個動作，就要把它**換個樣子**：to 加原形、-ing，或原形。用哪一種，不看中文，看它**前面那個字**。"
+  },
+  {
+   "t": "table",
+   "caption": "前面的字決定後面的樣子",
+   "head": [
+    "後面的樣子",
+    "前面常見的字",
+    "例子"
+   ],
+   "rows": [
+    [
+     "to 加原形",
+     "want, hope, decide, plan, refuse",
+     "I want **to go**."
+    ],
+    [
+     "-ing",
+     "enjoy, finish, mind, avoid, keep, give up",
+     "I enjoy **reading**."
+    ],
+    [
+     "-ing",
+     "所有介系詞：for, at, without",
+     "good at **singing**"
+    ],
+    [
+     "原形",
+     "make / let / have 某人",
+     "She made me **wait**."
+    ],
+    [
+     "原形或 -ing",
+     "see / hear / feel 某人",
+     "I saw him **leave**."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "可以用感覺幫助記憶：to 常常指向**還沒做、打算做**的事，例如 want、hope、plan；-ing 常常指**正在做或做過**的事，例如 enjoy、finish、keep。不是每一個都適用，但能幫你記住大部分。遇到不確定的動詞，查一次，和同組的字寫在一起。"
+  },
+  {
+   "t": "think",
+   "q": "He stopped to smoke. 和 He stopped smoking. 意思一樣嗎？",
+   "a": "不一樣。stopped **to smoke** 是停下手邊的事，去抽菸；stopped **smoking** 是不再抽菸了。to 後面是接下來要做的事，-ing 是停掉的那件事。remember 和 forget 也是：forgot **to lock** the door 是忘了去鎖，forget **locking** it 是忘記自己鎖過。"
+  },
+  {
+   "t": "text",
+   "md": "to 有兩種身分。大部分時候它後面接原形；但在 look forward to、be used to 裡，to 是**介系詞**，後面要接 -ing：I look forward to **seeing** you. 分辨的方法：把動作換成名詞試試看，look forward to the trip 說得通，這個 to 就是介系詞。"
+  },
+  {
+   "t": "text",
+   "md": "整件事也可以當主詞，用 -ing 開頭最自然：**Swimming** is good for you. 主詞太長時，常先放 It，把真正的事放後面：It is fun **to swim**，說明目的也用 to：He got up early **to catch** the bus.\n\n做題的順序：先找出主要動詞，確認空格是第二個動作；再看空格前面緊鄰的字是動詞、介系詞，還是某個人；最後才選樣子。"
+  }
+ ],
+ "example": {
+  "problem": "用 answer 的正確形式填空：She avoided ______ my question.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "主要動詞是 **avoided**，空格是第二個動作",
+    "why": "一句只能有一個主要動詞。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "看前面的字：avoid 後面接 **-ing**",
+    "why": "它和 enjoy、finish 是同一組。"
+   },
+   {
+    "do": "answer 改成 **answering**",
+    "why": "過去的時間已經由 avoided 說了。"
+   }
+  ],
+  "answer": "answering",
+  "check": "翻回中文：她避而不答我的問題，兩個動作接得起來。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：They decided ______ (move) to a bigger house."
+   },
+   {
+    "do": "主要動詞是 decided，它和 want、hope 是同一組"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "用 move 的正確形式填空（可以不只一個字）：\n\nThey decided ______ to a bigger house.",
+   "lang": "en",
+   "hints": [
+    "空格前面的字是 decided。",
+    "它指向還沒做、打算做的事。",
+    "和 want 後面用同一種寫法。"
+   ],
+   "steps": [
+    {
+     "do": "decide 指向打算做的事",
+     "why": "和 want、hope、plan 同一組。"
+    },
+    {
+     "do": "寫成 **to move**",
+     "why": "過去的時間在 decided 上，後面用原形。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "to move"
+   ],
+   "traps": [
+    {
+     "value": "moving",
+     "note": "decide 後面不接 -ing。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "move",
+     "note": "decide 和第二個動詞中間要有 to。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "moved",
+     "note": "一個句子不能放兩個主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I enjoy to play basketball.",
+   "where": "每個動詞後面都放 to",
+   "right": "I enjoy playing basketball.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Thank you for help me.",
+   "where": "介系詞後面直接放原形",
+   "right": "Thank you for helping me.",
+   "mistake": "grammar",
+   "skill": "f.en.prepositions"
+  },
+  {
+   "wrong": "My parents let me to go.",
+   "where": "let 後面的人再接原形，不加 to",
+   "right": "My parents let me go.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "第二個動作看前面的字：打算做用 to，介系詞和 enjoy 那組用 -ing，make、let 用原形。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "We finished ______ the room before Grandma came.",
+   "lang": "en",
+   "hints": [
+    "看空格前面的動詞。",
+    "做完的事，已經做過了。",
+    "finish 和 enjoy 是同一組。"
+   ],
+   "steps": [
+    {
+     "do": "finish 和 enjoy 同組",
+     "why": "說的是做過的事。"
+    },
+    {
+     "do": "接 -ing：**cleaning**",
+     "why": "過去由 finished 表示。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "to clean",
+     "note": "finish 後面不接 to。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "clean",
+     "note": "第二個動作要換樣子，不能直接放原形。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "cleaned",
+     "note": "一個句子不能放兩個主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "cleaning",
+     "note": "finish 後面接 -ing。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "The teacher made us ______ the poem three times.",
+   "lang": "en",
+   "hints": [
+    "空格前面是 made us。",
+    "make、let、have 某人，是同一組。",
+    "這一組後面的動詞不加任何東西。"
+   ],
+   "steps": [
+    {
+     "do": "made us：叫我們做",
+     "why": "和 let us 同組。"
+    },
+    {
+     "do": "後面用原形 **read**",
+     "why": "時間由 made 表示。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "to read",
+     "note": "make 人 後面不加 to；ask 人 才加 to。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "reading",
+     "note": "make 人 後面不接 -ing。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "read",
+     "note": "make 人 後面用原形。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "reads",
+     "note": "us 不是主要動詞的主詞，動詞不加 s。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "I am looking forward to ______ my cousins this weekend.",
+   "lang": "en",
+   "hints": [
+    "這個 to 是哪一種？",
+    "把空格換成 the party 讀讀看，說得通嗎？",
+    "說得通，表示它是介系詞。"
+   ],
+   "steps": [
+    {
+     "do": "look forward to the party 說得通",
+     "why": "所以 to 是介系詞。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "介系詞後面用 -ing：**seeing**",
+     "why": "和 good at 後面一樣。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "see",
+     "note": "看到 to 就放原形；但這個 to 是介系詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "seeing",
+     "note": "look forward to 的 to 是介系詞。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "saw",
+     "note": "介系詞後面不接過去式。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "be seen",
+     "note": "「我去看他們」，不是被看，而且介系詞後面要 -ing。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-meaning",
+   "stem": "Emma 出門前該做的事沒做，結果狗餓了一整天。哪一句符合？",
+   "lang": "en",
+   "hints": [
+    "狗餓了一整天，表示有沒有餵？",
+    "「忘了去做」和「忘記做過」寫法不同。",
+    "to 指向還沒做的事。"
+   ],
+   "steps": [
+    {
+     "do": "沒有餵：這件事沒有發生",
+     "why": "線索是狗餓了一整天。"
+    },
+    {
+     "do": "還沒做的用 to：**Emma forgot to feed the dog.**",
+     "why": "-ing 是做過的事。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Emma forgot to feed the dog.",
+     "note": "forget to 是「忘了去做」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Emma forgot feeding the dog.",
+     "note": "意思是她餵過了，但忘記自己餵過。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "Emma remembered feeding the dog.",
+     "note": "意思是她記得自己餵過。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "Emma stopped feeding the dog.",
+     "note": "意思是她不再餵狗了。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nHe left the room without say a word.",
+   "lang": "en",
+   "hints": [
+    "看第二個動作前面是什麼字。",
+    "without 是介系詞。",
+    "所有介系詞後面，動詞都要用同一種樣子。"
+   ],
+   "steps": [
+    {
+     "do": "without 是介系詞",
+     "why": "後面要放名詞或 -ing。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "say 改成 saying：**He left the room without saying a word.**",
+     "why": "他一句話也沒說就離開。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "He left the room without saying a word."
+   ],
+   "traps": [
+    {
+     "value": "He left the room without to say a word.",
+     "note": "介系詞後面不接 to 加原形。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "He left the room without said a word.",
+     "note": "介系詞後面不接過去式。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "He left the room without says a word.",
+     "note": "介系詞後面的動詞不隨主詞變化。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "The company is considering ______ a new factory, but it has not decided where ______ it.",
+   "lang": "en",
+   "hints": [
+    "兩格分開看，各看前面的字。",
+    "第一格前面是 considering，第二格前面是 where。",
+    "consider 和 avoid 同一組；how、where 後面說「該怎麼做、該放哪裡」。"
+   ],
+   "steps": [
+    {
+     "do": "consider 和 avoid、mind 同組，接 building",
+     "why": "第一格先決定。"
+    },
+    {
+     "do": "疑問詞加 to 說「該放哪裡」，所以是 **building; to put**",
+     "why": "how to swim 也是這樣。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "to build; to put",
+     "note": "consider 說「考慮做」時後面接 -ing。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "building; putting",
+     "note": "疑問詞 where 後面接 to 加原形。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "build; put",
+     "note": "兩個動作都沒有換樣子。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "building; to put",
+     "note": "consider 接 -ing；where 後面用 to 加原形。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "比較 used 前面有沒有 be。",
+    "有 be 是「習慣於」，沒有 be 是「以前常」。",
+    "「習慣於」的 to 是介系詞。"
+   ],
+   "steps": [
+    {
+     "do": "is used to 的 to 是介系詞",
+     "why": "後面要 -ing。"
+    },
+    {
+     "do": "**My uncle is used to live alone.** 混在一起了",
+     "why": "改成 is used to living，或拿掉 is。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "My uncle is used to living alone.",
+     "note": "「習慣於」接 -ing，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "My uncle is used to live alone.",
+     "note": "is used to 是「習慣於」，to 後面要 -ing。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "My uncle used to live alone.",
+     "note": "「以前是」接原形，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "My uncle lives alone in a small town.",
+     "note": "一個主要動詞，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "______ enough sleep before a test is more useful than ______ up all night.",
+   "lang": "en",
+   "hints": [
+    "整句的主要動詞是 is，前面整塊是主詞。",
+    "一件事當主詞，動詞要換樣子。",
+    "than 兩邊比的是同類的事，寫法也要一樣。"
+   ],
+   "steps": [
+    {
+     "do": "第一格是主詞裡的動作，用 -ing",
+     "why": "主要動詞是 is。"
+    },
+    {
+     "do": "than 兩邊要一致，所以是 **Getting; staying**",
+     "why": "睡飽和熬夜相比。",
+     "skill": "f.en.comparison"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Getting; staying",
+     "note": "兩件事相比，形式要一致。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Get; stay",
+     "note": "原形不能當主詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "Getting; stay",
+     "note": "兩邊相比，寫法要一致。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "To getting; staying",
+     "note": "to 後面不接 -ing。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "fc38cbb2dbf6394d"
+ }
+}

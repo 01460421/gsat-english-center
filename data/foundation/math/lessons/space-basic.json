@@ -1,0 +1,767 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.math.space-basic",
+ "version": 1,
+ "goal": "在立體圖形裡判斷線與面的關係，並算出距離",
+ "used_in": "空間向量、平面與直線的方程式、立體圖形的體積，都要先看得懂這種圖。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "立體圖形畫在紙上會變形：直角看起來不是直角，不相交的線看起來像相交。所以判斷關係時不能靠眼睛量，要靠「這是正方體」這種已知條件。圖裡的虛線，代表從這個角度被擋住的稜。"
+  },
+  {
+   "t": "figure",
+   "figure": {
+    "src": "figures/cube.svg",
+    "alt": "正方體，底面四個頂點依序是 A、B、C、D，上面對應的四個頂點依序是 E、F、G、H"
+   },
+   "caption": "正方體 $ABCD\\text{-}EFGH$。同一組字母的位置固定：$A$ 的正上方是 $E$，$B$ 的正上方是 $F$。"
+  },
+  {
+   "t": "table",
+   "caption": "空間中兩條直線的關係",
+   "head": [
+    "關係",
+    "在不在同一個平面",
+    "圖裡的例子"
+   ],
+   "rows": [
+    [
+     "相交",
+     "在",
+     "$AB$ 和 $AE$"
+    ],
+    [
+     "平行",
+     "在",
+     "$AB$ 和 $GH$"
+    ],
+    [
+     "歪斜",
+     "不在",
+     "$AB$ 和 $CG$"
+    ]
+   ]
+  },
+  {
+   "t": "think",
+   "q": "在平面上，兩條直線不相交就一定平行。到了空間，為什麼不對？",
+   "a": "因為多了一個方向可以錯開。像天橋和下面的馬路，方向不同，卻因為高度不同而碰不到。這就是歪斜。"
+  },
+  {
+   "t": "text",
+   "md": "直線要垂直一個平面，只和平面上的**一條**線垂直是不夠的，要和**兩條相交**的線都垂直。這就像把竹竿插直，要從兩個方向看都是直的。一旦垂直，它就和那個平面上所有的線都垂直。"
+  },
+  {
+   "t": "text",
+   "md": "求空間中的距離，做法是找出直角三角形，用兩次畢氏定理。長方體的長、寬、高是 $a$、$b$、$c$ 時，先在底面求出對角線，再和高組成另一個直角三角形，得到 $\\sqrt{a^{2}+b^{2}+c^{2}}$。空間坐標裡兩點的距離也是同一件事：三個方向的差，就是長、寬、高。"
+  }
+ ],
+ "example": {
+  "problem": "長方體 $ABCD\\text{-}EFGH$ 中，$\\overline{AB}=6$、$\\overline{BC}=2$、$\\overline{CG}=3$。求 $\\overline{AG}$。",
+  "steps": [
+   {
+    "do": "先看底面的直角三角形 $ABC$，求 $\\overline{AC}$ 的平方",
+    "show": {
+     "l": "6^2+2^2",
+     "op": "=",
+     "r": "40"
+    },
+    "why": "$AB$ 和 $BC$ 是底面相鄰的兩邊，互相垂直。",
+    "skill": "f.math.pythagoras"
+   },
+   {
+    "do": "再看直角三角形 $ACG$",
+    "show": {
+     "l": "sqrt(40+3^2)",
+     "op": "=",
+     "r": "7"
+    },
+    "why": "$CG$ 垂直底面，所以也垂直底面上的 $AC$。",
+    "skill": "f.math.pythagoras"
+   }
+  ],
+  "answer": "$\\overline{AG}=7$",
+  "check": "$\\overline{AG}$ 要比最長的稜 $6$ 長，又要比走三段的 $6+2+3=11$ 短。$7$ 符合。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "長方體 $ABCD\\text{-}EFGH$ 中，$\\overline{AB}=4$、$\\overline{BC}=4$、$\\overline{CG}=7$，要求 $\\overline{AG}$"
+   },
+   {
+    "do": "底面對角線的平方",
+    "show": {
+     "l": "4^2+4^2",
+     "op": "=",
+     "r": "32"
+    }
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "distance",
+   "stem": "接著做：$\\overline{AC}$ 的平方是 $32$，$\\overline{CG}=7$，$\\overline{AG}$ 等於多少？",
+   "hints": [
+    "$AC$、$CG$、$AG$ 組成什麼三角形？",
+    "$CG$ 垂直底面，所以直角在 $C$。",
+    "算 $\\sqrt{32+7^{2}}$。"
+   ],
+   "steps": [
+    {
+     "do": "用畢氏定理，$\\overline{AG}=9$",
+     "show": {
+      "l": "sqrt(32+7^2)",
+      "op": "=",
+      "r": "9"
+     },
+     "why": "兩條直角邊是 $AC$ 和 $CG$。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 30,
+   "answer": "9",
+   "traps": [
+    {
+     "value": "81",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    },
+    {
+     "value": "39",
+     "note": "$7$ 沒有平方就加上去了。",
+     "mistake": "careless",
+     "skill": "f.math.pythagoras"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "正方體裡，$AB$ 和 $CG$ 不相交，所以平行",
+   "where": "把平面上的規則直接搬到空間。",
+   "right": "它們不在同一個平面上，是歪斜。平行還要方向相同。",
+   "mistake": "overreach"
+  },
+  {
+   "wrong": "圖上 $BD$ 看起來比 $AC$ 短，所以 $BD<AC$",
+   "where": "相信紙上量到的長度。",
+   "right": "底面是正方形，兩條都是它的對角線，一樣長。",
+   "mistake": "misread"
+  },
+  {
+   "wrong": "直線 $L$ 垂直平面上的一條直線，所以 $L$ 垂直這個平面",
+   "where": "只檢查了一個方向，竹竿可能還是斜的。",
+   "right": "要和平面上兩條相交的直線都垂直才行。",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "空間中的兩條線有相交、平行、歪斜三種；求距離就找直角三角形，用兩次畢氏定理。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "line-relation",
+   "stem": "在正方體 $ABCD\\text{-}EFGH$ 中，直線 $AB$ 和直線 $CG$ 的關係是什麼？",
+   "figure": {
+    "src": "figures/cube.svg",
+    "alt": "正方體，底面四個頂點依序是 A、B、C、D，上面對應的四個頂點依序是 E、F、G、H"
+   },
+   "hints": [
+    "先看兩條線的方向一不一樣。",
+    "方向不同時，再看延長後會不會碰到。",
+    "$AB$ 在前面的底邊，$CG$ 在後面的右邊，一條水平、一條鉛直。"
+   ],
+   "steps": [
+    {
+     "do": "$AB$ 和 $CG$ 的方向不同，所以不平行",
+     "why": "一條水平，一條鉛直。"
+    },
+    {
+     "do": "延長後也不會相交，所以是歪斜",
+     "why": "$CG$ 不在 $AB$ 所在的前面那個面上，也沒有共同的點。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "歪斜",
+     "note": "方向不同，也不相交，不在同一個平面上。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "平行",
+     "note": "$AB$ 是水平的，$CG$ 是鉛直的，方向不同。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "相交",
+     "note": "$AB$ 在前面，$CG$ 在後面，延長也碰不到。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "相交而且垂直",
+     "note": "方向是互相垂直的，但它們碰不到，所以不是相交。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "distance",
+   "stem": "長方體的長、寬、高分別是 $3$、$4$、$12$。連接相距最遠的兩個頂點，線段的長是多少？",
+   "hints": [
+    "相距最遠的兩個頂點，要穿過長方體的內部。",
+    "先求底面的對角線，再和高組成直角三角形。",
+    "底面對角線是 $\\sqrt{3^{2}+4^{2}}=5$，高是 $12$。"
+   ],
+   "steps": [
+    {
+     "do": "底面的對角線",
+     "show": {
+      "l": "sqrt(3^2+4^2)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "底面的長和寬互相垂直。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "和高組成直角三角形，得到 $13$",
+     "show": {
+      "l": "sqrt(5^2+12^2)",
+      "op": "=",
+      "r": "13"
+     },
+     "why": "高垂直底面。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 45,
+   "answer": "13",
+   "traps": [
+    {
+     "value": "19",
+     "note": "把三個長度直接相加了，那是沿著稜走的路。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "value": "5",
+     "note": "這是底面的對角線，還沒有算高。",
+     "mistake": "careless"
+    },
+    {
+     "value": "169",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "review",
+   "kind": "single",
+   "level": 1,
+   "family": "line-relation",
+   "stem": "在正方體 $ABCD\\text{-}EFGH$ 中，下面哪一條直線和 $AE$ **平行**？",
+   "figure": {
+    "src": "figures/cube.svg",
+    "alt": "正方體，底面四個頂點依序是 A、B、C、D，上面對應的四個頂點依序是 E、F、G、H"
+   },
+   "hints": [
+    "先看 $AE$ 是哪一個方向的稜。",
+    "平行就是方向相同，而且不重疊。",
+    "找另一條上下方向的稜。"
+   ],
+   "steps": [
+    {
+     "do": "$AE$ 是鉛直方向的稜",
+     "why": "$E$ 在 $A$ 的正上方。"
+    },
+    {
+     "do": "同樣是鉛直的稜，所以和它平行的是 $CG$",
+     "why": "正方體的四條鉛直的稜互相平行。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$AB$",
+     "note": "$AB$ 和 $AE$ 相交在 $A$。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "$CG$",
+     "note": "兩條都是鉛直的稜，方向相同。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$BC$",
+     "note": "$BC$ 是水平的，和 $AE$ 是歪斜。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$EF$",
+     "note": "$EF$ 和 $AE$ 相交在 $E$。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "distance",
+   "stem": "空間中，$P(1,\\ 2,\\ -1)$、$Q(3,\\ -4,\\ 2)$。$\\overline{PQ}$ 的長是多少？",
+   "hints": [
+    "先求三個方向各差多少。",
+    "三個方向互相垂直，就像長方體的長、寬、高。",
+    "三個方向的差的大小是 $2$、$6$、$3$。"
+   ],
+   "steps": [
+    {
+     "do": "三個方向的差是 $2$、$-6$、$3$",
+     "show": {
+      "l": "-4-2",
+      "op": "=",
+      "r": "-6"
+     },
+     "why": "對應的坐標相減。",
+     "skill": "f.math.integers"
+    },
+    {
+     "do": "平方相加再開根號，得到 $7$",
+     "show": {
+      "l": "sqrt(2^2+(-6)^2+3^2)",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "等於用了兩次畢氏定理。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 50,
+   "answer": "7",
+   "traps": [
+    {
+     "value": "49",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    },
+    {
+     "value": "11",
+     "note": "把三個方向的差直接相加了。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "line-plane",
+   "stem": "在正方體 $ABCD\\text{-}EFGH$ 中，下面哪一條直線垂直平面 $ABFE$？",
+   "figure": {
+    "src": "figures/cube.svg",
+    "alt": "正方體，底面四個頂點依序是 A、B、C、D，上面對應的四個頂點依序是 E、F、G、H"
+   },
+   "hints": [
+    "平面 $ABFE$ 是正方體的哪一個面？",
+    "要垂直一個平面，就要和平面上兩條相交的線都垂直。",
+    "看看哪一條線同時垂直 $AB$ 和 $BF$。"
+   ],
+   "steps": [
+    {
+     "do": "平面 $ABFE$ 上，$AB$ 和 $BF$ 相交在 $B$",
+     "why": "挑平面上兩條相交的線來檢查。"
+    },
+    {
+     "do": "同時垂直這兩條線的是 $BC$",
+     "why": "正方體相鄰的稜互相垂直。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$AF$",
+     "note": "$AF$ 就在這個平面上。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "$CD$",
+     "note": "$CD$ 平行 $AB$，所以是平行這個平面。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$AG$",
+     "note": "$AG$ 和 $AB$ 的夾角不是直角，是斜著穿過去的。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$BC$",
+     "note": "$BC$ 和 $AB$、$BF$ 都垂直，這兩條線在平面上相交。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "distance",
+   "stem": "長方體 $ABCD\\text{-}EFGH$ 中，$\\overline{AB}=8$、$\\overline{BC}=4$、$\\overline{CG}=1$。$\\overline{AG}$ 等於多少？",
+   "figure": {
+    "src": "figures/box-diagonal.svg",
+    "alt": "長方體 ABCD-EFGH，畫出底面對角線 AC、鉛直的稜 CG 和連接 A 與 G 的線段"
+   },
+   "hints": [
+    "先找出包含 $AG$ 的直角三角形。",
+    "先在底面求 $AC$ 的平方，再加上 $CG$ 的平方。",
+    "$AC$ 的平方是 $8^{2}+4^{2}$。"
+   ],
+   "steps": [
+    {
+     "do": "$\\overline{AC}$ 的平方",
+     "show": {
+      "l": "8^2+4^2",
+      "op": "=",
+      "r": "80"
+     },
+     "why": "底面的兩邊互相垂直。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "再加上高的平方，開根號得到 $9$",
+     "show": {
+      "l": "sqrt(80+1^2)",
+      "op": "=",
+      "r": "9"
+     },
+     "why": "$CG$ 垂直底面。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 45,
+   "answer": "9",
+   "traps": [
+    {
+     "value": "13",
+     "note": "把三段直接相加了。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "value": "81",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "line-relation",
+   "stem": "在正方體 $ABCD\\text{-}EFGH$ 中，直線 $AC$ 和直線 $FH$ 的關係是什麼？",
+   "figure": {
+    "src": "figures/cube.svg",
+    "alt": "正方體，底面四個頂點依序是 A、B、C、D，上面對應的四個頂點依序是 E、F、G、H"
+   },
+   "hints": [
+    "$AC$ 在哪一個面上？$FH$ 在哪一個面上？",
+    "兩個面互相平行，所以這兩條線不會相交。",
+    "再看方向：從正上方往下看，它們像不像一個叉？"
+   ],
+   "steps": [
+    {
+     "do": "$AC$ 在底面，$FH$ 在頂面，不會相交",
+     "why": "底面和頂面平行。"
+    },
+    {
+     "do": "從上面往下看，它們是交叉的方向，不平行，所以是歪斜",
+     "why": "底面的兩條對角線 $AC$ 和 $BD$ 方向不同，而 $FH$ 和 $BD$ 平行。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "平行",
+     "note": "和 $AC$ 平行的是上面的 $EG$。$FH$ 是另一個方向的對角線。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "相交",
+     "note": "一條在底面、一條在頂面，高度不同，碰不到。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "歪斜",
+     "note": "方向不同，又在兩個平行的面上，不會相交。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "重合",
+     "note": "兩條線沒有共同的點。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "box-height",
+   "stem": "長方體的底面是 $6\\times 6$ 的正方形，相距最遠的兩個頂點相距 $11$。這個長方體的高是多少？",
+   "hints": [
+    "設高是 $h$，把最遠的距離寫成式子。",
+    "$6^{2}+6^{2}+h^{2}=11^{2}$。",
+    "$h^{2}=121-72$，再開根號。"
+   ],
+   "steps": [
+    {
+     "do": "高的平方",
+     "show": {
+      "l": "11^2-6^2-6^2",
+      "op": "=",
+      "r": "49"
+     },
+     "why": "三個方向的平方和，等於最遠距離的平方。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "開根號，高是 $7$",
+     "show": {
+      "l": "sqrt(49)",
+      "op": "=",
+      "r": "7"
+     },
+     "why": "長度是正的。",
+     "skill": "f.math.radicals"
+    }
+   ],
+   "seconds": 55,
+   "answer": "7",
+   "traps": [
+    {
+     "value": "5",
+     "note": "只扣掉一個 $6$ 就停了。底面有兩個方向，要先平方。",
+     "mistake": "concept"
+    },
+    {
+     "value": "49",
+     "note": "忘了開根號。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "surface-path",
+   "stem": "長方體的長是 $5$、寬是 $4$、高是 $3$。一隻螞蟻從底面的一個頂點，沿著**表面**爬到離它最遠的頂點。把相鄰的兩個面攤平來看，最短路徑長的平方是多少？",
+   "hints": [
+    "把相鄰的兩個面攤成一個大長方形，路徑就變成一條直線。",
+    "攤法有三種：哪兩個長度先相加，結果不同。",
+    "三種分別是 $(5+4)^{2}+3^{2}$、$(5+3)^{2}+4^{2}$、$(4+3)^{2}+5^{2}$，比一比。"
+   ],
+   "steps": [
+    {
+     "do": "三種攤法中，前兩種的平方是 $90$ 和 $80$",
+     "show": {
+      "l": "(5+3)^2+4^2",
+      "op": "=",
+      "r": "80"
+     },
+     "why": "攤平之後，直線最短，用畢氏定理。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "把 $4$ 和 $3$ 相加的攤法最短，平方是 $74$",
+     "show": {
+      "l": "(4+3)^2+5^2",
+      "op": "=",
+      "r": "74"
+     },
+     "why": "三種都算過，才能說哪一種最短。"
+    }
+   ],
+   "seconds": 100,
+   "answer": "74",
+   "traps": [
+    {
+     "value": "50",
+     "note": "這是穿過內部的直線距離的平方。螞蟻只能走表面。",
+     "mistake": "misread"
+    },
+    {
+     "value": "80",
+     "note": "這是把 $5+3$ 和 $4$ 合起來的攤法。還有更短的攤法。",
+     "mistake": "careless"
+    },
+    {
+     "value": "90",
+     "note": "這是把 $5+4$ 和 $3$ 合起來的攤法。還有更短的攤法。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "judge",
+   "stem": "空間中有平面 $E$，和不在 $E$ 上的兩條不同的直線 $L$、$M$。下面哪一句**一定**正確？",
+   "hints": [
+    "把平面想成桌面，直線想成筆，試著擺出反例。",
+    "只要擺得出一個反例，那句話就不是「一定」正確。",
+    "兩枝筆都直直立在桌上時，方向會怎樣？"
+   ],
+   "steps": [
+    {
+     "do": "逐句用筆和桌面找反例，三句都找得到",
+     "why": "「一定」正確的意思是沒有反例。",
+     "skill": "f.math.set-logic"
+    },
+    {
+     "do": "找不到反例的是：若 $L$ 垂直 $E$、$M$ 垂直 $E$，則 $L$ 平行 $M$",
+     "why": "兩條線都和平面垂直，方向就相同。"
+    }
+   ],
+   "seconds": 85,
+   "options": [
+    {
+     "key": "A",
+     "text": "若 $L$ 平行 $E$、$M$ 平行 $E$，則 $L$ 平行 $M$",
+     "note": "桌面上方的兩枝筆，可以都平行桌面，方向卻不同。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "B",
+     "text": "若 $L$ 垂直 $E$、$M$ 垂直 $E$，則 $L$ 平行 $M$",
+     "note": "兩條都是直直插在平面上的，方向相同。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "若 $L$ 和 $M$ 不相交，則 $L$ 平行 $M$",
+     "note": "還有可能是歪斜。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "若 $L$ 垂直 $E$ 上的一條直線，則 $L$ 垂直 $E$",
+     "note": "要垂直平面上兩條相交的直線才夠。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "corner-distance",
+   "stem": "長方體 $ABCD\\text{-}EFGH$ 中，$\\overline{AB}=8$、$\\overline{BC}=6$、$\\overline{CG}=24$。$M$ 是底面 $ABCD$ 對角線的交點，$\\overline{MG}$ 的平方是多少？",
+   "figure": {
+    "src": "figures/box-diagonal.svg",
+    "alt": "長方體 ABCD-EFGH，畫出底面對角線 AC、鉛直的稜 CG 和連接 A 與 G 的線段"
+   },
+   "hints": [
+    "$M$、$C$、$G$ 三點組成什麼三角形？",
+    "$CG$ 垂直底面，所以直角在 $C$，先求 $\\overline{MC}$。",
+    "$\\overline{AC}=10$，$M$ 是中點，所以 $\\overline{MC}=5$。"
+   ],
+   "steps": [
+    {
+     "do": "底面對角線的一半",
+     "show": {
+      "l": "sqrt(8^2+6^2)/2",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "長方形的對角線互相平分。",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "do": "直角三角形 $MCG$ 的斜邊平方是 $601$",
+     "show": {
+      "l": "5^2+24^2",
+      "op": "=",
+      "r": "601"
+     },
+     "why": "$CG$ 垂直底面，也就垂直 $MC$。",
+     "skill": "f.math.pythagoras"
+    }
+   ],
+   "seconds": 90,
+   "answer": "601",
+   "traps": [
+    {
+     "value": "676",
+     "note": "用了整條對角線 $AC$。$M$ 是中點，只有一半。",
+     "mistake": "misread"
+    },
+    {
+     "value": "29",
+     "note": "把 $5$ 和 $24$ 直接相加了，要先平方。",
+     "mistake": "concept",
+     "skill": "f.math.pythagoras"
+    },
+    {
+     "value": "581",
+     "note": "高的平方加了 $5$，忘了把 $5$ 平方。",
+     "mistake": "careless"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "distance",
+  "line-relation"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "aabebcc26c35d832"
+ }
+}

@@ -288,12 +288,76 @@ for (const [url, start] of SESSIONS) {
   });
 }
 
+/** 清單、每一段的分隔線、收合的標題：左右緣都要和內容相同，不可以線鋪滿、列只到一半。 */
+async function edgeProblems(page: Page, name: string): Promise<string[]> {
+  const problems: string[] = [];
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    const { content } = await measureLayout(page);
+    const off = await page.locator('[data-page-content]').evaluate((box, c) => {
+      const seen = Array.from(box.querySelectorAll<HTMLElement>('ul.divide-y, ol.divide-y, section, details, .border-t')).filter((el) => el.checkVisibility() && !el.closest('footer, dialog, fieldset, li, [class*="bg-surface-2"]'));
+      return seen.flatMap((el) => {
+        const r = el.getBoundingClientRect();
+        return Math.abs(r.left - c.left) > 1 || Math.abs(r.right - c.right) > 1 ? [`<${el.tagName.toLowerCase()} class="${el.className.slice(0, 50)}"> ${Math.round(r.left)}–${Math.round(r.right)}`] : [];
+      });
+    }, content);
+    problems.push(...off.map((o) => `${name} @${width}：${o}，內容是 ${round(content.left)}–${round(content.right)}`));
+  }
+  return problems;
+}
+
+/** 基礎能力與今天的複習。開始畫面、清單與結果是 standard，做題與短課是 reading。 */
+test('基礎能力每一頁：標題、清單、分隔線與頁尾同一組左右緣；只有做題與短課換寬度', async ({ page }) => {
+  await backendFor(page, 'anon');
+  const problems: string[] = [];
+  const check = async (name: string, mode: WidthMode, short = false) => {
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('[data-page-content]'), name).toHaveAttribute('data-width-mode', mode);
+    problems.push(...(await problemsAt(page, name, short)), ...(await edgeProblems(page, name)));
+    await page.setViewportSize({ width: 1536, height: 900 });
+  };
+  const at = async (url: string, name: string, mode: WidthMode, short = false) => {
+    await open(page, url);
+    await expect(page.locator('main').getByText(/^載入中|^讀取/).filter({ visible: true })).toHaveCount(0);
+    await check(name, mode, short);
+  };
+  await at('/foundation', '第一次來', 'standard');
+  await page.locator('main summary').first().click();
+  await check('第一次來，全部能力打開', 'standard');
+  for (const s of ['math', 'en', 'common']) await at(`/foundation/${s}`, `一科 ${s}`, 'standard');
+  for (const s of ['math/linear-eq', 'chem/ionization', 'civ/gdp']) await at(`/foundation/${s}`, `短課 ${s}`, 'reading');
+  await at('/foundation/math/linear-eq?view=review', '短課的複習', 'reading');
+  await at('/foundation/fix?skill=f.math.linear-eq&from=%2Fmath%2Fgsat-matha-115', '先確認基礎', 'standard');
+  await page.getByRole('button', { name: /^先試 2 題/ }).click();
+  await expect(page.getByTestId('stem')).toBeVisible();
+  await check('先確認基礎，做題中', 'reading', true);
+  await at('/foundation/check/math', '找起點', 'standard', true);
+  await page.getByRole('button', { name: '開始', exact: true }).click();
+  await expect(page.getByTestId('stem')).toBeVisible();
+  await check('找起點，做題中', 'reading', true);
+  for (let i = 0; i < 3; i += 1) {
+    await expect(page.locator('main').getByText(`第 ${i + 1} 題`, { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '還沒學過' }).click();
+  }
+  await page.getByRole('button', { name: '先看目前的結果' }).click();
+  await expect(page.getByRole('heading', { name: /的結果$/ })).toBeVisible();
+  await check('找起點的結果', 'standard', true);
+  await at('/foundation', '選過科目', 'standard');
+  await at('/foundation/math', '一科，有進度', 'standard');
+  await at('/review/today', '今天的複習', 'standard');
+  await page.getByRole('button', { name: /^開始，約/ }).click();
+  await expect(page.locator('[data-page-content]')).toHaveAttribute('data-width-mode', 'reading');
+  await check('今天的複習，做題中', 'reading', true);
+  expect(problems).toEqual([]);
+});
+
 const GROUPS: readonly (readonly [name: string, urls: readonly string[]])[] = [
   ['歷屆試題', ['/exams', '/math', '/chinese', '/social', '/science', '/mock']],
   ['題型練習', ['/practice', '/vocabulary', '/cloze', '/word-bank', '/structure', '/reading', '/mixed']],
   ['英文作文的三個來源', ['/writing/essay', '/writing/essay/ai', '/writing/essay/custom']],
   ['中譯英的兩個來源', ['/writing/translation', '/writing/translation/ai']],
   ['寫作', ['/writing', '/translation', '/composition', '/zh-writing']],
+  ['學習：考前重點與今天的複習的開始畫面', ['/review/last', '/review/today']],
 ];
 
 for (const [name, urls] of GROUPS) {

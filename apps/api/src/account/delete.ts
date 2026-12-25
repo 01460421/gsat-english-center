@@ -48,6 +48,9 @@ export const CASCADE_TABLES = [
   'exemplar_sets',
   // 0006：AI 家教的進度（docs/design/tutor.md §8）。
   'tutor_records',
+  // 0007：基礎能力的進度（docs/design/foundation.md §13.3）。
+  'foundation_skills',
+  'foundation_sync',
 ] as const;
 
 /** user_id 會被設為 NULL（保留但去識別）的表。 */

@@ -5,6 +5,7 @@
  */
 import { ChevronLeft } from 'lucide-react';
 import { Suspense, use, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { BackToUnit } from '../study/BackToUnit';
 import { Link, useLocation, useParams } from 'react-router';
 import { DataLoadError, forgetFailedLoads } from '../../data/client';
 import { examShortName, loadExam, type Exam } from '../../data/exams';
@@ -16,16 +17,18 @@ import { ExamPdfDownload } from '../pdf/ExamPdfDownload';
 import { officialAskExtras, recordOutcomesOnce } from '../assistant/entries';
 import { examOutcomes, isAssistableQuestion } from '../assistant/outcomeBuilders';
 import { useAssistantEnabled } from '../assistant/lib/useAssistantEnabled';
+import { foundationOpen } from '../study/open';
 import { PastPaper } from '../study/PastPaper';
 import { useChatOpen } from '../chat/lib/access';
 import { examTeachRefs, withChatAsk } from '../chat/teach/chatAsk';
+import { ItemHint, JumpNote } from '../foundation/hints';
 import { AttemptContext, useAttemptSelector } from './AttemptContext';
 import { AttemptStore, clearAttempt, hasProgress, loadAttempt, type AttemptMode } from './attempt';
 import { switchView } from './startView';
 import { ExamContext } from './ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from './QuestionExtras';
 import { isNewSystem } from './labels';
-import { scoreExam } from './scoring';
+import { isMissed, scoreExam } from './scoring';
 import { compactTitleCls } from './components/AttemptBar';
 import { DataErrorBoundary } from './components/DataErrorBoundary';
 import { ExamToolbar } from './components/ExamToolbar';
@@ -174,7 +177,17 @@ function AssistExtras({ exam, children }: { exam: Exam; children: ReactNode }) {
   const chat = useChatOpen();
   const extras = useMemo<QuestionExtras | null>(() => {
     const ask = enabled ? officialAskExtras((label) => ({ src: 'exam', exam: exam.id, labels: [label] })) : null;
-    return chat ? withChatAsk(ask ?? {}, examTeachRefs(exam)) : ask;
+    const base = chat ? withChatAsk(ask ?? {}, examTeachRefs(exam)) : ask;
+    if (!foundationOpen()) return base;
+    return {
+      ...base,
+      renderAfterFeedback: (q, answer) => (
+        <>
+          {base?.renderAfterFeedback?.(q, answer)}
+          {isMissed(q, answer) && <ItemHint paper={exam.id} label={q.label} anchor={`q-${q.label}`} />}
+        </>
+      ),
+    };
   }, [enabled, chat, exam]);
   // 一律包同一個提供者（關著時 value 是 null，和沒有提供者一樣）：開關要等 /api/features、/api/me 回來才確定，
   // 換元素類型會讓整份考卷重新掛載，正在作答的學生會丟掉焦點與輸入中的字。
@@ -252,6 +265,7 @@ function ExamSession({ exam }: { exam: Exam }) {
     return (
       <div className="space-y-6">
         <ExamHeader exam={exam} />
+        <JumpNote />
         {/* 桌機：左邊選作答方式，右邊大題結構（和模擬考的開考前相同）。 */}
         <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 lg:space-y-0">
           <SetupPanel exam={exam} onStart={start} />
@@ -321,6 +335,7 @@ export default function ExamPaperPage() {
   };
   return (
     <article>
+      <BackToUnit />
       <Link
         to={`/exams${listSearchFrom(location.state)}`}
         className={btn('link', 'sm', 'mb-1 gap-1')}

@@ -26,6 +26,10 @@ export interface Slot {
   count?: number;
   pick: (unit: TutorUnitData) => TutorItem[];
   onDone: (items: TutorItem[], attempts: TutorAttempt[], unit: TutorUnitData) => void;
+  /** 這一格還有下一題時，每答一題就呼叫：先記下來，中途停下也不會白做。最後一題只呼叫 onDone。 */
+  onItem?: (items: TutorItem[], attempts: TutorAttempt[]) => void;
+  /** 上次做到一半的這一格，前面幾題的作答（挑好題才問）：從下一題接著做。 */
+  already?: () => readonly TutorAttempt[];
   /** 標題旁的一行；answered：答完之後（混合練習這時才公布單元）。 */
   note?: (answered: boolean) => string | null;
   /** 題目上面的一行說明，挑好題才問。 */
@@ -99,7 +103,8 @@ function SlotBody(props: BodyProps) {
   const [recall] = useState(() => slot.recall?.pick(unit)?.filter((i) => unit.review.self_check[i]) ?? null);
   const [items] = useState(() => (recall ? [] : slot.pick(unit)));
   // 題庫不夠時實際的題數會比預估少。沒有題目的那一格仍然算一題，題號才不會倒退。
-  const n = Math.max(1, recall ? recall.length : items.length);
+  const [already] = useState(() => (recall ? [] : (slot.already?.() ?? [])));
+  const n = Math.max(1, recall ? recall.length : items.length - already.length);
   const report = useRef(onCount);
   useEffect(() => report.current(n), [n]);
   const nextLabel = last ? lastLabel : '下一題';
@@ -114,13 +119,13 @@ function SlotBody(props: BodyProps) {
       </div>
     );
   }
-  return <ItemsBody {...props} unit={unit} items={items} nextLabel={nextLabel} />;
+  return <ItemsBody {...props} unit={unit} items={items} already={already} nextLabel={nextLabel} />;
 }
 
-function ItemsBody({ slot, mode, askAi, focus, before, onNext, unit, items, nextLabel }: BodyProps & { unit: TutorUnitData; items: TutorItem[]; nextLabel: string }) {
-  const [i, setI] = useState(0);
+function ItemsBody({ slot, mode, askAi, focus, before, onNext, unit, items, already, nextLabel }: BodyProps & { unit: TutorUnitData; items: TutorItem[]; already: readonly TutorAttempt[]; nextLabel: string }) {
+  const [i, setI] = useState(already.length);
   const [answered, setAnswered] = useState(false);
-  const attempts = useRef<TutorAttempt[]>([]);
+  const attempts = useRef<TutorAttempt[]>([...already]);
   const [notice] = useState(() => slot.notice?.() ?? null);
   const item = items[i]!;
   const more = i + 1 < items.length;
@@ -131,15 +136,16 @@ function ItemsBody({ slot, mode, askAi, focus, before, onNext, unit, items, next
         key={`${item.ref} ${i}`}
         item={item}
         mode={mode}
-        title={`第 ${before + i + 1} 題`}
+        title={`第 ${before + i - already.length + 1} 題`}
         note={slot.note?.(answered) ?? null}
         review={unit.review}
-        focus={focus || i > 0}
+        focus={focus || i > already.length}
         askAi={askAi}
         onDone={(a) => {
           attempts.current = [...attempts.current, a];
           setAnswered(true);
-          if (!more) slot.onDone(items, attempts.current, unit);
+          if (more) slot.onItem?.(items, attempts.current);
+          else slot.onDone(items, attempts.current, unit);
         }}
         next={{
           label: more ? '下一題' : nextLabel,

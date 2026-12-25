@@ -1,0 +1,94 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "wind-facts",
+  "rev": 3,
+  "note": "氣壓帶與風帶的特徵。每一句只符合一個帶，而且沒有寫出帶的名稱。",
+  "rows": [
+    {"id": "eq-low-1", "text": "太陽整年幾乎直射，空氣受熱後上升", "cat": "eq-low", "why": "空氣上升，地面的氣壓就低。", "src": [0]},
+    {"id": "eq-low-2", "text": "南、北半球偏東的風在這裡會合，再往上升", "cat": "eq-low", "why": "兩邊的風都往赤道流，碰在一起只能上升。", "src": [2]},
+    {"id": "eq-low-3", "text": "在緯度 0 度附近，雲多，常下雷雨", "cat": "eq-low", "why": "上升的空氣變冷，水氣凝結成雲和雨。", "src": [0, 2]},
+    {"id": "eq-low-4", "text": "在緯度 0 度附近，地面的風常常很弱，以前的帆船怕停在這裡", "cat": "eq-low", "why": "空氣主要往上走，水平的風就弱。", "src": [2]},
+    {"id": "eq-low-5", "text": "全球雨量最多的一帶，隨太陽直射的位置南北移動", "cat": "eq-low", "why": "直射的地方最熱，上升的空氣最多。", "src": [2, 8]},
+    {"id": "trade-1", "text": "空氣由緯度 30 度附近的高壓，貼著地面流向赤道", "cat": "trade", "why": "由高壓流向低壓，再受地球自轉影響而偏轉。", "src": [0, 1]},
+    {"id": "trade-2", "text": "北緯 15 度附近，海面上常年吹東北風", "cat": "trade", "why": "往南流的空氣在北半球向右偏，就從東北方吹來。", "src": [1, 3]},
+    {"id": "trade-3", "text": "南緯 15 度附近，海面上常年吹東南風", "cat": "trade", "why": "往北流的空氣在南半球向左偏，就從東南方吹來。", "src": [1, 3]},
+    {"id": "trade-4", "text": "大航海時代的帆船由歐洲往西到美洲，會先往南走，再靠低緯度的這種風推船", "cat": "trade", "why": "這種風從偏東的方向吹來，剛好把船往西推。", "src": [3]},
+    {"id": "trade-5", "text": "低緯度、風向很穩定的偏東風", "cat": "trade", "why": "在赤道和 30 度之間，方向整年變化不大。", "src": [0, 3]},
+    {"id": "sub-high-1", "text": "在緯度 30 度附近，空氣下沉，晴朗少雨", "cat": "sub-high", "why": "空氣下沉時變暖、變乾，不容易成雲。", "src": [4]},
+    {"id": "sub-high-2", "text": "世界上許多大沙漠都在它的範圍裡", "cat": "sub-high", "why": "下沉的空氣很乾，常年少雨。", "src": [4, 8]},
+    {"id": "sub-high-3", "text": "夏季往高緯度移動，讓地中海沿岸乾熱少雨", "cat": "sub-high", "why": "夏季各帶跟著太陽移動，地中海就被下沉的空氣籠罩。", "src": [7]},
+    {"id": "sub-high-4", "text": "赤道上升的空氣在高空往兩極流，到這裡下沉", "cat": "sub-high", "why": "下沉的空氣壓在地面，氣壓就高。", "src": [0, 8]},
+    {"id": "sub-high-5", "text": "地面的空氣從這裡分成兩股，一股往赤道、一股往 60 度流", "cat": "sub-high", "why": "氣壓高的地方，空氣往兩邊流出去。", "src": [0, 4]},
+    {"id": "westerly-1", "text": "北緯 45 度附近，盛行的風從西南方吹來", "cat": "westerly", "why": "往北流的空氣在北半球向右偏，就從西南方吹來。", "src": [1, 5]},
+    {"id": "westerly-2", "text": "南緯 45 度附近，盛行的風從西北方吹來", "cat": "westerly", "why": "往南流的空氣在南半球向左偏，就從西北方吹來。", "src": [1, 5]},
+    {"id": "westerly-3", "text": "南緯 40 到 50 度的海面風特別強，船員叫它「咆哮四十度」", "cat": "westerly", "why": "這個緯度陸地很少，沒有東西擋風。", "src": [6]},
+    {"id": "westerly-4", "text": "冬季往低緯度移動，替地中海沿岸帶來雨水", "cat": "westerly", "why": "冬季各帶往赤道方向移，海上的溼空氣就吹到地中海。", "src": [7]},
+    {"id": "westerly-5", "text": "大航海時代的帆船從美洲回歐洲，在中緯度靠這種風推船往東走", "cat": "westerly", "why": "這種風從偏西的方向吹來，剛好把船往東推。", "src": [3, 5]},
+    {"id": "subpolar-low-1", "text": "在緯度 60 度附近，低緯來的暖空氣和極地來的冷空氣相遇", "cat": "subpolar-low", "why": "冷空氣比較重，暖空氣被抬升，地面氣壓低。", "src": [0]},
+    {"id": "subpolar-low-2", "text": "在緯度 60 度附近，空氣上升，多雲、多風暴", "cat": "subpolar-low", "why": "暖空氣被抬升，水氣容易凝結。", "src": [0]},
+    {"id": "subpolar-low-3", "text": "冰島附近的海面，常出現一個低氣壓中心，冬天特別強", "cat": "subpolar-low", "why": "冰島在北緯 65 度附近，暖空氣在這一帶上升。", "src": [9]},
+    {"id": "subpolar-low-4", "text": "地面的空氣由 30 度和極地兩邊，都往這裡流", "cat": "subpolar-low", "why": "兩邊都是高壓，空氣流向中間的低壓。", "src": [0]},
+    {"id": "polar-1", "text": "冷空氣由極地的高壓，貼著地面流向緯度 60 度附近", "cat": "polar", "why": "由高壓流向低壓，再受地球自轉影響而偏轉。", "src": [0, 10]},
+    {"id": "polar-2", "text": "北緯 75 度附近，吹又冷又乾的東北風", "cat": "polar", "why": "往南流的冷空氣在北半球向右偏，就從東北方吹來。", "src": [1, 10]},
+    {"id": "polar-3", "text": "南緯 75 度附近，吹又冷又乾的東南風", "cat": "polar", "why": "往北流的冷空氣在南半球向左偏，就從東南方吹來。", "src": [1, 10]},
+    {"id": "polar-4", "text": "三個風帶裡緯度最高的一個，風又冷又乾", "cat": "polar", "why": "它從 60 度左右一直延伸到極地。", "src": [10]}
+  ],
+  "sources": [
+    {
+      "title": "NOAA JetStream〈Global Atmospheric Circulations〉",
+      "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Prevailing winds〉",
+      "url": "https://en.wikipedia.org/wiki/Prevailing_winds",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Intertropical Convergence Zone〉",
+      "url": "https://en.wikipedia.org/wiki/Intertropical_Convergence_Zone",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Trade winds〉",
+      "url": "https://en.wikipedia.org/wiki/Trade_winds",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Subtropical ridge〉",
+      "url": "https://en.wikipedia.org/wiki/Subtropical_ridge",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Westerlies〉",
+      "url": "https://en.wikipedia.org/wiki/Westerlies",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Roaring Forties〉",
+      "url": "https://en.wikipedia.org/wiki/Roaring_Forties",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Mediterranean climate〉",
+      "url": "https://en.wikipedia.org/wiki/Mediterranean_climate",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Hadley cell〉",
+      "url": "https://en.wikipedia.org/wiki/Hadley_cell",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Icelandic Low〉",
+      "url": "https://en.wikipedia.org/wiki/Icelandic_Low",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Polar easterlies〉",
+      "url": "https://en.wikipedia.org/wiki/Polar_easterlies",
+      "checked_at": "2026-12-25"
+    }
+  ],
+  "verification": {"author": "內容作者 基礎補寫", "solver": "內容審查 基礎重解丙", "solved_at": "2026-12-25", "open": [], "sha": "9843839d02df1cda"}
+}

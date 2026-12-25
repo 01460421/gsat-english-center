@@ -1,0 +1,257 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "asia-causes",
+ "rev": 2,
+ "note": "一列是一組「原因 → 直接結果」。只收先後與直接關聯都清楚的；avoid 是放在一起可能兩個都說得通的。",
+ "rows": [
+  {
+   "id": "opium",
+   "cause": "清朝在鴉片戰爭中失敗",
+   "effect": "清廷開放上海、廣州等五個通商口岸",
+   "why": "戰敗後簽訂《南京條約》，開放口岸、割讓香港島。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "perry",
+   "cause": "美國艦隊抵達江戶灣，要求通商",
+   "effect": "日本結束長期的鎖國政策",
+   "why": "幕府在軍事壓力下，隔年和美國訂約開港。",
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sino",
+   "cause": "清朝在甲午戰爭中失敗",
+   "effect": "臺灣、澎湖割讓給日本",
+   "why": "戰後簽訂《馬關條約》，其中一項就是割讓臺澎。",
+   "avoid": [
+    "surrender",
+    "russo"
+   ],
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "boxer",
+   "cause": "義和團攻擊外國使館與教民，清廷對各國宣戰",
+   "effect": "八國聯軍攻占北京",
+   "why": "各國以保護僑民為理由出兵。",
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "russo",
+   "cause": "俄國在日俄戰爭中失敗",
+   "effect": "日本取得中國東北南部的權益",
+   "why": "戰後條約把俄國在南滿的權益轉給日本。",
+   "avoid": [
+    "mukden",
+    "sino"
+   ],
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "paris",
+   "cause": "巴黎和會把德國在山東的權益轉給日本",
+   "effect": "北京學生發起五四運動",
+   "why": "學生抗議外交失敗，運動再擴大到思想與文化。",
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "mukden",
+   "cause": "日本關東軍在九一八事變後占領中國東北",
+   "effect": "溥儀在日本扶植下出任滿洲國執政",
+   "why": "日本用新政權的名義控制東北。",
+   "avoid": [
+    "russo"
+   ],
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "pearl",
+   "cause": "日本偷襲珍珠港",
+   "effect": "美國正式加入第二次世界大戰",
+   "why": "美國在隔天對日本宣戰。",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "surrender",
+   "cause": "日本在第二次世界大戰中投降",
+   "effect": "朝鮮半島以北緯 38 度線分給美、蘇兩國受降",
+   "why": "殖民統治結束，兩國軍隊分別進駐，後來形成南北分裂。",
+   "avoid": [
+    "sino"
+   ],
+   "src": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "korea",
+   "cause": "韓戰爆發",
+   "effect": "美國派第七艦隊進入臺灣海峽",
+   "why": "美國擔心戰事擴大，改變原本不介入的態度。",
+   "src": [
+    18,
+    19,
+    21
+   ]
+  },
+  {
+   "id": "cultural",
+   "cause": "朝鮮發生三一運動，許多人走上街頭要求獨立",
+   "effect": "日本在朝鮮改採比較緩和的文化統治",
+   "why": "武力鎮壓後，殖民當局調整統治方式，但仍然控制言論。",
+   "src": [
+    20,
+    22
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "教育部《重編國語辭典修訂本》〈鴉片戰爭〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=151831&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈五口通商〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=159543&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The United States and the Opening to Japan, 1853〉",
+   "url": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈黑船來航〉",
+   "url": "https://zh.wikipedia.org/wiki/黑船來航",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈馬關條約〉",
+   "url": "https://zh.wikipedia.org/wiki/馬關條約",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈甲午戰爭〉",
+   "url": "https://zh.wikipedia.org/wiki/甲午戰爭",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈義和團〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=151479&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈八國聯軍〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=12039&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈日俄戰爭〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=135123&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The Treaty of Portsmouth and the Russo-Japanese War〉",
+   "url": "https://history.state.gov/milestones/1899-1913/portsmouth-treaty",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈五四運動〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=159641&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈五四運動〉",
+   "url": "https://zh.wikipedia.org/wiki/五四運動",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈滿洲國〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=29845&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The Mukden Incident of 1931 and the Stimson Doctrine〉",
+   "url": "https://history.state.gov/milestones/1921-1936/mukden-incident",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈Japan, China, the United States and the Road to Pearl Harbor, 1937–41〉",
+   "url": "https://history.state.gov/milestones/1937-1945/pearl-harbor",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈珍珠港事件〉",
+   "url": "https://zh.wikipedia.org/wiki/珍珠港事件",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "哥倫比亞大學 Asia for Educators〈韓國歷史年表〉",
+   "url": "https://afe.easia.columbia.edu/timelines/korea_timeline.htm",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "教育部《重編國語辭典修訂本》〈韓戰〉",
+   "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=81894&la=0&powerMode=0",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "美國國務院歷史辦公室〈The Taiwan Straits Crises: 1954–55 and 1958〉",
+   "url": "https://history.state.gov/milestones/1953-1960/taiwan-strait-crises",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈韓戰〉",
+   "url": "https://zh.wikipedia.org/wiki/韓戰",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈三一運動〉",
+   "url": "https://zh.wikipedia.org/wiki/三一運動",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “First Taiwan Strait Crisis”",
+   "url": "https://en.wikipedia.org/wiki/First_Taiwan_Strait_Crisis",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "Wikipedia (English), “March 1st Movement”",
+   "url": "https://en.wikipedia.org/wiki/March_1st_Movement",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "a1bba7ff36ebc458"
+ }
+}

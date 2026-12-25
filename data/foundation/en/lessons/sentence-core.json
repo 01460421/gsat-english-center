@@ -1,0 +1,595 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.sentence-core",
+ "version": 3,
+ "goal": "在一個句子裡找出真正的主詞和動詞",
+ "used_in": "讀長句、寫翻譯、判斷句子有沒有錯，都從這一步開始。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "英文句子的骨架是**誰＋做什麼**，或**誰＋是什麼**。其他的字都是掛在骨架上的補充。先找到骨架，再長的句子也有了中心，讀到後面也不會忘記前面在說誰。"
+  },
+  {
+   "t": "text",
+   "md": "找的順序是先動詞、再主詞。**動詞會跟著時間變化**，所以可以換一個時間說說看：現在的事改成昨天，過去的事改成每天，會跟著改的字就是動詞。\n\n- She **lives** here → She **lived** here\n- They **played** cards → They **play** cards every day\n\n少數動詞（hurt、put）現在和過去寫法相同，就改用 will 試：**will** hurt。who、that 後面的動詞也會改，但它只說明前面的名詞，先蓋起來。\n\n找到動詞以後，往前問「是誰？」，就能找到主詞。主詞不一定在句子最前面，時間和地點也可以放在開頭，所以要用問的，不要用位置猜。"
+  },
+  {
+   "t": "table",
+   "caption": "哪些部分只是補充，不是主要動詞",
+   "head": [
+    "寫法",
+    "例子",
+    "在句子裡做什麼"
+   ],
+   "rows": [
+    [
+     "to 加原形",
+     "I want **to sleep**.",
+     "補充 want 的內容"
+    ],
+    [
+     "單獨的 -ing",
+     "the boy **singing**",
+     "說明是哪個男孩"
+    ],
+    [
+     "過去分詞（被……的）",
+     "the car **parked** outside",
+     "說明是哪輛車"
+    ],
+    [
+     "主詞後面的介系詞片語",
+     "the boy **in the car**",
+     "說明是哪個男孩"
+    ]
+   ]
+  },
+  {
+   "t": "think",
+   "q": "The girl with two cats lives upstairs. 住在樓上的是貓嗎？",
+   "a": "不是。with two cats 只是說明「哪一個女孩」。把它蓋起來，剩下 The girl lives upstairs，主詞是 The girl。動詞的 s 也是跟著 The girl 走。"
+  },
+  {
+   "t": "text",
+   "md": "一個句子一定要有主詞和一個主要動詞（命令句會省略 you，例如 Sit down.）。中文可以說「今天很冷」，英文要寫 **It is** cold today，因為形容詞自己不能當動詞。反過來，兩個動詞也不能直接並排，要用 and、to 或連接詞接起來。寫完一句，把骨架單獨唸一次：有主詞嗎？有一個主要動詞嗎？兩個都有，再去看其他的補充寫得對不對。少一個就補上，多一個就刪掉或接起來。"
+  }
+ ],
+ "example": {
+  "problem": "找出主詞和主要動詞：The boy in the blue coat always walks to school.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "把句子改成昨天的事：The boy in the blue coat always **walked** to school. 只有 **walks** 要改，它就是動詞",
+    "why": "blue、always、to school 換了時間都不會變，所以不是動詞。",
+    "skill": "f.en.parts-of-speech"
+   },
+   {
+    "do": "問「誰 walks？」：**The boy**",
+    "why": "in the blue coat 說明是哪一個男孩，蓋起來也不影響骨架。"
+   },
+   {
+    "do": "骨架是 **The boy walks**",
+    "why": "always 和 to school 都是補充。"
+   }
+  ],
+  "answer": "主詞 The boy，動詞 walks",
+  "check": "只讀骨架：The boy walks. 男孩走路，意思完整。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The picture on the wall looks old."
+   },
+   {
+    "do": "會變化的字是 looks，它是動詞"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "find-subject",
+   "stem": "The picture on the wall looks old.\n\n誰看起來很舊？主詞的核心是哪一個字？",
+   "lang": "en",
+   "hints": [
+    "先把 on 帶頭的那一塊蓋起來。",
+    "蓋起來之後，looks 前面剩下什麼？",
+    "看起來很舊的不是牆。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 on the wall",
+     "why": "介系詞帶的一塊只是補充。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "剩下 The **picture** looks old",
+     "why": "主詞的核心就是它。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "wall",
+     "note": "wall 在 on 後面，說明位置，不是主詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "picture",
+     "note": "on the wall 只說明是哪一幅。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "old",
+     "note": "old 說明主詞是怎樣的。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "looks",
+     "note": "looks 是動詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "The students in the room is quiet.",
+   "where": "看到離動詞最近的 room 就當成主詞",
+   "right": "The students in the room are quiet.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Today very cold.",
+   "where": "照中文寫，少了主詞和動詞",
+   "right": "It is very cold today.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "I am go to school by bus.",
+   "where": "以為每一句都要放 am，變成兩個動詞並排",
+   "right": "I go to school by bus.",
+   "mistake": "grammar",
+   "skill": "f.en.be-do"
+  }
+ ],
+ "recall": "先蓋住介系詞、who、that、單獨的 -ing 和過去分詞帶的那一塊；再換一個時間說，會跟著改的就是動詞。最後問「是誰」，找到主詞。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-subject",
+   "stem": "After lunch, my friends played cards.\n\n這一句的主詞是什麼？",
+   "lang": "en",
+   "hints": [
+    "先找動詞。",
+    "動作是 played，問「誰玩」。",
+    "逗號前面那一塊只是在說時間。"
+   ],
+   "steps": [
+    {
+     "do": "動詞是 played",
+     "why": "它是過去式。"
+    },
+    {
+     "do": "玩的人是 **my friends**",
+     "why": "放在最前面的不一定是主詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "my friends",
+     "note": "玩牌的人是他們。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "After lunch",
+     "note": "這是時間，不是做動作的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "lunch",
+     "note": "在 After 後面，是時間的一部分。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "cards",
+     "note": "這是他們玩的東西。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "complete",
+   "stem": "哪一個是完整的句子？",
+   "lang": "en",
+   "hints": [
+    "一個句子要有兩個零件。",
+    "檢查每一個：誰？做了什麼？",
+    "長短不重要，兩個零件都有、而且不必靠別句才行。"
+   ],
+   "steps": [
+    {
+     "do": "找主詞和動詞",
+     "why": "缺一個就不是句子。"
+    },
+    {
+     "do": "**The baby cried.** 兩個都有",
+     "why": "雖然最短，卻是完整的。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "The baby in the red hat.",
+     "note": "只有一個人，沒有說他怎麼了。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "Crying all night long.",
+     "note": "沒有主詞，單獨的 -ing 也不能當動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The baby cried.",
+     "note": "有主詞 The baby，也有動詞 cried。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Because the baby cried.",
+     "note": "Because 帶的是原因，還少了主要的那一句。",
+     "mistake": "grammar",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-verb",
+   "stem": "The man selling fruit near the station speaks three languages.\n\n這一句的主要動詞是什麼？",
+   "lang": "en",
+   "hints": [
+    "主要動詞會跟著主詞和時間變化。",
+    "單獨的 -ing 不是主要動詞。",
+    "把說明「哪個男人」的那一塊蓋起來再讀。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 selling fruit near the station",
+     "why": "它說明是哪一個男人。"
+    },
+    {
+     "do": "剩下 The man **speaks** three languages",
+     "why": "這才是主要動詞。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "selling",
+     "note": "單獨的 -ing，只說明是哪一個男人。",
+     "mistake": "grammar",
+     "skill": "f.en.participle"
+    },
+    {
+     "key": "B",
+     "text": "speaks",
+     "note": "會跟著主詞變化，說整句的重點。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "near",
+     "note": "這是介系詞。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "key": "D",
+     "text": "languages",
+     "note": "這是名詞，是他說的東西。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句少了一個字，請寫出完整的句子：\n\nMy uncle a farmer.",
+   "lang": "en",
+   "hints": [
+    "先問：主詞是誰？動詞在哪裡？",
+    "中文說「我叔叔農夫」也少了一個字。",
+    "主詞和職業中間，少了表示「是」的那個字。"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 My uncle，沒有動詞",
+     "why": "名詞自己不能當動詞。"
+    },
+    {
+     "do": "補上 be：**My uncle is a farmer.**",
+     "why": "一個人，用 is。",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "My uncle is a farmer.",
+    "My uncle was a farmer.",
+    "My uncle's a farmer."
+   ],
+   "traps": [
+    {
+     "value": "My uncle be a farmer.",
+     "note": "be 要跟著主詞變成 is 或 was。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    },
+    {
+     "value": "My uncle does a farmer.",
+     "note": "說「是什麼」用 be 動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "complete",
+   "stem": "哪一句的寫法**有錯**？",
+   "lang": "en",
+   "hints": [
+    "數一數每一句有幾個主要動詞。",
+    "兩個動詞要有 and 或連接詞才能在同一句。",
+    "找出有兩個動詞、中間卻沒有接的那一句。"
+   ],
+   "steps": [
+    {
+     "do": "逐句找動詞",
+     "why": "多出來的動詞要有東西接。"
+    },
+    {
+     "do": "**My father works in a bank drives to work.** 有 works 和 drives",
+     "why": "改成 works in a bank and drives 就對了。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "My father works in a bank and drives to work.",
+     "note": "兩個動詞用 and 接起來，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "My father drives to work every day.",
+     "note": "一個主詞、一個動詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The bank near my home opens at nine.",
+     "note": "主詞是 bank，動詞是 opens，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "My father works in a bank drives to work.",
+     "note": "works 和 drives 兩個動詞直接並排，沒有東西接起來。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-subject",
+   "stem": "The noise from the machines behind the two buildings keeps me awake at night.\n\n讓我睡不著的是什麼？選出主詞的核心。",
+   "lang": "en",
+   "hints": [
+    "動詞是 keeps，有 s，主詞是單數。",
+    "把介系詞帶的一塊一塊蓋起來。",
+    "from … 和 behind … 都蓋掉以後，剩下哪一個名詞？"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 from the machines 和 behind the two buildings",
+     "why": "介系詞後面的名詞不當主詞。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "剩下 The **noise** keeps me awake",
+     "why": "單數，和 keeps 相配。",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "noise",
+     "note": "from 和 behind 帶的兩塊都是補充。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "machines",
+     "note": "在 from 後面，說明噪音從哪裡來。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "buildings",
+     "note": "在 behind 後面，離動詞最近，但不是主詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "night",
+     "note": "這是時間。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-verb",
+   "stem": "The letters my grandmother wrote during the war now belong to a museum.\n\n整句的主要動詞是哪一個？",
+   "lang": "en",
+   "hints": [
+    "句子裡有兩個動詞，一個只負責補充。",
+    "「我奶奶寫的」是在說明哪些信。",
+    "把 my grandmother 開始的那一塊蓋到 war 為止，再找動詞。"
+   ],
+   "steps": [
+    {
+     "do": "蓋起 my grandmother wrote during the war",
+     "why": "它說明是哪些信。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "剩下 The letters now **belong** to a museum",
+     "why": "這才是整句要說的事。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "wrote",
+     "note": "這是說明「哪些信」的那一塊裡的動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.relative"
+    },
+    {
+     "key": "B",
+     "text": "belong",
+     "note": "主詞是 The letters，說它們現在屬於誰。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "during",
+     "note": "這是介系詞，帶出時間。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    },
+    {
+     "key": "D",
+     "text": "museum",
+     "note": "這是名詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "order",
+   "level": 3,
+   "family": "build-core",
+   "stem": "排出一個正確的句子。",
+   "lang": "en",
+   "hints": [
+    "先找主詞：誰？",
+    "說明「哪些學生」的那一塊，要緊跟在主詞後面。",
+    "骨架是「學生們已經吃完了午餐」。"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 **The students**，後面緊接著 in the front row",
+     "why": "補充說明要靠近它說明的字。"
+    },
+    {
+     "do": "動詞是 have already finished，受詞是 their lunch",
+     "why": "整句：The students in the front row have already finished their lunch.",
+     "skill": "f.en.tense-perfect"
+    }
+   ],
+   "seconds": 80,
+   "entries": [
+    {
+     "key": "A",
+     "text": "have already"
+    },
+    {
+     "key": "B",
+     "text": "The students"
+    },
+    {
+     "key": "C",
+     "text": "their lunch."
+    },
+    {
+     "key": "D",
+     "text": "in the front row"
+    },
+    {
+     "key": "E",
+     "text": "finished"
+    }
+   ],
+   "answer": [
+    "B",
+    "D",
+    "A",
+    "E",
+    "C"
+   ]
+  }
+ ],
+ "families": [
+  "find-verb",
+  "find-subject"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "7c38f9c6efdb4700"
+ }
+}

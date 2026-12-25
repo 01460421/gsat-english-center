@@ -3,6 +3,7 @@
  * 全部載好才能說「可以離線做完」。任何一樣沒載到都不擋複習，也不動紀錄。
  */
 import { TUTOR_LIMITS, type TutorItem } from '@gsat/shared';
+import type { PlanBlock } from '@gsat/shared/foundation/engine';
 import { loadTutorCatalog, loadTutorUnit, loadUnitIndex, loadUnitItems, loadUnitMore } from '../../data/units';
 import { loadKatex } from '../math/katex';
 import { taiwanDay } from '../tutor/day';
@@ -10,6 +11,7 @@ import { itemFigures, loadFigures } from '../tutor/figures';
 import { entryCost, entrySeconds, isSelfUnit, itemsForEntry, seenAtOf, UNIT_CHECK_ITEMS, type DueEntry, type EntryCost } from '../tutor/review';
 import { recordsNow } from '../tutor/store';
 import { hasWordLookup } from '../tutor/words';
+import { loadSkillParts } from './loadSkillParts';
 
 /** 一筆要多久、幾題。 */
 export interface LoadedCost extends EntryCost {
@@ -49,8 +51,8 @@ async function loadMathFonts(): Promise<boolean> {
 }
 const hasMath = (v: unknown): boolean => /(?:^|[^\\])\$/.test(JSON.stringify(v));
 
-/** 這一輪會用到的都載好了嗎。 */
-export async function preloadRound(entries: readonly DueEntry[]): Promise<boolean> {
+/** 這一輪會用到的都載好了嗎。blocks 是基礎能力的段落。 */
+export async function preloadRound(entries: readonly DueEntry[], blocks: readonly PlanBlock[] = []): Promise<boolean> {
   const today = taiwanDay();
   const one = async (e: DueEntry): Promise<boolean> => {
     const unit = await loadTutorUnit(e.unit);
@@ -73,6 +75,6 @@ export async function preloadRound(entries: readonly DueEntry[]): Promise<boolea
   };
   // 做完之後按「選一個單元」要去的那一頁也先載好：斷線時才打得開。
   const back = Promise.all([import('../review/ReviewIndexPage'), loadUnitIndex(), loadTutorCatalog()]).then(() => true);
-  const done = await Promise.allSettled([...entries.map(one), back]);
+  const done = await Promise.allSettled([...entries.map(one), back, ...(blocks.length > 0 ? [loadSkillParts().then((p) => p.loadSkillsFully(blocks.flatMap(p.skillsOf))), math()] : [])]);
   return done.every((r) => r.status === 'fulfilled' && r.value);
 }

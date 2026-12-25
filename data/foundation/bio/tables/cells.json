@@ -1,0 +1,143 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "cells",
+ "rev": 1,
+ "note": "1＝有，0＝沒有。只收四個最常考、而且各來源一致的構造。洋蔥與酵母菌、大腸桿菌與藍綠菌在這四項完全相同，所以互相 avoid。",
+ "rows": [
+  {
+   "id": "cheek",
+   "name": "人的口腔皮膜細胞",
+   "wall": 0,
+   "nucleus": 1,
+   "mito": 1,
+   "chloro": 0,
+   "why": "動物細胞沒有細胞壁，也沒有葉綠體。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "rbc",
+   "name": "人的成熟紅血球",
+   "wall": 0,
+   "nucleus": 0,
+   "mito": 0,
+   "chloro": 0,
+   "why": "成熟時失去細胞核與胞器，空出位置裝血紅素。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "onion",
+   "name": "洋蔥鱗葉的表皮細胞",
+   "wall": 1,
+   "nucleus": 1,
+   "mito": 1,
+   "chloro": 0,
+   "why": "洋蔥鱗葉長在土裡、不照光，表皮細胞沒有葉綠體。",
+   "src": [
+    0,
+    1
+   ],
+   "avoid": [
+    "yeast"
+   ]
+  },
+  {
+   "id": "leaf",
+   "name": "綠葉裡的葉肉細胞",
+   "wall": 1,
+   "nucleus": 1,
+   "mito": 1,
+   "chloro": 1,
+   "why": "負責光合作用，所以有葉綠體；它一樣要呼吸，所以也有粒線體。",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "ecoli",
+   "name": "大腸桿菌",
+   "wall": 1,
+   "nucleus": 0,
+   "mito": 0,
+   "chloro": 0,
+   "why": "原核細胞沒有細胞核，也沒有粒線體。",
+   "src": [
+    1
+   ],
+   "avoid": [
+    "cyano"
+   ]
+  },
+  {
+   "id": "cyano",
+   "name": "藍綠菌",
+   "wall": 1,
+   "nucleus": 0,
+   "mito": 0,
+   "chloro": 0,
+   "why": "原核細胞；它能行光合作用，但色素不在葉綠體裡。",
+   "src": [
+    1,
+    4
+   ],
+   "avoid": [
+    "ecoli"
+   ]
+  },
+  {
+   "id": "yeast",
+   "name": "酵母菌",
+   "wall": 1,
+   "nucleus": 1,
+   "mito": 1,
+   "chloro": 0,
+   "why": "它是真菌，屬於真核細胞，有細胞壁但不行光合作用。",
+   "src": [
+    1,
+    3
+   ],
+   "avoid": [
+    "onion"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "OpenStax《Biology 2e》4.3 Eukaryotic Cells",
+   "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "OpenStax《Biology 2e》4.2 Prokaryotic Cells",
+   "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈Red blood cell〉",
+   "url": "https://en.wikipedia.org/wiki/Red_blood_cell",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈Yeast〉",
+   "url": "https://en.wikipedia.org/wiki/Yeast",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈Cyanobacteria〉",
+   "url": "https://en.wikipedia.org/wiki/Cyanobacteria",
+   "checked_at": "2026-12-24"
+  },
+  {"title": "維基百科〈Onion epidermal cell〉", "url": "https://en.wikipedia.org/wiki/Onion_epidermal_cell", "checked_at": "2026-12-24"}
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "9f0aacefd9ce445e"
+ }
+}

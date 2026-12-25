@@ -1,0 +1,683 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.acid-base",
+ "version": 1,
+ "goal": "由氫離子濃度算出 pH，並算出酸鹼剛好中和的量",
+ "used_in": "pH 計算與滴定是常見的考法，兩件事都從「有幾莫耳的氫離子」開始。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "酸在水裡放出 $\\mathrm{H^{+}}$，鹼在水裡放出或產生 $\\mathrm{OH^{-}}$。溶液是酸性還是鹼性，看哪一個比較多：$\\mathrm{H^{+}}$ 多是酸性，$\\mathrm{OH^{-}}$ 多是鹼性，一樣多是中性。純水也會自己解離出極少量的這兩種離子，數目剛好相同。**強酸**和**強鹼**在水裡幾乎全部變成離子；**弱酸**和**弱鹼**只有一小部分變成離子。"
+  },
+  {
+   "t": "text",
+   "md": "**pH** 用一個小數字表示 $\\mathrm{H^{+}}$ 的濃度。濃度是 $10^{-3}\\ \\mathrm{M}$ 時，pH 是 $3$。pH **每小 $1$，濃度就大 $10$ 倍**。所以 pH 越小，越酸。強酸加水稀釋成十倍的體積，pH 就大 $1$，但是再怎麼稀釋也只會接近 $7$。"
+  },
+  {
+   "t": "table",
+   "caption": "25 °C 的 pH",
+   "head": [
+    "$\\mathrm{H^{+}}$ 濃度（$\\mathrm{M}$）",
+    "pH",
+    "酸鹼性"
+   ],
+   "rows": [
+    [
+     "$10^{-2}$",
+     "$2$",
+     "酸性"
+    ],
+    [
+     "$10^{-7}$",
+     "$7$",
+     "中性"
+    ],
+    [
+     "$10^{-12}$",
+     "$12$",
+     "鹼性"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "$25^\\circ\\mathrm{C}$ 時，水中兩種離子的濃度相乘固定是 $10^{-14}$，**pOH** 和 pH 的算法一樣，只是改看 $\\mathrm{OH^{-}}$ 的濃度，所以 pH 加 pOH 等於 $14$。鹼的題目先由 $\\mathrm{OH^{-}}$ 求 pOH，再用 $14$ 去減。鹼性越強，pH 越大，最後要檢查答案是不是大於 $7$。"
+  },
+  {
+   "t": "text",
+   "md": "**中和**是 $\\mathrm{H^{+}+OH^{-}\\rightarrow H_2O}$。剛好中和時，酸放出的 $\\mathrm{H^{+}}$ 莫耳數等於鹼放出的 $\\mathrm{OH^{-}}$ 莫耳數。$\\mathrm{H_2SO_4}$ 一個放出兩個 $\\mathrm{H^{+}}$，記得乘 $2$。滴定就是用已知濃度的溶液，一滴一滴加到剛好中和，再倒推未知的濃度。"
+  },
+  {
+   "t": "think",
+   "q": "兩瓶酸的 pH 都是 $3$，一瓶是鹽酸，一瓶是醋酸。中和同體積的兩瓶，用的鹼一樣多嗎？",
+   "a": "不一樣。醋酸只有一小部分放出 $\\mathrm{H^{+}}$，所以濃度其實高得多。加鹼時，沒解離的也會繼續放出 $\\mathrm{H^{+}}$，要用更多的鹼。"
+  }
+ ],
+ "example": {
+  "problem": "$25$ 毫升的 $\\mathrm{H_2SO_4}$ 溶液，剛好用掉 $40$ 毫升、$0.10\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 中和。$\\mathrm{H_2SO_4}$ 的濃度是多少？",
+  "steps": [
+   {
+    "do": "$\\mathrm{OH^{-}}$ 的莫耳數",
+    "show": {
+     "l": "0.1*40/1000",
+     "op": "=",
+     "r": "0.004",
+     "unit": "\\mathrm{mol}"
+    },
+    "why": "濃度乘體積，體積用公升。",
+    "skill": "f.chem.molarity"
+   },
+   {
+    "do": "剛好中和，所以 $\\mathrm{H^{+}}$ 也是 $0.004$ 莫耳。一個 $\\mathrm{H_2SO_4}$ 放出兩個",
+    "show": {
+     "l": "0.004/2",
+     "op": "=",
+     "r": "0.002",
+     "unit": "\\mathrm{mol}"
+    },
+    "why": "酸的莫耳數是 $\\mathrm{H^{+}}$ 的一半。"
+   },
+   {
+    "do": "除以酸的體積",
+    "show": {
+     "l": "0.002/(25/1000)",
+     "op": "=",
+     "r": "0.08",
+     "unit": "\\mathrm{M}"
+    },
+    "why": "$25$ 毫升是 $0.025$ 公升。"
+   }
+  ],
+  "answer": "$0.080\\ \\mathrm{M}$。",
+  "check": "反算：$0.08\\times25\\times2=4$，$0.10\\times40=4$，兩邊相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$0.01\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 溶液，$\\mathrm{OH^{-}}$ 的濃度是 $10^{-2}\\ \\mathrm{M}$",
+    "why": "強鹼完全解離。"
+   },
+   {
+    "do": "所以 pOH 是 $2$",
+    "why": "看十的次方。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "ph-base",
+   "stem": "$25^\\circ\\mathrm{C}$ 時，它的 pH 是多少？",
+   "hints": [
+    "pH 和 pOH 加起來是多少？",
+    "用 $14$ 去減。",
+    "鹼性溶液的 pH 比 $7$ 大。"
+   ],
+   "steps": [
+    {
+     "do": "$14$ 減掉 pOH",
+     "show": {
+      "l": "14-2",
+      "op": "=",
+      "r": "12"
+     },
+     "why": "$25^\\circ\\mathrm{C}$ 時兩者的和是 $14$。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "2",
+     "note": "這是 pOH。鹼性溶液的 pH 大於 $7$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "16",
+     "note": "用加的了，兩個加起來才是 $14$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "7",
+     "note": "這是中性，但它是鹼。",
+     "mistake": "concept"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "pH $2$ 的酸性是 pH $4$ 的兩倍。",
+   "where": "把 pH 當成一般的數字來比倍數。",
+   "right": "pH 差 $2$，濃度差 $10\\times10=100$ 倍，pH $2$ 比較酸。",
+   "mistake": "concept",
+   "skill": "f.math.exponents"
+  },
+  {
+   "wrong": "中和之後的溶液一定是中性。",
+   "where": "從「中和」兩個字猜意思。",
+   "right": "醋酸和氫氧化鈉剛好中和時，溶液是弱鹼性。「剛好中和」說的是莫耳數，不是 pH。",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "把 pH $6$ 的酸加水稀釋一百倍，pH 變成 $8$。",
+   "where": "一直套「稀釋十倍，pH 加一」。",
+   "right": "酸加水再多，也不會變成鹼性，只會很接近 $7$。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "pH 每小一，氫離子多十倍；中和看氫離子與氫氧根的莫耳數是否相等。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "ph",
+   "stem": "某溶液的 $\\mathrm{H^{+}}$ 濃度是 $10^{-5}\\ \\mathrm{M}$，pH 是多少？",
+   "hints": [
+    "看十的次方是多少。",
+    "pH 是把那個次方的負號去掉。",
+    "這個溶液是酸性，pH 應該比 $7$ 小。"
+   ],
+   "steps": [
+    {
+     "do": "把次方變號",
+     "show": {
+      "l": "0-(-5)",
+      "op": "=",
+      "r": "5"
+     },
+     "why": "濃度是 $10^{-5}$，pH 就是它的次方去掉負號。"
+    }
+   ],
+   "seconds": 20,
+   "answer": "5",
+   "traps": [
+    {
+     "value": "-5",
+     "note": "pH 是次方的數字再變號。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "9",
+     "note": "這是 pOH。",
+     "mistake": "misread"
+    },
+    {
+     "value": "10",
+     "note": "看的是次方，不是底數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "compare",
+   "stem": "下列哪一杯最**酸**？",
+   "hints": [
+    "pH 越小還是越大比較酸？",
+    "先刪掉大於 $7$ 的。",
+    "找數字最小的。"
+   ],
+   "steps": [
+    {
+     "do": "pH 越小，$\\mathrm{H^{+}}$ 的濃度越大",
+     "why": "每小 $1$，濃度大十倍。"
+    },
+    {
+     "do": "最小的是 pH 是 $2.4$ 的檸檬汁",
+     "why": "$2.4$ 比 $4.2$、$6.6$、$8.1$ 都小。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "pH 是 $2.4$ 的檸檬汁",
+     "note": "pH 越小，$\\mathrm{H^{+}}$ 越多。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "pH 是 $4.2$ 的番茄汁",
+     "note": "pH 比檸檬汁大，比較不酸。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "pH 是 $6.6$ 的牛奶",
+     "note": "很接近中性。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "pH 是 $8.1$ 的海水",
+     "note": "這是弱鹼性，數字最大反而最不酸。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "neutralize",
+   "stem": "$20$ 毫升、$0.3\\ \\mathrm{M}$ 的 $\\mathrm{HCl}$，需要幾毫升、$0.2\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 才能剛好中和？",
+   "hints": [
+    "$\\mathrm{HCl}$ 放出幾毫莫耳的 $\\mathrm{H^{+}}$？",
+    "兩邊的「濃度乘體積」要相等。",
+    "鹼比較稀，體積應該比 $20$ 毫升大。"
+   ],
+   "steps": [
+    {
+     "do": "兩邊的莫耳數相等，各放出一個離子",
+     "show": {
+      "l": "0.3*20/0.2",
+      "op": "=",
+      "r": "30",
+      "unit": "\\mathrm{mL}"
+     },
+     "why": "濃度乘體積相等，兩邊都用毫升。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "30",
+   "traps": [
+    {
+     "value": "13.33",
+     "note": "兩個濃度放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "20",
+     "note": "濃度不同，體積就不會一樣。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.03",
+     "note": "這是公升，題目問毫升。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "ph-base",
+   "stem": "$25^\\circ\\mathrm{C}$ 時，$0.0005\\ \\mathrm{M}$ 的 $\\mathrm{Ba(OH)_2}$ 完全解離，pH 是多少？",
+   "hints": [
+    "一個 $\\mathrm{Ba(OH)_2}$ 放出幾個 $\\mathrm{OH^{-}}$？",
+    "$\\mathrm{OH^{-}}$ 的濃度可以寫成十的幾次方？",
+    "先求 pOH，再用 $14$ 去減。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{OH^{-}}$ 的濃度",
+     "show": {
+      "l": "0.0005*2",
+      "op": "=",
+      "r": "0.001",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "乘以 $2$，得到 $10^{-3}\\ \\mathrm{M}$。"
+    },
+    {
+     "do": "pOH 是 $3$，用 $14$ 去減",
+     "show": {
+      "l": "14-3",
+      "op": "=",
+      "r": "11"
+     },
+     "why": "兩者的和是 $14$。"
+    }
+   ],
+   "seconds": 50,
+   "answer": "11",
+   "traps": [
+    {
+     "value": "3",
+     "note": "這是 pOH。",
+     "mistake": "misread"
+    },
+    {
+     "value": "10",
+     "note": "次方弄錯了。$\\mathrm{OH^{-}}$ 是 $10^{-3}\\ \\mathrm{M}$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "10.7",
+     "note": "忘了一個 $\\mathrm{Ba(OH)_2}$ 放出兩個 $\\mathrm{OH^{-}}$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "times",
+   "stem": "pH $3$ 的溶液，$\\mathrm{H^{+}}$ 濃度是 pH $6$ 的幾倍？",
+   "hints": [
+    "pH 每差 $1$，濃度差幾倍？",
+    "差了幾個 $1$？",
+    "十乘十乘十。"
+   ],
+   "steps": [
+    {
+     "do": "pH 差多少",
+     "show": {
+      "l": "6-3",
+      "op": "=",
+      "r": "3"
+     },
+     "why": "兩個 pH 相減。"
+    },
+    {
+     "do": "差 $3$，濃度差 $10^3$ 倍",
+     "show": {
+      "l": "10^3",
+      "op": "=",
+      "r": "1000"
+     },
+     "why": "每差 $1$ 就是十倍。"
+    }
+   ],
+   "seconds": 35,
+   "answer": "1000",
+   "traps": [
+    {
+     "value": "3",
+     "note": "這是 pH 的差，要換成十的次方。",
+     "mistake": "concept"
+    },
+    {
+     "value": "2",
+     "note": "不能直接用 $6\\div3$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.001",
+     "note": "倍數反了，pH 小的濃度比較大。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "neutralize-acid",
+   "stem": "$30$ 毫升、$0.10\\ \\mathrm{M}$ 的 $\\mathrm{H_2SO_4}$，需要幾毫升、$0.15\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 才能剛好中和？",
+   "hints": [
+    "一個 $\\mathrm{H_2SO_4}$ 放出幾個 $\\mathrm{H^{+}}$？",
+    "$\\mathrm{H^{+}}$ 的量是「濃度乘體積再乘 $2$」。",
+    "再除以 $\\mathrm{NaOH}$ 的濃度。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{H^{+}}$ 的毫莫耳數",
+     "show": {
+      "l": "0.1*30*2",
+      "op": "=",
+      "r": "6"
+     },
+     "why": "一個酸放出兩個。"
+    },
+    {
+     "do": "除以 $\\mathrm{NaOH}$ 的濃度",
+     "show": {
+      "l": "6/0.15",
+      "op": "=",
+      "r": "40",
+      "unit": "\\mathrm{mL}"
+     },
+     "why": "$\\mathrm{OH^{-}}$ 也要有 $6$ 毫莫耳。"
+    }
+   ],
+   "seconds": 65,
+   "answer": "40",
+   "traps": [
+    {
+     "value": "20",
+     "note": "忘了一個 $\\mathrm{H_2SO_4}$ 放出兩個 $\\mathrm{H^{+}}$。",
+     "mistake": "concept"
+    },
+    {
+     "value": "10",
+     "note": "把 $2$ 放錯邊了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "45",
+     "note": "兩個濃度放反了。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "mix-ph",
+   "stem": "$60$ 毫升、$0.1\\ \\mathrm{M}$ 的 $\\mathrm{HCl}$ 和 $40$ 毫升、$0.1\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 混合，體積可以相加。混合後 $\\mathrm{H^{+}}$ 的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "兩種離子各有幾毫莫耳？",
+    "相減之後，剩下的是 $\\mathrm{H^{+}}$。",
+    "記得除以混合後的總體積。"
+   ],
+   "steps": [
+    {
+     "do": "剩下的 $\\mathrm{H^{+}}$ 毫莫耳數",
+     "show": {
+      "l": "0.1*60-0.1*40",
+      "op": "=",
+      "r": "2"
+     },
+     "why": "$\\mathrm{H^{+}}$ 減掉被中和的。"
+    },
+    {
+     "do": "除以總體積",
+     "show": {
+      "l": "2/(60+40)",
+      "op": "=",
+      "r": "0.02",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "體積相加。"
+    }
+   ],
+   "seconds": 70,
+   "answer": "0.02",
+   "traps": [
+    {
+     "value": "0.1",
+     "note": "有一部分被中和了，體積也變大了。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.06",
+     "note": "還沒扣掉被 $\\mathrm{NaOH}$ 中和的部分。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.0333",
+     "note": "除以 $60$ 毫升了，總體積是 $100$ 毫升。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "weak-strong",
+   "stem": "相同體積、相同濃度（$0.1\\ \\mathrm{M}$）的鹽酸和醋酸，下列比較哪一個正確？",
+   "hints": [
+    "分兩件事看：現在有多少 $\\mathrm{H^{+}}$，和一共能放出多少。",
+    "強酸和弱酸的差別在哪一件事？",
+    "加鹼時，還沒解離的醋酸會怎麼樣？"
+   ],
+   "steps": [
+    {
+     "do": "鹽酸完全解離，$\\mathrm{H^{+}}$ 比較多，pH 比較小",
+     "why": "醋酸只解離一小部分。"
+    },
+    {
+     "do": "兩者的酸莫耳數相同，加鹼後都能全部放出 $\\mathrm{H^{+}}$",
+     "why": "濃度和體積都相同。"
+    },
+    {
+     "do": "所以鹽酸的 pH 比較小，中和所需的 $\\mathrm{NaOH}$ 一樣多",
+     "why": "pH 和中和量是兩件不同的事。"
+    }
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "兩者的 pH 相同，中和所需的 $\\mathrm{NaOH}$ 一樣多",
+     "note": "醋酸只有一小部分解離，pH 比較大。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "鹽酸的 pH 比較小，中和所需的 $\\mathrm{NaOH}$ 也比較多",
+     "note": "加鹼時，醋酸會繼續放出 $\\mathrm{H^{+}}$，總量相同。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "鹽酸的 pH 比較小，中和所需的 $\\mathrm{NaOH}$ 一樣多",
+     "note": "鹽酸完全解離，所以比較酸；但能放出的 $\\mathrm{H^{+}}$ 總量相同。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "醋酸的 pH 比較小，因為它是弱酸",
+     "note": "弱酸放出的 $\\mathrm{H^{+}}$ 比較少，pH 比較大。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "neutralize",
+   "stem": "$25$ 毫升的 $\\mathrm{HCl}$，剛好用掉 $15$ 毫升、$0.2\\ \\mathrm{M}$ 的 $\\mathrm{NaOH}$ 中和。$\\mathrm{HCl}$ 的濃度是多少 $\\mathrm{M}$？",
+   "hints": [
+    "$\\mathrm{OH^{-}}$ 有幾毫莫耳？",
+    "剛好中和時，$\\mathrm{H^{+}}$ 也一樣多。",
+    "除以 $\\mathrm{HCl}$ 的體積。"
+   ],
+   "steps": [
+    {
+     "do": "濃度乘體積相等",
+     "show": {
+      "l": "0.2*15/25",
+      "op": "=",
+      "r": "0.12",
+      "unit": "\\mathrm{M}"
+     },
+     "why": "各放出一個離子。"
+    }
+   ],
+   "seconds": 40,
+   "answer": "0.12",
+   "traps": [
+    {
+     "value": "0.333",
+     "note": "兩個體積放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.2",
+     "note": "體積不同，濃度就不會一樣。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.003",
+     "note": "這是莫耳數，還要除以體積。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "dilute-ph",
+   "stem": "把 $10$ 毫升、pH $2$ 的鹽酸加水到 $1000$ 毫升，pH 變成多少？",
+   "hints": [
+    "體積變成原來的幾倍？",
+    "濃度變成幾分之一？",
+    "每稀釋十倍，強酸的 pH 加 $1$。"
+   ],
+   "steps": [
+    {
+     "do": "稀釋的倍數",
+     "show": {
+      "l": "1000/10",
+      "op": "=",
+      "r": "100"
+     },
+     "why": "總體積除以原來的體積。"
+    },
+    {
+     "do": "$100$ 倍是兩次十倍，pH 加 $2$",
+     "show": {
+      "l": "2+2",
+      "op": "=",
+      "r": "4"
+     },
+     "why": "濃度從 $10^{-2}$ 變成 $10^{-4}\\ \\mathrm{M}$。"
+    }
+   ],
+   "seconds": 55,
+   "answer": "4",
+   "traps": [
+    {
+     "value": "2",
+     "note": "加水之後會變稀，pH 會變大。",
+     "mistake": "concept"
+    },
+    {
+     "value": "200",
+     "note": "不能用倍數去乘 pH。",
+     "mistake": "concept"
+    },
+    {
+     "value": "3",
+     "note": "體積變成 $100$ 倍，不是 $10$ 倍。",
+     "mistake": "calculation"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "ph",
+  "neutralize"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "a6ce1cae837cb956"
+ }
+}

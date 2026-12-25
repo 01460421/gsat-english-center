@@ -11,6 +11,7 @@ import { lazy, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { Layout } from './components/Layout';
 import { lessonPath, MIXED_PATH, PLAN_PATH, practicePath, REVIEW_PATH, START_PATH, TODAY_PATH, unitPath } from './features/tutor/paths';
+import { foundationOpen } from './features/study/open';
 import { PAGES, type PagePath } from './modules';
 import HomePage from './pages/HomePage';
 
@@ -34,8 +35,17 @@ function MovedUnit() {
   return <Navigate replace to={`${to}${hash}`} state={state} />;
 }
 
-/** 基礎能力還沒開放時的說明；/foundation 底下的網址都是這一頁。 */
+/**
+ * 基礎能力（docs/design/foundation.md §14）：找起點、從錯題來、一科、一個能力。check、fix 是保留字，靜態段的排序優先於 :subject；
+ * 這裡的 :subject 是學科（math），/review 的是考科（ma）。還沒開放時（features/study/open.ts），底下的網址都是同一頁說明。
+ */
 const FoundationSoonPage = lazy(() => import('./features/study/FoundationSoonPage'));
+const FoundationPage = lazy(() => import('./features/foundation/FoundationPage'));
+const FoundationCheckPage = lazy(() => import('./features/foundation/CheckPage'));
+const FoundationFixPage = lazy(() => import('./features/foundation/FixPage'));
+const FoundationSubjectPage = lazy(() => import('./features/foundation/SubjectPage'));
+const FoundationSkillPage = lazy(() => import('./features/foundation/SkillPage'));
+const Foundation = ({ page: Page }: { page: ComponentType }) => (foundationOpen() ? <Page /> : <FoundationSoonPage />);
 
 const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/': HomePage,
@@ -60,7 +70,7 @@ const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/social': lazy(() => import('./features/social/SocialLandingPage')),
   '/science': lazy(() => import('./features/science/ScienceLandingPage')),
   '/review/today': lazy(() => import('./features/study/TodayPage')),
-  '/foundation': FoundationSoonPage,
+  '/foundation': () => <Foundation page={FoundationPage} />,
   '/review': lazy(() => import('./features/review/ReviewIndexPage')),
   '/settings': lazy(() => import('./pages/SettingsPage')),
   '/about': lazy(() => import('./pages/AboutPage')),
@@ -181,7 +191,11 @@ export function App() {
         <Route path="tutor/mixed" element={<Moved to={MIXED_PATH} />} />
         <Route path="tutor/:subject/:unit" element={<MovedUnit />} />
         <Route path="foundation/today" element={<Moved to={TODAY_PATH} />} />
-        <Route path="foundation/*" element={<FoundationSoonPage />} />
+        <Route path="foundation/check/:subject" element={<Foundation page={FoundationCheckPage} />} />
+        <Route path="foundation/fix" element={<Foundation page={FoundationFixPage} />} />
+        <Route path="foundation/:subject" element={<Foundation page={FoundationSubjectPage} />} />
+        <Route path="foundation/:subject/:slug" element={<Foundation page={FoundationSkillPage} />} />
+        <Route path="foundation/*" element={<Foundation page={NotFoundPage} />} />
         <Route path="exams/:examId" element={<ExamPaperPage />} />
         <Route path="mock/report/:attemptId" element={<MockReportPage />} />
         <Route path="mock/:paperId" element={<MockSessionPage />} />

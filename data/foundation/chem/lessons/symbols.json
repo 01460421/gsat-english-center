@@ -1,0 +1,646 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.symbols",
+ "version": 1,
+ "goal": "看到常見元素的符號說出中文，看到中文寫出符號",
+ "used_in": "化學題的每一個化學式都由元素符號組成，認錯一個符號，後面的計算就全部走錯。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "全世界用同一套元素符號。符號有**一個或兩個**字母：第一個一定**大寫**，第二個一定**小寫**。大小寫不能亂換：$\\mathrm{Co}$ 是鈷，一種金屬；$\\mathrm{CO}$ 是一氧化碳，由碳和氧兩種元素組成。讀化學式時，看到大寫字母，就知道一個新的元素開始了。"
+  },
+  {
+   "t": "text",
+   "md": "多數符號來自英文名稱，例如氫 $\\mathrm{H}$、氧 $\\mathrm{O}$、鈣 $\\mathrm{Ca}$。少數來自拉丁文，和英文對不起來，要另外記。先把下面這幾個記熟，其他的看英文字首通常猜得到。"
+  },
+  {
+   "t": "table",
+   "caption": "來自拉丁文的常見符號",
+   "head": [
+    "符號",
+    "中文",
+    "符號",
+    "中文"
+   ],
+   "rows": [
+    [
+     "$\\mathrm{Na}$",
+     "鈉",
+     "$\\mathrm{Ag}$",
+     "銀"
+    ],
+    [
+     "$\\mathrm{K}$",
+     "鉀",
+     "$\\mathrm{Au}$",
+     "金"
+    ],
+    [
+     "$\\mathrm{Fe}$",
+     "鐵",
+     "$\\mathrm{Pb}$",
+     "鉛"
+    ],
+    [
+     "$\\mathrm{Cu}$",
+     "銅",
+     "$\\mathrm{Hg}$",
+     "汞（水銀）"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "中文名稱的**部首**說出它在常溫下的樣子：「金」字邊是固態的金屬；「石」字邊是固態的非金屬，如碳、硫、碘；「气」字頭是氣體，如氧、氯；「水」字邊是液態的非金屬，只有溴。汞的部首雖然也是水，但它是金屬。"
+  },
+  {
+   "t": "think",
+   "q": "為什麼不能把鈉的符號寫成 S 或 So？",
+   "a": "符號是全世界約定好的。S 已經是硫，寫成 S，別人會以為是另一種元素。鈉的符號來自它的拉丁文名稱，所以是 $\\mathrm{Na}$。"
+  },
+  {
+   "t": "text",
+   "md": "最容易弄混的幾對，要放在一起比：$\\mathrm{Mg}$ 鎂和 $\\mathrm{Mn}$ 錳、$\\mathrm{K}$ 鉀和 $\\mathrm{P}$ 磷、$\\mathrm{Na}$ 鈉和 $\\mathrm{N}$ 氮、$\\mathrm{Cu}$ 銅和 $\\mathrm{Co}$ 鈷。背的時候，看符號說中文、看中文寫符號，兩個方向都要練，這樣讀題才不會卡住。"
+  }
+ ],
+ "example": {
+  "problem": "化學式 $\\mathrm{K_2MnO_4}$ 裡有哪幾種元素？寫出中文名稱。",
+  "steps": [
+   {
+    "do": "從左邊開始，看到大寫字母就切開：K、Mn、O",
+    "why": "每個大寫字母是一個新元素的開頭，後面的小寫字母跟著它。"
+   },
+   {
+    "do": "K 是鉀",
+    "why": "來自拉丁文，英文是 potassium，不是磷。"
+   },
+   {
+    "do": "Mn 是錳，O 是氧",
+    "why": "鎂的符號是 $\\mathrm{Mg}$，不要和 $\\mathrm{Mn}$ 弄混。"
+   }
+  ],
+  "answer": "鉀、錳、氧三種元素。",
+  "check": "數一數大寫字母有三個，剛好對到三種元素。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "化學式 $\\mathrm{NaClO}$，看到大寫字母就切開：Na、Cl、O",
+    "why": "小寫的 a 和 l 跟著前面的大寫字母。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "read-formula",
+   "stem": "這三種元素的中文，依序是什麼？",
+   "hints": [
+    "每一段有幾個字母？兩個字母的要一起讀。",
+    "$\\mathrm{Na}$ 來自拉丁文，和英文的 sodium 對不起來。",
+    "$\\mathrm{Cl}$ 是氣體，消毒水裡有它。"
+   ],
+   "steps": [
+    {
+     "do": "依序是鈉、氯、氧",
+     "why": "$\\mathrm{NaClO}$ 是漂白水的成分。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "鈉、氯、氧",
+     "note": "$\\mathrm{Na}$ 是鈉、$\\mathrm{Cl}$ 是氯、$\\mathrm{O}$ 是氧。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "氮、氯、氧",
+     "note": "$\\mathrm{N}$ 才是氮。這裡是 $\\mathrm{Na}$，兩個字母要一起看。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "鈉、碳、氧",
+     "note": "$\\mathrm{C}$ 才是碳。這裡是 $\\mathrm{Cl}$。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "鎳、氯、氧",
+     "note": "鎳的符號是 $\\mathrm{Ni}$。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "A"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "鉀的符號是 P。",
+   "where": "看英文 potassium 的第一個字母去猜。",
+   "right": "鉀的符號來自拉丁文，是 $\\mathrm{K}$；$\\mathrm{P}$ 是磷。",
+   "mistake": "careless"
+  },
+  {
+   "wrong": "把 $\\mathrm{Co}$ 寫成 CO。",
+   "where": "覺得大小寫只是寫法不同，意思一樣。",
+   "right": "大寫字母代表新的元素開始。$\\mathrm{CO}$ 是碳和氧，$\\mathrm{Co}$ 是鈷一種元素。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "溴的部首是水，所以溴裡面有水。",
+   "where": "把部首當成成分。",
+   "right": "部首說的是常溫下的狀態：溴是液態的非金屬，裡面沒有水。",
+   "mistake": "word_meaning"
+  }
+ ],
+ "recall": "第一個字母大寫、第二個小寫；每個大寫字母都是新元素的開頭。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "text",
+   "level": 1,
+   "family": "write",
+   "stem": "寫出**鐵**的元素符號。（注意大小寫）",
+   "hints": [
+    "它的符號不是從英文 iron 來的。",
+    "有兩個字母，第一個大寫、第二個小寫。",
+    "第一個字母和氟的符號一樣。"
+   ],
+   "steps": [
+    {
+     "do": "鐵的符號是 Fe",
+     "why": "來自拉丁文 ferrum。"
+    }
+   ],
+   "seconds": 15,
+   "accepted": [
+    "Fe"
+   ],
+   "case_sensitive": true,
+   "traps": [
+    {
+     "value": "F",
+     "note": "$\\mathrm{F}$ 是氟。鐵的符號有兩個字母。",
+     "mistake": "careless"
+    },
+    {
+     "value": "Ir",
+     "note": "$\\mathrm{Ir}$ 是銥。鐵的符號來自拉丁文，不是英文 iron。",
+     "mistake": "careless"
+    },
+    {
+     "value": "FE",
+     "note": "第二個字母要小寫，不然會變成兩種元素。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "state-radical",
+   "stem": "只看中文名稱，下列哪一種元素在常溫下是**氣體**？",
+   "hints": [
+    "看部首。",
+    "石、金、水、气四種部首，各代表什麼狀態？",
+    "找「气」這個字頭。"
+   ],
+   "steps": [
+    {
+     "do": "「气」字頭的是氪",
+     "why": "元素的中文名稱，部首說出常溫下的狀態。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "氪",
+     "note": "「气」字頭代表常溫下是氣體。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "碘",
+     "note": "「石」字邊代表固態的非金屬。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "鎵",
+     "note": "「金」字邊代表金屬。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "溴",
+     "note": "「水」字邊代表液態的非金屬。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "write",
+   "stem": "「某金屬是紅褐色，常用來做電線，中文是**銅**。」寫出它的元素符號。",
+   "hints": [
+    "它的符號來自拉丁文。",
+    "第一個字母是 C，第二個不是 o。",
+    "第二個字母是母音，和英文 cup 的第二個字母一樣。"
+   ],
+   "steps": [
+    {
+     "do": "銅的符號是 Cu",
+     "why": "來自拉丁文 cuprum；$\\mathrm{Co}$ 是鈷。"
+    }
+   ],
+   "seconds": 20,
+   "accepted": [
+    "Cu"
+   ],
+   "case_sensitive": true,
+   "traps": [
+    {
+     "value": "Co",
+     "note": "$\\mathrm{Co}$ 是鈷。",
+     "mistake": "careless"
+    },
+    {
+     "value": "C",
+     "note": "$\\mathrm{C}$ 是碳。",
+     "mistake": "careless"
+    },
+    {
+     "value": "CU",
+     "note": "第二個字母要小寫。",
+     "mistake": "careless"
+    },
+    {
+     "value": "Cr",
+     "note": "$\\mathrm{Cr}$ 是鉻。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "case-matter",
+   "stem": "下列哪一個只代表**一種**元素？",
+   "hints": [
+    "數大寫字母的個數。",
+    "小寫字母跟著前面的大寫字母，不是新的元素。",
+    "四個都有兩個字母，哪一個只有一個大寫？"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{KI}$、$\\mathrm{HF}$、$\\mathrm{NO}$ 都有兩個大寫字母，是兩種元素",
+     "why": "每個大寫字母代表一種元素的開頭。"
+    },
+    {
+     "do": "只有一種元素的是 $\\mathrm{Co}$",
+     "why": "它是鈷。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{KI}$",
+     "note": "兩個大寫字母，是鉀和碘。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{HF}$",
+     "note": "兩個大寫字母，是氫和氟。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Co}$",
+     "note": "一個大寫字母開頭，只有一種元素：鈷。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{NO}$",
+     "note": "兩個大寫字母，是氮和氧。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "mix-up",
+   "stem": "小華把 $\\mathrm{MnO_2}$ 讀成「二氧化鎂」。哪裡讀錯了？",
+   "hints": [
+    "先單獨看 $\\mathrm{Mn}$ 這一個符號。",
+    "鎂的英文是 magnesium，錳的英文是 manganese。",
+    "鎂用的是第三個字母 g。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{Mn}$ 是錳，鎂的符號是 $\\mathrm{Mg}$",
+     "why": "所以 $\\mathrm{MnO_2}$ 是二氧化錳，乾電池裡有它。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{O}$ 是臭氧，應該讀成二臭氧化鎂",
+     "note": "$\\mathrm{O}$ 是氧元素；臭氧是 $\\mathrm{O_3}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Mn}$ 是鉬，應該讀成二氧化鉬",
+     "note": "鉬的符號是 $\\mathrm{Mo}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "沒有讀錯",
+     "note": "鎂的符號不是 $\\mathrm{Mn}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Mn}$ 是錳，鎂的符號是 $\\mathrm{Mg}$",
+     "note": "應該讀成二氧化錳。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "count-elements",
+   "stem": "化學式 $\\mathrm{Na_2S_2O_3}$ 裡，一共有幾**種**元素？",
+   "hints": [
+    "題目問「種」，不是「個」。",
+    "每個大寫字母是一種元素的開頭，重複的只算一次。",
+    "切開來看：Na、S、O。"
+   ],
+   "steps": [
+    {
+     "do": "切成 Na、S、O：鈉、硫、氧",
+     "why": "右下角的數字是原子的個數，不影響種類。"
+    },
+    {
+     "do": "數一數，一共 $3$ 種",
+     "why": "每種元素只算一次。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "3",
+   "traps": [
+    {
+     "value": "7",
+     "note": "這是原子的總數。題目問種類。",
+     "mistake": "misread"
+    },
+    {
+     "value": "6",
+     "note": "把右下角的數字和字母混在一起數了。只數大寫字母。",
+     "mistake": "misread"
+    },
+    {
+     "value": "4",
+     "note": "$\\mathrm{Na}$ 是一種元素，小寫的 a 不能分開算。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "label-read",
+   "stem": "某瓶礦泉水的標示寫著含有 $\\mathrm{Ca}$、$\\mathrm{K}$、$\\mathrm{Mg}$、$\\mathrm{F}$。依序是哪四種元素？",
+   "hints": [
+    "一個一個對，不要整串猜。",
+    "先用最有把握的刪掉選項，例如 $\\mathrm{F}$ 只有一個字母。",
+    "$\\mathrm{K}$ 不是磷；$\\mathrm{Mg}$ 不是錳。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{Ca}$ 是鈣、$\\mathrm{K}$ 是鉀、$\\mathrm{Mg}$ 是鎂、$\\mathrm{F}$ 是氟",
+     "why": "一個一個對照符號。"
+    },
+    {
+     "do": "依序是鈣、鉀、鎂、氟",
+     "why": "這些在水裡是離子，不是金屬塊。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "碳、鉀、錳、鐵",
+     "note": "$\\mathrm{C}$ 是碳、$\\mathrm{Mn}$ 是錳、$\\mathrm{Fe}$ 是鐵，都和標示不同。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "鈣、鉀、鎂、氟",
+     "note": "四個都對。$\\mathrm{K}$ 來自拉丁文，是鉀。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "鈣、磷、鎂、氟",
+     "note": "磷是 $\\mathrm{P}$；$\\mathrm{K}$ 是鉀。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "鈣、鉀、錳、氟",
+     "note": "錳是 $\\mathrm{Mn}$；標示寫的是 $\\mathrm{Mg}$。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "all-metal",
+   "stem": "下列哪一組元素**全部是金屬**？",
+   "hints": [
+    "先把每個符號翻成中文，再看部首。",
+    "「金」字邊是金屬；汞是例外，部首是水，卻是金屬。",
+    "找出每一組裡有沒有石字邊或水字邊的元素。"
+   ],
+   "steps": [
+    {
+     "do": "刪掉含有非金屬的：$\\mathrm{P}$ 磷、$\\mathrm{S}$ 硫、$\\mathrm{Br}$ 溴",
+     "why": "磷、硫是石字邊，溴是水字邊，都是非金屬。汞是例外：部首是水，卻是金屬。"
+    },
+    {
+     "do": "全部是金屬的是 $\\mathrm{Hg}$、$\\mathrm{Pb}$、$\\mathrm{Au}$",
+     "why": "汞、鉛、金。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{Ag}$、$\\mathrm{K}$、$\\mathrm{P}$",
+     "note": "$\\mathrm{P}$ 是磷，是非金屬。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Na}$、$\\mathrm{S}$、$\\mathrm{Cu}$",
+     "note": "$\\mathrm{S}$ 是硫，是非金屬。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{Br}$、$\\mathrm{Fe}$、$\\mathrm{Zn}$",
+     "note": "$\\mathrm{Br}$ 是溴，是液態的非金屬。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Hg}$、$\\mathrm{Pb}$、$\\mathrm{Au}$",
+     "note": "依序是汞、鉛、金。汞的部首是水，但它是液態的金屬。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "text",
+   "level": 2,
+   "family": "write",
+   "stem": "寫出**銀**的元素符號。（注意大小寫）",
+   "hints": [
+    "它的符號不是從英文 silver 來的。",
+    "和金的符號第一個字母一樣。",
+    "金是 $\\mathrm{Au}$，銀只差第二個字母。"
+   ],
+   "steps": [
+    {
+     "do": "銀的符號是 Ag",
+     "why": "來自拉丁文 argentum。"
+    }
+   ],
+   "seconds": 15,
+   "accepted": [
+    "Ag"
+   ],
+   "case_sensitive": true,
+   "traps": [
+    {
+     "value": "Au",
+     "note": "$\\mathrm{Au}$ 是金。",
+     "mistake": "careless"
+    },
+    {
+     "value": "Si",
+     "note": "$\\mathrm{Si}$ 是矽。銀的符號不是從英文 silver 來的。",
+     "mistake": "careless"
+    },
+    {
+     "value": "AG",
+     "note": "第二個字母要小寫。",
+     "mistake": "careless"
+    },
+    {
+     "value": "S",
+     "note": "$\\mathrm{S}$ 是硫。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "read-formula",
+   "stem": "$\\mathrm{KMnO_4}$ 由哪三種元素組成？",
+   "hints": [
+    "看到大寫字母就切開。",
+    "切成 K、Mn、O 三段。",
+    "$\\mathrm{Mn}$ 和 $\\mathrm{Mg}$ 是最常弄混的一對。"
+   ],
+   "steps": [
+    {
+     "do": "切成 K、Mn、O",
+     "why": "每個大寫字母是一種元素的開頭。"
+    },
+    {
+     "do": "依序是鉀、錳、氧",
+     "why": "這個物質叫過錳酸鉀。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "磷、錳、氧",
+     "note": "磷是 $\\mathrm{P}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "鉀、錳、氧",
+     "note": "$\\mathrm{K}$ 是鉀、$\\mathrm{Mn}$ 是錳、$\\mathrm{O}$ 是氧。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "鉀、鎂、氧",
+     "note": "鎂是 $\\mathrm{Mg}$；這裡是 $\\mathrm{Mn}$。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "鉀、鉬、氧",
+     "note": "鉬是 $\\mathrm{Mo}$；這裡的 O 是大寫，是另一種元素。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "write-symbol",
+  "match-pair"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "a7b8629b291bb5db"
+ }
+}

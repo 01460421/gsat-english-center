@@ -18,7 +18,7 @@
 | `wip-tutor` | d009e49 | 這份文件所在的提交 | 工作目錄乾淨 |
 | `wip-desk` | da8b267 | 16323f7 | 工作包 13 併入；寬度照 §1.2 改名 |
 | `wip-content`（第二次） | 63ccc50 | e82ca69 | 工作包 13 併入；5,660 筆重解紀錄都相符，不必改寫 |
-| `wip-foundation` | 第 16 包再凍結 | 還沒併 | 看到的最新提交是 fc70431 |
+| `wip-foundation` | e984888 | 工作包 16 的合併提交 | 43 個檔衝突，做法見工作包 16 的實作筆記 |
 
 實際的衝突檔數（取代 §6.1 的估計）：units 9、content 1（`bi/runs/genetics.json`）、tutor 2（`build-data.mjs`、`unit-map.json`）。
 
@@ -180,6 +180,98 @@ B 版兩份審查（學生、工程）的修正，加上併入 desk 與 content�
 
 退回 A 版：審查者在瀏覽器試過 B → A → B，六個學習紀錄的鍵一個位元都沒變。退回期間，加了書籤的 `/review/…` 會找不到頁面。
 
+## 工作包 16 的實作筆記
+
+併入基礎能力（179 個能力、短課、固定題、產生器、API、遷移 0007）。`FOUNDATION_OPEN` 仍是 `false`：入口、考題的提示、`/foundation/*` 的內容都看不到，也不下載。衝突 43 個檔，照 §6.6：共用的地方用這邊的，API 兩邊都留。和本文不同、或本文沒寫到的：
+
+1. **`foundationOpen()`**＝常數與 `VITE_FOUNDATION_READY` 都成立，或這台瀏覽器開了預覽。預覽現在連基礎能力一起打開。`modules.ts` 的「基礎短課」子項只看常數，沒有看 `VITE_FOUNDATION_READY`。
+2. **跳到某一題只有一種寫法**：網址錨點加 `HashJump`。`?q=` 與 `useJumpToItem` 刪掉；`bridge.json` 的連結、提示帶回來的網址都用錨點。
+3. **題目元件從作答紀錄或卷別取得是哪一份卷子**，不看網址；單元題組裡的歷屆題也有提示。國文、自然補上三個插入點。
+4. **歷屆題對到哪個單元只算一次**：`foundation-data.mjs` 用 `units-data.mjs` 的 `examItems`；自己的規則比對、`data/review/*`、`unit-names.json` 刪掉。
+5. **單元頁只連到有發布的能力**：`buildUnitsData` 多一個 `foundationSkills`。
+6. **考試年與數學分卷只有一個寫入的地方**：`tutorStore.ts` 改成讀寫 `features/tutor/store.ts`，沒有先做唯讀版。單元的檢查與排程從基礎能力拿掉。
+7. **登出**：單元與基礎能力同時送、各自確定、各自清；替別人同步的那一份不送也不清。「清掉」時基礎能力的同步設定一起清。
+8. **`HomeEntry` 先刪了**。`TodayPage`、`TodayCard`、`ExamYear`、每天做多久還在檔案裡，`/foundation/today` 已經轉到 `/review/today`，所以網頁走不到 `TodayPage`；瀏覽器測試「做完今天這一輪」標成 `fixme`，元件測試直接畫那一頁。留給第 17 包。
+9. **基礎能力的圖保留 `--figure-filter`**：119 張 SVG 自己帶白底，`--figure` 換不到；深色時反轉。
+10. **CI**：多一步 `validate:foundation`（本機約 4 分鐘），那個工作的時限改 25 分鐘；`test:data` 前先 `build:data`，因為 `past-paper.data.test.ts` 要讀轉好的檔，原本在 CI 會失敗。
+11. **同步開關**：加了 §2.9 的設定測試，兩個值不同就失敗。
+
+## 工作包 17 的實作筆記
+
+基礎能力接進今天的複習。程式在 `features/study/{TodayPage,SkillRunner,today,dueCounts,settled}`、`features/foundation/{day,due,back,store}`；測試在 `features/study/skills.test.tsx`、`features/foundation/back.test.ts`、`tests/foundation.spec.ts`。`FOUNDATION_OPEN` 仍是 `false`。和本文不同、或本文沒寫到的：
+
+1. **舊的每日一輪刪掉了**：`foundation/TodayPage.tsx`、`TodayCard`、`ExamYear`、每天做多久、`todayPlan()`、`rescheduleAll()`。`planSession()` 留在共用套件裡，只剩它自己的測試在用；網站只用它匯出的 `skillUrgency`、`onlyReviewing`、`blockSeconds`。
+2. **基礎能力的到期日也在讀的時候才照考試調整**（`foundation/due.ts`，用單元那一支 `effectiveDue`），不改紀錄。因為考試而提早到今天、今天已經練過的，不再叫他做一次。
+3. **剛過隔天的能力，挑的時候照單獨一段算時間**，挑好才三個合成一段混合練習，所以實際只會更短。
+4. **「連兩天只有複習」換新課**：拿掉最不急的一筆，但那一邊只剩一筆時不拿，兩邊各至少一筆仍然成立。
+5. **沒選過科目的人只有到期的**，不排新短課、確認與保溫。從來沒用過基礎能力的人不下載能力表，畫面也不提。
+6. **做完一輪、沒有到期的就停**，不再接著推新的短課。
+7. **先停在單元題時，後面的基礎能力也不做**，直接看結果。
+8. **鎖**：基礎能力的 store 改看 `study/owner.ts`，不再各頁自己問登入。`loading`（或這台的資料寫著別人的名字、登入還沒確認）時不顯示、不寫入；確認之後整塊重來，做到一半的還在。寫入前先 `claimStudy()`，記不下擁有者就不寫。
+9. **回去的地方**：`foundation/back.ts` 由 `?back=` 的網址對照出名稱；先備、下一課也一路帶著。單元頁的連結帶 `#quick` 或 `#basics`，回來時捲到那一段。
+10. **「熟了」與「錯 2 題」**：誰可以把單元變成熟了沒有改（§2.6，只有 `afterUnitCheck`）。熟了是做對兩題沒做過的題，以前寫錯的題要另外重做才會拿掉，兩件事可以同時成立。畫面改成狀態「熟了，還有錯題」、說明「還有 2 題要重做」。
+11. **「基礎短課」子項由 `enabledItems()` 過濾**，看 `foundationOpen()`：常數、有沒有發布的短課、預覽都算。`foundationReady()` 在沒有 `import.meta.env` 的地方回 `false`，`modules.ts` 仍然可以用 Node 直接載入。
+12. **還沒做**：計畫裡最弱的能力當成 `picked`（§3.5，計畫還沒開放）；計畫那一項已經連到今天的複習。
+
+## 補寫五課的筆記（2026-12-25）
+
+1. **補了五個能力**：`f.civ.gdp`、`f.geo.wind-belts`、`f.phy.doppler`、`f.chem.electrolysis`、`f.chem.ionization`，現在共 184 個。格式與計算檢查通過；**還沒有第二個人不看答案重新解過**，`solver` 留空，三張新資料表也是，所以建置不發布這五課，學生看不到。做完複核後填 `verification`，再跑 `node tools/validate_foundation.mjs --release`。
+2. **現有的能力沒有一個把這五課當成先備**，診斷的 `stations` 也沒有加，免得指到還沒發布的課。`exam-links.json` 也還沒加。
+3. **「提示寫出數字」的檢查重看一次**：建置現在列出 5 筆，都是第 0 層的選項說明：`ma.line_ineq.b13`、`ma.vector_plane.t08`、`mb.matrix_table.b04`、`mj.derivative.a14`、`my.limit_series.a05`。數字剛好和答案一樣，說的是別的量，沒有洩漏答案，所以不改。第 6 筆是 `my.complex_poly.a10` 的選項 (5)，先前已經改過，不再寫出答案。
+
+## 工作包 18 的實作筆記
+
+D 版三份審查（學生、工程、內容）的修正。`FOUNDATION_OPEN` 仍是 `false`，兩個同步開關仍是 `off`。和本文不同、或本文沒寫到的：
+
+1. **`assumed` 改顯示「學習中」**，清單多一句「找起點時會了，之後再確認」。科目頁的標題只把標「熟了」「記牢了」的算進「熟了 N 個」，其他寫「N 個之後確認」，和下面各列用同一支函式（`words.ts` 的 `isSolid`、`isSure`）。
+2. **單元確認的兩題，答一題記一題。** 做到一半存在 `gsat-study-today:v1` 的 `part`；先停下或重新整理，今天再做時接著第二題。單元升不升級仍然兩題一起算。
+3. **基礎能力的紀錄不會被弄丟**（`foundation/store.ts`）：整份讀不懂的先把原文另外留在 `gsat-tutor-kept:v1` 才覆蓋，留不下來就只放記憶體；一列看不懂的（之後的版本寫的）原樣寫回，一科最多 200 列。只清一邊時只清那一邊留下的原文。
+4. **同一次複習只升一格**：`Drill.from` 記下開始時的週期、階段與日期，做完時已經變了就不再升，作答照記。
+5. **短課的複核綁內容**：`verification.sha` 是題目、選項、答案、補一步、圖與資料表的指紋（`packages/shared/scripts/foundation-sha.mjs`）。改了就不發布，要另一個人重做，再跑 `node tools/validate_foundation.mjs --sign 學科 名稱`。指紋**不管**短課文字、提示、步驟、選項說明；產生器由 `gen/lock.json` 管。原有 179 課補上指紋時和複核當時的版本比過：245 個檔案相同，4 個有改，都看過不影響答案（`math/fractions` 與 `math/linear-eq` 互換一題的位置、`geo/tables/landforms` 一個名稱、`common/read-chart` 補一張圖）。
+6. **今天的複習只有用過基礎能力的人才下載做題的程式**（`study/skillParts.ts`）。沒用過的人仍多約 17 KB（gzip），是紀錄與到期計算，首頁也要用。產生器數學、物理、化學改成一個能力一個檔，其他科仍一科一個。
+7. **能力表讀不到時不說「這一輪做完了」**：寫還有基礎能力沒做完，可以再試一次（從同一題接）或先跳過。
+8. **幫我挑**：5 題有 3 題以上做錯或不會，主要按鈕是「先找基礎的起點」。社會與自然依單元代號決定是哪一科；「探究」單元沒有對應，照原本推薦單元。
+9. **首頁多一列「接著補基礎」**：學到一半的那一課直接打開，否則到 `/foundation`。首頁不下載能力表，所以只寫科目，不寫課名。
+10. **回去的名稱**認得數學成績頁與四科的主題頁。從單元的歷屆題點進考卷，網址帶 `?u=ma/trig`，考卷最上面有「回到〈三角〉」；寫作頁沒有。
+11. **沒發布的能力不算到期**：建置時把名單寫進 `VITE_FOUNDATION_HELD`。
+12. **設定裡的「刪除這台裝置的學習紀錄」連基礎能力一起刪**。匯入進度檔也帶選過的科目；存不進去會照實說。登出的提醒包含今天的複習做到一半的基礎能力。
+13. **數學甲、數學乙的錯題提示**由單元對照猜（沒有逐題指定），不算進「考過幾題」，也不當能力頁的考古題。110 指考英文當時還沒有，後來補了（見「重解與版面」）。
+14. **今天的複習寫「基礎能力 N 個」**，和 `/foundation` 一樣算能力，不算段數。做完後寫「到期的都做完了」，還有新短課時多一顆按鈕。
+15. **GNI 看的是長期住在哪裡，不是護照**：`civ/gdp` 第 8 題重寫，`geo03`、`civ08` 的說明對齊。`bank-src/geo03.json` 有一題題幹仍寫「本國國民」，改題幹要重新解題，這次沒改（後來改了，見「重解與版面」）。
+
+退回 B 版（b4e0672）在瀏覽器演練過（這版 → B → 這版），單元確認做到一半、基礎能力做到一半各一次：基礎能力的鍵都沒變，讀不懂的一列還在，沒有頁面錯誤，基礎能力停在同一題。同一個資料庫（已套 0007）換成 B 的 Worker 再換回來，都正常啟動。
+
+## 重解與版面的筆記（2026-12-25）
+
+1. **五課都由另一個人不看答案解過**，固定題與產生器的題目答案全部相同。放行三課：`f.civ.gdp`、`f.chem.electrolysis`、`f.chem.ionization`（連同資料表 `chem/ionization`；`geo/wind-belts` 表也簽了）。現在發布 182／184 個。
+2. **兩課還沒放行**，因為解過之後照意見改了題目的字，改過的要再解一次：`f.phy.doppler`（產生器 source-moves 第 1 級的「一輛火車」改成「一列火車」）、`f.geo.wind-belts`（「古代帆船」改成「大航海時代的帆船」「以前的帆船」：`wind-facts` 三列與 belt-at 第 3 級題幹）。理由寫在各檔的 `verification.open`。
+3. **游離能只改了短課文字與一句步驟說明**，題幹、選項與答案和重解時的 12,000 題逐題比過，完全相同，所以可以簽。
+4. **`so/geo03` 的 a12 改成用「長期住在本國」定義 GNI**，選項 A、C 與說明一起改成「居民到海外短期工作或跑船」。改過的文字還沒有人重解，所以把 `runs/geo03.json` 的 a12 紀錄拿掉；題目照常出現，核對題組數少一組。重解後再補紀錄。
+5. **110 指考英文**用和學測英文相同的方法（題目標籤 → 能力）對到 51 題。它不在近五年內，所以只給寫錯的人提示，不算「考過幾題」，也不當能力頁的考古題。
+6. **版面**：基礎能力各頁的清單與收合標題不再限寬，和分隔線、頁尾同一組左右緣；返回連結與標題的位置和其他頁相同（56px）。今天的複習、找起點、從錯題來的頁改成開始畫面與結果 standard，做題時才換 reading（`useSessionWidth`）。`desktop-layout.spec.ts` 會量每一頁的清單與分隔線。
+
+## 打開入口的筆記（2026-12-25）
+
+1. **`FOUNDATION_OPEN` 改成 `true`**，`TUTOR_SYNC`、`FOUNDATION_SYNC` 仍是 `off`，上課、幫我挑、讀書計畫仍關著。側邊欄、手機的題型練習頁、首頁「從基礎補起」、單元頁、考題的提示、今天的複習、聊天指路都看得到基礎短課。要關時把常數改回 `false` 重新部署。
+2. **測試改成開著的樣子**：`tests/foundation.spec.ts`、`desktop-layout.spec.ts` 不再用預覽開關，所以 CI 建置與瀏覽器測試跑的就是上線的樣子。多一支測試讀真的建置結果：從首頁走進去、每個有發布的能力都有短課檔、每一科列得出來；沒發布的能力直接打網址時說明找不到，不是空白頁。單元測試預設當作有發布的短課（`vite.config.ts` 的 `test.env`），關著的樣子用 `VITE_FOUNDATION_READY=0` 另外測。
+3. **拿掉預覽後找到一個舊錯，已修**：清掉這台裝置的基礎能力進度（按「清除」、登出、帳號裡的在別處刪除）時，一邊數一邊刪 `localStorage`，瀏覽器刪到一半會重排順序，偶爾留下一兩份，畫面卻說清掉了。用隨機的鍵在 Chromium 試 3,000 次，121 次有留下來。改成先列完再刪（`foundation/keys.ts` 的 `removeKeys`），加了測試。
+4. **`validate:foundation --release` 當時還不會過**（後來過了，見下一節）：只差 `f.phy.doppler`、`f.geo.wind-belts`（課與 `wind-facts` 表），原因見上一節第 2 點，要另一個人不看答案重解改過的題。這兩課不發布，學生看不到，也沒有別的能力把它們當先備；其他 182 個都開放。CI 跑的是不含 `--release` 的那一種，所以不會因此失敗。
+5. **跑過的檢查**（提交 935aa7b）：乾淨的複本 `npm ci` 後直接跑資料測試（網站 122、共用 534）、單元測試（網站 3,761、共用 1,096、API 1,908）、建置，都通過；型別檢查、各科格式檢查、Python 工具測試 384 支通過。瀏覽器測試全部 1,042 支：929 通過、113 支依測試自己寫的螢幕條件略過、0 失敗。
+
+## 打開後兩份審查的修正（2026-12-25）
+
+1. **`f.phy.doppler`、`f.geo.wind-belts`（連 `wind-facts` 表）放行**：另一輪工作先把固定題（11 題、15 題）、補一步、各家族每級 5 題、28 列資料全部自己做完存檔，才打開答案，全部相同；改過的三列另外查過資料。現在發布 184／184 個，`validate:foundation --release` 會過。解題的不是老師。
+2. **首頁「從基礎補起」不再只給全新的人**：沒用過基礎能力的都看得到，做過單元的也一樣。手機沒有側邊欄，原本這些人在首頁找不到入口。
+3. **沒做找起點、直接開始練的，那一科自動算選過的**（`joinSubject`）：補一步、練習，或先試 3 題沒過的時候記。先試就都會的不記。這樣做到一半的課，隔天會排進今天的複習。
+4. **準備分科的人**，`/foundation` 把分科要考的七科（數學、物理、化學、生物、歷史、地理、公民）排在前面，其他在後面。
+5. **今天的複習的文字**：有到期也有新的時候寫「基礎能力 3 個（到期 1 個）」；只有新的時候寫「接著學基礎能力 N 個」；說明只提這一輪真的有的。中途停下的標題是「先做到這裡」。
+6. **找不到的能力**：帶著 `?back=` 的回得去，也連到那一科。
+7. **鍵盤**：找起點換到「先一起做一題」、英文的 4 個單字換字時，焦點跟著走。
+8. **小修**：行內公式後面的標點不再自己掉到下一行（和單元頁共用 `joinMath`）；比畫面寬的表格與算式寫出「可以左右滑動」；排序題的說明改成「按右邊的箭頭」；出處連結在手機上加高；三個英文產生器補上 `lang`（還沒上線，指紋用 `--unreleased` 重寫，版本不變）。
+9. **檢查程式多查一件事**：短課裡寫的能力代號一定要在能力表裡。`en/inference` 有一步寫了不存在的代號，改成 `f.en.locate-detail`。
+10. **沒有改的**：今天的複習的單元題，第一次答錯、還能再試時重新整理，那一次不留。答對、看答案或第二次答完都會馬上存。這是上線版就有的行為，要改得動四個地方共用的作答紀錄，另外處理。
+11. **跑過的檢查**（提交 8227eb1）：型別檢查、建置；單元測試網站 3,768、共用 1,097、API 1,908；資料測試網站 122、共用 535；Python 工具測試 384；瀏覽器測試 1,044 支，930 通過、114 支依測試自己寫的條件略過、0 失敗；各科格式檢查與 `validate:foundation --release` 都通過。GitHub 上的 CI 還沒跑。
+
 ## 0. 一頁結論
 
 學生看到的說法只有一套：
@@ -237,9 +329,9 @@ B 版兩份審查（學生、工程）的修正，加上併入 desk 與 content�
 
 | 畫面 | 單元 | 基礎能力 |
 |---|---|---|
-| 還沒學 | 沒有紀錄 | `new`；`assumed`（為什麼：後面的題做對了，還沒有直接考過） |
+| 還沒學 | 沒有紀錄 | `new` |
 | 從這裡補 | — | `gap` |
-| 學習中 | 有課或 `note`，還沒通過隔天的確認；附註可以是「小測通過」 | `learning`、`ready`、`today`；`confirmed`（為什麼：找起點時做對，還沒隔天再確認） |
+| 學習中 | 有課或 `note`，還沒通過隔天的確認；附註可以是「小測通過」 | `learning`、`ready`、`today`；`confirmed`、`assumed`（清單上寫「找起點時會了，之後再確認」） |
 | 熟了 | `stage` 1–3 | `solid`；`precram`（為什麼：考前的複習做完了） |
 | 記牢了 | `stage` 4 | `kept` |
 
@@ -253,12 +345,12 @@ B 版兩份審查（學生、工程）的修正，加上併入 desk 與 content�
 | `/review/:subject/:unit` | **單元的家** | units `ReviewUnitPage` | standard |
 | `/review/:subject/:unit/lesson` | 上課 | tutor `UnitPage` 的 LessonView | reading |
 | `/review/:subject/:unit/practice` | 練習、小測、重做錯題 | units `ReviewPracticePage` | reading |
-| `/review/today` | 今天的複習（`?unit=ma/exp_log` 只確認一個單元） | 新的 `TodayPage` | reading |
+| `/review/today` | 今天的複習（`?unit=ma/exp_log` 只確認一個單元） | 新的 `TodayPage` | 開始畫面與結果 standard，做題時 reading |
 | `/review/last`（`?s=`） | 考前重點（§1.7） | 新，版面用 units 的考前重點元件 | standard |
 | `/review/plan` | 讀書計畫 | tutor `PlanPage` | standard |
 | `/review/start` | 幫我挑 | tutor `StartPage` | reading |
 | `/review/mixed` | 混合練習 | tutor `MixedPage` | reading |
-| `/foundation`、`/foundation/check/:subject`、`/foundation/fix`、`/foundation/:subject`、`/foundation/:subject/:slug` | 基礎短課 | foundation | 入口與科目頁 standard，其他 reading |
+| `/foundation`、`/foundation/check/:subject`、`/foundation/fix`、`/foundation/:subject`、`/foundation/:subject/:slug` | 基礎短課 | foundation | 入口、科目頁、找起點與從錯題來的開始畫面和結果 standard；做題中與短課 reading |
 
 `/review/today` 這種兩段的固定網址不會和三段的 `/review/:subject/:unit` 相撞。寬度照 desk 對數學、社會的分法：入口與閱讀頁 `standard`，一題接一題的頁 `reading`。每個新路由都要列進 `ROUTE_MODES`，desk 的測試會檢查；這張表取第一個符合的，所以固定網址要寫在有參數的前面。`App.tsx` 的順序不影響結果，React Router 會先選固定的。這些路由都不進 `WORKSPACE_ROUTES`。
 
@@ -596,7 +688,7 @@ todayRound({ minutes, due /* 所有來源，§3.6 的形狀 */, fresh /* 新短�
 
 順序固定三段：**單元的題 → 基礎能力到期的 → 新的短課**。挑的時候混在一起比，做的時候分段，這樣題卡不會一題換一種；同單元不相鄰的規則照舊。
 
-- 開始前一行：「單元 4 題、基礎能力 2 段、單字 18 個」。前兩樣是「開始，約 10 分鐘」；單字是旁邊另一顆按鈕，做完打勾。沒有的那一樣不寫。
+- 開始前一行：「單元 4 題、基礎能力 2 個、單字 18 個」。前兩樣是「開始，約 10 分鐘」；單字是旁邊另一顆按鈕，做完打勾。沒有的那一樣不寫。
 - **什麼都沒到期時**（第一天每個人都會看到）：「今天沒有要複習的。」有排過的寫「下一次是 12 月 27 日，指數與對數」；下面兩顆按鈕「選一個單元」「從基礎補起」（D 起）。單字有到期時照樣列。考試期間寫「考試這幾天不排複習，考完再繼續」。
 - 開始前先載好整輪要用的東西：題庫、能力檔、題目裡的圖、公式排版程式與題卡程式。家教現在只預載下一格的題庫，圖是捲到才載，所以只載題庫不夠。都載好才寫「可以離線做完」；有一樣沒載到照樣開始，但不寫這句。站上沒有 Service Worker，重新整理或換頁時仍然要有網路。
 - 第一段用 `SlotRunner`＋`TutorCard`；二、三段把基礎能力 `TodayPage` 的 `Running` 搬成元件 `SkillRunner`，用 `DrillRunner` 與 `Lesson`。
@@ -947,6 +1039,8 @@ content 要在 units 前：寫這一版時 content 比 units 多 10 個提交（
 
 ### 6.9 開關
 
+2026-12-25 起 `wip-skills` 的 `FOUNDATION_OPEN` 是 `true`（見「打開入口的筆記」）；`LESSON_OPEN`、`PLAN_OPEN` 仍是 `false`，同步仍是 `off`。
+
 | 開關 | 上線前 | 說明 |
 |---|---|---|
 | `TUTOR_OPEN`（網站常數） | 刪除 | 改由 `features/study/open.ts` 控制：`LESSON_OPEN`（上課、幫我挑、混合練習）、`PLAN_OPEN`、`FOUNDATION_OPEN`。只決定入口與頁面顯不顯示 |
@@ -954,7 +1048,7 @@ content 要在 units 前：寫這一版時 content 比 units 多 10 個提交（
 | `AI_TUTOR` | `admin` | 只管「問 AI」。關掉時上課、提示、批改、詳解全部照常 |
 | `TUTOR_SYNC`、`FOUNDATION_SYNC` | `off` | 一起開、一起關 |
 
-`FOUNDATION_OPEN` 為否時（B）：側邊欄第 7 項「基礎能力」仍連 `/foundation`，那是一頁很短的說明，**不連去 `/review` 假裝有內容**：
+`FOUNDATION_OPEN` 為否，或建置時沒有任何發布的短課（B）：側邊欄第 7 項「基礎能力」仍連 `/foundation`，那是一頁很短的說明，**不連去 `/review` 假裝有內容**：
 
 > 基礎短課還在準備。先從單元的重點開始：每個單元都有 10 分鐘版。
 > 〔今天的複習〕〔單元複習〕

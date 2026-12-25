@@ -162,6 +162,8 @@ export interface MeResponseSignedIn {
   tutor_preview?: true;
   /** 家教進度同步的管理員預覽（docs/design/tutor.md §8）：TUTOR_SYNC 是 admin、使用者是管理員時才有。 */
   tutor_sync_preview?: true;
+  /** 基礎能力同步的管理員預覽（docs/design/foundation.md §13.3）：FOUNDATION_SYNC 是 admin、使用者是管理員時才有。 */
+  foundation_sync_preview?: true;
 }
 
 export type MeResponse = MeResponseAnonymous | MeResponseSignedIn;
@@ -236,6 +238,8 @@ export interface MeExport {
   exemplars?: unknown[];
   /** 家教進度（docs/design/tutor.md §8）：課、複習、計畫與偏好；沒有任何資料時不帶。 */
   tutor?: TutorExport;
+  /** 基礎能力（docs/design/foundation.md §13.3）：prefs 是科目與分鐘數，rows 是每個能力的進度；沒有同步過時不帶。 */
+  foundation?: { prefs: unknown; rows: unknown[] };
 }
 
 /**
@@ -406,7 +410,8 @@ export function isMeResponse(value: unknown): value is MeResponse {
     typeof v['onboarded'] === 'boolean' &&
     isAssistantPreview(v['assistant_preview']) &&
     (v['exemplars_preview'] === undefined || v['exemplars_preview'] === true) &&
-    (v['chat_preview'] === undefined || v['chat_preview'] === true)
+    (v['chat_preview'] === undefined || v['chat_preview'] === true) &&
+    (v['foundation_sync_preview'] === undefined || v['foundation_sync_preview'] === true)
   );
 }
 

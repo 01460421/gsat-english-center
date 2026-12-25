@@ -1,0 +1,185 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "bonds",
+  "rev": 2,
+  "note": "物質、類型（ionic 離子化合物、metallic 金屬、molecular 分子物質、network 共價網狀固體）與熔點（°C，概略值；會先分解或昇華、或數值不可靠的寫 null，不拿來比）。鑽石常壓下加熱會變石墨，沒有常壓熔點，所以寫 null。",
+  "rows": [
+    {"id":"nacl","name":"氯化鈉","f":"NaCl","type":"ionic","mp":801,"tier":1,"why":"鈉是金屬、氯是非金屬，形成 Na⁺ 和 Cl⁻。","src":[0]},
+    {"id":"kcl","name":"氯化鉀","f":"KCl","type":"ionic","mp":770,"tier":1,"why":"鉀是金屬、氯是非金屬。","src":[9]},
+    {"id":"mgo","name":"氧化鎂","f":"MgO","type":"ionic","mp":2852,"tier":1,"why":"鎂是金屬、氧是非金屬，兩種離子各帶兩單位電荷，吸引力很強。","src":[2]},
+    {"id":"cacl2","name":"氯化鈣","f":"CaCl2","type":"ionic","mp":772,"tier":1,"why":"鈣是金屬、氯是非金屬。","src":[3]},
+    {"id":"kno3","name":"硝酸鉀","f":"KNO3","type":"ionic","mp":334,"tier":2,"why":"K⁺ 和 NO₃⁻ 之間是離子鍵，NO₃⁻ 裡面的氮和氧是共價鍵。","both":true,"src":[1]},
+    {"id":"naoh","name":"氫氧化鈉","f":"NaOH","type":"ionic","mp":323,"tier":2,"why":"Na⁺ 和 OH⁻ 之間是離子鍵，OH⁻ 裡面是共價鍵。","both":true,"src":[10]},
+    {"id":"na2so4","name":"硫酸鈉","f":"Na2SO4","type":"ionic","mp":884,"tier":2,"why":"Na⁺ 和 SO₄²⁻ 之間是離子鍵，SO₄²⁻ 裡面是共價鍵。","both":true,"src":[11]},
+    {"id":"nh4cl","name":"氯化銨","f":"NH4Cl","type":"ionic","mp":null,"tier":3,"why":"沒有金屬，但 NH₄⁺ 和 Cl⁻ 之間是離子鍵；NH₄⁺ 裡面是共價鍵。","both":true,"src":[12]},
+    {"id":"caco3","name":"碳酸鈣","f":"CaCO3","type":"ionic","mp":null,"tier":3,"why":"Ca²⁺ 和 CO₃²⁻ 之間是離子鍵，CO₃²⁻ 裡面是共價鍵。","both":true,"src":[13]},
+    {"id":"fe","name":"鐵","f":"Fe","type":"metallic","mp":1538,"tier":1,"why":"全部是金屬原子，共用會流動的電子。","src":[4]},
+    {"id":"cu","name":"銅","f":"Cu","type":"metallic","mp":1085,"tier":1,"why":"全部是金屬原子，共用會流動的電子。","src":[5]},
+    {"id":"al","name":"鋁","f":"Al","type":"metallic","mp":660,"tier":1,"why":"全部是金屬原子，共用會流動的電子。","src":[14]},
+    {"id":"ag","name":"銀","f":"Ag","type":"metallic","mp":962,"tier":2,"why":"全部是金屬原子，導電性很好。","src":[15]},
+    {"id":"na","name":"鈉","f":"Na","type":"metallic","mp":98,"tier":3,"why":"雖然熔點低、質地軟，仍然是金屬。","src":[16]},
+    {"id":"hg","name":"汞","f":"Hg","type":"metallic","mp":-39,"tier":3,"why":"室溫下是液體，但仍然是金屬，能導電。","src":[17]},
+    {"id":"h2o","name":"水","f":"H2O","type":"molecular","mp":0,"tier":1,"why":"兩種非金屬以共價鍵結合成一個一個的分子。","src":[18]},
+    {"id":"co2","name":"二氧化碳","f":"CO2","type":"molecular","mp":null,"tier":1,"why":"兩種非金屬以共價鍵結合成分子；分子之間的吸引力很弱，所以常溫是氣體。","src":[19]},
+    {"id":"i2","name":"碘","f":"I2","type":"molecular","mp":114,"tier":2,"why":"兩個碘原子共用電子成為分子，分子間的力不強，容易昇華。","src":[20]},
+    {"id":"s8","name":"硫","f":"S8","type":"molecular","mp":115,"tier":2,"why":"八個硫原子連成環狀的分子。","src":[21]},
+    {"id":"sucrose","name":"蔗糖","f":"C12H22O11","type":"molecular","mp":null,"tier":2,"why":"碳、氫、氧以共價鍵結合成分子。","src":[22]},
+    {"id":"naph","name":"萘","f":"C10H8","type":"molecular","mp":80,"tier":2,"why":"碳和氫以共價鍵結合成分子。","src":[8]},
+    {"id":"nh3","name":"氨","f":"NH3","type":"molecular","mp":-78,"tier":1,"why":"氮和氫以共價鍵結合成分子。","src":[7]},
+    {"id":"ch4","name":"甲烷","f":"CH4","type":"molecular","mp":-182,"tier":1,"why":"碳和氫以共價鍵結合成分子。","src":[23]},
+    {"id":"ccl4","name":"四氯化碳","f":"CCl4","type":"molecular","mp":-23,"tier":2,"why":"碳和氯都是非金屬，以共價鍵結合成分子。","src":[24]},
+    {"id":"hcl","name":"氯化氫","f":"HCl","type":"molecular","mp":-114,"tier":3,"why":"純的氯化氫是分子；溶在水裡才解離成離子。","src":[25]},
+    {"id":"diamond","name":"鑽石","f":"C","type":"network","mp":null,"tier":1,"why":"每個碳原子用共價鍵接四個碳原子，一直連下去，沒有單獨的分子。","src":[26]},
+    {"id":"sio2","name":"石英（二氧化矽）","f":"SiO2","type":"network","mp":1713,"tier":1,"why":"矽和氧用共價鍵一直連下去，SiO₂ 只是最簡單的比例。","src":[6]},
+    {"id":"sic","name":"碳化矽","f":"SiC","type":"network","mp":null,"tier":2,"why":"矽和碳用共價鍵一直連下去，非常硬。","src":[27]},
+    {"id":"si","name":"矽","f":"Si","type":"network","mp":1414,"tier":3,"why":"每個矽原子用共價鍵接四個矽原子，和鑽石一樣。","src":[28]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Sodium chloride〉",
+      "url": "https://en.wikipedia.org/wiki/Sodium_chloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Potassium nitrate〉",
+      "url": "https://en.wikipedia.org/wiki/Potassium_nitrate",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Magnesium oxide〉",
+      "url": "https://en.wikipedia.org/wiki/Magnesium_oxide",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Calcium chloride〉",
+      "url": "https://en.wikipedia.org/wiki/Calcium_chloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Iron〉",
+      "url": "https://en.wikipedia.org/wiki/Iron",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Copper〉",
+      "url": "https://en.wikipedia.org/wiki/Copper",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Silicon dioxide〉",
+      "url": "https://en.wikipedia.org/wiki/Silicon_dioxide",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Ammonia〉",
+      "url": "https://en.wikipedia.org/wiki/Ammonia",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Naphthalene〉",
+      "url": "https://en.wikipedia.org/wiki/Naphthalene",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Potassium chloride〉",
+      "url": "https://en.wikipedia.org/wiki/Potassium_chloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Sodium hydroxide〉",
+      "url": "https://en.wikipedia.org/wiki/Sodium_hydroxide",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Sodium sulfate〉",
+      "url": "https://en.wikipedia.org/wiki/Sodium_sulfate",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Ammonium chloride〉",
+      "url": "https://en.wikipedia.org/wiki/Ammonium_chloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Calcium carbonate〉",
+      "url": "https://en.wikipedia.org/wiki/Calcium_carbonate",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Aluminium〉",
+      "url": "https://en.wikipedia.org/wiki/Aluminium",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Silver〉",
+      "url": "https://en.wikipedia.org/wiki/Silver",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Sodium〉",
+      "url": "https://en.wikipedia.org/wiki/Sodium",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Mercury (element)〉",
+      "url": "https://en.wikipedia.org/wiki/Mercury_(element)",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Properties of water〉",
+      "url": "https://en.wikipedia.org/wiki/Properties_of_water",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Carbon dioxide〉",
+      "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Iodine〉",
+      "url": "https://en.wikipedia.org/wiki/Iodine",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Sulfur〉",
+      "url": "https://en.wikipedia.org/wiki/Sulfur",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Sucrose〉",
+      "url": "https://en.wikipedia.org/wiki/Sucrose",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Methane〉",
+      "url": "https://en.wikipedia.org/wiki/Methane",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Carbon tetrachloride〉",
+      "url": "https://en.wikipedia.org/wiki/Carbon_tetrachloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Hydrogen chloride〉",
+      "url": "https://en.wikipedia.org/wiki/Hydrogen_chloride",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Diamond〉",
+      "url": "https://en.wikipedia.org/wiki/Diamond",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Silicon carbide〉",
+      "url": "https://en.wikipedia.org/wiki/Silicon_carbide",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wikipedia〈Silicon〉",
+      "url": "https://en.wikipedia.org/wiki/Silicon",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "c879b11eeea2f37d"}
+}

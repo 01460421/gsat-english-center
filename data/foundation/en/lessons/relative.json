@@ -1,0 +1,607 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.relative",
+ "version": 1,
+ "goal": "用 who、which、that 這類字，把一句話接在名詞後面說明它",
+ "used_in": "閱讀的長句幾乎都有；翻譯「……的人」「……的東西」也靠它。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "中文把說明放在名詞**前面**：「我昨天買的書」。英文較長的說明要放**後面**：the book **which I bought yesterday**。這一塊叫關係子句，開頭的 who、which、that 有兩份工作：接住前面的名詞，並且在子句裡**代替**它。"
+  },
+  {
+   "t": "table",
+   "caption": "看前面是什麼，再看子句少了什麼",
+   "head": [
+    "前面的名詞",
+    "子句裡少了",
+    "用"
+   ],
+   "rows": [
+    [
+     "人",
+     "主詞或受詞",
+     "**who** / that"
+    ],
+    [
+     "東西",
+     "主詞或受詞",
+     "**which** / that"
+    ],
+    [
+     "人或東西",
+     "「誰的」",
+     "**whose**"
+    ],
+    [
+     "地方",
+     "什麼都不少",
+     "**where**"
+    ],
+    [
+     "時間",
+     "什麼都不少",
+     "**when**"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "因為 which 已經代替了那本書，子句裡就不能再說一次：the book which I bought **it** 是錯的。寫完把子句單獨唸一次：I bought ______，少了受詞，正好由 which 補上。"
+  },
+  {
+   "t": "think",
+   "q": "the park ______ we visited 和 the park ______ we played，兩格都用 where 嗎？",
+   "a": "不是。we visited 後面少了受詞，「參觀什麼？」，所以用 **which**。we played 已經完整，只是要說「在那裡玩」，才用 **where**。前面是地方，不代表一定用 where。"
+  },
+  {
+   "t": "text",
+   "md": "讀長句時，看到名詞後面有 who、which、that，就先把那一塊圈起來。它通常到**第二個動詞之前**結束：The girl [who sits next to me] **plays** the violin. 圈起來以後，整句的主詞和動詞就露出來了，再回頭看圈起來的那一塊在說明什麼人或東西。"
+  },
+  {
+   "t": "text",
+   "md": "還有兩件事要知道。關係詞當受詞時常常省略：the book I bought，讀到兩個名詞連在一起，就要想到這裡省了一個字。另外，前面有逗號時不用 that，要改用 who 或 which，因為逗號後面只是補充，不是用來指出「哪一個」。你也會讀到 **whom**，它是 who 當受詞時比較正式的寫法。"
+  }
+ ],
+ "example": {
+  "problem": "選字：The woman ______ (who / which / whose) car was stolen called the police.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "前面的名詞是 **The woman**，是人",
+    "why": "先刪掉 which。"
+   },
+   {
+    "do": "看子句：______ car was stolen，有主詞 car、有動詞",
+    "why": "不少主詞；少的是「誰的」車。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "說「誰的」，用 **whose**",
+    "why": "等於 her car was stolen。",
+    "skill": "f.en.pronouns"
+   }
+  ],
+  "answer": "whose",
+  "check": "拆成兩句讀：The woman called the police. Her car was stolen. 意思相同。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The bus ______ goes to the airport is blue."
+   },
+   {
+    "do": "前面的名詞是 The bus，是東西"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "The bus ______ goes to the airport is blue.",
+   "lang": "en",
+   "hints": [
+    "前面是人還是東西？",
+    "看子句 goes to the airport，少了哪一塊？",
+    "少了主詞，前面又是東西。"
+   ],
+   "steps": [
+    {
+     "do": "goes 前面少了主詞",
+     "why": "子句說的是哪一班公車。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "代替東西當主詞，用 **which**",
+     "why": "用 that 也可以。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "who",
+     "note": "前面是東西，不是人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "which",
+     "note": "東西，而且 goes 前面少了主詞。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "whose",
+     "note": "whose 後面要接名詞，這裡接的是動詞 goes。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "it",
+     "note": "兩個句子不能用 it 接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "B"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "The man which lives next door is a cook.",
+   "where": "忘了看前面是人",
+   "right": "The man who lives next door is a cook.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "This is the bag that I lost it.",
+   "where": "that 已經代替 the bag，後面又說一次",
+   "right": "This is the bag that I lost.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "The hotel where we booked was full.",
+   "where": "看到地方就用 where；booked 後面還少受詞",
+   "right": "The hotel which we booked was full.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "先看前面是人、東西、地方；再把子句單獨唸一次，看它少了什麼。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "I have a friend ______ can speak four languages.",
+   "lang": "en",
+   "hints": [
+    "前面的名詞是人還是東西？",
+    "can speak 前面少了什麼？",
+    "一個字要同時接起兩句、又當主詞。"
+   ],
+   "steps": [
+    {
+     "do": "a friend 是人",
+     "why": "先決定人或東西。"
+    },
+    {
+     "do": "子句少了主詞，用 **who**",
+     "why": "接住 friend，也代替他。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "which",
+     "note": "前面是人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "who",
+     "note": "前面是人，can speak 前面少了主詞。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "whose",
+     "note": "whose 後面要接名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "he",
+     "note": "兩個句子不能用 he 直接接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-clause",
+   "stem": "The cat that lives in the shop is very fat.\n\n哪一塊在說明是**哪一隻貓**？",
+   "lang": "en",
+   "hints": [
+    "先找 that，說明從這裡開始。",
+    "說明在第二個動詞之前結束。",
+    "第二個動詞是 is。"
+   ],
+   "steps": [
+    {
+     "do": "從 that 開始，到 is 之前",
+     "why": "is 是整句的主要動詞。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "說明貓的是 **that lives in the shop**",
+     "why": "圈起來後剩下 The cat is very fat."
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "that lives in the shop",
+     "note": "緊跟在 The cat 後面說明牠。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "is very fat",
+     "note": "這是整句要說的事。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "The cat that",
+     "note": "說明還沒說完，而且包含了貓本身。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "the shop is very fat",
+     "note": "把兩塊接錯了，胖的不是店。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "The village ______ my father was born has only two hundred people.",
+   "lang": "en",
+   "hints": [
+    "把子句單獨唸：my father was born。",
+    "它少了主詞或受詞嗎？",
+    "什麼都不少，只是要說地點。"
+   ],
+   "steps": [
+    {
+     "do": "my father was born 已經完整",
+     "why": "不缺主詞，也不缺受詞。",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "do": "補上「在那裡」，用 **where**",
+     "why": "等於 in which。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "which",
+     "note": "which 在子句裡要當主詞或受詞，這裡不缺。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "who",
+     "note": "前面是地方，不是人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "whose",
+     "note": "whose 後面的名詞要屬於村子；「村子的父親」說不通。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "where",
+     "note": "my father was born 完整，要說「在那裡」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句多了一個字，請寫出正確的整句：\n\nThe cake which she made it was delicious.",
+   "lang": "en",
+   "hints": [
+    "圈出 which 帶的那一塊。",
+    "which 代替了什麼？",
+    "she made 的受詞是蛋糕，它在子句裡被說了幾次？"
+   ],
+   "steps": [
+    {
+     "do": "which 已經代替 The cake",
+     "why": "子句裡不用再說。"
+    },
+    {
+     "do": "拿掉 it：**The cake which she made was delicious.**",
+     "why": "主要動詞是 was。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "The cake which she made was delicious.",
+    "The cake that she made was delicious.",
+    "The cake she made was delicious."
+   ],
+   "traps": [
+    {
+     "value": "The cake she made it was delicious.",
+     "note": "拿錯字了；which 可以省略，但 it 還是多說了一次。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "The cake which made it was delicious.",
+     "note": "少了 she，不知道是誰做的。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "The cake which she made it delicious.",
+     "note": "拿掉了主要動詞 was。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "join-sentences",
+   "stem": "把兩句合成一句：The boy is my cousin. You met him at the party.",
+   "lang": "en",
+   "hints": [
+    "哪一個字在兩句裡說的是同一個人？",
+    "把第二句的 him 換成關係詞，移到前面。",
+    "換過以後，him 還要留著嗎？"
+   ],
+   "steps": [
+    {
+     "do": "him 就是 The boy，換成 who",
+     "why": "一個人只說一次。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "放在 The boy 後面：**The boy who you met at the party is my cousin.**",
+     "why": "說明緊跟著它說明的字。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "The boy who you met him at the party is my cousin.",
+     "note": "him 要拿掉，who 已經代替他。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The boy you met at the party he is my cousin.",
+     "note": "多了一個主詞 he。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "The boy who you met at the party is my cousin.",
+     "note": "who 代替 him，移到子句最前面。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The boy which you met at the party is my cousin.",
+     "note": "前面是人，不用 which。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The scientist, ______ work has saved thousands of lives, never became rich.",
+   "lang": "en",
+   "hints": [
+    "兩個逗號中間是補充說明。",
+    "子句有主詞 work、動詞 has saved，少了哪一塊？",
+    "救了很多人的是「誰的」工作？"
+   ],
+   "steps": [
+    {
+     "do": "work 前面少了「誰的」",
+     "why": "工作屬於那位科學家。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "說「誰的」用 **whose**",
+     "why": "人和東西都可以用。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "who",
+     "note": "who 後面不能直接接名詞 work 當「他的工作」。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "whose",
+     "note": "等於 her work 或 his work。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "which",
+     "note": "前面是人，而且要說「誰的」。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "that",
+     "note": "前面有逗號，不用 that；它也不能說「誰的」。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-verb",
+   "stem": "The students who finished the test early without checking their answers found three mistakes the next day.\n\n整句的主要動詞是哪一個？",
+   "lang": "en",
+   "hints": [
+    "who 帶的一塊從哪裡開始、到哪裡結束？",
+    "說明的是「提早寫完、又沒檢查的那些學生」。",
+    "圈起來之後，The students 後面緊接哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "圈起 who finished … their answers",
+     "why": "它說明是哪些學生。"
+    },
+    {
+     "do": "剩下 The students **found** three mistakes the next day",
+     "why": "這才是整句的骨架。",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "finished",
+     "note": "這是 who 帶的那一塊裡的動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "checking",
+     "note": "在 without 後面，不是主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.to-ing"
+    },
+    {
+     "key": "C",
+     "text": "found",
+     "note": "主詞是 The students，說他們隔天發現錯誤。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "test",
+     "note": "這裡是名詞，前面有 the。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "把每一個子句單獨唸一次。",
+    "visited 和 stayed 的差別：哪一個後面一定要有受詞？",
+    "where 不能補受詞的位置。"
+   ],
+   "steps": [
+    {
+     "do": "we visited ______ 少了受詞",
+     "why": "where 只能補「在那裡」。"
+    },
+    {
+     "do": "**The island where we visited last year has no cars.** 用錯了",
+     "why": "改成 which，或直接省略。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The island where we visited last year has no cars.",
+     "note": "visited 還少受詞，要用 which 或 that。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The island where we stayed last year has no cars.",
+     "note": "stayed 不需要受詞，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The island we visited last year has no cars.",
+     "note": "省略了當受詞的 which，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The island which has no cars is quiet.",
+     "note": "which 當 has 的主詞，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "pick-word",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "fd6269d315e62fec"
+ }
+}

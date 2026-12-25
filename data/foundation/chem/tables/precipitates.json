@@ -1,0 +1,53 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "precipitates",
+  "rev": 1,
+  "note": "兩種水溶液混合。ppt 是沉澱的化學式，空字串代表沒有沉澱。不收硫酸鈣、硫酸銀、氯化鉛、氫氧化鈣、碳酸銨之類微溶或會起其他反應的組合。",
+  "rows": [
+    {"id":"agcl","a":"AgNO3","b":"NaCl","ppt":"AgCl","color":"白色","src":[0,1]},
+    {"id":"agcl2","a":"AgNO3","b":"CaCl2","ppt":"AgCl","color":"白色","src":[0,1]},
+    {"id":"agbr","a":"AgNO3","b":"KBr","ppt":"AgBr","color":"淡黃色","src":[0,1]},
+    {"id":"agi","a":"AgNO3","b":"KI","ppt":"AgI","color":"黃色","src":[0,1]},
+    {"id":"baso4","a":"BaCl2","b":"Na2SO4","ppt":"BaSO4","color":"白色","src":[0,1]},
+    {"id":"baso4b","a":"Ba(NO3)2","b":"CuSO4","ppt":"BaSO4","color":"白色","src":[0,1]},
+    {"id":"caco3","a":"CaCl2","b":"Na2CO3","ppt":"CaCO3","color":"白色","src":[0,1]},
+    {"id":"baco3","a":"BaCl2","b":"K2CO3","ppt":"BaCO3","color":"白色","src":[0,1]},
+    {"id":"pbi2","a":"Pb(NO3)2","b":"KI","ppt":"PbI2","color":"黃色","src":[0,1]},
+    {"id":"pbso4","a":"Pb(NO3)2","b":"Na2SO4","ppt":"PbSO4","color":"白色","src":[0,1]},
+    {"id":"cuoh2","a":"CuSO4","b":"NaOH","ppt":"Cu(OH)2","color":"藍色","src":[0,1]},
+    {"id":"feoh3","a":"FeCl3","b":"NaOH","ppt":"Fe(OH)3","color":"紅棕色","src":[0,1]},
+    {"id":"mgoh2","a":"MgCl2","b":"NaOH","ppt":"Mg(OH)2","color":"白色","src":[0,1]},
+    {"id":"mgoh2b","a":"Mg(NO3)2","b":"KOH","ppt":"Mg(OH)2","color":"白色","src":[0,1]},
+    {"id":"cus","a":"CuSO4","b":"Na2S","ppt":"CuS","color":"黑色","src":[0,1]},
+    {"id":"zns","a":"ZnSO4","b":"Na2S","ppt":"ZnS","color":"白色","src":[0,1]},
+    {"id":"ca3po42","a":"CaCl2","b":"Na3PO4","ppt":"Ca3(PO4)2","color":"白色","src":[0,1]},
+    {"id":"srco3","a":"Sr(NO3)2","b":"Na2CO3","ppt":"SrCO3","color":"白色","src":[0,1]},
+    {"id":"n1","a":"NaCl","b":"KNO3","ppt":"","src":[0,1]},
+    {"id":"n2","a":"NaNO3","b":"K2SO4","ppt":"","src":[0,1]},
+    {"id":"n3","a":"KCl","b":"Mg(NO3)2","ppt":"","src":[0,1]},
+    {"id":"n4","a":"NH4Cl","b":"Na2SO4","ppt":"","src":[0,1]},
+    {"id":"n5","a":"CaCl2","b":"KNO3","ppt":"","src":[0,1]},
+    {"id":"n6","a":"ZnSO4","b":"NaCl","ppt":"","src":[0,1]},
+    {"id":"n7","a":"CuSO4","b":"KCl","ppt":"","src":[0,1]},
+    {"id":"n8","a":"NaOH","b":"KNO3","ppt":"","src":[0,1]},
+    {"id":"n9","a":"BaCl2","b":"NaNO3","ppt":"","src":[0,1]},
+    {"id":"n10","a":"FeCl3","b":"KNO3","ppt":"","src":[0,1]},
+    {"id":"n11","a":"MgCl2","b":"K2SO4","ppt":"","src":[0,1]},
+    {"id":"n12","a":"NH4NO3","b":"KBr","ppt":"","src":[0,1]},
+    {"id":"n13","a":"Na2CO3","b":"KCl","ppt":"","src":[0,1]},
+    {"id":"n14","a":"Cu(NO3)2","b":"NaCl","ppt":"","src":[0,1]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Solubility chart〉",
+      "url": "https://en.wikipedia.org/wiki/Solubility_chart",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "維基百科〈溶解度表〉",
+      "url": "https://zh.wikipedia.org/wiki/%E6%BA%B6%E8%A7%A3%E5%BA%A6%E8%A1%A8",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "b496263b3a8b9dad"}
+}

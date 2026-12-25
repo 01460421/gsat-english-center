@@ -1,0 +1,221 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "norm-facts",
+ "rev": 1,
+ "note": "四種法規範的特徵：憲法、法律、行政命令、自治條例。text 不寫名稱。",
+ "rows": [
+  {
+   "id": "c-top",
+   "text": "國家最高的規範，其他規定都不能和它牴觸",
+   "cat": "constitution",
+   "why": "憲法第 171、172 條。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "c-amend",
+   "text": "修改時，先由立法院提出，再由全體選舉人投票複決",
+   "cat": "constitution",
+   "why": "增修條文第 12 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "c-structure",
+   "text": "規定國家的基本體制，並列出人民的基本權利",
+   "cat": "constitution",
+   "why": "它是國家的根本規範。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "c-half",
+   "text": "修改案要有超過選舉人總額半數的同意票，才能通過",
+   "cat": "constitution",
+   "why": "增修條文第 12 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "l-three",
+   "text": "立法院三讀通過、總統公布的規定",
+   "cat": "statute",
+   "why": "憲法第 170 條、中央法規標準法第 4 條。",
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "l-name",
+   "text": "名稱是「法」「律」「條例」或「通則」，由立法院制定",
+   "cat": "statute",
+   "why": "中央法規標準法第 2 條。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "l-rights",
+   "text": "限制全國人民的權利時，原則上必須用這種規定",
+   "cat": "statute",
+   "why": "憲法第 23 條、中央法規標準法第 5 條。",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "l-crime",
+   "text": "規定什麼行為是犯罪、要處什麼刑的規定",
+   "cat": "statute",
+   "why": "刑法第 1 條：行為時要有明文規定才能處罰。",
+   "src": [
+    5
+   ]
+  },
+  {
+   "id": "l-organ",
+   "text": "立法院制定，用來規定中央各機關怎麼組織",
+   "cat": "statute",
+   "why": "中央法規標準法第 5 條。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "o-min",
+   "text": "中央部會為了執行法律，自己訂定並發布的規定",
+   "cat": "order",
+   "why": "中央法規標準法第 3 條。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "o-name",
+   "text": "名稱是「規程」「規則」「細則」「辦法」「標準」等，由中央行政機關發布",
+   "cat": "order",
+   "why": "中央法規標準法第 3 條。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "o-detail",
+   "text": "補充法律沒有寫清楚的細節，不能超過法律授權的範圍",
+   "cat": "order",
+   "why": "中央法規標準法第 11 條：不得牴觸憲法或法律。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "o-form",
+   "text": "衛生主管機關依法律授權，公告的檢驗標準",
+   "cat": "order",
+   "why": "由行政機關訂定，不必經過三讀。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "o-boss",
+   "text": "下級機關訂的，不可以牴觸上級機關訂的同類規定",
+   "cat": "order",
+   "why": "中央法規標準法第 11 條。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "a-council",
+   "text": "市議會通過、市政府公布，只在該市適用的規定",
+   "cat": "local",
+   "why": "地方制度法第 25 條。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "a-fine",
+   "text": "縣議會為了管理夜市而通過，違反的人最高可罰十萬元",
+   "cat": "local",
+   "why": "地方制度法第 26 條。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "a-name",
+   "text": "名稱前面要冠上某個直轄市或縣（市）的名字",
+   "cat": "local",
+   "why": "地方制度法第 26 條。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "a-self",
+   "text": "地方居民選出的議會，就地方的自治事項制定的規定",
+   "cat": "local",
+   "why": "地方制度法第 25、28 條。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "a-central",
+   "text": "不可以牴觸憲法、法律，以及中央依法律授權訂的法規",
+   "cat": "local",
+   "why": "地方制度法第 30 條。",
+   "src": [
+    3
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "全國法規資料庫〈中華民國憲法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈中華民國憲法增修條文〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈中央法規標準法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈地方制度法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈立法院職權行使法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0020058",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈中華民國刑法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=C0000001",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "532746f5513e1e81"
+ }
+}

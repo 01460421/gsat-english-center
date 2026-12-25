@@ -1,0 +1,707 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.organic-naming",
+ "version": 1,
+ "goal": "由碳數與官能基，說出簡單有機物的名稱與類別",
+ "used_in": "有機題先要認得「這是醇還是酸」「有幾個碳」，才知道它有什麼性質、會進行什麼反應。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "名稱第一個字說**碳有幾個**。一到十依序用天干：甲、乙、丙、丁、戊、己、庚、辛、壬、癸。所以「丙」就是三個碳。超過十個碳，就直接用中文數字，例如十二烷。碳鏈有分枝時，先找最長的鏈當主鏈，從離分枝近的一端編號：$\\mathrm{CH_3CH(CH_3)CH_2CH_3}$ 的主鏈有四個碳，第二個碳上多接一個**甲基** $\\mathrm{-CH_3}$，叫 $2$-甲基丁烷。"
+  },
+  {
+   "t": "text",
+   "md": "最後一個字說**屬於哪一類**。只有碳和氫的叫**烴**：全部單鍵是**烷**，有一個碳碳雙鍵是**烯**，有一個碳碳三鍵是**炔**。含有別的元素時，看**官能基**，也就是決定性質的那一小群原子。同一類的有機物，官能基相同，化學性質就很像；碳數不同，主要影響沸點和溶解度，例如碳越多，分子越大，沸點通常也越高。看到名稱要能說出碳數和類別。"
+  },
+  {
+   "t": "table",
+   "caption": "看官能基認類別",
+   "head": [
+    "類別",
+    "官能基",
+    "例子"
+   ],
+   "rows": [
+    [
+     "醇",
+     "$\\mathrm{-OH}$ 接在碳上",
+     "乙醇 $\\mathrm{C_2H_5OH}$"
+    ],
+    [
+     "醚",
+     "$\\mathrm{-O-}$，兩邊都接碳",
+     "乙醚 $\\mathrm{C_2H_5OC_2H_5}$"
+    ],
+    [
+     "醛",
+     "$\\mathrm{-CHO}$",
+     "乙醛 $\\mathrm{CH_3CHO}$"
+    ],
+    [
+     "酮",
+     "碳鏈中間的 $\\mathrm{CO}$",
+     "丙酮 $\\mathrm{CH_3COCH_3}$"
+    ],
+    [
+     "羧酸",
+     "$\\mathrm{-COOH}$",
+     "乙酸 $\\mathrm{CH_3COOH}$"
+    ],
+    [
+     "酯",
+     "$\\mathrm{-COO-}$，氧的另一邊接碳",
+     "乙酸乙酯 $\\mathrm{CH_3COOC_2H_5}$"
+    ],
+    [
+     "胺",
+     "氮接在碳上，如 $\\mathrm{-NH_2}$",
+     "甲胺 $\\mathrm{CH_3NH_2}$"
+    ],
+    [
+     "醯胺",
+     "$\\mathrm{-CONH_2}$",
+     "乙醯胺 $\\mathrm{CH_3CONH_2}$"
+    ]
+   ]
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "2*3+2",
+    "op": "=",
+    "r": "8"
+   },
+   "md": "鏈狀的烷有 $n$ 個碳，就有 $2n+2$ 個氫。丙烷有 $3$ 個碳、$8$ 個氫：$\\mathrm{C_3H_8}$。烯少兩個氫，炔再少兩個。分子式相同、接法不同的，叫**同分異構物**，例如丁烷和 $2$-甲基丙烷都是 $\\mathrm{C_4H_{10}}$。"
+  },
+  {
+   "t": "think",
+   "q": "乙醇有 $\\mathrm{OH}$，為什麼水溶液不是鹼性？",
+   "a": "鹼性來自 $\\mathrm{OH^{-}}$ 離子。乙醇的 $\\mathrm{OH}$ 用共價鍵接在碳上，溶在水裡也不會變成 $\\mathrm{OH^{-}}$，所以是中性。"
+  },
+  {
+   "t": "text",
+   "md": "數碳時，**官能基裡的碳也要算**：$\\mathrm{CH_3COOH}$ 有兩個碳，所以是乙酸，不是甲酸。醋的酸味就來自它。先圈出官能基決定類別，再從頭到尾數碳，順序固定就不容易漏。"
+  }
+ ],
+ "example": {
+  "problem": "$\\mathrm{CH_3CH_2COOH}$ 叫什麼名字？",
+  "steps": [
+   {
+    "do": "找官能基：最後是 $\\mathrm{-COOH}$，所以是羧酸",
+    "why": "官能基決定類別，名稱最後一個字是「酸」。"
+   },
+   {
+    "do": "數碳：$\\mathrm{CH_3}$、$\\mathrm{CH_2}$、$\\mathrm{COOH}$ 各一個，共三個",
+    "show": {
+     "l": "1+1+1",
+     "op": "=",
+     "r": "3",
+     "unit": "\\mathrm{\\text{個}}"
+    },
+    "why": "官能基裡的碳也要算。"
+   },
+   {
+    "do": "三個碳用「丙」",
+    "why": "天干的第三個字。"
+   }
+  ],
+  "answer": "丙酸。",
+  "check": "寫成分子式是 $\\mathrm{C_3H_6O_2}$，有三個碳，和「丙」一致。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{CH_3OH}$ 的官能基是 $\\mathrm{-OH}$，接在碳上",
+    "why": "沒有 $\\mathrm{CO}$，所以是醇，不是酸。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "name",
+   "stem": "它叫什麼名字？",
+   "hints": [
+    "有幾個碳？",
+    "天干的第一個字是什麼？",
+    "接上類別「醇」。"
+   ],
+   "steps": [
+    {
+     "do": "一個碳，是醇類，叫甲醇",
+     "why": "甲醇有毒，不能喝。"
+    }
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "乙醇",
+     "note": "乙醇有兩個碳。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "B",
+     "text": "甲醛",
+     "note": "甲醛是 $\\mathrm{HCHO}$，官能基是 $\\mathrm{-CHO}$。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "甲酸",
+     "note": "甲酸是 $\\mathrm{HCOOH}$，官能基是 $\\mathrm{-COOH}$。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "甲醇",
+     "note": "一個碳，用「甲」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$\\mathrm{CH_3COOH}$ 有一個 $\\mathrm{CH_3}$，所以叫甲酸。",
+   "where": "只數官能基外面的碳。",
+   "right": "$\\mathrm{-COOH}$ 裡也有一個碳，共兩個，叫乙酸。",
+   "mistake": "calculation"
+  },
+  {
+   "wrong": "看到 $\\mathrm{OH}$ 就說是醇。",
+   "where": "沒有往旁邊多看一個原子。",
+   "right": "$\\mathrm{-COOH}$ 裡也有 $\\mathrm{OH}$。旁邊的碳如果還有雙鍵接氧，就是羧酸。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "乙烯是 $\\mathrm{C_2H_6}$。",
+   "where": "套了烷的氫數。",
+   "right": "雙鍵多用了一對電子，少接兩個氫，乙烯是 $\\mathrm{C_2H_4}$；$\\mathrm{C_2H_6}$ 是乙烷。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "第一個字數碳，最後一個字看官能基；官能基裡的碳也要算。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "name",
+   "stem": "$\\mathrm{C_4H_{10}}$ 是鏈狀的烴，只有單鍵。它屬於哪一種？",
+   "hints": [
+    "從甲開始數，第四個字是什麼？",
+    "只有單鍵的烴，最後一個字是什麼？",
+    "用 $2n+2$ 檢查氫的個數。"
+   ],
+   "steps": [
+    {
+     "do": "四個碳是「丁」，只有單鍵是「烷」",
+     "why": "氫有 $2\\times4+2=10$ 個，符合。"
+    },
+    {
+     "do": "所以是丁烷",
+     "why": "它是打火機裡的燃料。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "丁烯",
+     "note": "丁烯有雙鍵，是 $\\mathrm{C_4H_8}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "丙烷",
+     "note": "丙是三個碳。",
+     "mistake": "careless"
+    },
+    {
+     "key": "C",
+     "text": "戊烷",
+     "note": "戊是五個碳。",
+     "mistake": "careless"
+    },
+    {
+     "key": "D",
+     "text": "丁烷",
+     "note": "四個碳是「丁」，只有單鍵是「烷」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "class",
+   "stem": "下列哪一個是**醇類**？",
+   "hints": [
+    "醇的官能基是什麼？",
+    "看到 $\\mathrm{OH}$ 時，再看它接的碳有沒有另一個氧。",
+    "寫成 $\\mathrm{-CHO}$ 的，氫接在碳上，不是接在氧上。"
+   ],
+   "steps": [
+    {
+     "do": "有 $\\mathrm{-OH}$ 接在碳上、碳上沒有另一個氧的是 $\\mathrm{CH_3CH_2OH}$",
+     "why": "它就是乙醇，酒裡的成分。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{CH_3COOH}$",
+     "note": "官能基是 $\\mathrm{-COOH}$，是羧酸。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{CH_3CH_2OH}$",
+     "note": "$\\mathrm{-OH}$ 接在碳上，旁邊沒有碳氧雙鍵。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{CH_3CHO}$",
+     "note": "官能基是 $\\mathrm{-CHO}$，是醛。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{CH_3OCH_3}$",
+     "note": "氧夾在兩個碳中間，是醚。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "hydrogen",
+   "stem": "**戊烷**是鏈狀的烷，有幾個氫原子？",
+   "hints": [
+    "戊是第幾個天干？",
+    "鏈狀的烷，氫的個數是碳的兩倍再加上 $2$。",
+    "用碳數 $5$ 代進去。"
+   ],
+   "steps": [
+    {
+     "do": "戊是五個碳，用 $2n+2$",
+     "show": {
+      "l": "2*5+2",
+      "op": "=",
+      "r": "12",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "每個碳接兩個氫，兩端再各多一個。"
+    }
+   ],
+   "seconds": 30,
+   "answer": "12",
+   "traps": [
+    {
+     "value": "10",
+     "note": "忘了兩端各多一個氫，要再加 $2$。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "14",
+     "note": "戊是五個碳，這是六個碳的情況。",
+     "mistake": "careless"
+    },
+    {
+     "value": "8",
+     "note": "這是炔的氫數，炔比烷少四個氫。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "name",
+   "stem": "$\\mathrm{CH_3COCH_3}$ 可以去除指甲油。它叫什麼？",
+   "hints": [
+    "數一數碳：左、中、右。",
+    "$\\mathrm{CO}$ 的兩邊各接什麼？",
+    "兩邊都接碳的是酮，一邊接氫的是醛。"
+   ],
+   "steps": [
+    {
+     "do": "三個碳是「丙」",
+     "why": "中間的碳也要算。"
+    },
+    {
+     "do": "$\\mathrm{CO}$ 兩邊都接碳，是酮，所以叫丙酮",
+     "why": "它是常見的溶劑。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "乙酮",
+     "note": "中間 $\\mathrm{CO}$ 的碳也要算，共三個碳。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "B",
+     "text": "丙醛",
+     "note": "醛的 $\\mathrm{CO}$ 在最末端，還接著一個氫。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "丙酮",
+     "note": "三個碳，中間的 $\\mathrm{CO}$ 兩邊都接碳，是酮。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "丙酸",
+     "note": "羧酸要有 $\\mathrm{-COOH}$，這裡只有一個氧。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "class",
+   "stem": "乙酸和乙醇反應，生成有水果香味的 $\\mathrm{CH_3COOC_2H_5}$。這個產物屬於哪一類？",
+   "hints": [
+    "找出含有氧的那一段。",
+    "$\\mathrm{-COO-}$ 右邊接的是氫還是碳？",
+    "羧酸的氫被碳鏈換掉後，變成另一類。"
+   ],
+   "steps": [
+    {
+     "do": "含氧的部分是 $\\mathrm{-COO-}$，右邊接 $\\mathrm{C_2H_5}$",
+     "why": "不是接氫，所以不是酸。"
+    },
+    {
+     "do": "這是酯類，叫乙酸乙酯",
+     "why": "很多水果的香味都來自這一類。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "酯類",
+     "note": "$\\mathrm{-COO-}$ 的兩邊都接碳。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "羧酸類",
+     "note": "羧酸的 $\\mathrm{-COO}$ 接的是氫，這裡接的是 $\\mathrm{C_2H_5}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "醇類",
+     "note": "產物裡已經沒有 $\\mathrm{-OH}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "酮類",
+     "note": "酮的 $\\mathrm{CO}$ 兩邊都直接接碳，這裡有一邊是氧。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "isomer",
+   "stem": "分子式都是 $\\mathrm{C_2H_6O}$，卻可以是兩種不同的物質：乙醇和甲醚。哪一個敘述正確？",
+   "hints": [
+    "把兩個的結構寫出來。",
+    "氧接在哪裡？一個接氫，一個夾在兩個碳中間。",
+    "分子式一樣、結構不一樣，叫做什麼？"
+   ],
+   "steps": [
+    {
+     "do": "乙醇有 $\\mathrm{-OH}$；甲醚的氧夾在兩個碳中間",
+     "why": "官能基不同，性質就不同。"
+    },
+    {
+     "do": "分子式相同、結構不同：兩者是同分異構物，化學性質不同",
+     "why": "例如乙醇常溫是液體，甲醚是氣體。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "兩者是同一種物質，只是名稱不同",
+     "note": "乙醇是 $\\mathrm{C_2H_5OH}$，甲醚是 $\\mathrm{CH_3OCH_3}$，結構不同。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "兩者是同分異構物，化學性質不同",
+     "note": "原子的種類和個數相同，連接的方式不同。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "兩者是同位素",
+     "note": "同位素說的是同一種元素、中子數不同的原子。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "兩者的式量不同",
+     "note": "分子式相同，式量就一樣。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "formula-class",
+   "stem": "某化合物的分子式是 $\\mathrm{C_3H_6}$，會讓溴的四氯化碳溶液褪色。它最可能是哪一種？",
+   "hints": [
+    "三個碳的烷有幾個氫？",
+    "這個化合物少了幾個氫？",
+    "能讓溴褪色，表示有碳碳雙鍵或三鍵。"
+   ],
+   "steps": [
+    {
+     "do": "丙烷有 $8$ 個氫，它少了兩個",
+     "show": {
+      "l": "8-6",
+      "op": "=",
+      "r": "2",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "少兩個氫，可能是有一個雙鍵。"
+    },
+    {
+     "do": "又能讓溴褪色，所以是丙烯",
+     "why": "雙鍵打開，接上溴，溴的顏色就消失。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "丙烯",
+     "note": "三個碳，氫比丙烷少兩個，有一個雙鍵，能和溴加成。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "丙烷",
+     "note": "丙烷是 $\\mathrm{C_3H_8}$，也不會這樣和溴反應。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "C",
+     "text": "丙炔",
+     "note": "丙炔是 $\\mathrm{C_3H_4}$。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "D",
+     "text": "丙醇",
+     "note": "丙醇含有氧。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "formula",
+   "stem": "鏈狀的飽和一元醇，通式是 $\\mathrm{C}_n\\mathrm{H}_{2n+1}\\mathrm{OH}$。**丁醇**的一個分子裡，一共有幾個氫原子？",
+   "hints": [
+    "丁是幾個碳？",
+    "先用 $2n+1$ 算碳鏈上的氫。",
+    "$\\mathrm{OH}$ 裡也有一個氫。"
+   ],
+   "steps": [
+    {
+     "do": "四個碳，碳鏈上的氫",
+     "show": {
+      "l": "2*4+1",
+      "op": "=",
+      "r": "9",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "一端被 $\\mathrm{OH}$ 占走，所以是 $2n+1$。"
+    },
+    {
+     "do": "加上 $\\mathrm{OH}$ 的一個氫",
+     "show": {
+      "l": "9+1",
+      "op": "=",
+      "r": "10",
+      "unit": "\\mathrm{\\text{個}}"
+     },
+     "why": "所以分子式是 $\\mathrm{C_4H_{10}O}$。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "10",
+   "traps": [
+    {
+     "value": "9",
+     "note": "忘了 $\\mathrm{OH}$ 上還有一個氫。",
+     "mistake": "careless"
+    },
+    {
+     "value": "8",
+     "note": "少算了末端的氫和 $\\mathrm{OH}$ 的氫。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "12",
+     "note": "這是五個碳的情況。",
+     "mistake": "careless"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "name",
+   "stem": "$\\mathrm{CH_3CH_2CH_2OH}$ 叫什麼？",
+   "hints": [
+    "從左到右數碳。",
+    "最後的 $\\mathrm{-OH}$ 接在碳上，是哪一類？",
+    "三個碳用哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "三個碳是「丙」，$\\mathrm{-OH}$ 接在碳上是「醇」",
+     "why": "碳上沒有另一個氧。"
+    },
+    {
+     "do": "所以叫丙醇",
+     "why": "準確地說是 $1$-丙醇，$\\mathrm{OH}$ 接在末端。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "乙醇",
+     "note": "乙醇只有兩個碳。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "B",
+     "text": "丙酸",
+     "note": "丙酸的官能基是 $\\mathrm{-COOH}$。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "丙醇",
+     "note": "三個碳，官能基是 $\\mathrm{-OH}$。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "丙烷",
+     "note": "丙烷只有碳和氫，這裡還有氧。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "class",
+   "stem": "下列哪一個物質溶在水裡會呈**酸性**？",
+   "hints": [
+    "哪一類有機物會放出 $\\mathrm{H^{+}}$？",
+    "找 $\\mathrm{-COOH}$。",
+    "這個官能基寫在式子的最右邊時，要從碳開始一起看。"
+   ],
+   "steps": [
+    {
+     "do": "有 $\\mathrm{-COOH}$ 的是羧酸，會放出 $\\mathrm{H^{+}}$",
+     "why": "醇、酮沒有這個官能基，胺是鹼性。"
+    },
+    {
+     "do": "所以是 $\\mathrm{HCOOH}$",
+     "why": "它叫甲酸，又叫蟻酸。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{CH_3OH}$",
+     "note": "醇的 $\\mathrm{OH}$ 幾乎不解離，水溶液是中性。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{CH_3COCH_3}$",
+     "note": "酮沒有能放出的氫離子，是中性。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{CH_3NH_2}$",
+     "note": "胺類和氨相似，水溶液呈鹼性。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{HCOOH}$",
+     "note": "官能基是 $\\mathrm{-COOH}$，是羧酸，能放出 $\\mathrm{H^{+}}$。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "name-compound",
+  "class"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "9b2cf06e55feac76"
+ }
+}

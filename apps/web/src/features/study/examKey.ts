@@ -27,14 +27,21 @@ const PAPERS: Readonly<Record<string, Paper>> = {
   'ast-bio': { name: '分科生物', old: '指考生物', page: 'science', anchor: 'nq-' },
 };
 
+/** 試卷代號（`gsat-matha-115`）→ 「115 數學A」；認不出是 null。 */
+export function paperName(id: string): string | null {
+  const m = /^([a-z]+(?:-[a-z]+)?)-(\d{2,3})(r|-[a-z]+)?$/.exec(id);
+  const paper = m && PAPERS[m[1]!];
+  return m && paper ? `${m[2]} ${Number(m[2]) <= 110 && paper.old ? paper.old : paper.name}${m[3] && m[1] !== 'ref' ? '補考' : ''}` : null;
+}
+
 /** 認不出是哪一份卷子的（之後新增的科目、壞掉的紀錄）是 null：畫面顯示代號本身，仍然可以移除。 */
 export function examOfKey(key: string): { label: string; to: string } | null {
   const m = /^([a-z]+(?:-[a-z]+)?)-(\d{2,3})(r|-[a-z]+)?#(.+)$/.exec(key);
   const paper = m && PAPERS[m[1]!];
-  if (!m || !paper) return null;
   const id = key.slice(0, key.indexOf('#'));
+  const name = paperName(id);
+  if (!m || !paper || !name) return null;
   const no = m[4]!;
-  const name = `${m[2]} ${Number(m[2]) <= 110 && paper.old ? paper.old : paper.name}${m[3] && m[1] !== 'ref' ? '補考' : ''}`;
   // 英文的翻譯與作文在寫作頁，不在考卷頁。
   const writing = paper.page !== 'exams' ? null : /翻譯|中譯英/.test(no) ? 'translation' : /作文/.test(no) ? 'essay' : null;
   return { label: /^[\dA-Z]/.test(no) ? `${name} 第 ${no} 題` : `${name} ${no}`, to: writing ? `/writing/${writing}/${id}` : `/${paper.page}/${id}#${paper.anchor}${no}` };

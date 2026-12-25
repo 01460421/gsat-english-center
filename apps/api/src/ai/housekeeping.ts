@@ -24,6 +24,8 @@
  *      共用快取的範文由第 3 步的共用快取清理一起處理。
  *   5. 家教進度的到期清理（purgeTutor；docs/design/tutor.md §8）：每次最多 200 列。失敗時寫一筆 ops_events（一天最多一筆），
  *      後台健康頁另外列出過期還沒刪的列數。
+ *   6. 基礎能力進度的到期清理（purgeFoundation；docs/design/foundation.md §13.3）：最後一次更新後 400 天，每次最多 200 列。
+ *      失敗時寫一筆 ops_events（一天最多一筆）。
  *
  * 觸發點（盡量常跑、但不影響回應時間）：
  *   - 每一個 /api/* 請求（housekeeping 中介層，回應之後用 waitUntil 跑；每個 isolate 每分鐘最多一次）
@@ -34,6 +36,7 @@
 import { ASSIST_TASKS, CHAT_TURN_TASK, EXEMPLAR_TASKS } from '@gsat/shared';
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from '../env';
+import { purgeExpiredFoundation } from '../foundation/repo';
 import { nowSeconds } from '../time';
 import { purgeExpiredTutor } from '../tutor/repo';
 import { refundForOp } from './guard';
@@ -250,6 +253,25 @@ export async function purgeTutor(db: D1Database, nowMs: number): Promise<number>
   }
 }
 
+/** 基礎能力進度的到期清理；失敗不影響其他步，一天寫一筆維運事件（只有錯誤的種類）。 */
+export async function purgeFoundation(db: D1Database, nowMs: number): Promise<number> {
+  const now = nowSeconds(nowMs);
+  try {
+    return await purgeExpiredFoundation(db, now);
+  } catch (err) {
+    console.error('基礎能力進度的到期清理失敗', err);
+    await db
+      .prepare(
+        `INSERT INTO ops_events (kind, severity, detail_json, created_at)
+         SELECT 'foundation_purge_failed', 'warn', ?1, ?2 WHERE NOT EXISTS (SELECT 1 FROM ops_events WHERE kind = 'foundation_purge_failed' AND created_at > ?3)`,
+      )
+      .bind(JSON.stringify({ error: err instanceof Error ? err.name : 'unknown' }), now, now - 86_400)
+      .run()
+      .catch((e: unknown) => console.error('寫入 ops_events 失敗', 'foundation_purge_failed', e));
+    return 0;
+  }
+}
+
 /** 每一件都跑；任何錯誤只記 log，不影響呼叫端。 */
 export async function runHousekeeping(db: D1Database, nowMs: number): Promise<void> {
   try {
@@ -266,6 +288,7 @@ export async function runHousekeeping(db: D1Database, nowMs: number): Promise<vo
   await purgeExpiredAssist(db, nowMs);
   await purgeExpiredExemplars(db, nowMs);
   await purgeTutor(db, nowMs);
+  await purgeFoundation(db, nowMs);
 }
 
 let lastRunAt = 0;

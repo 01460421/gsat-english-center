@@ -19,5 +19,10 @@ export function splitMathText(text: string): MathSegment[] {
   return out;
 }
 
+/** 公式後面的標點自己掉到下一行開頭、前面的左括號自己留在行尾，都很難讀：把它們排進公式裡（\text{…}），就不會和公式分開。 */
+export const MATH_CLOSERS = /^[、。，；：！？）」』》〉,.;:!?)]+/;
+export const MATH_OPENERS = /[（「『《〈(]+$/;
+export const joinMath = (before: string, tex: string, after: string): string => `${before && `\\text{${before}}`}${tex}${after && `\\text{${after}}`}`;
+
 /** 長的行內公式（矩陣、標準差公式）在手機上會超過螢幕寬：超過這個長度的放進可以橫向捲動的容器。 */
 export const LONG_INLINE_TEX = 36;

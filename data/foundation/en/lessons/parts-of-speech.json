@@ -1,0 +1,589 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.parts-of-speech",
+ "version": 1,
+ "goal": "說出句子裡某個字在做什麼工作，是名詞、動詞、形容詞還是副詞",
+ "used_in": "文意選填、綜合測驗要先知道空格缺哪一種字；讀長句也要靠它分塊。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "每個英文字在句子裡都有一份**工作**。知道它在做什麼，就知道它可以放在哪裡、前後會接什麼。不認識的字，也能先從位置猜出它大概在做什麼。"
+  },
+  {
+   "t": "table",
+   "caption": "六種最常見的工作",
+   "head": [
+    "詞性",
+    "在做什麼",
+    "例子"
+   ],
+   "rows": [
+    [
+     "名詞",
+     "人、東西、事情的名稱",
+     "the **dog**, my **idea**"
+    ],
+    [
+     "動詞",
+     "做什麼，或處在什麼狀態",
+     "She **runs**. / He **is** tall."
+    ],
+    [
+     "形容詞",
+     "說明名詞是怎樣的",
+     "a **red** bus"
+    ],
+    [
+     "副詞",
+     "說明動作怎麼做、多常做、到什麼程度",
+     "run **fast**, **very** cold"
+    ],
+    [
+     "介系詞",
+     "帶一個名詞，說時間、地點、關係",
+     "**in** the box"
+    ],
+    [
+     "連接詞",
+     "把兩個部分接起來",
+     "tea **and** milk"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "判斷時看**位置**，不要只看中文意思：\n\n- a、the、my 後面，一定會等到一個名詞。\n- 夾在 the 和名詞中間的，多半是形容詞。\n- 把它拿掉，整句還完整，而且它在說明動作，多半是副詞。"
+  },
+  {
+   "t": "think",
+   "q": "I **water** the plants. 和 I drink **water**. 兩個 water 的詞性一樣嗎？",
+   "a": "不一樣。第一句的 water 接在主詞 I 後面，是「澆水」的動作，是動詞；第二句的 water 是喝的東西，是名詞。同一個字，工作不同，詞性就不同。"
+  },
+  {
+   "t": "text",
+   "md": "幾個字常常黏成一塊，合起來只做一份工作。the big old house 整塊當名詞用；介系詞加名詞，例如 on the table，整塊說明地點。讀句子時一塊一塊讀，比一個字一個字讀更快，也比較不容易看錯。遇到不認識的字，先問它屬於哪一塊、在那一塊裡站什麼位置，再去猜意思。"
+  }
+ ],
+ "example": {
+  "problem": "粗體字 **fast** 是什麼詞性？ My brother swims very **fast**.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找動詞：**swims**",
+    "why": "先知道句子在說哪個動作。"
+   },
+   {
+    "do": "問 fast 在說明誰：它說明 swims，游得怎麼樣",
+    "why": "不是在說明 brother 是怎樣的人。"
+   },
+   {
+    "do": "說明動作的是**副詞**",
+    "why": "前面的 very 又在說明 fast 到什麼程度。"
+   }
+  ],
+  "answer": "副詞",
+  "check": "換成 a fast car，fast 說明的是 car，那裡才是形容詞。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The old man walked **slowly** to the door."
+   },
+   {
+    "do": "動詞是 walked，slowly 說明「走得怎樣」"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "name-pos",
+   "stem": "The old man walked **slowly** to the door.\n\n**slowly** 是什麼詞性？",
+   "hints": [
+    "先找出它在說明哪一個字。",
+    "它說明的是一個動作，不是一個人。",
+    "說明「怎麼走」的字，叫做什麼？"
+   ],
+   "steps": [
+    {
+     "do": "slowly 說明 walked",
+     "why": "它回答「怎麼走」。"
+    },
+    {
+     "do": "說明動作的字是**副詞**",
+     "why": "形容詞說明的是名詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞",
+     "note": "形容詞說明名詞；慢的是「走」這個動作。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "名詞",
+     "note": "它不是人或東西的名稱。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "副詞",
+     "note": "說明動作 walked 怎麼做。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "動詞",
+     "note": "這句的動詞是 walked。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "看到中文「快的」就說 fast 是形容詞",
+   "where": "只翻了中文，沒有看它在句子裡說明哪一個字",
+   "right": "先問它說明誰：說明動作是副詞，說明名詞是形容詞",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "She sings beautiful.",
+   "where": "覺得意思對就好；但這裡說明的是「唱」這個動作",
+   "right": "She sings beautifully.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "問兩件事：它說明誰？前後站著哪一種字？",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "name-pos",
+   "stem": "We had a **long** talk.\n\n**long** 在這一句是什麼詞性？",
+   "hints": [
+    "看它前後兩個字。",
+    "前面是 a，後面是一個東西的名稱。",
+    "夾在這兩個字中間、說明後面那個字的，是哪一種？"
+   ],
+   "steps": [
+    {
+     "do": "long 後面是名詞 talk",
+     "why": "a 要等到名詞才結束。"
+    },
+    {
+     "do": "說明名詞的是**形容詞**",
+     "why": "它回答「怎樣的談話」。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞",
+     "note": "夾在 a 和名詞 talk 中間，說明是怎樣的談話。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "副詞",
+     "note": "它沒有說明動作，說明的是名詞 talk。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "名詞",
+     "note": "名詞是後面的 talk。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "動詞",
+     "note": "動詞是 had。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "same-word",
+   "stem": "哪一句的 **play** 是名詞？",
+   "lang": "en",
+   "hints": [
+    "名詞前面常常有 a、the、my。",
+    "看 play 前面站的是什麼字。",
+    "找出前面不是「誰」也不是 Can you 的那一句。"
+   ],
+   "steps": [
+    {
+     "do": "逐句看 play 前面的字",
+     "why": "位置決定工作。"
+    },
+    {
+     "do": "We saw a **play** last night. 這一句，play 前面有 a",
+     "why": "a 後面要有名詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "They **play** cards after dinner.",
+     "note": "主詞 They 做的動作，是動詞。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "Let’s **play** a game.",
+     "note": "Let’s 後面是要做的動作。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "We saw a **play** last night.",
+     "note": "a 後面，是「一齣戲」，當 saw 的受詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Can you **play** the piano?",
+     "note": "Can you 後面是動作。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "same-word",
+   "stem": "The **cook** put some salt in the soup. She will **cook** dinner for ten people.\n\n兩個 cook 依序是什麼詞性？",
+   "hints": [
+    "一個一個看，不要一起判斷。",
+    "第一個前面是 The，第二個前面是 will。",
+    "The 後面等的是哪一種字？will 後面又是哪一種？"
+   ],
+   "steps": [
+    {
+     "do": "The 後面是名稱：第一個 cook 是「廚師」",
+     "why": "這一句的動詞是 put。"
+    },
+    {
+     "do": "will 後面是動作：第二個 cook 是「煮」",
+     "why": "所以依序是**名詞、動詞**。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞、名詞",
+     "note": "順序反了。The 後面要名詞。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "名詞、動詞",
+     "note": "第一個前面有 The，是「廚師」；第二個在 will 後面，是「煮」。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "動詞、動詞",
+     "note": "第一句的動詞是 put，cook 是做動作的人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "名詞、名詞",
+     "note": "will 後面要動詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-phrase",
+   "stem": "哪一塊說的是**地點**？\n\nMy little sister found a small key under the old sofa this morning.",
+   "lang": "en",
+   "hints": [
+    "把句子分成一塊一塊：誰、做什麼、什麼東西、哪裡、什麼時候。",
+    "說地點的那一塊常常由一個小字帶頭。",
+    "鑰匙是在什麼東西的下面找到的？"
+   ],
+   "steps": [
+    {
+     "do": "分塊：My little sister / found / a small key / under the old sofa / this morning",
+     "why": "一塊只做一份工作。"
+    },
+    {
+     "do": "回答「在哪裡」的是 **under the old sofa**",
+     "why": "介系詞帶一個名詞，說明地點。",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "a small key",
+     "note": "這是她找到的東西。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "this morning",
+     "note": "這是時間。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "My little sister",
+     "note": "這是做動作的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "under the old sofa",
+     "note": "介系詞 under 帶出地點。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-word",
+   "stem": "下面哪一個**粗體字**是在說明動作？",
+   "lang": "en",
+   "hints": [
+    "先找每一句的動詞。",
+    "問粗體字說明的是動詞，還是人或東西。",
+    "只有一句的粗體字回答了「怎麼做」。"
+   ],
+   "steps": [
+    {
+     "do": "其他三句的 polite 都在說明一個人或一個答案",
+     "why": "polite 是形容詞。"
+    },
+    {
+     "do": "He answered **politely**. 說明的是 answered",
+     "why": "說明動作要用副詞。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "He gave a **polite** answer.",
+     "note": "說明名詞 answer。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "He is a **polite** boy.",
+     "note": "說明名詞 boy。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "He is **polite** to everyone.",
+     "note": "在 is 後面，說明主詞 He 是怎樣的人。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "He answered **politely**.",
+     "note": "說明「回答」得怎樣，是副詞。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-slot",
+   "stem": "不認識 __grumbled__ 也沒關係。從位置看，它是什麼詞性？\n\nThe tired players **grumbled** about the new rules all afternoon.",
+   "hints": [
+    "先找主詞：到哪一個字為止？",
+    "再看整句還有沒有別的字在說「做了什麼」。",
+    "主詞之後、about 之前，還缺哪一份工作？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 The tired players",
+     "why": "The 後面的核心是 players。"
+    },
+    {
+     "do": "整句沒有別的動作，所以 grumbled 是**動詞**",
+     "why": "字尾 -ed 也支持這個判斷。",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "動詞",
+     "note": "前面是主詞 The tired players，整句沒有別的動詞。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "名詞",
+     "note": "名詞是 players；The 只會等到一個名詞當核心。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "形容詞",
+     "note": "說明 players 的是前面的 tired。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "介系詞",
+     "note": "介系詞是後面的 about。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "guess-slot",
+   "stem": "After the storm, the workers cleared the **debris** from the road.\n\n從位置看，**debris** 最可能是什麼？",
+   "hints": [
+    "看它前面站的是什麼字。",
+    "the 後面等的是一個名稱。",
+    "工人從路上清走的是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "the debris 是 cleared 的受詞",
+     "why": "所以它是名詞。"
+    },
+    {
+     "do": "from the road 說它原本在路上",
+     "why": "所以是**路上被清掉的東西**，例如斷掉的樹枝。",
+     "skill": "f.en.context-meaning"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "清理的動作",
+     "note": "動作是 cleared，句子已經有了。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "清理得很快的樣子",
+     "note": "前面有 the，不會是說明動作的字。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "路上被清掉的東西",
+     "note": "前面有 the，是 cleared 的受詞，是一種東西。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "工人的名字",
+     "note": "做動作的是 the workers。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "name-pos",
+   "stem": "The shop closes **early** on Sundays, so we took an **early** train.\n\n兩個 early 依序是什麼詞性？",
+   "hints": [
+    "同一個字，工作可能不同，分開看。",
+    "第一個說明什麼動作？第二個後面接著什麼字？",
+    "closes 是動作，train 是東西。"
+   ],
+   "steps": [
+    {
+     "do": "closes early：說明「關門」的時間",
+     "why": "說明動作。"
+    },
+    {
+     "do": "an early train：說明「火車」",
+     "why": "說明名詞，所以依序是**副詞、形容詞**。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "形容詞、副詞",
+     "note": "順序反了；先看它們各自說明誰。",
+     "mistake": "careless"
+    },
+    {
+     "key": "B",
+     "text": "副詞、形容詞",
+     "note": "第一個說明 closes，第二個說明 train。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "副詞、副詞",
+     "note": "第二個夾在 an 和 train 中間，說明的是名詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "形容詞、形容詞",
+     "note": "第一個說明的是「關門」這個動作。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "name-pos",
+  "pick-word"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "eb852f8035f1e27e"
+ }
+}

@@ -10,10 +10,9 @@ import { ProgressBar } from '../../components/ui/ProgressBar';
 import { btn } from '../../components/ui/buttons';
 import { usePracticeHistory } from '../practice/history';
 import { computeLocalStats } from '../progress/localStats';
-import { dueStudy } from '../study/dueCounts';
+import { useDueStudy } from '../study/dueCounts';
 import { useStudyLock } from '../study/owner';
 import { taiwanDay } from '../tutor/day';
-import { useRecords } from '../tutor/store';
 import { useMistakes, useSrs } from '../vocab/state';
 import { collectContinueItems } from './continueItems';
 import { computeNextSteps, type NextStep } from './nextSteps';
@@ -23,14 +22,14 @@ function useSteps(now: number): NextStep[] {
   const srs = useSrs();
   const mistakes = useMistakes();
   const history = usePracticeHistory();
-  const records = useRecords();
+  const study = useDueStudy(taiwanDay(now));
   const lock = useStudyLock();
   // 還不知道是誰登入時讀不到單元的練習；知道了再算一次。
   const at = `${now} ${lock ?? ''}`;
   const [state, setState] = useState(() => ({ at, list: collectContinueItems(now) }));
   if (state.at !== at) setState({ at, list: collectContinueItems(now) });
   const unfinished = state.list;
-  return computeNextSteps(unfinished, computeLocalStats(srs.value, mistakes.value, history.value, now), history.value, dueStudy(records, taiwanDay(now)));
+  return computeNextSteps(unfinished, computeLocalStats(srs.value, mistakes.value, history.value, now), history.value, study);
 }
 
 /** 超過這個長度的名稱（「文意選填・超越頂標」）在 320px 會放不下一行，改用可以換行的螢光筆。 */

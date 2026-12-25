@@ -95,3 +95,9 @@ it('tutor、tutorSync 選填；有的話必須是布林', () => {
   expect(isFeaturesResponse({ ...base, tutorSync: true })).toBe(true);
   expect(isFeaturesResponse({ ...base, tutorSync: 1 })).toBe(false);
 });
+
+it('foundationSync 選填；有的話必須是布林', () => {
+  const base = { auth: true, ai: false, ocr: false, aiPaused: false };
+  expect(isFeaturesResponse({ ...base, foundationSync: true })).toBe(true);
+  expect(isFeaturesResponse({ ...base, foundationSync: 'on' })).toBe(false);
+});

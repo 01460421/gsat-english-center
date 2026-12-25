@@ -38,6 +38,7 @@
     "validate:science": "python3 -I tools/import_science_exam.py --all --check && python3 tools/validate_science_exam.py --all --require gsat-nat --require ast- --require-katex",
     "validate:science-solutions": "python3 tools/validate_science_solutions.py --all --require gsat-nat --require ast- --require-katex",
     "test:science": "python3 -m unittest tools/tests/test_science_tools.py",
+    "validate:foundation": "node tools/validate_foundation.mjs",
     "gen:tiers": "node packages/shared/scripts/dump-tiers.ts"
   },
   "devDependencies": {

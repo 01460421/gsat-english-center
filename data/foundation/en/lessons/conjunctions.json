@@ -1,0 +1,601 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.conjunctions",
+ "version": 1,
+ "goal": "看出兩句話的關係，選出正確的連接詞",
+ "used_in": "綜合測驗和翻譯都用得到；讀文章時，連接詞會告訴你下一句往哪裡走。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "連接詞把兩個句子接成一個，同時說出**它們的關係**。先不要看選項，先用中文說出兩句話怎麼接：是「因為」「雖然」「如果」，還是「所以」？關係說得出來，字就選得出來。"
+  },
+  {
+   "t": "table",
+   "caption": "關係和常用的字",
+   "head": [
+    "關係",
+    "連接詞",
+    "例子"
+   ],
+   "rows": [
+    [
+     "原因",
+     "because, since, as",
+     "I stayed home **because** I was sick."
+    ],
+    [
+     "結果",
+     "so",
+     "I was sick, **so** I stayed home."
+    ],
+    [
+     "相反",
+     "but, although, though",
+     "**Although** he was sick, he went to work."
+    ],
+    [
+     "時間",
+     "when, while, before, until",
+     "Wait **until** I come back."
+    ],
+    [
+     "條件",
+     "if, unless",
+     "Call me **if** you need help."
+    ],
+    [
+     "目的",
+     "so that",
+     "Speak up **so that** we can hear."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "中文說「因為……所以……」「雖然……但是……」是一對，英文**只用一個**。兩個句子只需要一個接頭，放了兩個，就多一個沒有地方接。寫完句子可以數一數：有幾個主要動詞？接頭的數目要比主要動詞少一個。這個檢查很快，寫翻譯時每一句都值得做，也能順便發現漏掉的動詞。"
+  },
+  {
+   "t": "think",
+   "q": "You will miss the bus ______ you hurry. 填 if 還是 unless？",
+   "a": "填 **unless**，意思是「除非」。快一點就不會錯過，所以是「除非你快一點，不然會錯過」。如果填 if，會變成「你快一點就會錯過」，正好相反。"
+  },
+  {
+   "t": "text",
+   "md": "連接詞後面要接**有主詞、有動詞的句子**；介系詞後面接名詞。看清楚空格後面有沒有動詞，就能刪掉一半的選項。例如下雨這件事，寫成句子或寫成名詞都可以，接的字卻不同，所以 because it rained 要用 because，because of the rain 要用 because of。although 和 despite、while 和 during 也是同樣的差別。"
+  },
+  {
+   "t": "text",
+   "md": "位置可以換，標點也跟著換：連接詞帶的那一句放前面，中間要加逗號；放後面，多半不用。說以後的事時，when、if、until 後面用**現在式**，不用 will：I will call you when I arrive."
+  }
+ ],
+ "example": {
+  "problem": "選字：______ (Because / Although) the shop was small, it had everything we needed.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "先說中文：店很小，東西卻都有",
+    "why": "小店通常東西少，後面和預期**相反**。"
+   },
+   {
+    "do": "相反的關係，用 **Although**",
+    "why": "Because 會變成「因為店小，所以什麼都有」，說不通。"
+   },
+   {
+    "do": "後半句不再加 but",
+    "why": "兩句只需要一個接頭。"
+   }
+  ],
+  "answer": "Although",
+  "check": "翻回中文：雖然店很小，我們要的東西它都有。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：I was very tired, ______ I went to bed early."
+   },
+   {
+    "do": "說中文：我很累。我很早就去睡。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "I was very tired, ______ I went to bed early.",
+   "lang": "en",
+   "hints": [
+    "先用中文把兩句接起來。",
+    "哪一句是原因，哪一句是結果？",
+    "空格後面說的是結果。"
+   ],
+   "steps": [
+    {
+     "do": "很累是原因，早睡是結果",
+     "why": "順序是先原因後結果。"
+    },
+    {
+     "do": "後面接結果，用 **so**",
+     "why": "because 後面要接原因。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "but",
+     "note": "累了就早睡，前後沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "because",
+     "note": "會變成「因為早睡，所以很累」，前後顛倒。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "so",
+     "note": "累是原因，早睡是結果。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "although",
+     "note": "前後沒有相反。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "Because it was late, so we took a taxi.",
+   "where": "照中文「因為……所以……」放了兩個接頭",
+   "right": "Because it was late, we took a taxi.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Although the bag is old, but I still like it.",
+   "where": "照中文「雖然……但是……」",
+   "right": "Although the bag is old, I still like it.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "We stopped playing because the rain.",
+   "where": "because 後面少了動詞；只有名詞要用 because of",
+   "right": "We stopped playing because of the rain.",
+   "mistake": "grammar",
+   "skill": "f.en.prepositions"
+  }
+ ],
+ "recall": "先用中文說關係，再選字；兩句只要一個接頭，後面要有主詞和動詞。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "Please turn off the lights ______ you leave the room.",
+   "lang": "en",
+   "hints": [
+    "兩個動作：關燈、離開房間。",
+    "這兩件事是先後的關係。",
+    "先關燈，再離開。"
+   ],
+   "steps": [
+    {
+     "do": "先關燈，後離開",
+     "why": "說的是時間先後。"
+    },
+    {
+     "do": "用 **before**",
+     "why": "在離開以前。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "although",
+     "note": "前後沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "so",
+     "note": "離開不是關燈的結果。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "before",
+     "note": "離開之前先關燈。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "but",
+     "note": "前後沒有相反。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-relation",
+   "stem": "She wore a hat **because** the sun was strong.\n\nbecause 後面說的是什麼？",
+   "hints": [
+    "用「為什麼」問前半句。",
+    "她為什麼要戴帽子？",
+    "哪一件事先有，才讓她做另一件事？"
+   ],
+   "steps": [
+    {
+     "do": "太陽大在先，戴帽子在後",
+     "why": "先有前因。"
+    },
+    {
+     "do": "because 後面說**戴帽子的原因**",
+     "why": "so 後面才說結果。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "戴帽子的結果",
+     "note": "太陽不會因為戴帽子而變大。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "戴帽子的原因",
+     "note": "太陽大，所以戴帽子。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "和戴帽子相反的事",
+     "note": "前後沒有相反。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "戴帽子的時間",
+     "note": "句子沒有在說什麼時候。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句多了一個字，請寫出正確的整句：\n\nAlthough it was raining, but they kept playing.",
+   "lang": "en",
+   "hints": [
+    "數一數有幾個接頭。",
+    "兩個句子只需要一個。",
+    "中文會成對說，英文不會；留下其中一個就好。"
+   ],
+   "steps": [
+    {
+     "do": "Although 和 but 都表示相反",
+     "why": "只留一個。"
+    },
+    {
+     "do": "拿掉 but：**Although it was raining, they kept playing.**",
+     "why": "或拿掉 Although，留下 but。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "Although it was raining, they kept playing.",
+    "It was raining, but they kept playing."
+   ],
+   "traps": [
+    {
+     "value": "It was raining, they kept playing.",
+     "note": "兩個都拿掉，就沒有東西把兩句接起來了。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "Although it was raining, so they kept playing.",
+     "note": "下雨不是繼續玩的原因，而且仍然有兩個接頭。",
+     "mistake": "logic"
+    },
+    {
+     "value": "Because it was raining, they kept playing.",
+     "note": "下雨和繼續玩是相反的，不是原因。",
+     "mistake": "logic"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "We won’t start the game ______ everyone arrives.",
+   "lang": "en",
+   "hints": [
+    "前半句是否定的 won’t start。",
+    "中文是「一直到大家到齊，才開始」。",
+    "「直到」是哪一個字？"
+   ],
+   "steps": [
+    {
+     "do": "前面否定，後面說到什麼時候為止",
+     "why": "這是固定的句型。"
+    },
+    {
+     "do": "「直到……才……」用 not … **until** …",
+     "why": "until 後面說以後的事，用現在式 arrives。",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "until",
+     "note": "到齊才開始：not … until …。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "because",
+     "note": "到齊不是「不開始」的原因。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "since",
+     "note": "意思不合，而且 since 接已經開始的時間。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "so",
+     "note": "到齊不是不開始的結果。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看 when 後面動詞的樣子。",
+    "說以後的事，兩邊都要用 will 嗎？",
+    "只有主要的那一句用 will。"
+   ],
+   "steps": [
+    {
+     "do": "when、if、until 說以後的事，用現在式",
+     "why": "時間由主要的那一句表示。"
+    },
+    {
+     "do": "**I will tell him the news when he will come back.** 多了 will",
+     "why": "改成 comes back。",
+     "skill": "f.en.tense-basic"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "I will tell him the news when he comes back.",
+     "note": "when 後面用現在式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "I told him the news when he came back.",
+     "note": "兩件都在過去，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "When he comes back, I will tell him the news.",
+     "note": "放前面加逗號，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "I will tell him the news when he will come back.",
+     "note": "when 說以後的事，後面用現在式。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "______ his first two books sold badly, the writer refused to give up and finally became famous.",
+   "lang": "en",
+   "hints": [
+    "先說中文：前兩本書怎麼了？他怎麼做？",
+    "一般人遇到這種事會怎樣？他呢？",
+    "結果和預期相反。"
+   ],
+   "steps": [
+    {
+     "do": "書賣不好，預期會放棄；他沒有放棄",
+     "why": "前後相反。"
+    },
+    {
+     "do": "用 **Although**",
+     "why": "後面不加 but。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Because",
+     "note": "賣不好不是不放棄的原因。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Although",
+     "note": "書賣得不好，卻不放棄，前後相反。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "Unless",
+     "note": "「除非賣不好」說不通，而且這是已經發生的事。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "So that",
+     "note": "so that 說目的，賣不好不是為了什麼。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The guide spoke slowly and used simple words ______ the children could follow the story.",
+   "lang": "en",
+   "hints": [
+    "導遊為什麼要慢慢說？",
+    "後半句是他想達到的事。",
+    "後面有 could，常和「為了讓……能夠」一起出現。"
+   ],
+   "steps": [
+    {
+     "do": "後半句是前半句的目的",
+     "why": "慢慢說是方法。"
+    },
+    {
+     "do": "說目的用 **so that**",
+     "why": "後面常有 can 或 could。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "as if",
+     "note": "「好像」說不通。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "even though",
+     "note": "前後沒有相反：慢慢說正好讓孩子聽懂。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "unless",
+     "note": "「除非」說不通。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "so that",
+     "note": "說話慢，是為了讓孩子聽得懂。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The flight was canceled ______ the heavy snow, and hundreds of people had to sleep at the airport.",
+   "lang": "en",
+   "hints": [
+    "先看關係：大雪和取消是什麼關係？",
+    "再看空格後面：是一個句子，還是只有名詞？",
+    "the heavy snow 後面沒有自己的動詞。"
+   ],
+   "steps": [
+    {
+     "do": "大雪是取消的原因",
+     "why": "先刪掉相反的。"
+    },
+    {
+     "do": "後面只有名詞，用 **because of**",
+     "why": "because 後面要接句子。",
+     "skill": "f.en.prepositions"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "because of",
+     "note": "後面只有名詞 the heavy snow。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "because",
+     "note": "because 後面要有主詞和動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "although",
+     "note": "大雪不是相反的事，而且後面要接句子。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "in spite of",
+     "note": "「儘管大雪」就不會取消了。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "pick-word",
+  "name-relation"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "454a71b876dcb40e"
+ }
+}

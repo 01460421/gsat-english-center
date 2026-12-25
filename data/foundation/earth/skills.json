@@ -1,0 +1,27 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "earth",
+  "name": "地科",
+  "groups": [
+    { "name": "固體地球", "skills": [
+      {"id": "f.earth.structure", "name": "地球內部與板塊邊界", "stage": 2, "source": "table", "needs": [], "after": []},
+      {"id": "f.earth.quake", "name": "地震波、規模與震度", "stage": 3, "source": "calc", "needs": ["f.math.linear-eq"], "after": ["f.earth.structure"]},
+      {"id": "f.earth.rocks", "name": "礦物、岩石與地質構造", "stage": 2, "source": "table", "needs": [], "after": ["f.earth.structure"]},
+      {"id": "f.earth.geo-time", "name": "地層先後與地質年代", "stage": 3, "source": "calc", "needs": ["f.math.fractions"], "after": ["f.earth.rocks"]}
+    ] },
+    { "name": "大氣與海洋", "skills": [
+      {"id": "f.earth.atmosphere", "name": "大氣分層、氣壓與水氣", "stage": 2, "source": "calc", "needs": ["f.math.ratio"], "after": []},
+      {"id": "f.earth.weather", "name": "風、鋒面、颱風與天氣圖", "stage": 2, "source": "fixed", "needs": ["f.earth.atmosphere"], "after": []},
+      {"id": "f.earth.ocean", "name": "海水的溫度、鹽度與洋流", "stage": 2, "source": "fixed", "needs": [], "after": ["f.earth.weather"]}
+    ] },
+    { "name": "地球與太空", "skills": [
+      {"id": "f.earth.seasons", "name": "晝夜長短與四季", "stage": 2, "source": "table", "needs": [], "after": []},
+      {"id": "f.earth.moon", "name": "月相與潮汐", "stage": 2, "source": "table", "needs": [], "after": ["f.earth.seasons"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "固體地球", "kind": "sample", "optional": false, "stations": ["f.earth.structure", "f.earth.rocks", "f.earth.geo-time"], "next_units": ["ns/earth_solid", "ns/earth_history_change"]},
+    {"name": "大氣", "kind": "ladder", "optional": false, "stations": ["f.earth.atmosphere", "f.earth.weather"], "next_units": ["ns/earth_atmosphere", "ns/earth_ocean"]},
+    {"name": "太空與海洋", "kind": "sample", "optional": false, "stations": ["f.earth.seasons", "f.earth.moon", "f.earth.ocean"], "next_units": ["ns/earth_space", "ns/earth_ocean"]}
+  ]
+}

@@ -8,7 +8,7 @@ import { addDays, dayLabel, daysBetween, taiwanDay, weekdayOf } from './day';
 import { advance, afterExample, afterExplain, answeredCurrent, checkAfterLesson, finishLesson, hasMore, isShortUnit, lessonMinutes, morePractice, pickExample, recallQuestions, recordAttempt, startLesson, weakSkill, type LessonContext } from './lesson';
 import { findItem, pickItem } from './pick';
 import { buildPlan, markDone, orderUnits, paperRhythm, planUnits, toggleTask, unitReason } from './plan';
-import { probeUnits, recommendFromProbe, recommendFromRecords } from './recommend';
+import { basicsFirst, probeUnits, recommendFromProbe, recommendFromRecords } from './recommend';
 import { afterItemReview, afterUnitCheck, dueEntries, entryCost, itemForReview, itemsForUnitCheck, seenAtOf, type DueEntry } from './review';
 import { clearRecords, getOf, listOf, mergeIn, prefsOf, pruneRecords, readRecord, recordsNow, reloadTutorStore, removeRecord, writePrefs, writeRecord } from './store';
 import { CATALOG, ITEMS, makeItem, REVIEW } from './testFixtures';
@@ -348,6 +348,16 @@ describe('目錄與推薦', () => {
     expect(recommendFromProbe([])).toBeNull();
     // 按「不會」的沒有犯哪個錯，不替他說。
     expect(recommendFromProbe([result(exp, { answer: null, result: 'unanswered', tries: 0 })])).toMatchObject({ reason: '這個單元的題你按了「不會」，先從這裡開始學，近五年約考 11 題。', note: null });
+  });
+  it('幫我挑：3 題以上做錯或不會，先去找基礎的起點；不到 3 題不說', () => {
+    const [exp, trig] = [ma[0]!, ma[1]!];
+    const result = (entry: typeof exp, over: Partial<TutorAttempt> = {}) => ({ entry, item: ITEMS[0]!, attempt: att({ current: ITEMS[0]!.ref, step: 'check' }, over) });
+    const skip = { answer: null, result: 'unanswered', tries: 0 } as const;
+    expect(basicsFirst([result(exp, skip), result(trig, WRONG), result(exp), result(trig)])).toBeNull();
+    expect(basicsFirst([result(exp, skip), result(trig, WRONG), result(exp, skip)])).toBe('math');
+    const nat = (unit: string) => ({ ...result({ ...exp, ref: { subject: 'ns', unit } }, skip) });
+    expect(basicsFirst([nat('chem_reaction'), nat('phy_energy'), nat('phy_em')])).toBe('phy');
+    expect(basicsFirst([nat('inquiry'), nat('inquiry'), nat('inquiry')])).toBeNull();
   });
   it('有紀錄時不用再做 5 題', () => {
     expect(recommendFromRecords(ma, recordsNow())).toBeNull();

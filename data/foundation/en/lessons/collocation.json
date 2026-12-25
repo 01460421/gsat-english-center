@@ -1,0 +1,593 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.collocation",
+ "version": 1,
+ "goal": "選出和前後的字習慣放在一起的那個字",
+ "used_in": "詞彙題的選項中文常常很像，差別就在能不能和旁邊的字搭配。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "中文說「做決定」「做功課」都是「做」，英文卻是 **make** a decision、**do** homework。哪兩個字習慣一起出現，叫做搭配。搭配沒有太多道理，**要整組記，不要一個字一個字翻**。"
+  },
+  {
+   "t": "table",
+   "caption": "中文相同，英文不同",
+   "head": [
+    "中文",
+    "英文搭配",
+    "容易寫錯成"
+   ],
+   "rows": [
+    [
+     "做決定、犯錯、交朋友",
+     "**make** a decision / a mistake / friends",
+     "do a decision"
+    ],
+    [
+     "做功課、做家事、幫忙",
+     "**do** homework / housework / a favor",
+     "make homework"
+    ],
+    [
+     "大雨、塞車",
+     "**heavy** rain / traffic",
+     "big rain"
+    ],
+    [
+     "濃的咖啡、強風",
+     "**strong** coffee / wind",
+     "thick coffee"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "第二種是**片語動詞**：一個簡單的動詞加一個小字，合起來變成新的意思。put 是放，put off 是延後；look 是看，look after 是照顧，look for 是尋找。小字一換，意思就完全不同，所以不能只看第一個字。"
+  },
+  {
+   "t": "think",
+   "q": "The plane took off 和 He took off his shoes，兩個 took off 一樣嗎？",
+   "a": "不一樣。飛機的 took off 是「起飛」，後面沒有受詞；脫鞋的 took off 是「脫下」，後面有受詞 his shoes。同一組字可能有兩個意思，要看主詞是誰、後面有沒有東西。"
+  },
+  {
+   "t": "text",
+   "md": "受詞是 it、them 這種代名詞時，要放在中間：turn **it** off，不說 turn off it。受詞是名詞，放中間或後面都可以：turn the light off、turn off the light。但是 look after、look for 這種不能拆開的，代名詞也放在後面：look after them。"
+  },
+  {
+   "t": "text",
+   "md": "做題時，先看空格**旁邊的字**，問：哪一個字習慣和它在一起？再看整句的意思。記新字時，也順手記一個搭配，之後會用得更順。複習時蓋住其中一個字，看自己能不能說出另一個；說不出來的，寫一句和自己生活有關的句子，比抄三次中文意思有用。"
+  }
+ ],
+ "example": {
+  "problem": "選字：It’s raining. We have to ______ (put off / put on / put out) the game until next Saturday.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "看線索：下雨，而且有 **until next Saturday**",
+    "why": "比賽改到下星期六。",
+    "skill": "f.en.context-meaning"
+   },
+   {
+    "do": "需要「延後」的意思",
+    "why": "put on 是穿上，put out 是撲滅。"
+   },
+   {
+    "do": "選 **put off**",
+    "why": "off 有「推開、離開」的感覺。"
+   }
+  ],
+  "answer": "put off",
+  "check": "翻回中文：我們得把比賽**延到**下星期六，和下雨的理由接得起來。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：I ______ a big mistake on the test.（made / did）"
+   },
+   {
+    "do": "空格後面是 a mistake，「犯錯」是固定的一組"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "I ______ a big mistake on the test.",
+   "lang": "en",
+   "hints": [
+    "看空格後面的名詞。",
+    "「犯錯」和「做決定」用同一個動詞。",
+    "不是「做功課」用的那一個。"
+   ],
+   "steps": [
+    {
+     "do": "a mistake 前面的動詞是固定的",
+     "why": "不能照中文「做」來選。"
+    },
+    {
+     "do": "和 a decision 一樣，用 make 的過去式 **made**",
+     "why": "考試已經結束。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "did",
+     "note": "中文說「做錯」，但 mistake 不和 do 搭配。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "had",
+     "note": "have a mistake 不是「犯錯」的說法。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "made",
+     "note": "make a mistake 是固定搭配。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "took",
+     "note": "take 和 mistake 不搭配。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "I need to do a decision.",
+   "where": "照中文「做」選 do",
+   "right": "I need to make a decision.",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "There was a big rain last night.",
+   "where": "中文說「大雨」，就用 big",
+   "right": "There was heavy rain last night.",
+   "mistake": "word_meaning"
+  },
+  {
+   "wrong": "The TV is too loud. Please turn off it.",
+   "where": "代名詞放到了小字後面",
+   "right": "The TV is too loud. Please turn it off.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "看旁邊的字，不看中文；片語動詞要連小字一起記，it 和 them 放中間。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-word",
+   "stem": "Could you ______ me a favor and close the window?",
+   "lang": "en",
+   "hints": [
+    "看後面的名詞 favor。",
+    "「幫忙」和「做家事」用同一個動詞。",
+    "不是「做決定」用的那一個。"
+   ],
+   "steps": [
+    {
+     "do": "favor 的固定動詞和 homework 相同",
+     "why": "整組記。"
+    },
+    {
+     "do": "Could you 後面用原形 **do**",
+     "why": "do me a favor：幫我一個忙。",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "do",
+     "note": "do 人 a favor 是「幫某人一個忙」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "make",
+     "note": "favor 不和 make 搭配。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "have",
+     "note": "這裡不是「有」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "put",
+     "note": "put 和 favor 不搭配。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-meaning",
+   "stem": "My aunt **looks after** three cats.\n\nlooks after 在這裡是什麼意思？",
+   "hints": [
+    "動詞和小字要合起來看。",
+    "不要把 look 和 after 分開翻。",
+    "她和三隻貓是什麼關係？"
+   ],
+   "steps": [
+    {
+     "do": "look after 合起來是新的意思",
+     "why": "小字換了，意思就變。"
+    },
+    {
+     "do": "她每天**照顧**三隻貓",
+     "why": "look for 才是尋找。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "尋找",
+     "note": "這是 look for。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "看著後面",
+     "note": "把兩個字分開翻了。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "期待",
+     "note": "這是 look forward to。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "照顧",
+     "note": "look after 是固定的一組。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "We had to ______ the meeting because the boss was sick. It will be held next week instead.",
+   "lang": "en",
+   "hints": [
+    "看第二句：會議怎麼了？",
+    "下星期才開，表示時間往後推。",
+    "四個都是 put，差別在後面的小字；哪一個有「推開」的感覺？"
+   ],
+   "steps": [
+    {
+     "do": "next week instead：改到下週",
+     "why": "線索在後一句。",
+     "skill": "f.en.context-meaning"
+    },
+    {
+     "do": "延後是 **put off**",
+     "why": "小字決定意思。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "put on",
+     "note": "這是「穿上」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "put out",
+     "note": "這是「撲滅」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "put off",
+     "note": "延到下星期。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "put away",
+     "note": "這是「收好」東西。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句的順序有錯，請寫出正確的整句：\n\nYour shoes are dirty. Please take off them.",
+   "lang": "en",
+   "hints": [
+    "受詞是哪一個字？",
+    "受詞是代名詞，位置和名詞不同。",
+    "把 them 移到動詞和小字的中間。"
+   ],
+   "steps": [
+    {
+     "do": "take off 可以拆開，受詞是代名詞",
+     "why": "代名詞要放中間。"
+    },
+    {
+     "do": "**Your shoes are dirty. Please take them off.**",
+     "why": "如果是 your shoes，放中間或後面都行。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "Your shoes are dirty. Please take them off.",
+    "Please take them off."
+   ],
+   "traps": [
+    {
+     "value": "Your shoes are dirty. Please take off.",
+     "note": "少了受詞 them，意思也會變。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "Your shoes are dirty. Please them take off.",
+     "note": "受詞不能放在動詞前面。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "Your shoes are dirty. Please take they off.",
+     "note": "在動詞後面要用 them。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句動詞後面的名詞。",
+    "「做功課」「做蛋糕」「交朋友」，英文用的動詞一樣嗎？",
+    "哪一個名詞和「做家事」是同一類？"
+   ],
+   "steps": [
+    {
+     "do": "功課、家事用 do；做出東西、交朋友用 make",
+     "why": "整組記。"
+    },
+    {
+     "do": "**She made her homework before dinner.** 配錯了",
+     "why": "改成 did。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "She did her homework before dinner.",
+     "note": "do homework，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "She made her homework before dinner.",
+     "note": "homework 要和 do 搭配。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "She made a cake before dinner.",
+     "note": "做出一個東西用 make，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "She made some friends at the camp.",
+     "note": "make friends，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "The new law ______ into effect last month, and drivers now have to pay more for parking.",
+   "lang": "en",
+   "hints": [
+    "後半句說現在已經要多付錢，法律怎麼了？",
+    "空格後面有 into effect，要整組看。",
+    "「生效」有兩種說法，其中一種不用 into；這一句有 into。"
+   ],
+   "steps": [
+    {
+     "do": "後半句表示法律已經開始生效",
+     "why": "先決定意思。"
+    },
+    {
+     "do": "有 into 的說法是 come into effect，過去式 **came**",
+     "why": "take effect 沒有 into。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "came",
+     "note": "come into effect 是「開始生效」。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "made",
+     "note": "make into 是「做成」，不和 effect 一起用。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "took",
+     "note": "take effect 後面不放 into。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "put",
+     "note": "要寫 was put into effect，法律不會自己放。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "After weeks of dry weather, the village finally ran ______ water.",
+   "lang": "en",
+   "hints": [
+    "好幾個星期沒下雨，水會怎麼樣？",
+    "這一格要和 ran 合起來看。",
+    "意思是「沒有剩下了」。"
+   ],
+   "steps": [
+    {
+     "do": "長時間乾旱，水用完了",
+     "why": "線索在前半句。",
+     "skill": "f.en.context-meaning"
+    },
+    {
+     "do": "ran **out of** water",
+     "why": "run out of 後面接用完的東西。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "into",
+     "note": "run into 是「撞上、碰巧遇見」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "after",
+     "note": "run after 是「追趕」。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "out of",
+     "note": "run out of 是「用完」。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "away from",
+     "note": "run away from 是「逃離」。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-word",
+   "stem": "Many parents ______ attention to what their children eat, but few think about how fast they eat.",
+   "lang": "en",
+   "hints": [
+    "看空格後面的 attention to。",
+    "前後都說父母「注意」什麼、沒想到什麼。",
+    "這個動詞平常的意思和錢有關。"
+   ],
+   "steps": [
+    {
+     "do": "attention 有固定的動詞",
+     "why": "不能用中文推。"
+    },
+    {
+     "do": "**pay** attention to 是「注意」",
+     "why": "後面接注意的事。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "keep",
+     "note": "keep 和 attention to 不搭配。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "make",
+     "note": "make 和 attention 不搭配。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "take",
+     "note": "take 和 attention 不搭配。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "pay",
+     "note": "pay attention to 是「注意」。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ ],
+ "families": [
+  "pick-word",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "1a3286d71c4c4956"
+ }
+}

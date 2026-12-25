@@ -1,0 +1,606 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.tense-basic",
+ "version": 1,
+ "goal": "看時間線索，選出現在、過去、未來或正在進行的寫法",
+ "used_in": "寫翻譯時，每一句都要先決定時態；讀故事時，時態告訴你事情的先後。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "中文說時間靠「昨天、正在、會」這些字，動詞本身不變；英文卻要把時間**寫在動詞上**。所以寫每一句前先問：這件事是什麼時候的？是習慣、是過去發生的、是以後才會發生，還是說話的這一刻正在進行？"
+  },
+  {
+   "t": "table",
+   "caption": "時間線索和動詞的樣子",
+   "head": [
+    "什麼時候",
+    "常見線索",
+    "動詞",
+    "例子"
+   ],
+   "rows": [
+    [
+     "習慣、事實",
+     "every day, usually",
+     "現在式",
+     "He **walks** to school."
+    ],
+    [
+     "過去發生",
+     "yesterday, last week, ago",
+     "過去式",
+     "He **walked** home."
+    ],
+    [
+     "以後",
+     "tomorrow, next year",
+     "will 加原形",
+     "He **will walk** home."
+    ],
+    [
+     "此刻正在做",
+     "now, Look!",
+     "am / is / are 加 -ing",
+     "He **is walking**."
+    ],
+    [
+     "過去某一刻正在做",
+     "at nine last night, when…",
+     "was / were 加 -ing",
+     "He **was walking**."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "現在式說的不一定是「現在」。The sun rises in the east. 說的是一直都對的事；She drinks tea. 說的是習慣。真的在說這一刻，要用進行式：She is drinking tea."
+  },
+  {
+   "t": "think",
+   "q": "I was cooking when the phone rang. 兩個動作為什麼用不同的樣子？",
+   "a": "煮飯先開始、持續了一段時間，用 was cooking 當背景；電話響是中間突然插進來的一下，用過去式 rang。長的當背景，短的插進來。"
+  },
+  {
+   "t": "text",
+   "md": "進行式要有**兩個零件**：be 和 -ing，少一個都不行。He walking 少了 be，He is walk 少了 -ing。另外，know、like、want、need 說的是狀態，不是動作，通常不用進行式：I know him，不說 I am knowing him。"
+  },
+  {
+   "t": "text",
+   "md": "線索不一定在同一句。讀文章時，如果整段都在說去年的事，後面的句子就算沒有寫 last year，也要跟著用過去式。寫完一段，把所有動詞圈起來看一遍，最容易找到時間不合的地方。\n\n說以後的事還有一種寫法：已經打算好的，常用 **be going to** 加原形，例如 I am going to visit her tomorrow."
+  }
+ ],
+ "example": {
+  "problem": "用 read 的正確形式填空：Please be quiet. The baby is asleep and Dad ______ the newspaper.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找線索：Please be quiet，**此刻**的情況",
+    "why": "寶寶正在睡，說的是眼前這一刻。"
+   },
+   {
+    "do": "此刻正在做，用 be 加 -ing",
+    "why": "不是習慣，所以不用 reads。"
+   },
+   {
+    "do": "主詞是 Dad，用 **is reading**",
+    "why": "兩個零件都要有。",
+    "skill": "f.en.be-do"
+   }
+  ],
+  "answer": "is reading",
+  "check": "翻回中文：請安靜，寶寶睡著了，爸爸**正在**看報紙。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：We ______ (visit) our grandparents two weeks ago."
+   },
+   {
+    "do": "線索是 two weeks ago，已經過去了"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "用 visit 的正確形式填空：\n\nWe ______ our grandparents two weeks ago.",
+   "lang": "en",
+   "hints": [
+    "ago 說的是什麼時候？",
+    "過去的一件事，動詞自己變，不用幫手。",
+    "這個字是規則動詞。"
+   ],
+   "steps": [
+    {
+     "do": "two weeks ago：過去發生",
+     "why": "用過去式。"
+    },
+    {
+     "do": "visit 是規則動詞，加 ed：**visited**",
+     "why": "主詞是誰都一樣。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "visited"
+   ],
+   "traps": [
+    {
+     "value": "visit",
+     "note": "two weeks ago 是過去，動詞要變。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "have visited",
+     "note": "有 ago 說明是過去的某個時間點，用過去式就好。",
+     "mistake": "grammar",
+     "skill": "f.en.tense-perfect"
+    },
+    {
+     "value": "were visit",
+     "note": "一般動詞的過去式不需要 be。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "Yesterday I go to the movies.",
+   "where": "已經寫了 yesterday，就以為動詞不用變",
+   "right": "Yesterday I went to the movies.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "She is go to school now.",
+   "where": "有 be 卻忘了 -ing，兩個零件只放了一個",
+   "right": "She is going to school now.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "Look! The bus comes every day.",
+   "where": "看到 now 或 Look! 仍用習慣的寫法",
+   "right": "Look! The bus is coming.",
+   "mistake": "grammar"
+  }
+ ],
+ "recall": "先找時間線索，再決定動詞；進行式要有 be 和 -ing 兩個零件。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "Look! The monkeys ______ bananas.",
+   "lang": "en",
+   "hints": [
+    "Look! 表示什麼時候？",
+    "眼前正在做，需要兩個零件。",
+    "主詞是一群猴子。"
+   ],
+   "steps": [
+    {
+     "do": "Look! 是此刻的線索",
+     "why": "用 be 加 -ing。"
+    },
+    {
+     "do": "主詞複數，用 **are eating**",
+     "why": "be 跟著主詞。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "eat",
+     "note": "這是習慣，不是眼前正在做的事。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "are eating",
+     "note": "Look! 說的是眼前這一刻。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "eating",
+     "note": "少了 be。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "is eating",
+     "note": "主詞是複數，be 要用 are。",
+     "mistake": "grammar",
+     "skill": "f.en.agreement"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "find-clue",
+   "stem": "哪一個線索告訴你這一句要用過去式？\n\nMy aunt moved to Canada in 2015 with her two dogs.",
+   "lang": "en",
+   "hints": [
+    "時態的線索回答「什麼時候」。",
+    "一塊一塊問：這一塊說的是誰、哪裡，還是時間？",
+    "句子裡只有一塊和時間有關。"
+   ],
+   "steps": [
+    {
+     "do": "回答「什麼時候」的只有 **in 2015**",
+     "why": "其他說的是人和地點。",
+     "skill": "f.en.prepositions"
+    },
+    {
+     "do": "已經過去的年份，配過去式 moved",
+     "why": "所以線索是 in 2015。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "to Canada",
+     "note": "這是地點。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "with her two dogs",
+     "note": "這是和誰一起。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "My aunt",
+     "note": "這是主詞。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "in 2015",
+     "note": "2015 年已經過去。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "I ______ a shower when someone knocked on the door.",
+   "lang": "en",
+   "hints": [
+    "哪一件事先開始、比較長？",
+    "敲門用過去式，洗澡是當時正在做的事。",
+    "過去正在做，be 和動詞各是什麼樣子？"
+   ],
+   "steps": [
+    {
+     "do": "knocked 是過去，所以整句在過去",
+     "why": "時間要一致。"
+    },
+    {
+     "do": "洗澡是持續的背景，用 **was taking**",
+     "why": "過去的 be 加 -ing。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "was taking",
+     "note": "洗澡是背景，敲門是插進來的一下。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "take",
+     "note": "敲門是過去的事，不能用現在式。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "am taking",
+     "note": "knocked 是過去，be 也要用過去。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "was take",
+     "note": "was 後面要接 -ing。",
+     "mistake": "grammar",
+     "skill": "f.en.be-do"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fix-sentence",
+   "stem": "這一句有一個錯，請寫出正確的整句：\n\nWe will visiting the museum tomorrow.",
+   "lang": "en",
+   "hints": [
+    "tomorrow 是以後，will 用對了。",
+    "問題在 will 後面的那個字。",
+    "will 是幫手，幫手後面的動詞要用什麼樣子？"
+   ],
+   "steps": [
+    {
+     "do": "will 後面接原形",
+     "why": "和 can、do 一樣。",
+     "skill": "f.en.be-do"
+    },
+    {
+     "do": "visiting 改成 visit：**We will visit the museum tomorrow.**",
+     "why": "不加 to，也不加 s。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "We will visit the museum tomorrow.",
+    "We will be visiting the museum tomorrow.",
+     "We are visiting the museum tomorrow.",
+     "We're visiting the museum tomorrow.",
+     "We are going to visit the museum tomorrow."
+   ],
+   "traps": [
+    {
+     "value": "We will visits the museum tomorrow.",
+     "note": "will 後面一律用原形，不加 s。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "We will to visit the museum tomorrow.",
+     "note": "will 後面不加 to。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "We visiting the museum tomorrow.",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "每一句的動詞是動作，還是狀態？",
+    "「知道」是一下一下做的動作嗎？",
+    "找出把狀態寫成進行式的那一句。"
+   ],
+   "steps": [
+    {
+     "do": "know、like、want 說的是狀態",
+     "why": "通常不用進行式。"
+    },
+    {
+     "do": "**I am knowing the answer.** 要改",
+     "why": "寫成 I know the answer."
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "I am reading the answer now.",
+     "note": "讀是動作，此刻正在做，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "I know the answer.",
+     "note": "狀態用現在式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "I am knowing the answer.",
+     "note": "know 是狀態，不用進行式，要寫 I know。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "I knew the answer yesterday.",
+     "note": "過去的狀態用過去式，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "Last summer, Mia worked at a farm. Every morning she ______ the cows and cleaned the barn.",
+   "lang": "en",
+   "hints": [
+    "不要只看空格這一句。",
+    "前一句的 Last summer 管到後面。",
+    "後面用 and 接著 cleaned，兩個動詞的時間要一致。"
+   ],
+   "steps": [
+    {
+     "do": "整段的時間是 Last summer",
+     "why": "Every morning 是那個夏天的每天早上。"
+    },
+    {
+     "do": "和 cleaned 並排，用過去式 **fed**",
+     "why": "feed 的過去式是 fed。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "feeds",
+     "note": "看到 every morning 就選現在式；但整段在說去年夏天。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "fed",
+     "note": "整段在說去年夏天，every morning 是那時候的習慣。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "will feed",
+     "note": "去年夏天已經過去。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "is feeding",
+     "note": "說的不是此刻。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "Our teacher told us that water ______ at 100 degrees Celsius at sea level.",
+   "lang": "en",
+   "hints": [
+    "這件事只在昨天成立嗎？",
+    "科學事實用哪一種寫法？",
+    "water 是不能數的，動詞跟著單數。"
+   ],
+   "steps": [
+    {
+     "do": "水的沸點是一直都對的事",
+     "why": "前面雖然有 told，事實仍可用現在式。"
+    },
+    {
+     "do": "water 當單數，用 **boils**",
+     "why": "不能數的名詞配單數動詞。",
+     "skill": "f.en.noun-article"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "is boiling",
+     "note": "說的不是這一刻的一壺水。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "boil",
+     "note": "water 當單數，要加 s。",
+     "mistake": "grammar",
+     "skill": "f.en.verb-forms"
+    },
+    {
+     "key": "C",
+     "text": "boiling",
+     "note": "單獨的 -ing 不能當動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "boils",
+     "note": "一直都對的事，用現在式。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句的時間**前後不合**？",
+   "lang": "en",
+   "hints": [
+    "每一句裡的動詞，時間要能配在一起。",
+    "用 and 接起來、接著發生的兩個動作，時間應該相同。",
+    "哪一句前面是過去、後面突然變成現在？"
+   ],
+   "steps": [
+    {
+     "do": "逐句比對兩個動詞的時間",
+     "why": "換時間要有理由。"
+    },
+    {
+     "do": "**He opened the box and finds a gold ring.** 沒有理由換",
+     "why": "改成 found。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "He opened the box and finds a gold ring.",
+     "note": "兩個動作接著發生，都在過去，要用 found。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "He opened the box and found a gold ring.",
+     "note": "兩個動作都在過去，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "He was opening the box when the lights went out.",
+     "note": "背景用進行，插進來的用過去式，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "He opens the shop at ten every day.",
+     "note": "習慣用現在式，正確。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "fill-form",
+  "pick-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "80778a7667d58ba8"
+ }
+}

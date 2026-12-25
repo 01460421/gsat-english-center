@@ -1,0 +1,736 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.stoich",
+ "version": 1,
+ "goal": "用平衡後的係數，算出反應物或產物的量",
+ "used_in": "「幾公克會生成幾公升氣體」「哪一個先用完」這類題目，是化學計算常見的考法。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "平衡反應式的係數，就是各物質的**莫耳數比**。$\\mathrm{N_2+3H_2\\rightarrow 2NH_3}$ 說的是：$1$ 莫耳的氮氣和 $3$ 莫耳的氫氣，生成 $2$ 莫耳的氨。已知其中一種的量，就能用比例算出其他每一種。沒有平衡的反應式不能拿來算，所以第一步永遠是檢查係數。"
+  },
+  {
+   "t": "text",
+   "md": "係數**不是質量比**。$1$ 公克的氮氣不會剛好和 $3$ 公克的氫氣反應，因為兩種分子的重量不同。所以計算一定要經過莫耳：**先換成莫耳，用係數比過去，再換成題目要的單位**。題目給公克，就除以莫耳質量；給氣體體積，就除以莫耳體積；給溶液，就用濃度乘體積。"
+  },
+  {
+   "t": "claim",
+   "claim": {
+    "l": "0.6*2/3",
+    "op": "=",
+    "r": "0.4",
+    "unit": "\\mathrm{mol}"
+   },
+   "md": "$0.6$ 莫耳的 $\\mathrm{H_2}$ 全部反應，生成多少 $\\mathrm{NH_3}$：乘上「要求的係數除以已知的係數」。"
+  },
+  {
+   "t": "text",
+   "md": "兩種反應物都給了數量時，要先找**限量試劑**，也就是先用完的那一個。把每一種的莫耳數**除以自己的係數**，結果比較小的先用完。產物有多少，由它決定；另一種會剩下。題目說某一種「足量」時，表示它一定夠，直接用另一種來算。這樣算出來的是**理論產量**；實際得到的通常比較少，實際產量除以理論產量，就是**產率**。"
+  },
+  {
+   "t": "think",
+   "q": "麵包 $10$ 片、起司 $4$ 片，一個三明治用 $2$ 片麵包和 $1$ 片起司，能做幾個？",
+   "a": "麵包夠做 $10\\div2=5$ 個，起司夠做 $4\\div1=4$ 個，所以只能做 $4$ 個。起司的片數比較少，但決定誰先用完的，是「數量除以每次用掉的量」。"
+  }
+ ],
+ "example": {
+  "problem": "$2.4$ 公克的鎂在足夠的氧氣中完全燃燒，生成多少公克的 $\\mathrm{MgO}$？（原子量：$\\mathrm{Mg}$ 是 $24$，$\\mathrm{O}$ 是 $16$）",
+  "steps": [
+   {
+    "do": "平衡反應式：$\\mathrm{2Mg+O_2\\rightarrow 2MgO}$",
+    "why": "沒有平衡，係數就不能用。",
+    "skill": "f.chem.balance"
+   },
+   {
+    "do": "鎂的質量換成莫耳",
+    "show": {
+     "l": "2.4/24",
+     "op": "=",
+     "r": "0.1",
+     "unit": "\\mathrm{mol}"
+    },
+    "why": "公克除以原子量。",
+    "skill": "f.chem.mole"
+   },
+   {
+    "do": "用係數比：$2$ 莫耳的鎂生成 $2$ 莫耳的 $\\mathrm{MgO}$",
+    "show": {
+     "l": "0.1*2/2",
+     "op": "=",
+     "r": "0.1",
+     "unit": "\\mathrm{mol}"
+    },
+    "why": "要求的係數除以已知的係數。"
+   },
+   {
+    "do": "換回公克，$\\mathrm{MgO}$ 的莫耳質量是 $24+16=40$",
+    "show": {
+     "l": "0.1*40",
+     "op": "=",
+     "r": "4",
+     "unit": "\\mathrm{g}"
+    },
+    "why": "題目問公克。"
+   }
+  ],
+  "answer": "$4.0$ 公克。",
+  "check": "增加的 $4.0-2.4=1.6$ 公克是氧，也就是 $0.1$ 莫耳的氧原子，和鎂 $1:1$，符合化學式。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{2H_2O_2\\rightarrow 2H_2O+O_2}$ 已經平衡",
+    "why": "係數可以直接用。"
+   },
+   {
+    "do": "有 $0.4$ 莫耳的 $\\mathrm{H_2O_2}$ 完全分解",
+    "why": "已經是莫耳，不用再換。"
+   }
+  ],
+  "item": {
+   "kind": "number",
+   "level": 1,
+   "family": "mole-ratio",
+   "stem": "生成幾莫耳的 $\\mathrm{O_2}$？",
+   "hints": [
+    "看 $\\mathrm{H_2O_2}$ 和 $\\mathrm{O_2}$ 的係數。",
+    "$2$ 莫耳的 $\\mathrm{H_2O_2}$ 生成 $1$ 莫耳的 $\\mathrm{O_2}$。",
+    "所以 $\\mathrm{O_2}$ 是一半。"
+   ],
+   "steps": [
+    {
+     "do": "乘上 $\\mathrm{O_2}$ 的係數，除以 $\\mathrm{H_2O_2}$ 的係數",
+     "show": {
+      "l": "0.4*1/2",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "要求的除以已知的。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "0.2",
+   "traps": [
+    {
+     "value": "0.8",
+     "note": "係數比放反了。$\\mathrm{O_2}$ 的係數比較小，應該變少。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.4",
+     "note": "沒有用係數比。",
+     "mistake": "concept"
+    },
+    {
+     "value": "1",
+     "note": "這是 $\\mathrm{O_2}$ 的係數，不是答案。",
+     "mistake": "misread"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "$\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$，所以 $2$ 公克氫氣要 $1$ 公克氧氣。",
+   "where": "把係數當成質量比。",
+   "right": "係數是莫耳數比。$2$ 莫耳（$4$ 公克）的氫氣要 $1$ 莫耳（$32$ 公克）的氧氣。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "莫耳數比較少的反應物，一定先用完。",
+   "where": "只比了數量，沒有看每次要用掉幾個。",
+   "right": "要除以自己的係數再比。$\\mathrm{H_2}$ 有 $1.5$ 莫耳、$\\mathrm{O_2}$ 有 $1$ 莫耳時，$1.5\\div2$ 比較小，先用完的是 $\\mathrm{H_2}$。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "兩種反應物各算出一個產物的量，把它們加起來。",
+   "where": "覺得兩種都有貢獻，就要相加。",
+   "right": "產物只由先用完的那一種決定，取比較小的那個數。",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "先平衡，換成莫耳，用係數比過去，再換回單位；兩個都給數量，先找誰先用完。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "mole-ratio",
+   "stem": "$\\mathrm{N_2+3H_2\\rightarrow 2NH_3}$。要完全用掉 $2$ 莫耳的 $\\mathrm{N_2}$，需要幾莫耳的 $\\mathrm{H_2}$？",
+   "hints": [
+    "看 $\\mathrm{N_2}$ 和 $\\mathrm{H_2}$ 的係數。",
+    "$1$ 莫耳的 $\\mathrm{N_2}$ 要 $3$ 莫耳的 $\\mathrm{H_2}$。",
+    "$\\mathrm{N_2}$ 變成兩倍，$\\mathrm{H_2}$ 也要兩倍。"
+   ],
+   "steps": [
+    {
+     "do": "乘上 $\\mathrm{H_2}$ 的係數，除以 $\\mathrm{N_2}$ 的係數",
+     "show": {
+      "l": "2*3/1",
+      "op": "=",
+      "r": "6",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "要求的除以已知的。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "2",
+     "note": "沒有用係數比。每 $1$ 莫耳氮氣要 $3$ 莫耳氫氣。",
+     "mistake": "concept"
+    },
+    {
+     "value": "4",
+     "note": "這是生成的 $\\mathrm{NH_3}$ 莫耳數。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "mole-ratio",
+   "stem": "$\\mathrm{CaCO_3\\rightarrow CaO+CO_2}$。$0.3$ 莫耳的 $\\mathrm{CaCO_3}$ 完全分解，生成幾莫耳的 $\\mathrm{CO_2}$？",
+   "hints": [
+    "三個係數各是多少？",
+    "沒有寫的係數是 $1$。",
+    "$1$ 莫耳的 $\\mathrm{CaCO_3}$ 生成幾莫耳的 $\\mathrm{CO_2}$？"
+   ],
+   "steps": [
+    {
+     "do": "係數比是 $1:1$",
+     "show": {
+      "l": "0.3*1/1",
+      "op": "=",
+      "r": "0.3",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "沒有寫數字就是 $1$。"
+    }
+   ],
+   "seconds": 25,
+   "answer": "0.3",
+   "traps": [
+    {
+     "value": "0.6",
+     "note": "兩個產物不必相加，題目只問 $\\mathrm{CO_2}$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "0.15",
+     "note": "不用平分給兩個產物，每一個的係數都是 $1$。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "mass-to-mole",
+   "stem": "$\\mathrm{Zn+2HCl\\rightarrow ZnCl_2+H_2}$。$13$ 公克的鋅完全反應，生成幾莫耳的 $\\mathrm{H_2}$？（$\\mathrm{Zn}$ 的原子量是 $65$）",
+   "hints": [
+    "題目給的是公克，第一步要做什麼？",
+    "質量除以原子量。",
+    "$\\mathrm{Zn}$ 和 $\\mathrm{H_2}$ 的係數比是多少？"
+   ],
+   "steps": [
+    {
+     "do": "鋅的莫耳數",
+     "show": {
+      "l": "13/65",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以原子量。",
+     "skill": "f.chem.mole"
+    },
+    {
+     "do": "$\\mathrm{Zn}$ 和 $\\mathrm{H_2}$ 的係數都是 $1$",
+     "show": {
+      "l": "0.2*1/1",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "莫耳數相同。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "0.2",
+   "traps": [
+    {
+     "value": "13",
+     "note": "質量不能直接套係數，要先換成莫耳。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.4",
+     "note": "這是用掉的 $\\mathrm{HCl}$ 莫耳數。",
+     "mistake": "misread"
+    },
+    {
+     "value": "5",
+     "note": "第一步除反了。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "number",
+   "level": 2,
+   "family": "mole-to-mass",
+   "stem": "$\\mathrm{4Al+3O_2\\rightarrow 2Al_2O_3}$。$0.4$ 莫耳的鋁完全反應，生成幾公克的 $\\mathrm{Al_2O_3}$？（莫耳質量 $102$ 公克每莫耳）",
+   "hints": [
+    "$4$ 莫耳的鋁生成幾莫耳的 $\\mathrm{Al_2O_3}$？",
+    "先算出 $\\mathrm{Al_2O_3}$ 的莫耳數。",
+    "再乘上莫耳質量。"
+   ],
+   "steps": [
+    {
+     "do": "用係數比求 $\\mathrm{Al_2O_3}$ 的莫耳數",
+     "show": {
+      "l": "0.4*2/4",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "$\\mathrm{Al_2O_3}$ 的係數除以 $\\mathrm{Al}$ 的係數。"
+    },
+    {
+     "do": "換成公克",
+     "show": {
+      "l": "0.2*102",
+      "op": "=",
+      "r": "20.4",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "莫耳數乘莫耳質量。"
+    }
+   ],
+   "seconds": 45,
+   "answer": "20.4",
+   "traps": [
+    {
+     "value": "40.8",
+     "note": "沒有用係數比，直接把鋁的莫耳數乘莫耳質量。",
+     "mistake": "concept"
+    },
+    {
+     "value": "81.6",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.2",
+     "note": "這是莫耳數，題目問公克。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "limiting",
+   "stem": "$\\mathrm{2H_2+O_2\\rightarrow 2H_2O}$。混合 $3$ 莫耳的 $\\mathrm{H_2}$ 和 $2$ 莫耳的 $\\mathrm{O_2}$，點火後完全反應。哪一種會剩下，剩多少？",
+   "hints": [
+    "各除以自己的係數，誰比較小？",
+    "先用完的是 $\\mathrm{H_2}$，它會用掉多少 $\\mathrm{O_2}$？",
+    "原來的 $\\mathrm{O_2}$ 減掉用掉的。"
+   ],
+   "steps": [
+    {
+     "do": "$3\\div2=1.5$，$2\\div1=2$，$\\mathrm{H_2}$ 先用完",
+     "show": {
+      "l": "3/2",
+      "op": "=",
+      "r": "1.5"
+     },
+     "why": "比較小的先用完。"
+    },
+    {
+     "do": "用掉的 $\\mathrm{O_2}$",
+     "show": {
+      "l": "3*1/2",
+      "op": "=",
+      "r": "1.5",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "用係數比。"
+    },
+    {
+     "do": "所以 $\\mathrm{O_2}$ 剩 $0.5$ 莫耳",
+     "show": {
+      "l": "2-1.5",
+      "op": "=",
+      "r": "0.5",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "原有的減用掉的。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{H_2}$ 剩 $1$ 莫耳",
+     "note": "直接相減了。兩者不是 $1:1$ 反應。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{O_2}$ 剩 $0.5$ 莫耳",
+     "note": "$3$ 莫耳的 $\\mathrm{H_2}$ 只需要 $1.5$ 莫耳的 $\\mathrm{O_2}$。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{O_2}$ 剩 $1$ 莫耳",
+     "note": "用掉的 $\\mathrm{O_2}$ 是 $1.5$ 莫耳，不是 $1$ 莫耳。",
+     "mistake": "calculation"
+    },
+    {
+     "key": "D",
+     "text": "兩種都剛好用完",
+     "note": "$3$ 莫耳的 $\\mathrm{H_2}$ 要配 $1.5$ 莫耳的 $\\mathrm{O_2}$，不是 $2$。",
+     "mistake": "calculation"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "limiting",
+   "stem": "$\\mathrm{N_2+3H_2\\rightarrow 2NH_3}$。$28$ 公克的 $\\mathrm{N_2}$ 和 $4$ 公克的 $\\mathrm{H_2}$ 反應，假設能完全反應，最多生成幾公克的 $\\mathrm{NH_3}$？（分子量：$\\mathrm{N_2}$ 是 $28$，$\\mathrm{H_2}$ 是 $2$，$\\mathrm{NH_3}$ 是 $17$。答案四捨五入到小數第一位）",
+   "hints": [
+    "先把兩種都換成莫耳。",
+    "各除以自己的係數，看誰先用完。",
+    "用先用完的那一種，乘上係數比，再換成公克。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{N_2}$ 有 $1$ 莫耳，$\\mathrm{H_2}$ 的莫耳數",
+     "show": {
+      "l": "4/2",
+      "op": "=",
+      "r": "2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以分子量。"
+    },
+    {
+     "do": "$1\\div1=1$，$2\\div3$ 比較小，所以 $\\mathrm{H_2}$ 先用完",
+     "show": {
+      "l": "2/3",
+      "op": "<",
+      "r": "1"
+     },
+     "why": "除以自己的係數再比。"
+    },
+    {
+     "do": "由 $\\mathrm{H_2}$ 算 $\\mathrm{NH_3}$ 的公克數",
+     "show": {
+      "l": "2*2/3*17",
+      "op": "~=",
+      "r": "22.7",
+      "tol": "0.05",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "乘係數比，再乘分子量。"
+    }
+   ],
+   "seconds": 100,
+   "answer": "22.7",
+   "digits": 1,
+   "traps": [
+    {
+     "value": "34",
+     "note": "用 $\\mathrm{N_2}$ 去算了，但是 $\\mathrm{H_2}$ 會先用完。",
+     "mistake": "concept"
+    },
+    {
+     "value": "32",
+     "note": "直接把兩個質量相加，氮氣其實沒有用完。",
+     "mistake": "concept"
+    },
+    {
+     "value": "51",
+     "note": "係數比放反了。每 $3$ 莫耳的 $\\mathrm{H_2}$ 生成 $2$ 莫耳的 $\\mathrm{NH_3}$。",
+     "mistake": "calculation"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "gas",
+   "stem": "$\\mathrm{CaCO_3+2HCl\\rightarrow CaCl_2+H_2O+CO_2}$。$5.0$ 公克的 $\\mathrm{CaCO_3}$ 和足量的鹽酸反應，在 $25^\\circ\\mathrm{C}$、$1$ 大氣壓生成幾毫升的 $\\mathrm{CO_2}$？（$\\mathrm{CaCO_3}$ 的莫耳質量 $100$ 公克每莫耳，莫耳體積 $24.5$ 公升）",
+   "hints": [
+    "先把 $\\mathrm{CaCO_3}$ 換成莫耳。",
+    "$\\mathrm{CaCO_3}$ 和 $\\mathrm{CO_2}$ 的係數比是多少？",
+    "乘上莫耳體積之後，注意單位是毫升。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{CaCO_3}$ 的莫耳數",
+     "show": {
+      "l": "5/100",
+      "op": "=",
+      "r": "0.05",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以莫耳質量。"
+    },
+    {
+     "do": "$\\mathrm{CO_2}$ 也是 $0.05$ 莫耳，換成公升",
+     "show": {
+      "l": "0.05*24.5",
+      "op": "=",
+      "r": "1.225",
+      "unit": "\\mathrm{L}"
+     },
+     "why": "係數比是 $1:1$。"
+    },
+    {
+     "do": "換成毫升",
+     "show": {
+      "l": "1.225*1000",
+      "op": "=",
+      "r": "1225",
+      "unit": "\\mathrm{mL}"
+     },
+     "why": "一公升是一千毫升。"
+    }
+   ],
+   "seconds": 80,
+   "answer": "1225",
+   "traps": [
+    {
+     "value": "1.225",
+     "note": "這是公升，題目問毫升。",
+     "mistake": "misread"
+    },
+    {
+     "value": "2450",
+     "note": "被 $\\mathrm{HCl}$ 的係數 $2$ 影響了。$\\mathrm{CaCO_3}$ 和 $\\mathrm{CO_2}$ 是 $1:1$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "122500",
+     "note": "沒有把質量換成莫耳。",
+     "mistake": "concept"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "purity",
+   "stem": "一塊石灰石 $25$ 公克，加熱後裡面的 $\\mathrm{CaCO_3}$ 完全分解：$\\mathrm{CaCO_3\\rightarrow CaO+CO_2}$，放出 $8.8$ 公克的 $\\mathrm{CO_2}$。石灰石裡 $\\mathrm{CaCO_3}$ 占質量的百分之幾？（莫耳質量：$\\mathrm{CaCO_3}$ 是 $100$，$\\mathrm{CO_2}$ 是 $44$）",
+   "hints": [
+    "從 $\\mathrm{CO_2}$ 的質量往回推。",
+    "$\\mathrm{CO_2}$ 有幾莫耳，$\\mathrm{CaCO_3}$ 就有幾莫耳。",
+    "換成公克後，除以整塊石灰石的質量。"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{CO_2}$ 的莫耳數",
+     "show": {
+      "l": "8.8/44",
+      "op": "=",
+      "r": "0.2",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以莫耳質量。"
+    },
+    {
+     "do": "$\\mathrm{CaCO_3}$ 也是 $0.2$ 莫耳，換成公克",
+     "show": {
+      "l": "0.2*100",
+      "op": "=",
+      "r": "20",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "係數比是 $1:1$。"
+    },
+    {
+     "do": "除以整塊的質量",
+     "show": {
+      "l": "20/25*100",
+      "op": "=",
+      "r": "80"
+     },
+     "why": "部分除以全部，再乘以 $100$。"
+    }
+   ],
+   "seconds": 90,
+   "answer": "80",
+   "traps": [
+    {
+     "value": "35.2",
+     "note": "直接用 $\\mathrm{CO_2}$ 的質量去除了，要先換算出 $\\mathrm{CaCO_3}$ 的質量。",
+     "mistake": "concept"
+    },
+    {
+     "value": "20",
+     "note": "這是 $\\mathrm{CaCO_3}$ 的公克數，還要算百分比。",
+     "mistake": "misread"
+    },
+    {
+     "value": "100",
+     "note": "其他雜質不會放出 $\\mathrm{CO_2}$，不能假設全部都是。",
+     "mistake": "overreach"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "number",
+   "level": 2,
+   "family": "mass-to-mass",
+   "stem": "$\\mathrm{CH_4+2O_2\\rightarrow CO_2+2H_2O}$。$8$ 公克的甲烷完全燃燒，生成幾公克的水？（分子量：$\\mathrm{CH_4}$ 是 $16$，$\\mathrm{H_2O}$ 是 $18$）",
+   "hints": [
+    "先把甲烷換成莫耳。",
+    "$1$ 莫耳的甲烷生成幾莫耳的水？",
+    "最後乘上水的分子量。"
+   ],
+   "steps": [
+    {
+     "do": "甲烷的莫耳數",
+     "show": {
+      "l": "8/16",
+      "op": "=",
+      "r": "0.5",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "質量除以分子量。"
+    },
+    {
+     "do": "水的莫耳數",
+     "show": {
+      "l": "0.5*2/1",
+      "op": "=",
+      "r": "1",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "係數比是 $1:2$。"
+    },
+    {
+     "do": "換成公克",
+     "show": {
+      "l": "1*18",
+      "op": "=",
+      "r": "18",
+      "unit": "\\mathrm{g}"
+     },
+     "why": "乘上水的分子量。"
+    }
+   ],
+   "seconds": 60,
+   "answer": "18",
+   "traps": [
+    {
+     "value": "9",
+     "note": "忘了乘上水的係數 $2$。",
+     "mistake": "misread"
+    },
+    {
+     "value": "16",
+     "note": "直接把質量乘上係數比了，要先換成莫耳。",
+     "mistake": "concept"
+    },
+    {
+     "value": "36",
+     "note": "這是 $1$ 莫耳甲烷的情況，$8$ 公克只有 $0.5$ 莫耳。",
+     "mistake": "misread"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "limiting",
+   "stem": "$\\mathrm{2Al+3Cl_2\\rightarrow 2AlCl_3}$。$0.4$ 莫耳的 $\\mathrm{Al}$ 和 $0.45$ 莫耳的 $\\mathrm{Cl_2}$ 反應，最多生成幾莫耳的 $\\mathrm{AlCl_3}$？",
+   "hints": [
+    "各除以自己的係數再比較。",
+    "$0.4\\div2$ 和 $0.45\\div3$，哪一個小？",
+    "用比較小的那一種算產物。"
+   ],
+   "steps": [
+    {
+     "do": "$0.4\\div2=0.2$，$\\mathrm{Cl_2}$ 這邊比較小",
+     "show": {
+      "l": "0.45/3",
+      "op": "=",
+      "r": "0.15"
+     },
+     "why": "所以 $\\mathrm{Cl_2}$ 先用完。"
+    },
+    {
+     "do": "由 $\\mathrm{Cl_2}$ 算 $\\mathrm{AlCl_3}$",
+     "show": {
+      "l": "0.45*2/3",
+      "op": "=",
+      "r": "0.3",
+      "unit": "\\mathrm{mol}"
+     },
+     "why": "乘上 $\\mathrm{AlCl_3}$ 的係數，除以 $\\mathrm{Cl_2}$ 的係數。"
+    }
+   ],
+   "seconds": 65,
+   "answer": "0.3",
+   "traps": [
+    {
+     "value": "0.4",
+     "note": "用 $\\mathrm{Al}$ 去算了，但是 $\\mathrm{Cl_2}$ 先用完。",
+     "mistake": "concept"
+    },
+    {
+     "value": "0.675",
+     "note": "係數比放反了。",
+     "mistake": "calculation"
+    },
+    {
+     "value": "0.7",
+     "note": "不能把兩個結果加起來。",
+     "mistake": "logic"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "mole-ratio",
+  "limiting"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "e9e1c4dcf16ccd84"
+ }
+}

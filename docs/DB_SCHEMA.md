@@ -40,13 +40,14 @@
 
 ## 2. 表格總覽與關聯
 
-### 2.1 表格總覽（63 張表、4 個檢視表、22 個 trigger）
+### 2.1 表格總覽（65 張表、4 個檢視表、22 個 trigger）
 
 「開始使用」是指哪個階段開始寫入或讀取（ROADMAP）；表在 0001 一次建好。之後的遷移另外加的：0003 的 `submission_custom_prompts`
 與 3 個 trigger（英文作文自訂題目，docs/design/custom-essay.md §3；0002 的手寫照片暫存表 `submission_photo_temp` 見遷移檔頭）；
 0004 的學習助手四張表 `assist_cases`、`assist_turns`、`assist_photos`、`assist_reports`（docs/design/learning-assistant.md §4.6；§3.7）；
 0005 的作文範文 `exemplar_sets`（docs/design/model-essays.md §6.1；§3.7）；
-0006 的家教進度 `tutor_records`（docs/design/tutor.md §8；§3.7）。
+0006 的家教進度 `tutor_records`（docs/design/tutor.md §8；§3.7）；
+0007 的基礎能力進度 `foundation_skills`、`foundation_sync`（docs/design/foundation.md §13.3；§3.7）。
 
 | 群組 | 表 | 開始使用 | 一句話 |
 |---|---|---|---|
@@ -110,6 +111,8 @@
 | | `assist_reports` | 學習助手（0004） | 學習報告（一版一列） |
 | | `exemplar_sets` | 作文範文（0005） | 一組三個層級的 AI 範文與說明（一次產生一列） |
 | | `tutor_records` | AI 家教（0006） | 單元課、複習、計畫與偏好的同步紀錄（一筆進度一列；學生打開同步才有） |
+| | `foundation_skills` | 基礎能力（0007） | 同步過的進度，一個能力一列（學生按下「把進度存到帳號」才有） |
+| | `foundation_sync` | 基礎能力（0007） | 刪除過幾次（epoch）與偏好，一個使用者一列 |
 | 稽核維運 | `admin_audit` | Phase 2 | 管理稽核 |
 | | `ops_events` | Phase 2 | 告警與維運事件 |
 | | `deletion_log` | Phase 2 | 刪除證明 |
@@ -131,7 +134,7 @@ vocab_entries ◄─ vocab_forms、vocab_senses、vocab_relations、vocab_exampl
 
 users ◄─ consents、user_prefs、user_notices、practice_sessions、attempts、user_group_seen、srs_cards、srs_reviews、
          user_skill_daily、score_predictions、user_ability、submissions、submission_photos、gradings、chat_threads、
-         submission_custom_prompts、assist_cases、assist_turns、assist_photos、assist_reports、exemplar_sets、tutor_records（CASCADE）
+         submission_custom_prompts、assist_cases、assist_turns、assist_photos、assist_reports、exemplar_sets、tutor_records、foundation_skills、foundation_sync（CASCADE）
 users ◄─ ai_ops、item_reports（SET NULL）
 assist_cases ◄─ assist_turns、assist_photos（CASCADE）；ai_ops.ref_id ─ assist_turns.id／assist_reports.id／exemplar_sets.id（不設外鍵）
 submissions ◄─ submission_photos、gradings、submission_custom_prompts（CASCADE）；submissions.revision_of ─► submissions（SET NULL）
@@ -1624,6 +1627,36 @@ Anthropic 未成年人指引要求的監控與回報（04 文件 §7.5）：AI �
 | `expires_at` | `INTEGER NOT NULL` | at_ms + 保存天數（別的裝置重送舊紀錄不會延長） |
 
 表層約束：`UNIQUE (user_id, kind, key)`　索引：`idx_tutor_records_expire (expires_at)`　選項：`STRICT`
+
+#### `foundation_skills`、`foundation_sync`（基礎能力進度）
+
+基礎能力的進度平常只在學生的瀏覽器；學生按下「把進度存到帳號」後才寫這兩張表（遷移 0007；docs/design/foundation.md §13.3）。內容只有代號、對錯、提示次數與日期，不存題目文字，也沒有學生打的字（寫入前用共用的 `cleanRow` 重新組過）。
+
+- 使用者資料：`user_id ON DELETE CASCADE`、每一句查詢都帶 `user_id`（IDOR）；`GET /api/me/export` 多 `foundation`。內容不進日誌、`ops_events` 與後台。
+- 合併：伺服器和瀏覽器用同一支 `mergeProgress`。讀出來合併後用 `rev` 條件更新，同時又檢查 `epoch`；沒寫進去就重讀，最多重試 3 次。內容沒變就不寫，重送不會延長保存。
+- 刪除：`epoch` 加 1、偏好清空、能力列刪光；帶舊 `epoch` 的上傳回 409，那台裝置清掉自己的。`epoch` 留到刪帳號。
+- 保存：能力與偏好都是最後一次更新後 400 天；清理接在 housekeeping，每次最多 200 列；失敗寫 `ops_events`（`foundation_purge_failed`，一天最多一筆）。
+- 一個帳號最多 400 個能力（`FOUNDATION_SYNC_LIMITS.maxRows`）。
+
+| `foundation_skills` 欄位 | 型別與約束 | 說明 |
+|---|---|---|
+| `user_id` | `INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE` | 使用者 |
+| `skill_id` | `TEXT NOT NULL CHECK (length(skill_id) BETWEEN 5 AND 32)` | `f.{學科}.{短名}` |
+| `row_json` | `TEXT NOT NULL CHECK (json_valid(row_json) AND length(row_json) <= 8192)` | ProgressRow：狀態、最近 16 次作答、做過的固定題 |
+| `rev` | `INTEGER NOT NULL DEFAULT 1` | 每寫一次加 1 |
+| `updated_at` | `INTEGER NOT NULL DEFAULT (unixepoch())` | 伺服器收到的時間 |
+| `expires_at` | `INTEGER NOT NULL` | updated_at + 400 天 |
+
+表層約束：`PRIMARY KEY (user_id, skill_id)`　索引：`idx_foundation_skills_expire (expires_at)`　選項：`STRICT, WITHOUT ROWID`
+
+| `foundation_sync` 欄位 | 型別與約束 | 說明 |
+|---|---|---|
+| `user_id` | `INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE` | 使用者 |
+| `epoch` | `INTEGER NOT NULL DEFAULT 1` | 刪除全部的次數＋1 |
+| `prefs_json` | `TEXT CHECK (prefs_json IS NULL OR (json_valid(prefs_json) AND length(prefs_json) <= 1024))` | 選的科目、每天分鐘數、自己指定的能力 |
+| `updated_at` | `INTEGER NOT NULL DEFAULT (unixepoch())` | 偏好最後一次更新，或刪除全部的時間 |
+
+索引：`idx_foundation_sync_prefs (updated_at) WHERE prefs_json IS NOT NULL`　選項：`STRICT`
 
 ### 3.8 稽核、維運、刪除證明
 

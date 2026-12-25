@@ -1,0 +1,1775 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.reference",
+ "version": 1,
+ "goal": "說出 it、they、this 這類字在文章裡指的是誰或什麼",
+ "used_in": "閱讀題常直接問某個字指什麼；指錯了，整段的意思就會跟著錯。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "文章為了不重複，第二次提到同一個人或東西，就會換成 he、it、they、this。讀的時候，腦中要**隨時把它換回來**。如果只是滑過去，讀到後面就不知道現在在說誰了。"
+  },
+  {
+   "t": "table",
+   "caption": "先用形式刪掉不可能的",
+   "head": [
+    "看到",
+    "往前找"
+   ],
+   "rows": [
+    [
+     "he / she / him / her",
+     "一個男生或女生"
+    ],
+    [
+     "it / its",
+     "一個東西，或前面說的一件事"
+    ],
+    [
+     "they / them / their",
+     "兩個以上的人或東西"
+    ],
+    [
+     "this / that",
+     "常常是前面**一整件事**"
+    ],
+    [
+     "one / ones",
+     "同一類的另一個，不是同一個"
+    ],
+    [
+     "the former / the latter",
+     "前面提到的第一個／第二個"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "步驟有三個：先看它是單數還是複數，往前一兩句找出**候選的名詞**；再看這一句說它做了什麼，刪掉不合理的；最後把選的名詞**放回去讀一次**。讀得通才算。"
+  },
+  {
+   "t": "think",
+   "q": "The dogs chased the cats until they climbed a tree. they 是狗還是貓？",
+   "a": "兩個都是複數，光看形式分不出來，要看意思：爬到樹上躲起來的是被追的**貓**。所以不能只選離得最近、或最前面的那一個。"
+  },
+  {
+   "t": "text",
+   "md": "作者也會用**另一個名詞**代替。前面說 Taipei 101，後面說 the building；前面說 a robot，後面說 the machine。看到 the 加一個名詞，就問：前面是不是已經說過？這些字把句子一句一句接起來，也是排句子順序時最好用的線索。"
+  },
+  {
+   "t": "text",
+   "md": "this 特別容易錯。He forgot his mother’s birthday. **This** made her sad. 這裡的 This 不是 birthday，是「他忘了生日」這整件事。遇到 this 和 that，先問「什麼**事**」，再問「什麼東西」。"
+  }
+ ],
+ "example": {
+  "problem": "讀短文，回答：最後一句的 **them** 指什麼？",
+  "passage": "bees",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "them 是複數，往前找複數的名詞：bees、flowers、farmers",
+    "why": "先用形式找候選。"
+   },
+   {
+    "do": "看這一句：farmers put wooden boxes … for **them** to live in，住在箱子裡的是誰",
+    "why": "農夫不會住在小木箱裡，花也不會。"
+   },
+   {
+    "do": "換回去讀：for **the bees** to live in，讀得通",
+    "why": "前一句也一直在說蜜蜂的好處。"
+   }
+  ],
+  "answer": "the bees",
+  "check": "整段的主角是蜜蜂，them 指蜜蜂，前後一致。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：My aunt gave Leo a kite. **It** has a long red tail."
+   },
+   {
+    "do": "It 是單數、不是人，候選只有一個東西"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "My aunt gave Leo a kite. **It** has a long red tail.\n\n**It** 指什麼？",
+   "lang": "en",
+   "hints": [
+    "It 代替人還是東西？",
+    "往前一句找一個東西。",
+    "什麼東西會有一條長長的紅尾巴？"
+   ],
+   "steps": [
+    {
+     "do": "前一句的東西只有一個",
+     "why": "人不用 It。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "換回去讀：**a kite** has a long red tail",
+     "why": "讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "Leo",
+     "note": "Leo 是人，不用 It。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "my aunt",
+     "note": "阿姨是人，不用 It。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "a tail",
+     "note": "尾巴是它身上有的東西，不是它自己。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "a kite",
+     "note": "一個東西，而且風箏有長尾巴。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "看到 they，就選離它最近的複數名詞",
+   "where": "最近的不一定對；還要看它做了什麼",
+   "right": "列出候選，再用意思刪掉",
+   "mistake": "misread"
+  },
+  {
+   "wrong": "He lost the game. This surprised us. 以為 This 是 the game",
+   "where": "This 指的是「他輸了」這整件事",
+   "right": "看到 this，先問「什麼事」",
+   "mistake": "misread"
+  }
+ ],
+ "recall": "先看單複數找候選，再看它做了什麼，最後換回去讀一次；this 常指一整件事。",
+ "passages": {
+  "bees": {
+   "md": "Bees are small, but they do a big job. When they fly from flower to flower to look for food, they help plants make seeds and fruit. Some farmers know how useful the bees are. In spring, these farmers put wooden boxes near their fruit trees for them to live in.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "library": {
+   "md": "Mr. Wu used to drive a bus in the city. When he stopped working, he bought an old one and filled it with books. Now he drives it to villages in the mountains, where there are no libraries. The children there wait for him every Saturday. They can keep a book for two weeks, and he never asks for money. “The villages gave me a quiet place to live,” he says. “This is my way to thank them.”",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "sleep": {
+   "md": "Two groups of students learned the same list of forty words. The first group studied in the morning and took a test that night. The second group studied at night, slept, and took the test the next morning. The latter remembered more words. The teachers who planned the study were not surprised. They already knew that the brain keeps working during sleep. It goes over what we have learned and puts it in order. That is why staying up all night before a test is a bad idea.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  },
+  "paper": {
+   "md": "In the past, people in the village made paper by hand from the bark of a small tree. The work was slow. A family could make only two hundred sheets a day. When factories began to sell cheap paper, most families gave it up. Mrs. Kao’s did not. She believed that machines could never make paper as strong as hers. Forty years later, artists from other countries write to her because the kind they need cannot be found in stores. Her grandson answers their letters. Last month, he also began to learn the skill himself. This gives her more joy than the money does.",
+   "lang": "en",
+   "credit": "本站自編短文，人物與數字為假設情境。"
+  }
+ },
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "第二句的 **one** 指什麼？",
+   "lang": "en",
+   "passage": "library",
+   "hints": [
+    "one 代替前面說過的同一類東西。",
+    "他以前開什麼？",
+    "後面說裝滿了書，又說他開著它。"
+   ],
+   "steps": [
+    {
+     "do": "第一句說他以前開 a bus",
+     "why": "one 說的是同一類的另一臺。"
+    },
+    {
+     "do": "換回去：he bought an old **bus**",
+     "why": "後面的 drives it 也接得上。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "book",
+     "note": "書是後來放進去的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "city",
+     "note": "不可能買一座舊城市。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "bus",
+     "note": "同一類的另一臺：他買了一臺舊巴士。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "library",
+     "note": "第二句還沒有提到圖書館。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "第四句的 **him** 指誰？",
+   "lang": "en",
+   "passage": "library",
+   "hints": [
+    "him 是一個男生。",
+    "孩子們每個星期六等誰？",
+    "整段的主角是誰？"
+   ],
+   "steps": [
+    {
+     "do": "前一句說他把書開到山上的村子",
+     "why": "主角一直是同一個人。"
+    },
+    {
+     "do": "孩子等的是 **Mr. Wu**",
+     "why": "him 是單數男生。",
+     "skill": "f.en.pronouns"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "the children",
+     "note": "他們是等的人，而且是複數。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "a bus driver from the city",
+     "note": "文章沒有另一位司機。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "the oldest child",
+     "note": "沒有提到這個孩子。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "Mr. Wu",
+     "note": "開車送書來的人。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "第二句 “they help plants make seeds and fruit” 的 **they** 指什麼？",
+   "lang": "en",
+   "passage": "bees",
+   "hints": [
+    "找出這一句前半的 they 在做什麼。",
+    "飛來飛去找食物的是誰？",
+    "同一句裡的兩個 they 指同一種動物。"
+   ],
+   "steps": [
+    {
+     "do": "前半句：they fly from flower to flower",
+     "why": "會飛的候選只有一個。"
+    },
+    {
+     "do": "所以 they 是 **bees**",
+     "why": "第一句也用 they 指牠們。"
+    }
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "flowers",
+     "note": "花不會飛。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "bees",
+     "note": "從一朵花飛到另一朵花的是蜜蜂。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "plants",
+     "note": "植物是被幫忙的一方。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "farmers",
+     "note": "農夫到第三句才出現。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "Emma washed the apples and put **them** in a bowl.\n\n**them** 指什麼？",
+   "lang": "en",
+   "hints": [
+    "them 是複數。",
+    "Emma 洗了什麼？",
+    "把什麼放進碗裡？"
+   ],
+   "steps": [
+    {
+     "do": "複數的東西只有一個",
+     "why": "先看形式。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "換回去：put **the apples** in a bowl",
+     "why": "讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "the apples",
+     "note": "洗好放進碗裡的東西，複數。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "the bowls",
+     "note": "句中只有一個碗，而且是用來裝的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Emma",
+     "note": "Emma 是一個人，不用 them。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "her hands",
+     "note": "句中沒有提到手。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "whole-idea",
+   "stem": "It rained on our school trip. **This** made everyone sad.\n\n**This** 指什麼？",
+   "hints": [
+    "This 可以指一整件事。",
+    "什麼事讓大家難過？",
+    "把前一句整句放進去讀讀看。"
+   ],
+   "steps": [
+    {
+     "do": "前一句說的是一件事",
+     "why": "不是一個東西。"
+    },
+    {
+     "do": "讓大家難過的是**學校旅行那天下雨**",
+     "why": "This 指整句。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "學校",
+     "note": "讓人難過的不是學校。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "旅行",
+     "note": "旅行原本是開心的事。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "學校旅行那天下雨",
+     "note": "讓大家難過的是前面整件事。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "大家",
+     "note": "大家是難過的人。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "The man gave the woman her umbrella because **she** had left it on the bus.\n\n把傘忘在公車上的是誰？",
+   "lang": "en",
+   "hints": [
+    "she 是男生還是女生？",
+    "句中只有一個女生。",
+    "傘是誰的？看 her umbrella。"
+   ],
+   "steps": [
+    {
+     "do": "she 是女生",
+     "why": "先看形式。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "句中的女生只有 **the woman**",
+     "why": "her umbrella 也支持。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "the man",
+     "note": "she 不指男生。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "the woman",
+     "note": "she 是女生，傘也是她的。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "the bus driver",
+     "note": "句中沒有提到司機。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "the man’s sister",
+     "note": "句中沒有提到。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "最後一句的 **them** 指什麼？",
+   "lang": "en",
+   "passage": "library",
+   "hints": [
+    "他想謝謝誰？",
+    "看引號裡的前半段。",
+    "誰給了他一個安靜的住處？"
+   ],
+   "steps": [
+    {
+     "do": "The villages gave me a quiet place：對他好的是它們",
+     "why": "有恩才要道謝。"
+    },
+    {
+     "do": "所以 them 是 **the villages**",
+     "why": "複數，也相符。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the books",
+     "note": "書不需要道謝。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "the libraries",
+     "note": "那些地方沒有圖書館。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "the two weeks",
+     "note": "這是借書的時間。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "the villages",
+     "note": "前一句說村子給了他安靜的住處，所以要謝謝它們。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "最後一句的 **This** 指什麼？",
+   "passage": "library",
+   "hints": [
+    "This is my way to thank them：This 是一種做法。",
+    "他為孩子做了什麼？",
+    "看 Now he drives 以後說的事。"
+   ],
+   "steps": [
+    {
+     "do": "This 後面說是「道謝的方法」",
+     "why": "要找他做的事。"
+    },
+    {
+     "do": "整段說的是**開車送書給孩子，不收錢**",
+     "why": "指前面一整件事。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "開車送書給孩子，不收錢",
+     "note": "這是他道謝的方法。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "住在山上的村子裡",
+     "note": "這是他得到的，不是他的道謝。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "以前開公車的工作",
+     "note": "這是退休前的事。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "請孩子付錢借書",
+     "note": "文章說他從不收錢。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "第四句的 **The latter** 指誰？",
+   "passage": "sleep",
+   "hints": [
+    "latter 是「後者」。",
+    "前面介紹了兩組，順序是什麼？",
+    "第二個介紹的那一組做了什麼？"
+   ],
+   "steps": [
+    {
+     "do": "先說 The first group，再說 The second group",
+     "why": "看出現的順序。"
+    },
+    {
+     "do": "後者是**晚上讀、睡一覺再考的那一組**",
+     "why": "也合理：下文在說睡眠有幫助。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "早上讀、當晚考的那一組",
+     "note": "這是 the former，第一個提到的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "設計研究的老師",
+     "note": "老師到下一句才出現。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "晚上讀、睡一覺再考的那一組",
+     "note": "第二個提到的一組。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "兩組學生",
+     "note": "latter 只指其中後面那一個。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "“**It** goes over what we have learned” 的 It 指什麼？",
+   "lang": "en",
+   "passage": "sleep",
+   "hints": [
+    "誰會「複習」學過的東西？",
+    "看前一句的主詞。",
+    "前一句說它在睡覺時還繼續工作。"
+   ],
+   "steps": [
+    {
+     "do": "前一句：the brain keeps working during sleep",
+     "why": "它在工作，這一句說它做什麼。"
+    },
+    {
+     "do": "換回去：**the brain** goes over what we have learned",
+     "why": "讀得通。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "sleep",
+     "note": "睡眠是大腦工作的時候，不是做事的那一個。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "a test",
+     "note": "考試不會整理我們學的東西。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "the study",
+     "note": "研究不會複習我們學過的。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "the brain",
+     "note": "前一句說大腦在睡覺時還在工作。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 11,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "“puts **it** in order” 的 it 指什麼？",
+   "lang": "en",
+   "passage": "sleep",
+   "hints": [
+    "大腦把什麼整理好？",
+    "看同一句的前半：goes over 後面接了什麼？",
+    "同一句裡的 It 和 it 不一定指同一個。"
+   ],
+   "steps": [
+    {
+     "do": "It 是做事的一方，it 是被整理的一方",
+     "why": "一前一後，角色不同。"
+    },
+    {
+     "do": "被整理的是 **what we have learned**",
+     "why": "就在 goes over 的後面。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the brain",
+     "note": "大腦是做整理的一方。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "what we have learned",
+     "note": "大腦整理的是學過的東西。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "sleep",
+     "note": "大腦不會把睡眠排順序。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "a bad idea",
+     "note": "這是下一句才說的。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "**They** already knew that … 的 They 指誰？",
+   "lang": "en",
+   "passage": "sleep",
+   "hints": [
+    "They 是複數，看前一句的主詞。",
+    "誰「不驚訝」？",
+    "不驚訝，是因為早就知道。"
+   ],
+   "steps": [
+    {
+     "do": "前一句：The teachers … were not surprised",
+     "why": "接著說原因。"
+    },
+    {
+     "do": "早就知道的是 **the teachers**",
+     "why": "前後因果接得起來。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the teachers",
+     "note": "前一句說老師不驚訝，因為早就知道。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "the students in the first group",
+     "note": "他們是參加測驗的人，沒有說他們知道原因。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "the students in the second group",
+     "note": "同樣沒有說他們知道。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "the forty words",
+     "note": "字不會知道事情。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "who-what",
+   "stem": "The large dogs in the park often play with the small ones, but **they** are careful not to hurt them.\n\n**they** 指什麼？",
+   "lang": "en",
+   "hints": [
+    "they 和 them 指的是不同的兩方。",
+    "誰比較可能弄傷誰？",
+    "需要小心的是體型大的還是小的？"
+   ],
+   "steps": [
+    {
+     "do": "they 小心，them 可能受傷",
+     "why": "分出兩方。"
+    },
+    {
+     "do": "會弄傷別人的是 **the large dogs**",
+     "why": "換回去讀得通。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "the small dogs",
+     "note": "小狗是可能受傷的一方，是後面的 them。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "the parks",
+     "note": "句中只有一座公園。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "the people in the park",
+     "note": "句中沒有提到人。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "the large dogs",
+     "note": "小心不弄傷別人的是大狗。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "whole-idea",
+   "stem": "Mia practiced the piano for three hours every day, and she won first prize. **That** did not surprise her teacher.\n\n**That** 指什麼？",
+   "hints": [
+    "That 指的是一個東西，還是一件事？",
+    "什麼事可能讓人驚訝，但老師不驚訝？",
+    "看前一句最後發生了什麼。"
+   ],
+   "steps": [
+    {
+     "do": "前一句的結果是得獎",
+     "why": "苦練是原因。"
+    },
+    {
+     "do": "老師不驚訝的是 **Mia 得到第一名**",
+     "why": "因為老師知道她有多努力。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "Mia 得到第一名",
+     "note": "每天苦練，得獎不令人驚訝。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Mia 的老師",
+     "note": "老師是「不驚訝」的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "鋼琴",
+     "note": "樂器本身不會讓人驚訝。",
+     "mistake": "logic"
+    },
+    {
+     "key": "D",
+     "text": "三個小時很長",
+     "note": "老師不驚訝的是結果。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 15,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "next-sentence",
+   "stem": "My grandfather has two old cameras. ______\n\n哪一句最能接在後面？",
+   "lang": "en",
+   "hints": [
+    "前一句說有幾臺？",
+    "後一句的代名詞要對得上數量和人。",
+    "兩個東西，一個一個說，用哪一對字？"
+   ],
+   "steps": [
+    {
+     "do": "相機有兩臺，單數的 it 不行",
+     "why": "數量要相符。"
+    },
+    {
+     "do": "一個一個說：**One was made in 1950, and the other still works.**",
+     "why": "兩臺剛好用 one … the other。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "He bought it when he was twenty.",
+     "note": "it 是單數，前面有兩臺。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "B",
+     "text": "She keeps them in a box.",
+     "note": "前面沒有女生可以指。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "C",
+     "text": "One was made in 1950, and the other still works.",
+     "note": "One 和 the other 正好說兩臺。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Some of them are blue, and others are red.",
+     "note": "some 和 others 都是複數，兩臺不夠分。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "next-sentence",
+   "stem": "Many visitors leave their trash on the beach. ______\n\n哪一句最能接在後面？",
+   "lang": "en",
+   "hints": [
+    "看每一句開頭的字，它要指回前面。",
+    "前一句說的是好事還是壞事？",
+    "哪一個開頭可以把前一句整件事包起來？"
+   ],
+   "steps": [
+    {
+     "do": "前一句：遊客亂丟垃圾，是一個問題",
+     "why": "the 或 this 加名詞可以指整件事。"
+    },
+    {
+     "do": "所以接 **This problem is getting worse every summer.**",
+     "why": "其他開頭都找不到對象。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "These animals come out at night.",
+     "note": "前面沒有提到動物。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "This problem is getting worse every summer.",
+     "note": "This problem 指前一句說的整件事。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "He picks up two bags a day.",
+     "note": "前面沒有一個男生可以指。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "D",
+     "text": "The latter is more expensive.",
+     "note": "前面沒有提到兩個東西。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 17,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "“most families gave **it** up” 的 it 指什麼？",
+   "lang": "en",
+   "passage": "paper",
+   "hints": [
+    "工廠開始賣便宜的紙以後，村裡的人家不再做什麼？",
+    "it 可以指前面說的一件工作。",
+    "第一句說以前大家靠手做什麼？"
+   ],
+   "steps": [
+    {
+     "do": "便宜的紙出現，手工的工作就難維持",
+     "why": "原因和結果。",
+     "skill": "f.en.conjunctions"
+    },
+    {
+     "do": "放棄的是 **making paper by hand**",
+     "why": "指第一、二句說的那份工作。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "the small tree",
+     "note": "他們放棄的是一種工作，不是樹。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "making paper by hand",
+     "note": "工廠的紙便宜，多數人家就不再做了。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "cheap paper",
+     "note": "便宜的紙是工廠賣的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "the village",
+     "note": "沒有說他們搬走。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 18,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "“as strong as **hers**” 的 hers 等於什麼？",
+   "lang": "en",
+   "passage": "paper",
+   "hints": [
+    "hers 是「她的什麼」？",
+    "句中在比兩種什麼東西？",
+    "看 as … as 前面的名詞。"
+   ],
+   "steps": [
+    {
+     "do": "as strong as 比的是紙",
+     "why": "同類才能比。",
+     "skill": "f.en.comparison"
+    },
+    {
+     "do": "hers 代替 **her paper**",
+     "why": "後面不再重複名詞。",
+     "skill": "f.en.pronouns"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "her family",
+     "note": "比的是紙，不是家人。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "her machine",
+     "note": "她不用機器，用手做。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "her paper",
+     "note": "機器做的紙和她做的紙相比。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "her belief",
+     "note": "「相信」不能和紙比強度。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 19,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "“the **kind** they need” 指的是哪一種東西？",
+   "passage": "paper",
+   "hints": [
+    "kind 前面說過什麼東西？",
+    "藝術家為什麼寫信給她，而不去店裡買？",
+    "前一句說她的紙有什麼特點？"
+   ],
+   "steps": [
+    {
+     "do": "店裡買不到，要向她買",
+     "why": "所以不是工廠的紙。"
+    },
+    {
+     "do": "她的紙特別堅韌，所以是**像 Mrs. Kao 做的那種堅韌的手工紙**",
+     "why": "kind 代替 kind of paper。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "像 Mrs. Kao 做的那種堅韌的手工紙",
+     "note": "藝術家寫信給她，因為店裡買不到。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "工廠做的便宜的紙",
+     "note": "這種店裡就買得到。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "其他國家的書",
+     "note": "沒有提到書。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "一種小樹的種子",
+     "note": "藝術家要的是紙。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 20,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "“Her grandson answers **their** letters” 的 their 指誰的？",
+   "lang": "en",
+   "passage": "paper",
+   "hints": [
+    "誰寫信？",
+    "看前一句：write to her 的主詞是誰？",
+    "their 是複數。"
+   ],
+   "steps": [
+    {
+     "do": "前一句：artists from other countries write to her",
+     "why": "寫信的人。"
+    },
+    {
+     "do": "所以是 **the artists’** letters",
+     "why": "複數，也相符。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "the factories’",
+     "note": "工廠沒有寫信。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "B",
+     "text": "the villagers’",
+     "note": "村民沒有寫信給她。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "Mrs. Kao’s",
+     "note": "她是一個人，而且是收信的人。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "D",
+     "text": "the artists’",
+     "note": "寫信來的是其他國家的藝術家。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 21,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "最後一句的 **This** 指什麼？",
+   "passage": "paper",
+   "hints": [
+    "This 指一整件事。",
+    "這件事和「錢」是兩回事。",
+    "前一句說孫子上個月開始做什麼？"
+   ],
+   "steps": [
+    {
+     "do": "than the money does：先排除錢",
+     "why": "兩個在比。"
+    },
+    {
+     "do": "緊接在前面的一句說**孫子開始學做紙**",
+     "why": "她相信這門手藝，所以特別高興。",
+     "skill": "f.en.inference"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "藝術家付錢給她",
+     "note": "後面說比錢更讓她開心，所以不是錢。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "工廠賣便宜的紙",
+     "note": "這不是讓她開心的事。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "孫子開始學做紙",
+     "note": "比錢更讓她開心的，是有人接著學。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "孫子幫她回信",
+     "note": "回信在更前面的一句；This 緊接的是他開始學。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 22,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "“Mrs. Kao’s did **not**.” 完整的意思是什麼？",
+   "passage": "paper",
+   "hints": [
+    "這一句省略了很多字，要從前一句補回來。",
+    "did not 後面接什麼動作？看前一句的動詞。",
+    "most families 和 Mrs. Kao’s 相反。"
+   ],
+   "steps": [
+    {
+     "do": "前一句：most families gave it up",
+     "why": "動作是「放棄」。"
+    },
+    {
+     "do": "補回來：**高太太家沒有放棄手工做紙**",
+     "why": "和大多數人家相反。"
+    }
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "高太太家沒有放棄手工做紙",
+     "note": "Mrs. Kao’s 等於她的家庭，did not 省略了 give it up。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "高太太家沒有做過紙",
+     "note": "後面說她做的紙很堅韌。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "高太太沒有家人",
+     "note": "她有孫子。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "高太太沒有買工廠的紙",
+     "note": "前一句說的是「放棄」，不是買。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 23,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "Dolphins and sharks may look alike, but they are quite different. The former breathe air and must come to the surface, while the latter get oxygen from water. If **they** stay under for too long, dolphins will die.\n\n最後一句的 **they** 指什麼？",
+   "lang": "en",
+   "hints": [
+    "they 不一定指前面，有時同一句的後面就會說出來。",
+    "待在水下太久會死的，是呼吸空氣的那一種。",
+    "the former 是第一個提到的。"
+   ],
+   "steps": [
+    {
+     "do": "the former breathe air：指第一個提到的動物",
+     "why": "前者。"
+    },
+    {
+     "do": "if 裡的 they 和後半句的主詞相同：**dolphins**",
+     "why": "意思也合理。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "sharks",
+     "note": "鯊魚從水中得到氧氣，不需要上來。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "dolphins",
+     "note": "這一句後半自己說出來了；需要呼吸空氣的也是牠們。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "dolphins and sharks",
+     "note": "第一句的 they 才指兩種動物；這裡只說會死的那一種。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "the surfaces",
+     "note": "stay under 的是動物。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 24,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "whole-idea",
+   "stem": "Some shops now give a discount to customers who bring their own cups. At first only a few people did **so**, but the number has grown quickly.\n\n**did so** 是做了什麼？",
+   "hints": [
+    "did so 代替一個動作。",
+    "這一句的主詞是 people，不是 shops。",
+    "前一句說客人要做什麼，才有折扣？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 people，找客人做的動作",
+     "why": "商店做的先刪掉。"
+    },
+    {
+     "do": "前一句：customers who bring their own cups，所以是**自己帶杯子去店裡**",
+     "why": "so 指這個動作。",
+     "skill": "f.en.relative"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "給客人折扣",
+     "note": "這是商店做的，不是人們做的。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "開一家新店",
+     "note": "沒有提到開店。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "買更多杯子",
+     "note": "重點是帶自己的杯子，不是買。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "自己帶杯子去店裡",
+     "note": "so 代替前面說的動作。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 25,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "next-sentence",
+   "stem": "Scientists put a small camera on the back of a penguin. ______\n\n哪一句最能接在後面？",
+   "lang": "en",
+   "hints": [
+    "裝相機是為了什麼？",
+    "後一句的字要能指回相機和企鵝。",
+    "有一句用另一個名詞代替 penguin。"
+   ],
+   "steps": [
+    {
+     "do": "It 指 a small camera，the bird 指 penguin",
+     "why": "兩個都找得到對象。"
+    },
+    {
+     "do": "所以是 **It recorded everything the bird saw under the water.**",
+     "why": "也說出裝相機的用處。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "They swim faster than people do.",
+     "note": "They 會變成說科學家或別的企鵝，和相機接不起來。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "Such books are popular with children.",
+     "note": "前面沒有提到書。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "It recorded everything the bird saw under the water.",
+     "note": "It 指相機，the bird 指企鵝。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "The other one was too heavy to carry.",
+     "note": "前面沒有提到兩個東西。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 26,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "When the young doctor met the old writer for the first time, he was already ill and could hardly speak. **He** asked for a pen instead and wrote down what hurt.\n\n**He** 最可能是誰？",
+   "lang": "en",
+   "hints": [
+    "句中有兩個男生，光看形式分不出來。",
+    "誰生病？誰幾乎不能說話？",
+    "寫下哪裡痛的，會是看病的人還是病人？"
+   ],
+   "steps": [
+    {
+     "do": "兩個候選：醫生、作家",
+     "why": "都是男生，要看意思。"
+    },
+    {
+     "do": "生病又寫下哪裡痛的，是 **the old writer**",
+     "why": "用做的事判斷。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the young doctor",
+     "note": "醫生不需要寫下自己哪裡痛。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "the old writer",
+     "note": "生病、不能說話、寫下哪裡痛的，是病人。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "another patient",
+     "note": "沒有提到別的病人。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "the doctor’s father",
+     "note": "沒有提到。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 27,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "who-what",
+   "stem": "The boys lost their ball, so **they** went home early.\n\n**they** 指誰？",
+   "lang": "en",
+   "hints": [
+    "they 是複數。",
+    "誰會「回家」？",
+    "弄丟球的是誰？"
+   ],
+   "steps": [
+    {
+     "do": "複數、會回家的人",
+     "why": "先看形式，再看意思。",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "do": "所以是 **the boys**",
+     "why": "換回去讀得通。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "the boys",
+     "note": "弄丟球、提早回家的人。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "the balls",
+     "note": "只有一顆球，而且球不會回家。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "their parents",
+     "note": "沒有提到父母。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "D",
+     "text": "the other team",
+     "note": "沒有提到另一隊。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 28,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "whole-idea",
+   "stem": "The factory closed in May. **That** was the reason why many families left the town.\n\n**That** 指什麼？",
+   "hints": [
+    "That 後面說「是……的原因」。",
+    "什麼事會讓很多家庭離開？",
+    "把前一句整句放進去讀。"
+   ],
+   "steps": [
+    {
+     "do": "原因是一件事",
+     "why": "不是一個東西。"
+    },
+    {
+     "do": "前一句說的是**工廠關閉**",
+     "why": "That 指整句。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "五月",
+     "note": "月份不是離開的原因。",
+     "mistake": "logic"
+    },
+    {
+     "key": "B",
+     "text": "很多家庭",
+     "note": "他們是離開的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "小鎮",
+     "note": "小鎮是他們離開的地方。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "工廠關閉",
+     "note": "關閉是很多家庭離開的原因。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 29,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "who-what",
+   "stem": "Teachers told the students that **their** art would hang in the city hall, and the young painters cheered.\n\n**their** 指誰的？",
+   "lang": "en",
+   "hints": [
+    "兩個複數的候選：老師、學生。",
+    "後半句說誰歡呼？",
+    "the young painters 是前面哪一群人的另一種說法？"
+   ],
+   "steps": [
+    {
+     "do": "the young painters 換了說法指同一群人",
+     "why": "另一個名詞代替。"
+    },
+    {
+     "do": "他們是學生，所以是 **the students’** art",
+     "why": "前後一致。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "the students’",
+     "note": "歡呼的 the young painters 就是學生。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "the teachers’",
+     "note": "歡呼的是 young painters，所以不是老師的畫。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "the city’s",
+     "note": "市政廳是掛畫的地方，而且 the city 是單數。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "D",
+     "text": "famous painters’",
+     "note": "沒有提到有名的畫家。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 30,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "next-sentence",
+   "stem": "A man left one million dollars to a small library. ______\n\n哪一句最能接在後面？",
+   "lang": "en",
+   "hints": [
+    "後一句的每個字都要能指回前面。",
+    "一百萬元可以換成哪一個名詞？",
+    "there 指哪裡？"
+   ],
+   "steps": [
+    {
+     "do": "一百萬元是留給圖書館的禮物",
+     "why": "換一個名詞說。"
+    },
+    {
+     "do": "所以是 **The gift surprised everyone who worked there.**",
+     "why": "兩個字都找得到對象。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "The books were written by them.",
+     "note": "them 找不到對象。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "B",
+     "text": "She thanked him for the ride.",
+     "note": "前面沒有女生，也沒有提到搭車。",
+     "mistake": "not_stated"
+    },
+    {
+     "key": "C",
+     "text": "The gift surprised everyone who worked there.",
+     "note": "The gift 指前一句那筆錢，there 指圖書館。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "Both of them were closed.",
+     "note": "前面只提到一間圖書館。",
+     "mistake": "logic"
+    }
+   ],
+   "answer": "C"
+  }
+ ],
+ "families": [],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "a19559ef7695b3f7"
+ }
+}

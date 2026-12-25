@@ -1,0 +1,24 @@
+{
+  "schema": "gsat-foundation-map/v1",
+  "subject": "common",
+  "name": "讀題與讀資料",
+  "groups": [
+    { "name": "讀題", "skills": [
+      {"id": "f.common.stem", "name": "找出題目問什麼、給了什麼", "stage": 1, "source": "fixed", "needs": [], "after": []}
+    ] },
+    { "name": "讀圖表", "skills": [
+      {"id": "f.common.read-table", "name": "讀表格：欄、列與單位", "stage": 1, "source": "fixed", "needs": [], "after": []},
+      {"id": "f.common.read-chart", "name": "讀折線圖、長條圖與圓餅圖", "stage": 1, "source": "fixed", "needs": [], "after": ["f.common.read-table"]},
+      {"id": "f.common.variables", "name": "變因、對照與公平的比較", "stage": 2, "source": "fixed", "needs": [], "after": ["f.common.read-table"]}
+    ] },
+    { "name": "讀文字資料", "skills": [
+      {"id": "f.common.source-who", "name": "資料是誰說的、什麼時候、站在哪裡", "stage": 2, "source": "fixed", "needs": [], "after": ["f.common.stem"]},
+      {"id": "f.common.claim-evidence", "name": "分辨事實、主張與推論", "stage": 2, "source": "fixed", "needs": [], "after": ["f.common.stem"]},
+      {"id": "f.common.cause-change", "name": "原因、結果與改變", "stage": 2, "source": "fixed", "needs": [], "after": ["f.common.claim-evidence"]}
+    ] }
+  ],
+  "routes": [
+    {"name": "讀題與讀資料", "kind": "sample", "optional": false, "stations": ["f.common.stem", "f.common.read-chart"], "next_units": ["so/his01", "so/geo01"]},
+    {"name": "實驗與推理", "kind": "sample", "optional": false, "stations": ["f.common.claim-evidence", "f.common.variables"], "next_units": ["ns/inquiry"]}
+  ]
+}

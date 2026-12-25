@@ -433,3 +433,21 @@ describe('AI 家教的兩個開關（AI_TUTOR、TUTOR_SYNC；docs/design/tutor.m
     expect(await me(mixed, insertUser(mixed.DB, { role: 'admin', aiStatus: 'approved' }))).toMatchObject({ chat_preview: true, tutor_preview: true });
   });
 });
+
+describe('基礎能力進度同步的開關（FOUNDATION_SYNC；docs/design/foundation.md §13.3）', () => {
+  it('/api/features：只有 on 時多 foundationSync；off 與 admin 逐字相同；不看 AI', async () => {
+    const off = await features(aiEnv());
+    expect((await features(aiEnv({ FOUNDATION_SYNC: 'admin' }))).text).toBe(off.text);
+    expect((await features(aiEnv({ FOUNDATION_SYNC: 'on' }))).body).toEqual({ ...off.body, foundationSync: true });
+    const { ANTHROPIC_API_KEY: _k, ...noKey } = aiEnv({ FOUNDATION_SYNC: 'on' });
+    expect((await features(noKey as TestEnv)).body).toMatchObject({ ai: false, foundationSync: true });
+  });
+
+  it('/api/me：admin 模式只有管理員有 foundation_sync_preview', async () => {
+    const env = aiEnv({ FOUNDATION_SYNC: 'admin' });
+    expect(await me(env, insertUser(env.DB, { role: 'admin', aiStatus: 'approved' }))).toMatchObject({ foundation_sync_preview: true });
+    const others = [await me(env, insertUser(env.DB, { aiStatus: 'none' }))];
+    for (const e of [aiEnv(), aiEnv({ FOUNDATION_SYNC: 'on' })]) others.push(await me(e, insertUser(e.DB, { role: 'admin', aiStatus: 'approved' })));
+    for (const body of others) expect(body).not.toHaveProperty('foundation_sync_preview');
+  });
+});

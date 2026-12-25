@@ -1,0 +1,41 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "ionization",
+  "rev": 1,
+  "note": "前 20 號元素的游離能（kJ/mol，由小到大依序是第一、第二……），四捨五入到整數，最多列七個。由電子伏特換算（1 eV = 96.485 kJ/mol），再和另一份表比對，最多差 0.5%。",
+  "rows": [
+    {"id": "h", "sym": "H", "name": "氫", "z": 1, "group": 1, "period": 1, "ie": [1312], "src": [0, 1]},
+    {"id": "he", "sym": "He", "name": "氦", "z": 2, "group": 18, "period": 1, "ie": [2372, 5251], "src": [0, 1]},
+    {"id": "li", "sym": "Li", "name": "鋰", "z": 3, "group": 1, "period": 2, "ie": [520, 7298, 11815], "src": [0, 1]},
+    {"id": "be", "sym": "Be", "name": "鈹", "z": 4, "group": 2, "period": 2, "ie": [900, 1757, 14849, 21007], "src": [0, 1]},
+    {"id": "b", "sym": "B", "name": "硼", "z": 5, "group": 13, "period": 2, "ie": [801, 2427, 3660, 25026, 32827], "src": [0, 1]},
+    {"id": "c", "sym": "C", "name": "碳", "z": 6, "group": 14, "period": 2, "ie": [1086, 2353, 4620, 6223, 37831, 47277], "src": [0, 1]},
+    {"id": "n", "sym": "N", "name": "氮", "z": 7, "group": 15, "period": 2, "ie": [1402, 2856, 4578, 7475, 9445, 53266, 64360], "src": [0, 1]},
+    {"id": "o", "sym": "O", "name": "氧", "z": 8, "group": 16, "period": 2, "ie": [1314, 3389, 5300, 7469, 10990, 13326, 71334], "src": [0, 1]},
+    {"id": "f", "sym": "F", "name": "氟", "z": 9, "group": 17, "period": 2, "ie": [1681, 3374, 6050, 8411, 11023, 15164, 17868], "src": [0, 1]},
+    {"id": "ne", "sym": "Ne", "name": "氖", "z": 10, "group": 18, "period": 2, "ie": [2081, 3952, 6119, 9377, 12181, 15238, 19999], "src": [0, 1]},
+    {"id": "na", "sym": "Na", "name": "鈉", "z": 11, "group": 1, "period": 3, "ie": [496, 4562, 6910, 9546, 13354, 16618, 20118], "src": [0, 1]},
+    {"id": "mg", "sym": "Mg", "name": "鎂", "z": 12, "group": 2, "period": 3, "ie": [738, 1451, 7733, 10543, 13636, 18020, 21711], "src": [0, 1]},
+    {"id": "al", "sym": "Al", "name": "鋁", "z": 13, "group": 13, "period": 3, "ie": [578, 1817, 2745, 11578, 14842, 18379, 23326], "src": [0, 1]},
+    {"id": "si", "sym": "Si", "name": "矽", "z": 14, "group": 14, "period": 3, "ie": [787, 1577, 3232, 4356, 16091, 19806, 23790], "src": [0, 1]},
+    {"id": "p", "sym": "P", "name": "磷", "z": 15, "group": 15, "period": 3, "ie": [1012, 1907, 2914, 4964, 6274, 21268, 25431], "src": [0, 1]},
+    {"id": "s", "sym": "S", "name": "硫", "z": 16, "group": 16, "period": 3, "ie": [1000, 2252, 3363, 4556, 7004, 8496, 27108], "src": [0, 1]},
+    {"id": "cl", "sym": "Cl", "name": "氯", "z": 17, "group": 17, "period": 3, "ie": [1251, 2298, 3840, 5137, 6530, 9353, 11019], "src": [0, 1]},
+    {"id": "ar", "sym": "Ar", "name": "氬", "z": 18, "group": 18, "period": 3, "ie": [1521, 2666, 3930, 5749, 7221, 8808, 12004], "src": [0, 1]},
+    {"id": "k", "sym": "K", "name": "鉀", "z": 19, "group": 1, "period": 4, "ie": [419, 3051, 4419, 5878, 7975, 9595, 11343], "src": [0, 1]},
+    {"id": "ca", "sym": "Ca", "name": "鈣", "z": 20, "group": 2, "period": 4, "ie": [590, 1145, 4912, 6491, 8138, 10496, 12274], "src": [0, 1]}
+  ],
+  "sources": [
+    {
+      "title": "NIST Atomic Spectra Database〈Ionization Energies〉",
+      "url": "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html",
+      "checked_at": "2026-12-25"
+    },
+    {
+      "title": "Wikipedia〈Molar ionization energies of the elements〉",
+      "url": "https://en.wikipedia.org/wiki/Molar_ionization_energies_of_the_elements",
+      "checked_at": "2026-12-25"
+    }
+  ],
+  "verification": {"author": "內容作者 基礎補寫", "solver": "內容審查 基礎重解乙", "solved_at": "2026-12-25", "open": [], "sha": "994cdb8e2720444f"}
+}

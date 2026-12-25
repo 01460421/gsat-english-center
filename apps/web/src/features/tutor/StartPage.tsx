@@ -1,5 +1,6 @@
 /** 幫我挑（docs/design/tutor.md §4.1）：選一科，5 個常考單元各做一題基礎題，推薦一個單元並寫出理由。 */
 import { isTutorSubject, TUTOR_SUBJECTS, type TutorCatalog, type TutorSubject } from '@gsat/shared';
+import { FOUNDATION_SUBJECT_LABELS, type FoundationSubject } from '@gsat/shared/foundation';
 import { use, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { btn } from '../../components/ui/buttons';
@@ -7,16 +8,16 @@ import { calloutCls } from '../../components/ui/Card';
 import { loadTutorCatalog } from '../../data/units';
 import { recordAnswers, resultOf, seenRefs } from './actions';
 import { useTutorAi } from './ai';
-import { entriesOf } from './catalog';
+import { beforeUnits, entriesOf } from './catalog';
 import { LoadBoundary } from './components/Boundary';
 import { Shell } from './components/Shell';
 import { SlotRunner, type Slot } from './components/SlotRunner';
 import { TutorText } from './components/TutorText';
-import { lessonPath, REVIEW_PATH, startPath, subjectPath } from './paths';
+import { FOUNDATION_PATH, lessonPath, REVIEW_PATH, startPath, subjectPath } from './paths';
 import { pickItem } from './pick';
 import { ClosedPage } from '../study/ClosedPage';
-import { lessonOpen } from '../study/open';
-import { probeUnits, recommendFromProbe, recommendFromRecords, type ProbeResult, type Recommendation } from './recommend';
+import { foundationOpen, lessonOpen } from '../study/open';
+import { basicsFirst, probeUnits, recommendFromProbe, recommendFromRecords, type ProbeResult, type Recommendation } from './recommend';
 import { useRecords } from './store';
 
 export default function StartPage() {
@@ -63,12 +64,14 @@ function Probe({ catalog, subject }: { catalog: TutorCatalog; subject: TutorSubj
   const results = useRef<ProbeResult[]>([]);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [rec, setRec] = useState<Recommendation | 'none' | null>(null);
+  const [basics, setBasics] = useState<FoundationSubject | null>(null);
   const label = TUTOR_SUBJECTS[subject].label;
   const units = probeUnits(entries, map);
 
   const begin = () => {
     results.current = [];
     setRec(null);
+    setBasics(null);
     setSlots(
       units.map((e) => ({
         key: `${e.subject}/${e.unit.code}`,
@@ -82,19 +85,38 @@ function Probe({ catalog, subject }: { catalog: TutorCatalog; subject: TutorSubj
       })),
     );
   };
-  if (slots && !rec) return <SlotRunner slots={slots} mode="check" lastLabel="看建議" askAi={askAi} onFinish={() => setRec(recommendFromProbe(results.current) ?? 'none')} />;
+  const finish = () => {
+    const best = recommendFromProbe(results.current);
+    const weak = basicsFirst(results.current);
+    if (foundationOpen()) setBasics(weak);
+    // 基礎能力還沒開放：先去這個單元的先備單元。
+    const before = weak && best && !foundationOpen() ? beforeUnits(catalog, best.entry)[0] : undefined;
+    setRec(best && before ? { entry: before, reason: `〈${best.entry.unit.name}〉會用到這個單元，先把它學起來比較快。`, note: null } : (best ?? 'none'));
+  };
+  if (slots && !rec) return <SlotRunner slots={slots} mode="check" lastLabel="看建議" askAi={askAi} onFinish={finish} />;
   const shown = rec && rec !== 'none' ? rec : rec === null ? known : null;
   return (
     <div className="space-y-5">
+      {basics && (
+        <section aria-labelledby="basics" className={calloutCls}>
+          <h2 id="basics" className="text-section font-bold">
+            先補基本功
+          </h2>
+          <p className="mt-1">這幾題需要的基本功還不穩，先補比較快。做幾題{FOUNDATION_SUBJECT_LABELS[basics]}的，就知道從哪裡開始。</p>
+          <Link to={`${FOUNDATION_PATH}/check/${basics}`} className={btn('primary', 'lg', 'mt-3')}>
+            先找基礎的起點
+          </Link>
+        </section>
+      )}
       {shown && (
-        <section aria-labelledby="rec" className={calloutCls}>
-          <p className="text-meta text-muted">建議先學</p>
+        <section aria-labelledby="rec" className={basics ? '' : calloutCls}>
+          <p className="text-meta text-muted">{basics ? '或是直接從這個單元開始' : '建議先學'}</p>
           <h2 id="rec" className="text-section font-bold">
             {shown.entry.unit.name}
           </h2>
           <p className="mt-1">{shown.reason}</p>
           {shown.note && <TutorText text={shown.note} className="mt-1" />}
-          <Link to={lessonPath(shown.entry.subject, shown.entry.unit.code)} className={btn('primary', 'lg', 'mt-3')}>
+          <Link to={lessonPath(shown.entry.subject, shown.entry.unit.code)} className={btn(basics ? 'secondary' : 'primary', 'lg', 'mt-3')}>
             開始這個單元
           </Link>
         </section>

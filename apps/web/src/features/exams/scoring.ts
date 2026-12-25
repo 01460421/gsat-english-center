@@ -251,3 +251,9 @@ export function scoreOpenAnswer(key: OpenAnswerKey, value: AnswerValue | undefin
   }
   return outcome('wrong', 0, null);
 }
+
+/** 答錯或多選只拿到部分分數（沒作答的不算）。 */
+export function isMissed(q: Question, answer: AnswerValue | undefined): boolean {
+  const o = scoreQuestion(q, answer);
+  return o.kind === 'auto' && (o.status === 'wrong' || o.status === 'partial');
+}

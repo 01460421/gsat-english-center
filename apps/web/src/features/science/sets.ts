@@ -52,6 +52,12 @@ export function pastPlace(subject: ScienceSubject, label: string): readonly [pap
   return year === null ? null : [`${PAPER_PREFIX[subject]}-${year}`, no];
 }
 
+/** 一題在哪一份卷子：整份卷子的 setId 就是卷子代號，主題題組看題號前面的年度。 */
+export function placeOf(setId: string, label: string): readonly [paper: string, label: string] {
+  const subject = /^unit-([a-z]+)-/.exec(setId)?.[1];
+  return (subject !== undefined && pastPlace(subject as ScienceSubject, label)) || [setId, label];
+}
+
 /** papers 的順序就是畫面的順序（新的年度在前）。超出現行課程的題目不收，只當同題組的參考。 */
 export function unitSet(subject: ScienceSubject, unit: string, papers: readonly SciencePaper[], range: YearRange = YEAR_RANGES[0]): ScienceSet {
   const groupItems = new Map<string, readonly ScienceItem[]>();

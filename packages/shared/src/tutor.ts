@@ -362,6 +362,7 @@ function mistakeOf(v: unknown): TutorMistake | null {
   return o && by && isTutorMistakeKind(o['kind']) ? { kind: o['kind'], by } : null;
 }
 
+export { attempt as cleanTutorAttempt };
 function attempt(v: unknown): TutorAttempt | null {
   const o = obj(v);
   const step = oneOf(['check', 'practice'] as const, o?.['step']);

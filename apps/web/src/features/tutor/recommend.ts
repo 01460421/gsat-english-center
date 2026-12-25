@@ -1,5 +1,6 @@
 /** 幫我挑（docs/design/tutor.md §4.1）：從 5 題或最近的紀錄推薦一個單元，附上看得懂的理由。純函式。 */
-import { parseTutorUnitKey, scoreAttempt, tutorUnitKey, type TutorAttempt, type TutorCatalog, type TutorItem, type TutorRecord } from '@gsat/shared';
+import { isFoundationSubject, type FoundationSubject } from '@gsat/shared/foundation';
+import { parseTutorUnitKey, scoreAttempt, tutorUnitKey, type TutorAttempt, type TutorCatalog, type TutorItem, type TutorRecord, type TutorUnitRef } from '@gsat/shared';
 import { beforeUnits, entryOfRef, statusIn, topUnits, type UnitEntry } from './catalog';
 import { getOf, listOf, prefsOf } from './store';
 
@@ -13,6 +14,24 @@ export interface ProbeResult {
   entry: UnitEntry;
   item: TutorItem;
   attempt: TutorAttempt;
+}
+
+/** 5 題裡 3 題以上做錯或按「不會」：先補基本功比較快（docs/design/one-study.md §4.5）。回傳要找起點的那一科；沒有就是不需要。 */
+export function basicsFirst(results: readonly ProbeResult[]): FoundationSubject | null {
+  const missed = results.filter((r) => scoreAttempt(r.attempt) === 'fail');
+  if (missed.length < 3) return null;
+  const count = new Map<FoundationSubject, number>();
+  for (const r of missed) {
+    const s = basicsOf(r.entry.ref);
+    if (s) count.set(s, (count.get(s) ?? 0) + 1);
+  }
+  return [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+/** 單元 → 基礎能力的哪一科；自然與社會看單元代號的開頭。 */
+function basicsOf({ subject, unit }: TutorUnitRef): FoundationSubject | null {
+  const by: Partial<Record<TutorUnitRef['subject'], FoundationSubject>> = { en: 'en', zh: 'zh', zw: 'zh', ma: 'math', mb: 'math', mj: 'math', my: 'math', ph: 'phy', ch: 'chem', bi: 'bio' };
+  const head = /^[a-z]+/.exec(unit)?.[0];
+  return by[subject] ?? (isFoundationSubject(head) ? head : null);
 }
 
 const often = (e: UnitEntry): string => (e.unit.exam_count > 0 ? `近五年約考 ${e.unit.exam_count} 題` : '');

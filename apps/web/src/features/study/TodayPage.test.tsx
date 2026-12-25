@@ -130,6 +130,50 @@ describe('做一輪', () => {
     expect(statusIn(recordsNow(), UNIT)).toBe('learning');
     expect(readRecord('item', ref)?.due).toBe('2026-12-25');
   });
+  it('做完第一題就停：那一題照算、錯的當下就記；今天再做接著第二題，不重出', async () => {
+    scheduleUnit(TODAY);
+    open();
+    const user = userEvent.setup();
+    await screen.findByText('單元 2 題');
+    const first = (await begin(user)).dataset['ref']!;
+    await answer(user, '1');
+    await user.click(screen.getByRole('button', { name: '看答案' }));
+    expect(readRecord('item', first)?.due).toBe('2026-12-25');
+    await press(user, '先做到這裡');
+    // 沒做完就不說「做完了」。
+    expect(screen.getByRole('heading', { name: '先做到這裡' })).toHaveFocus();
+    expect(screen.getByText(/做了 1 題，自己做對 0 題。/)).toBeInTheDocument();
+    expect(readRecord('unit', 'ma/exp_log')?.due).toBe(TODAY);
+    expect(await screen.findByText('單元 1 題')).toBeInTheDocument();
+    const second = (await begin(user)).dataset['ref']!;
+    expect(second).not.toBe(first);
+    expect(screen.getByRole('heading', { name: '第 1 題' })).toBeInTheDocument();
+    await answer(user, '2');
+    await press(user, '看結果');
+    expect(screen.getByText(/做了 1 題，自己做對 1 題。/)).toBeInTheDocument();
+    // 一對一錯：單元不升級。
+    expect(statusIn(recordsNow(), UNIT)).toBe('learning');
+    expect(readRecord('unit', 'ma/exp_log')?.due).toBe('2026-12-25');
+    expect(readToday(TODAY).part).toBeNull();
+  });
+  it('做完第一題就重新整理：接著第二題，兩題都對照樣升級', async () => {
+    scheduleUnit(TODAY);
+    open();
+    const user = userEvent.setup();
+    await screen.findByText('單元 2 題');
+    const first = (await begin(user)).dataset['ref']!;
+    await answer(user, '2');
+    cleanup();
+    reloadTutorStore();
+    open();
+    expect((await screen.findByTestId('tutor-card')).dataset['ref']).not.toBe(first);
+    expect(screen.getByRole('heading', { name: '第 2 題' })).toBeInTheDocument();
+    expect(screen.queryByText(/不升級/)).not.toBeInTheDocument();
+    await answer(user, '2');
+    await press(user, '看結果');
+    expect(screen.getByText('做了 2 題，自己做對 2 題。')).toBeInTheDocument();
+    expect(statusIn(recordsNow(), UNIT)).toBe('solid');
+  });
   it('題都做過了：先說這次不升級，兩題都對也不升', async () => {
     over = { 'ma/exp_log/bank.json': bank(ITEMS.slice(0, 2)) };
     writeRecord('note', 'ma/exp_log', { ...EMPTY_NOTE, seen: Object.fromEntries(ITEMS.slice(0, 2).map((i) => [i.ref, [1, Date.now() - 86_400_000]])) });

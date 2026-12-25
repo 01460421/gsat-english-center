@@ -1,0 +1,562 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.passive",
+ "version": 1,
+ "goal": "看出主詞是「被做」的，寫出 be 加過去分詞",
+ "used_in": "閱讀裡的新聞與科普文章、中譯英，都常用被動說明「事情怎麼了」。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "主動說的是「誰做了什麼」，被動說的是「什麼東西被怎麼了」。先問主詞一個問題：**它是做動作的，還是被做的？** 橋不會自己蓋東西，它是被蓋的，所以要用被動。"
+  },
+  {
+   "t": "table",
+   "caption": "被動＝be ＋ 過去分詞。時態和單複數都放在 be 上",
+   "head": [
+    "時間",
+    "be",
+    "例句"
+   ],
+   "rows": [
+    [
+     "現在的習慣",
+     "is / are",
+     "The room **is cleaned** every day."
+    ],
+    [
+     "過去",
+     "was / were",
+     "The bridge **was built** in 1998."
+    ],
+    [
+     "未來",
+     "will be",
+     "The bikes **will be repaired** next month."
+    ],
+    [
+     "從過去到現在",
+     "has been / have been",
+     "The records **have been kept** since 2019."
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "寫的時候分兩步：先看**時間詞**和**主詞單複數**，決定 be 的樣子；再把動詞改成**過去分詞**。兩個零件缺一個都不行：少了 be，句子沒有動詞；沒改成過去分詞，be 後面就接錯了。過去分詞和過去式不一定一樣，例如 write 的過去式是 wrote，過去分詞是 written。不確定的時候，把動詞三態唸一遍，被動用的永遠是第三個。主詞很長時，先把中間的補充說明蓋起來，只看真正的主詞是單數還是複數。"
+  },
+  {
+   "t": "think",
+   "q": "The letters on the desk ___ yesterday. (write) 這裡的 be 要跟誰走？",
+   "a": "跟真正的主詞 letters 走，不是跟靠近空格的 desk。letters 是複數，又是過去，所以用 were：**were written**。"
+  },
+  {
+   "t": "text",
+   "md": "要說出是誰做的，就在後面加 by，例如 by the students；不重要或不知道是誰，就不用寫。還有一個快速檢查法：空格後面如果直接接著一個名詞當受詞，主詞多半是做動作的人，這時要用主動，不要看到過去分詞就選被動。"
+  }
+ ],
+ "example": {
+  "problem": "用 choose 的正確形式填空：The photos for the school website ______ last Friday.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找主詞：主詞是 **The photos**，它們是被挑選的",
+    "why": "for the school website 只是補充說明是哪些照片，照片不會自己挑選。"
+   },
+   {
+    "do": "看時間：**last Friday**，用過去式",
+    "why": "上週五已經過去了。"
+   },
+   {
+    "do": "主詞是複數，be 用 **were**",
+    "why": "複數加過去式就是 were。"
+   },
+   {
+    "do": "choose 改成過去分詞 **chosen**",
+    "why": "choose, chose, chosen：過去分詞和過去式不同。"
+   }
+  ],
+  "answer": "were chosen",
+  "check": "翻回中文：學校網站的照片上週五**被挑好了**，意思通順。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "題目：The packages ______ tomorrow. (deliver)。主詞 The packages 是被遞送的，用被動"
+   },
+   {
+    "do": "時間是 tomorrow，用 will，後面接原形 be"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "完成這一句：The packages will be ______ tomorrow. (deliver)",
+   "lang": "en",
+   "hints": [
+    "will be 已經有了，還少被動的另一個零件。",
+    "被動是 be 加過去分詞。",
+    "deliver 是規則動詞，過去分詞的結尾和過去式一樣。"
+   ],
+   "steps": [
+    {
+     "do": "deliver 的過去分詞是 **delivered**",
+     "why": "規則動詞，加 -ed。"
+    }
+   ],
+   "seconds": 20,
+   "accepted": [
+    "delivered"
+   ],
+   "traps": [
+    {
+     "value": "deliver",
+     "note": "be 後面要用過去分詞，不是原形。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "delivering",
+     "note": "will be delivering 是「將會正在遞送」，主詞變成做動作的人了。",
+     "mistake": "grammar"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "The bridge built in 1998.",
+   "where": "少了 be，看起來像橋自己蓋了什麼東西。",
+   "right": "The bridge **was built** in 1998.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "The letters were wrote yesterday.",
+   "where": "wrote 是過去式，be 後面要用過去分詞。",
+   "right": "The letters were **written** yesterday.",
+   "mistake": "grammar",
+   "skill": "f.en.verb-forms"
+  },
+  {
+   "wrong": "The photos on the wall was taken last year.",
+   "where": "be 跟到靠近空格的 wall 了，真正的主詞是 photos。",
+   "right": "The photos on the wall **were** taken last year.",
+   "mistake": "grammar",
+   "skill": "f.en.agreement"
+  }
+ ],
+ "recall": "先問主詞是不是「被做」的。是的話：be（跟時間和真正的主詞）加過去分詞。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "用括號裡動詞的**被動語態**填空（過去發生的事）。\n\nThe windows ______ (break) by the storm last night.",
+   "lang": "en",
+   "hints": [
+    "主詞是 windows，它們是做動作的，還是被做的？",
+    "過去的被動用 was 或 were 加過去分詞。",
+    "windows 是複數；break 的過去分詞和過去式不一樣。"
+   ],
+   "steps": [
+    {
+     "do": "主詞是複數，又是過去，be 用 were",
+     "why": "last night 是過去。"
+    },
+    {
+     "do": "break 的過去分詞是 broken，合起來是 **were broken**",
+     "why": "break, broke, broken。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "were broken"
+   ],
+   "traps": [
+    {
+     "value": "was broken",
+     "note": "主詞 windows 是複數。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "were broke",
+     "note": "broke 是過去式，要用過去分詞。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "broken",
+     "note": "少了 be。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "選出最適合填進空格的字。\n\nThe museum ______ by thousands of people every year.",
+   "lang": "en",
+   "hints": [
+    "museum 是做動作的，還是被做的？",
+    "看到 by thousands of people，動作是那些人做的。",
+    "every year 是習慣，用現在式；主詞是單數。"
+   ],
+   "steps": [
+    {
+     "do": "museum 是被參觀的，用被動",
+     "why": "後面的 by 說出是誰做的。"
+    },
+    {
+     "do": "單數、現在的習慣，所以是 **is visited**",
+     "why": "be 跟主詞 museum 走。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "visits",
+     "note": "這是主動。博物館不會去拜訪別人，它是被參觀的。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "is visited",
+     "note": "博物館被參觀，every year 是習慣，用現在式：is 加過去分詞。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "is visiting",
+     "note": "這是「正在拜訪」，還是主動。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "are visited",
+     "note": "主詞 museum 是單數，people 不是主詞。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "fill-form",
+   "stem": "用括號裡動詞的被動語態填空（用 will）。\n\nThe winner ______ (announce) next Friday.",
+   "lang": "en",
+   "hints": [
+    "得獎者是宣布的人，還是被宣布的人？",
+    "未來的被動有三個字：will、be、過去分詞。",
+    "will 後面用原形 be，再把 announce 改成過去分詞。"
+   ],
+   "steps": [
+    {
+     "do": "winner 是被宣布的，用被動",
+     "why": "宣布的人沒有寫出來。"
+    },
+    {
+     "do": "next Friday 用 will，後面接 be 和過去分詞：**will be announced**",
+     "why": "will 後面用原形。"
+    }
+   ],
+   "seconds": 35,
+   "accepted": [
+    "will be announced"
+   ],
+   "traps": [
+    {
+     "value": "will announced",
+     "note": "will 後面少了 be。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "will announce",
+     "note": "這是主動，變成得獎者宣布別的事。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "will be announce",
+     "note": "be 後面要用過去分詞。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-form",
+   "stem": "選出最適合填進空格的字。\n\nThe keys to the front door ______ on the bus yesterday.",
+   "lang": "en",
+   "hints": [
+    "先把主詞中間的補充說明 to the front door 蓋起來。",
+    "真正的主詞是 keys，它們是被留下的。",
+    "yesterday 是過去，主詞是複數，be 用哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 The keys，to the front door 只是說明是哪些鑰匙",
+     "why": "介系詞後面的名詞不是主詞。"
+    },
+    {
+     "do": "複數、過去、被動，所以是 **were left**",
+     "why": "leave 的過去分詞是 left。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "left",
+     "note": "鑰匙不會自己把東西留下，主動不合理。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "was left",
+     "note": "be 跟到 door 了，真正的主詞是 keys。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "were left",
+     "note": "keys 是複數、被留下、昨天發生，用 were 加過去分詞。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "are left",
+     "note": "yesterday 是過去，不能用現在式。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "active-or-passive",
+   "stem": "哪一句的寫法正確？",
+   "lang": "en",
+   "hints": [
+    "四句的主詞都是 The song，它是被唱的。",
+    "被動要有兩個零件：be 和過去分詞。",
+    "sing 的三態是三個不同的字，要用第三個。"
+   ],
+   "steps": [
+    {
+     "do": "歌是被唱的，需要 be 加過去分詞",
+     "why": "by the children 說出是誰唱的。"
+    },
+    {
+     "do": "正確的是 **The song was sung by the children.**",
+     "why": "sung 是過去分詞。"
+    }
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "The song was sung by the children.",
+     "note": "sing, sang, sung：was 加過去分詞，正確。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "The song was sang by the children.",
+     "note": "sang 是過去式，被動要用過去分詞 sung。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The song sang by the children.",
+     "note": "少了 be，變成歌自己在唱。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "The song was sing by the children.",
+     "note": "be 後面不能接原形。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "text",
+   "level": 3,
+   "family": "fill-form",
+   "stem": "看時間詞與真正的主詞，用 use 的被動語態填空。\n\nThe small rooms behind the kitchen ______ (use) for storage since 2015.",
+   "lang": "en",
+   "hints": [
+    "主詞是哪一個名詞？把 behind the kitchen 蓋起來再看一次。",
+    "since 2015 表示從那時候一直到現在。",
+    "完成式的被動有三個字，中間是 been；第一個字跟主詞的單複數。"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 rooms，複數",
+     "why": "behind the kitchen 只是說明位置。"
+    },
+    {
+     "do": "since 2015 用完成式，複數用 have",
+     "why": "從過去持續到現在。",
+     "skill": "f.en.tense-perfect"
+    },
+    {
+     "do": "完成式的被動是 have been 加過去分詞：**have been used**",
+     "why": "been 不能省。"
+    }
+   ],
+   "seconds": 50,
+   "accepted": [
+    "have been used"
+   ],
+   "traps": [
+    {
+     "value": "has been used",
+     "note": "真正的主詞是 rooms，不是 kitchen。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "were used",
+     "note": "since 2015 是從那時到現在，要用完成式。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "have used",
+     "note": "少了 been，變成房間在使用別的東西。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "active-or-passive",
+   "stem": "選出最適合填進空格的字。\n\nThe scientists working in the lab ______ a new way to clean water last year.",
+   "lang": "en",
+   "hints": [
+    "空格後面有沒有受詞？",
+    "working in the lab 是說明哪些科學家，不是句子的主要動詞。",
+    "主詞是做動作的人，last year 是過去，用 find 的哪一個形式？"
+   ],
+   "steps": [
+    {
+     "do": "空格後面的 a new way 是受詞，所以主詞是做動作的人",
+     "why": "有受詞，用主動。"
+    },
+    {
+     "do": "last year 是過去，find 的過去式是 **found**",
+     "why": "find, found, found。",
+     "skill": "f.en.verb-forms"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "were found",
+     "note": "後面還有受詞 a new way，主詞是做動作的人，不用被動。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "was found",
+     "note": "主詞是複數，而且這裡是主動。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "finding",
+     "note": "這不能單獨當句子的動詞；句子還缺主要動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "found",
+     "note": "科學家自己發現了新方法，後面有受詞，用主動的過去式。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "meaning",
+   "stem": "下面哪一句和「這些規定是為了保護學生而訂的」意思最接近？",
+   "hints": [
+    "中文的主詞是「規定」，它是被訂出來的。",
+    "先找出每一句是誰保護誰。",
+    "要找的是「規定被訂、目的是保護學生」，留意 protect 後面接誰。"
+   ],
+   "steps": [
+    {
+     "do": "「訂的」是被動：rules were made",
+     "why": "規定不會自己訂東西。"
+    },
+    {
+     "do": "「為了保護學生」是 to protect students，所以是 **These rules were made to protect students.**",
+     "why": "protect 後面的受詞是 students。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "These rules were made to protect students.",
+     "note": "規定是被訂出來的，目的是保護學生，意思相同。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "These rules made students protect them.",
+     "note": "這句說規定使學生去保護它們，做動作的人變了。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "Students were made to protect these rules.",
+     "note": "這句說學生被要求保護規定，主詞和受詞對調了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "These rules are protected by students.",
+     "note": "這句說規定被學生保護，方向相反。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "fill-form",
+  "pick-form"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "內容作者 A",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "c4b4a4230877f247"
+ }
+}

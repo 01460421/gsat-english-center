@@ -1,0 +1,33 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "equilibria",
+  "rev": 1,
+  "note": "gl、gr：左右兩邊氣體的係數和。heat：往右是放熱 exo 或吸熱 endo。goal：問產量時的生成物（氣體）。",
+  "rows": [
+    {"id":"haber","l":"N2(g) + 3H2(g)","r":"2NH3(g)","name":"合成氨","gl":4,"gr":2,"heat":"exo","goal":"NH3","src":[0,1]},
+    {"id":"so3","l":"2SO2(g) + O2(g)","r":"2SO3(g)","name":"製造三氧化硫","gl":3,"gr":2,"heat":"exo","goal":"SO3","src":[0,1]},
+    {"id":"n2o4","l":"N2O4(g)","r":"2NO2(g)","name":"四氧化二氮分解","gl":1,"gr":2,"heat":"endo","goal":"NO2","src":[0,1]},
+    {"id":"hi","l":"H2(g) + I2(g)","r":"2HI(g)","name":"合成碘化氫","gl":2,"gr":2,"heat":"exo","goal":"HI","src":[0,1]},
+    {"id":"pcl5","l":"PCl5(g)","r":"PCl3(g) + Cl2(g)","name":"五氯化磷分解","gl":1,"gr":2,"heat":"endo","goal":"Cl2","src":[0,1]},
+    {"id":"meoh","l":"CO(g) + 2H2(g)","r":"CH3OH(g)","name":"合成甲醇","gl":3,"gr":1,"heat":"exo","goal":"CH3OH","src":[0,1]},
+    {"id":"wgs","l":"CO(g) + H2O(g)","r":"CO2(g) + H2(g)","name":"一氧化碳和水蒸氣反應","gl":2,"gr":2,"heat":"exo","goal":"H2","src":[0,1]},
+    {"id":"no","l":"N2(g) + O2(g)","r":"2NO(g)","name":"生成一氧化氮","gl":2,"gr":2,"heat":"endo","goal":"NO","src":[0,1]},
+    {"id":"caco3","l":"CaCO3(s)","r":"CaO(s) + CO2(g)","name":"碳酸鈣分解","gl":0,"gr":1,"heat":"endo","goal":"CO2","src":[0,1]},
+    {"id":"watergas","l":"C(s) + H2O(g)","r":"CO(g) + H2(g)","name":"碳和水蒸氣反應","gl":1,"gr":2,"heat":"endo","goal":"H2","src":[0,1]},
+    {"id":"no2","l":"2NO(g) + O2(g)","r":"2NO2(g)","name":"一氧化氮氧化","gl":3,"gr":2,"heat":"exo","goal":"NO2","src":[0,1]},
+    {"id":"etoh","l":"C2H4(g) + H2O(g)","r":"C2H5OH(g)","name":"乙烯和水蒸氣反應","gl":2,"gr":1,"heat":"exo","goal":"C2H5OH","src":[0,1]}
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia〈Standard enthalpy of formation〉",
+      "url": "https://en.wikipedia.org/wiki/Standard_enthalpy_of_formation",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "OpenStax Chemistry 2e，13.3 Shifting Equilibria",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "verification": {"author":"化學內容作者","solver":"內容審查 化學乙","solved_at":"2026-12-24","open":[], "sha": "07934316042ee087"}
+}

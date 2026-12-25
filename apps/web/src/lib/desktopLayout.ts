@@ -78,8 +78,9 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   // 國文的題組是左選文、右題目，主題題組也一樣。
   ['/chinese/units/:unit', 'wide'],
   // 單元複習（docs/design/one-study.md §1.2）：清單與閱讀的頁 standard，一題接一題的頁 reading。固定的網址寫在有參數的前面。
+  // 今天的複習、找起點、從錯題來的：開始畫面與結果和清單同寬，做題時由頁面換成 reading（lib/contentWidth.ts 的 useSessionWidth）。
   ['/review', 'standard'],
-  ['/review/today', 'reading'],
+  ['/review/today', 'standard'],
   ['/review/last', 'standard'],
   ['/review/plan', 'standard'],
   ['/review/start', 'reading'],
@@ -87,8 +88,12 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/review/:subject/:unit', 'standard'],
   ['/review/:subject/:unit/lesson', 'reading'],
   ['/review/:subject/:unit/practice', 'reading'],
-  // 基礎能力：還沒開放時每個網址都是同一頁說明。
+  // 基礎能力：首頁與一科 standard，短課 reading。固定的網址寫在有參數的前面。
   ['/foundation', 'standard'],
+  ['/foundation/check/:subject', 'standard'],
+  ['/foundation/fix', 'standard'],
+  ['/foundation/:subject', 'standard'],
+  ['/foundation/:subject/:slug', 'reading'],
   ['/foundation/*', 'standard'],
   // 寫作的四頁、題目列表、作答頁與結果頁都同寬：從列表點進去再回來，左右緣不動。作文範文、本站仿真要在 :examId 之前。
   ['/writing', 'standard'],
@@ -167,6 +172,10 @@ const BACK_LINK_ROUTES: ReadonlySet<string> = new Set([
   '/review/:subject/:unit',
   '/review/:subject/:unit/lesson',
   '/review/:subject/:unit/practice',
+  '/foundation/check/:subject',
+  '/foundation/fix',
+  '/foundation/:subject',
+  '/foundation/:subject/:slug',
   '/zh-writing/:id',
   '/writing/translation',
   '/writing/essay',

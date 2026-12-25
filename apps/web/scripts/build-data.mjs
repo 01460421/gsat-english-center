@@ -23,7 +23,7 @@
  *   data/exams/math-solutions/{id}.json    數學本站詳解（另一條流程產生；可以不存在＝該卷顯示「詳解準備中」）
  *   data/exams/math-manifest.json          數學官方檔案清單（試題、答案、答題卷的官方網址）
  *   data/exams/parsed-social/*.json        學測社會科歷屆試題（gsat-social-exam/v1，docs/social-exam-json-schema.md）；圖在 data/exams/figures-social/
- *   data/foundation/unit-links.json        單元 → 先備的基礎能力（可以不存在）
+ *   data/foundation/                       基礎能力的能力表、短課、固定題、資料表、單元對照與考題對照（docs/design/foundation.md §14）
  *   data/exams/social-solutions/{id}.json  社會科本站詳解（gsat-social-solutions/v1，docs/social-solutions-guide.md；可以不存在）
  *   data/exams/social-units.json           社會科詳解的單元清單
  *   data/exams/parsed-science/*.json       自然科歷屆試題（學測自然與分科物理、化學、生物；gsat-science-exam/v1，docs/science-exam-json-schema.md）；
@@ -72,6 +72,9 @@
  *                        規則在 scripts/lib/units-data.mjs、tutor-data.mjs；前端型別在 src/data/units.ts
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
+ *   foundation/…         基礎能力：能力表、每個能力、資料表、考題對照。單元清單與歷屆題對照用 units/ 那一份，這裡不另外算。
+ *                        規則在 scripts/lib/foundation-data.mjs；型別在 packages/shared/src/foundation/engine/data.ts。
+ *                        沒有經過第二個人檢查的能力不輸出；FOUNDATION_DRAFTS=1 時連草稿一起輸出（只給本機與測試）
  *
  * 前端對應的型別在 apps/web/src/data/vocab.ts、exams.ts、scoreScales.ts、bank.ts、src/features/writing/data.ts、
  * src/features/writing/bank/data.ts、src/features/mock/bank/pool.ts、src/features/mock/bank/paperSkills.ts；
@@ -123,6 +126,7 @@ import { CHINESE_DATA_SCRIPT, ChineseDataError, buildChineseData } from './lib/c
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
 import { SCIENCE_DATA_SCRIPT, ScienceDataError, buildScienceData } from './lib/science-data.mjs';
 import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
+import { FOUNDATION_DATA_SCRIPT, FoundationDataError, buildFoundationData } from './lib/foundation-data.mjs';
 import { UnitsDataError, buildUnitsData } from './lib/units-data.mjs';
 import { jsonProblem } from './lib/json-error.mjs';
 import { OFFICIAL_TEXT_SCRIPT, STRIPPED_QUESTION_FIELDS, TRANSLATION_STRIPPED_FIELDS, isExamFile, officialTextProblems, officialTranslationTexts, safePatterns } from './lib/official-text.mjs';
@@ -1010,6 +1014,8 @@ function main() {
     relative,
   });
   check(social.papers.length > 0, `${relative(SOCIAL_PARSED_DIR)} 裡沒有任何社會科試題檔`);
+  // 基礎能力（scripts/lib/foundation-data.mjs）；單元只連到有發布的能力。
+  const foundation = buildFoundationData({ drafts: process.env.FOUNDATION_DRAFTS === '1', subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR });
   const science = buildScienceData({ parsedDir: SCIENCE_PARSED_DIR, solutionsDir: SCIENCE_SOLUTIONS_DIR, repoRoot: REPO_ROOT, relative });
   check(science.papers.length > 0, `${relative(SCIENCE_PARSED_DIR)} 裡沒有任何自然科試題檔`);
   const chinese = buildChineseData({
@@ -1021,7 +1027,7 @@ function main() {
     relative,
   });
   check(chinese.papers.length > 0, `${relative(CHINESE_PARSED_DIR)} 裡沒有任何國綜試題檔`);
-  const units = buildUnitsData({ subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, practice: bank.groups, relative });
+  const units = buildUnitsData({ subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, foundationSkills: foundation.skills, practice: bank.groups, relative });
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
     ...(registry.exists ? [SOURCES_FILE] : []),
@@ -1048,6 +1054,8 @@ function main() {
     CHINESE_DATA_SCRIPT,
     ...chinese.inputs,
     ...units.inputs,
+    FOUNDATION_DATA_SCRIPT,
+    ...foundation.inputs,
     // 字型子集改變會改變哪些題組因為題本缺字不能組新卷（docs/design/bank-mock.md §7.6），資料版本要跟著變。
     ...fontVersionInputs(),
     INPUTS.lexicon,
@@ -1064,6 +1072,8 @@ function main() {
   ], [
     // 來源的實際狀態取決於建置日期（授權到期自動停用）：狀態變了，輸出就變，資料版本也要跟著變。
     JSON.stringify(sources.effective.map((e) => [e.entry.id, e.state])),
+    // 含不含草稿也會改變輸出。
+    `foundation-drafts:${process.env.FOUNDATION_DRAFTS === '1'}`,
   ]);
 
   emit('vocab/index.json', { version, count: vocab.index.length, entries: vocab.index });
@@ -1130,6 +1140,9 @@ function main() {
   for (const [rel, value] of units.files) emit(rel, { version, ...value });
   for (const [rel, source] of units.assets) assetOutputs.set(rel, source);
   for (const w of units.warnings) console.warn(`[build-data] 注意：單元 ${w}`);
+  // 基礎能力：能力表、每個能力、資料表、考題對照。
+  for (const [rel, value] of foundation.files) emit(rel, value);
+  for (const [rel, source] of foundation.assets) assetOutputs.set(rel, source);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
   assertWritingBankOutputs(outputs, writingBank.corpus);
@@ -1265,6 +1278,11 @@ function main() {
       `本站詳解 ${chinese.solutions.reduce((n, s) => n + s.count, 0)} 題、圖 ${chinese.assets.size} 張、下架選文 ${chinese.summaries.reduce((n, s) => n + s.removed_passages, 0)} 篇；` +
       `chinese/ 合計 ${formatBytes(chineseFiles.bytes)}（gzip ${formatBytes(chineseFiles.gzip)}）`,
   );
+  console.log(
+    `[build-data] 基礎能力：發布 ${foundation.published}／${foundation.total} 個${process.env.FOUNDATION_DRAFTS === '1' ? '（含草稿）' : ''}、` +
+      `可以連結的考題 ${foundation.examItems} 題`,
+  );
+  if (foundation.held.size > 0) console.warn(`[build-data] 注意：基礎能力有 ${foundation.held.size} 個寫了但不輸出（${[...foundation.held].slice(0, 3).map(([id, why]) => `${id}：${why}`).join('；')}…）`);
   console.log(`[build-data] 完成，用時 ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }
 
@@ -1377,7 +1395,8 @@ try {
     err instanceof SocialDataError ||
     err instanceof ScienceDataError ||
     err instanceof ChineseDataError ||
-    err instanceof UnitsDataError
+    err instanceof UnitsDataError ||
+    err instanceof FoundationDataError
   ) {
     console.error(`[build-data] 錯誤：${err.message}`);
     process.exit(1);

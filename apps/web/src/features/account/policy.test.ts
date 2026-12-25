@@ -352,3 +352,9 @@ describe('safeNext', () => {
     expect(safeNext(raw)).toBe(expected);
   });
 });
+
+it('隱私權說明寫明之前，基礎能力的進度不能存到帳號（docs/design/foundation.md §13.3）', () => {
+  const text = JSON.stringify(PRIVACY_POLICY);
+  if (tomlVar('FOUNDATION_SYNC') === 'off') return;
+  for (const phrase of ['基礎能力進度', '400 天', '不會傳給 AI']) expect(text, phrase).toContain(phrase);
+});

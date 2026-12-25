@@ -1,0 +1,1255 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.bio.gene",
+ "version": 1,
+ "goal": "從 DNA 的字母推出 mRNA 與胺基酸",
+ "used_in": "中心法則、突變、基因表現與病毒的題目，都要先會把字母一個一個配過去。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "DNA 像一本不能借出的設計圖，放在細胞核裡，用四種字母寫成（課本叫**鹼基**）。它有兩股，A 對 T、G 對 C，所以雙股裡 A 和 T 一樣多，G 和 C 也一樣多。要用的時候，先抄一份帶出去，再照著抄本做東西。抄寫叫**轉錄**，抄出來的是 **mRNA**；照著抄本接成蛋白質叫**轉譯**，由**核糖體**負責。"
+  },
+  {
+   "t": "table",
+   "caption": "字母怎麼配",
+   "head": [
+    "DNA 模板",
+    "抄成 mRNA",
+    "原因"
+   ],
+   "rows": [
+    [
+     "A",
+     "**U**",
+     "RNA 沒有 T，用 U 代替"
+    ],
+    [
+     "T",
+     "A",
+     "A 和 T 是一對"
+    ],
+    [
+     "G",
+     "C",
+     "G 和 C 是一對"
+    ],
+    [
+     "C",
+     "G",
+     "G 和 C 是一對"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "轉譯時，mRNA 上**連續三個字母**是一個**密碼子**，對應一個胺基酸。通常從 AUG 開始讀，讀到 UAA、UAG、UGA 停止。終止密碼子不加胺基酸。因為是三個一組往下讀，**少掉一個字母**比**換掉一個字母**嚴重：換掉一個，通常只影響那一組；少掉一個，後面全部往前移，每一組都可能不同。"
+  },
+  {
+   "t": "think",
+   "q": "換掉 DNA 的一個字母，蛋白質一定會變嗎？",
+   "a": "不一定。密碼子有 64 種，胺基酸只有 20 種，所以好幾個密碼子可以代表同一個胺基酸。換掉一個字母，可能剛好還是同一個。"
+  },
+  {
+   "t": "text",
+   "md": "一個人全身的體細胞，DNA 幾乎都一樣。皮膚和神經會不同，是因為**打開的基因不同**：被轉錄的基因不一樣，做出來的蛋白質就不一樣。要注意方向：平常是 DNA → RNA → 蛋白質，資訊不會從蛋白質倒著寫回 DNA。所以父母練出來的肌肉，不會寫進 DNA，也不會因此傳給孩子。"
+  }
+ ],
+ "example": {
+  "problem": "DNA 模板股的一段是 TAC CGA。抄出來的 mRNA 是什麼？可以對應幾個胺基酸？",
+  "steps": [
+   {
+    "do": "一個一個配：T 配 A，A 配 U，C 配 G，得到 AUG",
+    "why": "RNA 沒有 T，所以模板的 A 要配 U。"
+   },
+   {
+    "do": "後面三個：C 配 G，G 配 C，A 配 U，得到 GCU",
+    "why": "同樣的規則再做一次。"
+   },
+   {
+    "do": "三個字母一組，數出密碼子",
+    "show": {
+     "l": "6/3",
+     "op": "=",
+     "r": "2",
+     "unit": "\\text{個}"
+    },
+    "why": "一個密碼子對應一個胺基酸。"
+   }
+  ],
+  "answer": "mRNA 是 AUG GCU，對應 2 個胺基酸。",
+  "check": "把 mRNA 倒著配回去：AUG 對 TAC，GCU 對 CGA，和題目一樣。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "T 配 A，所以第一個字母是 A"
+   },
+   {
+    "do": "G 配 C，所以第二個字母是 C",
+    "why": "G 和 C 永遠是一對。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pairing",
+   "stem": "模板股是 T G **A**。第三個字母要抄成什麼？",
+   "hints": [
+    "抄出來的是 RNA，不是 DNA。",
+    "DNA 裡，A 和誰配對？",
+    "RNA 沒有那個字母，用什麼代替？"
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "U",
+     "note": "RNA 用 U 和 A 配對。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "T",
+     "note": "T 只在 DNA 裡。抄成 RNA 要用 U。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "A",
+     "note": "A 不會和 A 配對。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "C",
+     "note": "C 是和 G 配對的。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A",
+   "steps": [
+    {
+     "do": "在 DNA 中 A 配 T，但 RNA 沒有 T"
+    },
+    {
+     "do": "所以是：**U**",
+     "why": "RNA 用 U 和 A 配對。"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "轉錄時，A 抄成 T。",
+   "where": "記得「A 配 T」，忘了抄出來的是 RNA。",
+   "right": "RNA 沒有 T。模板的 A 要抄成 U。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "一個字母對應一個胺基酸。",
+   "where": "沒有把字母分成三個一組。",
+   "right": "三個字母是一個密碼子，才對應一個胺基酸。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "肌肉細胞沒有製造頭髮蛋白質的基因。",
+   "where": "把「沒有用到」想成「沒有」。",
+   "right": "基因還在，只是沒有打開。體細胞的 DNA 幾乎都一樣。",
+   "mistake": "overreach"
+  }
+ ],
+ "recall": "DNA 用 A、T、G、C，RNA 用 U 代替 T。A 配 U 或 T，G 配 C。mRNA 每三個字母是一個密碼子，由 AUG 開始讀。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "flow",
+   "stem": "把 DNA 的訊息抄成 mRNA，這個過程叫做什麼？",
+   "hints": [
+    "「錄」是抄寫的意思。",
+    "抄出來的還是字母。",
+    "接成蛋白質的是「翻譯」的譯。"
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "轉譯",
+     "note": "這是照 mRNA 接成蛋白質。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "轉錄",
+     "note": "從 DNA 抄出 RNA。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "複製",
+     "note": "這是由 DNA 做出另一份 DNA。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "D",
+     "text": "突變",
+     "note": "這是 DNA 的字母改變了。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "B",
+   "steps": [
+    {
+     "do": "DNA 和 RNA 都用字母寫，所以是抄寫"
+    },
+    {
+     "do": "所以是：**轉錄**",
+     "why": "從 DNA 抄出 RNA。"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pairing",
+   "stem": "下面哪一個字母，RNA 有、DNA 沒有？",
+   "hints": [
+    "DNA 和 RNA 都用四個字母。",
+    "其中三個是一樣的。",
+    "注意題目問的是「RNA 有」。"
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "A",
+     "note": "兩者都有。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "G",
+     "note": "兩者都有。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "T",
+     "note": "T 是 DNA 有、RNA 沒有。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "U",
+     "note": "RNA 用 U 代替 T。",
+     "mistake": null
+    }
+   ],
+   "answer": "D",
+   "steps": [
+    {
+     "do": "兩者共有的是 A、G、C"
+    },
+    {
+     "do": "所以是：**U**",
+     "why": "RNA 用 U 代替 T。"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "number",
+   "level": 1,
+   "family": "codon",
+   "stem": "一段 mRNA 有 $18$ 個字母，從第一個字母開始都能對應胺基酸，沒有終止密碼子。它對應幾個胺基酸？",
+   "hints": [
+    "一個密碼子有幾個字母？",
+    "把字母三個三個分組。",
+    "一組對應一個胺基酸。"
+   ],
+   "seconds": 25,
+   "answer": "6",
+   "traps": [
+    {
+     "value": "18",
+     "note": "三個字母才對應一個胺基酸。",
+     "mistake": "concept"
+    },
+    {
+     "value": "54",
+     "note": "要分組，用除的，不是乘的。",
+     "mistake": "concept"
+    }
+   ],
+   "steps": [
+    {
+     "do": "三個一組",
+     "show": {
+      "l": "18/3",
+      "op": "=",
+      "r": "6",
+      "unit": "\\text{個}"
+     },
+     "why": "每一組是一個密碼子。"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "order",
+   "level": 2,
+   "family": "flow",
+   "stem": "細胞製造一種蛋白質，依序發生哪些事？",
+   "hints": [
+    "設計圖不離開細胞核，先做什麼？",
+    "抄本要送到哪裡？",
+    "胺基酸要等核糖體就位才能接。"
+   ],
+   "seconds": 45,
+   "entries": [
+    {
+     "key": "A",
+     "text": "核糖體和 mRNA 結合"
+    },
+    {
+     "key": "B",
+     "text": "mRNA 經過加工，離開細胞核"
+    },
+    {
+     "key": "C",
+     "text": "DNA 的一段被抄成 mRNA"
+    },
+    {
+     "key": "D",
+     "text": "tRNA 帶來胺基酸，一個一個接上去"
+    }
+   ],
+   "answer": [
+    "C",
+    "B",
+    "A",
+    "D"
+   ],
+   "steps": [
+    {
+     "do": "轉錄在細胞核，轉譯在細胞質"
+    },
+    {
+     "do": "順序是：DNA 的一段被抄成 mRNA → mRNA 經過加工，離開細胞核 → 核糖體和 mRNA 結合 → tRNA 帶來胺基酸，一個一個接上去"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "codon",
+   "stem": "mRNA 的密碼子依序是 AUG、UUU、GGC、UAA。UAA 是終止密碼子。做出來的胺基酸鏈有幾個胺基酸？",
+   "hints": [
+    "哪一個密碼子不加胺基酸？",
+    "AUG 只是信號，還是也有胺基酸？",
+    "四個密碼子扣掉停止的那一個。"
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "2 個",
+     "note": "AUG 也對應一個胺基酸（甲硫胺酸）。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "3 個",
+     "note": "AUG、UUU、GGC 各一個，UAA 不加胺基酸。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "4 個",
+     "note": "終止密碼子不加胺基酸。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "12 個",
+     "note": "這是字母的數目。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B",
+   "steps": [
+    {
+     "do": "終止密碼子只表示結束"
+    },
+    {
+     "do": "所以是：**3 個**",
+     "why": "AUG、UUU、GGC 各一個，UAA 不加胺基酸。"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "mutation",
+   "stem": "DNA 的一個字母改變了，但是做出來的蛋白質完全一樣。最可能的原因是什麼？",
+   "hints": [
+    "密碼子有幾種？胺基酸有幾種？",
+    "64 種對 20 種，會發生什麼事？",
+    "換了密碼子，不等於換了胺基酸。"
+   ],
+   "seconds": 45,
+   "options": [
+    {
+     "key": "A",
+     "text": "核糖體會把 DNA 的錯誤改回來",
+     "note": "核糖體只讀 mRNA，不會修改 DNA。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "蛋白質的順序和 DNA 無關",
+     "note": "蛋白質的順序就是由 DNA 決定。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "新的密碼子剛好對應同一個胺基酸",
+     "note": "好幾個密碼子可以代表同一個胺基酸。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "突變的 DNA 都不會被轉錄",
+     "note": "突變的 DNA 仍然可以被轉錄。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C",
+   "steps": [
+    {
+     "do": "密碼子的種類比胺基酸多"
+    },
+    {
+     "do": "所以是：**新的密碼子剛好對應同一個胺基酸**",
+     "why": "好幾個密碼子可以代表同一個胺基酸。"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "expression",
+   "stem": "同一個人的皮膚細胞和神經細胞，為什麼長得不一樣？",
+   "hints": [
+    "兩種細胞都來自同一顆受精卵。",
+    "有絲分裂後，DNA 會不會變？",
+    "相同的一本書，讀的頁數可以不同。"
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "打開的基因不同，做出的蛋白質不同",
+     "note": "DNA 幾乎相同，差在哪些基因被使用。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "兩種細胞的 DNA 來自不同的親代",
+     "note": "每個體細胞都同時有父方和母方的 DNA。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "神經細胞缺少皮膚用的基因",
+     "note": "基因還在，只是沒有打開。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "皮膚細胞的 DNA 只有一半",
+     "note": "只有一半的是配子。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A",
+   "steps": [
+    {
+     "do": "體細胞都由受精卵行有絲分裂而來，DNA 幾乎一樣"
+    },
+    {
+     "do": "所以是：**打開的基因不同，做出的蛋白質不同**",
+     "why": "DNA 幾乎相同，差在哪些基因被使用。"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "number",
+   "level": 3,
+   "family": "composition",
+   "stem": "某雙股 DNA 有 $200$ 個鹼基，其中 A 有 $60$ 個。G 有幾個？",
+   "hints": [
+    "雙股 DNA 裡，A 和誰一樣多？",
+    "先算出 G 和 C 合起來有幾個。",
+    "G 和 C 一樣多，再平分。"
+   ],
+   "seconds": 65,
+   "answer": "40",
+   "traps": [
+    {
+     "value": "60",
+     "note": "和 A 一樣多的是 T，不是 G。",
+     "mistake": "concept"
+    },
+    {
+     "value": "80",
+     "note": "這是 G 和 C 合起來的數目。",
+     "mistake": "misread"
+    },
+    {
+     "value": "140",
+     "note": "還要扣掉 T，再平分給 G 和 C。",
+     "mistake": "misread"
+    }
+   ],
+   "steps": [
+    {
+     "do": "A 和 T 一樣多，合起來",
+     "show": {
+      "l": "60*2",
+      "op": "=",
+      "r": "120",
+      "unit": "\\text{個}"
+     },
+     "why": "A 配 T，一個對一個。"
+    },
+    {
+     "do": "剩下的是 G 和 C",
+     "show": {
+      "l": "200-120",
+      "op": "=",
+      "r": "80",
+      "unit": "\\text{個}"
+     },
+     "why": "四種字母合起來是全部。"
+    },
+    {
+     "do": "G 和 C 一樣多",
+     "show": {
+      "l": "80/2",
+      "op": "=",
+      "r": "40",
+      "unit": "\\text{個}"
+     },
+     "why": "G 配 C，一個對一個。"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "mutation",
+   "stem": "一段 mRNA 是 AUG GCA UUC GAA。如果第四個字母 **G 不見了**，後面會怎樣？",
+   "hints": [
+    "把剩下的字母從頭三個一組寫出來。",
+    "AUG CAU UCG AA。和原來比比看。",
+    "「換一個」和「少一個」差在哪裡？"
+   ],
+   "seconds": 70,
+   "options": [
+    {
+     "key": "A",
+     "text": "只有第二個胺基酸會改變",
+     "note": "這是換掉一個字母時的情形。少一個字母，後面全部移位。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "完全不受影響",
+     "note": "分組改變，讀出的內容就改變。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "第一個密碼子變成終止密碼子",
+     "note": "第一組 AUG 在它前面，沒有改變。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "從第二個密碼子起，每一組都可能改變",
+     "note": "後面的字母往前移一格，全部重新分組。",
+     "mistake": null
+    }
+   ],
+   "answer": "D",
+   "steps": [
+    {
+     "do": "少了 G 之後是 AUG CAU UCG AA…",
+     "why": "第一組不變，第二組開始都不同。"
+    },
+    {
+     "do": "所以是：**從第二個密碼子起，每一組都可能改變**",
+     "why": "後面的字母往前移一格，全部重新分組。"
+    }
+   ]
+  },
+  {
+   "no": 10,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "expression",
+   "stem": "研究人員發現，藥物甲使某細胞的 mRNA 不再增加，但已有的 mRNA 仍能做出蛋白質。藥物甲最可能阻止哪一步？",
+   "hints": [
+    "哪一種東西不再增加？",
+    "它是由哪一步做出來的？",
+    "「已有的 mRNA 仍能做出蛋白質」刪掉哪一步？"
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "轉譯",
+     "note": "既有的 mRNA 仍能做出蛋白質，表示轉譯正常。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "密碼子與胺基酸的對應",
+     "note": "對應如果改變，蛋白質就不正常了。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "轉錄",
+     "note": "不能抄出新的 mRNA，但既有的還可以使用。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "DNA 複製",
+     "note": "題目沒有提到分裂或 DNA 的量。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C",
+   "steps": [
+    {
+     "do": "mRNA 不再增加，表示產生 mRNA 的步驟停了"
+    },
+    {
+     "do": "蛋白質仍能製造，所以轉譯正常"
+    },
+    {
+     "do": "所以是：**轉錄**",
+     "why": "不能抄出新的 mRNA，但既有的還可以使用。"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "flow",
+   "stem": "有些病毒的遺傳物質是 RNA。它們進入細胞後，會先用自己的酵素，由 RNA 做出 DNA。這一步的方向是什麼？",
+   "hints": [
+    "找出題目說的起點。",
+    "再找出做出來的東西。",
+    "寫成「起點 → 產物」。"
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "DNA → RNA",
+     "note": "這是平常的轉錄。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "RNA → DNA",
+     "note": "和平常的轉錄相反，叫做反轉錄。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "RNA → 蛋白質",
+     "note": "這是轉譯，做出來的不是 DNA。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "蛋白質 → DNA",
+     "note": "題目說的起點是 RNA。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B",
+   "steps": [
+    {
+     "do": "由 RNA 做出 DNA，起點是 RNA"
+    },
+    {
+     "do": "所以是：**RNA → DNA**",
+     "why": "和平常的轉錄相反，叫做反轉錄。"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "use": "review",
+   "kind": "single",
+   "level": 1,
+   "family": "pairing",
+   "stem": "DNA 模板股是 C G T。抄出來的 mRNA 是什麼？",
+   "hints": [
+    "一個一個配。",
+    "T 和誰配對？",
+    "檢查答案裡有沒有 T。"
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "G C U",
+     "note": "模板的 T 要配 A；U 是用來配模板的 A。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "C G U",
+     "note": "這是把字母照抄，沒有配對。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "G C T",
+     "note": "RNA 裡沒有 T。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "G C A",
+     "note": "C 配 G，G 配 C，T 配 A。",
+     "mistake": null
+    }
+   ],
+   "answer": "D",
+   "steps": [
+    {
+     "do": "C 配 G"
+    },
+    {
+     "do": "G 配 C"
+    },
+    {
+     "do": "所以是：**G C A**",
+     "why": "C 配 G，G 配 C，T 配 A。"
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "use": "review",
+   "kind": "number",
+   "level": 2,
+   "family": "codon",
+   "stem": "一個蛋白質有 $150$ 個胺基酸。不算終止密碼子，至少需要幾個 mRNA 字母？",
+   "hints": [
+    "一個胺基酸對應幾個字母？",
+    "有 $150$ 組。",
+    "每組三個，用乘的。"
+   ],
+   "seconds": 35,
+   "answer": "450",
+   "traps": [
+    {
+     "value": "150",
+     "note": "一個胺基酸需要三個字母。",
+     "mistake": "concept"
+    },
+    {
+     "value": "50",
+     "note": "方向反了，要用乘的。",
+     "mistake": "concept"
+    }
+   ],
+   "steps": [
+    {
+     "do": "每個胺基酸要三個字母",
+     "show": {
+      "l": "150*3",
+      "op": "=",
+      "r": "450",
+      "unit": "\\text{個}"
+     },
+     "why": "三個字母是一個密碼子。"
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "use": "review",
+   "kind": "multi",
+   "level": 2,
+   "family": "expression",
+   "stem": "下面哪些說法正確？（多選）",
+   "hints": [
+    "逐句檢查，注意「只有」和「消失」。",
+    "密碼子 64 種，胺基酸 20 種。",
+    "體細胞的 DNA 會不會因為沒用到就變少？"
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "轉譯在核糖體進行",
+     "note": "核糖體把胺基酸接起來。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "DNA 的雙股中，A 的數目等於 T",
+     "note": "A 和 T 一對一。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "沒有用到的基因會從細胞中消失",
+     "note": "基因仍在，只是沒有打開。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "D",
+     "text": "每個密碼子對應一種胺基酸，每種胺基酸也只有一個密碼子",
+     "note": "有些胺基酸有好幾個密碼子；終止密碼子不對應胺基酸。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "steps": [
+    {
+     "do": "先找出說得太滿的句子"
+    },
+    {
+     "do": "對的是：轉譯在核糖體進行；DNA 的雙股中，A 的數目等於 T",
+     "why": "其他的選項各有一處和道理不合。"
+    }
+   ]
+  },
+  {
+   "no": 15,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "mutation",
+   "stem": "四種突變都發生在某基因的中段。哪一種**最可能**讓蛋白質變得很短？",
+   "hints": [
+    "蛋白質的長度由什麼決定？",
+    "讀到哪一種密碼子會停？",
+    "比較四種情形各少了幾個胺基酸。"
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "某個密碼子換成同一個胺基酸的另一種",
+     "note": "蛋白質不變。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "某個密碼子變成終止密碼子",
+     "note": "讀到那裡就停下來，後面都不做了。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "某個密碼子換成另一個胺基酸",
+     "note": "只換掉一個胺基酸，長度不變。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "少掉連續三個字母，剛好是一整個密碼子",
+     "note": "只少一個胺基酸，後面照常讀。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B",
+   "steps": [
+    {
+     "do": "長度由起始到終止之間有幾個密碼子決定"
+    },
+    {
+     "do": "所以是：**某個密碼子變成終止密碼子**",
+     "why": "讀到那裡就停下來，後面都不做了。"
+    }
+   ]
+  },
+  {
+   "no": 16,
+   "use": "review",
+   "kind": "number",
+   "level": 3,
+   "family": "composition",
+   "stem": "一段雙股 DNA 中，G 占全部鹼基的 $22\\%$。A 占百分之幾？",
+   "hints": [
+    "G 和誰一樣多？",
+    "G 和 C 合起來占多少？",
+    "剩下的由 A 和 T 平分。"
+   ],
+   "seconds": 60,
+   "answer": "28",
+   "traps": [
+    {
+     "value": "22",
+     "note": "和 G 一樣多的是 C。",
+     "mistake": "concept"
+    },
+    {
+     "value": "56",
+     "note": "這是 A 和 T 合起來。",
+     "mistake": "misread"
+    },
+    {
+     "value": "78",
+     "note": "還要扣掉 C，再平分。",
+     "mistake": "misread"
+    }
+   ],
+   "steps": [
+    {
+     "do": "G 和 C 合起來",
+     "show": {
+      "l": "22*2",
+      "op": "=",
+      "r": "44",
+      "unit": "\\%"
+     },
+     "why": "G 配 C，一樣多。"
+    },
+    {
+     "do": "剩下的平分給 A 和 T",
+     "show": {
+      "l": "(100-44)/2",
+      "op": "=",
+      "r": "28",
+      "unit": "\\%"
+     },
+     "why": "A 配 T，也一樣多。"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "use": "check",
+   "kind": "single",
+   "level": 1,
+   "family": "flow",
+   "stem": "照著 mRNA 的順序，把胺基酸接成蛋白質，這一步叫做什麼？",
+   "hints": [
+    "從字母變成胺基酸，像是換了一種語言。",
+    "抄寫和翻譯，哪一個換了語言？",
+    "它在核糖體進行。"
+   ],
+   "seconds": 20,
+   "options": [
+    {
+     "key": "A",
+     "text": "轉錄",
+     "note": "這是由 DNA 抄出 mRNA。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "B",
+     "text": "複製",
+     "note": "這是由 DNA 做出 DNA。",
+     "mistake": "word_meaning"
+    },
+    {
+     "key": "C",
+     "text": "轉譯",
+     "note": "把字母的語言翻成胺基酸的語言。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "分解",
+     "note": "這是把大分子拆開。",
+     "mistake": "word_meaning"
+    }
+   ],
+   "answer": "C",
+   "steps": [
+    {
+     "do": "mRNA 用字母寫，蛋白質用胺基酸組成"
+    },
+    {
+     "do": "所以是：**轉譯**",
+     "why": "把字母的語言翻成胺基酸的語言。"
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "pairing",
+   "stem": "DNA 模板股是 A A G C T C。抄出來的 mRNA 是什麼？",
+   "hints": [
+    "先配前兩個 A。",
+    "G 和 C 互配。",
+    "最後檢查有沒有 T。"
+   ],
+   "seconds": 35,
+   "options": [
+    {
+     "key": "A",
+     "text": "U U C G A G",
+     "note": "每個字母依規則配對。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "T T C G A G",
+     "note": "RNA 用 U，不用 T。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "A A G C U C",
+     "note": "這是照抄再把 T 換成 U，沒有配對。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "U U G C A G",
+     "note": "G 要配 C，C 要配 G。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A",
+   "steps": [
+    {
+     "do": "A、A 配 U、U"
+    },
+    {
+     "do": "G 配 C，C 配 G"
+    },
+    {
+     "do": "T 配 A，C 配 G"
+    },
+    {
+     "do": "所以是：**U U C G A G**",
+     "why": "每個字母依規則配對。"
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "codon",
+   "stem": "終止密碼子的作用是什麼？",
+   "hints": [
+    "它出現在哪一種分子上？",
+    "名字已經說明它的作用。",
+    "它會不會多加一個胺基酸？"
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "讓轉譯結束，不加入胺基酸",
+     "note": "讀到它，胺基酸鏈就放開。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "讓轉錄開始",
+     "note": "它在 mRNA 上，作用在轉譯。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "加入最後一個胺基酸",
+     "note": "它不對應胺基酸。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "把 mRNA 送出細胞核",
+     "note": "送出細胞核和它無關。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A",
+   "steps": [
+    {
+     "do": "核糖體沿著 mRNA 讀密碼子"
+    },
+    {
+     "do": "所以是：**讓轉譯結束，不加入胺基酸**",
+     "why": "讀到它，胺基酸鏈就放開。"
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "mutation",
+   "stem": "DNA 上有一個字母被換成另一個。做出來的蛋白質長度相同，只有**一個**胺基酸不同。下面哪一項正確？",
+   "hints": [
+    "是「換掉」，不是「少掉」。",
+    "換掉一個字母，後面要不要重新分組？",
+    "長度相同，可以刪掉哪一項？"
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "突變處之後的每個密碼子都改變了",
+     "note": "少一個或多一個字母時才會移位。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "只有一個密碼子的意義改變了",
+     "note": "換一個字母，不會影響其他密碼子的分組。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "多出了一個終止密碼子",
+     "note": "如果是這樣，蛋白質會變短。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "mRNA 沒有改變，只有蛋白質改變",
+     "note": "DNA 改變，抄出的 mRNA 也會改變。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B",
+   "steps": [
+    {
+     "do": "換掉一個字母，只影響它所在的那一組"
+    },
+    {
+     "do": "所以是：**只有一個密碼子的意義改變了**",
+     "why": "換一個字母，不會影響其他密碼子的分組。"
+    }
+   ]
+  },
+  {
+   "no": 21,
+   "use": "check",
+   "kind": "number",
+   "level": 3,
+   "family": "codon",
+   "stem": "某 mRNA 從 AUG 開始讀，到終止密碼子為止（兩者都算在內）共有 $303$ 個字母。做出的胺基酸鏈有幾個胺基酸？",
+   "hints": [
+    "先算有幾個密碼子。",
+    "哪一個密碼子不加胺基酸？",
+    "AUG 要不要扣？"
+   ],
+   "seconds": 55,
+   "answer": "100",
+   "traps": [
+    {
+     "value": "101",
+     "note": "終止密碼子不加胺基酸，要扣掉一個。",
+     "mistake": "concept"
+    },
+    {
+     "value": "99",
+     "note": "AUG 也對應一個胺基酸，不用扣掉。",
+     "mistake": "concept"
+    },
+    {
+     "value": "303",
+     "note": "三個字母才是一個密碼子。",
+     "mistake": "concept"
+    }
+   ],
+   "steps": [
+    {
+     "do": "密碼子的數目",
+     "show": {
+      "l": "303/3",
+      "op": "=",
+      "r": "101",
+      "unit": "\\text{個}"
+     },
+     "why": "三個字母一組。"
+    },
+    {
+     "do": "扣掉終止密碼子",
+     "show": {
+      "l": "101-1",
+      "op": "=",
+      "r": "100",
+      "unit": "\\text{個}"
+     },
+     "why": "它只表示結束。"
+    }
+   ]
+  }
+ ],
+ "families": [
+  "base-pairing",
+  "read-codons",
+  "count-bases"
+ ],
+ "sources": [
+  {
+   "title": "OpenStax《Biology 2e》 15.1 The Genetic Code",
+   "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "OpenStax《Biology 2e》 15.2 Prokaryotic Transcription",
+   "url": "https://openstax.org/books/biology-2e/pages/15-2-prokaryotic-transcription",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "OpenStax《Biology 2e》 14.6 DNA Repair",
+   "url": "https://openstax.org/books/biology-2e/pages/14-6-dna-repair",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 自然甲",
+  "solver": "內容審查 自然乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "33ff6eefd1d3dd4c"
+ }
+}

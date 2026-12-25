@@ -1,0 +1,22 @@
+import type { GeneratorSpec } from '../../generator';
+import { CIRCUIT } from './circuit';
+import { COMPONENTS } from './components';
+import { DENSITY_PRESSURE } from './density-pressure';
+import { DIMENSIONS } from './dimensions';
+import { DOPPLER } from './doppler';
+import { FORCES } from './forces';
+import { HEAT } from './heat';
+import { LIGHT_RAYS } from './light-rays';
+import { MAGNETISM } from './magnetism';
+import { MEASURE_ERROR } from './measure-error';
+import { MOMENTUM } from './momentum';
+import { MOTION } from './motion';
+import { MOTION_GRAPH } from './motion-graph';
+import { NEWTON } from './newton';
+import { PHOTON } from './photon';
+import { SIG_FIGS } from './sig-figs';
+import { UNITS } from './units';
+import { WAVES } from './waves';
+import { WORK_ENERGY } from './work-energy';
+
+export const GENERATORS: readonly GeneratorSpec[] = [...UNITS, ...DIMENSIONS, ...SIG_FIGS, ...MEASURE_ERROR, ...DENSITY_PRESSURE, ...MOTION, ...MOTION_GRAPH, ...COMPONENTS, ...FORCES, ...NEWTON, ...MOMENTUM, ...WORK_ENERGY, ...HEAT, ...CIRCUIT, ...MAGNETISM, ...WAVES, ...DOPPLER, ...LIGHT_RAYS, ...PHOTON];

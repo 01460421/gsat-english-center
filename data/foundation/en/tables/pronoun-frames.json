@@ -1,0 +1,29 @@
+{
+  "schema": "gsat-foundation-table/v1",
+  "id": "pronoun-frames",
+  "rev": 2,
+  "note": "代名詞句框；who 是這一句可以放的人，role 是空格需要的形式。",
+  "rows": [
+    {"id":"kite","lv":1,"role":"subj","s":"After lunch, ___ flew a kite in the park.","who":"he she we they","clue":"空格在動詞 flew 前面，是做動作的人，","src":[0]},
+    {"id":"bus-s","lv":1,"role":"subj","s":"On rainy days, ___ took the bus together.","who":"we they","clue":"空格在動詞 took 前面，是做動作的人，","src":[0]},
+    {"id":"call","lv":1,"role":"obj","s":"Grandma called ___ last night.","who":"he she we they I","clue":"空格在動詞 called 後面，是被打電話的人，","src":[0]},
+    {"id":"gift","lv":1,"role":"obj","s":"This gift is for ___.","who":"he she we they I","clue":"空格在介系詞 for 後面，","src":[0]},
+    {"id":"name","lv":1,"role":"poss","s":"The teacher wrote ___ name on the board.","who":"he she I","clue":"空格後面緊接名詞 name，","src":[0]},
+    {"id":"house","lv":1,"role":"poss","s":"The bus stops in front of ___ house.","who":"he she we they I","clue":"空格後面緊接名詞 house，","src":[0]},
+    {"id":"seat","lv":1,"role":"obj","s":"Please sit next to ___.","who":"he she we they I","clue":"空格在 next to 後面，","src":[0]},
+    {"id":"photo","lv":2,"role":"mine","s":"These photos are not yours. They are ___.","who":"he she we they I","clue":"空格後面沒有名詞，代表「誰的照片」，","src":[0]},
+    {"id":"bike","lv":2,"role":"mine","s":"My bike is old, but ___ is new.","who":"he she they","clue":"空格後面沒有名詞，代表「誰的腳踏車」，","src":[0]},
+    {"id":"friend","lv":2,"role":"mine","s":"Kevin is a good friend of ___.","who":"we they I","clue":"空格在 a friend of 後面，要代表「誰的朋友」，","src":[0]},
+    {"id":"between","lv":2,"role":"obj","s":"Let's keep this secret between Mia and ___.","who":"he she they I","clue":"空格在介系詞 between 後面，和 Mia 一起當受詞，","src":[0]},
+    {"id":"desk","lv":2,"role":"poss","s":"Someone left a note on ___ desk.","who":"he she I","clue":"空格後面緊接名詞 desk，","src":[0]},
+    {"id":"invite","lv":2,"role":"obj","s":"My cousin invited Leo and ___ to dinner.","who":"he she we they I","clue":"空格在動詞 invited 後面，和 Leo 一起當受詞，","src":[0]},
+    {"id":"cook","lv":3,"role":"self","s":"Nobody helped, so {S} cooked dinner by ___.","who":"he she we they I","clue":"主詞和空格是同一個人，by 後面表示「獨自」，","src":[0]},
+    {"id":"mirror","lv":3,"role":"self","s":"{S} looked at ___ in the mirror before the show.","who":"he she we they I","clue":"看的人和被看的人相同，","src":[0]},
+    {"id":"teach","lv":3,"role":"self","s":"{S} taught ___ to swim last summer.","who":"he she we they I","clue":"教的人和被教的人相同，","src":[0]},
+    {"id":"seats","lv":3,"role":"mine","s":"Our seats were in the front row; ___ were in the back.","who":"he she they","clue":"空格後面緊接動詞 were，代表「誰的座位」，","src":[0]},
+    {"id":"idea","lv":3,"role":"mine","s":"Everyone else's ideas were short, while ___ took ten minutes to explain.","who":"he she we they I","clue":"空格當主詞，代表「誰的想法」，後面沒有名詞，","src":[0]},
+    {"id":"choice","lv":3,"role":"poss","s":"The coach respected ___ choice to leave the team.","who":"he she we they I","clue":"空格後面緊接名詞 choice，","src":[0]}
+  ],
+  "sources": [{"title":"例句為本站自編；動詞、名詞、形容詞的變化與 data/vocab/lexicon.json 逐字比對","checked_at":"2026-12-24"}],
+  "verification": {"author":"英文內容作者","solver":"內容審查 B","solved_at":"2026-12-24","open":[], "sha": "61f9b3759017f982"}
+}

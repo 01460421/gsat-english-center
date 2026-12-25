@@ -11,8 +11,8 @@ import { loginHref, useMe } from '../../lib/api';
 import { hasProgress } from '../tutor/actions';
 import { useTutorSyncOpen } from '../tutor/ai';
 import { ExamFields } from './ExamChoice';
-import { lessonOpen, planOpen } from './open';
-import { eraseStudyKeys, useStudyLock } from './owner';
+import { foundationOpen, lessonOpen, planOpen } from './open';
+import { eraseStudyKeys, hasStudyData, useStudyLock } from './owner';
 import { StudyNotice } from './StudyNotice';
 import { dropKept, keptTexts, prefsOf, useRecords, writePrefs } from '../tutor/store';
 import { deleteAccountRecords, lookAtAccount, startSync, stopSync, syncingFor, useSyncStatus, useTutorSync, type AccountView } from '../tutor/sync';
@@ -48,7 +48,7 @@ export function StudySettings() {
           <p role="status">已經刪除這台裝置的學習紀錄。</p>
         ) : clearing ? (
           <div className="space-y-2">
-            <p>會刪除這台裝置上所有單元的進度、錯題、做到一半的練習{planOpen() ? '、讀書計畫' : ''}，和上面的設定，不能復原。</p>
+            <p>會刪除這台裝置上所有單元的進度、錯題、做到一半的練習{foundationOpen() ? '、基礎能力的進度' : ''}{planOpen() ? '、讀書計畫' : ''}，和上面的設定，不能復原。</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setClearing(false)} className={btn('secondary', 'md')}>
                 不要刪
@@ -57,7 +57,8 @@ export function StudySettings() {
                 type="button"
                 onClick={() => {
                   stopSync();
-                  eraseStudyKeys(false);
+                  // 基礎能力的進度與它的同步設定也一起：寫的是「這台裝置的學習紀錄」，不可以留一半。
+                  eraseStudyKeys(true);
                   setCleared(true);
                 }}
                 className={btn('danger', 'md')}
@@ -67,7 +68,7 @@ export function StudySettings() {
             </div>
           </div>
         ) : (
-          <button type="button" disabled={!hasProgress()} onClick={() => setClearing(true)} className={btn('danger-ghost', 'md', '-ml-5')}>
+          <button type="button" disabled={!hasStudyData()} onClick={() => setClearing(true)} className={btn('danger-ghost', 'md', '-ml-5')}>
             刪除這台裝置的學習紀錄
           </button>
         )}

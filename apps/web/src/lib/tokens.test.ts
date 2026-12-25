@@ -74,7 +74,7 @@ describe('設計 token', () => {
   });
 
   it('@theme inline 把每個顏色 token 映射成 Tailwind 顏色', () => {
-    const colorTokens = [...light.keys()].filter((k) => !/^--(chart-|shadow-|focus-ring)/.test(k));
+    const colorTokens = [...light.keys()].filter((k) => !/^--(chart-|shadow-|focus-ring|figure-filter)/.test(k));
     for (const token of colorTokens) {
       expect(themeInline.get(`--color-${token.slice(2)}`), `${token} 沒有對應的 --color-${token.slice(2)}`).toBe(`var(${token})`);
     }

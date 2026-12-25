@@ -1,0 +1,223 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "checks",
+ "rev": 1,
+ "note": "權力制衡的情境 → 用到的工具。情境是自己寫的，規則以憲法、增修條文與憲法訴訟法為準。",
+ "rows": [
+  {
+   "id": "q-minister",
+   "text": "立法委員在會議上問部長：這條路為什麼晚兩年才完工？",
+   "cat": "interpellation",
+   "why": "立法委員可以當面要求行政官員說明。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "q-premier",
+   "text": "行政院院長到立法院，回答委員對能源政策的提問",
+   "cat": "interpellation",
+   "why": "行政院要向立法院負責。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "q-report",
+   "text": "院長做完施政報告，委員輪流提問，要求他回答",
+   "cat": "interpellation",
+   "why": "增修條文第 3 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "r-law",
+   "text": "行政院認為剛三讀的法律做不到，經總統核可，請立法院再決定一次",
+   "cat": "reconsider",
+   "why": "十日內提出。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "r-half",
+   "text": "立法院以全體委員二分之一以上，決議維持原來的法律案，行政院只好接受",
+   "cat": "reconsider",
+   "why": "維持原案的門檻是全體的二分之一以上。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "r-late",
+   "text": "立法院超過期限沒有再次議決，原來的決議失效",
+   "cat": "reconsider",
+   "why": "增修條文第 3 條：送達十五日內要作成決議。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "n-sign",
+   "text": "三分之一以上的立法委員連署，要求表決院長的去留",
+   "cat": "no-confidence",
+   "why": "要記名投票。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "n-pass",
+   "text": "表決通過後，行政院院長必須在十日內辭職",
+   "cat": "no-confidence",
+   "why": "院長可以同時請總統解散立法院。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "n-once",
+   "text": "這次沒有通過，一年內不能對同一位院長再提一次",
+   "cat": "no-confidence",
+   "why": "增修條文第 3 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "i-mayor",
+   "text": "監察委員調查後認定某官員違法，送交懲戒機關審理",
+   "cat": "impeachment",
+   "why": "彈劾公務人員由監察院提出，再由司法機關決定怎麼懲戒。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "i-president",
+   "text": "三分之二以上的立法委員決議，把總統送交憲法法庭審理",
+   "cat": "impeachment",
+   "why": "增修條文第 4 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "i-vote",
+   "text": "九位以上監察委員審查決定，對失職的官員提出追究案",
+   "cat": "impeachment",
+   "why": "增修條文第 7 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "c-bridge",
+   "text": "監察院認為某部會的橋梁檢查制度有漏洞，要求限期改善",
+   "cat": "correction",
+   "why": "對象是措施，不是處罰某個人。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "c-relief",
+   "text": "監察院指出救災流程有缺失，發函促請行政院改進",
+   "cat": "correction",
+   "why": "憲法第 97 條。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "c-food",
+   "text": "監察院發現食品抽驗太少，請主管部會注意並改善",
+   "cat": "correction",
+   "why": "憲法第 97 條。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "s-justice",
+   "text": "總統提名大法官後，由立法委員投票決定能不能任命",
+   "cat": "consent",
+   "why": "增修條文第 5 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "s-control",
+   "text": "監察委員的人選，要先經過立法院投票通過",
+   "cat": "consent",
+   "why": "增修條文第 7 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "s-exam",
+   "text": "考試院院長的提名，沒有得到立法院過半支持，不能就任",
+   "cat": "consent",
+   "why": "增修條文第 6 條。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "v-law",
+   "text": "法院審理時認為法律違憲，聲請憲法法庭判斷",
+   "cat": "constitutional-review",
+   "why": "憲法法庭可以宣告法律違憲。",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "v-people",
+   "text": "人民用盡審級救濟後，認為法院適用的法律牴觸憲法，提出聲請",
+   "cat": "constitutional-review",
+   "why": "要先走完一般的訴訟。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "v-order",
+   "text": "大法官認定一項命令侵害人民的權利，牴觸憲法，宣告它失效",
+   "cat": "constitutional-review",
+   "why": "憲法第 172 條：命令牴觸憲法無效。",
+   "src": [
+    0,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "全國法規資料庫〈中華民國憲法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈中華民國憲法增修條文〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "全國法規資料庫〈憲法訴訟法〉",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030159",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "5efeedf8ec25934b"
+ }
+}

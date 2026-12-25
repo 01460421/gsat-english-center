@@ -2,12 +2,14 @@
 import { chineseItems } from '@gsat/shared';
 import { ChevronLeft } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
+import { BackToUnit } from '../study/BackToUnit';
 import { Link, useParams } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { Rows, Section } from '../../components/ui/Card';
 import { DataLoadError } from '../../data/client';
 import { APP_NAME } from '../../modules';
 import { compactHeaderCls, compactTitleCls } from '../exams/components/AttemptBar';
+import { JumpNote } from '../foundation/hints';
 import { SetupPanel } from '../math/components/SetupPanel';
 import { ChineseLoader, ChineseSession } from './ChineseSession';
 import { sectionName } from './components/PaperParts';
@@ -76,6 +78,7 @@ function PaperSession({ paper }: { paper: ChinesePaper }) {
         header={(compact) => <PaperHeader paper={paper} compact={compact} />}
         setup={(start) => (
           <>
+            <JumpNote />
             <SetupPanel
               timeMinutes={paper.time_minutes}
               hints={{
@@ -110,6 +113,7 @@ export default function ChinesePaperPage() {
   const load = useCallback(() => loadChinesePaper(paperId), [paperId]);
   return (
     <article>
+      <BackToUnit />
       <BackLink />
       <ChineseLoader id={paperId} load={load} title="國文歷屆試題" renderError={(error) => (error instanceof DataLoadError && error.kind === 'not_found' ? <PaperNotFound /> : null)}>
         {(paper) => <PaperSession key={paper.id} paper={paper} />}

@@ -1,0 +1,593 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.participle",
+ "version": 1,
+ "goal": "用 -ing 或過去分詞說明一個名詞或一個句子",
+ "used_in": "讀長句時最常卡住的地方；翻譯「被……的」「正在……的」也用得到。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "the boy who is singing 可以縮短成 the boy **singing**；the letter which was written in English 可以縮短成 the letter **written** in English。拿掉 who is、which was，留下的 -ing 或過去分詞就在說明前面的名詞。原來沒有 be 也可以縮短，動詞改成 -ing：people who live here 變成 people **living** here。"
+  },
+  {
+   "t": "table",
+   "caption": "問一個問題：它自己做，還是被做？",
+   "head": [
+    "關係",
+    "用",
+    "例子"
+   ],
+   "rows": [
+    [
+     "自己做這個動作",
+     "**-ing**",
+     "the man **driving** the bus"
+    ],
+    [
+     "被做",
+     "**過去分詞**",
+     "the car **made** in Japan"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "決定用哪一個，和時間沒有關係，只看**名詞和動作的關係**。昨天寫的、明天要寄的信，都是「被寫」的，都用 written。所以不要因為句子在過去就選過去分詞。"
+  },
+  {
+   "t": "think",
+   "q": "The girl standing by the door is my sister. 這句的主要動詞是 standing 嗎？",
+   "a": "不是。主要動詞是 **is**。standing by the door 只說明是哪一個女孩。單獨的 -ing 和過去分詞不能當主要動詞，前面要有 be 或 have 才行。"
+  },
+  {
+   "t": "text",
+   "md": "同樣的寫法也能放在句子最前面，說明主詞當時的狀況，常翻成「……的時候」或「因為……」：**Walking** home, I met an old friend. 走路回家的是 I，自己走，用 -ing。**Seen** from the air, the island looks like a turtle. 島是被看的，用過去分詞。"
+  },
+  {
+   "t": "text",
+   "md": "放在最前面時，要小心一件事：沒有寫出來的那個人，一定要和**逗號後面的主詞**相同。Walking home, the rain started. 就錯了，因為走路回家的不是雨。讀到這種句子，先跳到逗號後面找主詞，再回來看它做了什麼。\n\n做題的順序：先找整句的主要動詞，確定空格不是它；再找空格說明的是誰；最後問那一個問題，它自己做，還是被做？三步都走過，-ing 和過去分詞就不會再用猜的。"
+  }
+ ],
+ "example": {
+  "problem": "用 steal 的正確形式填空：The paintings ______ from the museum were found in a garage.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找主要動詞：**were found**",
+    "why": "空格不是主要動詞，只說明是哪些畫。",
+    "skill": "f.en.sentence-core"
+   },
+   {
+    "do": "問關係：畫會自己偷東西，還是**被偷**？",
+    "why": "畫是被偷的。",
+    "skill": "f.en.passive"
+   },
+   {
+    "do": "被做，用過去分詞 **stolen**",
+    "why": "steal, stole, stolen。",
+    "skill": "f.en.verb-forms"
+   }
+  ],
+  "answer": "stolen",
+  "check": "還原成 which were stolen from the museum，讀得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：The boy ______ (hold) the balloon is only four."
+   },
+   {
+    "do": "主要動詞是 is，空格說明是哪個男孩"
+   }
+  ],
+  "item": {
+   "kind": "text",
+   "level": 1,
+   "family": "fill-form",
+   "stem": "用 hold 的正確形式填空，只填一個字：\n\nThe boy ______ the balloon is only four.",
+   "lang": "en",
+   "hints": [
+    "主要動詞已經有了。",
+    "男孩和「拿」的關係：自己做，還是被做？",
+    "自己做的動作，字尾要加什麼？"
+   ],
+   "steps": [
+    {
+     "do": "男孩自己拿著氣球",
+     "why": "不是被拿。"
+    },
+    {
+     "do": "自己做，用 **holding**",
+     "why": "等於 who is holding。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "holding"
+   ],
+   "traps": [
+    {
+     "value": "held",
+     "note": "男孩是自己拿氣球，不是被拿。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    },
+    {
+     "value": "holds",
+     "note": "主要動詞是 is，這裡不能再放一個。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "hold",
+     "note": "這裡要換樣子，不能直接放原形。",
+     "mistake": "grammar"
+    }
+   ]
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "The language speaking here is French.",
+   "where": "語言是「被說」的，卻用了 -ing",
+   "right": "The language spoken here is French.",
+   "mistake": "grammar",
+   "skill": "f.en.passive"
+  },
+  {
+   "wrong": "The man sitting there he is my boss.",
+   "where": "說明完又補一個 he，主詞說了兩次",
+   "right": "The man sitting there is my boss.",
+   "mistake": "grammar",
+   "skill": "f.en.sentence-core"
+  },
+  {
+   "wrong": "Opening the door, the cat ran out.",
+   "where": "開門的人不是貓，前後主詞不同",
+   "right": "When I opened the door, the cat ran out.",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "不看時間，只問關係：自己做用 -ing，被做用過去分詞；放句首時，主詞在逗號後面。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "The bridge ______ by the flood last year is open again.",
+   "lang": "en",
+   "hints": [
+    "先找整句的主要動詞。",
+    "by the flood 說出是誰做的。",
+    "橋是做的一方，還是被做的一方？"
+   ],
+   "steps": [
+    {
+     "do": "主要動詞是 is",
+     "why": "空格只說明是哪一座橋。"
+    },
+    {
+     "do": "橋被弄壞，用過去分詞 **damaged**",
+     "why": "等於 which was damaged。",
+     "skill": "f.en.passive"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "damaged",
+     "note": "橋是被洪水弄壞的。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "damaging",
+     "note": "橋沒有去破壞東西。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    },
+    {
+     "key": "C",
+     "text": "damages",
+     "note": "主要動詞是 is，不能再放一個。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "was damaged",
+     "note": "這樣一句裡有兩個主要動詞，沒有接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-relation",
+   "stem": "Do you know the woman **talking** to Mr. Lin?\n\n為什麼用 talking？",
+   "hints": [
+    "talking 說明的是哪一個名詞？",
+    "說話的是誰？",
+    "它和動作的關係是自己做，還是被做？"
+   ],
+   "steps": [
+    {
+     "do": "talking 說明 the woman",
+     "why": "她是做動作的一方。"
+    },
+    {
+     "do": "**那個女人自己在說話**，所以用 -ing",
+     "why": "等於 who is talking。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "那個女人被別人談論",
+     "note": "被做才用過去分詞。",
+     "mistake": "misread",
+     "skill": "f.en.passive"
+    },
+    {
+     "key": "B",
+     "text": "因為主要動詞是 know",
+     "note": "主要動詞不影響這裡用哪一個。",
+     "mistake": "logic"
+    },
+    {
+     "key": "C",
+     "text": "那個女人自己在說話",
+     "note": "自己做動作，用 -ing。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "因為這件事發生在過去",
+     "note": "用哪一個和時間無關。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-pair",
+   "stem": "The people ______ in the factory make toys ______ in fifty countries.",
+   "lang": "en",
+   "hints": [
+    "主要動詞是 make，兩格都只是說明。",
+    "第一格說明 people，第二格說明 toys。",
+    "分別問：自己做，還是被做？"
+   ],
+   "steps": [
+    {
+     "do": "people 自己工作，用 working",
+     "why": "等於 who work。"
+    },
+    {
+     "do": "toys 被賣，用 sold，所以是 **working; sold**",
+     "why": "等於 which are sold。",
+     "skill": "f.en.passive"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "worked; sold",
+     "note": "人是自己工作，不是被工作。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "working; selling",
+     "note": "玩具不會自己賣東西。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    },
+    {
+     "key": "C",
+     "text": "work; are sold",
+     "note": "這樣主要動詞太多，沒有接起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "D",
+     "text": "working; sold",
+     "note": "人自己工作；玩具是被賣的。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "text",
+   "level": 2,
+   "family": "shorten",
+   "stem": "把 who 帶的那一塊縮短，拿掉兩個字，寫出整句：\n\nThe children who are playing outside are my students.",
+   "lang": "en",
+   "hints": [
+    "看 who 後面那個字是什麼。",
+    "關係詞和它後面的 be 可以一起拿掉。",
+    "拿掉兩個字以後，-ing 直接跟在名詞後面。"
+   ],
+   "steps": [
+    {
+     "do": "拿掉 who are",
+     "why": "留下 -ing 說明 children。",
+     "skill": "f.en.relative"
+    },
+    {
+     "do": "**The children playing outside are my students.**",
+     "why": "主要動詞是後面的 are。"
+    }
+   ],
+   "seconds": 40,
+   "accepted": [
+    "The children playing outside are my students."
+   ],
+   "traps": [
+    {
+     "value": "The children play outside are my students.",
+     "note": "變成兩個動詞並排。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "The children are playing outside are my students.",
+     "note": "只拿掉 who，還是有兩個主要動詞。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "value": "The children played outside are my students.",
+     "note": "孩子是自己玩，用 -ing。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-doer",
+   "stem": "Hearing the good news, my grandmother jumped up and called my aunt.\n\n聽到好消息的是誰？",
+   "hints": [
+    "Hearing 前面沒有寫出主詞。",
+    "跳到逗號後面找。",
+    "誰跳起來，就是誰聽到消息。"
+   ],
+   "steps": [
+    {
+     "do": "沒寫出來的主詞，和逗號後面的主詞相同",
+     "why": "這是規則。"
+    },
+    {
+     "do": "逗號後面的主詞是 **my grandmother**",
+     "why": "不是最後出現的人。",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "my aunt",
+     "note": "她是接到電話的人。",
+     "mistake": "misread"
+    },
+    {
+     "key": "B",
+     "text": "my grandmother",
+     "note": "逗號後面的主詞。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "the good news",
+     "note": "這是聽到的內容。",
+     "mistake": "misread"
+    },
+    {
+     "key": "D",
+     "text": "句子沒有說",
+     "note": "沒寫出來，但就是逗號後面的主詞。",
+     "mistake": "not_stated"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "______ with the old model, the new phone is much lighter.",
+   "lang": "en",
+   "hints": [
+    "沒寫出來的主詞，要到逗號後面找。",
+    "主詞是 the new phone。",
+    "新手機是去比較別人，還是拿來被比較？"
+   ],
+   "steps": [
+    {
+     "do": "主詞是 the new phone",
+     "why": "看逗號後面。"
+    },
+    {
+     "do": "手機是被拿來比的，用 **Compared**",
+     "why": "等於 When it is compared with …。",
+     "skill": "f.en.passive"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Comparing",
+     "note": "手機不會自己去比較。",
+     "mistake": "grammar",
+     "skill": "f.en.passive"
+    },
+    {
+     "key": "B",
+     "text": "Compare",
+     "note": "原形放在句首會變成命令，和後面接不起來。",
+     "mistake": "grammar",
+     "skill": "f.en.sentence-core"
+    },
+    {
+     "key": "C",
+     "text": "Compared",
+     "note": "手機是「被比較」的。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "It compares",
+     "note": "兩個句子只用逗號連接，沒有接頭。",
+     "mistake": "grammar",
+     "skill": "f.en.conjunctions"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "句首有 -ing 的，要到逗號後面找主詞。",
+    "問：誰走進廚房？",
+    "味道會走路嗎？"
+   ],
+   "steps": [
+    {
+     "do": "逗號後面的主詞是 the smell of fish",
+     "why": "味道不會走進廚房。"
+    },
+    {
+     "do": "**Walking into the kitchen, the smell of fish was strong.** 主詞接錯了",
+     "why": "改成 When I walked into the kitchen, …。",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Walking into the kitchen, I smelled fish.",
+     "note": "走進廚房的是 I，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "The fish cooked by my father was delicious.",
+     "note": "魚是被煮的，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "The man cooking fish is my father.",
+     "note": "父親自己煮，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "Walking into the kitchen, the smell of fish was strong.",
+     "note": "走進廚房的不是「味道」，前後主詞不同。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "find-verb",
+   "stem": "The books donated by readers living in other cities now fill three large rooms.\n\n整句的主要動詞是哪一個？",
+   "lang": "en",
+   "hints": [
+    "先把說明的部分一層一層圈起來。",
+    "donated by readers 說明書，living in other cities 說明讀者。",
+    "圈起來以後，剩下 The books now ……"
+   ],
+   "steps": [
+    {
+     "do": "圈起 donated by readers living in other cities",
+     "why": "兩層說明，都不是主要動詞。"
+    },
+    {
+     "do": "剩下 The books now **fill** three large rooms",
+     "why": "這才是骨架。",
+     "skill": "f.en.sentence-core"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "fill",
+     "note": "主詞是 The books，說它們裝滿三個房間。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "donated",
+     "note": "說明 books，「被捐出的」，不是主要動詞。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "living",
+     "note": "說明 readers，「住在別的城市的」。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "rooms",
+     "note": "這是名詞，被裝滿的東西。",
+     "mistake": "grammar",
+     "skill": "f.en.parts-of-speech"
+    }
+   ],
+   "answer": "A"
+  }
+ ],
+ "families": [
+  "pick-form",
+  "fill-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "fa9766b9cf8a6916"
+ }
+}

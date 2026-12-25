@@ -15,7 +15,7 @@
  * 新加的 class 只用既有的設計 token 與共用的樣式寫法，桌機差異都帶 lg: 前綴。
  */
 import { IntroHeader } from '../../../components/ui/IntroHeader';
-import { TIER_LABELS, TIERS, taiwanToday, usablePaperSources, type BankSectionType, type Tier } from '@gsat/shared';
+import { TIER_LABELS, TIERS, canonicalSkill, taiwanToday, usablePaperSources, type BankSectionType, type Tier } from '@gsat/shared';
 import { ChevronRight, CircleAlert, FileText, Minus, Plus, Shuffle } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -23,6 +23,7 @@ import { DataLoadError } from '../../../data/client';
 import { APP_NAME } from '../../../modules';
 import { formatClock, formatDuration } from '../../exams/labels';
 import { formatPoints } from '../../exams/scoring';
+import { CodeHints } from '../../foundation/hints';
 import { estimateWeakPaper, type PaperRequest, type ReuseRule } from '../../mock/bank/assemblePaper';
 import { bankHistoryEntry } from '../../mock/bank/bankScore';
 import { BK2_MAX_RANDOM_MINUTES, BK2_QUESTIONS_PER_GROUP, choiceQuestionCount } from '../../mock/bank/code2';
@@ -846,6 +847,7 @@ function Body() {
                   <p id={`${id}-keep-one`} className="text-xs text-muted">
                     可以取消勾選這次先不練的項目；至少要留一項。
                   </p>
+                  <CodeHints codes={shownTargets.flatMap((t) => (t.kind === 'skill' && t.code ? [canonicalSkill(t.section, t.code)] : []))} />
                 </>
               ) : kind === 'w' ? (
                 <div className="space-y-2" data-testid="cold-start-preview">

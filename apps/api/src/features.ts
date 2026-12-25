@@ -58,6 +58,8 @@ export async function computeFeatures(env: Env): Promise<FeaturesResponse> {
     // AI 家教（docs/design/tutor.md §8、§9）：同上，只在對所有人開放（on）時出現。tutor 是聊天讀單元題，所以聊天也要開；tutorSync 不看 AI。
     ...(tutorAccess(config, null).enabled ? { tutor: true } : {}),
     ...(tutorSyncAccess(config, null).enabled ? { tutorSync: true } : {}),
+    // 基礎能力的進度存到帳號：只在對所有人開放（on）時出現；不看 AI。
+    ...(foundationSyncAccess(config, null).enabled ? { foundationSync: true } : {}),
     // 學習助手英文以外的科目：只在對所有人開放（on）時出現；關著或 admin 時回應和沒有這個功能時逐字相同。
     ...(ai && publicSubjects(config).length > 0 ? { assistantSubjects: publicSubjects(config) } : {}),
   };
@@ -176,6 +178,16 @@ export function tutorPreviews(config: AppConfig, role: UserRole): { tutor_previe
     ...(role === 'admin' && tutorAccess(config, role).enabled && !tutorAccess(config, null).enabled ? { tutor_preview: true as const } : {}),
     ...(role === 'admin' && tutorSyncAccess(config, role).enabled && !tutorSyncAccess(config, null).enabled ? { tutor_sync_preview: true as const } : {}),
   };
+}
+
+/** 基礎能力的進度存到帳號（docs/design/foundation.md §13.3）對這位使用者開不開。只要登入：不看 AI 的設定、核准與暫停。role 是 null＝沒登入。 */
+export function foundationSyncAccess(config: AppConfig, role: UserRole | null): { enabled: boolean } {
+  return { enabled: config.auth.configured && (config.foundationSync === 'on' || (config.foundationSync === 'admin' && role === 'admin')) };
+}
+
+/** /api/me 的 foundation_sync_preview：admin 模式而這位是管理員時才是 true（on 時前端看 /api/features）。 */
+export function foundationSyncPreview(config: AppConfig, role: UserRole): boolean {
+  return role === 'admin' && config.foundationSync === 'admin' && foundationSyncAccess(config, role).enabled;
 }
 
 export const featureRoutes = new Hono<AppEnv>();

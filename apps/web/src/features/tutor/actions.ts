@@ -153,11 +153,12 @@ export function closeLesson(unit: TutorUnitRef, l: TutorLesson, today: string = 
  * 做完一筆複習。fresh：挑題時有幾題新題；沒給就用現在的紀錄算（要在寫入之前）。
  * 另一個分頁已經做過這一筆（不再到期，或學生移除了）：只記做過的題，不再升一格。
  */
-export function closeReview(e: DueEntry, shown: readonly TutorItem[], attempts: readonly TutorAttempt[], today: string = taiwanDay(), fresh: number = freshCount(shown, seenAtOf(recordsNow(), e.unit), today)): void {
+export function closeReview(e: DueEntry, shown: readonly TutorItem[], attempts: readonly TutorAttempt[], today: string = taiwanDay(), fresh: number = freshCount(shown, seenAtOf(recordsNow(), e.unit), today), saved = 0): void {
   const pairs = shown.flatMap((item, i) => (attempts[i] ? [{ item, a: attempts[i] }] : []));
   updateRecords((map, stamp) => {
     const due = isDueNow(map, e.kind, e.key, today);
-    const results = pairs.map(({ item, a }) => resultOf(item, a));
+    // 前 saved 題作答當下就記過了：不再記一次，只拿來算單元升不升級。
+    const results = pairs.slice(saved).map(({ item, a }) => resultOf(item, a));
     if (e.kind === 'unit') {
       const old = getOf(map, 'unit', e.key);
       const next = old && due ? [recordOf('unit', e.key, stamp('unit', e.key), afterUnitCheck(old, shown, attempts.map(scoreAttempt), fresh, today, leftIn(map, today)))] : [];

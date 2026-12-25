@@ -1,0 +1,564 @@
+{
+ "schema": "gsat-foundation-table/v1",
+ "id": "features",
+ "rev": 2,
+ "note": "世界主要地形、河湖與沙漠所在的洲。新幾內亞島西半部屬於印尼，常歸亞洲的國家，分類有兩種說法，所以停用。",
+ "rows": [
+  {
+   "id": "himalaya",
+   "text": "喜馬拉雅山脈",
+   "cat": "asia",
+   "why": "在南亞和青藏高原之間，有世界最高的聖母峰。",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "tibet",
+   "text": "青藏高原",
+   "cat": "asia",
+   "why": "世界最高的大高原，許多大河的源頭。",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "mekong",
+   "text": "湄公河",
+   "cat": "asia",
+   "why": "從青藏高原流過中南半島，注入南海。",
+   "src": [
+    2
+   ]
+  },
+  {
+   "id": "ganges",
+   "text": "恆河",
+   "cat": "asia",
+   "why": "流過印度北部，注入孟加拉灣。",
+   "src": [
+    3
+   ]
+  },
+  {
+   "id": "gobi",
+   "text": "戈壁沙漠",
+   "cat": "asia",
+   "why": "在蒙古國和中國北部之間。",
+   "src": [
+    4
+   ]
+  },
+  {
+   "id": "deccan",
+   "text": "德干高原",
+   "cat": "asia",
+   "why": "在印度半島的內部。",
+   "src": [
+    5
+   ]
+  },
+  {
+   "id": "mesopotamia",
+   "text": "兩河流域（底格里斯河、幼發拉底河）",
+   "cat": "asia",
+   "why": "在西亞，今天多屬於伊拉克。",
+   "src": [
+    6
+   ]
+  },
+  {
+   "id": "siberia",
+   "text": "西西伯利亞平原",
+   "cat": "asia",
+   "why": "在烏拉山以東，冬天非常寒冷。",
+   "src": [
+    7
+   ]
+  },
+  {
+   "id": "sahara",
+   "text": "撒哈拉沙漠",
+   "cat": "africa",
+   "why": "在非洲北部，是世界最大的熱沙漠。",
+   "src": [
+    8
+   ]
+  },
+  {
+   "id": "nile",
+   "text": "尼羅河",
+   "cat": "africa",
+   "why": "向北流，注入地中海。",
+   "src": [
+    9
+   ]
+  },
+  {
+   "id": "congo",
+   "text": "剛果盆地",
+   "cat": "africa",
+   "why": "在赤道附近，有大片雨林。",
+   "src": [
+    10
+   ]
+  },
+  {
+   "id": "rift",
+   "text": "東非大裂谷",
+   "cat": "africa",
+   "why": "板塊張裂形成的長條谷地。",
+   "src": [
+    11
+   ]
+  },
+  {
+   "id": "kilimanjaro",
+   "text": "吉力馬札羅山",
+   "cat": "africa",
+   "why": "靠近赤道，山頂卻有冰雪。",
+   "src": [
+    12
+   ]
+  },
+  {
+   "id": "kalahari",
+   "text": "喀拉哈里沙漠",
+   "cat": "africa",
+   "why": "在大陸的南部。",
+   "src": [
+    13
+   ]
+  },
+  {
+   "id": "victoria",
+   "text": "維多利亞湖",
+   "cat": "africa",
+   "why": "在東非，是尼羅河的水源之一。",
+   "src": [
+    14
+   ]
+  },
+  {
+   "id": "alps",
+   "text": "阿爾卑斯山脈",
+   "cat": "europe",
+   "why": "橫跨法國、瑞士、義大利和奧地利等國。",
+   "src": [
+    15
+   ]
+  },
+  {
+   "id": "rhine",
+   "text": "萊茵河",
+   "cat": "europe",
+   "why": "流過德國，注入北海，航運繁忙。",
+   "src": [
+    16
+   ]
+  },
+  {
+   "id": "danube",
+   "text": "多瑙河",
+   "cat": "europe",
+   "why": "流過許多國家，注入黑海。",
+   "src": [
+    17
+   ]
+  },
+  {
+   "id": "pyrenees",
+   "text": "庇里牛斯山脈",
+   "cat": "europe",
+   "why": "在法國和西班牙之間。",
+   "src": [
+    18
+   ]
+  },
+  {
+   "id": "fjords",
+   "text": "挪威峽灣",
+   "cat": "europe",
+   "why": "冰河挖深谷地後，海水進入形成。",
+   "src": [
+    19
+   ]
+  },
+  {
+   "id": "iberia",
+   "text": "伊比利半島",
+   "cat": "europe",
+   "why": "西班牙和葡萄牙所在的半島。",
+   "src": [
+    20
+   ]
+  },
+  {
+   "id": "rockies",
+   "text": "落磯山脈",
+   "cat": "north-america",
+   "why": "縱貫大陸的西部。",
+   "src": [
+    21
+   ]
+  },
+  {
+   "id": "mississippi",
+   "text": "密西西比河",
+   "cat": "north-america",
+   "why": "向南流，注入墨西哥灣。",
+   "src": [
+    22
+   ]
+  },
+  {
+   "id": "great-lakes",
+   "text": "五大湖",
+   "cat": "north-america",
+   "why": "在美國和加拿大之間的淡水湖群。",
+   "src": [
+    23
+   ]
+  },
+  {
+   "id": "great-plains",
+   "text": "大平原",
+   "cat": "north-america",
+   "why": "在西部高山以東，是重要的小麥與畜牧區。",
+   "src": [
+    24
+   ]
+  },
+  {
+   "id": "appalachia",
+   "text": "阿帕拉契山脈",
+   "cat": "north-america",
+   "why": "在大陸東部，是較古老、低矮的山脈。",
+   "src": [
+    25
+   ]
+  },
+  {
+   "id": "grand-canyon",
+   "text": "大峽谷（科羅拉多河）",
+   "cat": "north-america",
+   "why": "河流切開高原形成的深谷。",
+   "src": [
+    26
+   ]
+  },
+  {
+   "id": "andes",
+   "text": "安地斯山脈",
+   "cat": "south-america",
+   "why": "沿著大陸西岸，是世界最長的陸上山脈。",
+   "src": [
+    27
+   ]
+  },
+  {
+   "id": "amazon",
+   "text": "亞馬孫河",
+   "cat": "south-america",
+   "why": "流過大片雨林，流量世界最大。",
+   "src": [
+    28
+   ]
+  },
+  {
+   "id": "atacama",
+   "text": "阿塔卡馬沙漠",
+   "cat": "south-america",
+   "why": "在智利北部，非常乾燥。",
+   "src": [
+    29
+   ]
+  },
+  {
+   "id": "pampas",
+   "text": "彭巴草原",
+   "cat": "south-america",
+   "why": "在阿根廷，是牛羊與穀物產區。",
+   "src": [
+    30
+   ]
+  },
+  {
+   "id": "titicaca",
+   "text": "的的喀喀湖",
+   "cat": "south-america",
+   "why": "在高原上，海拔將近四千公尺。",
+   "src": [
+    31
+   ]
+  },
+  {
+   "id": "patagonia",
+   "text": "巴塔哥尼亞高原",
+   "cat": "south-america",
+   "why": "在大陸南端，位於西風的背風側，氣候乾燥。",
+   "src": [
+    32
+   ]
+  },
+  {
+   "id": "barrier-reef",
+   "text": "大堡礁",
+   "cat": "oceania",
+   "why": "在澳洲東北岸外，是世界最大的珊瑚礁群。",
+   "src": [
+    33
+   ]
+  },
+  {
+   "id": "uluru",
+   "text": "烏魯魯（艾爾斯岩）",
+   "cat": "oceania",
+   "why": "在澳洲中部乾燥地區的大岩石。",
+   "src": [
+    34
+   ]
+  },
+  {
+   "id": "dividing",
+   "text": "大分水嶺",
+   "cat": "oceania",
+   "why": "沿著澳洲東岸的山地。",
+   "src": [
+    35
+   ]
+  },
+  {
+   "id": "southern-alps",
+   "text": "南阿爾卑斯山脈",
+   "cat": "oceania",
+   "why": "在紐西蘭的南島，西側多雨。",
+   "src": [
+    36
+   ]
+  },
+  {
+   "id": "artesian",
+   "text": "大自流盆地",
+   "cat": "oceania",
+   "why": "在澳洲東部內陸，有豐富的地下水。",
+   "src": [
+    37
+   ]
+  },
+  {
+   "id": "newguinea",
+   "text": "新幾內亞島",
+   "cat": "oceania",
+   "why": "在澳洲北方，中央有高山。",
+   "src": [
+    38
+   ],
+   "retired": true
+  }
+ ],
+ "sources": [
+  {
+   "title": "維基百科〈喜马拉雅山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/喜马拉雅山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈青藏高原〉",
+   "url": "https://zh.wikipedia.org/wiki/青藏高原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈湄公河〉",
+   "url": "https://zh.wikipedia.org/wiki/湄公河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈恒河〉",
+   "url": "https://zh.wikipedia.org/wiki/恒河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈戈壁沙漠〉",
+   "url": "https://zh.wikipedia.org/wiki/戈壁沙漠",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈德干高原〉",
+   "url": "https://zh.wikipedia.org/wiki/德干高原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈美索不达米亚〉",
+   "url": "https://zh.wikipedia.org/wiki/美索不达米亚",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈西西伯利亚平原〉",
+   "url": "https://zh.wikipedia.org/wiki/西西伯利亚平原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈撒哈拉沙漠〉",
+   "url": "https://zh.wikipedia.org/wiki/撒哈拉沙漠",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈尼罗河〉",
+   "url": "https://zh.wikipedia.org/wiki/尼罗河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈刚果盆地〉",
+   "url": "https://zh.wikipedia.org/wiki/刚果盆地",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈东非大裂谷〉",
+   "url": "https://zh.wikipedia.org/wiki/东非大裂谷",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈乞力马扎罗山〉",
+   "url": "https://zh.wikipedia.org/wiki/乞力马扎罗山",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈喀拉哈里沙漠〉",
+   "url": "https://zh.wikipedia.org/wiki/喀拉哈里沙漠",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈维多利亚湖〉",
+   "url": "https://zh.wikipedia.org/wiki/维多利亚湖",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈阿尔卑斯山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/阿尔卑斯山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈莱茵河〉",
+   "url": "https://zh.wikipedia.org/wiki/莱茵河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈多瑙河〉",
+   "url": "https://zh.wikipedia.org/wiki/多瑙河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈比利牛斯山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/比利牛斯山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈峡湾〉",
+   "url": "https://zh.wikipedia.org/wiki/峡湾",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈伊比利亚半岛〉",
+   "url": "https://zh.wikipedia.org/wiki/伊比利亚半岛",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈落基山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/落基山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈密西西比河〉",
+   "url": "https://zh.wikipedia.org/wiki/密西西比河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈五大湖〉",
+   "url": "https://zh.wikipedia.org/wiki/五大湖",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大平原〉",
+   "url": "https://zh.wikipedia.org/wiki/大平原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈阿巴拉契亚山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/阿巴拉契亚山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大峡谷〉",
+   "url": "https://zh.wikipedia.org/wiki/大峡谷",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈安第斯山脉〉",
+   "url": "https://zh.wikipedia.org/wiki/安第斯山脉",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈亚马孙河〉",
+   "url": "https://zh.wikipedia.org/wiki/亚马孙河",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈阿塔卡马沙漠〉",
+   "url": "https://zh.wikipedia.org/wiki/阿塔卡马沙漠",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈潘帕斯草原〉",
+   "url": "https://zh.wikipedia.org/wiki/潘帕斯草原",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈的的喀喀湖〉",
+   "url": "https://zh.wikipedia.org/wiki/的的喀喀湖",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈巴塔哥尼亚〉",
+   "url": "https://zh.wikipedia.org/wiki/巴塔哥尼亚",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大堡礁〉",
+   "url": "https://zh.wikipedia.org/wiki/大堡礁",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈乌鲁鲁〉",
+   "url": "https://zh.wikipedia.org/wiki/乌鲁鲁",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大分水嶺〉",
+   "url": "https://zh.wikipedia.org/wiki/大分水嶺",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈南阿爾卑斯山〉",
+   "url": "https://zh.wikipedia.org/wiki/南阿爾卑斯山",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈大自流盆地〉",
+   "url": "https://zh.wikipedia.org/wiki/大自流盆地",
+   "checked_at": "2026-12-24"
+  },
+  {
+   "title": "維基百科〈新几内亚岛〉",
+   "url": "https://zh.wikipedia.org/wiki/新几内亚岛",
+   "checked_at": "2026-12-24"
+  }
+ ],
+ "verification": {
+  "author": "內容作者 社會甲",
+  "solver": "內容審查 社會乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "9a82f9fda6857cb1"
+ }
+}

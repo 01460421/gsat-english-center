@@ -87,6 +87,8 @@
   --paper: #ffffff;
   /* 教材圖的底色：線與字是深色，深色主題也要淺底，但不刺眼。 */
   --figure: #ffffff;
+  /* 基礎能力的圖自己帶白底，換底色沒有用：深色時整張反轉明度、轉回原本的色相。 */
+  --figure-filter: none;
 }
 
 /* 深色主題：bg 最深、surface 浮層略亮、surface-2 淡底再亮一點；頁面內容直接放在 bg 上，不靠卡片分層。 */
@@ -125,6 +127,7 @@
     --chart-7: #9085e9;
     --chart-8: #e66767;
     --figure: #d6d9dc;
+    --figure-filter: invert(0.9) hue-rotate(180deg);
   }
 }
 
@@ -162,6 +165,7 @@
   --chart-7: #9085e9;
   --chart-8: #e66767;
   --figure: #d6d9dc;
+  --figure-filter: invert(0.9) hue-rotate(180deg);
 }
 
 /* inline：產生的工具類別直接寫 var(--surface)，執行期切換 data-theme 就會生效。 */

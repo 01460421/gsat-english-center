@@ -1,0 +1,600 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.en.comparison",
+ "version": 1,
+ "goal": "寫出比較級、最高級，以及「和……一樣」「幾倍」的句子",
+ "used_in": "圖表題、科普文章和翻譯都常比較兩個東西。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "比較前先問：**有幾個東西在比？** 兩個比，用比較級，常配 than；三個以上選第一，用最高級，前面加 the；兩個一樣，用 as … as。數量不同，形容詞的樣子就不同。"
+  },
+  {
+   "t": "table",
+   "caption": "形容詞怎麼變",
+   "head": [
+    "形容詞",
+    "比較級",
+    "最高級"
+   ],
+   "rows": [
+    [
+     "短的：tall",
+     "taller",
+     "the tallest"
+    ],
+    [
+     "e 結尾：large",
+     "larger",
+     "the largest"
+    ],
+    [
+     "短母音加一個子音：big",
+     "bigger",
+     "the biggest"
+    ],
+    [
+     "子音加 y：easy",
+     "easier",
+     "the easiest"
+    ],
+    [
+     "長的：careful",
+     "more careful",
+     "the most careful"
+    ],
+    [
+     "特別的：good / bad",
+     "better / worse",
+     "the best / the worst"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "-er 和 more 只用一個，不能疊在一起：more taller 是錯的。想強調「得多」，在比較級前面放 much 或 a lot：much taller。very 不能放在比較級前面，它只能說 very tall。"
+  },
+  {
+   "t": "think",
+   "q": "The weather in Taipei is hotter than Tokyo. 哪裡怪怪的？",
+   "a": "這句拿「臺北的天氣」和「東京這座城市」比。要比同類的東西，所以寫 hotter than **that** in Tokyo，用 that 代替 the weather。前面是複數時，就用 those。"
+  },
+  {
+   "t": "text",
+   "md": "as … as 中間放**原形**的形容詞：Leo is as tall as his father. 前面加 not，意思變成「沒有那麼……」。前面加 twice、three times，就是「兩倍、三倍」：This room is **twice as large as** mine."
+  },
+  {
+   "t": "text",
+   "md": "最高級後面常說範圍：in 接地方或團體，例如 in the class；of 接一群同類的東西，例如 of the three。看到 of the three 這種範圍，就知道是三個以上在比；看到 than，就一定是比較級。先找這些線索，再決定形容詞的樣子。\n\n比較時還有一個習慣：把「比的是哪一點」和「誰跟誰比」說完整。說到同一個團體裡的人，要加 other，例如 She is taller than any other girl in her class. 不加 other，就變成連自己也一起比。讀圖表時也一樣，先看清楚是哪兩個數字在比，再看誰多誰少，最後才看差了幾倍或多少。"
+  }
+ ],
+ "example": {
+  "problem": "用 heavy 的正確形式填空：This box is much ______ than the other one.",
+  "lang": "en",
+  "steps": [
+   {
+    "do": "找線索：**than**，兩個箱子在比",
+    "why": "用比較級。"
+   },
+   {
+    "do": "heavy 是子音加 y，改成 **heavier**",
+    "why": "和 easy 變 easier 一樣。",
+    "skill": "f.en.verb-forms"
+   },
+   {
+    "do": "前面的 much 說「得多」，不用再加 more",
+    "why": "-er 已經是比較級。"
+   }
+  ],
+  "answer": "heavier",
+  "check": "much heavier than：重得多，讀得通。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "句子：Of the four seasons, winter is ______ here.（cold）"
+   },
+   {
+    "do": "Of the four seasons：四個在比，選第一"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "Of the four seasons, winter is ______ here.",
+   "lang": "en",
+   "hints": [
+    "有幾個東西在比？",
+    "超過兩個，要選出第一。",
+    "這個形容詞很短，變字尾就好，前面還要有一個小字。"
+   ],
+   "steps": [
+    {
+     "do": "四季相比，用最高級",
+     "why": "Of the four 是範圍。"
+    },
+    {
+     "do": "cold 變 coldest，前面加 the：**the coldest**",
+     "why": "最高級配 the。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "colder",
+     "note": "比較級用在兩個相比。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "coldest",
+     "note": "這裡說「最冷的那一個」，前面要有 the。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "the coldest",
+     "note": "四個選第一，用最高級。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "the most cold",
+     "note": "短的形容詞直接變字尾。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "Mia is more taller than me.",
+   "where": "怕不夠清楚，把兩種寫法疊在一起",
+   "right": "Mia is taller than me.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "This is the most biggest city in the country.",
+   "where": "最高級也疊了兩次",
+   "right": "This is the biggest city in the country.",
+   "mistake": "grammar"
+  },
+  {
+   "wrong": "The ears of a rabbit are longer than a cat.",
+   "where": "拿耳朵和整隻貓比，兩邊不同類",
+   "right": "The ears of a rabbit are longer than those of a cat.",
+   "mistake": "logic"
+  }
+ ],
+ "recall": "兩個比用比較級加 than，三個以上用 the 加最高級，一樣用 as 原形 as。",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "pick-form",
+   "stem": "My new bag is as ______ as the old one.",
+   "lang": "en",
+   "hints": [
+    "空格前後各有一個什麼字？",
+    "as … as 說的是「一樣」，不是誰比較多。",
+    "中間的字需要變化嗎？"
+   ],
+   "steps": [
+    {
+     "do": "as … as：兩個一樣",
+     "why": "不分高下。"
+    },
+    {
+     "do": "中間放原形 **heavy**",
+     "why": "形容詞不變。"
+    }
+   ],
+   "seconds": 30,
+   "options": [
+    {
+     "key": "A",
+     "text": "heavy",
+     "note": "as … as 中間用原形。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "heavier",
+     "note": "as … as 中間不放比較級。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "heaviest",
+     "note": "沒有三個以上的東西在比。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "heavily",
+     "note": "is 後面說主詞怎樣，要用形容詞。",
+     "mistake": "grammar",
+     "skill": "f.en.word-forms"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "text",
+   "level": 1,
+   "family": "write-form",
+   "stem": "用 bad 的正確形式填空：\n\nToday’s weather is ______ than yesterday’s.",
+   "lang": "en",
+   "hints": [
+    "than 告訴你有幾個在比？",
+    "good 和 bad 的比較級都不照規則。",
+    "good 變成 better，那 bad 呢？"
+   ],
+   "steps": [
+    {
+     "do": "than：兩天相比，用比較級",
+     "why": "今天和昨天。"
+    },
+    {
+     "do": "bad 的比較級是 **worse**",
+     "why": "最高級才是 worst。"
+    }
+   ],
+   "seconds": 30,
+   "accepted": [
+    "worse"
+   ],
+   "traps": [
+    {
+     "value": "badder",
+     "note": "bad 是特別的，不加 -er。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "more bad",
+     "note": "bad 有自己的比較級，不用 more。",
+     "mistake": "grammar"
+    },
+    {
+     "value": "worst",
+     "note": "有 than，是兩天相比，不用最高級。",
+     "mistake": "grammar"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-word",
+   "stem": "The test was ______ harder than I had expected.",
+   "lang": "en",
+   "hints": [
+    "空格後面是 harder，已經是比較級了。",
+    "要說「難得多」。",
+    "有一個字只能放在原形前面，先刪掉它。"
+   ],
+   "steps": [
+    {
+     "do": "harder 已經是比較級",
+     "why": "不能再疊。"
+    },
+    {
+     "do": "說「得多」用 **much**",
+     "why": "a lot 也可以。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "very",
+     "note": "very 只放在原形前面，例如 very hard。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "more",
+     "note": "harder 已經是比較級，不能再加 more。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "much",
+     "note": "much 可以加強比較級。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "most",
+     "note": "most 用在最高級。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "pick-meaning",
+   "stem": "「這部手機的價格是那部的兩倍。」哪一句正確？",
+   "lang": "en",
+   "hints": [
+    "先確定哪一部比較貴。",
+    "「幾倍」放在 as … as 的哪裡？",
+    "說花多少錢，中間用 much。"
+   ],
+   "steps": [
+    {
+     "do": "貴的是這一部，主詞是 This phone",
+     "why": "先看清楚誰是誰的兩倍。"
+    },
+    {
+     "do": "倍數放第一個 as 前面：**This phone costs twice as much as that one.**",
+     "why": "twice as … as。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "This phone costs as twice much as that one.",
+     "note": "倍數要放在第一個 as 前面。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "This phone costs twice as much as that one.",
+     "note": "倍數放在 as … as 前面。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "This phone costs twice more much than that one.",
+     "note": "much 的比較級是 more，不能兩個都放。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "That phone costs twice as much as this one.",
+     "note": "兩部手機放反了。",
+     "mistake": "misread"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 5,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "find-error",
+   "stem": "哪一句**有錯**？",
+   "lang": "en",
+   "hints": [
+    "看每一句的 -er、-est、more、most。",
+    "一個形容詞只能變一次。",
+    "哪一句把兩種寫法放在一起？"
+   ],
+   "steps": [
+    {
+     "do": "-est 和 most 只用一個",
+     "why": "短的字用 -est。"
+    },
+    {
+     "do": "**She is the most kindest nurse in the hospital.** 疊了兩次",
+     "why": "改成 the kindest。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "She is the kindest nurse in the hospital.",
+     "note": "最高級加範圍，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "She is kinder than any other nurse there.",
+     "note": "和其他每一位比，用比較級，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "She is as kind as the other nurses.",
+     "note": "as 原形 as，正確。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "She is the most kindest nurse in the hospital.",
+     "note": "最高級疊了兩次，kindest 就夠了。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "The population of City A is larger than ______ of City B.",
+   "lang": "en",
+   "hints": [
+    "兩邊在比什麼？",
+    "要比「人口」和「人口」，不是人口和城市。",
+    "代替前面單數、不能數出「一個」的東西，後面又接 of，用哪一個？"
+   ],
+   "steps": [
+    {
+     "do": "比的是兩座城市的人口",
+     "why": "同類才能比。"
+    },
+    {
+     "do": "代替 the population，用 **that**",
+     "why": "複數才用 those。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "those",
+     "note": "population 是單數，those 代替複數。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "it",
+     "note": "it 後面不能再接 of City B 來說明。",
+     "mistake": "grammar",
+     "skill": "f.en.pronouns"
+    },
+    {
+     "key": "C",
+     "text": "one",
+     "note": "說的是特定的那個人口數，用 that，不用 one。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "D",
+     "text": "that",
+     "note": "代替 the population，單數。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "read-compare",
+   "stem": "Kevin is not as fast as Leo, but he is faster than Emma.\n\n三個人由快到慢是？",
+   "lang": "en",
+   "hints": [
+    "一次只處理一半的句子。",
+    "not as fast as Leo：誰比較快？",
+    "but 後面的 he 是 Kevin。"
+   ],
+   "steps": [
+    {
+     "do": "前半：Leo 比 Kevin 快；後半：Kevin 比 Emma 快",
+     "why": "not as … as 是「沒有那麼」。"
+    },
+    {
+     "do": "由快到慢是 **Leo, Kevin, Emma**",
+     "why": "再讀一次題目問的方向。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "Leo, Kevin, Emma",
+     "note": "Kevin 沒有 Leo 快，但比 Emma 快。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "Kevin, Leo, Emma",
+     "note": "not as fast as 說 Kevin 沒有 Leo 快。",
+     "mistake": "misread"
+    },
+    {
+     "key": "C",
+     "text": "Leo, Emma, Kevin",
+     "note": "he 是 Kevin，他比 Emma 快。",
+     "mistake": "misread",
+     "skill": "f.en.reference"
+    },
+    {
+     "key": "D",
+     "text": "Emma, Kevin, Leo",
+     "note": "這是由慢到快。",
+     "mistake": "careless"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "pick-form",
+   "stem": "The more you practice, ______ you will feel on the stage.",
+   "lang": "en",
+   "hints": [
+    "句子開頭是 The more，這是一個成對的句型。",
+    "意思是「越練習，就越……」。",
+    "後半句的開頭要和前半句長得一樣。"
+   ],
+   "steps": [
+    {
+     "do": "「越……就越……」兩邊都用 the 加比較級",
+     "why": "成對出現。"
+    },
+    {
+     "do": "relaxed 較長，用 more：**the more relaxed**",
+     "why": "你會覺得越放鬆。"
+    }
+   ],
+   "seconds": 55,
+   "options": [
+    {
+     "key": "A",
+     "text": "more relaxed",
+     "note": "後半句的比較級前面也要有 the。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "B",
+     "text": "the most relaxed",
+     "note": "這個句型用比較級，不用最高級。",
+     "mistake": "grammar"
+    },
+    {
+     "key": "C",
+     "text": "the more relaxed",
+     "note": "The 比較級…, the 比較級…：越……就越……。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "the relaxed",
+     "note": "要用比較級才說得出「越」。",
+     "mistake": "grammar"
+    }
+   ],
+   "answer": "C"
+  }
+ ],
+ "families": [
+  "fill-form",
+  "pick-form",
+  "right-sentence"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "英文內容作者",
+  "solver": "內容審查 B",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "d2678240b0395568"
+ }
+}

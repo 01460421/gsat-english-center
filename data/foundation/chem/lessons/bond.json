@@ -1,0 +1,688 @@
+{
+ "schema": "gsat-foundation-lesson/v1",
+ "id": "f.chem.bond",
+ "version": 1,
+ "goal": "判斷物質裡是哪一種化學鍵，並用它解釋熔點與導電性",
+ "used_in": "「哪一個熔點最高」「哪一個固體能導電」都要先認出是離子、共價還是金屬鍵。",
+ "blocks": [
+  {
+   "t": "text",
+   "md": "原子結合有三種主要方式。先看是**哪兩類元素**：金屬加非金屬，通常是**離子鍵**；都是非金屬，是**共價鍵**；只有金屬，是**金屬鍵**。$\\mathrm{NH_4Cl}$ 是例外，沒有金屬，但含有銨離子，所以也有離子鍵。"
+  },
+  {
+   "t": "text",
+   "md": "**離子鍵**是正負離子互相吸引；**共價鍵**是兩個原子共用電子；**金屬鍵**是許多金屬原子一起共用可以到處移動的電子。三種都是電的吸引力，差別在電子去了哪裡：給別人、兩個人共用，或全部的人一起用。"
+  },
+  {
+   "t": "table",
+   "caption": "結構決定性質",
+   "head": [
+    "物質的類型",
+    "例子",
+    "熔點",
+    "導電"
+   ],
+   "rows": [
+    [
+     "離子化合物",
+     "$\\mathrm{NaCl}$",
+     "高",
+     "固體不行，熔化或溶於水可以"
+    ],
+    [
+     "分子",
+     "$\\mathrm{H_2O}$、$\\mathrm{I_2}$",
+     "低",
+     "多半不行"
+    ],
+    [
+     "網狀固體",
+     "鑽石、$\\mathrm{SiO_2}$",
+     "非常高",
+     "多半不行，石墨可以"
+    ],
+    [
+     "金屬",
+     "$\\mathrm{Cu}$",
+     "多半高",
+     "固體和液體都可以"
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "md": "要**導電**，得有能移動的帶電粒子。食鹽固體裡的離子卡在固定位置，不能導電；熔化後離子能移動，就能導電。金屬不用熔化，因為裡面的電子本來就能到處走。"
+  },
+  {
+   "t": "think",
+   "q": "水裡的共價鍵很強，為什麼冰卻在 $0$ 度就熔化？",
+   "a": "熔化時沒有打斷水分子裡面的共價鍵，只是克服**分子和分子之間**的吸引力，這個力弱得多。鑽石整塊都由共價鍵連起來，熔化就得打斷共價鍵，所以熔點極高。"
+  }
+ ],
+ "example": {
+  "problem": "有三種固體：$\\mathrm{KCl}$、$\\mathrm{CO_2}$（乾冰）、$\\mathrm{Al}$。哪一種固體能導電？哪一種熔點最低？",
+  "steps": [
+   {
+    "do": "$\\mathrm{KCl}$：鉀是金屬、氯是非金屬，是離子化合物",
+    "why": "先看元素類別。",
+    "skill": "f.chem.periodic"
+   },
+   {
+    "do": "$\\mathrm{CO_2}$：都是非金屬，由一個個分子組成",
+    "why": "分子之間的吸引力弱。"
+   },
+   {
+    "do": "$\\mathrm{Al}$：只有金屬，是金屬鍵，有可以移動的電子",
+    "why": "所以固體就能導電。"
+   },
+   {
+    "do": "$\\mathrm{KCl}$ 固體的離子不能移動，不導電；$\\mathrm{CO_2}$ 只要克服分子間的弱吸引力，熔點最低",
+    "why": "導電看有沒有會動的帶電粒子，熔點看要打斷什麼。"
+   }
+  ],
+  "answer": "$\\mathrm{Al}$ 的固體能導電；$\\mathrm{CO_2}$ 的熔點最低。",
+  "check": "生活經驗也符合：鋁線能通電，乾冰在室溫很快就變成氣體。"
+ },
+ "faded": {
+  "given": [
+   {
+    "do": "$\\mathrm{MgO}$ 由鎂和氧組成",
+    "why": "鎂是金屬，氧是非金屬。"
+   },
+   {
+    "do": "所以是離子化合物，由 $\\mathrm{Mg^{2+}}$ 和 $\\mathrm{O^{2-}}$ 排列而成",
+    "why": "正負離子互相吸引。"
+   }
+  ],
+  "item": {
+   "kind": "single",
+   "level": 1,
+   "family": "conduct",
+   "stem": "$\\mathrm{MgO}$ 在哪一種情況能導電？",
+   "hints": [
+    "導電需要能移動的帶電粒子。",
+    "$\\mathrm{MgO}$ 裡的帶電粒子是離子。",
+    "離子在什麼狀態才動得了？"
+   ],
+   "steps": [
+    {
+     "do": "離子在熔化成液體時可以移動",
+     "why": "這時就能導電。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "固體的時候",
+     "note": "離子卡在固定的位置。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "任何時候都可以",
+     "note": "固體裡沒有能移動的帶電粒子。",
+     "mistake": "overreach"
+    },
+    {
+     "key": "C",
+     "text": "熔化成液體時",
+     "note": "離子可以移動，帶著電荷走。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "任何時候都不行",
+     "note": "熔化之後離子可以移動，就能導電。",
+     "mistake": "overreach"
+    }
+   ],
+   "answer": "C"
+  }
+ },
+ "mistakes": [
+  {
+   "wrong": "食鹽固體能導電，因為裡面有離子。",
+   "where": "只想到「有帶電粒子」，忘了還要「能移動」。",
+   "right": "固體裡的離子不能移動。要熔化或溶在水裡才導電。",
+   "mistake": "concept"
+  },
+  {
+   "wrong": "$\\mathrm{HCl}$ 是酸，溶在水裡有離子，所以是離子化合物。",
+   "where": "從水溶液的樣子倒推純物質的鍵。",
+   "right": "純的 $\\mathrm{HCl}$ 是分子，由共價鍵結合，是溶進水裡才變成離子。",
+   "mistake": "logic"
+  },
+  {
+   "wrong": "水煮開時，氫和氧的鍵被打斷。",
+   "where": "把狀態改變當成化學變化。",
+   "right": "沸騰只是分子互相分開，$\\mathrm{H_2O}$ 還是 $\\mathrm{H_2O}$。",
+   "mistake": "concept"
+  }
+ ],
+ "recall": "先看金屬還是非金屬，再問：帶電粒子能不能動？熔化要打斷什麼？",
+ "items": [
+  {
+   "no": 1,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "type",
+   "stem": "下列哪一個物質含有**離子鍵**？",
+   "hints": [
+    "離子鍵常出現在哪兩類元素之間？",
+    "在每個化學式裡找金屬元素。",
+    "只有金屬不算，還要有非金屬。"
+   ],
+   "steps": [
+    {
+     "do": "有金屬也有非金屬的只有 $\\mathrm{CaF_2}$",
+     "why": "$\\mathrm{Ca^{2+}}$ 和 $\\mathrm{F^{-}}$ 互相吸引。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{CCl_4}$",
+     "note": "碳和氯都是非金屬，是共價鍵。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{N_2}$",
+     "note": "兩個非金屬原子共用電子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{CaF_2}$",
+     "note": "鈣是金屬，氟是非金屬。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Fe}$",
+     "note": "只有金屬，是金屬鍵。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 2,
+   "use": "practice",
+   "kind": "single",
+   "level": 1,
+   "family": "conduct",
+   "stem": "銅線能導電，是因為銅裡面有什麼？",
+   "hints": [
+    "固體的銅，原子排得很整齊，不會到處跑。",
+    "哪一種粒子很輕，又帶電？",
+    "金屬鍵的特色是什麼？"
+   ],
+   "steps": [
+    {
+     "do": "金屬原子一起共用外層電子",
+     "why": "這些電子不屬於某一個原子。"
+    },
+    {
+     "do": "通電時，可以到處移動的電子帶著電荷走",
+     "why": "所以金屬固體就能導電。"
+    }
+   ],
+   "seconds": 25,
+   "options": [
+    {
+     "key": "A",
+     "text": "可以移動的銅離子",
+     "note": "固體裡銅離子的位置固定，移動的是電子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "可以到處移動的電子",
+     "note": "金屬原子一起共用這些電子。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "可以移動的質子",
+     "note": "質子在原子核裡，不會跑出來。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "共用電子的分子",
+     "note": "銅不是由分子組成的。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 3,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "melting",
+   "stem": "下列哪一個物質的熔點**最高**？",
+   "hints": [
+    "熔化時要克服的是分子間的吸引力，還是化學鍵？",
+    "四個都沒有金屬元素，不能只看元素類別。",
+    "哪一個不是由一個個小分子組成的？"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{CO_2}$、$\\mathrm{I_2}$、$\\mathrm{H_2O}$ 都由分子組成，熔點低",
+     "why": "只要克服分子間的吸引力。"
+    },
+    {
+     "do": "熔點最高的是 $\\mathrm{SiO_2}$（石英）",
+     "why": "它是網狀固體，雖然化學式和 $\\mathrm{CO_2}$ 很像，結構完全不同。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{CO_2}$",
+     "note": "是一個個分子，熔點很低。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{I_2}$",
+     "note": "是分子，稍微加熱就變成氣體。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{H_2O}$",
+     "note": "是分子，$0$ 度就熔化。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{SiO_2}$（石英）",
+     "note": "整塊由共價鍵連成網狀，熔化要打斷很多共價鍵。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 4,
+   "use": "practice",
+   "kind": "single",
+   "level": 2,
+   "family": "both-bonds",
+   "stem": "下列哪一個化合物**同時**有離子鍵和共價鍵？",
+   "hints": [
+    "含有原子團離子的化合物會怎麼樣？",
+    "原子團裡面，非金屬原子用什麼鍵連在一起？",
+    "找出含有 $\\mathrm{OH^{-}}$、$\\mathrm{SO_4^{2-}}$ 這一類離子的。"
+   ],
+   "steps": [
+    {
+     "do": "正負離子之間是離子鍵",
+     "why": "$\\mathrm{NaCl}$、$\\mathrm{MgO}$ 只有這一種。"
+    },
+    {
+     "do": "原子團裡面還有共價鍵的是 $\\mathrm{NaOH}$",
+     "why": "$\\mathrm{O}$ 和 $\\mathrm{H}$ 共用電子。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{NaOH}$",
+     "note": "$\\mathrm{Na^{+}}$ 和 $\\mathrm{OH^{-}}$ 之間是離子鍵，$\\mathrm{OH^{-}}$ 裡面是共價鍵。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{NaCl}$",
+     "note": "只有離子鍵。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{CH_4}$",
+     "note": "只有共價鍵。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{MgO}$",
+     "note": "只有離子鍵。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 5,
+   "use": "review",
+   "kind": "single",
+   "level": 2,
+   "family": "dissolve",
+   "stem": "乾燥的硝酸鉀晶體不導電，溶在水裡就會導電。下列解釋哪一個正確？",
+   "hints": [
+    "晶體裡有沒有帶電粒子？",
+    "晶體和水溶液的差別，是「有沒有」還是「能不能動」？",
+    "在水溶液裡，帶電的是離子。"
+   ],
+   "steps": [
+    {
+     "do": "硝酸鉀晶體由 $\\mathrm{K^{+}}$ 和 $\\mathrm{NO_3^{-}}$ 組成",
+     "why": "含金屬的化合物，是離子化合物。"
+    },
+    {
+     "do": "溶解後，離子可以在水裡移動，所以導電",
+     "why": "帶電粒子能動，才會導電。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "溶解時，水把硝酸鉀變成離子，晶體裡原本沒有離子",
+     "note": "硝酸鉀晶體本身就由離子組成。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "水本身就很會導電",
+     "note": "純水幾乎不導電。",
+     "mistake": "concept"
+    },
+    {
+     "key": "C",
+     "text": "溶解後產生很多可以移動的電子",
+     "note": "水溶液靠離子導電，不是靠電子。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "溶解後，離子可以在水裡移動",
+     "note": "晶體裡本來就有離子，只是不能動。",
+     "mistake": null
+    }
+   ],
+   "answer": "D"
+  },
+  {
+   "no": 6,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "data",
+   "stem": "三種固體的測試結果如下。甲：熔點 $801^\\circ\\mathrm{C}$，固體不導電，熔化後導電。乙：熔點 $80^\\circ\\mathrm{C}$，固體和熔化後都不導電。丙：熔點 $1538^\\circ\\mathrm{C}$，固體就能導電。依序最可能是哪三類？",
+   "hints": [
+    "先看固體就能導電的那一個。",
+    "「固體不行、熔化可以」是哪一類的特徵？",
+    "剩下的一個，熔點高還是低？"
+   ],
+   "steps": [
+    {
+     "do": "丙的固體能導電，熔點又高，是金屬",
+     "why": "有可以移動的電子。"
+    },
+    {
+     "do": "甲熔化後才導電，是離子化合物；乙熔點低又不導電，是分子",
+     "why": "這三個線索各自只符合一類。"
+    },
+    {
+     "do": "依序是離子化合物、分子、金屬",
+     "why": "甲的數值和食鹽相同，丙和鐵相同。"
+    }
+   ],
+   "seconds": 65,
+   "options": [
+    {
+     "key": "A",
+     "text": "金屬、分子、離子化合物",
+     "note": "金屬固體就能導電，甲不行。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "B",
+     "text": "離子化合物、網狀固體、金屬",
+     "note": "乙的熔點只有 $80^\\circ\\mathrm{C}$，網狀固體的熔點非常高。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "離子化合物、分子、金屬",
+     "note": "甲熔化才導電，乙熔點低又不導電，丙固體就導電。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "分子、離子化合物、金屬",
+     "note": "乙熔化後也不導電，不是離子化合物。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 7,
+   "use": "practice",
+   "kind": "single",
+   "level": 3,
+   "family": "carbon",
+   "stem": "鑽石和石墨都只由碳組成，但石墨能導電、鑽石不能。原因是什麼？",
+   "hints": [
+    "導電要有能移動的帶電粒子。",
+    "碳的最外層有 $4$ 個電子。",
+    "數一數：每個碳各和幾個碳連在一起，還剩幾個電子？"
+   ],
+   "steps": [
+    {
+     "do": "鑽石的碳連著四個碳，四個電子都用完了",
+     "why": "沒有電子可以自由移動。"
+    },
+    {
+     "do": "石墨每個碳只和三個碳鍵結，剩下的電子可以移動",
+     "why": "所以石墨能導電。"
+    }
+   ],
+   "seconds": 60,
+   "options": [
+    {
+     "key": "A",
+     "text": "石墨每個碳只和三個碳鍵結，剩下的電子可以移動",
+     "note": "鑽石的每個碳用四個電子和四個碳鍵結，沒有能動的電子。",
+     "mistake": null
+    },
+    {
+     "key": "B",
+     "text": "石墨含有金屬雜質，所以能導電",
+     "note": "純的石墨就能導電。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "石墨由離子組成，鑽石由分子組成",
+     "note": "兩個都只有碳，都是共價鍵連成的大結構。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "石墨的熔點低，常溫就已經有一部分熔化",
+     "note": "石墨的熔點很高，常溫是固體。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "A"
+  },
+  {
+   "no": 8,
+   "use": "review",
+   "kind": "single",
+   "level": 3,
+   "family": "compare-ionic",
+   "stem": "$\\mathrm{MgO}$ 的熔點比 $\\mathrm{NaCl}$ 高很多。哪一個理由最主要？",
+   "hints": [
+    "兩個都是離子化合物，結構也相似。",
+    "寫出四個離子的電荷。",
+    "電荷大小會影響正負離子之間的什麼？"
+   ],
+   "steps": [
+    {
+     "do": "$\\mathrm{NaCl}$ 是 $1+$ 和 $1-$，$\\mathrm{MgO}$ 是 $2+$ 和 $2-$",
+     "why": "離子也比較小，靠得更近。"
+    },
+    {
+     "do": "$\\mathrm{Mg^{2+}}$ 和 $\\mathrm{O^{2-}}$ 帶的電荷比較多，吸引力比較強",
+     "why": "要把它們分開，需要更高的溫度。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{MgO}$ 是共價化合物",
+     "note": "鎂是金屬、氧是非金屬，是離子化合物。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Mg^{2+}}$ 和 $\\mathrm{O^{2-}}$ 帶的電荷比較多，吸引力比較強",
+     "note": "電荷越大，正負離子的吸引力越強。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{MgO}$ 的式量比較大",
+     "note": "$\\mathrm{MgO}$ 是 $40$，$\\mathrm{NaCl}$ 是 $58.5$，反而比較小。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{MgO}$ 裡有可以移動的電子",
+     "note": "離子化合物的電子不會到處移動。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "no": 9,
+   "use": "check",
+   "kind": "single",
+   "level": 2,
+   "family": "property",
+   "stem": "某白色固體：熔點約 $770^\\circ\\mathrm{C}$，溶在水裡能導電，固體不導電。它最可能是哪一個？",
+   "hints": [
+    "「固體不導電、水溶液導電」是哪一類的特徵？",
+    "在選項裡找出由金屬和非金屬組成的。",
+    "再用熔點檢查一次。"
+   ],
+   "steps": [
+    {
+     "do": "溶解後才導電，熔點又高，是離子化合物",
+     "why": "離子在水裡可以移動。"
+    },
+    {
+     "do": "四個選項裡，離子化合物是 $\\mathrm{KCl}$",
+     "why": "鉀是金屬，氯是非金屬。"
+    }
+   ],
+   "seconds": 40,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{C_6H_{12}O_6}$（葡萄糖）",
+     "note": "是分子，熔點低，水溶液不導電。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{Cu}$",
+     "note": "金屬的固體就能導電，也不溶於水。",
+     "mistake": "evidence"
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{KCl}$",
+     "note": "離子化合物，三個性質都符合。",
+     "mistake": null
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{SiO_2}$",
+     "note": "熔點高沒錯，但不溶於水。",
+     "mistake": "evidence"
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "no": 10,
+   "use": "check",
+   "kind": "single",
+   "level": 3,
+   "family": "bond-type",
+   "stem": "下列哪一組，三個物質的**化學鍵類型各不相同**？",
+   "hints": [
+    "把每個化學式的元素標成金屬或非金屬。",
+    "金屬加非金屬、非金屬加非金屬、只有金屬，各是哪一種鍵？",
+    "要三種都出現。"
+   ],
+   "steps": [
+    {
+     "do": "金屬加非金屬是離子鍵，都是非金屬是共價鍵，只有金屬是金屬鍵",
+     "why": "一個一個標。"
+    },
+    {
+     "do": "三種各一個的是 $\\mathrm{K_2O}$、$\\mathrm{NH_3}$、$\\mathrm{Zn}$",
+     "why": "其他三組都有重複。"
+    }
+   ],
+   "seconds": 50,
+   "options": [
+    {
+     "key": "A",
+     "text": "$\\mathrm{O_2}$、$\\mathrm{CO}$、$\\mathrm{CH_4}$",
+     "note": "三個都是共價鍵。",
+     "mistake": "concept"
+    },
+    {
+     "key": "B",
+     "text": "$\\mathrm{K_2O}$、$\\mathrm{NH_3}$、$\\mathrm{Zn}$",
+     "note": "依序是離子鍵、共價鍵、金屬鍵。",
+     "mistake": null
+    },
+    {
+     "key": "C",
+     "text": "$\\mathrm{NaBr}$、$\\mathrm{CaO}$、$\\mathrm{HCl}$",
+     "note": "前兩個都是離子鍵。",
+     "mistake": "concept"
+    },
+    {
+     "key": "D",
+     "text": "$\\mathrm{Fe}$、$\\mathrm{Cu}$、$\\mathrm{KI}$",
+     "note": "前兩個都是金屬鍵。",
+     "mistake": "concept"
+    }
+   ],
+   "answer": "B"
+  }
+ ],
+ "families": [
+  "bond-type",
+  "property"
+ ],
+ "sources": [],
+ "verification": {
+  "author": "化學內容作者",
+  "solver": "內容審查 化學乙",
+  "solved_at": "2026-12-24",
+  "open": [],
+  "sha": "be4336a7c27d049d"
+ }
+}

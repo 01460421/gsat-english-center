@@ -16,6 +16,7 @@ import { APP_NAME } from '../../modules';
 import { BANK_NOTE, InlineText, solveNote } from './components';
 import { TEST_SIZE, TIERS, testSize, findUnit, loadUnitBank, loadUnitIndex, loadUnitMore, loadUnitReview, refOf, type Tier, type UnitBank, type UnitEntry, type UnitSubject } from '../../data/units';
 import { TIER_LABELS } from '@gsat/shared';
+import { withBack } from '../foundation/back';
 import { foundationOpen } from '../study/open';
 import { StudyNotice } from '../study/StudyNotice';
 import { practicePath, unitPath } from '../tutor/paths';
@@ -172,12 +173,13 @@ function MissedSkills({ unitRef, state, picked, review }: { unitRef: string; sta
 
 function FoundationLinks({ subject, code }: { subject: string; code: string }) {
   const { foundation } = use(loadUnitMore(subject, code));
+  const { pathname, search } = useLocation();
   if (!foundationOpen() || foundation.length === 0) return null;
   return (
     <p>
       基礎題錯兩題以上，可以先補：
       {foundation.slice(0, 2).map((f) => (
-        <Link key={f.to} to={f.to} className={btn('link', 'sm', 'mr-3')}>
+        <Link key={f.to} to={withBack(f.to, pathname + search)} className={btn('link', 'sm', 'mr-3')}>
           {f.name}
         </Link>
       ))}
