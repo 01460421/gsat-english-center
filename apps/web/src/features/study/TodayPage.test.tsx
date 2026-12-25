@@ -9,7 +9,8 @@ import { statusIn } from '../tutor/catalog';
 import { prefsOf, readRecord, recordsNow, reloadTutorStore, writePrefs, writeRecord } from '../tutor/store';
 import { resetSync } from '../tutor/sync';
 import { ITEMS, makeItem, REVIEW, tutorFetch } from '../tutor/testFixtures';
-import { TODAY_KEY } from './owner';
+import { resetLibraryForTests } from '../library/store';
+import { LIBRARY_KEY, OWNER_KEY, TODAY_KEY } from './owner';
 import { readToday } from './today';
 
 configure({ asyncUtilTimeout: 15_000 });
@@ -61,6 +62,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   at(TODAY);
   localStorage.clear();
+  resetLibraryForTests();
   reloadTutorStore();
   resetSync();
 });
@@ -72,7 +74,7 @@ afterEach(() => {
 describe('沒有要做的', () => {
   it('第一天：說怎麼排進來，連到選單元', async () => {
     open();
-    expect(await screen.findByText('今天沒有要複習的。做完練習，或在單元頁按「排進複習」，隔天就會排進來。')).toBeInTheDocument();
+    expect(await screen.findByText('今天沒有要複習的。做完單元練習，或在單元頁按「排進複習」，隔天就會排進來。')).toBeInTheDocument();
     expect(within(screen.getByRole('main')).getByRole('link', { name: '選一個單元' })).toHaveAttribute('href', '/review');
     expect(within(screen.getByRole('main')).getByRole('link', { name: /單字/ })).toHaveAttribute('href', '/words?tab=study');
   });
@@ -95,6 +97,46 @@ describe('沒有要做的', () => {
     at('2027-01-25');
     open();
     expect(await screen.findByRole('button', { name: /^開始，約/ })).toBeInTheDocument();
+  });
+});
+
+describe('國文專區的字詞卡', () => {
+  const cards = (n: number, due: string) =>
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify({ cards: Object.fromEntries(Array.from({ length: n }, (_, i) => [`idiom-${i}`, { kind: 'idioms', stage: 0, due }])) }));
+  const link = () => screen.findByRole('link', { name: /^複習國文字詞卡 \d+ 張$/ });
+  it('有到期的多一行，和單字一樣連過去做；不說今天沒有要複習的；一次最多一輪', async () => {
+    cards(45, TODAY);
+    open();
+    expect(await link()).toHaveAttribute('href', '/zh/cards?k=due');
+    expect(await link()).toHaveTextContent('複習國文字詞卡 30 張');
+    expect(screen.getByText('今天還有國文字詞卡要複習。')).toBeInTheDocument();
+    expect(screen.queryByText(/今天沒有要複習的/)).toBeNull();
+  });
+  it('單元也有到期的：寫在同一行，單元那一輪還是主要的按鈕', async () => {
+    scheduleUnit(TODAY);
+    cards(3, TODAY);
+    open();
+    await waitFor(() => expect(screen.getByTestId('today-line')).toHaveTextContent(/單元 2 題.*國文字詞卡 3 張/));
+    expect(await link()).toBeInTheDocument();
+  });
+  it('還沒到期、考試期間、紀錄是別人的：都不出現', async () => {
+    cards(3, '2026-12-25');
+    open();
+    expect(await screen.findByText(/今天沒有要複習的/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /國文字詞卡/ })).toBeNull();
+    cleanup();
+    writePrefs({ ...prefsOf(recordsNow()), exam: 'gsat', exam_year: 116 });
+    at('2027-01-22');
+    open();
+    expect(await screen.findByText('考試這幾天不排複習，考完再繼續。')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /國文字詞卡/ })).toBeNull();
+    cleanup();
+    at(TODAY);
+    cards(3, TODAY);
+    localStorage.setItem(OWNER_KEY, 'someone');
+    open();
+    expect(await screen.findByRole('heading', { level: 1, name: '今天的複習' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /國文字詞卡/ })).toBeNull();
   });
 });
 

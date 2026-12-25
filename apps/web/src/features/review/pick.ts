@@ -2,13 +2,24 @@
  * 從題庫抽題（純函式）。同一個題組的題目排在一起；題數不夠放整組時只出其中幾題，沒出的前面幾小題由 earlierItems 找出來，
  * 頁面會把題目、答案和它們的圖表一起附上，「承上題」才看得懂。沒做過的先出，同樣都做過時先出上次沒答對的。
  */
-import type { Tier, UnitBank, UnitGroup, UnitItem } from '../../data/units';
+import type { Tier, UnitBank, UnitFigure, UnitGroup, UnitItem, UnitTable } from '../../data/units';
 
 export interface Picked {
   /** 題目代號：unit:科目.單元.題組#題號（英文是 bank:uid@版本#題號），和其他頁面共用。 */
   ref: string;
   group: UnitGroup;
   item: UnitItem;
+  /** 同一段題文裡的題目難度不同時（國文專區），這一題自己的難度；沒有就是題組的。 */
+  tier?: Tier;
+  /** 共用題文之外，這一題（或接連幾題，同一個物件）自己另有的題文與圖表：緊接在題目前面。 */
+  lead?: Lead;
+  /** 題號旁邊要先說的一句（國文專區：這題考還沒讀到的段落）。 */
+  note?: string;
+}
+export interface Lead {
+  stem: string | null;
+  figures: UnitFigure[];
+  tables: UnitTable[];
 }
 export type Seen = Readonly<Record<string, 0 | 1>>;
 

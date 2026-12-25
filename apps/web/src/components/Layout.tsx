@@ -13,6 +13,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -258,7 +259,8 @@ export function Layout() {
   }, [isDesktop]);
 
   // 換頁後回到頂端：SPA 換頁不會自動捲動，停在上一頁的位置會讓人以為沒換頁。
-  useEffect(() => {
+  // 一定要用 layout effect：資料已經在手上的頁面會立刻捲到指定的段落（子元件的 effect），晚了就把它蓋回頂端。
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 

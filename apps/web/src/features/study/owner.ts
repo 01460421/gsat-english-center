@@ -23,6 +23,8 @@ export const PRACTICE_KEY = 'gsat-unit-practice:v1';
 export const TODAY_KEY = 'gsat-study-today:v1';
 /** 還沒記到單元的歷屆題對錯（pastPaper.ts），在 sessionStorage。 */
 export const WAITING_KEY = 'gsat-past-paper-waiting:v1';
+/** 國文專區的進度與草稿（features/library/store.ts），只在這台裝置，不會存到帳號。 */
+export const LIBRARY_KEY = 'gsat-zh-library:v1';
 export const FOUNDATION_PREFIX = 'gsat-foundation:v1:';
 const GUEST = 'guest';
 
@@ -124,7 +126,7 @@ export const useStudyEpoch = (): number => useSyncExternalStore(subscribeOwner, 
 
 // ───────────────────────── 這台有什麼 ─────────────────────────
 
-const STUDY_KEYS: readonly string[] = ['gsat-tutor:v1', KEPT_KEY, OLD_NOTES_KEY, PRACTICE_KEY, TODAY_KEY];
+const STUDY_KEYS: readonly string[] = ['gsat-tutor:v1', KEPT_KEY, OLD_NOTES_KEY, PRACTICE_KEY, TODAY_KEY, LIBRARY_KEY];
 function keysHere(): string[] {
   try {
     return Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).filter((k) => k !== null).filter((k) => STUDY_KEYS.includes(k) || k.startsWith(FOUNDATION_PREFIX));
@@ -139,6 +141,8 @@ function waitingHere(): boolean {
     return false;
   }
 }
+/** 國文專區在這台有沒有紀錄：清掉之前要寫明。 */
+export const hasLibraryData = (): boolean => keysHere().includes(LIBRARY_KEY);
 export const hasStudyData = (): boolean => keysHere().length > 0 || waitingHere();
 /** 登出：還沒記到單元的那幾題是這個人的，不留給下一位。 */
 export function dropWaiting(): void {
@@ -148,13 +152,13 @@ export function dropWaiting(): void {
     // 本來就沒有。
   }
 }
-/** 清掉這台的學習紀錄，不管現在有沒有鎖住：呼叫的地方要先確定可以清。foundation：基礎能力那一邊也清。 */
+/** 清掉這台的學習紀錄，不管現在有沒有鎖住：呼叫的地方要先確定可以清。foundation：基礎能力那一邊也清。國文專區只有這台有，所以也要是真的清掉（true）才清。 */
 export function eraseStudyKeys(foundation: boolean): void {
   dropWaiting();
   try {
     // 先拿掉同步設定：還在路上的同步看到設定不見了就會停。
     localStorage.removeItem(SYNC_KEY);
-    for (const k of keysHere()) if (foundation || (!k.startsWith(FOUNDATION_PREFIX) && k !== KEPT_KEY)) localStorage.removeItem(k);
+    for (const k of keysHere()) if (foundation || (!k.startsWith(FOUNDATION_PREFIX) && k !== KEPT_KEY && k !== LIBRARY_KEY)) localStorage.removeItem(k);
     // 基礎能力沒有一起清：它讀不懂的那幾份原文也留著。
     clearKeptOf('units');
     // 還有留下來的，擁有者就不能拿掉。

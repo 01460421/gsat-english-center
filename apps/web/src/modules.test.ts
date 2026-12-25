@@ -30,6 +30,7 @@ const READY: readonly PagePath[] = [
   '/review/today',
   '/review',
   '/foundation',
+  '/zh',
   '/vocabulary',
   '/cloze',
   '/word-bank',
@@ -133,15 +134,15 @@ describe('基礎能力與單元複習的導覽（docs/design/one-study.md §4.1�
   it('題型練習入口頁最上面一組是「單元與基礎」', () => {
     const [first] = practiceHubGroups({ assistant: false });
     expect(first?.label).toBe('單元與基礎');
-    expect(first?.items.map((i) => i.path)).toEqual(['/review/today', '/review', '/foundation']);
+    expect(first?.items.map((i) => i.path)).toEqual(['/review/today', '/review', '/foundation', '/zh']);
   });
   it('建置時沒有發布的短課：兩邊都不列；用預覽打開才有', () => {
     vi.stubEnv('VITE_FOUNDATION_READY', '0');
     const both = () => [enabledItems(SIDEBAR_NAV.find((e) => e.id === 'foundation')!.children, { assistant: false }), practiceHubGroups({ assistant: false })[0]!.items].map((l) => l.map((c) => c.path));
     try {
-      expect(both()).toEqual([['/review/today', '/review'], ['/review/today', '/review']]);
+      expect(both()).toEqual([['/review/today', '/review'], ['/review/today', '/review', '/zh']]);
       localStorage.setItem(STUDY_PREVIEW_KEY, '1');
-      expect(both()).toEqual([['/review/today', '/review', '/foundation'], ['/review/today', '/review', '/foundation']]);
+      expect(both()).toEqual([['/review/today', '/review', '/foundation'], ['/review/today', '/review', '/foundation', '/zh']]);
     } finally {
       localStorage.removeItem(STUDY_PREVIEW_KEY);
       vi.unstubAllEnvs();

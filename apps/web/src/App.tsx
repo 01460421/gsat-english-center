@@ -72,6 +72,7 @@ const PAGE_COMPONENTS: Record<PagePath, ComponentType> = {
   '/review/today': lazy(() => import('./features/study/TodayPage')),
   '/foundation': () => <Foundation page={FoundationPage} />,
   '/review': lazy(() => import('./features/review/ReviewIndexPage')),
+  '/zh': lazy(() => import('./features/library/HubPage')),
   '/settings': lazy(() => import('./pages/SettingsPage')),
   '/about': lazy(() => import('./pages/AboutPage')),
 };
@@ -171,6 +172,9 @@ const LastPage = lazy(() => import('./features/review/LastPage'));
 const ReviewUnitPage = lazy(() => import('./features/review/ReviewUnitPage'));
 const ReviewPracticePage = lazy(() => import('./features/review/ReviewPracticePage'));
 
+/** 國文專區的子頁：一類的清單、一筆內容、字詞卡、單元（features/library/SubPage.tsx 再依網址分開載入）。 */
+const LibrarySubPage = lazy(() => import('./features/library/SubPage'));
+
 export function App() {
   return (
     <Routes>
@@ -242,6 +246,8 @@ export function App() {
         <Route path="review/:subject/:unit" element={<ReviewUnitPage />} />
         <Route path="review/:subject/:unit/lesson" element={<LessonPage />} />
         <Route path="review/:subject/:unit/practice" element={<ReviewPracticePage />} />
+        <Route path="zh/:kind" element={<LibrarySubPage />} />
+        <Route path="zh/:kind/:id" element={<LibrarySubPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

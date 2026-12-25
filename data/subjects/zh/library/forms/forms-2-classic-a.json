@@ -1,0 +1,4152 @@
+{
+ "schema": "gsat-zh-library/v1",
+ "kind": "forms",
+ "records": [
+  {
+   "id": "form-yue-persuade",
+   "title": "古文裡的「說」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷086〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：說以伐楚之利；士為知己者死"
+    },
+    {
+     "title": "維基文庫〈論語．陽貨第十七〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%99%BD%E8%B2%A8%E7%AC%AC%E5%8D%81%E4%B8%83",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：子路不說；道聽而塗說"
+    },
+    {
+     "title": "維基文庫〈捕蛇者說〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%8D%95%E8%9B%87%E8%80%85%E8%AA%AA",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：故為之說"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「說」收ㄕㄨㄛ、ㄕㄨㄟˋ、ㄩㄝˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "a55809c98f6c",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "a55809c98f6c",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "說",
+     "reading": "ㄕㄨㄛ",
+     "radical": "言",
+     "meaning": "用言語表達；言論、文章",
+     "words": [
+      "說明",
+      "學說"
+     ]
+    },
+    {
+     "char": "說",
+     "reading": "ㄕㄨㄟˋ",
+     "radical": "言",
+     "meaning": "用話勸人聽從自己的意見",
+     "words": [
+      "遊說",
+      "說服"
+     ]
+    },
+    {
+     "char": "說",
+     "reading": "ㄩㄝˋ",
+     "radical": "言",
+     "meaning": "同「悅」，高興、喜歡",
+     "words": [
+      "子路不說",
+      "為說己者容"
+     ]
+    }
+   ],
+   "reason": "古代還沒有把「悅」固定寫成心旁，常用「說」代替；勸人聽從是另一個用法，讀音也不同。所以讀到「說」，要先看它在句中做什麼。",
+   "trick": "換字法：能換成「高興、喜歡」念ㄩㄝˋ；後面接的是被勸的人，或「說……以」，念ㄕㄨㄟˋ；其他念ㄕㄨㄛ。",
+   "traps": [
+    {
+     "wrong": "「子路不說」解成子路不講話",
+     "right": "子路不高興，念ㄩㄝˋ",
+     "why": "他對老師的打算不以為然，後面還接著說了一段話。"
+    },
+    {
+     "wrong": "「遊說」念成ㄧㄡˊ ㄕㄨㄛ",
+     "right": "念ㄧㄡˊ ㄕㄨㄟˋ",
+     "why": "到各地勸人採用自己的主張。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「士為知己者死，女為說己者容」（《史記．刺客列傳》），句中「說」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "「說」以伐楚之利（《史記．刺客列傳》）",
+        "B": "道聽而塗「說」（《論語．陽貨》）",
+        "C": "故為之「說」（〈捕蛇者說〉）",
+        "D": "子路不「說」（《論語．陽貨》）"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.6,
+       "steps": [
+        "「說己者」是「喜歡自己的人」，「說」同「悅」。",
+        "在選項裡找同樣表示心情的「說」。"
+       ],
+       "option_notes": {
+        "A": "「說」音ㄕㄨㄟˋ。是用攻打楚國的好處勸吳王，念ㄕㄨㄟˋ。",
+        "B": "「說」音ㄕㄨㄛ。是在路上隨口講，用言語表達，念ㄕㄨㄛ。",
+        "C": "「說」音ㄕㄨㄛ。指一篇文章，「說」是文體名，念ㄕㄨㄛ。",
+        "D": "「說」音ㄩㄝˋ。是「不高興」，和「喜歡自己的人」的「說」都同「悅」。"
+       },
+       "mistake": "只看到「說」就念ㄕㄨㄛ，把「說己者」當成「談論自己的人」。",
+       "hints": [
+        "女子為什麼人打扮？是喜歡她的人。",
+        "選項裡有一個人心裡不高興。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：塗說。依單字的音義判斷：說。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-ru-you",
+   "title": "古文裡的「女」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈詩經．關雎〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%A9%A9%E7%B6%93/%E9%97%9C%E9%9B%8E",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：窈窕淑女"
+    },
+    {
+     "title": "維基文庫〈史記．卷086〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：女為說己者容"
+    },
+    {
+     "title": "維基文庫〈論語．微子第十八〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%BE%AE%E5%AD%90%E7%AC%AC%E5%8D%81%E5%85%AB",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：齊人歸女樂"
+    },
+    {
+     "title": "維基文庫〈論語．陽貨第十七〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%99%BD%E8%B2%A8%E7%AC%AC%E5%8D%81%E4%B8%83",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：於女安乎"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「女」收ㄋㄩˇ、ㄋㄩˋ、ㄖㄨˇ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "e88d38f1e798",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "e88d38f1e798",
+      "result": "總編輯抽題重解：先看沒有答案的卷子作答，1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "e88d38f1e798",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "雎",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "女",
+     "reading": "ㄋㄩˇ",
+     "radical": "女",
+     "meaning": "女子；女兒",
+     "words": [
+      "窈窕淑女",
+      "女子"
+     ]
+    },
+    {
+     "char": "女",
+     "reading": "ㄖㄨˇ",
+     "radical": "女",
+     "meaning": "同「汝」，你",
+     "words": [
+      "逝將去女",
+      "三歲貫女"
+     ]
+    }
+   ],
+   "reason": "先秦的書常借「女」來寫第二人稱，後來才多用「汝」。讀《論語》《詩經》時，如果一律念ㄋㄩˇ，整句話的意思就錯了。",
+   "trick": "把「女」換成「你」讀讀看，通順就念ㄖㄨˇ。",
+   "traps": [
+    {
+     "wrong": "「逝將去女」解成離開女兒",
+     "right": "決心離開你，念ㄖㄨˇ",
+     "why": "詩人把剝削者比作大老鼠，對牠說「你」。"
+    },
+    {
+     "wrong": "「於女安乎」解成對女子來說安心嗎",
+     "right": "你安心嗎",
+     "why": "孔子在問宰我本人。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "下列文句中的「女」，意思是「你」、應該讀作ㄖㄨˇ的是：",
+       "options": {
+        "A": "窈窕淑「女」（《詩經．關雎》）",
+        "B": "「女」為說己者容（《史記．刺客列傳》）",
+        "C": "於「女」安乎（《論語．陽貨》）",
+        "D": "齊人歸「女」樂（《論語．微子》）"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.63,
+       "steps": [
+        "每一句都用「你」代進去。",
+        "只有對話裡問對方的那一句通順。"
+       ],
+       "option_notes": {
+        "A": "「女」音ㄋㄩˇ。指美好的女子，念本音。",
+        "B": "「女」音ㄋㄩˇ。指女子，和上句的「士」相對。",
+        "C": "「女」音ㄖㄨˇ。孔子問學生「你心安嗎」，「女」同「汝」。",
+        "D": "「女」音ㄋㄩˇ。「女樂」是歌舞的女子。"
+       },
+       "mistake": "只看字面，把四個都當成女子。",
+       "hints": [
+        "哪一句是當面問人的話？",
+        "「安乎」是「安心嗎」。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：窈窕淑女、歸女。依單字的音義判斷：女。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-wang-rule",
+   "title": "「王」作動詞",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈孟子．梁惠王上〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：王好戰"
+    },
+    {
+     "title": "維基文庫〈史記．卷006〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：今秦南面而王天下"
+    },
+    {
+     "title": "維基文庫〈史記．卷081〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7081",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：王坐章臺見相如；趙王於是遂遣相如奉璧西入秦"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「王」收ㄨㄤˊ、ㄨㄤˋ、ㄩˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "85a7b33dc622",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "85a7b33dc622",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "王",
+     "reading": "ㄨㄤˊ",
+     "radical": "玉",
+     "meaning": "君主；最高爵位",
+     "words": [
+      "帝王",
+      "稱王稱霸"
+     ]
+    },
+    {
+     "char": "王",
+     "reading": "ㄨㄤˋ",
+     "radical": "玉",
+     "meaning": "稱王、統治天下（動詞）",
+     "words": [
+      "王天下",
+      "南面而王天下"
+     ]
+    }
+   ],
+   "reason": "古文常把名詞當動詞用，讀音也跟著變成第四聲。「王」原是君主，變成「做君主、統治」時念ㄨㄤˋ。",
+   "trick": "後面接著地方或天下，「王」就是動詞，念ㄨㄤˋ。",
+   "traps": [
+    {
+     "wrong": "「然而不王者」的王解成國王",
+     "right": "統一天下、稱王，念ㄨㄤˋ",
+     "why": "句意是「這樣還不能統治天下，是不會有的」。"
+    },
+    {
+     "wrong": "看到「王」一律念ㄨㄤˋ",
+     "right": "名詞仍念ㄨㄤˊ",
+     "why": "「王好戰」的「王」是稱呼梁惠王。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "下列文句中的「王」，和其他三個讀音不同的是：",
+       "options": {
+        "A": "「王」好戰，請以戰喻（《孟子．梁惠王上》）",
+        "B": "今秦南面而「王」天下（《史記．秦始皇本紀》）",
+        "C": "「王」坐章臺見相如（《史記．廉頗藺相如列傳》）",
+        "D": "趙「王」於是遂遣相如奉璧西入秦（《史記．廉頗藺相如列傳》）"
+       },
+       "answer": "B",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.55,
+       "steps": [
+        "先判斷詞性：做主詞的是名詞。",
+        "後面接「天下」的是動詞。"
+       ],
+       "option_notes": {
+        "A": "音ㄨㄤˊ，是稱呼對方，名詞。",
+        "B": "音ㄨㄤˋ，後面接「天下」，是「統治」，動詞。",
+        "C": "音ㄨㄤˊ，是秦王，名詞。",
+        "D": "音ㄨㄤˊ，指趙國君主，名詞。"
+       },
+       "mistake": "沒有看後面接什麼，只憑「王」字就選。",
+       "hints": [
+        "三個是人，一個是動作。",
+        "「南面」是坐北朝南，君主的位置。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：王天下。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-yi-wear",
+   "title": "「衣」作動詞",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷008〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7008",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：攝衣謝之"
+    },
+    {
+     "title": "維基文庫〈訓儉示康〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%A8%93%E5%84%89%E7%A4%BA%E5%BA%B7",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：衣取蔽寒"
+    },
+    {
+     "title": "維基文庫〈史記．卷055〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7055",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：有一老父"
+    },
+    {
+     "title": "維基文庫〈楚辭．漁父〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E6%BC%81%E7%88%B6",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：新浴者必振衣"
+    },
+    {
+     "title": "維基文庫〈孟子．梁惠王上〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：七十者衣帛食肉"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「衣」收ㄧ、ㄧˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "aac24f84a8f5",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "aac24f84a8f5",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "衣",
+     "reading": "ㄧ",
+     "radical": "衣",
+     "meaning": "衣服",
+     "words": [
+      "衣裳",
+      "錦衣玉食"
+     ]
+    },
+    {
+     "char": "衣",
+     "reading": "ㄧˋ",
+     "radical": "衣",
+     "meaning": "穿；給人穿",
+     "words": [
+      "衣錦還鄉",
+      "老者衣帛食肉"
+     ]
+    }
+   ],
+   "reason": "「衣」由名詞變動詞，聲調由第一聲變第四聲。課文裡它常和「食」一起出現，一穿一吃，都是動詞。",
+   "trick": "後面接布料或衣服（帛、褐、錦），就是「穿」，念ㄧˋ。",
+   "traps": [
+    {
+     "wrong": "「衣褐」念成ㄧ ㄏㄜˋ",
+     "right": "念ㄧˋ ㄏㄜˊ",
+     "why": "是「穿著粗布衣」。"
+    },
+    {
+     "wrong": "「衣錦還鄉」的衣念成ㄧ",
+     "right": "念ㄧˋ",
+     "why": "穿著錦繡衣服回家鄉，形容富貴後回鄉。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「七十者衣帛食肉」（《孟子．梁惠王上》）。「衣」字的讀音和意思，與下列哪一個相同？",
+       "options": {
+        "A": "有一老父，「衣」褐（《史記．留侯世家》）",
+        "B": "攝「衣」謝之（《史記．高祖本紀》）",
+        "C": "「衣」取蔽寒（〈訓儉示康〉）",
+        "D": "新浴者必振「衣」（〈漁父〉）"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.62,
+       "steps": [
+        "「衣帛」是穿絲織品，動詞，念ㄧˋ。",
+        "選項裡「衣」後面也接衣料的，就是答案。"
+       ],
+       "option_notes": {
+        "A": "「衣」音ㄧˋ。是「穿著粗布衣」，動詞，後面接衣料。",
+        "B": "「衣」音ㄧ。是整理衣服，名詞，念ㄧ。",
+        "C": "「衣」音ㄧ。說衣服只求擋住寒冷，名詞，念ㄧ。",
+        "D": "「衣」音ㄧ。是抖動衣服，名詞，念ㄧ。"
+       },
+       "mistake": "看到「衣」就念第一聲，當成衣服。",
+       "hints": [
+        "「帛」和「褐」都是布料。",
+        "「攝衣、振衣」的動詞在前面，「衣」是名詞。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：攝衣、振衣。依單字的音義判斷：衣。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-si-feed",
+   "title": "「食」作「給人吃」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷092〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7092",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：解衣衣我"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「食」收ㄕˊ、ㄙˋ、ㄧˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "d21f20380ccf",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "d21f20380ccf",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "食",
+     "reading": "ㄕˊ",
+     "radical": "食",
+     "meaning": "吃；吃的東西",
+     "words": [
+      "飲食",
+      "錦衣玉食"
+     ]
+    },
+    {
+     "char": "食",
+     "reading": "ㄙˋ",
+     "radical": "食",
+     "meaning": "拿東西給人或動物吃；飯",
+     "words": [
+      "推食食我",
+      "殺雞為黍而食之"
+     ]
+    }
+   ],
+   "reason": "「食」後面如果接的是「人」，通常不是吃那個人，而是「給他吃」，這時念ㄙˋ，和「飼」相通。",
+   "trick": "食物在後面念ㄕˊ，人或動物在後面多半念ㄙˋ。",
+   "traps": [
+    {
+     "wrong": "「殺雞為黍而食之」解成自己吃掉",
+     "right": "做飯給子路吃，念ㄙˋ",
+     "why": "「之」指子路，是丈人招待他。"
+    },
+    {
+     "wrong": "「推食食我」兩個食念同一個音",
+     "right": "前ㄕˊ後ㄙˋ",
+     "why": "前一個是食物，後一個是「給我吃」。"
+    }
+   ],
+   "either_ok": "「簞食瓢飲」的食，兩本辭典都標ㄕˊ，也有人依舊注念ㄙˋ，不拿來出題。",
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "韓信說劉邦「解衣衣我，推食食我」（《史記．淮陰侯列傳》）。句中兩個「衣」和兩個「食」的讀音依序是：",
+       "options": {
+        "A": "ㄧˋ／ㄧ／ㄕˊ／ㄙˋ",
+        "B": "ㄧ／ㄧˋ／ㄕˊ／ㄙˋ",
+        "C": "ㄧ／ㄧˋ／ㄙˋ／ㄕˊ",
+        "D": "ㄧ／ㄧ／ㄕˊ／ㄕˊ"
+       },
+       "answer": "B",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.6,
+       "steps": [
+        "「解衣」「推食」：動詞＋名詞。",
+        "「衣我」「食我」：動詞＋人，讀音要改。"
+       ],
+       "option_notes": {
+        "A": "前兩個對調了：「解」後面的是衣服，念ㄧ。",
+        "B": "脫下衣服給我穿，讓出食物給我吃；前名詞，後動詞。",
+        "C": "後兩個對調了：「推」後面的是食物，念ㄕˊ。",
+        "D": "都照名詞念，沒有看出後一個是「給我穿、給我吃」。"
+       },
+       "mistake": "四個字都照平常的音念，或把前後對調。",
+       "hints": [
+        "先找「解」和「推」後面的東西。",
+        "「我」不能被穿、也不能被吃。"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-yu-rain",
+   "title": "「雨」作動詞",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈捕蛇者說〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%8D%95%E8%9B%87%E8%80%85%E8%AA%AA",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：觸風雨"
+    },
+    {
+     "title": "維基文庫〈史記．卷006〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：風雨暴至"
+    },
+    {
+     "title": "維基文庫〈史記．卷086〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：天雨粟"
+    },
+    {
+     "title": "維基文庫〈漢書．卷054〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7054",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：天雨雪"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「雨」收ㄩˇ、ㄩˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "495e878cade3",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。作答後只改寫了題幹或選項的說法，考點和答案不變。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "495e878cade3",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "495e878cade3",
+      "result": "再一次作答：另一位出題以外的人只看不含答案的題本，選擇題 1 題與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "齧",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "雨",
+     "reading": "ㄩˇ",
+     "radical": "雨",
+     "meaning": "從雲層落下的水滴",
+     "words": [
+      "風雨",
+      "春雨"
+     ]
+    },
+    {
+     "char": "雨",
+     "reading": "ㄩˋ",
+     "radical": "雨",
+     "meaning": "從天上落下（動詞）",
+     "words": [
+      "天雨雪",
+      "天雨粟"
+     ]
+    }
+   ],
+   "reason": "「雨」後面接了別的東西，像「雪」「粟」，就不是名詞，而是「像下雨一樣落下」，念ㄩˋ。",
+   "trick": "「雨＋東西」念ㄩˋ，「雨」自己就是水念ㄩˇ。",
+   "traps": [
+    {
+     "wrong": "「天雨雪」解成又下雨又下雪",
+     "right": "天上落下雪來，念ㄩˋ",
+     "why": "「雪」是落下的東西。"
+    },
+    {
+     "wrong": "「天雨粟」解成雨水和小米",
+     "right": "天上落下小米",
+     "why": "古人用來表示不可能發生的怪事。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「天雨雪，武臥齧雪」（《漢書．蘇武傳》）。「雨」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "觸風「雨」，犯寒暑（〈捕蛇者說〉）",
+        "B": "久旱逢甘「雨」",
+        "C": "天「雨」粟，馬生角（《史記．刺客列傳》）",
+        "D": "風「雨」暴至（《史記．秦始皇本紀》）"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.61,
+       "steps": [
+        "「雨雪」是落下雪，後面有東西。",
+        "選項裡找「雨」後面也接著落下的東西。"
+       ],
+       "option_notes": {
+        "A": "「雨」音ㄩˇ。「風雨」是名詞，念ㄩˇ。",
+        "B": "「雨」音ㄩˇ。「甘雨」是及時的好雨，名詞，念ㄩˇ。",
+        "C": "「雨」音ㄩˋ。「雨粟」是落下小米，後面接東西，念ㄩˋ。",
+        "D": "「雨」音ㄩˇ。「風雨」是名詞，念ㄩˇ。"
+       },
+       "mistake": "把「雨雪」當成「雨和雪」。",
+       "hints": [
+        "「粟」是小米，從天上掉下來。",
+        "「風雨」兩個字是並列的名詞。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：風雨、久旱逢甘雨、天雨粟，馬生角。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-qi-marry",
+   "title": "「妻」作動詞",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈論語．公冶長第五〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%85%AC%E5%86%B6%E9%95%B7%E7%AC%AC%E4%BA%94",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：可妻也；以其子妻之"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「妻」收ㄑㄧ、ㄑㄧˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "ffb4951ef579",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "ffb4951ef579",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "妻",
+     "reading": "ㄑㄧ",
+     "radical": "女",
+     "meaning": "太太",
+     "words": [
+      "妻子",
+      "妻離子散"
+     ]
+    },
+    {
+     "char": "妻",
+     "reading": "ㄑㄧˋ",
+     "radical": "女",
+     "meaning": "把女兒嫁給人（動詞）",
+     "words": [
+      "以其子妻之",
+      "可妻也"
+     ]
+    }
+   ],
+   "reason": "古文裡「妻」後面接「之」或前面有「可」，就是「把女兒嫁給他」，聲調變成第四聲。",
+   "trick": "「妻＋人」念ㄑㄧˋ，意思是「嫁給」。",
+   "traps": [
+    {
+     "wrong": "「以其子妻之」解成把兒子的妻子給他",
+     "right": "把自己的女兒嫁給他，念ㄑㄧˋ",
+     "why": "古代「子」也可以指女兒。"
+    },
+    {
+     "wrong": "「可妻也」解成可以當太太",
+     "right": "可以把女兒嫁給他",
+     "why": "孔子說的是男弟子公冶長。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "孔子說公冶長「可妻也」（《論語．公冶長》），後來「以其子妻之」（《論語．公冶長》）。關於兩個「妻」字，正確的是：",
+       "options": {
+        "A": "都念ㄑㄧˋ，指把女兒嫁給他",
+        "B": "都念ㄑㄧ，指公冶長的妻子",
+        "C": "前者念ㄑㄧ，後者念ㄑㄧˋ",
+        "D": "都念ㄑㄧˋ，指娶別人的女兒"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.64,
+       "steps": [
+        "「可」後面接動詞，「妻」後面有「之」，都是動詞。",
+        "主動的人是孔子，所以是「嫁」不是「娶」。"
+       ],
+       "option_notes": {
+        "A": "「可妻也」是可以把女兒嫁給他，「妻之」是嫁給他。",
+        "B": "念ㄑㄧ是名詞「太太」，但這裡在說嫁女兒這件事。",
+        "C": "「可」後面接的也是動詞，所以前者也要改念第四聲。",
+        "D": "讀音對，但方向相反，是孔子把女兒嫁出去。"
+       },
+       "mistake": "看到「其子」就以為是兒子，弄錯誰嫁誰娶。",
+       "hints": [
+        "「其子」在這裡是孔子的女兒。",
+        "兩個「妻」用法相同。"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-yu-tell",
+   "title": "「語」作動詞",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈論語．鄉黨第十〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%84%89%E9%BB%A8%E7%AC%AC%E5%8D%81",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：食不語"
+    },
+    {
+     "title": "維基文庫〈春秋左氏傳．隱公〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E9%9A%B1%E5%85%AC",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：公語之故"
+    },
+    {
+     "title": "維基文庫〈琵琶行〉",
+     "url": "https://zh.wikisource.org/wiki/%E7%90%B5%E7%90%B6%E8%A1%8C",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：間關鶯語花底滑"
+    },
+    {
+     "title": "維基文庫〈長恨歌〉",
+     "url": "https://zh.wikisource.org/wiki/%E9%95%B7%E6%81%A8%E6%AD%8C",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：夜半無人私語時"
+    },
+    {
+     "title": "維基文庫〈孟子．梁惠王上〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：出語人曰"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「語」收ㄩˇ、ㄩˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "929efb4fb908",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "929efb4fb908",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "潁",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "語",
+     "reading": "ㄩˇ",
+     "radical": "言",
+     "meaning": "話；說話",
+     "words": [
+      "言語",
+      "耳語"
+     ]
+    },
+    {
+     "char": "語",
+     "reading": "ㄩˋ",
+     "radical": "言",
+     "meaning": "告訴（動詞，後面接人）",
+     "words": [
+      "出語人曰",
+      "公語之故"
+     ]
+    }
+   ],
+   "reason": "「語」念ㄩˇ時，後面不必有對象；念ㄩˋ時，通常會有被告訴的人。這是古文裡很固定的分別。",
+   "trick": "能換成「告訴」念ㄩˋ，能換成「話、說話」念ㄩˇ。",
+   "traps": [
+    {
+     "wrong": "「公語之故」的語念成ㄩˇ",
+     "right": "念ㄩˋ",
+     "why": "莊公「告訴」潁考叔原因，「之」是潁考叔。"
+    },
+    {
+     "wrong": "「此中人語云」的語念成ㄩˇ",
+     "right": "念ㄩˋ",
+     "why": "桃花源的人「告訴」漁人不值得對外說。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "孟子見梁襄王，「出語人曰」（《孟子．梁惠王上》）。「語」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "食不「語」（《論語．鄉黨》）",
+        "B": "間關鶯「語」花底滑（〈琵琶行〉）",
+        "C": "夜半無人私「語」時（〈長恨歌〉）",
+        "D": "公「語」之故（《左傳．隱公元年》）"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.6,
+       "steps": [
+        "「語人」是告訴別人，念ㄩˋ。",
+        "找「語」後面接著「人」或「之」的。"
+       ],
+       "option_notes": {
+        "A": "「語」音ㄩˇ。是吃飯時不交談，沒有接告訴的對象。",
+        "B": "「語」音ㄩˇ。指黃鶯的叫聲，名詞。",
+        "C": "「語」音ㄩˇ。是兩人悄悄說話，後面沒有接被告訴的人。",
+        "D": "「語」音ㄩˋ。莊公把原因告訴他，「之」是對象。"
+       },
+       "mistake": "以為只要和說話有關，就都念ㄩˇ。",
+       "hints": [
+        "看「語」後面有沒有接人。",
+        "「之」可以代替一個人。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：不語、私語。依單字的音義判斷：語。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-wu-without",
+   "title": "「亡」讀作「無」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈列子．湯問篇〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%88%97%E5%AD%90/%E6%B9%AF%E5%95%8F%E7%AF%87",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：河曲智叟亡以應"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「亡」收ㄨˊ、ㄨㄤˊ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "e8241553a635",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "e8241553a635",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "亠",
+     "note": "部首名"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "亡",
+     "reading": "ㄨㄤˊ",
+     "radical": "亠",
+     "meaning": "逃跑；失去；滅；死",
+     "words": [
+      "亡羊補牢",
+      "滅亡",
+      "流亡"
+     ]
+    },
+    {
+     "char": "亡",
+     "reading": "ㄨˊ",
+     "radical": "亠",
+     "meaning": "同「無」，沒有",
+     "words": [
+      "亡以應",
+      "河曲智叟亡以應"
+     ]
+    }
+   ],
+   "reason": "古書用「亡」代替「無」，兩字讀音相近。這時意思是「沒有」，不是「死、逃」，要念ㄨˊ。",
+   "trick": "用「沒有」代進去讀得通，就念ㄨˊ。",
+   "traps": [
+    {
+     "wrong": "「亡以應」解成死了來回應",
+     "right": "沒有話可以回答，念ㄨˊ",
+     "why": "智叟被愚公說得答不出來。"
+    },
+    {
+     "wrong": "「今亡亦死」的亡念成ㄨˊ",
+     "right": "念ㄨㄤˊ",
+     "why": "是「逃跑」，這個用法念本音。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「河曲智叟亡以應」（《列子．湯問》）的「亡」，讀音是？意思又是什麼？",
+       "options": {
+        "A": "ㄨㄤˊ，死去",
+        "B": "ㄨㄤˊ，逃走",
+        "C": "ㄨˊ，沒有",
+        "D": "ㄨˊ，不要"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.45,
+       "steps": [
+        "把「死、逃、沒有、不要」一一代進句子。",
+        "只有「沒有辦法回答」合乎故事。"
+       ],
+       "option_notes": {
+        "A": "智叟沒有死，他只是說不出話來。",
+        "B": "後面接「以應」，說的是有沒有話回答，不是跑掉。",
+        "C": "「亡以應」就是「無以應」，沒有話可以回答。",
+        "D": "讀音對，但「不要」是勸人的話，放在「河曲智叟」後面說不通。"
+       },
+       "mistake": "看到「亡」就想到死亡。",
+       "hints": [
+        "智叟聽完愚公的話，有沒有回嘴？",
+        "古書「亡」和「無」常互相代替。"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-fu-particle",
+   "title": "「夫」的兩種讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈春秋左氏傳．莊公〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E8%8E%8A%E5%85%AC",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：夫戰"
+    },
+    {
+     "title": "維基文庫〈論語．微子第十八〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%BE%AE%E5%AD%90%E7%AC%AC%E5%8D%81%E5%85%AB",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：夫執輿者為誰"
+    },
+    {
+     "title": "維基文庫〈論語．子罕第九〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%90%E7%BD%95%E7%AC%AC%E4%B9%9D",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：逝者如斯夫"
+    },
+    {
+     "title": "維基文庫〈過秦論〉",
+     "url": "https://zh.wikisource.org/wiki/%E9%81%8E%E7%A7%A6%E8%AB%96",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：一夫作難而七廟隳"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「夫」收ㄈㄨ、ㄈㄨˊ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "45d2daf6e12a",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "45d2daf6e12a",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "隳",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "夫",
+     "reading": "ㄈㄨ",
+     "radical": "大",
+     "meaning": "成年男子；丈夫",
+     "words": [
+      "農夫",
+      "一夫作難"
+     ]
+    },
+    {
+     "char": "夫",
+     "reading": "ㄈㄨˊ",
+     "radical": "大",
+     "meaning": "句首發語詞；那、這；句末表感嘆",
+     "words": [
+      "夫執輿者為誰",
+      "逝者如斯夫"
+     ]
+    }
+   ],
+   "reason": "「夫」在古文裡常常不表示人，而是虛詞。虛詞一律念第二聲ㄈㄨˊ，位置在句首、句中、句末都有。",
+   "trick": "能找出是哪一個「男子」就念ㄈㄨ，找不到就念ㄈㄨˊ。",
+   "traps": [
+    {
+     "wrong": "「夫執輿者」解成丈夫拿著韁繩",
+     "right": "那個拿著韁繩的人，念ㄈㄨˊ",
+     "why": "「夫」是「那」。"
+    },
+    {
+     "wrong": "「逝者如斯夫」的夫念成ㄈㄨ",
+     "right": "念ㄈㄨˊ",
+     "why": "在句末表示感嘆，像「啊」。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "下列文句中的「夫」，讀作ㄈㄨ的是：",
+       "options": {
+        "A": "「夫」戰，勇氣也（《左傳．莊公十年》）",
+        "B": "「夫」執輿者為誰（《論語．微子》）",
+        "C": "逝者如斯「夫」（《論語．子罕》）",
+        "D": "一「夫」作難而七廟隳（〈過秦論〉）"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "function_words"
+       ],
+       "est_p": 0.62,
+       "steps": [
+        "找哪一個「夫」真的是人。",
+        "「一夫」前面有數字，是「一個人」。"
+       ],
+       "option_notes": {
+        "A": "「夫」音ㄈㄨˊ。在句首引起議論，念ㄈㄨˊ。",
+        "B": "「夫」音ㄈㄨˊ。是「那個」，指示用，念ㄈㄨˊ。",
+        "C": "「夫」音ㄈㄨˊ。在句末表示感嘆，念ㄈㄨˊ。",
+        "D": "「夫」音ㄈㄨ。指一個男子，就是帶頭起事的陳涉，念ㄈㄨ。"
+       },
+       "mistake": "以為句首的「夫」就是「丈夫」。",
+       "hints": [
+        "三個是虛詞，一個是實在的人。",
+        "前面有「一」的那個是什麼？"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：一夫。依單字的音義判斷：夫。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-mu-evening",
+   "title": "「莫」讀作「暮」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈詩經．碩鼠〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%A9%A9%E7%B6%93/%E7%A2%A9%E9%BC%A0",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：莫我肯顧"
+    },
+    {
+     "title": "維基文庫〈禮記．中庸〉",
+     "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E4%B8%AD%E5%BA%B8",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：莫見乎隱"
+    },
+    {
+     "title": "維基文庫〈論語．先進第十一〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%85%88%E9%80%B2%E7%AC%AC%E5%8D%81%E4%B8%80",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：莫春者"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「莫」收ㄇㄛˋ、ㄇㄨˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "4fef21fecdc6",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "4fef21fecdc6",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "艸",
+     "note": "部首名"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "莫",
+     "reading": "ㄇㄛˋ",
+     "radical": "艸",
+     "meaning": "沒有誰、沒有什麼；不要",
+     "words": [
+      "莫非",
+      "莫我肯顧"
+     ]
+    },
+    {
+     "char": "莫",
+     "reading": "ㄇㄨˋ",
+     "radical": "艸",
+     "meaning": "同「暮」，傍晚；一段時間將盡",
+     "words": [
+      "莫春者",
+      "莫春"
+     ]
+    }
+   ],
+   "reason": "「莫」的古字是太陽落在草叢裡，本來就是「傍晚」。後來它被借去表示「沒有」，只好再加一個「日」寫成「暮」。",
+   "trick": "和時間有關念ㄇㄨˋ，表示否定念ㄇㄛˋ。",
+   "traps": [
+    {
+     "wrong": "「莫春者」解成沒有春天的人",
+     "right": "春末的時候，念ㄇㄨˋ",
+     "why": "「者」只是停頓，不是人。"
+    },
+    {
+     "wrong": "「暮」下面的日是多餘的",
+     "right": "是後來加的形旁",
+     "why": "因為「莫」被借走，才用「暮」分擔原來的意思。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「莫春者，春服既成」（《論語．先進》）。「莫」字的讀音，和下列哪一個「」內的字相同？",
+       "options": {
+        "A": "日「暮」途遠",
+        "B": "「莫」我肯顧（《詩經．碩鼠》）",
+        "C": "「莫」見乎隱（《禮記．中庸》）",
+        "D": "對人「漠」不關心"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "ancient_modern"
+       ],
+       "est_p": 0.65,
+       "steps": [
+        "「莫春」是春天將結束的時候。",
+        "選項裡找一個說時間的字。"
+       ],
+       "option_notes": {
+        "A": "「暮」音ㄇㄨˋ。是傍晚，正是「莫」原來的意思。",
+        "B": "「莫」音ㄇㄛˋ。是「不肯照顧我」，表否定，念ㄇㄛˋ。",
+        "C": "「莫」音ㄇㄛˋ。是「沒有比……更」，表否定，念ㄇㄛˋ。",
+        "D": "「漠」音ㄇㄛˋ。「漠」是冷淡，念ㄇㄛˋ。"
+       },
+       "mistake": "用「莫非、莫要」的意思去讀「莫春」。",
+       "hints": [
+        "後來加上「日」，寫成哪個字？",
+        "那個字怎麼念？"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：日暮途遠、漠不關心。依單字的音義判斷：莫。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-xian-appear",
+   "title": "「見」讀作「現」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈木蘭詩〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%9C%A8%E8%98%AD%E8%A9%A9",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：昨夜見軍帖"
+    },
+    {
+     "title": "維基文庫〈楚辭．漁父〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%A5%9A%E8%BE%AD/%E6%BC%81%E7%88%B6",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：是以見放"
+    },
+    {
+     "title": "維基文庫〈桃花源記〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%A1%83%E8%8A%B1%E6%BA%90%E8%A8%98",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：見漁人"
+    },
+    {
+     "title": "維基文庫〈史記．卷086〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：圖窮而匕首見"
+    },
+    {
+     "title": "維基文庫〈禮記．中庸〉",
+     "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E4%B8%AD%E5%BA%B8",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：莫見乎隱"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「見」收ㄐㄧㄢˋ、ㄒㄧㄢˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "b262c8f44143",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "b262c8f44143",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "見",
+     "reading": "ㄐㄧㄢˋ",
+     "radical": "見",
+     "meaning": "看到；見面；表示被動",
+     "words": [
+      "見聞",
+      "見笑"
+     ]
+    },
+    {
+     "char": "見",
+     "reading": "ㄒㄧㄢˋ",
+     "radical": "見",
+     "meaning": "同「現」，露出、顯出",
+     "words": [
+      "圖窮匕見",
+      "低見牛羊"
+     ]
+    }
+   ],
+   "reason": "早期古書多半不寫「現」，「顯現」的意思常寫成「見」。人去看是ㄐㄧㄢˋ，東西自己露出來是ㄒㄧㄢˋ。",
+   "trick": "問「是誰在看？」有人看念ㄐㄧㄢˋ，東西自己露出來念ㄒㄧㄢˋ。",
+   "traps": [
+    {
+     "wrong": "「風吹草低見牛羊」解成風看見牛羊",
+     "right": "牛羊露了出來，念ㄒㄧㄢˋ",
+     "why": "草被吹低，原來遮住的顯現了。"
+    },
+    {
+     "wrong": "「莫見乎隱」的見念成ㄐㄧㄢˋ",
+     "right": "念ㄒㄧㄢˋ",
+     "why": "沒有比隱密處更容易顯露的，和下句的「顯」相對。"
+    }
+   ],
+   "either_ok": "「捉襟見肘」修訂本標ㄒㄧㄢˋ、簡編本標ㄐㄧㄢˋ，不拿來出題。",
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「莫見乎隱，莫顯乎微」（《禮記．中庸》）。「見」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "昨夜「見」軍帖（〈木蘭詩〉）",
+        "B": "圖窮而匕首「見」（《史記．刺客列傳》）",
+        "C": "是以「見」放（〈漁父〉）",
+        "D": "「見」漁人，乃大驚（〈桃花源記〉）"
+       },
+       "answer": "B",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.6,
+       "steps": [
+        "「見」和下句的「顯」相對，是「顯露」。",
+        "選項裡找東西自己露出來的。"
+       ],
+       "option_notes": {
+        "A": "「見」音ㄐㄧㄢˋ。是木蘭看到徵兵的文書，有人在看。",
+        "B": "「見」音ㄒㄧㄢˋ。地圖打開到最後，匕首露了出來，同「現」。",
+        "C": "「見」音ㄐㄧㄢˋ。表示被動，「被放逐」。",
+        "D": "「見」音ㄐㄧㄢˋ。是村裡人看到漁人。"
+       },
+       "mistake": "只要翻成「看見」勉強說得通，就不再檢查。",
+       "hints": [
+        "上下兩句對稱，「見」的意思接近「顯」。",
+        "匕首會不會自己看東西？"
+       ],
+       "check": "依單字的音義判斷：見。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-gu-merchant",
+   "title": "「賈」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷092〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7092",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：又不能治生商賈"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「賈」收ㄍㄨˇ、ㄐㄧㄚˇ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "fb2f5aa4c6f6",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "fb2f5aa4c6f6",
+      "result": "總編輯抽題重解：先看沒有答案的卷子作答，1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "fb2f5aa4c6f6",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "賈",
+     "reading": "ㄍㄨˇ",
+     "radical": "貝",
+     "meaning": "做買賣；商人",
+     "words": [
+      "商賈",
+      "坐賈行商"
+     ]
+    },
+    {
+     "char": "賈",
+     "reading": "ㄐㄧㄚˇ",
+     "radical": "貝",
+     "meaning": "姓氏",
+     "words": [
+      "賈誼",
+      "賈寶玉"
+     ]
+    }
+   ],
+   "reason": "「賈」下面是「貝」，本來和做買賣有關，念ㄍㄨˇ；當姓氏念ㄐㄧㄚˇ。因為姓賈的名人多，「商賈」反而常被念錯。",
+   "trick": "做生意念ㄍㄨˇ，和「古」同音；姓賈的人念ㄐㄧㄚˇ。",
+   "traps": [
+    {
+     "wrong": "「商賈」念成ㄕㄤ ㄐㄧㄚˇ",
+     "right": "念ㄕㄤ ㄍㄨˇ",
+     "why": "泛指生意人；古人說走動販賣的是商，設店的是賈。"
+    },
+    {
+     "wrong": "「賈誼」念成ㄍㄨˇ ㄧˊ",
+     "right": "念ㄐㄧㄚˇ ㄧˊ",
+     "why": "是漢代文學家的姓名。"
+    }
+   ],
+   "either_ok": "「善賈」一詞修訂本有ㄍㄨˇ、ㄐㄧㄚˋ兩解，不拿來出題。",
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "韓信年輕時「又不能治生商賈」（《史記．淮陰侯列傳》）。「賈」字的讀音，和下列哪一個「」內的字相同？",
+       "options": {
+        "A": "「賈」誼寫〈過秦論〉",
+        "B": "無「價」之寶",
+        "C": "訓「詁」之學",
+        "D": "真「假」難辨"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text"
+       ],
+       "est_p": 0.66,
+       "steps": [
+        "「商賈」說的是做生意，念ㄍㄨˇ。",
+        "選項裡有兩個念ㄐㄧㄚˇ，是要引你念錯。"
+       ],
+       "option_notes": {
+        "A": "「賈」音ㄐㄧㄚˇ。是姓氏，念ㄐㄧㄚˇ。",
+        "B": "「價」音ㄐㄧㄚˋ，是「價」，雖然右邊有「賈」。",
+        "C": "「詁」音ㄍㄨˇ，是解釋古書的字義，讀音和「商賈」的「賈」相同。",
+        "D": "「假」音ㄐㄧㄚˇ，和姓氏的「賈」同音，不是做生意的音。"
+       },
+       "mistake": "照姓氏的音念「商賈」。",
+       "hints": [
+        "題目說的是謀生的方式。",
+        "答案的右邊是「古」。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：賈誼、訓詁、無價之寶、真假。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-pi-drape",
+   "title": "「被」讀作「披」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷084〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7084",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：被髮行吟澤畔；忠而被謗；卒被五刑"
+    },
+    {
+     "title": "維基文庫〈史記．卷086〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7086",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：軻被八創"
+    },
+    {
+     "title": "維基文庫〈送東陽馬生序〉",
+     "url": "https://zh.wikisource.org/wiki/%E9%80%81%E6%9D%B1%E9%99%BD%E9%A6%AC%E7%94%9F%E5%BA%8F",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：同舍生皆被綺繡"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「被」收ㄅㄟˋ、ㄆㄧ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "4a07a275a27c",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "4a07a275a27c",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "鎧",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "被",
+     "reading": "ㄅㄟˋ",
+     "radical": "衣",
+     "meaning": "遭受；棉被；表示被動",
+     "words": [
+      "被迫",
+      "被八創"
+     ]
+    },
+    {
+     "char": "被",
+     "reading": "ㄆㄧ",
+     "radical": "衣",
+     "meaning": "同「披」，穿在身上；散開",
+     "words": [
+      "被髮行吟",
+      "皆被綺繡"
+     ]
+    }
+   ],
+   "reason": "古書常用「被」代替「披」。後面接衣物、鎧甲、頭髮，念ㄆㄧ；後面接災禍、傷害，念ㄅㄟˋ。",
+   "trick": "能穿、能散開的念ㄆㄧ；讓人受苦的念ㄅㄟˋ。",
+   "traps": [
+    {
+     "wrong": "「被髮行吟」解成被頭髮",
+     "right": "披散著頭髮，念ㄆㄧ",
+     "why": "屈原被放逐後，無心整理儀容。"
+    },
+    {
+     "wrong": "「軻被八創」的被念成ㄆㄧ",
+     "right": "念ㄅㄟˋ",
+     "why": "是「遭受」八處傷。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "multi",
+       "stem": "下列文句中的「被」，讀作ㄆㄧ的有哪些？",
+       "options": {
+        "A": "同舍生皆「被」綺繡（〈送東陽馬生序〉）",
+        "B": "「被」髮行吟澤畔（《史記．屈原賈生列傳》）",
+        "C": "卒「被」五刑（《史記．屈原賈生列傳》）",
+        "D": "忠而「被」謗（《史記．屈原賈生列傳》）",
+        "E": "軻「被」八創（《史記．刺客列傳》）"
+       },
+       "answer": [
+        "A",
+        "B"
+       ],
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.57,
+       "steps": [
+        "看後面接什麼：頭髮、綺繡是可以披的。",
+        "創、謗、刑都是傷害，是「遭受」。"
+       ],
+       "option_notes": {
+        "A": "「被」音ㄆㄧ。同學都穿著華麗的衣服，同「披」。",
+        "B": "「被」音ㄆㄧ。頭髮披散，同「披」。",
+        "C": "「被」音ㄅㄟˋ。最後「遭受」各種刑罰，念ㄅㄟˋ。",
+        "D": "「被」音ㄅㄟˋ。是「遭受」毀謗，念ㄅㄟˋ。",
+        "E": "「被」音ㄅㄟˋ。是「遭受」八處傷，念ㄅㄟˋ。"
+       },
+       "mistake": "記得古文「被」要念ㄆㄧ，就把每一個都改掉。",
+       "hints": [
+        "哪些東西能披在身上？",
+        "「創」是傷口，「謗」是壞話。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：被髮。依單字的音義判斷：被。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-bi-avoid",
+   "title": "「辟」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈論語．微子第十八〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%BE%AE%E5%AD%90%E7%AC%AC%E5%8D%81%E5%85%AB",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：趨而辟之"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「辟」收ㄅㄧˋ、ㄆㄧˋ",
+      "source": 0
+     },
+     {
+      "claim": "修訂本「避」收ㄅㄟˋ、ㄅㄧˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "7922c6555bd5",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "7922c6555bd5",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "辵",
+     "note": "部首名"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "辟",
+     "reading": "ㄅㄧˋ",
+     "radical": "辛",
+     "meaning": "君主；同「避」，躲開",
+     "words": [
+      "復辟",
+      "趨而辟之"
+     ]
+    },
+    {
+     "char": "辟",
+     "reading": "ㄆㄧˋ",
+     "radical": "辛",
+     "meaning": "同「闢」，開拓；同「僻」",
+     "words": [
+      "辟土地",
+      "地辟人稀"
+     ]
+    },
+    {
+     "char": "避",
+     "reading": "ㄅㄧˋ",
+     "radical": "辵",
+     "meaning": "躲開",
+     "words": [
+      "避免",
+      "避席"
+     ]
+    }
+   ],
+   "reason": "「避、闢、僻、譬」都是後來才分出來的字，古書常寫成「辟」。要靠上下文決定是「躲開」還是「開拓」。",
+   "trick": "人躲開念ㄅㄧˋ，土地開拓念ㄆㄧˋ。",
+   "traps": [
+    {
+     "wrong": "「趨而辟之」解成快步去開闢",
+     "right": "快步躲開他，念ㄅㄧˋ",
+     "why": "接輿不想和孔子交談。"
+    },
+    {
+     "wrong": "「復辟」念成ㄈㄨˋ ㄆㄧˋ",
+     "right": "念ㄈㄨˋ ㄅㄧˋ",
+     "why": "「辟」是君主，失位的君主重新掌權。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "接輿唱完歌，「趨而辟之」（《論語．微子》）。「辟」字的意思和讀音，正確的是：",
+       "options": {
+        "A": "躲開，讀作ㄅㄧˋ",
+        "B": "開闢，讀作ㄆㄧˋ",
+        "C": "偏僻，讀作ㄆㄧˋ",
+        "D": "比喻，讀作ㄆㄧˋ"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.45,
+       "steps": [
+        "前面的「趨」是快走，後面說「不得與之言」。",
+        "能連在一起的是「躲開」。"
+       ],
+       "option_notes": {
+        "A": "他快步走開，使孔子沒辦法和他談話，同「避」。",
+        "B": "開闢的對象是土地，這裡是人不想說話。",
+        "C": "偏僻形容地方，後面不能接「之」。",
+        "D": "「比喻」同「譬」，和快步走開的動作不合。"
+       },
+       "mistake": "背過「辟＝闢」就直接套用。",
+       "hints": [
+        "接輿的下一步是孔子「不得與之言」。",
+        "「之」指的是孔子。"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-pi-tired",
+   "title": "「罷」讀作「疲」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷077〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7077",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：於是罷酒"
+    },
+    {
+     "title": "維基文庫〈論語．子罕第九〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%90%E7%BD%95%E7%AC%AC%E4%B9%9D",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：欲罷不能"
+    },
+    {
+     "title": "維基文庫〈史記．卷006〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：士民罷敝"
+    },
+    {
+     "title": "維基文庫〈史記．卷109〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7109",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：漢軍罷"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「罷」收ㄅㄚˋ、˙ㄅㄚ、ㄆㄧˊ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "7cd4a86de129",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "7cd4a86de129",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "网",
+     "note": "部首名"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "罷",
+     "reading": "ㄅㄚˋ",
+     "radical": "网",
+     "meaning": "停止；完畢；免去",
+     "words": [
+      "罷休",
+      "於是罷酒"
+     ]
+    },
+    {
+     "char": "罷",
+     "reading": "ㄆㄧˊ",
+     "radical": "网",
+     "meaning": "同「疲」，勞累、衰弱",
+     "words": [
+      "漢軍罷",
+      "士民罷敝"
+     ]
+    }
+   ],
+   "reason": "「罷」念ㄆㄧˊ時和「疲」相通，形容人或國力累壞了。前後文若說打仗、勞役，就要想到這個音。",
+   "trick": "停下來念ㄅㄚˋ，累下去念ㄆㄧˊ。",
+   "traps": [
+    {
+     "wrong": "「漢軍罷，弗能追」解成漢軍停戰",
+     "right": "漢軍疲累，念ㄆㄧˊ",
+     "why": "所以才「沒辦法追」。"
+    },
+    {
+     "wrong": "「罷敝」念成ㄅㄚˋ ㄅㄧˋ",
+     "right": "念ㄆㄧˊ ㄅㄧˋ",
+     "why": "就是「疲敝」，勞苦困乏。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「漢軍罷，弗能追」（《史記．李將軍列傳》）。「罷」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "於是「罷」酒（《史記．魏公子列傳》）",
+        "B": "欲「罷」不能（《論語．子罕》）",
+        "C": "「罷」黜百家",
+        "D": "士民「罷」敝（《史記．秦始皇本紀》）"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.5,
+       "steps": [
+        "「弗能追」的原因是累了，「罷」同「疲」。",
+        "選項裡找形容人民勞苦的。"
+       ],
+       "option_notes": {
+        "A": "「罷」音ㄅㄚˋ。是「結束」宴飲，念ㄅㄚˋ。",
+        "B": "「罷」音ㄅㄚˋ。是「想停下來」，念ㄅㄚˋ。",
+        "C": "「罷」音ㄅㄚˋ。是「免去、廢除」，念ㄅㄚˋ。",
+        "D": "「罷」音ㄆㄧˊ。是人民疲累困乏，同「疲」。"
+       },
+       "mistake": "把「漢軍罷」當成「漢軍收兵」，就看不出為什麼「不能追」。",
+       "hints": [
+        "為什麼「不能追」？想原因。",
+        "「敝」是破敗，和「累壞」是一類的意思。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：欲罷不能、罷敝、罷黜。依單字的音義判斷：罷。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-na-admit",
+   "title": "「內」讀作「納」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈孟子．梁惠王上〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%A2%81%E6%83%A0%E7%8E%8B%E4%B8%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：海內之地；河內凶"
+    },
+    {
+     "title": "維基文庫〈史記．卷081〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7081",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：五步之內"
+    },
+    {
+     "title": "維基文庫〈孟子．公孫丑上〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E5%85%AC%E5%AD%AB%E4%B8%91%E4%B8%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：非所以內交於孺子之父母也"
+    },
+    {
+     "title": "維基文庫〈諫逐客書〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%AB%E9%80%90%E5%AE%A2%E6%9B%B8",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：向使四君卻客而不內"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「內」收ㄋㄚˋ、ㄋㄟˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "41a29e6891fc",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "41a29e6891fc",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "內",
+     "reading": "ㄋㄟˋ",
+     "radical": "入",
+     "meaning": "裡面",
+     "words": [
+      "內外",
+      "海內之地"
+     ]
+    },
+    {
+     "char": "內",
+     "reading": "ㄋㄚˋ",
+     "radical": "入",
+     "meaning": "同「納」，收容、接受；結交",
+     "words": [
+      "卻客而不內",
+      "內交於孺子之父母"
+     ]
+    }
+   ],
+   "reason": "「內」是裡面，讓人進到裡面來就是「接納」。古書直接用「內」寫這個動作，念ㄋㄚˋ，後來才固定寫「納」。",
+   "trick": "表示地方念ㄋㄟˋ，表示「讓他進來」念ㄋㄚˋ。",
+   "traps": [
+    {
+     "wrong": "「卻客而不內」解成趕走客人而不在裡面",
+     "right": "拒絕客卿而不收留，念ㄋㄚˋ",
+     "why": "「內」和「卻」意思相反。"
+    },
+    {
+     "wrong": "「內交」念成ㄋㄟˋ ㄐㄧㄠ",
+     "right": "念ㄋㄚˋ ㄐㄧㄠ",
+     "why": "是「結交」，不是內部的交往。"
+    }
+   ],
+   "either_ok": "簡編本單字條只收ㄋㄟˋ，ㄋㄚˋ依修訂本；讀古文時採用。",
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「向使四君卻客而不內」（〈諫逐客書〉）。「內」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "海「內」之地（《孟子．梁惠王上》）",
+        "B": "河「內」凶（《孟子．梁惠王上》）",
+        "C": "非所以「內」交於孺子之父母也（《孟子．公孫丑上》）",
+        "D": "五步之「內」（《史記．廉頗藺相如列傳》）"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.55,
+       "steps": [
+        "「卻」是拒絕，「不內」是不接受。",
+        "選項裡找動詞，其他三個都是表示處所。"
+       ],
+       "option_notes": {
+        "A": "「內」音ㄋㄟˋ。是「裡面」，天下之內。",
+        "B": "「內」音ㄋㄟˋ。是地名，在黃河北邊，念ㄋㄟˋ。",
+        "C": "「內」音ㄋㄚˋ。是「結交」，同「納」。",
+        "D": "「內」音ㄋㄟˋ。是範圍以裡，念ㄋㄟˋ。"
+       },
+       "mistake": "以為每個「內」都是「裡面」。",
+       "hints": [
+        "「不」後面通常接動詞。",
+        "「所以」後面也接動詞。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：海內、河內、以內。依單字的音義判斷：內。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-zhi-wisdom",
+   "title": "「知」讀作「智」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈論語．顏淵第十二〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%A1%8F%E6%B7%B5%E7%AC%AC%E5%8D%81%E4%BA%8C",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：知人"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「知」收ㄓ、ㄓˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "8c3011c99073",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "8c3011c99073",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "知",
+     "reading": "ㄓ",
+     "radical": "矢",
+     "meaning": "知道、了解",
+     "words": [
+      "知識",
+      "溫故而知新"
+     ]
+    },
+    {
+     "char": "知",
+     "reading": "ㄓˋ",
+     "radical": "矢",
+     "meaning": "同「智」，聰明、有智慧",
+     "words": [
+      "知者不惑",
+      "小知不及大知"
+     ]
+    }
+   ],
+   "reason": "先秦書裡「智」多半寫作「知」。同一句話裡兩個「知」可能一個是動詞「知道」，一個是名詞「智慧」。",
+   "trick": "能換成「聰明、智慧」念ㄓˋ，後面接要知道的事念ㄓ。",
+   "traps": [
+    {
+     "wrong": "「小知不及大知」念成ㄓ",
+     "right": "念ㄓˋ",
+     "why": "是「小智慧比不上大智慧」。"
+    },
+    {
+     "wrong": "「可謂知乎」解成可以說是知道嗎",
+     "right": "可以說是聰明嗎，念ㄓˋ",
+     "why": "在評論一個人。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "樊遲「問知」，孔子回答「知人」（《論語．顏淵》）。這兩個「知」的讀音依序是：",
+       "options": {
+        "A": "ㄓ／ㄓ",
+        "B": "ㄓˋ／ㄓˋ",
+        "C": "ㄓ／ㄓˋ",
+        "D": "ㄓˋ／ㄓ"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.63,
+       "steps": [
+        "前一句還問了「仁」，「知」和「仁」並列，是品德名稱。",
+        "後一句「知」後面接「人」，是動詞。"
+       ],
+       "option_notes": {
+        "A": "前一個問的是「怎樣算有智慧」，不是「知道」。",
+        "B": "後一個後面接「人」，是動詞「了解」，念ㄓ。",
+        "C": "前後對調了：「問」的是智慧，「人」是要了解的對象。",
+        "D": "他問什麼是智慧，孔子說是「了解人」。"
+       },
+       "mistake": "兩個字寫得一樣，就念得一樣。",
+       "hints": [
+        "他前面先問「仁」，再問「知」。",
+        "「知人善任」的「知」怎麼念？"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-zhu-entrust",
+   "title": "「屬」讀作「囑、矚、接連」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈桃花源記〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%A1%83%E8%8A%B1%E6%BA%90%E8%A8%98",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：有良田、美池、桑竹之屬"
+    },
+    {
+     "title": "維基文庫〈史記．卷077〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7077",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：平原君使者冠蓋相屬於魏；諸侯將皆屬"
+    },
+    {
+     "title": "維基文庫〈春秋左氏傳．隱公〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E9%9A%B1%E5%85%AC",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：大司馬孔父而屬殤公焉"
+    },
+    {
+     "title": "維基文庫〈漢書．卷054〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7054",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：又非親屬"
+    },
+    {
+     "title": "維基文庫〈戰國策．卷11〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%88%B0%E5%9C%8B%E7%AD%96/%E5%8D%B711",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：使人屬"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「屬」收ㄓㄨˇ、ㄕㄨˇ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "e72b31d7a974",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "e72b31d7a974",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "諼",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "屬",
+     "reading": "ㄕㄨˇ",
+     "radical": "尸",
+     "meaning": "同一類；隸屬；親人",
+     "words": [
+      "親屬",
+      "桑竹之屬"
+     ]
+    },
+    {
+     "char": "屬",
+     "reading": "ㄓㄨˇ",
+     "radical": "尸",
+     "meaning": "連接；託付；寫文章",
+     "words": [
+      "屬文",
+      "冠蓋相屬",
+      "屬意"
+     ]
+    }
+   ],
+   "reason": "「屬」念ㄓㄨˇ時有好幾個意思：連在一起、託付（同「囑」）、專注（同「矚」）、把字連起來成文章。共同點都是動詞。",
+   "trick": "名詞「類、親人」念ㄕㄨˇ，動詞「連、託」念ㄓㄨˇ。",
+   "traps": [
+    {
+     "wrong": "「屬文」念成ㄕㄨˇ ㄨㄣˊ",
+     "right": "念ㄓㄨˇ ㄨㄣˊ",
+     "why": "把文字連綴成篇，就是寫文章。"
+    },
+    {
+     "wrong": "「冠蓋相屬」念成ㄕㄨˇ",
+     "right": "念ㄓㄨˇ",
+     "why": "使者的車一輛接一輛。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "multi",
+       "stem": "馮諼窮得活不下去，「使人屬」（《戰國策．齊策四》）孟嘗君，希望當他的門客。「屬」字的讀音，和下列哪些相同？",
+       "options": {
+        "A": "大司馬孔父而「屬」殤公焉（《左傳．隱公元年》）",
+        "B": "有良田、美池、桑竹之「屬」（〈桃花源記〉）",
+        "C": "又非親「屬」（《漢書．蘇武傳》）",
+        "D": "平原君使者冠蓋相「屬」於魏（《史記．魏公子列傳》）",
+        "E": "諸侯將皆「屬」（《史記．魏公子列傳》）"
+       },
+       "answer": [
+        "A",
+        "D"
+       ],
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "tongjia"
+       ],
+       "est_p": 0.44,
+       "steps": [
+        "「使人屬」是託人去說，動詞，念ㄓㄨˇ。",
+        "逐一判斷：類、連接、託付、管轄、親人。"
+       ],
+       "option_notes": {
+        "A": "「屬」音ㄓㄨˇ。是「託付」，同「囑」，念ㄓㄨˇ。",
+        "B": "「屬」音ㄕㄨˇ。是「類」，名詞，念ㄕㄨˇ。",
+        "C": "「屬」音ㄕㄨˇ。是「親人」，名詞，念ㄕㄨˇ。",
+        "D": "「屬」音ㄓㄨˇ。是「連接不斷」，念ㄓㄨˇ。",
+        "E": "「屬」音ㄕㄨˇ。是「歸他管轄」，念ㄕㄨˇ。"
+       },
+       "mistake": "只記得「屬＝囑」，漏掉「連接」的用法。",
+       "hints": [
+        "「連接」和「託付」同音。",
+        "「隸屬、親屬」是現在常用的音。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：冠蓋相屬。《國語辭典簡編本》：親屬。依單字的音義判斷：屬。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-shang-flow",
+   "title": "「湯」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈岳陽樓記〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%B2%B3%E9%99%BD%E6%A8%93%E8%A8%98",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：浩浩湯湯"
+    },
+    {
+     "title": "維基文庫〈送東陽馬生序〉",
+     "url": "https://zh.wikisource.org/wiki/%E9%80%81%E6%9D%B1%E9%99%BD%E9%A6%AC%E7%94%9F%E5%BA%8F",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：媵人持湯沃灌"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「湯」收ㄊㄤ、ㄕㄤ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "b00b80b63249",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "b00b80b63249",
+      "result": "總編輯抽題重解：先看沒有答案的卷子作答，1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "b00b80b63249",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "媵",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "湯",
+     "reading": "ㄊㄤ",
+     "radical": "水",
+     "meaning": "熱水；食物煮成的汁",
+     "words": [
+      "赴湯蹈火",
+      "湯藥"
+     ]
+    },
+    {
+     "char": "湯",
+     "reading": "ㄕㄤ",
+     "radical": "水",
+     "meaning": "水勢盛大的樣子（重疊用）",
+     "words": [
+      "浩浩湯湯",
+      "河水湯湯"
+     ]
+    }
+   ],
+   "reason": "「湯」的本義是熱水，不是今天喝的菜湯。兩個「湯」疊在一起形容大水，讀音就改成ㄕㄤ。",
+   "trick": "疊字「湯湯」念ㄕㄤ ㄕㄤ；單獨一個「湯」念ㄊㄤ。",
+   "traps": [
+    {
+     "wrong": "「浩浩湯湯」念成ㄊㄤ ㄊㄤ",
+     "right": "念ㄕㄤ ㄕㄤ",
+     "why": "形容水勢盛大，和「傷」同音。"
+    },
+    {
+     "wrong": "「持湯沃灌」解成拿菜湯來澆",
+     "right": "拿熱水來澆洗",
+     "why": "「湯」在古文多指熱水。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "比較「浩浩湯湯，橫無際涯」（〈岳陽樓記〉）與「媵人持湯沃灌」（〈送東陽馬生序〉）兩處的「湯」，正確的是：",
+       "options": {
+        "A": "讀音不同，前者形容水大",
+        "B": "讀音相同，都指熱水",
+        "C": "讀音相同，都形容水大",
+        "D": "讀音不同，前者是湖名"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text"
+       ],
+       "est_p": 0.66,
+       "steps": [
+        "前者寫湖水，疊字形容，念ㄕㄤ。",
+        "後者能「持」，是東西，念ㄊㄤ，指熱水。"
+       ],
+       "option_notes": {
+        "A": "前者念ㄕㄤ，後者念ㄊㄤ，是熱水。",
+        "B": "前者形容洞庭湖的大水，和熱水無關。",
+        "C": "後者是手裡拿著的東西，是熱水。",
+        "D": "讀音不同沒錯，但「湯湯」是形容詞，湖名是洞庭。"
+       },
+       "mistake": "用今天「喝湯」的意思解釋兩處。",
+       "hints": [
+        "一個疊字，一個單字。",
+        "手腳凍僵時，用什麼來澆洗？"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-jiang-lead",
+   "title": "「將」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷092〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7092",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：陛下不能將兵"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「將」收ㄐㄧㄤ、ㄐㄧㄤˋ、ㄑㄧㄤ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "bed4cdde8796",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "bed4cdde8796",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "將",
+     "reading": "ㄐㄧㄤ",
+     "radical": "寸",
+     "meaning": "快要；拿、帶；扶",
+     "words": [
+      "將來",
+      "出郭相扶將"
+     ]
+    },
+    {
+     "char": "將",
+     "reading": "ㄐㄧㄤˋ",
+     "radical": "寸",
+     "meaning": "軍官；率領（動詞）",
+     "words": [
+      "將士",
+      "善將將"
+     ]
+    },
+    {
+     "char": "將",
+     "reading": "ㄑㄧㄤ",
+     "radical": "寸",
+     "meaning": "請、希望",
+     "words": [
+      "將子無怒",
+      "將伯之助"
+     ]
+    }
+   ],
+   "reason": "「將」有三個音。和軍隊有關的，不論是人（將領）還是動作（率領），都念第四聲；其他多念第一聲。",
+   "trick": "軍隊第四聲，時間第一聲。",
+   "traps": [
+    {
+     "wrong": "「善將將」兩個將念不同音",
+     "right": "兩個都念ㄐㄧㄤˋ",
+     "why": "前一個是「率領」，後一個是「將領」，都和軍隊有關。"
+    },
+    {
+     "wrong": "「將」念ㄐㄧㄤˋ只能是名詞",
+     "right": "也可以是動詞",
+     "why": "「不能將兵」是不會帶兵。"
+    }
+   ],
+   "either_ok": "「將進酒」的將，修訂本標ㄐㄧㄤ，另一說念ㄑㄧㄤ，不拿來出題。",
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "韓信對劉邦說：「陛下不能將兵，而善將將」（《史記．淮陰侯列傳》）。句中三個「將」字的讀音依序是：",
+       "options": {
+        "A": "ㄐㄧㄤˋ／ㄐㄧㄤˋ／ㄐㄧㄤˋ",
+        "B": "ㄐㄧㄤ／ㄐㄧㄤˋ／ㄐㄧㄤˋ",
+        "C": "ㄐㄧㄤ／ㄐㄧㄤ／ㄐㄧㄤˋ",
+        "D": "ㄐㄧㄤˋ／ㄐㄧㄤ／ㄐㄧㄤˋ"
+       },
+       "answer": "A",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.52,
+       "steps": [
+        "「將兵」是率領士兵。",
+        "「將將」前動詞、後名詞，讀音卻相同。"
+       ],
+       "option_notes": {
+        "A": "「將兵」是率領士兵，「將將」是率領將領，都念第四聲。",
+        "B": "第一個是「率領」士兵，動詞，也念第四聲。",
+        "C": "前兩個都是「率領」，不是「快要」。",
+        "D": "第二個和第一個意思相同，也是「率領」。"
+       },
+       "mistake": "看到動詞就改念第一聲。",
+       "hints": [
+        "三個「將」都和軍隊有關。",
+        "「率領」念第幾聲？"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-xiang-help",
+   "title": "「相」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈史記．卷008〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7008",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：臣少好相人"
+    },
+    {
+     "title": "維基文庫〈師說〉",
+     "url": "https://zh.wikisource.org/wiki/%E5%B8%AB%E8%AA%AA",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：百工之人"
+    },
+    {
+     "title": "維基文庫〈桃花源記〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%A1%83%E8%8A%B1%E6%BA%90%E8%A8%98",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：阡陌交通"
+    },
+    {
+     "title": "維基文庫〈論語．先進第十一〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%85%88%E9%80%B2%E7%AC%AC%E5%8D%81%E4%B8%80",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：端章甫"
+    },
+    {
+     "title": "維基文庫〈捕蛇者說〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%8D%95%E8%9B%87%E8%80%85%E8%AA%AA",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：往往而死者相藉也"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「相」收ㄒㄧㄤ、ㄒㄧㄤˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "f1dd1fc7153e",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "f1dd1fc7153e",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "相",
+     "reading": "ㄒㄧㄤ",
+     "radical": "目",
+     "meaning": "互相；表示動作有對象",
+     "words": [
+      "相同",
+      "不恥相師"
+     ]
+    },
+    {
+     "char": "相",
+     "reading": "ㄒㄧㄤˋ",
+     "radical": "目",
+     "meaning": "仔細看；容貌；輔佐的人",
+     "words": [
+      "相貌",
+      "宰相",
+      "好相人"
+     ]
+    }
+   ],
+   "reason": "「相」由「目」看「木」組成，本來是仔細觀察，念第四聲；輔助盲人或君主的人也叫「相」。表示「互相」才念第一聲。",
+   "trick": "「互相」第一聲；看人、幫人、當大官，都念第四聲。",
+   "traps": [
+    {
+     "wrong": "「好相人」的相念成ㄒㄧㄤ",
+     "right": "念ㄒㄧㄤˋ",
+     "why": "喜歡替人看相，是動詞「觀察」。"
+    },
+    {
+     "wrong": "「願為小相焉」的相念成ㄒㄧㄤ",
+     "right": "念ㄒㄧㄤˋ",
+     "why": "典禮中協助行禮的人。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "multi",
+       "stem": "下列文句中的「相」，讀作ㄒㄧㄤˋ的有哪些？",
+       "options": {
+        "A": "往往而死者「相」藉也（〈捕蛇者說〉）",
+        "B": "端章甫，願為小「相」焉（《論語．先進》）",
+        "C": "臣少好「相」人（《史記．高祖本紀》）",
+        "D": "百工之人，不恥「相」師（〈師說〉）",
+        "E": "阡陌交通，雞犬「相」聞（〈桃花源記〉）"
+       },
+       "answer": [
+        "B",
+        "C"
+       ],
+       "skills": [
+        "polyphone",
+        "sound_in_text"
+       ],
+       "est_p": 0.5,
+       "steps": [
+        "用「互相」代入每一句。",
+        "代不進去的，看是觀察還是輔佐。"
+       ],
+       "option_notes": {
+        "A": "「相」音ㄒㄧㄤ。是「互相」壓著，念第一聲。",
+        "B": "「相」音ㄒㄧㄤˋ。是贊禮的人，名詞，念第四聲。",
+        "C": "「相」音ㄒㄧㄤˋ。是「看人的面貌」，念第四聲。",
+        "D": "「相」音ㄒㄧㄤ。是「互相」學習，念第一聲。",
+        "E": "「相」音ㄒㄧㄤ。是「互相」聽得到，念第一聲。"
+       },
+       "mistake": "「相人」當成「互相看」，或把「小相」當成小小的相貌。",
+       "hints": [
+        "「相」後面接動詞，多半是「互相」。",
+        "「相」後面接人，或前面有「小」，要換一個意思想。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：相人、雞犬相聞、小相。依單字的音義判斷：相。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-wei-for",
+   "title": "「為」的讀音",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈論語．為政第二〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E7%82%BA%E6%94%BF%E7%AC%AC%E4%BA%8C",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：溫故而知新"
+    },
+    {
+     "title": "維基文庫〈戰國策．卷11〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%88%B0%E5%9C%8B%E7%AD%96/%E5%8D%B711",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：孟嘗君曰：為之駕"
+    },
+    {
+     "title": "維基文庫〈禮記．禮運〉",
+     "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E7%A6%AE%E9%81%8B",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：天下為公"
+    },
+    {
+     "title": "維基文庫〈莊子．逍遙遊〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%8E%8A%E5%AD%90/%E9%80%8D%E9%81%99%E9%81%8A",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：化而為鳥"
+    },
+    {
+     "title": "維基文庫〈論語．學而第一〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：為人謀而不忠乎"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「為」收ㄨㄟˊ、ㄨㄟˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "2c79305537d1",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "2c79305537d1",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [
+    {
+     "char": "諼",
+     "note": "本組題目用字"
+    }
+   ],
+   "type": "字音",
+   "members": [
+    {
+     "char": "為",
+     "reading": "ㄨㄟˊ",
+     "radical": "火",
+     "meaning": "做；是；被",
+     "words": [
+      "為人師表",
+      "為所欲為"
+     ]
+    },
+    {
+     "char": "為",
+     "reading": "ㄨㄟˋ",
+     "radical": "火",
+     "meaning": "替、給；因為",
+     "words": [
+      "為民請命",
+      "為虎作倀"
+     ]
+    }
+   ],
+   "reason": "「為」念ㄨㄟˊ是動詞「做、是」，念ㄨㄟˋ是介詞「替、因為」。同一句話裡可能兩種都有。",
+   "trick": "換成「替、因為」通順念ㄨㄟˋ；換成「做、當、是」通順念ㄨㄟˊ。",
+   "traps": [
+    {
+     "wrong": "「為人謀而不忠乎」的為念成ㄨㄟˊ",
+     "right": "念ㄨㄟˋ",
+     "why": "是「替別人」做事。"
+    },
+    {
+     "wrong": "「可以為師矣」的為念成ㄨㄟˋ",
+     "right": "念ㄨㄟˊ",
+     "why": "是「當」老師。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "basic",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「為人謀而不忠乎」（《論語．學而》）。「為」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "溫故而知新，可以「為」師矣（《論語．為政》）",
+        "B": "天下「為」公（〈禮運〉）",
+        "C": "化而「為」鳥（《莊子．逍遙遊》）",
+        "D": "孟嘗君曰：「為」之駕（《戰國策．齊策四》）"
+       },
+       "answer": "D",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "function_words"
+       ],
+       "est_p": 0.6,
+       "steps": [
+        "「為人謀」是替別人打算，念ㄨㄟˋ。",
+        "選項裡找後面接人、再接動作的。"
+       ],
+       "option_notes": {
+        "A": "「為」音ㄨㄟˊ。是「當」老師，念ㄨㄟˊ。",
+        "B": "「為」音ㄨㄟˊ。意思是「是」：天下是公有的，念ㄨㄟˊ。",
+        "C": "「為」音ㄨㄟˊ。是「變成」，念ㄨㄟˊ。",
+        "D": "「為」音ㄨㄟˋ。是「替他」準備車馬，念ㄨㄟˋ。"
+       },
+       "mistake": "看到「為人」就想到「做人」。",
+       "hints": [
+        "「替」誰做事？後面要有人。",
+        "「之」就是馮諼這個人。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：以為、天下為公。依單字的音義判斷：為。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-hao-fond",
+   "title": "「好、惡」連用",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈禮記．大學〉",
+     "url": "https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E5%A4%A7%E5%AD%B8",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：如惡惡臭"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「好」收ㄏㄠˇ、ㄏㄠˋ",
+      "source": 0
+     },
+     {
+      "claim": "修訂本「惡」收ㄜˇ、ㄜˋ、ㄨ、ㄨˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "73df5ddd35f4",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "73df5ddd35f4",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "好",
+     "reading": "ㄏㄠˇ",
+     "radical": "女",
+     "meaning": "優良、美麗",
+     "words": [
+      "良好",
+      "好處"
+     ]
+    },
+    {
+     "char": "好",
+     "reading": "ㄏㄠˋ",
+     "radical": "女",
+     "meaning": "喜愛（動詞）",
+     "words": [
+      "好學",
+      "投其所好"
+     ]
+    },
+    {
+     "char": "惡",
+     "reading": "ㄜˋ",
+     "radical": "心",
+     "meaning": "壞的、難聞的",
+     "words": [
+      "罪惡",
+      "惡臭"
+     ]
+    },
+    {
+     "char": "惡",
+     "reading": "ㄨˋ",
+     "radical": "心",
+     "meaning": "討厭（動詞）",
+     "words": [
+      "厭惡",
+      "深惡痛絕"
+     ]
+    }
+   ],
+   "reason": "「好、惡」都能當形容詞和動詞。古人喜歡把兩種用法放在一起，字寫得一樣，讀音卻要分開。",
+   "trick": "心裡的感覺念ㄏㄠˋ、ㄨˋ；東西的好壞念ㄏㄠˇ、ㄜˋ。",
+   "traps": [
+    {
+     "wrong": "「好好色」念成ㄏㄠˇ ㄏㄠˇ ㄙㄜˋ",
+     "right": "念ㄏㄠˋ ㄏㄠˇ ㄙㄜˋ",
+     "why": "喜愛美好的容貌。"
+    },
+    {
+     "wrong": "「好惡」只有一個念法",
+     "right": "看意思",
+     "why": "說人的喜歡和討厭念ㄏㄠˋ ㄨˋ，說品質優劣念ㄏㄠˇ ㄜˋ。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「如惡惡臭，如好好色」（《禮記．大學》）。句中「惡惡」「好好」四個字的讀音依序是：",
+       "options": {
+        "A": "ㄜˋ／ㄨˋ／ㄏㄠˇ／ㄏㄠˋ",
+        "B": "ㄜˋ／ㄜˋ／ㄏㄠˇ／ㄏㄠˇ",
+        "C": "ㄨˋ／ㄜˋ／ㄏㄠˋ／ㄏㄠˇ",
+        "D": "ㄨˋ／ㄜˋ／ㄏㄠˇ／ㄏㄠˋ"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.45,
+       "steps": [
+        "每組的前一個字是動詞，後一個字形容名詞。",
+        "「惡臭」的「惡」念ㄜˋ，「好色」這裡是美好的容貌，「好」念ㄏㄠˇ。"
+       ],
+       "option_notes": {
+        "A": "每一組都前後對調了，變成「壞的討厭」，意思不通。",
+        "B": "都當形容詞念，少了「討厭」「喜愛」的動作。",
+        "C": "討厭難聞的氣味，喜愛美好的容貌；前動詞，後形容詞。",
+        "D": "前一組對，後一組前後對調了，「喜愛」應在前面。"
+       },
+       "mistake": "只處理了前一組，後一組隨便念。",
+       "hints": [
+        "「臭」和「色」是名詞，它們前面的字是形容詞。",
+        "再往前的字才是動詞。"
+       ],
+       "check": "引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "form-yin-give",
+   "title": "「飲」作「給人喝」",
+   "units": [
+    "glyph_sound",
+    "classical_core"
+   ],
+   "status": "draft",
+   "sources": [
+    {
+     "title": "教育部《重編國語辭典修訂本》",
+     "url": "https://dict.revised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "教育部《國語辭典簡編本》",
+     "url": "https://dict.concised.moe.edu.tw/",
+     "role": "dictionary",
+     "accessed": "2026-12-24"
+    },
+    {
+     "title": "維基文庫〈春秋左氏傳．宣公〉",
+     "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%AE%A3%E5%85%AC",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：飲酒于夏氏；將飲馬于河而歸；晉侯飲趙盾酒"
+    },
+    {
+     "title": "維基文庫〈論語．雍也第六〉",
+     "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%9B%8D%E4%B9%9F%E7%AC%AC%E5%85%AD",
+     "role": "quote",
+     "accessed": "2026-12-24",
+     "note": "核對：一簞食"
+    }
+   ],
+   "check": {
+    "text": null,
+    "readings": {
+     "date": "2026-12-24",
+     "refs": [
+      "教育部《重編國語辭典修訂本》（2026-09-29 版）",
+      "教育部《國語辭典簡編本》（2026-09-29 版）"
+     ]
+    },
+    "facts": [
+     {
+      "claim": "修訂本「飲」收ㄧㄣˇ、ㄧㄣˋ",
+      "source": 0
+     }
+    ],
+    "solve": [
+     {
+      "date": "2026-12-24",
+      "digest": "19c4c79dce47",
+      "result": "出題者以外的人先看沒有答案的卷子作答：1 題，和題庫一致。"
+     },
+     {
+      "date": "2026-12-24",
+      "digest": "19c4c79dce47",
+      "result": "第二次作答：出題以外的人只看不含答案的題本，選擇題 1 題，與題庫一致。"
+     }
+    ],
+    "human_review": null,
+    "open": []
+   },
+   "rare_chars": [],
+   "type": "字音",
+   "members": [
+    {
+     "char": "飲",
+     "reading": "ㄧㄣˇ",
+     "radical": "食",
+     "meaning": "喝；喝的東西；含在心裡",
+     "words": [
+      "飲食",
+      "飲恨"
+     ]
+    },
+    {
+     "char": "飲",
+     "reading": "ㄧㄣˋ",
+     "radical": "食",
+     "meaning": "拿水或酒給人、動物喝",
+     "words": [
+      "飲馬",
+      "晉侯飲趙盾酒"
+     ]
+    }
+   ],
+   "reason": "「飲」和「食」一樣，自己喝念第三聲；讓別人或牲口喝，動作的方向變了，念第四聲。",
+   "trick": "看後面接什麼：接水、酒念ㄧㄣˇ；接人、馬念ㄧㄣˋ。",
+   "traps": [
+    {
+     "wrong": "「飲馬」解成喝馬奶",
+     "right": "讓馬喝水，念ㄧㄣˋ",
+     "why": "後面接的是動物，不是飲料。"
+    },
+    {
+     "wrong": "「飲恨」的飲念成ㄧㄣˋ",
+     "right": "念ㄧㄣˇ",
+     "why": "是把怨恨吞在心裡，像喝下去一樣。"
+    }
+   ],
+   "either_ok": null,
+   "questions": [
+    {
+     "key": "q01",
+     "unit": "glyph_sound",
+     "tier": "advanced",
+     "passage": null,
+     "stem": null,
+     "figures": [],
+     "tables": [],
+     "items": [
+      {
+       "no": 1,
+       "type": "single",
+       "stem": "「晉侯飲趙盾酒」（《左傳．宣公二年》），是說晉國國君請趙盾喝酒。「飲」字的讀音，和下列哪一個相同？",
+       "options": {
+        "A": "「飲」酒于夏氏（《左傳．宣公十年》）",
+        "B": "一簞食，一瓢「飲」（《論語．雍也》）",
+        "C": "將「飲」馬于河而歸（《左傳．宣公十二年》）",
+        "D": "朋友重逢，開懷暢「飲」"
+       },
+       "answer": "C",
+       "skills": [
+        "polyphone",
+        "sound_in_text",
+        "pos_shift"
+       ],
+       "est_p": 0.55,
+       "steps": [
+        "題目的「飲」後面接人「趙盾」，是請他喝。",
+        "選項裡找後面接人或動物的。"
+       ],
+       "option_notes": {
+        "A": "「飲」音ㄧㄣˇ。是自己喝酒，後面直接接「酒」，念ㄧㄣˇ。",
+        "B": "「飲」音ㄧㄣˇ。指喝的水，名詞，念ㄧㄣˇ。",
+        "C": "「飲」音ㄧㄣˋ。是讓馬喝河水，後面接動物，念ㄧㄣˋ。",
+        "D": "「飲」音ㄧㄣˇ。是自己盡情地喝，念ㄧㄣˇ。"
+       },
+       "mistake": "看到句子裡有「酒」就選。",
+       "hints": [
+        "後面接的是「趙盾」，是人還是飲料？",
+        "馬也會喝水，但要有人牽牠去。"
+       ],
+       "check": "逐詞查過《重編國語辭典修訂本》：飲酒、飲馬、暢飲。依單字的音義判斷：飲。引文已和維基文庫逐字比對。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

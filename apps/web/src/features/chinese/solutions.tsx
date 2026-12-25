@@ -2,8 +2,9 @@
  * 本站詳解：看答案（練習模式）或交卷後才下載。詳解檔載入失敗只影響詳解區，題目與批改照常。
  * 非選擇題列出本站的示範作答與給分點，學生對照自己寫的勾選，算出自評分數；官方的參考答案與評分原則不轉載。
  */
-import type { ChineseItem, ChineseSolutionPart } from '@gsat/shared';
+import { CHINESE_UNITS, isChineseUnit, type ChineseItem, type ChineseSolutionPart } from '@gsat/shared';
 import { Suspense, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { btn } from '../../components/ui/buttons';
 import { calloutCls } from '../../components/ui/Card';
 import { Check } from '../../components/ui/Check';
@@ -16,6 +17,7 @@ import type { ChineseSiteSolution, ChineseSolutions } from './data';
 import { PassageNavContext } from './passageNav';
 import { useSelfScores } from '../exams/selfScores';
 import { itemName, passageName, type ChineseSet } from './sets';
+import { unitLibraryPath } from '../library/kinds';
 import { SolutionBoundary, SolutionsContext } from './solutionsContext';
 
 /** 需要時（看過任何一題的答案，或已交卷）才開始下載詳解。 */
@@ -223,6 +225,16 @@ function SolutionBody({ promise, item }: { promise: Promise<ChineseSolutions>; i
             <Prose text={sol.common_mistake} />
           </p>
         </div>
+      )}
+      {item.tags.units.length > 0 && (
+        <p className="text-meta">
+          補這個單元的文章與字詞：
+          {item.tags.units.filter(isChineseUnit).map((u) => (
+            <Link key={u} to={unitLibraryPath(u)} className="mr-3 inline-flex min-h-11 items-center text-primary underline lg:min-h-9">
+              {CHINESE_UNITS[u]}
+            </Link>
+          ))}
+        </p>
       )}
     </div>
   );

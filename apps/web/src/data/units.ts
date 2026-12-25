@@ -78,6 +78,9 @@ export interface UnitItem {
   accepted?: string[];
   model_answer?: string;
   self_check?: string[];
+  /** 其他可以的寫法、寫不到位的例子（附原因）；只有國文專區的題目有。 */
+  accept?: string[];
+  reject?: string[];
   rev: string;
 }
 export interface UnitGroup {
@@ -113,6 +116,8 @@ export interface UnitMore {
   topics: { name: string | null; unit?: string; to: string; n: number }[];
   foundation: { name: string; to: string }[];
   writing: string | null;
+  /** 國文專區裡這個單元各類有幾筆（只有國文的單元有）。 */
+  library?: Partial<Record<string, number>>;
   /** 本站有沒有這一科的歷屆試題（沒有的話不能說「找不到對應的題」）。 */
   papers: boolean;
 }

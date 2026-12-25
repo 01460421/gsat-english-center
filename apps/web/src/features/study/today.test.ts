@@ -128,7 +128,7 @@ describe('到期的數字', () => {
     writeRecord('unit', 'ma/exp_log', { stage: 0, due: TODAY, seen: [] });
     writeRecord('unit', 'zw/analytic', { stage: 0, self_stage: 1, due: TODAY, seen: [] });
     writeRecord('unit', 'ma/trig', { stage: 0, due: '2026-12-30', seen: [] });
-    expect(dueStudy(recordsNow(), TODAY)).toEqual({ units: 3, skills: 0 });
+    expect(dueStudy(recordsNow(), TODAY)).toEqual({ units: 3, skills: 0, cards: 0 });
   });
   it('單字：沒有紀錄或壞掉都是 0', async () => {
     expect(await readWordCounts()).toEqual(NO_WORDS);

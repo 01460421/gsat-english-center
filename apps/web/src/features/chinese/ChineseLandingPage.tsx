@@ -246,6 +246,12 @@ export default function ChineseLandingPage() {
           <li>選擇題自動批改，多選題有部分給分；非選擇題可以打字或寫在紙上，對照示範作答自評。</li>
           <li>這裡是國綜，不含國寫的作文。進度自動存在這台裝置。</li>
         </ul>
+        <p className="mt-3">
+          做錯的地方想補課文、字詞或練國寫，到
+          <Link to="/zh" className="mx-1 inline-flex min-h-11 items-center font-semibold text-primary underline lg:min-h-9">
+            國文專區
+          </Link>
+        </p>
       </Section>
     </article>
   );

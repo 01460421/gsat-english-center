@@ -7,6 +7,7 @@ import { DataLoadError } from '../../data/client';
 import { APP_NAME } from '../../modules';
 import { compactHeaderCls, compactTitleCls } from '../exams/components/AttemptBar';
 import { TopicUnits } from '../study/TopicUnits';
+import { unitLibraryPath } from '../library/kinds';
 import { BackLink } from './ChinesePaperPage';
 import { ChineseLoader, ChineseSession } from './ChineseSession';
 import { loadChineseIndex, loadChinesePaper, type ChinesePaper } from './data';
@@ -30,6 +31,9 @@ function UnitSession({ unit, papers }: { unit: ChineseUnit; papers: ChinesePaper
               歷屆試題 {setItems(set).length} 題{written > 0 && `，其中非選擇題 ${written} 題`}（{[...new Set([Math.min(...years), Math.max(...years)])].join('–')} 學年度）
             </p>
             <TopicUnits subjects={['zh']} topic={unit} />
+            <Link to={unitLibraryPath(unit)} className={btn('link', 'sm')}>
+              先看這個單元的文章與字詞
+            </Link>
           </header>
         )}
       />

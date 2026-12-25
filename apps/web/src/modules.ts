@@ -37,6 +37,7 @@ export type IconKey =
   | 'review'
   | 'today'
   | 'foundation'
+  | 'zh-library'
   | 'settings'
   | 'about';
 
@@ -135,6 +136,15 @@ export const PAGES = [
     navLabel: '基礎能力',
     summary: '單元之前的基本功：短短一課加幾題練習，從卡住的地方補起。',
     icon: 'foundation',
+    status: 'ready',
+  },
+  {
+    // 國文專區（docs/design/chinese-library.md）：課文、課外閱讀、詩詞、字詞卡、國寫。子頁 /zh/:kind、/zh/:kind/:id 的路由在 App.tsx。
+    path: '/zh',
+    title: '國文專區',
+    navLabel: '國文專區',
+    summary: '讀推薦選文與課外文章，用卡片記成語和字詞，練國寫。每一類都能搜尋，進度存在這台裝置。',
+    icon: 'zh-library',
     status: 'ready',
   },
   {
@@ -384,6 +394,7 @@ export const SIDEBAR_NAV: readonly SidebarEntry[] = [
     path: '/practice',
     kind: 'group',
     children: [
+      { path: '/zh', label: '國文專區' },
       { path: '/practice', label: '題庫練習' },
       { path: '/vocabulary', label: '詞彙題' },
       { path: '/cloze', label: '綜合測驗' },
@@ -454,8 +465,8 @@ export const PHONE_TABS: readonly (NavLinkItem & { icon: IconKey; owns: readonly
  * 入口頁照這份清單 render（practiceHubGroups），不要另外寫一份。
  */
 export const PRACTICE_HUB: readonly { id: 'review' | 'types' | 'writing'; label: string; items: readonly NavLinkItem[] }[] = [
-  { id: 'review', label: '單元與基礎', items: SIDEBAR_NAV.find((e) => e.id === 'foundation')?.children ?? [] },
-  { id: 'types', label: '題型', items: (SIDEBAR_NAV.find((e) => e.id === 'practice')?.children ?? []).filter((c) => c.path !== '/practice') },
+  { id: 'review', label: '單元與基礎', items: [...(SIDEBAR_NAV.find((e) => e.id === 'foundation')?.children ?? []), { path: '/zh', label: '國文專區' }] },
+  { id: 'types', label: '題型', items: (SIDEBAR_NAV.find((e) => e.id === 'practice')?.children ?? []).filter((c) => c.path !== '/practice' && c.path !== '/zh') },
   {
     id: 'writing',
     label: '寫作',

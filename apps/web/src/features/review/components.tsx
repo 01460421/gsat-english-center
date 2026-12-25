@@ -104,7 +104,7 @@ export function UnitText({ text, className = '', drawn }: { text: string; classN
       {parseBlocks(text).map((b, i) => {
         if (b.kind !== 'line') return drawn?.has(mediaKey(b.kind, b.index)) ? null : <Media key={i} kind={b.kind} index={b.index} />;
         return (
-          <p key={i} className={b.bullet ? 'flex gap-2' : undefined}>
+          <p key={i} data-gap={b.gap ? '' : undefined} className={b.bullet ? 'flex gap-2' : undefined}>
             {b.bullet ? (
               <>
                 <span aria-hidden="true">•</span>

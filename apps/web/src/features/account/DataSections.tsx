@@ -113,7 +113,7 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
   return (
     <SideSection title="刪除帳號">
       <p>
-        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿與學習紀錄（單元進度、錯題）也會清除。需要的話，請先匯出資料。
+        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿與學習紀錄（單元進度、錯題、國文專區的紀錄與草稿）也會清除。需要的話，請先匯出資料。
       </p>
       <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <form onSubmit={onSubmit} className="mt-3 space-y-3">

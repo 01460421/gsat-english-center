@@ -141,7 +141,7 @@ describe('題型練習入口的連結（modules.ts 的 practiceHubGroups；手�
     await screen.findByRole('link', { name: '文意選填・進階練習：1 組，已做 0 組' });
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
     const items = practiceHubGroups({ assistant: zh, ...(zh ? { zhExemplar: true } : {}) }).flatMap((g) => g.items);
-    expect(items.length).toBe(zh ? 13 : 12);
+    expect(items.length).toBe(zh ? 14 : 13);
     for (const item of items) expect(hrefs, item.path).toContain(item.path);
     expect(hrefs.includes('/zh-writing')).toBe(zh);
   });

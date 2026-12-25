@@ -149,6 +149,9 @@ export default function HomePage() {
                 <NextList now={now} />
               </Suspense>
             </SectionBoundary>
+            <Link to="/zh" className={btn('link', 'md', 'mt-1')}>
+              國文專區
+            </Link>
           </section>
           <section aria-labelledby="review-heading" className="min-w-0">
             <h2 id="review-heading" className={headingCls}>

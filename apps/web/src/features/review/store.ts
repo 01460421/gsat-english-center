@@ -221,6 +221,11 @@ export function halfDone(only?: string): HalfDone[] {
       return [{ unitRef, name: s.name ?? '單元練習', detail: `${s.label}${key.split(':')[1] === 'free' ? '練習' : ''}${left > 0 ? `還有 ${left} 題` : '寫完了，還沒對答案'}`, to, at: s.at }];
     });
 }
+/** 做到一半、最近動過的那一份；match 看鍵（國文專區的「做幾題」不在 halfDone 裡）。 */
+export function openSession(match: (key: string) => boolean): { key: string; state: SessionState } | null {
+  const [hit] = Object.entries(readSessions()).filter(([key, s]) => match(key) && !s.finished && started(s)).sort((a, b) => b[1].at - a[1].at);
+  return hit ? { key: hit[0], state: hit[1] } : null;
+}
 export const loadSession = (key: string): SessionState | null => readSessions()[key] ?? null;
 export function saveSession(key: string, state: SessionState | null): boolean {
   const { [key]: _old, ...rest } = readSessions();

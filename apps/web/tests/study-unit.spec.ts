@@ -98,7 +98,7 @@ test('路徑 9：國寫、翻譯、作文要自己寫；社會、自然、分科
   const zw = index.subjects.find((s) => s.code === 'zw')!.units[0]!;
   await page.goto(`/review/zw/${zw.code}`);
   await expect(page.getByText(/這個單元要自己寫，沒有自動批改/)).toBeVisible();
-  await expect(page.getByRole('button', { name: '照例題寫一題' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '去寫一題' }).first()).toHaveAttribute('href', /^\/zh\/writing\?f=/);
   await page.goto('/review/ma/exp_log');
   await page.getByRole('link', { name: /^寫一寫/ }).click();
   await expect(page).toHaveURL('/review/ma/exp_log/practice?write=1');
