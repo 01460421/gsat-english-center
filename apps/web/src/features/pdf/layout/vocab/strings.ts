@@ -6,7 +6,7 @@
  * 新增或修改文字後跑 `npm run check:fonts -w @gsat/web`；報缺字就照 fonts/README.md 重跑子集化。
  *
  * 新寫的文字一律不寫官方考試機構的名稱或英文縮寫；詞彙表的出處只用資料裡的 credits.wordlist（src/data/vocab.ts 的
- * VOCAB_CREDITS.wordlist，照 data/vocab/CREDITS.md 的「App 內標示文字」原文）。也不寫任何 AI 模型名稱（講義內容沒有 AI 產生的東西）。
+ * VOCAB_CREDITS.wordlist，照 data/vocab/CREDITS.md 的「App 內標示文字」原文）。也不寫任何 AI 模型名稱。本站寫的例句與釋義照實標「AI 撰寫」。
  * 授權全文（MIT、Princeton WordNet）照抄 data/vocab/CREDITS.md；scripts/lib/vocab-handout.data.test.ts 比對兩邊一致。
  */
 import type { HandoutSkipReason, VocabHandoutKind, VocabHandoutPdfData } from '../../vocabTypes';
@@ -79,15 +79,16 @@ export const VOCAB_PDF_TEXT = {
   keyHeader: (code: string) => `答案・講義代號 ${code}`,
   /**
    * 頁尾第 1 行以外的來源摘要（第 1 行是詞彙表的出處 credits.wordlist），依這份講義實際用到的來源組成：
-   * 用到 Open English WordNet（同詞族、同義詞或部分音標）才寫它，沒有任何例句時不寫 Tatoeba。版面用「・」接起來，放不下就分行。
+   * 用到 Open English WordNet（同詞族、同義詞或部分音標）才寫它，沒有用到 Tatoeba 的句子時不寫 Tatoeba，用到本站例句才寫本站例句。版面用「・」接起來，放不下就分行。
    */
   footerParts: (credits: VocabHandoutPdfData['credits']): string[] => {
     const wordnet = credits.wordnet !== null;
     const ipa = credits.wordnetIpa.length > 0;
     return [
-      '音標與釋義：ECDICT（MIT）',
+      '音標與釋義：ECDICT（MIT）、本站',
       ...(wordnet || ipa ? [`${wordnet && ipa ? '同詞族、同義詞與部分音標' : wordnet ? '同詞族與同義詞' : '部分音標'}：Open English WordNet（CC BY 4.0）`] : []),
       ...(credits.tatoeba ? ['例句：Tatoeba（CC BY 2.0 FR，逐句標示）'] : []),
+      ...(credits.siteExamples ? ['本站例句（AI 撰寫）'] : []),
       '學測英文中心製作，非營利使用',
     ];
   },
@@ -109,7 +110,7 @@ export const VOCAB_PDF_TEXT = {
   wideSpace: '　',
   colon: '：',
   itemSeparator: '・',
-  zhConverted: '中文經轉換為台灣繁體',
+  zhConverted: '中文經轉換或修正',
   attributionSeparator: ' · ',
   /** 背誦版。 */
   reciteHowTo: (hide: 'zh' | 'en') =>
@@ -144,7 +145,7 @@ export const VOCAB_PDF_TEXT = {
   /** 未出題的字太多時只列前面一部分。 */
   andMore: (n: number) => `…等 ${n} 字`,
   /** 資料來源與授權頁（§3.6）。 */
-  sourcesIntro: '本講義依下列公開資料製作，只列這份講義實際用到的來源。',
+  sourcesIntro: '本講義依下列資料製作，只列這份講義實際用到的來源。',
   sourcesWordlistNote: '依原表封面聲明，僅供非營利目的使用並註明出處。',
   sourcesEcdictCopyright: 'MIT License，Copyright (c) 2025 Linwei。全文如下：',
   sourcesIpaNote: '音標為 IPA（以英式標音為主）。',
@@ -158,7 +159,8 @@ export const VOCAB_PDF_TEXT = {
   sourcesTatoebaCloze: '句意填空的題目由例句挖去目標字改作而成。',
   /** 答案附詳解時才印（詳解有整句）。 */
   sourcesTatoebaClozeKey: '完整的原句印在答案頁。',
-  sourcesTatoebaConverted: '標「中文經轉換為台灣繁體」的翻譯經 OpenCC 轉換並調整用字。',
+  sourcesTatoebaConverted: '標「中文經轉換或修正」的翻譯經 OpenCC 轉換為台灣繁體並調整用字，部分由本站修正。',
+  sourcesSiteExamples: '標「本站例句（AI 撰寫）」的例句與翻譯由本站用 AI 撰寫，不是 Tatoeba 的句子。',
   /** OEWN 的標示照 data/vocab/CREDITS.md §3，另加授權條款的網址。 */
   sourcesWordnetAttribution:
     'Open English WordNet 2025, © 2019–present The Open English WordNet Team, CC BY 4.0（https://en-word.net/）；授權條款：https://creativecommons.org/licenses/by/4.0/。衍生自 Princeton WordNet（WordNet 3.1 Copyright 2011 by Princeton University）。Princeton WordNet 的授權聲明如下：',
@@ -167,7 +169,7 @@ export const VOCAB_PDF_TEXT = {
   /** PDF 文件屬性的 Subject。 */
   docSubject: '學測英文中心單字講義，非營利使用',
   docAuthor: '學測英文中心',
-  sourcesClosing: '本講義由學測英文中心依上列公開資料製作，免費提供，非營利使用。',
+  sourcesClosing: '本講義由學測英文中心依上列資料製作，免費提供，非營利使用。',
 } as const;
 
 /** ECDICT 的 MIT 授權全文（照抄 data/vocab/CREDITS.md §2）。 */

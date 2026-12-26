@@ -23,7 +23,12 @@ import { useChatOpen } from '../chat/lib/access';
 import { examTeachRefs, withChatAsk } from '../chat/teach/chatAsk';
 import { ItemHint, JumpNote } from '../foundation/hints';
 import { AttemptContext, useAttemptSelector } from './AttemptContext';
-import { AttemptStore, clearAttempt, hasProgress, loadAttempt, type AttemptMode } from './attempt';
+import { AttemptStore, clearAttempt, examAttemptPersistence, hasProgress, loadAttempt, type AttemptMode } from './attempt';
+import { ExamRetry } from './ExamRetry';
+import type { Finished } from './redo/history';
+import { redoStored } from './redo/redo';
+import { LastScore, type Redo } from './redo/RedoParts';
+import { useRedo } from './redo/useRedo';
 import { switchView } from './startView';
 import { ExamContext } from './ExamContext';
 import { QuestionExtrasContext, type QuestionExtras } from './QuestionExtras';
@@ -33,6 +38,7 @@ import { compactTitleCls } from './components/AttemptBar';
 import { DataErrorBoundary } from './components/DataErrorBoundary';
 import { ExamToolbar } from './components/ExamToolbar';
 import { ExamPaper, SectionNav } from './components/Paper';
+import { SiteSolution } from './components/SiteSolution';
 import { ExamSourceNote, ResultSummary, SectionStructure, SetupPanel } from './components/SessionPanels';
 import { btn } from '../../components/ui/buttons';
 import { Badge } from '../../components/ui/Badge';
@@ -149,7 +155,7 @@ function useExamLeaveGuard(store: AttemptStore) {
 /**
  * 學習助手（docs/design/learning-assistant.md §1.4、§5.4）：
  *   - 交卷（考試模式）或練習模式每一題都看過答案時，寫一次本機作答紀錄（同一次作答不重複寫）；
- *   - 開關打開時才提供 QuestionExtrasContext（每題回饋下方的「問學習助手」「這題有疑問？」），關著時 context 仍是 null、畫面不變。
+ *   - 開關打開時每題回饋下方才有「問學習助手」「這題有疑問？」。同一個地方也放本站詳解（SiteSolution）與基礎能力的提示，三樣都沒有時 context 是 null。
  */
 function useAssistOutcomes(exam: Exam, store: AttemptStore) {
   const submittedAt = useAttemptSelector((s) => s.submittedAt);
@@ -178,13 +184,15 @@ function AssistExtras({ exam, children }: { exam: Exam; children: ReactNode }) {
   const extras = useMemo<QuestionExtras | null>(() => {
     const ask = enabled ? officialAskExtras((label) => ({ src: 'exam', exam: exam.id, labels: [label] })) : null;
     const base = chat ? withChatAsk(ask ?? {}, examTeachRefs(exam)) : ask;
-    if (!foundationOpen()) return base;
+    const hints = foundationOpen();
+    if (!base && !hints && !exam.site_solutions) return null;
     return {
       ...base,
       renderAfterFeedback: (q, answer) => (
         <>
+          <SiteSolution exam={exam} q={q} answer={answer} />
           {base?.renderAfterFeedback?.(q, answer)}
-          {isMissed(q, answer) && <ItemHint paper={exam.id} label={q.label} anchor={`q-${q.label}`} />}
+          {hints && isMissed(q, answer) && <ItemHint paper={exam.id} label={q.label} anchor={`q-${q.label}`} />}
         </>
       ),
     };
@@ -194,7 +202,7 @@ function AssistExtras({ exam, children }: { exam: Exam; children: ReactNode }) {
   return <QuestionExtrasContext value={extras}>{children}</QuestionExtrasContext>;
 }
 
-function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: AttemptStore; resumed: boolean; onClear: () => void }) {
+function ActiveSession({ exam, store, resumed, redo, onClear }: { exam: Exam; store: AttemptStore; resumed: boolean; redo: Redo | null; onClear: () => void }) {
   const submittedAt = useAttemptSelector((s) => s.submittedAt);
   const mode = useAttemptSelector((s) => s.mode);
   const answeredCount = useAttemptSelector((s) => Object.keys(s.answers).length);
@@ -232,7 +240,7 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
         </p>
       )}
       <ExamToolbar exam={exam} />
-      {submittedAt !== null && <ResultSummary exam={exam} headingRef={resultHeadingRef} onRestart={onClear} />}
+      {redo && <ResultSummary exam={exam} headingRef={resultHeadingRef} redo={redo} onRestart={onClear} />}
       {submittedAt !== null && <ExamPdfDownload exam={exam} defaultIncludeAnswerKey />}
       <PastPaper paper={exam.id} score={(answers) => scoreExam(exam, answers).outcomes} />
       <SectionNav />
@@ -242,6 +250,18 @@ function ActiveSession({ exam, store, resumed, onClear }: { exam: Exam; store: A
       <div className="flex justify-end lg:justify-start">{submittedAt === null && <ClearControl onClear={onClear} />}</div>
       <ExamSourceNote exam={exam} />
     </div>
+  );
+}
+
+/** 交卷後打開「只重寫錯的題」時換成那幾題。 */
+function SessionBody({ onRedo, ...props }: Omit<Parameters<typeof ActiveSession>[0], 'redo'> & { onRedo: (finished: Finished) => boolean }) {
+  const { exam } = props;
+  const { redo, retry } = useRedo({ paper: exam.id, source: exam, grade: (answers) => scoreExam(exam, answers), onRedo });
+  if (!retry) return <ActiveSession {...props} redo={redo} />;
+  return (
+    <AssistExtras exam={exam}>
+      <ExamRetry exam={exam} {...retry} />
+    </AssistExtras>
   );
 }
 
@@ -255,10 +275,16 @@ function ExamSession({ exam }: { exam: Exam }) {
     const store = AttemptStore.start(exam.id, mode, timeLimitSec);
     switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
   };
-  const clear = () => {
-    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
-    const other = clearAttempt(exam.id, session.store?.getState().startedAt) ? null : loadAttempt(exam.id);
+  /** cleared：這裡的已經清掉。別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。 */
+  const restart = (cleared: boolean) => {
+    const other = cleared ? null : loadAttempt(exam.id);
     switchView(() => setSession((s) => ({ store: other && new AttemptStore(other), resumed: other !== null, round: s.round + 1 })));
+  };
+  const clear = () => restart(clearAttempt(exam.id, session.store?.getState()));
+  const redo = (finished: Finished): boolean => {
+    const result = session.store ? redoStored(examAttemptPersistence, session.store.getState(), finished) : 'full';
+    if (result !== 'full') restart(result === 'cleared');
+    return result !== 'full';
   };
 
   if (!session.store) {
@@ -266,6 +292,7 @@ function ExamSession({ exam }: { exam: Exam }) {
       <div className="space-y-6">
         <ExamHeader exam={exam} />
         <JumpNote />
+        <LastScore paper={exam.id} />
         {/* 桌機：左邊選作答方式，右邊大題結構（和模擬考的開考前相同）。 */}
         <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 lg:space-y-0">
           <SetupPanel exam={exam} onStart={start} />
@@ -282,7 +309,7 @@ function ExamSession({ exam }: { exam: Exam }) {
   return (
     <AttemptContext value={session.store}>
       <ExamHeader exam={exam} compact />
-      <ActiveSession key={session.round} exam={exam} store={session.store} resumed={session.resumed} onClear={clear} />
+      <SessionBody key={session.round} exam={exam} store={session.store} resumed={session.resumed} onClear={clear} onRedo={redo} />
     </AttemptContext>
   );
 }

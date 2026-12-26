@@ -288,5 +288,22 @@ class PipelineTest(TempCase):
         self.assertEqual(code, 2)
 
 
+class LongestOptionTest(unittest.TestCase):
+    """單選題不能靠「選最長的」拿分；只看每個 uid 最新的 verified 版本。"""
+
+    def bank(self, uid, version, status, answer):
+        q = {'mode': 'single_choice', 'answer': answer, 'options': {'A': 'the longest option here', 'B': 'short', 'C': 'tiny', 'D': 'small'}}
+        return {'uid': uid, 'version': version, 'status': status, 'section_type': 'reading', 'tier': 'advanced', 'group': {'questions': [q] * 4}}
+
+    def test_limit(self):
+        bad = [self.bank(f'ai.rd.{n:06x}', 1, 'verified', 'A') for n in range(12)]
+        self.assertEqual(vb.longest_scores(bad), {('reading', 'advanced'): (48, 100.0)})
+        self.assertEqual(len(vb.check_longest(bad).errors), 1)
+        fixed = bad + [self.bank(b['uid'], 2, 'verified', 'B') for b in bad]
+        self.assertEqual(vb.check_longest(fixed).errors, [])
+        drafts = bad + [self.bank(b['uid'], 2, 'draft', 'B') for b in bad]
+        self.assertEqual(len(vb.check_longest(drafts).errors), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

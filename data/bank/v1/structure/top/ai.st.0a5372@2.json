@@ -1,0 +1,611 @@
+{
+  "schema": "gsat-bank/v1",
+  "uid": "ai.st.0a5372",
+  "version": 2,
+  "section_type": "structure",
+  "format_version": "structure-4x5",
+  "tier": "top",
+  "pool": "practice",
+  "group": {
+    "id": "g1",
+    "passage": "In the early 1960s, using a computer usually meant typing commands on a keyboard or feeding in stacks of punched cards. Douglas Engelbart, an engineer at the Stanford Research Institute in California, dreamed of something very different. He imagined people working with a machine directly, pointing at words and pictures on a screen as naturally as they pointed at things on a desk.\n[[1]] Some, like the light pen, had to be held up against the screen, which soon made the arm ache. Others, like the joystick, were comfortable to use but hard to stop at exactly the right spot. [[2]] In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built.\nThe box had a single button on top. Underneath, two small metal wheels set at right angles turned as it was rolled across a table, one tracking movement from side to side and the other movement up and down. [[3]] Nobody on the team could later remember who first called it a mouse, but the name stuck.\nEngelbart finally showed the mouse to the public in San Francisco in 1968, in a famous demonstration that also introduced windows, links between documents, and a live video call with a colleague miles away. [[4]] It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life. Engelbart never earned any money from the invention, since the patent belonged to his institute, but he lived to see it on desks all over the world.",
+    "passage_parts": null,
+    "figures": [],
+    "options_bank": {
+      "A": "A thin cord came out of one end, looking just like a tail.",
+      "B": "One of the strangest was a device worked by the knee, which left both hands free for typing.",
+      "C": "For years afterward, though, few people outside research labs ever got to use one.",
+      "D": "His team tested several pointing devices, timing how quickly people could use each one.",
+      "E": "It also let users draw by pressing it directly against the glass of the screen."
+    },
+    "questions": [
+      {
+        "no": 1,
+        "label": "1",
+        "mode": "bank_choice",
+        "stem": null,
+        "options": null,
+        "answer": "D",
+        "accepted_answers": null,
+        "points": 2,
+        "stats": null,
+        "scoring_notes": null,
+        "tags": {
+          "clue": "enumeration",
+          "clue_raw": "TS|PR|F|L",
+          "key_phrase": "several pointing devices → Some, like the light pen … Others, like the joystick"
+        }
+      },
+      {
+        "no": 2,
+        "label": "2",
+        "mode": "bank_choice",
+        "stem": null,
+        "options": null,
+        "answer": "B",
+        "accepted_answers": null,
+        "points": 2,
+        "stats": null,
+        "scoring_notes": null,
+        "tags": {
+          "clue": "pronoun_reference",
+          "clue_raw": "SP|PR|F|L",
+          "key_phrase": "a device worked by the knee ← In the end, however, it lost out, like the others; One of the strangest ← Some … Others"
+        }
+      },
+      {
+        "no": 3,
+        "label": "3",
+        "mode": "bank_choice",
+        "stem": null,
+        "options": null,
+        "answer": "A",
+        "accepted_answers": null,
+        "points": 2,
+        "stats": null,
+        "scoring_notes": null,
+        "tags": {
+          "clue": "lexical_cohesion",
+          "clue_raw": "SP|LX|F|L",
+          "key_phrase": "looking just like a tail → who first called it a mouse"
+        }
+      },
+      {
+        "no": 4,
+        "label": "4",
+        "mode": "bank_choice",
+        "stem": null,
+        "options": null,
+        "answer": "C",
+        "accepted_answers": null,
+        "points": 2,
+        "stats": null,
+        "scoring_notes": null,
+        "tags": {
+          "clue": "chronology",
+          "clue_raw": "CT|CN|F|L",
+          "key_phrase": "For years afterward, though, few people outside research labs … → It was only in the 1980s"
+        }
+      }
+    ],
+    "tags": {
+      "topic": "電腦滑鼠的發明",
+      "genre": "expository",
+      "sdgs": [],
+      "text_format": "continuous"
+    }
+  },
+  "annotations": {
+    "explanations": {
+      "items": {
+        "1": {
+          "explanation_zh": "第一段說 Engelbart 夢想人們能直接操作電腦，像指著桌上的東西一樣指著螢幕上的文字和圖片。空格在第二段段首，後面兩句用 Some, like the light pen… Others, like the joystick… 列舉：有些（光筆）必須舉起來貼著螢幕，手臂很快就痠；另一些（搖桿）用起來舒服，卻很難準確停在想要的位置。Some 和 Others 是「一群東西中的一些」，前面一定要先出現一個複數的集合。(D)「他的團隊測試了好幾種指向裝置，記錄人們用每一種有多快」提供了 several pointing devices，後面的 Some、Others 才有所指。選 (D)。",
+          "evidence": [
+            "His team tested several pointing devices, timing how quickly people could use each one.",
+            "Some, like the light pen, had to be held up against the screen, which soon made the arm ache.",
+            "Others, like the joystick, were comfortable to use but hard to stop at exactly the right spot."
+          ],
+          "blank_pos": "sentence",
+          "clue_type": "enumeration",
+          "option_notes_zh": {
+            "A": "(A) 描述一條像尾巴的線，但這時還沒有出現任何盒子或裝置，one end 不知道是什麼東西的一端；後面的 Some、Others 也找不到集合。(A) 屬於第 3 格。",
+            "B": "(B) 說「其中最奇怪的一種」是用膝蓋操作的裝置，但前文還沒提到任何一組裝置，the strangest 是哪一群裡最奇怪的？(B) 要放在光筆、搖桿之後，屬於第 2 格。",
+            "C": "(C) 說「此後多年」很少有人用得到，但這時還沒有任何東西被發明或公開，afterward 沒有時間基準。(C) 屬於第 4 格。",
+            "E": "多餘句：It also 看起來能接前文，但 It 在這裡找不到單數的裝置可指，also 也沒有可以追加的對象；後一句的 Some、Others 仍然缺少集合。"
+          },
+          "strategy_zh": "後一句以 Some… 開頭、再接 Others… 時，空格要先提出一個複數的集合（several devices、many people…），讓 Some、Others 有所指。先找出這個集合是什麼，再找哪個選項把它介紹出來。",
+          "hints": [
+            "這一格在段首。下一句的 Some 和再下一句的 Others，指的是一群什麼東西？",
+            "Some… Others… 是把同一群東西分成幾種來說，所以空格要先提到這一整群，也要從上一段的夢想接到實際的行動。",
+            "先列出後面提到的 light pen、joystick 和各自的缺點，想想作者怎麼知道這些缺點，把當時進行的事寫成一句話。"
+          ]
+        },
+        "2": {
+          "explanation_zh": "前兩句列舉光筆與搖桿的缺點。空格後一句說 In the end, however, it lost out, like the others, to a small wooden box（然而最後，它也和其他裝置一樣，輸給了一個小木盒）。這裡的 it 是單數，like the others 表示 it 不是前面已經提過的光筆或搖桿，而是「另一個」裝置；however 則表示它原本有某個優點。(B)「其中最奇怪的是一種用膝蓋操作的裝置，可以讓雙手空出來打字」正好補上第三個裝置和它的優點，it 就是指它。選 (B)。",
+          "evidence": [
+            "One of the strangest was a device worked by the knee, which left both hands free for typing.",
+            "In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built."
+          ],
+          "blank_pos": "sentence",
+          "clue_type": "pronoun_reference",
+          "option_notes_zh": {
+            "A": "(A) 描述一條像尾巴的線，但這時還沒提到木盒，one end 沒有所指；放在這裡，後一句的 it 會變成搖桿，而搖桿正是 the others 之一，說不通。(A) 屬於第 3 格。",
+            "C": "(C) 說「此後多年」很少有人用得到，但木盒還沒出場，afterward 指不出是哪件事之後。(C) 屬於第 4 格。",
+            "D": "(D) 是介紹「測試了好幾種裝置」的句子，應該放在 Some、Others 之前；放在這裡，後一句的單數 it 找不到所指（several devices 是複數）。(D) 屬於第 1 格。",
+            "E": "多餘句：It also 看似接在搖桿後面補充優點，但前一句才說搖桿很難準確停住，(E) 卻說能直接壓在螢幕玻璃上畫圖；貼著螢幕用的是光筆，不是搖桿。後一句說 it 和 the others 一樣落敗，it 也不能是已經列舉過的搖桿。"
+          },
+          "strategy_zh": "代名詞 it 要找單數、而且是「新」的先行詞；like the others 告訴你 it 不是已經列過的那些。把前文提過的東西一一排除，就知道空格必須再介紹一個新的裝置。",
+          "hints": [
+            "下一句的 it 是單數，而且 like the others——它是光筆或搖桿嗎？",
+            "後一句的 it 是單數，而且 lost out, like the others，表示它和前面的裝置是同一類，但不是前面那兩種。",
+            "先把 it lost out… to a small wooden box 翻成中文，在清單上依序寫下已經介紹過的裝置，再看 it 該是清單上的哪一種東西。"
+          ]
+        },
+        "3": {
+          "explanation_zh": "第三段描述木盒：頂端只有一個按鈕，底下兩個互成直角的小金屬輪，在桌上推動時分別記錄左右和上下的移動。空格後一句說，後來團隊裡沒有人記得是誰最先叫它 a mouse（老鼠），但這個名字就這樣沿用下來。空格要說明它為什麼會被叫作「老鼠」：(A)「一條細線從一端延伸出來，看起來就像尾巴」——小木盒加上一條尾巴，正像一隻老鼠。這一格沒有代名詞或連接詞可抓，要靠「尾巴 → 老鼠」的聯想推論。選 (A)。",
+          "evidence": [
+            "A thin cord came out of one end, looking just like a tail.",
+            "Nobody on the team could later remember who first called it a mouse, but the name stuck."
+          ],
+          "blank_pos": "sentence",
+          "clue_type": "lexical_link",
+          "option_notes_zh": {
+            "B": "(B) 是用膝蓋操作的裝置，不是本段的木盒；後一句被叫作 mouse 的 it，指的是在桌上推動的木盒。(B) 屬於第 2 格。",
+            "C": "(C) 說此後多年很少有人用得到，但這時木盒還沒公開，afterward 沒有基準；它和後一句「誰取了老鼠這個名字」也無關。(C) 屬於第 4 格。",
+            "D": "(D) 說團隊測試了好幾種裝置，這是第二段開頭的內容；放在已經描述木盒構造之後，順序顛倒，也接不上後一句的名字。(D) 屬於第 1 格。",
+            "E": "多餘句：It 會指這個木盒，但前一句才說木盒是在桌上推動的，(E) 卻說要把它直接壓在螢幕玻璃上畫圖，和文中的描述矛盾；它也說明不了為什麼叫 mouse。"
+          },
+          "strategy_zh": "有些空格沒有代名詞或連接詞可抓，要靠內容推論：後一句提到「名字」，空格就該提供命名的理由。想想老鼠的樣子（小小的身體、長長的尾巴），找出描述這個特徵的選項。",
+          "hints": [
+            "下一句說這個盒子後來被叫做什麼？前面已經描述了它的哪些部分？",
+            "下一句說沒有人記得是誰先這樣叫它，表示空格已經讓讀者明白這個名字是怎麼想到的。",
+            "先照前面兩句把盒子畫出來，和那種動物的樣子比一比，想想還要加上什麼才會像。"
+          ]
+        },
+        "4": {
+          "explanation_zh": "前一句說 Engelbart 在 1968 年於舊金山公開展示滑鼠，那場著名的示範還介紹了視窗、文件之間的連結和視訊通話。空格後一句說 It was only in the 1980s（直到 1980 年代），像蘋果 Macintosh 這樣附有滑鼠的電腦出現之後，指點和按鍵才成為日常生活的一部分。It was only in… 表示在那之前有一段「還沒普及」的時期。(C)「不過此後多年，研究實驗室以外的人很少有機會用到它」用 though 和著名的示範形成轉折，又為後一句的「直到 1980 年代」鋪路。選 (C)。",
+          "evidence": [
+            "For years afterward, though, few people outside research labs ever got to use one.",
+            "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life."
+          ],
+          "blank_pos": "sentence",
+          "clue_type": "chronology",
+          "option_notes_zh": {
+            "A": "(A) 描述那條像尾巴的線，是第三段解釋名字的內容；放在公開示範之後，和後一句「到 1980 年代才普及」完全接不上。(A) 屬於第 3 格。",
+            "B": "(B) 是落敗的膝蓋裝置，放在這裡和後一句「附滑鼠的電腦」無關。(B) 屬於第 2 格。",
+            "D": "(D) 說團隊測試好幾種裝置，那是發明之前的事，放在 1968 年公開示範之後，時間順序顛倒。(D) 屬於第 1 格。",
+            "E": "多餘句：It also 看似接在示範的各項功能之後，但第三段明白寫著滑鼠是在桌上推動的，(E) 卻說要把它壓在螢幕玻璃上畫圖，和文中矛盾。"
+          },
+          "strategy_zh": "It was only in…、not until… 這類句型表示「在那之前一直沒有」，空格常常要先說明「有一段時間還沒發生」。看到時間詞，就把事件依先後排好：發明 → 公開示範 → 多年只在實驗室 → 1980 年代普及。",
+          "hints": [
+            "前一句說 1968 年公開示範。下一句的 It was only in the 1980s 又暗示在那之前是什麼情況？",
+            "only in the 1980s 是「直到 1980 年代才」。空格夾在兩個年代之間，要說明中間這段時間的情況。",
+            "先畫時間線，標上 1968 和 1980 年代，在後者寫上 part of everyday life，再推想兩點之間的情況。"
+          ]
+        }
+      }
+    },
+    "translation_zh": {
+      "text": "在 1960 年代初期，使用電腦通常意味著在鍵盤上輸入指令，或是送進一疊疊的打孔卡。在加州史丹佛研究院工作的工程師 Douglas Engelbart，夢想的卻是完全不同的東西。他想像人們可以直接和機器互動，像指著桌上的東西一樣自然地指著螢幕上的文字和圖片。\n【1】他的團隊測試了好幾種指向裝置，記錄人們使用每一種有多快。有些裝置，例如光筆，必須舉起來貼著螢幕，手臂很快就會痠。另一些，例如搖桿，用起來很舒服，卻很難準確地停在正確的位置。【2】其中最奇怪的一種是用膝蓋操作的裝置，可以讓雙手空出來打字。然而最後，它也和其他裝置一樣，輸給了一個小木盒——由 Engelbart 畫出草圖、團隊裡的工程師 Bill English 製作而成。\n這個盒子頂端只有一個按鈕。底下有兩個互成直角的小金屬輪，盒子在桌上推動時輪子跟著轉動，一個記錄左右的移動，另一個記錄上下的移動。【3】一條細線從盒子的一端延伸出來，看起來就像一條尾巴。後來團隊裡沒有人記得是誰最先叫它「老鼠」（mouse），但這個名字就這樣沿用了下來。\n1968 年，Engelbart 終於在舊金山向大眾展示滑鼠；那場著名的示範同時介紹了視窗、文件之間的連結，以及和數英里外的同事進行的即時視訊通話。【4】不過在那之後的許多年，研究實驗室以外的人很少有機會用到它。直到 1980 年代，像蘋果 Macintosh 這樣的電腦在盒子裡附上滑鼠，指點和按鍵才成為日常生活的一部分。Engelbart 從未因為這項發明賺到任何錢，因為專利屬於他任職的研究院，但他在有生之年看到了滑鼠出現在世界各地的書桌上。\n（多餘句 (E)：它也能讓使用者把它直接壓在螢幕玻璃上作畫。）"
+    },
+    "elimination": {
+      "feasible": {
+        "1": [
+          "D"
+        ],
+        "2": [
+          "B"
+        ],
+        "3": [
+          "A"
+        ],
+        "4": [
+          "C"
+        ]
+      },
+      "perfect_matchings": 1
+    },
+    "guess_targets": [],
+    "open_tasks": [],
+    "rubric": null,
+    "model_texts": null
+  },
+  "curriculum": [
+    {
+      "code": "3-V-7",
+      "weight": "primary",
+      "basis": "generator"
+    },
+    {
+      "code": "7-V-5",
+      "weight": "secondary",
+      "basis": "generator"
+    },
+    {
+      "code": "9-V-2",
+      "weight": "secondary",
+      "basis": "generator"
+    },
+    {
+      "code": "D-V-1",
+      "weight": "secondary",
+      "basis": "generator"
+    }
+  ],
+  "provenance": {
+    "sources": [],
+    "license": "original-ai",
+    "derivation": "original",
+    "share_alike": false,
+    "commercial_ok": true,
+    "attribution_text": "本文由 AI 撰寫"
+  },
+  "generation": {
+    "channel": "agent",
+    "run_id": "agent-2026-12-25-option-letters",
+    "lot": "structure-top-02",
+    "model": "ai-agent",
+    "prompt_id": "gen/structure",
+    "prompt_sha256": "ca374dbcc307f666af6a1f10fea9f012285aa8720568d9e01eab8c12cb3135bb",
+    "spec_id": "structure-top@2026-10-08",
+    "regenerated_from": "ai.st.0a5372"
+  },
+  "metrics": {
+    "tool": "tools/text_metrics.py",
+    "lexicon": "forms-index",
+    "word_count": 271,
+    "sentences": 12,
+    "avg_sentence_length": 22.58,
+    "denominator": 259,
+    "proper_nouns": [
+      "California",
+      "Engelbart",
+      "English",
+      "Francisco",
+      "Macintosh",
+      "San",
+      "Stanford"
+    ],
+    "numbers": 5,
+    "coverage_l1_4": 0.9653,
+    "coverage_l1_6": 0.9884,
+    "offlist_ratio": 0.0116,
+    "beyond_l4_ratio": 0.0232,
+    "level_counts": {
+      "1": 219,
+      "2": 23,
+      "3": 3,
+      "4": 5,
+      "5": 5,
+      "6": 1,
+      "off": 3
+    },
+    "offlist_words": [
+      "douglas",
+      "everyday",
+      "joystick"
+    ],
+    "band": {
+      "tier": "top",
+      "basis": "lot structure-top-02（SPEC §3.4＋出題規格書 passage_overrides（words、coverage_L1_4_min（取代 SPEC 的區間）、coverage_L1_6_min、offlist_max、beyond_l4_ratio_max））",
+      "ok": true,
+      "checks": {
+        "word_count": {
+          "value": 271,
+          "min": 220,
+          "max": 310,
+          "ok": true
+        },
+        "coverage_l1_4": {
+          "value": 0.9653,
+          "min": 0.9,
+          "max": null,
+          "ok": true
+        },
+        "coverage_l1_6": {
+          "value": 0.9884,
+          "min": 0.94,
+          "max": null,
+          "ok": true
+        },
+        "offlist_ratio": {
+          "value": 0.0116,
+          "min": null,
+          "max": 0.06,
+          "ok": true
+        },
+        "avg_sentence_length": {
+          "value": 22.58,
+          "min": 18,
+          "max": 25,
+          "ok": true
+        },
+        "beyond_l4_ratio": {
+          "value": 0.0232,
+          "min": null,
+          "max": 0.06,
+          "ok": true
+        }
+      }
+    }
+  },
+  "verification": [
+    {
+      "kind": "program",
+      "reviewer": "validate_bank.py",
+      "result": "pass",
+      "created_at": "2026-12-25T10:20:32Z",
+      "details": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "blind_solver",
+      "reviewer": "blind-solver-a",
+      "result": "pass",
+      "created_at": "2026-12-25T10:14:36Z",
+      "details": {
+        "solver": "A",
+        "session_id": null,
+        "answers": {
+          "1": {
+            "answer": "D",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "Some, like the light pen, had to be held up against the screen"
+            ],
+            "explanation_zh": "Some 與 Others 指團隊測試的多種指向裝置。",
+            "feasible": [
+              "D"
+            ]
+          },
+          "2": {
+            "answer": "B",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "In the end, however, it lost out, like the others, to a small wooden box"
+            ],
+            "explanation_zh": "it 需要指單獨一種裝置，即膝控裝置。",
+            "feasible": [
+              "B"
+            ]
+          },
+          "3": {
+            "answer": "A",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "Nobody on the team could later remember who first called it a mouse"
+            ],
+            "explanation_zh": "像尾巴的線說明了 mouse 這個名字。",
+            "feasible": [
+              "A"
+            ]
+          },
+          "4": {
+            "answer": "C",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "It was only in the 1980s"
+            ],
+            "explanation_zh": "1968 年展示後多年很少人用到，直到 1980 年代才普及。",
+            "feasible": [
+              "C"
+            ]
+          }
+        },
+        "problems": []
+      }
+    },
+    {
+      "kind": "blind_solver",
+      "reviewer": "blind-solver-b",
+      "result": "pass",
+      "created_at": "2026-12-25T10:14:34Z",
+      "details": {
+        "solver": "B",
+        "session_id": null,
+        "answers": {
+          "1": {
+            "answer": "D",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "Some, like the light pen, had to be held up against the screen",
+              "Others, like the joystick, were comfortable to use"
+            ],
+            "explanation_zh": "Some、Others 承接多種指向裝置。",
+            "feasible": [
+              "D"
+            ]
+          },
+          "2": {
+            "answer": "B",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "In the end, however, it lost out, like the others, to a small wooden box"
+            ],
+            "explanation_zh": "it 是另一種裝置，也就是用膝蓋操作的那一種。",
+            "feasible": [
+              "B"
+            ]
+          },
+          "3": {
+            "answer": "A",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "Nobody on the team could later remember who first called it a mouse"
+            ],
+            "explanation_zh": "像尾巴的線說明 mouse 這個名字。",
+            "feasible": [
+              "A"
+            ]
+          },
+          "4": {
+            "answer": "C",
+            "confidence": "high",
+            "also_plausible": [],
+            "evidence": [
+              "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box"
+            ],
+            "explanation_zh": "展示後多年少有人用，到 1980 年代才普及。",
+            "feasible": [
+              "C"
+            ]
+          }
+        },
+        "problems": []
+      }
+    },
+    {
+      "kind": "distractor_audit",
+      "reviewer": "option-audit（逐項讀過選文、選項與錯因後判定；理由沿用題目檔的錯因說明）",
+      "result": "pass",
+      "created_at": "2026-12-25T10:20:32Z",
+      "details": {
+        "session_id": null,
+        "items": {
+          "1": {
+            "A": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "Some, like the light pen, had to be held up against the screen, which soon made the arm ache.",
+              "explanation_zh": "(A) 描述一條像尾巴的線，但這時還沒有出現任何盒子或裝置，one end 不知道是什麼東西的一端；後面的 Some、Others 也找不到集合。(A) 屬於第 3 格。"
+            },
+            "B": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "Some, like the light pen, had to be held up against the screen, which soon made the arm ache.",
+              "explanation_zh": "(B) 說「其中最奇怪的一種」是用膝蓋操作的裝置，但前文還沒提到任何一組裝置，the strangest 是哪一群裡最奇怪的？(B) 要放在光筆、搖桿之後，屬於第 2 格。"
+            },
+            "C": {
+              "verdict": "clearly_wrong",
+              "error_type": "logic",
+              "evidence": "Some, like the light pen, had to be held up against the screen, which soon made the arm ache.",
+              "explanation_zh": "(C) 說「此後多年」很少有人用得到，但這時還沒有任何東西被發明或公開，afterward 沒有時間基準。(C) 屬於第 4 格。"
+            },
+            "E": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "Some, like the light pen, had to be held up against the screen, which soon made the arm ache.",
+              "explanation_zh": "多餘句：It also 看起來能接前文，但 It 在這裡找不到單數的裝置可指，also 也沒有可以追加的對象；後一句的 Some、Others 仍然缺少集合。"
+            }
+          },
+          "2": {
+            "A": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built.",
+              "explanation_zh": "(A) 描述一條像尾巴的線，但這時還沒提到木盒，one end 沒有所指；放在這裡，後一句的 it 會變成搖桿，而搖桿正是 the others 之一，說不通。(A) 屬於第 3 格。"
+            },
+            "C": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built.",
+              "explanation_zh": "(C) 說「此後多年」很少有人用得到，但木盒還沒出場，afterward 指不出是哪件事之後。(C) 屬於第 4 格。"
+            },
+            "D": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built.",
+              "explanation_zh": "(D) 是介紹「測試了好幾種裝置」的句子，應該放在 Some、Others 之前；放在這裡，後一句的單數 it 找不到所指（several devices 是複數）。(D) 屬於第 1 格。"
+            },
+            "E": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "In the end, however, it lost out, like the others, to a small wooden box that Engelbart had sketched and that Bill English, an engineer on his team, had built.",
+              "explanation_zh": "多餘句：It also 看似接在搖桿後面補充優點，但前一句才說搖桿很難準確停住，(E) 卻說能直接壓在螢幕玻璃上畫圖；貼著螢幕用的是光筆，不是搖桿。後一句說 it 和 the others 一樣落敗，it 也不能是已經列舉過的搖桿。"
+            }
+          },
+          "3": {
+            "B": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "Nobody on the team could later remember who first called it a mouse, but the name stuck.",
+              "explanation_zh": "(B) 是用膝蓋操作的裝置，不是本段的木盒；後一句被叫作 mouse 的 it，指的是在桌上推動的木盒。(B) 屬於第 2 格。"
+            },
+            "C": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "Nobody on the team could later remember who first called it a mouse, but the name stuck.",
+              "explanation_zh": "(C) 說此後多年很少有人用得到，但這時木盒還沒公開，afterward 沒有基準；它和後一句「誰取了老鼠這個名字」也無關。(C) 屬於第 4 格。"
+            },
+            "D": {
+              "verdict": "clearly_wrong",
+              "error_type": "logic",
+              "evidence": "Nobody on the team could later remember who first called it a mouse, but the name stuck.",
+              "explanation_zh": "(D) 說團隊測試了好幾種裝置，這是第二段開頭的內容；放在已經描述木盒構造之後，順序顛倒，也接不上後一句的名字。(D) 屬於第 1 格。"
+            },
+            "E": {
+              "verdict": "clearly_wrong",
+              "error_type": "logic",
+              "evidence": "Nobody on the team could later remember who first called it a mouse, but the name stuck.",
+              "explanation_zh": "多餘句：It 會指這個木盒，但前一句才說木盒是在桌上推動的，(E) 卻說要把它直接壓在螢幕玻璃上畫圖，和文中的描述矛盾；它也說明不了為什麼叫 mouse。"
+            }
+          },
+          "4": {
+            "A": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life.",
+              "explanation_zh": "(A) 描述那條像尾巴的線，是第三段解釋名字的內容；放在公開示範之後，和後一句「到 1980 年代才普及」完全接不上。(A) 屬於第 3 格。"
+            },
+            "B": {
+              "verdict": "clearly_wrong",
+              "error_type": "cohesion",
+              "evidence": "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life.",
+              "explanation_zh": "(B) 是落敗的膝蓋裝置，放在這裡和後一句「附滑鼠的電腦」無關。(B) 屬於第 2 格。"
+            },
+            "D": {
+              "verdict": "clearly_wrong",
+              "error_type": "logic",
+              "evidence": "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life.",
+              "explanation_zh": "(D) 說團隊測試好幾種裝置，那是發明之前的事，放在 1968 年公開示範之後，時間順序顛倒。(D) 屬於第 1 格。"
+            },
+            "E": {
+              "verdict": "clearly_wrong",
+              "error_type": "logic",
+              "evidence": "It was only in the 1980s, when computers such as Apple's Macintosh came with a mouse in the box, that pointing and clicking became part of everyday life.",
+              "explanation_zh": "多餘句：It also 看似接在示範的各項功能之後，但第三段明白寫著滑鼠是在桌上推動的，(E) 卻說要把它壓在螢幕玻璃上畫圖，和文中矛盾。"
+            }
+          }
+        },
+        "problems": []
+      }
+    },
+    {
+      "kind": "unique_solution",
+      "reviewer": "record_verification.py",
+      "result": "pass",
+      "created_at": "2026-12-25T10:20:32Z",
+      "details": {
+        "method": "injective_assignment",
+        "perfect_matchings": 1,
+        "matches_key": true,
+        "feasible": {
+          "1": [
+            "D"
+          ],
+          "2": [
+            "B"
+          ],
+          "3": [
+            "A"
+          ],
+          "4": [
+            "C"
+          ]
+        },
+        "problems": []
+      }
+    }
+  ],
+  "status": "verified",
+  "status_reason": null
+}

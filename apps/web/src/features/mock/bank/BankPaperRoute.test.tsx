@@ -194,7 +194,7 @@ describe('和現有的作答頁、成績單一起', () => {
     expect(await screen.findByRole('timer')).toBeInTheDocument();
     expect(findMyPaper(code)?.startedAt).toBeDefined();
     expect(document.body).not.toHaveTextContent(/大考中心/);
-    expect(screen.getByTestId('bank-source-note')).toHaveTextContent('AI 出題・已通過自動驗證・人工審核中');
+    expect(screen.getByTestId('bank-source-note')).toHaveTextContent('AI 出題，通過自動檢查，還沒有老師審查');
 
     await user.click(screen.getByRole('button', { name: /^交卷$/ }));
     await user.click(within(screen.getByRole('dialog', { name: '確定要交卷嗎？' })).getByRole('button', { name: '確定交卷' }));

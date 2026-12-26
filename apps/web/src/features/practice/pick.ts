@@ -2,13 +2,14 @@
  * 抽題：從某個題型 × 難度的題組裡挑一組給學生做。
  *
  *   1. 這一格有「做到一半（或剛交卷還沒換下一組）」的題組 → 接著做同一組（resume）；
- *   2. 有沒做過的 → 隨機挑一組（new）；
+ *   2. 有沒做過的 → 隨機挑一組（new）；先避開和剛做過的同主題的，再從有解析的裡面抽，抽完才抽沒有解析的；
  *   3. 全部做過了 → 挑最早做的那組再練一次（repeat），畫面上說明「這一格都做過了」。
  * 隨機而不是照順序：同一班同學用同一個題庫，照順序的話大家做的都一樣，討論時容易互相洩題。
  */
 import { groupKey, type BankIndexEntry, type PracticeSectionType, type Tier } from '../../data/bank';
 import { cellKey, type PracticeHistory } from './history';
 import { TIERS } from './labels';
+import { topicFamily } from './topicFamilies';
 
 export type PickReason = 'resume' | 'new' | 'repeat';
 
@@ -19,6 +20,14 @@ export interface Pick {
 
 export function cellEntries(entries: readonly BankIndexEntry[], section: PracticeSectionType, tier: Tier): BankIndexEntry[] {
   return entries.filter((e) => e.section_type === section && e.tier === tier);
+}
+
+/** 剛做過的主題：最後交卷的那一組，和每一格正在做的那一組（題型之間換來換去也不連著遇到同一篇的內容）。 */
+function recentFamilies(history: PracticeHistory, exclude: string | null): ReadonlySet<string> {
+  let last: string | null = null;
+  for (const [uid, d] of Object.entries(history.done)) if (last === null || d.at > (history.done[last]?.at ?? '')) last = uid;
+  const uids = [last, exclude, ...Object.values(history.current)].flatMap((key) => (key ? [key.split('@')[0] ?? ''] : []));
+  return new Set(uids.flatMap((uid) => topicFamily(uid) ?? []));
 }
 
 /**
@@ -46,15 +55,23 @@ export function pickGroup(
     if (current) return { entry: current, reason: 'resume' };
   }
   const fresh = candidates.filter((e) => history.done[e.uid] === undefined && groupKey(e) !== exclude);
+  const recent = recentFamilies(history, exclude);
+  const seen = (e: BankIndexEntry) => recent.has(topicFamily(e.uid) ?? '');
   if (fresh.length > 0) {
-    const i = Math.min(fresh.length - 1, Math.floor(random() * fresh.length));
-    const entry = fresh[i];
+    // 每一步都只在還有別的可抽時才縮小範圍。
+    const narrow = (list: BankIndexEntry[], keep: (e: BankIndexEntry) => boolean) => {
+      const kept = list.filter(keep);
+      return kept.length > 0 ? kept : list;
+    };
+    const pool = narrow(narrow(fresh, (e) => !seen(e)), (e) => e.explained !== false);
+    const i = Math.min(pool.length - 1, Math.floor(random() * pool.length));
+    const entry = pool[i];
     if (entry) return { entry, reason: 'new' };
   }
-  // 全部做過：最早做的先重練；剛交卷的這組排到最後（這一格只有一組時才會再抽到它）。
+  // 全部做過：最早做的先重練；和剛做過的同主題的排後面，剛交卷的這組排到最後（這一格只有一組時才會再抽到它）。
   const sorted = [...candidates].sort((a, b) => {
-    const lastA = groupKey(a) === exclude ? 1 : 0;
-    const lastB = groupKey(b) === exclude ? 1 : 0;
+    const lastA = groupKey(a) === exclude ? 2 : seen(a) ? 1 : 0;
+    const lastB = groupKey(b) === exclude ? 2 : seen(b) ? 1 : 0;
     return lastA - lastB || (history.done[a.uid]?.at ?? '').localeCompare(history.done[b.uid]?.at ?? '');
   });
   const entry = sorted[0];

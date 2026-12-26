@@ -10,12 +10,12 @@
  *     再點它會「搬」到目前的空格，原本的空格清空，不必先手動清除。
  */
 import { Check, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 import type { OptionLetter, OptionMap, Question, QuestionGroup } from '../../../data/exams';
 import { useAttemptStore, useAttemptSelector, useQuestionState } from '../AttemptContext';
 import { bankBlanksInPassage } from '../paper';
 import { useGroupHighlights } from '../QuestionExtras';
-import { PAGE_LANG, questionTitle, resolveBlankQuestion } from '../richText';
+import { PAGE_LANG, blankNumber, questionTitle, resolveBlankQuestion } from '../richText';
 import { acceptedLetters } from '../scoring';
 import { PassageView } from './Passage';
 import { ChoiceFeedback, sortedLetters } from './QuestionFeedback';
@@ -100,7 +100,7 @@ function ClozeSlot({
       onClick={onToggle}
       className={slotClass({ filled: letter !== null, active: open, verdict: verdictOf(q, letter, showFeedback) })}
     >
-      <span className="font-sans text-meta font-bold">{token}</span>{' '}
+      <span className="font-sans text-meta font-bold">{blankNumber(token, q)}</span>{' '}
       {letter ? (
         <span className="font-semibold">
           ({letter}) {text}
@@ -163,7 +163,21 @@ function ClozePanel({ q, id, onDone }: { q: ChoiceQ; id: string; onDone: () => v
 
 /** 面板與選項庫裡的一個選項：圓圈字母＋英文。 */
 const pickCls =
-  'relative flex min-h-11 w-full min-w-0 items-center gap-2.5 rounded-nav px-2 py-1.5 text-left wrap-anywhere transition-colors duration-150 hover:bg-primary-soft aria-pressed:bg-primary-soft aria-pressed:font-semibold motion-reduce:transition-none disabled:cursor-default disabled:hover:bg-transparent';
+  'relative flex min-h-11 w-full min-w-0 items-center gap-2.5 rounded-nav px-2 py-1.5 text-left break-words transition-colors duration-150 hover:bg-primary-soft aria-pressed:bg-primary-soft motion-reduce:transition-none disabled:cursor-default disabled:hover:bg-transparent';
+
+/**
+ * 單字選項的欄寬：放得下圓圈、間距與最長的一個字，欄數由寬度決定，字才不會從中間斷開。
+ * 桌機另外要放得下「（已用於第 11 題）」一行。
+ */
+const optionGridCls = 'grid gap-x-2 grid-cols-[repeat(auto-fill,minmax(min(100%,var(--option-w)),1fr))] lg:grid-cols-[repeat(auto-fill,minmax(min(100%,max(10.5rem,var(--option-w))),1fr))]';
+function optionWidth(options: readonly string[]): CSSProperties {
+  const longest = Math.max(0, ...options.flatMap((t) => t.split(/[\s-]+/)).map((w) => [...w].reduce((n, c) => n + letterRem(c), 0)));
+  // 圓圈、間距與左右留白 3.4rem。
+  return { '--option-w': `${(3.4 + longest).toFixed(2)}rem` } as CSSProperties;
+}
+/** 18px 的 Georgia（--font-exam 裡最寬的）一個字母的寬度，照字型的字寬取整。 */
+const letterRem = (c: string): number =>
+  /[mMW]/.test(c) ? 1 : /[A-Zw]/.test(c) ? 0.85 : /[ijl]/.test(c) ? 0.33 : /[ft]/.test(c) ? 0.39 : c === 'r' ? 0.46 : /[aceszvyg]/.test(c) ? 0.56 : 0.66;
 
 /** 圓圈字母；讀屏聽到的是「(A)」。 */
 function LetterBubble({ letter, pressed, dimmed = false }: { letter: string; pressed?: boolean; dimmed?: boolean }) {
@@ -300,7 +314,7 @@ function BankSlot({
     >
       {showToken && (
         <>
-          <span className="font-sans text-meta font-bold">{token}</span>{' '}
+          <span className="font-sans text-meta font-bold">{blankNumber(token, q)}</span>{' '}
         </>
       )}
       {letter ? (
@@ -399,7 +413,7 @@ function BankPanel({
       className="my-3 block rounded-control bg-surface-2 p-3 font-sans text-body forced-colors:border"
     >
       <PanelHeader title={`${questionTitle(q.label)}：選一個選項`} onClose={onClose} />
-      <span className={`mt-2 grid gap-x-2 ${long ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3'}`}>
+      <span className={`mt-2 ${long ? 'grid grid-cols-1' : optionGridCls}`} style={long ? undefined : optionWidth(Object.values(bank))}>
         {letters.map((letter, i) => {
           const holder = usedBy.get(letter);
           return (
@@ -476,6 +490,8 @@ export function BankGroup({ group }: { group: QuestionGroup }) {
     if (typeof value === 'string' && !usedBy.has(value)) usedBy.set(value, q.label);
   }
   const activeQ = questions.find((q) => q.label === active) ?? null;
+  const status = hint || (activeQ ? `目前空格：${questionTitle(activeQ.label)}` : '');
+  const spare = letters.length - questions.length;
 
   /** 下一個還沒填、也沒鎖住的空格（從 after 之後找，找到最後再繞回開頭）。 */
   const nextEmpty = (after: string | null, skip: string | null): ChoiceQ | null => {
@@ -584,12 +600,12 @@ export function BankGroup({ group }: { group: QuestionGroup }) {
         <div className="scroll-hint border-t border-line pt-4 lg:sticky lg:top-[calc(var(--session-bar-h,4rem)+1rem)] lg:max-h-[calc(100dvh-var(--session-bar-h,4rem)-2rem)] lg:self-start lg:overflow-y-auto lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 [scrollbar-width:thin]">
           <h4 className="text-card font-bold">選項</h4>
           <p className="mt-1 text-meta text-muted">
-            先點文中的空格，再點選項填入；也可以把選項拖到空格上。用過的選項會變灰，再點一次會改放到目前的空格。
+            先點空格，再點選項（也可以拖放）。{spare > 0 && `有 ${spare} 個選項用不到。`}
           </p>
-          <p aria-live="polite" className="mt-2 text-meta font-semibold">
-            {hint || (activeQ ? `目前空格：${questionTitle(activeQ.label)}` : '還沒選空格：點選項會從第一個空格開始填')}
+          <p aria-live="polite" className={`text-meta font-semibold ${status ? 'mt-2' : ''}`}>
+            {status}
           </p>
-          <ul className={`mt-2 -ml-2 grid gap-x-2 ${long ? 'grid-cols-1 gap-y-1' : 'grid-cols-2'}`}>
+          <ul className={`mt-2 -ml-2 ${long ? 'grid grid-cols-1 gap-y-1' : optionGridCls}`} style={long ? undefined : optionWidth(Object.values(bank))}>
             {letters.map((letter) => (
               <li key={letter} className="min-w-0">
                 <Chip letter={letter} text={bank[letter] ?? ''} usedBy={usedBy.get(letter)} disabled={submitted} long={long} onPick={() => pickFromBank(letter)} />

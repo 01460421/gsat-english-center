@@ -3,6 +3,12 @@
  * 交卷的、只打開過沒作答的、已經對照或送出批改的都不算。
  */
 import { beforeEach, describe, expect, it } from 'vitest';
+import { mathShortName } from '../../data/math';
+import { chineseAttemptKey } from '../chinese/attempt';
+import { mathAttemptKey } from '../math/attempt';
+import { scienceAttemptKey } from '../science/attempt';
+import { paperName } from '../science/subjects';
+import { socialAttemptKey } from '../social/attempt';
 import { attemptStorageKey, createAttempt, type AttemptState } from '../exams/attempt';
 import { MOCK_PAPERS } from '../mock/papers';
 import { activeKey, createRecord, recordKey } from '../mock/storage';
@@ -19,7 +25,7 @@ function saveAttempt(state: AttemptState) {
   localStorage.setItem(attemptStorageKey(state.examId), JSON.stringify(state));
 }
 
-function examAttempt(examId: string, minutes: number, answers: Record<string, string>, submitted = false): AttemptState {
+function examAttempt(examId: string, minutes: number, answers: Record<string, string | string[]>, submitted = false): AttemptState {
   const base = createAttempt(examId, 'exam', 6000, at(0));
   return { ...base, answers, updatedAt: at(minutes).toISOString(), submittedAt: submitted ? at(minutes).toISOString() : null };
 }
@@ -84,6 +90,57 @@ describe('collectContinueItems', () => {
     expect(collectContinueItems(T0)).toEqual([
       { key: 'exam:gsat-115', kind: 'exam', title: '115 學測', detail: '考試模式・已答 2／53 題', progress: { answered: 2, total: 53 }, to: '/exams/gsat-115', at: at(5).getTime() },
     ]);
+  });
+
+  it.each([
+    ['gsat-math-attempt:v1:', 'gsat-matha-115', '115 數A', 18, '/math/gsat-matha-115'],
+    ['gsat-math-attempt:v1:', 'gsat-math-105', '105 學測數學', 20, '/math/gsat-math-105'],
+    ['gsat-math-attempt:v1:', 'ast-mathb-105', '105 指考數乙', 11, '/math/ast-mathb-105'],
+    ['gsat-science-attempt:v1:', 'gsat-nat-115', '115 自然', 48, '/science/gsat-nat-115'],
+    ['gsat-science-attempt:v1:', 'ast-chem-109r', '109 化學補考', 24, '/science/ast-chem-109r'],
+    ['gsat-social-attempt:v1:', 'gsat-social-115', '115 社會', 54, '/social/gsat-social-115'],
+    ['gsat-chinese-attempt:v1:', 'gsat-chinese-115', '115 國綜', 33, '/chinese/gsat-chinese-115'],
+  ])('作答中的 %s%s：名稱、題數、連結；交卷的、只打開過的不算', (prefix, id, title, total, to) => {
+    const save = (state: AttemptState) => localStorage.setItem(`${prefix}${id}`, JSON.stringify(state));
+    save({ ...examAttempt(id, 5, { '1': '3', '2': ['2', '4'], '3': '' }), mode: 'practice', timeLimitSec: null });
+    expect(collectContinueItems(T0)).toEqual([{ key: `exam:${id}`, kind: 'exam', title, detail: `已答 2／${total} 題`, progress: { answered: 2, total }, to, at: at(5).getTime() }]);
+    save(examAttempt(id, 5, { '1': '3' }));
+    expect(collectContinueItems(T0)[0]?.detail).toBe(`考試模式・已答 1／${total} 題`);
+    save(examAttempt(id, 5, { '1': '3' }, true));
+    expect(collectContinueItems(T0)).toEqual([]);
+    save(examAttempt(id, 5, {}));
+    expect(collectContinueItems(T0)).toEqual([]);
+  });
+
+  it('各科卷子的鍵與卷名和各科自己的一樣', () => {
+    const papers: [key: string, id: string, name: string][] = [
+      ...([['gsat-matha', 'math_a', 115], ['gsat-mathb', 'math_b', 111], ['gsat-math', 'math', 100], ['ast-matha', 'ast_math_a', 111], ['ast-matha', 'ast_math_a', 110], ['ast-mathb', 'ast_math_b', 115], ['ast-mathb', 'ast_math_b', 101]] as const).map(
+        ([kind, subject, year]): [string, string, string] => [mathAttemptKey(`${kind}-${year}`), `${kind}-${year}`, mathShortName({ subject, year })],
+      ),
+      ...([['gsat-nat', 'science'], ['ast-phy', 'physics'], ['ast-chem', 'chemistry'], ['ast-bio', 'biology']] as const).flatMap(([kind, subject]) =>
+        (['regular', 'makeup'] as const).map((session): [string, string, string] => {
+          const id = `${kind}-109${session === 'makeup' && subject !== 'science' ? 'r' : ''}`;
+          return [scienceAttemptKey(id), id, paperName({ subject, year: 109, session: id.endsWith('r') ? 'makeup' : 'regular' })];
+        }),
+      ),
+      [socialAttemptKey('gsat-social-112'), 'gsat-social-112', '112 社會'],
+      [chineseAttemptKey('gsat-chinese-112'), 'gsat-chinese-112', '112 國綜'],
+    ];
+    for (const [key, id, name] of papers) {
+      localStorage.clear();
+      localStorage.setItem(key, JSON.stringify(examAttempt(id, 5, { '1': 'A' })));
+      expect(collectContinueItems(T0).map((i) => i.title), id).toEqual([name]);
+    }
+  });
+
+  it('各科：依主題挑歷屆題的紀錄、壞掉的資料不算；國綜打字的非選擇題不算進已答的選擇題', () => {
+    const put = (key: string, id: string, answers: Record<string, string>) => localStorage.setItem(`${key}${id}`, JSON.stringify(examAttempt(id, 5, answers)));
+    put('gsat-math-attempt:v1:', 'math-units', { 'gsat-matha-115:3': '1' });
+    put('gsat-social-attempt:v1:', 'social-units', { '115-8': 'A' });
+    put('gsat-science-attempt:v1:', 'science-phy_motion', { '115-8': 'A' });
+    localStorage.setItem('gsat-math-attempt:v1:gsat-matha-114', '{oops');
+    put('gsat-chinese-attempt:v1:', 'gsat-chinese-115', { '1': 'A', 'w-35': '一段文字' });
+    expect(collectContinueItems(T0).map((i) => `${i.title} ${i.detail}`)).toEqual(['115 國綜 考試模式・已答 1／33 題']);
   });
 
   it('進行中的模擬考：剩餘時間依 now 計算；超過時間寫「打開後交卷」', () => {

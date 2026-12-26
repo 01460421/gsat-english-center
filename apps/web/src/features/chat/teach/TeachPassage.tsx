@@ -9,7 +9,7 @@ import type { ExplanationItem, PracticeFigure } from '../../../data/bank';
 import type { ChoiceQuestion, QuestionGroup } from '../../../data/exams';
 import { PassageView } from '../../exams/components/Passage';
 import { QuestionExtrasContext, type QuestionExtras } from '../../exams/QuestionExtras';
-import { refersToHighlights, resolveBlankQuestion } from '../../exams/richText';
+import { blankNumber, refersToHighlights, resolveBlankQuestion } from '../../exams/richText';
 import { renderPracticeFigure } from '../../practice/components/PracticeFigure';
 import { evidenceHighlights } from '../../practice/evidence';
 import { figuresFor } from './teachRefs';
@@ -87,7 +87,7 @@ export function TeachPassage({
   const renderBlank = (label: string) =>
     resolveBlankQuestion(label, group.questions)?.label === question.label ? (
       <mark data-teach-target className="mx-1 rounded-sm bg-badge-bg px-1 font-bold whitespace-nowrap text-badge-fg ring-2 ring-badge-fg">
-        ({label})<span aria-hidden="true">＿＿＿</span>
+        ({blankNumber(label, question)})<span aria-hidden="true">＿＿＿</span>
         <span lang="zh-Hant-TW" className="sr-only">
           （這一題的空格）
         </span>

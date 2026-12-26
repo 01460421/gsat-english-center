@@ -22,9 +22,13 @@ import { APP_NAME } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import { hasProgress, type AttemptMode, type AttemptStore } from '../exams/attempt';
+import type { Finished } from '../exams/redo/history';
+import { LastScore, REDO_NOTE, RedoButton, useClearWarning, type Redo } from '../exams/redo/RedoParts';
+import { RETRY_PARAM, useRedo } from '../exams/redo/useRedo';
 import { switchView } from '../exams/startView';
 import { PastPaper } from '../study/PastPaper';
-import { clearMathAttempt, loadMathAttempt, resumeMathAttempt, startMathAttempt } from './attempt';
+import { MathRetry } from './MathRetry';
+import { clearMathAttempt, loadMathAttempt, mathSelfKey, redoMathAttempt, resumeMathAttempt, startMathAttempt } from './attempt';
 import { loadKatex } from './katex';
 import { MathToolbar } from './components/MathToolbar';
 import { ClearControl } from './components/ClearControl';
@@ -101,7 +105,7 @@ function Loading({ paperId }: { paperId: string }) {
   );
 }
 
-function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; store: AttemptStore; resumed: boolean; onClear: () => void }) {
+function ActiveSession({ paper, store, resumed, redo, onClear }: { paper: MathPaper; store: AttemptStore; resumed: boolean; redo: Redo | null; onClear: () => void }) {
   const navigate = useNavigate();
   const submitted = useAttemptSelector((s) => s.submittedAt !== null);
   const mode = useAttemptSelector((s) => s.mode);
@@ -112,6 +116,7 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
   // ?u= 是從哪個單元來的，到成績頁還要用。
   const { search } = useLocation();
   const goResults = useCallback(() => navigate(`/math/${paper.id}/results${search}`), [navigate, paper.id, search]);
+  const clearWarning = useClearWarning(redo);
   return (
     <div className="space-y-6">
       {resumed && !submitted && (
@@ -128,16 +133,27 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
         </Alert>
       )}
       <MathToolbar paper={paper} onSubmitted={goResults} />
-      <PastPaper paper={paper.id} score={(answers) => scoreMathPaper(paper, answers).items} />
-      {submitted && (
-        <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${calloutCls}`}>
-          <span className="font-semibold">這份卷子已經交卷。</span>
-          <Link to={`/math/${paper.id}/results${search}`} className={btn('primary', 'sm')}>
-            看成績與詳解
-          </Link>
-          <ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？" />
+      {submitted && redo && (
+        <div className={calloutCls}>
+          <p className="font-semibold">這份卷子已經交卷。</p>
+          <p className="text-meta text-muted">{REDO_NOTE}</p>
+          <RedoButton redo={redo} variant="secondary">
+            {(button, below) => (
+              <>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Link to={`/math/${paper.id}/results${search}`} className={btn('primary', 'sm')}>
+                    看成績與詳解
+                  </Link>
+                  {button}
+                </div>
+                {below}
+              </>
+            )}
+          </RedoButton>
+          <ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除這份卷子的作答與成績嗎？${clearWarning}`} />
         </div>
       )}
+      <PastPaper paper={paper.id} score={(answers) => scoreMathPaper(paper, answers).items} />
       <div className="space-y-8">
         <ReferenceFormulas paper={paper} />
         <SolutionsProvider paperId={paper.id}>
@@ -154,7 +170,26 @@ function ActiveSession({ paper, store, resumed, onClear }: { paper: MathPaper; s
   );
 }
 
+/** 成績頁按「只重寫錯的題」時換成那幾題，做完回到成績頁。 */
+function SessionBody({ onRedo, ...props }: Omit<Parameters<typeof ActiveSession>[0], 'redo'> & { onRedo: (finished: Finished) => boolean }) {
+  const { paper } = props;
+  const navigate = useNavigate();
+  const { search } = useLocation();
+  const { redo, retry } = useRedo({ paper: paper.id, source: paper, grade: (answers) => scoreMathPaper(paper, answers), selfKey: mathSelfKey(paper.id), onRedo });
+  if (!retry) return <ActiveSession {...props} redo={redo} />;
+  const back = new URLSearchParams(search);
+  back.delete(RETRY_PARAM);
+  const rest = back.toString();
+  return <MathRetry paper={paper} labels={retry.labels} onExit={() => navigate(`/math/${paper.id}/results${rest && `?${rest}`}`, { replace: true })} />;
+}
+
 function PaperSession({ paper }: { paper: MathPaper }) {
+  // 從成績頁按「再寫一次」或「清除作答」過來：從標題開始（其他科在同一頁，由 switchView 做）。
+  const { state } = useLocation();
+  const restarted = (state as { restarted?: boolean } | null)?.restarted === true;
+  useEffect(() => {
+    if (restarted) switchView(() => undefined);
+  }, [restarted]);
   const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadMathAttempt(paper.id);
     return { store: saved ? resumeMathAttempt(saved) : null, resumed: saved !== null, round: 0 };
@@ -163,10 +198,16 @@ function PaperSession({ paper }: { paper: MathPaper }) {
     const store = startMathAttempt(paper.id, mode, limit);
     switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
   };
-  const clear = () => {
-    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
-    const other = clearMathAttempt(paper.id, session.store?.getState().startedAt) ? null : loadMathAttempt(paper.id);
+  /** cleared：這裡的已經清掉。別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。 */
+  const restart = (cleared: boolean) => {
+    const other = cleared ? null : loadMathAttempt(paper.id);
     switchView(() => setSession((s) => ({ store: other && resumeMathAttempt(other), resumed: other !== null, round: s.round + 1 })));
+  };
+  const clear = () => restart(clearMathAttempt(paper.id, session.store?.getState()));
+  const redo = (finished: Finished): boolean => {
+    const result = session.store ? redoMathAttempt(session.store.getState(), finished) : 'full';
+    if (result !== 'full') restart(result === 'cleared');
+    return result !== 'full';
   };
   const title = <title>{`${mathShortName(paper)}｜${mathExamName(paper)}｜${APP_NAME}`}</title>;
   if (!session.store) {
@@ -175,6 +216,7 @@ function PaperSession({ paper }: { paper: MathPaper }) {
         {title}
         <PaperHeader paper={paper} />
         <JumpNote />
+        <LastScore paper={paper.id} />
         <SetupPanel
           timeMinutes={paper.time_minutes}
           hints={{
@@ -192,7 +234,7 @@ function PaperSession({ paper }: { paper: MathPaper }) {
     <AttemptContext value={session.store}>
       {title}
       <PaperHeader paper={paper} compact />
-      <ActiveSession key={session.round} paper={paper} store={session.store} resumed={session.resumed} onClear={clear} />
+      <SessionBody key={session.round} paper={paper} store={session.store} resumed={session.resumed} onClear={clear} onRedo={redo} />
     </AttemptContext>
   );
 }

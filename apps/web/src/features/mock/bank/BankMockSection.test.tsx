@@ -75,7 +75,7 @@ describe('BankMockSection', () => {
   it('三種難度：還可以組約 N 份；題庫湊不出一份的難度標「出題中」並停用；說明提到可以下載 PDF', async () => {
     const section = await renderSection();
     expect(within(section).getByRole('heading', { level: 2, name: '本站自組模擬考' })).toBeInTheDocument();
-    expect(section).toHaveTextContent('AI 出題・已通過自動驗證・人工審核中');
+    expect(section).toHaveTextContent('AI 出題，通過自動檢查，還沒有老師審查');
     expect(section).toHaveTextContent('題型與配分同學測；難度依你選的等級，不是正式考卷的難易混合，所以不換算級分。');
     expect(section).toHaveTextContent('可以線上計時作答，也可以下載 PDF 印出來寫。');
     const basic = within(section).getByRole('radio', { name: /穩定基礎/ });

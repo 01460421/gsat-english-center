@@ -606,11 +606,6 @@
       max-width: min(46em, 48rem);
       text-wrap: pretty;
     }
-    /* 小字說明：兩三行平均分配，最後一行不會只剩一兩個字。 */
-    :where([data-page-content] p.text-meta:not([class*='bg-'], [class*='flex'], [class*='text-right'], [class*='text-center'], [class*='justify-'], [class*='mx-auto'])) {
-      max-width: 56em;
-      text-wrap: balance;
-    }
     :where([data-page-content] li) {
       text-wrap: pretty;
     }

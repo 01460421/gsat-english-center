@@ -3,8 +3,8 @@
  *
  *   1. 詞彙與級別：credits.wordlist（照抄 CREDITS.md 的 App 內標示文字）＋「僅供非營利目的使用並註明出處」；
  *   2. 音標、中文釋義與詞形變化：ECDICT 的標示、版權行與 MIT 全文（8 pt 以下的小字框）；
- *   3. 例句（有印例句或句意填空時）：Tatoeba、授權與授權條款網址、標示格式、句子頁網址格式、句意填空是改作（答案附詳解時另說原句在答案頁）、
- *      中文轉換的說明；
+ *   3. 例句（有印例句或句意填空時）：Tatoeba（有用到它的句子時）、授權與授權條款網址、標示格式、句子頁網址格式、句意填空是改作（答案附詳解時另說原句在答案頁）、
+ *      中文轉換的說明、本站例句的說明；
  *   4. 同詞族、同義詞或部分音標（用到 Open English WordNet 時）：OEWN 與 Princeton WordNet 的標示、授權條款網址與授權聲明全文；
  *      音標取自 OEWN 的字逐一列出（ECDICT 那一項也註明）；
  *   5. 歷屆出現次數（講義版有印「歷屆 N 次」時）：本站統計；
@@ -61,20 +61,20 @@ export function sourcesContent(data: SourcesData): PdfContent[] {
   const wordnetIpa = credits.wordnetIpa;
   const usesWordnet = credits.wordnet !== null || wordnetIpa.length > 0;
   // 項目編號：1 詞彙表、2 ECDICT、（3 例句）、（OEWN）、（歷屆出現次數）。ECDICT 那一項要指到 OEWN 的編號。
-  const wordnetItem = 3 + (credits.tatoeba ? 1 : 0);
+  const wordnetItem = 3 + (credits.tatoeba || credits.siteExamples ? 1 : 0);
   let n = 1;
   out.push(item(n++, VOCAB_PDF_BOLD.sourceWordlist, [paragraph(credits.wordlist), paragraph(VOCAB_PDF_TEXT.sourcesWordlistNote)]));
   const ipaNote = wordnetIpa.length > 0 ? VOCAB_PDF_TEXT.sourcesIpaNoteWordnet(wordnetIpa.length, wordnetItem) : VOCAB_PDF_TEXT.sourcesIpaNote;
   out.push(item(n++, VOCAB_PDF_BOLD.sourceEcdict, [paragraph(credits.ecdict), paragraph(ipaNote), paragraph(VOCAB_PDF_TEXT.sourcesEcdictCopyright), licenseBox(MIT_LICENSE_TEXT)]));
-  if (credits.tatoeba) {
+  if (credits.tatoeba || credits.siteExamples) {
     // 「完整的原句印在答案頁」只在答案附詳解時成立；沒有句意填空時整句不寫。
     const cloze = data.cloze.length > 0 ? `${VOCAB_PDF_TEXT.sourcesTatoebaCloze}${data.options.answerKey && data.options.keyDetails ? VOCAB_PDF_TEXT.sourcesTatoebaClozeKey : ''}` : null;
     out.push(
       item(n++, VOCAB_PDF_BOLD.sourceTatoeba, [
-        paragraph(VOCAB_PDF_TEXT.sourcesTatoeba),
-        paragraph(VOCAB_PDF_TEXT.sourcesTatoebaFormat),
+        ...(credits.tatoeba ? [paragraph(VOCAB_PDF_TEXT.sourcesTatoeba), paragraph(VOCAB_PDF_TEXT.sourcesTatoebaFormat)] : []),
+        ...(credits.siteExamples ? [paragraph(VOCAB_PDF_TEXT.sourcesSiteExamples)] : []),
         ...(cloze ? [paragraph(cloze)] : []),
-        paragraph(VOCAB_PDF_TEXT.sourcesTatoebaConverted),
+        ...(credits.tatoeba ? [paragraph(VOCAB_PDF_TEXT.sourcesTatoebaConverted)] : []),
       ]),
     );
   }

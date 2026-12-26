@@ -347,12 +347,13 @@ export function GroupSession({
     if (!store.submittedHere) return;
     const answers = store.getState().answers;
     const result = scorePractice(file, answers);
+    const at = new Date().toISOString();
     updatePracticeHistory((h) =>
       recordDone(h, file.uid, {
         version: file.version,
         section: file.section_type,
         tier: file.tier,
-        at: new Date().toISOString(),
+        at,
         correct: result.correct,
         total: result.total,
         hinted: hinted.length,
@@ -507,7 +508,7 @@ export function GroupSession({
                   {file.group.questions.length} 題
                   {sdgs.length > 0 ? `・SDG ${sdgs.join('、')}` : ''}
                 </p>
-                <p className="mt-1 max-w-3xl lg:hidden">{section.instructions}</p>
+                {section.instructions && <p className="mt-1 max-w-3xl lg:hidden">{section.instructions}</p>}
               </div>
               </div>
               {notice && <p className="mt-2 rounded-control bg-surface-2 px-3 py-2 text-meta">{notice}</p>}
@@ -552,7 +553,7 @@ export function GroupSession({
               />
             )}
             <section aria-label="題目" className="space-y-4">
-              <p className="max-w-3xl text-meta text-muted max-lg:hidden">{section.instructions}</p>
+              {section.instructions && <p className="max-w-3xl text-meta text-muted max-lg:hidden">{section.instructions}</p>}
               <GroupView group={file.group} section={section} />
             </section>
             {!submitted && isBank && <BankHints file={file} />}

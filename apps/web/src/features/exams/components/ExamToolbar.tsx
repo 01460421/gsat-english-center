@@ -97,7 +97,7 @@ export function AttemptTimer({ onTimeout, waitForFirstAnswer = false }: { onTime
     >
       {/* 放不下這一句時只靠計時器的無障礙名稱說明。 */}
       {waiting && (
-        <span aria-hidden="true" className="hidden text-meta font-normal text-muted sm:inline">
+        <span aria-hidden="true" data-clock-hint="" className="hidden text-meta font-normal text-muted sm:inline lg:group-data-[fit=1]/bar:hidden lg:group-data-[fit=2]/bar:hidden">
           作答後開始計時
         </span>
       )}

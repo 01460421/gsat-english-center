@@ -87,9 +87,10 @@ export function clozeItemBlock(item: ClozeItem, options: Pick<VocabHandoutLayout
   const body: PdfContent[] = [{ text: sentence, fontSize: VSIZE.clozeText, lineHeight: VLINE.cloze }];
   let height = estimateTextHeight(`${item.before}${blankWidthText(item.blank)}${item.after}   ${'x'.repeat(Math.ceil(item.enAttribution.length * 0.65))}`, TEXT_WIDTH, VSIZE.clozeText, VLINE.cloze);
   if (options.clozeZh) {
-    const zhAttr = attributionInlines({ en: item.zhAttribution, enUrl: item.zhUrl, zhConverted: item.zhConverted }, { link: false }).map((r) => ({ ...r, fontSize: VSIZE.attribution, color: COLOR.faint }));
-    body.push({ text: [...plainInline(item.zh).map((r) => ({ ...r, color: '#333333' })), breakableGap(2), ...zhAttr], fontSize: VSIZE.exampleZh, lineHeight: 1.3, margin: [0, 0, 0, 1] });
-    height += estimateTextHeight(`${item.zh}  ${item.zhAttribution}`, TEXT_WIDTH, VSIZE.exampleZh, 1.3) + 1;
+    // 本站例句的中英文是同一個出處，已經標在英文後面。
+    const zhAttr = (item.zhAttribution === null ? [] : attributionInlines({ en: item.zhAttribution, enUrl: item.zhUrl, zhConverted: item.zhConverted }, { link: false })).map((r) => ({ ...r, fontSize: VSIZE.attribution, color: COLOR.faint }));
+    body.push({ text: [...plainInline(item.zh).map((r) => ({ ...r, color: '#333333' })), ...(zhAttr.length > 0 ? [breakableGap(2), ...zhAttr] : [])], fontSize: VSIZE.exampleZh, lineHeight: 1.3, margin: [0, 0, 0, 1] });
+    height += estimateTextHeight(`${item.zh}  ${item.zhAttribution ?? ''}`, TEXT_WIDTH, VSIZE.exampleZh, 1.3) + 1;
   }
   // 空格的字比句子大一號：空格在第一行時，第一行的基線比題號低一點，題號跟著往下移。
   const blankOnFirstLine = estimateTextWidth(`${item.before}${blankWidthText(item.blank)}`, VSIZE.clozeText) < TEXT_WIDTH;

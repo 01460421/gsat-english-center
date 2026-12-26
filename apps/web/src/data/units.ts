@@ -82,6 +82,8 @@ export interface UnitItem {
   accept?: string[];
   reject?: string[];
   rev: string;
+  /** 在哪一份各科模擬卷裡；抽題時排在其他沒看過的題後面。 */
+  mock?: string;
 }
 export interface UnitGroup {
   key: string;
@@ -137,7 +139,7 @@ const has = (keys: readonly string[]) =>
   <T>(body: unknown): body is T => isRecord(body) && keys.every((k) => k in body);
 
 /** 載完資料，裡面有公式就接著載公式排版：畫面一次出現，不會先閃一下原始碼。 */
-async function withFormulas<T>(promise: Promise<T>): Promise<T> {
+export async function withFormulas<T>(promise: Promise<T>): Promise<T> {
   const body = await promise;
   if (/(?:^|[^\\])\$/.test(JSON.stringify(body))) await loadKatex();
   return body;
@@ -235,7 +237,7 @@ function toUnitItem(it: TutorItem): UnitItem {
   const list = [it.answer].flat();
   const base = {
     no: Number(it.ref.slice(it.ref.lastIndexOf('#') + 1)), type: TYPES[it.mode], stem: it.stem, skills: it.skills, steps: it.steps, hints: it.hints, rev: it.rev,
-    ...(it.mistake ? { mistake: it.mistake } : {}),
+    ...(it.mistake ? { mistake: it.mistake } : {}), ...(it.mock ? { mock: it.mock } : {}),
   };
   if (it.mode === 'cells') return { ...base, fill: { template: it.template ?? '', cells: list } };
   if (it.mode === 'short') return { ...base, accepted: list };

@@ -205,6 +205,25 @@ describe('資料來源與授權頁（§3.6）', () => {
     expect(notes).toContain('https://creativecommons.org/licenses/by/4.0/');
   });
 
+  it('用到本站例句時：頁尾與資料來源另外說明；只有本站例句時不寫 Tatoeba', () => {
+    const data = fixtureData('cloze');
+    const own = {
+      ...data,
+      cloze: data.cloze.map((c) => ({ ...c, enAttribution: '本站例句（AI 撰寫）', enUrl: null, zhAttribution: null, zhUrl: null, zhConverted: false })),
+      credits: { ...data.credits, tatoeba: false, siteExamples: true },
+    };
+    const doc = buildVocabHandoutDocDefinition(own);
+    const text = plainText(doc.content as never);
+    expect(text).toContain('本站例句（AI 撰寫）');
+    expect(text).toContain(VOCAB_PDF_TEXT.sourcesSiteExamples);
+    expect(text).not.toContain(VOCAB_PDF_TEXT.sourcesTatoeba);
+    expect(text).not.toMatch(/Tatoeba #|null/);
+    expect(footerLines(own).join('・')).toContain('本站例句（AI 撰寫）');
+    expect(footerLines(own).join('・')).not.toContain('Tatoeba');
+    const both = { ...data, credits: { ...data.credits, siteExamples: true, wordnetIpa: ['god'] } };
+    for (const line of footerLines(both)) expect(estimateTextWidth(line, VSIZE.footer)).toBeLessThanOrEqual(VOCAB_CONTENT_WIDTH);
+  });
+
   it('只寫這份講義成立的說明：原句在答案頁（答案附詳解時）、歷屆出現次數（講義版有印次數時）', () => {
     const sourcesOf = (data: ReturnType<typeof fixtureData>) =>
       plainText(sections(buildVocabHandoutDocDefinition(data)).find((s) => allText(s.section).startsWith(VOCAB_PDF_BOLD.sourcesTitle))?.section);

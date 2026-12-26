@@ -16,6 +16,7 @@
  * 所以 localStorage 裡的那一筆才是準的：每次修改都先讀最新的一筆，把這次的修改套上去再寫回（AttemptStore.sync）；
  * 別的分頁寫入時（storage 事件）這個分頁的畫面跟著更新。英文、數學、社會、自然、國文都用這一個 store。
  */
+import { forgetAttempts } from './redo/history';
 import type { AnswerValue } from './scoring';
 
 export type AttemptMode = 'practice' | 'exam';
@@ -148,21 +149,25 @@ export function saveAttempt(state: AttemptState): boolean {
 }
 
 /**
- * 清除一次作答，extra 是跟著清的其他鍵（自評）。shown 是畫面上那一次的 startedAt：
+ * 清除一次作答，extra 是跟著清的其他鍵（自評）。shown 是畫面上那一次：
  * 別的分頁已經清除並重新開始時，儲存裡是另一次作答，不能刪，回傳 false；呼叫端接到那一次。
+ * 清除的是交過卷的，較早的成績與「只重寫錯的題」也一起清；寫到一半的只清那一次。有沒有交卷看畫面上的（確認時就是這樣寫的），
+ * 儲存裡的可能已經被別的分頁拿走。要留著成績的是「再寫一次」（redo/redo.ts）。
  */
-export function clearStoredAttempt(persistence: Required<AttemptPersistence>, id: string, shown?: string, extra: readonly string[] = []): boolean {
-  const stored = shown === undefined ? null : persistence.load(id);
-  if (stored && stored.startedAt !== shown) return false;
+export function clearStoredAttempt(persistence: Required<AttemptPersistence>, id: string, shown?: Pick<AttemptState, 'startedAt' | 'submittedAt'>, extra: readonly string[] = []): boolean {
+  const stored = persistence.load(id);
+  const other = shown !== undefined && stored !== null && stored.startedAt !== shown.startedAt;
+  if ((shown && shown.submittedAt !== null) || (!other && stored && stored.submittedAt !== null)) forgetAttempts(id);
+  if (other) return false;
   try {
-    for (const key of [persistence.key(id), ...extra]) window.localStorage.removeItem(key);
+    for (const key of [persistence.key(id), `gsat-attempt-retry:v1:${id}`, ...extra]) window.localStorage.removeItem(key);
   } catch {
     // 刪不掉也無妨：畫面已經回到開始畫面，下次開始作答會整筆覆寫。
   }
   return true;
 }
 
-export function clearAttempt(examId: string, shown?: string): boolean {
+export function clearAttempt(examId: string, shown?: Pick<AttemptState, 'startedAt' | 'submittedAt'>): boolean {
   return clearStoredAttempt(examAttemptPersistence, examId, shown);
 }
 

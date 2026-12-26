@@ -1,7 +1,7 @@
 /**
  * 英文作文題型頁：頁首下面直接是兩份可以作答的題目，各自一區、各有標題（版面同中譯英題型頁 TranslationPage.tsx）：
  *   1. 本站仿真題：難度切換（網址 ?tier=）與那個難度的題目，和 /writing/essay/ai 同一份列表
- *      （features/writing/bank/BankListPage.tsx 的 BankPromptList），標示「AI 出題・已通過自動驗證・人工審核中」，
+ *      （features/writing/bank/BankListPage.tsx 的 BankPromptList），標示「AI 出題，通過自動檢查，還沒有老師審查」，
  *      還沒有題目的難度顯示「出題中」；只先列 BANK_PREVIEW 題，其餘按「顯示全部」展開；
  *   2. 自訂題目（docs/design/custom-essay.md §6.1）：一段說明＋「輸入題目開始寫」→ /writing/essay/custom。放在兩份列表中間：
  *      作文範文的開關打開時，下面多一列「作文範文」（docs/design/model-essays.md §1.4；關著時 render null）。

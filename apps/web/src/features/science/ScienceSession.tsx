@@ -14,23 +14,27 @@ import { useLatestParams } from '../../lib/useLatestParams';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { AttemptStore, hasProgress, type AttemptMode } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import type { Finished } from '../exams/redo/history';
+import { LastScore, useClearWarning, type Redo } from '../exams/redo/RedoParts';
+import { useRedo } from '../exams/redo/useRedo';
 import { switchView } from '../exams/startView';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { loadKatex } from '../math/katex';
 import { useContentWidth } from '../../lib/contentWidth';
 import { PastPaper } from '../study/PastPaper';
-import { clearScienceAttempt, loadScienceAttempt, scienceAttemptPersistence, scienceSelfScores, submitScienceAttempt } from './attempt';
+import { clearScienceAttempt, loadScienceAttempt, redoScienceAttempt, scienceAttemptPersistence, scienceSelfScores, submitScienceAttempt } from './attempt';
 import { FilterBar } from './components/FilterBar';
 import { PaperSections, ReferenceBlock, ReferenceButton, SourceNote, goToScienceItem, useScienceSections } from './components/PaperParts';
 import { ResultSummary } from './components/ResultSummary';
 import { NO_FILTER, filterParams, filterSections, parseFilter, type ScienceFilter } from './filter';
 import { SelfScoreProvider } from '../exams/selfScores';
 import { hasNationalRates, pastPlace, setItems, type ScienceSet } from './sets';
+import { ScienceRetry } from './ScienceRetry';
 import { SolutionsProvider } from './solutions';
 import '../math/math.css';
 
-function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet; resumed: boolean; sourceTitle: string; onClear: () => void }) {
+function ActiveSession({ set, resumed, sourceTitle, redo, onClear }: { set: ScienceSet; resumed: boolean; sourceTitle: string; redo: Redo | null; onClear: () => void }) {
   const store = useAttemptStore();
   const submitted = useAttemptSelector((s) => s.submittedAt !== null);
   const mode = useAttemptSelector((s) => s.mode);
@@ -71,6 +75,7 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
     [store, set],
   );
   const what = set.kind === 'unit' ? '這個主題' : '這份卷子';
+  const clearWarning = useClearWarning(redo);
   return (
     <SolutionsProvider set={set}>
       <div className="space-y-6">
@@ -82,6 +87,8 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
             <ClearControl onClear={onClear} label="清除重來" />
           </p>
         )}
+        {/* 主題題組沒有開始畫面，上次的成績寫在這裡。 */}
+        {!submitted && set.kind === 'unit' && <LastScore paper={set.id} />}
         {!persisted && (
           <Alert tone="error" role="status">
             這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
@@ -99,12 +106,13 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
           extra={set.reference && <ReferenceButton reference={set.reference} />}
           sheetTop={set.reference && <ReferenceButton reference={set.reference} inSheet />}
         />
-        {submitted && (
+        {submitted && redo && (
           <ResultSummary
             set={set}
             headingRef={headingRef}
+            redo={redo}
             onJump={jump}
-            actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？清除後無法復原。`} />}
+            actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？${clearWarning}清除後無法復原。`} />}
           />
         )}
         <PastPaper paper={set.kind === 'paper' ? set.id : undefined} place={(key) => pastPlace(set.subject, key)} score={(answers) => scoreSciencePaper(set, answers).items} />
@@ -131,6 +139,13 @@ function ActiveSession({ set, resumed, sourceTitle, onClear }: { set: ScienceSet
       </div>
     </SolutionsProvider>
   );
+}
+
+/** 交卷後打開「只重寫錯的題」時換成那幾題。 */
+function SessionBody({ onRedo, ...props }: Omit<Parameters<typeof ActiveSession>[0], 'redo'> & { onRedo: (finished: Finished) => boolean }) {
+  const { set } = props;
+  const { redo, retry } = useRedo({ paper: set.id, source: set, grade: (answers) => scoreSciencePaper(set, answers), selfKey: scienceSelfScores.key(set.id), onRedo });
+  return retry ? <ScienceRetry set={set} {...retry} /> : <ActiveSession {...props} redo={redo} />;
 }
 
 /**
@@ -160,11 +175,17 @@ export function ScienceSession({
     const store = begin(mode, limitSec);
     switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
   };
-  const clear = () => {
-    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
-    const other = clearScienceAttempt(set.id, session.store?.getState().startedAt) ? null : loadScienceAttempt(set.id);
+  /** cleared：這裡的已經清掉。別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。 */
+  const restart = (cleared: boolean) => {
+    const other = cleared ? null : loadScienceAttempt(set.id);
     const store = other ? new AttemptStore(other, true, scienceAttemptPersistence) : direct ? begin('practice', null) : null;
     switchView(() => setSession((s) => ({ store, resumed: other !== null && hasProgress(other), round: s.round + 1 })));
+  };
+  const clear = () => restart(clearScienceAttempt(set.id, session.store?.getState()));
+  const redo = (finished: Finished): boolean => {
+    const result = session.store ? redoScienceAttempt(session.store.getState(), finished) : 'full';
+    if (result !== 'full') restart(result === 'cleared');
+    return result !== 'full';
   };
   return (
     <>
@@ -172,11 +193,12 @@ export function ScienceSession({
       {session.store ? (
         <AttemptContext value={session.store}>
           <SelfScoreProvider key={session.round} storage={scienceSelfScores} setId={set.id}>
-            <ActiveSession set={set} resumed={session.resumed} sourceTitle={sourceTitle} onClear={clear} />
+            <SessionBody set={set} resumed={session.resumed} sourceTitle={sourceTitle} onClear={clear} onRedo={redo} />
           </SelfScoreProvider>
         </AttemptContext>
       ) : (
         <div className="space-y-8">
+          <LastScore paper={set.id} />
           {setup?.(start)}
           <SourceNote title={sourceTitle} rates={rates} />
         </div>

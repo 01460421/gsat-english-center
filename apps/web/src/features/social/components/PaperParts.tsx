@@ -21,6 +21,7 @@ import { useCurrentItem } from '../../../lib/useCurrentItem';
 import { useAttemptSelector } from '../../exams/AttemptContext';
 import { compactHeaderCls, compactTitleCls, type AttemptBarSection } from '../../exams/components/AttemptBar';
 import { PaperHints } from '../../foundation/hints';
+import { EarlierAttempts, ResultHeading, type Redo } from '../../exams/redo/RedoParts';
 import { formatDuration } from '../../math/components/PaperToolbar';
 import type { SocialPaper } from '../data';
 import { LEVELS, LEVEL_LABELS, SUBJECT_SHORT_LABELS, type SocialFilter } from '../filter';
@@ -159,7 +160,7 @@ export function useSocialSections(sections: readonly SocialSection[]): { section
   return { sections: list, currentId: useCurrentItem(labels, socialItemAnchorId) ?? labels[0] ?? null };
 }
 
-export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPaper; headingRef: RefObject<HTMLHeadingElement | null>; actions: ReactNode }) {
+export function ResultSummary({ paper, headingRef, redo, actions }: { paper: SocialPaper; headingRef: RefObject<HTMLHeadingElement | null>; redo: Redo; actions: ReactNode }) {
   const answers = useAttemptSelector((s) => s.answers);
   const elapsed = useAttemptSelector((s) => s.elapsedSec);
   const limit = useAttemptSelector((s) => s.timeLimitSec);
@@ -169,9 +170,7 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
   return (
     <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
       <div className={resultCardCls}>
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
-        交卷結果
-      </h2>
+      <ResultHeading id={titleId} headingRef={headingRef} redo={redo} />
       {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
       <div className="mt-3 flex flex-wrap gap-x-12 gap-y-5">
         <div>
@@ -191,6 +190,7 @@ export function ResultSummary({ paper, headingRef, actions }: { paper: SocialPap
         </div>
       </div>
       </div>
+      <EarlierAttempts redo={redo} />
       <table className={`mt-6 max-w-md lg:max-w-none ${tableCls}`}>
         <caption className="sr-only">各分科單選題成績</caption>
         <thead>

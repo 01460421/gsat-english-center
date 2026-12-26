@@ -263,7 +263,7 @@ test.describe('首頁的下一步與各頁的學習進度', () => {
     const inline = page.getByRole('region', { name: '詞彙題題庫練習' });
     await expect(inline.getByRole('heading', { level: 2, name: '詞彙題・穩定基礎' })).toBeVisible();
     await expect(page).toHaveURL(/\/vocabulary\?tier=basic$/);
-    await expect(inline.getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeVisible();
+    await expect(inline.getByText('AI 出題，通過自動檢查，還沒有老師審查').first()).toBeVisible();
     await page.getByRole('button', { name: '交卷', exact: true }).click();
     await page.getByRole('button', { name: '確定交卷' }).click();
     await expect(page.getByRole('region', { name: '交卷結果' })).toBeVisible();
@@ -317,7 +317,7 @@ test.describe('題型頁：頁首下面就是題庫練習', () => {
       const offers = page.getByRole('list', { name: '題庫練習有什麼' });
       await expect(offers).toBeHidden();
       await page.getByText('題庫練習有什麼', { exact: true }).click();
-      await expect(offers).toContainText('AI 出題・已通過自動驗證・人工審核中');
+      await expect(offers).toContainText('AI 出題，通過自動檢查，還沒有老師審查');
       await page.waitForLoadState('networkidle');
       await expectFitsWidth(page, testInfo);
       expect(errors).toEqual([]);
@@ -333,7 +333,7 @@ test.describe('題型頁：頁首下面就是題庫練習', () => {
       await expect(page).toHaveURL(new RegExp(`${meta.path}\\?tier=basic$`));
       const region = page.getByRole('region', { name: `${meta.title}題庫練習` });
       await expect(region.getByRole('heading', { level: 2, name: `${meta.title}・穩定基礎` })).toBeVisible();
-      await expect(region.getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeVisible();
+      await expect(region.getByText('AI 出題，通過自動檢查，還沒有老師審查').first()).toBeVisible();
       if (meta.slug === 'reading') await expect(region.getByRole('img', { name: /^折線圖：/ })).toBeVisible();
       else await expect(region.getByRole('tab', { name: 'A' })).toBeVisible();
       // 在這裡先答一題，再從「全部題型」的題庫練習點同一格：作答頁接著做同一組（同一份練習紀錄與作答紀錄）。

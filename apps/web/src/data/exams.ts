@@ -495,6 +495,8 @@ export interface Exam {
   official_files: OfficialFile[];
   /** 題本的部分標題與說明；沒有記錄就省略。 */
   parts?: ExamPart[];
+  /** 有本站詳解的題數（/data/exams/solutions/{id}.json，features/exams/solutions.ts）；一題都沒有就沒有這個欄位。 */
+  site_solutions?: number;
   sections: ExamSection[];
 }
 

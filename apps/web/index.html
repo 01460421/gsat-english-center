@@ -15,13 +15,163 @@
       在第一次繪製前套用使用者選的主題，避免「先閃一下系統主題再跳成深色」。
       必須是同步的行內腳本（module 腳本會延後執行）。鍵名與 src/lib/theme.ts 的 THEME_STORAGE_KEY 相同。
       這裡只設 data-theme；上面兩個 theme-color 由 theme.ts 載入時同步（網址列晚一點變色不影響閱讀，邏輯只寫一份）。
-      之後若加上 Content-Security-Policy，要把這段腳本的 sha256 雜湊加進 script-src。
+      之後若加上 Content-Security-Policy，要把這兩段行內腳本的 sha256 雜湊加進 script-src。
     -->
     <script>
       try {
         var t = localStorage.getItem('gsat-theme');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
+    </script>
+    <!--
+      網站剛更新的那一刻打開，HTML 要的 /assets/ 檔可能已經（或還）不在，整頁會是空白。這裡在載入失敗時：
+        1. 顯示一段中文說明和「重新整理」；
+        2. 自動重新載入，每個分頁最多一次（記在 sessionStorage；不能記就不自動）。沒有網路、連不到網站、這一頁的考卷在計時、
+           或模擬考還在倒數時都不自動，由學生按。
+      瀏覽器可能把「找不到檔案」也快取起來，所以重新載入前先向伺服器重新要一次那些檔。
+      要排在建置時插進來的 <script type="module"> 前面；換頁才下載的程式失敗時也用這一份（src/lib/recover.ts）。
+      驗證：tests/recover.spec.ts。
+    -->
+    <script>
+      (function () {
+        var FLAG = 'gsat-auto-reload';
+        var busy = false;
+
+        function read(key) {
+          try {
+            return JSON.parse(localStorage.getItem(key)) || {};
+          } catch (e) {
+            return {};
+          }
+        }
+        /** 這一頁是考試模式、還沒交卷的考卷，或有模擬考還在倒數。鍵與欄位見 features/exams/attempt.ts、features/mock/storage.ts。 */
+        function paperRunning() {
+          var here = location.pathname.split('/')[2];
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var key = localStorage.key(i) || '';
+            var paper = /^gsat-(?:exam|math|science|social|chinese)-attempt:v1:(.+)$/.exec(key);
+            if (paper && paper[1] === here) {
+              var a = read(key);
+              if (a.mode === 'exam' && a.submittedAt === null) return true;
+            }
+            if (key.indexOf('gsat-mock:v1:active:') === 0) {
+              var m = read('gsat-mock:v1:attempt:' + localStorage.getItem(key));
+              if (m.status === 'in_progress' && Date.parse(m.deadlineAt) > Date.now()) return true;
+            }
+          }
+          return false;
+        }
+        function mayReload() {
+          try {
+            return navigator.onLine && !sessionStorage.getItem(FLAG) && !paperRunning();
+          } catch (e) {
+            return false;
+          }
+        }
+        /** 向伺服器重新要這一頁和載入失敗的檔。done(true)：連得到網站。 */
+        function refresh(urls, done) {
+          var timer = setTimeout(finish, 8000, false);
+          function finish(ok) {
+            clearTimeout(timer);
+            if (done) done(ok);
+            done = null;
+          }
+          /** 內容要收完，瀏覽器才會存起來。 */
+          function get(url, cache) {
+            return fetch(url, { cache: cache }).then(function (r) {
+              return r.arrayBuffer().then(function () { return r.ok; });
+            });
+          }
+          Promise.all(
+            [get(location.href, 'reload')].concat(
+              urls.map(function (url) {
+                return get(url, 'default').then(function (ok) { return ok || get(url, 'reload'); });
+              }),
+            ),
+          ).then(
+            function (all) {
+              finish(all[0]);
+            },
+            function () {
+              finish(false);
+            },
+          );
+        }
+
+        window.gsatReload = {
+          /** 自動重新載入；不該自動的時候什麼都不做。 */
+          auto: function (urls) {
+            if (busy || !mayReload()) return;
+            busy = true;
+            refresh(urls, function (ok) {
+              busy = false;
+              if (!ok || !mayReload()) return;
+              sessionStorage.setItem(FLAG, '1');
+              location.reload();
+            });
+          },
+          /** 學生按了「重新整理」。 */
+          now: function (urls) {
+            refresh(urls, function () {
+              location.reload();
+            });
+          },
+        };
+
+        function add(parent, tag, text, css) {
+          var el = document.createElement(tag);
+          el.textContent = text;
+          el.style.cssText = css;
+          return parent.appendChild(el);
+        }
+        function explain(urls) {
+          var root = document.getElementById('root');
+          if (!root) return document.addEventListener('DOMContentLoaded', function () { explain(urls); });
+          if (root.firstChild) return;
+          var running = false;
+          try {
+            running = paperRunning();
+          } catch (e) {}
+          var offline = !navigator.onLine;
+          var box = add(root, 'main', '', 'max-width:32rem;margin:0 auto;padding:3rem 1.25rem;line-height:1.7;font-family:system-ui,sans-serif');
+          add(box, 'h1', offline ? '現在沒有網路' : '網站沒有載入成功', 'margin:0;font-size:1.5rem;font-weight:700');
+          add(
+            box,
+            'p',
+            offline
+              ? '這台裝置上做過的還在。連上網路後再試一次。'
+              : running
+                ? '可能是網站剛更新，或網路不穩。你有計時中的考卷，所以沒有自動重新整理；存在這台裝置的作答還在，模擬考的時間會繼續走。請按下面的按鈕接著寫。'
+                : '可能是網站剛更新，或網路不穩。這台裝置上做過的還在。請重新整理頁面再試一次。',
+            'margin:.5rem 0 1rem',
+          );
+          var button = add(box, 'button', offline ? '再試一次' : '重新整理', 'min-height:2.75rem;padding:.5rem 1.25rem;border:2px solid currentColor;border-radius:.5rem;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer');
+          var status = add(box, 'p', '', 'margin:.5rem 0 0');
+          button.type = 'button';
+          status.setAttribute('role', 'status');
+          button.onclick = function () {
+            status.textContent = navigator.onLine ? '重新整理中…' : '還是沒有網路。';
+            if (navigator.onLine) window.gsatReload.now(urls);
+          };
+        }
+
+        // 檔案載入失敗的 error 事件不會往上傳，要在擷取階段聽。畫面已經出來之後的失敗由 App 自己處理。
+        window.addEventListener(
+          'error',
+          function (e) {
+            var el = e.target;
+            var root = document.getElementById('root');
+            var script = el && el.tagName === 'SCRIPT' && el.type === 'module';
+            if ((!script && !(el && el.tagName === 'LINK' && el.rel === 'stylesheet')) || (root && root.firstChild)) return;
+            var files = document.querySelectorAll('script[type="module"][src], link[rel="modulepreload"], link[rel="stylesheet"]');
+            var urls = Array.prototype.map.call(files, function (f) { return f.src || f.href; });
+            // 只有樣式表失敗時 App 還會起來，不另外寫說明。
+            if (script) explain(urls);
+            window.gsatReload.auto(urls);
+          },
+          true,
+        );
+      })();
     </script>
   </head>
   <body>

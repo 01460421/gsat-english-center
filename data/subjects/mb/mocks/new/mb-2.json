@@ -1,0 +1,122 @@
+{
+ "schema": "gsat-mock-src/v1",
+ "paper": "mb-2",
+ "groups": [
+  {
+   "key": "n01",
+   "tier": "advanced",
+   "stem": "（假設情境）海岸線為東西向的直線，岸上有甲、乙兩個觀測站，乙站在甲站的正東方 $15$ 公里處。某時刻，甲站測得一艘船在北偏東 $30^\\circ$、距離 $7$ 公里的 $P$ 點，此船正朝**正東方**直線航行，如圖所示。圖中 $A$、$B$ 分別代表甲站、乙站。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/mocks/mb-2-n01-1.svg",
+     "alt": "俯視圖：東西向海岸線上 A 在左、B 在右，相距 15 公里；P 在 A 的北偏東 30 度方向、距離 7 公里，由 P 有一個向東的箭頭。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "unit": "mb/trig_periodic",
+     "stem": "試問船在 $P$ 點時與乙站的距離為多少公里？（單選題）",
+     "options": {
+      "1": "$8$",
+      "2": "$\\sqrt{274-105\\sqrt3}$",
+      "3": "$13$",
+      "4": "$\\sqrt{274}$",
+      "5": "$\\sqrt{379}$"
+     },
+     "option_notes": {
+      "1": "把 $15$ 與 $7$ 直接相減；$P$ 不在兩站的連線上。",
+      "2": "把北偏東 $30^\\circ$ 當成 $\\overline{AP}$ 與海岸線的夾角。方位角是從正北量起，$\\angle PAB$ 應為 $60^\\circ$。",
+      "3": "正確：$\\angle PAB=60^\\circ$，$225+49-105=169$，距離為 $13$。",
+      "4": "把 $\\angle PAB$ 當成直角，只用商高定理。",
+      "5": "餘弦定理的減號寫成加號。"
+     },
+     "answer": "3",
+     "skills": [
+      "tri_law",
+      "survey"
+     ],
+     "est_p": 0.57,
+     "steps": [
+      "北偏東 $30^\\circ$ 是從正北往東轉 $30^\\circ$，所以 $\\angle PAB=90^\\circ-30^\\circ=60^\\circ$。",
+      "$\\overline{PB}^2=15^2+7^2-2\\times15\\times7\\cos60^\\circ=225+49-105=169$。",
+      "$\\overline{PB}=13$ 公里。"
+     ],
+     "hints": [
+      "「北偏東」的角度是從哪個方向量起？",
+      "先求 $\\angle PAB$，再用兩邊夾一角的公式。",
+      "$\\angle PAB$ 與北偏東的角度合起來是直角；求出後代入餘弦定理。"
+     ],
+     "mistake": "把方位角直接當成三角形的內角，用 $30^\\circ$ 去算。",
+     "check": "設 $A(0,0)$、$B(15,0)$、$P(3.5,\\,3.5\\sqrt3)$，$\\overline{PB}^2=11.5^2+36.75=169$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "unit": "mb/trig_periodic",
+     "stem": "乙站的雷達可以偵測到與乙站距離不超過 $7$ 公里的船。若船保持航向，試求（1）航線與海岸線的距離；（2）船從 $P$ 點出發後，航行多少公里會開始被乙站偵測到，以及能被持續偵測的航程長度。（非選擇題，6 分）",
+     "model_answer": "（1）航線與海岸線平行，距離為 $7\\sin60^\\circ=\\frac{7\\sqrt3}2$ 公里。（2）設乙站正北方、航線上的點為 $H$，則 $\\overline{BH}=\\frac{7\\sqrt3}2$。航線上與乙站距離恰為 $7$ 公里的點到 $H$ 的距離為 $\\sqrt{7^2-\\left(\\frac{7\\sqrt3}2\\right)^2}=\\sqrt{49-\\frac{147}4}=\\frac72$。$P$ 在甲站東方 $7\\cos60^\\circ=\\frac72$ 公里處，所以 $\\overline{PH}=15-\\frac72=\\frac{23}2$ 公里。船開始被偵測到時，航行了 $\\frac{23}2-\\frac72=8$ 公里；能被偵測的航程在 $H$ 的左右各 $\\frac72$ 公里，共 $7$ 公里。",
+     "self_check": [
+      "航線與海岸線的距離為 $\\frac{7\\sqrt3}2$ 公里",
+      "求出 $P$ 到乙站正北方的航程 $\\frac{23}2$ 公里（或寫出等價的坐標）",
+      "用商高定理求出偵測範圍的半段 $\\frac72$ 公里",
+      "航行 $8$ 公里後開始被偵測到",
+      "能被偵測的航程為 $7$ 公里"
+     ],
+     "skills": [
+      "right_tri",
+      "survey",
+      "special_angle"
+     ],
+     "est_p": 0.44,
+     "steps": [
+      "航線到海岸線的距離是 $7\\sin60^\\circ=\\frac{7\\sqrt3}2$。",
+      "乙站正北方的 $H$ 點與 $P$ 相距 $15-\\frac72=\\frac{23}2$。",
+      "偵測圓在航線上截出的半段為 $\\sqrt{49-\\frac{147}4}=\\frac72$。",
+      "開始被偵測：$\\frac{23}2-\\frac72=8$ 公里；航程長 $2\\times\\frac72=7$ 公里。"
+     ],
+     "hints": [
+      "船向正東走，與海岸線的距離會不會改變？",
+      "從乙站向航線作垂線，左右兩邊是全等的直角三角形。",
+      "先用 $\\overline{AP}=7$ 與 $60^\\circ$ 求出 $P$ 往北、往東各多少公里。"
+     ],
+     "mistake": "以為從 $P$ 到乙站正北方就是開始被偵測的位置，忘記還沒到正北方時距離就已經等於 $7$ 公里。",
+     "check": "用坐標：航線上的點 $(3.5+s,\\,3.5\\sqrt3)$ 到 $(15,0)$ 的距離不超過 $7$，解得 $8\\le s\\le15$。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "unit": "mb/trig_periodic",
+     "stem": "設船開始被乙站偵測到時的位置為 $Q$。試求 $\\cos\\angle PAQ$ 與 $\\sin\\angle PAQ$ 的值，並求 $P$ 點到直線 $AQ$ 的距離。（非選擇題，6 分）",
+     "model_answer": "由第 2 題，$\\overline{PQ}=8$，$\\overline{AP}=7$。$\\overline{PQ}$ 與海岸線平行，$\\angle APQ=180^\\circ-60^\\circ=120^\\circ$，所以 $\\overline{AQ}^2=49+64-2\\times7\\times8\\cos120^\\circ=169$，$\\overline{AQ}=13$。於是 $\\cos\\angle PAQ=\\frac{7^2+13^2-8^2}{2\\times7\\times13}=\\frac{154}{182}=\\frac{11}{13}$，$\\sin\\angle PAQ=\\sqrt{1-\\frac{121}{169}}=\\frac{4\\sqrt3}{13}$。$P$ 到直線 $AQ$ 的距離為 $\\overline{AP}\\sin\\angle PAQ=7\\times\\frac{4\\sqrt3}{13}=\\frac{28\\sqrt3}{13}$ 公里。",
+     "self_check": [
+      "求出 $\\overline{AQ}=13$ 公里，並寫出理由（例如 $\\angle APQ=120^\\circ$ 或坐標）",
+      "$\\cos\\angle PAQ=\\frac{11}{13}$",
+      "$\\sin\\angle PAQ=\\frac{4\\sqrt3}{13}$",
+      "距離為 $\\frac{28\\sqrt3}{13}$ 公里"
+     ],
+     "skills": [
+      "tri_law",
+      "identity_compare"
+     ],
+     "est_p": 0.4,
+     "steps": [
+      "$\\angle APQ=120^\\circ$，$\\overline{AQ}^2=49+64+56=169$。",
+      "$\\cos\\angle PAQ=\\frac{49+169-64}{2\\times7\\times13}=\\frac{11}{13}$。",
+      "$\\sin\\angle PAQ=\\frac{\\sqrt{48}}{13}=\\frac{4\\sqrt3}{13}$。",
+      "距離 $=7\\sin\\angle PAQ=\\frac{28\\sqrt3}{13}$。"
+     ],
+     "hints": [
+      "先弄清楚 $\\triangle APQ$ 已經知道哪些邊和角。",
+      "知道三邊就能用餘弦定理求角；點到直線的距離是直角三角形的對邊。",
+      "因為 $\\overline{PQ}$ 平行海岸線，先由 $\\angle PAB$ 求出 $\\angle APQ$，再求 $\\overline{AQ}$。"
+     ],
+     "mistake": "把 $\\angle APQ$ 當成 $60^\\circ$。它和 $\\angle PAB$ 是同側內角，互補而不是相等。",
+     "check": "用面積檢查：$\\triangle APQ=\\frac12\\times8\\times\\frac{7\\sqrt3}2=14\\sqrt3$，又等於 $\\frac12\\times13\\times\\frac{28\\sqrt3}{13}=14\\sqrt3$。"
+    }
+   ]
+  }
+ ]
+}

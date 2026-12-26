@@ -45,17 +45,17 @@ export interface VocabHandoutLayoutOptions {
   duplex: boolean;
 }
 
-/** 一句例句（英文句已切成「一般文字／目標字」片段）與兩個 Tatoeba 標示。 */
+/** 一句例句（英文句已切成「一般文字／目標字」片段）與出處標示。本站寫的例句只有一個標示，沒有連結。 */
 export interface HandoutExample {
   parts: { text: string; target: boolean }[];
   zh: string;
-  /** 「Tatoeba #315866 by CK」。 */
+  /** 「Tatoeba #315866 by CK」，或本站例句的「本站例句（AI 撰寫）」（url 是 null）。 */
   attribution: string;
-  url: string;
-  /** 「中文 Tatoeba #2411906 by User5120」。 */
-  zhAttribution: string;
-  zhUrl: string;
-  /** 中文經轉換為台灣繁體（要另外標示）。 */
+  url: string | null;
+  /** 「中文 Tatoeba #2411906 by User5120」；本站例句是 null。 */
+  zhAttribution: string | null;
+  zhUrl: string | null;
+  /** 中文經轉換或修正（要另外標示）。 */
   zhConverted: boolean;
 }
 
@@ -129,9 +129,9 @@ export interface ClozeItem {
   zh: string;
   /** 「Tatoeba #49532 by CK」（題目上不加連結：點了就看得到原句）。 */
   enAttribution: string;
-  enUrl: string;
-  zhAttribution: string;
-  zhUrl: string;
+  enUrl: string | null;
+  zhAttribution: string | null;
+  zhUrl: string | null;
   zhConverted: boolean;
 }
 
@@ -192,9 +192,10 @@ export interface VocabHandoutPdfData {
   skipped: HandoutSkipped[];
   /**
    * 出處字串（來自 src/data/vocab.ts 的 VOCAB_CREDITS，照抄不改寫）。wordnet 只在印了同詞族或同義詞時有值；
-   * wordnetIpa 是印出來的音標裡取自 Open English WordNet（CC BY 4.0）的字（其他音標來自 ECDICT），沒有是空陣列。
+   * wordnetIpa 是印出來的音標裡取自 Open English WordNet（CC BY 4.0）的字（其他音標來自 ECDICT 或本站），沒有是空陣列。
+   * tatoeba、siteExamples：這份講義（條目例句或句意填空）用到 Tatoeba 的句子、本站寫的例句。
    */
-  credits: { wordlist: string; ecdict: string; wordnet: string | null; wordnetIpa: string[]; tatoeba: boolean };
+  credits: { wordlist: string; ecdict: string; wordnet: string | null; wordnetIpa: string[]; tatoeba: boolean; siteExamples: boolean };
 }
 
 export interface RenderVocabHandoutPdfOptions {

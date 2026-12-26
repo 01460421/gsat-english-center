@@ -14,6 +14,7 @@ import { StickyBar } from '../../components/desktop/StickyBar';
 import { SECTION_TYPE_LABELS, examShortName, type ExamSummary, type SectionType } from '../../data/exams';
 import { attemptProgress, type AttemptProgress } from './attempt';
 import { isNewSystem } from './labels';
+import { RowStatus } from './redo/RedoParts';
 import { formatPoints } from './scoring';
 import { badgeCls } from '../../components/ui/Badge';
 import { ProgressBar } from '../../components/ui/ProgressBar';
@@ -148,7 +149,7 @@ const COLUMNS: Column<Row>[] = [
     id: 'progress',
     header: '我的進度',
     sortValue: (r) => progressSortValue(r.progress, r.exam.question_count),
-    cell: (r) => <ProgressCell exam={r.exam} progress={r.progress} />,
+    cell: (r) => <RowStatus paper={r.exam.id} submitted={r.progress?.status === 'submitted'} align="start"><ProgressCell exam={r.exam} progress={r.progress} /></RowStatus>,
     className: 'w-52',
   },
 ];

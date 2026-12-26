@@ -1,0 +1,682 @@
+{
+ "schema": "gsat-mock-blueprints/v1",
+ "subjects": {
+  "ma": {
+   "name": "學測數學A",
+   "time_minutes": 100,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 5 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 30,
+     "bank": { "S": 6 },
+     "new": {},
+     "item_points": {
+      "S": [5]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 5 分；答錯 1 個選項得 3 分；答錯 2 個得 1 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 30,
+     "bank": { "M": 6 },
+     "new": {},
+     "item_points": {
+      "M": [5]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "三、選填題",
+     "instructions": "每題 5 分。每一格填 0–9 的一個數字、「−」或「±」，整題每一格都對才給分。",
+     "points_total": 25,
+     "bank": { "F": 5 },
+     "new": {},
+     "item_points": {
+      "F": [5]
+     }
+    },
+    {
+     "id": "s4",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 1 個題組，配分寫在題號旁。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 15,
+     "bank": {},
+     "new": { "CCS": 1 },
+     "item_points": {
+      "S": [3],
+      "C": [6]
+     }
+    }
+   ],
+   "mix": [0.19, 0.54, 0.27],
+   "mix_measured": true,
+   "min_figures": 1,
+   "units": {
+    "ma/trig": [10, 16.2, 22],
+    "ma/matrix_system": [5, 11.0, 15],
+    "ma/poly_func": [5, 9.0, 10],
+    "ma/exp_log": [5, 9.0, 10],
+    "ma/space_vector": [5, 8.8, 15],
+    "ma/probability": [5, 8.0, 10],
+    "ma/line_ineq": [0, 7.2, 15],
+    "ma/plane_line": [0, 7.2, 11],
+    "ma/vector_plane": [5, 6.0, 10],
+    "ma/statistics": [5, 5.0, 5],
+    "ma/logic_count": [5, 5.0, 5],
+    "ma/sequence": [0, 3.0, 5],
+    "ma/circle": [0, 2.6, 5],
+    "ma/numbers": [0, 2.0, 5]
+   }
+  },
+  "mb": {
+   "name": "學測數學B",
+   "time_minutes": 100,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 5 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 35,
+     "bank": { "S": 7 },
+     "new": {},
+     "item_points": {
+      "S": [5]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 5 分；答錯 1 個選項得 3 分；答錯 2 個得 1 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 25,
+     "bank": { "M": 5 },
+     "new": {},
+     "item_points": {
+      "M": [5]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "三、選填題",
+     "instructions": "每題 5 分。每一格填 0–9 的一個數字、「−」或「±」，整題每一格都對才給分。",
+     "points_total": 25,
+     "bank": { "F": 5 },
+     "new": {},
+     "item_points": {
+      "F": [5]
+     }
+    },
+    {
+     "id": "s4",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 1 個題組，配分寫在題號旁。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 15,
+     "bank": {},
+     "new": { "CCS": 1 },
+     "item_points": {
+      "S": [3],
+      "C": [6]
+     }
+    }
+   ],
+   "mix": [0.16, 0.57, 0.27],
+   "mix_measured": true,
+   "min_figures": 1,
+   "units": {
+    "mb/trig_periodic": [15, 19.4, 25],
+    "ma/statistics": [5, 10.0, 15],
+    "ma/poly_func": [10, 10.0, 10],
+    "ma/probability": [5, 9.0, 10],
+    "ma/exp_log": [5, 8.6, 10],
+    "ma/line_ineq": [5, 8.2, 14],
+    "mb/vector_ratio": [5, 7.8, 10],
+    "ma/numbers": [0, 7.0, 10],
+    "ma/logic_count": [5, 7.0, 10],
+    "mb/matrix_table": [5, 5.0, 5],
+    "ma/sequence": [0, 4.0, 10],
+    "mb/conics_view": [0, 3.0, 5],
+    "ma/circle": [0, 1.0, 5]
+   }
+  },
+  "mj": {
+   "name": "分科數學甲",
+   "time_minutes": 80,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 6 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 18,
+     "bank": { "S": 3 },
+     "new": {},
+     "item_points": {
+      "S": [6]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 8 分；答錯 1 個選項得 4.8 分；答錯 2 個得 1.6 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 40,
+     "bank": { "M": 5 },
+     "new": {},
+     "item_points": {
+      "M": [8]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "三、選填題",
+     "instructions": "每題 6 分。每一格填 0–9 的一個數字、「−」或「±」，整題每一格都對才給分。",
+     "points_total": 18,
+     "bank": { "F": 3 },
+     "new": {},
+     "item_points": {
+      "F": [6]
+     }
+    },
+    {
+     "id": "s4",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 2 個題組，配分寫在題號旁。選填題每一格都對才給分。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 24,
+     "bank": {},
+     "new": {
+      "groups": 2,
+      "items": 6,
+      "sizes": [3, 3],
+      "types": { "F": 1, "C": 5 }
+     },
+     "item_points": {
+      "F": [2],
+      "C": [2, 4, 4, 6, 6]
+     }
+    }
+   ],
+   "mix": [0.25, 0.52, 0.23],
+   "mix_measured": true,
+   "min_figures": 0,
+   "units": {
+    "mj/synthesis": [48, 54.0, 60],
+    "mj/complex": [6, 10.8, 16],
+    "mj/conics": [6, 8.0, 12],
+    "mj/derivative_use": [0, 4.8, 8],
+    "mj/binomial_geometric": [0, 4.8, 8],
+    "mj/derivative": [0, 4.4, 14],
+    "mj/integral": [0, 4.0, 6],
+    "mj/integral_use": [0, 3.6, 6],
+    "mj/random_variable": [0, 2.8, 8],
+    "mj/limit_function": [0, 2.8, 8]
+   }
+  },
+  "my": {
+   "name": "分科數學乙",
+   "time_minutes": 80,
+   "full_score": 100,
+   "years": [114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 5 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 30,
+     "bank": { "S": 6 },
+     "new": {},
+     "item_points": {
+      "S": [5]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 8 分；答錯 1 個選項得 4.8 分；答錯 2 個得 1.6 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 24,
+     "bank": { "M": 3 },
+     "new": {},
+     "item_points": {
+      "M": [8]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "三、選填題",
+     "instructions": "每題 6 分。每一格填 0–9 的一個數字、「−」或「±」，整題每一格都對才給分。",
+     "points_total": 18,
+     "bank": { "F": 3 },
+     "new": {},
+     "item_points": {
+      "F": [6]
+     }
+    },
+    {
+     "id": "s4",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 2 個題組，配分寫在題號旁。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 28,
+     "bank": {},
+     "new": {
+      "groups": 2,
+      "items": 6,
+      "sizes": [3, 3],
+      "types": { "S": 2, "C": 4 }
+     },
+     "item_points": {
+      "S": [3],
+      "C": [4, 6, 6, 6]
+     }
+    }
+   ],
+   "mix": [0.36, 0.6, 0.04],
+   "mix_measured": true,
+   "min_figures": 0,
+   "units": {
+    "my/synthesis": [61, 66.0, 71],
+    "my/linear_program": [6, 10.5, 15],
+    "my/complex_poly": [5, 5.5, 6],
+    "my/poly_integral": [4, 4.5, 5],
+    "my/poly_derivative": [0, 4.5, 9],
+    "my/binomial": [0, 4.0, 8],
+    "my/random_variable": [0, 2.5, 5],
+    "my/limit_series": [0, 2.5, 5]
+   }
+  },
+  "ph": {
+   "name": "分科物理",
+   "time_minutes": 80,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 3 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 36,
+     "bank": { "S": 12 },
+     "new": {},
+     "item_points": {
+      "S": [3]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 5 分；答錯 1 個選項得 3 分；答錯 2 個得 1 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 30,
+     "bank": { "M": 6 },
+     "new": {},
+     "item_points": {
+      "M": [5]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 3 個題組，配分寫在題號旁。多選題各選項獨立判定，照答對的選項數給部分分數。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 34,
+     "bank": { "CS": 1 },
+     "new": { "CCM": 2 },
+     "item_points": {
+      "S": [3],
+      "M": [5],
+      "C": [4, 4, 4, 4, 5]
+     }
+    }
+   ],
+   "mix": [0.3, 0.5, 0.2],
+   "mix_measured": false,
+   "min_figures": 5,
+   "units": {
+    "ph/modern": [14, 18.2, 24],
+    "ph/magnetism_induction": [8, 13.4, 18],
+    "ph/optics": [5, 12.6, 23],
+    "ph/kinematics": [3, 7.2, 12],
+    "ph/energy": [0, 7.0, 11],
+    "ph/electrostatics": [0, 6.6, 14],
+    "ph/gravitation": [3, 6.4, 10],
+    "ph/newton": [0, 6.2, 11],
+    "ph/thermal_gas": [3, 6.0, 11],
+    "ph/waves": [0, 4.6, 12],
+    "ph/circuits": [0, 4.2, 16],
+    "ph/momentum": [0, 3.6, 10],
+    "ph/lab": [0, 2.6, 6],
+    "ph/statics": [0, 1.4, 7]
+   }
+  },
+  "ch": {
+   "name": "分科化學",
+   "time_minutes": 80,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 4 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 28,
+     "bank": { "S": 5, "SS": 1 },
+     "new": {},
+     "item_points": {
+      "S": [4]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 4 分；答錯 1 個選項得 2.4 分；答錯 2 個得 0.8 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 48,
+     "bank": { "M": 12 },
+     "new": {},
+     "item_points": {
+      "M": [4]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 4 個題組，每題 2 分。多選題各選項獨立判定，照答對的選項數給部分分數。短答題寫最後的答案；非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+     "points_total": 24,
+     "bank": { "MSs": 1 },
+     "new": {
+      "groups": 3,
+      "items": 9,
+      "sizes": [3, 3, 3],
+      "types": { "M|S": 1, "C|s": 8 }
+     },
+     "item_points": {
+      "M|S": [2],
+      "C|s": [2]
+     }
+    }
+   ],
+   "mix": [0.3, 0.5, 0.2],
+   "mix_measured": false,
+   "min_figures": 5,
+   "units": {
+    "ch/organic": [8, 15.2, 22],
+    "ch/stoich_solution": [8, 12.8, 20],
+    "ch/bond_structure": [8, 9.6, 12],
+    "ch/kinetics": [4, 9.2, 14],
+    "ch/equilibrium": [4, 9.2, 18],
+    "ch/redox_electro": [4, 8.8, 14],
+    "ch/acid_base": [4, 8.4, 12],
+    "ch/atom_periodic": [4, 6.4, 8],
+    "ch/gas": [0, 6.0, 12],
+    "ch/polymer_bio": [0, 6.0, 12],
+    "ch/thermochem": [0, 3.2, 8],
+    "ch/lab": [0, 2.8, 4],
+    "ch/elements_complex": [0, 2.4, 8]
+   }
+  },
+  "bi": {
+   "name": "分科生物",
+   "time_minutes": 80,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、選擇題",
+     "instructions": "每題 2 分，題號旁寫明單選或多選。單選題答錯或沒有作答得 0 分。多選題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 2 分；答錯 1 個選項得 1.2 分；答錯 2 個得 0.4 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 38,
+     "bank": { "S": 11, "M": 6, "MS": 1 },
+     "new": {},
+     "item_points": {
+      "M|S": [2]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、閱讀題",
+     "instructions": "每題 2 分，先讀題組的資料再作答，題號旁寫明單選或多選。多選題各選項獨立判定，照答對的選項數給部分分數。",
+     "points_total": 18,
+     "bank": { "MSS": 3 },
+     "new": {},
+     "item_points": {
+      "M|S": [2]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "三、實驗題",
+     "instructions": "每題 2 分，題號旁寫明單選或多選。多選題各選項獨立判定，照答對的選項數給部分分數。",
+     "points_total": 14,
+     "bank": { "S": 3, "M": 2, "SS": 1 },
+     "new": {},
+     "item_points": {
+      "M|S": [2]
+     }
+    },
+    {
+     "id": "s4",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 6 個題組，配分寫在題號旁。多選題各選項獨立判定，照答對的選項數給部分分數。短答題寫最後的答案；非選擇題要寫出理由，交卷後對照本站解答自己評分。",
+     "points_total": 30,
+     "bank": { "CMS": 1 },
+     "new": {
+      "groups": 5,
+      "items": 11,
+      "sizes": [2, 2, 2, 2, 3],
+      "types": { "C|s": 11 }
+     },
+     "item_points": {
+      "M|S": [2],
+      "C|s": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4]
+     }
+    }
+   ],
+   "mix": [0.3, 0.5, 0.2],
+   "mix_measured": false,
+   "min_figures": 5,
+   "units": {
+    "bi/plant_transport": [12, 14.8, 18],
+    "bi/gene_expression": [10, 14.0, 20],
+    "bi/nervous": [8, 12.8, 16],
+    "bi/evolution_diversity": [8, 11.2, 14],
+    "bi/ecology": [6, 11.2, 18],
+    "bi/digestion_excretion": [4, 7.2, 10],
+    "bi/cell_transport": [4, 5.2, 8],
+    "bi/enzyme_metabolism": [2, 4.8, 8],
+    "bi/genetics": [0, 4.4, 10],
+    "bi/lab": [0, 4.4, 10],
+    "bi/immunity": [2, 3.6, 6],
+    "bi/circulation_respiration": [0, 2.4, 4],
+    "bi/cell_division": [0, 2.4, 6],
+    "bi/endocrine_reproduction": [0, 1.6, 6]
+   }
+  },
+  "ns": {
+   "name": "學測自然",
+   "time_minutes": 110,
+   "full_score": 128,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "第壹部分、選擇題",
+     "instructions": "每題 2 分，題號旁寫明單選或多選。單選題答錯或沒有作答得 0 分。多選題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 2 分；答錯 1 個選項得 1.2 分；答錯 2 個得 0.4 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 72,
+     "bank": { "S": 13, "M": 13, "MS": 5 },
+     "new": {},
+     "item_points": {
+      "M|S": [2]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 6 個題組，選擇題每題 2 分，非選擇題每題 4 分。多選題各選項獨立判定，照答對的選項數給部分分數。非選擇題要寫出理由或計算過程；交卷後對照本站解答自己評分。",
+     "points_total": 56,
+     "bank": { "CMM|CMS|CSS": 4 },
+     "new": {
+      "groups": 2,
+      "items": 8,
+      "sizes": [4, 4],
+      "types": { "M|S": 4, "C": 4 }
+     },
+     "item_points": {
+      "M|S": [2],
+      "C": [4]
+     }
+    }
+   ],
+   "mix": [0.41, 0.57, 0.02],
+   "mix_measured": true,
+   "min_figures": 9,
+   "units": {
+    "ns/bio_evolution_diversity": [10, 13.6, 18],
+    "ns/bio_genetics": [6, 12.0, 18],
+    "ns/earth_history_change": [2, 10.0, 18],
+    "ns/chem_formula_stoich": [4, 9.2, 12],
+    "ns/earth_space": [4, 8.4, 10],
+    "ns/chem_reaction": [6, 7.6, 10],
+    "ns/phy_quantum_matter": [4, 7.6, 12],
+    "ns/phy_energy": [4, 7.2, 16],
+    "ns/chem_energy_organic": [4, 6.8, 12],
+    "ns/earth_atmosphere": [4, 6.4, 10],
+    "ns/phy_em": [2, 6.4, 8],
+    "ns/bio_cell_energy": [2, 5.6, 14],
+    "ns/earth_ocean": [4, 5.6, 8],
+    "ns/phy_wave_light": [2, 4.8, 8],
+    "ns/chem_matter_atom": [2, 4.8, 8],
+    "ns/phy_motion_force": [2, 3.6, 6],
+    "ns/inquiry": [0, 2.8, 6],
+    "ns/chem_bond_periodic": [0, 2.4, 6],
+    "ns/earth_solid": [0, 2.4, 4]
+   }
+  },
+  "so": {
+   "name": "學測社會",
+   "time_minutes": 110,
+   "full_score": 144,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "第壹部分、選擇題",
+     "instructions": "每題 2 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 76,
+     "bank": { "S": 25, "SS": 5, "SSS": 1 },
+     "new": {},
+     "item_points": {
+      "S": [2]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 11 個題組，選擇題每題 2 分，非選擇題的配分寫在題號旁。非選擇題要照題目的要求寫出依據；交卷後對照本站解答自己評分。",
+     "points_total": 68,
+     "bank": { "CS": 7, "CSS": 3, "CSSS": 1 },
+     "new": {},
+     "item_points": {
+      "S": [2],
+      "C": [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4]
+     }
+    }
+   ],
+   "mix": [0.44, 0.49, 0.07],
+   "mix_measured": true,
+   "min_figures": 8,
+   "units": {
+    "so/geo01": [2, 10.0, 15],
+    "so/civ01": [5, 7.6, 11],
+    "so/geo02": [6, 7.4, 9],
+    "so/his04": [4, 7.2, 11],
+    "so/his06": [2, 7.0, 13],
+    "so/civ04": [2, 6.2, 11],
+    "so/his09": [2, 6.0, 8],
+    "so/geo03": [0, 5.8, 9],
+    "so/civ05": [4, 5.8, 7],
+    "so/geo05": [2, 5.6, 12],
+    "so/his03": [4, 5.4, 10],
+    "so/his02": [2, 5.4, 8],
+    "so/his07": [3, 5.0, 6],
+    "so/civ02": [2, 4.8, 7],
+    "so/geo10": [2, 4.8, 10],
+    "so/civ08": [2, 4.6, 9],
+    "so/geo06": [2, 4.2, 7],
+    "so/geo04": [2, 4.0, 8],
+    "so/his01": [0, 4.0, 8],
+    "so/civ06": [2, 4.0, 5],
+    "so/civ03": [2, 4.0, 7],
+    "so/civ07": [2, 3.8, 5],
+    "so/his05": [2, 3.6, 8],
+    "so/civ09": [2, 3.6, 6],
+    "so/his10": [2, 3.6, 6],
+    "so/geo08": [2, 2.8, 5],
+    "so/his08": [0, 2.8, 4],
+    "so/civ10": [0, 2.6, 5],
+    "so/geo09": [0, 2.4, 6]
+   }
+  },
+  "zh": {
+   "name": "學測國綜",
+   "time_minutes": 90,
+   "full_score": 100,
+   "years": [111, 112, 113, 114, 115],
+   "sections": [
+    {
+     "id": "s1",
+     "title": "一、單選題",
+     "instructions": "每題 2 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+     "points_total": 48,
+     "bank": { "S": 5, "SS": 2, "SSS": 5 },
+     "new": {},
+     "item_points": {
+      "S": [2]
+     }
+    },
+    {
+     "id": "s2",
+     "title": "二、多選題",
+     "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 4 分；答錯 1 個選項得 2.4 分；答錯 2 個得 0.8 分；答錯更多或整題沒有作答得 0 分。",
+     "points_total": 28,
+     "bank": { "M": 7 },
+     "new": {},
+     "item_points": {
+      "M": [4]
+     }
+    },
+    {
+     "id": "s3",
+     "title": "第貳部分、混合題或非選擇題",
+     "instructions": "本部分共 1 個題組，配分寫在題號旁。非選擇題照題目的字數要求作答；交卷後對照本站解答自己評分。",
+     "points_total": 24,
+     "bank": {},
+     "new": { "CCCSS": 1 },
+     "item_points": {
+      "S": [2],
+      "C": [6, 6, 8]
+     }
+    }
+   ],
+   "mix": [0.39, 0.51, 0.1],
+   "mix_measured": true,
+   "min_figures": 0,
+   "new_units": [
+    "zh/mixed_short"
+   ],
+   "units": {
+    "zh/info_text": [16, 25.6, 34],
+    "zh/mixed_short": [18, 19.2, 20],
+    "zh/classical_unseen": [8, 16.4, 26],
+    "zh/glyph_sound": [8, 8.4, 10],
+    "zh/classical_core": [2, 6.8, 12],
+    "zh/grammar_rhetoric": [2, 6.0, 10],
+    "zh/prose_fiction": [2, 6.0, 10],
+    "zh/poetry_classical": [0, 4.8, 10],
+    "zh/words_idioms": [2, 3.6, 6],
+    "zh/culture_practical": [0, 2.4, 8],
+    "zh/poetry_modern": [0, 0.8, 4]
+   }
+  }
+ }
+}

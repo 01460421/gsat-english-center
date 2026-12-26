@@ -45,6 +45,16 @@ function BankIntro() {
   );
 }
 
+/** 其他科目的模擬卷（docs/design/subject-mocks.md）：清單在這個區塊自己載，還沒有卷子時不顯示。 */
+const SubjectMockSection = lazy(() => import('../features/mock/subject/SubjectMockSection'));
+function SubjectSection() {
+  return (
+    <Suspense fallback={null}>
+      <SubjectMockSection />
+    </Suspense>
+  );
+}
+
 function BankSection() {
   return (
     <Suspense fallback={null}>
@@ -68,6 +78,7 @@ export default function MockExamPage() {
           <div className="grid min-w-0 grid-cols-1 gap-6">
             <MockPaperList note={bankVisible && <BankIntro />} />
             {bankVisible && <BankSection />}
+            <SubjectSection />
           </div>
           <aside aria-label="考前準備" className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
             {rhythm}
@@ -81,6 +92,7 @@ export default function MockExamPage() {
     <ModulePage page={page}>
       <MockPaperList note={bankVisible && <BankIntro />} />
       {bankVisible && <BankSection />}
+      <SubjectSection />
       <Rhythm pdfVisible={pdfVisible} />
       <Disclaimer bank={bankVisible} />
     </ModulePage>

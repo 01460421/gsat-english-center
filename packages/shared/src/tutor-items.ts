@@ -203,6 +203,8 @@ export interface TutorItem {
   /** 歷屆題才有：出處與全國答對率（%）。 */
   origin?: string;
   rate?: number;
+  /** 這題在哪一份各科模擬卷裡（ph-1）：練習時排在其他沒看過的題後面。 */
+  mock?: string;
 }
 /**
  * 聊天讀得到、可以「問 AI」的題：單元題庫的全部；英文題庫只有單選的詞彙、綜合測驗、閱讀（chat/teach/load.ts 只會讀這三種）。

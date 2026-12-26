@@ -1,7 +1,7 @@
 /**
  * 自組卷的頁尾（docs/design/bank-mock.md §6.2）：取代歷屆卷的「試題來源」。作答頁、成績單共用。
  *
- *   - AI 標示「AI 出題・已通過自動驗證・人工審核中」（practice/labels.ts 的 AI_GROUP_LABEL）
+ *   - AI 標示「AI 出題，通過自動檢查，還沒有老師審查」（practice/labels.ts 的 AI_GROUP_LABEL）
  *   - 「本卷文章由 AI 參考下列資料撰寫，非原文轉載；AI 撰寫的事實陳述可能有誤。」
  *   - 依題號範圍列出參考資料（出版者、標題、網址；資料集來源另外標授權，CC BY 要寫授權）與出處說明
  *

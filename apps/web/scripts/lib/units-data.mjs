@@ -327,7 +327,8 @@ function completeUnits(file, lists) {
 const gz = (v) => gzipSync(Buffer.from(JSON.stringify(v), 'utf8'), { level: 9 }).length;
 
 /**
- * @param {{ subjectsDir: string, examsDir: string, foundationDir: string, foundationSkills?: ReadonlySet<string>, practice: readonly Json[], relative?: (f: string) => string }} o
+ * @param {{ subjectsDir: string, examsDir: string, foundationDir: string, foundationSkills?: ReadonlySet<string>, practice: readonly Json[], mocks?: ReadonlyMap<string, string>, relative?: (f: string) => string }} o
+ *   mocks：在各科模擬卷裡的題 → 卷名（mocks-data.mjs），練習時排在其他沒看過的題後面。
  *   practice：已經去掉內部欄位的本站題組（bank-data.mjs 的輸出），英文單元的題目由它轉。
  */
 export function buildUnitsData(o) {
@@ -437,7 +438,7 @@ export function buildUnitsData(o) {
       const kept = new Set(items.map((i) => /^unit:[^#]+\.([^.#]+)#/.exec(i.ref)?.[1]));
       const figText = (/** @type {string} */ src) => (existsSync(path.join(dir, src)) ? readFileSync(path.join(dir, src), 'utf8') : '');
       // 沒有題庫的寫作單元也輸出一份空的：上課和聊天才不用另外判斷 404。
-      files.set(`units/${ref}/bank.json`, { subject, unit: u.code, items, solved: rawRun ? solvedGroups(rawRun, rawBank, figText).filter((k) => kept.has(k)) : [] });
+      files.set(`units/${ref}/bank.json`, { subject, unit: u.code, items: items.map((i) => (o.mocks?.has(i.ref) ? { ...i, mock: o.mocks.get(i.ref) } : i)), solved: rawRun ? solvedGroups(rawRun, rawBank, figText).filter((k) => kept.has(k)) : [] });
     }
   }
   if (hintReview.stale.size > 0) warnings.push(`hint-review.json 有 ${hintReview.stale.size} 處提示改過，原本的結論不算了，請重看：${[...hintReview.stale].map((k) => k.replace(' ', ' 第 ')).join(' 層、')} 層`);

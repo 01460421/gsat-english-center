@@ -1,6 +1,7 @@
 /**
  * 同一份考卷開在兩個分頁（五科共用 features/exams/attempt.ts）：分頁甲交卷、清除、重新作答之後，
  * 分頁乙還停在舊的成績；在乙按「清除作答，重新開始」不能刪掉甲剛寫的，乙接到那一次。
+ * 題庫練習的紀錄（features/practice/history.ts）全部題組共用一個鍵：兩個分頁各做一組，兩組都要留著。
  */
 import { expect, test, type Page } from '@playwright/test';
 import { chooseOption } from './support/options';
@@ -53,3 +54,32 @@ for (const paper of PAPERS) {
     await expect(page.getByText(/已接續上次的作答進度/)).toBeVisible();
   });
 }
+
+test('題庫練習：兩個分頁各交一組，兩組都記得做過；別的分頁做完，這裡的「已做」跟著更新', async ({ page, context }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', '和螢幕大小無關，跑一次就好');
+  await context.route(/\/(api|auth)\//, (route) => route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'e2e' } } }));
+  await context.route('**/api/features', (route) => route.fulfill({ json: { auth: false, ai: false, ocr: false, aiPaused: false } }));
+  type History = { done: Record<string, { tier: string }>; current: Record<string, string> };
+  const history = () => page.evaluate(() => JSON.parse(localStorage.getItem('gsat-bank-practice:v1') ?? 'null') as History | null);
+  const submit = async (tab: Page) => {
+    await chooseOption(tab.locator('main input[type="radio"]').first());
+    await tab.getByRole('button', { name: '交卷', exact: true }).click();
+    await tab.getByRole('button', { name: '確定交卷' }).click();
+    await expect(tab.getByRole('heading', { name: '交卷結果' })).toBeVisible();
+  };
+  const other = await context.newPage();
+  await page.goto('/practice/vocabulary/basic');
+  await expect(page.getByRole('button', { name: '交卷', exact: true })).toBeVisible();
+  await other.goto('/vocabulary?tier=advanced');
+  await expect(other.getByRole('button', { name: '交卷', exact: true })).toBeVisible();
+
+  await submit(other);
+  await submit(page);
+  const both = await history();
+  expect(Object.values(both?.done ?? {}).map((d) => d.tier).sort()).toEqual(['advanced', 'basic']);
+  expect(Object.keys(both?.current ?? {}).sort()).toEqual(['vocabulary/advanced', 'vocabulary/basic']);
+  await expect(other.getByRole('link', { name: /^穩定基礎：\d+ 組，已做 1 組$/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '交卷結果' })).toBeVisible();
+  expect(await history()).toEqual(both);
+});

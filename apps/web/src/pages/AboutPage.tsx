@@ -60,7 +60,7 @@ const CREDITS: Credit[] = [
   },
   {
     name: <ExternalLink href="https://github.com/skywind3000/ECDICT">ECDICT</ExternalLink>,
-    usage: '音標、中文釋義、詞形變化與詞頻。中文釋義經 OpenCC 轉換為台灣正體並調整為台灣用語。',
+    usage: '音標、中文釋義、詞形變化與詞頻。中文釋義經 OpenCC 轉換為台灣正體並調整為台灣用語；多數單字的主要釋義由本站用 AI 改寫。',
     license: 'MIT License，Copyright (c) 2025 Linwei。',
   },
   {
@@ -69,13 +69,13 @@ const CREDITS: Credit[] = [
         <ExternalLink href="https://en-word.net/">Open English WordNet</ExternalLink>（衍生自 Princeton WordNet）
       </>
     ),
-    usage: '同義詞、近義詞、上下位詞與多義詞。',
+    usage: '英文釋義、同義詞、近義詞、上下位詞與多義詞。義項的順序由本站調整過，不適合高中生的義項與同義詞不收。',
     license: 'CC BY 4.0；原始資料 Princeton WordNet 依其授權條款使用。',
     notice: '同義詞資料：Open English WordNet（CC BY 4.0），衍生自 Princeton WordNet',
   },
   {
     name: <ExternalLink href="https://tatoeba.org/">Tatoeba</ExternalLink>,
-    usage: '英中對照例句。',
+    usage: '英中對照例句。部分中文翻譯經本站修正；沒有合適句子的字，例句由本站用 AI 撰寫，標「本站例句（AI 撰寫）」。',
     license: 'CC BY 2.0 FR（部分句子為 CC0）。每句例句旁標示句子編號與作者。',
     notice: '例句標示格式：「Tatoeba #句子編號 by 作者名」',
   },
@@ -86,7 +86,7 @@ const CREDITS: Credit[] = [
         <ExternalLink href="https://storage.googleapis.com/books/ngrams/books/datasetsv3.html">Google Books Ngram</ExternalLink>
       </>
     ),
-    usage: '搭配詞候選，經 AI 篩選並人工抽查。',
+    usage: '搭配詞候選，經 AI 篩選。',
     license: 'Google Books Ngram 資料集為 CC BY 3.0；Datamuse 依其服務條款使用。',
     notice: '搭配詞候選來自 Datamuse API／Google Books Ngram，經 AI 篩選',
     planned: true,
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <div className={pageBodyCls}>
         <SideSection title={`關於${APP_NAME}`}>
           <p>
-            {APP_NAME}是為台灣高中生打造的學測備考網頁 App。英文涵蓋單字、各題型練習、歷屆試題與模擬考；數學、國文、社會、自然提供歷屆試題（包括分科測驗的數學、物理、化學、生物），可以整份作答或依主題挑歷屆題。「單元複習」把每一科分成單元，有重點、例題與分級練習；「今天的複習」排好上次沒做對的題和學過的單元。題庫出題與解析、中譯英與作文批改、手寫作文辨識使用外部的 AI 服務。
+            {APP_NAME}是為台灣高中生打造的學測備考網頁 App。英文涵蓋單字、各題型練習、歷屆試題與模擬考；數學、國文、社會、自然提供歷屆試題（包括分科測驗的數學、物理、化學、生物），可以整份作答或依主題挑歷屆題，另有用題庫與新題組成的模擬卷。「單元複習」把每一科分成單元，有重點、例題與分級練習；「今天的複習」排好上次沒做對的題和學過的單元。題庫出題與解析、中譯英與作文批改、手寫作文辨識使用外部的 AI 服務。
           </p>
           <p className="mt-3 text-meta text-muted">
             本站與大學入學考試中心沒有任何關係，也未經其授權或背書。「大考中心」「大學入學考試中心」「CEEC」為財團法人大學入學考試中心基金會的註冊商標。
@@ -144,7 +144,7 @@ export default function AboutPage() {
         <SideSection title="AI 生成內容">
           <ul className="space-y-2 [&>li]:ml-5 [&>li]:list-disc">
             <li>題庫練習的文章與題目由 AI 撰寫，不是原文轉載；閱讀測驗與部分混合題是參考事實資料寫成的，選文下方會列出參考資料。</li>
-            <li>單元複習的重點、例題與練習題由 AI 編寫，沒有經過老師審查。</li>
+            <li>單元複習的重點、例題與練習題，以及各科模擬卷的題目與詳解，由 AI 編寫，沒有經過老師審查。</li>
             <li>題庫的解析與全文中譯、中譯英與作文的 AI 批改評語、修正版與參考改寫由 AI 產生，僅供參考；AI 對事實的陳述可能有誤，重要資訊請再查證。</li>
             <li>數學、國文、社會、自然歷屆試題的詳解、語譯與非選擇題的示範作答由 AI 撰寫，不是官方解答；有疑義的地方會在題目旁註明。</li>
             <li>發音使用瀏覽器內建的語音合成，聲音依你的裝置而定。</li>

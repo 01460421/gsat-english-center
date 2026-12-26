@@ -126,6 +126,14 @@ describe('條目欄位', () => {
     expect(create?.example?.attribution).toBe(data.cloze.find((c) => c.base === 'create')?.enAttribution);
   });
 
+  it('本站例句：出處照實標、沒有連結，資料來源記下有沒有用到', () => {
+    const site = { ...CREATE.examples[0]!, tatoeba_id: -1, zh_id: -1, site: true as const, author: null, license: null, url: null, zh_author: null, zh_license: null };
+    const { data } = assembleHandout(input({ entries: [{ ...CREATE, examples: [site] }] }));
+    expect(data.groups[0]?.words[0]?.example).toMatchObject({ attribution: VOCAB_CREDITS.siteExample, url: null, zhAttribution: null, zhUrl: null, zhConverted: false });
+    expect(data.cloze[0]).toMatchObject({ enAttribution: VOCAB_CREDITS.siteExample, enUrl: null, zhAttribution: null, zhUrl: null });
+    expect(data.credits).toMatchObject({ tatoeba: false, siteExamples: true });
+  });
+
   it('條目例句：句中有字頭的句子優先；句中只有其他寫法時那個字標粗體；和功能詞同形（mine）的句子不用', () => {
     const develop = makeEntry({
       word: 'develop',
@@ -161,7 +169,7 @@ describe('條目欄位', () => {
 
   it('授權字串：同詞族有印才附 OEWN；CEFR 不進資料', () => {
     const withFamily = assembleHandout(input({})).data;
-    expect(withFamily.credits).toEqual({ wordlist: VOCAB_CREDITS.wordlist, ecdict: VOCAB_CREDITS.ecdict, wordnet: VOCAB_CREDITS.wordnet, wordnetIpa: [], tatoeba: true });
+    expect(withFamily.credits).toEqual({ wordlist: VOCAB_CREDITS.wordlist, ecdict: VOCAB_CREDITS.ecdict, wordnet: VOCAB_CREDITS.wordnet, wordnetIpa: [], tatoeba: true, siteExamples: false });
     const noFamily = assembleHandout(input({ options: { ...DEFAULT_HANDOUT_OPTIONS, family: false } })).data;
     expect(noFamily.credits.wordnet).toBeNull();
     expect(JSON.stringify(withFamily)).not.toMatch(/CEFR|A2/);

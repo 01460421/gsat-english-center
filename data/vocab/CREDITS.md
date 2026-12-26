@@ -9,9 +9,9 @@
 | 位置 | 標示文字 |
 |---|---|
 | 單字卡（詞、級別、詞類） | 詞彙與級別取自大學入學考試中心《高中英文參考詞彙表（111 學年度起適用）》 |
-| 音標、中文釋義、詞形變化 | 音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體 |
+| 音標、中文釋義、詞形變化 | 音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體；多數釋義與少數音標由本站改寫（AI 撰寫） |
 | 同義詞、反義詞、上位詞、英文釋義 | 同義詞資料：Open English WordNet（CC BY 4.0），衍生自 Princeton WordNet |
-| 例句 | 每句旁小字顯示「Tatoeba #句子ID by 作者名」並連到 `url`；中文翻譯另外標「中文 Tatoeba #zh_id by zh_author」 |
+| 例句 | 每句旁小字顯示「Tatoeba #句子ID by 作者名」並連到 `url`；中文翻譯另外標「中文 Tatoeba #zh_id by zh_author」；本站寫的例句標「本站例句（AI 撰寫）」，不加連結 |
 | CEFR 參考等級 | 「約 CEFR B1」，並標示「CEFR 對照依 CEFR-J Wordlist」；C1／C2 來自 Octanove（CC BY-SA 4.0） |
 | 外部辭典 | 按鈕「在 Cambridge 辭典查看」（只外連，新分頁開啟） |
 | Credits 頁 | 列出本檔各節的完整聲明 |
@@ -31,7 +31,7 @@
 - 欄位：`forms`、`ipa`（`ipa_source.source = "ecdict"`）、`zh`、`variant_info`、`en_def`（`en_def_source = "ecdict"`）、`freq`、`internal_core_flag`、`internal_star`。
 - 來源：https://raw.githubusercontent.com/skywind3000/ECDICT/bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b/ecdict.csv（git bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b；2026-10-07 下載；sha256 `1a6947e04785db63…`）
 - 授權：MIT License。修改：中文以 OpenCC s2twp 轉成台灣繁體，再以本專案的對照表補正（`tools/build_vocab.py` 的 `TW_PHRASES`，例如 土豆→馬鈴薯、计算机→電腦；`KEEP_PHRASES` 保留 程序、文件、對象、循環 等一般用詞，不套用 OpenCC 的電腦用語改寫），並刪除轉換後重複的義項；音標字元統一為 IPA（ә→ə、є→ɛ、g→ɡ、'→ˈ、:→ː 等）；屈折形只保留條目詞類能產生的形式；只取詞彙表需要的列與欄。
-- 中文釋義依 04 文件 §2.1 的建議，上線前還要由 Claude 改成台灣用語並人工抽查。
+- 中文釋義依 04 文件 §2.1 的建議改成台灣用語：主要釋義由本站逐筆改寫（AI 撰寫，`data/vocab/patches.json`），沒有經過專人審定。
 
 ```
 MIT License
@@ -65,7 +65,7 @@ SOFTWARE.
 - 標示：Open English WordNet 2025, © 2019–present The Open English WordNet Team, CC BY 4.0（https://en-word.net/）；
   以及 Princeton WordNet（WordNet 3.1 Copyright 2011 by Princeton University）。
 - 引用：John P. McCrae, Alexandre Rademaker, Francis Bond, Ewa Rudnicka and Christiane Fellbaum (2019). *English WordNet 2019 – An Open-Source WordNet for English*. Proceedings of the 10th Global WordNet Conference (GWC 2019).
-- 修改：只取詞彙表條目相關的義項；同義詞加上「是否在大考詞彙表與級別」的標記；上位詞只取前 3 個。
+- 修改：只取詞彙表條目相關的義項；同義詞加上「是否在大考詞彙表與級別」的標記；上位詞只取前 3 個。部分條目的義項順序由本站調整，讓英文釋義對得上中文的主要意思；不適合高中生的義項與同義詞不收，沒有合適義項的不列英文釋義（`data/vocab/patches.json`）。定義文字沒有改。
 - Princeton WordNet 授權聲明（依授權條件必須隨資料附上）：
 
 ```
@@ -112,7 +112,8 @@ Princeton University and LICENSEE agrees to preserve same.
 - 授權：句子預設 CC BY 2.0 FR（https://creativecommons.org/licenses/by/2.0/fr/），列在 CC0 匯出檔中的句子為 CC0 1.0。
   CC BY 句子使用時「必須標示作者」（Tatoeba Terms of Use §6.2「only allowed if the name of the author is cited」、§6.5），所以每句都保存作者名稱與句子 ID；作者為空（孤兒句）的 CC BY 句子不採用。
 - 顯示格式：`Tatoeba #{tatoeba_id} by {author}`（連到 `url`），中文翻譯 `Tatoeba #{zh_id} by {zh_author}`。
-- 修改：中文句用 OpenCC s2twp 轉成台灣繁體；原文是簡體的句子另以 `TW_PHRASES` 補正大陸用語，所有句子都以 `KEEP_PHRASES` 保留一般用詞（不改成 程式、檔案、物件…），再把日文新字體或異體字（髪、説、産…）與「箇」換成台灣通行字（`zh_converted = true` 表示文字有變動），應標示「中文經轉換為台灣繁體」。
+- 修改：中文句用 OpenCC s2twp 轉成台灣繁體；原文是簡體的句子另以 `TW_PHRASES` 補正大陸用語，所有句子都以 `KEEP_PHRASES` 保留一般用詞（不改成 程式、檔案、物件…），再把日文新字體或異體字（髪、説、産…）與「箇」換成台灣通行字（`zh_converted = true` 表示文字有變動），應標示「中文經轉換或修正」。
+- 本站另外修正：部分中文翻譯由本站改寫（`data/vocab/patches.json` 的 `example_zh`、`terms`，標點也統一成全形），改過的句子同樣標 `zh_converted = true`；不適合高中生的句子不採用（`remove_examples`，每句附理由）。
 - 不使用 Tatoeba 音檔（音檔授權依錄音者而定）。
 
 ## 5. CEFR-J Wordlist 與 Octanove Vocabulary Profile
@@ -141,6 +142,7 @@ Princeton University and LICENSEE agrees to preserve same.
 | 欄位 | 來源 | 授權 |
 |---|---|---|
 | entry_id, word, level, pos, variants, raw, tags | 大考中心詞彙表 | 非營利使用、註明出處 |
+| zh 中 `source: "site"` 的行、`ipa_source.source = "site"` 的音標、`site_examples` | 本站撰寫（AI 撰寫；`data/vocab/patches.json`，由 `tools/patch_vocab.py` 套用） | 本站內容 |
 | forms, ipa, zh, variant_info, freq, internal_core_flag, internal_star | ECDICT（`zh` 中 `fixed: true` 的行是本專案補寫的釋義，見 `ZH_OVERRIDES`） | MIT |
 | en_def | OEWN（優先）或 ECDICT | CC BY 4.0／MIT |
 | wordnet | OEWN 2025（`in_list`、`level`、`entry_ids` 由本專案比對詞彙表） | CC BY 4.0（標示 Princeton WordNet 與 OEWN） |

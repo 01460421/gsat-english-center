@@ -21,6 +21,7 @@ import { QuestionExtrasContext, type QuestionExtras } from '../exams/QuestionExt
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { ExamPaper, SectionNav } from '../exams/components/Paper';
 import { ExamSourceNote } from '../exams/components/SessionPanels';
+import { SiteSolution } from '../exams/components/SiteSolution';
 import { examIdLabel, formatDuration } from '../exams/labels';
 import { formatPoints } from '../exams/scoring';
 import { ExamPdfDownload } from '../pdf/ExamPdfDownload';
@@ -83,17 +84,22 @@ function ReviewPaper({ record }: { record: MockAttemptRecord }) {
   const assistant = useAssistantEnabled();
   const exam = useExam();
   const chatRefs = useMemo(() => examTeachRefs(exam), [exam]);
-  const extras = useMemo<QuestionExtras>(
-    () =>
-      withChatAsk(
-        {
-          renderHeadingAccessory: (labels) => <MarkedBadge labels={labels} marked={marked} />,
-          ...(assistant ? officialAskExtras((label) => ({ src: 'mock', attempt: record.id, labels: [label] }), { marked, selfScores: record.selfScores }) : {}),
-        },
-        chatRefs,
-      ),
-    [marked, assistant, record.id, record.selfScores, chatRefs],
-  );
+  const extras = useMemo<QuestionExtras>(() => {
+    const ask = assistant ? officialAskExtras((label) => ({ src: 'mock', attempt: record.id, labels: [label] }), { marked, selfScores: record.selfScores }) : null;
+    return withChatAsk(
+      {
+        ...ask,
+        renderHeadingAccessory: (labels) => <MarkedBadge labels={labels} marked={marked} />,
+        renderAfterFeedback: (q, answer) => (
+          <>
+            <SiteSolution exam={exam} q={q} answer={answer} />
+            {ask?.renderAfterFeedback?.(q, answer)}
+          </>
+        ),
+      },
+      chatRefs,
+    );
+  }, [marked, assistant, record.id, record.selfScores, chatRefs, exam]);
   return (
     <section aria-labelledby={`${id}-title`} className={`${cardCls} space-y-4`}>
       <div className="flex flex-wrap items-center justify-between gap-2">

@@ -5,7 +5,7 @@
   "description": "學測英文中心前端：Vite＋React＋TypeScript＋React Router＋Tailwind CSS",
   "type": "module",
   "scripts": {
-    "build:data": "node scripts/build-data.mjs",
+    "build:data": "node scripts/build-data.mjs && node scripts/build-vocab-site-examples.mjs",
     "check:data": "node scripts/check-data-contract.mjs",
     "check:fonts": "node scripts/font-coverage.mjs",
     "predev": "npm run build:data",

@@ -42,7 +42,7 @@ function deploy(next: MockPool, options: { publisherActive?: boolean } = {}): vo
     server.files.set('bank/sources.json', {
       version: 'x',
       sources: [
-        { id: 'ai-bank', ns: 'ai', kind: 'ai_bank', label_zh: '本站題庫', publisher_zh: null, product_zh: null, attribution_zh: 'AI 出題・已通過自動驗證・人工審核中', scope: ['web', 'pdf', 'ai_assist', 'explanations'], active: true, retired_on: null, ends_on: null },
+        { id: 'ai-bank', ns: 'ai', kind: 'ai_bank', label_zh: '本站題庫', publisher_zh: null, product_zh: null, attribution_zh: 'AI 出題，通過自動檢查，還沒有老師審查', scope: ['web', 'pdf', 'ai_assist', 'explanations'], active: true, retired_on: null, ends_on: null },
         { id: 'pub-test', ns: 'pb', kind: 'publisher', label_zh: '測試出版', publisher_zh: '測試出版', product_zh: '模擬試題', attribution_zh: '本題出自測試出版《模擬試題》，經授權使用', scope: ['web', 'pdf'], active: true, retired_on: null, ends_on: '2099-12-31' },
       ],
     });

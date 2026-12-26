@@ -1,0 +1,41 @@
+{
+ "schema": "gsat-mock-run/v1",
+ "paper": "mj-1",
+ "records": [
+  {
+   "group": "n01",
+   "gate": "solve",
+   "independent": true,
+   "result": "agree",
+   "input_sha": "aecda1a2a86c4a0743d9746c4351aa9f91bf63973208c8b7299320e899d2bf50",
+   "independent_agree": {
+    "1": 2,
+    "2": 2,
+    "3": 2
+   }
+  },
+  {
+   "group": "n02",
+   "gate": "solve",
+   "independent": true,
+   "result": "agree",
+   "input_sha": "080cf211290393c4ecf65a2e3e1941138efdf437e7fedaa61e75bd4247184ca9",
+   "independent_agree": {
+    "1": 3,
+    "2": 3,
+    "3": 3
+   }
+  }
+ ],
+ "sitting": {
+  "independent": true,
+  "result": "agree",
+  "paper_sha": "a4d4da28e38336911f129ff251edc681883eee0c853dd8ecf41009261379c315",
+  "by": "sit2-mj",
+  "at": "2026-12-25",
+  "notes": [
+   "先存答案再對答案；自動批改 12／12 一致，非選擇 5 題逐項比過",
+   "選項在題目卷印成 (1)–(5)，作答寫 A–E，依序對應後比對"
+  ]
+ }
+}

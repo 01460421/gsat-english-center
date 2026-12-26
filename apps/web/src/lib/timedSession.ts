@@ -38,6 +38,14 @@ export function createTimedSessionRegistry(): TimedSessionRegistry & { current: 
   };
 }
 
+/** 這個分頁裡正在計時的作答（不靠 Layout，也不靠 localStorage）。 */
+const running = new Set<object>();
+
+/** 這個分頁有沒有正在計時的作答：網站更新後的自動重新載入（lib/recover.ts）不能打斷它。 */
+export function timedSessionRunning(): boolean {
+  return running.size > 0;
+}
+
 /**
  * 作答頁用：active 為 true 時（計時中、還沒交卷）登記。remainingSec 每次都讀最新的（存在 ref 裡，不必是穩定的函式）。
  * 只登記資訊，不決定要不要攔：Layout 只在 ≥ lg 攔（手機的底部導覽、「更多」面板照舊直接換頁）。
@@ -46,6 +54,12 @@ export function useTimedSession(active: boolean, remainingSec: () => number | nu
   const registry = use(TimedSessionContext);
   const read = useRef(remainingSec);
   read.current = remainingSec;
+  useEffect(() => {
+    if (!active) return;
+    const token = {};
+    running.add(token);
+    return () => void running.delete(token);
+  }, [active]);
   useEffect(() => {
     if (!active || !registry) return;
     return registry.register({ remainingSec: () => read.current(), leaveNote });

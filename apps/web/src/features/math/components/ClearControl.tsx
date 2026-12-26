@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { btn } from '../../../components/ui/buttons';
 
-export function ClearControl({ onClear, label = '清除作答紀錄', question = '確定要清除這份卷子的作答與計時嗎？' }: { onClear: () => void; label?: string; question?: string }) {
+export function ClearControl({ onClear, label = '清除作答紀錄', question = '確定要清除這份卷子的作答與計時嗎？', verb = '清除' }: { onClear: () => void; label?: string; question?: string; /** 確認的按鈕寫「確定…」。 */ verb?: string }) {
   const [confirming, setConfirming] = useState(false);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -26,7 +26,7 @@ export function ClearControl({ onClear, label = '清除作答紀錄', question =
   return (
     <span
       role="group"
-      aria-label="確認清除"
+      aria-label={`確認${verb}`}
       onKeyDown={(e) => {
         if (e.key === 'Escape') cancel();
       }}
@@ -37,7 +37,7 @@ export function ClearControl({ onClear, label = '清除作答紀錄', question =
         取消
       </button>
       <button type="button" onClick={onClear} className={btn('danger', 'sm')}>
-        確定清除
+        確定{verb}
       </button>
     </span>
   );

@@ -59,7 +59,7 @@ function Credits() {
       <p>{VOCAB_CREDITS.ecdict}</p>
       <p>{VOCAB_CREDITS.wordnet}</p>
       <p>{VOCAB_CREDITS.cefr}</p>
-      <p>例句：Tatoeba（CC BY 2.0 FR），每句旁標示句子編號與作者並連到原句。發音使用瀏覽器內建語音。</p>
+      <p>例句：Tatoeba（CC BY 2.0 FR），每句旁標示句子編號與作者並連到原句；標「本站例句」的由本站用 AI 撰寫。發音使用瀏覽器內建語音。</p>
       <p>
         <Link to="/about" className="inline-flex min-h-11 items-center underline hover:text-fg">
           完整的資料來源與授權聲明

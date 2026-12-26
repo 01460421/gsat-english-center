@@ -1098,8 +1098,9 @@ async function checkVocabHandouts(ctx) {
     const exerciseNorm = norm(exerciseLines.join('\n'));
     for (const item of data.cloze) {
       if (!numbers.has(item.no)) fail(`取不到句意填空第 ${item.no} 題的題號`);
-      const id = /#(\d+)/.exec(item.enAttribution)?.[1] ?? '';
-      if (!exerciseNorm.includes(`tatoeba#${id}`)) fail(`取不到第 ${item.no} 題的 Tatoeba #${id}`);
+      // Tatoeba 的句子找編號；本站例句沒有編號，找「本站例句（AI 撰寫）」。
+      const mark = item.enUrl === null ? item.enAttribution : `Tatoeba #${/#(\d+)/.exec(item.enAttribution)?.[1] ?? ''}`;
+      if (!exerciseNorm.includes(norm(mark))) fail(`取不到第 ${item.no} 題的出處 ${mark}`);
       // 4. 洩漏：那一題的文字（去掉 Tatoeba 標示）裡沒有答案字；答案頁有。
       const win = (windows.get(item.no) ?? '').replace(/(中文\s)?Tatoeba\s#\d+(\sby\s\S+)?/g, ' ');
       const re = new RegExp(`(^|[^A-Za-z'’-])${escapeRe(item.answer)}($|[^A-Za-z'’-])`, 'i');

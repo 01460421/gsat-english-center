@@ -6,6 +6,8 @@
  */
 import { scoreChinesePaper } from '@gsat/shared';
 import { AttemptStore, clearStoredAttempt, isEmptyAnswer, localAttemptPersistence, type AttemptMode, type AttemptState } from '../exams/attempt';
+import { redoStored, type RedoResult } from '../exams/redo/redo';
+import type { Finished } from '../exams/redo/history';
 import { selfScoreStorage } from '../exams/selfScoreStorage';
 import type { ChineseSet } from './sets';
 
@@ -29,9 +31,14 @@ export function loadChineseAttempt(id: string): AttemptState | null {
 
 export const chineseAttemptPersistence = localAttemptPersistence(chineseAttemptKey);
 
-/** shown：畫面上那一次的 startedAt；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
-export function clearChineseAttempt(id: string, shown?: string): boolean {
+/** shown：畫面上那一次；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
+export function clearChineseAttempt(id: string, shown?: AttemptState): boolean {
   return clearStoredAttempt(chineseAttemptPersistence, id, shown, [chineseSelfScores.key(id)]);
+}
+
+/** 「再寫一次」：留下成績，清出空的作答（見 exams/redo/redo.ts）。 */
+export function redoChineseAttempt(shown: AttemptState, finished: Finished): RedoResult {
+  return redoStored(chineseAttemptPersistence, shown, finished, [chineseSelfScores.key(shown.examId)]);
 }
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */

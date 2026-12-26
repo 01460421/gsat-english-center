@@ -13,6 +13,7 @@ import { forgetFailedLoads } from '../../data/client';
 import { getPage } from '../../modules';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { PaperRow, ResumePaper } from '../math/components/PaperList';
+import { RowStatus } from '../exams/redo/RedoParts';
 import { chineseProgress, loadChineseAttempt } from './attempt';
 import { loadChineseIndex, loadChineseSearch, type ChineseIndex, type ChinesePaperSummary, type ChineseSearchRow } from './data';
 import { listUnits } from './filter';
@@ -200,7 +201,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<ChineseIndex> }) {
                     {p.removed_passages > 0 && `・${p.removed_passages} 篇選文已移除`}
                   </>
                 }
-                end={<Progress paper={p} />}
+                end={<RowStatus paper={p.id} submitted={chineseProgress(p.id)?.status === 'submitted'}><Progress paper={p} /></RowStatus>}
               />
             ))}
           </Rows>

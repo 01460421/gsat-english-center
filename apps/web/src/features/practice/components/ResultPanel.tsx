@@ -5,7 +5,7 @@
 import { RotateCcw } from 'lucide-react';
 import { useId, useMemo, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
-import type { PracticeGroupFile } from '../../../data/bank';
+import { hasExplanationText, type PracticeGroupFile } from '../../../data/bank';
 import type { ChoiceQuestion, Question } from '../../../data/exams';
 import { useAttemptSelector } from '../../exams/AttemptContext';
 import { groupHasStimulus } from '../../exams/components/Passage';
@@ -34,11 +34,12 @@ export function swappedPairs(questions: readonly Question[], answers: Readonly<R
 
 /**
  * 結果面板最後一行：證據句在哪裡看。依實際找得到的證據句決定說法，不能一律說「選文裡加底線」：
- * 詞彙題沒有選文（證據在題幹），篇章結構的正解句證據是選項句，不在選文裡。
+ * 詞彙題沒有選文（證據在題幹），篇章結構的正解句證據是選項句，不在選文裡。出版社沒有附解析的，只說有正確答案。
  */
 export function evidenceGuide(file: Pick<PracticeGroupFile, 'group' | 'annotations'>): string {
   const base = '每一題下方有正確答案與四段式解析';
   const items = Object.values(file.annotations.explanations.items);
+  if (!items.some(hasExplanationText)) return '每一題下方有正確答案。';
   const total = items.reduce((n, item) => n + item.evidence.length, 0);
   const located = groupHasStimulus(file.group) ? items.reduce((n, item) => n + evidenceRanges(file.group, item).length, 0) : 0;
   // 閱讀的圖表題：證據引用圖表文字版的一行或資料表、表格的一列，交卷後在圖上加粗框、在資料表加底色。

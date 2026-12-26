@@ -6,10 +6,13 @@ import { emptyRow } from '@gsat/shared/foundation/engine';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { clearDataCache } from '../../data/client';
+import { hasAttemptHistory, recordAttempt } from '../exams/redo/history';
 import { FOUNDATION_PREFIX, foundationState, resetFoundationStore, savePrefs, saveRows } from '../foundation/store';
 import { reloadTutorStore } from '../tutor/store';
 import { CATALOG, indexOf } from '../tutor/testFixtures';
 import { BackToUnit, fromUnit } from './BackToUnit';
+import { eraseAfterDelete } from './leave';
+import { LeaveOptions } from './LeaveOptions';
 import { STUDY_PREVIEW_KEY } from './open';
 import { StudySettings } from './StudySettings';
 
@@ -44,4 +47,38 @@ it('從單元的歷屆題點進考卷：網址帶著單元，最上面回得去�
     expect(screen.queryByRole('link')).toBeNull();
     view.unmount();
   }
+});
+it('只有歷屆試題較早的成績也刪得掉；刪除帳號也會刪', async () => {
+  const put = () => recordAttempt('gsat-chinese-115', { start: '2026-12-20T01:00:00.000Z', at: '2026-12-20T02:00:00.000Z', earned: 62, max: 78, sec: 60, mode: 'exam', wrong: [] });
+  put();
+  render(<MemoryRouter><StudySettings /></MemoryRouter>);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: '刪除這台裝置的學習紀錄' }));
+  expect(screen.getByText(/歷屆試題較早的成績/)).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '確定刪除' }));
+  expect(hasAttemptHistory()).toBe(false);
+  put();
+  eraseAfterDelete();
+  expect(hasAttemptHistory()).toBe(false);
+});
+it('各科模擬卷的作答與成績：設定頁刪得掉，刪除帳號也會刪；登出時選得到清掉；英文模擬考不受影響', async () => {
+  const keys = ['history', 'opened', 'active:sm-ph-1', 'attempt:sm-ph-1-x', 'meta:sm-ph-1-x', 'claim:sm-ph-1-x'].map((k) => `gsat-subject-mock:v1:${k}`);
+  const put = () => keys.forEach((k) => localStorage.setItem(k, '[]'));
+  const left = () => Object.keys(localStorage).filter((k) => k.startsWith('gsat-subject-mock:'));
+  localStorage.setItem('gsat-mock:v1:history', '[]');
+  put();
+  const leave = render(<LeaveOptions wipe onWipe={() => undefined} />);
+  expect(screen.getByRole('checkbox', { name: /也清掉這台的學習紀錄/ })).toBeInTheDocument();
+  expect(screen.getByText(/各科模擬卷的作答與成績會刪掉/)).toBeInTheDocument();
+  leave.unmount();
+  render(<MemoryRouter><StudySettings /></MemoryRouter>);
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole('button', { name: '刪除這台裝置的學習紀錄' }));
+  expect(screen.getByText(/各科模擬卷的作答與成績/)).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: '確定刪除' }));
+  expect(left()).toEqual([]);
+  put();
+  eraseAfterDelete();
+  expect(left()).toEqual([]);
+  expect(localStorage.getItem('gsat-mock:v1:history')).toBe('[]');
 });

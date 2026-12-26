@@ -125,7 +125,7 @@
 | `rounded-xl bg-primary-soft text-primary` 的圖示方塊 | 拿掉；需要圖示時直接放 20px 圖示 |
 | `hover:border-primary` 的可點卡片 | `Row to` 或 `cardLinkCls` |
 | 自己寫的 radio 外框選項 | `OptionRow` |
-| 黃底的「AI 出題・已通過自動驗證・人工審核中」 | 一行 `AiNote`，驗證說明接在後面；文字不能消失 |
+| 黃底的「AI 出題，通過自動檢查，還沒有老師審查」 | 一行 `AiNote`，驗證說明接在後面；文字不能消失 |
 | 標題下的長段說明 | `PageHeader` 的 `summary`，或移到頁尾 |
 | 返回連結 `text-muted hover:text-primary` | `btn('link', 'sm')`＋左箭頭 |
 

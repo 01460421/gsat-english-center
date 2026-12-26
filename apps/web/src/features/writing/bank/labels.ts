@@ -1,6 +1,6 @@
 /**
  * 本站仿真中譯英與作文的文案（docs/design/bank-writing.md §3.3）。全部是繁體中文、台灣用語。
- * AI 出題的標示沿用題庫練習的 AI_GROUP_LABEL（「AI 出題・已通過自動驗證・人工審核中」，features/practice/labels.ts）。
+ * AI 出題的標示沿用題庫練習的 AI_GROUP_LABEL（「AI 出題，通過自動檢查，還沒有老師審查」，features/practice/labels.ts）。
  */
 import type { ModelTextNoteKind, Tier } from '@gsat/shared';
 import type { BankWritingSection } from './data';
@@ -36,7 +36,7 @@ export const WRITING_TIER_HINTS: Record<BankWritingSection, Record<Tier, string>
 
 /** 頁尾的聲明（本站題不使用 SourceNote：那是「題目來源：大學入學考試中心」）。 */
 export const BANK_SOURCE_NOTE =
-  '本題由 AI 依學測題型出題，已通過本站自動驗證，人工審核中；不是大考中心的試題。參考譯文、評分規準與範文都是本站撰寫，僅供參考，不是唯一答案。';
+  '本題由 AI 依學測題型出題，通過本站自動檢查，還沒有老師審查；不是大考中心的試題。參考譯文、評分規準與範文都是本站撰寫，僅供參考，不是唯一答案。';
 
 /** 範文的標示（SPEC §6.9）。 */
 export const MODEL_TEXT_NOTICE = 'AI 生成範文，僅供參考';

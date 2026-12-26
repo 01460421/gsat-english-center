@@ -63,7 +63,7 @@ export const AI_BANK_SOURCE: ItemSourcePublic = {
   label_zh: '本站題庫',
   publisher_zh: null,
   product_zh: null,
-  attribution_zh: 'AI 出題・已通過自動驗證・人工審核中',
+  attribution_zh: 'AI 出題，通過自動檢查，還沒有老師審查',
   scope: ['web', 'pdf', 'ai_assist', 'explanations'],
   active: true,
   retired_on: null,

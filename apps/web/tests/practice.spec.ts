@@ -152,7 +152,7 @@ test('文意選填：作答、提示、接續、交卷、解析卡、證據句�
   await mockBank(page);
   await page.goto('/practice/word-bank/advanced');
   await expect(page.getByRole('heading', { level: 1, name: '文意選填・進階練習' })).toBeVisible();
-  await expect(page.getByText('AI 出題・已通過自動驗證・人工審核中')).toBeVisible();
+  await expect(page.getByText('AI 出題，通過自動檢查，還沒有老師審查')).toBeVisible();
   await expect(page.getByText('本文由 AI 撰寫，非原文轉載；AI 撰寫的事實陳述可能有誤')).toBeVisible();
   // 交卷前沒有全文中譯，也沒有「看答案」。
   await expect(page.getByText('全文中譯')).toHaveCount(0);

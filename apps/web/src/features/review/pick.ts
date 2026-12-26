@@ -83,8 +83,8 @@ export function pickItems(bank: UnitBank, o: PickOptions): Picked[] {
     .filter((g) => o.tier === 'mix' || g.tier === o.tier)
     .map((group) => ({ group, items: group.items.filter((i) => !o.autoOnly || i.type !== 'constructed').map((item) => ({ ref: itemRef(bank, group, item.no), group, item })) }))
     .filter((g) => g.items.length > 0);
-  /** 越小越先出：0 沒做過、1 上次沒答對、2 上次答對。 */
-  const rank = (items: readonly Picked[]) => items.reduce((n, p) => n + (seen[p.ref] === undefined ? 0 : seen[p.ref] === 0 ? 1 : 2), 0) / items.length;
+  /** 越小越先出：0 沒做過、0.5 沒做過但在模擬卷裡、1 上次沒答對、2 上次答對。 */
+  const rank = (items: readonly Picked[]) => items.reduce((n, p) => n + (seen[p.ref] === undefined ? (p.item.mock ? 0.5 : 0) : seen[p.ref] === 0 ? 1 : 2), 0) / items.length;
   /** 平均一題要讀多少字，每 60 字一級：同一級裡面仍然隨機。沒有字數上限時不看。 */
   const load = (g: { group: UnitGroup; items: readonly Picked[] }) => (o.maxWords === undefined ? 0 : Math.floor(wordsIn(g.group, g.items) / Math.min(g.items.length, o.count) / 60));
   const pool = shuffled(groups, random).sort((a, b) => rank(a.items) - rank(b.items) || load(a) - load(b));

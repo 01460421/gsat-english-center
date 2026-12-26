@@ -28,6 +28,7 @@
  *   不輸出 generation（模型、提示詞雜湊）、verification（盲解與稽核的細節）、metrics；
  *   只輸出 auto_verified: true 這個摘要旗標（能出現在輸出裡的一定是 verified）。
  *   欄位一律用白名單挑，原始檔多了什麼欄位都不會流到公開的靜態檔。
+ *   解析裡的內部代碼與出題術語（【強誘答・CN】、（PT）、近似干擾、本格…）在這裡換成白話，見 plain-explanation.mjs。
  *
  * 閱讀、混合題（README §3.1–3.4）另外：
  *   - 解析多了閱讀、混合題才有的欄位（option_codes、option_evidence、source_token、transform、partial_credit_forms、
@@ -65,6 +66,7 @@ import { BankSelectError, selectBankGroups } from '../../../../packages/shared/s
 import { questionSkills } from './bank-paper-skills.mjs';
 import { sourceRefText } from './item-sources.mjs';
 import { jsonProblem } from './json-error.mjs';
+import { PLAIN_EXPLANATION_SCRIPT, explanationTexts, keyPhrases, leftoverCodes, leftoverJargon, plainExplanation, plainExplanationItem } from './plain-explanation.mjs';
 
 /** 這個檔案的路徑：build-data.mjs 把它算進資料版本雜湊（輸出格式改了，版本才會跟著變）。 */
 export const BANK_DATA_SCRIPT = fileURLToPath(import.meta.url);
@@ -156,7 +158,7 @@ const READING_EXPLANATION_KEYS = [
  * @typedef {{ file: string, reason: SkipReason }} SkippedFile
  * @typedef {{
  *   uid: string, version: number, section_type: string, format_version: string, tier: string,
- *   topic: string | null, question_count: number, curriculum: { code: string, weight: string }[], skills: string[], src?: string
+ *   topic: string | null, question_count: number, curriculum: { code: string, weight: string }[], skills: string[], src?: string, explained?: false
  * }} BankIndexEntry
  * @typedef {{ id: string, label_zh: string, product_zh: string | null, attribution_zh: string, licence: { scope: readonly string[] } }} PublisherSourceLike
  * @typedef {{ uid: string, version: number, section_type: string, tier: string } & JsonObject} PracticeGroupFile
@@ -581,11 +583,25 @@ function publicFigure(f) {
 function practiceGroupFile(raw, references) {
   const readingLike = READING_LIKE.has(String(raw.section_type));
   const group = publicGroup(/** @type {JsonObject} */ (raw.group));
+  for (const q of /** @type {JsonObject[]} */ (group.questions)) {
+    if (isObject(q.tags) && typeof q.tags.key_phrase === 'string') q.tags = { ...q.tags, key_phrase: plainExplanation(q.tags.key_phrase) };
+  }
+  for (const [no, text] of keyPhrases(group)) {
+    const left = [...leftoverCodes(text), ...leftoverJargon(text)];
+    check(left.length === 0, `${String(raw.uid)}@${String(raw.version)} 第 ${no} 題：關鍵句還有出題備註 ${left.join('、')}`);
+  }
 
   const a = /** @type {JsonObject} */ (raw.annotations);
   const ex = /** @type {{ items: Record<string, JsonObject> }} */ (a.explanations);
   const explanationKeys = readingLike ? READING_EXPLANATION_KEYS : EXPLANATION_KEYS;
-  const items = Object.fromEntries(Object.entries(ex.items).map(([no, item]) => [no, pick(item, explanationKeys)]));
+  // 出題時留在解析裡的內部代碼與術語換成白話（plain-explanation.mjs）；換不掉的代碼不能上架。
+  const items = Object.fromEntries(Object.entries(ex.items).map(([no, item]) => [no, plainExplanationItem(pick(item, explanationKeys))]));
+  for (const [no, item] of Object.entries(items)) {
+    for (const [field, text] of explanationTexts(item)) {
+      const codes = leftoverCodes(text);
+      check(codes.length === 0, `${String(raw.uid)}@${String(raw.version)} 解析第 ${no} 題：${field} 還有內部代碼 ${codes.join('、')}`);
+    }
+  }
   const tz = isObject(a.translation_zh) ? { text: a.translation_zh.text } : null;
   const el = isObject(a.elimination) ? { feasible: a.elimination.feasible, perfect_matchings: a.elimination.perfect_matchings } : null;
 
@@ -773,6 +789,9 @@ function indexEntry(f) {
   };
   // 出版社題組多 src（來源 id）；本站題省略，現有輸出不變（§8.9）。
   if (isObject(f.source) && typeof f.source.id === 'string') entry.src = f.source.id;
+  // 整組都沒有解析文字（出版社沒有附）：抽題時排在有解析的後面。有解析的省略這個欄位。
+  const { items } = /** @type {{ explanations: { items: Record<string, JsonObject> } }} */ (f.annotations).explanations;
+  if (!Object.values(items).some((item) => typeof item.explanation_zh === 'string' && item.explanation_zh.trim() !== '')) entry.explained = false;
   return entry;
 }
 
@@ -896,6 +915,8 @@ export function buildBankData(bankDir, options = {}) {
   }
   // 事實單改了（例如修正來源網址），輸出的參考資料跟著變，資料版本也要變。
   result.inputs.push(...[...factInputs].sort());
+  // 白話整理的規則改了，解析的文字跟著變。
+  if (chosen.length > 0) result.inputs.push(PLAIN_EXPLANATION_SCRIPT);
   appendPublisher(result, publisherFiles);
   return result;
 }

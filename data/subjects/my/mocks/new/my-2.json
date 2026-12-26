@@ -1,0 +1,229 @@
+{
+ "schema": "gsat-mock-src/v1",
+ "paper": "my-2",
+ "groups": [
+  {
+   "key": "n01",
+   "tier": "advanced",
+   "stem": "（假設情境）陶藝教室的新手作品每 $27$ 個裝成一箱。假設每個作品有裂痕的機率都是 $p$（$0<p<1$），且各作品是否有裂痕互相獨立。檢查方法如下：每箱隨機抽出 $4$ 個檢查，若其中**至多 $1$ 個**有裂痕，則該箱通過；否則該箱要退回整理。設一箱通過檢查的機率為 $A(p)$。根據上述，試回答下列問題。",
+   "figures": [],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "unit": "my/binomial",
+     "stem": "若 $p=\\dfrac13$，則一箱通過檢查的機率為何？（單選題）",
+     "options": {
+      "1": "$\\dfrac{11}{27}$",
+      "2": "$\\dfrac{16}{27}$",
+      "3": "$\\dfrac{16}{81}$",
+      "4": "$\\dfrac{24}{81}$",
+      "5": "$\\dfrac{32}{81}$"
+     },
+     "option_notes": {
+      "1": "這是沒有通過的機率，也就是至少 $2$ 個有裂痕。",
+      "2": "正確：$\\frac{16}{81}+\\frac{32}{81}=\\frac{48}{81}=\\frac{16}{27}$。",
+      "3": "只算 $4$ 個都沒有裂痕的情形。",
+      "4": "這是恰有 $2$ 個有裂痕的機率 $C^4_2\\left(\\frac13\\right)^2\\left(\\frac23\\right)^2$。",
+      "5": "只算恰有 $1$ 個有裂痕，漏掉 $0$ 個的情形。"
+     },
+     "answer": "2",
+     "skills": [
+      "at_least",
+      "exact"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "至多 $1$ 個，就是 $0$ 個或 $1$ 個有裂痕。",
+      "$\\left(\\frac23\\right)^4+C^4_1\\left(\\frac13\\right)\\left(\\frac23\\right)^3=\\frac{16}{81}+\\frac{32}{81}$。",
+      "$\\frac{48}{81}=\\frac{16}{27}$。"
+     ],
+     "hints": [
+      "「至多 $1$ 個」包含哪幾種情形？",
+      "抽出的 $4$ 個中有裂痕的個數是二項分布。",
+      "分別算 $0$ 個與 $1$ 個有裂痕的機率，再相加。"
+     ],
+     "mistake": "把「至多 $1$ 個」看成「恰好 $1$ 個」。",
+     "check": "用餘事件：恰 $2$、$3$、$4$ 個的機率為 $\\frac{24+8+1}{81}=\\frac{33}{81}$，$1-\\frac{33}{81}=\\frac{16}{27}$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "unit": "my/random_variable",
+     "stem": "每檢查 $1$ 個作品的費用為 $10$ 元；沒有通過的箱子，另外要付 $270$ 元整理費。承 $p=\\dfrac13$，設一箱的總費用為隨機變數 $X$（元），試列出 $X$ 的機率分布並求期望值；若改為不檢查、每箱直接付 $160$ 元整理，就平均費用而言哪一種方式較省？（非選擇題，4 分）",
+     "model_answer": "檢查費固定為 $40$ 元。通過時 $X=40$，機率為 $\\frac{16}{27}$；沒有通過時 $X=40+270=310$，機率為 $1-\\frac{16}{27}=\\frac{11}{27}$。$E(X)=40\\times\\frac{16}{27}+310\\times\\frac{11}{27}=\\frac{640+3410}{27}=150$ 元。$150<160$，就平均費用而言，先抽查的方式較省。",
+     "self_check": [
+      "$X$ 的可能值為 $40$ 與 $310$",
+      "對應的機率為 $\\frac{16}{27}$ 與 $\\frac{11}{27}$",
+      "期望值為 $150$ 元",
+      "與 $160$ 元比較，先抽查較省"
+     ],
+     "skills": [
+      "pmf",
+      "expect",
+      "decision"
+     ],
+     "est_p": 0.55,
+     "steps": [
+      "$X=40$ 的機率為 $\\frac{16}{27}$，$X=310$ 的機率為 $\\frac{11}{27}$。",
+      "$E(X)=40+270\\times\\frac{11}{27}=40+110=150$。",
+      "$150<160$，先抽查平均較省。"
+     ],
+     "hints": [
+      "不論通不通過，哪一筆費用一定要付？",
+      "總費用只有兩種可能的值，各自的機率由第 1 題得到。",
+      "先寫出通過與沒有通過時各要付多少元。"
+     ],
+     "mistake": "沒有通過時只寫 $270$ 元，漏掉已經付的檢查費 $40$ 元。",
+     "check": "兩種算法：$40+270\\times\\frac{11}{27}=150$，與直接用分布計算的 $\\frac{4050}{27}=150$ 相同。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "unit": "my/binomial",
+     "stem": "（1）試證明 $A(p)=1-6p^2+8p^3-3p^4$。（2）試利用導數說明：$p$ 愈大，一箱通過檢查的機率愈小；並由此說明，若 $0<p\\le\\dfrac13$，則一箱通過檢查的機率不會低於第 1 題的結果。（非選擇題，6 分）",
+     "model_answer": "（1）抽出的 $4$ 個中有裂痕的個數為二項分布，$A(p)=(1-p)^4+4p(1-p)^3=(1-p)^3(1-p+4p)=(1-p)^3(1+3p)=(1-3p+3p^2-p^3)(1+3p)=1-6p^2+8p^3-3p^4$。（2）$A'(p)=-12p+24p^2-12p^3=-12p(1-p)^2$，當 $0<p<1$ 時恆為負，所以 $A(p)$ 遞減，$p$ 愈大，通過的機率愈小。因此當 $0<p\\le\\frac13$ 時，$A(p)\\ge A\\left(\\frac13\\right)=\\frac{16}{27}$。",
+     "self_check": [
+      "列出 $A(p)=(1-p)^4+4p(1-p)^3$",
+      "展開整理成 $1-6p^2+8p^3-3p^4$",
+      "$A'(p)=-12p(1-p)^2$",
+      "說明導數在 $0<p<1$ 為負，所以 $A(p)$ 遞減",
+      "用遞減與第 1 題得到 $A(p)\\ge\\frac{16}{27}$"
+     ],
+     "skills": [
+      "at_least",
+      "judge"
+     ],
+     "est_p": 0.35,
+     "steps": [
+      "$A(p)=(1-p)^4+4p(1-p)^3=(1-p)^3(1+3p)$。",
+      "展開得 $1-6p^2+8p^3-3p^4$。",
+      "$A'(p)=-12p(1-p)^2<0$，所以 $A(p)$ 遞減。",
+      "$p\\le\\frac13$ 時，$A(p)\\ge A\\left(\\frac13\\right)=\\frac{16}{27}$。"
+     ],
+     "hints": [
+      "先把第 1 題的算法換成一般的 $p$。",
+      "函數遞增或遞減，看導數的正負；多項式的導數試著因式分解。",
+      "先提出 $(1-p)^3$ 再展開；微分後提出 $-12p$。"
+     ],
+     "mistake": "只代幾個 $p$ 值就說愈來愈小。要用導數在整個範圍的正負來說明。",
+     "check": "代 $p=\\frac13$：$1-\\frac69+\\frac8{27}-\\frac3{81}=\\frac{81-54+24-3}{81}=\\frac{48}{81}=\\frac{16}{27}$，與第 1 題相同。"
+    }
+   ]
+  },
+  {
+   "key": "n02",
+   "tier": "advanced",
+   "stem": "（假設情境）一座玻璃溫室是正四角錐 $V-ABCD$，底面 $ABCD$ 是邊長 $12$ 公尺的正方形，四條側稜 $\\overline{VA}$、$\\overline{VB}$、$\\overline{VC}$、$\\overline{VD}$ 的長都是 $10$ 公尺，如圖所示。清潔機器人只能在四個側面（含稜）上移動。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/mocks/my-2-n02-1.svg",
+     "alt": "正四角錐 V-ABCD，底面 ABCD 為正方形，標出底邊 AB 長 12、側稜 VA 長 10。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "unit": "my/synthesis",
+     "stem": "試問 $\\cos\\angle AVB$ 的值為何？（單選題）",
+     "options": {
+      "1": "$-\\dfrac{11}{25}$",
+      "2": "$\\dfrac7{25}$",
+      "3": "$\\dfrac{14}{25}$",
+      "4": "$\\dfrac35$",
+      "5": "$\\dfrac45$"
+     },
+     "option_notes": {
+      "1": "把底面對角線的平方 $288$ 當成 $\\overline{AB}^2$，求到的是 $\\angle AVC$ 的餘弦。",
+      "2": "正確：$\\frac{100+100-144}{200}=\\frac{56}{200}=\\frac7{25}$。",
+      "3": "餘弦定理的分母漏乘 $2$，算成 $\\frac{56}{100}$。",
+      "4": "這是 $\\cos\\angle VAB=\\frac6{10}$，不是頂角。",
+      "5": "這是頂角一半的餘弦 $\\frac8{10}$，沒有換回整個頂角。"
+     },
+     "answer": "2",
+     "skills": [
+      "trig"
+     ],
+     "est_p": 0.58,
+     "steps": [
+      "$\\triangle VAB$ 的三邊為 $10,10,12$。",
+      "$\\cos\\angle AVB=\\frac{10^2+10^2-12^2}{2\\times10\\times10}=\\frac{56}{200}=\\frac7{25}$。"
+     ],
+     "hints": [
+      "先找出 $\\triangle VAB$ 的三邊長。",
+      "三邊都知道，求一個角的餘弦，用餘弦定理。",
+      "$\\angle AVB$ 的對邊是 $\\overline{AB}$，把三個邊長代入公式。"
+     ],
+     "mistake": "把底角與頂角弄混。",
+     "check": "頂角的一半正弦為 $\\frac6{10}$，$\\cos\\angle AVB=1-2\\times\\frac{36}{100}=\\frac{28}{100}=\\frac7{25}$。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "unit": "my/synthesis",
+     "stem": "設頂點 $V$ 到底面的高為 $h$ 公尺，側面 $VAB$ 與底面所夾的銳角為 $\\theta$。試求 $h$ 與 $\\cos\\theta$，並求此溫室的體積。（非選擇題，6 分）",
+     "model_answer": "設底面中心為 $O$，$\\overline{AB}$ 的中點為 $M$。$\\overline{OM}=6$，$\\overline{VM}=\\sqrt{10^2-6^2}=8$。因為 $\\overline{VO}$ 垂直底面，$\\triangle VOM$ 是直角三角形，$h=\\sqrt{8^2-6^2}=\\sqrt{28}=2\\sqrt7$。又 $\\overline{VM}\\perp\\overline{AB}$、$\\overline{OM}\\perp\\overline{AB}$，所以側面與底面的夾角就是 $\\angle VMO$，$\\cos\\theta=\\frac{\\overline{OM}}{\\overline{VM}}=\\frac68=\\frac34$。體積為 $\\frac13\\times12^2\\times2\\sqrt7=96\\sqrt7$ 立方公尺。",
+     "self_check": [
+      "求出側面三角形的高 $\\overline{VM}=8$（或用 $\\overline{OA}=6\\sqrt2$）",
+      "$h=2\\sqrt7$ 公尺",
+      "說明夾角為 $\\angle VMO$（兩線都垂直 $\\overline{AB}$）",
+      "$\\cos\\theta=\\frac34$",
+      "體積為 $96\\sqrt7$ 立方公尺"
+     ],
+     "skills": [
+      "space"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "$M$ 為 $\\overline{AB}$ 中點，$\\overline{VM}=8$，$\\overline{OM}=6$。",
+      "$h=\\sqrt{64-36}=2\\sqrt7$。",
+      "$\\theta=\\angle VMO$，$\\cos\\theta=\\frac68=\\frac34$。",
+      "體積 $\\frac13\\times144\\times2\\sqrt7=96\\sqrt7$。"
+     ],
+     "hints": [
+      "畫出底面中心 $O$ 與 $\\overline{AB}$ 的中點 $M$，看 $\\triangle VOM$。",
+      "兩平面的夾角，要在交線上同一點各作一條垂直交線的線。",
+      "先用 $\\triangle VAB$ 是等腰三角形求 $\\overline{VM}$。"
+     ],
+     "mistake": "用側稜 $\\overline{VA}$ 與底面的夾角當作側面與底面的夾角。",
+     "check": "另法：$\\overline{OA}=6\\sqrt2$，$h=\\sqrt{100-72}=\\sqrt{28}$，相同；用坐標求兩平面法向量的夾角也得 $\\frac34$。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "unit": "my/synthesis",
+     "stem": "機器人要從 $A$ 點沿側面 $VAB$ 走到稜 $\\overline{VB}$ 上的一點 $E$，再沿側面 $VBC$ 走到 $C$ 點。試求最短路徑的長，以及走最短路徑時 $\\overline{VE}$ 的長。（非選擇題，6 分）",
+     "model_answer": "把側面 $VAB$ 與 $VBC$ 沿 $\\overline{VB}$ 展開到同一平面。設 $\\alpha=\\angle AVB=\\angle BVC$，$\\cos\\alpha=\\frac7{25}$，$\\alpha$ 為銳角，$2\\alpha<180^\\circ$，所以展開圖中線段 $\\overline{AC}$ 會與 $\\overline{VB}$ 相交，最短路徑就是這條線段。展開圖中 $\\overline{VA}=\\overline{VC}=10$，$\\overline{VB}$ 平分 $\\angle AVC$，所以 $\\overline{VB}\\perp\\overline{AC}$，交點 $E$ 是 $\\overline{AC}$ 的中點。$\\overline{VE}=10\\cos\\alpha=\\frac{14}5$，小於 $\\overline{VB}=10$，交點確實在稜上。$\\sin\\alpha=\\sqrt{1-\\frac{49}{625}}=\\frac{24}{25}$，最短路徑長 $2\\times10\\sin\\alpha=\\frac{96}5$ 公尺。所以最短路徑長 $\\frac{96}5=19.2$ 公尺，$\\overline{VE}=\\frac{14}5=2.8$ 公尺。",
+     "self_check": [
+      "把兩個側面展開到同一平面，說明最短路徑是線段 $\\overline{AC}$",
+      "求出 $\\sin\\alpha=\\frac{24}{25}$（或 $\\cos2\\alpha=-\\frac{527}{625}$）",
+      "最短路徑長為 $\\frac{96}5$ 公尺",
+      "說明 $\\overline{VB}\\perp\\overline{AC}$，得 $\\overline{VE}=\\frac{14}5$ 公尺"
+     ],
+     "skills": [
+      "space",
+      "trig",
+      "transfer"
+     ],
+     "est_p": 0.37,
+     "steps": [
+      "把側面 $VAB$、$VBC$ 沿 $\\overline{VB}$ 攤平，最短路徑是線段 $\\overline{AC}$。",
+      "$\\overline{VA}=\\overline{VC}$ 且 $\\overline{VB}$ 平分頂角，所以 $\\overline{VB}\\perp\\overline{AC}$。",
+      "$\\sin\\alpha=\\frac{24}{25}$，路徑長 $2\\times10\\times\\frac{24}{25}=\\frac{96}5$。",
+      "$\\overline{VE}=10\\cos\\alpha=\\frac{14}5$。"
+     ],
+     "hints": [
+      "兩個側面不在同一平面上，怎樣才能用「兩點之間線段最短」？",
+      "攤平以後，$\\triangle VAC$ 是等腰三角形，$\\overline{VB}$ 在頂角的平分線上。",
+      "把 $\\angle AVB$ 記為 $\\alpha$，在攤平的圖中從 $A$ 向 $\\overline{VB}$ 作垂線。"
+     ],
+     "mistake": "以為先走到 $B$ 再到 $C$ 最短（共 $24$ 公尺），或直接用底面對角線 $12\\sqrt2$，那不在側面上。",
+     "check": "設 $\\overline{VE}=s$，以程式計算 $2\\sqrt{100+s^2-\\frac{28}5s}$ 的最小值，$s=2.8$ 時為 $19.2$。"
+    }
+   ]
+  }
+ ]
+}

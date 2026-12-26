@@ -153,10 +153,11 @@ export function fixtureData(kind: VocabHandoutKind, options: Partial<VocabHandou
     skipped: [{ word: 'thorough', reason: 'no_sentence', section: 'cloze' }],
     credits: {
       wordlist: WORDLIST_CREDIT,
-      ecdict: '音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體',
+      ecdict: '音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體；多數釋義與少數音標由本站改寫（AI 撰寫）',
       wordnet: kind === 'notes' ? '同義詞資料：Open English WordNet（CC BY 4.0），衍生自 Princeton WordNet' : null,
       wordnetIpa: [],
       tatoeba: true,
+      siteExamples: false,
     },
   };
 }

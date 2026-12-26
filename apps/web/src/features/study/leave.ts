@@ -8,6 +8,8 @@
  */
 import { apiPost, getSessionNow } from '../../lib/api';
 import { eraseFoundation, saveBeforeLogout } from '../foundation/leave';
+import { eraseAttemptHistory, eraseAttemptsOf } from '../exams/redo/history';
+import { eraseSubjectMocks } from '../mock/subject/erase';
 import { dropWaiting, eraseStudyKeys, FOUNDATION_PREFIX, hasStudyData, PRACTICE_KEY, studyLock, SYNC_KEY } from './owner';
 
 const SAVE_WAIT_MS = 4_000;
@@ -59,8 +61,11 @@ export async function leave(path: '/auth/logout' | '/auth/logout-all', wipe: boo
   const mine = studyLock() === null;
   await apiPost(path);
   if (mine) dropWaiting();
-  if (mine && wipe) eraseStudyKeys(true);
-  else {
+  if (mine && wipe) {
+    eraseStudyKeys(true);
+    eraseAttemptHistory();
+    eraseSubjectMocks();
+  } else {
     if (foundationSaved) eraseFoundation();
     // 只剩擁有者這個記號時也拿掉，下一位才不會看到「這台有別人的紀錄」。
     if (saved || (foundationSaved && !hasStudyData())) eraseStudyKeys(false);
@@ -68,5 +73,12 @@ export async function leave(path: '/auth/logout' | '/auth/logout-all', wipe: boo
 }
 /** 刪除帳號成功之後：這台屬於他的（或沒有主人的）一起清掉；另一個帳號的不動。 */
 export function eraseAfterDelete(): void {
-  if (studyLock() === null) eraseStudyKeys(true);
+  const free = studyLock() === null;
+  // 歷屆試題的成績每一筆都記了是誰的：這台是別人的時，他自己的那幾筆還是要刪。
+  eraseAttemptsOf(getSessionNow().user, free);
+  if (free) {
+    eraseStudyKeys(true);
+    // 各科模擬卷沒有記是誰的，和其他紀錄一樣：這台沒有別人時才清。
+    eraseSubjectMocks();
+  }
 }

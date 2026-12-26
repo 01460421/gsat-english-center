@@ -18,6 +18,9 @@ import { useContentWidth } from '../../lib/contentWidth';
 import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { AttemptStore, hasProgress, type AttemptMode } from '../exams/attempt';
+import type { Finished } from '../exams/redo/history';
+import { LastScore, useClearWarning, type Redo } from '../exams/redo/RedoParts';
+import { useRedo } from '../exams/redo/useRedo';
 import { switchView } from '../exams/startView';
 import { useLatestParams } from '../../lib/useLatestParams';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -25,10 +28,11 @@ import { PastPaper } from '../study/PastPaper';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { SetupPanel } from '../math/components/SetupPanel';
-import { clearSocialAttempt, loadSocialAttempt, socialAttemptPersistence, submitSocialAttempt } from './attempt';
+import { clearSocialAttempt, loadSocialAttempt, redoSocialAttempt, selfCheckKey, socialAttemptPersistence, submitSocialAttempt } from './attempt';
 import { JumpNote } from '../foundation/hints';
 import { FilterBar, PaperHeader, PaperSections, ResultSummary, SocialSourceNote, goToSocialItem, useSocialSections } from './components/PaperParts';
 import { loadSocialPaper, type SocialPaper } from './data';
+import { SocialRetry } from './SocialRetry';
 import { SocialScopeContext } from './scope';
 import { SUBJECT_SHORT_LABELS, filterSections, parseFilter, type SocialFilter } from './filter';
 
@@ -56,7 +60,7 @@ function Structure({ paper }: { paper: SocialPaper }) {
   );
 }
 
-function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resumed: boolean; onClear: () => void }) {
+function ActiveSession({ paper, resumed, redo, onClear }: { paper: SocialPaper; resumed: boolean; redo: Redo | null; onClear: () => void }) {
   const store = useAttemptStore();
   const submitted = useAttemptSelector((s) => s.submittedAt !== null);
   const mode = useAttemptSelector((s) => s.mode);
@@ -87,6 +91,8 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
       { preventScrollReset: true },
     );
   };
+
+  const clearWarning = useClearWarning(redo);
 
   const onSubmit = useCallback(
     (reason: 'manual' | 'timeout') => {
@@ -123,11 +129,12 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
         onJump={goToSocialItem}
         onSubmit={onSubmit}
       />
-      {submitted && (
+      {submitted && redo && (
         <ResultSummary
           paper={paper}
           headingRef={headingRef}
-          actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />}
+          redo={redo}
+          actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除這份卷子的作答與成績嗎？${clearWarning}清除後無法復原。`} />}
         />
       )}
       <PastPaper paper={paper.id} score={(answers) => scoreSocialPaper(paper, answers).items} />
@@ -154,6 +161,13 @@ function ActiveSession({ paper, resumed, onClear }: { paper: SocialPaper; resume
   );
 }
 
+/** 交卷後打開「只重寫錯的題」時換成那幾題。 */
+function SessionBody({ onRedo, ...props }: Omit<Parameters<typeof ActiveSession>[0], 'redo'> & { onRedo: (finished: Finished) => boolean }) {
+  const { paper } = props;
+  const { redo, retry } = useRedo({ paper: paper.id, source: paper, grade: (answers) => scoreSocialPaper(paper, answers), selfKey: selfCheckKey(paper.id), onRedo });
+  return retry ? <SocialRetry paper={paper} {...retry} /> : <ActiveSession {...props} redo={redo} />;
+}
+
 function PaperSession({ paper }: { paper: SocialPaper }) {
   const [session, setSession] = useState<{ store: AttemptStore | null; resumed: boolean; round: number }>(() => {
     const saved = loadSocialAttempt(paper.id);
@@ -164,10 +178,16 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
     const store = AttemptStore.start(paper.id, mode, limitSec, socialAttemptPersistence);
     switchView(() => setSession((s) => ({ store, resumed: hasProgress(store.getState()), round: s.round })));
   };
-  const clear = () => {
-    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
-    const other = clearSocialAttempt(paper.id, session.store?.getState().startedAt) ? null : loadSocialAttempt(paper.id);
+  /** cleared：這裡的已經清掉。別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。 */
+  const restart = (cleared: boolean) => {
+    const other = cleared ? null : loadSocialAttempt(paper.id);
     switchView(() => setSession((s) => ({ store: other && new AttemptStore(other, true, socialAttemptPersistence), resumed: other !== null, round: s.round + 1 })));
+  };
+  const clear = () => restart(clearSocialAttempt(paper.id, session.store?.getState()));
+  const redo = (finished: Finished): boolean => {
+    const result = session.store ? redoSocialAttempt(session.store.getState(), finished) : 'full';
+    if (result !== 'full') restart(result === 'cleared');
+    return result !== 'full';
   };
   return (
     <>
@@ -176,12 +196,13 @@ function PaperSession({ paper }: { paper: SocialPaper }) {
       {session.store ? (
         <AttemptContext value={session.store}>
           <SocialScopeContext value={scope}>
-            <ActiveSession key={session.round} paper={paper} resumed={session.resumed} onClear={clear} />
+            <SessionBody key={session.round} paper={paper} resumed={session.resumed} onClear={clear} onRedo={redo} />
           </SocialScopeContext>
         </AttemptContext>
       ) : (
         <div className="space-y-8">
           <JumpNote />
+          <LastScore paper={paper.id} />
           <SetupPanel
             timeMinutes={paper.time_minutes}
             hints={{

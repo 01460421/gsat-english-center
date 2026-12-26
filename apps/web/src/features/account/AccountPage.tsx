@@ -322,7 +322,7 @@ function SessionSection({ onSessionEnded }: { onSessionEnded: (message: string) 
   return (
     <SideSection title="登入裝置">
       <p>
-        登入狀態會保留 30 天。在公用電腦用完請登出（登出時也會清除這台裝置上的寫作草稿；學習紀錄別人看不到，你再登入就會出現）；手機或電腦遺失時，可以一次登出所有裝置。
+        登入狀態會保留 30 天。在公用電腦用完請登出（登出時也會清除這台裝置上的寫作草稿；學習紀錄別人看不到，你再登入就會出現；模擬考與歷屆試題目前的作答和成績不會跟著清掉，用同一台的人看得到）；手機或電腦遺失時，可以一次登出所有裝置。
       </p>
       <LeaveOptions wipe={wipe} onWipe={setWipe} className="mt-2" />
       <div className="mt-3 flex flex-wrap gap-2">

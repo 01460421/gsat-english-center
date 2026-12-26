@@ -58,6 +58,8 @@
  *                        規則在 scripts/lib/item-sources.mjs（docs/design/weak-paper.md §8.3、§7.6）
  *   teach/english.json   聊天教學的候選索引：可以在對話裡當場作答的英文單選題（題號代號、技能、考的字、答對率；不含題目文字），
  *                        規則在 scripts/lib/teach-index.mjs（docs/design/chat-teaching.md），型別在 packages/shared/src/chat-teach.ts
+ *   exams/solutions/{id}.json  英文歷屆試題的本站詳解，來源 data/exams/english-solutions/{id}.json（docs/english-solutions-guide.md）；
+ *                        沒有已複核詳解的考卷沒有這個檔案，有的考卷在 exams/{id}.json 多一個 site_solutions（題數）。規則在 scripts/lib/english-solutions-data.mjs
  *   math/index.json、math/{id}.json、math/units.json（依主題挑歷屆題的題目索引）、math/solutions/{id}.json、math/figures/{id}/*.png
  *                        數學歷屆試題（/math）：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/math-data.mjs
  *                        （docs/design/math.md P2）；前端型別在 src/data/math.ts 與 packages/shared/src/math-exam.ts
@@ -72,6 +74,9 @@
  *   units/index.json、terms.json、by-bank.json、by-paper/{卷子}.json、{科}/{單元}/review.json、bank.json、more.json、units/figures/{科}/{單元}/*.svg
  *                        單元：清單與狀態、名詞索引、題庫練習與歷屆試題對到哪些單元、每個單元的複習內容、題庫、歷屆題連結與圖。
  *                        規則在 scripts/lib/units-data.mjs、tutor-data.mjs；前端型別在 src/data/units.ts
+ *   mocks/index.json、{卷}.json、pdf/{卷}-{q|a}.pdf
+ *                        各科模擬卷（docs/design/subject-mocks.md）。規則在 scripts/lib/mocks-data.mjs、mock-rules.mjs；前端型別在 src/features/mock/subject/data.ts。
+ *                        只輸出 ready 的卷；MOCK_DRAFTS=1 連草稿一起輸出（只給本機預覽與印 PDF）
  *   zh-writing/prompts.json  國寫範文獨立頁的歷屆國寫題目（題本的題目、素材、引導問題與字數規定；沒有參考答案、評分原則或佳作）。
  *                        原樣輸出（加 version），型別與守衛在 packages/shared/src/zh-writing-prompts.ts；Worker 另外打包同一份
  *   foundation/…         基礎能力：能力表、每個能力、資料表、考題對照。單元清單與歷屆題對照用 units/ 那一份，這裡不另外算。
@@ -127,9 +132,11 @@ import { BANK_MOCK_THEMES_SCRIPT } from './lib/bank-mock-themes.mjs';
 import { CHINESE_DATA_SCRIPT, ChineseDataError, buildChineseData } from './lib/chinese-data.mjs';
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
 import { SCIENCE_DATA_SCRIPT, ScienceDataError, buildScienceData } from './lib/science-data.mjs';
+import { ENGLISH_SOLUTIONS_SCRIPT, buildEnglishSolutions } from './lib/english-solutions-data.mjs';
 import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
 import { CHINESE_LIBRARY_SCRIPT, ChineseLibraryError, buildChineseLibrary } from './lib/chinese-library-data.mjs';
 import { FOUNDATION_DATA_SCRIPT, FoundationDataError, buildFoundationData } from './lib/foundation-data.mjs';
+import { MocksDataError, buildMocksData } from './lib/mocks-data.mjs';
 import { UnitsDataError, buildUnitsData } from './lib/units-data.mjs';
 import { jsonProblem } from './lib/json-error.mjs';
 import { OFFICIAL_TEXT_SCRIPT, STRIPPED_QUESTION_FIELDS, TRANSLATION_STRIPPED_FIELDS, isExamFile, officialTextProblems, officialTranslationTexts, safePatterns } from './lib/official-text.mjs';
@@ -976,6 +983,7 @@ function main() {
 
   const vocab = buildVocab();
   const exams = buildExams();
+  const englishSolutions = buildEnglishSolutions({ solutionsDir: path.join(EXAMS_DIR, 'english-solutions'), papers: exams.details, relative });
   // 級分對照（模擬考成績單）：轉換與檢查規則在 scripts/lib/score-scales.mjs。
   const scoreScales = buildScoreScales(readJson(INPUTS.gsatSpec), { label: relative(INPUTS.gsatSpec) });
   const unpublished = readUnpublish(UNPUBLISH_FILE, { repoRoot: REPO_ROOT });
@@ -1030,7 +1038,9 @@ function main() {
     relative,
   });
   check(chinese.papers.length > 0, `${relative(CHINESE_PARSED_DIR)} 裡沒有任何國綜試題檔`);
-  const units = buildUnitsData({ subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, foundationSkills: foundation.skills, practice: bank.groups, relative });
+  // 各科模擬卷（scripts/lib/mocks-data.mjs）：單元題庫要標出哪些題在模擬卷裡，所以先算。
+  const mocks = buildMocksData({ subjectsDir: SUBJECTS_DIR, drafts: process.env.MOCK_DRAFTS === '1' });
+  const units = buildUnitsData({ mocks: mocks.used, subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, foundationSkills: foundation.skills, practice: bank.groups, relative });
   // 國文專區（scripts/lib/chinese-library-data.mjs）；單元頁的「更多練習」列出這個單元在專區有什麼。
   const library = buildChineseLibrary({ subjectsDir: SUBJECTS_DIR, relative });
   for (const u of library.units ?? []) {
@@ -1056,6 +1066,8 @@ function main() {
     FONT_COVERAGE_SCRIPT,
     MATH_DATA_SCRIPT,
     ...math.inputs,
+    ENGLISH_SOLUTIONS_SCRIPT,
+    ...englishSolutions.inputs,
     SOCIAL_DATA_SCRIPT,
     ...social.inputs,
     SCIENCE_DATA_SCRIPT,
@@ -1063,6 +1075,7 @@ function main() {
     CHINESE_DATA_SCRIPT,
     ...chinese.inputs,
     ...units.inputs,
+    ...mocks.inputs,
     FOUNDATION_DATA_SCRIPT,
     ...foundation.inputs,
     CHINESE_LIBRARY_SCRIPT,
@@ -1090,7 +1103,11 @@ function main() {
   emit('vocab/index.json', { version, count: vocab.index.length, entries: vocab.index });
   for (const [level, entries] of vocab.byLevel) emit(`vocab/L${level}.json`, { version, level, count: entries.length, entries });
   emit('exams/index.json', { version, count: exams.summaries.length, exams: exams.summaries });
-  for (const d of exams.details) emit(`exams/${d.id}.json`, d);
+  const solvedInPaper = new Map(englishSolutions.solutions.map((s) => [s.id, s.count]));
+  for (const d of exams.details) emit(`exams/${d.id}.json`, solvedInPaper.has(String(d.id)) ? { ...d, site_solutions: solvedInPaper.get(String(d.id)) } : d);
+  for (const s of englishSolutions.solutions) emit(`exams/solutions/${s.id}.json`, { version, ...s });
+  for (const w of englishSolutions.warnings) console.warn(`[build-data] 注意：${w}`);
+  console.log(`[build-data] 英文詳解：公開 ${englishSolutions.solutions.reduce((n, s) => n + s.count, 0)} 題，還沒複核 ${englishSolutions.withheld} 題`);
   emit('exams/score-scales.json', { version, ...scoreScales });
   emit('bank/index.json', { version, count: bank.entries.length, groups: bank.entries });
   for (const g of bank.groups) emit(practiceGroupPath(g), g);
@@ -1151,6 +1168,11 @@ function main() {
   for (const [rel, value] of units.files) emit(rel, { version, ...value });
   for (const [rel, source] of units.assets) assetOutputs.set(rel, source);
   for (const w of units.warnings) console.warn(`[build-data] 注意：單元 ${w}`);
+  // 各科模擬卷：清單、每份卷子、PDF。
+  for (const [rel, value] of mocks.files) emit(rel, { version, ...value });
+  for (const [rel, source] of mocks.assets) assetOutputs.set(rel, source);
+  for (const w of mocks.warnings) console.warn(`[build-data] 注意：模擬卷 ${w}`);
+  console.log(`[build-data] 各科模擬卷：${mocks.count} 份`);
   // 基礎能力：能力表、每個能力、資料表、考題對照。
   for (const [rel, value] of foundation.files) emit(rel, value);
   for (const [rel, source] of foundation.assets) assetOutputs.set(rel, source);
@@ -1420,6 +1442,7 @@ try {
     err instanceof ChineseDataError ||
     err instanceof ChineseLibraryError ||
     err instanceof UnitsDataError ||
+    err instanceof MocksDataError ||
     err instanceof FoundationDataError
   ) {
     console.error(`[build-data] 錯誤：${err.message}`);

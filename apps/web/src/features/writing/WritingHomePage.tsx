@@ -66,7 +66,7 @@ function Entries({ customEssay }: { customEssay: boolean }) {
         </Rows>
       </Section>
 
-      <Section title="本站仿真題（AI 出題）" note="分三種難度；已通過本站自動驗證、人工審核中，不是大考中心的試題。">
+      <Section title="本站仿真題（AI 出題）" note="分三種難度；通過本站自動檢查，還沒有老師審查；不是大考中心的試題。">
         <Rows>
           <Row to="/writing/translation/ai" title="本站仿真中譯英" note="寫完對照參考譯文與 4 部分評分規準" />
           <Row to="/writing/essay/ai" title="本站仿真作文" note="附構思圖、大綱或檢核表；寫完對照評分重點與兩篇範文" />

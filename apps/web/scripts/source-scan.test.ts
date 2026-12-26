@@ -131,3 +131,15 @@ describe('src/ 沒有新的只認 ai. 或 bk1 藍圖的寫法（weak-paper.md §
     expect(bk1OnlyHits('const d = decodeAnyPaperId(id); const s = layout.slots[i]; /^(?:ai|pb)\\./')).toEqual([]);
   });
 });
+
+describe('不說有人在審題目', () => {
+  // 題庫沒有任何人工審核的紀錄。例外兩處都是舊字還沒改：PDF 由黃金測試鎖住（pdfText.ts 的說明），題庫練習首頁由國文專區的分支一起改。
+  const ALLOWED = ['features/mock/bank/pdfText.ts'];
+
+  it('src/ 的畫面文字沒有「人工審核中」「人工審核會陸續完成」', () => {
+    const hits = sourceFiles(SRC)
+      .filter((f) => !/\.test\.tsx?$/.test(f) && /人工審核(?:中|會|還在)/.test(readFileSync(f, 'utf8')))
+      .map((f) => path.relative(SRC, f).split(path.sep).join('/'));
+    expect(hits.filter((f) => !ALLOWED.includes(f))).toEqual([]);
+  });
+});

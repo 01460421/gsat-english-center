@@ -36,9 +36,9 @@ const MIN_MATCH = 20;
 
 /** 單份考卷以外、放在 exams/ 底下的檔案（列表、級分對照）。 */
 const EXAM_DIR_NON_EXAM_FILES = new Set(['index.json', 'score-scales.json']);
-/** 輸出路徑是不是單份考卷（exams/{id}.json）。 @param {string} rel */
+/** 輸出路徑是不是單份考卷（exams/{id}.json；exams/solutions/ 是本站詳解）。 @param {string} rel */
 export function isExamFile(rel) {
-  return rel.startsWith('exams/') && !EXAM_DIR_NON_EXAM_FILES.has(rel.slice('exams/'.length));
+  return rel.startsWith('exams/') && !rel.startsWith('exams/solutions/') && !EXAM_DIR_NON_EXAM_FILES.has(rel.slice('exams/'.length));
 }
 
 /**

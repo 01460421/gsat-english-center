@@ -92,6 +92,10 @@ const ExamPaperPage = lazy(() => import('./features/exams/ExamPaperPage'));
 /** 模擬考的作答頁與成績單（/mock/:paperId、/mock/report/:attemptId），同樣是子頁。實作在 features/mock/。 */
 const MockSessionPage = lazy(() => import('./features/mock/MockSessionPage'));
 const MockReportPage = lazy(() => import('./features/mock/MockReportPage'));
+/** 各科模擬卷（/mock/subject/…）：作答、成績單、列印版。 */
+const SubjectMockPage = lazy(() => import('./features/mock/subject/SubjectMockPage'));
+const SubjectReportPage = lazy(() => import('./features/mock/subject/SubjectReportPage'));
+const SubjectPrintPage = lazy(() => import('./features/mock/subject/SubjectPrintPage'));
 /** 題庫練習的作答頁（/practice/:section/:tier）：同上，是 /practice 的子頁。 */
 const PracticeSessionPage = lazy(() => import('./features/practice/PracticeSessionPage'));
 
@@ -203,6 +207,9 @@ export function App() {
         <Route path="exams/:examId" element={<ExamPaperPage />} />
         <Route path="mock/report/:attemptId" element={<MockReportPage />} />
         <Route path="mock/:paperId" element={<MockSessionPage />} />
+        <Route path="mock/subject/:paperId" element={<SubjectMockPage />} />
+        <Route path="mock/subject/report/:attemptId" element={<SubjectReportPage />} />
+        <Route path="mock/subject/:paperId/print" element={<SubjectPrintPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="account/welcome" element={<WelcomePage />} />
         <Route path="ai/apply" element={<AiApplyPage />} />
