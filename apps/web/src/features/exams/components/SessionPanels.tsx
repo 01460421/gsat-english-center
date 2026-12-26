@@ -11,6 +11,7 @@ import { formatDuration } from '../labels';
 import { useAiGradingOpen } from './AiGrading';
 import { formatPercent, formatPoints, isMissed, scoreExam } from '../scoring';
 import { sectionAnchorId } from './Paper';
+import { EarlierAttempts, ResultHeading, useClearWarning, type Redo } from '../redo/RedoParts';
 import { btn } from '../../../components/ui/buttons';
 import { numberFieldCls } from '../../../components/ui/fields';
 import { choiceDotCls, choiceListCls, optionCardTopCls } from '../../../components/ui/Check';
@@ -126,10 +127,12 @@ export function SetupPanel({ exam, onStart }: { exam: Exam; onStart: (mode: Atte
 export function ResultSummary({
   exam,
   headingRef,
+  redo,
   onRestart,
 }: {
   exam: Exam;
   headingRef: RefObject<HTMLHeadingElement | null>;
+  redo: Redo;
   onRestart: () => void;
 }) {
   const answers = useAttemptSelector((s) => s.answers);
@@ -149,9 +152,7 @@ export function ResultSummary({
     <section aria-labelledby={titleId} className="pb-2">
       <div className="lg:grid lg:grid-cols-2 lg:gap-16">
       <div className="rounded-card bg-surface-2 px-4 py-5 lg:self-start lg:px-6">
-        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
-          交卷結果
-        </h2>
+        <ResultHeading id={titleId} headingRef={headingRef} redo={redo} />
         {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
           <div className="col-span-2">
@@ -230,6 +231,7 @@ export function ResultSummary({
       </div>
       </div>
 
+      <EarlierAttempts redo={redo} />
       <PaperHints paper={exam.id} wrong={wrong} />
 
       <ul className="mt-4 ml-5 max-w-3xl list-disc space-y-1 text-meta text-muted">
@@ -237,7 +239,7 @@ export function ResultSummary({
         {oldAstPenalty && <li>91–99 學年度指考的選擇題原本答錯倒扣，這裡一律以現制（不倒扣）計分。</li>}
         <li>每題下方有你的答案、正確答案、全國答對率與各選項選答比例；往下捲動即可檢討。</li>
       </ul>
-      <RestartControl onRestart={onRestart} />
+      <RestartControl redo={redo} onRestart={onRestart} />
     </section>
   );
 }
@@ -247,7 +249,8 @@ export function ResultSummary({
  * 焦點在「取消」（連按 Enter 不會清掉）；Esc 或「取消」收起、焦點回到按鈕（docs/design/desktop-polish.md §3.6、§4.7）。
  * 手機與桌機都要確認（站主決定，§7 第 1 點 (a)）；按鈕在手機維持原本的樣子，桌機是結果底部、對齊左緣的紅字按鈕（danger-ghost）。
  */
-function RestartControl({ onRestart }: { onRestart: () => void }) {
+function RestartControl({ redo, onRestart }: { redo: Redo; onRestart: () => void }) {
+  const warning = useClearWarning(redo);
   const [confirming, setConfirming] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -286,7 +289,7 @@ function RestartControl({ onRestart }: { onRestart: () => void }) {
       className="mt-4 flex flex-wrap items-center gap-2 rounded-control bg-bad-soft p-3 text-meta"
     >
       <p id={questionId} className="w-full font-medium lg:mr-auto lg:w-auto">
-        確定要清除這份考卷的作答與成績嗎？清除後無法復原。
+        確定要清除這份考卷的作答與成績嗎？{warning}清除後無法復原。
       </p>
       <button ref={cancelRef} type="button" onClick={cancel} className={btn('secondary', 'sm')}>
         取消

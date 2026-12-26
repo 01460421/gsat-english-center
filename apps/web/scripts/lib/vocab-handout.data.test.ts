@@ -88,10 +88,11 @@ describe.skipIf(!ready)('單字講義：真的單字資料', () => {
           now: new Date(2026, 9, 23),
           lookup,
         });
-        const ids = data.cloze.map((c) => c.enAttribution);
+        const ids = data.cloze.map((c) => `${c.before}${c.answer}${c.after}`);
         expect(new Set(ids).size, `L${level} 第 ${start + 1} 字起：同一句重複`).toBe(ids.length);
         for (const item of data.cloze) {
-          expect(item.enAttribution).toMatch(/^Tatoeba #\d+( by .+|（CC0）)$/);
+          if (item.enUrl === null) expect(item.enAttribution).toBe(VOCAB_CREDITS.siteExample);
+          else expect(item.enAttribution).toMatch(/^Tatoeba #\d+( by .+|（CC0）)$/);
           const entry = part.find((e) => e.word === item.base) as VocabEntry;
           const forms = buildFormMap(entry);
           const rest = sentenceTokens(`${item.before} ${item.after}`).map((t) => normalizeWord(t.text));
@@ -172,7 +173,7 @@ describe.skipIf(!ready)('單字講義：真的單字資料', () => {
       lookup,
     });
     expect(data.credits.wordnetIpa).toEqual(['god']);
-    expect([...byId.values()].filter((e) => e.ipa_source === 'oewn')).toHaveLength(14);
+    expect([...byId.values()].filter((e) => e.ipa_source === 'oewn')).toHaveLength(8);
   });
 
   it('全部條目的講義版欄位都印得出來（沒有替代說明）', () => {

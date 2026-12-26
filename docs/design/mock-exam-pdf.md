@@ -111,7 +111,7 @@
 
 ### 3.5 傳輸：TTF＋gzip
 
-字型放在 `src/features/pdf/fonts/*.subset.ttf.gz`，以 Vite 的 `?url` 匯入（建置後在 `/assets/`、檔名帶雜湊，沿用 vercel.json 的一年 immutable 快取），只有 `fonts.ts` 引用，而它只在產生 PDF 時才被動態載入。瀏覽器用 `DecompressionStream('gzip')` 解壓（Safari 16.4、Chrome 80、Firefox 113 起）；`fetchFontBytes` 先檢查 gzip 標記，主機若已用 `Content-Encoding` 解過壓也能直接用（Vercel 對 `.gz` 的處理要在 preview 部署再確認一次，§10）。不支援 `DecompressionStream` 的瀏覽器顯示「瀏覽器版本太舊」。gzip（1.50 MB）比 WOFF2（約 1.1 MB）大約三成，換來不必多帶 WOFF2 解碼器（§2.2 的實測）。
+字型放在 `src/features/pdf/fonts/*.subset.ttf.gz`，以 Vite 的 `?url` 匯入（建置後在 `/assets/`、檔名帶雜湊，沿用 vercel.json 對 /assets/ 的快取），只有 `fonts.ts` 引用，而它只在產生 PDF 時才被動態載入。瀏覽器用 `DecompressionStream('gzip')` 解壓（Safari 16.4、Chrome 80、Firefox 113 起）；`fetchFontBytes` 先檢查 gzip 標記，主機若已用 `Content-Encoding` 解過壓也能直接用（Vercel 對 `.gz` 的處理要在 preview 部署再確認一次，§10）。不支援 `DecompressionStream` 的瀏覽器顯示「瀏覽器版本太舊」。gzip（1.50 MB）比 WOFF2（約 1.1 MB）大約三成，換來不必多帶 WOFF2 解碼器（§2.2 的實測）。
 
 ### 3.6 缺字檢查（建置時）
 

@@ -1,0 +1,123 @@
+{
+ "schema": "gsat-mock-src/v1",
+ "paper": "ma-2",
+ "groups": [
+  {
+   "key": "n01",
+   "tier": "advanced",
+   "stem": "（假設情境）一個無蓋的長方體水箱，底面 $ABCD$ 是邊長 $4$ 的正方形，四條側稜都垂直底面，長度皆為 $10$（單位：公寸）。水箱裝了一些水後被墊高而傾斜，靜止時水面與通過 $A$、$B$、$D$ 的側稜分別交於 $P$、$Q$、$S$，與通過 $C$ 的側稜交於 $R$，水沒有流出，底面全部在水面下。測得 $\\overline{AP}=2$、$\\overline{BQ}=4$、$\\overline{DS}=6$。下圖是以水箱為準畫的，所以水面看起來是斜的。[[FIG:1]] 根據上述，試回答下列問題。",
+   "figures": [
+    {
+     "src": "figures/mocks/ma-2-n01-1.svg",
+     "alt": "長方體水箱，底面 ABCD，四條側稜上由低到高依序為 P、Q、S、R 四個交點，水面 PQRS 塗色，標出 AP 為 2、BQ 為 4、DS 為 6。"
+    }
+   ],
+   "tables": [],
+   "items": [
+    {
+     "no": 1,
+     "type": "single",
+     "unit": "ma/space_vector",
+     "stem": "試問 $\\overline{CR}$ 的長度為多少公寸？（單選題）",
+     "options": {
+      "1": "$5$",
+      "2": "$6$",
+      "3": "$7$",
+      "4": "$8$",
+      "5": "$10$"
+     },
+     "option_notes": {
+      "1": "這是 $\\overline{BQ}$ 與 $\\overline{DS}$ 的平均，也就是底面中心正上方的水深，不是 $C$ 處的水深。",
+      "2": "以為 $C$ 和 $D$ 處一樣深；從 $D$ 走到 $C$，水深還要再增加。",
+      "3": "從 $D$ 到 $C$ 的增加量只加了一半；它應該和從 $A$ 到 $B$ 的增加量相同。",
+      "4": "正確：$PQRS$ 是平行四邊形，$2+\\overline{CR}=4+6$，所以 $\\overline{CR}=8$。",
+      "5": "把 $4$ 與 $6$ 直接相加，忘記扣掉 $A$ 處的 $2$。"
+     },
+     "answer": "4",
+     "skills": [
+      "vec_ops",
+      "solid"
+     ],
+     "est_p": 0.57,
+     "steps": [
+      "水面是平面，水箱相對的側面互相平行，所以截出的 $\\overline{PQ}\\parallel\\overline{SR}$、$\\overline{PS}\\parallel\\overline{QR}$，$PQRS$ 是平行四邊形。",
+      "對角線互相平分，$\\overline{AP}+\\overline{CR}=\\overline{BQ}+\\overline{DS}$。",
+      "$\\overline{CR}=4+6-2=8$。"
+     ],
+     "hints": [
+      "水面是一個平面，它和水箱相對的兩個側面相交，兩條交線有什麼關係？",
+      "四邊形 $PQRS$ 是平行四邊形，兩條對角線的中點相同。",
+      "分別用 $A$、$C$ 兩處的水深和 $B$、$D$ 兩處的水深，表示底面中心正上方的水深。"
+     ],
+     "mistake": "憑圖形感覺猜 $C$、$D$ 一樣深，沒有用到水面是平面。",
+     "check": "設坐標求平面 $z=2+\\frac x2+y$，代 $(4,4)$ 得 $z=8$，且 $8<10$，水沒有流出。"
+    },
+    {
+     "no": 2,
+     "type": "constructed",
+     "unit": "ma/plane_line",
+     "stem": "以 $A$ 為原點，$\\overrightarrow{AB}$、$\\overrightarrow{AD}$、$\\overrightarrow{AP}$ 的方向分別為 $x$、$y$、$z$ 軸的正向。試求水面所在平面的方程式，並求水面與水箱底面所夾銳角 $\\alpha$ 的餘弦值。（非選擇題，6 分）",
+     "model_answer": "$P(0,0,2)$、$Q(4,0,4)$、$S(0,4,6)$，$\\overrightarrow{PQ}=(4,0,2)$、$\\overrightarrow{PS}=(0,4,4)$。$\\overrightarrow{PQ}\\times\\overrightarrow{PS}=(0\\times4-2\\times4,\\ 2\\times0-4\\times4,\\ 4\\times4-0\\times0)=(-8,-16,16)$，可取法向量 $\\vec n=(1,2,-2)$。平面通過 $P(0,0,2)$，方程式為 $x+2y-2(z-2)=0$，即 $x+2y-2z+4=0$。底面為 $z=0$，法向量 $(0,0,1)$，所以 $\\cos\\alpha=\\frac{|(1,2,-2)\\cdot(0,0,1)|}{\\sqrt{1+4+4}\\times1}=\\frac23$。",
+     "self_check": [
+      "寫出 $P$、$Q$、$S$（或 $R$）的坐標與平面上的兩個向量",
+      "求出與 $(1,2,-2)$ 平行的法向量",
+      "平面方程式為 $x+2y-2z+4=0$（或等價的式子）",
+      "用兩平面的法向量求夾角，並取絕對值",
+      "$\\cos\\alpha=\\frac23$"
+     ],
+     "skills": [
+      "normal_vector",
+      "plane_eq",
+      "angle",
+      "space_model"
+     ],
+     "est_p": 0.5,
+     "steps": [
+      "$P(0,0,2)$、$Q(4,0,4)$、$S(0,4,6)$。",
+      "$\\overrightarrow{PQ}\\times\\overrightarrow{PS}=(-8,-16,16)$，取 $\\vec n=(1,2,-2)$。",
+      "平面：$x+2y-2z+4=0$。",
+      "與底面法向量 $(0,0,1)$ 比較，$\\cos\\alpha=\\frac{2}{3}$。"
+     ],
+     "hints": [
+      "先把三個交點的坐標寫出來。",
+      "兩平面的夾角可以用兩個法向量的夾角來求。",
+      "算 $\\overrightarrow{PQ}\\times\\overrightarrow{PS}$，得到水面的法向量；底面的法向量是 $z$ 軸方向。"
+     ],
+     "mistake": "求銳角時沒有取絕對值，寫成 $-\\frac23$。",
+     "check": "把 $P,Q,R(4,4,8),S$ 代入方程式都成立；另外 $\\tan\\alpha=\\sqrt{(\\frac12)^2+1^2}=\\frac{\\sqrt5}2$，得 $\\cos\\alpha=\\frac23$，一致。"
+    },
+    {
+     "no": 3,
+     "type": "constructed",
+     "unit": "ma/space_vector",
+     "stem": "（1）試求水面 $PQRS$ 的面積。（2）若把水箱放正，使底面水平，試求此時的水深，並說明理由。（非選擇題，6 分）",
+     "model_answer": "（1）$PQRS$ 是平行四邊形，面積為 $|\\overrightarrow{PQ}\\times\\overrightarrow{PS}|=|(-8,-16,16)|=8\\sqrt{1+4+4}=24$（平方公寸）。（2）底面中心 $M(2,2,0)$ 正上方的水深為 $\\frac{2+8}2=5$。在水箱中作通過水面中心、平行底面的平面 $z=5$。平面 $z=2+\\frac x2+y$ 對底面中心對稱：在 $(x,y)$ 與 $(4-x,4-y)$ 兩處的水深相加等於 $10$，所以高出 $z=5$ 的水剛好可以補滿低於 $z=5$ 的空缺，水的體積等於 $4\\times4\\times5=80$（立方公寸）。水量不變，放正後水深為 $\\frac{80}{16}=5$ 公寸。",
+     "self_check": [
+      "用外積或「底面積除以 $\\cos\\alpha$」列出水面面積",
+      "水面面積為 $24$ 平方公寸",
+      "說明水的體積等於底面積乘以中心處水深（對稱互補、切割，或拼成長方體都可以）",
+      "水深為 $5$ 公寸"
+     ],
+     "skills": [
+      "cross",
+      "solid",
+      "volume"
+     ],
+     "est_p": 0.42,
+     "steps": [
+      "面積 $=|\\overrightarrow{PQ}\\times\\overrightarrow{PS}|=24$。",
+      "任取底面上對中心對稱的兩點，兩處水深的和都是 $10$，平均是 $5$。",
+      "水的體積為 $16\\times5=80$，放正後水深 $80\\div16=5$ 公寸。"
+     ],
+     "hints": [
+      "水面是平行四邊形；放正前後，水的什麼量不變？",
+      "面積用外積的長度；體積可以把高出中心高度的部分補到較低的那一側。",
+      "先算 $|\\overrightarrow{PQ}\\times\\overrightarrow{PS}|$，再比較 $(x,y)$ 與 $(4-x,4-y)$ 兩處的水深。"
+     ],
+     "mistake": "把水面面積當成 $4\\times4=16$。水面是斜的，面積比底面大。",
+     "check": "面積：$16\\div\\frac23=24$，相同。體積：把底面切成許多小方格，以程式加總水深，得 $80$；也可用兩個相同的水體上下拼成高 $10$ 的長方體，體積 $160$ 的一半。"
+    }
+   ]
+  }
+ ]
+}

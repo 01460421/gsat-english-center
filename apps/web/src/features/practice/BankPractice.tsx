@@ -252,7 +252,7 @@ function CellSession({
     // 換下一組：清掉這一組的作答紀錄、提示紀錄與固定下來的判分（成績已經記在「做過」裡），再抽一組。
     // 這一格記著的是別組（指定題組時沒有換掉做到一半的那一組）就不清：接著抽到的就是那一組。
     // 別的分頁已經在重做同一組：那一次不清，也不排除，接著抽到的就是它。
-    const cleared = clearAttempt(practiceAttemptId(pick.entry), startedAt);
+    const cleared = clearAttempt(practiceAttemptId(pick.entry), startedAt === undefined ? undefined : { startedAt, submittedAt: null });
     if (cleared) updatePracticeHistory((h) => clearGroupRecords(h.current[cell] === finishedKey ? setCurrent(h, cell, null) : h, finishedKey));
     const following = pickGroup(candidates, getPracticeHistory(), section, tier, cleared ? { exclude: finishedKey } : {});
     setPick(following);

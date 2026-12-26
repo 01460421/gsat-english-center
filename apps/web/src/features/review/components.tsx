@@ -158,7 +158,7 @@ export function Figure({ figure, name = '圖' }: { figure: UnitFigure; name?: st
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          style={{ width: `${zoomed ? Math.max(Math.round(figure.width * 1.4), 900) : Math.min(figure.width, 600)}px` }}
+          style={{ ['--fig-w' as string]: `${Math.min(figure.width, 600)}px`, ['--fig-ratio' as string]: figure.width / figure.height, width: `${zoomed ? Math.max(Math.round(figure.width * 1.4), 900) : Math.min(figure.width, 600)}px` }}
           className={`block h-auto ${zoomed ? 'max-w-none' : 'max-w-full'}`}
         />
       </div>

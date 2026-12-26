@@ -39,7 +39,7 @@ export interface SitePaperPdfMeta {
   assembledOn: string;
   /** 資料版本（bank/index.json、組卷池的 version）。 */
   dataVersion: string;
-  /** AI 出題聲明（「AI 出題・已通過自動驗證・人工審核中」）。 */
+  /** AI 出題聲明（「AI 出題，通過自動檢查，還沒有老師審查」）。 */
   aiNotice: string;
   /** 資料來源頁（§7.5）：依題號範圍（「35–38」）列出出處說明與參考資料；沒有參考資料的題組不列。 */
   references: { range: string; attribution: string | null; items: { publisher: string; title: string; url: string; license?: string }[] }[];

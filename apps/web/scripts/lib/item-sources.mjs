@@ -7,7 +7,7 @@
  *
  *   { "sources": [
  *       { "id": "ai-bank", "ns": "ai", "kind": "ai_bank", "label_zh": "本站題庫", "publisher_zh": null, "product_zh": null,
- *         "attribution_zh": "AI 出題・已通過自動驗證・人工審核中",
+ *         "attribution_zh": "AI 出題，通過自動檢查，還沒有老師審查",
  *         "licence": { "code": "original-ai", "ref": null, "scope": ["web", "pdf", "ai_assist", "explanations"], "public_ok": true, "until": null },
  *         "active": true, "added": "2026-10-09" },
  *       { "id": "pub-xxxx-116-1", "ns": "pb", "kind": "publisher", "label_zh": "○○出版", "publisher_zh": "○○出版股份有限公司",
@@ -37,7 +37,7 @@ export const SOURCES_PATH = 'bank/sources.json';
 
 /** 本站題庫那一筆的 id 與出處句（packages/shared/src/item-source.ts 的 AI_BANK_SOURCE；出處句同 practice/labels.ts 的 AI_GROUP_LABEL）。 */
 export const AI_BANK_SOURCE_ID = 'ai-bank';
-export const AI_BANK_ATTRIBUTION = 'AI 出題・已通過自動驗證・人工審核中';
+export const AI_BANK_ATTRIBUTION = 'AI 出題，通過自動檢查，還沒有老師審查';
 /** 授權範圍（item-source.ts 的 ITEM_SOURCE_SCOPES）。 */
 export const SOURCE_SCOPES = /** @type {const} */ (['web', 'pdf', 'ai_assist', 'explanations']);
 /** 到期前幾天開始印警告。 */

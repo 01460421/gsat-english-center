@@ -52,6 +52,10 @@ describe('選題', () => {
     expect(pickItem(ITEMS, { ...w, avoid: ['logs'] })?.ref).toBe('unit:ma.exp_log.b2#1');
     expect(pickItem(ITEMS, { ...w, seen: new Set(ITEMS.slice(0, 2).map((i) => i.ref)) })?.ref).toBe('unit:ma.exp_log.b3#1');
     const basics = ITEMS.filter((i) => i.tier === 'basic');
+    // 模擬卷裡的題：其他沒看過的先出，都出完了才輪到它，但比看過的先。
+    const mocked = ITEMS.map((i, n) => (n === 0 ? { ...i, mock: 'ma-1' } : i));
+    expect(pickItem(mocked, w)?.ref).toBe('unit:ma.exp_log.b2#1');
+    expect(pickItem(mocked, { ...w, seen: new Set(ITEMS.slice(1).map((i) => i.ref)) })?.ref).toBe('unit:ma.exp_log.b1#1');
     expect(pickItem(ITEMS, { ...w, used: new Set(basics.map((i) => i.ref)) })?.tier).toBe('advanced');
     expect(pickItem(ITEMS, { ...w, used: new Set(basics.map((i) => i.ref)), noHarder: true })).toBeNull();
   });

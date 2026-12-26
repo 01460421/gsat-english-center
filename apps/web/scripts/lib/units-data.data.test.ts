@@ -162,6 +162,8 @@ describe('題庫', () => {
     }
   });
 
+  /** 題目或圖改過、還沒重新獨立作答的題組：頁面不可以寫核對過。重新作答並記錄之後從這裡拿掉。 */
+  const AWAITING: string[] = [];
   it('頁面寫「另一次獨立作答」的題組數，等於紀錄裡結果一致的題組數', () => {
     const recorded = index.subjects.flatMap((s) => {
       const dir = path.join(SUBJECTS, s.code, 'runs');
@@ -171,7 +173,11 @@ describe('題庫', () => {
         return [...new Set((run.records ?? []).filter((r) => r.gate === 'solve' && r.independent && r.result === 'agree').map((r) => `${s.code}/${f}/${r.group}`))];
       });
     });
-    expect(banks.reduce((n, [, b]) => n + b.solved.groups.length, 0)).toBe(recorded.length);
+    for (const at of AWAITING) {
+      const [subject, unit, group] = at.replace('.json', '').split('/') as [string, string, string];
+      expect(banks.find(([f]) => f === `units/${subject}/${unit}/bank.json`)![1].solved.groups, at).not.toContain(group);
+    }
+    expect(banks.reduce((n, [, b]) => n + b.solved.groups.length, 0)).toBe(recorded.filter((r) => !AWAITING.includes(r)).length);
     expect(recorded.length).toBeGreaterThan(5000);
   });
 

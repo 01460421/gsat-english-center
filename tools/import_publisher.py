@@ -107,7 +107,7 @@ REFERS_TO_KEYS = ('text', 'occurrence')
 # 本站題庫那一筆（P1 的 data/sources.json；沒有登記檔時從這裡開始，格式逐位元相同）。
 AI_BANK_ENTRY = {
     'id': 'ai-bank', 'ns': 'ai', 'kind': 'ai_bank', 'label_zh': '本站題庫', 'publisher_zh': None, 'product_zh': None,
-    'attribution_zh': 'AI 出題・已通過自動驗證・人工審核中',
+    'attribution_zh': 'AI 出題，通過自動檢查，還沒有老師審查',
     'licence': {'code': 'original-ai', 'ref': None, 'scope': ['web', 'pdf', 'ai_assist', 'explanations'], 'public_ok': True, 'until': None},
     'active': True, 'added': '2026-10-09', 'retired_on': None,
 }

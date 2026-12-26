@@ -8,6 +8,7 @@ import { getPage } from '../../modules';
 import { UnitReviewLinks } from '../review/UnitReviewLinks';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { PaperRow, ResumePaper } from '../math/components/PaperList';
+import { RowStatus } from '../exams/redo/RedoParts';
 import { loadSocialAttempt, socialProgress } from './attempt';
 import { loadSocialIndex, type SocialIndex } from './data';
 import { SUBJECT_SHORT_LABELS } from './filter';
@@ -69,7 +70,7 @@ function PaperList({ indexPromise }: { indexPromise: Promise<SocialIndex> }) {
                   <span className="hidden sm:block">{SOCIAL_SUBJECTS.map((s) => `${SUBJECT_SHORT_LABELS[s]} ${p.subjects[s]} 題`).join('、')}</span>
                 </>
               }
-              end={<Progress paper={p} />}
+              end={<RowStatus paper={p.id} submitted={socialProgress(p.id)?.status === 'submitted'}><Progress paper={p} /></RowStatus>}
             />
           ))}
         </Rows>

@@ -4,6 +4,7 @@
  *
  * 狀態都讀 localStorage（gsat-mock:v1:*），不必下載考卷；只有展開「下載 PDF（考試格式）」時才載入那一份考卷。
  * 別的分頁交卷、開考時（storage 事件）重新讀取，列表跟著更新。
+ * 同一份卷子在歷屆試題（/exams）開始寫過的，照實寫出來，也不建議先寫：題目看過了，模擬考的分數可能偏高。
  *
  * 最上面是作答中的那一份（整頁唯一的螢光筆與實心按鈕）；沒有作答中的時候，照建議順序的下一份用實心按鈕。
  * 一份卷子一列（region「卷別」裡的 6 個 article，tests/mock.spec.ts 依賴 article 與 h3）。桌機主欄夠寬時（li 是 lg:@container，≥ 48rem）
@@ -13,6 +14,7 @@ import { Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } fr
 import { Link } from 'react-router';
 import { forgetFailedLoads } from '../../data/client';
 import { loadExam, type Exam } from '../../data/exams';
+import { attemptProgress, attemptStorageKey, loadAttempt, type AttemptProgress } from '../exams/attempt';
 import { formatClock, formatDuration } from '../exams/labels';
 import { formatPoints, isAnswered } from '../exams/scoring';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
@@ -38,29 +40,39 @@ import { btn } from '../../components/ui/buttons';
 import { Rows, Section, rowsGroupCls } from '../../components/ui/Card';
 import { Mark } from '../../components/ui/Mark';
 
+/** 在歷屆試題的進度，加上最後作答的時間。 */
+type Seen = AttemptProgress & { at: string };
+
 interface Snapshot {
   active: ReadonlyMap<string, MockAttemptRecord>;
   history: readonly MockHistoryEntry[];
+  /** 在歷屆試題開始寫過的卷子（考卷 id → 進度與最後作答的時間）。 */
+  seen: ReadonlyMap<string, Seen>;
 }
+
+const EXAM_ATTEMPT_PREFIX = attemptStorageKey('');
 
 function readSnapshot(): Snapshot {
   const active = new Map<string, MockAttemptRecord>();
+  const seen = new Map<string, Seen>();
   for (const paper of MOCK_PAPERS) {
     const record = loadActiveRecord(paper.examId);
     if (record) active.set(paper.examId, record);
+    const progress = attemptProgress(paper.examId);
+    if (progress) seen.set(paper.examId, { ...progress, at: loadAttempt(paper.examId)?.updatedAt ?? '' });
   }
-  return { active, history: loadHistory() };
+  return { active, history: loadHistory(), seen };
 }
 
 /**
- * 這台裝置的模擬考狀態；別的分頁寫入 gsat-mock:v1:* 時重新讀取。同一頁的自組卷區塊把逾期的作答交卷時
+ * 這台裝置的模擬考狀態；別的分頁寫入 gsat-mock:v1:* 或歷屆試題的作答時重新讀取。同一頁的自組卷區塊把逾期的作答交卷時
  * （MOCK_CHANGED_EVENT，docs/design/bank-mock.md §2.1）也重新讀取，作答紀錄才和「我組過的卷子」一致。
  */
 function useMockSnapshot(): Snapshot {
   const [snapshot, setSnapshot] = useState(readSnapshot);
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === null || e.key.startsWith(MOCK_STORAGE_PREFIX)) setSnapshot(readSnapshot());
+      if (e.key === null || e.key.startsWith(MOCK_STORAGE_PREFIX) || e.key.startsWith(EXAM_ATTEMPT_PREFIX)) setSnapshot(readSnapshot());
     };
     const onChanged = () => setSnapshot(readSnapshot());
     window.addEventListener('storage', onStorage);
@@ -101,7 +113,16 @@ function shortDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
 }
 
-function StatusLine({ active, done, suggested }: { active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; suggested: boolean }) {
+/** 「在歷屆試題做過（12/27，選擇題 8／66 分）」；還沒交卷的寫已答幾題。 */
+function seenText(seen: Seen): string {
+  const facts = [shortDate(seen.at)];
+  if (seen.status === 'in_progress') facts.push(`已答 ${seen.answered} 題`);
+  else if (seen.result) facts.push(`選擇題 ${formatPoints(seen.result.earned)}／${formatPoints(seen.result.autoMax)} 分`);
+  const inside = facts.filter(Boolean).join('，');
+  return `在歷屆試題${seen.status === 'submitted' ? '做過' : '打開過'}${inside && `（${inside}）`}`;
+}
+
+function StatusLine({ active, done, seen, suggested }: { active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; seen: Seen | undefined; suggested: boolean }) {
   const latest = done[0];
   const best = bestEntry(done);
   return (
@@ -117,7 +138,7 @@ function StatusLine({ active, done, suggested }: { active: MockAttemptRecord | u
         </span>
       ) : (
         <>
-          <span className="text-muted">未作答</span>
+          <span className="text-muted">{seen ? `${seenText(seen)}，題目看過了，分數可能偏高` : '未作答'}</span>
           {suggested && <span className="font-semibold">・建議先寫這份</span>}
         </>
       )}
@@ -187,7 +208,7 @@ function PaperName({ label, mark }: { label: string; mark: boolean }) {
   return mark ? <Mark>{text}</Mark> : text;
 }
 
-function PaperRow({ paper, active, done, suggested }: { paper: MockPaper; active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; suggested: boolean }) {
+function PaperRow({ paper, active, done, seen, suggested }: { paper: MockPaper; active: MockAttemptRecord | undefined; done: readonly MockHistoryEntry[]; seen: Seen | undefined; suggested: boolean }) {
   const id = useId();
   const latest = done[0];
   return (
@@ -205,7 +226,7 @@ function PaperRow({ paper, active, done, suggested }: { paper: MockPaper; active
           </p>
         </header>
         {/* 手機：名稱與「開始」同一行、狀態與 PDF 在下一行；桌機照 DOM 順序（狀態在中間）。 */}
-        <StatusLine active={active} done={done} suggested={suggested} />
+        <StatusLine active={active} done={done} seen={seen} suggested={suggested} />
         <Link to={`/mock/${paper.examId}`} className={btn(suggested ? 'primary' : 'secondary', 'md', '-order-1 lg:@3xl:order-none')}>
           {active ? '繼續作答' : latest ? '再做一次' : '開始'}
           <span className="sr-only">：{paper.label}模擬考</span>
@@ -286,14 +307,15 @@ function latestActive(active: ReadonlyMap<string, MockAttemptRecord>): MockAttem
 
 /** note：卷別標題下面的說明（有本站自組模擬考時的一句話與連結）。 */
 export function MockPaperList({ note }: { note?: ReactNode }) {
-  const { active, history: all } = useMockSnapshot();
+  const { active, history: all, seen } = useMockSnapshot();
   const listId = useId();
   // 加強卷的練習性卷子（弱點加強卷、模考格式卷、隨機抽題卷）列在組卷頁的「我的加強卷」，這裡不列（docs/design/weak-paper.md §7.7）。
   const history = all.filter((h) => !isPracticePaperId(h.paperId));
   const doneOf = (paper: MockPaper) => history.filter((h) => h.paperId === paper.examId);
   const resume = latestActive(active);
-  // 沒有作答中的卷子時，建議順序裡第一份還沒做過的。
-  const suggested = resume ? undefined : MOCK_PAPERS.find((p) => doneOf(p).length === 0);
+  // 沒有作答中的卷子時，建議順序裡第一份還沒看過的；都看過了，就是第一份還沒當模擬考寫過的。
+  const fresh = MOCK_PAPERS.filter((p) => doneOf(p).length === 0);
+  const suggested = resume ? undefined : (fresh.find((p) => !seen.has(p.examId)) ?? fresh[0]);
   return (
     <>
       {resume && (
@@ -311,7 +333,7 @@ export function MockPaperList({ note }: { note?: ReactNode }) {
         </h2>
         <Rows as="ol">
           {MOCK_PAPERS.map((paper) => (
-            <PaperRow key={paper.examId} paper={paper} active={active.get(paper.examId)} done={doneOf(paper)} suggested={paper === suggested} />
+            <PaperRow key={paper.examId} paper={paper} active={active.get(paper.examId)} done={doneOf(paper)} seen={seen.get(paper.examId)} suggested={paper === suggested} />
           ))}
         </Rows>
       </section>

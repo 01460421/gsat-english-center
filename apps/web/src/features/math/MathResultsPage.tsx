@@ -21,9 +21,14 @@ import { APP_NAME } from '../../modules';
 import { AttemptContext, useAttemptSelector } from '../exams/AttemptContext';
 import type { AttemptStore } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import { finishedOf } from '../exams/redo/pick';
+import { hasOwnWork, openRetry } from '../exams/redo/redo';
+import { usePastAttempts } from '../exams/redo/history';
+import { EarlierAttempts, LastScore, ResultHeading, useClearWarning, type Redo } from '../exams/redo/RedoParts';
+import { RETRY_PARAM } from '../exams/redo/useRedo';
 import { PastPaperNote } from '../study/PastPaper';
 import { autoWrong } from '../study/pastPaper';
-import { clearMathAttempt, loadMathAttempt, loadSelfScores, resumeMathAttempt, saveSelfScore, type SelfScores } from './attempt';
+import { clearMathAttempt, loadMathAttempt, loadSelfScores, mathSelfKey, redoMathAttempt, resumeMathAttempt, saveSelfScore, type SelfScores } from './attempt';
 import { loadKatex } from './katex';
 import { multiRule } from './multiRule';
 import { fillAnswerLatex } from './components/FillInput';
@@ -68,7 +73,7 @@ function CorrectAnswer({ item }: { item: MathItem }) {
   return <>{choiceAnswerText(item)}</>;
 }
 
-function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScores: SelfScores; headingRef: RefObject<HTMLHeadingElement | null> }) {
+function Summary({ paper, selfScores, redo, headingRef }: { paper: MathPaper; selfScores: SelfScores; redo: Redo; headingRef: RefObject<HTMLHeadingElement | null> }) {
   const answers = useAttemptSelector((s) => s.answers);
   const elapsed = useAttemptSelector((s) => s.elapsedSec);
   const limit = useAttemptSelector((s) => s.timeLimitSec);
@@ -85,9 +90,7 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
   return (
     <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
       <div className={resultCardCls}>
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
-        交卷結果
-      </h2>
+      <ResultHeading id={titleId} headingRef={headingRef} redo={redo} />
       {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
       <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-12">
         <div className="col-span-2">
@@ -121,6 +124,7 @@ function Summary({ paper, selfScores, headingRef }: { paper: MathPaper; selfScor
         </div>
       </div>
       </div>
+      <EarlierAttempts redo={redo} />
       {selfDone.length > 0 && score.manualMax > 0 && (
         <p className="mt-4">
           合計（含自評）：<strong className="tabular-nums">{fmt(score.earned + selfTotal)}</strong>／{fmt(score.autoMax + score.manualMax)} 分（自評部分僅供參考）
@@ -253,23 +257,49 @@ function Results({ paper, store }: { paper: MathPaper; store: AttemptStore }) {
     setSelfScores(saveSelfScore(paper.id, label, v, selfScores));
   };
   const { search } = useLocation();
+  const finished = useMemo(() => {
+    const score = scoreMathPaper(paper, store.getState().answers);
+    return finishedOf(score, score.items, store.getState());
+  }, [paper, store]);
+  const start = store.getState().startedAt;
+  // 取代這一頁：成績已經搬走，按上一頁回到這裡只會看到「還沒有交卷」。
+  const startOver = () => navigate(`/math/${paper.id}${search}`, { replace: true, state: { restarted: true } });
+  const redo: Redo = {
+    paper: paper.id,
+    start,
+    finished,
+    hasOwnWork: () => hasOwnWork(store.getState().answers, scoreMathPaper(paper, store.getState().answers).items, mathSelfKey(paper.id)),
+    onRedo: () => {
+      // 別的分頁已經重新開始時，卷子頁會接到那一次。
+      if (redoMathAttempt(store.getState(), finished) === 'full') return false;
+      startOver();
+      return true;
+    },
+    onRetry: () => {
+      openRetry(paper.id, start);
+      const params = new URLSearchParams(search);
+      params.set(RETRY_PARAM, '1');
+      navigate(`/math/${paper.id}?${params}`);
+    },
+  };
+  const clearWarning = useClearWarning(redo);
   const restart = () => {
     // 別的分頁已經重新開始時不會刪那一次，卷子頁會接到它。
-    clearMathAttempt(paper.id, store.getState().startedAt);
-    navigate(`/math/${paper.id}${search}`);
+    clearMathAttempt(paper.id, store.getState());
+    startOver();
   };
   return (
     <AttemptContext value={store}>
       <div className="space-y-8">
         {/* 桌機：和社會、自然一樣，工具列與題號留在成績上面，可以直接跳到某一題的檢討。 */}
         {isDesktop && <MathToolbar paper={paper} onSubmitted={NOOP} />}
-        <Summary paper={paper} selfScores={selfScores} headingRef={headingRef} />
+        <Summary paper={paper} selfScores={selfScores} redo={redo} headingRef={headingRef} />
         <PastPaperNote paper={paper.id} wrong={() => autoWrong(scoreMathPaper(paper, store.getState().answers).items, store.getState())} />
         <div className={`${buttonRowCls} gap-x-4`}>
           <Link to={`/math${subjectSearch(paper)}`} className={btn('secondary', 'sm')}>
             回到卷子列表
           </Link>
-          <ClearControl onClear={restart} label="清除作答，重新開始" question="確定要清除這份卷子的作答與成績嗎？清除後無法復原。" />
+          <ClearControl onClear={restart} label="清除作答，重新開始" question={`確定要清除這份卷子的作答與成績嗎？${clearWarning}清除後無法復原。`} />
         </div>
         <ReferenceFormulas paper={paper} />
         <SolutionsProvider paperId={paper.id}>
@@ -297,6 +327,7 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
     const saved = loadMathAttempt(paper.id);
     return saved && saved.submittedAt !== null ? resumeMathAttempt(saved) : null;
   });
+  const past = usePastAttempts(paper.id).length > 0;
   // 別的分頁清除重來後，這裡不能拿還沒交卷的作答來算成績。
   const submitted = useSyncExternalStore(store?.subscribe ?? noStore, () => store !== null && store.getState().submittedAt !== null);
   return (
@@ -307,8 +338,9 @@ function ResultsLoader({ promise }: { promise: Promise<MathPaper> }) {
         <Results paper={paper} store={store} />
       ) : (
         <section className={`${calloutCls} lg:p-6`}>
-          <h2 className="text-section font-bold">還沒有交卷</h2>
-          <p className="mt-1 text-muted">這台裝置沒有這份卷子的交卷紀錄。作答並交卷後，成績、逐題對錯與詳解會出現在這裡。</p>
+          <h2 className="text-section font-bold">{past ? '這一次還沒有交卷' : '還沒有交卷'}</h2>
+          <LastScore paper={paper.id} />
+          <p className="mt-1 text-muted">{past ? '' : '這台裝置沒有這份卷子的交卷紀錄。'}作答並交卷後，成績、逐題對錯與詳解會出現在這裡。</p>
           <Link to={`/math/${paper.id}`} className={btn('primary', 'md', 'mt-4')}>
             開始作答
           </Link>

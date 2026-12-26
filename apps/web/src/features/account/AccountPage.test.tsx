@@ -4,6 +4,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { HISTORY_KEY, eraseAttemptHistory, recordAttempt } from '../exams/redo/history';
 import { resetOnboardingRedirectForTests } from './RequireAccount';
 import { FEATURES_OFF_RESPONSE, FEATURES_ON, VERSIONS, apiError, json, mockApi, noContent, renderApp, signedInMe } from './testing';
 
@@ -117,7 +118,7 @@ describe('已登入', () => {
     mockApi({ 'GET /api/features': FEATURES_ON, 'GET /api/me': signedInMe(), 'GET /api/me/export': exportBody });
     const main = await openAccount();
     // 匯出的說明涵蓋學習助手（/api/me/export 的 assist）。
-    expect(await within(main).findByText(/以及學習助手的題目、解析與學習報告。手寫作文與題目照片在辨識後就已刪除/)).toBeInTheDocument();
+    expect(await within(main).findByText(/以及學習助手的題目、解析與學習報告；你登入時在這台裝置留下的歷屆試題較早成績也會放進去。手寫作文與題目照片在辨識後就已刪除/)).toBeInTheDocument();
     await user.click(await within(main).findByRole('button', { name: '匯出我的資料' }));
     expect(await within(main).findByText('已下載匯出檔。')).toBeInTheDocument();
     expect(createUrl).toHaveBeenCalledTimes(1);
@@ -125,6 +126,17 @@ describe('已登入', () => {
     if (!(blob instanceof Blob)) throw new Error('沒有建立 Blob');
     expect(JSON.parse(await blob.text())).toEqual(exportBody);
     expect(click).toHaveBeenCalledTimes(1);
+    // 這台有歷屆試題較早的成績時一起放進去。
+    const past = { start: '2026-12-20T01:00:00.000Z', at: '2026-12-20T02:00:00.000Z', earned: 62, max: 78, sec: 3000, mode: 'exam' as const, wrong: ['3'] };
+    recordAttempt('gsat-chinese-115', past);
+    // 共用的電腦：別人的不放。
+    const history = JSON.parse(localStorage.getItem(HISTORY_KEY)!) as { papers: Record<string, unknown[]> };
+    history.papers['gsat-115'] = [{ ...past, who: 'someone-else' }];
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    await user.click(await within(main).findByRole('button', { name: '匯出我的資料' }));
+    await waitFor(() => expect(createUrl).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(await (createUrl.mock.calls[1]?.[0] as Blob).text())).toEqual({ ...exportBody, this_device: { past_paper_scores: { 'gsat-chinese-115': [past] } } });
+    eraseAttemptHistory();
   });
 
   it('匯出資料回 reauth_required：提示重新登入，登入後回到 /account', async () => {

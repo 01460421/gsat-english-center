@@ -17,6 +17,7 @@ import { useLatestParams } from '../../lib/useLatestParams';
 import { attemptProgress, loadAttempt } from './attempt';
 import { ExamTable, examGroups } from './ExamTable';
 import { isNewSystem } from './labels';
+import { RowStatus } from './redo/RedoParts';
 import { formatPoints } from './scoring';
 import { Select } from '../../components/ui/Field';
 import { Rows, rowsGroupCls } from '../../components/ui/Card';
@@ -93,7 +94,7 @@ function ExamRow({ exam, listSearch, detailed }: { exam: ExamSummary; listSearch
           </>
         )
       }
-      end={<ProgressText exam={exam} />}
+      end={<RowStatus paper={exam.id} submitted={attemptProgress(exam.id)?.status === 'submitted'}><ProgressText exam={exam} /></RowStatus>}
     />
   );
 }

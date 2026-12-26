@@ -4,7 +4,7 @@
  *   1. 先讀 index.json 算出每個難度有幾組；網址沒有 ?tier= 時選第一個有題的難度（都沒有就 basic，顯示「出題中」）。
  *   2. 難度切換用 radio，選擇記在網址的 ?tier=；切換時只下載那個難度的 list/{section}-{tier}.json。
  *   3. 卡片右上角讀這台裝置的草稿：已對照或已送 AI 批改＝「已完成」；有文字＝「草稿」。
- * 題目是 AI 出的：頁首標「AI 出題・已通過自動驗證・人工審核中」，頁尾寫「不是大考中心的試題」。
+ * 題目是 AI 出的：頁首標「AI 出題，通過自動檢查，還沒有老師審查」，頁尾寫「不是大考中心的試題」。
  *
  * 列表本體（BankPromptList：難度切換、卡片、出題中、頁尾聲明）也內嵌在中譯英、英文作文題型頁（pages/TranslationPage.tsx、
  * pages/CompositionPage.tsx）。在那裡包著 ListOrigin（lib/listOrigin.ts）：卡片帶著題型頁的 state，作答頁的返回連結回到題型頁；

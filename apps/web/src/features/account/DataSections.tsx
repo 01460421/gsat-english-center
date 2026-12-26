@@ -8,7 +8,8 @@ import { DELETE_ACCOUNT_CONFIRM, RECENT_LOGIN_MINUTES_SENSITIVE, type DeleteMeBo
 import { Download, Trash2 } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
 import { SideSection } from '../../components/ui/SideSection';
-import { apiDelete, apiGet, useMe } from '../../lib/api';
+import { apiDelete, apiGet, getSessionNow, useMe } from '../../lib/api';
+import { exportAttemptHistory } from '../exams/redo/history';
 import { eraseAfterDelete } from '../study/leave';
 import { clearLocalWritingData } from '../writing/lib/drafts';
 import { errorCode, errorMessage } from '../../lib/apiErrors';
@@ -45,8 +46,12 @@ export function ExportSection({ reauthNext = '/account' }: { reauthNext?: string
     setBusy(true);
     setState(null);
     try {
-      const data = await apiGet('/api/me/export');
-      saveJson(data, `gsat-export-${taiwanDate()}.json`);
+      const data = (await apiGet('/api/me/export')) as Record<string, unknown>;
+      // 歷屆試題每次的成績只在這台裝置，不在伺服器的匯出裡。只放這個帳號登入時留下的：共用的電腦上可能有別人的。
+      const { user } = getSessionNow();
+      const past = user === null ? {} : exportAttemptHistory(user);
+      const scores = Object.keys(past).length > 0 ? { this_device: { past_paper_scores: past } } : {};
+      saveJson({ ...data, ...scores }, `gsat-export-${taiwanDate()}.json`);
       setState({ kind: 'done' });
     } catch (err) {
       setState(errorCode(err) === 'reauth_required' ? { kind: 'reauth' } : { kind: 'error', message: errorMessage(err) });
@@ -58,7 +63,7 @@ export function ExportSection({ reauthNext = '/account' }: { reauthNext?: string
   return (
     <SideSection title="匯出我的資料">
       <p>
-        下載一份 JSON 檔，包含帳號資料、同意紀錄、寫作與批改紀錄、學習聊天的對話，以及學習助手的題目、解析與學習報告。手寫作文與題目照片在辨識後就已刪除，不在其中。
+        下載一份 JSON 檔，包含帳號資料、同意紀錄、寫作與批改紀錄、學習聊天的對話，以及學習助手的題目、解析與學習報告；你登入時在這台裝置留下的歷屆試題較早成績也會放進去。手寫作文與題目照片在辨識後就已刪除，不在其中。
       </p>
       <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <button type="button" onClick={onExport} disabled={busy} className={`${btnSecondary} mt-3`}>
@@ -113,7 +118,7 @@ export function DeleteSection({ onDeleted, reauthNext = '/account' }: { onDelete
   return (
     <SideSection title="刪除帳號">
       <p>
-        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿與學習紀錄（單元進度、錯題、國文專區的紀錄與草稿）也會清除。需要的話，請先匯出資料。
+        刪除後，你的帳號、寫作與批改紀錄、學習助手的題目與報告、學習聊天的對話都會刪除，而且無法復原；所有裝置會立即登出，這台裝置上的寫作草稿與學習紀錄（單元進度、錯題、歷屆試題較早的成績、國文專區的紀錄與草稿、各科模擬卷的作答與成績）也會清除。需要的話，請先匯出資料。
       </p>
       <p className="mt-1 text-meta text-muted">{SENSITIVE_HINT}</p>
       <form onSubmit={onSubmit} className="mt-3 space-y-3">

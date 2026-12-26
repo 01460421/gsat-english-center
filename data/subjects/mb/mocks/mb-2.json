@@ -1,0 +1,182 @@
+{
+ "schema": "gsat-mock-paper/v1",
+ "id": "mb-2",
+ "subject": "mb",
+ "no": 2,
+ "version": 1,
+ "title": "學測數學B模擬卷（二）",
+ "time_minutes": 100,
+ "full_score": 100,
+ "reference": [
+  "首項為 $a$、公差為 $d$ 的等差數列，前 $n$ 項的和為 $\\frac{n(2a+(n-1)d)}2$；首項為 $a$、公比為 $r$（$r\\ne1$）的等比數列，前 $n$ 項的和為 $\\frac{a(1-r^n)}{1-r}$。",
+  "$\\triangle ABC$ 的正弦定理：$\\frac a{\\sin A}=\\frac b{\\sin B}=\\frac c{\\sin C}=2R$，$R$ 為外接圓半徑；餘弦定理：$c^2=a^2+b^2-2ab\\cos C$。",
+  "數據 $x_1,x_2,\\ldots,x_n$ 的平均數 $\\mu_x=\\frac1n\\sum_{i=1}^nx_i$，標準差 $\\sigma_x=\\sqrt{\\frac1n\\sum_{i=1}^n(x_i-\\mu_x)^2}$。",
+  "數據 $(x_i,y_i)$ 的相關係數 $r=\\frac{\\sum_{i=1}^n(x_i-\\mu_x)(y_i-\\mu_y)}{n\\sigma_x\\sigma_y}$；$y$ 對 $x$ 的最適直線為 $y-\\mu_y=r\\frac{\\sigma_y}{\\sigma_x}(x-\\mu_x)$。",
+  "參考數值：$\\sqrt2\\approx1.414$，$\\sqrt3\\approx1.732$，$\\sqrt5\\approx2.236$；$\\log2\\approx0.3010$，$\\log3\\approx0.4771$。"
+ ],
+ "notes": [
+  "本站自製模擬卷，不是官方試題。",
+  "題目難度是本站估計，沒有用真實作答校準。",
+  "多選題與混合題照本站的配分給分；非選擇題對照本站解答自評，和官方閱卷標準不一定相同。"
+ ],
+ "status": "ready",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "一、單選題",
+   "instructions": "每題 5 分，只有一個正確或最適當的選項。答錯或沒有作答得 0 分，不倒扣。",
+   "points_total": 35,
+   "groups": [
+    {
+     "src": "mb/conics_view.b05",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/exp_log.b08",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/probability.a13",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/poly_func.a06",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/exp_log.a18",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/line_ineq.t11",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "mb/matrix_table.t14",
+     "points": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "二、多選題",
+   "instructions": "每題有 5 個選項，其中至少有一個是正確的。各選項獨立判定：全部答對得 5 分；答錯 1 個選項得 3 分；答錯 2 個得 1 分；答錯更多或整題沒有作答得 0 分。",
+   "points_total": 25,
+   "groups": [
+    {
+     "src": "ma/poly_func.b07",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/statistics.a09",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/sequence.a05",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "mb/vector_ratio.t07",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/probability.t06",
+     "points": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "三、選填題",
+   "instructions": "每題 5 分。每一格填 0–9 的一個數字、「−」或「±」，整題每一格都對才給分。",
+   "points_total": 25,
+   "groups": [
+    {
+     "src": "ma/numbers.a06",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/statistics.a05",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "mb/trig_periodic.a07",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/line_ineq.a17",
+     "points": [
+      5
+     ]
+    },
+    {
+     "src": "ma/logic_count.t01",
+     "points": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "第貳部分、混合題或非選擇題",
+   "instructions": "本部分共 1 個題組，配分寫在題號旁。非選擇題要寫出計算過程或理由；交卷後對照本站解答自己評分。",
+   "points_total": 15,
+   "groups": [
+    {
+     "src": "new.n01",
+     "points": [
+      3,
+      6,
+      6
+     ],
+     "self_points": {
+      "2": [
+       1,
+       1,
+       2,
+       1,
+       1
+      ],
+      "3": [
+       2,
+       1,
+       1,
+       2
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

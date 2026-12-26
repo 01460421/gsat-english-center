@@ -15,17 +15,21 @@ import { useLatestParams } from '../../lib/useLatestParams';
 import { AttemptContext, useAttemptSelector, useAttemptStore } from '../exams/AttemptContext';
 import { AttemptStore, createAttempt, hasProgress, type AttemptMode } from '../exams/attempt';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import type { Finished } from '../exams/redo/history';
+import { LastScore, useClearWarning, type Redo } from '../exams/redo/RedoParts';
+import { useRedo } from '../exams/redo/useRedo';
 import { switchView } from '../exams/startView';
 import { ClearControl } from '../math/components/ClearControl';
 import { PaperToolbar } from '../math/components/PaperToolbar';
 import { PastPaper } from '../study/PastPaper';
-import { answeredChoices, clearChineseAttempt, loadChineseAttempt, chineseAttemptPersistence, chineseSelfScores, submitChineseAttempt } from './attempt';
+import { answeredChoices, clearChineseAttempt, loadChineseAttempt, redoChineseAttempt, chineseAttemptPersistence, chineseSelfScores, submitChineseAttempt } from './attempt';
 import { FilterBar } from './components/FilterBar';
 import { PaperSections, SourceNote, goToChineseItem, useChineseSections } from './components/PaperParts';
 import { ResultSummary } from './components/ResultSummary';
 import { NO_FILTER, filterParams, filterSections, parseFilter, type ChineseFilter } from './filter';
 import { SelfScoreProvider } from '../exams/selfScores';
 import { pastPlace, setItems, type ChineseSet } from './sets';
+import { ChineseRetry } from './ChineseRetry';
 import { SolutionsProvider } from './solutions';
 
 function ActiveSession({
@@ -33,6 +37,7 @@ function ActiveSession({
   resumed,
   peek,
   sourceTitle,
+  redo,
   onClear,
   onChooseMode,
 }: {
@@ -41,6 +46,8 @@ function ActiveSession({
   /** 從搜尋結果進來、還沒有紀錄：作答或看答案才開始計時與存檔。 */
   peek: boolean;
   sourceTitle: string;
+  /** 交卷了才有。 */
+  redo: Redo | null;
   onClear: () => void;
   onChooseMode: () => void;
 }) {
@@ -107,6 +114,7 @@ function ActiveSession({
     [store, set],
   );
   const what = set.kind === 'unit' ? '這個主題' : '這份卷子';
+  const clearWarning = useClearWarning(redo);
   return (
     <SolutionsProvider set={set}>
       <div className="space-y-6">
@@ -126,6 +134,8 @@ function ActiveSession({
             </button>
           </p>
         )}
+        {/* 主題題組沒有開始畫面，上次的成績寫在這裡。 */}
+        {!submitted && set.kind === 'unit' && <LastScore paper={set.id} />}
         {!persisted && (
           <Alert tone="error" role="status">
             這個瀏覽器無法儲存作答進度（可能是無痕模式或停用了網站資料），重新整理後答案會遺失。
@@ -142,12 +152,13 @@ function ActiveSession({
           onSubmit={onSubmit}
           waitForFirstAnswer={peek}
         />
-        {submitted && (
+        {submitted && redo && (
           <ResultSummary
             set={set}
             headingRef={headingRef}
+            redo={redo}
             onJump={jump}
-            actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？清除後無法復原。`} />}
+            actions={<ClearControl onClear={onClear} label="清除作答，重新開始" question={`確定要清除${what}的作答、成績與自評嗎？${clearWarning}清除後無法復原。`} />}
           />
         )}
         <PastPaper paper={set.kind === 'paper' ? set.id : undefined} place={pastPlace} score={(answers) => scoreChinesePaper(set, answers).items} />
@@ -173,6 +184,13 @@ function ActiveSession({
       </div>
     </SolutionsProvider>
   );
+}
+
+/** 交卷後打開「只重寫錯的題」時換成那幾題。 */
+function SessionBody({ onRedo, ...props }: Omit<Parameters<typeof ActiveSession>[0], 'redo'> & { onRedo: (finished: Finished) => boolean }) {
+  const { set } = props;
+  const { redo, retry } = useRedo({ paper: set.id, source: set, grade: (answers) => scoreChinesePaper(set, answers), selfKey: chineseSelfScores.key(set.id), onRedo });
+  return retry ? <ChineseRetry set={set} {...retry} /> : <ActiveSession {...props} redo={redo} />;
 }
 
 interface Session {
@@ -231,12 +249,18 @@ export function ChineseSession({
     resetParams();
     switchView(() => setSession((s) => ({ ...NEW_SESSION, round: s.round + 1 })));
   };
-  const clear = () => {
-    // 別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。
-    const other = clearChineseAttempt(set.id, session.store?.getState().startedAt) ? null : loadChineseAttempt(set.id);
+  /** cleared：這裡的已經清掉。別的分頁已經重新開始時，清掉的只有這裡的舊畫面，接到那一次。 */
+  const restart = (cleared: boolean) => {
+    const other = cleared ? null : loadChineseAttempt(set.id);
     resetParams();
     const store = other ? new AttemptStore(other, true, chineseAttemptPersistence) : direct ? begin('practice', null) : null;
     switchView(() => setSession((s) => ({ ...NEW_SESSION, store, resumed: other !== null && (!direct || hasProgress(other)), round: s.round + 1 })));
+  };
+  const clear = () => restart(clearChineseAttempt(set.id, session.store?.getState()));
+  const redo = (finished: Finished): boolean => {
+    const result = session.store ? redoChineseAttempt(session.store.getState(), finished) : 'full';
+    if (result !== 'full') restart(result === 'cleared');
+    return result !== 'full';
   };
   return (
     <>
@@ -244,18 +268,20 @@ export function ChineseSession({
       {session.store ? (
         <AttemptContext value={session.store}>
           <SelfScoreProvider key={session.round} storage={chineseSelfScores} setId={set.id}>
-            <ActiveSession
+            <SessionBody
               set={set}
               resumed={session.resumed}
               peek={session.peek}
               sourceTitle={sourceTitle}
               onClear={clear}
+              onRedo={redo}
               onChooseMode={chooseMode}
             />
           </SelfScoreProvider>
         </AttemptContext>
       ) : (
         <div className="space-y-8">
+          <LastScore paper={set.id} />
           {setup?.(start)}
           <SourceNote title={sourceTitle} />
         </div>

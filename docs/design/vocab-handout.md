@@ -62,7 +62,7 @@
 | 紙張 | A4 直式。B4、A3 不做（§13 第 4 點） |
 | 裝置 | 同全站：iOS Safari 16.4+、Android Chrome、桌機近兩年的瀏覽器；320–390 px 手機沒有水平捲動；≥ 1024 px 依 `desktop-ui.md` |
 | 套件 | 不新增任何 npm 套件；pdfmake、字型、Worker 全部沿用 |
-| 文案 | 繁體中文、台灣用語。新文字不出現「大考中心」或 CEEC（例外見 §2.2）；不出現任何 AI 模型名稱（v1 的講義內容沒有 AI 產生的東西） |
+| 文案 | 繁體中文、台灣用語。新文字不出現「大考中心」或 CEEC（例外見 §2.2）；不出現任何 AI 模型名稱；本站寫的例句與改寫的釋義照實標「AI 撰寫」 |
 | 公開資料 | 不改 `public/data/vocab/*.json` 的格式；只多一道建置時的字型檢查（§7） |
 | 不做 | KK 音標（資料沒有，§13 第 1 點）、搭配詞（資料還沒有，§13 第 2 點）、CEFR、Word／Excel 匯出、自訂字表上傳、單一單字卡的 PDF、伺服器端保存講義 |
 
@@ -97,7 +97,7 @@
 - **ECDICT**：資料來源頁印 `VOCAB_CREDITS.ecdict`、版權行與 MIT 全文。一份講義只用到辭典極小一部分，未必算「substantial portion」；但全文只要 8 pt 約 10 行，照印比較保險。
 - **OEWN**：有印同詞族或同義詞時，資料來源頁印 `VOCAB_CREDITS.wordnet`、CREDITS.md 的 OEWN 標示，以及 Princeton WordNet 的授權聲明（授權條件要求「appear on ALL copies」）。都沒印就省略整段。
 - **Tatoeba**：
-  - 每一句都印 `exampleAttribution()` 產生的文字（「Tatoeba #2852917 by CK」；中文另標「中文 Tatoeba #4265060 by notabene」）。`zh_converted` 為真時，再加「中文經轉換為台灣繁體」。講義版的例句、句意填空的題目、答案頁的整句都照這個規則。
+  - 每一句都印 `exampleAttribution()` 產生的文字（「Tatoeba #2852917 by CK」；中文另標「中文 Tatoeba #4265060 by notabene」）。`zh_converted` 為真時，再加「中文經轉換或修正」。本站寫的例句（資料帶 `site: true`）只標一次「本站例句（AI 撰寫）」，不加連結，不冒用 Tatoeba 編號。講義版的例句、句意填空的題目、答案頁的整句都照這個規則。
   - 句意填空的題目上，英文句的標示**不加連結**（點了就看得到答案）；資料來源頁寫出句子頁網址的格式 `https://tatoeba.org/en/sentences/show/{編號}`，並說明句意填空的句子挖去了目標字（改作）。講義版與答案頁的標示加連結。
 - **歷屆出現次數**：資料來源頁寫「歷屆出現次數：本站依歷屆學測、指考英文試題統計」。不用 `VOCAB_CREDITS.examStats`，因為那句含機構名稱，而且不是詞彙表的出處。
 
@@ -131,7 +131,7 @@
 - **頁首**（第 2 頁起）：左側印類型與標題（「單字講義・Level 4 第 201–300 字」），右側印「第 3 頁／共 12 頁」。單字條目、句意填空與資料來源連續編頁；答案另外編頁。
 - **頁尾**（每一頁）：
   - 第 1 行：`VOCAB_CREDITS.wordlist`。
-  - 第 2 行：「音標與釋義：ECDICT（MIT）・例句：Tatoeba（CC BY 2.0 FR，逐句標示）・學測英文中心製作，非營利使用・講義代號 7Q2MK」。
+  - 第 2 行：「音標與釋義：ECDICT（MIT）、本站・例句：Tatoeba（CC BY 2.0 FR，逐句標示）・本站例句（AI 撰寫）（有用到才寫）・學測英文中心製作，非營利使用・講義代號 7Q2MK」。
   - 7.5 pt，放不下時照 `chrome.ts` 的做法拆成兩行。
 - **文件屬性**：Title「學測英文中心 單字講義 Level 4 第 201–300 字」，Subject「學測英文中心單字講義，非營利使用」，Author、Creator「學測英文中心」，`language: 'zh-TW'`。
 
@@ -145,7 +145,7 @@
      不規則變化：chose（過去式）・chosen（過去分詞）
      It took her a long time to choose a hat.
      她花了好長時間挑帽子。
-     Tatoeba #315866 by CK · 中文 Tatoeba #2411906 by User5120 · 中文經轉換為台灣繁體
+     Tatoeba #315866 by CK · 中文 Tatoeba #2411906 by User5120 · 中文經轉換或修正
 ```
 
 （實際資料：choose 沒有同詞族，所以那一行只有不規則變化。）
@@ -193,10 +193,10 @@
 
 1. 詞彙與級別：`VOCAB_CREDITS.wordlist`；「依原表封面聲明，僅供非營利目的使用並註明出處。」
 2. 音標、釋義、詞形變化：`VOCAB_CREDITS.ecdict`；「MIT License，Copyright (c) 2025 Linwei」；MIT 全文（8 pt）。
-3. 例句（有印例句或句意填空時）：Tatoeba、CC BY 2.0 FR（部分 CC0 1.0）、標示格式、句子頁網址格式；「句意填空的句子挖去目標字」；「標『中文經轉換為台灣繁體』的翻譯經 OpenCC 轉換並調整用字」。
+3. 例句（有印例句或句意填空時）：Tatoeba、CC BY 2.0 FR（部分 CC0 1.0）、標示格式、句子頁網址格式；「句意填空的句子挖去目標字」；「標『中文經轉換或修正』的翻譯經 OpenCC 轉換為台灣繁體並調整用字，部分由本站修正」；有用到本站例句時另說明由本站用 AI 撰寫。
 4. 同詞族與同義詞（有印時）：`VOCAB_CREDITS.wordnet`、OEWN 2025 的標示、Princeton WordNet 授權聲明全文（8 pt）。
 5. 歷屆出現次數：本站依歷屆學測、指考英文試題統計。
-6. 一句說明：「本講義由學測英文中心依上列公開資料製作，免費提供，非營利使用。」
+6. 一句說明：「本講義由學測英文中心依上列資料製作，免費提供，非營利使用。」
 
 上面 1、2、4 的授權全文與版權行從 `data/vocab/CREDITS.md` 抄進 `layout/vocab/strings.ts`；`CREDITS.md` 由 `tools/build_vocab.py` 產生，所以加一個單元測試，比對兩邊的版權行與授權全文一致。
 
@@ -784,7 +784,7 @@ Chromium（建置後的產物、`vite preview`）：
    - 超過 600 字的說明依來源：級別範圍才叫人「依份數」分份；篩選結果建議縮小篩選或改用級別範圍，並有「改用級別範圍分份」按鈕（帶入篩選的級別、每份 100 字第 1 份）；錯題本、每日學習說明收了哪 600 字。這一行改用提醒的底色。
    - 錯題本預設「依來源順序」只用在錯題本來源、而且這次沒有改過排序時，不寫進記住的設定（原本從錯題本進來一次，之後所有講義都沒有 A、B、C 小標）。
    - 「更多選項」加會轉向的箭頭（`flex` 會拿掉瀏覽器內建的展開記號）。
-9. **音標的出處**：14 筆的音標取自 Open English WordNet（CC BY 4.0、美式標音），不是 ECDICT。`build-data.mjs` 在這些條目多寫一欄 `ipa_source: "oewn"`（公開資料檔只多這一個選填欄位，其他條目沒有這一欄）；講義印到這些音標時，資料來源頁加 OEWN 一項（列出是哪些字、附 Princeton WordNet 聲明），ECDICT 那一項註明「其中 N 個字的音標取自 Open English WordNet」，頁尾也寫「部分音標：Open English WordNet（CC BY 4.0）」。單字卡畫面的出處沒有改。
+9. **音標的出處**：8 筆的音標取自 Open English WordNet（CC BY 4.0、美式標音），不是 ECDICT。`build-data.mjs` 在這些條目多寫一欄 `ipa_source: "oewn"`（公開資料檔只多這一個選填欄位，其他條目沒有這一欄）；講義印到這些音標時，資料來源頁加 OEWN 一項（列出是哪些字、附 Princeton WordNet 聲明），ECDICT 那一項註明「其中 N 個字的音標取自 Open English WordNet」，頁尾也寫「部分音標：Open English WordNet（CC BY 4.0）」。單字卡畫面的出處沒有改。
 10. **授權條款的網址**印在資料來源頁：Tatoeba 的 CC BY 2.0 FR（https://creativecommons.org/licenses/by/2.0/fr/）與 CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）、OEWN 的 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。CC BY 要求每份複本附授權條款或它的網址，同考卷 PDF 的資料來源頁。
 11. **只寫這份講義成立的說明**：「完整的原句印在答案頁」只在附答案且答案附詳解時寫；「歷屆出現次數」一項只在講義版、而且有字印了「歷屆 N 次」時列；頁尾第 2 行起依實際用到的來源組成（沒有例句時不寫 Tatoeba，用到 OEWN 時寫它），放不下時在項目之間分行。
 12. **只有專業領域釋義的字**（Internet、hacker 只有一行「計」）照印那一行、不印領域標籤，講義版的條目不會沒有釋義。

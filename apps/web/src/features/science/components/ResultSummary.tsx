@@ -14,6 +14,7 @@ import { resultCardCls } from '../../../components/ui/Card';
 import { Disclosure } from '../../../components/ui/Disclosure';
 import { ScrollRegion, numCls, tableCls, tdCls, thCls } from '../../../components/ui/Table';
 import { useAttemptSelector } from '../../exams/AttemptContext';
+import { EarlierAttempts, ResultHeading, type Redo } from '../../exams/redo/RedoParts';
 import { formatDuration } from '../../math/components/PaperToolbar';
 import { useSelfScores } from '../../exams/selfScores';
 import { PaperHints } from '../../foundation/hints';
@@ -43,11 +44,13 @@ function Stat({ label, value, max, note, big = false }: { label: string; value: 
 export function ResultSummary({
   set,
   headingRef,
+  redo,
   onJump,
   actions,
 }: {
   set: ScienceSet;
   headingRef: RefObject<HTMLHeadingElement | null>;
+  redo: Redo;
   /** 跳到某一題（被篩選藏起來的也要到得了）。 */
   onJump: (label: string) => void;
   actions: ReactNode;
@@ -86,9 +89,7 @@ export function ResultSummary({
   return (
     <section aria-labelledby={titleId} className="border-t border-line pt-6 lg:border-t-0 lg:pt-0">
       <div className={resultCardCls}>
-      <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-section font-bold">
-        交卷結果
-      </h2>
+      <ResultHeading id={titleId} headingRef={headingRef} redo={redo} />
       {reason === 'timeout' && <p className="mt-1 font-medium text-bad">時間到，已自動交卷。</p>}
       <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-12">
         {score.autoCount > 0 && (
@@ -111,6 +112,7 @@ export function ResultSummary({
         <Stat label="用時" value={formatDuration(elapsed)} note={limit === null ? '練習模式' : `限時 ${Math.round(limit / 60)} 分鐘`} />
       </div>
       </div>
+      <EarlierAttempts redo={redo} />
       {score.manualMax > 0 && selfDone.length < constructed.length && (
         <p className="mt-4 text-meta">
           還有非選擇題沒自評：

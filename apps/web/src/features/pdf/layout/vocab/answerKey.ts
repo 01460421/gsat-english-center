@@ -79,7 +79,7 @@ function clozeDetail(item: ClozeItem): Block {
   const height =
     estimateTextHeight(`${item.before}${item.answer}${item.after} ${notes}${item.gloss} ${item.wordNo ?? ''}`, width, VSIZE.keyText, 1.3) +
     estimateTextHeight(item.zh, width, 9, 1.25) +
-    estimateTextHeight(`${item.enAttribution} · ${item.zhAttribution}`, width, VSIZE.attribution, 1.15) +
+    estimateTextHeight(`${item.enAttribution} · ${item.zhAttribution ?? ''}`, width, VSIZE.attribution, 1.15) +
     5;
   const node: PdfNode = {
     columns: [

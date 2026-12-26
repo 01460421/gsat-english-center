@@ -14,10 +14,15 @@
  * 讀寫一律包 try/catch（無痕模式、空間滿、被封鎖的網站資料會丟例外）：存不進去仍然可以作答，只是不能續作。
  */
 import { createAttempt, loadAttempt, parseAttempt, type AttemptState } from '../exams/attempt';
+import { pastAttempts } from '../exams/redo/history';
 import { bk2KindOf } from './bank/paperId';
 import { MOCK_DURATION_MIN, type MockPaper } from './papers';
+import { SUBJECT_MOCK_PREFIX } from './subject/erase';
 
 export const MOCK_STORAGE_PREFIX = 'gsat-mock:v1:';
+/** 各科模擬卷（docs/design/subject-mocks.md §7）：代號都以 sm- 開頭，用自己的鍵，和英文模擬考互不影響。 */
+export { SUBJECT_MOCK_PREFIX };
+const prefixOf = (id: string): string => (id.startsWith('sm-') ? SUBJECT_MOCK_PREFIX : MOCK_STORAGE_PREFIX);
 export const HISTORY_KEY = `${MOCK_STORAGE_PREFIX}history`;
 /** 歷史最多保留幾筆；超過時連同最舊的完整紀錄一起刪掉。 */
 export const HISTORY_LIMIT = 30;
@@ -44,15 +49,15 @@ export function notifyMockChanged(): void {
 }
 
 export function recordKey(attemptId: string): string {
-  return `${MOCK_STORAGE_PREFIX}attempt:${attemptId}`;
+  return `${prefixOf(attemptId)}attempt:${attemptId}`;
 }
 
 export function activeKey(paperId: string): string {
-  return `${MOCK_STORAGE_PREFIX}active:${paperId}`;
+  return `${prefixOf(paperId)}active:${paperId}`;
 }
 
 export function claimKey(attemptId: string): string {
-  return `${MOCK_STORAGE_PREFIX}claim:${attemptId}`;
+  return `${prefixOf(attemptId)}claim:${attemptId}`;
 }
 
 export type MockSubmitReason = 'manual' | 'timeout' | 'expired';
@@ -438,6 +443,11 @@ export function doneExamIds(candidates: Iterable<string>, before?: string): Set<
   for (const examId of new Set(candidates)) {
     const past = loadAttempt(examId);
     if (past && (past.submittedAt !== null || Object.keys(past.answers).length > 0) && Date.parse(past.startedAt) < limit) {
+      done.add(examId);
+      continue;
+    }
+    // 按過「再寫一次」：作答清空了，寫過的那幾次還是算。
+    if (pastAttempts(examId).some((a) => Date.parse(a.start) < limit)) {
       done.add(examId);
       continue;
     }

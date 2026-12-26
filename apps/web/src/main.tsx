@@ -8,10 +8,13 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
 import { SessionProvider } from './lib/api';
+import { watchChunkErrors } from './lib/recover';
 import './index.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('index.html 缺少 #root 元素');
+
+watchChunkErrors();
 
 createRoot(container).render(
   <StrictMode>

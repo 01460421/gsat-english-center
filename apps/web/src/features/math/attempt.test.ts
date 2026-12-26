@@ -35,7 +35,7 @@ describe('數學作答紀錄', () => {
     clearMathAttempt('gsat-mathb-112');
     expect(saveSelfScore('gsat-mathb-112', '19', 2, { '19': 1, '20': 1 })).toEqual({ '19': 2 });
     startMathAttempt('gsat-mathb-112', 'practice', null).setAnswer('1', '3');
-    expect(clearMathAttempt('gsat-mathb-112', '2020-01-01T00:00:00.000Z')).toBe(false);
+    expect(clearMathAttempt('gsat-mathb-112', { ...loadMathAttempt('gsat-mathb-112')!, startedAt: '2020-01-01T00:00:00.000Z' })).toBe(false);
     expect(loadMathAttempt('gsat-mathb-112')?.answers).toEqual({ '1': '3' });
     expect(loadSelfScores('gsat-mathb-112')).toEqual({ '19': 2 });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {

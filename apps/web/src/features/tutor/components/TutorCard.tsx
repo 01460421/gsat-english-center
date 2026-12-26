@@ -155,6 +155,12 @@ function AutoCard({ item, mode, title, note, answered = null, step = 'practice',
       setMessage(item.mode === 'cells' ? '還沒有填答案。' : item.mode === 'short' ? '還沒有寫答案。' : '還沒有選答案。');
       return;
     }
+    // 選填有空格沒填：不批改，也不用掉一次機會。
+    const blanks = item.mode === 'cells' ? [item.answer].flat().flatMap((_, i) => ((value[i] ?? '') === '' ? [i + 1] : [])) : [];
+    if (blanks.length > 0) {
+      setMessage(`還有第 ${blanks.join('、')} 格沒填。`);
+      return;
+    }
     if (first && same(first.answer, value)) {
       setMessage('和剛才的答案一樣。改一個地方再對答案，或按「看答案」。');
       return;

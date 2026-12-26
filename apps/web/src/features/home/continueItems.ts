@@ -2,7 +2,8 @@
  * 首頁的下一步用的（nextSteps.ts）：這台裝置上做到一半的東西，依最後更新時間新到舊、最多 4 張。
  *
  *   - 作答中的歷屆試題（features/exams/attempt.ts；標題用 examIdLabel，不必下載考卷索引）；
- *   - 進行中的模擬考（features/mock/storage.ts 的 active 鍵；剩餘時間）；
+ *   - 作答中的數學、自然、社會、國綜卷子（各科 attempt.ts；名稱與已答題數和各科列表頁的「上次寫到這裡」相同）；
+ *   - 進行中的模擬考，含各科模擬卷（features/mock/storage.ts 的 active 鍵；剩餘時間）；
  *   - 題庫練習目前的題組（practice/history.ts 的 current，而且已經作答過、還沒交卷：只打開過題型頁不算）；
  *   - 單元練習做到一半的（features/review/store.ts 的 halfDone；一個單元一列，名稱存在練習裡）；
  *   - 單元家教上到一半的課（家教打開時；單元名稱在資料檔裡，這裡只寫科目）；
@@ -15,10 +16,12 @@
 import { parseTutorUnitKey, TUTOR_STEP_LABELS, TUTOR_SUBJECTS, type TutorLesson } from '@gsat/shared';
 import { PRACTICE_SECTION_TYPES, type PracticeSectionType } from '../../data/bank';
 import { EXAM_ID_PATTERN } from '../../data/exams';
-import { attemptProgress, isEmptyAnswer, loadAttempt } from '../exams/attempt';
+import { attemptProgress, hasProgress, isEmptyAnswer, loadAttempt, localAttemptPersistence, type AttemptState } from '../exams/attempt';
 import { examIdLabel, formatClock } from '../exams/labels';
 import { MOCK_PAPERS } from '../mock/papers';
 import { loadActiveRecord } from '../mock/storage';
+import { mockPaperName, subjectMockPath } from '../mock/subject/names';
+import { activeAttempts } from '../mock/subject/store';
 import { isExpired, remainingSec } from '../mock/timer';
 import { getPracticeHistory } from '../practice/history';
 import { PRACTICE_SECTION_LABELS, TIER_LABELS, TIERS, practicePath } from '../practice/labels';
@@ -28,7 +31,7 @@ import { lessonOpen } from '../study/open';
 import { lessonPath } from '../tutor/paths';
 import { allRecords, readRecord } from '../tutor/store';
 import { KIND_LABELS, attemptPathOf, groupLabel } from '../writing/lib/format';
-import { examTotal } from './examTotals';
+import { examTotal, subjectPaperTotal } from './examTotals';
 
 export type ContinueKind = 'exam' | 'mock' | 'practice' | 'writing' | 'lesson' | 'unit';
 
@@ -93,17 +96,76 @@ function examItems(): ContinueItem[] {
   return items;
 }
 
+const answeredCount = (answers: AttemptState['answers']) => Object.values(answers).filter((v) => !isEmptyAnswer(v)).length;
+
+/**
+ * 各科卷子代號的開頭 → 作答紀錄的鍵、列表頁的路徑、卷名。各科的 attempt.ts 會連帶載入批改程式，首頁用不到，
+ * 所以鍵與卷名寫在這裡；continueItems.test.ts 會和各科自己的比對。
+ */
+const SUBJECT_PAPERS: Readonly<Record<string, { subject: 'math' | 'science' | 'social' | 'chinese'; name: string }>> = {
+  'gsat-matha': { subject: 'math', name: '數A' },
+  'gsat-mathb': { subject: 'math', name: '數B' },
+  'gsat-math': { subject: 'math', name: '學測數學' },
+  'ast-matha': { subject: 'math', name: '數甲' },
+  'ast-mathb': { subject: 'math', name: '數乙' },
+  'gsat-nat': { subject: 'science', name: '自然' },
+  'ast-phy': { subject: 'science', name: '物理' },
+  'ast-chem': { subject: 'science', name: '化學' },
+  'ast-bio': { subject: 'science', name: '生物' },
+  'gsat-social': { subject: 'social', name: '社會' },
+  'gsat-chinese': { subject: 'chinese', name: '國綜' },
+};
+const SUBJECTS = ['math', 'science', 'social', 'chinese'] as const;
+
+/** 「115 數A」「105 指考數乙」「109 物理補考」（代號結尾的 r 是補考）；不是整份卷子的（依主題挑歷屆題的紀錄）回傳 null。 */
+function subjectPaperName(subject: (typeof SUBJECTS)[number], id: string): string | null {
+  const [, kind = '', year, makeup] = /^([a-z]+-[a-z]+)-(\d{2,3})(r?)$/.exec(id) ?? [];
+  const paper = SUBJECT_PAPERS[kind];
+  if (!year || paper?.subject !== subject) return null;
+  const old = subject === 'math' && kind.startsWith('ast-') && Number(year) <= 110;
+  return `${year} ${old ? '指考' : ''}${paper.name}${makeup ? '補考' : ''}`;
+}
+
+/** 數學、自然、社會、國綜的卷子：動過筆（作答或看過答案）、還沒交卷的。 */
+function subjectItems(): ContinueItem[] {
+  return SUBJECTS.flatMap((subject) => {
+    const prefix = `gsat-${subject}-attempt:v1:`;
+    const { load } = localAttemptPersistence((id) => `${prefix}${id}`);
+    return storageKeys(prefix).flatMap((key): ContinueItem[] => {
+      const id = key.slice(prefix.length);
+      const title = subjectPaperName(subject, id);
+      const state = title === null ? null : load(id);
+      if (title === null || !state || state.submittedAt !== null || !hasProgress(state)) return [];
+      const total = subjectPaperTotal(id);
+      // 國綜打字的非選擇題（鍵是 w-35）不算進已答的選擇題。
+      const answered = Object.entries(state.answers).filter(([label, v]) => !label.startsWith('w-') && !isEmptyAnswer(v)).length;
+      return [
+        {
+          key: `exam:${id}`,
+          kind: 'exam',
+          title,
+          detail: `${state.mode === 'exam' ? '考試模式・' : ''}已答 ${total === null ? answered : `${answered}／${total}`} 題`,
+          ...(total === null ? {} : { progress: { answered, total } }),
+          to: `/${subject}/${id}`,
+          at: timeOf(state.updatedAt),
+        },
+      ];
+    });
+  });
+}
+
 function mockItems(now: number): ContinueItem[] {
   const items: ContinueItem[] = [];
-  for (const paper of MOCK_PAPERS) {
-    const record = loadActiveRecord(paper.examId);
+  const english = MOCK_PAPERS.map((p) => ({ id: p.examId, title: `${p.label}模擬考`, to: `/mock/${p.examId}`, record: loadActiveRecord(p.examId) }));
+  const others = [...activeAttempts()].map(([id, record]) => ({ id, title: mockPaperName(id), to: subjectMockPath(id), record }));
+  for (const { id, title, to, record } of [...english, ...others]) {
     if (!record || record.status !== 'in_progress') continue;
     items.push({
-      key: `mock:${paper.examId}`,
+      key: `mock:${id}`,
       kind: 'mock',
-      title: `${paper.label}模擬考`,
+      title,
       detail: isExpired(record, now) ? '已超過作答時間，打開後交卷' : `作答中，剩 ${formatClock(remainingSec(record, now))}`,
-      to: `/mock/${paper.examId}`,
+      to,
       at: Math.max(timeOf(record.attempt.updatedAt), timeOf(record.startedAt)),
     });
   }
@@ -117,7 +179,7 @@ function practiceItems(): ContinueItem[] {
     if (!(PRACTICE_SECTION_TYPES as readonly string[]).includes(section ?? '') || !(TIERS as readonly string[]).includes(tier ?? '')) continue;
     const state = loadAttempt(practiceAttemptIdForKey(groupKey));
     if (!state || state.submittedAt !== null) continue;
-    const answered = Object.values(state.answers).filter((v) => !isEmptyAnswer(v)).length;
+    const answered = answeredCount(state.answers);
     if (answered === 0) continue;
     const s = section as PracticeSectionType;
     const t = tier as (typeof TIERS)[number];
@@ -203,5 +265,5 @@ const unitItems = (): ContinueItem[] => halfDone().map((h) => ({ key: `unit:${h.
 
 /** 依最後更新時間新到舊，最多 limit 張。 */
 export function collectContinueItems(now: number, limit = CONTINUE_LIMIT): ContinueItem[] {
-  return [...examItems(), ...mockItems(now), ...practiceItems(), ...writingItems(), ...lessonItems(), ...unitItems()].sort((a, b) => b.at - a.at || a.key.localeCompare(b.key)).slice(0, limit);
+  return [...examItems(), ...subjectItems(), ...mockItems(now), ...practiceItems(), ...writingItems(), ...lessonItems(), ...unitItems()].sort((a, b) => b.at - a.at || a.key.localeCompare(b.key)).slice(0, limit);
 }

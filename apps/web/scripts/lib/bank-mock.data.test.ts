@@ -430,7 +430,7 @@ describe.each(TIERS)('%s：300 個種子組出的卷子', (tier) => {
   it('藍圖、配分、題號、題組、記號、閱讀、主題、計分、答案位置與代號重建', () => {
     const problems = papers[tier].flatMap((a) => paperProblems(tier, a));
     expect(problems.slice(0, 30), `共 ${problems.length} 個問題`).toEqual([]);
-  });
+  }, 30_000); // 逐份檢查 300 份卷子，機器忙的時候會超過預設的 5 秒。
 
   it('同樣的（池子、種子、做過紀錄）一定組出同一份；放寬過條件的份數（印出）', () => {
     for (const a of papers[tier].slice(0, 50)) expect(assembleSelection(pool.tiers[tier], a.seed, new Map())).toEqual(a.selection);

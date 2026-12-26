@@ -1,0 +1,283 @@
+/* 各科模擬卷的列印版（SubjectPrintPage.tsx）：A4 直式、黑白、單欄、12 點楷體。螢幕上看也是白底。 */
+/* 楷體的度數符號占一整個字寬、撇號像注音的二聲：這幾個符號改用公式的字型。 */
+@font-face {
+  font-family: "Mock Signs";
+  src: url("katex/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  unicode-range: U+B0, U+2032, U+2033;
+}
+.mock-print {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --fg: #000000;
+  --muted: #000000;
+  --line: #555555;
+  --line-strong: #000000;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 1rem;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Mock Signs", "DFKai-SB", "BiauKai", "TW-Kai", serif;
+  font-size: 12pt;
+  line-height: 1.6;
+  /* 正楷體只有一種粗細。瀏覽器自己加粗的字每個大小都要另存一套，檔案會大好幾倍：標題靠大小與線，重點字用底線。 */
+  font-synthesis: none;
+}
+.mock-print strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* 英文段落、小字與表格也用同一套字；公式照 KaTeX 自己的字型。 */
+.mock-print :not(.katex, .katex *) {
+  font-family: inherit;
+}
+/* 公式裡的中文與標點（\text{甲}、接在公式後面的句號）。 */
+.mock-print .katex .cjk_fallback {
+  font-family: "DFKai-SB", "BiauKai", "TW-Kai", serif;
+}
+.mock-print .text-meta {
+  font-size: 11pt;
+}
+.mock-print .report-screen-only {
+  display: none;
+}
+.mock-print h1 {
+  font-size: 20pt;
+}
+.mock-print h2 {
+  margin-top: 1.2em;
+  border-bottom: 1.5px solid #000000;
+  font-size: 15pt;
+  break-after: avoid;
+}
+.mock-print h3,
+.mock-print h4 {
+  break-after: avoid;
+}
+.mock-print .mp-cover {
+  border: 1px solid #000000;
+  padding: 1rem 1.25rem;
+}
+.mock-print .mp-cover > * + * {
+  margin-top: 0.6em;
+}
+.mock-print .mp-cover ul {
+  margin-left: 1.4em;
+  list-style: disc;
+}
+.mock-print .mp-cover th,
+.mock-print .mp-cover td {
+  border: 1px solid #000000;
+  padding: 0.2em 0.8em;
+  text-align: left;
+}
+.mock-print .mp-own {
+  font-size: 14pt;
+}
+.mock-print .mp-how {
+  break-after: avoid;
+  break-inside: avoid;
+  border-left: 3px solid #000000;
+  padding-left: 0.8em;
+}
+.mock-print .mp-stem {
+  margin-top: calc(1.4em * var(--gap, 1));
+  break-inside: avoid;
+  break-after: avoid;
+}
+.mock-print .mp-stem > * + * {
+  margin-top: 0.5em;
+}
+.mock-print .mp-item {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  margin-top: calc(1.1em * var(--gap, 1));
+  break-inside: avoid;
+}
+.mock-print .mp-item > div > * + * {
+  margin-top: 0.4em;
+}
+/* 題本：題目接在「（單選，2 分）」後面，不另起一行。 */
+.mock-print[data-mock-print="q"] .mp-points,
+.mock-print[data-mock-print="q"] .mp-points + div,
+.mock-print[data-mock-print="q"] .mp-points + div > p:first-child:not(.flex) {
+  display: inline;
+}
+.mock-print[data-mock-print="q"] .mp-points + div > p:first-child + * {
+  margin-top: 0.4em;
+}
+/* 題組的圖放在文字右邊（tools/build_mock_pdf.mjs 排版時才會用到）。 */
+.mock-print .mp-stem > div:has(> .mp-side) {
+  display: flow-root;
+}
+.mock-print .mp-side {
+  float: right;
+  margin: 0.2em 0 0.4em 1.2em;
+}
+/* 題號、選項代號和第一行字對齊：第一行有分數或矩陣時比較高。 */
+.mock-print[data-mock-print="q"] .mp-item,
+.mock-print .mp-options li:not(:has(figure, table)),
+.mock-print .mp-long :is(ol, dl) > :is(li, div) {
+  align-items: baseline;
+}
+.mock-print .mp-options {
+  align-items: baseline;
+}
+.mock-print .mp-options li {
+  display: flex;
+  gap: 0.4em;
+  margin-top: 0.2em;
+}
+/* 大小用題目資料裡的寬高算：有些 SVG 自己沒寫寬高，width: auto 會縮成一個點。橫圖最高 9 公分，直的地圖可以高一點。 */
+.mock-print figure img {
+  width: min(var(--fig-w), max(9cm * var(--fig-ratio), 8cm)) !important;
+  max-width: 100%;
+  height: auto;
+}
+/* 紙上的圖不加框，省高度，也比較像考卷。 */
+.mock-print figure > div {
+  border-radius: 0;
+  padding: 0.2em 0;
+  box-shadow: none;
+}
+.mock-print .mp-two,
+.mock-print .mp-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1em;
+}
+.mock-print .mp-row {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.mock-print .mp-row:not(:has(> :nth-child(5))) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* 週期表的元素符號不是重點字，不加底線。 */
+.mock-print .mp-reference strong {
+  text-decoration: none;
+}
+/* 參考公式排緊一點，整張放在封面那一頁。 */
+.mock-print .mp-reference li {
+  margin-block: 0;
+  line-height: 1.45;
+}
+.mock-print :is(.mp-stem, .mp-item) :is(th, td) {
+  padding: 0.25em 0.45em;
+}
+/* 欄數多的表：字小一點，整張才放得進紙寬。 */
+.mock-print table:has(tr > :nth-child(9)) {
+  font-size: 9pt;
+}
+.mock-print table:has(tr > :nth-child(9)) .katex {
+  font-size: 1em;
+}
+.mock-print table:has(tr > :nth-child(9)) :is(th, td) {
+  min-width: 0;
+  padding: 0.2em 0.35em;
+}
+.mock-print .mp-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr));
+  gap: 0.55em 1em;
+  margin-top: 0.6em;
+}
+.mock-print .mp-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  break-inside: avoid;
+}
+.mock-print .mp-sheet .mp-wide {
+  grid-column: 1 / -1;
+}
+/* 六格以上的選填放不進一欄。 */
+.mock-print .mp-sheet li:has(> .mp-cell:nth-child(7)) {
+  grid-column: span 2;
+}
+.mock-print .mp-answers {
+  grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+}
+.mock-print .mp-bubble {
+  display: inline-flex;
+  width: 1.45em;
+  height: 1.45em;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000000;
+  border-radius: 50%;
+  font-size: 10pt;
+  line-height: 1;
+}
+.mock-print .mp-cell {
+  display: inline-block;
+  min-width: 2.6em;
+  height: 2.2em;
+  border: 1px solid #000000;
+  padding-left: 0.2em;
+  font-size: 8pt;
+}
+.mock-print .mp-line {
+  flex: 1;
+  height: 1.8em;
+  border-bottom: 1px solid #000000;
+}
+.mock-print .mp-write {
+  height: calc(7.2cm * var(--write, 1));
+  margin-top: 0.8em;
+  border: 1px solid #000000;
+  padding: 0.3em 0.6em;
+  break-inside: avoid;
+}
+.mock-print .mp-write.mp-mid {
+  height: calc(4.4cm * var(--write, 1));
+}
+.mock-print .mp-write.mp-short {
+  height: calc(3cm * var(--write, 1));
+}
+.mock-print .mp-page h3 {
+  margin-top: 0.8em;
+}
+.mock-print .mp-self li {
+  display: flex;
+  gap: 0.5em;
+}
+.mock-print .mp-box {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-top: 0.35em;
+  border: 1px solid #000000;
+}
+
+@media print {
+  /* 網站外框的下緣留白與最小高度會多出一張空白頁。 */
+  :root:has(.mock-print) :is(body, :has(.mock-print)) {
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .mock-print {
+    max-width: none;
+    padding: 0;
+  }
+  .mock-print .mp-page {
+    break-before: page;
+  }
+  .mock-print .mp-page > h2:first-child {
+    margin-top: 0;
+  }
+  /* 詳解長，一題不拆會每頁空一半：可以跨頁，但一頁至少留三行，題號與答案不單獨留在頁尾。 */
+  .mock-print .mp-long {
+    break-inside: auto;
+  }
+  .mock-print .mp-long :is(.mp-points, h4, .space-y-4 > p:first-child) {
+    display: block;
+    break-after: avoid;
+  }
+  .mock-print .mp-long :is(li, dl > div, p) {
+    break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+}

@@ -16,6 +16,7 @@ import { getPage } from '../../modules';
 import { UnitReviewLinks } from '../review/UnitReviewLinks';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
 import { PaperRow, ResumePaper } from '../math/components/PaperList';
+import { RowStatus } from '../exams/redo/RedoParts';
 import { loadScienceAttempt, scienceProgress } from './attempt';
 import { fieldGroupLabel } from './components/FilterBar';
 import { loadScienceIndex, type ScienceIndex, type SciencePaperSummary } from './data';
@@ -165,7 +166,7 @@ function Papers({ papers }: { papers: readonly SciencePaperSummary[] }) {
                 {fields.length > 1 && <span className="hidden sm:block">{fields.map((f) => `${SCIENCE_FIELD_LABELS[f]} ${p.fields[f]} 題`).join('、')}</span>}
               </>
             }
-            end={<Progress paper={p} />}
+            end={<RowStatus paper={p.id} submitted={scienceProgress(p.id)?.status === 'submitted'}><Progress paper={p} /></RowStatus>}
           />
         );
       })}

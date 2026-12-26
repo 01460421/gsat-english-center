@@ -111,6 +111,7 @@ export function MockToolbar({
   onGoQuestion,
   readOnly,
   submitRef,
+  sheetNote = '實心＝已作答、空心＝未作答、旗號＝已標記；文意選填與篇章結構的空格請從這裡標記。',
 }: {
   index: PaperIndex;
   onSubmit: () => void;
@@ -118,6 +119,8 @@ export function MockToolbar({
   onGoQuestion: (label: string) => void;
   readOnly: boolean;
   submitRef: Ref<HTMLButtonElement>;
+  /** 題號面板下面的說明。 */
+  sheetNote?: string;
 }) {
   const session = useMockSession();
   const strict = useMockMeta((m) => m.strict);
@@ -190,7 +193,7 @@ export function MockToolbar({
         session.toggleMarks([label]);
         return true;
       }}
-      sheetNote="實心＝已作答、空心＝未作答、旗號＝已標記；文意選填與篇章結構的空格請從這裡標記。"
+      sheetNote={sheetNote}
     />
   );
 }

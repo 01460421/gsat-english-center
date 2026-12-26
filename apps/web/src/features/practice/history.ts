@@ -10,6 +10,9 @@
  *
  * localStorage 在無痕模式、被封鎖的網站資料或某些內嵌瀏覽器裡會丟例外，讀寫一律包 try/catch：
  * 存不進去仍然可以練習（紀錄留在記憶體），只是重新整理後會忘記做過哪些。
+ *
+ * 全部題組共用一個鍵，兩個分頁各練一組時不能把自己記憶體裡的整份寫回去（會蓋掉另一個分頁剛做完的）：
+ * 每次修改都先讀儲存裡最新的一份，把這次的修改套上去再寫；別的分頁寫入時（storage 事件）畫面跟著更新。
  */
 import type { TutorRef } from '@gsat/shared';
 import { useSyncExternalStore } from 'react';
@@ -179,8 +182,13 @@ export function revealHint(h: PracticeHistory, key: string, label: string, max: 
   return { ...h, hints: { ...h.hints, [key]: { ...perQ, [label]: used + 1 } } };
 }
 
-/** 交卷後第一次判分：固定下來（之後重新整理、單字索引晚到或下載失敗，分數都不變）。 */
+/**
+ * 交卷後第一次判分：固定下來（之後重新整理、單字索引晚到或下載失敗，分數都不變）。
+ * 別的分頁已經重做同一組、更晚交卷時留那一份：這裡還停在舊的成績，兩邊輪流蓋掉對方會沒完沒了。
+ */
 export function recordGraded(h: PracticeHistory, key: string, record: GradedRecord): PracticeHistory {
+  const kept = h.graded[key];
+  if (kept && kept.submittedAt > record.submittedAt) return h;
   return { ...h, graded: { ...h.graded, [key]: record } };
 }
 
@@ -224,29 +232,51 @@ export interface HistorySnapshot {
   persisted: boolean;
 }
 
-function readStorage(): PracticeHistory {
+type Change = (prev: PracticeHistory) => PracticeHistory;
+
+/** 儲存裡的內容與讀出來的紀錄；內容沒變就沿用同一個物件，畫面不會白白重繪。 */
+let stored: { text: string | null; value: PracticeHistory } | null = null;
+/** 還沒存進去的修改（空間滿、不能寫）：下一次讀最新的紀錄時再套上去，不會丟掉，也不會蓋掉別的分頁寫的。 */
+let unsaved: Change[] = [];
+let snapshot: HistorySnapshot | null = null;
+let listening = false;
+const listeners = new Set<() => void>();
+
+/** 儲存裡最新的一份，加上這個分頁還沒存進去的修改。讀不到（localStorage 被封鎖）時沿用上次讀到的。 */
+function readLatest(): PracticeHistory {
   try {
     const text = window.localStorage.getItem(PRACTICE_HISTORY_KEY);
+    if (!stored || stored.text !== text) stored = { text, value: parseText(text) };
+  } catch {
+    stored ??= { text: null, value: emptyHistory() };
+  }
+  return unsaved.reduce((h, change) => change(h), stored.value);
+}
+
+function parseText(text: string | null): PracticeHistory {
+  try {
     return text === null ? emptyHistory() : parseHistory(JSON.parse(text));
   } catch {
     return emptyHistory();
   }
 }
 
-function writeStorage(value: PracticeHistory): boolean {
-  try {
-    window.localStorage.setItem(PRACTICE_HISTORY_KEY, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
+function show(next: HistorySnapshot): void {
+  if (snapshot && next.value === snapshot.value && next.persisted === snapshot.persisted) return;
+  snapshot = next;
+  for (const l of [...listeners]) l();
 }
 
-let snapshot: HistorySnapshot | null = null;
-const listeners = new Set<() => void>();
+function onStorage(e: StorageEvent): void {
+  if (e.key === null || e.key === PRACTICE_HISTORY_KEY) show({ value: readLatest(), persisted: unsaved.length === 0 });
+}
 
 function getSnapshot(): HistorySnapshot {
-  snapshot ??= { value: readStorage(), persisted: true };
+  if (!listening) {
+    listening = true;
+    window.addEventListener('storage', onStorage);
+  }
+  snapshot ??= { value: readLatest(), persisted: true };
   return snapshot;
 }
 
@@ -259,13 +289,25 @@ export function getPracticeHistory(): PracticeHistory {
   return getSnapshot().value;
 }
 
-/** 改紀錄：算出新值 → 寫 localStorage → 通知訂閱者。值沒變就什麼都不做。 */
-export function updatePracticeHistory(fn: (prev: PracticeHistory) => PracticeHistory): void {
-  const prev = getSnapshot();
-  const next = fn(prev.value);
-  if (next === prev.value) return;
-  snapshot = { value: next, persisted: writeStorage(next) };
-  for (const l of listeners) l();
+/**
+ * 改紀錄：讀最新的一份 → 套上這次的修改 → 寫 localStorage → 通知訂閱者。值沒變就不寫。
+ * fn 可能重跑（存不進去時留著，之後再套一次）：只能從 prev 算，時間要在外面先取好。
+ */
+export function updatePracticeHistory(fn: Change): void {
+  getSnapshot();
+  const prev = readLatest();
+  const next = fn(prev);
+  if (next !== prev) {
+    try {
+      const text = JSON.stringify(next);
+      window.localStorage.setItem(PRACTICE_HISTORY_KEY, text);
+      stored = { text, value: next };
+      unsaved = [];
+    } catch {
+      unsaved.push(fn);
+    }
+  }
+  show({ value: next, persisted: unsaved.length === 0 });
 }
 
 export function usePracticeHistory(): HistorySnapshot {
@@ -275,4 +317,6 @@ export function usePracticeHistory(): HistorySnapshot {
 /** 測試用：丟掉記憶體裡的紀錄，下一次使用時重新從 localStorage 讀。 */
 export function resetPracticeHistoryForTests(): void {
   snapshot = null;
+  stored = null;
+  unsaved = [];
 }

@@ -17,7 +17,7 @@
  * 瀏覽器不會送出事件，兩個分頁都還能寫，舊分頁 30 秒的自動存檔反而會把剛打開的分頁鎖住。
  */
 import type { Exam } from '../../data/exams';
-import { AttemptStore, type AttemptPersistence, type AttemptState } from '../exams/attempt';
+import { AttemptStore, type AttemptPersistence, type AttemptResult, type AttemptState } from '../exams/attempt';
 import { scoreExam } from '../exams/scoring';
 import { canSubmitManually, isExpired, usedSec } from './timer';
 import { claimKey, clearActiveId, newId, parseRecord, recordKey, removeClaim, removeRecord, saveRecord, writeClaim, type MockAttemptRecord, type MockSubmitReason } from './storage';
@@ -29,6 +29,9 @@ export type MockConflict = 'other_tab' | 'submitted' | 'removed';
 
 /** 兩次 tick 之間超過這個秒數就不算進大題用時（計時器被延後或裝置休眠）。 */
 export const MAX_TICK_GAP_SEC = 5;
+
+/** 自己帶計分方法的卷子（各科模擬卷）。 */
+export type MockScorer = (answers: AttemptState['answers']) => AttemptResult;
 
 function splitRecord(record: MockAttemptRecord): { meta: MockMeta; attempt: AttemptState } {
   const { attempt, ...meta } = record;
@@ -158,13 +161,14 @@ export class MockSession {
    * 回傳交卷後的完整紀錄；已經交過卷、唯讀，或實考模式開考 60 分鐘內手動交卷就回傳 null
    * （交卷鎖在這裡把關，畫面上的哪一個按鈕都繞不過去）。
    */
-  submit(exam: Exam, reason: MockSubmitReason, now = Date.now()): MockAttemptRecord | null {
+  submit(exam: Exam | MockScorer, reason: MockSubmitReason, now = Date.now()): MockAttemptRecord | null {
     if (this.meta.status === 'submitted' || this.conflictState !== null) return null;
     if (reason === 'manual' && !canSubmitManually(this.meta, now)) return null;
     if (reason !== 'expired') this.tick(now, true);
     const used = reason === 'manual' ? usedSec(this.meta, now) : this.meta.durationSec;
     const visible = Object.values(this.meta.sectionTimeSec).reduce((a, b) => a + b, 0);
-    const score = scoreExam(exam, this.attempt.getState().answers);
+    const { answers } = this.attempt.getState();
+    const score = typeof exam === 'function' ? exam(answers) : scoreExam(exam, answers);
     // 先更新紀錄的其他欄位（不寫入），再交給 AttemptStore 交卷：它存檔時會帶著這些欄位一起寫進去。
     this.meta = {
       ...this.meta,

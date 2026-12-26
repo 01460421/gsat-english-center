@@ -105,6 +105,11 @@ describe('授權標示', () => {
     });
   });
 
+  it('本站例句只標一次出處，不冒用 Tatoeba、沒有連結', () => {
+    const site: TatoebaExample = { ...EXAMPLE, tatoeba_id: -1, zh_id: -1, site: true, author: null, license: null, url: null, zh_author: null, zh_license: null, zh_converted: false };
+    expect(exampleAttribution(site)).toEqual({ en: { text: '本站例句（AI 撰寫）', url: null }, zh: null, zhConverted: false });
+  });
+
   it('CC0 句子沒有作者時改標（CC0）', () => {
     const cc0 = { ...EXAMPLE, author: null, license: 'CC0-1.0' as const };
     expect(exampleAttribution(cc0).en.text).toBe('Tatoeba #282652（CC0）');

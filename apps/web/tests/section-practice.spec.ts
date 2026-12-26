@@ -125,7 +125,7 @@ test('綜合測驗頁：打開就是練習；作答、交卷、解析、再一�
   // 第一個畫面（手機 375×667）就看得到作答工具列、交卷按鈕與選文，不必先捲過一長段說明。
   await expect(toolbar(page)).toBeInViewport();
   await expect(page.getByRole('button', { name: '交卷', exact: true })).toBeInViewport();
-  await expect(region(page).getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeVisible();
+  await expect(region(page).getByText('AI 出題，通過自動檢查，還沒有老師審查').first()).toBeVisible();
   await page.waitForLoadState('networkidle');
   await expectFitsWidth(page, testInfo);
   // 打開頁面還沒作答：不計時（只是來看說明不算進用時），第一次作答才開始。
@@ -253,7 +253,7 @@ test('中譯英頁：頁首下面先是本站仿真題，再是歷屆試題；�
   await expect(page.getByRole('heading', { level: 1, name: '中譯英' })).toBeVisible();
   // 本站仿真題：AI 出題標示、難度切換與這個難度的題組都在第一個畫面裡（手機也是）。
   const bank = page.getByRole('region', { name: '本站仿真題' });
-  await expect(bank.getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeInViewport();
+  await expect(bank.getByText('AI 出題，通過自動檢查，還沒有老師審查').first()).toBeInViewport();
   const tiers = bank.getByRole('group', { name: '難度' });
   await expect(tiers.getByRole('radio', { name: /^穩定基礎/ })).toBeChecked();
   await expect(tiers).toBeInViewport();
@@ -293,7 +293,7 @@ test('中譯英頁：頁首下面先是本站仿真題，再是歷屆試題；�
   await bankCards.first().click();
   await expect(page).toHaveURL(new RegExp(`${bankHref}$`));
   await expect(page.getByRole('heading', { level: 1, name: /^中譯英/ })).toBeVisible();
-  await expect(page.getByText('AI 出題・已通過自動驗證・人工審核中').first()).toBeVisible();
+  await expect(page.getByText('AI 出題，通過自動檢查，還沒有老師審查').first()).toBeVisible();
   await expect(page.getByRole('textbox', { name: /英文譯文/ }).first()).toBeVisible();
   const bankBack = page.getByRole('main').getByRole('link', { name: '中譯英', exact: true });
   await expect(bankBack).toHaveAttribute('href', '/translation?tier=basic');

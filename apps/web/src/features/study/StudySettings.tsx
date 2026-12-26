@@ -8,6 +8,8 @@ import { Check } from '../../components/ui/Check';
 import { labelCls } from '../../components/ui/fields';
 import { ChoiceChip } from '../../components/ui/Tabs';
 import { loginHref, useMe } from '../../lib/api';
+import { eraseAttemptHistory, useHasAttemptHistory } from '../exams/redo/history';
+import { eraseSubjectMocks, hasSubjectMocks } from '../mock/subject/erase';
 import { hasProgress } from '../tutor/actions';
 import { useTutorSyncOpen } from '../tutor/ai';
 import { ExamFields } from './ExamChoice';
@@ -21,6 +23,7 @@ export function StudySettings() {
   const id = useId();
   const prefs = prefsOf(useRecords());
   const syncOpen = useTutorSyncOpen();
+  const hasScores = useHasAttemptHistory();
   const lock = useStudyLock();
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
@@ -48,7 +51,7 @@ export function StudySettings() {
           <p role="status">已經刪除這台裝置的學習紀錄。</p>
         ) : clearing ? (
           <div className="space-y-2">
-            <p>會刪除這台裝置上所有單元的進度、錯題、做到一半的練習{foundationOpen() ? '、基礎能力的進度' : ''}{hasLibraryData() ? '、國文專區的紀錄與草稿' : ''}{planOpen() ? '、讀書計畫' : ''}，和上面的設定，不能復原。</p>
+            <p>會刪除這台裝置上所有單元的進度、錯題、做到一半的練習{foundationOpen() ? '、基礎能力的進度' : ''}{hasLibraryData() ? '、國文專區的紀錄與草稿' : ''}{planOpen() ? '、讀書計畫' : ''}、歷屆試題較早的成績{hasSubjectMocks() ? '、各科模擬卷的作答與成績' : ''}，和上面的設定，不能復原。</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setClearing(false)} className={btn('secondary', 'md')}>
                 不要刪
@@ -59,6 +62,8 @@ export function StudySettings() {
                   stopSync();
                   // 基礎能力的進度與它的同步設定也一起：寫的是「這台裝置的學習紀錄」，不可以留一半。
                   eraseStudyKeys(true);
+                  eraseAttemptHistory();
+                  eraseSubjectMocks();
                   setCleared(true);
                 }}
                 className={btn('danger', 'md')}
@@ -68,7 +73,7 @@ export function StudySettings() {
             </div>
           </div>
         ) : (
-          <button type="button" disabled={!hasStudyData()} onClick={() => setClearing(true)} className={btn('danger-ghost', 'md', '-ml-5')}>
+          <button type="button" disabled={!hasStudyData() && !hasScores && !hasSubjectMocks()} onClick={() => setClearing(true)} className={btn('danger-ghost', 'md', '-ml-5')}>
             刪除這台裝置的學習紀錄
           </button>
         )}

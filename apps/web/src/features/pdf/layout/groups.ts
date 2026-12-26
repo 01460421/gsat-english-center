@@ -8,7 +8,7 @@
  */
 import type { ExamSection, Figure, Question, QuestionGroup } from '../../../data/exams';
 import { bankBlanksInPassage, clusterQuestions, groupLayout } from '../../exams/paper';
-import { resolveBlankQuestion } from '../../exams/richText';
+import { blankNumber, resolveBlankQuestion } from '../../exams/richText';
 import type { PdfContent } from '../engine/docTypes';
 import { KEEP_LIMIT, keepTogether, maybeUnbreakable, type Block } from './blocks';
 import { CONTENT_WIDTH, GAP, LINE, SIZE, lineHeightPt } from './metrics';
@@ -28,10 +28,7 @@ const NUMERIC_LABEL = /^\d+[A-Z]?$/;
 
 /** 空格記號印成題目的題號（對得上才換；對不上照記號原文）。 */
 function blankLabelResolver(group: Pick<QuestionGroup, 'questions'>): RichOptions['blankLabel'] {
-  return (token) => {
-    const q = resolveBlankQuestion(token, group.questions);
-    return q && NUMERIC_LABEL.test(q.label) ? q.label : token;
-  };
+  return (token) => blankNumber(token, resolveBlankQuestion(token, group.questions));
 }
 
 /**

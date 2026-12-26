@@ -109,6 +109,14 @@ export function resolveBlankQuestion<Q extends Pick<Question, 'label' | 'no'>>(l
 }
 
 /**
+ * 空格上印的題號：用題目的題號（gsat-87 的選文寫 [[51]]，題目與答案卡都是 61）；
+ * 題號不是數字的（gsat-83 的「選填1」）照選文的記號。
+ */
+export function blankNumber(token: string, q: Pick<Question, 'label'> | null): string {
+  return q && /^\d+[A-Z]?$/.test(q.label) ? q.label : token;
+}
+
+/**
  * 題組選文中，passage 與各 passage_parts 的起點（groupText() 的座標）。
  * groupText 會略過空字串再用 "\n" 相接，這裡用一樣的規則累加，空的部分回傳 null。
  */

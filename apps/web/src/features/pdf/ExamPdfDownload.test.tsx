@@ -129,7 +129,7 @@ describe('ExamPdfDownload：本站自組卷（bank-mock §2.5、§7.7）', () =>
     tierLabel: '進階練習',
     assembledOn: '2026-10-19',
     dataVersion: 'v1',
-    aiNotice: 'AI 出題・已通過自動驗證・人工審核中',
+    aiNotice: 'AI 出題，通過自動檢查，還沒有老師審查',
     references: [],
     answers: { translation: {}, composition: { criteria: [], modelText: null }, explanations: {} },
   };

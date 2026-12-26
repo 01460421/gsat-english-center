@@ -153,21 +153,26 @@ export interface FamilyMember {
 export type TatoebaLicense = 'CC-BY-2.0-FR' | 'CC0-1.0';
 
 /**
- * Tatoeba 英中對照例句。**每句都必須顯示作者與連結**（CC BY 2.0 FR 的條件），請用 exampleAttribution() 產生標示文字。
- * author／zh_author 只有 CC0 的句子可能是 null（目前資料全部都有作者）。
+ * 英中對照例句，兩種來源共用一個格式：
+ *   Tatoeba（沒有 site）：**每句都必須顯示作者與連結**（CC BY 2.0 FR 的條件）。author／zh_author 只有 CC0 的句子可能是 null。
+ *   本站例句（site: true）：Tatoeba 沒有合適句子的字由本站另外寫。編號是負數（只當 key 用），作者、授權、連結都是 null，
+ *   不能標成 Tatoeba（scripts/lib/vocab-site-examples.mjs）。
+ * 標示文字一律用 exampleAttribution() 產生。
  */
 export interface TatoebaExample {
   tatoeba_id: number;
+  /** 本站寫的例句才有這一欄。 */
+  site?: true;
   en: string;
   zh: string;
   author: string | null;
-  license: TatoebaLicense;
-  /** 英文句在 Tatoeba 的頁面。 */
-  url: string;
+  license: TatoebaLicense | null;
+  /** 英文句在 Tatoeba 的頁面；本站例句是 null。 */
+  url: string | null;
   zh_id: number;
   zh_author: string | null;
-  zh_license: TatoebaLicense;
-  /** 中文經 OpenCC 轉成台灣繁體時文字有變動；為 true 時要標示「中文經轉換為台灣繁體」。 */
+  zh_license: TatoebaLicense | null;
+  /** 中文經 OpenCC 轉成台灣繁體、或由本站修正過，文字和原句不同；為 true 時要標示 VOCAB_CREDITS.zhConverted。 */
   zh_converted: boolean;
   /** 句中其他字都不超過「本條目級別＋1」；例句填空等測驗優先用這些句子。 */
   within_level: boolean;
@@ -207,9 +212,9 @@ export interface VocabEntry {
   /** 原表寫法，例如 "advertise(ment)/ad v./(n.) 3"。 */
   raw: string;
   variants: string[];
-  /** IPA 音標（ECDICT 舊式英式標音為主）；13 筆沒有音標。 */
+  /** IPA 音標（ECDICT 舊式英式標音為主，少數由本站補寫或改正）。 */
   ipa: string | null;
-  /** 音標取自 Open English WordNet（CC BY 4.0，美式標音）時才有這一欄（14 筆）；沒有這一欄的音標來自 ECDICT。 */
+  /** 音標取自 Open English WordNet（CC BY 4.0，美式標音）時才有這一欄（8 筆）；沒有這一欄的音標來自 ECDICT 或本站。 */
   ipa_source?: 'oewn';
   forms: Partial<Record<FormKey, string>>;
   zh: ZhSense[];
@@ -220,7 +225,7 @@ export interface VocabEntry {
   synonyms: RelatedWord[];
   antonyms: RelatedWord[];
   family: FamilyMember[];
-  /** 0–5 句。L5–6 有不少條目沒有例句。 */
+  /** 每個條目至少一句；本站例句（site）排在前面。 */
   examples: TatoebaExample[];
   cefr: CefrInfo | null;
   /** Cambridge 英漢（繁體）辭典連結：只外連、開新分頁，不嵌入（04 文件 §2.2）。 */
@@ -299,14 +304,16 @@ export function tatoebaSentenceUrl(id: number): string {
 export interface AttributionLink {
   /** 例如「Tatoeba #282652 by CM」。 */
   text: string;
-  url: string;
+  /** 句子頁；本站例句沒有連結，是 null。 */
+  url: string | null;
 }
 
 /**
  * 例句的標示文字，格式照 CREDITS.md：英文「Tatoeba #{id} by {作者}」、中文「中文 Tatoeba #{id} by {作者}」，
- * 都要連到句子頁。CC0 的句子沒有作者時改標「（CC0）」。
+ * 都要連到句子頁。CC0 的句子沒有作者時改標「（CC0）」。本站例句只標一次「本站例句（AI 撰寫）」，zh 是 null。
  */
-export function exampleAttribution(ex: TatoebaExample): { en: AttributionLink; zh: AttributionLink; zhConverted: boolean } {
+export function exampleAttribution(ex: TatoebaExample): { en: AttributionLink; zh: AttributionLink | null; zhConverted: boolean } {
+  if (ex.site) return { en: { text: VOCAB_CREDITS.siteExample, url: null }, zh: null, zhConverted: false };
   const by = (author: string | null) => (author ? ` by ${author}` : '（CC0）');
   return {
     en: { text: `Tatoeba #${ex.tatoeba_id}${by(ex.author)}`, url: ex.url },
@@ -328,15 +335,17 @@ export const VOCAB_CREDITS = {
   /** 單字卡（詞、級別、詞類）。 */
   wordlist: '詞彙與級別取自大學入學考試中心《高中英文參考詞彙表（111 學年度起適用）》',
   /** 音標、中文釋義、詞形變化。 */
-  ecdict: '音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體',
+  ecdict: '音標、中文釋義與詞形變化：ECDICT（MIT License），中文經 OpenCC 轉為台灣繁體；多數釋義與少數音標由本站改寫（AI 撰寫）',
   /** 同義詞、反義詞、英文釋義。 */
   wordnet: '同義詞資料：Open English WordNet（CC BY 4.0），衍生自 Princeton WordNet',
   /** CEFR 參考等級。 */
   cefr: 'CEFR 對照依 CEFR-J Wordlist；C1／C2 來自 Octanove（CC BY-SA 4.0）',
   /** 外部辭典按鈕的文字（新分頁開啟）。 */
   cambridgeButton: '在 Cambridge 辭典查看',
-  /** 例句中文有經過轉換時的附註。 */
-  zhConverted: '中文經轉換為台灣繁體',
+  /** 例句中文有經過轉換或修正時的附註。 */
+  zhConverted: '中文經轉換或修正',
+  /** 本站寫的例句（不是 Tatoeba 的句子）。 */
+  siteExample: '本站例句（AI 撰寫）',
   /** 歷屆出現次數的來源說明。 */
   examStats: '依大考中心歷屆試題統計（本站計算）',
 } as const;

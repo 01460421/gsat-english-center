@@ -153,6 +153,21 @@ jobs:
           python3 -m unittest tools/tests/test_validate_publisher.py tools/tests/test_difficulty_bands.py
           python3 tools/validate_publisher.py --sources tools/tests/data/publisher-sources.json tools/tests/data/publisher/pub-test/v1/cloze/advanced/pb.cz.5a6b7c@1.json tools/tests/data/publisher/pub-test/v1/mixed/advanced/pb.mx.7a8b9c@1.json
 
+      # 英文歷屆試題的本站詳解（docs/english-solutions-guide.md）：證據句是原文、每個錯誤選項都有說明、解題紀錄沒有過期。
+      # 一卷全部通過兩次解題、status 改成 complete 之後，在這裡加 --require 卷名；加了之後，那一卷少一題通過就會失敗。
+      - name: 檢查 data/exams/english-solutions（validate_english_solutions.py）
+        if: ${{ !cancelled() }}
+        run: |
+          npm run validate:english-solutions -- --require gsat-111 --require gsat-112 --require gsat-113 --require gsat-114 --require gsat-115
+          python3 -m unittest tools/tests/test_english_solutions.py
+
+      # 單字修補表：格式、用字與產生結果要和 data 一致（docs 見 tools/patch_vocab.py 檔頭）。
+      - name: 單字修補表檢查（tools/patch_vocab.py --check）與單元測試
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/patch_vocab.py --check
+          python3 -m unittest tools/tests/test_patch_vocab.py
+
       # 學測國綜歷屆試題與詳解（docs/chinese-exam-json-schema.md）：和轉錄稿同步、題數、配分、答案、標記、著作權登記。
       - name: 檢查 data/exams/parsed-chinese、chinese-solutions
         if: ${{ !cancelled() }}
@@ -207,7 +222,9 @@ jobs:
       # 各科單元的複習與題庫（docs/subject-content-guide.md）：每個單元都要有重點、例題、自測；公式要用 KaTeX，所以放在 npm ci 後面。
       - name: 檢查 data/subjects 的單元內容（validate_subject_content.mjs）
         if: ${{ !cancelled() }}
-        run: npm run validate:content
+        run: |
+          npm run validate:content
+          python3 -m unittest tools/tests/test_validate_subject_content.py
 
       # 國文專區的資料庫（docs/chinese-library-guide.md）：格式、引文、索引與每一筆的來源清單（docs/chinese-library-sources.md）。
       - name: 檢查 data/subjects/zh/library（validate_chinese_library.mjs、chinese_library_sources.mjs）
@@ -215,6 +232,11 @@ jobs:
         run: |
           npm run test:library
           npm run validate:library
+
+      # 各科模擬卷（docs/design/subject-mocks.md）：草稿缺獨立作答、試做或 PDF 只提醒；ready 的缺一樣就擋下。
+      - name: 檢查各科模擬卷（subject_mock.mjs）
+        if: ${{ !cancelled() }}
+        run: npm run validate:mocks && npm run test:mocks
 
       # 基礎能力（docs/foundation-writing-guide.md）：格式、公式、產生器每級 1,000 個種子。沒檢查完的能力只是不發布（輸出會列「還不能發布」），不算錯；
       # 全部都要能發布時在本機跑 npm run validate:foundation -- --release。

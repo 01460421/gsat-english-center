@@ -371,7 +371,7 @@ class ImportTest(unittest.TestCase):
         text = self.w.sources.read_text(encoding='utf-8')
         p1 = ('{\n  "sources": [\n    {\n      "id": "ai-bank",\n      "ns": "ai",\n      "kind": "ai_bank",\n'
               '      "label_zh": "本站題庫",\n      "publisher_zh": null,\n      "product_zh": null,\n'
-              '      "attribution_zh": "AI 出題・已通過自動驗證・人工審核中",\n'
+              '      "attribution_zh": "AI 出題，通過自動檢查，還沒有老師審查",\n'
               '      "licence": { "code": "original-ai", "ref": null, "scope": ["web", "pdf", "ai_assist", "explanations"], "public_ok": true, "until": null },\n'
               '      "active": true,\n      "added": "2026-10-09",\n      "retired_on": null\n    }')
         self.assertTrue(text.startswith(p1))

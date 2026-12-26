@@ -15,7 +15,6 @@
 import { ESSAY_CRITERIA, ESSAY_CRITERION_LABELS, TIER_LABELS, TIERS, type Tier } from '@gsat/shared';
 import type { ChartSpec } from '../../../data/bank';
 import type { MockPdfMeta, SitePaperPdfMeta } from '../../pdf/types';
-import { AI_GROUP_LABEL } from '../../practice/labels';
 import { BANK_EXAM_MINUTES } from './blueprint';
 import { paperLayout, type BankPaper } from './buildExam';
 import { footerKindOf, groupSourceLines, hasPublisherGroups, paperSourceLines } from './paperSources';
@@ -28,7 +27,9 @@ export const BANK_PDF_TEXT = {
   /** 封面第二行（卷別）：「進階練習卷　卷號 A-3KD9W」。 */
   paperLabel: (tier: Tier, code: string) => `${TIER_LABELS[tier]}卷　卷號 ${code}`,
   /** AI 出題聲明（同題庫練習的標示）。 */
-  aiNotice: AI_GROUP_LABEL,
+  // 網頁上的標示已經改成「AI 出題，通過自動檢查，還沒有老師審查」（practice/labels.ts）。自組模擬考的 PDF 由黃金測試鎖住
+  // （layout/bk1PdfGolden.test.ts：站主決定才改），所以這裡先留原文；決定之後改回 AI_GROUP_LABEL 並更新黃金資料。
+  aiNotice: 'AI 出題・已通過自動驗證・人工審核中',
   /** 作文評分重點的一行：「內容：…」。 */
   criterion: (label: string, focus: string) => `${label}：${focus}`,
   deductions: (text: string) => `扣分說明：${text}`,

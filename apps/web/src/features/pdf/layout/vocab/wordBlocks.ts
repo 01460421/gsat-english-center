@@ -158,7 +158,7 @@ export function entryBlock(w: HandoutWord, last: boolean): Block {
       { text: attr, fontSize: VSIZE.attribution, color: COLOR.faint, lineHeight: 1.15 },
     );
     height += 3 + estimateTextHeight(en, BODY_WIDTH, VSIZE.exampleEn, VLINE.example) + estimateTextHeight(ex.zh, BODY_WIDTH, VSIZE.exampleZh, VLINE.example);
-    height += estimateTextHeight(`${ex.attribution} · ${ex.zhAttribution}${ex.zhConverted ? ` · ${VOCAB_PDF_TEXT.zhConverted}` : ''}`, BODY_WIDTH, VSIZE.attribution, 1.15);
+    height += estimateTextHeight(`${ex.attribution} · ${ex.zhAttribution ?? ''}${ex.zhConverted ? ` · ${VOCAB_PDF_TEXT.zhConverted}` : ''}`, BODY_WIDTH, VSIZE.attribution, 1.15);
   }
   stack.push({ stack: body, margin: [ENTRY_NO_WIDTH, 0, 0, 0] });
   if (!last) {

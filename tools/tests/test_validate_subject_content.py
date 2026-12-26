@@ -1,4 +1,4 @@
-"""tools/validate_subject_content.mjs 的提示規則：每一題（手寫題也算）都要剛好三層提示。
+"""tools/validate_subject_content.mjs 的提示規則（每一題都要剛好三層提示，手寫題也算）與選項長度規則。
 
 檢查程式以自己的位置找專案根目錄，所以把它複製到暫存資料夾，配一個真的單元改壞再跑，不動真的題庫。
 需要 node 和已安裝的 katex（npm ci）；沒有的話略過。
@@ -61,6 +61,17 @@ class HintLayerTest(unittest.TestCase):
             with self.subTest(type=qtype, case='三層'):
                 code, out, _ = self.run_with(qtype, good)
                 self.assertEqual(code, 0, out)
+
+    def test_longest_option_must_not_give_the_answer_away(self):
+        d = json.loads(self.bank.read_text(encoding='utf-8'))
+        for g in d['groups']:
+            for i in g['items']:
+                if i['type'] == 'single':
+                    i['options'][i['answer']] += '，這一句特別長' * 12
+        self.bank.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+        code, out, _ = self.run_with()
+        self.assertEqual(code, 1, out)
+        self.assertIn('永遠選最長的選項可以得 100.0%', out)
 
 
 if __name__ == '__main__':

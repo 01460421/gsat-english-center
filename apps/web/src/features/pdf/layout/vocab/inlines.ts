@@ -64,15 +64,15 @@ export function exampleEnInlines(example: Pick<HandoutExample, 'parts'>): PdfInl
 }
 
 /**
- * Tatoeba 標示：「Tatoeba #315866 by CK · 中文 Tatoeba #2411906 by User5120 · 中文經轉換為台灣繁體」。
+ * Tatoeba 標示：「Tatoeba #315866 by CK · 中文 Tatoeba #2411906 by User5120 · 中文經轉換或修正」；本站例句只有「本站例句（AI 撰寫）」，沒有連結。
  * link：講義版與答案頁加連結；題目上不加（點了就看得到原句）。
  */
 export function attributionInlines(
-  attr: { en: string; enUrl: string; zh?: string | null; zhUrl?: string | null; zhConverted?: boolean },
+  attr: { en: string; enUrl: string | null; zh?: string | null; zhUrl?: string | null; zhConverted?: boolean },
   options: { link: boolean },
 ): PdfInline[] {
   // 每個標示是不拆開的一段（「Tatoeba #13789360 by frpzzd」不會斷成兩行）；標示之間的「 · 」可以換行。
-  const out: PdfInline[] = unitInlines(attr.en).map((r) => (options.link ? { ...r, link: attr.enUrl } : r));
+  const out: PdfInline[] = unitInlines(attr.en).map((r) => (options.link && attr.enUrl ? { ...r, link: attr.enUrl } : r));
   if (attr.zh) {
     out.push(...plainInline(VOCAB_PDF_TEXT.attributionSeparator));
     out.push(...unitInlines(attr.zh).map((r) => (options.link && attr.zhUrl ? { ...r, link: attr.zhUrl } : r)));

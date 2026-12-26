@@ -3660,6 +3660,39 @@ def check_lot_structure_clues(r, live, ml):
 
 # ---------------------------------------------------------------------------
 
+# 單選題「永遠選最長的選項」的得分上限（百分比；同長度平分），每個題型、難度各一個。
+# 只算每個 uid 最新的 verified 版本。數字是 2026-12-25 現況，只能往下調；閱讀進階、頂標改寫後的目標是 30。
+LONGEST_LIMITS = {('reading', 'basic'): 27, ('reading', 'advanced'): 50, ('reading', 'top'): 42,
+                  ('cloze', 'basic'): 37, ('cloze', 'advanced'): 31, ('cloze', 'top'): 29,
+                  ('vocabulary', 'basic'): 41, ('vocabulary', 'advanced'): 35, ('vocabulary', 'top'): 38}
+
+
+def longest_scores(banks):
+    """{(題型, 難度): (單選題數, 永遠選最長選項的得分 %)}"""
+    latest = {}
+    for d in banks:
+        if isinstance(d, dict) and d.get('status') == 'verified' and (d['uid'] not in latest or latest[d['uid']]['version'] < d['version']):
+            latest[d['uid']] = d
+    got = {}
+    for d in latest.values():
+        for q in d['group']['questions']:
+            if q['mode'] != 'single_choice':
+                continue
+            size = {k: len(re.sub(r'\s', '', v)) for k, v in q['options'].items()}
+            top = [k for k in size if size[k] == max(size.values())]
+            got.setdefault((d['section_type'], d['tier']), []).append((q['answer'] in top) / len(top))
+    return {k: (len(v), 100 * sum(v) / len(v)) for k, v in got.items()}
+
+
+def check_longest(banks):
+    r = Report('選項長度')
+    for (section, tier), (n, score) in sorted(longest_scores(banks).items()):
+        limit = LONGEST_LIMITS.get((section, tier))
+        if limit is not None and n >= 40 and score > limit:
+            r.err('options', f'{section}/{tier}：{n} 題單選永遠選最長的選項可以得 {score:.1f}%，上限 {limit}%')
+    return r
+
+
 def collect_all():
     if not BANK_DIR.exists():
         return []
@@ -3695,6 +3728,8 @@ def main(argv):
         rep, d = check_file(p)
         reports.append(rep)
         banks.append((p, d))
+    if a.all:
+        reports.append(check_longest([d for _, d in banks]))
     lot_rep = None
     if a.lot:
         if not a.all:

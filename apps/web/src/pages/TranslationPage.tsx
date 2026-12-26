@@ -1,7 +1,7 @@
 /**
  * 中譯英題型頁：頁首下面直接是兩份可以作答的題目，各自一區、各有標題：
  *   1. 本站仿真題：難度切換（網址 ?tier=）與那個難度的題組，和 /writing/translation/ai 同一份列表
- *      （features/writing/bank/BankListPage.tsx 的 BankPromptList），標示「AI 出題・已通過自動驗證・人工審核中」，
+ *      （features/writing/bank/BankListPage.tsx 的 BankPromptList），標示「AI 出題，通過自動檢查，還沒有老師審查」，
  *      還沒有題組的難度顯示「出題中」；這裡只先列 BANK_PREVIEW 組（這台裝置還沒完成的排前面），其餘按「顯示全部」展開，
  *      標題旁的「跳到歷屆試題」直接捲到第二份列表；
  *   2. 歷屆試題：和 /writing/translation 同一份列表（features/writing/TranslationListPage.tsx 的 TranslationPromptList，

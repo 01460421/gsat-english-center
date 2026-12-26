@@ -79,6 +79,38 @@ describe('pickGroup', () => {
     expect(p).toEqual({ entry: list[2], reason: 'new' });
   });
 
+  const picks = (l: BankIndexEntry[], h: PracticeHistory) => new Set([0, 0.3, 0.6, 0.99].map((r) => pickGroup(l, h, 'word_bank', 'advanced', { random: () => r })?.entry.uid));
+
+  it('先抽有解析的；有解析的都做過了，才抽沒有解析的', () => {
+    const mixed: BankIndexEntry[] = [{ ...entry('pb.wb.000001'), explained: false }, entry('ai.wb.000002'), { ...entry('pb.wb.000003'), explained: false }, entry('ai.wb.000004')];
+    expect(picks(mixed, emptyHistory())).toEqual(new Set(['ai.wb.000002', 'ai.wb.000004']));
+    const h: PracticeHistory = { ...emptyHistory(), done: { 'ai.wb.000002': done('2026-10-01'), 'ai.wb.000004': done('2026-10-02') } };
+    expect(picks(mixed, h)).toEqual(new Set(['pb.wb.000001', 'pb.wb.000003']));
+  });
+
+  it('剛做過同主題的題組（別的題型也算）就先抽別的；只剩同主題的才抽它', () => {
+    const bicycle = entry('ai.wb.3c8e51');
+    const h: PracticeHistory = { ...emptyHistory(), done: { 'ai.st.06d3ea': done('2026-10-02'), 'ai.wb.000009': done('2026-10-01') } };
+    expect(picks([bicycle, list[0] as BankIndexEntry], h)).toEqual(new Set(['ai.wb.000001']));
+    // 沒有解析的也比同主題的先抽。
+    expect(picks([bicycle, { ...entry('pb.wb.000001'), explained: false }], h)).toEqual(new Set(['pb.wb.000001']));
+    expect(picks([bicycle], h)).toEqual(new Set(['ai.wb.3c8e51']));
+    // 另一格正在做同主題的也算。
+    expect(picks([bicycle, list[0] as BankIndexEntry], setCurrent(emptyHistory(), cellKey('reading', 'basic'), 'ai.rd.5b3a62@1'))).toEqual(new Set(['ai.wb.000001']));
+    // 中間做過別的主題就不必避開。
+    const later: PracticeHistory = { ...h, done: { ...h.done, 'ai.vo.000001': done('2026-10-03') } };
+    expect(picks([bicycle, list[0] as BankIndexEntry], later)).toEqual(new Set(['ai.wb.3c8e51', 'ai.wb.000001']));
+  });
+
+  it('全部做過要重練時，也不接著抽同主題的', () => {
+    const bicycle = entry('ai.wb.3c8e51');
+    const h: PracticeHistory = {
+      ...emptyHistory(),
+      done: { 'ai.wb.3c8e51': done('2026-10-01'), 'ai.wb.000001': done('2026-10-02'), 'ai.st.06d3ea': done('2026-10-03') },
+    };
+    expect(pickGroup([bicycle, list[0] as BankIndexEntry], h, 'word_bank', 'advanced')).toEqual({ entry: list[0], reason: 'repeat' });
+  });
+
   it('cellProgress：每一格共幾組、做過幾組', () => {
     const h: PracticeHistory = { ...emptyHistory(), done: { 'ai.wb.0a1b2c': done('2026-10-01') } };
     expect(cellProgress(BANK_INDEX.groups, h, 'word_bank', 'advanced')).toEqual({ total: 1, done: 1 });
@@ -319,6 +351,12 @@ describe('結果面板與排除法表的說明文字依資料決定', () => {
     expect(evidenceGuide(withOption)).toBe(
       '每一題下方有正確答案與四段式解析；選文裡加底線的是證據句，不在選文裡的證據（例如選項句）只列在解析卡裡。',
     );
+  });
+
+  it('整組都沒有解析文字時，只說有正確答案', () => {
+    const wb = group('ai.wb.0a1b2c@1');
+    const items = Object.fromEntries(Object.entries(wb.annotations.explanations.items).map(([no, item]) => [no, { ...item, explanation_zh: '' }]));
+    expect(evidenceGuide({ ...wb, annotations: { ...wb.annotations, explanations: { ...wb.annotations.explanations, items } } })).toBe('每一題下方有正確答案。');
   });
 
   it('篇章結構的多餘句：每一格都放不進去才這樣說，否則指出放得進去的格子', () => {

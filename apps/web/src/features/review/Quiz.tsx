@@ -107,14 +107,14 @@ function OutcomeLine({ grade, item, helped, accepted }: { grade: Grade; item: Un
 }
 
 /** 標準答案（非選擇題另外寫示範答案）。 */
-function AnswerText({ item }: { item: UnitItem }): ReactNode {
+export function AnswerText({ item }: { item: UnitItem }): ReactNode {
   if (item.type === 'fill' && item.fill) return <Tex tex={`\\displaystyle ${fillWith(item.fill.template, item.fill.cells)}`} />;
   if (item.type === 'short') return <InlineText text={item.accepted?.[0] ?? ''} />;
   return item.answer?.map((k) => `(${k})`).join('') ?? null;
 }
 
 /** 對過答案之後：標準答案、解法、每個選項的理由、常見錯誤。 */
-function Feedback({ item, n, grade, helped, accepted, onAccept, self, onSelf }: { item: UnitItem; n: number; grade: Grade; helped: boolean; accepted: boolean; onAccept: () => void; self: readonly number[]; onSelf: (next: number[]) => void }) {
+export function Feedback({ item, n, grade, helped, accepted, onAccept, self, onSelf }: { item: UnitItem; n: number; grade: Grade; helped: boolean; accepted: boolean; onAccept: () => void; self: readonly number[]; onSelf: (next: number[]) => void }) {
   const reasons = (item.options ?? []).filter((o) => o.why);
   return (
     <div id={feedbackId(n)} tabIndex={-1} className="mt-5 scroll-mt-20 space-y-4 border-l-3 border-line-strong pl-4 outline-none" role="group" aria-label={`第 ${n} 題的解析`}>
@@ -209,7 +209,7 @@ function optionResult(item: UnitItem, key: string, picked: boolean): OptionResul
   return right ? (picked ? 'correct' : 'missed') : picked ? 'wrong' : 'neutral';
 }
 
-function AnswerInput({ item, n, name, answer, done, right, onAnswer }: { item: UnitItem; n: number; name: string; answer: Answer; done: boolean; right: boolean; onAnswer: (a: string[]) => void }): ReactNode {
+export function AnswerInput({ item, n, name, answer, done, right, onAnswer }: { item: UnitItem; n: number; name: string; answer: Answer; done: boolean; right: boolean; onAnswer: (a: string[]) => void }): ReactNode {
   const id = useId();
   if (item.options) {
     const type = item.type === 'multi' ? 'checkbox' : 'radio';
@@ -300,7 +300,7 @@ function Earlier({ group, items, needed, drawn }: { group: UnitGroup; items: rea
 const hasMedia = (m: { figures: readonly unknown[]; tables: readonly unknown[] }): boolean => m.figures.length + m.tables.length > 0;
 
 /** 一組題目裡，哪些圖表先畫在共用的地方、每一題自己還要畫哪些：每張只畫一次，而且一定看得到。 */
-function mediaPlan(group: UnitGroup, picked: readonly Picked[], earlier: readonly UnitItem[]) {
+export function mediaPlan(group: UnitGroup, picked: readonly Picked[], earlier: readonly UnitItem[]) {
   const inStem = markersIn([group.stem]);
   const own = picked.map((p) => (p.lead && hasMedia(p.lead) ? new Set<string>() : markersIn([p.lead?.stem, p.item.stem])));
   // 放在沒出的「後面」小題裡的圖不畫：原本就排在這幾題之後。沒標位置的圖表一律畫。

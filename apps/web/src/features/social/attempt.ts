@@ -4,6 +4,8 @@
  */
 import { scoreSocialPaper } from '@gsat/shared';
 import { AttemptStore, clearStoredAttempt, createAttempt, isEmptyAnswer, localAttemptPersistence, type AttemptMode, type AttemptState } from '../exams/attempt';
+import type { Finished } from '../exams/redo/history';
+import { redoStored, type RedoResult } from '../exams/redo/redo';
 import type { SocialPaper } from './data';
 
 export function socialAttemptKey(paperId: string): string {
@@ -19,7 +21,7 @@ export const socialAttemptPersistence = localAttemptPersistence(socialAttemptKey
 /** 非選擇題自我檢查勾了哪幾點：題目的鍵 → 勾選的序號。和作答分開存，不影響計分。 */
 export type SelfChecks = Readonly<Record<string, readonly number[]>>;
 
-const selfCheckKey = (attemptId: string) => `gsat-social-selfcheck:v1:${attemptId}`;
+export const selfCheckKey = (attemptId: string) => `gsat-social-selfcheck:v1:${attemptId}`;
 
 export function loadSelfChecks(attemptId: string): SelfChecks {
   try {
@@ -58,9 +60,14 @@ export function resetUnitItems(store: AttemptStore, keys: readonly string[]): vo
   store.reset(keys);
 }
 
-/** shown：畫面上那一次的 startedAt；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
-export function clearSocialAttempt(paperId: string, shown?: string): boolean {
+/** shown：畫面上那一次；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
+export function clearSocialAttempt(paperId: string, shown?: AttemptState): boolean {
   return clearStoredAttempt(socialAttemptPersistence, paperId, shown, [selfCheckKey(paperId)]);
+}
+
+/** 「再寫一次」：留下成績，清出空的作答（見 exams/redo/redo.ts）。 */
+export function redoSocialAttempt(shown: AttemptState, finished: Finished): RedoResult {
+  return redoStored(socialAttemptPersistence, shown, finished, [selfCheckKey(shown.examId)]);
 }
 
 /** 交卷：當下計分（列表頁顯示用）並鎖住作答。 */

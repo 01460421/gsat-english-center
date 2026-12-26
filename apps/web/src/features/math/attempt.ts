@@ -8,9 +8,12 @@
  * localStorage 在無痕模式、被封鎖的網站資料裡會丟例外，讀寫一律包 try/catch（理由同 features/exams/attempt.ts 檔頭）。
  */
 import { AttemptStore, clearStoredAttempt, createAttempt, isEmptyAnswer, localAttemptPersistence, type AttemptMode, type AttemptState } from '../exams/attempt';
+import type { Finished } from '../exams/redo/history';
+import { redoStored, type RedoResult } from '../exams/redo/redo';
 
 const ATTEMPT_PREFIX = 'gsat-math-attempt:v1:';
 const SELF_PREFIX = 'gsat-math-self:v1:';
+export const mathSelfKey = (paperId: string): string => `${SELF_PREFIX}${paperId}`;
 
 export function mathAttemptKey(paperId: string): string {
   return `${ATTEMPT_PREFIX}${paperId}`;
@@ -22,9 +25,14 @@ export function loadMathAttempt(paperId: string): AttemptState | null {
 
 export const mathAttemptPersistence = localAttemptPersistence(mathAttemptKey);
 
-/** shown：畫面上那一次的 startedAt；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
-export function clearMathAttempt(paperId: string, shown?: string): boolean {
+/** shown：畫面上那一次；別的分頁已經重新開始時不刪，回傳 false（見 clearStoredAttempt）。 */
+export function clearMathAttempt(paperId: string, shown?: AttemptState): boolean {
   return clearStoredAttempt(mathAttemptPersistence, paperId, shown, [`${SELF_PREFIX}${paperId}`]);
+}
+
+/** 「再寫一次」：留下成績，清出空的作答（見 exams/redo/redo.ts）。 */
+export function redoMathAttempt(shown: AttemptState, finished: Finished): RedoResult {
+  return redoStored(mathAttemptPersistence, shown, finished, [`${SELF_PREFIX}${shown.examId}`]);
 }
 
 export function startMathAttempt(paperId: string, mode: AttemptMode, timeLimitSec: number | null): AttemptStore {

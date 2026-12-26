@@ -100,7 +100,7 @@ export const SENSE_LABELS: Record<SenseKind, string> = {
 };
 
 /** 每組都要標的 AI 標示（SPEC §8.4「所有 AI 產生的內容旁標示」）。 */
-export const AI_GROUP_LABEL = 'AI 出題・已通過自動驗證・人工審核中';
+export const AI_GROUP_LABEL = 'AI 出題，通過自動檢查，還沒有老師審查';
 /** 選文下方的聲明。 */
 export const AI_PASSAGE_NOTICE = '本文由 AI 撰寫，非原文轉載；AI 撰寫的事實陳述可能有誤';
 /** 有參考資料（閱讀、混合題的事實單）時，選文下方改用這一句，並列出參考資料。 */

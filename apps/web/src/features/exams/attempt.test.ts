@@ -261,10 +261,10 @@ describe('同一份開在兩個分頁', () => {
     later();
     one.submit('manual', { earned: 1, autoMax: 2 });
     two.sync();
-    expect(clearAttempt(ID, one.getState().startedAt)).toBe(true);
+    expect(clearAttempt(ID, one.getState())).toBe(true);
     later();
     AttemptStore.start(ID, 'exam', 6000).setAnswer('3', 'C');
-    expect(clearAttempt(ID, two.getState().startedAt)).toBe(false);
+    expect(clearAttempt(ID, two.getState())).toBe(false);
     expect(loadAttempt(ID)?.answers).toEqual({ '3': 'C' });
   });
 

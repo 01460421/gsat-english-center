@@ -38,7 +38,7 @@ describe('PaperInfo', () => {
     expect(info).toHaveTextContent('難度進階練習');
     expect(info).toHaveTextContent('組卷日期2026/10/19');
     expect(info).toHaveTextContent('資料版本pool-v1');
-    expect(info).toHaveTextContent('AI 出題・已通過自動驗證・人工審核中');
+    expect(info).toHaveTextContent('AI 出題，通過自動檢查，還沒有老師審查');
     expect(info).toHaveTextContent('卷號只供核對，要用網址或 QR code 才能打開卷子');
     expect(within(info).getByRole('link', { name: '組一份新卷（進階練習）' })).toHaveAttribute('href', '/mock?tier=advanced#bank-mock');
     expect(info).not.toHaveTextContent(/大考中心|全國答對率/);

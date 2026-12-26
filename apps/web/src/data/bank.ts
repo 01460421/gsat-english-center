@@ -74,6 +74,8 @@ export interface BankIndexEntry {
   skills?: string[];
   /** 出版社題組的來源 id（bank/sources.json 的 id）；本站題庫省略（docs/design/weak-paper.md §8.9）。 */
   src?: string;
+  /** 整組都沒有解析文字（出版社沒有附）時是 false；有解析的省略。抽題先抽有解析的。 */
+  explained?: false;
 }
 
 /** /data/bank/index.json。groups 依題型、難度、uid 排序。 */
@@ -131,7 +133,7 @@ export interface PracticeGroupFile {
   section_type: PracticeSectionType;
   format_version: string;
   tier: Tier;
-  /** 本站 AI 題：已通過自動驗證（程式檢查、兩位盲解、干擾選項稽核、唯一正解）；人工審核還在進行。出版社題組沒有這個欄位。 */
+  /** 本站 AI 題：已通過自動驗證（程式檢查、兩位盲解、干擾選項稽核、唯一正解）；沒有老師審查過。出版社題組沒有這個欄位。 */
   auto_verified?: true;
   group: PracticeGroup;
   annotations: PracticeAnnotations;

@@ -37,7 +37,8 @@ export function pickItem(items: readonly TutorItem[], w: PickWish): TutorItem | 
   const at = TIER_INDEX[w.tier];
   const cost = (i: TutorItem): number =>
     (w.skill && !i.skills.includes(w.skill) ? 1000 : 0) +
-    (w.seen?.has(i.ref) ? 100 : 0) +
+    // 模擬卷的題留到其他沒看過的都出完，但比看過的先出。
+    (w.seen?.has(i.ref) ? 200 : i.mock ? 100 : 0) +
     Math.abs(TIER_INDEX[i.tier] - at) * 20 +
     // 難度一樣遠時拿簡單的那一題。
     (TIER_INDEX[i.tier] > at ? 10 : 0) +

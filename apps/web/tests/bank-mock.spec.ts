@@ -83,7 +83,7 @@ test('組卷 → 作答 → 重新整理接續 → 交卷 → 成績單與 PDF �
   const info = page.getByTestId('paper-info');
   await expect(info).toContainText(/卷號\s*B-[0-9A-Z]{5}/);
   const code = ((await info.textContent()) ?? '').match(/B-[0-9A-Z]{5}/)?.[0] ?? '';
-  await expect(info).toContainText('AI 出題・已通過自動驗證・人工審核中');
+  await expect(info).toContainText('AI 出題，通過自動檢查，還沒有老師審查');
   await expect(page.getByText('考試中不提供答案與提示；交卷後在成績單看本站的答案與解析。')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('全國答對率');
   // PDF 區塊是本站自組卷的三種版本，卷子頁預設學生卷（下載在 tests/pdf.spec.ts）。

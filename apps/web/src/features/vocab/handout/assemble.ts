@@ -259,8 +259,8 @@ function toHandoutExample(entry: VocabEntry, ex: TatoebaExample): HandoutExample
     zh: printableText(ex.zh),
     attribution: attr.en.text,
     url: attr.en.url,
-    zhAttribution: attr.zh.text,
-    zhUrl: attr.zh.url,
+    zhAttribution: attr.zh?.text ?? null,
+    zhUrl: attr.zh?.url ?? null,
     zhConverted: attr.zhConverted,
   };
 }
@@ -495,8 +495,8 @@ export function assembleHandout(input: AssembleInput): AssembleResult {
       zh: c.zh,
       enAttribution: attr.en.text,
       enUrl: attr.en.url,
-      zhAttribution: attr.zh.text,
-      zhUrl: attr.zh.url,
+      zhAttribution: attr.zh?.text ?? null,
+      zhUrl: attr.zh?.url ?? null,
       zhConverted: attr.zhConverted,
     };
   });
@@ -622,7 +622,8 @@ export function assembleHandout(input: AssembleInput): AssembleResult {
   // 6. 授權字串、標題與文件屬性。
   const words = groups.flatMap((g) => g.words);
   const printsWordnet = words.some((w) => w.family.length > 0 || w.related !== null);
-  const printsTatoeba = cloze.length > 0 || words.some((w) => w.example !== null);
+  // Tatoeba 的句子一定有連結；本站例句沒有。
+  const urls = [...cloze.map((c) => c.enUrl), ...words.flatMap((w) => (w.example ? [w.example.url] : []))];
   const type = HANDOUT_TYPES[kind];
   const plainTitle = input.title.replace(/　/gu, ' ');
   const data: VocabHandoutPdfData = {
@@ -664,7 +665,8 @@ export function assembleHandout(input: AssembleInput): AssembleResult {
       ecdict: VOCAB_CREDITS.ecdict,
       wordnet: printsWordnet ? VOCAB_CREDITS.wordnet : null,
       wordnetIpa,
-      tatoeba: printsTatoeba,
+      tatoeba: urls.some((u) => u !== null),
+      siteExamples: urls.includes(null),
     },
   };
   return { data };

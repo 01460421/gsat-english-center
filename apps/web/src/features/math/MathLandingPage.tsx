@@ -15,6 +15,7 @@ import { loadMathIndex, mathShortName, type MathIndex, type MathPaperSummary } f
 import { getPage } from '../../modules';
 import { UnitReviewLinks } from '../review/UnitReviewLinks';
 import { DataErrorBoundary } from '../exams/components/DataErrorBoundary';
+import { RowStatus } from '../exams/redo/RedoParts';
 import { loadMathAttempt, mathProgress } from './attempt';
 import { ProgressBadge } from './components/Badges';
 import { PaperRow, ResumePaper } from './components/PaperList';
@@ -63,7 +64,7 @@ function PaperItem({ paper, listSearch }: { paper: MathPaperSummary; listSearch:
           </span>
         </>
       }
-      end={<ProgressBadge progress={mathProgress(paper.id)} total={paper.question_count - paper.constructed_count} />}
+      end={<RowStatus paper={paper.id} submitted={mathProgress(paper.id)?.status === 'submitted'}><ProgressBadge progress={mathProgress(paper.id)} total={paper.question_count - paper.constructed_count} /></RowStatus>}
     />
   );
 }

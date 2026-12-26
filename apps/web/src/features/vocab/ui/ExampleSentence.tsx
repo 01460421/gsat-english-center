@@ -1,8 +1,8 @@
 /**
- * Tatoeba 例句（英中對照）＋逐句授權標示。
+ * 例句（英中對照）＋逐句授權標示。
  *
  * 授權標示是 CC BY 2.0 FR 的條件：每句都要顯示作者並連到句子頁（04 文件 §7.1、data/vocab/CREDITS.md），
- * 英文句與中文翻譯是不同作者的兩個句子，所以各標一次。文字由 exampleAttribution() 產生，不要自己拼。
+ * 英文句與中文翻譯是不同作者的兩個句子，所以各標一次；本站寫的例句沒有連結，只標「本站例句（AI 撰寫）」。文字由 exampleAttribution() 產生，不要自己拼。
  */
 import { exampleAttribution, VOCAB_CREDITS, type TatoebaExample } from '../../../data/vocab';
 import { findWordInSentence, splitSentence, type FormMap, type SentencePart } from '../lib/forms';
@@ -30,13 +30,21 @@ export function ExampleAttribution({ example }: { example: TatoebaExample }) {
   const link = 'inline-block py-1 underline decoration-1 hover:text-fg';
   return (
     <p className="mt-1 text-xs break-words text-muted">
-      <ExternalLink href={attr.en.url} className={link}>
-        <span lang="en">{attr.en.text}</span>
-      </ExternalLink>
-      <span aria-hidden="true"> · </span>
-      <ExternalLink href={attr.zh.url} className={link}>
-        {attr.zh.text}
-      </ExternalLink>
+      {attr.en.url === null ? (
+        <span className="inline-block py-1">{attr.en.text}</span>
+      ) : (
+        <ExternalLink href={attr.en.url} className={link}>
+          <span lang="en">{attr.en.text}</span>
+        </ExternalLink>
+      )}
+      {attr.zh?.url && (
+        <>
+          <span aria-hidden="true"> · </span>
+          <ExternalLink href={attr.zh.url} className={link}>
+            {attr.zh.text}
+          </ExternalLink>
+        </>
+      )}
       {attr.zhConverted && (
         <>
           <span aria-hidden="true"> · </span>

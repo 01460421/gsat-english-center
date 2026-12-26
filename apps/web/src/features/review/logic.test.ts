@@ -136,6 +136,11 @@ describe('抽題', () => {
     const first = pickItems(bank(), { tier: 'basic', count: 1, autoOnly: true, seen, random: () => 0 });
     expect(first[0]?.group.key).toBe('g4');
     expect(pickItems(bank(), { tier: 'basic', count: 2, autoOnly: true, seen, random: () => 0 }).map((p) => p.group.key)).toEqual(['g4', 'g2']);
+    // 沒看過但在模擬卷裡的，排在其他沒看過的後面、看過的前面。
+    const mocked = bank();
+    const inMock = mocked.groups.map((g) => (g.key === first[0]!.group.key ? { ...g, items: g.items.map((i) => ({ ...i, mock: 'ma-1' })) } : g));
+    const later = pickItems({ ...mocked, groups: inMock }, { tier: 'basic', count: 4, autoOnly: true, seen: {}, random: () => 0 });
+    expect(later.at(-1)?.group.key).toBe(first[0]!.group.key);
   });
   it('英文 10 分鐘版：先挑讀得少的，不超過字數上限，至少出一組', () => {
     const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');

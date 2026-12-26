@@ -221,8 +221,8 @@ export function QuestionStrip({ items, currentId = null, onSelect, label = 'й°Ми
                   </span>
                 )}
                 {item.flag && (
-                  <span aria-hidden="true" className="absolute top-0 right-0 inline-flex size-4 items-center justify-center rounded-full bg-bg">
-                    <Flag className="size-3 fill-current" />
+                  <span aria-hidden="true" className={`absolute inline-flex size-4 items-center justify-center rounded-full bg-bg ${wrap ? '-top-1 -right-1' : `top-0 right-0 ${compact ? 'lg:size-3' : ''}`}`}>
+                    <Flag className={`size-3 fill-current ${compact ? 'lg:size-2.5' : ''}`} />
                   </span>
                 )}
               </button>
