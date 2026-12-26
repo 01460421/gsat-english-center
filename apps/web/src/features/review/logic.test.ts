@@ -104,6 +104,8 @@ describe('文字格式', () => {
     expect(isEnglish('AaBb 的比')).toBe(false);
   });
   it('標記夾在句子中間時句子不斷開，圖排在那一段後面', () => {
+    // 空行：後面那一行記著（詩的分節），開頭與結尾的空行不算。
+    expect(parseBlocks('\n一\n二\n\n三\n').map((b) => b.kind === 'line' && b.gap)).toEqual([undefined, undefined, true]);
     const blocks = parseBlocks('根據 [[FIG:1]] ，何者正確？');
     expect(blocks.map((b) => b.kind)).toEqual(['line', 'fig']);
     expect(blocks[0]).toMatchObject({ children: [{ kind: 'text', text: '根據' }, { kind: 'ref', media: 'fig', index: 0 }, { kind: 'text', text: '，何者正確？' }] });

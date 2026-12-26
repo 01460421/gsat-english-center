@@ -1,12 +1,13 @@
 /**
  * 首頁的「今天先做這件事」與「接著做」：第一個是主要的下一步，後面最多三個。順序：
- *   1. 最近一份做到一半的（continueItems.ts）；2. 現在到期的單字，再來是今天的複習（單元與基礎能力）；3. 其他做到一半的；4. 單字錯題本；
+ *   1. 最近一份做到一半的（continueItems.ts）；2. 現在到期的單字，再來是今天的複習（單元、基礎能力、國文專區的字詞卡）；3. 其他做到一半的；4. 單字錯題本；
  *   5. 都沒有或不滿時補起步的選擇：還沒用過每日學習的先給每日學習，再來是做過最少組的題型、歷屆試題、模擬考、中譯英。
  */
 import { PRACTICE_SECTION_TYPES } from '../../data/bank';
 import { PRACTICE_SECTION_LABELS, sectionSlug } from '../practice/labels';
 import type { PracticeHistory } from '../practice/history';
 import type { LocalStats } from '../progress/localStats';
+import type { DueCounts } from '../study/dueCounts';
 import { TODAY_PATH } from '../tutor/paths';
 import { vocabSearch } from '../vocab/navigation';
 import type { ContinueItem, ContinueKind } from './continueItems';
@@ -102,7 +103,7 @@ function starters(stats: LocalStats, history: PracticeHistory): NextStep[] {
   return [study, practice, exams, mock];
 }
 
-export function computeNextSteps(unfinished: readonly ContinueItem[], stats: LocalStats, history: PracticeHistory, study: { units: number; skills: number } = { units: 0, skills: 0 }): NextStep[] {
+export function computeNextSteps(unfinished: readonly ContinueItem[], stats: LocalStats, history: PracticeHistory, study: DueCounts = { units: 0, skills: 0, cards: 0 }): NextStep[] {
   const resume = unfinished.map(resumeStep);
   const steps = resume.slice(0, 1);
   if (stats.vocab.dueNow > 0) {
@@ -116,13 +117,13 @@ export function computeNextSteps(unfinished: readonly ContinueItem[], stats: Loc
     });
   }
   // 前面最多只有兩項，所以有到期時一定排得進 STEP_LIMIT，首頁不必另外放一列。
-  if (study.units + study.skills > 0) {
+  if (study.units + study.skills + study.cards > 0) {
     steps.push({
       key: 'today',
       title: '今天的複習',
       hero: { verb: '做', mark: '今天的複習' },
       // 不寫數量：這裡只知道幾筆，那一頁寫的是這一輪幾題，兩個數字對不起來。
-      detail: study.skills === 0 ? '上次沒做對的題，和學過的單元' : study.units === 0 ? '學過的基礎能力，再確認一次' : '上次沒做對的題，和學過的單元與基礎能力',
+      detail: study.units + study.skills === 0 ? '國文專區學過的字詞卡，再看一次' : study.skills === 0 ? '上次沒做對的題，和學過的單元' : study.units === 0 ? '學過的基礎能力，再確認一次' : '上次沒做對的題，和學過的單元與基礎能力',
       action: '開始複習',
       to: TODAY_PATH,
     });

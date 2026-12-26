@@ -9,7 +9,8 @@ export type Inline =
   /** 句子裡提到的圖或表（「結果如 [[FIG:1]]。」）：句子裡寫「下圖」「圖 1」，圖本身排在這一段後面。 */
   | { kind: 'ref'; media: 'fig' | 'table'; index: number }
   | { kind: 'b' | 'u'; children: Inline[] };
-export type Block = { kind: 'line'; bullet: boolean; children: Inline[] } | { kind: 'fig'; index: number } | { kind: 'table'; index: number };
+/** gap：前面空了一行（詩的分節、題文分成兩部分）。 */
+export type Block = { kind: 'line'; bullet: boolean; children: Inline[]; gap?: true } | { kind: 'fig'; index: number } | { kind: 'table'; index: number };
 
 const TOKEN = /\\\$|\$\$([\s\S]+?)\$\$|\$((?:\\.|[^$\\])+?)\$|\*\*|<(\/?)([bu])>|\[\[(\d+)\]\]|\[\[(FIG|TABLE):(\d+)\]\]/g;
 
@@ -61,7 +62,12 @@ const CONTINUES = /^\s*[，。；、：,;]/;
 
 export function parseBlocks(text: string): Block[] {
   const out: Block[] = [];
+  let blank = false;
   for (const raw of text.split('\n')) {
+    if (raw.trim() === '') {
+      blank = out.length > 0;
+      continue;
+    }
     let sentence = '';
     /** 句子裡提到的圖表，等這一段文字排完才放。 */
     let waiting: Block[] = [];
@@ -70,7 +76,8 @@ export function parseBlocks(text: string): Block[] {
       sentence = '';
       if (line !== '') {
         const bullet = line.startsWith('- ');
-        out.push({ kind: 'line', bullet, children: parseInline(bullet ? line.slice(2) : line) });
+        out.push({ kind: 'line', bullet, children: parseInline(bullet ? line.slice(2) : line), ...(blank ? { gap: true as const } : {}) });
+        blank = false;
       }
       out.push(...waiting);
       waiting = [];

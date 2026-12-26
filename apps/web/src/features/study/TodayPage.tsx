@@ -29,7 +29,9 @@ import { dayLabel, taiwanDay } from '../tutor/day';
 import { FOUNDATION_PATH, REVIEW_PATH, TODAY_PATH, unitPath } from '../tutor/paths';
 import { dueEntries, isDueNow, reviewEntries, type DueEntry } from '../tutor/review';
 import { getOf, prefsOf, recordsNow, useRecords } from '../tutor/store';
-import { useWordCounts } from './dueCounts';
+import { fromHere, useOrigin } from '../../lib/origin';
+import { useLibrary } from '../library/store';
+import { useDueStudy, useWordCounts } from './dueCounts';
 import { examOf, inExam } from './examDate';
 import { examOrder } from './lastMinute';
 import { MissList, unitLabel } from './MissList';
@@ -43,14 +45,16 @@ import type { SkillSummary } from './SkillRunner';
 import { aboutMinutes, defaultMinutes, NO_TALLY, readToday, todayRound, writeToday, type FreshCandidate, type RoundCandidate, type Tally, type TodayState, type UnitPart } from './today';
 
 const WORDS = '/words?tab=study';
+const CARDS = '/zh/cards?k=due';
 
 export default function TodayPage() {
   const [params] = useSearchParams();
   const unit = params.get('unit');
   const [used, saved] = [useSkillsUsed(), useCanSaveSkills()];
   const onWorking = useSessionWidth();
+  const origin = useOrigin();
   return (
-    <Shell title="今天的複習" back={{ to: REVIEW_PATH, label: '單元複習' }} unsaved={used && !saved}>
+    <Shell title="今天的複習" back={origin ?? { to: REVIEW_PATH, label: '單元複習' }} unsaved={used && !saved}>
       {used && (
         <Suspense fallback={null}>
           <SyncSkills />
@@ -206,6 +210,7 @@ type OnWorking = (working: boolean) => void;
 function Today({ onWorking }: { onWorking: OnWorking }) {
   const catalog = use(settled(loadTutorCatalog()));
   const map = useRecords();
+  const misses = useLibrary().miss.length;
   const basics = useFoundation();
   const used = useSkillsUsed();
   const parts = used ? use(settled(loadSkillParts())) : null;
@@ -335,6 +340,7 @@ function Today({ onWorking }: { onWorking: OnWorking }) {
       <Section title="其他要複習的">
         <Rows>
           <Row to={WORDS} title="單字" note="到期的單字卡在單字頁複習" />
+          {misses > 0 && <Row to="/zh/mistakes" state={fromHere(TODAY_PATH, '今天的複習')} title="國文專區答錯過的題" note="這裡不會自動排，不看提示再答對一次就會移除" end={`${misses} 題`} />}
         </Rows>
       </Section>
       {catalog && <MissList catalog={catalog} />}
@@ -434,7 +440,8 @@ function introOf(plan: Plan | null): string {
 }
 function Start({ plan, parts, skills, ready, minutes, again, onMinutes, onBegin }: { plan: Plan | null; parts: SkillParts | null; skills: SkillMap | null; ready: boolean; minutes: TutorDailyMinutes; again: boolean; onMinutes: (m: TutorDailyMinutes) => void; onBegin: () => void }) {
   const words = useWordCounts();
-  const line = plan && [plan.questions > 0 ? `單元 ${plan.questions} 題` : null, skillLine(plan), words.due > 0 ? `單字 ${words.due} 個` : null].filter(Boolean).join('、');
+  const { cards } = useDueStudy(taiwanDay());
+  const line = plan && [plan.questions > 0 ? `單元 ${plan.questions} 題` : null, skillLine(plan), words.due > 0 ? `單字 ${words.due} 個` : null, cards > 0 ? `國文字詞卡 ${cards} 張` : null].filter(Boolean).join('、');
   const about = plan ? aboutMinutes(plan.secs, minutes) : minutes;
   return (
     <>
@@ -458,6 +465,7 @@ function Start({ plan, parts, skills, ready, minutes, again, onMinutes, onBegin 
           {again ? `再 ${about} 分鐘` : `開始，約 ${about} 分鐘`}
         </button>
         <WordsButton due={words.due} reviewed={words.reviewed} />
+        <CardsButton cards={cards} />
         {again && (
           <Link to={REVIEW_PATH} className={btn('ghost', 'lg')}>
             今天先到這裡
@@ -484,6 +492,12 @@ function WordsButton({ due, reviewed }: { due: number; reviewed: number }) {
     </span>
   ) : null;
 }
+/** 國文專區的字詞卡也一樣：有到期的才出現，在那裡複習。考試期間是 0。 */
+const CardsButton = ({ cards, first = false }: { cards: number; first?: boolean }) => cards > 0 && (
+  <Link to={CARDS} className={btn(first ? 'primary' : 'secondary', 'lg')}>
+    複習國文字詞卡 {cards} 張
+  </Link>
+);
 function WordsLine() {
   const words = useWordCounts();
   return words.due + words.reviewed > 0 ? <WordsButton due={words.due} reviewed={words.reviewed} /> : null;
@@ -494,6 +508,9 @@ function Nothing({ map, today, done, learn, skillDay, nameOf }: { map: ReturnTyp
   const next = reviewEntries(map, today)
     .filter((e) => e.due !== null && e.due > today)
     .sort((a, b) => a.due!.localeCompare(b.due!))[0];
+  const { cards } = useDueStudy(today);
+  /** 只剩字詞卡：先給那一顆，不可以說今天沒有要複習的。 */
+  const only = cards > 0;
   // 基礎能力的更早：寫那一天。
   const basics = skillDay !== null && (!next || skillDay < next.due!);
   const day = basics ? skillDay : (next?.due ?? null);
@@ -501,11 +518,12 @@ function Nothing({ map, today, done, learn, skillDay, nameOf }: { map: ReturnTyp
   return (
     <>
       <p>
-        {done ? '到期的都做完了。' : '今天沒有要複習的。'}
-        {day ? `下一次是 ${dayLabel(day)}${name ? `，${name}` : ''}。` : `${lessonOpen() ? '上完課、' : ''}做完練習，或在單元頁按「排進複習」，隔天就會排進來。`}
+        {only ? '今天還有國文字詞卡要複習。' : done ? '到期的都做完了。' : '今天沒有要複習的。'}
+        {!only && (day ? `下一次是 ${dayLabel(day)}${name ? `，${name}` : ''}。` : `${lessonOpen() ? '上完課、' : ''}做完單元練習，或在單元頁按「排進複習」，隔天就會排進來。`)}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <Link to={REVIEW_PATH} className={btn('primary', 'lg')}>
+        <CardsButton cards={cards} first />
+        <Link to={REVIEW_PATH} className={btn(only ? 'secondary' : 'primary', 'lg')}>
           選一個單元
         </Link>
         {learn && (

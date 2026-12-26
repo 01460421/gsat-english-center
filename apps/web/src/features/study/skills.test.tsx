@@ -385,7 +385,7 @@ describe('到期的數字每一處都一樣', () => {
   it('首頁、基礎能力、今天的複習', async () => {
     miss(0);
     saveRows([solid(HIS, TODAY), solid(PASSIVE, '2026-12-22'), solid(EQ, '2026-12-30')]);
-    expect(dueStudy(recordsNow(), TODAY, foundationState().rows)).toEqual({ units: 1, skills: 2 });
+    expect(dueStudy(recordsNow(), TODAY, foundationState().rows)).toEqual({ units: 1, skills: 2, cards: 0 });
     open('/');
     expect((await screen.findAllByRole('link', { name: /今天的複習/ })).length).toBeGreaterThan(0);
     expect(await screen.findByText('上次沒做對的題，和學過的單元與基礎能力')).toBeInTheDocument();

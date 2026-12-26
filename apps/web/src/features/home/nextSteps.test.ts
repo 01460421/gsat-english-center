@@ -11,7 +11,7 @@ const stats = (over: { cards?: number; dueNow?: number; mistakes?: number } = {}
   mistakes: over.mistakes ?? 0,
 });
 const item = (key: string): ContinueItem => ({ key, kind: 'exam', title: '115 學測', detail: '已答 1 題', to: `/exams/${key}`, at: 1 });
-const due = (units: number, skills = 0) => ({ units, skills });
+const due = (units: number, skills = 0, cards = 0) => ({ units, skills, cards });
 const keys = (steps: { key: string }[]) => steps.map((s) => s.key);
 
 describe('computeNextSteps', () => {
@@ -29,6 +29,7 @@ describe('computeNextSteps', () => {
     expect(keys(computeNextSteps([item('a'), item('b'), item('c')], stats({ dueNow: 4 }), emptyHistory(), due(1)))).toEqual(['a', 'due', 'today', 'b']);
     expect(computeNextSteps([], stats(), emptyHistory(), due(3))[0]).toMatchObject({ to: '/review/today', title: '今天的複習', detail: '上次沒做對的題，和學過的單元' });
     expect(keys(computeNextSteps([], stats(), emptyHistory(), due(0, 2)))).toContain('today');
+    expect(computeNextSteps([], stats(), emptyHistory(), due(0, 0, 6))[0]).toMatchObject({ to: '/review/today', title: '今天的複習', detail: '國文專區學過的字詞卡，再看一次' });
     expect(keys(computeNextSteps([], stats(), emptyHistory(), due(0)))).not.toContain('today');
   });
 

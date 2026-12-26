@@ -4,7 +4,7 @@
  * 每一次改動都存進這台裝置（store.ts 的 saveSession），重新整理接著做。對過答案的題立刻寫進錯題與「做過的題」。
  */
 import { Check as CheckIcon, Lightbulb, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { btn } from '../../components/ui/buttons';
 import { calloutCls } from '../../components/ui/Card';
 import { Check } from '../../components/ui/Check';
@@ -139,6 +139,21 @@ function Feedback({ item, n, grade, helped, accepted, onAccept, self, onSelf }: 
           <UnitText text={item.model_answer} className="mt-1" />
         </div>
       )}
+      {([['也可以這樣寫', item.accept], ['這樣寫還不夠', item.reject]] as const).map(([title, list]) => (list?.length ?? 0) > 0 && (
+        <div key={title}>
+          <h4 className="font-semibold">{title}</h4>
+          <ul className="mt-1 space-y-1">
+            {list!.map((t, i) => (
+              <li key={i} className="flex gap-2">
+                <span aria-hidden="true">•</span>
+                <span className="min-w-0">
+                  <InlineText text={t} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       {(item.self_check?.length ?? 0) > 0 && (
         <fieldset className="min-w-0">
           <legend className="font-semibold">
@@ -282,10 +297,12 @@ function Earlier({ group, items, needed, drawn }: { group: UnitGroup; items: rea
   );
 }
 
+const hasMedia = (m: { figures: readonly unknown[]; tables: readonly unknown[] }): boolean => m.figures.length + m.tables.length > 0;
+
 /** 一組題目裡，哪些圖表先畫在共用的地方、每一題自己還要畫哪些：每張只畫一次，而且一定看得到。 */
 function mediaPlan(group: UnitGroup, picked: readonly Picked[], earlier: readonly UnitItem[]) {
   const inStem = markersIn([group.stem]);
-  const own = picked.map((p) => markersIn([p.item.stem]));
+  const own = picked.map((p) => (p.lead && hasMedia(p.lead) ? new Set<string>() : markersIn([p.lead?.stem, p.item.stem])));
   // 放在沒出的「後面」小題裡的圖不畫：原本就排在這幾題之後。沒標位置的圖表一律畫。
   const later = markersIn(group.items.filter((i) => !earlier.includes(i) && !picked.some((p) => p.item === i)).map((i) => i.stem));
   const before = markersIn(earlier.map((i) => i.stem));
@@ -299,6 +316,23 @@ function mediaPlan(group: UnitGroup, picked: readonly Picked[], earlier: readonl
     return above;
   });
   return { skipShared, hasShared: shared.length > 0, afterShared: new Set([...inStem, ...shared]), perItem };
+}
+
+/**
+ * 題目自己另有的題文與圖表怎麼畫：接連幾題共用時只畫在第一題。圖表標了位置的畫在標的地方，沒標的接在題文後面。
+ * above：這一題上面已經畫過的共用圖表。
+ */
+function leadOf(items: readonly Picked[], at: number, above: ReadonlySet<string>) {
+  const lead = items[at]!.lead!;
+  const shared = items.filter((p) => p.lead === lead);
+  const show = shared[0] === items[at];
+  if (!hasMedia(lead)) return { shared, show: show && lead.stem !== null, before: above, placed: above, drawn: new Set([...above, ...markersIn([lead.stem])]) };
+  const all = [...lead.figures.map((_, i) => `fig${i}`), ...lead.tables.map((_, i) => `table${i}`)];
+  /** 在題文裡、或只在這一題的題目裡標了位置的。 */
+  const inStem = markersIn([lead.stem]);
+  const inItem = shared.length === 1 ? new Set([...markersIn([items[at]!.item.stem])].filter((k) => !inStem.has(k))) : new Set<string>();
+  const drawn = new Set(all.filter((k) => !inItem.has(k)));
+  return { shared, show: show && (lead.stem !== null || drawn.size > 0), before: new Set<string>(), placed: new Set([...inStem, ...inItem]), drawn };
 }
 
 export interface QuizProps {
@@ -316,9 +350,13 @@ export interface QuizProps {
   showTier?: boolean;
   /** 按了「開始」才出現的：一打開就把焦點放到第一題，讀屏與鍵盤從這裡接著走。 */
   focusFirst?: boolean;
+  /** 共用題文要不要和題目左右對照、怎麼排（國文專區）；不給就排在題目上面。 */
+  beside?: { when: (group: UnitGroup, count: number) => boolean; View: ComponentType<{ label: string; passage: ReactNode; children: ReactNode }> };
+  /** 對錯記到別的地方（國文專區有自己的紀錄）；不給就記進單元複習的錯題。 */
+  results?: { record: (results: readonly ItemResult[]) => boolean; forget: (ref: string) => void };
 }
 
-export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, showTier = false, focusFirst = false }: QuizProps) {
+export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, showTier = false, focusFirst = false, results, beside }: QuizProps) {
   const [state, setState] = useState(initial);
   const [stored, setStored] = useState(true);
   const lock = useStudyLock();
@@ -347,7 +385,8 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
     const fresh = picked.filter((p) => next.checked.includes(p.ref) && !next.saved.includes(p.ref));
     let ok = true;
     if (fresh.length > 0) {
-      ok = recordResults(unitRef, fresh.flatMap((p) => resultOf(next, p) ?? []));
+      const list = fresh.flatMap((p) => resultOf(next, p) ?? []);
+      ok = results ? results.record(list) : recordResults(unitRef, list);
       next = { ...next, saved: [...next.saved, ...fresh.map((p) => p.ref)] };
     }
     if (!next.finished && picked.every((p) => next.checked.includes(p.ref))) {
@@ -407,7 +446,7 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
   );
 
   return (
-    <div ref={root} className="space-y-6">
+    <div ref={root} className={`space-y-6 ${beside ? '[&_[data-gap]]:pt-4' : ''}`}>
       {!stored && (
         <p role="status" className="rounded-control bg-badge-bg px-4 py-3 text-meta text-badge-fg">
           {lock ? '這台的學習紀錄屬於另一位使用者，這次的作答沒有存起來。你可以繼續做，但關掉頁面後會不見。' : '沒有存起來：這個瀏覽器不能存資料（可能是無痕模式，或空間滿了）。你可以繼續做，但關掉頁面後作答與紀錄會不見。'}
@@ -418,19 +457,18 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
         const earlier = earlierItems(group, items);
         const media = mediaPlan(group, items, earlier.items);
         const alone = !group.stem && items.length === 1 && earlier.items.length === 0;
-        return (
-          <MediaScope key={`${group.key}-${items[0]?.ref}`} figures={group.figures} tables={group.tables}>
-            {(group.stem || (media.hasShared && !alone)) && (
-              <div className="rounded-control bg-surface-2 p-4">
-                <p className="mb-2 text-meta font-semibold text-muted">
-                  {items.length > 1 ? `第 ${number.get(items[0]!.ref)}–${number.get(items.at(-1)!.ref)} 題共用` : `第 ${number.get(items[0]!.ref)} 題的題文`}
-                </p>
-                <div className="space-y-3">
-                  {group.stem && <UnitText text={group.stem} />}
-                  <RestMedia except={media.skipShared} />
-                </div>
-              </div>
-            )}
+        const hasPassage = Boolean(group.stem) || (media.hasShared && !alone);
+        const range = (list: readonly Picked[]) => `第 ${number.get(list[0]!.ref)}–${number.get(list.at(-1)!.ref)} 題共用`;
+        const label = items.length > 1 ? range(items) : `第 ${number.get(items[0]!.ref)} 題的題文`;
+        const passage = (
+          <div className="space-y-3">
+            {group.stem && <UnitText text={group.stem} />}
+            <RestMedia except={media.skipShared} />
+          </div>
+        );
+        const Beside = hasPassage && beside?.when(group, items.length) ? beside.View : null;
+        const questions = (
+          <>
             {earlier.items.length > 0 && <Earlier group={group} items={earlier.items} needed={earlier.needed} drawn={media.afterShared} />}
             {items.map((p, at) => {
               const n = number.get(p.ref) ?? 0;
@@ -440,20 +478,29 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
               const hints = state.hints[p.ref] ?? 0;
               const has = isAnswered(p.item, answer);
               const headingId = `${itemDomId(p.ref)}-h`;
-              return (
-                <article key={p.ref} id={itemDomId(p.ref)} aria-labelledby={headingId} className="break-words scroll-mt-20 border-t border-line pt-5">
+              const lead = p.lead ? leadOf(items, at, media.perItem[at]!) : null;
+              const article = (
+                <article key={p.ref} id={itemDomId(p.ref)} aria-labelledby={headingId} className={`break-words scroll-mt-20 border-t border-line pt-5 ${Beside ? 'first:border-t-0 first:pt-0' : ''}`}>
                   <h3 id={headingId} tabIndex={-1} className="scroll-mt-20 outline-none flex flex-wrap items-baseline gap-x-3 text-card font-bold">
                     第 {n} 題
                     <span className="text-meta font-normal text-muted">
                       {TYPE_LABELS[p.item.type]}
-                      {showTier && `・${TIER_LABELS[p.group.tier]}`}
+                      {showTier && `・${TIER_LABELS[p.tier ?? p.group.tier]}`}
+                      {p.note && `・${p.note}`}
                       {p.item.type === 'multi' && '・每個選項分開判斷，選錯會扣分'}
                       {/* 解析裡的「第 1 題」指的是題組裡的第 1 小題，和這一頁的題號不同時寫出來。 */}
                       {!group.origin && group.items.length > 1 && group.items.indexOf(p.item) + 1 !== n && `・題組第 ${group.items.indexOf(p.item) + 1} 小題`}
                     </span>
                   </h3>
                   <div className="mt-2 space-y-3 text-lg leading-relaxed">
-                    <UnitText text={p.item.stem} drawn={media.perItem[at]!} />
+                    {lead?.show && (
+                      <div className="space-y-3 rounded-control bg-surface-2 p-4 text-base">
+                        {lead.shared.length > 1 && <p className="text-meta font-semibold text-muted">{range(lead.shared)}</p>}
+                        {p.lead?.stem && <UnitText text={p.lead.stem} drawn={lead.before} />}
+                        {hasMedia(p.lead!) && <RestMedia except={lead.placed} />}
+                      </div>
+                    )}
+                    <UnitText text={p.item.stem} drawn={lead?.drawn ?? media.perItem[at]!} />
                     {alone && <RestMedia except={media.skipShared} />}
                   </div>
                   <AnswerInput item={p.item} n={n} name={`${groupName}-${n}`} answer={answer} done={done} right={grade.outcome === 'right'} onAnswer={(a) => update({ answers: { ...state.answers, [p.ref]: a } })} />
@@ -475,7 +522,8 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
                     <Feedback
                       item={p.item} n={n} grade={grade} helped={hints > 0} accepted={state.accepted.includes(p.ref)} self={state.self[p.ref] ?? []}
                       onAccept={() => {
-                        forgetMiss(unitRef, p.ref);
+                        if (results) results.forget(p.ref);
+                        else forgetMiss(unitRef, p.ref);
                         update({ accepted: [...state.accepted, p.ref] });
                         setFocusOn(n);
                       }}
@@ -484,7 +532,23 @@ export function Quiz({ unitRef, sessionKey, picked, initial, onFinish, after, sh
                   )}
                 </article>
               );
+              return p.lead && hasMedia(p.lead) ? <MediaScope key={p.ref} figures={p.lead.figures} tables={p.lead.tables}>{article}</MediaScope> : article;
             })}
+          </>
+        );
+        return (
+          <MediaScope key={`${group.key}-${items[0]?.ref}`} figures={group.figures} tables={group.tables}>
+            {Beside ? <Beside label={label} passage={passage}>{questions}</Beside> : (
+              <>
+                {hasPassage && (
+                  <div className="rounded-control bg-surface-2 p-4">
+                    <p className="mb-2 text-meta font-semibold text-muted">{label}</p>
+                    {passage}
+                  </div>
+                )}
+                {questions}
+              </>
+            )}
           </MediaScope>
         );
       })}

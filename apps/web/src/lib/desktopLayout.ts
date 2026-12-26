@@ -95,6 +95,10 @@ export const ROUTE_MODES: ReadonlyArray<readonly [pattern: string, mode: WidthMo
   ['/foundation/:subject', 'standard'],
   ['/foundation/:subject/:slug', 'reading'],
   ['/foundation/*', 'standard'],
+  // 國文專區：清單、文章、卡片、練習都和首頁同寬，進出一篇時左右緣不動；註解與對照的原文在右欄或左欄，頁面自己排。
+  ['/zh', 'standard'],
+  ['/zh/:kind', 'standard'],
+  ['/zh/:kind/:id', 'standard'],
   // 寫作的四頁、題目列表、作答頁與結果頁都同寬：從列表點進去再回來，左右緣不動。作文範文、本站仿真要在 :examId 之前。
   ['/writing', 'standard'],
   ['/translation', 'standard'],
@@ -177,6 +181,8 @@ const BACK_LINK_ROUTES: ReadonlySet<string> = new Set([
   '/foundation/:subject',
   '/foundation/:subject/:slug',
   '/zh-writing/:id',
+  '/zh/:kind',
+  '/zh/:kind/:id',
   '/writing/translation',
   '/writing/essay',
   '/writing/translation/ai',

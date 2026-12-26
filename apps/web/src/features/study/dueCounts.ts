@@ -10,7 +10,8 @@ import { isHeld } from '../foundation/ready';
 import { useFoundation } from '../foundation/store';
 import { dueEntries } from '../tutor/review';
 import { prefsOf, useRecords } from '../tutor/store';
-import { examOf } from './examDate';
+import { DUE_MAX, dueCards, useLibrary, type LibraryState } from '../library/store';
+import { examOf, inExam } from './examDate';
 import { foundationOpen } from './open';
 import { NO_WORDS, readWordCounts, type WordCounts } from './wordCounts';
 
@@ -19,14 +20,21 @@ export interface DueCounts {
   units: number;
   /** 到期的基礎能力幾個；還沒開放時是 0。 */
   skills: number;
+  /** 國文專區到期的字詞卡，這一輪看幾張（最多一輪的份，不寫總共積了幾張）。 */
+  cards: number;
 }
 
-/** 今天的複習裡有幾筆：首頁打開時就要，不等單字那一包。考試期間兩邊都不排。rows 是基礎能力的進度。 */
-export function dueStudy(map: ReadonlyMap<string, TutorRecord>, today: string, rows: ReadonlyMap<SkillId, ProgressRow> = NO_ROWS): DueCounts {
-  return { units: dueEntries(map, today).length, skills: rows.size > 0 && foundationOpen() ? dueNow(dueRows(rows, today, examOf(prefsOf(map), today)), today, (id) => !isHeld(id)).length : 0 };
+/** 今天的複習裡有幾筆：首頁打開時就要，不等單字那一包。考試期間兩邊都不排。rows 是基礎能力的進度，library 是國文專區的。 */
+export function dueStudy(map: ReadonlyMap<string, TutorRecord>, today: string, rows: ReadonlyMap<SkillId, ProgressRow> = NO_ROWS, library: LibraryState | null = null): DueCounts {
+  const exam = examOf(prefsOf(map), today);
+  return {
+    units: dueEntries(map, today).length,
+    skills: rows.size > 0 && foundationOpen() ? dueNow(dueRows(rows, today, exam), today, (id) => !isHeld(id)).length : 0,
+    cards: library && !inExam(exam, today) ? Math.min(DUE_MAX, dueCards(library, today).length) : 0,
+  };
 }
 const NO_ROWS: ReadonlyMap<SkillId, ProgressRow> = new Map();
-export const useDueStudy = (today: string): DueCounts => dueStudy(useRecords(), today, useFoundation().rows);
+export const useDueStudy = (today: string): DueCounts => dueStudy(useRecords(), today, useFoundation().rows, useLibrary());
 /** 打開時算一次；從單字頁或別的分頁回來再算。 */
 export function useWordCounts(): WordCounts {
   const [words, setWords] = useState(NO_WORDS);

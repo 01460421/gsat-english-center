@@ -1,5 +1,5 @@
 /**
- * 第一層能指路的頁面：AI 能選的那一份，加上單元複習那幾頁。後面這四個不可以加進 CHAT_LINKS：那一份會寫進付費聊天的提示
+ * 第一層能指路的頁面：AI 能選的那一份，加上單元複習那幾頁與國文專區。後面這幾個不可以加進 CHAT_LINKS：那一份會寫進付費聊天的提示
  * （docs/design/one-study.md §4.6）。還沒開放的頁由 feature.ts 擋。
  */
 import { CHAT_LINKS, type ChatLinkCode } from '@gsat/shared';
@@ -7,7 +7,7 @@ import { FOUNDATION_PATH, PLAN_PATH, REVIEW_PATH, subjectPath, TODAY_PATH } from
 
 /** 一科的單元清單：「哪裡可以練物理」除了歷屆題也給這個。 */
 export type UnitListCode = `units_${'ma' | 'zh' | 'so' | 'ns' | 'ph' | 'ch' | 'bi'}`;
-export type LocalLinkCode = ChatLinkCode | 'review' | 'review_today' | 'study_plan' | 'foundation' | UnitListCode;
+export type LocalLinkCode = ChatLinkCode | 'review' | 'review_today' | 'study_plan' | 'foundation' | 'zh_library' | UnitListCode;
 
 export const LOCAL_LINKS: Record<LocalLinkCode, { path: string; label: string }> = {
   ...CHAT_LINKS,
@@ -24,4 +24,5 @@ export const LOCAL_LINKS: Record<LocalLinkCode, { path: string; label: string }>
   units_ch: { path: subjectPath('ch'), label: '化學單元複習' },
   units_bi: { path: subjectPath('bi'), label: '生物單元複習' },
   foundation: { path: FOUNDATION_PATH, label: '補基礎能力' },
+  zh_library: { path: '/zh', label: '國文專區' },
 };

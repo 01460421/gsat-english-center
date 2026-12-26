@@ -92,6 +92,7 @@ describe('桌機側邊欄', () => {
     const practice = within(nav).getByRole('button', { name: '題型練習' });
     expect(practice).toHaveAttribute('aria-expanded', 'true');
     expect(within(document.getElementById(practice.getAttribute('aria-controls') ?? '') as HTMLElement).getAllByRole('link').map((a) => a.textContent)).toEqual([
+      '國文專區',
       '題庫練習',
       '詞彙題',
       '綜合測驗',

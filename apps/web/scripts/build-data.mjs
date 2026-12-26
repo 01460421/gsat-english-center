@@ -67,6 +67,8 @@
  *                        自然科歷屆試題：卷子摘要、卷子內容、本站詳解與圖檔。規則在 scripts/lib/science-data.mjs；前端型別在 src/features/science/data.ts
  *   chinese/index.json、chinese/{id}.json、chinese/solutions/{id}.json、chinese/search.json、chinese/figures/{id}/*
  *                        國綜歷屆試題：卷子摘要、卷子內容、本站詳解、全文搜尋與圖檔。規則在 scripts/lib/chinese-data.mjs；前端型別在 src/features/chinese/data.ts
+ *   zhlib/index.json、list/{類別}.json、text/{代號}.json、quiz/{代號}.json、pack/{檔名}.json、search.json
+ *                        國文專區。規則在 scripts/lib/chinese-library-data.mjs；前端型別在 src/features/library/data.ts
  *   units/index.json、terms.json、by-bank.json、by-paper/{卷子}.json、{科}/{單元}/review.json、bank.json、more.json、units/figures/{科}/{單元}/*.svg
  *                        單元：清單與狀態、名詞索引、題庫練習與歷屆試題對到哪些單元、每個單元的複習內容、題庫、歷屆題連結與圖。
  *                        規則在 scripts/lib/units-data.mjs、tutor-data.mjs；前端型別在 src/data/units.ts
@@ -126,6 +128,7 @@ import { CHINESE_DATA_SCRIPT, ChineseDataError, buildChineseData } from './lib/c
 import { MATH_DATA_SCRIPT, MathDataError, buildMathData } from './lib/math-data.mjs';
 import { SCIENCE_DATA_SCRIPT, ScienceDataError, buildScienceData } from './lib/science-data.mjs';
 import { SOCIAL_DATA_SCRIPT, SocialDataError, buildSocialData } from './lib/social-data.mjs';
+import { CHINESE_LIBRARY_SCRIPT, ChineseLibraryError, buildChineseLibrary } from './lib/chinese-library-data.mjs';
 import { FOUNDATION_DATA_SCRIPT, FoundationDataError, buildFoundationData } from './lib/foundation-data.mjs';
 import { UnitsDataError, buildUnitsData } from './lib/units-data.mjs';
 import { jsonProblem } from './lib/json-error.mjs';
@@ -1028,6 +1031,12 @@ function main() {
   });
   check(chinese.papers.length > 0, `${relative(CHINESE_PARSED_DIR)} 裡沒有任何國綜試題檔`);
   const units = buildUnitsData({ subjectsDir: SUBJECTS_DIR, examsDir: EXAMS_DIR, foundationDir: FOUNDATION_DIR, foundationSkills: foundation.skills, practice: bank.groups, relative });
+  // 國文專區（scripts/lib/chinese-library-data.mjs）；單元頁的「更多練習」列出這個單元在專區有什麼。
+  const library = buildChineseLibrary({ subjectsDir: SUBJECTS_DIR, relative });
+  for (const u of library.units ?? []) {
+    const more = units.files.get(`units/zh/${u.code}/more.json`);
+    if (more) more.library = u.kinds;
+  }
   const version = contentVersion([
     ITEM_SOURCES_SCRIPT,
     ...(registry.exists ? [SOURCES_FILE] : []),
@@ -1056,6 +1065,8 @@ function main() {
     ...units.inputs,
     FOUNDATION_DATA_SCRIPT,
     ...foundation.inputs,
+    CHINESE_LIBRARY_SCRIPT,
+    ...library.inputs,
     // 字型子集改變會改變哪些題組因為題本缺字不能組新卷（docs/design/bank-mock.md §7.6），資料版本要跟著變。
     ...fontVersionInputs(),
     INPUTS.lexicon,
@@ -1143,6 +1154,9 @@ function main() {
   // 基礎能力：能力表、每個能力、資料表、考題對照。
   for (const [rel, value] of foundation.files) emit(rel, value);
   for (const [rel, source] of foundation.assets) assetOutputs.set(rel, source);
+  // 國文專區：一類一份清單、一篇一份內容，題目與字詞卡另外放。
+  for (const [rel, value] of library.files) emit(rel, { version, ...value });
+  for (const [rel, source] of library.assets) assetOutputs.set(rel, source);
   assertNoOfficialTranslations(outputs, exams.officialTextsById);
   // D8 第 4 道（docs/design/bank-writing.md §6）：寫作檔的禁止鍵、答案提前外流、官方文字（和選題同一支比對函式）、未清理的 SVG。
   assertWritingBankOutputs(outputs, writingBank.corpus);
@@ -1184,13 +1198,15 @@ function main() {
       units: units.count.units,
       units_ready: units.count.full,
       unit_items: units.count.items,
+      library_records: library.counts?.records ?? 0,
+      library_items: library.counts?.questions ?? 0,
       science_papers: science.summaries.length,
       science_items: science.summaries.reduce((n, s) => n + s.question_count, 0),
       chinese_papers: chinese.summaries.length,
       chinese_items: chinese.summaries.reduce((n, s) => n + s.question_count, 0),
     },
-    // 單元檔有幾百個，只列全站共用的那幾份。
-    files: Object.fromEntries(Object.entries(fileSizes).filter(([rel]) => !rel.startsWith('units/') || !rel.slice('units/'.length).includes('/'))),
+    // 單元檔與國文專區的檔案有幾百個，只列全站共用的那幾份。
+    files: Object.fromEntries(Object.entries(fileSizes).filter(([rel]) => !/^(?:units|zhlib)\/.*\//.test(rel))),
   });
 
   // 先寫到暫存目錄再整個換掉：中途失敗不會留下新舊混雜的資料，刪掉的考卷也不會殘留舊檔。
@@ -1260,6 +1276,13 @@ function main() {
       `gzip 最大的：清單 ${unitGzip((f) => f === 'units/index.json')}、名詞 ${unitGzip((f) => f === 'units/terms.json')}、複習 ${unitGzip((f) => f.endsWith('/review.json'))}、題庫 ${unitGzip((f) => f.endsWith('/bank.json'))}、` +
       `歷屆題 ${unitGzip((f) => f.endsWith('/more.json'))}、by-paper ${unitGzip((f) => f.startsWith('units/by-paper/'))}、by-bank ${unitGzip((f) => f === 'units/by-bank.json')}`,
   );
+  if (library.counts) {
+    const biggest = (/** @type {string} */ part) => Math.max(0, ...Object.entries(fileSizes).filter(([rel]) => rel.startsWith(`zhlib/${part}`)).map(([, f]) => f.gzip_bytes));
+    console.log(
+      `[build-data] 國文專區：${library.counts.records} 筆、${library.counts.questions} 題；gzip 入口 ${formatBytes(biggest('index'))}、最大的清單 ${formatBytes(biggest('list/'))}、` +
+        `文章 ${formatBytes(biggest('text/'))}、題目 ${formatBytes(biggest('quiz/'))}、卡片包 ${formatBytes(biggest('pack/'))}、搜尋 ${formatBytes(biggest('search'))}`,
+    );
+  }
   const paperSum = (/** @type {(p: typeof units.papers[number]) => number} */ f) => units.papers.reduce((n, p) => n + f(p), 0);
   console.log(`[build-data] 歷屆試題對單元：${units.papers.length} 份卷子 ${paperSum((p) => p.total)} 題，對到 ${paperSum((p) => p.mapped)}、現行課程不考 ${paperSum((p) => p.out)}、對不到 ${paperSum((p) => p.unmapped.length)}`);
   for (const p of units.papers) if (p.unmapped.length > 0) console.log(`  ${p.paper}：對不到 ${p.unmapped.length}／${p.total} 題（${p.unmapped.join('、')}）`);
@@ -1395,6 +1418,7 @@ try {
     err instanceof SocialDataError ||
     err instanceof ScienceDataError ||
     err instanceof ChineseDataError ||
+    err instanceof ChineseLibraryError ||
     err instanceof UnitsDataError ||
     err instanceof FoundationDataError
   ) {

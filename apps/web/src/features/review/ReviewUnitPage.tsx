@@ -19,6 +19,7 @@ import { BANK_NOTE, CONTENT_NOTE, DataTable, Figure, InlineText, Reveal, Steps, 
 import { autoCount, checkLabel, TEST_SIZE, TIERS, testSize, findUnit, loadUnitBank, loadUnitIndex, loadUnitMore, loadUnitReview, refOf, unitOfRef, type UnitEntry, type UnitIndex, type UnitMore, type UnitReview, type UnitSubject } from '../../data/units';
 import { withBack } from '../foundation/back';
 import { foundationOpen, lessonOpen } from '../study/open';
+import { UnitRows } from '../library/UnitRows';
 import { missCounts } from '../study/lastMinute';
 import { StudyNotice } from '../study/StudyNotice';
 import { statusLabel, testPassed } from '../tutor/catalog';
@@ -781,6 +782,7 @@ function UnitContent({ index, subject, unit, at }: { index: UnitIndex; subject: 
       : []),
     { id: 'tests', title: '分級小測', count: unit.items > 0 && !TIERS.some((t) => testSize(unit, t) < TEST_SIZE) ? '每級 4 題' : '', open: true, body: <Tests unitRef={unitRef} unit={unit} base={base} writing={more.writing} /> },
     ...(missed > 0 ? [{ id: 'missed', title: '你在這個單元錯的題', count: `${missed} 題`, open: true, screen: true, body: <UnitMisses unitRef={unitRef} subject={subject.code} code={unit.code} more={more} /> }] : []),
+    ...(Object.keys(more.library ?? {}).length > 0 ? [{ id: 'library', title: '國文專區裡的文章與字詞', count: `${Object.keys(more.library!).length} 類`, body: <div className="max-w-3xl"><Rows><UnitRows unit={unit.code} kinds={more.library!} /></Rows></div> }] : []),
     { id: 'exams', title: '這個單元的歷屆題', count: more.exams.length > 0 ? `${more.exams.length} 題` : '還沒有對應的題', body: <PastExams unitRef={unitRef} page={`${subject.code}/${unit.code}`} more={more} /> },
     ...(before.length > 0 ? [{ id: 'before', title: '先會這些單元', count: `${before.length} 個`, open: true, body: <Before list={before} /> }] : []),
     ...((review?.prerequisites.length ?? 0) + basics.length > 0 ? [{ id: 'basics', title: '先備觀念', count: '', body: <Basics review={review} skills={basics} links={linkableUnits(index, subject.code, before)} /> }] : []),

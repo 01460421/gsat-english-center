@@ -33,12 +33,12 @@ export const UNIT_SUBJECTS = /** @type {const} */ ([
   ['zh', 'gsat'], ['zw', 'gsat'], ['en', 'gsat'], ['ma', 'gsat'], ['mb', 'gsat'], ['so', 'gsat'], ['ns', 'gsat'],
   ['mj', 'ast'], ['my', 'ast'], ['ph', 'ast'], ['ch', 'ast'], ['bi', 'ast'],
 ]);
-/** 沒有自動批改題庫的單元（要寫一段文字的）：連到寫作練習，沒有題庫不算缺。null 是本站還沒有對應的寫作頁。 */
+/** 沒有自動批改題庫的單元（要寫一段文字的）：連到寫作練習，沒有題庫不算缺。 */
 const WRITING_UNITS = /** @type {Record<string, string | null>} */ ({
   'en/translation': '/writing/translation',
   'en/composition': '/writing/essay',
-  'zw/analytic': null,
-  'zw/expressive': null,
+  'zw/analytic': '/zh/writing?f=知性',
+  'zw/expressive': '/zh/writing?f=情意',
 });
 /** exam_count 只算這幾年的正式考試（計畫與推薦的順序用）；歷屆題清單從 101 學年度起。 */
 const RECENT = new Set([111, 112, 113, 114, 115]);
@@ -70,7 +70,7 @@ const sha = (s) => createHash('sha256').update(s).digest('hex');
 const UNSAFE_SVG = /<script|<foreignObject|\son[a-z]+\s*=|(?:href|src)\s*=\s*["'](?!#|data:image\/png)|@import|url\(\s*["']?(?!#)/i;
 
 /** 圖：同一科 figures/ 裡的 SVG，不准有腳本與外部連結。有問題的圖不輸出，記進 issues。 */
-class Figures {
+export class Figures {
   /** @param {string} dir @param {string} subject @param {Map<string, string>} assets */
   constructor(dir, subject, assets) {
     this.dir = dir;

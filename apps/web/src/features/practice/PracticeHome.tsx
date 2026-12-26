@@ -43,6 +43,7 @@ const HUB_NOTES: Partial<Record<PagePath, string>> = {
   '/review/today': `到期的題${foundationOpen() ? '與基礎能力' : ''}，做到你選的分鐘數`,
   '/review': `每一科、每一個單元的重點、${lessonOpen() ? '上課' : '例題'}與練習`,
   '/foundation': '從卡住的地方補起，一次 5 到 15 分鐘',
+  '/zh': '推薦選文、課外閱讀、詩詞、成語字詞卡與國寫練習',
   '/translation': '歷屆與本站仿真的翻譯題',
   '/composition': '歷屆與本站仿真的作文題',
   '/writing': '寫過的答案、分數與評語',

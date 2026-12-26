@@ -128,6 +128,14 @@ function Body({ subject }: { subject: FoundationSubject }) {
           </Rows>
         </Section>
       )}
+      {subject === 'zh' && (
+        <Section title="接著練">
+          <Rows>
+            <Row to="/zh" title="國文專區" note="讀文言文、詩詞與現代文，練成語與字詞" />
+            <Row to="/review?s=zh" title="國文的單元複習" note="重點、例題與分級小測" />
+          </Rows>
+        </Section>
+      )}
     </div>
   );
 }

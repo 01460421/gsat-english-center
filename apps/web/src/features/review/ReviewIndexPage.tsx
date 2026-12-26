@@ -178,7 +178,7 @@ function Now() {
     <div className="mb-8">
       {lessonOpen() && <KeepGoing catalog={catalog} map={map} />}
       <Rows>
-        <Row to={TODAY_PATH} title="今天的複習" note={locked ? undefined : due.units > 0 ? `有以前錯的題，或該確認的單元${due.skills > 0 ? '、基礎能力' : ''}` : due.skills > 0 ? '有該複習的基礎能力' : '今天沒有要複習的'} />
+        <Row to={TODAY_PATH} title="今天的複習" note={locked ? undefined : due.units > 0 ? `有以前錯的題，或該確認的單元${due.skills > 0 ? '、基礎能力' : ''}` : due.skills > 0 ? '有該複習的基礎能力' : due.cards > 0 ? '有到期的國文字詞卡' : '今天沒有要複習的'} />
         {nearExam(prefsOf(map), day) && <Row to={LAST_PATH} title="考前重點" note="每個單元五點，先看有錯題的" />}
         {planOpen() && <Row to={PLAN_PATH} title="讀書計畫" note={planNote} />}
       </Rows>

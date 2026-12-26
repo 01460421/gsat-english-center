@@ -209,6 +209,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run validate:content
 
+      # 國文專區的資料庫（docs/chinese-library-guide.md）：格式、引文、索引與每一筆的來源清單（docs/chinese-library-sources.md）。
+      - name: 檢查 data/subjects/zh/library（validate_chinese_library.mjs、chinese_library_sources.mjs）
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:library
+          npm run validate:library
+
       # 基礎能力（docs/foundation-writing-guide.md）：格式、公式、產生器每級 1,000 個種子。沒檢查完的能力只是不發布（輸出會列「還不能發布」），不算錯；
       # 全部都要能發布時在本機跑 npm run validate:foundation -- --release。
       - name: 檢查 data/foundation 的能力、短課與產生器（validate_foundation.mjs）
